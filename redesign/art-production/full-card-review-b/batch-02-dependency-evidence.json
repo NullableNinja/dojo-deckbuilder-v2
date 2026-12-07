@@ -1,0 +1,13 @@
+{
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "purpose": "Dependency checks for Boss exhaust recommendations, not semantic verdicts on unreviewed cards.",
+  "equipmentRecordsScanned": 144,
+  "equipmentRulesMentioningExhaustOrReady": [],
+  "fighterException": {
+    "catalogId": "DDB-CHR-CORE-036",
+    "name": "The Rebooter",
+    "rules": "White — Turn It Off and On: Once per round during your turn, you may exhaust one Equipment you control, then immediately ready it. Its printed effect cannot be used again this turn. Green — Clean Restart: After using Turn It Off and On, draw 1 card, then discard 1 card."
+  },
+  "rulebook": "Exhausting never turns off passive stats; forced exhaust is not an activation or extra wear event.",
+  "finding": "Current item-only readiness consequence is absent, but the retained Rebooter can make readiness matter. The proposed Boss rider changes are design recommendations, not claims of universally dead text."
+}

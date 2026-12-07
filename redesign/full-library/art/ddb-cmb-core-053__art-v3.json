@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-CMB-CORE-053",
+  "name": "Wing It",
+  "file": "ddb-cmb-core-053__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-cmb-core-053__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Correct Alice's THREE HUMAN ARMS to EXACTLY TWO. REMOVE the EXTRA open guard hand/forearm at CHEST LEVEL and its duplicated sleeve connection, restoring her plain ivory/teal gi underneath. Preserve her ONE raised arm/palm touching the upper rust training pad and her ONE extended lower arm/hand holding the red card. Both remaining arms connect naturally to two shoulders through elbows and neutral wrists; realistic thumb/four-finger construction or natural occlusion. Keep exactly TWO folded carbon-paper wing PROPS, one attached to EACH remaining forearm; move the removed guard arm's paper-wing prop to the existing card forearm if necessary. Paper wings never become extra human limbs. Preserve Alice old adult identity/face/hair/stance, Bob COMPLETELY unchanged with both padded training hands, dummy/stand, office desk and three paper airplanes, colors/material/shadows/truealpha. No new limbs, actor, scenery, text or style redesign.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-005f44bd-04e8-4457-8964-28b14673dd76.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

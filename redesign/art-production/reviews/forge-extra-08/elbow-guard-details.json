@@ -1,0 +1,98 @@
+[
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-horizontal-v1.png",
+    "rawSha256": "0f8d54712e5701175755664bddba13177df8d335231cdf8812870971d5e0f753",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        114,
+        0,
+        1354,
+        1072
+      ],
+      "visibleAlphaBounds": [
+        385,
+        5,
+        981,
+        1070
+      ],
+      "zeroAlphaPixels": 1287286,
+      "partialAlphaPixels": 284508,
+      "edgeMaxAlpha": {
+        "top": 3,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice-elbow-open-hand--0f8d54712e57-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice-elbow-open-hand--0f8d54712e57-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice-elbow-open-hand--0f8d54712e57-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      590,
+      385,
+      740,
+      515
+    ],
+    "renderedAt": "2026-12-07T23:09:56.347701+00:00"
+  },
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.png",
+    "rawSha256": "29890cfab3400a4115f0ab44fb93f9cf923ce8bdcc4a271d19ca046f8ce468f2",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        23,
+        17,
+        1400,
+        1086
+      ],
+      "visibleAlphaBounds": [
+        349,
+        20,
+        1082,
+        1077
+      ],
+      "zeroAlphaPixels": 1119389,
+      "partialAlphaPixels": 452105,
+      "edgeMaxAlpha": {
+        "top": 0,
+        "bottom": 1,
+        "left": 0,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob-elbow-open-hand--29890cfab340-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob-elbow-open-hand--29890cfab340-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob-elbow-open-hand--29890cfab340-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      590,
+      380,
+      770,
+      550
+    ],
+    "renderedAt": "2026-12-07T23:09:58.964956+00:00"
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "details": [
+    {
+      "catalogId": "DDB-ATK-CORE-069",
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-069--c5ce0c2ca05b--native-detail-pair.png",
+      "rawSha256": "c5ce0c2ca05ba9e4936565115ec4c3735ee837e1bda3705d31b176c2552df025",
+      "box": [
+        492,
+        185,
+        796,
+        543
+      ],
+      "display": "Native crop, 2x NEAREST; white left/navy right",
+      "sha256": "e2242bbc2076623455ae5f21a16965144f207d45c296318b6305eace1c43d5bd",
+      "size": [
+        1216,
+        716
+      ],
+      "pixelSha256": "ad0b6bb54fc083d40366179100ec6d4eb5eec38b9259272d16568733a2e2d33a"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-070",
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-070--5a4ee675f64f--native-detail-pair.png",
+      "rawSha256": "5a4ee675f64f808a1d35738a6ef245dc6b9ec1d286c68632b6913a19bf1be355",
+      "box": [
+        145,
+        272,
+        811,
+        782
+      ],
+      "display": "Native crop, 2x NEAREST; white left/navy right",
+      "sha256": "e532896d06d55fb7829c0a66df4d61317ac0329ce2325fdf1774d97fb90f8665",
+      "size": [
+        2664,
+        1020
+      ],
+      "pixelSha256": "1389b110ab438befbc8010418fb4d9d8413bf955411146e2204fc9ec529a072e"
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-008",
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-008--4286f5e0cff1--native-detail-pair.png",
+      "rawSha256": "4286f5e0cff136937f2e83551084f15f8aed9dcda6fa1f2cc1759872b88471f0",
+      "box": [
+        550,
+        141,
+        767,
+        369
+      ],
+      "display": "Native crop, 2x NEAREST; white left/navy right",
+      "sha256": "704cfb1d1fcda6c9e6b7ed1a2b607d8d9a76786543194f3eb7f7d181b0ec541c",
+      "size": [
+        868,
+        456
+      ],
+      "pixelSha256": "1e868e0115d8ee25a9b49e79477104ea36583123696f474473d66184a3d46bda"
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-012",
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-012--ac9153733141--native-detail-pair.png",
+      "rawSha256": "ac9153733141480f81ba2456d1b9d604f44a1799f8e549a950dd7b8ab93891b3",
+      "box": [
+        492,
+        141,
+        681,
+        424
+      ],
+      "display": "Native crop, 2x NEAREST; white left/navy right",
+      "sha256": "011d683ccd8c63f89c5464dbbdffd4e591d8da4929f29aa9991e2fc5def4945d",
+      "size": [
+        756,
+        566
+      ],
+      "pixelSha256": "101e0b0231baf679040e5eaae2c111402f8c033eac85a84a1b23226291dfca16"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-007",
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-007--510786ecb2ab--native-detail-pair.png",
+      "rawSha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
+      "box": [
+        290,
+        130,
+        1274,
+        717
+      ],
+      "display": "Native crop, 2x NEAREST; white left/navy right",
+      "sha256": "8cd36eef875d1af3b4916543388d119e2d27c8590f0e1dc3e1970e3cdc575642",
+      "size": [
+        3936,
+        1174
+      ],
+      "pixelSha256": "8312f42bc3d9ca5d44f05e8528147414c3555c85f44ef7f737780701a4a8c8e9"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-008",
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-008--ae26fb774d42--native-detail-pair.png",
+      "rawSha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
+      "box": [
+        449,
+        239,
+        1405,
+        467
+      ],
+      "display": "Native crop, 2x NEAREST; white left/navy right",
+      "sha256": "b79c9cecb1695b055aefbd5af8842864d62b4808b712e23cdc4842fd3a7e3f4b",
+      "size": [
+        3824,
+        456
+      ],
+      "pixelSha256": "4971bae7fe005944d82122096f3b561ac28e7c7ea3302016df896707919c7c58"
+    }
+  ]
+}

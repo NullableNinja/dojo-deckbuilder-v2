@@ -1,0 +1,31 @@
+{
+  "catalogId": "DDB-CMB-CORE-024",
+  "modelId": "PF-M024",
+  "name": "Kata-lytic Converter",
+  "artMode": "object",
+  "artBrief": "One blank lesson curls through a miniature office catalytic converter beneath a deck; three thin cardboard armor plugs fall away before a single attack envelope emerges. Ivory/navy/rust prop comedy; no writing.",
+  "artCastIds": [],
+  "file": "ddb-cmb-core-024__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "primaryReferences": [],
+  "supportingReferences": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New unique Learned Combo illustration, NOT a card mockup. LANDSCAPE 3:2 isolated transparent-alpha cutout. Style: layered angular cardstock, crisp Material geometry, restrained paper/felt grain, warm muted ivory/slate-teal/rust/navy; heavy LOCAL contact/fold shadows only. Complete whole composition comfortably within central 84%, clear alpha margins every edge. Background alpha ZERO, no haze, glow, atmosphere, gradients, checker patterns, stage, floor, broad base, room, text, numbers, letters, labels, UI, card frame or watermarks. Any cast/supporting props reference is identity/material ONLY; do not copy unrelated chair, cup, knee pad, glove, ruler or tray unless authored brief asks for it. Adult proportions. Prioritize connected shoulders/elbows/neutral wrists, natural five-digit hand scale, correct thumb sides and credible grips. Two arms and two legs per adult, no extra limbs. Separate repeated poses completely, never merge into one many-limbed body.\n\nAUTHORED BRIEF: One blank lesson curls through a miniature office catalytic converter beneath a deck; three thin cardboard armor plugs fall away before a single attack envelope emerges. Ivory/navy/rust prop comedy; no writing.\nCOMPOSITION: OBJECTS ONLY, no character, face, hand or dummy. One lesson curls through tiny converter beneath deck, exactly three thin cardboard armor plugs fall away, one attack envelope emerges.\nOnly authored cast: none; objects only. All pages unlettered. No extra people, hands or observers.",
+  "reviewStatus": "Pending independent review",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-bce0c3d6-f558-4f8a-8cc7-a6ff552d0441.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+    ]
+  },
+  "status": "Held candidate",
+  "createdAt": "2026-12-07T21:16:10.267Z",
+  "inspection": "Raw generated PNG preserved unchanged. No self-approval; independent review pending.",
+  "holdReason": "Multiple protruding and detached plug positions obscure the authored count; correction requires exactly three detached plugs and empty slots."
+}

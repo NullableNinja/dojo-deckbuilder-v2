@@ -1,0 +1,74 @@
+{
+  "reviewer": "B",
+  "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "questions": [
+    {
+      "questionId": "B-CHR036-LOCKED-READINESS",
+      "catalogId": "DDB-CHR-CORE-036",
+      "name": "The Rebooter",
+      "retainedModelUnchanged": {
+        "id": "PF-F036",
+        "sourceCatalogId": "DDB-CHR-CORE-036",
+        "sourceCategory": "Fighter",
+        "name": "The Rebooter",
+        "type": "Fighter",
+        "cost": null,
+        "focus": null,
+        "timing": "Character setup; original ability timing retained",
+        "rules": "White — Turn It Off and On: Once per round during your turn, you may exhaust one Equipment you control, then immediately ready it. Its printed effect cannot be used again this turn. Green — Clean Restart: After using Turn It Off and On, draw 1 card, then discard 1 card.",
+        "flavor": "Resolved the incident. Reintroduced it during validation.",
+        "triggerLabel": "RETAINED ABILITY",
+        "limitLabel": "CANONICAL v2.3",
+        "fullRail": [
+          {
+            "label": "HP",
+            "value": 25,
+            "role": "utility"
+          },
+          {
+            "label": "ATK",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "DEF",
+            "value": 3,
+            "role": "zone"
+          },
+          {
+            "label": "SPEED",
+            "value": 3,
+            "role": "buy"
+          }
+        ],
+        "tags": [
+          "Retained Fighter"
+        ],
+        "archetypes": [
+          "Canonical Fighter"
+        ],
+        "decision": "Retain this fighter’s existing identity, stats, artwork and ability under the user’s instruction.",
+        "weakness": "Use the unchanged core rules and the fighter’s printed canonical limitations.",
+        "ruling": "No gameplay redesign. Canonical ability text and base statistics are carried over without modification; Belt and mode modifiers still follow the core rules.",
+        "example": "Apply the printed v2.3 ability exactly as written; no new card effect or fighter is added.",
+        "artBrief": "The unchanged existing portrait of The Rebooter. No redrawing or identity change.",
+        "artCastIds": [],
+        "artMode": "retained-fighter",
+        "artFile": "ddb-chr-core-036__portrait.png",
+        "retainedPortrait": "app/assets/fighters/the-rebooter/portrait.webp",
+        "retained": true,
+        "mechanicallyRetainedCore": true,
+        "footerLabel": "RETAINED FIGHTER",
+        "footerValue": "RULES v2.3",
+        "identityFooter": "UNCHANGED ABILITY",
+        "reviewStatus": "Existing fighter locked to source; new presentation only"
+      },
+      "mechanicalChangesProposed": false,
+      "problem": "Before Green, the exhaust-then-ready action has no clear beneficial current item interaction. All 144 current Weapon/Armor/Gear rules lack exhaust/ready abilities; passives, wear and limits do not reset. Green filtering remains functional.",
+      "parentAction": "Confirm any native ready-event benefit and eligibility; preserve the fighter pending an owner-approved legacy migration. Do not create a per-item or per-card exception.",
+      "testedRuntime": false,
+      "testedFun": false,
+      "testedBalance": false
+    }
+  ]
+}

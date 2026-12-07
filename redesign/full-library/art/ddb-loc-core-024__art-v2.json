@@ -1,0 +1,22 @@
+{
+  "catalogId": "DDB-LOC-CORE-024",
+  "name": "Uniform Laundry Room",
+  "category": "Location",
+  "file": "ddb-loc-core-024__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-5c14dd61-f71a-4dc1-8c25-b3eaf997a157.png",
+  "generator": "Included image_gen",
+  "inspection": "Pending independent review",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-024, Uniform Laundry Room; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of an in-house uniform laundry room: a rotating washer drum holds folded guard-shaped sheets, while one freshly pressed folder hangs at the very top of a drying rack above an outgoing bin. Ivory paper cloth, teal machines, rust clothespins and felt steam. No text, people, UI or frame.\nRequired visual relationships/counts: Washer drum contains folded guard-shaped paper sheets. Exactly ONE freshly pressed folder hangs at the VERY TOP of a drying rack over an outgoing bin. Steam is a few solid restrained felt/paper curls close to machinery, no cloudy atmospheric backdrop. No clothing-wearing people.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Constant approved Paper-Fu MATERIAL reference only: angular cut cardstock, restrained felt, muted palette and local paper-layer shadows; no reference props copied."
+  },
+  "artBrief": "Cutaway paper office diorama of an in-house uniform laundry room: a rotating washer drum holds folded guard-shaped sheets, while one freshly pressed folder hangs at the very top of a drying rack above an outgoing bin. Ivory paper cloth, teal machines, rust clothespins and felt steam. No text, people, UI or frame.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "C69EC543C7131027E4E3EDAEB59E5006070A5F904CA90F73201D3736293F26E4"
+}

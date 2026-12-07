@@ -1,0 +1,67 @@
+{
+  "batch": "06",
+  "results": [
+    {
+      "catalogId": "DDB-ATK-CORE-048",
+      "name": "Refundable Elbow",
+      "selectedFile": "redesign/attacks/art/048-art-v1.png",
+      "sha256": "d1960c10647cc3a514ee6cd2dff8d7df8fcbabe2100807ce1a0e1aba9d3fbe4f",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 591118,
+        "partialAlphaPixels": 980204
+      },
+      "queueIndexAtStart": 6,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/07-DDB-ATK-CORE-048.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "e06a62d0377bb6c878c803ed91a7007d9648690927329c546b7c61958ea87db9",
+        "registryModelArtIdentity": null
+      },
+      "status": "hold",
+      "visualStatus": "hold",
+      "visualInspection": "Individually opened actual light/dark raw composites and native anatomy detail.",
+      "findings": {
+        "anatomy": "HOLD: native detail shows the open receiving palm above Alice's sash without a wrist/forearm connection. Near sleeve already connects to the coin-pinching hand; raised elbow sleeve ends separately. Bob's pad grips remain plausible.",
+        "styleAndCast": "Bob retains old face/head scale, adult broad body, layered hair and faceted rust/navy gi. Alice face/curls/iris-white eyes are faithful; detached palm is an anatomy defect.",
+        "alpha": "Both actual composites are clear around actors and dashed paper arrows; no broad haze.",
+        "framing": "Both figures, pad, receiving-palm cue and small tray are contained."
+      },
+      "visualIssues": [
+        {
+          "type": "anatomy",
+          "finding": "Open human receiving palm above Alice's sash has no continuous wrist/forearm connection to either sleeve; native crop confirms an isolated hand-like element in front of torso.",
+          "repair": "Narrow original-preserving correction: remove the unattached palm cue or connect it through a credible two-arm pose, preserving coin, pad, actors, faces, costumes and composition."
+        }
+      ],
+      "detailProof": "redesign/art-production/reviews/proofs-batch-06/DDB-ATK-CORE-048-detail.png",
+      "approvalEffect": "None; exact-version visual hold only."
+    }
+  ]
+}

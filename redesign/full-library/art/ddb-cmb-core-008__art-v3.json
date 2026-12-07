@@ -1,0 +1,39 @@
+{
+  "catalogId": "DDB-CMB-CORE-008",
+  "modelId": "PF-M008",
+  "name": "Breathe In, Violence Out",
+  "artMode": "instruction",
+  "artBrief": "A faceless paper form inhales beside a folded breathing fan, pulls one red technique sheet from the fan, then uses that sheet in a short strike on the paper dummy. The original teal fan folds beneath a deck stack while one fresh ivory page rises. Three connected paper ribbons, no lettering or numeric labels.",
+  "artCastIds": [
+    "ILL-FORM",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-008__art-v3.png",
+  "editTarget": "redesign/full-library/art/ddb-cmb-core-008__art-v2.png",
+  "reviewStatus": "Pending independent review",
+  "reviewerRequestSource": "redesign/art-production/reviews/new-cards-03/results.json",
+  "noProducerApprovalOrSelection": true,
+  "references": [
+    "redesign/full-library/art/ddb-cmb-core-008__art-v2.png"
+  ],
+  "primaryReferences": [
+    "redesign/full-library/art/ddb-cmb-core-008__art-v2.png"
+  ],
+  "supportingReferences": [],
+  "prompt": "Use case: background-extraction. Perform ONLY a localized ALPHA cleanup of supplied actual CMB008 target. Independent reviewer03 native finding: 'actual dark native detail has diffuse pale residue beyond breathing-strip edges, visible through the gaps and below the lowest strip; not just a tight material-edge antialias line. Clean this exterior bloom while preserving physical paper strips.' Repair request: 'Alpha-only cleanup around physical breathing strips and nearby loose sheet; preserve cast, folds and composition.' Clear the exterior diffuse pale bloom around THREE small physical ivory breathing ribbons by the LEFT faceless figure's head and around the nearby loose ivory sheet over the central stack. Those surrounding gaps and space below strips must be genuinely alpha-zero, with no detached gray/white haze. Preserve the physical paper strips and sheet, their exact shapes, interior material shading and tight crisp edge antialiasing. Preserve ALL other pixels/scene details as faithfully as possible: exact three faceless bodies, limbs/poses, fan/deck, red technique sheet, long connecting ribbons, dummy's round eyes/bent red strip, folds, props, arrangement, local material/contact shadows, muted palette, transparent alpha, framing and margins. No repainting, restyling, new props, characters, letters, UI, floor, stage or background. No anatomy changes. This is one narrow cleanup of existing artwork, not a new composition.",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-6e53f83c-04a7-4d0a-9dd4-618641e45932.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-cmb-core-008__art-v2.png"
+    ]
+  },
+  "status": "Saved candidate",
+  "createdAt": "2026-12-07T21:25:02.906Z",
+  "inspection": "Pass: Independent visual review. Three distinct Form bodies retain continuous adult limb chains; page/fan grips and punch are plausible. No extra human limbs on dummy. Blank oval Form faces and angular gray/ivory construction match master. Round dummy eyes and bent red strip retained; no unintended Alice/Bob. Corrected v3 native breathing-strip crop shows clean actual air through all gaps and outside physical strips. Diffuse pale bloom from held v2 is removed; tight material shadows remain. All three forms, fan/deck, red page, paper ribbon and complete dummy post remain intact with margins. Muted paper relief and local shadows remain legible on light/dark; no atmospheric backdrop.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-008__art-v3--f6495ebee8a6-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-CMB-CORE-008",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

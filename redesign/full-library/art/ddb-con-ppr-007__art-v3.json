@@ -1,0 +1,83 @@
+{
+  "catalogId": "DDB-CON-PPR-007",
+  "name": "Margin Notes",
+  "category": "Consumable",
+  "file": "ddb-con-ppr-007__art-v3.png",
+  "artBrief": "Two loose ivory note slips tuck into the margin of a blank manila manual; a small charcoal wastebasket holds one crumpled gray bad form while a clean card is pulled free. No handwriting, symbols or people. Crisp layered paper and felt depth.",
+  "artCastIds": [],
+  "artMode": "object",
+  "references": [
+    "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-con-ppr-007__art-v2.png"
+  ],
+  "referenceUsage": "Actual existing raw master supplied as primary edit target to included image_gen for a narrow framing or prop correction; preserve the scene and material rendering.",
+  "generatorInputReferences": [
+    "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-con-ppr-007__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Edit the supplied Paper-Fu raw master narrowly. DELETE ONLY the underlying teal stitched felt display mat and all of its stitches, decorative corner tabs and studs. Keep the existing blank manila manual, exactly TWO blank ivory slips in its margin, ONE charcoal wastebasket containing ONE crumpled gray sheet, and ONE clean ivory card emerging from it. The manual and bin are required props and stay; delete only the stitched display mat beneath. Preserve the meaningful props' exact counts, positions, physical relationships, colors, faceted angular cardstock/felt materials and LOCAL contact shadows. No redesign or extra objects. The described props float as one isolated cluster on genuine transparent alpha; no rug, mat, display stage, ground plane, background, ambient shadow, haze, white fringe or checkerboard residue. Generous clear outer margins, landscape4:3. No people, hands, extra paperwork, writing, numbers or UI. Do not move the composition to a table or floor. Remove only the unrequested support mat.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-b8221952-f7a3-4d8e-bddf-f969b72e7ff5.png",
+  "sourceSha256": "9d7f37915fb7c755300c7553bbcac1427d103419d58fb7c43f0036527d3b7c66",
+  "rawSha256": "9d7f37915fb7c755300c7553bbcac1427d103419d58fb7c43f0036527d3b7c66",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-b8221952-f7a3-4d8e-bddf-f969b72e7ff5.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review. Prop-only open manual, two margin notes and mesh wastebasket with separate clean/crumpled paper are physically coherent; no unwanted hands/person. Angular book/card layers, restrained paper creases, charcoal basket strips, rust cover and brass corners match material lock; basket lattice is a real object, not a background pattern. Actual air around book corners, note edges and emerging clean sheet stays clear on both themes; interior basket darkness is physically bounded. Complete manual spine/corners, both notes, wastebasket rim/base and all loose paper with margins. Blank ivory/manila pages contrast through local layer shadows on light, and clean silhouettes on dark; no handwriting/symbols/UI.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
+  "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        0,
+        21,
+        1378,
+        1062
+      ],
+      "1": [
+        181,
+        266,
+        1270,
+        823
+      ],
+      "8": [
+        183,
+        268,
+        1268,
+        820
+      ],
+      "32": [
+        183,
+        268,
+        1268,
+        820
+      ],
+      "128": [
+        184,
+        269,
+        1267,
+        819
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 183,
+      "top": 268,
+      "right": 180,
+      "bottom": 266
+    },
+    "fullyTransparentPixelFraction": 0.7175166356338329,
+    "alphaOnePixelCount": 6433,
+    "alphaPreservedByExactByteCopy": true,
+    "pixelsModified": false,
+    "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
+  },
+  "workerVisualNotes": "Targeted correction; prior raw version preserved. Pending independent review.",
+  "createdAtUtc": "2026-12-07T21:06:40.578192+00:00",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-007__art-v3--9d7f37915fb7-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/consumables-10-results.json#DDB-CON-PPR-007"
+}

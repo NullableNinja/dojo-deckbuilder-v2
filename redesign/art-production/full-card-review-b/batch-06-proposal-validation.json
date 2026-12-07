@@ -1,0 +1,11 @@
+{
+  "batch": 6,
+  "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "allSevenSourceFileHashesVerified": true,
+  "proposalCount": 3,
+  "allProgramsAndProtectedFieldsUnchanged": true,
+  "proposalIdsMatchFlags": true,
+  "writesConfinedToReviewerB": true,
+  "testedFun": false,
+  "testedBalance": false
+}

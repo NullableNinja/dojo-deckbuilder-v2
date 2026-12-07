@@ -1,0 +1,73 @@
+[
+  {
+    "catalogId": "DDB-ATK-CORE-051",
+    "verdict": "retain",
+    "reason": "Choosing Ink Blot treatment or a draw after a successful Mid hit gives the second opinion a useful recovery/flow role. The two options are situational rather than a needlessly complicated attack.",
+    "playChoicesAndCounterplay": "Seek a Hit, then prefer cleansing two stacks when future Honor damage matters or draw when clean; Guard denies either benefit and the shared catalog limit bounds renewal.",
+    "funAssessment": "A successful consultation offering treatment or another opinion makes a concise and expressive medical-office joke.",
+    "validationTarget": "The post-Hit shared choice must be supported by a generic completed-strike decision window; verify it resolves without reopening damage or a per-card callback. This is a runtime validation target, not a demonstrated defect."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-052",
+    "verdict": "retain",
+    "reason": "The partition converts a modest Low strike into two finite Barrier layers after combat. This gives defensive aggression a clear acquisition option without pretending to be a Defense card.",
+    "playChoicesAndCounterplay": "Use the kick to establish protection for coming exchanges; direct/status damage bypasses Barrier, and opponents can spend its finite stacks with attacks.",
+    "funAssessment": "A load-bearing boundary behind a kick delivers the concept through one simple protective effect."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-053",
+    "verdict": "retain",
+    "reason": "Power 1 rising to 3 with four other cards in hand is a readable full-hand opener. The stored-tension identity changes sequencing without producing cheap unconditional draw.",
+    "playChoicesAndCounterplay": "Play it while the hand is still full or accept a weaker late kick; Low Guard can still stop damage and discard pressure can make the gate harder to meet.",
+    "funAssessment": "Snapping stored office tension rewards timing with a small, visible burst."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-054",
+    "verdict": "retain",
+    "reason": "A top-three Attack search is useful offensive selection, with a bounded miss chance and no reshuffle. It appropriately differs from In-Tray Crescent's Kata search through what the player can do next.",
+    "playChoicesAndCounterplay": "Choose an available follow-up Attack and bottom order; no eligible top card or a nearly empty deck limits the payoff, and the next attack remains defendable.",
+    "funAssessment": "Pivoting the data toward another punch is natural combo glue with understandable selection."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-055",
+    "verdict": "retain",
+    "reason": "Gear-dependent post-strike Crumpled gives office furniture a modest setup payoff. The crease is for a later hit, so the printed Power-2 strike stays ordinary.",
+    "playChoicesAndCounterplay": "Equip Gear before expecting the rider, then arrange a later positive-damage strike; an unequipped user receives no crease and the status obeys its cap.",
+    "funAssessment": "Ergonomics helping the follow-through is a fitting small synergy, not a reason to add another effect."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-056",
+    "verdict": "retain",
+    "reason": "Applying Wet Floor at declaration makes the snag influence this strike's later combat total, unlike Swivel-Chair's after-strike setup. That timing distinction is meaningful.",
+    "playChoicesAndCounterplay": "Choose a target with Character DEF to reduce; Armor and Guard are unaffected, while a matching Low Defense can still answer the kick.",
+    "funAssessment": "A caught lanyard creating a spill is recognizable office chaos expressed through a shared status."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-057",
+    "verdict": "retain",
+    "reason": "A large Power-4 High attack with a small later-in-sequence bonus is a valid heavy finisher. It need not carry a complex Rare-style payload to be satisfying.",
+    "playChoicesAndCounterplay": "Commit an earlier Attack to reach Power 5 or use the reliable printed 4 as an opener; reserve High defense against the visible heavy threat.",
+    "funAssessment": "Arriving late and making a large entrance fits an executive fly-in and rewards a simple turn order."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-058",
+    "verdict": "retain",
+    "reason": "The cheap Any-zone Power-2 baseline is useful even when the conditional +1 next-Attack rider is unavailable. A small bridge in a long sequence is legitimate support.",
+    "playChoicesAndCounterplay": "To use the rider, play this after an earlier Attack and keep another one for afterward; it expires at Hide and can still be answered by ordinary defense.",
+    "funAssessment": "The swan kick's flexible landing creates smooth sequencing rather than a special movement rule."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-059",
+    "verdict": "retain",
+    "reason": "A heavy High axe kick that staples Low on Hit makes its scope change explicit. The recorded lane differs from the strike lane by design and does not grant new legal zone access.",
+    "playChoicesAndCounterplay": "Block High to prevent the status, or later discard to escape it/use a legal Low attack; the attacker must connect before changing the next request.",
+    "funAssessment": "A change order moving the opponent's next assignment Low is a clear, memorable twist."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-060",
+    "verdict": "retain",
+    "reason": "One guaranteed Paper Cut plus a second against an armed opponent is a bounded attack-deterrence role. The repeated effect is purposeful scaling to the shared cap, not unnecessary uniqueness.",
+    "playChoicesAndCounterplay": "Weapon users can pay the finite HP tax when attacking, cleanse it, or vary their attack count; Guard prevents the Low strike's damage but not the notice.",
+    "funAssessment": "The door sign charging extra for bringing aggression inside is readable and fits the anti-Weapon niche."
+  }
+]

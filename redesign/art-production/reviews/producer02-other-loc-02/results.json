@@ -1,0 +1,1355 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "production-worker-02 independent QA of Gibbs / production-worker-01",
+  "scope": "LOC-CORE011-030 reviewed v2 PNGs only; own CON/LOC excluded.",
+  "reviewComplete": true,
+  "status": "Original verdicts preserved; after-review proof reproduction complete.",
+  "summary": {
+    "reviewed": 20,
+    "pass": 19,
+    "hold": 1
+  },
+  "counts": {
+    "reviewed": 20,
+    "pass": 19,
+    "hold": 1
+  },
+  "method": {
+    "original": "In-memory Pillow Image.alpha_composite at native source size on white #ffffff and dark navy #0e1e2f; diagnostic downscale for emission in this chat, no raw/sidecar/proof files written.",
+    "colors": {
+      "light": "#ffffff",
+      "dark": "#0e1e2f"
+    },
+    "nativeProofs": "Pillow Image.alpha_composite at original native RGBA size; RGB PNG save.",
+    "pairProofs": "Same review display recipe: 820x615 LANCZOS contain panels, 38-pixel gray header, Arial 22 or Pillow default fallback.",
+    "detailProofs": {
+      "cropBoxes": {
+        "DDB-LOC-CORE-015": [
+          590,
+          430,
+          1020,
+          820
+        ],
+        "DDB-LOC-CORE-016": [
+          550,
+          300,
+          930,
+          610
+        ]
+      },
+      "display": "Same native crop boxes viewed during review; 2x NEAREST display on both colors."
+    },
+    "rawProcessing": "No crop, alpha threshold, rescale, repaint or byte modification of source PNGs.",
+    "hiddenRgb": "RGB beneath alpha-zero is not visible haze."
+  },
+  "proofProvenance": {
+    "afterReviewReproduction": true,
+    "generatedAt": "2026-12-07T21:52:54.655237+00:00",
+    "completedAt": "2026-12-07T21:54:18.958187+00:00",
+    "renderer": "redesign/art-production/reviews/producer02-other-loc-02/render_proofs.py",
+    "rendererSha256": "938a4754e5c38ed385bb39b7610cafdd5ebbec7870d88cb00e14cac0eea5390c",
+    "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+    "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+    "toolchain": {
+      "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+      "pillow": "13.0.0",
+      "zlib": "1.3.1.zlib-ng"
+    },
+    "reproduceCommand": "python redesign/art-production/reviews/producer02-other-loc-02/render_proofs.py",
+    "newCreativeArt": false,
+    "newVisualInspectionClaimed": false,
+    "originalManualObservationsPreserved": true
+  },
+  "sourceIntegrity": {
+    "all20RawPngHashesMatchOriginalReview": true,
+    "rawWrites": 0,
+    "sidecarWrites": 0,
+    "verdictBoundTo": "Exact PNG filename, version and SHA-256.",
+    "sidecarAcceptanceMetadataIsNotImageContent": true
+  },
+  "writeScope": "redesign/art-production/reviews/producer02-other-loc-02/ only; no global metadata, Git, source PNG or source sidecar writes.",
+  "results": [
+    {
+      "catalogId": "DDB-LOC-CORE-011",
+      "name": "Corporate Conference Room",
+      "file": "redesign/full-library/art/ddb-loc-core-011__art-v2.png",
+      "filename": "ddb-loc-core-011__art-v2.png",
+      "version": 2,
+      "rawSha256": "11db866cc234d42939d06601755a2a9196880e19cfb5dae0ca7c6f7186b6f7ee",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:29.262Z",
+      "findings": [
+        "Tactile faceted conference-room cutaway; one triangular ivory table, three blank rust agenda folders at high/mid/floor heights, matching oriented chairs and featureless clock. Clean outer alpha and window cutouts on white/navy; no haze, broad outside floor, letters or actors."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-011-v2-11db866cc234-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-011-v2-11db866cc234-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-011-v2-11db866cc234-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-011",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-011__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          47,
+          20,
+          1407,
+          1073
+        ],
+        "margins": [
+          47,
+          20,
+          41,
+          13
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-011__art-v2.json",
+        "sha256AtOriginalReview": "42c31810899b1974b94a3b4420bb1531e569a3546e047f06d74d5b47e63f3d62",
+        "sha256BeforeProofReproduction": "42c31810899b1974b94a3b4420bb1531e569a3546e047f06d74d5b47e63f3d62",
+        "sha256AfterProofReproduction": "42c31810899b1974b94a3b4420bb1531e569a3546e047f06d74d5b47e63f3d62",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-012",
+      "name": "Department Lobby During a Fire Drill",
+      "file": "redesign/full-library/art/ddb-loc-core-012__art-v2.png",
+      "filename": "ddb-loc-core-012__art-v2.png",
+      "version": 2,
+      "rawSha256": "d911c03f23e1659d3b2404c9c2d3a6c086218c61b9c0241484f726124c38a802",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:29.435Z",
+      "findings": [
+        "Coherent office fire-drill lobby; open teal doors, continuous evacuation lane, emergency staplers on desk, exactly three abandoned briefcases, crooked bell and blank direction panels. Angular muted cardstock/felt with local shadows; no visible haze/fringe/clipping or actors on either composite."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-012-v2-d911c03f23e1-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-012-v2-d911c03f23e1-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-012-v2-d911c03f23e1-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-012",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-012__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          13,
+          13,
+          1429,
+          1071
+        ],
+        "margins": [
+          13,
+          13,
+          19,
+          15
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-012__art-v2.json",
+        "sha256AtOriginalReview": "569b705d59b00f1569890c5c4cbaac48bf5b4f50bbe76b53a3be78bb55884615",
+        "sha256BeforeProofReproduction": "569b705d59b00f1569890c5c4cbaac48bf5b4f50bbe76b53a3be78bb55884615",
+        "sha256AfterProofReproduction": "569b705d59b00f1569890c5c4cbaac48bf5b4f50bbe76b53a3be78bb55884615",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-013",
+      "name": "Surplus Supply Grand Reopening",
+      "file": "redesign/full-library/art/ddb-loc-core-013__art-v2.png",
+      "filename": "ddb-loc-core-013__art-v2.png",
+      "version": 2,
+      "rawSha256": "5cecb1bc8ee0b3af6a16c7a079274e6d6f4107498bcc156e2d620e4f81235e5f",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:56.528Z",
+      "findings": [
+        "Surplus-store cutaway has sagging blank ribbons, practical shelves, one unmarked parcel at elevated express-chute mouth and clearly separate overflowing low returns bin. Adult office scale, angular layered paper and local shadows; actual white/navy composites show clean outer silhouette without haze, text or actors."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-013-v2-5cecb1bc8ee0-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-013-v2-5cecb1bc8ee0-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-013-v2-5cecb1bc8ee0-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-013",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-013__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          67,
+          45,
+          1372,
+          1059
+        ],
+        "margins": [
+          67,
+          45,
+          76,
+          27
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-013__art-v2.json",
+        "sha256AtOriginalReview": "f6304e7629c0b58c1ed9f2be5028c770f77b710ef0047dfe7946ca9c066e9799",
+        "sha256BeforeProofReproduction": "f6304e7629c0b58c1ed9f2be5028c770f77b710ef0047dfe7946ca9c066e9799",
+        "sha256AfterProofReproduction": "f6304e7629c0b58c1ed9f2be5028c770f77b710ef0047dfe7946ca9c066e9799",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-014",
+      "name": "Shredding Bay Behind Records",
+      "file": "redesign/full-library/art/ddb-loc-core-014__art-v2.png",
+      "filename": "ddb-loc-core-014__art-v2.png",
+      "version": 2,
+      "rawSha256": "2f78be602369fc5698696029059e16dc054fd71fadc1be3c64dfbe1f5616fe1a",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:24:56.564Z",
+      "findings": [
+        "Squat shredder receives one crumpled sheet, with ivory shred strips below. Conveyor visually lifts a single clean folder from above the outgoing top stack; no second accessible lower folder or unrelated actors. Muted cardstock geometry and contact shadows; clean actual light/dark alpha, complete margins."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-014-v2-2f78be602369-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-014-v2-2f78be602369-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-014-v2-2f78be602369-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-014",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-014__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          43,
+          81,
+          1407,
+          1011
+        ],
+        "margins": [
+          43,
+          81,
+          41,
+          75
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-014__art-v2.json",
+        "sha256AtOriginalReview": "1c388c3001b3dd338d88f39e894c30c82883565e7339c200bac38fd4f50edd8b",
+        "sha256BeforeProofReproduction": "1c388c3001b3dd338d88f39e894c30c82883565e7339c200bac38fd4f50edd8b",
+        "sha256AfterProofReproduction": "1c388c3001b3dd338d88f39e894c30c82883565e7339c200bac38fd4f50edd8b",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-015",
+      "name": "Elevator of Poor Decisions",
+      "file": "redesign/full-library/art/ddb-loc-core-015__art-v2.png",
+      "filename": "ddb-loc-core-015__art-v2.png",
+      "version": 2,
+      "rawSha256": "bfa37f044b0babf54d7ad87b0386c6b79126e66e33b14cac6473d6f07f4e951b",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:25:56.751Z",
+      "findings": [
+        "Three-floor elevator cutaway, car at middle landing, three blank colored buttons and pointer. Native detail confirms six fallen folders (folder flaps are not extra folders). Faceted muted materials and physical shaft shadows; clean light/dark alpha and no clipping, lettering or actors."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-015-v2-bfa37f044b0b-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-015-v2-bfa37f044b0b-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-015-v2-bfa37f044b0b-pair.png",
+        "nativeDetailPair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-015-v2-bfa37f044b0b-native-detail-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-015",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": "Native crop [590,430,1020,820] emitted at 2x for exact six-folder count; source unmodified."
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-015__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          214,
+          16,
+          1200,
+          1074
+        ],
+        "margins": [
+          214,
+          16,
+          248,
+          12
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-015__art-v2.json",
+        "sha256AtOriginalReview": "3dfa8bd526dfa572db4c706900a0c6296d88077062c9daf8b176cdc1927d1aed",
+        "sha256BeforeProofReproduction": "3dfa8bd526dfa572db4c706900a0c6296d88077062c9daf8b176cdc1927d1aed",
+        "sha256AfterProofReproduction": "3dfa8bd526dfa572db4c706900a0c6296d88077062c9daf8b176cdc1927d1aed",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-016",
+      "name": "Employee Recreation Cabinet Room",
+      "file": "redesign/full-library/art/ddb-loc-core-016__art-v2.png",
+      "filename": "ddb-loc-core-016__art-v2.png",
+      "version": 2,
+      "rawSha256": "ff8a10ceb4975acda06ae895b1173fff60c33fd3c3b68d12a68d6ccc086244ff",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:25:56.811Z",
+      "findings": [
+        "Single blank arcade cabinet, two-slot dispenser and pizza-shaped felt seat match brief. Native spool detail confirms two large connected tickets remain, one wrapped and one hanging, with no printed text. Clean actual light/dark outer alpha and coherent paper/felt construction, no actors."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-016-v2-ff8a10ceb497-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-016-v2-ff8a10ceb497-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-016-v2-ff8a10ceb497-pair.png",
+        "nativeDetailPair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-016-v2-ff8a10ceb497-native-detail-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-016",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": "Native crop [550,300,930,610] emitted at 2x for two-ticket count; source unmodified."
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-016__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          70,
+          32,
+          1379,
+          1054
+        ],
+        "margins": [
+          70,
+          32,
+          69,
+          32
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-016__art-v2.json",
+        "sha256AtOriginalReview": "154c38ff0cc4e6123fe84840822c36daca26b03c1ab27b8dce6cf0987c0a4d52",
+        "sha256BeforeProofReproduction": "154c38ff0cc4e6123fe84840822c36daca26b03c1ab27b8dce6cf0987c0a4d52",
+        "sha256AfterProofReproduction": "154c38ff0cc4e6123fe84840822c36daca26b03c1ab27b8dce6cf0987c0a4d52",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-017",
+      "name": "Wellness Produce Counter",
+      "file": "redesign/full-library/art/ddb-loc-core-017__art-v2.png",
+      "filename": "ddb-loc-core-017__art-v2.png",
+      "version": 2,
+      "rawSha256": "30a0700d3045aafee1a7de302fabd3a6594e68dfe29cc46b0b7b0a6527a20b17",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:26:21.375Z",
+      "findings": [
+        "Giant faceted paper pear and folded red practice form share exchange tray between filing cabinets; small fruit cart connects to bench-side delivery chute. No unrequested actors/labels. Tactile muted cardstock/felt and local shadows; no visible outer haze, fringe, clipping or opaque background on actual white/navy composites."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-017-v2-30a0700d3045-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-017-v2-30a0700d3045-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-017-v2-30a0700d3045-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-017",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-017__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          14,
+          27,
+          1436,
+          1059
+        ],
+        "margins": [
+          14,
+          27,
+          12,
+          27
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-017__art-v2.json",
+        "sha256AtOriginalReview": "199e50a64dbf42df97fd43974d54aa8b26aad622476aac4c0cde1de7c9c2aa0b",
+        "sha256BeforeProofReproduction": "199e50a64dbf42df97fd43974d54aa8b26aad622476aac4c0cde1de7c9c2aa0b",
+        "sha256AfterProofReproduction": "199e50a64dbf42df97fd43974d54aa8b26aad622476aac4c0cde1de7c9c2aa0b",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-018",
+      "name": "Fire Exit Between Two Training Rooms",
+      "file": "redesign/full-library/art/ddb-loc-core-018__art-v2.png",
+      "filename": "ddb-loc-core-018__art-v2.png",
+      "version": 2,
+      "rawSha256": "f5b1f3a1b6d6ddc82415e6c5de791541de3285cf1082aac35a7a540c37c893de",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:26:21.438Z",
+      "findings": [
+        "Two scuffed teal swing doors connect paired training-room desks; opposed curved push-bars are distinct. Low outgoing chute is below a clearly two-slot incoming tray. Coherent angular paper architecture and restrained palette; actual light/dark alpha is clean, complete silhouette, no actors or wording."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-018-v2-f5b1f3a1b6d6-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-018-v2-f5b1f3a1b6d6-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-018-v2-f5b1f3a1b6d6-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-018",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-018__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          11,
+          102,
+          1437,
+          990
+        ],
+        "margins": [
+          11,
+          102,
+          11,
+          96
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-018__art-v2.json",
+        "sha256AtOriginalReview": "4e090986c3bf9a2127e83580bf529b2eb6010e9f660c0e5f49ebd06f4487dfbb",
+        "sha256BeforeProofReproduction": "4e090986c3bf9a2127e83580bf529b2eb6010e9f660c0e5f49ebd06f4487dfbb",
+        "sha256AfterProofReproduction": "4e090986c3bf9a2127e83580bf529b2eb6010e9f660c0e5f49ebd06f4487dfbb",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-019",
+      "name": "Ergonomics Test Lab",
+      "file": "redesign/full-library/art/ddb-loc-core-019__art-v2.png",
+      "filename": "ddb-loc-core-019__art-v2.png",
+      "version": 2,
+      "rawSha256": "90aa1c2cd7a65a4590917e2fcebb33a6e934387f01d10dfbca5afc1c6b18eb1b",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:26:44.142Z",
+      "findings": [
+        "Ergonomics lab has empty adjustable chair with padded torso supports and conspicuously open head/ankle areas, exactly three compression-test blocks and separate small inspection desk. Coherent faceted paper geometry and restrained felt; no outside haze, floor, clipped edges, lettering or actor on white/navy composites."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-019-v2-90aa1c2cd7a6-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-019-v2-90aa1c2cd7a6-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-019-v2-90aa1c2cd7a6-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-019",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-019__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          48,
+          34,
+          1399,
+          1054
+        ],
+        "margins": [
+          48,
+          34,
+          49,
+          32
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-019__art-v2.json",
+        "sha256AtOriginalReview": "ea6d5b10f3c214f93bbb2e344e4f3719baa5fbda9db28e7acad650171090d61e",
+        "sha256BeforeProofReproduction": "ea6d5b10f3c214f93bbb2e344e4f3719baa5fbda9db28e7acad650171090d61e",
+        "sha256AfterProofReproduction": "ea6d5b10f3c214f93bbb2e344e4f3719baa5fbda9db28e7acad650171090d61e",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-020",
+      "name": "Night-Shift Reception Kiosk",
+      "file": "redesign/full-library/art/ddb-loc-core-020__art-v2.png",
+      "filename": "ddb-loc-core-020__art-v2.png",
+      "version": 2,
+      "rawSha256": "a7bdc1afc70895ad736229da4781fe86b00ece7a90e3fdee6876df75cccf7cdf",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:26:44.187Z",
+      "findings": [
+        "Night reception kiosk has two incoming folders, two outgoing trays, sagging empty cushion, hollow mug and silent bell under one local warm lamp. Navy negative space belongs to bounded kiosk architecture; exterior remains clean alpha on white/navy. No extra actors, UI, words or clipping."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-020-v2-a7bdc1afc708-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-020-v2-a7bdc1afc708-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-020-v2-a7bdc1afc708-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-020",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-020__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          95,
+          36,
+          1353,
+          1057
+        ],
+        "margins": [
+          95,
+          36,
+          95,
+          29
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-020__art-v2.json",
+        "sha256AtOriginalReview": "5b8ef5f33671c2659c92dccbd74d6766de4600195f1eb3f902c3d4e6afedc357",
+        "sha256BeforeProofReproduction": "5b8ef5f33671c2659c92dccbd74d6766de4600195f1eb3f902c3d4e6afedc357",
+        "sha256AfterProofReproduction": "5b8ef5f33671c2659c92dccbd74d6766de4600195f1eb3f902c3d4e6afedc357",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-021",
+      "name": "Fastener Supply Counter",
+      "file": "redesign/full-library/art/ddb-loc-core-021__art-v2.png",
+      "filename": "ddb-loc-core-021__art-v2.png",
+      "version": 2,
+      "rawSha256": "a5cb44ec1852a153f858fdeb8c2a3f19797099edd82002da542917caf9ade327",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:27:27.510Z",
+      "findings": [
+        "Fastener counter shows small vice, exactly three binder clips and three empty fittings, whole blank sheet entering payment slot, and empty pegboard niche. Faceted muted paper/felt scene, clean outer alpha on light/dark, complete margins, no labels, people or UI."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-021-v2-a5cb44ec1852-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-021-v2-a5cb44ec1852-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-021-v2-a5cb44ec1852-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-021",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-021__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          53,
+          32,
+          1397,
+          1070
+        ],
+        "margins": [
+          53,
+          32,
+          51,
+          16
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-021__art-v2.json",
+        "sha256AtOriginalReview": "065cc0d69de7b0dd1fe64b0c8fa6f4737a1579bc7913bb45f98ce9db23f76d38",
+        "sha256BeforeProofReproduction": "065cc0d69de7b0dd1fe64b0c8fa6f4737a1579bc7913bb45f98ce9db23f76d38",
+        "sha256AfterProofReproduction": "065cc0d69de7b0dd1fe64b0c8fa6f4737a1579bc7913bb45f98ce9db23f76d38",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-022",
+      "name": "Basement Lost-Property Office",
+      "file": "redesign/full-library/art/ddb-loc-core-022__art-v2.png",
+      "filename": "ddb-loc-core-022__art-v2.png",
+      "version": 2,
+      "rawSha256": "faf3d21681526f6dc100fd9f67e8f90e39858948ffa3bc30adba9c08ec6f5189",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:27:27.539Z",
+      "findings": [
+        "Lost-property basement cubbies contain abandoned creased training props; open claim hatch presents exactly two pristine blank folders, separate locked waste slot swallows one ragged sheet. Correct tactile materials/local shadows; no ghost, person, text, clipping, background haze or broad outside floor on actual composites."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-022-v2-faf3d2168152-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-022-v2-faf3d2168152-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-022-v2-faf3d2168152-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-022",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": "Native top clear margin is only 7 pixels, but the silhouette is uncut on the actual white/navy composites; no arbitrary threshold used to request regeneration.",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-022__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          25,
+          7,
+          1419,
+          1078
+        ],
+        "margins": [
+          25,
+          7,
+          29,
+          8
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-022__art-v2.json",
+        "sha256AtOriginalReview": "2676cbbbf5fb3c930794f83cc0abbe2450136f3641582327b5ed5d9e58597f78",
+        "sha256BeforeProofReproduction": "2676cbbbf5fb3c930794f83cc0abbe2450136f3641582327b5ed5d9e58597f78",
+        "sha256AfterProofReproduction": "2676cbbbf5fb3c930794f83cc0abbe2450136f3641582327b5ed5d9e58597f78",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-023",
+      "name": "Staff Birthday Party Room",
+      "file": "redesign/full-library/art/ddb-loc-core-023__art-v2.png",
+      "filename": "ddb-loc-core-023__art-v2.png",
+      "version": 2,
+      "rawSha256": "2ef3897e4a6e5b546acb2c4d24142a550a2056a71a73cf055ba3aeec070dea90",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:28:13.276Z",
+      "findings": [
+        "Birthday-room cutaway shows cake, rolled exercise mat and empty wrapper in one clear three-prop line; exactly three cupcake wells on buffet tray. Blank folder plates and restrained rust bunting, no actors/text. Clean actual white/navy alpha and full margins; faceted paper/felt depth matches style."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-023-v2-2ef3897e4a6e-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-023-v2-2ef3897e4a6e-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-023-v2-2ef3897e4a6e-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-023",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-023__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          36,
+          49,
+          1410,
+          1069
+        ],
+        "margins": [
+          36,
+          49,
+          38,
+          17
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-023__art-v2.json",
+        "sha256AtOriginalReview": "4515c7a08308b70aade4f6b43146acd10373e0152846a214530c00f819fe1b0a",
+        "sha256BeforeProofReproduction": "4515c7a08308b70aade4f6b43146acd10373e0152846a214530c00f819fe1b0a",
+        "sha256AfterProofReproduction": "4515c7a08308b70aade4f6b43146acd10373e0152846a214530c00f819fe1b0a",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-024",
+      "name": "Uniform Laundry Room",
+      "file": "redesign/full-library/art/ddb-loc-core-024__art-v2.png",
+      "filename": "ddb-loc-core-024__art-v2.png",
+      "version": 2,
+      "rawSha256": "c69ec543c7131027e4e3edaeb59e5006070a5f904ca90f73201d3736293f26e4",
+      "result": "hold",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:28:13.298Z",
+      "findings": [
+        "Material, framing and actual light/dark alpha pass: washer/press, one top-hung fresh folder and separate outgoing bin are coherent. HOLD content: two prominent gold rotation-arrow graphics are overlaid around washer drum, although current brief requests no UI. Narrow higher-version repair should remove only the added arrows, preserve all room/prop geometry, top folder, felt steam and source alpha. Frozen v2 unchanged."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-024-v2-c69ec543c713-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-024-v2-c69ec543c713-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-024-v2-c69ec543c713-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-024",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": "Native margin is tight (top 7/bottom 6 pixels). If making the arrow-removal v3, a narrow framing correction can add breathing room while preserving all scene objects; never edit frozen v2.",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-024__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          49,
+          7,
+          1398,
+          1080
+        ],
+        "margins": [
+          49,
+          7,
+          50,
+          6
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-024__art-v2.json",
+        "sha256AtOriginalReview": "2d0b3f50c651ffaf2e4d6ea25c1bc607eeeb1178bf8e07c3833e8a2295288784",
+        "sha256BeforeProofReproduction": "2d0b3f50c651ffaf2e4d6ea25c1bc607eeeb1178bf8e07c3833e8a2295288784",
+        "sha256AfterProofReproduction": "2d0b3f50c651ffaf2e4d6ea25c1bc607eeeb1178bf8e07c3833e8a2295288784",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-025",
+      "name": "Compliance Recording Studio",
+      "file": "redesign/full-library/art/ddb-loc-core-025__art-v2.png",
+      "filename": "ddb-loc-core-025__art-v2.png",
+      "version": 2,
+      "rawSha256": "bab8142b671823e80f0f15c503064d928f489bbd88552a7deb7368cc39aa391e",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:28:34.083Z",
+      "findings": [
+        "Recording booth has one faceted camera aimed at padded spot, one creased filmstrip routed into an outtake tray containing exactly two clean blank sheets, and separate pristine reel behind glass. No words or actors; restrained teal/rust/ivory materials, local shadows, clean light/dark alpha and full crop margins."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-025-v2-bab8142b6718-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-025-v2-bab8142b6718-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-025-v2-bab8142b6718-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-025",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-025__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          48,
+          22,
+          1388,
+          1065
+        ],
+        "margins": [
+          48,
+          22,
+          60,
+          21
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-025__art-v2.json",
+        "sha256AtOriginalReview": "f0cf00069a09c03b9e41135c685cbe53b8af89d47be22e0048d5360b9ed976e5",
+        "sha256BeforeProofReproduction": "f0cf00069a09c03b9e41135c685cbe53b8af89d47be22e0048d5360b9ed976e5",
+        "sha256AfterProofReproduction": "f0cf00069a09c03b9e41135c685cbe53b8af89d47be22e0048d5360b9ed976e5",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-026",
+      "name": "Equipment Locker Room",
+      "file": "redesign/full-library/art/ddb-loc-core-026__art-v2.png",
+      "filename": "ddb-loc-core-026__art-v2.png",
+      "version": 2,
+      "rawSha256": "475721f9385a7c62df333c36c9c616804fb399d05791f1eb5b4e43923c275e84",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:28:34.100Z",
+      "findings": [
+        "Empty torso-shaped locker holds one protective accordion file on a paper hanger; surrounding body-slot cubbies remain empty. Mirror reflects an unmistakable faceted empty armor stand, not a person. Angular paper/felt geometry and restrained palette; clean actual white/navy alpha, no haze, clipping, text or UI."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-026-v2-475721f9385a-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-026-v2-475721f9385a-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-026-v2-475721f9385a-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-026",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-026__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          27,
+          32,
+          1421,
+          1064
+        ],
+        "margins": [
+          27,
+          32,
+          27,
+          22
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-026__art-v2.json",
+        "sha256AtOriginalReview": "c12c6483f45fe34492f26b583460004c6a6a1e3b38fdf103ac60105be849fd07",
+        "sha256BeforeProofReproduction": "c12c6483f45fe34492f26b583460004c6a6a1e3b38fdf103ac60105be849fd07",
+        "sha256AfterProofReproduction": "c12c6483f45fe34492f26b583460004c6a6a1e3b38fdf103ac60105be849fd07",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-027",
+      "name": "Canteen Tray-Return Conveyor",
+      "file": "redesign/full-library/art/ddb-loc-core-027__art-v2.png",
+      "filename": "ddb-loc-core-027__art-v2.png",
+      "version": 2,
+      "rawSha256": "d3d74fa1266fabef64aef7226bb617067ad478952095f039a24f6c3f2426df51",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:28:54.628Z",
+      "findings": [
+        "Canteen conveyor has one continuous teal belt visibly looping under cutaway floor, an empty used snack tray with minor felt crumbs, one folded sheet at bottom of vertical sorter and one fresh sheet exiting above. Physical rust rollers and paper architecture, clean actual light/dark alpha, no labels, arrows, people or clipped edges."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-027-v2-d3d74fa1266f-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-027-v2-d3d74fa1266f-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-027-v2-d3d74fa1266f-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-027",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-027__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          20,
+          55,
+          1415,
+          1051
+        ],
+        "margins": [
+          20,
+          55,
+          33,
+          35
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-027__art-v2.json",
+        "sha256AtOriginalReview": "9468f5ea02688c1d10e8546a3072fa16eb58083d625f5bcd55edaba9cd5097ce",
+        "sha256BeforeProofReproduction": "9468f5ea02688c1d10e8546a3072fa16eb58083d625f5bcd55edaba9cd5097ce",
+        "sha256AfterProofReproduction": "9468f5ea02688c1d10e8546a3072fa16eb58083d625f5bcd55edaba9cd5097ce",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-028",
+      "name": "Interior Zen Atrium",
+      "file": "redesign/full-library/art/ddb-loc-core-028__art-v2.png",
+      "filename": "ddb-loc-core-028__art-v2.png",
+      "version": 2,
+      "rawSha256": "08499224a6d0e230897dffff48fc3466af2c6e015dfdd237ea7fb6418e6aa33f",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:28:54.659Z",
+      "findings": [
+        "Glass-walled zen atrium shows one red folder partly visible beneath layered sand circle and exactly two clean blank pages on faceted stone-like paper seat. Raked felt gravel, ivory leaves and muted teal framing; actual light/dark alpha is clean around exterior/windows, no haze, UI, words or actors."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-028-v2-08499224a6d0-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-028-v2-08499224a6d0-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-028-v2-08499224a6d0-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-028",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-028__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          27,
+          40,
+          1424,
+          1064
+        ],
+        "margins": [
+          27,
+          40,
+          24,
+          22
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-028__art-v2.json",
+        "sha256AtOriginalReview": "903b0e53b7b3fcfd0f170c601752f095509f1fc1af4abfc592d734528fcf17c4",
+        "sha256BeforeProofReproduction": "903b0e53b7b3fcfd0f170c601752f095509f1fc1af4abfc592d734528fcf17c4",
+        "sha256AfterProofReproduction": "903b0e53b7b3fcfd0f170c601752f095509f1fc1af4abfc592d734528fcf17c4",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-029",
+      "name": "Bamboo-Partition Design Studio",
+      "file": "redesign/full-library/art/ddb-loc-core-029__art-v2.png",
+      "filename": "ddb-loc-core-029__art-v2.png",
+      "version": 2,
+      "rawSha256": "91a8d82933c01c7292887a33bb5c3d9ae8251c487521be756613112f1ab77a30",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:30:11.555Z",
+      "findings": [
+        "Bamboo-like rolled-paper blueprint partition has an obvious torso-height dent and a clear low route around its edge; blank drafting plans and rolled tubes on desks. Muted faceted paper/felt office diorama, no people or labels. Actual white/navy composites show clean outer alpha and uncut silhouette."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-029-v2-91a8d82933c0-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-029-v2-91a8d82933c0-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-029-v2-91a8d82933c0-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-029",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-029__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          10,
+          66,
+          1440,
+          1057
+        ],
+        "margins": [
+          10,
+          66,
+          8,
+          29
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-029__art-v2.json",
+        "sha256AtOriginalReview": "b31ee7c5a4355739127331809bc82be62b42e67b654240c46ebdc86841d85caa",
+        "sha256BeforeProofReproduction": "b31ee7c5a4355739127331809bc82be62b42e67b654240c46ebdc86841d85caa",
+        "sha256AfterProofReproduction": "b31ee7c5a4355739127331809bc82be62b42e67b654240c46ebdc86841d85caa",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-030",
+      "name": "Municipal Budget Hearing Mat",
+      "file": "redesign/full-library/art/ddb-loc-core-030__art-v2.png",
+      "filename": "ddb-loc-core-030__art-v2.png",
+      "version": 2,
+      "rawSha256": "8660fa8d58a781410cc32bd8c5cf5a54243787c6a6ecfe59ba21c13f9fae8879",
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T21:30:11.572Z",
+      "findings": [
+        "Small witness-area practice mat replaces chair; one red practice sheet is in a physical guillotine and exactly two blank voucher sheets sit beside it. Tiered ivory benches, teal floor and rust microphones match brief. No actors, wording, UI overlay or backdrop haze; complete clean alpha on white/navy."
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-030-v2-8660fa8d58a7-light.png",
+        "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-030-v2-8660fa8d58a7-dark.png",
+        "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-030-v2-8660fa8d58a7-pair.png"
+      },
+      "reviewer": "production-worker-02, independently reviewing Gibbs",
+      "proofReproducedAfterReview": true,
+      "proofReproducedAt": "2026-12-07T21:52:54.655237+00:00",
+      "inspectionBasis": "Original in-memory actual light/dark composites and any recorded native details were manually inspected at inspectedAt. These saved proofs were reproduced AFTER that review from the identical raw PNG hash. Reproduction does not claim a new visual inspection.",
+      "originalReviewEvidence": {
+        "file": "redesign/art-production/production-worker-02.json",
+        "pointer": "independentReviewOtherProducer.records.DDB-LOC-CORE-030",
+        "snapshot": "redesign/art-production/reviews/producer02-other-loc-02/review-snapshot.json",
+        "snapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+        "originalProofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+        "additionalOriginalProof": null
+      },
+      "framingAdvisory": null,
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-030__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          53,
+          52,
+          1395,
+          1035
+        ],
+        "margins": [
+          53,
+          52,
+          53,
+          51
+        ]
+      },
+      "sidecarProvenance": {
+        "file": "redesign/full-library/art/ddb-loc-core-030__art-v2.json",
+        "sha256AtOriginalReview": "48cd2bee547abd2cb3ae759c35ad9104402bb9cfb4a8dd7d607b94e40332f5cd",
+        "sha256BeforeProofReproduction": "48cd2bee547abd2cb3ae759c35ad9104402bb9cfb4a8dd7d607b94e40332f5cd",
+        "sha256AfterProofReproduction": "48cd2bee547abd2cb3ae759c35ad9104402bb9cfb4a8dd7d607b94e40332f5cd",
+        "differsSinceOriginalReview": false,
+        "changedDuringProofReproduction": false,
+        "interpretation": "Sidecar inspection/publicationGate acceptance metadata may legitimately change after review. It is not an image edit or visual failure. Visual verdict binds the PNG hash/version."
+      }
+    }
+  ]
+}

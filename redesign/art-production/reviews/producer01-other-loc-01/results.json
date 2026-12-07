@@ -1,16 +1,16 @@
 {
   "reviewer": "producer01 acting as independent reviewer of worker02 only",
   "scope": "DDB-LOC-CORE-001 through 010 and 031 through 040; own LOC011-030 and all own RIT excluded; CON excluded by user.",
-  "reviewComplete": false,
+  "reviewComplete": true,
   "rendererMethod": "Pillow alpha_composite of untouched native raw RGBA onto opaque #f4f0e6/#16232d. Full-resolution RGB light/dark proofs; viewing-only LANCZOS pair. No creative repair, raw normalization or alpha alteration.",
   "styleReference": "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
   "locationFloorPolicy": "Requested room/cutaway floor, wall and architecture belong to the location. Evaluate unintended haze, ground or backdrop only outside intended diorama construction.",
   "summary": {
     "requested": 20,
-    "reviewed": 10,
-    "pass": 10,
-    "hold": 0,
-    "pending": 10
+    "reviewed": 20,
+    "pass": 19,
+    "hold": 1,
+    "pending": 0
   },
   "results": [
     {
@@ -77,9 +77,20 @@
           935
         ]
       },
-      "inspectedAt": "2026-12-07T21:42:34.565347+00:00",
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
       "reviewer": "producer01 independent reviewer of worker02 only",
-      "repairRequest": null
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "132d73447a6fd37ae2c55cb73da672118db4f4e3acad54874e5c9574e52994c8"
+        },
+        "sidecarHashAtCapture": "da39990f6227136a839bd73a67ab169dd26b1beff4f26e867006ae945230b8ca",
+        "sidecarHashAtClose": "da39990f6227136a839bd73a67ab169dd26b1beff4f26e867006ae945230b8ca",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
+      }
     },
     {
       "catalogId": "DDB-LOC-CORE-002",
@@ -145,9 +156,20 @@
           957
         ]
       },
-      "inspectedAt": "2026-12-07T21:42:34.565347+00:00",
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
       "reviewer": "producer01 independent reviewer of worker02 only",
-      "repairRequest": null
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "f6651d042bd398f005d1d78cc59381f7643abced98d6356575dd69a067ae1e0d"
+        },
+        "sidecarHashAtCapture": "4e779ad301baadbdf704af84e8d4777aa839bc28d6c8bbc8676623436bf0af6b",
+        "sidecarHashAtClose": "4e779ad301baadbdf704af84e8d4777aa839bc28d6c8bbc8676623436bf0af6b",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
+      }
     },
     {
       "catalogId": "DDB-LOC-CORE-003",
@@ -213,9 +235,20 @@
           946
         ]
       },
-      "inspectedAt": "2026-12-07T21:42:34.565347+00:00",
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
       "reviewer": "producer01 independent reviewer of worker02 only",
-      "repairRequest": null
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "3fd76630e5975e119b7a4e24a141d75df582ebd9fb9a136e3ff8cc14c25ece58"
+        },
+        "sidecarHashAtCapture": "54115839eaa7755945442d98e62c7fd6a073da72e099847ddc896c27d4db3ad1",
+        "sidecarHashAtClose": "54115839eaa7755945442d98e62c7fd6a073da72e099847ddc896c27d4db3ad1",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
+      }
     },
     {
       "catalogId": "DDB-LOC-CORE-004",
@@ -281,9 +314,20 @@
           936
         ]
       },
-      "inspectedAt": "2026-12-07T21:42:34.565347+00:00",
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
       "reviewer": "producer01 independent reviewer of worker02 only",
-      "repairRequest": null
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "184f7ac225cf71133cb9357c7199824d12350c2d3786457e3a82c03e800e88d9"
+        },
+        "sidecarHashAtCapture": "6039377cecd8ab60a249528c4eca7339cdd03ef4466076ce01753e008b29b67b",
+        "sidecarHashAtClose": "6039377cecd8ab60a249528c4eca7339cdd03ef4466076ce01753e008b29b67b",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
+      }
     },
     {
       "catalogId": "DDB-LOC-CORE-005",
@@ -349,9 +393,20 @@
           907
         ]
       },
-      "inspectedAt": "2026-12-07T21:42:34.565347+00:00",
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
       "reviewer": "producer01 independent reviewer of worker02 only",
-      "repairRequest": null
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "049cd2ab6bcec6b717060a4968607481cac02cb1a936c2e08f0836d9b0ad5534"
+        },
+        "sidecarHashAtCapture": "605a6c1fd13fb871e222148a24ba87719797c8c14729a60eccdc97598ce5e792",
+        "sidecarHashAtClose": "605a6c1fd13fb871e222148a24ba87719797c8c14729a60eccdc97598ce5e792",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
+      }
     },
     {
       "catalogId": "DDB-LOC-CORE-006",
@@ -417,9 +472,20 @@
           909
         ]
       },
-      "inspectedAt": "2026-12-07T21:42:34.565347+00:00",
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
       "reviewer": "producer01 independent reviewer of worker02 only",
-      "repairRequest": null
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "d8bf20ff19725fd5eef1411b4a76e9c5ef8493a36323b3228e64921d7563d328"
+        },
+        "sidecarHashAtCapture": "7390fdcbe2fdcf1127a794aabfbdd9abe9022e5fbf9caf67c16448f05dade98d",
+        "sidecarHashAtClose": "7390fdcbe2fdcf1127a794aabfbdd9abe9022e5fbf9caf67c16448f05dade98d",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
+      }
     },
     {
       "catalogId": "DDB-LOC-CORE-007",
@@ -485,9 +551,20 @@
           929
         ]
       },
-      "inspectedAt": "2026-12-07T21:42:34.565347+00:00",
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
       "reviewer": "producer01 independent reviewer of worker02 only",
-      "repairRequest": null
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "621b41558751158c1540f733ba8abe486a8945d0aae6fc2424b33ffbf501b10e"
+        },
+        "sidecarHashAtCapture": "d1d5ead2af012dd64801e23e328e8347ca7043058888f99d18b83e96e60b1703",
+        "sidecarHashAtClose": "d1d5ead2af012dd64801e23e328e8347ca7043058888f99d18b83e96e60b1703",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
+      }
     },
     {
       "catalogId": "DDB-LOC-CORE-008",
@@ -553,9 +630,20 @@
           931
         ]
       },
-      "inspectedAt": "2026-12-07T21:42:34.565347+00:00",
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
       "reviewer": "producer01 independent reviewer of worker02 only",
-      "repairRequest": null
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "4fff4fd99516e8621cb000ab6f9c409c6e962f0470f38d28d794c8ff5c3288c5"
+        },
+        "sidecarHashAtCapture": "fdcd8d77a9757b4261b35910f5cf69e045bd05158bda719c18111052f5de11f0",
+        "sidecarHashAtClose": "fdcd8d77a9757b4261b35910f5cf69e045bd05158bda719c18111052f5de11f0",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
+      }
     },
     {
       "catalogId": "DDB-LOC-CORE-009",
@@ -621,9 +709,20 @@
           936
         ]
       },
-      "inspectedAt": "2026-12-07T21:42:34.565347+00:00",
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
       "reviewer": "producer01 independent reviewer of worker02 only",
-      "repairRequest": null
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "4349295af1699144dad89af1a05a3d2f13a04269de1b2664955035fa5b7cf32d"
+        },
+        "sidecarHashAtCapture": "80663f34fcee84fc982e895acd771c1fe473ad58b241175a1365b1d943acfeb4",
+        "sidecarHashAtClose": "80663f34fcee84fc982e895acd771c1fe473ad58b241175a1365b1d943acfeb4",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
+      }
     },
     {
       "catalogId": "DDB-LOC-CORE-010",
@@ -689,9 +788,20 @@
           942
         ]
       },
-      "inspectedAt": "2026-12-07T21:42:34.565347+00:00",
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
       "reviewer": "producer01 independent reviewer of worker02 only",
-      "repairRequest": null
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "4a014bb7e74a36301cb593b33a966d9ea60698c5db4d5ca0c78bd350d15c3aed"
+        },
+        "sidecarHashAtCapture": "f9b50836c9c1abfc9057e761f15a6cbe753712af10953daa568d1fdfb5ef109f",
+        "sidecarHashAtClose": "f9b50836c9c1abfc9057e761f15a6cbe753712af10953daa568d1fdfb5ef109f",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
+      }
     },
     {
       "catalogId": "DDB-LOC-CORE-031",
@@ -704,9 +814,34 @@
       "sidecarSha256": "f33aa263f66960dc0a5794a726d1f92a507794a19067578d580331e1b9fbce26",
       "artBrief": "Cutaway paper office diorama of a janitorial hydrotherapy room: a huge mop bucket has been fitted with a miniature pool ladder, and one glossy paper puddle leads straight from it to a waiting draw tray. Teal tiles, ivory folded water, rust plumbing and felt towels. No text, warning symbols, people, UI or frame.",
       "artCastIds": [],
-      "result": "pending",
-      "visuallyInspected": false,
-      "criteria": {},
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "No people, faces, limbs or warning symbols."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "Faceted paper bucket, ivory folded water and restrained felt towels remain tactile rather than glossy toy geometry."
+        },
+        "scene": {
+          "result": "pass",
+          "finding": "Huge mop bucket has a miniature pool ladder, and one continuous folded-paper puddle leads directly from it into the waiting tray; towels and rust plumbing are visible."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Puddle stays on intended teal floor and exterior remains clear on both composites."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Bucket handle, ladder, puddle and receiving tray are fully in frame."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        }
+      },
       "proofs": {
         "light": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-031__art-v2--3264fd36844a-light.png",
         "dark": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-031__art-v2--3264fd36844a-dark.png",
@@ -731,6 +866,20 @@
           1303,
           914
         ]
+      },
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
+      "reviewer": "producer01 independent reviewer of worker02 only",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "3264fd36844a774cba89673f6ea96be1c77b684a1ec70a5639c96b886e7c3c42"
+        },
+        "sidecarHashAtCapture": "f33aa263f66960dc0a5794a726d1f92a507794a19067578d580331e1b9fbce26",
+        "sidecarHashAtClose": "f33aa263f66960dc0a5794a726d1f92a507794a19067578d580331e1b9fbce26",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
       }
     },
     {
@@ -744,9 +893,34 @@
       "sidecarSha256": "40f7ecfd45406f04fb298e48f50c1276df8edfc83c9593b036947606ee7d1306",
       "artBrief": "Cutaway paper office diorama exposing a secret miniature supply exchange beneath an ordinary office desk: a low rotating shelf displays blank snack packets, one return slot swallows a dusty package, and a hidden replacement chute points upward. Navy under-desk shadows, warm rust task light, ivory paper stock and teal legs. No lettering, people, UI or frame.",
       "artCastIds": [],
-      "result": "pending",
-      "visuallyInspected": false,
-      "criteria": {},
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "No actors or unwanted reference figures."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "Angular desk/teal legs, matte blank packets, ivory paper chutes and navy recess shadows align with the style."
+        },
+        "scene": {
+          "result": "pass",
+          "finding": "Miniature rotating snack shelf sits under the ordinary desk; dusty package enters left return slot and separate folded replacement chute rises toward the desktop underside."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Warm light is localized inside under-desk space; no exterior haze or unintended platform."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Both transfer chutes, shelf and complete desk cutaway remain visible."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        }
+      },
       "proofs": {
         "light": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-032__art-v2--df49ef8b21e7-light.png",
         "dark": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-032__art-v2--df49ef8b21e7-dark.png",
@@ -771,6 +945,20 @@
           1270,
           940
         ]
+      },
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
+      "reviewer": "producer01 independent reviewer of worker02 only",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "df49ef8b21e74c078a12911990fda98e9de7e8280a87200f104fe284ede7758a"
+        },
+        "sidecarHashAtCapture": "40f7ecfd45406f04fb298e48f50c1276df8edfc83c9593b036947606ee7d1306",
+        "sidecarHashAtClose": "40f7ecfd45406f04fb298e48f50c1276df8edfc83c9593b036947606ee7d1306",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
       }
     },
     {
@@ -784,9 +972,34 @@
       "sidecarSha256": "0c41a543cf6f63341127e258700ad96ea97d5ccf7eb15c3fe88896b9c4570e17",
       "artBrief": "Cutaway paper office diorama of a narrow loading dock behind a records office: a single ruler-shaped parcel occupies one loading lane while the second lane remains conspicuously empty. A round shield-like package would block the rolling door. Teal dock frame, rust bollards, manila pallets and deep soft shadows. No text, people, UI or frame.",
       "artCastIds": [],
-      "result": "pending",
-      "visuallyInspected": false,
-      "criteria": {},
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "No people, faces or body parts."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "Layered paper rolling door, teal frame and restrained matte parcels align with the approved tactile style."
+        },
+        "scene": {
+          "result": "pass",
+          "finding": "One long ruler-shaped parcel occupies one loading lane while the second remains clear; round shield-like package visibly demonstrates the rolling-door obstruction. Rust bollards and manila pallets are present."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Room/dock silhouette is clean against light and dark backgrounds, without external pavement or fog."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Both lane positions, the round parcel and full dock frame are intact."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        }
+      },
       "proofs": {
         "light": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-033__art-v2--356599662989-light.png",
         "dark": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-033__art-v2--356599662989-dark.png",
@@ -811,6 +1024,20 @@
           1292,
           941
         ]
+      },
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
+      "reviewer": "producer01 independent reviewer of worker02 only",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "3565996629895c899a1fb0c731d8ac3ee535d66a015f59bba6b972ce5c8cbd7f"
+        },
+        "sidecarHashAtCapture": "0c41a543cf6f63341127e258700ad96ea97d5ccf7eb15c3fe88896b9c4570e17",
+        "sidecarHashAtClose": "0c41a543cf6f63341127e258700ad96ea97d5ccf7eb15c3fe88896b9c4570e17",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
       }
     },
     {
@@ -824,9 +1051,34 @@
       "sidecarSha256": "413d1d1dfa4cfb1cdd7d1c46573aa718b62171d66b7bf6ed189eff3bdac4d5f7",
       "artBrief": "Cutaway paper office diorama of a dense cubicle maze with a single-folder-width turnstile. A thick binder fits through while two additional protective folders jam sideways outside; every cubicle has an absurdly deep inward shadow. Ivory partitions, slate-teal felt carpet, rust desk lamps. No text, people, UI or frame.",
       "artCastIds": [],
-      "result": "pending",
-      "visuallyInspected": false,
-      "criteria": {},
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Empty cubicles; no reference actors or faces."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "Angular ivory cubicle partitions, felt-teal carpet, rust lamps and strong local shadows match the style."
+        },
+        "scene": {
+          "result": "pass",
+          "finding": "Narrow turnstile admits the thick binder edge-on while exactly two broad protective folders remain jammed outside; the dense maze has deep interior shadows."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Only requested maze footprint and walls are opaque; exterior is clean on both themes."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Turnstile, three foreground folders/binder and full maze fit within margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        }
+      },
       "proofs": {
         "light": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-034__art-v2--adfb01e9b4cc-light.png",
         "dark": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-034__art-v2--adfb01e9b4cc-dark.png",
@@ -851,6 +1103,20 @@
           1370,
           927
         ]
+      },
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
+      "reviewer": "producer01 independent reviewer of worker02 only",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "adfb01e9b4ccfaea36f48724e70ee01d168fcb8611dea264ea417c63c6687dda"
+        },
+        "sidecarHashAtCapture": "413d1d1dfa4cfb1cdd7d1c46573aa718b62171d66b7bf6ed189eff3bdac4d5f7",
+        "sidecarHashAtClose": "413d1d1dfa4cfb1cdd7d1c46573aa718b62171d66b7bf6ed189eff3bdac4d5f7",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
       }
     },
     {
@@ -864,9 +1130,34 @@
       "sidecarSha256": "e943cdc835fcf0efafc510c57089a52565267a6908338f7cdab346b2995570f5",
       "artBrief": "Cutaway paper office diorama of an archive mezzanine with a tiny rail-mounted records trolley and a visible two-way track switch. One blue protective folder descends into a lower stack as one red practice folder rises from an outgoing archive tray. Ivory rails, teal shelving, rust switch lever and deep soft shadows. No words, people, UI or frame.",
       "artCastIds": [],
-      "result": "pending",
-      "visuallyInspected": false,
-      "criteria": {},
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "No actors or anatomical figures."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "Ivory rails, faceted arches, teal shelves and rust switch lever retain layered card depth."
+        },
+        "scene": {
+          "result": "pass",
+          "finding": "Rail-mounted records trolley and clear two-way switch are visible; one blue folder descends at left toward lower stack while one red folder rises at the upper outgoing tray."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Native-alpha light/dark composites have clear outer isolation and contained architecture shadows."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Both moving folders, track fork, trolley and mezzanine architecture are complete."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        }
+      },
       "proofs": {
         "light": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-035__art-v2--093205e23e73-light.png",
         "dark": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-035__art-v2--093205e23e73-dark.png",
@@ -891,6 +1182,20 @@
           1341,
           943
         ]
+      },
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
+      "reviewer": "producer01 independent reviewer of worker02 only",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "093205e23e73ff15ff153d1062f89641130535525f67fce0912da6601e458d17"
+        },
+        "sidecarHashAtCapture": "e943cdc835fcf0efafc510c57089a52565267a6908338f7cdab346b2995570f5",
+        "sidecarHashAtClose": "e943cdc835fcf0efafc510c57089a52565267a6908338f7cdab346b2995570f5",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
       }
     },
     {
@@ -904,9 +1209,34 @@
       "sidecarSha256": "c827f76cc18da095da2b135f2cf41e357930a2fa5f77f9460c8787396646560b",
       "artBrief": "Cutaway paper office diorama of a spiral records ramp coiling around a central file-lift shaft. A curved paper trolley path changes height between two open office landings; two crumpled padded folders sit at the outer rail. Teal railings, ivory card architecture, rust trolley wheels and pronounced soft depth. No text, actors, UI or frame.",
       "artCastIds": [],
-      "result": "pending",
-      "visuallyInspected": false,
-      "criteria": {},
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "No physical actors, faces or limbs."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "Faceted ivory ramp architecture, teal rails and rust wheels match the tactile cut-paper style."
+        },
+        "scene": {
+          "result": "pass",
+          "finding": "Continuous spiral trolley ramp coils around central file-lift shaft between two open office landings; exactly two padded/crumpled paper parcels sit by outer rails on rust-wheeled carriers."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Openings through curved architecture and outer silhouette remain clear; no atmospheric background."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Complete spiral, file-lift pulley, both landings and both outer-rail parcels fit within margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        }
+      },
       "proofs": {
         "light": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-036__art-v2--24f8d2e2067b-light.png",
         "dark": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-036__art-v2--24f8d2e2067b-dark.png",
@@ -931,6 +1261,20 @@
           1306,
           920
         ]
+      },
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
+      "reviewer": "producer01 independent reviewer of worker02 only",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "24f8d2e2067b22595040f15900fc22a049fa175c3f883a6e92a73ddd943a30bc"
+        },
+        "sidecarHashAtCapture": "c827f76cc18da095da2b135f2cf41e357930a2fa5f77f9460c8787396646560b",
+        "sidecarHashAtClose": "c827f76cc18da095da2b135f2cf41e357930a2fa5f77f9460c8787396646560b",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
       }
     },
     {
@@ -944,9 +1288,34 @@
       "sidecarSha256": "4140bc487429428ed9d221035b2f9831d0d618478a9ac2d35834340cf6c9a825",
       "artBrief": "Cutaway paper office diorama of a parking-validation booth inside an office garage entrance: a blank ticket feeds into a punch machine and exits as a flowing folded ribbon toward the open gate. Three punched ticket circles collect in a transparent tray. Teal booth, rust barrier arm, ivory paper concrete. No lettering, people, UI or frame.",
       "artCastIds": [],
-      "result": "pending",
-      "visuallyInspected": false,
-      "criteria": {},
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "No people or unwanted characters; machine aperture is a physical punch opening."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "Faceted teal booth, rust barrier and ivory paper concrete retain tactile paper relief."
+        },
+        "scene": {
+          "result": "pass",
+          "finding": "Blank ticket feeds punch machine and a single folded output ribbon extends toward raised gate; exactly three punched circles collect in transparent tray."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Transparent tray and open gate remain clear on both backgrounds; no exterior glow or residue."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Raised barrier, ticket/ribbon and all three punched circles remain complete."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        }
+      },
       "proofs": {
         "light": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-037__art-v2--847cab449563-light.png",
         "dark": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-037__art-v2--847cab449563-dark.png",
@@ -971,6 +1340,20 @@
           1348,
           929
         ]
+      },
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
+      "reviewer": "producer01 independent reviewer of worker02 only",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "847cab449563b5ce33af05b29d454aaf48ccd5d1215743d3de1d6e2471ff7ceb"
+        },
+        "sidecarHashAtCapture": "4140bc487429428ed9d221035b2f9831d0d618478a9ac2d35834340cf6c9a825",
+        "sidecarHashAtClose": "4140bc487429428ed9d221035b2f9831d0d618478a9ac2d35834340cf6c9a825",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
       }
     },
     {
@@ -984,9 +1367,34 @@
       "sidecarSha256": "5b47971e776ca450e3dd7df2c7fb129021e485751e746c9d3e59a0c5f280e19b",
       "artBrief": "Cutaway paper office diorama of a permit office rooftop garden: herb planters made from open filing drawers surround a wind-lifted blank drill sheet, and a narrow stair exits through a roof hatch. Ivory leaves, slate-teal irrigation pipes, rust garden tools and a warm low-sun felt backdrop. No text, people, UI or frame.",
       "artCastIds": [],
-      "result": "pending",
-      "visuallyInspected": false,
-      "criteria": {},
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "No actors, faces or body parts."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "Layered rooftop/card drawers, matte plants and flat paper sun/cloud shapes retain tactile diorama construction."
+        },
+        "scene": {
+          "result": "pass",
+          "finding": "Open filing-drawer herb planters surround one wind-lifted blank perforated sheet; narrow stair reaches open roof hatch, with ivory windblown leaves, teal irrigation and rust tools."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Requested low-sun backdrop is a bounded physical cut-paper/felt panel, not diffuse exterior haze; isolation remains clear on both themes."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Roof hatch lid, stair, planters and floating sheet are completely within margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        }
+      },
       "proofs": {
         "light": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-038__art-v2--1c1b88893cee-light.png",
         "dark": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-038__art-v2--1c1b88893cee-dark.png",
@@ -1011,6 +1419,20 @@
           1353,
           908
         ]
+      },
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
+      "reviewer": "producer01 independent reviewer of worker02 only",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "1c1b88893ceecfa8903dfa0fa0fe7e1fef89e880be0a53ad512fba672ac2284e"
+        },
+        "sidecarHashAtCapture": "5b47971e776ca450e3dd7df2c7fb129021e485751e746c9d3e59a0c5f280e19b",
+        "sidecarHashAtClose": "5b47971e776ca450e3dd7df2c7fb129021e485751e746c9d3e59a0c5f280e19b",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
       }
     },
     {
@@ -1024,9 +1446,34 @@
       "sidecarSha256": "3a8938be1484d1bbeafe11ddc27c7893f6344735c329ea98dbac62b4504774aa",
       "artBrief": "Cutaway paper office diorama of a policy reference library: a two-volume index cradle faces a three-shelf personal sorting desk, with a tiny brass-colored consultation slot between them. Deep ivory book stacks form a quiet U-shaped enclosure; teal felt runners, rust ladders and heavy shelf shadows. Every spine is blank; no text, people, UI or frame.",
       "artCastIds": [],
-      "result": "pending",
-      "visuallyInspected": false,
-      "criteria": {},
+      "result": "hold",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "No actors, faces or body parts."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "Layered ivory book stacks, angular teal desk/cradle and rust ladders retain approved tactile paper construction."
+        },
+        "scene": {
+          "result": "hold",
+          "finding": "HOLD: native-scale index cradle shows one open book (two page halves sharing a single spine/cover), not two distinct index volumes. Three sorting compartments, brass consultation slot and U-shaped blank book stacks otherwise match."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Clean outer alpha isolation on both light/dark composites; no unintended exterior haze or floor."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Cradle, sorter, slot and both ladders remain complete with margins."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        }
+      },
       "proofs": {
         "light": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-039__art-v2--03954c547d59-light.png",
         "dark": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-039__art-v2--03954c547d59-dark.png",
@@ -1051,6 +1498,37 @@
           1348,
           932
         ]
+      },
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
+      "reviewer": "producer01 independent reviewer of worker02 only",
+      "repairRequest": "Add/clarify exactly two physically distinct, unlettered index volumes in the existing cradle; do not count the two page halves of one open book as two volumes. Preserve the three-shelf sorting desk, consultation slot, U-shaped stacks, ladders, material, composition and alpha.",
+      "nativeDetails": [
+        {
+          "crop": [
+            350,
+            560,
+            710,
+            800
+          ],
+          "rawSha256": "03954c547d59a8bdf5ee988be0c7036395f86d8b90816db441885710caa4cd98",
+          "proofs": {
+            "light": "redesign/art-production/reviews/producer01-other-loc-01/proofs/LOC039-index-cradle--03954c547d59-detail-light.png",
+            "dark": "redesign/art-production/reviews/producer01-other-loc-01/proofs/LOC039-index-cradle--03954c547d59-detail-dark.png",
+            "pair": "redesign/art-production/reviews/producer01-other-loc-01/proofs/LOC039-index-cradle--03954c547d59-detail-pair.png"
+          },
+          "finding": "One open volume with a shared central spine; no clearly separate second index volume."
+        }
+      ],
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "03954c547d59a8bdf5ee988be0c7036395f86d8b90816db441885710caa4cd98"
+        },
+        "sidecarHashAtCapture": "3a8938be1484d1bbeafe11ddc27c7893f6344735c329ea98dbac62b4504774aa",
+        "sidecarHashAtClose": "3a8938be1484d1bbeafe11ddc27c7893f6344735c329ea98dbac62b4504774aa",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
       }
     },
     {
@@ -1064,9 +1542,34 @@
       "sidecarSha256": "c89e07e9b71d337e7f9446f2d86980410daca67e70b5a2656dfa975d4d4489ff",
       "artBrief": "Cutaway paper office diorama of a rain-slick service corridor linking Facilities closets: a single glossy folded-paper puddle lies beneath one dripping ceiling pipe, with a low splash fan aimed at a raised door threshold. Navy felt runner, ivory walls, rust pipe elbows, teal mop cupboard. No text, people, UI or frame.",
       "artCastIds": [],
-      "result": "pending",
-      "visuallyInspected": false,
-      "criteria": {},
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "No people, faces or body parts."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "Angular ivory walls, faceted pipework, folded glossy water and restrained felt runner retain approved material language."
+        },
+        "scene": {
+          "result": "pass",
+          "finding": "Single folded-paper puddle sits below the dripping ceiling pipe; low floor fan faces the raised threshold, with navy runner, rust elbows and teal mop cupboard."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Puddle and drops are physical cut-paper objects; no cloudy or opaque background beyond the room perimeter."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Pipe, drops, puddle, fan, cupboard and raised threshold remain fully visible."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        }
+      },
       "proofs": {
         "light": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-040__art-v2--4bed4ebe9a5f-light.png",
         "dark": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-040__art-v2--4bed4ebe9a5f-dark.png",
@@ -1091,11 +1594,28 @@
           1361,
           877
         ]
+      },
+      "inspectedAt": "2026-12-07T21:50:39.226625+00:00",
+      "reviewer": "producer01 independent reviewer of worker02 only",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "reviewBindsTo": {
+          "version": 2,
+          "rawSha256": "4bed4ebe9a5f4013801ad03b194c14c4d48c8c79617c7c8dcad7016f4918eb5a"
+        },
+        "sidecarHashAtCapture": "c89e07e9b71d337e7f9446f2d86980410daca67e70b5a2656dfa975d4d4489ff",
+        "sidecarHashAtClose": "c89e07e9b71d337e7f9446f2d86980410daca67e70b5a2656dfa975d4d4489ff",
+        "sidecarMetadataHashChanged": false,
+        "sidecarPolicy": "Acceptance inspection/publicationGate metadata may legitimately change after review; metadata-only changes are not image edits or visual failures."
       }
     }
   ],
-  "sourceImmutabilityVerified": false,
-  "approvalEffect": "Visual verdict for each exact raw hash only; no registry/source selection or mechanics approval.",
+  "sourceImmutabilityVerified": true,
+  "approvalEffect": "Independent visual verdicts for the exact PNG hash/version only. Parent controls acceptance, source selection and publication. No own LOC/RIT reviewed and no self-acceptance.",
   "blockers": [],
-  "updatedAt": "2026-12-07T21:42:34.565347+00:00"
+  "updatedAt": "2026-12-07T21:53:10.005854+00:00",
+  "sourceImmutabilityScope": "Raw PNG bytes only; sidecar acceptance metadata excluded from visual failure criteria.",
+  "rawPNGHashesVerifiedUnchanged": true,
+  "selfAcceptancePerformed": false
 }

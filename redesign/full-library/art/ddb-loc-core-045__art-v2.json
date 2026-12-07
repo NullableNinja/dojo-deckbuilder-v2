@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-LOC-CORE-045",
+  "name": "Executive Skybridge Queue",
+  "category": "Location",
+  "artBrief": "Cutaway paper office diorama of a glass executive skybridge squeezed between two departments: a slow ascending folder conveyor crosses a quick descending safety tray, with two identical packages stuck face-to-face in the narrow midpoint. Teal glazing, ivory bridge ribs, rust queue rails and deep soft shadows. No text, people, UI or frame.",
+  "artCastIds": [],
+  "file": "ddb-loc-core-045__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+    "redesign/full-library/art/ddb-loc-core-001__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu LOCATION illustration: Executive Skybridge Queue. Cutaway paper office diorama of a glass executive skybridge squeezed between two departments: a slow ascending folder conveyor crosses a quick descending safety tray, with two identical packages stuck face-to-face in the narrow midpoint. Teal glazing, ivory bridge ribs, rust queue rails and deep soft shadows. No text, people, UI or frame. Reference1suppliesapprovedPAPER/FELTMATERIAL only, no copiedruler/glove/trays; reference2isboundedarchitecturalvignetteformatonly, no copiedgrate/locks/clipboard/ceiling. Match approved Paper-Fu material exactly: angular layered cardstock, Material-like clean geometry, restrained felt and paper grain, muted ivory/slate-teal/rust/navy and small brass, strong LOCAL overlap shadows. A compact freestanding cutaway/isometric office diorama with its necessary physical walls/floor and furniture is intended for this LOCATION; no extra decorative felt display plinth beyond architecture, no full-frame scenic background, atmosphere, haze, vignette, text/letters/digits, logos, UI, card frame or actors. True transparent outer alpha and generous margins around complete vignette. Landscape 4:3 canvas. Do not copy unrelated reference props.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-31d0be09-05ef-454c-9dda-3ae1df963408.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

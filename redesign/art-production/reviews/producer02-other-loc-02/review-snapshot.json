@@ -1,0 +1,836 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "production-worker-02 independent review of Gibbs / production-worker-01",
+  "sourceReviewFile": "redesign/art-production/production-worker-02.json",
+  "sourceReviewFileSha256": "169a8b41d442c7798abdc5c9cefc729f4619b3dc79c5dd28ed59945a800980ae",
+  "sourceReviewPointer": "independentReviewOtherProducer",
+  "originalMethod": "In-memory Pillow Image.alpha_composite at native source size on white #ffffff and dark navy #0e1e2f; diagnostic downscale for emission in this chat, no raw/sidecar/proof files written.",
+  "snapshotAtUtc": "2026-12-07T21:51:09.192623+00:00",
+  "reviewRecords": [
+    {
+      "catalogId": "DDB-LOC-CORE-011",
+      "raw": "redesign/full-library/art/ddb-loc-core-011__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-011__art-v2.json",
+      "rawSha256": "11db866cc234d42939d06601755a2a9196880e19cfb5dae0ca7c6f7186b6f7ee",
+      "sidecarSha256": "42c31810899b1974b94a3b4420bb1531e569a3546e047f06d74d5b47e63f3d62",
+      "result": "pass",
+      "inspection": "Tactile faceted conference-room cutaway; one triangular ivory table, three blank rust agenda folders at high/mid/floor heights, matching oriented chairs and featureless clock. Clean outer alpha and window cutouts on white/navy; no haze, broad outside floor, letters or actors.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:24:29.262Z",
+      "currentBrief": "Cutaway paper office diorama of a triangular corporate conference table with three unlettered agenda folders on tall, middle and floor-level stands. Each chair points conspicuously toward one folder. A wall clock is featureless; layered navy carpet, ivory tabletop and rust presentation trays give tactile depth. No text, people, UI or frame.",
+      "currentName": "Corporate Conference Room",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-011__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          47,
+          20,
+          1407,
+          1073
+        ],
+        "margins": [
+          47,
+          20,
+          41,
+          13
+        ]
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-012",
+      "raw": "redesign/full-library/art/ddb-loc-core-012__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-012__art-v2.json",
+      "rawSha256": "d911c03f23e1659d3b2404c9c2d3a6c086218c61b9c0241484f726124c38a802",
+      "sidecarSha256": "569b705d59b00f1569890c5c4cbaac48bf5b4f50bbe76b53a3be78bb55884615",
+      "result": "pass",
+      "inspection": "Coherent office fire-drill lobby; open teal doors, continuous evacuation lane, emergency staplers on desk, exactly three abandoned briefcases, crooked bell and blank direction panels. Angular muted cardstock/felt with local shadows; no visible haze/fringe/clipping or actors on either composite.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:24:29.435Z",
+      "currentBrief": "Cutaway paper office diorama of a department lobby mid-fire-drill: an evacuation lane winds around a reception desk piled with emergency staplers and three abandoned briefcases. Open teal doors lead outward; a tiny alarm bell hangs crookedly above blank directional panels. Ivory walls, rust props, deep soft shadows. No writing, actors, UI or frame.",
+      "currentName": "Department Lobby During a Fire Drill",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-012__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          13,
+          13,
+          1429,
+          1071
+        ],
+        "margins": [
+          13,
+          13,
+          19,
+          15
+        ]
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-013",
+      "raw": "redesign/full-library/art/ddb-loc-core-013__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-013__art-v2.json",
+      "rawSha256": "5cecb1bc8ee0b3af6a16c7a079274e6d6f4107498bcc156e2d620e4f81235e5f",
+      "sidecarSha256": "f6304e7629c0b58c1ed9f2be5028c770f77b710ef0047dfe7946ca9c066e9799",
+      "result": "pass",
+      "inspection": "Surplus-store cutaway has sagging blank ribbons, practical shelves, one unmarked parcel at elevated express-chute mouth and clearly separate overflowing low returns bin. Adult office scale, angular layered paper and local shadows; actual white/navy composites show clean outer silhouette without haze, text or actors.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:24:56.528Z",
+      "currentBrief": "Cutaway paper office diorama of a surplus supply counter reopening inside an office storeroom: an express chute climbs above a slow overflowing returns bin, with one blank package poised at the chute mouth. Festive paper ribbons sag over practical steel shelves. Teal, manila and restrained rust accents. No text, people, UI or frame.",
+      "currentName": "Surplus Supply Grand Reopening",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-013__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          67,
+          45,
+          1372,
+          1059
+        ],
+        "margins": [
+          67,
+          45,
+          76,
+          27
+        ]
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-014",
+      "raw": "redesign/full-library/art/ddb-loc-core-014__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-014__art-v2.json",
+      "rawSha256": "2f78be602369fc5698696029059e16dc054fd71fadc1be3c64dfbe1f5616fe1a",
+      "sidecarSha256": "1c388c3001b3dd338d88f39e894c30c82883565e7339c200bac38fd4f50edd8b",
+      "result": "pass",
+      "inspection": "Squat shredder receives one crumpled sheet, with ivory shred strips below. Conveyor visually lifts a single clean folder from above the outgoing top stack; no second accessible lower folder or unrelated actors. Muted cardstock geometry and contact shadows; clean actual light/dark alpha, complete margins.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:24:56.564Z",
+      "currentBrief": "Cutaway paper office diorama of a secure shredding bay: a crumpled sheet enters a squat shredder while a clean protective folder is lifted by a small conveyor from the very top of the outgoing tray. Only that top folder is accessible. Warm ivory strips, slate-teal machinery, rust roller. No text, people, UI or frame.",
+      "currentName": "Shredding Bay Behind Records",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-014__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          43,
+          81,
+          1407,
+          1011
+        ],
+        "margins": [
+          43,
+          81,
+          41,
+          75
+        ]
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-015",
+      "raw": "redesign/full-library/art/ddb-loc-core-015__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-015__art-v2.json",
+      "rawSha256": "bfa37f044b0babf54d7ad87b0386c6b79126e66e33b14cac6473d6f07f4e951b",
+      "sidecarSha256": "3dfa8bd526dfa572db4c706900a0c6296d88077062c9daf8b176cdc1927d1aed",
+      "result": "pass",
+      "inspection": "Three-floor elevator cutaway, car at middle landing, three blank colored buttons and pointer. Native detail confirms six fallen folders (folder flaps are not extra folders). Faceted muted materials and physical shaft shadows; clean light/dark alpha and no clipping, lettering or actors.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:25:56.751Z",
+      "currentBrief": "Cutaway paper office diorama exposing a tiny elevator shaft across three office floors: the car sits at the middle landing, a mechanical pointer cycles among three blank colored buttons, and six fallen folders fill its floor. Teal doors, ivory layered walls, rust cables, deep shaft shadows. No lettering, people, UI or frame.",
+      "currentName": "Elevator of Poor Decisions",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-015__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          214,
+          16,
+          1200,
+          1074
+        ],
+        "margins": [
+          214,
+          16,
+          248,
+          12
+        ]
+      },
+      "additionalProof": "Native crop [590,430,1020,820] emitted at 2x for exact six-folder count; source unmodified."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-016",
+      "raw": "redesign/full-library/art/ddb-loc-core-016__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-016__art-v2.json",
+      "rawSha256": "ff8a10ceb4975acda06ae895b1173fff60c33fd3c3b68d12a68d6ccc086244ff",
+      "sidecarSha256": "154c38ff0cc4e6123fe84840822c36daca26b03c1ab27b8dce6cf0987c0a4d52",
+      "result": "pass",
+      "inspection": "Single blank arcade cabinet, two-slot dispenser and pizza-shaped felt seat match brief. Native spool detail confirms two large connected tickets remain, one wrapped and one hanging, with no printed text. Clean actual light/dark outer alpha and coherent paper/felt construction, no actors.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:25:56.811Z",
+      "currentBrief": "Cutaway paper office diorama of a cramped employee recreation room with a single blank-faced arcade cabinet, a prize-ticket spool feeding into a two-slot card dispenser, and a pizza-shaped felt seat. Only two large tickets remain on the spool. Ivory cabinetry, brick-red trim, navy carpet. No text, actors, UI or frame.",
+      "currentName": "Employee Recreation Cabinet Room",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-016__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          70,
+          32,
+          1379,
+          1054
+        ],
+        "margins": [
+          70,
+          32,
+          69,
+          32
+        ]
+      },
+      "additionalProof": "Native crop [550,300,930,610] emitted at 2x for two-ticket count; source unmodified."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-017",
+      "raw": "redesign/full-library/art/ddb-loc-core-017__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-017__art-v2.json",
+      "rawSha256": "30a0700d3045aafee1a7de302fabd3a6594e68dfe29cc46b0b7b0a6527a20b17",
+      "sidecarSha256": "199e50a64dbf42df97fd43974d54aa8b26aad622476aac4c0cde1de7c9c2aa0b",
+      "result": "pass",
+      "inspection": "Giant faceted paper pear and folded red practice form share exchange tray between filing cabinets; small fruit cart connects to bench-side delivery chute. No unrequested actors/labels. Tactile muted cardstock/felt and local shadows; no visible outer haze, fringe, clipping or opaque background on actual white/navy composites.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:26:21.375Z",
+      "currentBrief": "Cutaway paper office diorama of a wellness produce counter wedged between filing cabinets: an exchange tray holds a folded red practice form beside a giant paper pear, and a tiny fruit cart has a quiet bench-side delivery chute. Felt apple skins, ivory counter, teal drawers. No lettering, actors, UI or frame.",
+      "currentName": "Wellness Produce Counter",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-017__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          14,
+          27,
+          1436,
+          1059
+        ],
+        "margins": [
+          14,
+          27,
+          12,
+          27
+        ]
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-018",
+      "raw": "redesign/full-library/art/ddb-loc-core-018__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-018__art-v2.json",
+      "rawSha256": "f5b1f3a1b6d6ddc82415e6c5de791541de3285cf1082aac35a7a540c37c893de",
+      "sidecarSha256": "4e090986c3bf9a2127e83580bf529b2eb6010e9f660c0e5f49ebd06f4487dfbb",
+      "result": "pass",
+      "inspection": "Two scuffed teal swing doors connect paired training-room desks; opposed curved push-bars are distinct. Low outgoing chute is below a clearly two-slot incoming tray. Coherent angular paper architecture and restrained palette; actual light/dark alpha is clean, complete silhouette, no actors or wording.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:26:21.438Z",
+      "currentBrief": "Cutaway paper office diorama centered on a double-swing fire door connecting two tiny corporate training rooms. Opposed paper push-bars bend in opposite directions; a low outgoing chute runs beneath a two-slot incoming tray. Scuffed teal door, ivory walls, rust training pads, deep hinge shadows. No words, people, UI or frame.",
+      "currentName": "Fire Exit Between Two Training Rooms",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-018__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          11,
+          102,
+          1437,
+          990
+        ],
+        "margins": [
+          11,
+          102,
+          11,
+          96
+        ]
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-019",
+      "raw": "redesign/full-library/art/ddb-loc-core-019__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-019__art-v2.json",
+      "rawSha256": "90aa1c2cd7a65a4590917e2fcebb33a6e934387f01d10dfbca5afc1c6b18eb1b",
+      "sidecarSha256": "ea6d5b10f3c214f93bbb2e344e4f3719baa5fbda9db28e7acad650171090d61e",
+      "result": "pass",
+      "inspection": "Ergonomics lab has empty adjustable chair with padded torso supports and conspicuously open head/ankle areas, exactly three compression-test blocks and separate small inspection desk. Coherent faceted paper geometry and restrained felt; no outside haze, floor, clipped edges, lettering or actor on white/navy composites.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:26:44.142Z",
+      "currentBrief": "Cutaway paper office diorama of an ergonomics test lab containing a chair with adjustable paper bolsters surrounding conspicuously bare head and ankle spaces, three compression-test blocks, and a small inspection desk. Teal felt upholstery, ivory folded armatures, rust knobs and soft dimensional shadows. No text, people, UI or frame.",
+      "currentName": "Ergonomics Test Lab",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-019__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          48,
+          34,
+          1399,
+          1054
+        ],
+        "margins": [
+          48,
+          34,
+          49,
+          32
+        ]
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-020",
+      "raw": "redesign/full-library/art/ddb-loc-core-020__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-020__art-v2.json",
+      "rawSha256": "a7bdc1afc70895ad736229da4781fe86b00ece7a90e3fdee6876df75cccf7cdf",
+      "sidecarSha256": "5b8ef5f33671c2659c92dccbd74d6766de4600195f1eb3f902c3d4e6afedc357",
+      "result": "pass",
+      "inspection": "Night reception kiosk has two incoming folders, two outgoing trays, sagging empty cushion, hollow mug and silent bell under one local warm lamp. Navy negative space belongs to bounded kiosk architecture; exterior remains clean alpha on white/navy. No extra actors, UI, words or clipping.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:26:44.187Z",
+      "currentBrief": "Cutaway paper office diorama of a lonely night-shift reception kiosk under one warm desk lamp: two incoming folders face two outgoing trays, a sagging felt cushion slumps behind the desk, and a cold empty mug sits beside a silent bell. Vast navy negative space, teal glass, rust lamp. No letters, people, UI or frame.",
+      "currentName": "Night-Shift Reception Kiosk",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-020__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          95,
+          36,
+          1353,
+          1057
+        ],
+        "margins": [
+          95,
+          36,
+          95,
+          29
+        ]
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-021",
+      "raw": "redesign/full-library/art/ddb-loc-core-021__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-021__art-v2.json",
+      "rawSha256": "a5cb44ec1852a153f858fdeb8c2a3f19797099edd82002da542917caf9ade327",
+      "sidecarSha256": "065cc0d69de7b0dd1fe64b0c8fa6f4737a1579bc7913bb45f98ce9db23f76d38",
+      "result": "pass",
+      "inspection": "Fastener counter shows small vice, exactly three binder clips and three empty fittings, whole blank sheet entering payment slot, and empty pegboard niche. Faceted muted paper/felt scene, clean outer alpha on light/dark, complete margins, no labels, people or UI.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:27:27.510Z",
+      "currentBrief": "Cutaway paper office diorama of an internal fastener counter with a tiny installation vice, binder clips arranged in three empty fittings, and a payment slot that accepts an entire blank sheet. An Accessory-sized pegboard niche stands above a teal desk. Brass paper handles, manila stock, heavy soft shadows. No text, people, UI or frame.",
+      "currentName": "Fastener Supply Counter",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-021__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          53,
+          32,
+          1397,
+          1070
+        ],
+        "margins": [
+          53,
+          32,
+          51,
+          16
+        ]
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-022",
+      "raw": "redesign/full-library/art/ddb-loc-core-022__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-022__art-v2.json",
+      "rawSha256": "faf3d21681526f6dc100fd9f67e8f90e39858948ffa3bc30adba9c08ec6f5189",
+      "sidecarSha256": "2676cbbbf5fb3c930794f83cc0abbe2450136f3641582327b5ed5d9e58597f78",
+      "result": "pass",
+      "inspection": "Lost-property basement cubbies contain abandoned creased training props; open claim hatch presents exactly two pristine blank folders, separate locked waste slot swallows one ragged sheet. Correct tactile materials/local shadows; no ghost, person, text, clipping, background haze or broad outside floor on actual composites.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:27:27.539Z",
+      "currentBrief": "Cutaway paper office diorama of a basement lost-property office whose cubbies contain abandoned crumpled habits shaped like old training props. A single claim hatch opens onto two pristine blank folders; below it a locked waste slot swallows one ragged sheet. Dusty felt, ivory shelves, rust lamp, teal pipes. No words, ghosts, people, UI or frame.",
+      "currentName": "Basement Lost-Property Office",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-022__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          25,
+          7,
+          1419,
+          1078
+        ],
+        "margins": [
+          25,
+          7,
+          29,
+          8
+        ]
+      },
+      "framingAdvisory": "Native top clear margin is only 7 pixels, but the silhouette is uncut on the actual white/navy composites; no arbitrary threshold used to request regeneration."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-023",
+      "raw": "redesign/full-library/art/ddb-loc-core-023__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-023__art-v2.json",
+      "rawSha256": "2ef3897e4a6e5b546acb2c4d24142a550a2056a71a73cf055ba3aeec070dea90",
+      "sidecarSha256": "4515c7a08308b70aade4f6b43146acd10373e0152846a214530c00f819fe1b0a",
+      "result": "pass",
+      "inspection": "Birthday-room cutaway shows cake, rolled exercise mat and empty wrapper in one clear three-prop line; exactly three cupcake wells on buffet tray. Blank folder plates and restrained rust bunting, no actors/text. Clean actual white/navy alpha and full margins; faceted paper/felt depth matches style.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:28:13.276Z",
+      "currentBrief": "Cutaway paper office diorama of a staff birthday room: a tiny paper cake sits behind a rolled exercise mat and an empty snack wrapper in a conspicuous three-prop line. Exactly three cupcake wells are cut into the buffet tray. Rust bunting, ivory folders used as plates, teal office chairs. No lettering, actors, UI or frame.",
+      "currentName": "Staff Birthday Party Room",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-023__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          36,
+          49,
+          1410,
+          1069
+        ],
+        "margins": [
+          36,
+          49,
+          38,
+          17
+        ]
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-024",
+      "raw": "redesign/full-library/art/ddb-loc-core-024__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-024__art-v2.json",
+      "rawSha256": "c69ec543c7131027e4e3edaeb59e5006070a5f904ca90f73201d3736293f26e4",
+      "sidecarSha256": "2d0b3f50c651ffaf2e4d6ea25c1bc607eeeb1178bf8e07c3833e8a2295288784",
+      "result": "hold",
+      "inspection": "Material, framing and actual light/dark alpha pass: washer/press, one top-hung fresh folder and separate outgoing bin are coherent. HOLD content: two prominent gold rotation-arrow graphics are overlaid around washer drum, although current brief requests no UI. Narrow higher-version repair should remove only the added arrows, preserve all room/prop geometry, top folder, felt steam and source alpha. Frozen v2 unchanged.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:28:13.298Z",
+      "currentBrief": "Cutaway paper office diorama of an in-house uniform laundry room: a rotating washer drum holds folded guard-shaped sheets, while one freshly pressed folder hangs at the very top of a drying rack above an outgoing bin. Ivory paper cloth, teal machines, rust clothespins and felt steam. No text, people, UI or frame.",
+      "currentName": "Uniform Laundry Room",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-024__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          49,
+          7,
+          1398,
+          1080
+        ],
+        "margins": [
+          49,
+          7,
+          50,
+          6
+        ]
+      },
+      "framingAdvisory": "Native margin is tight (top 7/bottom 6 pixels). If making the arrow-removal v3, a narrow framing correction can add breathing room while preserving all scene objects; never edit frozen v2."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-025",
+      "raw": "redesign/full-library/art/ddb-loc-core-025__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-025__art-v2.json",
+      "rawSha256": "bab8142b671823e80f0f15c503064d928f489bbd88552a7deb7368cc39aa391e",
+      "sidecarSha256": "f0cf00069a09c03b9e41135c685cbe53b8af89d47be22e0048d5360b9ed976e5",
+      "result": "pass",
+      "inspection": "Recording booth has one faceted camera aimed at padded spot, one creased filmstrip routed into an outtake tray containing exactly two clean blank sheets, and separate pristine reel behind glass. No words or actors; restrained teal/rust/ivory materials, local shadows, clean light/dark alpha and full crop margins.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:28:34.083Z",
+      "currentBrief": "Cutaway paper office diorama of a compliance recording booth with a tiny camera aimed at a padded demonstration spot. One crumpled filmstrip winds into an outtake tray that yields two clean blank sheets; a separate pristine film spool waits behind glass. Teal acoustic felt, rust camera, ivory backdrop. No lettering, actors, UI or frame.",
+      "currentName": "Compliance Recording Studio",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-025__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          48,
+          22,
+          1388,
+          1065
+        ],
+        "margins": [
+          48,
+          22,
+          60,
+          21
+        ]
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-026",
+      "raw": "redesign/full-library/art/ddb-loc-core-026__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-026__art-v2.json",
+      "rawSha256": "475721f9385a7c62df333c36c9c616804fb399d05791f1eb5b4e43923c275e84",
+      "sidecarSha256": "c12c6483f45fe34492f26b583460004c6a6a1e3b38fdf103ac60105be849fd07",
+      "result": "pass",
+      "inspection": "Empty torso-shaped locker holds one protective accordion file on a paper hanger; surrounding body-slot cubbies remain empty. Mirror reflects an unmistakable faceted empty armor stand, not a person. Angular paper/felt geometry and restrained palette; clean actual white/navy alpha, no haze, clipping, text or UI.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:28:34.100Z",
+      "currentBrief": "Cutaway paper office diorama of a staff equipment locker room with one open torso-shaped locker, a protective accordion file hung on a paper hanger, and a mirror reflecting an unmistakably empty armor stand. Separate small body-slot cubbies surround the main locker. Ivory laminate, teal doors, rust bench and soft shadows. No text, people, UI or frame.",
+      "currentName": "Equipment Locker Room",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-026__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          27,
+          32,
+          1421,
+          1064
+        ],
+        "margins": [
+          27,
+          32,
+          27,
+          22
+        ]
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-027",
+      "raw": "redesign/full-library/art/ddb-loc-core-027__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-027__art-v2.json",
+      "rawSha256": "d3d74fa1266fabef64aef7226bb617067ad478952095f039a24f6c3f2426df51",
+      "sidecarSha256": "9468f5ea02688c1d10e8546a3072fa16eb58083d625f5bcd55edaba9cd5097ce",
+      "result": "pass",
+      "inspection": "Canteen conveyor has one continuous teal belt visibly looping under cutaway floor, an empty used snack tray with minor felt crumbs, one folded sheet at bottom of vertical sorter and one fresh sheet exiting above. Physical rust rollers and paper architecture, clean actual light/dark alpha, no labels, arrows, people or clipped edges.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:28:54.628Z",
+      "currentBrief": "Cutaway paper office diorama of an office canteen tray-return conveyor looping visibly under the floor: an empty snack tray enters one side, a folded practice sheet rides to the bottom of a vertical sorter, and a single fresh sheet exits above. Teal belt, rust rollers, ivory trays, felt crumbs. No words, people, UI or frame.",
+      "currentName": "Canteen Tray-Return Conveyor",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-027__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          20,
+          55,
+          1415,
+          1051
+        ],
+        "margins": [
+          20,
+          55,
+          33,
+          35
+        ]
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-028",
+      "raw": "redesign/full-library/art/ddb-loc-core-028__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-028__art-v2.json",
+      "rawSha256": "08499224a6d0e230897dffff48fc3466af2c6e015dfdd237ea7fb6418e6aa33f",
+      "sidecarSha256": "903b0e53b7b3fcfd0f170c601752f095509f1fc1af4abfc592d734528fcf17c4",
+      "result": "pass",
+      "inspection": "Glass-walled zen atrium shows one red folder partly visible beneath layered sand circle and exactly two clean blank pages on faceted stone-like paper seat. Raked felt gravel, ivory leaves and muted teal framing; actual light/dark alpha is clean around exterior/windows, no haze, UI, words or actors.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:28:54.659Z",
+      "currentBrief": "Cutaway paper office diorama of an interior zen atrium enclosed by glass meeting-room walls: a single red practice folder lies beneath a layered sand circle, while two clean pages rest on a stone-like paper meditation seat. Tiny raked felt gravel, teal glazing, ivory leaves and warm soft shadows. No text, people, UI or frame.",
+      "currentName": "Interior Zen Atrium",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-028__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          27,
+          40,
+          1424,
+          1064
+        ],
+        "margins": [
+          27,
+          40,
+          24,
+          22
+        ]
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-029",
+      "raw": "redesign/full-library/art/ddb-loc-core-029__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-029__art-v2.json",
+      "rawSha256": "91a8d82933c01c7292887a33bb5c3d9ae8251c487521be756613112f1ab77a30",
+      "sidecarSha256": "b31ee7c5a4355739127331809bc82be62b42e67b654240c46ebdc86841d85caa",
+      "result": "pass",
+      "inspection": "Bamboo-like rolled-paper blueprint partition has an obvious torso-height dent and a clear low route around its edge; blank drafting plans and rolled tubes on desks. Muted faceted paper/felt office diorama, no people or labels. Actual white/navy composites show clean outer alpha and uncut silhouette.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:30:11.555Z",
+      "currentBrief": "Cutaway paper office diorama of a design studio divided by bamboo-like rolled blueprint partitions: one dense screen is dented at torso height while a clear low corridor bends around its edge. Drafting desks hold blank plans and rolled ivory tubes. Slate-teal felt flooring, rust brackets, pronounced soft paper shadows. No text, people, UI or frame.",
+      "currentName": "Bamboo-Partition Design Studio",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-029__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          10,
+          66,
+          1440,
+          1057
+        ],
+        "margins": [
+          10,
+          66,
+          8,
+          29
+        ]
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-030",
+      "raw": "redesign/full-library/art/ddb-loc-core-030__art-v2.png",
+      "sidecar": "redesign/full-library/art/ddb-loc-core-030__art-v2.json",
+      "rawSha256": "8660fa8d58a781410cc32bd8c5cf5a54243787c6a6ecfe59ba21c13f9fae8879",
+      "sidecarSha256": "48cd2bee547abd2cb3ae759c35ad9104402bb9cfb4a8dd7d607b94e40332f5cd",
+      "result": "pass",
+      "inspection": "Small witness-area practice mat replaces chair; one red practice sheet is in a physical guillotine and exactly two blank voucher sheets sit beside it. Tiered ivory benches, teal floor and rust microphones match brief. No actors, wording, UI overlay or backdrop haze; complete clean alpha on white/navy.",
+      "alphaInspection": "Actual native RGBA composited on light and dark; inspected displayed composites. Invisible RGB under alpha-zero ignored.",
+      "proofEvidence": "Composite pair emitted in this chat; reproducible from exact source SHA256 and documented method.",
+      "independent": true,
+      "noSourceWrites": true,
+      "reviewedAtUtc": "2026-12-07T21:30:11.572Z",
+      "currentBrief": "Cutaway paper office diorama of a municipal hearing room where a small practice mat replaces the witness chair. A paper guillotine trims one red practice form into a pair of blank purchasing vouchers on a committee desk. Tiered ivory benches, teal carpet, rust microphone stems, heavy soft shadows. No text, people, UI or frame.",
+      "currentName": "Municipal Budget Hearing Mat",
+      "cast": [],
+      "briefEvidence": "redesign/combat-v3/published-models.json by sourceCatalogId",
+      "nativeAlphaMetadata": {
+        "raw": "ddb-loc-core-030__art-v2.png",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaGt8Bounds": [
+          53,
+          52,
+          1395,
+          1035
+        ],
+        "margins": [
+          53,
+          52,
+          53,
+          51
+        ]
+      }
+    }
+  ],
+  "authority": "Original independent findings preserved. Visual verdict binds exact PNG filename and rawSha256; later sidecar inspection/publicationGate acceptance metadata changes do not invalidate PNG review. No self-acceptance."
+}

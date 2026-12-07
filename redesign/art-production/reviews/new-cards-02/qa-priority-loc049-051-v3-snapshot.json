@@ -1,0 +1,236 @@
+{
+  "createdAt": "2026-12-07T22:08:13.947170+00:00",
+  "method": "Pillow alpha_composite of unchanged raw RGBA on #f4f0e6 and #16232d at native resolution, saved RGB; pair/grid use LANCZOS viewing resize only. No raw/alpha changes.",
+  "cards": [
+    {
+      "file": "redesign/full-library/art/ddb-loc-core-049__art-v3.png",
+      "rawSha256": "a29d649350bf37dc036eaa5b4c04adfff3b901bc6bb71d0e13b9ee5df4c0fd88",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 550437,
+        "partialAlphaPixels": 1021039,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1424,
+            1086
+          ],
+          "8": [
+            131,
+            115,
+            1317,
+            974
+          ],
+          "32": [
+            132,
+            116,
+            1316,
+            972
+          ],
+          "128": [
+            133,
+            117,
+            1315,
+            971
+          ],
+          "255": [
+            148,
+            119,
+            1314,
+            970
+          ]
+        }
+      },
+      "catalogId": "DDB-LOC-CORE-049",
+      "version": 3,
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-loc-core-049__art-v2.png",
+        "rawSha256": "75920c7068e355a19e830b777f9107f78162e486c0b672c3ca96cf6aeed21178",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-old-v2-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-old-v2-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-old-v2-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 562698,
+          "partialAlphaPixels": 1008669,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              17,
+              1432,
+              1066
+            ],
+            "8": [
+              133,
+              117,
+              1315,
+              971
+            ],
+            "32": [
+              133,
+              117,
+              1315,
+              971
+            ],
+            "128": [
+              134,
+              118,
+              1314,
+              970
+            ],
+            "255": [
+              135,
+              119,
+              1313,
+              969
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Change ONLY the rust ARMOR-SHAPED FILE on the RIGHT wall rack: rotate that same armor file about90degrees so it hangs visibly SIDEWAYS, still supported by an existing rack hook and still covering the rack's center. Preserve its exact armor silhouette/material, no new fasteners or replacement armor. Keep all folded chairs, the one open chair and blank sheet wedged under hinge, room/ceiling/floor/walls, palette, grain, local shadows and complete transparent outer margins EXACTLY unchanged. Bounded4:3 Paper-Fu cutaway room, no people, lettering, UI or extra display base.",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-v2-v3-comparison.png",
+      "status": "awaiting-visual-review",
+      "nativeDetailProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/DDB-LOC-CORE-049-v3-native-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/DDB-LOC-CORE-049-v3-native-dark.png"
+      }
+    },
+    {
+      "file": "redesign/full-library/art/ddb-loc-core-051__art-v3.png",
+      "rawSha256": "7cd013c5f0341d245606fe4364af42532b8ed57b37bb0865c7fafaeac2eeb692",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 541313,
+        "partialAlphaPixels": 1030748,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1447,
+            1086
+          ],
+          "8": [
+            151,
+            128,
+            1297,
+            985
+          ],
+          "32": [
+            151,
+            135,
+            1297,
+            983
+          ],
+          "128": [
+            152,
+            136,
+            1296,
+            982
+          ],
+          "255": [
+            180,
+            139,
+            1281,
+            981
+          ]
+        }
+      },
+      "catalogId": "DDB-LOC-CORE-051",
+      "version": 3,
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-loc-core-051__art-v2.png",
+        "rawSha256": "dc713773fbf3e242d2c08b5c4e6a2a3907aba5e9af7d8872e8450c93b45a1851",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-old-v2-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-old-v2-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-old-v2-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 554099,
+          "partialAlphaPixels": 1018316,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              9,
+              1426,
+              1086
+            ],
+            "8": [
+              153,
+              138,
+              1296,
+              982
+            ],
+            "32": [
+              153,
+              139,
+              1296,
+              980
+            ],
+            "128": [
+              154,
+              139,
+              1295,
+              979
+            ],
+            "255": [
+              182,
+              140,
+              1293,
+              978
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Correct ONLY the snack refund route. Add the authored SMALL STACK OF BLANK IVORY CARDS near the lower-right machine floor. Extend/reroute the visible rust side BYPASS carrying the SINGLE blank snack packet so its end visibly slides the packet UNDER THE BOTTOM SHEET of that card stack, NOT into the coin-return cup. Keep the existing separate return cup with EXACTLY TWO brass paper tokens and no snack inside it. Preserve machine casing/window/shelves/snackpackets, meditation cushion/mat, room architecture/floor/walls/plant/books/pipes, color/material/local shadows, clean true outer alpha and full4:3framing. No people, labels, UI, extra snack packets or unrelated props.",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-v2-v3-comparison.png",
+      "status": "awaiting-visual-review",
+      "nativeDetailProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/DDB-LOC-CORE-051-v3-native-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/DDB-LOC-CORE-051-v3-native-dark.png"
+      }
+    }
+  ]
+}

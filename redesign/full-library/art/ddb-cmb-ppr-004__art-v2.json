@@ -1,0 +1,24 @@
+{
+  "catalogId": "DDB-CMB-PPR-004",
+  "name": "Paper Trail",
+  "category": "Learned Combo",
+  "artBrief": "A faceless paper form makes one High and one Low contact on the square dummy, leaving a single red-edged filing ribbon between the two points. The first technique page visibly slides under a deck stack while one new ivory page rises. Exactly one sharp paper tab remains on the dummy's envelope, no wounds, no text, warm tactile shadows.",
+  "artCastIds": [
+    "ILL-FORM",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-ppr-004__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png"
+  ],
+  "prompt": "Use case: illustration-story. New independent Paper-Fu Paper Trail. A faceless paper form makes one High and one Low contact on the square dummy, leaving a single red-edged filing ribbon between the two points. The first technique page visibly slides under a deck stack while one new ivory page rises. Exactly one sharp paper tab remains on the dummy's envelope, no wounds, no text, warm tactile shadows. One readable physical scene, exactly one faceless paper mannequin form and one paper dummy; do not duplicate human/mannequin body parts to show multiple steps. Form has blank oval faceless head with NO eyes/mouth, angular ivory/slategray paper planes, rust joints and original simple paper mitten hands. No Bob or Alice. Exactly two connected arms and two legs on actor, natural shoulders/elbows/wrists; dummy has NO arms/legs, two round punched eyes and one thin bent red paper strip mouth. Paper status props convey earlier contacts; no injuries, floating flesh hands or copied reference props. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-ac742594-1800-41b4-a109-ee48f494ea7e.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review. Faceless form retains blank oval head, simple paper mitts and two connected arms/legs, with one high and one low physical contact beside the correct dummy. Red-edged ribbon, blank technique sheets and one sharp tab remain paper props. Both actual composites show complete actor/prop framing, restrained angular material and clear outer transparency without new human eyes, anatomical duplication, haze/checkerboard, writing or unrelated reference objects.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-004-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-parent-completion-results.json#DDB-CMB-PPR-004",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

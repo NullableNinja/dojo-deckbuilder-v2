@@ -1,0 +1,11 @@
+{
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "purpose": "Source dependency checks, not semantic verdicts on unreviewed records.",
+  "ordinaryAttacks": 87,
+  "ordinaryPrintedRepeatCandidates": [],
+  "ordinaryPlayableRecords": 444,
+  "ordinaryRulesWithExhaustOrReady": [],
+  "ultimate005Gate": "Two equipped items including an exhausted readyable target; own exhausting ultimates share one slot/cycle, and normal Initiate readies items before Yell.",
+  "ultimate004Gate": "Requires printed bounded repeats. CMB030-granted repeats do not change printed rules or enable simultaneous activation.",
+  "snapshotUnchanged": true
+}

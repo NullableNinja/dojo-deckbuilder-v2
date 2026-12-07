@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-WPN-CORE-021",
+  "name": "Power-Strip Nunchaku",
+  "file": "ddb-wpn-core-021__art-v3.png",
+  "references": [
+    "redesign/weapons/art/ddb-wpn-core-021__art-v2.png"
+  ],
+  "prompt": "Use case: background-extraction. Preserve the supplied exact Paper-Fu paired ivory outlet blocks, navy padding, ivory handle loops/brass fasteners, ONE continuous rust cord, and central blank ivory practice sheet/orange curl. Remove ONLY the broad mottled gray/white smoky background residue behind the upper outlet and through cord/loop negative-space gaps. Restore true transparent alpha OUTSIDE physical objects while retaining original tight local dark contact/overlap shadows and paper/felt textures. Keep outlet silhouettes, tiny socket holes and continuous cord fully intact, no new faces/limbs, labels/text, floor/stage, props or style redesign. Entire scene complete with transparent margins on4:3 landscape canvas.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-297d3161-d23f-48a9-bb5e-0b4f002ee211.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

@@ -1,0 +1,26 @@
+{
+  "catalogId": "DDB-RIT-PPR-003",
+  "name": "Unfiled Appeal",
+  "category": "Reaction Item",
+  "file": "ddb-rit-ppr-003__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-1fda66d7-ba52-4d8b-8917-c5f603fbdae3.png",
+  "generator": "Included image_gen",
+  "inspection": "Pending independent review",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-PPR-003, Unfiled Appeal; card identity is metadata only, render no title.\nExact current art brief: A blank appeal sheet slips beneath a discard stamp, letting exactly one other form remain outside the chute.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Alice slips exactly ONE blank appeal sheet BENEATH a raised discard stamp; exactly ONE OTHER blank ivory form remains safely OUTSIDE a small discard chute. Clearly separate the appeal and the spared form, two forms total. Alice has natural connected arms/neutral wrists, with one realistic hand guiding the appeal; other hand may stay hidden behind the stamp. Only Alice, two forms, stamp and small chute. Preserve her face/body/costume master. No writing, signs, arrows, extra people, ruler, reference folder, trays or floor.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+    "redesign/prototype/art/cast/alice-master-v1.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded.",
+    "redesign/prototype/art/cast/alice-master-v1.png": "Approved cast/anatomy reference; preserve identity when depicted."
+  },
+  "artBrief": "A blank appeal sheet slips beneath a discard stamp, letting exactly one other form remain outside the chute.",
+  "artCastIds": [
+    "ILL-ALICE"
+  ],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "A235D72FC9F3ADCD14C5DE8B9AF8EF4D12A85B0A30A6AB05EA9FCC46871FBAD8"
+}

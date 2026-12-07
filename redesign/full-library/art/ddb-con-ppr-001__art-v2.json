@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-CON-PPR-001",
+  "name": "Toner Cloud",
+  "file": "ddb-con-ppr-001__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-con-ppr-001__art-v1.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Narrow reference-preserving correction of the supplied approved existing Paper-Fu artwork. Remove ONLY the broad teal rectangular felt floor/display stage beneath the props. Preserve the exact toner cannon, physical cut-paper toner cloud puffs and stream, spotted ivory target and small loose paper scraps, their placement, scale, color, grain and local contact shadows. Keep the intended physical toner-cloud shapes; no new ambient smoke or hazy field. No other prop changes. Preserve genuine transparency. Keep entire scene and all props inside a landscape4:3 canvas with clear margins. No added frame, UI, text, glossy plastic or style reinterpretation. Keep original intact cut-paper/felt construction.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-da359a4d-710a-454f-a0e8-afef47c996e9.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

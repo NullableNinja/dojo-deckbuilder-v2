@@ -1,0 +1,111 @@
+{
+  "batch": "01",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "catalogId": "DDB-ATK-CORE-013",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "38eaa372e409834534f4c76b414a5296e90c75946cf375d343906dd3a897c2fa",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "cost": 4,
+        "rules": "At Hide: return 1 Defense from your discard to your hand, if able. Once per turn.",
+        "triggerLabel": "AT HIDE",
+        "limitLabel": "ONCE PER TURN",
+        "abilities": [
+          {
+            "when": "onHide",
+            "do": [
+              {
+                "verb": "returnFromDiscard",
+                "amount": 1,
+                "target": "self",
+                "cardType": "Defense"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onHide",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "choice",
+                "target": "self",
+                "options": {
+                  "operation": "returnDiscardToHand",
+                  "cardType": "Defense",
+                  "amount": 1,
+                  "optional": false,
+                  "otherThanSource": true
+                }
+              }
+            ]
+          }
+        ],
+        "decision": "Recover a defensive doorstop at Hide; cards added by Hide effects are set aside through cleanup under the core rule.",
+        "weakness": "It does not defend the strike that was just made, needs a Defense already in discard, and publicly signals which zone may be guarded.",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHide",
+              "base": 2,
+              "conditionFactor": 1,
+              "total": 2
+            }
+          ],
+          "total": 4,
+          "marketEquivalent": 4,
+          "printedAcquisitionCost": 4,
+          "arithmetic": "0 base + 2 Power + 2 selected Defense recovery = 4",
+          "exception": "Uses the source card's existing provisional 2-Focus selected-recovery price; changing timing does not establish balance.",
+          "provisionalPrices": {
+            "returnFromDiscard": 2
+          },
+          "publishedFormulaComplete": false
+        }
+      },
+      "reason": "The immediate Defense recovery has legal Practice/immediate-Reversal uses, but normal Hide discards that recovered card before later opponents act. At cost 4 it underserves the advertised Defense Recovery/control role; recover at Hide so it can protect the next exchange.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-040",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "e10f07eb952845417c5077eca30c417cac9bfb35d96b681fdbaf6c62887ec3b3",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "On Hit: if you had no other cards in hand when you declared this Attack, draw 2 cards; then gain 1 Focus. Once per turn."
+      },
+      "reason": "The printed On-Hit empty-hand clause reads as current hand state, while its program names handSizeAtDeclaration and the source weakness says declaration. Clarify that timing so an intervening reaction cannot produce two reasonable readings.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    }
+  ]
+}

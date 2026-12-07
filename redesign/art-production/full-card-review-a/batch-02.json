@@ -1,0 +1,1227 @@
+{
+  "reviewer": "A",
+  "batch": "02",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "reviewedAt": "2026-12-07T23:45:36.956Z",
+  "methodology": "methodology.json",
+  "counts": {
+    "retain": 49,
+    "clarify": 1
+  },
+  "reviewed": 50,
+  "costCurve": {
+    "3": 10,
+    "4": 18,
+    "5": 5,
+    "null": 17
+  },
+  "newSharedVocabularyProposed": [],
+  "abilityCounts": {
+    "0": 17,
+    "1": 28,
+    "2": 5
+  },
+  "effectsPerCard": {
+    "0": 17,
+    "1": 20,
+    "2": 11,
+    "3": 2
+  },
+  "effectCountingMethod": "Count authored do instructions, with chooseOne counted as one instruction.",
+  "proposedChangeIds": [
+    "DDB-ATK-CORE-067"
+  ],
+  "balanceWatchIds": [
+    "DDB-ATK-CORE-061",
+    "DDB-ATK-CORE-065",
+    "DDB-BAT-CORE-017"
+  ],
+  "validation": "Source hashes, unique IDs and model/edition/program parity checked. No gameplay or balance trial performed.",
+  "results": [
+    {
+      "catalogId": "DDB-ATK-CORE-051",
+      "name": "Second Opinion Straight",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "8a3733188e5e0b761293a3a4fcc25cdd6168d959e82f667ee607caa57cf4f764",
+      "currentRules": "On Hit: choose one: remove 2 Ink Blot from yourself; or draw 1 card. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-051",
+        "name": "Second Opinion Straight",
+        "file": "redesign/attacks/art/ddb-atk-core-051__art-v2.png",
+        "rawSha256": "d3ec33ebc03618c90c091d95bb7e2b2551f575eae2aa04c2bfe7e9c39403c436",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Choosing Ink Blot treatment or a draw after a successful Mid hit gives the second opinion a useful recovery/flow role. The two options are situational rather than a needlessly complicated attack.",
+      "playChoicesAndCounterplay": "Seek a Hit, then prefer cleansing two stacks when future Honor damage matters or draw when clean; Guard denies either benefit and the shared catalog limit bounds renewal.",
+      "funAssessment": "A successful consultation offering treatment or another opinion makes a concise and expressive medical-office joke.",
+      "validationTarget": "The post-Hit shared choice must be supported by a generic completed-strike decision window; verify it resolves without reopening damage or a per-card callback. This is a runtime validation target, not a demonstrated defect.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-052",
+      "name": "Partition Side Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "6708c4d51907bae699824abaa256500990777f9e55c1549bd9546fa604e99662",
+      "currentRules": "After this Attack resolves: gain 2 Barrier.",
+      "currentCost": 5,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-052",
+        "name": "Partition Side Kick",
+        "file": "redesign/attacks/art/ddb-atk-core-052__retained-art-v1.png",
+        "rawSha256": "53ee676f77f093bc471362df769d47eb522acd9d1069a351142e1307c1e4532e",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The partition converts a modest Low strike into two finite Barrier layers after combat. This gives defensive aggression a clear acquisition option without pretending to be a Defense card.",
+      "playChoicesAndCounterplay": "Use the kick to establish protection for coming exchanges; direct/status damage bypasses Barrier, and opponents can spend its finite stacks with attacks.",
+      "funAssessment": "A load-bearing boundary behind a kick delivers the concept through one simple protective effect.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-053",
+      "name": "Rubber-Band Snap Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0c2613d2feef3c94c498337cd59d3a0dbfee84abefff2d6b5b5cd66bb74dc838",
+      "currentRules": "As you play this: if you have 4 or more cards in hand, this strike gets +2 Power.",
+      "currentCost": 3,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-053",
+        "name": "Rubber-Band Snap Kick",
+        "file": "redesign/attacks/art/053-art-v1.png",
+        "rawSha256": "3edd1b51d62495a0444dbf32412024d58c7cd28e8888a228d771747768c00579",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice two closed grips connect through cuffs; wrists and kick/support leg are natural.",
+            "styleAndCast": "Adult Alice, iris-white eyes, faceted teal gi and correct dummy face remain.",
+            "alpha": "Actual composites clear through elastic-loop gaps and around body; local shadows only.",
+            "framing": "Complete hands, elastic bands, both shoes and dummy."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/06-DDB-ATK-CORE-053.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Power 1 rising to 3 with four other cards in hand is a readable full-hand opener. The stored-tension identity changes sequencing without producing cheap unconditional draw.",
+      "playChoicesAndCounterplay": "Play it while the hand is still full or accept a weaker late kick; Low Guard can still stop damage and discard pressure can make the gate harder to meet.",
+      "funAssessment": "Snapping stored office tension rewards timing with a small, visible burst.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-054",
+      "name": "Pivot-Table Backfist",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a7451f54b9da8c8ab4708cd323989aba185a87f7166cf53f44e4b34c7bf8ddb7",
+      "currentRules": "After this Attack resolves: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-054",
+        "name": "Pivot-Table Backfist",
+        "file": "redesign/attacks/art/054-art-v1.png",
+        "rawSha256": "329d9666595ab899f1a4af2dd013a9fecdfc925f5abcd7f88c37818b7bb585ec",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "A top-three Attack search is useful offensive selection, with a bounded miss chance and no reshuffle. It appropriately differs from In-Tray Crescent's Kata search through what the player can do next.",
+      "playChoicesAndCounterplay": "Choose an available follow-up Attack and bottom order; no eligible top card or a nearly empty deck limits the payoff, and the next attack remains defendable.",
+      "funAssessment": "Pivoting the data toward another punch is natural combo glue with understandable selection.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-055",
+      "name": "Office-Chair Elbow",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "d163e879b8f7df5b8f0aa71baa07c1d890820b97363f81da5782cb87172089e6",
+      "currentRules": "After this Attack resolves: if you have an equipped Gear, give the opponent 1 Crumpled.",
+      "currentCost": 3,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-055",
+        "name": "Office-Chair Elbow",
+        "file": "redesign/attacks/art/ddb-atk-core-055__art-v2.png",
+        "rawSha256": "26e6a4cfae865b47f873d75deabadf10a0aa0bc1b77f389a68d187d41ecef001",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice elbow, folded fist and free fist connect naturally; seated leg is credible, far leg can remain hidden by chair.",
+            "styleAndCast": "Alice identity/adult scale, angular gi and approved dummy face retained.",
+            "alpha": "Light/dark air around chair wheels and physical gear tag is clean.",
+            "framing": "Whole chair, visible shoe, hands and dummy stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/07-DDB-ATK-CORE-055.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Gear-dependent post-strike Crumpled gives office furniture a modest setup payoff. The crease is for a later hit, so the printed Power-2 strike stays ordinary.",
+      "playChoicesAndCounterplay": "Equip Gear before expecting the rider, then arrange a later positive-damage strike; an unequipped user receives no crease and the status obeys its cap.",
+      "funAssessment": "Ergonomics helping the follow-through is a fitting small synergy, not a reason to add another effect.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-056",
+      "name": "Lanyard Hook Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "dcd3ff43c3798427833221750923d1e9835dc414f4b357c3b859f1ade1d13848",
+      "currentRules": "As you play this: give the opponent 1 Wet Floor.",
+      "currentCost": 3,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-056",
+        "name": "Lanyard Hook Kick",
+        "file": "redesign/attacks/art/ddb-atk-core-056__art-v2.png",
+        "rawSha256": "3ea7753c1ceb71b258536989bd173f9efe0ee5e31fdf9cb4c22dd12d2591ee23",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Applying Wet Floor at declaration makes the snag influence this strike's later combat total, unlike Swivel-Chair's after-strike setup. That timing distinction is meaningful.",
+      "playChoicesAndCounterplay": "Choose a target with Character DEF to reduce; Armor and Guard are unaffected, while a matching Low Defense can still answer the kick.",
+      "funAssessment": "A caught lanyard creating a spill is recognizable office chaos expressed through a shared status.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-057",
+      "name": "Executive Fly-In",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "f76c0c872bfe72dd428c59c04823a9ced2cd178fefe797d1f9b28f1e4dd87287",
+      "currentRules": "As you play this: if this is your 2nd or later Attack this turn, this strike gets +1 Power.",
+      "currentCost": 5,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-057",
+        "name": "Executive Fly-In",
+        "file": "redesign/attacks/art/057-art-v1.png",
+        "rawSha256": "8956f57dd87f330d61d0862e27c164537b8b55b4f0eadb6930d36e654a883c64",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "A large Power-4 High attack with a small later-in-sequence bonus is a valid heavy finisher. It need not carry a complex Rare-style payload to be satisfying.",
+      "playChoicesAndCounterplay": "Commit an earlier Attack to reach Power 5 or use the reliable printed 4 as an opener; reserve High defense against the visible heavy threat.",
+      "funAssessment": "Arriving late and making a large entrance fits an executive fly-in and rewards a simple turn order.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-058",
+      "name": "Letterhead Swan Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a223b7e867de53509b256f81684e26cf97df6ffcdde993546df74723d34a1a0e",
+      "currentRules": "After this Attack resolves: if this is your 2nd or later Attack this turn, your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 3,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-058",
+        "name": "Letterhead Swan Kick",
+        "file": "redesign/attacks/art/058-art-v1.png",
+        "rawSha256": "b11ba67a3f201870b42f246e516373498b45bbce3e4b48e0c9bc78067254b714",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "One standing leg and one raised leg join naturally to the form; lifted and forward arms remain connected.",
+            "styleAndCast": "Featureless form and punched-eye/bent-strip dummy match masters; long ribbon has real cut-paper thickness.",
+            "alpha": "Ribbon interior and outside silhouette reveal the intended backgrounds; shadows stay beneath feet, ribbon tip and stand.",
+            "framing": "Full ribbon arc and all extremities are contained."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/02-DDB-ATK-CORE-058.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The cheap Any-zone Power-2 baseline is useful even when the conditional +1 next-Attack rider is unavailable. A small bridge in a long sequence is legitimate support.",
+      "playChoicesAndCounterplay": "To use the rider, play this after an earlier Attack and keep another one for afterward; it expires at Hide and can still be answered by ordinary defense.",
+      "funAssessment": "The swan kick's flexible landing creates smooth sequencing rather than a special movement rule.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-059",
+      "name": "Change-Order Axe Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "ed777a4fd694aa9425815d4b293999e308523489da1a114d6dabf175720ab428",
+      "currentRules": "On Hit: give the opponent 1 Stapled, recording Low.",
+      "currentCost": 5,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-059",
+        "name": "Change-Order Axe Kick",
+        "file": "redesign/attacks/art/059-art-v1.png",
+        "rawSha256": "3a24c16b415adbf686f0d4296aaebc4cfd67d94b127460a84d94183773c1eb59",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice high leg and planted leg attach continuously; both guard hands have plausible thumbs/digits.",
+            "styleAndCast": "Adult Alice face/hair/iris eyes and correct dummy face preserved; physical order page retains paper depth.",
+            "alpha": "Both composites clear within large paper kick arc; no haze.",
+            "framing": "Full overhead shoe, arc, page and dummy."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/08-DDB-ATK-CORE-059.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A heavy High axe kick that staples Low on Hit makes its scope change explicit. The recorded lane differs from the strike lane by design and does not grant new legal zone access.",
+      "playChoicesAndCounterplay": "Block High to prevent the status, or later discard to escape it/use a legal Low attack; the attacker must connect before changing the next request.",
+      "funAssessment": "A change order moving the opponent's next assignment Low is a clear, memorable twist.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-060",
+      "name": "Do-Not-Disturb Teep",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "03d26c04a636fc36eee166301fe8af2096dbb64253de73e3984e21ce98ab2f4e",
+      "currentRules": "After this Attack resolves: give the opponent 1 Paper Cut. After this Attack resolves: if the opponent has an equipped Weapon, give the opponent 1 Paper Cut.",
+      "currentCost": 4,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-060",
+        "name": "Do-Not-Disturb Teep",
+        "file": "redesign/attacks/art/ddb-atk-core-060__art-v2.png",
+        "rawSha256": "f30e7fd1522013b3d8dbd2a9ffb6836766a94808549f95c0291455c87b264ae9",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "One guaranteed Paper Cut plus a second against an armed opponent is a bounded attack-deterrence role. The repeated effect is purposeful scaling to the shared cap, not unnecessary uniqueness.",
+      "playChoicesAndCounterplay": "Weapon users can pay the finite HP tax when attacking, cleanse it, or vary their attack count; Guard prevents the Low strike's damage but not the notice.",
+      "funAssessment": "The door sign charging extra for bringing aggression inside is readable and fits the anti-Weapon niche.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-061",
+      "name": "Inbox Blitz",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "34b8d5426c763cc22fa935a73749f97fde9de85a3dfa952cb071c305c38e1a5c",
+      "currentRules": "As you play this: if this is your 3rd or later Attack this turn, this strike gets +2 Power.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-061",
+        "name": "Inbox Blitz",
+        "file": "redesign/attacks/art/ddb-atk-core-061__retained-art-v1.png",
+        "rawSha256": "4f5f3bd237ca78738eac5c8d83505949272de56e171c366a846670cd77ce1d1c",
+        "status": "hold",
+        "review": {
+          "status": "hold",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice straight fist, guard and adult lunge joints are natural.",
+            "styleAndCast": "Alice master identity, angular layered gi and correct dummy face persist.",
+            "alpha": "Visible pale soft fringe around flying ivory paper stacks on dark composite; separate from dark layer shadows.",
+            "framing": "Whole actor, inbox, stacks and dummy."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/09-DDB-ATK-CORE-061.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A third-or-later Hand/Punch finisher is a readable inbox-blitz role in attack-dense decks. Its higher threshold than Upward Mobility warrants watching, but different physical tags matter to fighters/Combos and do not require a forced extra rider.",
+      "playChoicesAndCounterplay": "Keep it for a third Attack to get Power 4 or accept the Power-2 floor; Mid defense still answers the hit.",
+      "funAssessment": "Clearing accumulated messages in a late burst is coherent simple sequencing.",
+      "balanceHypothesis": "Compare buy/play value with ATK019 in Hand versus Kick decks: both cost 4 and add +2 from Power 2, but this requires a third Attack rather than a second. Tag-specific payoff must justify the narrower trigger; no match evidence yet.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-062",
+      "name": "Three-Gate Tour",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b94284efa263edda8f98b4a392af0c12f441341ee8569f4ec8ad8c9a1210ddb6",
+      "currentRules": "After this Attack resolves: if this is your 3rd or later Attack this turn, draw 1 card. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-062",
+        "name": "Three-Gate Tour",
+        "file": "redesign/attacks/art/062-art-v1.png",
+        "rawSha256": "0c8b91def6b9e17de0e3e8b774df731498f22ba37f839e22062119932832e7ef",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Form has two continuous arms and two legs; mitten hands and exposed rust hinge joints are intentional.",
+            "styleAndCast": "Three layered rust/teal gates and blank-faced form retain angular paper construction and muted palette.",
+            "alpha": "Open gate windows, limb gaps and exterior are clear on both composites; short base shadows are localized.",
+            "framing": "All three gates, kick, wastebasket and loose-paper cue fit inside the frame."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/03-DDB-ATK-CORE-062.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Any-zone access plus a third-Attack draw supports a long sequence and Gold-zone coverage. It does not require three different zones, and that simplification avoids history beyond the existing attack count.",
+      "playChoicesAndCounterplay": "Reach the third actual Attack before expecting the refill; the draw does not require a Hit, while damage can still be defended in the chosen lane.",
+      "funAssessment": "Taking a three-stop tour before another assignment is a modest sequencing reward, not an obligation to invent a new zone-history condition.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-063",
+      "name": "Three-Stamp Roundhouse",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "493ead45d76b66e6d7a802b0c434728814db32f819ae41721ac1f98deddf8464",
+      "currentRules": "After this Attack resolves: give the opponent 1 Ink Blot; then give the opponent 1 Denied.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-063",
+        "name": "Three-Stamp Roundhouse",
+        "file": "redesign/attacks/art/063-art-v1.png",
+        "rawSha256": "7023d47cdf5b81f1b45ffcad3dec8bed9824ad0715cdf2852972d9dc71fef311",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice high kick, supporting leg, free fist and flat guard hand remain naturally connected.",
+            "styleAndCast": "Adult Alice and correct dummy face retained; extra dark footprint is an intentional ink mark, not altered eyes.",
+            "alpha": "Light/dark air around hanging medals and footwear is clear.",
+            "framing": "All three medals, rosette, shoes and dummy remain whole."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/10-DDB-ATK-CORE-063.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "One footprint plus Ink Blot and Denied makes the three-stamp concept legible using two established statuses. Both riders are small, capped and have different jobs.",
+      "playChoicesAndCounterplay": "Block immediate High damage, then address poison before Honor and choose which printed Focus gain absorbs Denied; neither rider disables card play.",
+      "funAssessment": "Two familiar paperwork consequences give a clear official-stamp joke without a custom resolver.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-064",
+      "name": "Shredder-Vortex Crescent",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "bfb676d513c9ed5407a3e6eba448182bcd3d82601cb061daacf97eff062708b2",
+      "currentRules": "As you play this: discard 1 card if able; then this strike gets +2 Power.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-064",
+        "name": "Shredder-Vortex Crescent",
+        "file": "redesign/attacks/art/064-art-v1.png",
+        "rawSha256": "be38f585e9cb5f4be556faf1f6b8881bf7def0d63494af7131dfa3496fddbdee",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Mandatory-if-able discard before +2 Power creates a waste-fed burst with clear syntax: the bonus still occurs if the hand is empty. It does not falsely claim the discard is a paid conditional cost.",
+      "playChoicesAndCounterplay": "Spend or preserve good cards before the kick; a late empty hand avoids the discard, while an earlier use may surrender a future play and gives no Bad Habit Focus.",
+      "funAssessment": "Feeding paperwork into an attack stream creates a tactile resource decision with one drawback and one payoff.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-065",
+      "name": "Paper-Storm Round Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "650f607606dbb6290e80bf6461a933a2270b6759b33b9a4c7ea11d51d186c925",
+      "currentRules": "After this Attack resolves: discard 1 card if able; then give the opponent 1 Scorch.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-065",
+        "name": "Paper-Storm Round Kick",
+        "file": "redesign/attacks/art/ddb-atk-core-065__art-v2.png",
+        "rawSha256": "078d5a91699a7014b80e53d327343fc47c5221323106ad4de647928f2147ec5e",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice kick and guard/fist attach naturally; planted ankle and wrist scale remain adult.",
+            "styleAndCast": "Alice face/iris eyes and correct dummy retained; curled paper strips are physical layered cardstock.",
+            "alpha": "Both composites clear between strips and papers; dark shadows stay under shoe/inbox/stand.",
+            "framing": "Full actor, burned-corner sheet, inbox and dummy."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/11-DDB-ATK-CORE-065.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The storm's mandatory-if-able discard is a genuine cost in card economy, not a benefit by itself. Its discard-engine/Kick role can be valid, but it needs support to compete with attacks that apply Scorch without losing another card.",
+      "playChoicesAndCounterplay": "Play it late to avoid discarding or choose a low-value sheet; the opponent can cleanse Scorch and defend the Mid strike normally.",
+      "funAssessment": "Throwing scattered forms into localized regret is thematic, though the feel of mandatory discard deserves testing.",
+      "balanceHypothesis": "Compare with ATK043 and ATK033 in real discard-payoff and ordinary Kick decks. The mandatory discard can make this less attractive; retain provisionally instead of awarding it an imaginary discard benefit or an untested price rebate.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-066",
+      "name": "Three-Copy Round Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "6afe35834129e9710bc189217b012813a355917fdb85fbe6ec9c21c4f23d1dd6",
+      "currentRules": "After this Attack resolves: give the opponent 1 Paper Cut; then gain 1 Barrier; then your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 5,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-066",
+        "name": "Three-Copy Round Kick",
+        "file": "redesign/attacks/art/066-art-v1.png",
+        "rawSha256": "ab22ceea0cfdccf36e3b25fe7b446fc6b22d2f6294c0e77edf62fab1a7453b4e",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Main form's round kick and guard pose are connected; miniature copy figures preserve the same joint construction.",
+            "styleAndCast": "All four dummy depictions keep round punched eyes and bent red mouth strips; physical copy sheets explain inset scenes.",
+            "alpha": "Actual backgrounds remain clear around the main figure and between physical copy sheets; no continuous stage or cloud.",
+            "framing": "Three inset sheets and complete main actor/target remain contained; lower sheet has a narrow clear margin."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/04-DDB-ATK-CORE-066.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Three small effects on a Rare give the three copies explicit jobs: tax their next attacks, protect you once, and set up your follow-up. The low printed Power pays for broad utility.",
+      "playChoicesAndCounterplay": "Use it before another Attack, watch Paper Cut/Barrier caps, and choose an Any lane; direct/status damage bypasses the single Barrier and the queued Power expires.",
+      "funAssessment": "One for each participant and the incident report is a satisfying compact toolbox showpiece.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-067",
+      "name": "Turn-the-Page Side Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "39c487d98ca1d2a02de4eb52531289879dd625e92a236b3a908012d0b6ea9080",
+      "currentRules": "As you play this: choose one: remove 2 Barrier from the opponent; or give the opponent 1 Wet Floor.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-067",
+        "name": "Turn-the-Page Side Kick",
+        "file": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+        "rawSha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
+        "status": "pending-independent-review"
+      },
+      "verdict": "clarify",
+      "reason": "The actual Barrier-removal/Wet Floor choice is coherent, but the archetype label 'Laminate Control' describes neither option. Correct the stale label without redesigning the card.",
+      "playChoicesAndCounterplay": "Choose stripping finite Barrier or reducing Character DEF/Speed through Wet Floor before combat; neither option ignores Armor or Guard.",
+      "funAssessment": "Turning a page of coverage is already expressed by useful anti-protection modes; the card needs an accurate deckbuilding label, not extra mechanics.",
+      "proposedReplacement": {
+        "archetypes": [
+          "Anti-Tank",
+          "Spill Setup"
+        ]
+      },
+      "compatibilityAssessment": "Metadata-only correction uses archetype labels already present in the supplied set. Rules, abilities, program, cost, physical tags, name, flavor and art stay unchanged; no new primitive or resolver.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-068",
+      "name": "Turnstile Side Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "9ef7980491d655c8dec8557d10a5782a02c4d4099b6e1e94cbe4880a77fad7f1",
+      "currentRules": "After this Attack resolves: if you have 1 or more Rush Order, your next Attack this turn gets +2 Power on its first strike.",
+      "currentCost": 3,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-068",
+        "name": "Turnstile Side Kick",
+        "file": "redesign/attacks/art/ddb-atk-core-068__art-v2.png",
+        "rawSha256": "26aae19c3c671f2409ff48a2fde23a23bc647421d90e0915498a8ca72fea01d0",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice card pinch, guard and straight kicking leg connect naturally; hidden hip segment behind turnstile is plausible.",
+            "styleAndCast": "Alice identity, angular costume and correct dummy face preserved; turnstile is physical equipment.",
+            "alpha": "Actual light/dark gaps through turnstile bars and beside body are clean.",
+            "framing": "Complete turnstile, hanging envelope, actor and dummy."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/12-DDB-ATK-CORE-068.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Rush Order gating a +2 next-Attack bonus makes the turnstile a cheap Haste bridge rather than another unconditional burst. The status is checked after the kick as printed.",
+      "playChoicesAndCounterplay": "Hold Rush Order and a separate follow-up Attack; without either, the setup has little value, and a prepared strike remains defendable.",
+      "funAssessment": "Tapping a pass to send the next attack through is intuitive shared-status synergy.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-069",
+      "name": "Staple-Lifter Uppercut",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b71d5fa85c1615bb9b88d8d6b59ea1b43707e2294072cbedfe79ad6c9d2eb81d",
+      "currentRules": "As you play this: remove 1 Paper Cut from yourself; then remove 2 Ink Blot from yourself.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-069",
+        "name": "Staple-Lifter Uppercut",
+        "file": "redesign/attacks/art/ddb-atk-core-069__art-v2.png",
+        "rawSha256": "c5ce0c2ca05ba9e4936565115ec4c3735ee837e1bda3705d31b176c2552df025",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Two typed cleanses give the uppercut a useful anti-status loadout. Paper Cut's play tax occurs before this removal, so it helps later attacks rather than retroactively canceling the initial loss.",
+      "playChoicesAndCounterplay": "Use it before further attacks when carrying two Paper Cut or Ink Blot; it clears neither Scorch nor all status types and still exposes a High strike to defense.",
+      "funAssessment": "Removing fasteners before raising an objection is recognizable even though the mechanical cleanse uses Paper Cut/ink instead of an illegal post-declaration Stapled removal.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-070",
+      "name": "Raised-Exception Elbow",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "53bbf6d6c7678c4bf2eda9b8da7bd5c4b839b47ea043495f0789169b5f868ff6",
+      "currentRules": "As you play this: if the opponent has 1 or more Rush Order, remove 1 Rush Order from the opponent.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-070",
+        "name": "Raised-Exception Elbow",
+        "file": "redesign/attacks/art/070-art-v1.png",
+        "rawSha256": "5a4ee675f64f808a1d35738a6ef245dc6b9ec1d286c68632b6913a19bf1be355",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "A Power-3 elbow that removes opposing Rush Order is a clear answer to Speed/delayed-draw setup. Conditional removal checks the visible token and needs no one-off cancellation code.",
+      "playChoicesAndCounterplay": "Choose a token-bearing target; removing it cancels only an unused queued draw, never takes back a card already received or reorders locked initiative.",
+      "funAssessment": "Raising a pointed exception to expedited service makes a useful, concise counter-card.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-071",
+      "name": "Caster-Wheel Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b8990ab0522498ea2bd72f240ecd9d9afbca865f754501e76993bb9e0abeba04",
+      "currentRules": "As you play this: if the opponent has 1 or more Wet Floor, this strike gets +2 Power.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-071",
+        "name": "Caster-Wheel Kick",
+        "file": "redesign/attacks/art/071-art-v1.png",
+        "rawSha256": "fa9f5bd3a9ee785f98390244b3b91f97195fdc860754fd198c3ba23bfd33eba5",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "High kicking leg extends from the hip; standing leg and two arms connect cleanly; no human fingers on form.",
+            "styleAndCast": "Blank oval head, paper gi, round-eyed dummy and layered gate/ribbon motifs follow the approved cast/material language.",
+            "alpha": "Dark and light composites are clear between sweeping strips and caster; shadows concentrate at contact points.",
+            "framing": "Raised foot, attention wedges, caster rings and stand are fully visible."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/05-DDB-ATK-CORE-071.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A High +2-Power payoff for an already-wet opponent gives spill decks a straightforward finisher. It checks Wet Floor at declaration and does not require remembered earlier hits.",
+      "playChoicesAndCounterplay": "Seed the floor before the kick; a dry target removes the bonus, while Guard and Armor still matter even against the reduced Character DEF.",
+      "funAssessment": "Furniture rotating into full-circle feedback is a clear setup/payoff joke.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-001",
+      "name": "Toaster Uppercut",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "df859d1bcc3f918700f94c3582f7aba9215f83f17577f99aced4d4bc643ac1e4",
+      "currentRules": "On Hit: give the opponent 2 Scorch.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-PPR-001",
+        "name": "Toaster Uppercut",
+        "file": "redesign/attacks/art/p001-art-v1.png",
+        "rawSha256": "5ec88213e049ed22f6b1adb6f5c0623c52f2e1255d4e8869ac96d2c9688fb622",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice uppercut fist, free fist and adult stance have credible connections and thumbs.",
+            "styleAndCast": "Alice and correct dummy face retained; toaster and flying sheets use angular tactile paper rendering.",
+            "alpha": "Actual composites clear around toaster, flight strips and sheets; no cloud.",
+            "framing": "Whole actor, toaster, paper sheets and stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/13-DDB-ATK-PPR-001.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A small Power-1 uppercut threatening two Scorch stacks is a deliberate hit-dependent burn supplier. The low strike floor makes setup and support relevant.",
+      "playChoicesAndCounterplay": "Use Weapon/ATK/setup support to connect; High Guard can deny both heat stacks, and cleanse answers later burn ticks.",
+      "funAssessment": "A toaster lightly browning an appeal is memorable without additional effects.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-002",
+      "name": "Cold Storage Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c740a8a8d736015f8ea8793f410f519be0752dfe31a18a7a1ca8115164a8493f",
+      "currentRules": "After this Attack resolves: give the opponent 1 Laminate. On Hit: if the opponent has 1 or more Wet Floor, draw 1 card. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-PPR-002",
+        "name": "Cold Storage Kick",
+        "file": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+        "rawSha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Delayed Laminate application correctly avoids this attack tearing its own new sleeve. The separate Wet-Floor On-Hit draw gives the low-power kick a real spill-combo reward.",
+      "playChoicesAndCounterplay": "Set Wet Floor and land the Low hit for the card; the sleeve arrives afterward, obeys its reapply lock, and can be torn or removed normally.",
+      "funAssessment": "Cold storage slowing momentum and rewarding an icy/slippery setup fits the office fantasy through existing statuses.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-003",
+      "name": "Laminate Ripper",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "5f45f24075caef431fd797a47ac7c5beb34b62ca8e3bfb243e8aa1b460d0ebb2",
+      "currentRules": "As you play this: if the opponent has 1 or more Laminate, this strike gets +2 Power.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-PPR-003",
+        "name": "Laminate Ripper",
+        "file": "redesign/attacks/art/p003-art-v1.png",
+        "rawSha256": "7d5813c4b92e95716204851134c044023fef9ec92dd5735b7ca62a5ecee31c77",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice extended flat palm and free fist have connected aligned wrists; adult legs remain natural.",
+            "styleAndCast": "Alice and dummy retain identity. Translucent torn laminate is bounded physical material, not a new stage.",
+            "alpha": "Light/dark background clear outside exact laminate/strip silhouettes; internal milky highlights are material.",
+            "framing": "Whole actor, both torn laminate strips and dummy."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/14-DDB-ATK-PPR-003.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Checking Laminate before the strike makes the ripper a valid payoff rather than dead On-Hit detection of an already-torn token. The normal tear rule supplies the rest.",
+      "playChoicesAndCounterplay": "Attack an already-sleeved target for Power 4; a dry/cleansed target has no bonus, and a Block can prevent the normal tear payoff.",
+      "funAssessment": "Ripping protective film is naturally expressed by a stronger hit against that film.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-004",
+      "name": "Appeal Rejected",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0f67864c02cf798712c89b9553e8a67d3dccce7ff8554368ed32820304ffc40e",
+      "currentRules": "After this Attack resolves: give the opponent 1 Denied; then your next Attack this turn gets +2 Power on its first strike.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-PPR-004",
+        "name": "Appeal Rejected",
+        "file": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+        "rawSha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Guaranteed Denied plus +2 next-Attack Power makes a rejected appeal a useful pressure/setup tool. Its own strike stays Power 2 and the follow-up requires another card.",
+      "playChoicesAndCounterplay": "Keep a second Attack available; the opponent can still guard both strikes and choose which printed Focus gain takes Denied's reduction.",
+      "funAssessment": "Filing a stronger appeal after rejection creates a satisfying two-step turn.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-005",
+      "name": "Sharp Memo",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0ba9e2fe9d10423a17eb5b39d25832f1d6fe5b80008ac2f7136b901a31b8017a",
+      "currentRules": "After this Attack resolves: give the opponent 1 Paper Cut. On Hit: if this is your first Attack this turn, discard 1 card if able; then draw 1 card. Once per turn.",
+      "currentCost": 3,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-PPR-005",
+        "name": "Sharp Memo",
+        "file": "redesign/attacks/art/ddb-atk-ppr-005__art-v2.png",
+        "rawSha256": "f0fac30c6e31d36b919c57201ad19f368ae21ab24b7c60c9ff172badd83792c0",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice pinch holds rectangular paper with credible hidden fingers; other guard and stance are connected.",
+            "styleAndCast": "Adult Alice/iris-white eyes and approved dummy face retained; angular paper/gi depth matches.",
+            "alpha": "Both backgrounds clean around hand, notched card and split tray.",
+            "framing": "Complete card, fingers, split tray, actor and stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/15-DDB-ATK-PPR-005.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A guaranteed Paper Cut seed with first-Attack On-Hit blind cycling is a compact mixed opener. Three total instructions across two abilities remain within the authored per-ability budget.",
+      "playChoicesAndCounterplay": "Lead with it and connect for the discard-before-draw sequence; a Block denies cycling but not the later finite cut.",
+      "funAssessment": "A sharp memo reaching both the recipient's knuckles and the sender's paperwork is clear office comedy.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-006",
+      "name": "Slip Sweep",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4b0b4d4b676a3db905b0e741a72581993be0507a7c98165cf8600ef7b5e30095",
+      "currentRules": "As you play this: choose one: give the opponent 1 Wet Floor; or your next Attack this turn gets +2 Power on its first strike.",
+      "currentCost": 3,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-PPR-006",
+        "name": "Slip Sweep",
+        "file": "redesign/attacks/art/p006-art-v1.png",
+        "rawSha256": "b7b19675fc5082946572bf52b91c13618af4045d13f172f09a48c6f4eb69e9fa",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Wet Floor now versus +2 Power on the next Attack is a real tactical split on a cheap weak sweep. It offers setup choices without copying effects or creating movement exceptions.",
+      "playChoicesAndCounterplay": "Choose immediate Character DEF/Speed pressure or a later burst; the banked modifier requires another Attack before Hide, while Armor/Guard remain answers.",
+      "funAssessment": "Giving physics or payroll the credit makes the two modest routes memorable.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-007",
+      "name": "Photocopier Jam",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "5792f5f0f5c2d95f1187e18868f6e0f916069149cd696b9f19263d4db191770a",
+      "currentRules": "On Hit: give the opponent 1 Denied; then give the opponent 1 Crumpled.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-PPR-007",
+        "name": "Photocopier Jam",
+        "file": "redesign/attacks/art/ddb-atk-ppr-007__art-v3.png",
+        "rawSha256": "6b7dc07f7db64037a5ab5c3fe51aad8777e2f8f8825f16b4806b72650fc3a466",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice extended palm and free guard connect naturally; adult lunge joints remain credible.",
+            "styleAndCast": "Alice and approved dummy face preserved; copier uses restrained cardstock geometry.",
+            "alpha": "Corrected selected version has clean actual light/dark air around copier lid and limbs; no gray cloud.",
+            "framing": "Whole actor, dummy, copier and jammed sheets."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/16-DDB-ATK-PPR-007.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "On-Hit Denied and Crumpled turn a successful jam into economy pressure plus a later damage opening. Neither status is incorrectly read after this hit consumes an older token.",
+      "playChoicesAndCounterplay": "Block the Mid strike to deny the new jam, or cleanse the two small statuses; plan later attacks to exploit Crumpled rather than treating it as added damage now.",
+      "funAssessment": "A jam crumpling forms and delaying payment is a coherent pair of familiar consequences.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-008",
+      "name": "Overnight Delivery Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "015e09ce8b4ffbb866c4fb3fc98f0d4d085ffde314c3c8c3874c796d030bff4b",
+      "currentRules": "On Hit: if you have 1 or more Rush Order, draw 2 cards; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+      "currentCost": 5,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-PPR-008",
+        "name": "Overnight Delivery Kick",
+        "file": "redesign/attacks/art/p008-art-v1.png",
+        "rawSha256": "4286f5e0cff136937f2e83551084f15f8aed9dcda6fa1f2cc1759872b88471f0",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Rush Order plus a successful High hit earns a Rare two-card delivery and one follow-up Power. Two visible gates justify a larger payoff without automatic cheap draw.",
+      "playChoicesAndCounterplay": "Acquire Rush Order first and connect; a High Block prevents the whole rider, while failure to find a further Attack wastes the queued Power.",
+      "funAssessment": "Signing for an overnight delivery after impact supports a satisfying sequence-extension showpiece.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-009",
+      "name": "Crumple Zone",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "08f83fce74d9312f5318899793e87e5470d2b85a668df1d3ab87dbc4f7fa569c",
+      "currentRules": "After this Attack resolves: give the opponent 2 Crumpled.",
+      "currentCost": 3,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-PPR-009",
+        "name": "Crumple Zone",
+        "file": "redesign/attacks/art/ddb-atk-ppr-009__retained-art-v1.png",
+        "rawSha256": "67c3530b5362206a81e772ca2b0f7c7cc5ee18bd73d516a177fc1ca61596dd9d",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice sheet grip and guard are connected; side kick and planted leg have natural joints.",
+            "styleAndCast": "Adult Alice/iris eyes and correct dummy face retained; folded sheet corners remain paper.",
+            "alpha": "Actual light/dark gaps beside sheet and kick are clean.",
+            "framing": "Whole actor, held sheet, crumpled dummy corner and stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/17-DDB-ATK-PPR-009.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Power 1 deliberately buys two guaranteed Crumpled stacks for a later hit. A simple setup supplier is useful and does not need another mode.",
+      "playChoicesAndCounterplay": "Follow with an attack that can already reach positive pre-Barrier damage; Crumpled cannot push a zero result into a Hit, and its cap prevents indefinite accumulation.",
+      "funAssessment": "Paper folding before confidence folds makes the delayed payoff easy to grasp.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-010",
+      "name": "Paper Shredder",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "792ef18f27c3237dfecc39f83cce92e5e1163eaa630b8c2ffb9be01364a4347a",
+      "currentRules": "As you play this: if the opponent has 1 or more Crumpled, this strike gets +1 Power. After this Attack resolves: give the opponent 1 Paper Cut.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-PPR-010",
+        "name": "Paper Shredder",
+        "file": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+        "rawSha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Crumpled gives the shredder a visible Power gate and the delayed Cut works through a Block.",
+      "playChoicesAndCounterplay": "Set up Crumpled before the swing. Guard still answers the strike and the target can cleanse the Cut.",
+      "funAssessment": "Shredding an already crumpled file gives familiar statuses a distinct sequence.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-011",
+      "name": "Footnote Feint",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "2475192a8e5bd2499363ff228d9ab4c5bac14d7e622fc3acc1ee12f009a78a35",
+      "currentRules": "As you play this: if you have 4 or more cards in hand, this strike gets +1 Power. After this Attack resolves: give the opponent 1 Ink Blot.",
+      "currentCost": 3,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-PPR-011",
+        "name": "Footnote Feint",
+        "file": "redesign/attacks/art/ddb-atk-ppr-011__art-v2.png",
+        "rawSha256": "7ab9cb48e34f56693c682846a7b629161a9a91db837782961319267f434757db",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The large-hand bonus gives this weak feint an opener role, with Ink Blot arriving after the strike.",
+      "playChoicesAndCounterplay": "Lead while the hand is full, or use it late for disruption alone. The defender can still Block the small hit.",
+      "funAssessment": "The modest strike hides a useful ink stain.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-012",
+      "name": "Recycling Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "af74d56d7460248c9dab9bd0aaa1876aba99791e93750bea3f08cee6d8648920",
+      "currentRules": "After this Attack resolves: you may destroy up to 1 Junk from your discard.",
+      "currentCost": 3,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-PPR-012",
+        "name": "Recycling Kick",
+        "file": "redesign/attacks/art/ddb-atk-ppr-012__art-v2.png",
+        "rawSha256": "ac9153733141480f81ba2456d1b9d604f44a1799f8e549a950dd7b8ab93891b3",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "A Low probe and optional discard-pile Junk destruction give a narrow but direct cleanup payoff.",
+      "playChoicesAndCounterplay": "Buy when Junk is a genuine deck problem. Blocking the kick leaves the cleanup intact, while an empty discard removes the rider.",
+      "funAssessment": "Making a filed mistake useful is an apt small reward.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-001",
+      "name": "Caster-Lock Sweep",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "8fd1add34682f058d9a313d5294364ad792286fe7c8289843004dcc7449395bf",
+      "currentRules": "If the target has no Feet Armor equipped, this strike has Piercing 1. On Hit, exhaust their Feet Armor, if any.",
+      "currentCost": null,
+      "currentZone": "Low",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The sweep punishes bare Feet with Piercing and can exhaust equipped Feet on a Hit. Passive Armor remains.",
+      "playChoicesAndCounterplay": "Bring matching Defense and weigh whether an equipped active effect is worth using before the Boss turn.",
+      "funAssessment": "The caster brake carries a legible prep-and-payoff joke.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-002",
+      "name": "Ceiling-Fan Incident",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "860ef290cff8fc8b335cc98bb5bf893b1018f6b4d994bff1e44899963f676451",
+      "currentRules": "A Defense card played against this strike gets -1 Guard (floor 0). If no Defense card is played, this strike gets -1 Power.",
+      "currentCost": null,
+      "currentZone": "High",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The fan shaves played Guard but loses Power into a no-card defense, creating an unusual defense threshold.",
+      "playChoicesAndCounterplay": "Compare passive total against the Power loss before committing Defense. Strong Guard can still be worth spending.",
+      "funAssessment": "The overhead hazard makes the usual reflex to play a card an interesting calculation.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-003",
+      "name": "Belt-Loop Eviction",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a78148186f7b7e23b1b9f7b8ef37ef26e247d8e92f2744ad7396e1532b397a77",
+      "currentRules": "If the target has both Hands occupied, this strike gets +1 Attack Power. On Hit, exhaust their equipped Accessory, if any.",
+      "currentCost": null,
+      "currentZone": "Mid",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Occupied Hands feed the belt-check Power bonus, while the Accessory rider pressures a separate slot only on Hit.",
+      "playChoicesAndCounterplay": "Manage loadout greed and block to keep the Accessory available. Exhaustion leaves its passive contribution intact.",
+      "funAssessment": "A fully loaded fighter feels the cost of carrying all that gear.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-004",
+      "name": "Duplicate-Form Press",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4741080471658d3108b98540ee39ec41d3ba7dc21cfcadeeda0a233434e668ae",
+      "currentRules": "On declaration, if the target's controller has at least 6 cards in hand, this strike gets +2 Attack Power.",
+      "currentCost": null,
+      "currentZone": "Mid",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Declaration locks the six-card threshold, so the press is a readable ambush on enlarged hands.",
+      "playChoicesAndCounterplay": "Watch hand size going into the Boss Turn and hold Mid Guard if the draw engine puts you over the threshold.",
+      "funAssessment": "A thick packet making a bigger target is an effective visual explanation.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-005",
+      "name": "Archive-Lid Guillotine",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "97ea5fcedda9dc2f6d508bef4517a5b80c706ca1baaff9a2406967ca79c21436",
+      "currentRules": "If the face-up Boss Guard protects High, this strike gets +1 Attack Power. After this strike resolves, discard the face-up Boss Guard, if any.",
+      "currentCost": null,
+      "currentZone": "High",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The High check and automatic Guard loss pair a stronger outgoing hit with a predictable opening on the Boss.",
+      "playChoicesAndCounterplay": "Calculate the extra Power from public Guard, then exploit the exposed Boss with a legal follow-up.",
+      "funAssessment": "The cabinet lid has a satisfying mechanical reason to move.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-006",
+      "name": "Loading-Dock Landslide",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "77377f92819bbb07e85e8e29cb46f5adaddd87d37a6ec3660b6b301e805bb0d0",
+      "currentRules": "This strike deals at most 3 damage before Barrier. On Hit, the target's controller discards 1 card from hand, if able.",
+      "currentCost": null,
+      "currentZone": "Low",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The pre-Barrier cap lets the landslide threaten hand disruption without unlimited raw damage.",
+      "playChoicesAndCounterplay": "Block the Hit to protect your hand, or budget for the capped damage and choose a disposable card.",
+      "funAssessment": "Boxes stopping at knee height makes the cap easy to remember.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-007",
+      "name": "Rubber-Stamp Halo",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "f4d2ebcc4e9e71e6d389de0a9e3b0a1682f892b3b439d728cfb88b900edc81d4",
+      "currentRules": "On Hit, apply Denied (cap 1) to the target. Their next positive own-turn printed Focus gain is reduced by 1, then the token is removed. Bonus Focus is unaffected. Expires at their controller's next-turn Hide.",
+      "currentCost": null,
+      "currentZone": "High",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Denied is a compact economy rider even on a small Boss strike. The recorded fighter must survive to carry it.",
+      "playChoicesAndCounterplay": "Block High or plan which positive printed Focus gain absorbs the loss. Bonus Focus stays available.",
+      "funAssessment": "Putting approval just out of reach suits a one-use tax.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-008",
+      "name": "Parking-Meter Punt",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "edff49732ec81df7d72e1ded1dd80944df136bc7602d6991d3c9a5211c3443a5",
+      "currentRules": "On Hit, the target's next paid Market purchase this round costs +1 Focus after discounts. Minimum final cost 1. One surcharge per player from this card; paying it or reaching Honor removes it.",
+      "currentCost": null,
+      "currentZone": "Low",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The parking tax singles out the next paid Market acquisition and has a round deadline.",
+      "playChoicesAndCounterplay": "Block Low, make the smallest useful paid purchase, or let Honor expire the charge. Free gains and learning remain paths around it.",
+      "funAssessment": "A parking meter charging once before the round turns gives a clear nuisance to solve.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-009",
+      "name": "Raised-Floor Collapse",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "1c68dadd8189ce8a4515debb4505cb4647c62c4ab258c28d08cd714afcbd76e8",
+      "currentRules": "Ignore Guard granted by Ongoing effects for this strike. Character DEF, matching Armor, and the Guard of a Defense card played against this strike still apply.",
+      "currentCost": null,
+      "currentZone": "Low",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Raised-Floor Collapse bypasses only ongoing Guard, preserving the usual character, Armor and hand defenses.",
+      "playChoicesAndCounterplay": "Equipment and a Low Defense still answer it. Ongoing-Guard builds must keep an alternate defense line.",
+      "funAssessment": "The leased floor defeating a barricade has clear stakes because defenses remain available.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-010",
+      "name": "Eight-Hour Mandatory Meeting",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a12b41ddae61c61c39413f34f491a78e9753784a957d79b22844a83058a8c600",
+      "currentRules": "On Hit, the target's controller may discard 1 card from hand. If they do not, that fighter cannot make a Reversal before the next Honor.",
+      "currentCost": null,
+      "currentZone": "Mid",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Trading a hand card for the ability to Reverse before Honor is a meaningful cost on a successful Hit.",
+      "playChoicesAndCounterplay": "Block the strike, then value the discard against your actual remaining Reversal windows. The empty-handed choice is forced.",
+      "funAssessment": "Keeping or filing an objection captures the meeting joke in one decision.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-011",
+      "name": "Wet-Paint Hopscotch",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "1446ab0932b8bc8181ff4731b5970519636d8ec7375099a39d72686b4b524ba1",
+      "currentRules": "On declaration, if the target's controller has spent Tempo this round, this strike gets +2 Attack Power.",
+      "currentCost": null,
+      "currentZone": "Low",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "A public Tempo-spend flag gives this Low strike a distinct target-selection pattern with no hidden check.",
+      "playChoicesAndCounterplay": "Judge whether early Tempo is worth exposing the extra Power, or save a low response for the attack.",
+      "funAssessment": "Wet footprints neatly explain how an earlier sprint matters.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-012",
+      "name": "Triplicate Impact Notice",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a307834a1393b6b1f2d7d9c12fd59218765a5029937de9d9bb6f760e0ae215b7",
+      "currentRules": "On Hit, the target's controller reveals their hand and discards 1 Defense from it, if able. They choose which Defense.",
+      "currentCost": null,
+      "currentZone": "Mid",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The full-hand reveal plus defender-chosen Defense discard gives Mid protection a concrete reason to be used now.",
+      "playChoicesAndCounterplay": "Block the Hit or accept revealing the hand and choose which Defense to lose. A hand without Defense still gives away information.",
+      "funAssessment": "Triplicate paperwork fits the reveal, although the reveal is the most intrusive part.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-013",
+      "name": "Delivery-Window Body Check",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "17fb8f356bc3fd856320bd921479960d645cc2052df29ca0d3be98b6a8de021e",
+      "currentRules": "On declaration, if the target's controller has not begun a turn this round, this strike gets +2 Attack Power.",
+      "currentCost": null,
+      "currentZone": "Mid",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The before-Initiate gate pressures late-turn seats in a visible and specific way.",
+      "playChoicesAndCounterplay": "Keep Mid defense for the round's first Boss exchange if your turn comes late. Once Initiate begins, the bonus is gone.",
+      "funAssessment": "An early delivery works as a surprise without hidden bookkeeping.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-014",
+      "name": "Queue-Rope Sweep",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "bd74972ab794e30eb2ef360b36605ab84b4f78e0c8d62497aaea5436df81eb85",
+      "currentRules": "On Hit, the target cannot voluntarily tag at their controller's next Initiate. Remove this restriction after that Initiate.",
+      "currentCost": null,
+      "currentZone": "Low",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The rope lock targets voluntary Initiate tag for one window and preserves forced KO replacement.",
+      "playChoicesAndCounterplay": "Block Low if the planned tag matters, or use another legal tag timing. The marker still expires if the fighter moves to bench.",
+      "funAssessment": "A short failed-escape story makes a constrained tag lock tolerable.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-015",
+      "name": "Floor-Plan Guillotine",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "1710049dc7554aa8835b34a8cb0ea5cd6b1adf38dc0038688f94dd493d3e608a",
+      "currentRules": "If the previous Boss Attack this Boss Turn was declared High, this strike gets +2 Attack Power. Otherwise, it has Piercing 1.",
+      "currentCost": null,
+      "currentZone": "Low",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The previous Boss Attack's declared zone creates a readable pattern with a useful fallback branch.",
+      "playChoicesAndCounterplay": "Track the visible High declaration and budget Guard for the raw Power branch. Piercing changes the value of a narrow margin on the other branch.",
+      "funAssessment": "The feint from ceiling to floor feels earned by remembering one public event.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-016",
+      "name": "Meteorology Stapler",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3e69c8d4083acb45ea9c7d803447397b717ca1d8d4eb9eb1127af31f1350be79",
+      "currentRules": "After this strike resolves, the Boss gets -1 DEF until the next Honor (minimum 0). This penalty does not stack across copies.",
+      "currentCost": null,
+      "currentZone": "High",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The post-strike DEF drop applies through a Block and offers the target a public Reversal opening.",
+      "playChoicesAndCounterplay": "Preserve a Reversal for the new opening or attack before Honor. Copies refresh the window without compounding the drop.",
+      "funAssessment": "The strong overhead swing visibly leaves the Boss exposed.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-BAT-CORE-017",
+      "name": "Parallel-Track Roundhouse",
+      "type": "Boss Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "ca2888cdf12504516cb2f675b481ebf8762f3aba200f2ccd256eca391a24fe69",
+      "currentRules": "On Hit, deal 1 direct damage to each other active player fighter. Benched fighters are unaffected.",
+      "currentCost": null,
+      "currentZone": "Mid",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The parallel hit reaches other active fighters, giving the direct rider a multiplayer identity.",
+      "playChoicesAndCounterplay": "The target can guard Mid to prevent the spillover. Benches and solo play naturally reduce the impact.",
+      "funAssessment": "The train joke reads as simultaneous table pressure, with much less spectacle in solo.",
+      "balanceHypothesis": "Compare effective draw strength in solo and multiplayer. The Hit rider has no recipient at a one-player table.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    }
+  ]
+}

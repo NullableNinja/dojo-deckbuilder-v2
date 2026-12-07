@@ -1,0 +1,1058 @@
+{
+  "reviewer": "B",
+  "proposals": [
+    {
+      "proposalId": "B-051-CHOICE-TIMING",
+      "catalogId": "DDB-ATK-CORE-051",
+      "kind": "optional-standardization-retune",
+      "reason": "Move a useful mode choice from Hit resolution to declaration, as requested by the writing guide. This removes the Hit gate and thus changes counterplay; it is an untested standardization proposal, not a proven runtime defect.",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "replacementModel": {
+        "id": "PF-A051",
+        "sourceCatalogId": "DDB-ATK-CORE-051",
+        "name": "Second Opinion Straight",
+        "type": "Attack",
+        "cost": 4,
+        "focus": 1,
+        "power": 2,
+        "zone": "Mid",
+        "timing": "Yell; normal Reversal rules apply",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
+        "rules": "As you play this: choose one: remove 2 Ink Blot from yourself; or draw 1 card. Once per turn.",
+        "flavor": "The first opinion recommended a different fist.",
+        "artBrief": "A second-opinion straight is paired with two blank medical-office forms and a small blotting cloth, showing a choice between a fresh form and wiping one ink spot. Preserve the existing illustration-only cast (ILL-ALICE, ILL-BOB), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+        "artCastIds": [
+          "ILL-ALICE",
+          "ILL-BOB"
+        ],
+        "artMode": "scene",
+        "tags": [
+          "Punch",
+          "Hand",
+          "Draw"
+        ],
+        "archetypes": [
+          "Status Recovery",
+          "Draw"
+        ],
+        "decision": "Choose a second opinion before the strike: remove two existing Ink Blot stacks or draw one new option.",
+        "weakness": "The cleanse is situational; a second copy this turn grants no second choice.",
+        "ruling": "Reviewer B proposed replacement: resolve the printed shared operations in their named windows. Preserve scenario target selection and recorded-target ownership. Compile through the shared choice adapter. Test choice before responses, both modes, Ink Blot cap/partial removal and copy-shared once-per-turn limit.",
+        "example": "With two Ink Blot, choose removal as the Attack is declared; while clean, choose draw instead.",
+        "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
+        "artFile": "ddb-atk-core-051__art-v2.png",
+        "reviewStatus": "Reviewer B unintegrated proposal; parent reconciliation and engine tests pending.",
+        "sourceCategory": "Attack",
+        "effectProgram": [
+          {
+            "action": "choice",
+            "target": "self",
+            "options": [
+              {
+                "label": "remove 2 Ink Blot from yourself",
+                "costs": [],
+                "effects": [
+                  {
+                    "action": "removeStatus",
+                    "target": "self",
+                    "amount": 2,
+                    "status": "Ink Blot"
+                  }
+                ]
+              },
+              {
+                "label": "draw 1 card",
+                "costs": [],
+                "effects": [
+                  {
+                    "action": "draw",
+                    "target": "self",
+                    "amount": 1
+                  }
+                ]
+              }
+            ],
+            "id": "shared-ability-1",
+            "trigger": "onAttackDeclared",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            }
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "identityFooter": "COMBAT V3 PLAYTEST",
+        "parentReviewPending": false,
+        "artNeedsRevision": true,
+        "runtimeNotes": [
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks.",
+          "Reviewer B proposal, not an implementation claim. Parent validates shared operations, bindings and interaction in engine trials. No catalog-specific resolver is authorized."
+        ],
+        "designAssessment": "Individually authored v3 costs, stat line, timing, finite resource exchange and counterplay; retained the illustrated core when appropriate.",
+        "plannedArtBrief": "A second-opinion straight is paired with two blank medical-office forms and a small blotting cloth, showing a choice between a fresh form and wiping one ink spot. Preserve the existing illustration-only cast (ILL-ALICE, ILL-BOB), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+        "plannedArtCastIds": [
+          "ILL-ALICE",
+          "ILL-BOB"
+        ],
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "approvedPrototype": false,
+        "rail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "sourceFields": {
+          "sourceCatalogId": "DDB-ATK-CORE-051",
+          "name": "Second Opinion Straight",
+          "type": "Attack",
+          "cost": 4,
+          "focus": 0,
+          "timing": "Yell; normal Reversal rules apply",
+          "zone": "Mid",
+          "power": 2,
+          "rules": "After this resolves, choose: remove 1 Ink Blot from yourself; or, only on Hit, look at up to 2 top cards without reshuffling, take 1 into hand and bottom the rest.",
+          "flavor": "The first opinion recommended a different fist.",
+          "tags": [
+            "Punch",
+            "Hand",
+            "Ink Answer",
+            "Selection"
+          ],
+          "archetypes": [
+            "Deck Selection",
+            "Status Recovery"
+          ],
+          "triggerLabel": "AFTER RESOLUTION",
+          "limitLabel": "PER ACTUAL CARD PLAY"
+        },
+        "mechanicsReviewPending": false,
+        "artReused": false,
+        "artAcceptance": "Compared with approved original: Alice/Bob adult identities, straight punch and two-form selection scene retained. Added one small ink-marked blotting cloth on the sleeve edge for cleansing; no anatomy or style changes.",
+        "artSource": "included image_gen edit",
+        "artVersion": "ddb-atk-core-051__art-v2.png",
+        "fullRail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "chooseOne",
+                "target": "self",
+                "options": [
+                  {
+                    "verb": "removeStatus",
+                    "amount": 2,
+                    "target": "self",
+                    "status": "Ink Blot"
+                  },
+                  {
+                    "verb": "draw",
+                    "amount": 1,
+                    "target": "self"
+                  }
+                ]
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/02-attacks-051-ppr012-defenses-001-017.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1.7,
+              "conditionFactor": 1,
+              "total": 1.7
+            }
+          ],
+          "total": 3.7,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 Power + (max(2 remove x 1 x 0.6, 1 draw x 1) + 0.5 choice) = 3.7 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
+      },
+      "replacementEditionCard": {
+        "catalogId": "DDB-ATK-CORE-051",
+        "id": "PF-A051",
+        "name": "Second Opinion Straight",
+        "cardType": "Technique",
+        "subtype": "Attack",
+        "designType": "Attack",
+        "fpCost": 4,
+        "rarity": "Common",
+        "focusValue": 1,
+        "zone": "Mid",
+        "timing": "Yell; normal Reversal rules apply",
+        "stats": {
+          "Attack Power": "2"
+        },
+        "rail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Punch",
+          "Hand",
+          "Draw"
+        ],
+        "archetypes": [
+          "Status Recovery",
+          "Draw"
+        ],
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "ONCE / TURN",
+        "rulesText": "As you play this: choose one: remove 2 Ink Blot from yourself; or draw 1 card. Once per turn.",
+        "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
+        "flavorText": "The first opinion recommended a different fist.",
+        "decision": "Choose a second opinion before the strike: remove two existing Ink Blot stacks or draw one new option.",
+        "weakness": "The cleanse is situational; a second copy this turn grants no second choice.",
+        "ruling": "Reviewer B proposed replacement: resolve the printed shared operations in their named windows. Preserve scenario target selection and recorded-target ownership. Compile through the shared choice adapter. Test choice before responses, both modes, Ink Blot cap/partial removal and copy-shared once-per-turn limit.",
+        "example": "With two Ink Blot, choose removal as the Attack is declared; while clean, choose draw instead.",
+        "art": {
+          "file": "ddb-atk-core-051__art-v2.png",
+          "castIds": [
+            "ILL-ALICE",
+            "ILL-BOB"
+          ],
+          "mode": "scene",
+          "needsRevision": true
+        },
+        "edition": "second-printing"
+      },
+      "replacementEffectProgram": [
+        {
+          "action": "choice",
+          "target": "self",
+          "options": [
+            {
+              "label": "remove 2 Ink Blot from yourself",
+              "costs": [],
+              "effects": [
+                {
+                  "action": "removeStatus",
+                  "target": "self",
+                  "amount": 2,
+                  "status": "Ink Blot"
+                }
+              ]
+            },
+            {
+              "label": "draw 1 card",
+              "costs": [],
+              "effects": [
+                {
+                  "action": "draw",
+                  "target": "self",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "id": "shared-ability-1",
+          "trigger": "onAttackDeclared",
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          }
+        }
+      ],
+      "costCheck": {
+        "base": 0,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1.7,
+            "conditionFactor": 1,
+            "total": 1.7
+          }
+        ],
+        "total": 3.7,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 Power + (max(2 remove x 1 x 0.6, 1 draw x 1) + 0.5 choice) = 3.7 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "parentValidationPlan": "Compile through the shared choice adapter. Test choice before responses, both modes, Ink Blot cap/partial removal and copy-shared once-per-turn limit.",
+      "preserved": [
+        "catalogId",
+        "name",
+        "flavor",
+        "existing art",
+        "Power",
+        "zone",
+        "focus/cost where present"
+      ],
+      "newVocabulary": [],
+      "newSingleCardCustomResolver": false,
+      "testedFun": false,
+      "testedBalance": false,
+      "parentIntegrationOnly": true
+    },
+    {
+      "proposalId": "B-BAT001-CASTER",
+      "catalogId": "DDB-BAT-CORE-001",
+      "kind": "boss-rider-retune",
+      "reason": "Replace an almost inert forced Feet Armor exhaust with a visible, capped mobility/DEF consequence. The current item pool has no exhaust/ready abilities; The Rebooter provides a narrow readiness exception. Preserve the existing Piercing seam and printed Power/zone.",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "replacementModel": {
+        "id": "PF-BA001",
+        "artFile": "ddb-bat-core-001__art-v1.png",
+        "reviewStatus": "Reviewer B unintegrated proposal; parent reconciliation and engine tests pending.",
+        "sourceCatalogId": "DDB-BAT-CORE-001",
+        "sourceCategory": "Boss Attack",
+        "name": "Caster-Lock Sweep",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 2,
+        "zone": "Low",
+        "rules": "If the target has no Feet Armor equipped, this strike has Piercing 1. On Hit, give the target 1 Wet Floor.",
+        "triggerLabel": "CHECK FEET / ON HIT",
+        "limitLabel": "ONE LOW STRIKE",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Sweep",
+          "Low",
+          "Piercing",
+          "Exhaust"
+        ],
+        "archetypes": [
+          "Anti-Equipment",
+          "Low Pressure"
+        ],
+        "flavor": "The trolley brake has found a more ambitious ankle.",
+        "decision": "Cover the Feet-Armor seam or use a Low Defense to avoid the caster leaving Wet Floor.",
+        "weakness": "Piercing ignores at most one Armor DEF; a Block prevents Wet Floor, and the token has its normal cap and expiry.",
+        "ruling": "Reviewer B proposed replacement: resolve the printed shared operations in their named windows. Preserve scenario target selection and recorded-target ownership. Bind the existing targetHasFeetArmor check generically; test Feet present/absent, Legs Armor piercing, Hit versus Block, recorded-target KO and Wet Floor expiry. Do not disable Armor passives or add a slot-exhaust resolver.",
+        "example": "Without Feet Armor, Piercing 1 can bypass one Legs Armor point; an actual Hit then applies one Wet Floor token.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-FORM",
+          "ILL-BOB"
+        ],
+        "artBrief": "The featureless ivory instructional form pushes a tiny hand trolley sideways so one locked caster hooks the edge of Bob's padded paper shoe armor. Bob balances indignantly on his other foot; the trolley brake is oversized and unmistakable. Low close-up, brick-red/navy Bob and manila trolley, tactile Material paper/felt with heavy soft shadows; no text, UI, frame, or playable fighter.",
+        "parentReviewPending": false,
+        "effectProgram": [
+          {
+            "trigger": "passive",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "targetHasFeetArmor",
+                "operator": "==",
+                "value": false
+              }
+            ],
+            "then": [
+              {
+                "action": "piercing",
+                "target": "source",
+                "amount": 1,
+                "options": {
+                  "strike": "first",
+                  "check": "finalCombatCalculation",
+                  "nativeEffect": "combat.piercing"
+                }
+              }
+            ]
+          },
+          {
+            "trigger": "onHit",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "recordedTargetConscious",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Wet Floor",
+                "options": {
+                  "statusDefinition": "authoring-contract.statuses",
+                  "targetFighter": "recordedTarget"
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: targetHasFeetArmor.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects.",
+          "Reviewer B proposal, not an implementation claim. Parent validates shared operations, bindings and interaction in engine trials. No catalog-specific resolver is authorized."
+        ]
+      },
+      "replacementEditionCard": {
+        "catalogId": "DDB-BAT-CORE-001",
+        "id": "PF-BA001",
+        "name": "Caster-Lock Sweep",
+        "cardType": "Boss",
+        "subtype": "Boss Attack",
+        "designType": "Boss Attack",
+        "fpCost": null,
+        "focusValue": null,
+        "zone": "Low",
+        "timing": "Boss Turn / scheduled Attack",
+        "stats": {
+          "Attack Power": "2"
+        },
+        "rail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Low",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Sweep",
+          "Low",
+          "Piercing",
+          "Exhaust"
+        ],
+        "archetypes": [
+          "Anti-Equipment",
+          "Low Pressure"
+        ],
+        "triggerLabel": "CHECK FEET / ON HIT",
+        "limitLabel": "ONE LOW STRIKE",
+        "rulesText": "If the target has no Feet Armor equipped, this strike has Piercing 1. On Hit, give the target 1 Wet Floor.",
+        "reminder": null,
+        "flavorText": "The trolley brake has found a more ambitious ankle.",
+        "decision": "Cover the Feet-Armor seam or use a Low Defense to avoid the caster leaving Wet Floor.",
+        "weakness": "Piercing ignores at most one Armor DEF; a Block prevents Wet Floor, and the token has its normal cap and expiry.",
+        "ruling": "Reviewer B proposed replacement: resolve the printed shared operations in their named windows. Preserve scenario target selection and recorded-target ownership. Bind the existing targetHasFeetArmor check generically; test Feet present/absent, Legs Armor piercing, Hit versus Block, recorded-target KO and Wet Floor expiry. Do not disable Armor passives or add a slot-exhaust resolver.",
+        "example": "Without Feet Armor, Piercing 1 can bypass one Legs Armor point; an actual Hit then applies one Wet Floor token.",
+        "art": {
+          "file": "ddb-bat-core-001__art-v1.png",
+          "castIds": [
+            "ILL-FORM",
+            "ILL-BOB"
+          ],
+          "mode": "scene",
+          "needsRevision": false
+        },
+        "edition": "second-printing"
+      },
+      "replacementEffectProgram": [
+        {
+          "trigger": "passive",
+          "action": "conditional",
+          "target": "self",
+          "conditions": [
+            {
+              "kind": "targetHasFeetArmor",
+              "operator": "==",
+              "value": false
+            }
+          ],
+          "then": [
+            {
+              "action": "piercing",
+              "target": "source",
+              "amount": 1,
+              "options": {
+                "strike": "first",
+                "check": "finalCombatCalculation",
+                "nativeEffect": "combat.piercing"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "onHit",
+          "action": "conditional",
+          "target": "self",
+          "conditions": [
+            {
+              "kind": "recordedTargetConscious",
+              "operator": "==",
+              "value": true
+            }
+          ],
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Wet Floor",
+              "options": {
+                "statusDefinition": "authoring-contract.statuses",
+                "targetFighter": "recordedTarget"
+              }
+            }
+          ]
+        }
+      ],
+      "costCheck": {
+        "marketPriced": false,
+        "reason": "Boss Arsenal is scenario-only; printed Power and zone are retained. No acquisition-cost formula is invented."
+      },
+      "parentValidationPlan": "Bind the existing targetHasFeetArmor check generically; test Feet present/absent, Legs Armor piercing, Hit versus Block, recorded-target KO and Wet Floor expiry. Do not disable Armor passives or add a slot-exhaust resolver.",
+      "preserved": [
+        "catalogId",
+        "name",
+        "flavor",
+        "existing art",
+        "Power",
+        "zone",
+        "focus/cost where present"
+      ],
+      "newVocabulary": [],
+      "newSingleCardCustomResolver": false,
+      "testedFun": false,
+      "testedBalance": false,
+      "parentIntegrationOnly": true
+    },
+    {
+      "proposalId": "B-BAT003-BELT",
+      "catalogId": "DDB-BAT-CORE-003",
+      "kind": "boss-rider-retune",
+      "reason": "Keep the meaningful loadout gate and replace usually inert Accessory exhaustion with one shared Crumpled stack. This preserves the belt-hook/off-balance idea without destroying Equipment or introducing a custom resolver.",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "replacementModel": {
+        "id": "PF-BA003",
+        "artFile": "ddb-bat-core-003__art-v1.png",
+        "reviewStatus": "Reviewer B unintegrated proposal; parent reconciliation and engine tests pending.",
+        "sourceCatalogId": "DDB-BAT-CORE-003",
+        "sourceCategory": "Boss Attack",
+        "name": "Belt-Loop Eviction",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 4,
+        "zone": "Mid",
+        "rules": "If the target has both Hands occupied, this strike gets +1 Attack Power. On Hit, give the target 1 Crumpled.",
+        "triggerLabel": "BOTH HANDS OCCUPIED",
+        "limitLabel": "MAX +1; ONE ACCESSORY",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 4,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Mid",
+          "Equipment",
+          "Exhaust"
+        ],
+        "archetypes": [
+          "Loadout Pressure",
+          "Anti-Accessory"
+        ],
+        "flavor": "All items must be removed from the belt before the belt removes you.",
+        "decision": "An overloaded fighter faces a harder Mid strike and a visible crease on Hit.",
+        "weakness": "The Power bonus needs two occupied Hands; a Block prevents the Crumpled application, and the status does not reduce Guard.",
+        "ruling": "Reviewer B proposed replacement: resolve the printed shared operations in their named windows. Preserve scenario target selection and recorded-target ownership. Bind occupied Hands generically for two one-Hand or one two-Hand Weapon; test Hit/Block, cap two, after-Hit application and later stack consumption. Observe Boss follow-up damage in trials.",
+        "example": "A two-Hand Weapon enables +1 Power; a Hit leaves one Crumpled stack for a later actual Hit.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-FORM",
+          "ILL-BOB"
+        ],
+        "artBrief": "The anonymous form hooks a padded office lanyard across Bob's waist while Bob struggles to keep both hands on an absurdly wide practice binder. A small belt-mounted paper clip flips sideways from the jolt. Clear Mid contact and intact sash, no injury. Tactile manila, brick red and navy Material planes, heavy soft shadows; no lettering, UI, frame, or roster fighter.",
+        "parentReviewPending": false,
+        "effectProgram": [
+          {
+            "trigger": "passive",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "targetOccupiedHands",
+                "operator": "==",
+                "value": 2
+              }
+            ],
+            "then": [
+              {
+                "action": "modifyAttackPower",
+                "target": "source",
+                "amount": 1,
+                "options": {
+                  "strike": "first",
+                  "check": "finalCombatCalculation",
+                  "nativeEffect": "combat.modifyAttackPower"
+                }
+              }
+            ]
+          },
+          {
+            "trigger": "onHit",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "recordedTargetConscious",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Crumpled",
+                "options": {
+                  "statusDefinition": "authoring-contract.statuses",
+                  "targetFighter": "recordedTarget"
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: targetOccupiedHands.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects.",
+          "Reviewer B proposal, not an implementation claim. Parent validates shared operations, bindings and interaction in engine trials. No catalog-specific resolver is authorized."
+        ]
+      },
+      "replacementEditionCard": {
+        "catalogId": "DDB-BAT-CORE-003",
+        "id": "PF-BA003",
+        "name": "Belt-Loop Eviction",
+        "cardType": "Boss",
+        "subtype": "Boss Attack",
+        "designType": "Boss Attack",
+        "fpCost": null,
+        "focusValue": null,
+        "zone": "Mid",
+        "timing": "Boss Turn / scheduled Attack",
+        "stats": {
+          "Attack Power": "4"
+        },
+        "rail": [
+          {
+            "label": "Power",
+            "value": 4,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Mid",
+          "Equipment",
+          "Exhaust"
+        ],
+        "archetypes": [
+          "Loadout Pressure",
+          "Anti-Accessory"
+        ],
+        "triggerLabel": "BOTH HANDS OCCUPIED",
+        "limitLabel": "MAX +1; ONE ACCESSORY",
+        "rulesText": "If the target has both Hands occupied, this strike gets +1 Attack Power. On Hit, give the target 1 Crumpled.",
+        "reminder": null,
+        "flavorText": "All items must be removed from the belt before the belt removes you.",
+        "decision": "An overloaded fighter faces a harder Mid strike and a visible crease on Hit.",
+        "weakness": "The Power bonus needs two occupied Hands; a Block prevents the Crumpled application, and the status does not reduce Guard.",
+        "ruling": "Reviewer B proposed replacement: resolve the printed shared operations in their named windows. Preserve scenario target selection and recorded-target ownership. Bind occupied Hands generically for two one-Hand or one two-Hand Weapon; test Hit/Block, cap two, after-Hit application and later stack consumption. Observe Boss follow-up damage in trials.",
+        "example": "A two-Hand Weapon enables +1 Power; a Hit leaves one Crumpled stack for a later actual Hit.",
+        "art": {
+          "file": "ddb-bat-core-003__art-v1.png",
+          "castIds": [
+            "ILL-FORM",
+            "ILL-BOB"
+          ],
+          "mode": "scene",
+          "needsRevision": false
+        },
+        "edition": "second-printing"
+      },
+      "replacementEffectProgram": [
+        {
+          "trigger": "passive",
+          "action": "conditional",
+          "target": "self",
+          "conditions": [
+            {
+              "kind": "targetOccupiedHands",
+              "operator": "==",
+              "value": 2
+            }
+          ],
+          "then": [
+            {
+              "action": "modifyAttackPower",
+              "target": "source",
+              "amount": 1,
+              "options": {
+                "strike": "first",
+                "check": "finalCombatCalculation",
+                "nativeEffect": "combat.modifyAttackPower"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "onHit",
+          "action": "conditional",
+          "target": "self",
+          "conditions": [
+            {
+              "kind": "recordedTargetConscious",
+              "operator": "==",
+              "value": true
+            }
+          ],
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Crumpled",
+              "options": {
+                "statusDefinition": "authoring-contract.statuses",
+                "targetFighter": "recordedTarget"
+              }
+            }
+          ]
+        }
+      ],
+      "costCheck": {
+        "marketPriced": false,
+        "reason": "Boss Arsenal is scenario-only; printed Power and zone are retained. No acquisition-cost formula is invented."
+      },
+      "parentValidationPlan": "Bind occupied Hands generically for two one-Hand or one two-Hand Weapon; test Hit/Block, cap two, after-Hit application and later stack consumption. Observe Boss follow-up damage in trials.",
+      "preserved": [
+        "catalogId",
+        "name",
+        "flavor",
+        "existing art",
+        "Power",
+        "zone",
+        "focus/cost where present"
+      ],
+      "newVocabulary": [],
+      "newSingleCardCustomResolver": false,
+      "testedFun": false,
+      "testedBalance": false,
+      "parentIntegrationOnly": true
+    },
+    {
+      "proposalId": "B-BAT010-MEETING",
+      "catalogId": "DDB-BAT-CORE-010",
+      "kind": "boss-rider-retune",
+      "reason": "Replace a discard-versus-Reversal-ban choice whose ban is normally irrelevant in one-attack Boss stages: this strike Hit, so it cannot itself trigger a normal Reversal, and Honor clears the ban before the next round. The old ban can matter only with another same-round Boss attack. A post-strike Hit-gated existing status communicates an actual meeting aftereffect in every stage.",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "replacementModel": {
+        "id": "PF-BA010",
+        "artFile": "ddb-bat-core-010__art-v1.png",
+        "reviewStatus": "Reviewer B unintegrated proposal; parent reconciliation and engine tests pending.",
+        "sourceCatalogId": "DDB-BAT-CORE-010",
+        "sourceCategory": "Boss Attack",
+        "name": "Eight-Hour Mandatory Meeting",
+        "type": "Boss Attack",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Turn / scheduled Attack",
+        "power": 3,
+        "zone": "Mid",
+        "rules": "After this strike resolves, if it Hit, give the target 1 Laminate.",
+        "triggerLabel": "ON HIT: ATTEND OR FILE",
+        "limitLabel": "UNTIL NEXT HONOR",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Mid",
+          "Discard",
+          "Counter Pressure"
+        ],
+        "archetypes": [
+          "Hand Decision",
+          "Anti-Counter"
+        ],
+        "flavor": "You may submit written comments. You may not interrupt the chair.",
+        "decision": "Block the mandatory meeting or leave it slowed and stiff for the next declaration.",
+        "weakness": "A Block prevents Laminate; a later actual Hit can tear it, and the token has the shared next-turn expiry.",
+        "ruling": "Reviewer B proposed replacement: resolve the printed shared operations in their named windows. Preserve scenario target selection and recorded-target ownership. Use shared afterResolve + attackHit condition + applyStatus Laminate, with no special meeting/reversal marker or post-Hit player choice. Test Hit/Block, Laminate tear timing, next declaration penalty, cap, KO replacement and expiry.",
+        "example": "A Hit leaves one Laminate after resolution. The target remains free to act, but its next legal Attack has the shared first-strike penalty unless the token is torn or removed earlier.",
+        "artMode": "scene",
+        "artCastIds": [
+          "ILL-FORM",
+          "ILL-BOB"
+        ],
+        "artBrief": "The anonymous form drives an oversized padded conference-table edge into Bob's practice pad at Mid height, while an absurdly long blank meeting scroll unrolls around Bob's chair. Bob holds one small comment slip and stares at the endless roll. Brick-red/navy, muted blue and manila tactile paper/felt, heavy soft shadows; no lettering, UI, frame, or named Boss.",
+        "parentReviewPending": false,
+        "effectProgram": [
+          {
+            "trigger": "afterResolve",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "attackHit",
+                "value": true,
+                "operator": "=="
+              },
+              {
+                "kind": "recordedTargetConscious",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Laminate",
+                "options": {
+                  "statusDefinition": "authoring-contract.statuses",
+                  "targetFighter": "recordedTarget"
+                }
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects.",
+          "Reviewer B proposal, not an implementation claim. Parent validates shared operations, bindings and interaction in engine trials. No catalog-specific resolver is authorized."
+        ]
+      },
+      "replacementEditionCard": {
+        "catalogId": "DDB-BAT-CORE-010",
+        "id": "PF-BA010",
+        "name": "Eight-Hour Mandatory Meeting",
+        "cardType": "Boss",
+        "subtype": "Boss Attack",
+        "designType": "Boss Attack",
+        "fpCost": null,
+        "focusValue": null,
+        "zone": "Mid",
+        "timing": "Boss Turn / scheduled Attack",
+        "stats": {
+          "Attack Power": "3"
+        },
+        "rail": [
+          {
+            "label": "Power",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Boss Arsenal",
+          "Mid",
+          "Discard",
+          "Counter Pressure"
+        ],
+        "archetypes": [
+          "Hand Decision",
+          "Anti-Counter"
+        ],
+        "triggerLabel": "ON HIT: ATTEND OR FILE",
+        "limitLabel": "UNTIL NEXT HONOR",
+        "rulesText": "After this strike resolves, if it Hit, give the target 1 Laminate.",
+        "reminder": null,
+        "flavorText": "You may submit written comments. You may not interrupt the chair.",
+        "decision": "Block the mandatory meeting or leave it slowed and stiff for the next declaration.",
+        "weakness": "A Block prevents Laminate; a later actual Hit can tear it, and the token has the shared next-turn expiry.",
+        "ruling": "Reviewer B proposed replacement: resolve the printed shared operations in their named windows. Preserve scenario target selection and recorded-target ownership. Use shared afterResolve + attackHit condition + applyStatus Laminate, with no special meeting/reversal marker or post-Hit player choice. Test Hit/Block, Laminate tear timing, next declaration penalty, cap, KO replacement and expiry.",
+        "example": "A Hit leaves one Laminate after resolution. The target remains free to act, but its next legal Attack has the shared first-strike penalty unless the token is torn or removed earlier.",
+        "art": {
+          "file": "ddb-bat-core-010__art-v1.png",
+          "castIds": [
+            "ILL-FORM",
+            "ILL-BOB"
+          ],
+          "mode": "scene",
+          "needsRevision": false
+        },
+        "edition": "second-printing"
+      },
+      "replacementEffectProgram": [
+        {
+          "trigger": "afterResolve",
+          "action": "conditional",
+          "target": "self",
+          "conditions": [
+            {
+              "kind": "attackHit",
+              "value": true,
+              "operator": "=="
+            },
+            {
+              "kind": "recordedTargetConscious",
+              "operator": "==",
+              "value": true
+            }
+          ],
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Laminate",
+              "options": {
+                "statusDefinition": "authoring-contract.statuses",
+                "targetFighter": "recordedTarget"
+              }
+            }
+          ]
+        }
+      ],
+      "costCheck": {
+        "marketPriced": false,
+        "reason": "Boss Arsenal is scenario-only; printed Power and zone are retained. No acquisition-cost formula is invented."
+      },
+      "parentValidationPlan": "Use shared afterResolve + attackHit condition + applyStatus Laminate, with no special meeting/reversal marker or post-Hit player choice. Test Hit/Block, Laminate tear timing, next declaration penalty, cap, KO replacement and expiry.",
+      "preserved": [
+        "catalogId",
+        "name",
+        "flavor",
+        "existing art",
+        "Power",
+        "zone",
+        "focus/cost where present"
+      ],
+      "newVocabulary": [],
+      "newSingleCardCustomResolver": false,
+      "testedFun": false,
+      "testedBalance": false,
+      "parentIntegrationOnly": true
+    }
+  ],
+  "status": "Unintegrated compatible-data proposals; event facts/status host still need parent validation"
+}

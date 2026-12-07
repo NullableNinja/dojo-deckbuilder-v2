@@ -1,0 +1,83 @@
+{
+  "catalogId": "DDB-CON-PPR-008",
+  "name": "Staple Remover",
+  "category": "Consumable",
+  "file": "ddb-con-ppr-008__art-v3.png",
+  "artBrief": "A small navy staple remover lifts one brass staple beside a loosened clear paper-laminate sleeve, with a single clean ivory card sliding free. Keep tool, staple and sleeve distinct physical shapes. No words or humanoid fingers, strong soft drop shadows.",
+  "artCastIds": [],
+  "artMode": "object",
+  "references": [
+    "redesign/full-library/art/ddb-con-ppr-008__art-v2.png"
+  ],
+  "referenceUsage": "Actual v2 raw master supplied as the primary edit target to included image_gen. Reviewer03 actual full dark composite and native exterior-alpha crop were viewed before editing; diagnostic composite images were not supplied as generator targets.",
+  "generatorInputReferences": [
+    "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-con-ppr-008__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit / transparent alpha correction. Edit the supplied actual Paper-Fu PNG master very narrowly. Preserve the exact navy angular staple remover, both jaws and cream pivot, ONE separate brass staple and its two legs, ONE blank ivory card, the loosened translucent paper-laminate sleeve, its folded surfaces, highlights, pale physical border and curled outer lip. Keep the same position, scale, framing, muted palette, faceted layered cardstock materials and local DARK contact shadows. Change ONLY the diffuse PALE EXTERIOR ALPHA HALO: remove the soft whitish/gray alpha residue immediately BELOW and LEFT of the laminate's bottom perimeter, and OUTSIDE the outer curled sleeve edge. The reviewed dark composite shows that this faint pale bloom extends beyond the actual physical bright edge; eliminate only that exterior bloom so empty space outside the props is truly transparent. Preserve the sleeve's intentional partial transparency and transmitted card/shading INSIDE its physical boundaries; do not make the laminate opaque, erase the sleeve, dull its folds, remove its physical border, or remove the separate tight dark prop shadow. Preserve antialiasing at the actual object edges without extending a pale aura into empty background. Keep genuine transparent alpha and the original landscape 4:3 composition with clear margins. No background color, checkerboard, white fringe, cloudy backdrop, floor, stage or ambient halo. No new objects, ruler, tray, hands, actors, text, numbers, symbols or UI. No general restyling or scene reinterpretation: repair only the identified exterior pale alpha residue.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-69fd5bce-bf98-4180-8fba-aacd7f3f365d.png",
+  "sourceSha256": "1eac7c117cc87332c31c62a75df1db97a1ca5062293a65bff4c46f83bc8107f6",
+  "rawSha256": "1eac7c117cc87332c31c62a75df1db97a1ca5062293a65bff4c46f83bc8107f6",
+  "generator": "Built-in included image_gen edit",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-69fd5bce-bf98-4180-8fba-aacd7f3f365d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "replacesHeldVersion": "redesign/full-library/art/ddb-con-ppr-008__art-v2.png",
+  "inputRawSha256": "2e96081ae9ebad7610cc007abf6ccd63fbd8c70f32ae375bb1ac61ef6739bfb3",
+  "repairRequest": "Remove only exterior pale alpha residue below/left of laminate perimeter and outer curl. Preserve inside translucency, physical folds/edges, navy tool, brass staple, blank card, and local dark shadow.",
+  "independentReviewEvidence": "redesign/art-production/reviews/new-cards-03/consumables-10-results.json#DDB-CON-PPR-008",
+  "independentRecheckRequired": "Reviewer03",
+  "inspection": "Pending independent review; Reviewer03 recheck required.",
+  "publicationGate": "No acceptance or publication until Reviewer03 independently rechecks actual native light/dark alpha and confirms the requested exterior-halo correction.",
+  "scope": "Only new CON-PPR008 v3 raw and sidecar; original v2 PNG/sidecar unchanged. No global metadata, mechanics, normalization or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        0,
+        148,
+        1430,
+        1052
+      ],
+      "1": [
+        134,
+        286,
+        1307,
+        878
+      ],
+      "8": [
+        138,
+        288,
+        1306,
+        877
+      ],
+      "32": [
+        138,
+        289,
+        1306,
+        877
+      ],
+      "128": [
+        139,
+        290,
+        1305,
+        873
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 138,
+      "top": 288,
+      "right": 142,
+      "bottom": 209
+    },
+    "rawCopiedByteForByte": true,
+    "programmaticAlphaOrPixelChanges": false,
+    "visualApproval": "Pending Reviewer03 independent recheck; numeric alpha metadata is not approval."
+  },
+  "createdAtUtc": "2026-12-07T21:59:06.504505+00:00"
+}

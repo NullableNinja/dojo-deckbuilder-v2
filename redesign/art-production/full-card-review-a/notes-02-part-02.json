@@ -1,0 +1,82 @@
+[
+  {
+    "catalogId": "DDB-ATK-CORE-061",
+    "verdict": "retain",
+    "reason": "A third-or-later Hand/Punch finisher is a readable inbox-blitz role in attack-dense decks. Its higher threshold than Upward Mobility warrants watching, but different physical tags matter to fighters/Combos and do not require a forced extra rider.",
+    "playChoicesAndCounterplay": "Keep it for a third Attack to get Power 4 or accept the Power-2 floor; Mid defense still answers the hit.",
+    "funAssessment": "Clearing accumulated messages in a late burst is coherent simple sequencing.",
+    "balanceHypothesis": "Compare buy/play value with ATK019 in Hand versus Kick decks: both cost 4 and add +2 from Power 2, but this requires a third Attack rather than a second. Tag-specific payoff must justify the narrower trigger; no match evidence yet."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-062",
+    "verdict": "retain",
+    "reason": "Any-zone access plus a third-Attack draw supports a long sequence and Gold-zone coverage. It does not require three different zones, and that simplification avoids history beyond the existing attack count.",
+    "playChoicesAndCounterplay": "Reach the third actual Attack before expecting the refill; the draw does not require a Hit, while damage can still be defended in the chosen lane.",
+    "funAssessment": "Taking a three-stop tour before another assignment is a modest sequencing reward, not an obligation to invent a new zone-history condition."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-063",
+    "verdict": "retain",
+    "reason": "One footprint plus Ink Blot and Denied makes the three-stamp concept legible using two established statuses. Both riders are small, capped and have different jobs.",
+    "playChoicesAndCounterplay": "Block immediate High damage, then address poison before Honor and choose which printed Focus gain absorbs Denied; neither rider disables card play.",
+    "funAssessment": "Two familiar paperwork consequences give a clear official-stamp joke without a custom resolver."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-064",
+    "verdict": "retain",
+    "reason": "Mandatory-if-able discard before +2 Power creates a waste-fed burst with clear syntax: the bonus still occurs if the hand is empty. It does not falsely claim the discard is a paid conditional cost.",
+    "playChoicesAndCounterplay": "Spend or preserve good cards before the kick; a late empty hand avoids the discard, while an earlier use may surrender a future play and gives no Bad Habit Focus.",
+    "funAssessment": "Feeding paperwork into an attack stream creates a tactile resource decision with one drawback and one payoff."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-065",
+    "verdict": "retain",
+    "reason": "The storm's mandatory-if-able discard is a genuine cost in card economy, not a benefit by itself. Its discard-engine/Kick role can be valid, but it needs support to compete with attacks that apply Scorch without losing another card.",
+    "playChoicesAndCounterplay": "Play it late to avoid discarding or choose a low-value sheet; the opponent can cleanse Scorch and defend the Mid strike normally.",
+    "funAssessment": "Throwing scattered forms into localized regret is thematic, though the feel of mandatory discard deserves testing.",
+    "balanceHypothesis": "Compare with ATK043 and ATK033 in real discard-payoff and ordinary Kick decks. The mandatory discard can make this less attractive; retain provisionally instead of awarding it an imaginary discard benefit or an untested price rebate."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-066",
+    "verdict": "retain",
+    "reason": "Three small effects on a Rare give the three copies explicit jobs: tax their next attacks, protect you once, and set up your follow-up. The low printed Power pays for broad utility.",
+    "playChoicesAndCounterplay": "Use it before another Attack, watch Paper Cut/Barrier caps, and choose an Any lane; direct/status damage bypasses the single Barrier and the queued Power expires.",
+    "funAssessment": "One for each participant and the incident report is a satisfying compact toolbox showpiece."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-067",
+    "verdict": "clarify",
+    "reason": "The actual Barrier-removal/Wet Floor choice is coherent, but the archetype label 'Laminate Control' describes neither option. Correct the stale label without redesigning the card.",
+    "playChoicesAndCounterplay": "Choose stripping finite Barrier or reducing Character DEF/Speed through Wet Floor before combat; neither option ignores Armor or Guard.",
+    "funAssessment": "Turning a page of coverage is already expressed by useful anti-protection modes; the card needs an accurate deckbuilding label, not extra mechanics.",
+    "proposedReplacement": {
+      "archetypes": [
+        "Anti-Tank",
+        "Spill Setup"
+      ]
+    },
+    "compatibilityAssessment": "Metadata-only correction uses archetype labels already present in the supplied set. Rules, abilities, program, cost, physical tags, name, flavor and art stay unchanged; no new primitive or resolver."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-068",
+    "verdict": "retain",
+    "reason": "Rush Order gating a +2 next-Attack bonus makes the turnstile a cheap Haste bridge rather than another unconditional burst. The status is checked after the kick as printed.",
+    "playChoicesAndCounterplay": "Hold Rush Order and a separate follow-up Attack; without either, the setup has little value, and a prepared strike remains defendable.",
+    "funAssessment": "Tapping a pass to send the next attack through is intuitive shared-status synergy."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-069",
+    "verdict": "retain",
+    "reason": "Two typed cleanses give the uppercut a useful anti-status loadout. Paper Cut's play tax occurs before this removal, so it helps later attacks rather than retroactively canceling the initial loss.",
+    "playChoicesAndCounterplay": "Use it before further attacks when carrying two Paper Cut or Ink Blot; it clears neither Scorch nor all status types and still exposes a High strike to defense.",
+    "funAssessment": "Removing fasteners before raising an objection is recognizable even though the mechanical cleanse uses Paper Cut/ink instead of an illegal post-declaration Stapled removal."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-070",
+    "verdict": "retain",
+    "reason": "A Power-3 elbow that removes opposing Rush Order is a clear answer to Speed/delayed-draw setup. Conditional removal checks the visible token and needs no one-off cancellation code.",
+    "playChoicesAndCounterplay": "Choose a token-bearing target; removing it cancels only an unused queued draw, never takes back a card already received or reorders locked initiative.",
+    "funAssessment": "Raising a pointed exception to expedited service makes a useful, concise counter-card."
+  }
+]
+

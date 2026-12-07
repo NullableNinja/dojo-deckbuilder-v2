@@ -1,0 +1,82 @@
+{
+  "catalogId": "DDB-CON-PPR-004",
+  "name": "First-Aid Tape",
+  "category": "Consumable",
+  "file": "ddb-con-ppr-004__art-v2.png",
+  "artBrief": "A small ivory tape roll has one end neatly closing a slit in a blank paper sleeve and an alternative loose end beside a cracked blue-gray chest folder. Present the two uses as physical objects, not diagrams or UI. Paper fibers, felt base and strong soft shadows; no people or text.",
+  "artCastIds": [],
+  "artMode": "object",
+  "references": [
+    "redesign/attacks/art/001-art-v1.png",
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Approved references inspected visually for paper material, geometry and palette; no reference image supplied to generator for this brand-new composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Framing priority: pulled-back wide view, compact assembly occupying only the MIDDLE 65 percent of image height and middle 75 percent of width. At least 120 native pixels of transparent empty space on every side. Never an oversized close-up. Asset: independent Paper-Fu Consumable illustration, never a card/mockup. Subject identity only, never write title: First-Aid Tape. Exact current art brief: A small ivory tape roll has one end neatly closing a slit in a blank paper sleeve and an alternative loose end beside a cracked blue-gray chest folder. Present the two uses as physical objects, not diagrams or UI. Paper fibers, felt base and strong soft shadows; no people or text.  ONE small tape roll with two physically readable loose strip ends: one strip closes one slit in an EMPTY paper training sleeve, the alternative strip lies loose beside one cracked blue-gray chest folder. No humanoid hands, alternative-use arrows, labels or split-screen diagram. Style lock: angular cut cardstock with visible layered paper thickness, restrained felt, simple Material geometry merged with Paper Mario-like paper depth, matte muted ivory/manila/slate-teal/rust/navy; brass only for specified parts. Strong LOCAL contact and overlap shadows. Compact centered landscape 4:3 composition, requested native 1536x1152. Leave generous transparent space around every edge, every object fully inside frame. Genuine transparent alpha in outside canvas and internal gaps; no opaque checkerboard, pale fringe, cloudy haze or unrelated backdrop. No writing, letters, digits, logos, labels, UI, cost symbols or card frame. Use only objects in current brief, no imported rulers, bandage tins, unrelated filing trays or extra people. No humans or anatomical hands/arms. Explicit fist-fold cards are symbolic paper equipment props, never severed hands. Standalone props-only asset; no backdrop, floor, broad display base, ground plane, ambient shadow or photographic table. A brief-specified towel, pad, repair mat or desk corner is a small cropped physical prop wholly contained within the illustration, never a general floor.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-37831864-bd30-49b0-969a-aec7e2b8956d.png",
+  "sourceSha256": "e27f4c023e57fa3dead23edb9b552cbac6d816ee954de09300003617ffaf4b94",
+  "rawSha256": "e27f4c023e57fa3dead23edb9b552cbac6d816ee954de09300003617ffaf4b94",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-37831864-bd30-49b0-969a-aec7e2b8956d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review. One tape roll with physically continuous loose strips, patched slit sleeve and cracked chest folder; no humanoid hand/limb contamination. Ivory tape/manila sleeve, slate-teal/navy folder, brass corners and bounded felt work mat stay angular paper/Material geometry; restrained texture. Sleeve bore, tape-roll opening and exterior air remain clear on both composites. Crack and contact shadows are confined to physical props. Complete sleeve cuffs, tape roll/ends, folder corners and mat edges fit inside clear margins. Muted navy/ivory/rust/teal palette reads on both themes; tape patches are physical objects, not diagram arrows or UI.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
+  "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        0,
+        28,
+        1418,
+        1086
+      ],
+      "1": [
+        141,
+        252,
+        1302,
+        873
+      ],
+      "8": [
+        144,
+        254,
+        1299,
+        867
+      ],
+      "32": [
+        144,
+        255,
+        1299,
+        866
+      ],
+      "128": [
+        145,
+        255,
+        1298,
+        865
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 144,
+      "top": 254,
+      "right": 149,
+      "bottom": 219
+    },
+    "fullyTransparentPixelFraction": 0.6242591546859579,
+    "alphaOnePixelCount": 12598,
+    "alphaPreservedByExactByteCopy": true,
+    "pixelsModified": false,
+    "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
+  },
+  "workerVisualNotes": "Generated result viewed; independent approval remains pending.",
+  "createdAtUtc": "2026-12-07T20:57:48.914310+00:00",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-004__art-v2--e27f4c023e57-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/consumables-10-results.json#DDB-CON-PPR-004"
+}

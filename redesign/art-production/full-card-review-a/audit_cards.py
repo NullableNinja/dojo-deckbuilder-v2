@@ -80,6 +80,11 @@ def finish(batch):
     old.update({'revision':manifest['revision'],'updatedAt':stamp(),'independence':'Reviewer B reports not consulted before first pass completion.'})
     report={'reviewer':'A','batch':batch,'revision':manifest['revision'],'reviewedAt':stamp(),'methodology':'methodology.json','counts':dict(Counter(r['verdict'] for r in results)),
       'reviewed':len(results),'costCurve':dict(Counter(str(r['currentCost']) for r in results)),'newSharedVocabularyProposed':[],
+      'abilityCounts':dict(Counter(str(len(r['model'].get('abilities',[]))) for r in s['cards'])),
+      'effectsPerCard':dict(Counter(str(sum(len(a.get('do',[])) for a in r['model'].get('abilities',[]))) for r in s['cards'])),
+      'effectCountingMethod':'Count authored do instructions; chooseOne counts as one choice instruction, not the sum of mutually exclusive options.',
+      'proposedChangeIds':[r['catalogId'] for r in results if r['verdict'] in {'clarify','remake'}],
+      'balanceWatchIds':[r['catalogId'] for r in results if r.get('balanceHypothesis')],
       'validation':'Source hashes, unique IDs and model/edition/program parity checked. No runtime simulation or balance trial performed; recommendations remain design hypotheses pending parent integration.',
       'results':results}
     save(OUT/f'batch-{batch}.json',report);save(OUT/f'proposed-replacements-{batch}.json',{'batch':batch,'revision':manifest['revision'],'proposals':proposals});save(OUT/'reviewed-id-ledger.json',old)

@@ -1,0 +1,74 @@
+{
+  "id": "ILL-DUMMY--accordion-extended",
+  "actor": "dummy",
+  "pose": "accordion-extended",
+  "name": "Accordion rebound stretch",
+  "index": 13,
+  "file": "dummy--accordion-extended-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/dummy--accordion-extended-v1.png",
+  "sourceReference": "app/assets/forge/actors/dummy/ready.png",
+  "references": [
+    "app/assets/forge/actors/dummy/ready.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE independent reusable Paper-Fu Card Forge transparent static pose, NOT a scene, card, sprite sheet or animation strip. Change only pose from supplied approved actor PNG; retain EXACT adult head/body scale, face/costume identity and faceted layered cardstock/felt material. Crisp angular Material geometry, restrained grain, muted ivory/slate-teal/rust/navy, heavy LOCAL fold/contact shadows. No chibi, toy/plastic, rounded doll redesign. Match slight three-quarter right-facing camera unless pose says otherwise. EXACTLY ONE actor only, complete connected silhouette. Genuine alpha-zero background, no atmospheric bloom, checker patterns, stage, ground or floor shadow, scenery, text/UI, labels, watermark, impact symbols, speed marks or duplicate limbs/figures. No weapons or separate props. Frame: landscape 4:3, requested1536x1152 canvas; keep natural body units of current Forge PNG. Upright height about1000px, standing soles near y1080; crouched/seated/fallen poses stay naturally shorter at SAME body scale, never enlarge heads. Center horizontally with generous clear margins, all hair/hands/feet or dummy base inside. Parent standard exporter preserves/contains full raw without cropping/upscaling on1536x1152 and derives alpha-bound bottom-center anchor. DUMMY LOCK: inanimate target ONLY, never attacking. Square cream sheet-stack head with EXACTLY TWO ROUND punched dark eyes and ONE BENT RED PAPER STRIP mouth, original brass clips, manila accordion torso, charcoal post/red collar and original square base. No human arms/legs/hands/feet, fists, weapons, costume/belt or new supports. All original parts attached; no flying debris, detached sheets, attackers or impact graphics. Change only specified passive reaction/deformation. Identity: Blank cream form-stack head with punched-paper eyes and a folded mouth, manila accordion torso, brass binder clips, charcoal post and square base; no arms, legs, costume or belt. NEW POSE: Manila torso unfolds vertically into a tall evenly spaced accordion while same number of folds remain intact; head above post, base flat. No new sheets or spring props. Dedup distinction from existing recover: Vertical extension without S-bent post or tipped base. No existing pose repaint or horizontal-flip duplicate.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Pilot queued",
+  "pilot": true,
+  "nearestExistingPoseIds": [
+    "recover"
+  ],
+  "dedupDifference": "Vertical extension without S-bent post or tipped base.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-a3201480-657d-448c-94bd-2ff7d4d54984.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/dummy/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-07T22:00:27.515Z",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "8fb741bd02d50e071fd4ea92d166f9c5a511d6c4850cc3430da43232d3a28133",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      497,
+      10,
+      904,
+      1077
+    ],
+    "nativeMargins": {
+      "left": 497,
+      "top": 10,
+      "right": 544,
+      "bottom": 9
+    },
+    "sourceEdgeAttention": false
+  },
+  "reviewProofs": {
+    "light": "redesign/art-production/forge-poses-25/proofs/dummy--accordion-extended-v1--8fb741bd02d5-light.png",
+    "dark": "redesign/art-production/forge-poses-25/proofs/dummy--accordion-extended-v1--8fb741bd02d5-dark.png",
+    "pair": "redesign/art-production/forge-poses-25/proofs/dummy--accordion-extended-v1--8fb741bd02d5-pair.png"
+  },
+  "proofMethod": "Pillow actual raw RGBA alpha_composite at native size; pair viewing resize. No creative edits or self-approval."
+}

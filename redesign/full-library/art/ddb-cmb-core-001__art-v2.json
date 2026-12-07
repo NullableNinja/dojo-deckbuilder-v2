@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-CMB-CORE-001",
+  "name": "Per My Last Elbow",
+  "file": "ddb-cmb-core-001__art-v2.png",
+  "references": [
+    "redesign/combos/art/per-my-last-elbow-review-v1.png"
+  ],
+  "prompt": "Use case: background-extraction. Preserve EXACT supplied Paper-Fu three linked faceless-form poses, dummy targets, connecting physical ivory ribbon, final elbow pose, faces/mittenhands/folds/materials and local dark contact shadows. Remove ONLY broad pale smoky atmospheric halo outside all physical objects, especially the two small figures and spaces between their limbs/targets/ribbon. True clean transparent alpha in air gaps, no glow/cloud, no erased ribbon or material edges. No redesigned characters, copied props, text, UI or floor. Keep complete original composition with clear margins on 4:3 landscape canvas.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-729a25cb-caab-44d7-99e4-ffb9aee6f086.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

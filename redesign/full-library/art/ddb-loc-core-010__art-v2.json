@@ -1,0 +1,82 @@
+{
+  "catalogId": "DDB-LOC-CORE-010",
+  "name": "Renovation Procurement Bay",
+  "category": "Location",
+  "file": "ddb-loc-core-010__art-v2.png",
+  "artBrief": "Cutaway paper office diorama of a renovation procurement bay where a giant desktop ruler has been surrendered into a demolition hopper; its missing place in a tool rack is obvious. A partition wall has one large clean paper breach. Rust safety cones, manila rubble, teal purchasing desk. No letters, actors, UI or frame.",
+  "artCastIds": [],
+  "artMode": "location",
+  "references": [
+    "redesign/attacks/art/001-art-v1.png",
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Approved references inspected visually for paper material, geometry and palette; no reference image supplied to generator for this brand-new composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Framing priority: pulled-back wide view, compact assembly occupying only the MIDDLE 65 percent of image height and middle 75 percent of width. At least 120 native pixels of transparent empty space on every side. Never an oversized close-up. Asset: independent Paper-Fu Location illustration, never a card/mockup. Subject identity only, never write title: Renovation Procurement Bay. Physical staging: The specified room floor is integral architecture, with no external pedestal or background. Exact current art brief: Cutaway paper office diorama of a renovation procurement bay where a giant desktop ruler has been surrendered into a demolition hopper; its missing place in a tool rack is obvious. A partition wall has one large clean paper breach. Rust safety cones, manila rubble, teal purchasing desk. No letters, actors, UI or frame.  The single giant desktop ruler is explicitly REQUIRED in THIS scene; it is entirely blank with no calibration marks/digits. Its surrendered position in the demolition hopper leaves ONE obvious empty tool-rack slot. ONE clean large breach in the partition, no workers. Style lock: angular cut cardstock with visible layered paper thickness, restrained felt, simple Material geometry merged with Paper Mario-like paper depth, matte muted ivory/manila/slate-teal/rust/navy; brass only for specified parts. Strong LOCAL contact and overlap shadows. Compact centered landscape 4:3 composition, requested native 1536x1152. Leave generous transparent space around every edge, every object fully inside frame. Genuine transparent alpha in outside canvas and internal gaps; no opaque checkerboard, pale fringe, cloudy haze or unrelated backdrop. No writing, letters, digits, logos, labels, UI, cost symbols or card frame. Use only objects in current brief, no imported rulers, bandage tins, unrelated filing trays or extra people. No humans or anatomical hands/arms. Explicit fist-fold cards are symbolic paper equipment props, never severed hands. Create one miniature architectural cutaway made of paper: the actual room floor/walls in the brief are integral parts of the small diorama. Entire silhouette isolated in transparent canvas, including clear sky above and clear space around/below its finite room footprint. No extra external ground slab, decorative stage, scenery backdrop, atmospheric glow or continuous canvas-filling background. No live characters. All objects are unlettered, with strong local corner/shelf shadows and clear adult office proportions.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-e2866454-b756-4c3b-ba1a-71f23d367154.png",
+  "sourceSha256": "4a014bb7e74a36301cb593b33a966d9ea60698c5db4d5ca0c78bd350d15c3aed",
+  "rawSha256": "4a014bb7e74a36301cb593b33a966d9ea60698c5db4d5ca0c78bd350d15c3aed",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-e2866454-b756-4c3b-ba1a-71f23d367154.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review. No actors, faces or limbs. Cut-card breach/rubble, rust safety props and teal furniture retain faceted paper geometry. Giant ruler-shaped blank plank is surrendered in the demolition hopper; a matching long empty rack position is obvious. One large paper wall breach, cones, rubble and teal desk are present. Clear perimeter and paper breach opening on both backgrounds, without exterior haze. Hopper/ruler, empty rack slot, breach, desk and cones are all contained. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
+  "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        0,
+        17,
+        1440,
+        1062
+      ],
+      "1": [
+        111,
+        213,
+        1335,
+        946
+      ],
+      "8": [
+        114,
+        216,
+        1331,
+        943
+      ],
+      "32": [
+        114,
+        216,
+        1331,
+        943
+      ],
+      "128": [
+        115,
+        217,
+        1330,
+        942
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 114,
+      "top": 216,
+      "right": 117,
+      "bottom": 143
+    },
+    "fullyTransparentPixelFraction": 0.45761474517464873,
+    "alphaOnePixelCount": 7345,
+    "alphaPreservedByExactByteCopy": true,
+    "pixelsModified": false,
+    "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
+  },
+  "workerVisualNotes": "Generated result viewed; independent approval remains pending.",
+  "createdAtUtc": "2026-12-07T21:13:26.342467+00:00",
+  "inspectionProof": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-010__art-v2--4a014bb7e74a-pair.png",
+  "independentReview": "redesign/art-production/reviews/producer01-other-loc-01/results.json#DDB-LOC-CORE-010"
+}

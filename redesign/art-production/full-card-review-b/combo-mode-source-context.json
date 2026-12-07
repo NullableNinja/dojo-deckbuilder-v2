@@ -1,0 +1,88 @@
+{
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "sourceCatalogId": "DDB-CMB-CORE-001",
+  "sourcePolicySha256": "b039152dd1e1f70b3f702914cf7e78ac3cfa3de779e7442febc3123a5d797f58",
+  "all59PoliciesIdentical": true,
+  "rawSourcePolicy": {
+    "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+    "status": "provisional; runtime and match balance unverified",
+    "precedence": "v3 authoring contract statuses and hidden condition override obsolete v2 status/durability paragraphs. The v2 Combo market, personal slot, 100-Momentum activation and controller budget are retained.",
+    "market": {
+      "ownership": "shared public market",
+      "offers": 3,
+      "acquireWindow": "Ascend",
+      "currency": "Focus",
+      "acquisitionCost": "Printed cost after legal discounts, minimum 1. No removed-status surcharge.",
+      "attemptsPerAscend": 1,
+      "replenishment": "Immediately refill from the shuffled separate Combo supply, never the ordinary seven-slot Market.",
+      "instances": "One unique physical source instance per catalog entry in the prototype supply. Equipped instances cannot also be offered.",
+      "refresh": "Instead of acquisition, pay 1 Focus to bottom one public offer and refill; consumes the same one-attempt budget.",
+      "adapters": "Retain v2 external compatibility rulings for Librarian Lin, Coupon Carl and Ronin Reroll, with no removed-status surcharge. Lin reveal/decline spends the single attempt; never grants a second slot. Fighter records remain unchanged."
+    },
+    "slot": {
+      "perFighter": 1,
+      "mode": "personal equipped ultimate",
+      "retainAfterUse": true,
+      "acquisition": "Immediately slot a purchased Combo. A paid replacement bottoms the previous unique instance into Combo supply. Retain that fighter's Momentum.",
+      "zones": "Never enters ordinary hand, deck or discard. Slotting emits acquisition/slot events, not a card play, normal Equip, Kata, Flow or printed Focus event.",
+      "durability": "The slot and Combo have no wear or condition. Actual participating equipment follows hidden initial-100 quality wear and one d100 break check per instance/action; final use fully resolves."
+    },
+    "activation": {
+      "momentumCap": 100,
+      "momentumCost": 100,
+      "focusCost": 0,
+      "sequenceRequired": false,
+      "budget": "One universal ability OR Learned Combo per controller action cycle. Reset at that controller's Initiate, initially unused; follows the controller across tagging.",
+      "defaultWindow": "Own Yell between completely resolved actions. Only an individually printed reaction/Ascend exception changes this.",
+      "atomicity": "Validate slot, active conscious source, phase, budget, meter, targets, all mandatory payments and a legal complete action before spending. Commit meter, controller budget and mandatory payments once with an idempotent action ID. No partial activation, replayed button benefit or refund after a legal activation.",
+      "pending": "At most one unresolved effect from the same controller+catalog entry. Reject a duplicate before spending. Already created finite effects retain their stated expiry through slot replacement and tagging; neither refreshes a limit.",
+      "noSequenceEngine": true,
+      "offensiveProvenance": "Actual Attacks played/replayed by a Combo, and future Attacks explicitly enhanced by it, inherit the Combo root. Neither fighter earns Momentum from that Attack or its descendants. Suppress all printed and bonus Focus caused by those Attacks, including copied/replayed text, on-Hit rewards and equipment/fighter reward hooks. Do not suppress an unrelated later card merely because it shares a turn. This external compatibility proposal does not edit fighter records.",
+      "directEffects": "The Combo itself grants no printed Focus, Momentum, card-play count, Flow draw or XP. A Combo-created status tick/tax remains direct damage with zero Momentum. The opponent's later independent Attack is not made Combo-descended merely by consuming a hostile status; the tax packet alone retains that provenance.",
+      "normalReversal": "No entry grants a Reversal or reopens its window. A Reversal enhancement requires the real enabling played Defense/explicit dodge, normal unspent once/round allowance, legal hand Attack, all ordinary costs and an incoming action that is not itself a Reversal. Passive Armor/ongoing Guard alone never qualifies. Declare once; cannot chain.",
+      "multiStrike": "A repeated strike is not another card play. Normal one-Defense-per-strike reactions, legal zones, Character DEF, Armor, Guard, strike caps and Barrier remain. A first-strike benefit never repeats. Actual post-cap, post-Barrier positive HP loss is a Hit. Finish source riders on the recorded fighter before KO replacement; never transfer an effect/strike to a replacement fighter.",
+      "actualCard": "An immediate play uses one selected physical Attack from the named zone, pays its printed mandatory costs and declaration status taxes, and uses normal movement/cleanup. Never clone it. Once/turn or round limits are shared by player+catalog across movement/replay. Paper Cut taxes an actual play once; repeated strikes do not retax. No repeat can cause the Combo button to reactivate.",
+      "deferredEnhancement": "A next-Attack enhancement is consumed at the next legal declaration, including a nonmatching Attack if stated; expires at its printed deadline. It is attached to the original fighter, never transferred on a tag. Register its Combo provenance and riders once on that Attack, not on every animation/strike."
+    },
+    "statusDefinitions": {
+      "Ink Blot": "Cap 3. Each Honor: lose HP equal to current stacks, then remove 1. Direct poison damage; no healing penalty, Barrier absorption or Momentum.",
+      "Scorch": "Cap 3. At each of two future Honors lose HP equal to stacks; application refreshes the shared two-tick counter. Applying it removes Laminate without tear damage.",
+      "Laminate": "One token: Speed -2, floor 0; next Attack declaration gets -2 first-strike Power and consumes it, or an actual Hit tears it for +1 pre-cap damage. Explicit removal gives no tear. Reapply only after the next Honor following removal. Expires at affected controller's next-turn Hide.",
+      "Stapled": "One recorded legal-zone token. Before next Attack, discard 1 to remove it or legally declare in that zone and consume it. Grants no zone permission; can wait. Expires at affected controller's next-turn Hide.",
+      "Denied": "One token. Next positive printed Focus gain on affected player's own turn is reduced by 1, floor 0, then consumed. Never cancels a play or reduces healing/bonus Focus. Next-turn Hide expiry.",
+      "Paper Cut": "Cap 2. On each actual Attack-card play lose HP equal to stacks, then remove 1; proceed only if conscious. No tax on repeated strikes. Next-turn Hide expiry.",
+      "Wet Floor": "One token: Speed -2 and Character DEF -1, floors 0; no Armor/Guard reduction, initiative reorder or Tempo reset. Next-turn Hide expiry.",
+      "Barrier": "Cap 3. After positive strike bonuses and caps, consume only stacks used to absorb 1 strike damage each. Never absorbs direct/status damage. Zero actual HP loss is a Block. Next-turn Hide expiry.",
+      "Rush Order": "One token: Speed +2 and one draw at the next Initiate beginning after application. Refreshing an existing token never queues a second/consumed draw. Removing it loses any pending draw. Next-turn Hide expiry; never resets Tempo/initiative.",
+      "Crumpled": "Cap 2. Positive pre-Barrier strike damage gains +1 per stack before caps/Barrier; consume all only on an actual Hit. No Guard reduction. Next-turn Hide expiry."
+    },
+    "exportRequirement": "Export full designs and this policy/complexOperations/runtimeNotes alongside effectProgram. An incomplete or empty program is a BLOCKED implementation plan, never permission to execute just its easy portions or append a legacy sequence resolver."
+  },
+  "reviewScope": "Design judgments use the embedded ultimate policy: three public offers, one personal equipped slot, no sequence, 100 Momentum, shared controller-cycle action. Source program coverage is reported separately.",
+  "crossSourceQuestions": [
+    {
+      "topic": "Rulebook publication",
+      "evidence": "content__rules.json teaches face-down Combo attempts, maximum two learned and ordered sequences; embedded comboMode explicitly replaces these for current designs.",
+      "parentAction": "Reconcile player-facing rules and the authoritative executor to the active ultimate policy before publication; no ordinary-card or fighter rewrite is implied."
+    },
+    {
+      "topic": "Durability",
+      "evidence": "comboMode and some runtime notes describe hidden wear unconditionally, while current card-writing guide R45/R46 makes it an optional house rule off by default.",
+      "proposedSharedPolicyText": "The ultimate slot never wears. Actual participating Weapons and Armor follow the active edition/house-rule setting: permanent by default; hidden initial-100 quality wear only while the Durability house rule is on. Final use, contribution deduplication and no-reset rules apply when wear is enabled. Gear never wears.",
+      "parentAction": "Apply a shared policy/host correction after confirming guide precedence, rather than per-card wear code."
+    },
+    {
+      "topic": "Retained fighter adapters",
+      "evidence": "The policy references external compatibility rulings for Librarian Lin, Coupon Carl and Ronin Reroll without spelling out the full procedures in this input set.",
+      "parentAction": "Confirm native adapters against the public-three-offer/one-slot policy while preserving fighter abilities."
+    },
+    {
+      "topic": "Contract reference",
+      "evidence": "Later Combo runtime notes reference comboProgramContract, but that field is absent in the inspected record; comboMode, effectProgram and resolutionSteps are present.",
+      "parentAction": "Fix the shared reference or include the actual contract in exports; never infer execution from a nativeEffect name."
+    }
+  ],
+  "testedFun": false,
+  "testedBalance": false,
+  "metadataInventoryOnlyForUnreviewedCombos": true
+}

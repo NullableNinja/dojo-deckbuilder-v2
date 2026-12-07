@@ -1,0 +1,544 @@
+{
+  "capturedAt": "2026-12-07T22:31:39.371534+00:00",
+  "rows": [
+    {
+      "catalogId": "DDB-DEF-CORE-001",
+      "name": "Triplicate Parry",
+      "file": "redesign/defenses/art/001-art-v1.png",
+      "rawSha256": "80c013255740f615bc0e81e585e3952c2043175c2aa998214fce7a0e1fdd065d",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-002",
+      "name": "Return to Sender",
+      "file": "redesign/defenses/art/002-art-v1.png",
+      "rawSha256": "d6a7c5653bc081daa2e88b9f699a700e8d79e79ff120fa43bde24ae2b51ac6a4",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-003",
+      "name": "Asset-Register Brace",
+      "file": "redesign/defenses/art/003-art-v1.png",
+      "rawSha256": "b635a790552692418697773ff53083880a32f0907ec12e0b7672645e034da166",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-004",
+      "name": "Bob and Weave",
+      "file": "redesign/defenses/art/004-art-v1.png",
+      "rawSha256": "7a01946a593db6ae60c353627ea46f723af5943d965d66e76c432535c65d29f3",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-005",
+      "name": "Carbon-Wing Bong Sao",
+      "file": "redesign/defenses/art/ddb-def-core-005__art-v2.png",
+      "rawSha256": "940649ef89d57e1a2f76d3c48a837722e38de74b95b0b356227fa45566aa3176",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-006",
+      "name": "Last-Bus Sidestep",
+      "file": "redesign/defenses/art/006-art-v1.png",
+      "rawSha256": "5f6d04846668020e5647ffab12b7d357685307a91fc7233031cbf896d6734c6d",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-007",
+      "name": "Calculated Flinch",
+      "file": "redesign/defenses/art/ddb-def-core-007__art-v2.png",
+      "rawSha256": "27c6372c917dce0a399e84edfb57d2291590000ae51e74dff629d121326355de",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-008",
+      "name": "Catch-and-File Sweep",
+      "file": "redesign/defenses/art/008-art-v1.png",
+      "rawSha256": "34dd64bff27d6e602ac922b1fb3887dd55fe3f6cd338f99f50f4158c338d5c83",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-009",
+      "name": "Clipboard Cover",
+      "file": "redesign/defenses/art/009-art-v1.png",
+      "rawSha256": "7949c61037c2aa537b94e44bf46b4d22c8456822865271902a6232b53993699a",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-010",
+      "name": "Crossed-Out X-Block",
+      "file": "redesign/defenses/art/010-art-v1.png",
+      "rawSha256": "774342f81a864d783ff9ecd551427f8fedd92e88eec7bdc611d9ec1996db5eaf",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-011",
+      "name": "Do-Not-Enter Stance",
+      "file": "redesign/defenses/art/011-art-v1.png",
+      "rawSha256": "eaa688d4a12d3a4b605f21f383206b60d717e00ff25a5dad10fa50cacd0ec18e",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-012",
+      "name": "Two-Forearm Filing",
+      "file": "redesign/defenses/art/012-art-v1.png",
+      "rawSha256": "3745441bb49874c391338fc299c4027e8ce985742f8bd457c90e01a32c00af82",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-013",
+      "name": "Desk-Sweep Down Block",
+      "file": "redesign/defenses/art/ddb-def-core-013__art-v2.png",
+      "rawSha256": "307fac4a986a93981419a3a0d08c3a29b5157de367ecb088aff3dd615a9c72dd",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-014",
+      "name": "Emergency Cubicle",
+      "file": "redesign/defenses/art/014-art-v1.png",
+      "rawSha256": "ef5d04c7e69a913a9059af275829ae9bd3f809d01938718f225f517aa76dff65",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-015",
+      "name": "Pivot-Table Evade",
+      "file": "redesign/defenses/art/ddb-def-core-015__art-v2.png",
+      "rawSha256": "4e27832d90887a819fb4256e7744830724bc74eea5995ca3c6de2d91be0a6793",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-016",
+      "name": "Final-Notice Shell",
+      "file": "redesign/defenses/art/016-art-v1.png",
+      "rawSha256": "ddca2d392415fb20b63d3f231cee909489080bfaa80fb1066923b5b88c40e8a3",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-017",
+      "name": "Folding-Screen Guard",
+      "file": "redesign/defenses/art/ddb-def-core-017__art-v2.png",
+      "rawSha256": "91ed8fa7f857344a9185cedd251b86f77ffb190b66667067df18692f03cb5ff1",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-018",
+      "name": "Desktop Forearm Frame",
+      "file": "redesign/defenses/art/018-art-v1.png",
+      "rawSha256": "2e258c8cd36a53f5a42f4268f510d5c4fb2ea36b04c3abebdad3a4eefdd04a48",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-019",
+      "name": "Duplicate-Receipt Parry",
+      "file": "redesign/defenses/art/ddb-def-core-019__art-v2.png",
+      "rawSha256": "9f938a9b1a8a48ea8900988647a655c258abdc2c35de6816d7687856ba8f6142",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-020",
+      "name": "Shrimp Under the Desk",
+      "file": "redesign/defenses/art/020-art-v1.png",
+      "rawSha256": "4b3da701b9e4ab6555c56327922a52ed475d742eb03292d208ac8da9af27f87c",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-021",
+      "name": "Internal-Mail Block",
+      "file": "redesign/defenses/art/021-art-v1.png",
+      "rawSha256": "f1cc49a635b0655700cf27c97ecef24404945d6e4f4f298b2e1d4b2c1e6e88b5",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-022",
+      "name": "Inspection-Grade Tilt",
+      "file": "redesign/defenses/art/022-art-v1.png",
+      "rawSha256": "5a7a534d4c3a9f7d998922dc8d6c19368fc98354194980172184f2c0bfce52dc",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-023",
+      "name": "Kick-Jam Doorstop",
+      "file": "redesign/defenses/art/023-art-v1.png",
+      "rawSha256": "04feea86efebc54aba78ad1ded565879da83e298771ef6cf246c80cbe04f4f29",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-024",
+      "name": "Knee-High Privacy Screen",
+      "file": "redesign/defenses/art/024-art-v1.png",
+      "rawSha256": "1be056d9144cb07f87875ba43d4e2abba8c89ad08927e051ac7fcc73b98d998f",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-025",
+      "name": "Letter-Opener Block",
+      "file": "redesign/defenses/art/ddb-def-core-025__art-v2.png",
+      "rawSha256": "54e8704c139294d4818ff9144f6d33b7d8bd09993050e85bb4e411586c8da9a5",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-026",
+      "name": "Long-Reach Desk Guard",
+      "file": "redesign/defenses/art/026-art-v1.png",
+      "rawSha256": "14ba46db038711407c5125c5be9424b0ad377360e87f4595c669988adad5c876",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-027",
+      "name": "Lunch-Tray Lid",
+      "file": "redesign/defenses/art/027-art-v1.png",
+      "rawSha256": "df95377702a847b8fc54070cedfe84eb106c2644acb0093284507841242a9862",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-028",
+      "name": "Not the Face!",
+      "file": "redesign/defenses/art/028-art-v1.png",
+      "rawSha256": "8ab3d7021a7c84248e4fd995db871284ee2e575d370b8a2908829efd70a5b5dc",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-029",
+      "name": "Office-Chair Rollaway",
+      "file": "redesign/defenses/art/029-art-v1.png",
+      "rawSha256": "1676961e239ee6410637368a19a4ff9f51eafa5e2c641188c38aa5f178181a5b",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-030",
+      "name": "Outgoing-Mail Block",
+      "file": "redesign/defenses/art/030-art-v1.png",
+      "rawSha256": "fd497cb8ae9d6feab46b3cbc6a4d1af7668fd52513e4f5709543e89cbd7d119b",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-031",
+      "name": "Palm-Receipt Parry",
+      "file": "redesign/defenses/art/031-art-v1.png",
+      "rawSha256": "deac93a0e1eb7e1b6bffbb2e145d74ec356076e0480308f5fe54a19c4a3890cd",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-032",
+      "name": "Rubber-Stamp Parry",
+      "file": "redesign/defenses/art/032-art-v1.png",
+      "rawSha256": "e8841de3041760b8c7b1716c11a31fc62a8ec7797406d84b1e261a67f28bfd95",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-033",
+      "name": "Permit-Pending Posture",
+      "file": "redesign/defenses/art/033-art-v1.png",
+      "rawSha256": "7b0a29dfa051d1c04904bd57ddfab7fc8e5a15cfbbc8d99786264e295dd8d403",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-034",
+      "name": "Receipt-Check Guard",
+      "file": "redesign/defenses/art/ddb-def-core-034__art-v2.png",
+      "rawSha256": "0b6c6e7a5d083609456468986a544b668c60a22138c2e214f13f9d51ecf0f154",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-035",
+      "name": "Top-Shelf Rising Block",
+      "file": "redesign/defenses/art/035-art-v1.png",
+      "rawSha256": "f697584758f6588205369b0530f8dbbc401c15ff4eb126d73c05209cf44c918a",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-036",
+      "name": "Rolling-Chair Retreat",
+      "file": "redesign/defenses/art/036-art-v1.png",
+      "rawSha256": "0c8f840c8198e461d6ac40b1c24f7703892287657d2f7e53f786cfbe9993e484",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-037",
+      "name": "Quick-Release Guard",
+      "file": "redesign/defenses/art/037-art-v1.png",
+      "rawSha256": "93b228323cc95dc138a21be8ce919af26c44b43a806b55fc8894beb28d21b1c4",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-038",
+      "name": "Hands-Up Roll Call",
+      "file": "redesign/defenses/art/038-art-v1.png",
+      "rawSha256": "bcccc6454bb927f82bae5bd35d52e27051ce1fe78c6ac82240034c6afffc95db",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-039",
+      "name": "In-Tray Shell Guard",
+      "file": "redesign/defenses/art/ddb-def-core-039__art-v2.png",
+      "rawSha256": "97aac8ff7bf8c40db04b02ae315ddc6e2812a4cd1e372f14f29cb2908d4244f3",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-040",
+      "name": "Shin-Splint Check",
+      "file": "redesign/defenses/art/040-art-v1.png",
+      "rawSha256": "69cda9507cf918628dd8c76c696397b504d9dcac9381a8098bcd24b4c419b0fc",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-041",
+      "name": "Liability Shoulder Roll",
+      "file": "redesign/defenses/art/041-art-v1.png",
+      "rawSha256": "a44076bf7610bbff7cc5197fb5446bf2b578e93b045f1cc9df261173dc771a3f",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-042",
+      "name": "Out-of-Office Slip",
+      "file": "redesign/defenses/art/042-art-v1.png",
+      "rawSha256": "5099e804699448dfe17207537b49006c104a0bf3c4cfd3f17ee0c212f015c883",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-043",
+      "name": "Sprawl on the Backlog",
+      "file": "redesign/defenses/art/ddb-def-core-043__art-v2.png",
+      "rawSha256": "f76eea33032ba66a208fa07d45cd8a0dd3cbdd2c4764630627ad4f4b35d1218b",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-044",
+      "name": "Step-Back Revision",
+      "file": "redesign/defenses/art/044-art-v1.png",
+      "rawSha256": "162839174ed4bf1574c5fa3d7fc9253bbac17b95e451129d37bf90ed6fb64d36",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-045",
+      "name": "Expense-Account Wing",
+      "file": "redesign/defenses/art/045-art-v1.png",
+      "rawSha256": "9640fd2365ead31bdac9052100025253f2cbd91c9635af7d7e2315323a529080",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-046",
+      "name": "Palm-Up Paperwork",
+      "file": "redesign/defenses/art/046-art-v1.png",
+      "rawSha256": "549b694a284f0df22b5a7408de1c9ff03b47fc68efea1f17c21b456c8eaa9122",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-047",
+      "name": "Stand-Up Reassessment",
+      "file": "redesign/defenses/art/047-art-v1.png",
+      "rawSha256": "4b050ad09331eccdfb6a41d791be7bf4dfe88c2d51d4125e969785142b2539af",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-048",
+      "name": "Department of No, You",
+      "file": "redesign/defenses/art/048-art-v1.png",
+      "rawSha256": "ae25ce2d2a41b8f06002f429b3860def00869dda4b9e36ea01e253de79d26eae",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-049",
+      "name": "Two-Handrail Tuck",
+      "file": "redesign/defenses/art/049-art-v1.png",
+      "rawSha256": "d2f9c3d6ef6ba6b85fbc9301cff628f8f3cd17f75d0bdce534cb8139734f018d",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-050",
+      "name": "Witness-Protection Posture",
+      "file": "redesign/defenses/art/050-art-v1.png",
+      "rawSha256": "81bd57a08d5ed65a1fdea2e9b867ee0fcf7349c3b349759605d1ef0141f8a8ba",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-001",
+      "name": "Pinning Stance",
+      "file": "redesign/defenses/art/p001-art-v1.png",
+      "rawSha256": "d3be8d9c20c4bf44064acf77f93d7009f3d52be5eeb1164b0622b9d6c3407c99",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-002",
+      "name": "File in Triplicate",
+      "file": "redesign/defenses/art/p002-art-v2.png",
+      "rawSha256": "7d9e56a406bd9e1fc2d2d18b1e5b8e6006b32e47b59f2b93e61800dd8b75daed",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-003",
+      "name": "Carbon Copy",
+      "file": "redesign/defenses/art/p003-art-v2.png",
+      "rawSha256": "25b61e02600a73fa4d75b114ff77e46dac538eebb55072bd775d4e88c3e09803",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-002",
+      "name": "Exit Interview",
+      "file": "redesign/katas/art/exit-interview-review-v1.png",
+      "rawSha256": "df1351d64c475a225e369c49fb76e7d60c23201cc55731612111667a6813b812",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-004",
+      "name": "Capital Expenditure Hearing",
+      "file": "redesign/katas/art/ddb-kat-core-004__art-v2.png",
+      "rawSha256": "9391dd3197a4c4e987b9d8c6d9487db0481545f0bde80620d1693fe5be23ba1b",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-008",
+      "name": "Syncopated Paper Jam",
+      "file": "redesign/katas/art/ddb-kat-core-008__art-v2.png",
+      "rawSha256": "dd814fb20a91d775249c08b30a0613aa7bdabd39604645a9b6d83458a88dde39",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-010",
+      "name": "Desktop Spring Cleaning",
+      "file": "redesign/katas/art/ddb-kat-core-010__art-v2.png",
+      "rawSha256": "22ddb4d8d9f23a8ee9f0dd2948bbdaf5c5f3438496a2236aaec6094f696a3d27",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-012",
+      "name": "Two-Item Shopping Pilgrimage",
+      "file": "redesign/katas/art/ddb-kat-core-012__art-v1.png",
+      "rawSha256": "88876974ccc0d70f194cd8362bd508c90511bf1737dda09fb20a49d47e1a32fb",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-015",
+      "name": "Upwardly Mobile Swallow",
+      "file": "redesign/katas/art/ddb-kat-core-015__art-v1.png",
+      "rawSha256": "818139552175c86b4a6eb75b309baef57d44368cdd4941474ccd168360173145",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-017",
+      "name": "Read the Exploded Diagram",
+      "file": "redesign/katas/art/ddb-kat-core-017__art-v1.png",
+      "rawSha256": "37d2d3245d7fc9489f57a7f922f8e5742badf2f2711c2197d217edb2a0abc4e9",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-022",
+      "name": "Form 27B: Replace the Problem",
+      "file": "redesign/katas/art/ddb-kat-core-022__art-v1.png",
+      "rawSha256": "79cda17b24de94045275d3b577babec88a329b4b04862680e5391a67ea43306a",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-024",
+      "name": "Apology With Attachments",
+      "file": "redesign/katas/art/ddb-kat-core-024__art-v1.png",
+      "rawSha256": "2e1fee002601ae318d2cba93d6bc1deb9c67db221f487f6668dda2733ed626e2",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-027",
+      "name": "Peaceful Retirement of the Fist",
+      "file": "redesign/katas/art/ddb-kat-core-027__art-v2.png",
+      "rawSha256": "1e905f550c57e63ee5f97613f0383a49202e8610216521f599e34a7f8c1859fb",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-031",
+      "name": "Bad-Habit Buyback Scheme",
+      "file": "redesign/katas/art/ddb-kat-core-031__art-v2.png",
+      "rawSha256": "22dedb6700c0bea4bcfe5eb0635a96bb1ae8895fe8b0c6fc9fc20662a7bae101",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-032",
+      "name": "Look Up, File Down",
+      "file": "redesign/katas/art/ddb-kat-core-032__art-v2.png",
+      "rawSha256": "598860ee821c899d24985641b3aedf274eaca4ff3b85bcb797a3f69416df8bfe",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-036",
+      "name": "Mall Demonstration Waiver",
+      "file": "redesign/katas/art/ddb-kat-core-036__art-v2.png",
+      "rawSha256": "aab7b9ea471c16499b64bd0bca01b206beb20d1b3f1018c5df11eaef1b575eb9",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-038",
+      "name": "Mirror the Overflowing Inbox",
+      "file": "redesign/katas/art/ddb-kat-core-038__art-v2.png",
+      "rawSha256": "fc9bd1f4c6fb66814c0ac70c0062b1378fe68f66b3e50de246fcf05718808ac2",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-039",
+      "name": "Morning-Shift Waste Sorting",
+      "file": "redesign/katas/art/ddb-kat-core-039__art-v2.png",
+      "rawSha256": "39b772e02bb6aade159338694fbd39efccb0d44d4f881c0aa29a2ea740f14ffd",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-042",
+      "name": "One More Time From the Top",
+      "file": "redesign/katas/art/ddb-kat-core-042__art-v2.png",
+      "rawSha256": "97004ccb2fb0088333d291daa96889948f9cd6badd0f52258cbc1310375dc5a0",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-046",
+      "name": "Provisional Equipment Seminar",
+      "file": "redesign/katas/art/ddb-kat-core-046__art-v2.png",
+      "rawSha256": "8d37ccbc1bc2d1002559069bd4a72aaaf79b6a166daa3e6627d9c3c3e929fe02",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-047",
+      "name": "Recovery Stance: Desk Duty",
+      "file": "redesign/katas/art/ddb-kat-core-047__art-v2.png",
+      "rawSha256": "cf911481384612180013ae1b7cb7f4d9121096946c0c94db5a56c13b99c9ab20",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-049",
+      "name": "Saifa: Unpick the Binder",
+      "file": "redesign/katas/art/ddb-kat-core-049__art-v2.png",
+      "rawSha256": "72ecc3a457b898a54297ed8006cb78a39e006a7040758364ed83db85f023d750",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-052",
+      "name": "Second-Cup Centering",
+      "file": "redesign/katas/art/ddb-kat-core-052__art-v2.png",
+      "rawSha256": "158ff31f87525502cd85f9bf86ef27826f387965da03826f07dde3907cabf1f7",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-054",
+      "name": "Seisan: Count the Bruises",
+      "file": "redesign/katas/art/ddb-kat-core-054__art-v2.png",
+      "rawSha256": "0bd97a471800c6a6ba4c318b4cbd5fd8eb717731e27fca377d20aad7146a16d3",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-059",
+      "name": "Three-Receipt Rhythm",
+      "file": "redesign/katas/art/ddb-kat-core-059__art-v2.png",
+      "rawSha256": "a6f0b84f597f8e028590b91bcb7a88a1f8efd6cb4a952512003d11e310db284e",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-061",
+      "name": "Weapon Familiarization: Appendix B",
+      "file": "redesign/katas/art/ddb-kat-core-061__art-v2.png",
+      "rawSha256": "8f8215d480b51d2f338447287d2b7aa1fb584cfaaac0129ca4bae4cbc89d50de",
+      "status": "pending-independent-review"
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-003",
+      "name": "Carpet Shuffle",
+      "file": "redesign/katas/art/ddb-kat-ppr-003__art-v2.png",
+      "rawSha256": "7eba5e0a4bc068c8cb73f41d1846e0f64f40f87c29750e94b4d45c0defbec6de",
+      "status": "pending-independent-review"
+    }
+  ]
+}

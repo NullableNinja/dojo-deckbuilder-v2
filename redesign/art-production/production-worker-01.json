@@ -2101,12 +2101,28 @@
       "DDB-LOC-CORE-040"
     ],
     "excludedOwnQA": "Never independently review own LOC011-030 or RIT cards.",
-    "CONQA": "Removed by user; Reviewer03 owns remaining CON QA."
+    "CONQA": "Removed by user; Reviewer03 owns remaining CON QA.",
+    "independentQAStatus": "Complete: other-producer LOC only",
+    "repairsStatus": "RIT009v3 and RIT012v3 generated; pending Reviewer03 recheck, not self-reviewed/selected"
   },
   "independentQA": {
     "scope": "DDB-LOC-CORE-001 through 010 and 031 through 040; own LOC011-030 and all own RIT excluded; CON excluded by user.",
     "report": "redesign/art-production/reviews/producer01-other-loc-01/results.json",
-    "status": "Review in progress",
-    "ownCardsExcluded": true
+    "status": "Complete",
+    "ownCardsExcluded": true,
+    "summary": {
+      "requested": 20,
+      "reviewed": 20,
+      "pass": 19,
+      "hold": 1,
+      "pending": 0
+    },
+    "holdCatalogIds": [
+      "DDB-LOC-CORE-039"
+    ],
+    "CONExcluded": true,
+    "rawPNGHashesVerifiedUnchanged": true,
+    "sidecarMetadataChangesAreNonVisual": true,
+    "selfAcceptancePerformed": false
   }
 }

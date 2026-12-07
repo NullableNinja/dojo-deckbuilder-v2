@@ -2,8 +2,8 @@
   "reviewer": "independent reviewer03",
   "counts": {
     "reviewed": 10,
-    "pass": 9,
-    "hold": 1
+    "pass": 10,
+    "hold": 0
   },
   "results": [
     {
@@ -521,82 +521,45 @@
     {
       "catalogId": "DDB-CON-PPR-008",
       "name": "Staple Remover",
-      "file": "redesign/full-library/art/ddb-con-ppr-008__art-v2.png",
-      "filename": "ddb-con-ppr-008__art-v2.png",
-      "version": 2,
-      "rawSha256": "2e96081ae9ebad7610cc007abf6ccd63fbd8c70f32ae375bb1ac61ef6739bfb3",
-      "result": "hold",
+      "file": "redesign/full-library/art/ddb-con-ppr-008__art-v3.png",
+      "filename": "ddb-con-ppr-008__art-v3.png",
+      "version": 3,
+      "rawSha256": "1eac7c117cc87332c31c62a75df1db97a1ca5062293a65bff4c46f83bc8107f6",
+      "result": "pass",
       "reviewer": "independent reviewer03",
       "assignment": "worker02-consumables-10",
       "current": true,
       "visuallyInspected": true,
-      "inspectedAt": "2026-12-07T21:30:45.188Z",
+      "inspectedAt": "2026-12-07T22:41:01.841298+00:00",
       "criteria": {
         "anatomy": {
           "result": "pass",
-          "finding": "Remover jaws, separate brass staple, loosened laminate curl and single sliding card connect coherently; no humanoid fingers or face."
+          "finding": "Angular remover jaws, staple legs, single card and continuous translucent laminate curl remain coherent; no actors or anatomy to distort."
         },
         "cast": {
           "result": "pass",
-          "finding": "Navy angular tool, brass staple and folded translucent paper laminate retain controlled paper/Material surfaces; no plastic toy cast drift."
+          "finding": "Paper/Material tool and restrained laminate rendering retained from held original; no unrelated props or cast introduced."
         },
         "alpha": {
-          "result": "hold",
-          "finding": "HOLD: actual dark native bottom-edge crop shows a diffuse pale exterior halo below/left of the laminate and around the outer curled sleeve edge. It extends beyond the physical bright border rather than remaining inside intentional translucency or a tight antialias line. Local dark prop shadow is separate."
+          "result": "pass",
+          "finding": "Viewed full actual light/dark composites and native dark PNG proof. Exterior backdrop is visually clear; bright laminate boundary remains tight and translucent fill stays inside its physical contour. Prior diffuse outside glow is cleared; local dark contact shadow remains localized."
         },
         "framing": {
           "result": "pass",
-          "finding": "Whole tool, staple legs, laminate edges/curl and clean card complete with clear margins."
+          "finding": "Whole tool, staple, curled laminate and card retain clear meaningful visible margins. Subvisual alpha bounds are not physical clipping."
         },
         "theme": {
           "result": "pass",
-          "finding": "Materials/contrast otherwise coherent on light and dark, but exterior pale laminate glow breaks clean dark-theme isolation."
+          "finding": "Navy, ivory and brass remain readable on both backgrounds with no visible checker residue or atmosphere."
         }
       },
-      "repairRequest": "Remove only exterior pale alpha residue around laminate perimeter/curl. Preserve transparent material inside sleeve, card, tool, brass staple, folds and localized dark contact shadows.",
+      "repairRequest": null,
       "proofs": {
-        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v2--2e96081ae9eb-light.png",
-        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v2--2e96081ae9eb-dark.png",
-        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v2--2e96081ae9eb-pair.png"
+        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v3--1eac7c117cc8-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v3--1eac7c117cc8-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v3--1eac7c117cc8-pair.png"
       },
-      "nativeDetails": [
-        {
-          "file": "redesign/full-library/art/ddb-con-ppr-008__art-v2.png",
-          "rawSha256": "2e96081ae9ebad7610cc007abf6ccd63fbd8c70f32ae375bb1ac61ef6739bfb3",
-          "technical": {
-            "format": "PNG",
-            "mode": "RGBA",
-            "size": [
-              1448,
-              1086
-            ],
-            "alphaExtrema": [
-              0,
-              255
-            ],
-            "zeroAlphaPixels": 1138479,
-            "partialAlphaPixels": 433829,
-            "alphaBBox": [
-              0,
-              28,
-              1434,
-              1086
-            ]
-          },
-          "proofs": {
-            "light": "redesign/art-production/reviews/new-cards-03/proofs/CONPPR008-laminate-exterior-alpha--2e96081ae9eb-detail-light.png",
-            "dark": "redesign/art-production/reviews/new-cards-03/proofs/CONPPR008-laminate-exterior-alpha--2e96081ae9eb-detail-dark.png",
-            "pair": "redesign/art-production/reviews/new-cards-03/proofs/CONPPR008-laminate-exterior-alpha--2e96081ae9eb-detail-pair.png"
-          },
-          "crop": [
-            310,
-            665,
-            790,
-            915
-          ],
-          "renderedAt": "2026-12-07T21:30:08.790636+00:00"
-        }
-      ],
+      "nativeDetails": [],
       "technicalEvidence": {
         "format": "PNG",
         "mode": "RGBA",
@@ -608,16 +571,19 @@
           0,
           255
         ],
-        "zeroAlphaPixels": 1138479,
-        "partialAlphaPixels": 433829,
         "alphaBBox": [
           0,
-          28,
-          1434,
-          1086
+          148,
+          1430,
+          1052
         ]
       },
-      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval."
+      "approvalEffect": "Visual quality verdict for this exact raw hash only; no registry selection or mechanics approval.",
+      "proofVerification": {
+        "light": true,
+        "dark": true
+      },
+      "method": "Native actual RGBA alpha-composited on #f4f0e6 and #16232d with Pillow, individually viewed; paired proof downsampled only for display. Exact native proof pixels checked independently. Verdict is for PNG hash; sidecar acceptance metadata changes are not edits."
     },
     {
       "catalogId": "DDB-CON-PPR-009",
@@ -688,5 +654,6 @@
   "status": "Independent visual review and source/proof audit complete for listed exact raw hashes",
   "latestSavedVersionSnapshotAt": "2026-12-07T21:40:57.018278+00:00",
   "rawHashesUnchanged": true,
-  "nativeLightDarkProofsVerified": true
+  "nativeLightDarkProofsVerified": true,
+  "updatedAt": "2026-12-07T22:41:01.841298+00:00"
 }

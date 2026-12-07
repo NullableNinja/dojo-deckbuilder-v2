@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-LOC-CORE-015",
+  "name": "Elevator of Poor Decisions",
+  "category": "Location",
+  "file": "ddb-loc-core-015__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-e3b67c92-13d7-45a2-88af-34b28f37356e.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review. Three-floor elevator cutaway, car at middle landing, three blank colored buttons and pointer. Native detail confirms six fallen folders (folder flaps are not extra folders). Faceted muted materials and physical shaft shadows; clean light/dark alpha and no clipping, lettering or actors.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-015, Elevator of Poor Decisions; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama exposing a tiny elevator shaft across three office floors: the car sits at the middle landing, a mechanical pointer cycles among three blank colored buttons, and six fallen folders fill its floor. Teal doors, ivory layered walls, rust cables, deep shaft shadows. No lettering, people, UI or frame.\nRequired visual relationships/counts: Show exactly THREE office-floor landings with the elevator car at the MIDDLE level. Exactly SIX fallen blank folders inside its floor. One mechanical pointer and exactly THREE unmarked colored physical buttons, no letters or numerals anywhere. Shaft is a bounded cutaway paper object.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Constant approved Paper-Fu MATERIAL reference only: angular cut cardstock, restrained felt, muted palette and local paper-layer shadows; no reference props copied."
+  },
+  "artBrief": "Cutaway paper office diorama exposing a tiny elevator shaft across three office floors: the car sits at the middle landing, a mechanical pointer cycles among three blank colored buttons, and six fallen folders fill its floor. Teal doors, ivory layered walls, rust cables, deep shaft shadows. No lettering, people, UI or frame.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "BFA37F044B0BABF54D7AD87B0386C6B79126E66E33B14CAC6473D6F07F4E951B",
+  "inspectionProof": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-015-v2-bfa37f044b0b-pair.png",
+  "independentReview": "redesign/art-production/reviews/producer02-other-loc-02/results.json#DDB-LOC-CORE-015",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

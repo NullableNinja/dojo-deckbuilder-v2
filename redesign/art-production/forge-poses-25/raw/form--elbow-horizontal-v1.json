@@ -1,0 +1,75 @@
+{
+  "id": "ILL-FORM--elbow-horizontal",
+  "actor": "form",
+  "pose": "elbow-horizontal",
+  "name": "Horizontal elbow strike",
+  "index": 21,
+  "file": "form--elbow-horizontal-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/form--elbow-horizontal-v1.png",
+  "sourceReference": "app/assets/forge/actors/form/ready.png",
+  "references": [
+    "app/assets/forge/actors/form/ready.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE independent reusable Paper-Fu Card Forge transparent static pose, NOT a scene, card, sprite sheet or animation strip. Change only pose from supplied approved actor PNG; retain EXACT adult head/body scale, face/costume identity and faceted layered cardstock/felt material. Crisp angular Material geometry, restrained grain, muted ivory/slate-teal/rust/navy, heavy LOCAL fold/contact shadows. No chibi, toy/plastic, rounded doll redesign. Match slight three-quarter right-facing camera unless pose says otherwise. EXACTLY ONE actor only, complete connected silhouette. Genuine alpha-zero background, no atmospheric bloom, checker patterns, stage, ground or floor shadow, scenery, text/UI, labels, watermark, impact symbols, speed marks or duplicate limbs/figures. No weapons or separate props. Frame: landscape 4:3, requested1536x1152 canvas; keep natural body units of current Forge PNG. Upright height about1000px, standing soles near y1080; crouched/seated/fallen poses stay naturally shorter at SAME body scale, never enlarge heads. Center horizontally with generous clear margins, all hair/hands/feet or dummy base inside. Parent standard exporter preserves/contains full raw without cropping/upscaling on1536x1152 and derives alpha-bound bottom-center anchor. FORM LOCK: featureless blank ivory oval head, articulated pale-gray angular paper body, mitten-like paper hands and flat paper feet, small rust joint inserts. No eyes, mouth, face, hair, skin, sash or costume redesign. Identity: Featureless ivory oval head, pale gray articulated paper body, mitten-like hands and flat feet, no face, hair, costume identity or sash. NEW POSE: Torso rotates toward screen-right; forward elbow bent tightly at right angle leads horizontally at shoulder height, that fist stays near own collarbone, opposite hand guards ribs. Stable short stance. Dedup distinction from existing punch-mid/block-mid: Elbow is contact point, arms are not crossed and no fist extends outward. No existing pose repaint or horizontal-flip duplicate.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Pilot queued",
+  "pilot": true,
+  "nearestExistingPoseIds": [
+    "punch-mid",
+    "block-mid"
+  ],
+  "dedupDifference": "Elbow is contact point, arms are not crossed and no fist extends outward.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-cefe7bfa-f2d0-48fd-9f7f-208d32dffc54.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/form/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-07T21:58:04.333Z",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "c10de594bf41531e0d2859f4c307ba68aaf8395dea32a1b88c6c390cded2c4ea",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      384,
+      11,
+      1015,
+      1060
+    ],
+    "nativeMargins": {
+      "left": 384,
+      "top": 11,
+      "right": 433,
+      "bottom": 26
+    },
+    "sourceEdgeAttention": false
+  },
+  "reviewProofs": {
+    "light": "redesign/art-production/forge-poses-25/proofs/form--elbow-horizontal-v1--c10de594bf41-light.png",
+    "dark": "redesign/art-production/forge-poses-25/proofs/form--elbow-horizontal-v1--c10de594bf41-dark.png",
+    "pair": "redesign/art-production/forge-poses-25/proofs/form--elbow-horizontal-v1--c10de594bf41-pair.png"
+  },
+  "proofMethod": "Pillow actual raw RGBA alpha_composite at native size; pair viewing resize. No creative edits or self-approval."
+}

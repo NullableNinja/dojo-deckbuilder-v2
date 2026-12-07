@@ -1,0 +1,24 @@
+{
+  "catalogId": "DDB-CMB-CORE-055",
+  "name": "You Missed, Congratulations",
+  "category": "Learned Combo",
+  "artBrief": "Alice ducks Bob's padded punch with a small office-party ribbon fluttering beside her, then taps his training pad with one carefully measured return punch. A comically tiny prize cup holds one narrow blank coupon, with a second matching coupon balanced precisely on its rim. Slate-teal versus brick-red, soft paper shadows, no printed congratulations or numerals.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "file": "ddb-cmb-core-055__art-v2.png",
+  "references": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/prototype/art/cast/alice-master-v1.png"
+  ],
+  "prompt": "Use case: illustration-story. New independent Paper-Fu You Missed, Congratulations. Narrative concept: Alice ducks Bob's padded punch with a small office-party ribbon fluttering beside her, then taps his training pad with one carefully measured return punch. A comically tiny prize cup holds one narrow blank coupon, with a second matching coupon balanced precisely on its rim. Slate-teal versus brick-red, soft paper shadows, no printed congratulations or numerals. Render a SINGLE readable final action moment, one instance of each indicated actor; use doors/slots or prize props to suggest the preceding action, no duplicate body/limbs or panels. Bob identity/style comes from DOMINANT old approved card scenes1+2, same adult angular cheek/jaw/normal iris-white eye scale, swept chestnut hair, broad adult physique, original head/body and natural hand/forearm proportions, deep faceted rustgi folds, ivorybelt/navytrousers. No round toy head, puffy HUMAN mittens or flattened stickerface. Other cast fromimage3preserved. Each human exactly two connected arms/hands and two legs, neutral credible wrists and thumb/fourfingers or clear natural occlusion. Dummy ifpresent has round punched eyes and thin bent redstripmouth, NO limbs. No copiedchair/kneepad/stampstrike/arrows. Preserve absurd office martial-arts joke and character personality. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-288c4409-b838-4220-ab0b-deb26ad86846.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review. Direct old002/old007 full-scene/feature comparison preserves Bob swept cut-paper hair, angular adult face/white-iris eye construction, broad adult physique and faceted rust/navy gi. The startled reaction fits this particular scene rather than replacing identity with a generic smile. Alice retains approved adult face/hair/costume. Native light/dark crops show credible Bob punch and pad grip, Alice connected return fist/guard hand, natural thumb positions and wrist scale. Both figures have two arms/legs; physical ribbon and tiny cup/two coupon shapes are coherent. Both actual composites are fully framed and clean, with no invented limbs, significant extra cast, haze/checkerboard or text.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-055-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-parent-completion-results.json#DDB-CMB-CORE-055",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

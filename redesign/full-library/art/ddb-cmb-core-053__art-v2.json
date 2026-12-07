@@ -1,0 +1,21 @@
+{
+  "catalogId": "DDB-CMB-CORE-053",
+  "name": "Wing It",
+  "category": "Learned Combo",
+  "artBrief": "Alice makes two clean wing-arm parries against Bob's padded training hands, then catches one blank red hand-technique page from a fan of four paper airplanes on a desk. Her two folded carbon-paper wing props stay attached to the forearms, never becoming extra limbs. Slate-teal/brick-red, warm paper and felt, no lettering.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "file": "ddb-cmb-core-053__art-v2.png",
+  "references": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/prototype/art/cast/alice-master-v1.png"
+  ],
+  "prompt": "Use case: illustration-story. New independent Paper-Fu Wing It. Alice makes two clean wing-arm parries against Bob's padded training hands, then catches one blank red hand-technique page from a fan of four paper airplanes on a desk. Her two folded carbon-paper wing props stay attached to the forearms, never becoming extra limbs. Slate-teal/brick-red, warm paper and felt, no lettering. Use old approved Bob CARD SCENES1+2 as DOMINANT identity/proportions/material, preserve old angular face/jaw/normal iris-white eyes, swept chestnut paperhair, adult broad shoulders, original head/body and natural hand/forearm scale, sharp layered rustgi/ivorybelt/navytrousers. No flatter round face, chibi/oversizehead, inflated mitt-like HUMAN hands or doll-body. Other indicated cast follows image3. ONE coherent final physical moment and ONE instance of each indicated actor, earlier actions conveyed by placed props. Each human has exactly two connected arms and two legs; correct shoulders/elbows/wrists/5digits or natural occlusion. Exactly one stick perhand iftwo sticks described; keep eachshaft continuous. Dummy has round punched eyes/bentstripmouth/post/base and NO limbs. No copying oldchair, kneepad, folderstrike or arrows. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-983d3b18-f45b-493d-90c8-ab5383450d10.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

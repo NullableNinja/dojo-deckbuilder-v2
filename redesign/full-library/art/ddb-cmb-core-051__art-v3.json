@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-CMB-CORE-051",
+  "name": "Two Sticks, No Plan",
+  "file": "ddb-cmb-core-051__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-cmb-core-051__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Fix ONLY the two-stick GRIPS. There are two separate rolled-paper staffs crossing in X. Keep Bob's LOWER/FRONT hand naturally gripping the ascending lower-left→upper-right staff. Move Bob's UPPER/REAR hand to grip the OTHER descending upper-left→lower-right staff, near that staff's lower-right end. That second grip must visibly wrap THAT distinct shaft, with an opposed thumb/four curled fingers and a naturally connected shoulder/elbow/forearm/neutral wrist. Exactly one continuous stick held in EACH hand; neither stick floating, no third stick or extra arm. Preserve Bob old angular face/hair/gi/adult proportions and stance, the two continuous staff designs, dummy face/body/stand/base, guard folder/discard tray, paper material/colors and genuine alpha. No unrelated changes, text, new actor or backdrop.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-a42606e9-3407-4be1-9b1c-2a399388710f.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

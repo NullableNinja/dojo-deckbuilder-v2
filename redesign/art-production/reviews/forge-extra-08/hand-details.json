@@ -1,0 +1,290 @@
+[
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/alice--palm-heel-high-v1.png",
+    "rawSha256": "042b38a1f475c480e39100632a24a67e94c7b92d9a204306c02494caf0e17e2a",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        65,
+        1,
+        1380,
+        1086
+      ],
+      "visibleAlphaBounds": [
+        431,
+        9,
+        1037,
+        1076
+      ],
+      "zeroAlphaPixels": 1275804,
+      "partialAlphaPixels": 295804,
+      "edgeMaxAlpha": {
+        "top": 0,
+        "bottom": 1,
+        "left": 0,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--palm-heel-high-hands--042b38a1f475-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--palm-heel-high-hands--042b38a1f475-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--palm-heel-high-hands--042b38a1f475-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      350,
+      75,
+      1150,
+      580
+    ],
+    "renderedAt": "2026-12-07T22:51:40.918083+00:00"
+  },
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-horizontal-v1.png",
+    "rawSha256": "0f8d54712e5701175755664bddba13177df8d335231cdf8812870971d5e0f753",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        114,
+        0,
+        1354,
+        1072
+      ],
+      "visibleAlphaBounds": [
+        385,
+        5,
+        981,
+        1070
+      ],
+      "zeroAlphaPixels": 1287286,
+      "partialAlphaPixels": 284508,
+      "edgeMaxAlpha": {
+        "top": 3,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--elbow-horizontal-hands--0f8d54712e57-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--elbow-horizontal-hands--0f8d54712e57-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--elbow-horizontal-hands--0f8d54712e57-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      350,
+      75,
+      1150,
+      580
+    ],
+    "renderedAt": "2026-12-07T22:51:54.824963+00:00"
+  },
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/alice--knee-strike-v1.png",
+    "rawSha256": "3fe467175f4b347a8f54b535c3d4d3d2c79e7d91b9a87e5e1e669660a93fd70f",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        33,
+        0,
+        1410,
+        1086
+      ],
+      "visibleAlphaBounds": [
+        491,
+        6,
+        953,
+        1077
+      ],
+      "zeroAlphaPixels": 1344325,
+      "partialAlphaPixels": 227666,
+      "edgeMaxAlpha": {
+        "top": 3,
+        "bottom": 1,
+        "left": 0,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--knee-strike-hands--3fe467175f4b-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--knee-strike-hands--3fe467175f4b-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--knee-strike-hands--3fe467175f4b-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      350,
+      75,
+      1150,
+      580
+    ],
+    "renderedAt": "2026-12-07T22:52:00.721496+00:00"
+  },
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/bob--palm-heel-high-v1.png",
+    "rawSha256": "1d72f705434e1ab2dbfb7490c28bff1a055c6dae09eeba5cecefa8a5b63d784a",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        27,
+        36,
+        1402,
+        1060
+      ],
+      "visibleAlphaBounds": [
+        326,
+        39,
+        1133,
+        1056
+      ],
+      "zeroAlphaPixels": 1115659,
+      "partialAlphaPixels": 455629,
+      "edgeMaxAlpha": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--palm-heel-high-hands--1d72f705434e-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--palm-heel-high-hands--1d72f705434e-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--palm-heel-high-hands--1d72f705434e-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      350,
+      75,
+      1150,
+      580
+    ],
+    "renderedAt": "2026-12-07T22:52:27.910081+00:00"
+  },
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.png",
+    "rawSha256": "29890cfab3400a4115f0ab44fb93f9cf923ce8bdcc4a271d19ca046f8ce468f2",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        23,
+        17,
+        1400,
+        1086
+      ],
+      "visibleAlphaBounds": [
+        349,
+        20,
+        1082,
+        1077
+      ],
+      "zeroAlphaPixels": 1119389,
+      "partialAlphaPixels": 452105,
+      "edgeMaxAlpha": {
+        "top": 0,
+        "bottom": 1,
+        "left": 0,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--elbow-horizontal-hands--29890cfab340-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--elbow-horizontal-hands--29890cfab340-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--elbow-horizontal-hands--29890cfab340-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      350,
+      75,
+      1150,
+      580
+    ],
+    "renderedAt": "2026-12-07T22:53:10.408613+00:00"
+  },
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/bob--knee-strike-v1.png",
+    "rawSha256": "95569fd7407399c05e4866eef05a5fdbdbc29c0b3a4d8eba871cbbab6641a627",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        57,
+        0,
+        1396,
+        1072
+      ],
+      "visibleAlphaBounds": [
+        378,
+        11,
+        1015,
+        1070
+      ],
+      "zeroAlphaPixels": 1225364,
+      "partialAlphaPixels": 346047,
+      "edgeMaxAlpha": {
+        "top": 1,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--knee-strike-hands--95569fd74073-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--knee-strike-hands--95569fd74073-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--knee-strike-hands--95569fd74073-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      350,
+      75,
+      1150,
+      580
+    ],
+    "renderedAt": "2026-12-07T22:54:02.128216+00:00"
+  }
+]

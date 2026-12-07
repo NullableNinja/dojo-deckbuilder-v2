@@ -1,0 +1,74 @@
+{
+  "id": "ILL-DUMMY--torsion-quarter",
+  "actor": "dummy",
+  "pose": "torsion-quarter",
+  "name": "Torsion recoil",
+  "index": 12,
+  "file": "dummy--torsion-quarter-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/dummy--torsion-quarter-v1.png",
+  "sourceReference": "app/assets/forge/actors/dummy/ready.png",
+  "references": [
+    "app/assets/forge/actors/dummy/ready.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE independent reusable Paper-Fu Card Forge transparent static pose, NOT a scene, card, sprite sheet or animation strip. Change only pose from supplied approved actor PNG; retain EXACT adult head/body scale, face/costume identity and faceted layered cardstock/felt material. Crisp angular Material geometry, restrained grain, muted ivory/slate-teal/rust/navy, heavy LOCAL fold/contact shadows. No chibi, toy/plastic, rounded doll redesign. Match slight three-quarter right-facing camera unless pose says otherwise. EXACTLY ONE actor only, complete connected silhouette. Genuine alpha-zero background, no atmospheric bloom, checker patterns, stage, ground or floor shadow, scenery, text/UI, labels, watermark, impact symbols, speed marks or duplicate limbs/figures. No weapons or separate props. Frame: landscape 4:3, requested1536x1152 canvas; keep natural body units of current Forge PNG. Upright height about1000px, standing soles near y1080; crouched/seated/fallen poses stay naturally shorter at SAME body scale, never enlarge heads. Center horizontally with generous clear margins, all hair/hands/feet or dummy base inside. Parent standard exporter preserves/contains full raw without cropping/upscaling on1536x1152 and derives alpha-bound bottom-center anchor. DUMMY LOCK: inanimate target ONLY, never attacking. Square cream sheet-stack head with EXACTLY TWO ROUND punched dark eyes and ONE BENT RED PAPER STRIP mouth, original brass clips, manila accordion torso, charcoal post/red collar and original square base. No human arms/legs/hands/feet, fists, weapons, costume/belt or new supports. All original parts attached; no flying debris, detached sheets, attackers or impact graphics. Change only specified passive reaction/deformation. Identity: Blank cream form-stack head with punched-paper eyes and a folded mouth, manila accordion torso, brass binder clips, charcoal post and square base; no arms, legs, costume or belt. NEW POSE: Accordion torso twists a quarter turn around its vertical post, head counter-turns slightly but front face still has both round eyes visible. Base stays flat and all clips remain attached. Dedup distinction from existing hit-mid: New axial twisting reaction, not frontal concave dent. No existing pose repaint or horizontal-flip duplicate.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Pilot queued",
+  "pilot": true,
+  "nearestExistingPoseIds": [
+    "hit-mid"
+  ],
+  "dedupDifference": "New axial twisting reaction, not frontal concave dent.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-444c3b76-db28-4900-827e-ea640b1671c1.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/dummy/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-07T22:00:08.103Z",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "dd7bde1b3995348bc3fdb0db892bbe4d8ff34319ef5d9fbb1447d16689915f9b",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      499,
+      25,
+      902,
+      1076
+    ],
+    "nativeMargins": {
+      "left": 499,
+      "top": 25,
+      "right": 546,
+      "bottom": 10
+    },
+    "sourceEdgeAttention": false
+  },
+  "reviewProofs": {
+    "light": "redesign/art-production/forge-poses-25/proofs/dummy--torsion-quarter-v1--dd7bde1b3995-light.png",
+    "dark": "redesign/art-production/forge-poses-25/proofs/dummy--torsion-quarter-v1--dd7bde1b3995-dark.png",
+    "pair": "redesign/art-production/forge-poses-25/proofs/dummy--torsion-quarter-v1--dd7bde1b3995-pair.png"
+  },
+  "proofMethod": "Pillow actual raw RGBA alpha_composite at native size; pair viewing resize. No creative edits or self-approval."
+}

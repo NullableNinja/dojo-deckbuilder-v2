@@ -1,0 +1,80 @@
+{
+  "catalogId": "DDB-CON-CORE-060",
+  "name": "Water Bottle",
+  "category": "Consumable",
+  "file": "ddb-con-core-060__art-v2.png",
+  "artBrief": "An ivory water bottle stands on a neatly folded teal towel that has absorbed a small floor spill. Three blank cards lean against the bottle in a tidy stack; one gray card is tucked beneath the stack while a folded fist sits on top. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "artMode": "object",
+  "references": [
+    "redesign/attacks/art/001-art-v1.png",
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Approved references inspected visually for paper material, geometry and palette; no reference image supplied to generator for this brand-new composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Asset: independent Paper-Fu Consumable illustration, never a card/mockup. Subject identity only, never write title: Water Bottle. Exact current art brief: An ivory water bottle stands on a neatly folded teal towel that has absorbed a small floor spill. Three blank cards lean against the bottle in a tidy stack; one gray card is tucked beneath the stack while a folded fist sits on top. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.  Exactly THREE blank ivory cards lean together; ONE separate gray card is beneath that stack; the single fist on top is a compact symbolic folded-paper icon on a card, no fleshy hand. Any wet blue patch stays inside/at the small towel, no visible surrounding floor. Style lock: angular cut cardstock with visible layered paper thickness, restrained felt, simple Material geometry merged with Paper Mario-like paper depth, matte muted ivory/manila/slate-teal/rust/navy; brass only for specified parts. Strong LOCAL contact and overlap shadows. Compact centered landscape 4:3 composition, requested native 1536x1152. Leave generous transparent space around every edge, every object fully inside frame. Genuine transparent alpha in outside canvas and internal gaps; no opaque checkerboard, pale fringe, cloudy haze or unrelated backdrop. No writing, letters, digits, logos, labels, UI, cost symbols or card frame. Use only objects in current brief, no imported rulers, bandage tins, unrelated filing trays or extra people. No humans or anatomical hands/arms. Explicit fist-fold cards are symbolic paper equipment props, never severed hands. Standalone props-only asset; no backdrop, floor, broad display base, ground plane, ambient shadow or photographic table. A brief-specified towel, pad, repair mat or desk corner is a small cropped physical prop wholly contained within the illustration, never a general floor.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-ae2e457f-39dc-4556-86df-0ea3d8170f30.png",
+  "sourceSha256": "dc11a4299ddb61b3d5209b3a86b9d65befa2dda40717ea42e0821d473500e7ce",
+  "rawSha256": "dc11a4299ddb61b3d5209b3a86b9d65befa2dda40717ea42e0821d473500e7ce",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-ae2e457f-39dc-4556-86df-0ea3d8170f30.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pending independent review",
+  "publicationGate": "Independent material, exact prop/scene, margin and actual light/dark alpha inspection required; worker does not approve, register, normalize or publish.",
+  "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        33,
+        0,
+        1428,
+        1086
+      ],
+      "1": [
+        106,
+        0,
+        1334,
+        1086
+      ],
+      "8": [
+        108,
+        6,
+        1332,
+        1085
+      ],
+      "32": [
+        108,
+        7,
+        1332,
+        1085
+      ],
+      "128": [
+        109,
+        7,
+        1331,
+        1084
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 108,
+      "top": 6,
+      "right": 116,
+      "bottom": 1
+    },
+    "fullyTransparentPixelFraction": 0.47379887671316506,
+    "alphaOnePixelCount": 9797,
+    "alphaPreservedByExactByteCopy": true,
+    "pixelsModified": false,
+    "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
+  },
+  "workerVisualNotes": "Generated result viewed; independent approval remains pending.",
+  "createdAtUtc": "2026-12-07T20:49:57.823715+00:00"
+}

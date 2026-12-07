@@ -1,0 +1,75 @@
+{
+  "id": "ILL-ALICE--elbow-horizontal",
+  "actor": "alice",
+  "pose": "elbow-horizontal",
+  "name": "Horizontal elbow strike",
+  "index": 21,
+  "file": "alice--elbow-horizontal-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/alice--elbow-horizontal-v1.png",
+  "sourceReference": "app/assets/forge/actors/alice/ready.png",
+  "references": [
+    "app/assets/forge/actors/alice/ready.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE independent reusable Paper-Fu Card Forge transparent static pose, NOT a scene, card, sprite sheet or animation strip. Change only pose from supplied approved actor PNG; retain EXACT adult head/body scale, face/costume identity and faceted layered cardstock/felt material. Crisp angular Material geometry, restrained grain, muted ivory/slate-teal/rust/navy, heavy LOCAL fold/contact shadows. No chibi, toy/plastic, rounded doll redesign. Match slight three-quarter right-facing camera unless pose says otherwise. EXACTLY ONE actor only, complete connected silhouette. Genuine alpha-zero background, no atmospheric bloom, checker patterns, stage, ground or floor shadow, scenery, text/UI, labels, watermark, impact symbols, speed marks or duplicate limbs/figures. No weapons or separate props. Frame: landscape 4:3, requested1536x1152 canvas; keep natural body units of current Forge PNG. Upright height about1000px, standing soles near y1080; crouched/seated/fallen poses stay naturally shorter at SAME body scale, never enlarge heads. Center horizontally with generous clear margins, all hair/hands/feet or dummy base inside. Parent standard exporter preserves/contains full raw without cropping/upscaling on1536x1152 and derives alpha-bound bottom-center anchor. ALICE LOCK: preserve warm medium-brown skin, high curly dark puff, white-and-brown-iris eyes, ivory/slate-teal gi with rust sash and charcoal shoes; restrained closed expression. ANATOMY: exactly two connected arms/two legs. Natural shoulders/elbows, neutral wrists, four fingers plus opposed thumb per human hand, correct thumb sides and plausible joints. Closed fists are acceptable where specified; no three-prong exposed hands. Identity: Lean adult woman, warm medium-brown skin, dark curled high puff, ivory gi with slate-teal sleeves and trousers, plain rust-red sash, charcoal training shoes. NEW POSE: Torso rotates toward screen-right; forward elbow bent tightly at right angle leads horizontally at shoulder height, that fist stays near own collarbone, opposite hand guards ribs. Stable short stance. Dedup distinction from existing punch-mid/block-mid: Elbow is contact point, arms are not crossed and no fist extends outward. No existing pose repaint or horizontal-flip duplicate.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Pilot queued",
+  "pilot": true,
+  "nearestExistingPoseIds": [
+    "punch-mid",
+    "block-mid"
+  ],
+  "dedupDifference": "Elbow is contact point, arms are not crossed and no fist extends outward.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-245230c6-6682-468f-abe2-581027cd021f.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/alice/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-07T21:47:54.095Z",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "0f8d54712e5701175755664bddba13177df8d335231cdf8812870971d5e0f753",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      385,
+      5,
+      981,
+      1070
+    ],
+    "nativeMargins": {
+      "left": 385,
+      "top": 5,
+      "right": 467,
+      "bottom": 16
+    },
+    "sourceEdgeAttention": true
+  },
+  "reviewProofs": {
+    "light": "redesign/art-production/forge-poses-25/proofs/alice--elbow-horizontal-v1--0f8d54712e57-light.png",
+    "dark": "redesign/art-production/forge-poses-25/proofs/alice--elbow-horizontal-v1--0f8d54712e57-dark.png",
+    "pair": "redesign/art-production/forge-poses-25/proofs/alice--elbow-horizontal-v1--0f8d54712e57-pair.png"
+  },
+  "proofMethod": "Pillow actual raw RGBA alpha_composite at native size; pair viewing resize. No creative edits or self-approval."
+}

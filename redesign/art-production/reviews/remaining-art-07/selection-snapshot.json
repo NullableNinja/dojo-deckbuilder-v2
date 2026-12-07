@@ -1,0 +1,588 @@
+{
+  "schemaVersion": 1,
+  "scope": "Current pending ATK/STA/WPN only; excludes own CON/LOC, CMB, DEF/KAT.",
+  "selectedAt": "2026-12-07T22:15:42.748Z",
+  "count": 33,
+  "byPrefix": {
+    "ATK": 10,
+    "STA": 6,
+    "WPN": 17
+  },
+  "jobs": 550,
+  "normalizer": 505,
+  "mismatches": [],
+  "rows": [
+    {
+      "catalogId": "DDB-ATK-CORE-067",
+      "name": "Turn-the-Page Side Kick",
+      "category": "Attack",
+      "file": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+      "rawSha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
+      "indexedFile": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+      "indexedRawSha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "artBrief": "A turn-the-page side kick rotates one binder armor page while an alternative clear sealing sheet curls above the dummy; exactly one panel moves. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-069",
+      "name": "Staple-Lifter Uppercut",
+      "category": "Attack",
+      "file": "redesign/attacks/art/ddb-atk-core-069__art-v2.png",
+      "rawSha256": "c5ce0c2ca05ba9e4936565115ec4c3735ee837e1bda3705d31b176c2552df025",
+      "indexedFile": "redesign/attacks/art/ddb-atk-core-069__art-v2.png",
+      "indexedRawSha256": "c5ce0c2ca05ba9e4936565115ec4c3735ee837e1bda3705d31b176c2552df025",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/ddb-atk-core-069__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "artBrief": "A staple-lifter uppercut lifts one metal paper staple or a clear laminate flap from the trainee sleeve as the fist rises. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-070",
+      "name": "Raised-Exception Elbow",
+      "category": "Attack",
+      "file": "redesign/attacks/art/070-art-v1.png",
+      "rawSha256": "5a4ee675f64f808a1d35738a6ef245dc6b9ec1d286c68632b6913a19bf1be355",
+      "indexedFile": "redesign/attacks/art/070-art-v1.png",
+      "indexedRawSha256": "5a4ee675f64f808a1d35738a6ef245dc6b9ec1d286c68632b6913a19bf1be355",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/070-art-v1.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "artBrief": "Alice raises a precise padded elbow toward Bob's high guard while discarding one bright blank exception slip into a tiny appeals box. Bob holds a little speed-pass token that the raised paper barrier politely blocks; no writing."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-002",
+      "name": "Cold Storage Kick",
+      "category": "Attack",
+      "file": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+      "rawSha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
+      "indexedFile": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+      "indexedRawSha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "artBrief": "A cold-storage kick slides a single clear sleeve over the dummy leg while a small spill is wiped into a folded receipt. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-004",
+      "name": "Appeal Rejected",
+      "category": "Attack",
+      "file": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+      "rawSha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
+      "indexedFile": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+      "indexedRawSha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "artBrief": "An appeal-rejected palm places one blank rejection slip into the dummy tray, beside a single previously blocked form. Preserve the existing illustration-only cast (ILL-ALICE, ILL-BOB), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-006",
+      "name": "Slip Sweep",
+      "category": "Attack",
+      "file": "redesign/attacks/art/p006-art-v1.png",
+      "rawSha256": "b7b19675fc5082946572bf52b91c13618af4045d13f172f09a48c6f4eb69e9fa",
+      "indexedFile": "redesign/attacks/art/p006-art-v1.png",
+      "indexedRawSha256": "b7b19675fc5082946572bf52b91c13618af4045d13f172f09a48c6f4eb69e9fa",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/p006-art-v1.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "artBrief": "Bob performs a low sweep along a tiny blue paper spill patch at the paper dummy's base. His free hand catches a small unlettered caution sign just before it falls; one foot sweeps, the other remains planted."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-008",
+      "name": "Overnight Delivery Kick",
+      "category": "Attack",
+      "file": "redesign/attacks/art/p008-art-v1.png",
+      "rawSha256": "4286f5e0cff136937f2e83551084f15f8aed9dcda6fa1f2cc1759872b88471f0",
+      "indexedFile": "redesign/attacks/art/p008-art-v1.png",
+      "indexedRawSha256": "4286f5e0cff136937f2e83551084f15f8aed9dcda6fa1f2cc1759872b88471f0",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/p008-art-v1.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "artBrief": "Bob delivers a high flying kick with a small sealed overnight parcel tucked safely under one arm toward the paper dummy's upper pad. A short rush ribbon peels from his wrist toward two incoming blank forms; no courier branding or lettering."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-010",
+      "name": "Paper Shredder",
+      "category": "Attack",
+      "file": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+      "rawSha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
+      "indexedFile": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+      "indexedRawSha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "artBrief": "A paper-shredder strike feeds two visibly creased blank sheets into a compact office shredder; a single sharp offcut points toward the dummy. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-011",
+      "name": "Footnote Feint",
+      "category": "Attack",
+      "file": "redesign/attacks/art/ddb-atk-ppr-011__art-v2.png",
+      "rawSha256": "7ab9cb48e34f56693c682846a7b629161a9a91db837782961319267f434757db",
+      "indexedFile": "redesign/attacks/art/ddb-atk-ppr-011__art-v2.png",
+      "indexedRawSha256": "7ab9cb48e34f56693c682846a7b629161a9a91db837782961319267f434757db",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/ddb-atk-ppr-011__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "artBrief": "A footnote feint points from one freshly drawn blank sheet toward a small ink droplet on the dummy; the cited sheet remains visibly in hand. Preserve the existing illustration-only cast (ILL-ALICE, ILL-BOB), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition."
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-012",
+      "name": "Recycling Kick",
+      "category": "Attack",
+      "file": "redesign/attacks/art/ddb-atk-ppr-012__art-v2.png",
+      "rawSha256": "ac9153733141480f81ba2456d1b9d604f44a1799f8e549a950dd7b8ab93891b3",
+      "indexedFile": "redesign/attacks/art/ddb-atk-ppr-012__art-v2.png",
+      "indexedRawSha256": "ac9153733141480f81ba2456d1b9d604f44a1799f8e549a950dd7b8ab93891b3",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/ddb-atk-ppr-012__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB"
+      ],
+      "artBrief": "A recycling kick guides a used blank form into a bottom tray while a blue guard sheet wipes one ink spot from the trainee sleeve. Preserve the existing illustration-only cast (ILL-BOB), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-002",
+      "name": "Basic Body Kick",
+      "category": "Starter",
+      "file": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
+      "rawSha256": "23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
+      "indexedFile": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
+      "indexedRawSha256": "23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "artBrief": "Bob delivers one compact straight Mid body kick into a manila file-folder practice pad held at Alice's middle. Her upper guard has opened slightly, showing the opening for a follow-up. Two full adults with cleanly separated attached legs and restrained focused expressions. No cards, extra props or motion diagrams."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-006",
+      "name": "Center Guard",
+      "category": "Starter",
+      "file": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
+      "rawSha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
+      "indexedFile": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
+      "indexedRawSha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "artBrief": "Alice holds a compact three-fold blank manila centerline form in her Mid guard while stopping Bob's controlled padded Mid palm. Exactly one spare folded panel remains tucked behind the front guard as a finite extra protective layer. Two connected arms each, full bodies, no duplicate shields, Attack cards or returned punching hand."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-007",
+      "name": "Cover Up",
+      "category": "Starter",
+      "file": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
+      "rawSha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
+      "indexedFile": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
+      "indexedRawSha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB"
+      ],
+      "artBrief": "Bob curls behind an oversized folded office tote: one broad flap forms a closed protective cover; with one ordinary connected hand he lifts a small corner and peeks at exactly one fresh blank card inside. The choice is brace the cover OR find a card. No discarded Attack, payment basket, extra human or extra arm. Keep his red gi, navy trousers and ivory belt visible."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-008",
+      "name": "Footwork Drill",
+      "category": "Starter",
+      "file": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
+      "rawSha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
+      "indexedFile": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
+      "indexedRawSha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "artBrief": "Alice makes one neat lateral step onto a small clean raised paper floor tile just ahead of upright Bob. One tiny blank folded dispatch form flutters from her rust sash like an expedited delivery slip. They are practicing footwork, not sprinting; clear full feet, no bottom-deck tray, card exchange, words or status UI."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-009",
+      "name": "High Guard",
+      "category": "Starter",
+      "file": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
+      "rawSha256": "da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
+      "indexedFile": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
+      "indexedRawSha256": "da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "artBrief": "Bob raises a blue-gray blank folder above his brow to intercept Alice's soft straight High practice punch. The folder's stiff folded outside corner catches her padded forearm during the deflection, a tiny comic physical counter-contact. One clear High block, no second punch or revealed reply card. Two full adult figures, no painful injury or impact symbols."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-010",
+      "name": "Low Guard",
+      "category": "Starter",
+      "file": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
+      "rawSha256": "b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
+      "indexedFile": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
+      "indexedRawSha256": "b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "artBrief": "Bob crouches behind a small padded file folder at shin height, stopping Alice's controlled Low kick. Beside his free hand, exactly one crumpled blank card sits in a modest outgoing tray and exactly one fresh blank card protrudes from a separate incoming tray. A clean single exchange, not literal paper hands. Full connected limbs and no extra feet."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-053",
+      "name": "Binder-Clip Trident",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png",
+      "rawSha256": "f1bcc3cd872692ad19a3da08e6f8b56706b1229a72a5c4296d23d5741d62356c",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png",
+      "indexedRawSha256": "f1bcc3cd872692ad19a3da08e6f8b56706b1229a72a5c4296d23d5741d62356c",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "Three binder clips on a short trident close a clear sleeve around a rebounding attack sheet while a teal drill page falls into a discard tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-054",
+      "name": "Paper-Ream Scythe",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png",
+      "rawSha256": "9b862a575f7854275b107c6cc2e8134543fbc8b5164f3b9f7732dc30c47d3bdc",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png",
+      "indexedRawSha256": "9b862a575f7854275b107c6cc2e8134543fbc8b5164f3b9f7732dc30c47d3bdc",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A paper-ream scythe scrapes one obsolete blank form into a destruction tray and carries a single navy ink droplet toward a separate practice target. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-055",
+      "name": "Three-Section Tripod Staff",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png",
+      "rawSha256": "111af27f38d20b132c32ccd67a3544efe237cc7a329efe6ad0530849ff596a1d",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png",
+      "indexedRawSha256": "111af27f38d20b132c32ccd67a3544efe237cc7a329efe6ad0530849ff596a1d",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A three-section tripod staff opens across High, Mid and Low practice markers; two fresh forms emerge while one old form slides into an out-tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-056",
+      "name": "Utility-Knife Shortsword",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png",
+      "rawSha256": "739f647fdc4cc7c5a4da41ab815ea831351b838c4eb0d0bee1fe963610151bdf",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png",
+      "indexedRawSha256": "739f647fdc4cc7c5a4da41ab815ea831351b838c4eb0d0bee1fe963610151bdf",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A short guarded utility knife trims a tiny paper edge from the second red form in a queue; one harmless nick-shaped tab settles on a cardboard target. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-057",
+      "name": "Bulldog-Clip Throwing Star",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png",
+      "rawSha256": "68b0b4c87fbe5882c1c0065e6dee8aebfd0efd8896c89f53f332ef175142b985",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png",
+      "indexedRawSha256": "68b0b4c87fbe5882c1c0065e6dee8aebfd0efd8896c89f53f332ef175142b985",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A rounded bulldog-clip star fastens a blue route ribbon to the Low target as its empty grip lands in a discard tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-058",
+      "name": "Staff of Questionable Lineage",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png",
+      "rawSha256": "ce24587d8bdb2604d2d1fe268402eafc3e3d5ec0a2f11300258a4e8ef39f1700",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png",
+      "indexedRawSha256": "ce24587d8bdb2604d2d1fe268402eafc3e3d5ec0a2f11300258a4e8ef39f1700",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A questionable heirloom staff supports a tiny blank paper family tree; one red sheet slides below a deck while one teal drill is selected from three exposed pages. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-059",
+      "name": "Tactical Baguette",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png",
+      "rawSha256": "84941890850344b489acfc06da5f3aece324a6c43d5ea4f0fbfbe7d799b1d51f",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png",
+      "indexedRawSha256": "84941890850344b489acfc06da5f3aece324a6c43d5ea4f0fbfbe7d799b1d51f",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A tactical baguette breaks into a tiny comfort slice and a sealed express envelope; its wrapper drops into a discard tray while a spare form slides below a deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-060",
+      "name": "Capped Letter Opener",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png",
+      "rawSha256": "15e33452c95c5175f6bdd8095603cbe216d1749a28067e2154a551bb4221950d",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png",
+      "indexedRawSha256": "15e33452c95c5175f6bdd8095603cbe216d1749a28067e2154a551bb4221950d",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A capped letter opener lifts a clear sleeve from an unopened attack envelope; a blue Defense form slides below a deck as a fresh blank sheet rises. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-061",
+      "name": "Stapler-Grip Tekko",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png",
+      "rawSha256": "a2d9d10332909bc60c49ed126365973f06fd145267714ba45d20b36743c062d5",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png",
+      "indexedRawSha256": "a2d9d10332909bc60c49ed126365973f06fd145267714ba45d20b36743c062d5",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-FORM"
+      ],
+      "artBrief": "A stapler-grip knuckle tool presses one warm rust staple into a padded paper target; one blue guard sheet drops away as the payment. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-062",
+      "name": "Stapler-Handle Tonfa",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png",
+      "rawSha256": "98aca17d2a26a2d6b5a8200c1749cd4494357174f6b0f84eef59a2a19292c4fb",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png",
+      "indexedRawSha256": "98aca17d2a26a2d6b5a8200c1749cd4494357174f6b0f84eef59a2a19292c4fb",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-FORM"
+      ],
+      "artBrief": "A stapler-handle tonfa folds the corner of a rebounding red form while a small ivory repair patch rests on its own blue guard sheet. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-063",
+      "name": "Traffic Cone",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png",
+      "rawSha256": "e0709a4ae661e5ec30a462464aed8377d05b658e834839dea12f67c0dbfeb2f5",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png",
+      "indexedRawSha256": "e0709a4ae661e5ec30a462464aed8377d05b658e834839dea12f67c0dbfeb2f5",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A handheld traffic cone encloses a tiny water sheen; beyond it one blue guard sheet is lifted to the top of a small three-sheet inbox. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-064",
+      "name": "Retractable Lanyard Whip",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
+      "rawSha256": "7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
+      "indexedRawSha256": "7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A two-grip retractable lanyard whip reels a blocked red form into a closed waiting envelope while a different red sheet falls into a discard tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-065",
+      "name": "Badge-Reel Yo-Yo",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png",
+      "rawSha256": "3e96a127500fb7252c323ab76ed2d6a159bdd66093317ca275ca78d1d3a4ab9e",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png",
+      "indexedRawSha256": "3e96a127500fb7252c323ab76ed2d6a159bdd66093317ca275ca78d1d3a4ab9e",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A badge-reel yo-yo follows a returned shield into a hand tray and pulls one sealed express envelope toward a future Initiate inbox. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-001",
+      "name": "Leaky Fountain Pen",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png",
+      "rawSha256": "c076861db74bbb80ceb50e2763c98927fe2561347a0fdb49bf4c68eeec4f6009",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png",
+      "indexedRawSha256": "c076861db74bbb80ceb50e2763c98927fe2561347a0fdb49bf4c68eeec4f6009",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A leaky fountain pen drops one navy blot onto a distant paper target as its own paper grip loses a tiny blank health tab; one spare form rests atop the deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-002",
+      "name": "Envelope Edge",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png",
+      "rawSha256": "05a99474ddbe287cc5deea2313bdd99c47ed2a39740236426858d3121e2bb108",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png",
+      "indexedRawSha256": "05a99474ddbe287cc5deea2313bdd99c47ed2a39740236426858d3121e2bb108",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A stiff envelope edge leaves one tiny nick-shaped paper tab on a High target before its empty sleeve slides into discard and a fresh form emerges. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-003",
+      "name": "Petty Cash Letter Opener",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png",
+      "rawSha256": "20df7d5a90afd55fefd491448879700237e385ecce95823bd3e9329830c277ac",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png",
+      "indexedRawSha256": "20df7d5a90afd55fefd491448879700237e385ecce95823bd3e9329830c277ac",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A petty-cash letter opener sorts one tiny impact receipt into two blank coin-shaped paper tokens while a spare form slides beneath a deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-004",
+      "name": "Red Pen",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png",
+      "rawSha256": "2c0ef86b7cf89ad48e42517a94f308c66ff5e1387bfe862b9d193c2dc93d81ee",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png",
+      "indexedRawSha256": "2c0ef86b7cf89ad48e42517a94f308c66ff5e1387bfe862b9d193c2dc93d81ee",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A red pen folds a neat correction corner into an opposing blank draft while a teal drill page goes to discard and two future sheets wait for ordering. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module."
+    }
+  ],
+  "references": [
+    {
+      "catalogId": "REF-BOB-OLD002",
+      "file": "redesign/attacks/art/002-art-v1.png",
+      "role": "PRIMARY Bob approved old scene Margin Cutter"
+    },
+    {
+      "catalogId": "REF-BOB-OLD007",
+      "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "role": "PRIMARY Bob approved old scene Swivel-Chair"
+    },
+    {
+      "catalogId": "REF-ALICE-OLD001",
+      "file": "redesign/attacks/art/001-art-v1.png",
+      "role": "Alice approved old scene"
+    },
+    {
+      "catalogId": "REF-DUMMY",
+      "file": "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+      "role": "Dummy identity"
+    },
+    {
+      "catalogId": "REF-FORM",
+      "file": "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+      "role": "Anonymous Form identity"
+    }
+  ]
+}

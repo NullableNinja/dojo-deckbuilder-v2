@@ -1,0 +1,2210 @@
+{
+  "batch": "06",
+  "snapshotAt": "2026-12-07T21:54:49.541512+00:00",
+  "sourceManifestSha256": "b02188796da0be75481852eaa0bb38595c6f28d810209220a6ea74cbd5244eab",
+  "selectionPolicy": "Current selected raw/hash pending queue only. Full existing-art scope restored across ATK/DEF/DEQ/GEA/KAT/STA/WPN and CMB001. New candidates and repair snapshots owned by Pauli/reviewer03 excluded from selection. Original416 queue archived. Unique raw hashes; human scenes first. Existing Bob scenes individually compared directly with old approved card scenes; no new candidate approval inherited.",
+  "bobGateActive": false,
+  "ledgerCountAtStart": 250,
+  "duplicatesSkipped": [],
+  "batchSelections": [
+    {
+      "catalogId": "DDB-ATK-CORE-039",
+      "name": "Overhead Allocation",
+      "selectedFile": "redesign/attacks/art/039-art-v1.png",
+      "sha256": "ddf6281cd7a17c35d3dbca4ae793ff5720e60fe1ce17a7c6532df7835a455540",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1418,
+          1086
+        ],
+        "zeroAlphaPixels": 818798,
+        "partialAlphaPixels": 752275
+      },
+      "queueIndexAtStart": 0,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/01-DDB-ATK-CORE-039.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "8d571da563d8dac983201b05da83c263e8a8a38dce3297fee738e59829d886eb",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-041",
+      "name": "Severance Palm",
+      "selectedFile": "redesign/attacks/art/041-art-v1.png",
+      "sha256": "c1c76851886c63d4eadd82169be9e2406c5dd31f15b8ad1a18a6cbf5f3edc5ec",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          11,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 763870,
+        "partialAlphaPixels": 807271
+      },
+      "queueIndexAtStart": 1,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/02-DDB-ATK-CORE-041.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "ac1185a92b8c95a8d816ec05af74dc4b18176f81f0ead71636f8b8a5fb8b0b83",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-043",
+      "name": "Punch-Clock Uppercut",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-043__art-v2.png",
+      "sha256": "c9c9a3630468dd0e8e42b694da2da3e943f794ace9b24686ba277c30e41300c8",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1408,
+          1074
+        ],
+        "zeroAlphaPixels": 929227,
+        "partialAlphaPixels": 642509
+      },
+      "queueIndexAtStart": 2,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/03-DDB-ATK-CORE-043.png",
+      "selectionReadiness": {
+        "status": "informational-current-design-identity-mismatch",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "da75a4a1b963f7630d74e3dd077a4541f60a023e5e59a3f1a64547d23ce4966c",
+        "registryModelArtIdentity": "5301a19c2a5fa2a09528a892c87291bd0a6e801aa21cb8ff7a89ea50fa65d13d"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-044",
+      "name": "Clarification Kick",
+      "selectedFile": "redesign/attacks/art/044-art-v1.png",
+      "sha256": "ccdaa4e320475293b4f4dd2b60aedc80ba2a1c44413f4a0e7d45b9f5cce7fbba",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1438,
+          1086
+        ],
+        "zeroAlphaPixels": 767447,
+        "partialAlphaPixels": 803597
+      },
+      "queueIndexAtStart": 3,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/04-DDB-ATK-CORE-044.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "55239fb390587f8bb886599cbb92b34d075a9f5aade2438ffa389189f25ab391",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-045",
+      "name": "Carbon-Back Straight",
+      "selectedFile": "redesign/attacks/art/045-art-v1.png",
+      "sha256": "2204f6a7f688661bb8f9dbeaa1d0024c25eaefe427225999fe713af5c8f74d88",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          6,
+          1434,
+          1076
+        ],
+        "zeroAlphaPixels": 719142,
+        "partialAlphaPixels": 851717
+      },
+      "queueIndexAtStart": 4,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/05-DDB-ATK-CORE-045.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "7d15017586f2456b3fe8a300f6d61bb793aace18ea8f8e85b7c2862529b33e98",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-047",
+      "name": "Receipt-Roll Jab",
+      "selectedFile": "redesign/attacks/art/047-art-v1.png",
+      "sha256": "5b41ec7e474a71019ec420bf58feb841ba9e5332e961053357ce70693ea35761",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1438,
+          1086
+        ],
+        "zeroAlphaPixels": 742377,
+        "partialAlphaPixels": 828472
+      },
+      "queueIndexAtStart": 5,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/06-DDB-ATK-CORE-047.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "93ff043fac949cd81c22507eff201c8bb5637dadb05280cac8149a84318d0daa",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-048",
+      "name": "Refundable Elbow",
+      "selectedFile": "redesign/attacks/art/048-art-v1.png",
+      "sha256": "d1960c10647cc3a514ee6cd2dff8d7df8fcbabe2100807ce1a0e1aba9d3fbe4f",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 591118,
+        "partialAlphaPixels": 980204
+      },
+      "queueIndexAtStart": 6,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/07-DDB-ATK-CORE-048.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "e06a62d0377bb6c878c803ed91a7007d9648690927329c546b7c61958ea87db9",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-049",
+      "name": "Reverse-Charge Punch",
+      "selectedFile": "redesign/attacks/art/049-art-v1.png",
+      "sha256": "8448bbc055f0bb62df8a1d9ab7c7e90e908221e1fa963b2e4fe45d5e21a64760",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 629901,
+        "partialAlphaPixels": 941078
+      },
+      "queueIndexAtStart": 7,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/08-DDB-ATK-CORE-049.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "08941f43df19e04c4dd25f36bee89109904386e81a22cbb63066bd27e03325fb",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-051",
+      "name": "Second Opinion Straight",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-051__art-v2.png",
+      "sha256": "d3ec33ebc03618c90c091d95bb7e2b2551f575eae2aa04c2bfe7e9c39403c436",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          15,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 637708,
+        "partialAlphaPixels": 933383
+      },
+      "queueIndexAtStart": 8,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/09-DDB-ATK-CORE-051.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "804c1145051f3bc697eb43472584064d4fe44051e98e2d772fa98b421a19215d",
+        "registryModelArtIdentity": "804c1145051f3bc697eb43472584064d4fe44051e98e2d772fa98b421a19215d"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-052",
+      "name": "Partition Side Kick",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-052__retained-art-v1.png",
+      "sha256": "53ee676f77f093bc471362df769d47eb522acd9d1069a351142e1307c1e4532e",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1440,
+          1086
+        ],
+        "zeroAlphaPixels": 640439,
+        "partialAlphaPixels": 930419
+      },
+      "queueIndexAtStart": 9,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/10-DDB-ATK-CORE-052.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "e7393419d490d29d00a910b9fa90bbb09ab7059a2d77801a66fa6ed1b40f60f4",
+        "registryModelArtIdentity": "e7393419d490d29d00a910b9fa90bbb09ab7059a2d77801a66fa6ed1b40f60f4"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-054",
+      "name": "Pivot-Table Backfist",
+      "selectedFile": "redesign/attacks/art/054-art-v1.png",
+      "sha256": "329d9666595ab899f1a4af2dd013a9fecdfc925f5abcd7f88c37818b7bb585ec",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          3,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 599752,
+        "partialAlphaPixels": 971601
+      },
+      "queueIndexAtStart": 10,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/11-DDB-ATK-CORE-054.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "12c09329aab74a3f761e51ea723250cb3691bc89a23d6ec323915595ce934efe",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-056",
+      "name": "Lanyard Hook Kick",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-056__art-v2.png",
+      "sha256": "3ea7753c1ceb71b258536989bd173f9efe0ee5e31fdf9cb4c22dd12d2591ee23",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 690830,
+        "partialAlphaPixels": 880261
+      },
+      "queueIndexAtStart": 11,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/12-DDB-ATK-CORE-056.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "d4a039b46518496dd2dcbd7909aac25670be56379e24f25326ca56251845d6b4",
+        "registryModelArtIdentity": "d4a039b46518496dd2dcbd7909aac25670be56379e24f25326ca56251845d6b4"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-057",
+      "name": "Executive Fly-In",
+      "selectedFile": "redesign/attacks/art/057-art-v1.png",
+      "sha256": "8956f57dd87f330d61d0862e27c164537b8b55b4f0eadb6930d36e654a883c64",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1430,
+          1086
+        ],
+        "zeroAlphaPixels": 706100,
+        "partialAlphaPixels": 864843
+      },
+      "queueIndexAtStart": 12,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/13-DDB-ATK-CORE-057.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "9a59712044ba9b10c06a832bccef1a4d1d15f04514655c72c6ef24856b6f784d",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-060",
+      "name": "Do-Not-Disturb Teep",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-060__art-v2.png",
+      "sha256": "f30e7fd1522013b3d8dbd2a9ffb6836766a94808549f95c0291455c87b264ae9",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          3,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 693661,
+        "partialAlphaPixels": 877798
+      },
+      "queueIndexAtStart": 13,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/14-DDB-ATK-CORE-060.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "05cbca61332a669bb57ebe30288424a5a430061bbe6af49b3974a875c0a7c5f4",
+        "registryModelArtIdentity": "05cbca61332a669bb57ebe30288424a5a430061bbe6af49b3974a875c0a7c5f4"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-064",
+      "name": "Shredder-Vortex Crescent",
+      "selectedFile": "redesign/attacks/art/064-art-v1.png",
+      "sha256": "be38f585e9cb5f4be556faf1f6b8881bf7def0d63494af7131dfa3496fddbdee",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1442,
+          1086
+        ],
+        "zeroAlphaPixels": 637925,
+        "partialAlphaPixels": 933084
+      },
+      "queueIndexAtStart": 14,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/15-DDB-ATK-CORE-064.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "982cf504fc1db0ffc7c0c5223b19c906dfa84e62fec4e210c2ad782fb5eaa765",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-067",
+      "name": "Turn-the-Page Side Kick",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+      "sha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          15,
+          1404,
+          1058
+        ],
+        "zeroAlphaPixels": 809833,
+        "partialAlphaPixels": 761392
+      },
+      "queueIndexAtStart": 15,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/16-DDB-ATK-CORE-067.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "f4a80a2452aefa638249fb4d1ac69684c3e22bf50e1075880da8b7879ee7cf61",
+        "registryModelArtIdentity": "f4a80a2452aefa638249fb4d1ac69684c3e22bf50e1075880da8b7879ee7cf61"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-069",
+      "name": "Staple-Lifter Uppercut",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-069__art-v2.png",
+      "sha256": "c5ce0c2ca05ba9e4936565115ec4c3735ee837e1bda3705d31b176c2552df025",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          3,
+          1424,
+          1086
+        ],
+        "zeroAlphaPixels": 780633,
+        "partialAlphaPixels": 791230
+      },
+      "queueIndexAtStart": 16,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/17-DDB-ATK-CORE-069.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "4947327cb720dff9fb452bf104c2b2538c06ac980dc62190c8a3bf3802e0afb6",
+        "registryModelArtIdentity": "4947327cb720dff9fb452bf104c2b2538c06ac980dc62190c8a3bf3802e0afb6"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-070",
+      "name": "Raised-Exception Elbow",
+      "selectedFile": "redesign/attacks/art/070-art-v1.png",
+      "sha256": "5a4ee675f64f808a1d35738a6ef245dc6b9ec1d286c68632b6913a19bf1be355",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          11,
+          1441,
+          1086
+        ],
+        "zeroAlphaPixels": 702431,
+        "partialAlphaPixels": 868956
+      },
+      "queueIndexAtStart": 17,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/18-DDB-ATK-CORE-070.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "de112742a1990b122203a847349a848560816a3af20bdade8cf8c38b3ded2c34",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-002",
+      "name": "Cold Storage Kick",
+      "selectedFile": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+      "sha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 619439,
+        "partialAlphaPixels": 952166
+      },
+      "queueIndexAtStart": 18,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/19-DDB-ATK-PPR-002.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "033641e5c6d40e0a374b167ea9dedc239a46d30c0f6665580aee5f920451415a",
+        "registryModelArtIdentity": "033641e5c6d40e0a374b167ea9dedc239a46d30c0f6665580aee5f920451415a"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-004",
+      "name": "Appeal Rejected",
+      "selectedFile": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+      "sha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          8,
+          1445,
+          1086
+        ],
+        "zeroAlphaPixels": 661587,
+        "partialAlphaPixels": 909574
+      },
+      "queueIndexAtStart": 19,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/20-DDB-ATK-PPR-004.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "cf738bc82c14ca87a874abff0fae2d7384543314c2f82e639803eb4a9ef887b0",
+        "registryModelArtIdentity": "cf738bc82c14ca87a874abff0fae2d7384543314c2f82e639803eb4a9ef887b0"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-006",
+      "name": "Slip Sweep",
+      "selectedFile": "redesign/attacks/art/p006-art-v1.png",
+      "sha256": "b7b19675fc5082946572bf52b91c13618af4045d13f172f09a48c6f4eb69e9fa",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 724043,
+        "partialAlphaPixels": 847653
+      },
+      "queueIndexAtStart": 20,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/21-DDB-ATK-PPR-006.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "8d3068628639dbf123a9e82a858b4879a58d9e5bb798c23d359eea62f7776a0b",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-008",
+      "name": "Overnight Delivery Kick",
+      "selectedFile": "redesign/attacks/art/p008-art-v1.png",
+      "sha256": "4286f5e0cff136937f2e83551084f15f8aed9dcda6fa1f2cc1759872b88471f0",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1430,
+          1086
+        ],
+        "zeroAlphaPixels": 847968,
+        "partialAlphaPixels": 723425
+      },
+      "queueIndexAtStart": 21,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/22-DDB-ATK-PPR-008.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "b56897896ae595fd41cf845ce49afabb1f0aad6a63e6572ad9e1ffec3621b394",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-010",
+      "name": "Paper Shredder",
+      "selectedFile": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+      "sha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1416,
+          1068
+        ],
+        "zeroAlphaPixels": 723368,
+        "partialAlphaPixels": 847638
+      },
+      "queueIndexAtStart": 22,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/23-DDB-ATK-PPR-010.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "fc24adb2c84922f11781af1f9a10d89530e0d26dc8bbf295d0648007194fee9f",
+        "registryModelArtIdentity": "fc24adb2c84922f11781af1f9a10d89530e0d26dc8bbf295d0648007194fee9f"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-011",
+      "name": "Footnote Feint",
+      "selectedFile": "redesign/attacks/art/ddb-atk-ppr-011__art-v2.png",
+      "sha256": "7ab9cb48e34f56693c682846a7b629161a9a91db837782961319267f434757db",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          27,
+          23,
+          1415,
+          1052
+        ],
+        "zeroAlphaPixels": 797123,
+        "partialAlphaPixels": 774303
+      },
+      "queueIndexAtStart": 23,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/24-DDB-ATK-PPR-011.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "49f467645c42662c8a15441e981eb92603e7774bf7349871397975159de2125d",
+        "registryModelArtIdentity": "49f467645c42662c8a15441e981eb92603e7774bf7349871397975159de2125d"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-012",
+      "name": "Recycling Kick",
+      "selectedFile": "redesign/attacks/art/ddb-atk-ppr-012__art-v2.png",
+      "sha256": "ac9153733141480f81ba2456d1b9d604f44a1799f8e549a950dd7b8ab93891b3",
+      "category": "Attack",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          30,
+          38,
+          1432,
+          1068
+        ],
+        "zeroAlphaPixels": 887110,
+        "partialAlphaPixels": 684573
+      },
+      "queueIndexAtStart": 24,
+      "currentCastIds": [
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/25-DDB-ATK-PPR-012.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "a96e920792d324f07b2279fa55ded36368383e53f09425889561a26ccc689854",
+        "registryModelArtIdentity": "a96e920792d324f07b2279fa55ded36368383e53f09425889561a26ccc689854"
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-001",
+      "name": "Triplicate Parry",
+      "selectedFile": "redesign/defenses/art/001-art-v1.png",
+      "sha256": "80c013255740f615bc0e81e585e3952c2043175c2aa998214fce7a0e1fdd065d",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          7,
+          1428,
+          1086
+        ],
+        "zeroAlphaPixels": 411329,
+        "partialAlphaPixels": 1159608
+      },
+      "queueIndexAtStart": 26,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/26-DDB-DEF-CORE-001.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "a850d945d0ae5fe0f83b78a6177d94d8885f311f933c64e27fd0e0ad72c733a9",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-002",
+      "name": "Return to Sender",
+      "selectedFile": "redesign/defenses/art/002-art-v1.png",
+      "sha256": "d6a7c5653bc081daa2e88b9f699a700e8d79e79ff120fa43bde24ae2b51ac6a4",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 421311,
+        "partialAlphaPixels": 1149996
+      },
+      "queueIndexAtStart": 27,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/27-DDB-DEF-CORE-002.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "65dbfc8c444b1acb720e865a8fc841bd6104e64d2e800f0216d8ac7be82fac24",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-003",
+      "name": "Asset-Register Brace",
+      "selectedFile": "redesign/defenses/art/003-art-v1.png",
+      "sha256": "b635a790552692418697773ff53083880a32f0907ec12e0b7672645e034da166",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1426,
+          1072
+        ],
+        "zeroAlphaPixels": 749353,
+        "partialAlphaPixels": 821276
+      },
+      "queueIndexAtStart": 28,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/28-DDB-DEF-CORE-003.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "3f6f35a19756419a755e47b16d8ed365d7a3fbcb85c95541ba38b37610de6a4e",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-004",
+      "name": "Bob and Weave",
+      "selectedFile": "redesign/defenses/art/004-art-v1.png",
+      "sha256": "7a01946a593db6ae60c353627ea46f723af5943d965d66e76c432535c65d29f3",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1442,
+          1072
+        ],
+        "zeroAlphaPixels": 797700,
+        "partialAlphaPixels": 773431
+      },
+      "queueIndexAtStart": 29,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/29-DDB-DEF-CORE-004.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "bc860f2abfe3b35fffec483fc36f43ff3892fe5b6263e65ab6b83e86df6b48eb",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-005",
+      "name": "Carbon-Wing Bong Sao",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-005__art-v2.png",
+      "sha256": "940649ef89d57e1a2f76d3c48a837722e38de74b95b0b356227fa45566aa3176",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          22,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 687900,
+        "partialAlphaPixels": 883155
+      },
+      "queueIndexAtStart": 30,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/30-DDB-DEF-CORE-005.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "ef4cc1792d809f9828d04d2cf200774b0788fabc7f6c32f5454f086210e01859",
+        "registryModelArtIdentity": "ef4cc1792d809f9828d04d2cf200774b0788fabc7f6c32f5454f086210e01859"
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-006",
+      "name": "Last-Bus Sidestep",
+      "selectedFile": "redesign/defenses/art/006-art-v1.png",
+      "sha256": "5f6d04846668020e5647ffab12b7d357685307a91fc7233031cbf896d6734c6d",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          1,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 602114,
+        "partialAlphaPixels": 968699
+      },
+      "queueIndexAtStart": 31,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/31-DDB-DEF-CORE-006.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "04741cf3accca1dd5df635256fb99ed011ee49164b66bae2232a08d9ca2d9e2d",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-007",
+      "name": "Calculated Flinch",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-007__art-v2.png",
+      "sha256": "27c6372c917dce0a399e84edfb57d2291590000ae51e74dff629d121326355de",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          20,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 656924,
+        "partialAlphaPixels": 914236
+      },
+      "queueIndexAtStart": 32,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/32-DDB-DEF-CORE-007.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "8b3bdfc09166f82a01f2005c945604903d17168691c43dd0ae767d09378e8a4a",
+        "registryModelArtIdentity": "8b3bdfc09166f82a01f2005c945604903d17168691c43dd0ae767d09378e8a4a"
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-008",
+      "name": "Catch-and-File Sweep",
+      "selectedFile": "redesign/defenses/art/008-art-v1.png",
+      "sha256": "34dd64bff27d6e602ac922b1fb3887dd55fe3f6cd338f99f50f4158c338d5c83",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          18,
+          1448,
+          1070
+        ],
+        "zeroAlphaPixels": 810464,
+        "partialAlphaPixels": 760499
+      },
+      "queueIndexAtStart": 33,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/33-DDB-DEF-CORE-008.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "d1f6b6fc05bbeb21ed9a9bed9331409af2f93d19fa20f0c0e23a71cd4246f807",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-009",
+      "name": "Clipboard Cover",
+      "selectedFile": "redesign/defenses/art/009-art-v1.png",
+      "sha256": "7949c61037c2aa537b94e44bf46b4d22c8456822865271902a6232b53993699a",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          15,
+          1448,
+          1072
+        ],
+        "zeroAlphaPixels": 836325,
+        "partialAlphaPixels": 734413
+      },
+      "queueIndexAtStart": 34,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/34-DDB-DEF-CORE-009.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "145dae5d753ca2099b598d819153d554f0e543f8543d2dd91c6fd578f2e5c03a",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-010",
+      "name": "Crossed-Out X-Block",
+      "selectedFile": "redesign/defenses/art/010-art-v1.png",
+      "sha256": "774342f81a864d783ff9ecd551427f8fedd92e88eec7bdc611d9ec1996db5eaf",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 707936,
+        "partialAlphaPixels": 862841
+      },
+      "queueIndexAtStart": 35,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/35-DDB-DEF-CORE-010.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "190bac361d1cd092ddfba3cd57313dd8198f82d090eb835c70e25f25c3ecd7d3",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-011",
+      "name": "Do-Not-Enter Stance",
+      "selectedFile": "redesign/defenses/art/011-art-v1.png",
+      "sha256": "eaa688d4a12d3a4b605f21f383206b60d717e00ff25a5dad10fa50cacd0ec18e",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 797498,
+        "partialAlphaPixels": 773583
+      },
+      "queueIndexAtStart": 36,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/36-DDB-DEF-CORE-011.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "b6da85542cebca9d0e2f50cf592b71e92a3eaf87874648a84e838230472b3d9c",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-012",
+      "name": "Two-Forearm Filing",
+      "selectedFile": "redesign/defenses/art/012-art-v1.png",
+      "sha256": "3745441bb49874c391338fc299c4027e8ce985742f8bd457c90e01a32c00af82",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          5,
+          1446,
+          1086
+        ],
+        "zeroAlphaPixels": 759329,
+        "partialAlphaPixels": 811394
+      },
+      "queueIndexAtStart": 37,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/37-DDB-DEF-CORE-012.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "831b2a9766ba50ca77d445b8900d48e5611c93992b897fcbdaddc8cce043a9bf",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-013",
+      "name": "Desk-Sweep Down Block",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-013__art-v2.png",
+      "sha256": "307fac4a986a93981419a3a0d08c3a29b5157de367ecb088aff3dd615a9c72dd",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 822163,
+        "partialAlphaPixels": 749148
+      },
+      "queueIndexAtStart": 38,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/38-DDB-DEF-CORE-013.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "adb1868cf29e09addecab7021414033acc3800d7fbc607205dfa391b2f901a59",
+        "registryModelArtIdentity": "adb1868cf29e09addecab7021414033acc3800d7fbc607205dfa391b2f901a59"
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-014",
+      "name": "Emergency Cubicle",
+      "selectedFile": "redesign/defenses/art/014-art-v1.png",
+      "sha256": "ef5d04c7e69a913a9059af275829ae9bd3f809d01938718f225f517aa76dff65",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          24,
+          1426,
+          1086
+        ],
+        "zeroAlphaPixels": 740705,
+        "partialAlphaPixels": 830308
+      },
+      "queueIndexAtStart": 39,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/39-DDB-DEF-CORE-014.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "363c6a6aea4b924f758af133aaa796076c628560f8bd64c2749643d0d41c6cd7",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-015",
+      "name": "Pivot-Table Evade",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-015__art-v2.png",
+      "sha256": "4e27832d90887a819fb4256e7744830724bc74eea5995ca3c6de2d91be0a6793",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 686027,
+        "partialAlphaPixels": 885087
+      },
+      "queueIndexAtStart": 40,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/40-DDB-DEF-CORE-015.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "8e63d9346fef21b2ce1f904b62f306f07ebe9a2860cf768df0f805da54def375",
+        "registryModelArtIdentity": "8e63d9346fef21b2ce1f904b62f306f07ebe9a2860cf768df0f805da54def375"
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-016",
+      "name": "Final-Notice Shell",
+      "selectedFile": "redesign/defenses/art/016-art-v1.png",
+      "sha256": "ddca2d392415fb20b63d3f231cee909489080bfaa80fb1066923b5b88c40e8a3",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1438,
+          1086
+        ],
+        "zeroAlphaPixels": 702407,
+        "partialAlphaPixels": 868481
+      },
+      "queueIndexAtStart": 41,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/41-DDB-DEF-CORE-016.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "0095ae6480a7d53af3070ef9ba88c036f6fdf2a87627b1f16d41a5116861bef7",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-017",
+      "name": "Folding-Screen Guard",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-017__art-v2.png",
+      "sha256": "91ed8fa7f857344a9185cedd251b86f77ffb190b66667067df18692f03cb5ff1",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1448,
+          1062
+        ],
+        "zeroAlphaPixels": 680872,
+        "partialAlphaPixels": 889826
+      },
+      "queueIndexAtStart": 42,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/42-DDB-DEF-CORE-017.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "c031f0ad5c53c3edd3a0d432fcc2d4047a9522317c3fde94d71a81f862146d78",
+        "registryModelArtIdentity": "c031f0ad5c53c3edd3a0d432fcc2d4047a9522317c3fde94d71a81f862146d78"
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-018",
+      "name": "Desktop Forearm Frame",
+      "selectedFile": "redesign/defenses/art/018-art-v1.png",
+      "sha256": "2e258c8cd36a53f5a42f4268f510d5c4fb2ea36b04c3abebdad3a4eefdd04a48",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          23,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 784240,
+        "partialAlphaPixels": 787335
+      },
+      "queueIndexAtStart": 43,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/43-DDB-DEF-CORE-018.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "972bd945a80dacd792ec672b9d547dcc070f41d2a7d40d2372683647713f38f3",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-019",
+      "name": "Duplicate-Receipt Parry",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-019__art-v2.png",
+      "sha256": "9f938a9b1a8a48ea8900988647a655c258abdc2c35de6816d7687856ba8f6142",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          33,
+          21,
+          1424,
+          1073
+        ],
+        "zeroAlphaPixels": 726418,
+        "partialAlphaPixels": 844984
+      },
+      "queueIndexAtStart": 44,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/44-DDB-DEF-CORE-019.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "167dc9322a3dfe57382d2cdeee1703f2bde200ef5cb6a13045ed95521824b125",
+        "registryModelArtIdentity": "167dc9322a3dfe57382d2cdeee1703f2bde200ef5cb6a13045ed95521824b125"
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-020",
+      "name": "Shrimp Under the Desk",
+      "selectedFile": "redesign/defenses/art/020-art-v1.png",
+      "sha256": "4b3da701b9e4ab6555c56327922a52ed475d742eb03292d208ac8da9af27f87c",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          17,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 720718,
+        "partialAlphaPixels": 850391
+      },
+      "queueIndexAtStart": 45,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/45-DDB-DEF-CORE-020.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "2344e2682e39dc426e6b2f0b87778bbec4ed965bdf5fc2f3c37a285ce8780802",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-021",
+      "name": "Internal-Mail Block",
+      "selectedFile": "redesign/defenses/art/021-art-v1.png",
+      "sha256": "f1cc49a635b0655700cf27c97ecef24404945d6e4f4f298b2e1d4b2c1e6e88b5",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          6,
+          1447,
+          1086
+        ],
+        "zeroAlphaPixels": 633025,
+        "partialAlphaPixels": 937812
+      },
+      "queueIndexAtStart": 46,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/46-DDB-DEF-CORE-021.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "63d400aabd21a963a47cfd7792e4870e41a96cfed0764711773ee3c30efddc6c",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-022",
+      "name": "Inspection-Grade Tilt",
+      "selectedFile": "redesign/defenses/art/022-art-v1.png",
+      "sha256": "5a7a534d4c3a9f7d998922dc8d6c19368fc98354194980172184f2c0bfce52dc",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          9,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 693475,
+        "partialAlphaPixels": 877834
+      },
+      "queueIndexAtStart": 47,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/47-DDB-DEF-CORE-022.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "4366bc1f53e01d1640fac05be57b659ee1f153fa2d63bdcf473cf9a132a3257b",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-023",
+      "name": "Kick-Jam Doorstop",
+      "selectedFile": "redesign/defenses/art/023-art-v1.png",
+      "sha256": "04feea86efebc54aba78ad1ded565879da83e298771ef6cf246c80cbe04f4f29",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1444,
+          1086
+        ],
+        "zeroAlphaPixels": 717397,
+        "partialAlphaPixels": 853014
+      },
+      "queueIndexAtStart": 48,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/48-DDB-DEF-CORE-023.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "c624640d660fd3956c550764c6bb9d1c1a5bbce93d4eef9871758298363d694e",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-024",
+      "name": "Knee-High Privacy Screen",
+      "selectedFile": "redesign/defenses/art/024-art-v1.png",
+      "sha256": "1be056d9144cb07f87875ba43d4e2abba8c89ad08927e051ac7fcc73b98d998f",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          19,
+          1448,
+          1086
+        ],
+        "zeroAlphaPixels": 681950,
+        "partialAlphaPixels": 889340
+      },
+      "queueIndexAtStart": 49,
+      "currentCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/49-DDB-DEF-CORE-024.png",
+      "selectionReadiness": {
+        "status": "informational-unregistered-legacy-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": false,
+        "registryHashMatch": false,
+        "currentDesignIdentityMatch": false,
+        "currentModelArtIdentity": "f8848ff18b9013ab4fb1f83302b348bb4371a1b6a7aa57ab21a4b142ba4b0494",
+        "registryModelArtIdentity": null
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-025",
+      "name": "Letter-Opener Block",
+      "selectedFile": "redesign/defenses/art/ddb-def-core-025__art-v2.png",
+      "sha256": "54e8704c139294d4818ff9144f6d33b7d8bd09993050e85bb4e411586c8da9a5",
+      "category": "Defense",
+      "selectionSource": "Exact current normalized export source/hash; parent current-review calculator",
+      "externalCandidateOwner": false,
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBBox": [
+          0,
+          0,
+          1439,
+          1086
+        ],
+        "zeroAlphaPixels": 673984,
+        "partialAlphaPixels": 896972
+      },
+      "queueIndexAtStart": 50,
+      "currentCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proof": "redesign/art-production/reviews/proofs-batch-06/50-DDB-DEF-CORE-025.png",
+      "selectionReadiness": {
+        "status": "current-registered-selection",
+        "informationalOnly": true,
+        "regenerationReason": false,
+        "registryFileMatch": true,
+        "registryHashMatch": true,
+        "currentDesignIdentityMatch": true,
+        "currentModelArtIdentity": "dcdc1bec2451604c407874288f29723a75d19fdd9442bc419557e5bbe2a6f86f",
+        "registryModelArtIdentity": "dcdc1bec2451604c407874288f29723a75d19fdd9442bc419557e5bbe2a6f86f"
+      }
+    }
+  ]
+}

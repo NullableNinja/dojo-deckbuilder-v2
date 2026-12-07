@@ -20,8 +20,8 @@
       "mechanical compatibility and shared primitives"
     ]
   },
-  "status": "semantic-review-paused-awaiting-authoritative-publication-source-confirmation",
-  "semanticReviewsCompleted": 0,
+  "status": "review-in-progress",
+  "semanticReviewsCompleted": 350,
   "verifiedSnapshot": {
     "manifest": "redesign/art-production/review-inputs/manifest.json",
     "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
@@ -91,32 +91,37 @@
         "redesign/full-library/art/ddb-cmb-core-051__art-v2.png",
         "redesign/full-library/art/ddb-cmb-core-053__art-v2.png",
         "redesign/full-library/art/ddb-cmb-core-054__art-v2.png"
-      ]
+      ],
+      "currentIndex": "redesign/art-production/reviews/new-cards-02/qa-parent-cmb031-055-ppr-current-index-v3.json",
+      "currentSummary": {
+        "reviewed": 29,
+        "pass": 29,
+        "hold": 0,
+        "pending": 0
+      }
     },
     "oldRepairs": {
       "report": "redesign/art-production/reviews/new-cards-02/qa-production-repairs-03-results.json",
       "pass": 9,
       "hold": 0
     },
-    "pendingParentFirstReviewHandoff": [
-      {
-        "file": "redesign/full-library/art/ddb-atk-core-061__art-v2.png",
-        "exists": true,
-        "reviewed": false
-      },
-      {
-        "file": "redesign/full-library/art/ddb-con-ppr-001__art-v2.png",
-        "exists": true,
-        "reviewed": false
-      },
-      {
-        "file": "redesign/full-library/art/ddb-con-ppr-003__art-v2.png",
-        "exists": true,
-        "reviewed": false
-      }
-    ],
+    "pendingParentFirstReviewHandoff": [],
     "handoffEvidence": "No parent first-review result found in top-level art-production batch reports as of this intake; sidecars say Pending independent visual review. File existence is not a visual verdict.",
-    "ownership": "Continue assigned anatomy/style/alpha QA in reviews/new-cards-02; reviewer03 owns art CMB002-030/RIT. Full-card semantic review covers all 646 regardless of art reviewer ownership."
+    "ownership": "Continue assigned anatomy/style/alpha QA in reviews/new-cards-02; reviewer03 owns art CMB002-030/RIT. Full-card semantic review covers all 646 regardless of art reviewer ownership.",
+    "latestRechecks": "redesign/art-production/reviews/new-cards-02/qa-final-parent-rechecks-results.json",
+    "latestRechecksSummary": {
+      "reviewed": 13,
+      "pass": 13,
+      "hold": 0,
+      "pending": 0
+    },
+    "latestPriority15Report": "redesign/art-production/reviews/new-cards-02/qa-priority-15-current-results.json",
+    "latestPriority15Summary": {
+      "reviewed": 15,
+      "pass": 15,
+      "hold": 0,
+      "pending": 0
+    }
   },
   "writes": "Only this reviewer folder for full-card reports/proposals; existing exclusive art QA folder for outstanding image review. No global metadata, mechanics, engine, card JSON, raw images, sidecars or Git writes.",
   "nextSteps": [
@@ -133,5 +138,7 @@
   "provisionalNoteFiles": [
     "batch-01-notes.json",
     "batch-01-notes-part2.json"
-  ]
+  ],
+  "sourceResolution": "User/parent confirms remote main and dojo-deckbuilder-v2 both point to b8a7de739bdf8304129c917daa30dd3a546d495e; local f3 is older Dec3 migration checkout. Resume existing notes without restart.",
+  "coverageReport": "coverage.json"
 }

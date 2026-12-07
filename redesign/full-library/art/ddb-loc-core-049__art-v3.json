@@ -1,0 +1,14 @@
+{
+  "catalogId": "DDB-LOC-CORE-049",
+  "name": "Assembly-Chair Storage Room",
+  "category": "Location",
+  "file": "ddb-loc-core-049__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-loc-core-049__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Change ONLY the rust ARMOR-SHAPED FILE on the RIGHT wall rack: rotate that same armor file about90degrees so it hangs visibly SIDEWAYS, still supported by an existing rack hook and still covering the rack's center. Preserve its exact armor silhouette/material, no new fasteners or replacement armor. Keep all folded chairs, the one open chair and blank sheet wedged under hinge, room/ceiling/floor/walls, palette, grain, local shadows and complete transparent outer margins EXACTLY unchanged. Bounded4:3 Paper-Fu cutaway room, no people, lettering, UI or extra display base.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-cde173f4-83c8-47e7-8f52-d3e5c8b84188.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

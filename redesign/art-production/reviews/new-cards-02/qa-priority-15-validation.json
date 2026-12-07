@@ -1,0 +1,19 @@
+{
+  "validatedAt": "2026-12-07T22:12:32.717877+00:00",
+  "exactRequestedIdSetMatches": true,
+  "all15FilesExistAndCurrentHashesMatch": true,
+  "all15VersionsMatchExplicitSupply": true,
+  "all15IndependentPassesHaveActualInspection": true,
+  "nativeProofPathsExist": true,
+  "proofPathCount": 86,
+  "summary": {
+    "reviewed": 15,
+    "pass": 15,
+    "hold": 0,
+    "pending": 0
+  },
+  "assignedPriorityImageBlockers": [],
+  "semanticReviewCheckpoint": 150,
+  "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "noSourceWrites": true
+}

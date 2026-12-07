@@ -1,0 +1,47 @@
+{
+  "catalogId": "DDB-CMB-CORE-022",
+  "modelId": "PF-M022",
+  "name": "Improvised Curriculum",
+  "artMode": "scene",
+  "artBrief": "Bob drops one rolled-paper baton into his own discard tray while striking with a distinct improvised office prop. A single fresh blank lesson sheet arrives after contact. Brick-red/navy/ivory, approved cast, no lettering.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-022__art-v3.png",
+  "references": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/full-library/art/ddb-cmb-core-022__art-v2.png",
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "primaryReferences": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "supportingReferences": [
+    "redesign/full-library/art/ddb-cmb-core-022__art-v2.png",
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "prompt": "Use case: precise-object-edit. IMAGE3 is the actual target, IMAGES1/2 are PRIMARY OLD APPROVED Bob card-scene style anchors, image4 master SUPPORTING ONLY. Make ONE localized correction to IMAGE3: remove the TWO spare rolled-paper batons already resting inside the brick-red discard tray at lower left. Leave that same tray EMPTY and preserve the ONE rolled-paper baton falling from Bob's left hand above it. There must be EXACTLY ONE baton in the ENTIRE image, the falling baton; no batons remaining in tray or anywhere else. Preserve EVERYTHING else from image3 faithfully: Bob's exact old-scene angular face, white-and-iris eyes, swept hair, adult broad proportions, natural hand scale, connected shoulders/elbows/neutral wrists, pose, rust gi/ivory belt/navy trousers/faceted paper folds, padded desktop stapler touching square paper dummy, one arriving fresh blank lesson sheet, dummy's two round punched eyes/bent red strip mouth/accordion-paper torso, paper contact marks, tray location, all other props, palette, tactile grain, local shadows and transparent alpha. Do not restyle or reinterpret Bob or redraw scene. Complete landscape, preserve clear margins. No atmospheric backdrop, text, UI, checker pattern, stage, extra hands, people or props. Authored brief for provenance: Bob drops one rolled-paper baton into his own discard tray while striking with a distinct improvised office prop. A single fresh blank lesson sheet arrives after contact. Brick-red/navy/ivory, approved cast, no lettering.",
+  "reviewStatus": "Pending independent review",
+  "editTarget": "redesign/full-library/art/ddb-cmb-core-022__art-v2.png",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-19863707-bb05-4557-bb6c-c41ea9d97148.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/attacks/art/002-art-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-cmb-core-022__art-v2.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/bob-master-v1.png"
+    ]
+  },
+  "status": "Saved candidate",
+  "createdAt": "2026-12-07T21:20:53.936Z",
+  "inspection": "Pass: Independent visual review. Reopened exact v3 raw: releasing wrist/fingers remain naturally connected with opposed thumb and overlapping four-finger depth; stapler hand has a credible wrap. Prior native v3 detail on identical hash remains valid. Direct old002/007 comparison retains angular face/jaw, swept hair, adult broad shoulders/forearms, natural hand scale and faceted rust/navy gi. Dummy round eyes/bent strip correct. Actual re-rendered light/dark exterior remains clear around falling roll, sheet, tray and actor; no haze or stage. Full Bob, hands/shoes, stapler, single falling baton, empty tray, sheet and dummy post complete with margins. Exactly one falling baton and empty tray retained; corrected prop count and muted paper relief remain sound on both themes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-022__art-v3--57ae423e0630-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-CMB-CORE-022",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

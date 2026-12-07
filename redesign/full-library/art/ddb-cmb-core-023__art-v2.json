@@ -1,0 +1,42 @@
+{
+  "catalogId": "DDB-CMB-CORE-023",
+  "modelId": "PF-M023",
+  "name": "Inner Peace Was a Mistake",
+  "artMode": "scene",
+  "artBrief": "Alice feeds one blank meditation certificate into a tiny hand-cranked shredder; a bent sleeve relaxes beside two fresh pages. Single immediate relief scene, ivory/slate-teal/rust, no lettering.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-023__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "primaryReferences": [],
+  "supportingReferences": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New unique Learned Combo illustration, NOT a card mockup. LANDSCAPE 3:2 isolated transparent-alpha cutout. Style: layered angular cardstock, crisp Material geometry, restrained paper/felt grain, warm muted ivory/slate-teal/rust/navy; heavy LOCAL contact/fold shadows only. Complete whole composition comfortably within central 84%, clear alpha margins every edge. Background alpha ZERO, no haze, glow, atmosphere, gradients, checker patterns, stage, floor, broad base, room, text, numbers, letters, labels, UI, card frame or watermarks. Any cast/supporting props reference is identity/material ONLY; do not copy unrelated chair, cup, knee pad, glove, ruler or tray unless authored brief asks for it. Adult proportions. Prioritize connected shoulders/elbows/neutral wrists, natural five-digit hand scale, correct thumb sides and credible grips. Two arms and two legs per adult, no extra limbs. Separate repeated poses completely, never merge into one many-limbed body.\nALICE: Match supporting master identity: adult warm-brown-skinned woman, high curly dark puff, white-and-brown-iris eyes, ivory gi, slate-teal sleeves/trousers, rust sash, dark shoes, restrained expression; adult head/body and natural hands.\nDUMMY: stack of square ivory paper sheets for head, EXACTLY TWO ROUND punched dark eyes, ONE bent red paper-strip mouth, brass binder-clip neck, accordion folded-paper torso, post and small square foot base. No human arms, legs, hands, feet or human face. Dummy guard/glove supported only by clipped flat paper panels, no human limb.\n\nAUTHORED BRIEF: Alice feeds one blank meditation certificate into a tiny hand-cranked shredder; a bent sleeve relaxes beside two fresh pages. Single immediate relief scene, ivory/slate-teal/rust, no lettering.\nCOMPOSITION: One complete Alice at hand-cranked shredder. One blank certificate enters, two fresh pages beside relaxing sleeve dent. Dummy stands nearby as authored cast; no extra strike.\nOnly authored cast: ILL-ALICE, ILL-DUMMY. All pages unlettered. No extra people, hands or observers.",
+  "reviewStatus": "Pending independent review",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-132f353a-2217-45d3-844b-8dc6cf6ae9b0.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/alice-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/paper-dummy-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+    ]
+  },
+  "status": "Saved candidate",
+  "createdAt": "2026-12-07T21:15:13.839Z",
+  "inspection": "Pass: Independent visual review. Alice's certificate edge grip and crank-handle fist attach to natural wrists; crouch has continuous knees/ankles/shoes. No extra limbs. Alice old001 high puff, warm face, white/iris eyes, adult scale and angular ivory/teal/rust gi retained. Nearby dummy is explicitly authored cast in sidecar, with round eyes/bent strip and no human limbs. Clear air through shredder openings/strips and around loose pages/sleeve on both themes; shadows contained in paper layers. Whole Alice, crank, certificate, shredder, two fresh sheets, detached sleeve and dummy stand complete. Muted paper relief and matte grain remain coherent on light and dark; no stage, writing or atmosphere.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-023__art-v2--e45761c3fc25-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-CMB-CORE-023",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

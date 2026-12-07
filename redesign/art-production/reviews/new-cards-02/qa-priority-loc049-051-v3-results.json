@@ -1,0 +1,269 @@
+{
+  "reviewer": "independent reviewer02",
+  "reviewedAt": "2026-12-07T22:12:32.717877+00:00",
+  "method": "Pillow alpha_composite of unchanged raw RGBA on #f4f0e6 and #16232d at native resolution, saved RGB; pair/grid use LANCZOS viewing resize only. No raw/alpha changes.",
+  "scope": "Two explicitly supplied parent Location v3 repairs, art-only independent review.",
+  "summary": {
+    "reviewed": 2,
+    "pass": 2,
+    "hold": 0,
+    "pending": 0
+  },
+  "cards": [
+    {
+      "file": "redesign/full-library/art/ddb-loc-core-049__art-v3.png",
+      "rawSha256": "a29d649350bf37dc036eaa5b4c04adfff3b901bc6bb71d0e13b9ee5df4c0fd88",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 550437,
+        "partialAlphaPixels": 1021039,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1424,
+            1086
+          ],
+          "8": [
+            131,
+            115,
+            1317,
+            974
+          ],
+          "32": [
+            132,
+            116,
+            1316,
+            972
+          ],
+          "128": [
+            133,
+            117,
+            1315,
+            971
+          ],
+          "255": [
+            148,
+            119,
+            1314,
+            970
+          ]
+        }
+      },
+      "catalogId": "DDB-LOC-CORE-049",
+      "version": 3,
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-loc-core-049__art-v2.png",
+        "rawSha256": "75920c7068e355a19e830b777f9107f78162e486c0b672c3ca96cf6aeed21178",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-old-v2-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-old-v2-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-old-v2-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 562698,
+          "partialAlphaPixels": 1008669,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              17,
+              1432,
+              1066
+            ],
+            "8": [
+              133,
+              117,
+              1315,
+              971
+            ],
+            "32": [
+              133,
+              117,
+              1315,
+              971
+            ],
+            "128": [
+              134,
+              118,
+              1314,
+              970
+            ],
+            "255": [
+              135,
+              119,
+              1313,
+              969
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Change ONLY the rust ARMOR-SHAPED FILE on the RIGHT wall rack: rotate that same armor file about90degrees so it hangs visibly SIDEWAYS, still supported by an existing rack hook and still covering the rack's center. Preserve its exact armor silhouette/material, no new fasteners or replacement armor. Keep all folded chairs, the one open chair and blank sheet wedged under hinge, room/ceiling/floor/walls, palette, grain, local shadows and complete transparent outer margins EXACTLY unchanged. Bounded4:3 Paper-Fu cutaway room, no people, lettering, UI or extra display base.",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-v2-v3-comparison.png",
+      "status": "pass",
+      "nativeDetailProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/DDB-LOC-CORE-049-v3-native-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/DDB-LOC-CORE-049-v3-native-dark.png"
+      },
+      "result": "pass",
+      "findings": {
+        "repair": "The same rust armor-shaped file is rotated roughly 90 degrees clockwise. Native detail shows the upper-right shoulder plate supported by the existing brass hook; the layered armor still covers the rack center.",
+        "preservation": "Exact old cutaway chair room retained: all folded chairs, one open chair, blank sheet under its hinge, ceiling lamps, walls, floor, chair rack and existing hook hardware. No added actor, label, fastener or display base.",
+        "styleAndAnatomy": "No actors or anatomy. Layered muted paper/felt construction, folded geometry and restrained local shadows match the exact old target.",
+        "alpha": "Actual light/dark composites show clean true transparency outside the bounded room; room walls/floor are authored physical diorama parts, not a ghost cloud or false extra stage.",
+        "framing": "Complete roof, floor edge and wall corners have clear exterior margins."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "nativeDetailViewed": true,
+      "reviewedAt": "2026-12-07T22:12:32.717877+00:00"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-loc-core-051__art-v3.png",
+      "rawSha256": "7cd013c5f0341d245606fe4364af42532b8ed57b37bb0865c7fafaeac2eeb692",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 541313,
+        "partialAlphaPixels": 1030748,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1447,
+            1086
+          ],
+          "8": [
+            151,
+            128,
+            1297,
+            985
+          ],
+          "32": [
+            151,
+            135,
+            1297,
+            983
+          ],
+          "128": [
+            152,
+            136,
+            1296,
+            982
+          ],
+          "255": [
+            180,
+            139,
+            1281,
+            981
+          ]
+        }
+      },
+      "catalogId": "DDB-LOC-CORE-051",
+      "version": 3,
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-loc-core-051__art-v2.png",
+        "rawSha256": "dc713773fbf3e242d2c08b5c4e6a2a3907aba5e9af7d8872e8450c93b45a1851",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-old-v2-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-old-v2-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-old-v2-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 554099,
+          "partialAlphaPixels": 1018316,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              9,
+              1426,
+              1086
+            ],
+            "8": [
+              153,
+              138,
+              1296,
+              982
+            ],
+            "32": [
+              153,
+              139,
+              1296,
+              980
+            ],
+            "128": [
+              154,
+              139,
+              1295,
+              979
+            ],
+            "255": [
+              182,
+              140,
+              1293,
+              978
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Correct ONLY the snack refund route. Add the authored SMALL STACK OF BLANK IVORY CARDS near the lower-right machine floor. Extend/reroute the visible rust side BYPASS carrying the SINGLE blank snack packet so its end visibly slides the packet UNDER THE BOTTOM SHEET of that card stack, NOT into the coin-return cup. Keep the existing separate return cup with EXACTLY TWO brass paper tokens and no snack inside it. Preserve machine casing/window/shelves/snackpackets, meditation cushion/mat, room architecture/floor/walls/plant/books/pipes, color/material/local shadows, clean true outer alpha and full4:3framing. No people, labels, UI, extra snack packets or unrelated props.",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-v2-v3-comparison.png",
+      "status": "pass",
+      "nativeDetailProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/DDB-LOC-CORE-051-v3-native-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/DDB-LOC-CORE-051-v3-native-dark.png"
+      },
+      "result": "pass",
+      "findings": {
+        "repair": "Native detail shows the rerouted rust bypass ending beside the new small blank ivory card stack; the single packet left end is tucked under the stack lowest visible sheet edge. The separate return cup holds exactly two brass tokens and no snack.",
+        "preservation": "Machine casing/window, nine shelved packets, shelf coils, meditation cushion/mat, plant/books/box, pipes, bounded room walls/floor and palette retained. No actor, lettering or unrelated prop introduced.",
+        "styleAndAnatomy": "Prop-only cutaway; paper edges, muted felt/cardstock material and local contact shadows retained without a character or style reinterpretation.",
+        "alpha": "Actual light/dark exterior remains clear; no checker residue, broad haze or additional display base. Opaque room interior is physical architecture.",
+        "framing": "Whole machine, route, card stack, packet, coin cup, cushion and complete room edges remain inside the canvas."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "nativeDetailViewed": true,
+      "reviewedAt": "2026-12-07T22:12:32.717877+00:00"
+    }
+  ],
+  "writes": "Only reviewer02 exclusive proof/report folder; no globals, source art, sidecars, mechanics or Git changes."
+}

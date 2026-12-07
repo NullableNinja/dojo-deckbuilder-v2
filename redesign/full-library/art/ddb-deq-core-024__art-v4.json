@@ -1,0 +1,141 @@
+{
+  "catalogId": "DDB-DEQ-CORE-024",
+  "name": "Kote",
+  "file": "redesign/full-library/art/ddb-deq-core-024__art-v4.png",
+  "status": "Pending independent review",
+  "productionStatus": "v4 candidate saved after Bob resume; Pending independent review; v3 remains held",
+  "selected": false,
+  "approved": false,
+  "source": {
+    "editTarget": "redesign/full-library/art/ddb-deq-core-024__art-v2.png",
+    "sha256": "d1a629d0644aafd3e21404536125cfecc5cc3b5c24e625dfd981b4d340c1abb7",
+    "generationSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-2399-7d90-b8a8-4260e44e3a11\\exec-c6330b7a-0f78-4122-8b4d-693740dde7a9.png"
+  },
+  "generator": {
+    "tool": "image_gen.imagegen",
+    "mode": "built-in edit",
+    "transparent_background": true,
+    "paidApi": false
+  },
+  "prompt": "Use case: precise-object-edit\nAsset type: existing Paper-Fu Kote card art, landscape transparent PNG.\nImage roles: Image 1 is the exact original edit target, primary composition/pose/costume authority. Images 2 and 3 are OLD approved Margin Cutter and confirmed Swivel-Chair scenes, PRIMARY Bob identity/material references. Image 4 is Alice master, SUPPORTING only for natural adult five-digit hand anatomy. Do not import any reference props or poses.\nONLY EDIT: Alice's exposed releasing hand at lower right just above the falling ivory card and rust tray. Replace the three-finger-strip hand with one anatomically clear ADULT FIVE-DIGIT hand, continuous with her original forearm: exactly FOUR separate fingers (index, middle, ring, little) plus a CLEARLY VISIBLE separately opposed THUMB, FIVE fingertips visible total. Make the thumb branch from the correct near side of the palm as a short separate digit with a clear web gap beside the index finger. Four longer fingers gently extend diagonally down-left in the original card-release gesture, with normal lengths and clearly separate tips. Keep the wrist relaxed and aligned with the existing forearm, with a mild bend. The thumb must not be hidden behind the palm, confused with one of the four fingers, merged, or missing. Natural hand scale; no enlarged mitten or claw.\nINVARIANTS: Freeze ALL other pixels/objects as closely as possible. Bob's face, hair, head/body scale, hands, ruler and card MUST remain like image 1 and the old card anchors: angular cheek/jaw, swept hair, broad adult physique, natural hand scale and faceted rust gi folds. Preserve Alice's face, iris-and-white eyes, hair, body, expression, armored other hand/forearm, gi, sash, falling card, rust tray, detached ivory pad, waist-up composition and original intentional lower crop. Do not restyle the characters or other props.\nSTYLE: Exact established layered angular cardstock, Material geometry, restrained fine felt/paper grain, matte paper skin without embossed decorative squiggles, muted ivory/slate-teal/rust/navy; heavy local layer shadows only. Preserve the old target's material rendering. No chibi/oversized heads/toy/plastic/doll anatomy. Dummy is absent; do not add one.\nOUTPUT: Landscape RGBA PNG with TRUE transparent background and empty negative space, no atmospheric haze, stage, background, glow, checker patterns, text/UI/logos/watermarks. Preserve complete existing objects and margins; intentional waist-up bottom crop retained. Surgical hand repair, not a new composition.",
+  "references": [
+    "redesign/full-library/art/ddb-deq-core-024__art-v2.png",
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/prototype/art/cast/alice-master-v1.png"
+  ],
+  "referenceRoles": [
+    "Original edit target, primary composition",
+    "Old approved Margin Cutter, primary Bob style",
+    "Confirmed Swivel-Chair, primary Bob style",
+    "Alice master, supporting hand anatomy only"
+  ],
+  "inspectedReviewProofs": [
+    "redesign/full-library/art/ddb-deq-core-024__art-v2.png",
+    "redesign/art-production/reviews/proofs-batch-02/14-DDB-DEQ-CORE-024.png",
+    "redesign/art-production/reviews/proofs-batch-02/DDB-DEQ-CORE-024-detail.png"
+  ],
+  "repairRequest": "Reference-preserving hand correction only: credible five-digit release, correct thumb side and relaxed aligned wrist. Keep card/tray, both characters, equipment and composition.",
+  "reviewFindings": {
+    "anatomy": "HOLD: native detail of exposed releasing hand resolves into three long finger strips with unclear thumb/fourth-finger construction and a sharply downward-flexed wrist. Other grips are connected.",
+    "styleAndCast": "Both characters retain adult master faces, iris-white eyes and folded costumes. Navy/ivory kote material itself matches style.",
+    "alpha": "Actual light/dark background is clean around ruler, pad and falling card; no haze.",
+    "framing": "Intentional waist-up crop; problematic hand is fully exposed rather than hidden by prop."
+  },
+  "preservedCandidates": [
+    {
+      "outputFile": "redesign/full-library/art/ddb-deq-core-024__art-v3.png",
+      "sidecarFile": "redesign/full-library/art/ddb-deq-core-024__art-v3.json",
+      "generatedSource": "C:/Users/Thoma/.codex/generated_images/01a25243-2399-7d90-b8a8-4260e44e3a11/exec-3d960717-03a7-454d-a0bc-0a01534bb9f8.png",
+      "status": "Held; thumb remains ambiguous in native detail; predates Bob correction",
+      "prompt": "Use case: precise-object-edit\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority.\nPrimary request: Make a surgical reference-preserving edit of image 1. Correct ONLY Alice's exposed releasing hand at lower right, immediately above the falling ivory card and rust tray. Keep the forearm/sleeve position and release gesture. Render a credible adult hand with exactly four individually distinguishable fingers (index, middle, ring, little) plus one correctly opposed thumb, five digits total, gently separated with natural length progression. Relax the sharply downward-flexed wrist so the forearm flows naturally into the palm with only a mild bend. Show the thumb clearly on its anatomically correct side. Do not change her armored other arm, Bob's hands, ruler, blank card, loose navy/ivory pad, falling card or tray. Keep both faces, hair, costumes, waist-up arrangement and existing intentional lower crop.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.",
+      "references": [
+        "redesign/full-library/art/ddb-deq-core-024__art-v2.png"
+      ]
+    }
+  ],
+  "userStyleHold": {
+    "receivedAt": "2026-12-07T20:51:50.241Z",
+    "instruction": "HOLD all new Bob scenes; await parent-supplied corrected OLD APPROVED CARD ART anchors. Preserve existing outputs as candidates. Continue non-Bob only.",
+    "heldCatalogIds": [
+      "DDB-DEQ-CORE-024",
+      "DDB-ATK-CORE-008",
+      "DDB-ATK-CORE-020",
+      "DDB-ATK-CORE-033",
+      "DDB-ATK-CORE-037"
+    ],
+    "additionalClarification": {
+      "receivedAt": "2026-12-07T20:53:04.934Z",
+      "primaryReferences": [
+        "redesign/attacks/art/002-art-v1.png",
+        "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+      ],
+      "supportingOnly": "redesign/prototype/art/cast/bob-master-v1.png",
+      "instruction": "No further new Bob scenes until parent's corrected examples independently pass. Repair worker may narrowly edit old Bob targets using old targets as primary; no reinterpretation.",
+      "viewedBothPrimaryReferences": true
+    },
+    "repairExceptionApplied": "Latest user: 'Repair worker can edit old Bob targets narrowly using old targets as primary, no reinterpretation.' Apply only assigned old-target repairs; no new Bob scenes; all outputs held pending independent review.",
+    "resumedAt": "2026-12-07T21:04:09.547Z",
+    "resumeAuthority": "User reports CMB032v3 independently passed old-card comparison; resume assigned Bob using OLD002/007 primary, master supporting only. Pre-correction Bob candidates remain held until individually reviewed/corrected.",
+    "resumeReport": "redesign/art-production/reviews/new-cards-02/bob-pilot-v3-results.json"
+  },
+  "sha256": "e6b215a4faac502a0a8fb0464595d98222f52094e7cb2186f348645b4946fa65",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "zeroAlphaPixels": 466879,
+    "partialAlphaPixels": 1104664,
+    "opaquePixels": 985,
+    "alphaBBox": [
+      0,
+      0,
+      1448,
+      1086
+    ],
+    "visibleAlphaBBoxAt8": [
+      0,
+      0,
+      1448,
+      1086
+    ]
+  },
+  "referenceHashes": [
+    {
+      "file": "redesign/full-library/art/ddb-deq-core-024__art-v2.png",
+      "sha256": "d1a629d0644aafd3e21404536125cfecc5cc3b5c24e625dfd981b4d340c1abb7"
+    },
+    {
+      "file": "redesign/attacks/art/002-art-v1.png",
+      "sha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "sha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849"
+    },
+    {
+      "file": "redesign/prototype/art/cast/alice-master-v1.png",
+      "sha256": "cc8baeb21c3acbb5bd309e1b32b4b4bd12323c16f6025f4a687e776ef3c5eaf0"
+    }
+  ],
+  "originalRawUnchanged": true,
+  "generatedRawCopiedLosslessly": true,
+  "producerInspection": {
+    "method": "Pillow alpha_composite of unmodified RGBA onto #f4f0e6 and #16232d, emitted in memory; full illustration thumbnail viewing resize (default Pillow resampler) only. No inspection artifacts or edited pixels saved. Native hand comparisons used unresized original/candidate crops.",
+    "lightDarkCompositesViewed": true,
+    "originalRawAndReviewProofViewed": true,
+    "nativeHandComparisonViewed": true,
+    "effect": "Producer inspection only. No independent visual verdict, selection, acceptance or mechanics approval."
+  },
+  "inspection": "Pass: Independent visual review. Native exact-old/candidate comparison resolves Alice releasing hand into four separately readable fingers plus a clearly opposed thumb with web gap; five fingertips are visible. Wrist now flows gently from the existing forearm, with natural adult hand scale. Exact waist-up cast/prop comparison preserves Alice face, armored other arm, falling card/rust tray/pad and Bob card/ruler grips. Direct old002/old007/old-target/candidate comparison preserves the old target Bob identity, hair, white/iris eyes, broad adult torso and layered gi/material rather than reinterpreting the scene. Both alpha composites are clear; original intentional bottom crop is preserved.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-DEQ-CORE-024-v4-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-production-repairs-03-results.json#DDB-DEQ-CORE-024",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

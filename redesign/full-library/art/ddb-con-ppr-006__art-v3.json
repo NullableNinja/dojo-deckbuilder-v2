@@ -1,0 +1,83 @@
+{
+  "catalogId": "DDB-CON-PPR-006",
+  "name": "Express Courier",
+  "category": "Consumable",
+  "file": "ddb-con-ppr-006__art-v3.png",
+  "artBrief": "A tidy rust courier envelope with folded-paper running shoes is stopped at a navy outgoing tray, carrying exactly one blank ivory card in a little manila pouch. No face, clock digits, writing or wings. Strong directional paper silhouette and offset shadows.",
+  "artCastIds": [],
+  "artMode": "object",
+  "references": [
+    "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-con-ppr-006__art-v2.png"
+  ],
+  "referenceUsage": "Actual existing raw master supplied as primary edit target to included image_gen for a narrow framing or prop correction; preserve the scene and material rendering.",
+  "generatorInputReferences": [
+    "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-con-ppr-006__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Edit the supplied Paper-Fu raw master narrowly. DELETE ONLY the underlying teal stitched felt display mat and all of its stitches, decorative corner tabs and studs. Keep only the existing rust courier envelope, exactly TWO folded-paper running shoes, ONE attached manila pouch holding exactly ONE blank ivory card, and ONE navy outgoing tray. The tray is required and stays; only its separate underlying stitched felt mat is deleted. Preserve the meaningful props' exact counts, positions, physical relationships, colors, faceted angular cardstock/felt materials and LOCAL contact shadows. No redesign or extra objects. The described props float as one isolated cluster on genuine transparent alpha; no rug, mat, display stage, ground plane, background, ambient shadow, haze, white fringe or checkerboard residue. Generous clear outer margins, landscape4:3. No people, hands, extra paperwork, writing, numbers or UI. Do not move the composition to a table or floor. Remove only the unrequested support mat.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-6963b388-894a-4d5a-b061-fcbd25bac7e9.png",
+  "sourceSha256": "dbf81c0e195dbaf360e3cc5f3e6fe33825e7985d1af88e9ea93bec3fc3da1e8d",
+  "rawSha256": "dbf81c0e195dbaf360e3cc5f3e6fe33825e7985d1af88e9ea93bec3fc3da1e8d",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-6963b388-894a-4d5a-b061-fcbd25bac7e9.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review. Envelope has exactly two intentionally authored folded-paper shoes/short paper joins, no human body or face. One card fits one attached pouch; tray construction coherent. Rust cardstock envelope, ivory/teal angular shoes, manila pouch, brass clasp and navy tray retain paper/felt geometry. No borrowed actors, wings or toy/plastic face. Clear air under envelope and around shoes/pouch/tray on both composites. Bounded small shoe shadows are local, not a broad floor or cloudy field. All envelope corners, both shoes, pouch/card and outgoing tray complete with margins. Muted rust/navy/teal/ivory planes stay readable on both themes; single blank card, no clock digits or writing.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
+  "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        0,
+        53,
+        1418,
+        1029
+      ],
+      "1": [
+        211,
+        297,
+        1247,
+        827
+      ],
+      "8": [
+        213,
+        299,
+        1243,
+        825
+      ],
+      "32": [
+        213,
+        300,
+        1243,
+        825
+      ],
+      "128": [
+        214,
+        300,
+        1243,
+        824
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 213,
+      "top": 299,
+      "right": 205,
+      "bottom": 261
+    },
+    "fullyTransparentPixelFraction": 0.7529570220689235,
+    "alphaOnePixelCount": 14389,
+    "alphaPreservedByExactByteCopy": true,
+    "pixelsModified": false,
+    "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
+  },
+  "workerVisualNotes": "Targeted correction; prior raw version preserved. Pending independent review.",
+  "createdAtUtc": "2026-12-07T21:05:40.896201+00:00",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-006__art-v3--dbf81c0e195d-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/consumables-10-results.json#DDB-CON-PPR-006"
+}

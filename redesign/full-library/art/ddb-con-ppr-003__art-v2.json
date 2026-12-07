@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-CON-PPR-003",
+  "name": "Form 27-B",
+  "file": "ddb-con-ppr-003__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-con-ppr-003__art-v1.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Narrow reference-preserving correction of the supplied approved existing Paper-Fu artwork. Remove ONLY the broad teal felt display floor beneath the stationery. Preserve the exact blank form pad and manila backing, brass handle, navy/brass stamp, little separate dark tray with curling gray page, all positions/scales/materials and local contact shadows. No new faces, limbs, objects, text or labels. Preserve genuine transparency. Keep entire scene and all props inside a landscape4:3 canvas with clear margins. No added frame, UI, text, glossy plastic or style reinterpretation. Keep original intact cut-paper/felt construction.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-098d6b16-4cc5-45e3-8e41-30b365b4a27f.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

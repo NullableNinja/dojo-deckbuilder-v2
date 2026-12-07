@@ -1,0 +1,22 @@
+{
+  "catalogId": "DDB-LOC-CORE-028",
+  "name": "Interior Zen Atrium",
+  "category": "Location",
+  "file": "ddb-loc-core-028__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-5c888a77-887c-485d-a3a6-cf6c9ad0551d.png",
+  "generator": "Included image_gen",
+  "inspection": "Pending independent review",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-028, Interior Zen Atrium; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of an interior zen atrium enclosed by glass meeting-room walls: a single red practice folder lies beneath a layered sand circle, while two clean pages rest on a stone-like paper meditation seat. Tiny raked felt gravel, teal glazing, ivory leaves and warm soft shadows. No text, people, UI or frame.\nRequired visual relationships/counts: ONE red practice folder peeks from BENEATH the layered sand circle. Exactly TWO clean ivory pages sit on the stone-like paper meditation seat. Glass meeting-room walls enclose the compact atrium; raked felt gravel and ivory paper leaves are contained inside, no outside scenery or real sand floor.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Constant approved Paper-Fu MATERIAL reference only: angular cut cardstock, restrained felt, muted palette and local paper-layer shadows; no reference props copied."
+  },
+  "artBrief": "Cutaway paper office diorama of an interior zen atrium enclosed by glass meeting-room walls: a single red practice folder lies beneath a layered sand circle, while two clean pages rest on a stone-like paper meditation seat. Tiny raked felt gravel, teal glazing, ivory leaves and warm soft shadows. No text, people, UI or frame.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "08499224A6D0E230897DFFFF48FC3466AF2C6E015DFDD237EA7FB6418E6AA33F"
+}

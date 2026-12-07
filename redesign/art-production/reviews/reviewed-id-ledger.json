@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T21:33:58.684219+00:00",
+  "updatedAt": "2026-12-07T22:02:46.361593+00:00",
   "reviewedCatalogIds": [
     "DDB-DEQ-CORE-030",
     "DDB-CON-CORE-008",
@@ -250,7 +250,22 @@
     "DDB-WPN-CORE-049",
     "DDB-WPN-CORE-050",
     "DDB-WPN-CORE-051",
-    "DDB-WPN-CORE-052"
+    "DDB-WPN-CORE-052",
+    "DDB-ATK-CORE-039",
+    "DDB-ATK-CORE-041",
+    "DDB-ATK-CORE-043",
+    "DDB-ATK-CORE-044",
+    "DDB-ATK-CORE-045",
+    "DDB-ATK-CORE-047",
+    "DDB-ATK-CORE-048",
+    "DDB-ATK-CORE-049",
+    "DDB-ATK-CORE-051",
+    "DDB-ATK-CORE-052",
+    "DDB-ATK-CORE-054",
+    "DDB-ATK-CORE-056",
+    "DDB-ATK-CORE-057",
+    "DDB-ATK-CORE-060",
+    "DDB-ATK-CORE-064"
   ],
   "deduplicationKey": "catalogId + selectedFile + sha256; changed/new selected versions require an explicit recheck, never an inherited pass.",
   "entries": [
@@ -2803,8 +2818,173 @@
       "selectionReadiness": "current-registered-selection",
       "readinessRegenerationReason": false,
       "report": "redesign/art-production/reviews/batch-05.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-039",
+      "selectedFile": "redesign/attacks/art/039-art-v1.png",
+      "sha256": "ddf6281cd7a17c35d3dbca4ae793ff5720e60fe1ce17a7c6532df7835a455540",
+      "batch": "06-partial",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "informational-unregistered-legacy-selection",
+      "readinessRegenerationReason": false,
+      "report": "redesign/art-production/reviews/batch-06-partial-before-delegation.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-041",
+      "selectedFile": "redesign/attacks/art/041-art-v1.png",
+      "sha256": "c1c76851886c63d4eadd82169be9e2406c5dd31f15b8ad1a18a6cbf5f3edc5ec",
+      "batch": "06-partial",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "informational-unregistered-legacy-selection",
+      "readinessRegenerationReason": false,
+      "report": "redesign/art-production/reviews/batch-06-partial-before-delegation.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-043",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-043__art-v2.png",
+      "sha256": "c9c9a3630468dd0e8e42b694da2da3e943f794ace9b24686ba277c30e41300c8",
+      "batch": "06-partial",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "informational-current-design-identity-mismatch",
+      "readinessRegenerationReason": false,
+      "report": "redesign/art-production/reviews/batch-06-partial-before-delegation.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-044",
+      "selectedFile": "redesign/attacks/art/044-art-v1.png",
+      "sha256": "ccdaa4e320475293b4f4dd2b60aedc80ba2a1c44413f4a0e7d45b9f5cce7fbba",
+      "batch": "06-partial",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "informational-unregistered-legacy-selection",
+      "readinessRegenerationReason": false,
+      "report": "redesign/art-production/reviews/batch-06-partial-before-delegation.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-045",
+      "selectedFile": "redesign/attacks/art/045-art-v1.png",
+      "sha256": "2204f6a7f688661bb8f9dbeaa1d0024c25eaefe427225999fe713af5c8f74d88",
+      "batch": "06-partial",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "informational-unregistered-legacy-selection",
+      "readinessRegenerationReason": false,
+      "report": "redesign/art-production/reviews/batch-06-partial-before-delegation.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-047",
+      "selectedFile": "redesign/attacks/art/047-art-v1.png",
+      "sha256": "5b41ec7e474a71019ec420bf58feb841ba9e5332e961053357ce70693ea35761",
+      "batch": "06-partial",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "informational-unregistered-legacy-selection",
+      "readinessRegenerationReason": false,
+      "report": "redesign/art-production/reviews/batch-06-partial-before-delegation.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-048",
+      "selectedFile": "redesign/attacks/art/048-art-v1.png",
+      "sha256": "d1960c10647cc3a514ee6cd2dff8d7df8fcbabe2100807ce1a0e1aba9d3fbe4f",
+      "batch": "06-partial",
+      "status": "hold",
+      "visualStatus": "hold",
+      "selectionReadiness": "informational-unregistered-legacy-selection",
+      "readinessRegenerationReason": false,
+      "report": "redesign/art-production/reviews/batch-06-partial-before-delegation.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-049",
+      "selectedFile": "redesign/attacks/art/049-art-v1.png",
+      "sha256": "8448bbc055f0bb62df8a1d9ab7c7e90e908221e1fa963b2e4fe45d5e21a64760",
+      "batch": "06-partial",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "informational-unregistered-legacy-selection",
+      "readinessRegenerationReason": false,
+      "report": "redesign/art-production/reviews/batch-06-partial-before-delegation.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-051",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-051__art-v2.png",
+      "sha256": "d3ec33ebc03618c90c091d95bb7e2b2551f575eae2aa04c2bfe7e9c39403c436",
+      "batch": "06-partial",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "readinessRegenerationReason": false,
+      "report": "redesign/art-production/reviews/batch-06-partial-before-delegation.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-052",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-052__retained-art-v1.png",
+      "sha256": "53ee676f77f093bc471362df769d47eb522acd9d1069a351142e1307c1e4532e",
+      "batch": "06-partial",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "readinessRegenerationReason": false,
+      "report": "redesign/art-production/reviews/batch-06-partial-before-delegation.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-054",
+      "selectedFile": "redesign/attacks/art/054-art-v1.png",
+      "sha256": "329d9666595ab899f1a4af2dd013a9fecdfc925f5abcd7f88c37818b7bb585ec",
+      "batch": "06-partial",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "informational-unregistered-legacy-selection",
+      "readinessRegenerationReason": false,
+      "report": "redesign/art-production/reviews/batch-06-partial-before-delegation.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-056",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-056__art-v2.png",
+      "sha256": "3ea7753c1ceb71b258536989bd173f9efe0ee5e31fdf9cb4c22dd12d2591ee23",
+      "batch": "06-partial",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "readinessRegenerationReason": false,
+      "report": "redesign/art-production/reviews/batch-06-partial-before-delegation.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-057",
+      "selectedFile": "redesign/attacks/art/057-art-v1.png",
+      "sha256": "8956f57dd87f330d61d0862e27c164537b8b55b4f0eadb6930d36e654a883c64",
+      "batch": "06-partial",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "informational-unregistered-legacy-selection",
+      "readinessRegenerationReason": false,
+      "report": "redesign/art-production/reviews/batch-06-partial-before-delegation.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-060",
+      "selectedFile": "redesign/attacks/art/ddb-atk-core-060__art-v2.png",
+      "sha256": "f30e7fd1522013b3d8dbd2a9ffb6836766a94808549f95c0291455c87b264ae9",
+      "batch": "06-partial",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "current-registered-selection",
+      "readinessRegenerationReason": false,
+      "report": "redesign/art-production/reviews/batch-06-partial-before-delegation.json"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-064",
+      "selectedFile": "redesign/attacks/art/064-art-v1.png",
+      "sha256": "be38f585e9cb5f4be556faf1f6b8881bf7def0d63494af7131dfa3496fddbdee",
+      "batch": "06-partial",
+      "status": "pass",
+      "visualStatus": "pass",
+      "selectionReadiness": "informational-unregistered-legacy-selection",
+      "readinessRegenerationReason": false,
+      "report": "redesign/art-production/reviews/batch-06-partial-before-delegation.json"
     }
   ],
   "statusMeaning": "Visual findings only; never publication approvals. Selection-readiness information does not request regeneration of visually passing legacy art.",
-  "bobCandidateGate": "Active per reviews/bob-style-gate.json. Historical visual pass is not current Bob-candidate approval; old card scenes are primary, master supporting only."
+  "bobCandidateGate": "Corrected CMB032/034/036v3 independently passed in separate image reports; old scene anchors PRIMARY. No historical verdict inherited by new candidates."
 }

@@ -1,0 +1,24 @@
+{
+  "catalogId": "DDB-CMB-PPR-001",
+  "name": "Slip and Seal",
+  "category": "Learned Combo",
+  "artBrief": "Alice creates one small blue paper spill beside the square dummy, follows with a low contact, then slides that same wet office form into a tiny transparent paper laminating sleeve. The floor patch visibly disappears as the sleeve closes around the dummy's envelope, with one fresh card and one discard at the side. Tactile ivory/slate/rust, no text or UI.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-ppr-001__art-v2.png",
+  "references": [
+    "redesign/attacks/art/001-art-v1.png",
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png"
+  ],
+  "prompt": "Use case: illustration-story. New independent Paper-Fu Slip and Seal. Alice creates one small blue paper spill beside the square dummy, follows with a low contact, then slides that same wet office form into a tiny transparent paper laminating sleeve. The floor patch visibly disappears as the sleeve closes around the dummy's envelope, with one fresh card and one discard at the side. Tactile ivory/slate/rust, no text or UI. One readable physical scene, exactly one Alice and one paper dummy; do not duplicate human/mannequin body parts to show multiple steps. Preserve Alice's old001+master adult identity, brown skin/dark curly updo, ivory/slate-teal gi/rustsash, iris-white eyes. Exactly two connected arms and two legs on actor, natural shoulders/elbows/wrists; dummy has NO arms/legs, two round punched eyes and one thin bent red paper strip mouth. Paper status props convey earlier contacts; no injuries, floating flesh hands or copied reference props. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-21128250-df0a-4d6a-b9a8-89cfcbf22ff3.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review. Alice retains adult identity, iris-white eyes, curled hair and ivory/slate/rust gi with two attached arms/legs and plausible guard/laminate-edge hand positions. Dummy retains round punched eyes and bent red strip. Transparent sleeve, bounded blue paper spill/form and fresh/discard pages are coherent physical props. Both actual composites show complete framing and clean isolation with no ghost cloud/checkerboard, invented anatomy or unrelated reference props; internal form bars are not rendered words/UI.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-001-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-parent-completion-results.json#DDB-CMB-PPR-001",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

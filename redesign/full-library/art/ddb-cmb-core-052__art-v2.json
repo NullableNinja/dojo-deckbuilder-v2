@@ -1,0 +1,24 @@
+{
+  "catalogId": "DDB-CMB-CORE-052",
+  "name": "Weaponized Serenity",
+  "category": "Learned Combo",
+  "artBrief": "Alice completes a short training-fan pose and controlled baton contact on the square dummy, then lays the same rolled-paper Weapon across a tiny felt meditation cushion. A bent sleeve crease gently relaxes as she sits with open empty hands. Ivory/slate-teal/rust tactile calm, no glow, words, UI or playable fighter.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-052__art-v2.png",
+  "references": [
+    "redesign/attacks/art/001-art-v1.png",
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png"
+  ],
+  "prompt": "Use case: illustration-story. New independent Paper-Fu Weaponized Serenity. Alice completes a short training-fan pose and controlled baton contact on the square dummy, then lays the same rolled-paper Weapon across a tiny felt meditation cushion. A bent sleeve crease gently relaxes as she sits with open empty hands. Ivory/slate-teal/rust tactile calm, no glow, words, UI or playable fighter. Show exactly one Alice, matching approved old001+master identity. Use one coherent final relaxed seated pose with the rolled-paper baton laid on the meditation cushion; nearby dummy and practice fan convey previous training. No duplicated arms/legs; two natural empty five-digit hands, connected wrists/forearms, adult proportions. Dummy retains round punched eyes and bent red strip mouth, no limbs. Do not copy stamp fromold001. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-051294e3-0e10-414c-9148-c69772ac64c6.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review. Alice retains approved adult face/eyes/hair/costume, two attached open palms with plausible five-digit construction and a coherent seated cross-legged pose. One rolled-paper weapon rests on the small physical cushion beside the fan and correct dummy. Both actual composites preserve restrained paper/felt material, fully framed hands/feet/props and clear outer space, without glow, ghost cloud/checkerboard, extra anatomy, text or unrelated reference props.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-052-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-parent-completion-results.json#DDB-CMB-CORE-052",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

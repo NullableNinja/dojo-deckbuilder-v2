@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-ATK-CORE-061",
+  "name": "Inbox Blitz",
+  "file": "ddb-atk-core-061__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-atk-core-061__retained-art-v1.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Narrow reference-preserving correction of the supplied approved existing Paper-Fu artwork. Remove ONLY the visible pale atmospheric fringe around the flying ivory paper stacks and impact wedges. Preserve every physical page, arrow, Alice's exact adult face/costume/body pose/natural fists, inbox, dummy and stand, all local dark contact shadows. True clear alpha through air gaps; no erased paper edges, replacement face, backdrop, fog or floor. Preserve genuine transparency. Keep entire scene and all props inside a landscape4:3 canvas with clear margins. No added frame, UI, text, glossy plastic or style reinterpretation. Keep original intact cut-paper/felt construction.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-abe07fba-bb23-41df-b9d2-9836a94af5e0.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-07T20:54:11.616977+00:00",
-  "deferBob": true,
-  "reason": "User 2026-12-07: recent Bob style drift; hold candidate approvals until corrected CMB032/034/036 examples independently pass against old approved card scenes. Continue non-Bob reviews.",
+  "updatedAt": "2026-12-07T21:52:55.228992+00:00",
+  "deferBob": false,
+  "reason": "User conditional gate satisfied: corrected CMB032/034/036v3 each independently passed in Pauli image reports; art-style-lock bobConsistency productionStatus now permits continuation using old scenes PRIMARY. This reviewer resumes existing current Bob raw audit only, not new candidates.",
   "primaryBobReferences": [
     "redesign/attacks/art/002-art-v1.png",
     "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
@@ -15,5 +15,10 @@
     "restrained skin/felt rendering",
     "natural hand scale"
   ],
-  "authority": "Review policy only; no production approval or global edits."
+  "authority": "Review policy only; no production approval or global edits.",
+  "gateEvidence": [
+    "redesign/art-production/reviews/new-cards-02/bob-pilot-v3-results.json",
+    "redesign/art-production/reviews/new-cards-02/qa-bob033-034-036-v3-results.json"
+  ],
+  "candidatePolicy": "No visual verdict inherited across versions. Earlier held v2 candidates remain held; Pauli/reviewer03 own new candidates."
 }

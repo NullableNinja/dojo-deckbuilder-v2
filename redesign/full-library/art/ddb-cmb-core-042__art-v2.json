@@ -1,0 +1,24 @@
+{
+  "catalogId": "DDB-CMB-CORE-042",
+  "name": "Shin Happens",
+  "category": "Learned Combo",
+  "artBrief": "Alice checks Bob's low padded training kick with a shin-level folded folder, then returns one low tap that nudges a tiny mop bucket into a neat spill beneath Bob. Bob stays upright with a comic worried balance, two human legs each and no injury. Slate-teal versus brick-red, tactile paper water shape, no warning lettering.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "file": "ddb-cmb-core-042__art-v2.png",
+  "references": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/prototype/art/cast/alice-master-v1.png"
+  ],
+  "prompt": "Use case: illustration-story. New independent Paper-Fu Shin Happens. Alice checks Bob's low padded training kick with a shin-level folded folder, then returns one low tap that nudges a tiny mop bucket into a neat spill beneath Bob. Bob stays upright with a comic worried balance, two human legs each and no injury. Slate-teal versus brick-red, tactile paper water shape, no warning lettering. Dominant Bob identity/style references are OLD APPROVED CARD SCENES1+2: exact narrower angular adult cheek/chin, swept layered chestnut hair, normal iris-white eyes, broad adult physique and original head/body ratio, natural hand/forearm scale, sharp folded rustgi, ivorybelt/navytrousers/charcoalshoes; tactile matte cut-paper skin and strong LOCAL fold shadows. Do not drift to rounded toy face/head, puffed glove-like HUMAN hands, flat sticker face or glossy plastic. Preserve indicated other cast from image3. A SINGLE coherent final physical moment, each human has two connected arms/hands and two legs, five digits or natural clear occlusion, correct thumb/wrist anatomy. Dummy ifpresent has two round punched eyes, narrow bent red paper mouth, NO limbs. Don'tcopy oldchair, kneepad, stampstrike, arrows or unrelated props. All full characters and props comfortably inside landscape canvas. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-7ac5c6f1-f18f-404a-8384-27e697552ef0.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review. Direct old002/old007 full-scene/feature comparison preserves Bob angular adult cheek/chin, swept paper hair, white/iris eyes, broad body/head relationship and sharply layered gi. Worried balance expression is scene-specific; it is not a new generic face or doll/chibi conversion. Alice also retains adult identity and folded costume. Native light/dark hand crops show both Bob palms with plausible five-digit opposition and attached neutral wrists, plus Alice credible folder grip. Exactly two connected legs each, upright low contact and the small bucket/bounded paper spill remain coherent. Full composites are clear, fully framed and free of significant unrequested cast/props or ghost cloud/checkerboard.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-042-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-parent-completion-results.json#DDB-CMB-CORE-042",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

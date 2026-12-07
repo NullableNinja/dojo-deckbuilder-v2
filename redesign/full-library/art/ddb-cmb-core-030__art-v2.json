@@ -1,0 +1,42 @@
+{
+  "catalogId": "DDB-CMB-CORE-030",
+  "modelId": "PF-M030",
+  "name": "One-Two-Oh-No",
+  "artMode": "instruction",
+  "artBrief": "Two separate linked Punch poses meet one dummy: the first carries a modest blank agenda tab, the second an absurd surprise page. Exactly two strikes and no extra limbs; ivory/rust/navy, no text.",
+  "artCastIds": [
+    "ILL-FORM",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-030__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "primaryReferences": [],
+  "supportingReferences": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New unique Learned Combo illustration, NOT a card mockup. LANDSCAPE 3:2 isolated transparent-alpha cutout. Style: layered angular cardstock, crisp Material geometry, restrained paper/felt grain, warm muted ivory/slate-teal/rust/navy; heavy LOCAL contact/fold shadows only. Complete whole composition comfortably within central 84%, clear alpha margins every edge. Background alpha ZERO, no haze, glow, atmosphere, gradients, checker patterns, stage, floor, broad base, room, text, numbers, letters, labels, UI, card frame or watermarks. Any cast/supporting props reference is identity/material ONLY; do not copy unrelated chair, cup, knee pad, glove, ruler or tray unless authored brief asks for it. Adult proportions. Prioritize connected shoulders/elbows/neutral wrists, natural five-digit hand scale, correct thumb sides and credible grips. Two arms and two legs per adult, no extra limbs. Separate repeated poses completely, never merge into one many-limbed body.\nANONYMOUS FORM: ivory/gray angular paper humanoid, adult proportions, completely blank oval face without eyes, mouth or hair. No human-faced trainees or observers.\nDUMMY: stack of square ivory paper sheets for head, EXACTLY TWO ROUND punched dark eyes, ONE bent red paper-strip mouth, brass binder-clip neck, accordion folded-paper torso, post and small square foot base. No human arms, legs, hands, feet or human face. Dummy guard/glove supported only by clipped flat paper panels, no human limb.\n\nAUTHORED BRIEF: Two separate linked Punch poses meet one dummy: the first carries a modest blank agenda tab, the second an absurd surprise page. Exactly two strikes and no extra limbs; ivory/rust/navy, no text.\nCOMPOSITION: Exactly TWO separate complete faceless figures in two linked punch poses facing ONE dummy. First small agenda tab, second absurd surprise page, both blank. Four arms total. No third strike.\nOnly authored cast: ILL-FORM, ILL-DUMMY. All pages unlettered. No extra people, hands or observers.",
+  "reviewStatus": "Pending independent review",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-8a18a633-7c50-484c-9da1-848d947cf355.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/anonymous-form-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/paper-dummy-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+    ]
+  },
+  "status": "Saved candidate",
+  "createdAt": "2026-12-07T21:20:25.831Z",
+  "inspection": "Pass: Independent visual review. Exactly two separately constructed adult Form figures have four connected arms total and two legs each; overlap does not merge limb chains. Punch grips and return fists attach naturally. Both faces remain blank ovals with master-style angular gray/ivory paper bodies. One dummy retains round punched eyes, bent solid red strip, accordion torso and post without human limbs. Clear actual air around agenda tab, physical surprise burst, overlapping actors and tilted dummy post; no diffuse background residue. Complete two figures, both sets of feet/hands, tab/burst and dummy head/post fit with clear margins. Muted ivory/gray/navy/rust relief and localized layer shadows remain readable on both backgrounds; no letters or UI.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-030__art-v2--090e5d1bf7e5-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-CMB-CORE-030",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

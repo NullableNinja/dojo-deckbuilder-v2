@@ -1,0 +1,266 @@
+{
+  "createdAt": "2026-12-07T23:47:01.716837+00:00",
+  "earlierBobReferences": [
+    {
+      "file": "redesign/attacks/art/002-art-v1.png",
+      "rawSha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "visibleAlphaBounds": [
+          20,
+          6,
+          1441,
+          1082
+        ],
+        "zeroAlphaPixels": 759570,
+        "partialAlphaPixels": 811719,
+        "edgeMaxAlpha": {
+          "top": 5,
+          "bottom": 3,
+          "left": 1,
+          "right": 3
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-pair.png"
+      },
+      "registration": null,
+      "crop": null,
+      "renderedAt": "2026-12-07T23:46:32.900444+00:00"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "rawSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          0,
+          16,
+          1434,
+          1086
+        ],
+        "visibleAlphaBounds": [
+          67,
+          26,
+          1385,
+          1072
+        ],
+        "zeroAlphaPixels": 803063,
+        "partialAlphaPixels": 767913,
+        "edgeMaxAlpha": {
+          "top": 0,
+          "bottom": 1,
+          "left": 1,
+          "right": 0
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-pair.png"
+      },
+      "registration": null,
+      "crop": null,
+      "renderedAt": "2026-12-07T23:46:37.442242+00:00"
+    }
+  ],
+  "existingReady": {
+    "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png",
+    "sources": [
+      {
+        "actor": "alice",
+        "file": "app/assets/forge/actors/alice/ready.png",
+        "rawSha256": "6a00246299cf90d49810da0fb3a88c3cf126452ac9e549c182cfa228135e69b3"
+      },
+      {
+        "actor": "bob",
+        "file": "app/assets/forge/actors/bob/ready.png",
+        "rawSha256": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c"
+      },
+      {
+        "actor": "form",
+        "file": "app/assets/forge/actors/form/ready.png",
+        "rawSha256": "c91907fa63dba1fe45e50447e5ac535d2a229a19aca15db1d8ac45996e092a45"
+      },
+      {
+        "actor": "dummy",
+        "file": "app/assets/forge/actors/dummy/ready.png",
+        "rawSha256": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5"
+      }
+    ]
+  },
+  "distinctnessProofs": [
+    {
+      "actor": "alice",
+      "comparison": "redesign/art-production/reviews/forge-extra-08/proofs/alice-pilot-distinctness.png",
+      "rows": [
+        [
+          "redesign/art-production/forge-poses-25/raw/alice--palm-heel-high-v1.png",
+          "app/assets/forge/actors/alice/punch-high.png",
+          "app/assets/forge/actors/alice/lunge.png",
+          "app/assets/forge/actors/alice/block-high.png"
+        ],
+        [
+          "redesign/art-production/forge-poses-25/raw/alice--elbow-horizontal-v1.png",
+          "app/assets/forge/actors/alice/punch-mid.png",
+          "app/assets/forge/actors/alice/block-mid.png",
+          "app/assets/forge/actors/alice/block-high.png"
+        ],
+        [
+          "redesign/art-production/forge-poses-25/raw/alice--knee-strike-v1.png",
+          "app/assets/forge/actors/alice/kick-front.png",
+          "app/assets/forge/actors/alice/hit-low.png",
+          "app/assets/forge/actors/alice/jump-kick.png"
+        ]
+      ],
+      "sourceSha256": {
+        "redesign/art-production/forge-poses-25/raw/alice--palm-heel-high-v1.png": "042b38a1f475c480e39100632a24a67e94c7b92d9a204306c02494caf0e17e2a",
+        "app/assets/forge/actors/alice/punch-high.png": "dfaad0c008c38fbc9a0b86a7862e7bfd94ffe98a3eb6dbfa3a5914a62b70aad6",
+        "app/assets/forge/actors/alice/lunge.png": "931ae85f1d5bbb74620c981959802e01d7cd1a84cedf0e75cebc5b7988e3a7b3",
+        "app/assets/forge/actors/alice/block-high.png": "586c7e991d0af95ce351399e0eafe980647273f0a33d5de510b4aff456c53981",
+        "redesign/art-production/forge-poses-25/raw/alice--elbow-horizontal-v1.png": "0f8d54712e5701175755664bddba13177df8d335231cdf8812870971d5e0f753",
+        "app/assets/forge/actors/alice/punch-mid.png": "53ee6a59d32d081d53a99d9faa1e17fe7d3a627f2e86aaec226a6d5518276bf1",
+        "app/assets/forge/actors/alice/block-mid.png": "63f58ecb37fd90b69c76b446c91d9e38e85326f0c5a9c4cdd0d1f94d8dd41023",
+        "redesign/art-production/forge-poses-25/raw/alice--knee-strike-v1.png": "3fe467175f4b347a8f54b535c3d4d3d2c79e7d91b9a87e5e1e669660a93fd70f",
+        "app/assets/forge/actors/alice/kick-front.png": "bb7a65bf3597af2565918e7808efd7516be68ea894a473208be63f8e242e0bde",
+        "app/assets/forge/actors/alice/hit-low.png": "17b1b840344615f82c1f727da8e63a9333835fc77f1dcda49a4b13dd302826f1",
+        "app/assets/forge/actors/alice/jump-kick.png": "c10b3ad050de5b25a70dd6e374921bd5f1cb5e7dd44907a7d19e29b6f093e0a7"
+      }
+    },
+    {
+      "actor": "bob",
+      "comparison": "redesign/art-production/reviews/forge-extra-08/proofs/bob-pilot-distinctness.png",
+      "rows": [
+        [
+          "redesign/art-production/forge-poses-25/raw/bob--palm-heel-high-v1.png",
+          "app/assets/forge/actors/bob/punch-high.png",
+          "app/assets/forge/actors/bob/lunge.png",
+          "app/assets/forge/actors/bob/block-high.png"
+        ],
+        [
+          "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.png",
+          "app/assets/forge/actors/bob/punch-mid.png",
+          "app/assets/forge/actors/bob/block-mid.png",
+          "app/assets/forge/actors/bob/block-high.png"
+        ],
+        [
+          "redesign/art-production/forge-poses-25/raw/bob--knee-strike-v1.png",
+          "app/assets/forge/actors/bob/kick-front.png",
+          "app/assets/forge/actors/bob/hit-low.png",
+          "app/assets/forge/actors/bob/jump-kick.png"
+        ]
+      ],
+      "sourceSha256": {
+        "redesign/art-production/forge-poses-25/raw/bob--palm-heel-high-v1.png": "1d72f705434e1ab2dbfb7490c28bff1a055c6dae09eeba5cecefa8a5b63d784a",
+        "app/assets/forge/actors/bob/punch-high.png": "4433853fc628df792c1c8cb044320e054b8776b32cc8df02200ffabdd337b288",
+        "app/assets/forge/actors/bob/lunge.png": "f4fb6fa8cb02b9a781c24ffa545cc213f0db0a1bc582a0aacfd20cdf2be00661",
+        "app/assets/forge/actors/bob/block-high.png": "dd99eb3ca910c36102edba5b3469d109aa1823e548eb8d57b4a290014aa9a6af",
+        "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.png": "29890cfab3400a4115f0ab44fb93f9cf923ce8bdcc4a271d19ca046f8ce468f2",
+        "app/assets/forge/actors/bob/punch-mid.png": "f607a073a85cab5918ad0c6fcd2da76e401d01b55f4d165548746e56bf7ef175",
+        "app/assets/forge/actors/bob/block-mid.png": "1bcc3dd57352c030246e23799a64e2f897831d83b222931b9ed704a9d895c04e",
+        "redesign/art-production/forge-poses-25/raw/bob--knee-strike-v1.png": "95569fd7407399c05e4866eef05a5fdbdbc29c0b3a4d8eba871cbbab6641a627",
+        "app/assets/forge/actors/bob/kick-front.png": "d374ec154020f392794dce154d75a8fa1ffd8c364016b8b589d50f13a572e450",
+        "app/assets/forge/actors/bob/hit-low.png": "a8c120d29439ea2df1ed106c352b02be3f3d01252e1dc4ba8fca09c6ff6ba0fa",
+        "app/assets/forge/actors/bob/jump-kick.png": "a7a3c3921aa789f6060ca4f88cbc0c51c1855684ba51748c3ceae018f24dc894"
+      }
+    },
+    {
+      "actor": "form",
+      "comparison": "redesign/art-production/reviews/forge-extra-08/proofs/form-pilot-distinctness.png",
+      "rows": [
+        [
+          "redesign/art-production/forge-poses-25/raw/form--palm-heel-high-v1.png",
+          "app/assets/forge/actors/form/punch-high.png",
+          "app/assets/forge/actors/form/lunge.png",
+          "app/assets/forge/actors/form/block-high.png"
+        ],
+        [
+          "redesign/art-production/forge-poses-25/raw/form--elbow-horizontal-v1.png",
+          "app/assets/forge/actors/form/punch-mid.png",
+          "app/assets/forge/actors/form/block-mid.png",
+          "app/assets/forge/actors/form/block-high.png"
+        ],
+        [
+          "redesign/art-production/forge-poses-25/raw/form--knee-strike-v1.png",
+          "app/assets/forge/actors/form/kick-front.png",
+          "app/assets/forge/actors/form/hit-low.png",
+          "app/assets/forge/actors/form/jump-kick.png"
+        ]
+      ],
+      "sourceSha256": {
+        "redesign/art-production/forge-poses-25/raw/form--palm-heel-high-v1.png": "53fb0088ec8d271b2f6fcd4aa4c530c46b1972506ebd51aa7ac0a35d87621a52",
+        "app/assets/forge/actors/form/punch-high.png": "19a1b943cd287df7422e5c4510ebce45b7a02a791bf5034c74d347e38932e505",
+        "app/assets/forge/actors/form/lunge.png": "6b4713216c280f63e62e4a9ebac030648102876f69b768d9e8fa0aefef31db97",
+        "app/assets/forge/actors/form/block-high.png": "9e7dfaaae254abe458697cb102908207796345d87ae499249c7a8d5ceab6006d",
+        "redesign/art-production/forge-poses-25/raw/form--elbow-horizontal-v1.png": "c10de594bf41531e0d2859f4c307ba68aaf8395dea32a1b88c6c390cded2c4ea",
+        "app/assets/forge/actors/form/punch-mid.png": "72f7ea632bd34efd6b08c1d8eb6806c4dc8de8865083414c79424f29abddb3b4",
+        "app/assets/forge/actors/form/block-mid.png": "f86a12cdb8ae749021b39443d561568bb4efb6deb04c556a86f70ef13ad231f9",
+        "redesign/art-production/forge-poses-25/raw/form--knee-strike-v1.png": "2231757227f53328faf6e0c3fa9c825cbef68b4e5f4a11950671e04166c68676",
+        "app/assets/forge/actors/form/kick-front.png": "e42b80c529afdc7f3b13ee21ef95e8b23d533d6c86250cae65a0f961ed9d5c0a",
+        "app/assets/forge/actors/form/hit-low.png": "5d64445984c95fb10dc73fb3ecb92d2f0028715b4d24379456eb626f26c8b945",
+        "app/assets/forge/actors/form/jump-kick.png": "82579ae399d7e5dd5af91d463267c18ad3be867e6c2ffcdc4b0d644b83fbbd6e"
+      }
+    },
+    {
+      "actor": "dummy",
+      "comparison": "redesign/art-production/reviews/forge-extra-08/proofs/dummy-pilot-distinctness.png",
+      "rows": [
+        [
+          "redesign/art-production/forge-poses-25/raw/dummy--torsion-quarter-v1.png",
+          "app/assets/forge/actors/dummy/hit-mid.png",
+          "app/assets/forge/actors/dummy/ready.png",
+          "app/assets/forge/actors/dummy/bent-forward.png",
+          "app/assets/forge/actors/dummy/bent-back.png"
+        ],
+        [
+          "redesign/art-production/forge-poses-25/raw/dummy--accordion-extended-v1.png",
+          "app/assets/forge/actors/dummy/recover.png",
+          "app/assets/forge/actors/dummy/ready.png",
+          "app/assets/forge/actors/dummy/block-high.png"
+        ],
+        [
+          "redesign/art-production/forge-poses-25/raw/dummy--lateral-shear-v1.png",
+          "app/assets/forge/actors/dummy/bent-back.png",
+          "app/assets/forge/actors/dummy/ready.png",
+          "app/assets/forge/actors/dummy/bent-forward.png",
+          "app/assets/forge/actors/dummy/hit-mid.png"
+        ]
+      ],
+      "sourceSha256": {
+        "redesign/art-production/forge-poses-25/raw/dummy--torsion-quarter-v1.png": "dd7bde1b3995348bc3fdb0db892bbe4d8ff34319ef5d9fbb1447d16689915f9b",
+        "app/assets/forge/actors/dummy/hit-mid.png": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479",
+        "app/assets/forge/actors/dummy/ready.png": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+        "app/assets/forge/actors/dummy/bent-forward.png": "4b76a5c0b0ac54718201846eed71ec2cd299eb3bd86dcf0317ecacc2de62df57",
+        "app/assets/forge/actors/dummy/bent-back.png": "47d5a2e0cafde4902dda96e39ead3bc4d61277faa9f506478aa2d403956e11c1",
+        "redesign/art-production/forge-poses-25/raw/dummy--accordion-extended-v1.png": "8fb741bd02d50e071fd4ea92d166f9c5a511d6c4850cc3430da43232d3a28133",
+        "app/assets/forge/actors/dummy/recover.png": "c78c6930510930306fb38895b72bdfc3c58ec49291442603a49d8f697026ca46",
+        "app/assets/forge/actors/dummy/block-high.png": "63fd6b6b4ac26cca5406e7e8e5aed104bf9b42f5499fd371e46c3f000234de83",
+        "redesign/art-production/forge-poses-25/raw/dummy--lateral-shear-v1.png": "ec23a876226bff737abc6a7c3e559db1c7e9d78c20783790c8e8737a212f2e1b"
+      }
+    }
+  ]
+}

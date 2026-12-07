@@ -1,0 +1,45 @@
+[
+  {
+    "catalogId": "DDB-ATK-CORE-047",
+    "anatomy": "Receipt-roll grip, crumpled-paper grip and both arms connect naturally; fingers are plausibly wrapped/partly paper-occluded; wide stance is coherent.",
+    "styleAndCast": "Bob directly matches old card anchors in face shape, hair silhouette, broad adult body and faceted folds. Dummy keeps round eyes and bent strip mouth.",
+    "alpha": "Actual backgrounds are clear around receipt ribbon and paper; local foot/stand shadows only.",
+    "framing": "Full actor, rolled receipt, target and paper grip fit."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-048",
+    "anatomy": "HOLD: native detail shows the open receiving palm above Alice's sash without a wrist/forearm connection. Near sleeve already connects to the coin-pinching hand; raised elbow sleeve ends separately. Bob's pad grips remain plausible.",
+    "styleAndCast": "Bob retains old face/head scale, adult broad body, layered hair and faceted rust/navy gi. Alice face/curls/iris-white eyes are faithful; detached palm is an anatomy defect.",
+    "alpha": "Both actual composites are clear around actors and dashed paper arrows; no broad haze.",
+    "framing": "Both figures, pad, receiving-palm cue and small tray are contained.",
+    "issues": [
+      {
+        "type": "anatomy",
+        "finding": "Open human receiving palm above Alice's sash has no continuous wrist/forearm connection to either sleeve; native crop confirms an isolated hand-like element in front of torso.",
+        "repair": "Narrow original-preserving correction: remove the unattached palm cue or connect it through a credible two-arm pose, preserving coin, pad, actors, faces, costumes and composition."
+      }
+    ]
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-049",
+    "anatomy": "Bob's strike and guard fists connect to neutral wrists; Alice's visible pad grip connects naturally, with other hand legitimately hidden by pad.",
+    "styleAndCast": "Direct old-scene comparison preserves Bob's broad adult shape, natural hand scale, old face/hair, iris-white eyes and angular folds. Alice remains faithful.",
+    "alpha": "Actual gaps around curved arrow, actors and tokens are clear; localized foot shadows.",
+    "framing": "Full figures, pad, both ticket props and arrow fit."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-051",
+    "anatomy": "Native dropping-hand detail shows a continuous wrist and plausible partially sheet/ribbon-occluded grip. Alice's raised checklist grip and Bob's two fists connect naturally.",
+    "styleAndCast": "Bob matches old approved scene face, swept layered hair, adult head/body scale and broad faceted costume; Alice retains approved adult identity.",
+    "alpha": "Clear space between loose sheets, actors and target; no broad alpha haze.",
+    "framing": "Full figures, checklist, target stand, paper ribbons and tray fit."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-052",
+    "anatomy": "Raised kicking leg joins hip; both open hands connect naturally through aligned wrists with plausible overlapping fingers/thumbs.",
+    "styleAndCast": "Bob preserves approved Swivel-Chair-like adult face/head scale, layered hair, broad physique and crisp gi folds; dummy keeps punched eyes/bent strip.",
+    "alpha": "Actual exterior and open gaps beside screen/limbs stay clear; local foot and support shadows.",
+    "framing": "Complete Bob, both screen feet, partition edges and dummy stand fit."
+  }
+]
+

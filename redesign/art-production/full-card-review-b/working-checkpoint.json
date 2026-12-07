@@ -1,0 +1,29 @@
+{
+  "updatedAt": "2026-12-07T23:10:10.465366+00:00",
+  "status": "Priority 15 art rechecks complete; continue semantic review from saved individual notes",
+  "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "completedSemanticAssessments": 350,
+  "completedBatches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "coverage": "coverage.json",
+  "firstUnfinishedBatch": 8,
+  "nextOrdinal": 351,
+  "nextCatalogId": "DDB-GEA-CORE-006",
+  "previousReportsPreserved": true,
+  "reviewerAFindingsRead": false,
+  "priorityImageReport": "../reviews/new-cards-02/qa-priority-15-current-results.json",
+  "remainingPriorityImages": [],
+  "priorityImageSummary": {
+    "reviewed": 15,
+    "pass": 15,
+    "hold": 0,
+    "pending": 0
+  }
+}

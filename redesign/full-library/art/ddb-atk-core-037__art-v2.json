@@ -1,0 +1,123 @@
+{
+  "catalogId": "DDB-ATK-CORE-037",
+  "name": "Mall Ninja Flying Side Kick",
+  "file": "redesign/full-library/art/ddb-atk-core-037__art-v2.png",
+  "status": "Pending independent review",
+  "productionStatus": "Candidate saved; Pending independent review",
+  "selected": false,
+  "approved": false,
+  "source": {
+    "editTarget": "redesign/attacks/art/037-art-v1.png",
+    "sha256": "439f32c964988095d0adbec74afeef22cc0bd5bd3dc8e71256132837cddd8e2f",
+    "generationSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-2399-7d90-b8a8-4260e44e3a11\\exec-ec2b3028-dc88-405d-afaf-9aa6017c1bc1.png"
+  },
+  "generator": {
+    "tool": "image_gen.imagegen",
+    "mode": "built-in edit",
+    "transparent_background": true,
+    "paidApi": false
+  },
+  "prompt": "Use case: precise-object-edit\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority. Image 2 is a component reference ONLY for the dummy face; do not import its pose, stand or background.\nPrimary request: Make a surgical reference-preserving edit of image 1. Correct ONLY the paper dummy's TWO eyes at upper right. Replace both half-lidded semicircular eyes and their horizontal lids with TWO complete simple ROUND dark punched-paper eyes matching image 2, with no lids, brows, white irises or human eyes. Preserve the existing solid bent red mouth strip exactly, sheet head angle, accordion torso, clips, stand and impact wedges. Preserve Bob's face/expression, hair, both ruler grips, red ruler and its existing tick marks, tied blank certificate/tag, belt tails, shoes and flying side-kick pose exactly.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.\nUSER BOB CONSISTENCY LOCK: This is an expressly permitted surgical edit of an OLD existing Bob target, never a new Bob scene. Image 1 (the old target) is PRIMARY pose/composition and Bob-identity authority. The LAST TWO input images are OLD approved Margin Cutter and confirmed Swivel-Chair Side Kick, dominant scene references for Bob's face shape, old hair silhouette, adult broad physique and head-to-body scale, natural hand scale, faceted paper gi folds, restrained skin/felt rendering and depth. Preserve the old target's Bob exactly; do not reinterpret, round, enlarge the head, change physique, polish into plastic, add noisy embossed skin, or import poses/props from the anchors. The standalone Bob master is NOT an input. Change only the specifically requested defect in image 1. Everything else should remain visually identical.\nLatest confirmed Bob direction: preserve OLD002/OLD007 angular cheek and jaw planes, swept hair, broad adult body/head relationship, natural hand scale and faceted rust gi folds. Keep image 1's scene and pose unchanged; ONLY replace the dummy eyes. No inference of approval from the separately passed CMB032v3 pilot.",
+  "references": [
+    "redesign/attacks/art/037-art-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "inspectedReviewProofs": [
+    "redesign/attacks/art/037-art-v1.png",
+    "redesign/art-production/reviews/proofs-batch-02/50-DDB-ATK-CORE-037.png",
+    "redesign/art-production/reviews/proofs-batch-02/DDB-ATK-CORE-037-detail.png"
+  ],
+  "repairRequest": "Restore approved round dummy eyes; preserve bent red strip, actor identity, ruler, tag and flying pose. Current-design selection readiness remains separate.",
+  "reviewFindings": {
+    "anatomy": "Bob two ruler grips and both airborne legs connect naturally; wrists and thumb placement are plausible.",
+    "styleAndCast": "HOLD: dummy has half-lidded semicircle eyes with horizontal lids instead of round punched master eyes. Bob remains recognizable but has a broad open grin.",
+    "alpha": "Actual light/dark background remains largely clear; slight rim softness appears at tag/ruler edges without a broad cloudy field.",
+    "framing": "Full actor, ruler, tied tag and dummy stand. The isolated low soft shadow is bounded rather than a filled floor plane."
+  },
+  "userStyleHold": {
+    "receivedAt": "2026-12-07T20:51:50.241Z",
+    "instruction": "HOLD all new Bob scenes; await parent-supplied corrected OLD APPROVED CARD ART anchors. Preserve existing outputs as candidates. Continue non-Bob only.",
+    "heldCatalogIds": [
+      "DDB-DEQ-CORE-024",
+      "DDB-ATK-CORE-008",
+      "DDB-ATK-CORE-020",
+      "DDB-ATK-CORE-033",
+      "DDB-ATK-CORE-037"
+    ],
+    "additionalClarification": {
+      "receivedAt": "2026-12-07T20:53:04.934Z",
+      "primaryReferences": [
+        "redesign/attacks/art/002-art-v1.png",
+        "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+      ],
+      "supportingOnly": "redesign/prototype/art/cast/bob-master-v1.png",
+      "instruction": "No further new Bob scenes until parent's corrected examples independently pass. Repair worker may narrowly edit old Bob targets using old targets as primary; no reinterpretation.",
+      "viewedBothPrimaryReferences": true
+    },
+    "repairExceptionApplied": "Latest user: 'Repair worker can edit old Bob targets narrowly using old targets as primary, no reinterpretation.' Apply only assigned old-target repairs; no new Bob scenes; all outputs held pending independent review.",
+    "resumedAt": "2026-12-07T21:04:09.547Z",
+    "resumeAuthority": "User reports CMB032v3 independently passed old-card comparison; resume assigned Bob using OLD002/007 primary, master supporting only. Pre-correction Bob candidates remain held until individually reviewed/corrected.",
+    "resumeReport": "redesign/art-production/reviews/new-cards-02/bob-pilot-v3-results.json"
+  },
+  "sha256": "439d77396ce485f1a5a89607b681051e42699153152e31a00a91e4f3d4c7e5f0",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "zeroAlphaPixels": 815953,
+    "partialAlphaPixels": 754999,
+    "opaquePixels": 1576,
+    "alphaBBox": [
+      0,
+      21,
+      1406,
+      1054
+    ],
+    "visibleAlphaBBoxAt8": [
+      18,
+      47,
+      1404,
+      1045
+    ]
+  },
+  "referenceHashes": [
+    {
+      "file": "redesign/attacks/art/037-art-v1.png",
+      "sha256": "439f32c964988095d0adbec74afeef22cc0bd5bd3dc8e71256132837cddd8e2f"
+    },
+    {
+      "file": "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+      "sha256": "c844ab8775e8306a3f7e32b0119005daefcf7a0e67cb3534e8738618ae950b95"
+    },
+    {
+      "file": "redesign/attacks/art/002-art-v1.png",
+      "sha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "sha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849"
+    }
+  ],
+  "originalRawUnchanged": true,
+  "generatedRawCopiedLosslessly": true,
+  "producerInspection": {
+    "method": "Pillow alpha_composite of unmodified RGBA onto #f4f0e6 and #16232d, emitted in memory; full illustration thumbnail viewing resize (default Pillow resampler) only. No inspection artifacts or edited pixels saved. Native hand comparisons used unresized original/candidate crops.",
+    "lightDarkCompositesViewed": true,
+    "originalRawAndReviewProofViewed": true,
+    "nativeHandComparisonViewed": false,
+    "effect": "Producer inspection only. No independent visual verdict, selection, acceptance or mechanics approval."
+  },
+  "inspection": "Pass: Independent visual review. Exact old-target comparison restores two complete round punched dummy eyes and removes the horizontal lids; bent red mouth strip, torso/clips/stand, impact pieces, ruler/ticks, tied tag and flying pose remain. Direct old002/old007/old-target/candidate comparison retains Bob adult head/body relationship, swept hair, white/iris eyes, natural connected ruler grips and layered rust/navy material. The broad grin is the preserved original action expression, not a newly imposed generic smile. Actual light/dark composites are clear and completely framed, with no new reference props.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-037-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-production-repairs-03-results.json#DDB-ATK-CORE-037",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

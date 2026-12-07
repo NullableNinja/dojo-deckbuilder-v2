@@ -1,0 +1,72 @@
+[
+  {
+    "catalogId": "DDB-ATK-PPR-010",
+    "verdict": "retain",
+    "reason": "Crumpled gives the shredder a visible Power gate and the delayed Cut works through a Block.",
+    "playChoicesAndCounterplay": "Set up Crumpled before the swing. Guard still answers the strike and the target can cleanse the Cut.",
+    "funAssessment": "Shredding an already crumpled file gives familiar statuses a distinct sequence."
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-011",
+    "verdict": "retain",
+    "reason": "The large-hand bonus gives this weak feint an opener role, with Ink Blot arriving after the strike.",
+    "playChoicesAndCounterplay": "Lead while the hand is full, or use it late for disruption alone. The defender can still Block the small hit.",
+    "funAssessment": "The modest strike hides a useful ink stain."
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-012",
+    "verdict": "retain",
+    "reason": "A Low probe and optional discard-pile Junk destruction give a narrow but direct cleanup payoff.",
+    "playChoicesAndCounterplay": "Buy when Junk is a genuine deck problem. Blocking the kick leaves the cleanup intact, while an empty discard removes the rider.",
+    "funAssessment": "Making a filed mistake useful is an apt small reward."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-001",
+    "verdict": "retain",
+    "reason": "The sweep punishes bare Feet with Piercing and can exhaust equipped Feet on a Hit. Passive Armor remains.",
+    "playChoicesAndCounterplay": "Bring matching Defense and weigh whether an equipped active effect is worth using before the Boss turn.",
+    "funAssessment": "The caster brake carries a legible prep-and-payoff joke."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-002",
+    "verdict": "retain",
+    "reason": "The fan shaves played Guard but loses Power into a no-card defense, creating an unusual defense threshold.",
+    "playChoicesAndCounterplay": "Compare passive total against the Power loss before committing Defense. Strong Guard can still be worth spending.",
+    "funAssessment": "The overhead hazard makes the usual reflex to play a card an interesting calculation."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-003",
+    "verdict": "retain",
+    "reason": "Occupied Hands feed the belt-check Power bonus, while the Accessory rider pressures a separate slot only on Hit.",
+    "playChoicesAndCounterplay": "Manage loadout greed and block to keep the Accessory available. Exhaustion leaves its passive contribution intact.",
+    "funAssessment": "A fully loaded fighter feels the cost of carrying all that gear."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-004",
+    "verdict": "retain",
+    "reason": "Declaration locks the six-card threshold, so the press is a readable ambush on enlarged hands.",
+    "playChoicesAndCounterplay": "Watch hand size going into the Boss Turn and hold Mid Guard if the draw engine puts you over the threshold.",
+    "funAssessment": "A thick packet making a bigger target is an effective visual explanation."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-005",
+    "verdict": "retain",
+    "reason": "The High check and automatic Guard loss pair a stronger outgoing hit with a predictable opening on the Boss.",
+    "playChoicesAndCounterplay": "Calculate the extra Power from public Guard, then exploit the exposed Boss with a legal follow-up.",
+    "funAssessment": "The cabinet lid has a satisfying mechanical reason to move."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-006",
+    "verdict": "retain",
+    "reason": "The pre-Barrier cap lets the landslide threaten hand disruption without unlimited raw damage.",
+    "playChoicesAndCounterplay": "Block the Hit to protect your hand, or budget for the capped damage and choose a disposable card.",
+    "funAssessment": "Boxes stopping at knee height makes the cap easy to remember."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-007",
+    "verdict": "retain",
+    "reason": "Denied is a compact economy rider even on a small Boss strike. The recorded fighter must survive to carry it.",
+    "playChoicesAndCounterplay": "Block High or plan which positive printed Focus gain absorbs the loss. Bonus Focus stays available.",
+    "funAssessment": "Putting approval just out of reach suits a one-use tax."
+  }
+]

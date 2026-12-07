@@ -1,0 +1,83 @@
+{
+  "catalogId": "DDB-CON-PPR-005",
+  "name": "Mop Bucket",
+  "category": "Consumable",
+  "file": "ddb-con-ppr-005__art-v3.png",
+  "artBrief": "A squat slate-teal mop bucket balances a clean folded towel on one rim while one controlled blue paper puddle escapes beneath the other; a manila caution wedge lies flat nearby. No writing, human limbs or embedded UI. Tactile office papercraft, heavy soft shadows.",
+  "artCastIds": [],
+  "artMode": "object",
+  "references": [
+    "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-con-ppr-005__art-v2.png"
+  ],
+  "referenceUsage": "Actual existing raw master supplied as primary edit target to included image_gen for a narrow framing or prop correction; preserve the scene and material rendering.",
+  "generatorInputReferences": [
+    "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-con-ppr-005__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Preserve the supplied Paper-Fu mop bucket, folded towel, finite blue cut-paper puddle, palette, faceted cardstock/felt materials and local shadows exactly. Change ONLY the manila caution wedge: it must lie FLAT ON ITS SIDE near the bucket, not stand as an upright A-frame sign. Keep it blank with no lettering or warning symbol. Preserve the bucket and all other objects, clear transparent outer margins and landscape4:3 format. Genuine transparent alpha around all props, no floor, rug, display stage, cloudy backdrop, checkerboard residue or ambient shadow. No extra props, people, limbs, writing or UI. This is only a narrow prop-orientation correction; do not reinterpret the scene.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-944b2067-6024-4951-9f05-e01d21c4dde8.png",
+  "sourceSha256": "826ab05c52bbc5712bb5542b8da4ac67064575bba52993c0f60962f1f304ebf8",
+  "rawSha256": "826ab05c52bbc5712bb5542b8da4ac67064575bba52993c0f60962f1f304ebf8",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-944b2067-6024-4951-9f05-e01d21c4dde8.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review. Bucket handle hinges/wheels, folded towel and bounded paper puddle are mechanically coherent; no human limbs or face. Faceted slate-teal cardstock bucket, brass handle, rust grip and ivory towel match material lock; flat manila caution wedge is unlettered. Clear actual air outside bucket/towel/puddle and through wedge handle; water is opaque bounded blue paper, no diffuse atmospheric spill. Entire bucket rim/handle/wheels, towel, puddle/drop and flat caution wedge complete. Muted teal/navy/ivory/rust materials and local shadows read clearly on light/dark; no broad stage or UI.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
+  "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        37,
+        50,
+        1408,
+        1086
+      ],
+      "1": [
+        124,
+        270,
+        1236,
+        903
+      ],
+      "8": [
+        126,
+        273,
+        1234,
+        903
+      ],
+      "32": [
+        126,
+        273,
+        1232,
+        901
+      ],
+      "128": [
+        127,
+        274,
+        1231,
+        900
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 126,
+      "top": 273,
+      "right": 214,
+      "bottom": 183
+    },
+    "fullyTransparentPixelFraction": 0.7348581392509386,
+    "alphaOnePixelCount": 9708,
+    "alphaPreservedByExactByteCopy": true,
+    "pixelsModified": false,
+    "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
+  },
+  "workerVisualNotes": "Targeted correction; prior raw version preserved. Pending independent review.",
+  "createdAtUtc": "2026-12-07T21:06:39.170232+00:00",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-005__art-v3--826ab05c52bb-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/consumables-10-results.json#DDB-CON-PPR-005"
+}

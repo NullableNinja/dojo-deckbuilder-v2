@@ -1,0 +1,74 @@
+[
+  {
+    "catalogId": "DDB-ATK-CORE-021",
+    "verdict": "retain",
+    "reason": "Removing two own Scorch stacks at declaration is a valid emergency exit, and next-Attack Power keeps the card usable when no fire is present. It differs from Fire-Drill Feint's one-mode choice.",
+    "playChoicesAndCounterplay": "Use it before another Attack to receive the follow-up bonus; it clears only Scorch and neither moves characters nor changes initiative.",
+    "funAssessment": "Leaving a fire and coming back swinging is a coherent safety-office joke with useful sequencing."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-022",
+    "verdict": "retain",
+    "reason": "Post-strike Rush Order makes this kick a delayed delivery of Speed and one future Initiate draw. Cost 4 respects the rule treating Rush Order as card-making.",
+    "playChoicesAndCounterplay": "Play it as a setup for future timing or current status payoffs; refreshing an existing token cannot manufacture another queued draw, and removal can cancel the unused delivery.",
+    "funAssessment": "The intentionally late air-mail delivery is readable and supports Haste decks."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-023",
+    "verdict": "retain",
+    "reason": "The wounded On-Hit condition earns the larger two-card refill and one heal on a Rare Power-4 knee. Both the comeback gate and successful hit are meaningful.",
+    "playChoicesAndCounterplay": "At half HP or less, choose a High lane you can connect with; blocking the hit denies both draw and healing.",
+    "funAssessment": "A desperate ceiling-breaking payoff is an appropriate showpiece without a special resolver."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-024",
+    "verdict": "retain",
+    "reason": "Any-zone Power 2 followed by +2 next-Attack Power gives the crescent a clean flexible setup role. Its bonus is deferred rather than extra immediate damage.",
+    "playChoicesAndCounterplay": "Choose a zone for the opener, then commit a separate Attack before Hide; holding too few Attacks wastes the setup.",
+    "funAssessment": "The revolving movement naturally carries into a follow-up, using one simple effect."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-025",
+    "verdict": "retain",
+    "reason": "A Power-3 High opener that immediately draws is solid deckbuilding glue. Cost 4 correctly avoids pretending the player-controlled first-Attack condition makes cheap draw safe.",
+    "playChoicesAndCounterplay": "Lead with it for the card, or sacrifice that draw when another opener is more urgent; the opponent still defends its damage normally.",
+    "funAssessment": "Writing the first draft before following up produces an intuitive turn-building rhythm."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-026",
+    "verdict": "retain",
+    "reason": "Applying Laminate after the strike avoids tearing the new token with this same hit. Its Speed/next-strike tradeoff gives the filing-tab attack a distinct control job.",
+    "playChoicesAndCounterplay": "Decide whether to leave the opponent restricted for their next attack or tear the sleeve with a later hit; cleanse and reapplication-lock rules provide answers.",
+    "funAssessment": "Marking a target for later attention works through the established status rather than custom paperwork."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-027",
+    "verdict": "retain",
+    "reason": "An Any-zone Stapled applier lets the attacker choose which legal lane is recorded. The premium buys genuine flexibility over Cable-Management Sweep's fixed Low staple.",
+    "playChoicesAndCounterplay": "Choose a zone anticipating the opponent's available attacks; they can pay the discard escape or use a legal attack in that lane.",
+    "funAssessment": "The stapler binds the named lane with a concrete counter-choice."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-028",
+    "verdict": "retain",
+    "reason": "Visible opposing Armor is a sensible safety-inspection gate for a High punch. A bonus against any equipped Armor is clearly broader than literal headgear, but the name/art need not diagram every clause.",
+    "playChoicesAndCounterplay": "Select an armored opponent for the Power-4 strike; an unarmored target denies the bonus and Guard still protects the High lane.",
+    "funAssessment": "Inspecting protective equipment is a fitting anti-loadout joke; no extra destruction rider is needed."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-029",
+    "verdict": "retain",
+    "reason": "A stronger Low kick against opposing Gear is an understandable equipment-hunting card. It does not remove attachments despite the flavor joke, and that flavor is not operative rules text.",
+    "playChoicesAndCounterplay": "Prefer a Gear-equipped target; an opponent can remain without Gear or defend Low while retaining their equipment.",
+    "funAssessment": "The hook catching office attachments supports the theme without forcing a literal steal/disarm effect."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-030",
+    "verdict": "retain",
+    "reason": "Selected Attack recovery has immediate offensive utility in the same Yell, unlike a Defense recovered too early. Its once-per-turn limit and existing-discard requirement bound callbacks.",
+    "playChoicesAndCounterplay": "Choose a discarded attack suited to the present target; the current source is not a recovery target and extra copies share the catalog limit.",
+    "funAssessment": "Calling back with a reused attack is an expressive recursion hook that preserves the original concept.",
+    "balanceHypothesis": "Different Attack-recovery catalogs can each trigger once, so test cross-catalog chaining and replay value. Finite per-catalog limits mean this is not evidence of an infinite loop."
+  }
+]
+

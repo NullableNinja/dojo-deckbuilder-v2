@@ -1,0 +1,37 @@
+{
+  "catalogId": "DDB-CMB-CORE-027",
+  "modelId": "PF-M027",
+  "name": "Maximum Overdojo",
+  "artMode": "scene",
+  "artBrief": "Alice unfolds one comically enlarged paper dojo powered by three sideways office fixtures; one strike emerges from a chosen doorway. Preserve approved cast, ivory/slate-teal/rust; no second Combo card or lettering.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-027__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-cmb-core-027__art-v2.png"
+  ],
+  "primaryReferences": [
+    "redesign/full-library/art/ddb-cmb-core-027__art-v2.png"
+  ],
+  "supportingReferences": [],
+  "prompt": "Use case: precise-object-edit. Make ONLY a narrow physical orientation correction in supplied CMB027 target: the THREE miniature office fixtures beneath the folded paper dojo (clock, filing cabinet, printer) must each be visibly lying SIDEWAYS, rotated approximately one quarter turn onto a side, rather than standing upright. Keep exactly three fixtures, same identities, same muted colors/materials and approximate positions under same folded sheet; retain the connecting red bands as needed with no additional parts. Preserve EVERYTHING else faithfully: exact Alice face, high curly puff, adult scale, white/iris eyes, ivory/slate-teal gi/rust sash, both existing hands/poses, huge physical folded paper dojo and sheet, one strike coming from one doorway, paper dummy round eyes/bent red strip/accordion body/post, all folds, framing, true transparent alpha and localized shadows. No added room, floor, display stage, atmosphere, text, letters, numerals, UI, duplicate fixtures/strike, characters or props. Do not restyle illustration. Authored brief: Alice unfolds one comically enlarged paper dojo powered by three sideways office fixtures; one strike emerges from a chosen doorway. Preserve approved cast, ivory/slate-teal/rust; no second Combo card or lettering.",
+  "reviewStatus": "Pending independent review",
+  "editTarget": "redesign/full-library/art/ddb-cmb-core-027__art-v2.png",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-af2187e2-b843-446a-a198-1b40641d9ce2.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-cmb-core-027__art-v2.png"
+    ]
+  },
+  "status": "Saved candidate",
+  "createdAt": "2026-12-07T21:26:05.659Z",
+  "inspection": "Pass: Independent visual review. Alice's upper/lower unfolding-sheet grips remain continuously attached with natural wrists. One lower leg is naturally hidden behind physical dojo; visible adult limb scale coherent. Old001 Alice face, high puff, white/iris eyes and ivory/teal/rust gi retained. Dummy round eyes/bent strip correct; three revised fixtures remain faceted paper props. Both actual composites and native upper-negative-space crop show clean air outside physical hair/sheet/roof; no mottled fill, haze or broad stage. Complete physical roof/sheet, Alice hair/hands/visible shoe, sideways fixtures, paper strike and dummy post within margins. Revised fixtures and large bounded paper dojo retain muted Material geometry and local fold shadows on both themes, with no text/UI.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-027__art-v3--94e0a80e4bec-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-CMB-CORE-027",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

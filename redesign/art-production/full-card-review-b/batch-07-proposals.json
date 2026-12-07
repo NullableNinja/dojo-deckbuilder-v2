@@ -1,0 +1,542 @@
+{
+  "reviewer": "B",
+  "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "proposalId": "B-DEQ042-TEXT",
+      "catalogId": "DDB-DEQ-CORE-042",
+      "kind": "text-clarification",
+      "reason": "Remove duplicated inspection prose for readability/card fit while preserving the family choice before viewing any cards and the exact unchanged shared program.",
+      "changedFields": [
+        "rules"
+      ],
+      "sourceModelSha256": "488af44fd9e7ef7d77274d3c2e38e5e14f153c13e8aa2b6cf8ece4a34041ee6e",
+      "replacementModel": {
+        "id": "PF-E042",
+        "artFile": "ddb-deq-core-042__art-v1.png",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+        "sourceCatalogId": "DDB-DEQ-CORE-042",
+        "sourceCategory": "Defense Equipment",
+        "name": "Three-Ring Binder Cuirass",
+        "type": "Armor",
+        "cost": 6,
+        "focus": 1,
+        "timing": "Initiate · Equip and type choice; after a matching Yell play",
+        "slot": "Chest",
+        "hands": 0,
+        "armor": 1,
+        "zone": "Mid",
+        "triggerLabel": "WHILE EQUIPPED / ON BLOCK",
+        "limitLabel": "ONCE / TURN",
+        "rail": [
+          {
+            "label": "ARMOR DEF",
+            "value": 1,
+            "role": "power"
+          },
+          {
+            "label": "SLOT",
+            "value": "Chest",
+            "role": "zone"
+          },
+          {
+            "label": "QUALITY",
+            "value": "Office Grade",
+            "role": "utility"
+          }
+        ],
+        "rules": "Chest. Mid Armor DEF 1 while equipped. When your Defense card Blocks: choose Attack or Defense, then look at up to 3 top cards of your deck without reshuffling. You may reveal 1 card of the chosen type and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+        "flavor": "Three rings. One actual filing preference.",
+        "tags": [
+          "Armor",
+          "Selection"
+        ],
+        "archetypes": [
+          "Selection",
+          "Armor"
+        ],
+        "decision": "Three rings, one actual filing preference: Mid Armor DEF 1, and a Block files an Attack or a Defense into hand.",
+        "weakness": "The search needs a Block with a Defense card; at most one card, limited once per turn.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Block with a Defense card, choose Defense, look at the top 3 cards and take one.",
+        "artMode": "object",
+        "artCastIds": [],
+        "artBrief": "A three-ring binder torso plate has three distinct plain tab shapes and accepts one chosen form while two fresh sheets emerge from its open edge.",
+        "parentReviewPending": false,
+        "quality": "Office Grade",
+        "art": "A three-ring binder torso plate has three distinct plain tab shapes and accepts one chosen form while two fresh sheets emerge from its open edge.",
+        "program": [
+          {
+            "trigger": "onEquip",
+            "action": "choice",
+            "target": "self",
+            "options": {
+              "resolver": "v3.chooseCardFunction",
+              "binding": "binderType",
+              "choices": [
+                "Attack",
+                "Defense",
+                "Kata"
+              ],
+              "configurationOnly": true
+            }
+          },
+          {
+            "trigger": "onInitiate",
+            "action": "choice",
+            "target": "self",
+            "options": {
+              "resolver": "v3.chooseCardFunction",
+              "binding": "binderType",
+              "choices": [
+                "Attack",
+                "Defense",
+                "Kata"
+              ],
+              "ownerInitiateOnly": true,
+              "configurationOnly": true
+            }
+          },
+          {
+            "trigger": "afterResolve",
+            "action": "choice",
+            "target": "self",
+            "options": {
+              "resolver": "v3.optionalCostedUse",
+              "window": "ownYellAfterBoundCardFullyResolves",
+              "costs": [
+                {
+                  "action": "exhaustSource",
+                  "target": "source",
+                  "amount": 1,
+                  "options": {
+                    "requireReady": true
+                  },
+                  "nativeEffect": "equipment.exhaust"
+                },
+                {
+                  "action": "bottomDeck",
+                  "target": "self",
+                  "amount": 1,
+                  "options": {
+                    "origin": "hand",
+                    "choice": "controller",
+                    "excludeBoundResolvedCard": true
+                  },
+                  "nativeEffect": "core.moveCard"
+                }
+              ],
+              "validateAllCostsAndEligibilityBeforePayment": true,
+              "atomicPayment": true,
+              "reserveLimitAtCommit": true,
+              "qualifyingItemUse": true,
+              "noExtraReactionWindow": true
+            },
+            "then": [
+              {
+                "action": "draw",
+                "target": "self",
+                "amount": 2,
+                "nativeEffect": "core.draw"
+              }
+            ],
+            "conditions": [
+              {
+                "kind": "ownTurn",
+                "target": "self",
+                "value": true
+              },
+              {
+                "kind": "playedFromHand",
+                "target": "self",
+                "value": true
+              },
+              {
+                "kind": "resolvedFunctionMatchesBinding",
+                "target": "self",
+                "value": "binderType"
+              }
+            ],
+            "limit": {
+              "count": 1,
+              "period": "turn",
+              "scope": "playerCatalog",
+              "survivesTagMoveReadyEquip": true
+            }
+          }
+        ],
+        "effectProgram": [
+          {
+            "id": "lasting-armor-def",
+            "trigger": "passive",
+            "action": "choice",
+            "target": "self",
+            "options": {
+              "handler": "paperfu.armorContribution",
+              "amount": 1,
+              "zones": [
+                "Mid"
+              ],
+              "scope": "whileEquipped",
+              "component": "matchingArmorDEF",
+              "positiveContributionQualifiesForWear": true,
+              "remainsWhileExhausted": true
+            }
+          },
+          {
+            "action": "choice",
+            "target": "self",
+            "options": [
+              {
+                "label": "look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order",
+                "costs": [],
+                "effects": [
+                  {
+                    "action": "inspect",
+                    "target": "self",
+                    "amount": 3,
+                    "options": {
+                      "from": "deckTop",
+                      "reshuffle": false,
+                      "choose": {
+                        "max": 1,
+                        "min": 0,
+                        "filter": {
+                          "type": "Attack"
+                        },
+                        "destination": "hand",
+                        "reveal": true,
+                        "countsAsDraw": false
+                      },
+                      "remainder": {
+                        "destination": "deckBottom",
+                        "order": "chosen"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order",
+                "costs": [],
+                "effects": [
+                  {
+                    "action": "inspect",
+                    "target": "self",
+                    "amount": 3,
+                    "options": {
+                      "from": "deckTop",
+                      "reshuffle": false,
+                      "choose": {
+                        "max": 1,
+                        "min": 0,
+                        "filter": {
+                          "type": "Defense"
+                        },
+                        "destination": "hand",
+                        "reveal": true,
+                        "countsAsDraw": false
+                      },
+                      "remainder": {
+                        "destination": "deckBottom",
+                        "order": "chosen"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "id": "shared-ability-1",
+            "trigger": "onBlock",
+            "conditions": [
+              {
+                "kind": "strikeRole",
+                "value": "defender"
+              }
+            ],
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            }
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "detailsPending": false,
+        "mechanicsReviewPending": false,
+        "runtimeNotes": [
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "artNeedsRevision": true,
+        "costByHouseRule": {
+          "durability": 5
+        },
+        "fullRail": [
+          {
+            "label": "ARMOR DEF",
+            "value": 1,
+            "role": "power"
+          },
+          {
+            "label": "SLOT",
+            "value": "Chest",
+            "role": "zone"
+          },
+          {
+            "label": "QUALITY",
+            "value": "Office Grade",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onBlock",
+            "do": [
+              {
+                "verb": "chooseOne",
+                "target": "self",
+                "options": [
+                  {
+                    "verb": "searchDeck",
+                    "amount": 1,
+                    "target": "self",
+                    "top": 3,
+                    "cardType": "Attack"
+                  },
+                  {
+                    "verb": "searchDeck",
+                    "amount": 1,
+                    "target": "self",
+                    "top": 3,
+                    "cardType": "Defense"
+                  }
+                ]
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/07-armor-gear-consumable.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 1,
+          "stat": 1.25,
+          "statPerPoint": 1.25,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 2,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 2,
+              "total": 3.2
+            }
+          ],
+          "total": 5.45,
+          "marketEquivalent": 6,
+          "arithmetic": "1 base + 1.25 lasting Armor DEF (1.25 per point, never breaks) + 0 zone + 3.2 effects = 5.45 -> 6",
+          "printedAcquisitionCost": 6,
+          "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+          "provisionalPrices": {
+            "searchDeck": 1.5
+          },
+          "publishedFormulaComplete": false,
+          "byHouseRule": {
+            "durability": {
+              "base": 1,
+              "stat": 1,
+              "statPerPoint": 1,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onBlock",
+                  "base": 2,
+                  "conditionFactor": 0.8,
+                  "lifetimeFactor": 1.5,
+                  "total": 2.4
+                }
+              ],
+              "total": 4.4,
+              "marketEquivalent": 5,
+              "arithmetic": "1 base + 1 lasting Armor DEF (x1 Office Grade) + 0 zone + 2.4 effects = 4.4 -> 5",
+              "printedAcquisitionCost": 5,
+              "exception": "The supplied formula does not price bounded top-card search. A provisional 1.5-Focus premium is used for a top-three, take-at-most-one search without reshuffling, as in batch 01.",
+              "provisionalPrices": {
+                "searchDeck": 1.5
+              },
+              "publishedFormulaComplete": false,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
+        },
+        "runtimeImplemented": false
+      },
+      "replacementEditionCard": {
+        "catalogId": "DDB-DEQ-CORE-042",
+        "id": "PF-E042",
+        "name": "Three-Ring Binder Cuirass",
+        "cardType": "Item",
+        "subtype": "Defense Equipment",
+        "designType": "Armor",
+        "fpCost": 6,
+        "rarity": "Common",
+        "fpCostByHouseRule": {
+          "durability": 5
+        },
+        "focusValue": 1,
+        "zone": "Mid",
+        "timing": "Initiate · Equip and type choice; after a matching Yell play",
+        "stats": {
+          "Guard": "1",
+          "Slot": "Chest",
+          "Quality": "Office Grade"
+        },
+        "rail": [
+          {
+            "label": "ARMOR DEF",
+            "value": 1,
+            "role": "power"
+          },
+          {
+            "label": "SLOT",
+            "value": "Chest",
+            "role": "zone"
+          },
+          {
+            "label": "QUALITY",
+            "value": "Office Grade",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Armor",
+          "Selection"
+        ],
+        "archetypes": [
+          "Selection",
+          "Armor"
+        ],
+        "triggerLabel": "WHILE EQUIPPED / ON BLOCK",
+        "limitLabel": "ONCE / TURN",
+        "rulesText": "Chest. Mid Armor DEF 1 while equipped. When your Defense card Blocks: choose Attack or Defense, then look at up to 3 top cards of your deck without reshuffling. You may reveal 1 card of the chosen type and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+        "reminder": null,
+        "flavorText": "Three rings. One actual filing preference.",
+        "decision": "Three rings, one actual filing preference: Mid Armor DEF 1, and a Block files an Attack or a Defense into hand.",
+        "weakness": "The search needs a Block with a Defense card; at most one card, limited once per turn.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Block with a Defense card, choose Defense, look at the top 3 cards and take one.",
+        "art": {
+          "file": "ddb-deq-core-042__art-v1.png",
+          "castIds": [],
+          "mode": "object",
+          "needsRevision": true
+        },
+        "edition": "second-printing"
+      },
+      "replacementEffectProgram": [
+        {
+          "id": "lasting-armor-def",
+          "trigger": "passive",
+          "action": "choice",
+          "target": "self",
+          "options": {
+            "handler": "paperfu.armorContribution",
+            "amount": 1,
+            "zones": [
+              "Mid"
+            ],
+            "scope": "whileEquipped",
+            "component": "matchingArmorDEF",
+            "positiveContributionQualifiesForWear": true,
+            "remainsWhileExhausted": true
+          }
+        },
+        {
+          "action": "choice",
+          "target": "self",
+          "options": [
+            {
+              "label": "look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order",
+              "costs": [],
+              "effects": [
+                {
+                  "action": "inspect",
+                  "target": "self",
+                  "amount": 3,
+                  "options": {
+                    "from": "deckTop",
+                    "reshuffle": false,
+                    "choose": {
+                      "max": 1,
+                      "min": 0,
+                      "filter": {
+                        "type": "Attack"
+                      },
+                      "destination": "hand",
+                      "reveal": true,
+                      "countsAsDraw": false
+                    },
+                    "remainder": {
+                      "destination": "deckBottom",
+                      "order": "chosen"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "label": "look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order",
+              "costs": [],
+              "effects": [
+                {
+                  "action": "inspect",
+                  "target": "self",
+                  "amount": 3,
+                  "options": {
+                    "from": "deckTop",
+                    "reshuffle": false,
+                    "choose": {
+                      "max": 1,
+                      "min": 0,
+                      "filter": {
+                        "type": "Defense"
+                      },
+                      "destination": "hand",
+                      "reveal": true,
+                      "countsAsDraw": false
+                    },
+                    "remainder": {
+                      "destination": "deckBottom",
+                      "order": "chosen"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "id": "shared-ability-1",
+          "trigger": "onBlock",
+          "conditions": [
+            {
+              "kind": "strikeRole",
+              "value": "defender"
+            }
+          ],
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          }
+        }
+      ],
+      "programUnchanged": true,
+      "identityArtPriceUnchanged": true,
+      "newCustomResolver": false,
+      "status": "unintegrated-parent-review-required",
+      "parentValidation": "Validate text rendering against unchanged generic event/filter semantics and contract. No program, price, identity or art edits.",
+      "testedFun": false,
+      "testedBalance": false
+    }
+  ]
+}

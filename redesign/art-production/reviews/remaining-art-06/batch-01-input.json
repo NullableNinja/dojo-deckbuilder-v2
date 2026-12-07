@@ -1,0 +1,408 @@
+{
+  "batch": 1,
+  "preparedAt": "2026-12-07T22:38:03.901189+00:00",
+  "rows": [
+    {
+      "catalogId": "DDB-DEF-CORE-001",
+      "name": "Triplicate Parry",
+      "file": "redesign/defenses/art/001-art-v1.png",
+      "rawSha256": "80c013255740f615bc0e81e585e3952c2043175c2aa998214fce7a0e1fdd065d",
+      "version": 1,
+      "artBrief": "Bob fans three carbon-copy forms against a padded practice strike from Alice. The first sheet meets the strike and the other two are clearly held in reserve. Preserve Bob\u2019s broad silhouette and Alice\u2019s lean outline and slate-teal sleeves. Three separated paper planes and heavy soft layer shadows communicate the three-use joke; no playable fighter or labels.",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-001--80c013255740-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-001--80c013255740-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-001--80c013255740-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 411329,
+        "partialAlphaPixels": 1159608,
+        "alphaBounds128": [
+          0,
+          12,
+          1415,
+          1086
+        ]
+      },
+      "verifiedBeforeInspection": "2026-12-07T22:32:00.368740+00:00",
+      "artworkJobsSha256AtCapture": "ef3c1ad11f26b448db1d262bcdbc07eeb526be012f3b299fb8bc109b415145ee",
+      "currentJobSource": "redesign/defenses/art/001-art-v1.png"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-002",
+      "name": "Return to Sender",
+      "file": "redesign/defenses/art/002-art-v1.png",
+      "rawSha256": "d6a7c5653bc081daa2e88b9f699a700e8d79e79ff120fa43bde24ae2b51ac6a4",
+      "version": 1,
+      "artBrief": "Alice catches Bob\u2019s padded practice glove with the stiff flap of an oversized return envelope, twisting it back toward him. Alice\u2019s calm expression contrasts with Bob\u2019s startled raised eyebrow. A single curved paper arrow can clarify direction. Use the recurring human masters, ivory/manila layers and brick-red accents, strong soft shadows, no text or playable fighter.",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-002--d6a7c5653bc0-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-002--d6a7c5653bc0-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-002--d6a7c5653bc0-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 421311,
+        "partialAlphaPixels": 1149996,
+        "alphaBounds128": [
+          3,
+          10,
+          1445,
+          1086
+        ]
+      },
+      "verifiedBeforeInspection": "2026-12-07T22:32:12.359264+00:00",
+      "artworkJobsSha256AtCapture": "ef3c1ad11f26b448db1d262bcdbc07eeb526be012f3b299fb8bc109b415145ee",
+      "currentJobSource": "redesign/defenses/art/002-art-v1.png"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-003",
+      "name": "Asset-Register Brace",
+      "file": "redesign/defenses/art/003-art-v1.png",
+      "rawSha256": "b635a790552692418697773ff53083880a32f0907ec12e0b7672645e034da166",
+      "version": 1,
+      "artBrief": "Bob braces low behind an inventory clipboard while two small equipped office props, a folder shield and a stapler holster, tilt sideways. Alice delivers a controlled low padded kick. A tiny wooden abacus has exactly two beads moved; no text.",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-003--b635a7905526-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-003--b635a7905526-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-003--b635a7905526-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 749353,
+        "partialAlphaPixels": 821276,
+        "alphaBounds128": [
+          33,
+          20,
+          1423,
+          1069
+        ]
+      },
+      "verifiedBeforeInspection": "2026-12-07T22:32:39.543130+00:00",
+      "artworkJobsSha256AtCapture": "ef3c1ad11f26b448db1d262bcdbc07eeb526be012f3b299fb8bc109b415145ee",
+      "currentJobSource": "redesign/defenses/art/003-art-v1.png"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-004",
+      "name": "Bob and Weave",
+      "file": "redesign/defenses/art/004-art-v1.png",
+      "rawSha256": "7a01946a593db6ae60c353627ea46f723af5943d965d66e76c432535c65d29f3",
+      "version": 1,
+      "artBrief": "Bob ducks deeply beneath Alice's padded straight punch while weaving his shoulders between two loops of ordinary office telephone cord. Bob stays one intact person; a tiny desk telephone rests safely on the floor. The overhead punch misses cleanly.",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-004--7a01946a593d-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-004--7a01946a593d-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-004--7a01946a593d-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 797700,
+        "partialAlphaPixels": 773431,
+        "alphaBounds128": [
+          17,
+          11,
+          1412,
+          1066
+        ]
+      },
+      "verifiedBeforeInspection": "2026-12-07T22:33:24.825262+00:00",
+      "artworkJobsSha256AtCapture": "ef3c1ad11f26b448db1d262bcdbc07eeb526be012f3b299fb8bc109b415145ee",
+      "currentJobSource": "redesign/defenses/art/004-art-v1.png"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-005",
+      "name": "Carbon-Wing Bong Sao",
+      "file": "redesign/defenses/art/ddb-def-core-005__art-v2.png",
+      "rawSha256": "940649ef89d57e1a2f76d3c48a837722e38de74b95b0b356227fa45566aa3176",
+      "version": 2,
+      "artBrief": "Alice makes a precise raised-elbow wing-arm block against Bob's padded glove. A folded carbon-paper wing sits along her forearm; her other hand slips a spare blue-gray form into a low filing tray. Clear elbow deflection and two hands only. Revised illustration must also express this card\u2019s new printed status interaction; keep the approved generic cast and papercraft style.",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-005--940649ef89d5-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-005--940649ef89d5-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-005--940649ef89d5-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 687900,
+        "partialAlphaPixels": 883155,
+        "alphaBounds128": [
+          33,
+          25,
+          1444,
+          1061
+        ]
+      },
+      "verifiedBeforeInspection": "2026-12-07T22:33:51.606488+00:00",
+      "artworkJobsSha256AtCapture": "ef3c1ad11f26b448db1d262bcdbc07eeb526be012f3b299fb8bc109b415145ee",
+      "currentJobSource": "redesign/defenses/art/ddb-def-core-005__art-v2.png"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-006",
+      "name": "Last-Bus Sidestep",
+      "file": "redesign/defenses/art/006-art-v1.png",
+      "rawSha256": "5f6d04846668020e5647ffab12b7d357685307a91fc7233031cbf896d6734c6d",
+      "version": 1,
+      "artBrief": "Bob makes a compact sideways step behind a tiny paper bus-stop shelter as Alice's low padded kick passes the edge. He holds one blank transfer ticket, visibly the final ticket. Shelter roof and legs stay secondary to the clear sidestep.",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-006--5f6d04846668-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-006--5f6d04846668-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-006--5f6d04846668-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 602114,
+        "partialAlphaPixels": 968699,
+        "alphaBounds128": [
+          42,
+          50,
+          1419,
+          1027
+        ]
+      },
+      "verifiedBeforeInspection": "2026-12-07T22:34:10.567743+00:00",
+      "artworkJobsSha256AtCapture": "ef3c1ad11f26b448db1d262bcdbc07eeb526be012f3b299fb8bc109b415145ee",
+      "currentJobSource": "redesign/defenses/art/006-art-v1.png"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-007",
+      "name": "Calculated Flinch",
+      "file": "redesign/defenses/art/ddb-def-core-007__art-v2.png",
+      "rawSha256": "27c6372c917dce0a399e84edfb57d2291590000ae51e74dff629d121326355de",
+      "version": 2,
+      "artBrief": "Alice leans away from Bob's padded training glove by a comically tiny measured distance. She holds a small drafting compass and a blank calculation sheet; one small paper impact star touches her shoulder. Wry precision, no injury or written numbers. Revised illustration must also express this card\u2019s new printed status interaction; keep the approved generic cast and papercraft style.",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-007--27c6372c917d-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-007--27c6372c917d-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-007--27c6372c917d-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 656924,
+        "partialAlphaPixels": 914236,
+        "alphaBounds128": [
+          19,
+          31,
+          1425,
+          1071
+        ]
+      },
+      "verifiedBeforeInspection": "2026-12-07T22:34:28.275130+00:00",
+      "artworkJobsSha256AtCapture": "ef3c1ad11f26b448db1d262bcdbc07eeb526be012f3b299fb8bc109b415145ee",
+      "currentJobSource": "redesign/defenses/art/ddb-def-core-007__art-v2.png"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-008",
+      "name": "Catch-and-File Sweep",
+      "file": "redesign/defenses/art/008-art-v1.png",
+      "rawSha256": "34dd64bff27d6e602ac922b1fb3887dd55fe3f6cd338f99f50f4158c338d5c83",
+      "version": 1,
+      "artBrief": "Alice crouches and catches Bob's padded extended ankle between the two soft covers of an open manila folder. Her other foot is braced for a low sweep. Bob balances on his one supporting leg and looks bureaucratically offended. One clear ankle catch.",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-008--34dd64bff27d-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-008--34dd64bff27d-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-008--34dd64bff27d-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 810464,
+        "partialAlphaPixels": 760499,
+        "alphaBounds128": [
+          27,
+          23,
+          1436,
+          1062
+        ]
+      },
+      "verifiedBeforeInspection": "2026-12-07T22:35:29.491306+00:00",
+      "artworkJobsSha256AtCapture": "ef3c1ad11f26b448db1d262bcdbc07eeb526be012f3b299fb8bc109b415145ee",
+      "currentJobSource": "redesign/defenses/art/008-art-v1.png"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-009",
+      "name": "Clipboard Cover",
+      "file": "redesign/defenses/art/009-art-v1.png",
+      "rawSha256": "7949c61037c2aa537b94e44bf46b4d22c8456822865271902a6232b53993699a",
+      "version": 1,
+      "artBrief": "Bob catches Alice's padded ruler-sword on a rigid office clipboard held above his head. A small blank inspection tag hangs from that single ruler. Bob looks sternly at the clipboard clip rather than at the blade. Clear High block, no sharp injury.",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-009--7949c61037c2-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-009--7949c61037c2-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-009--7949c61037c2-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 836325,
+        "partialAlphaPixels": 734413,
+        "alphaBounds128": [
+          15,
+          35,
+          1434,
+          1057
+        ]
+      },
+      "verifiedBeforeInspection": "2026-12-07T22:36:34.810934+00:00",
+      "artworkJobsSha256AtCapture": "ef3c1ad11f26b448db1d262bcdbc07eeb526be012f3b299fb8bc109b415145ee",
+      "currentJobSource": "redesign/defenses/art/009-art-v1.png"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-010",
+      "name": "Crossed-Out X-Block",
+      "file": "redesign/defenses/art/010-art-v1.png",
+      "rawSha256": "774342f81a864d783ff9ecd551427f8fedd92e88eec7bdc611d9ec1996db5eaf",
+      "version": 1,
+      "artBrief": "Alice crosses two thick blank rejection forms over her forearms in a large X against Bob's padded practice strike. One spare red attack practice sheet drops into a wastebasket beside her. The forearm X is readable, with both hands attached correctly.",
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-010--774342f81a86-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-010--774342f81a86-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-06/proofs/DDB-DEF-CORE-010--774342f81a86-pair.png"
+      },
+      "technicalEvidence": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 707936,
+        "partialAlphaPixels": 862841,
+        "alphaBounds128": [
+          14,
+          22,
+          1436,
+          1075
+        ]
+      },
+      "verifiedBeforeInspection": "2026-12-07T22:38:01.452382+00:00",
+      "artworkJobsSha256AtCapture": "ef3c1ad11f26b448db1d262bcdbc07eeb526be012f3b299fb8bc109b415145ee",
+      "currentJobSource": "redesign/defenses/art/010-art-v1.png"
+    }
+  ],
+  "deferred": [],
+  "resolvedExternally": []
+}

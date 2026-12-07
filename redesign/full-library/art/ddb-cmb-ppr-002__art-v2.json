@@ -1,0 +1,19 @@
+{
+  "catalogId": "DDB-CMB-PPR-002",
+  "name": "Inkfire",
+  "category": "Learned Combo",
+  "artBrief": "A stained ink bottle beside one small already-scorched office form feeds a single orange paper flame into a closed metal-paper cash-out tray. The black ink blot remains visibly wet on a separate intact recovery form; only one charred corner is consumed. Ivory/slate/soot/rust tactile geometry, no toxic labels, words, UI or frame.",
+  "artCastIds": [],
+  "file": "ddb-cmb-ppr-002__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu Inkfire. A stained ink bottle beside one small already-scorched office form feeds a single orange paper flame into a closed metal-paper cash-out tray. The black ink blot remains visibly wet on a separate intact recovery form; only one charred corner is consumed. Ivory/slate/soot/rust tactile geometry, no toxic labels, words, UI or frame. INANIMATE PROPS ONLY: no human cast, faces, eyes, arms, hands or legs. Ref provides material style only, do not copy training glove, ruler, filing trays or reference folders. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-40f25324-d8bc-4541-a5bc-d7e42d0d06a6.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pass: Independent visual review. Ink bottle, one small scorched form, a bounded orange folded-paper flame, closed metal-paper cash-out tray and separate intact wet-ink form remain a coherent props-only scene. Paper lines/blocks are physical form marks, with no words. Both actual composites show complete prop framing, matte cut-paper/felt depth and clean outer transparency; ink gloss stays localized to ink, not a toy restyle. No cast, haze/checkerboard or broad decorative stage.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-002-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-parent-completion-results.json#DDB-CMB-PPR-002",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

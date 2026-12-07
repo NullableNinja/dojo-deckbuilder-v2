@@ -1,0 +1,262 @@
+{
+  "status": "released-to-delegated-reviewers",
+  "batch": "06",
+  "scope": "Current selected 25 ATK plus DEF CORE001-025; exact raw/hash lease, no duplicate review by other workers.",
+  "selectionSnapshot": "redesign/art-production/reviews/selection-snapshot-06.json",
+  "selected": [
+    {
+      "catalogId": "DDB-ATK-CORE-039",
+      "file": "redesign/attacks/art/039-art-v1.png",
+      "sha256": "ddf6281cd7a17c35d3dbca4ae793ff5720e60fe1ce17a7c6532df7835a455540"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-041",
+      "file": "redesign/attacks/art/041-art-v1.png",
+      "sha256": "c1c76851886c63d4eadd82169be9e2406c5dd31f15b8ad1a18a6cbf5f3edc5ec"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-043",
+      "file": "redesign/attacks/art/ddb-atk-core-043__art-v2.png",
+      "sha256": "c9c9a3630468dd0e8e42b694da2da3e943f794ace9b24686ba277c30e41300c8"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-044",
+      "file": "redesign/attacks/art/044-art-v1.png",
+      "sha256": "ccdaa4e320475293b4f4dd2b60aedc80ba2a1c44413f4a0e7d45b9f5cce7fbba"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-045",
+      "file": "redesign/attacks/art/045-art-v1.png",
+      "sha256": "2204f6a7f688661bb8f9dbeaa1d0024c25eaefe427225999fe713af5c8f74d88"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-047",
+      "file": "redesign/attacks/art/047-art-v1.png",
+      "sha256": "5b41ec7e474a71019ec420bf58feb841ba9e5332e961053357ce70693ea35761"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-048",
+      "file": "redesign/attacks/art/048-art-v1.png",
+      "sha256": "d1960c10647cc3a514ee6cd2dff8d7df8fcbabe2100807ce1a0e1aba9d3fbe4f"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-049",
+      "file": "redesign/attacks/art/049-art-v1.png",
+      "sha256": "8448bbc055f0bb62df8a1d9ab7c7e90e908221e1fa963b2e4fe45d5e21a64760"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-051",
+      "file": "redesign/attacks/art/ddb-atk-core-051__art-v2.png",
+      "sha256": "d3ec33ebc03618c90c091d95bb7e2b2551f575eae2aa04c2bfe7e9c39403c436"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-052",
+      "file": "redesign/attacks/art/ddb-atk-core-052__retained-art-v1.png",
+      "sha256": "53ee676f77f093bc471362df769d47eb522acd9d1069a351142e1307c1e4532e"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-054",
+      "file": "redesign/attacks/art/054-art-v1.png",
+      "sha256": "329d9666595ab899f1a4af2dd013a9fecdfc925f5abcd7f88c37818b7bb585ec"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-056",
+      "file": "redesign/attacks/art/ddb-atk-core-056__art-v2.png",
+      "sha256": "3ea7753c1ceb71b258536989bd173f9efe0ee5e31fdf9cb4c22dd12d2591ee23"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-057",
+      "file": "redesign/attacks/art/057-art-v1.png",
+      "sha256": "8956f57dd87f330d61d0862e27c164537b8b55b4f0eadb6930d36e654a883c64"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-060",
+      "file": "redesign/attacks/art/ddb-atk-core-060__art-v2.png",
+      "sha256": "f30e7fd1522013b3d8dbd2a9ffb6836766a94808549f95c0291455c87b264ae9"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-064",
+      "file": "redesign/attacks/art/064-art-v1.png",
+      "sha256": "be38f585e9cb5f4be556faf1f6b8881bf7def0d63494af7131dfa3496fddbdee"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-067",
+      "file": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+      "sha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-069",
+      "file": "redesign/attacks/art/ddb-atk-core-069__art-v2.png",
+      "sha256": "c5ce0c2ca05ba9e4936565115ec4c3735ee837e1bda3705d31b176c2552df025"
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-070",
+      "file": "redesign/attacks/art/070-art-v1.png",
+      "sha256": "5a4ee675f64f808a1d35738a6ef245dc6b9ec1d286c68632b6913a19bf1be355"
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-002",
+      "file": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+      "sha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04"
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-004",
+      "file": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+      "sha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a"
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-006",
+      "file": "redesign/attacks/art/p006-art-v1.png",
+      "sha256": "b7b19675fc5082946572bf52b91c13618af4045d13f172f09a48c6f4eb69e9fa"
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-008",
+      "file": "redesign/attacks/art/p008-art-v1.png",
+      "sha256": "4286f5e0cff136937f2e83551084f15f8aed9dcda6fa1f2cc1759872b88471f0"
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-010",
+      "file": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+      "sha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029"
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-011",
+      "file": "redesign/attacks/art/ddb-atk-ppr-011__art-v2.png",
+      "sha256": "7ab9cb48e34f56693c682846a7b629161a9a91db837782961319267f434757db"
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-012",
+      "file": "redesign/attacks/art/ddb-atk-ppr-012__art-v2.png",
+      "sha256": "ac9153733141480f81ba2456d1b9d604f44a1799f8e549a950dd7b8ab93891b3"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-001",
+      "file": "redesign/defenses/art/001-art-v1.png",
+      "sha256": "80c013255740f615bc0e81e585e3952c2043175c2aa998214fce7a0e1fdd065d"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-002",
+      "file": "redesign/defenses/art/002-art-v1.png",
+      "sha256": "d6a7c5653bc081daa2e88b9f699a700e8d79e79ff120fa43bde24ae2b51ac6a4"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-003",
+      "file": "redesign/defenses/art/003-art-v1.png",
+      "sha256": "b635a790552692418697773ff53083880a32f0907ec12e0b7672645e034da166"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-004",
+      "file": "redesign/defenses/art/004-art-v1.png",
+      "sha256": "7a01946a593db6ae60c353627ea46f723af5943d965d66e76c432535c65d29f3"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-005",
+      "file": "redesign/defenses/art/ddb-def-core-005__art-v2.png",
+      "sha256": "940649ef89d57e1a2f76d3c48a837722e38de74b95b0b356227fa45566aa3176"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-006",
+      "file": "redesign/defenses/art/006-art-v1.png",
+      "sha256": "5f6d04846668020e5647ffab12b7d357685307a91fc7233031cbf896d6734c6d"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-007",
+      "file": "redesign/defenses/art/ddb-def-core-007__art-v2.png",
+      "sha256": "27c6372c917dce0a399e84edfb57d2291590000ae51e74dff629d121326355de"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-008",
+      "file": "redesign/defenses/art/008-art-v1.png",
+      "sha256": "34dd64bff27d6e602ac922b1fb3887dd55fe3f6cd338f99f50f4158c338d5c83"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-009",
+      "file": "redesign/defenses/art/009-art-v1.png",
+      "sha256": "7949c61037c2aa537b94e44bf46b4d22c8456822865271902a6232b53993699a"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-010",
+      "file": "redesign/defenses/art/010-art-v1.png",
+      "sha256": "774342f81a864d783ff9ecd551427f8fedd92e88eec7bdc611d9ec1996db5eaf"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-011",
+      "file": "redesign/defenses/art/011-art-v1.png",
+      "sha256": "eaa688d4a12d3a4b605f21f383206b60d717e00ff25a5dad10fa50cacd0ec18e"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-012",
+      "file": "redesign/defenses/art/012-art-v1.png",
+      "sha256": "3745441bb49874c391338fc299c4027e8ce985742f8bd457c90e01a32c00af82"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-013",
+      "file": "redesign/defenses/art/ddb-def-core-013__art-v2.png",
+      "sha256": "307fac4a986a93981419a3a0d08c3a29b5157de367ecb088aff3dd615a9c72dd"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-014",
+      "file": "redesign/defenses/art/014-art-v1.png",
+      "sha256": "ef5d04c7e69a913a9059af275829ae9bd3f809d01938718f225f517aa76dff65"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-015",
+      "file": "redesign/defenses/art/ddb-def-core-015__art-v2.png",
+      "sha256": "4e27832d90887a819fb4256e7744830724bc74eea5995ca3c6de2d91be0a6793"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-016",
+      "file": "redesign/defenses/art/016-art-v1.png",
+      "sha256": "ddca2d392415fb20b63d3f231cee909489080bfaa80fb1066923b5b88c40e8a3"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-017",
+      "file": "redesign/defenses/art/ddb-def-core-017__art-v2.png",
+      "sha256": "91ed8fa7f857344a9185cedd251b86f77ffb190b66667067df18692f03cb5ff1"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-018",
+      "file": "redesign/defenses/art/018-art-v1.png",
+      "sha256": "2e258c8cd36a53f5a42f4268f510d5c4fb2ea36b04c3abebdad3a4eefdd04a48"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-019",
+      "file": "redesign/defenses/art/ddb-def-core-019__art-v2.png",
+      "sha256": "9f938a9b1a8a48ea8900988647a655c258abdc2c35de6816d7687856ba8f6142"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-020",
+      "file": "redesign/defenses/art/020-art-v1.png",
+      "sha256": "4b3da701b9e4ab6555c56327922a52ed475d742eb03292d208ac8da9af27f87c"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-021",
+      "file": "redesign/defenses/art/021-art-v1.png",
+      "sha256": "f1cc49a635b0655700cf27c97ecef24404945d6e4f4f298b2e1d4b2c1e6e88b5"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-022",
+      "file": "redesign/defenses/art/022-art-v1.png",
+      "sha256": "5a7a534d4c3a9f7d998922dc8d6c19368fc98354194980172184f2c0bfce52dc"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-023",
+      "file": "redesign/defenses/art/023-art-v1.png",
+      "sha256": "04feea86efebc54aba78ad1ded565879da83e298771ef6cf246c80cbe04f4f29"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-024",
+      "file": "redesign/defenses/art/024-art-v1.png",
+      "sha256": "1be056d9144cb07f87875ba43d4e2abba8c89ad08927e051ac7fcc73b98d998f"
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-025",
+      "file": "redesign/defenses/art/ddb-def-core-025__art-v2.png",
+      "sha256": "54e8704c139294d4818ff9144f6d33b7d8bd09993050e85bb4e411586c8da9a5"
+    }
+  ],
+  "completedReport": "redesign/art-production/reviews/batch-06-partial-before-delegation.json",
+  "completed": 15,
+  "uninspectedReleased": 35,
+  "note": "No active image reservation remains with reviewer A."
+}

@@ -1,0 +1,147 @@
+[
+  {
+    "catalogId": "DDB-ATK-CORE-011",
+    "verdict": "retain",
+    "reason": "On-Hit healing rewards an injured fighter for taking an offensive risk; Power 3 lets the service-desk knee remain a credible Mid attack. A once-per-turn cap prevents duplicate healing churn.",
+    "playChoicesAndCounterplay": "Prefer an injured user and a target likely to take damage; matching Guard can deny the heal, and maximum HP limits its value.",
+    "funAssessment": "Small support-ticket recovery is a satisfying sustain hook with no need for another mode."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-012",
+    "verdict": "retain",
+    "reason": "Checking Stapled at declaration and reapplying it after the strike gives the final notice a coherent setup/payoff sequence. Mid is explicitly recorded, so it grants no illegal zone access.",
+    "playChoicesAndCounterplay": "Seed Stapled first for the Power-4 payoff; the opponent may discard to remove the staple or make a legal Mid attack to consume it.",
+    "funAssessment": "Repeated notices become a visible paperwork trap with a real escape choice."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-013",
+    "verdict": "remake",
+    "reason": "The immediate Defense recovery has legal Practice/immediate-Reversal uses, but normal Hide discards that recovered card before later opponents act. At cost 4 it underserves the advertised Defense Recovery/control role; recover at Hide so it can protect the next exchange.",
+    "playChoicesAndCounterplay": "Choose a Defense from the public discard at Hide and carry it through cleanup under the core rule. The opponent then sees the likely defended zone and can attack elsewhere or overwhelm its Guard.",
+    "funAssessment": "A doorstop that actually leaves protection available for the next visitor better delivers the concept without adding another effect.",
+    "proposedReplacement": {
+      "cost": 4,
+      "rules": "At Hide: return 1 Defense from your discard to your hand, if able. Once per turn.",
+      "triggerLabel": "AT HIDE",
+      "limitLabel": "ONCE PER TURN",
+      "abilities": [
+        {
+          "when": "onHide",
+          "do": [
+            {
+              "verb": "returnFromDiscard",
+              "amount": 1,
+              "target": "self",
+              "cardType": "Defense"
+            }
+          ],
+          "limit": "oncePerTurn"
+        }
+      ],
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onHide",
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "choice",
+              "target": "self",
+              "options": {
+                "operation": "returnDiscardToHand",
+                "cardType": "Defense",
+                "amount": 1,
+                "optional": false,
+                "otherThanSource": true
+              }
+            }
+          ]
+        }
+      ],
+      "decision": "Recover a defensive doorstop at Hide; cards added by Hide effects are set aside through cleanup under the core rule.",
+      "weakness": "It does not defend the strike that was just made, needs a Defense already in discard, and publicly signals which zone may be guarded.",
+      "costCheck": {
+        "base": 0,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHide",
+            "base": 2,
+            "conditionFactor": 1,
+            "total": 2
+          }
+        ],
+        "total": 4,
+        "marketEquivalent": 4,
+        "printedAcquisitionCost": 4,
+        "arithmetic": "0 base + 2 Power + 2 selected Defense recovery = 4",
+        "exception": "Uses the source card's existing provisional 2-Focus selected-recovery price; changing timing does not establish balance.",
+        "provisionalPrices": {
+          "returnFromDiscard": 2
+        },
+        "publishedFormulaComplete": false
+      }
+    },
+    "compatibilityAssessment": "Uses existing onHide, typed discard recovery, oncePerTurn, and core Hide set-aside handling. Parent must validate this combination through the latest shared compiler and runtime; no per-card resolver.",
+    "balanceHypothesis": "Retaining a selected extra Defense may be stronger than the current Practice-focused use. Test post-Hide hand size, duplicate limits and actual incoming defense value before integration."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-014",
+    "verdict": "retain",
+    "reason": "Reply-all damage accurately enumerates opposing active fighters and excludes benches/teammates. It keeps an ordinary Low attack while giving the email joke an explicit multiplayer expression.",
+    "playChoicesAndCounterplay": "The kick can be Blocked; the one-point direct rider is answered through HP management rather than Guard. Targeting and table retaliation matter in free-for-all.",
+    "funAssessment": "A small guaranteed reply to everyone is memorable without inventing new multiplayer rules.",
+    "balanceHypothesis": "One damage per opponent scales from one to five direct HP in 2-6-player tables. R9 explicitly has no multiplayer premium; compare duel and free-for-all outcomes rather than inventing a new price rule."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-015",
+    "verdict": "retain",
+    "reason": "Power 1 plus one direct point is a clear cheap pressure-point tool against high defense. It does not falsely count the direct point as a Hit.",
+    "playChoicesAndCounterplay": "Buy it for reliable chip or finishing an almost-KO target; ordinary defenses still stop the separate Mid strike.",
+    "funAssessment": "The discount version of an extravagant martial technique works through intentionally modest numbers."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-016",
+    "verdict": "retain",
+    "reason": "Rush Order on self plus Crumpled on the target is a legible two-factor authorization check with a tangible +3 Power reward. Both are existing visible statuses checked before consumption.",
+    "playChoicesAndCounterplay": "Assemble both states before committing the Mid punch; the opponent can cleanse setup or reserve enough Guard for the telegraphed burst.",
+    "funAssessment": "Two visible permissions make the joke and the combo satisfying without history tracking.",
+    "balanceHypothesis": "Two-factor payoff plus Crumpled and Weapon/ATK contributions may concentrate burst. Test actual capped damage and setup frequency; no failure is established."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-017",
+    "verdict": "retain",
+    "reason": "A simple Low Stapled applier is useful infrastructure for recorded-zone play and makes cable binding intuitive. It has a distinct control role from an on-hit damage rider.",
+    "playChoicesAndCounterplay": "The defender cannot Block away the post-strike token, but can discard to remove it or deliberately use a legal Low attack.",
+    "funAssessment": "Bundled feet and a removable restriction create light tactical friction, not a stun lock."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-018",
+    "verdict": "retain",
+    "reason": "One Barrier after striking and a wounded-only one-HP heal make the headbutt a small safety net. The limited heal and unlimited finite Barrier rider are correctly separate abilities.",
+    "playChoicesAndCounterplay": "Choose offense that also prepares protection; the heal needs half HP or less, and direct/status damage bypasses Barrier.",
+    "funAssessment": "An emotional-support headbutt being partly protective is a readable comic reversal."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-019",
+    "verdict": "retain",
+    "reason": "The second-or-later gate gives this Mid dropkick a clear follow-up role and changes actual sequencing. Reusing the +2 Power primitive is appropriate here.",
+    "playChoicesAndCounterplay": "Playing it first forfeits the bonus; the opponent can plan Mid defense once the attacker commits an opener.",
+    "funAssessment": "The climbing-ladder joke maps to momentum through earlier actual Attacks."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-020",
+    "verdict": "retain",
+    "reason": "The Scorch/cleanse choice is a functional fire-drill tool with Any-zone flexibility and low printed Power. Removing Scorch on your own Attack has valid timing.",
+    "playChoicesAndCounterplay": "Choose offense when safe or remove your own burn before a future Honor; a single mode cannot do both.",
+    "funAssessment": "Starting or extinguishing the emergency makes the theme visible through a concise decision."
+  }
+]
+

@@ -1,0 +1,28 @@
+{
+  "batch": "02",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "catalogId": "DDB-ATK-CORE-067",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "39c487d98ca1d2a02de4eb52531289879dd625e92a236b3a908012d0b6ea9080",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "archetypes": [
+          "Anti-Tank",
+          "Spill Setup"
+        ]
+      },
+      "reason": "The actual Barrier-removal/Wet Floor choice is coherent, but the archetype label 'Laminate Control' describes neither option. Correct the stale label without redesigning the card.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    }
+  ]
+}

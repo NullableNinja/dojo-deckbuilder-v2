@@ -1,0 +1,526 @@
+{
+  "reviewer": "independent visual reviewer02",
+  "updatedAt": "2026-12-07T21:45:44.414950+00:00",
+  "type": "Current version index after explicit v3 correction review; older v2 holds remain historical.",
+  "scope": "Parent CMB CORE031–055 and PPR001–004 only. Reviewer03 CMB002–030 and RIT excluded.",
+  "reviewComplete": true,
+  "summary": {
+    "reviewed": 29,
+    "pass": 29,
+    "hold": 0,
+    "pending": 0
+  },
+  "preferredVersionPolicy": "CMB032/033/034/036/043/045/049/051/053/054 v3; other supplied parent CORE/PPR CMB v2. Exact files/hashes in results; all earlier v2 holds retained only in historical reports.",
+  "results": [
+    {
+      "catalogId": "DDB-CMB-CORE-031",
+      "file": "redesign/full-library/art/ddb-cmb-core-031__art-v2.png",
+      "filename": "ddb-cmb-core-031__art-v2.png",
+      "version": 2,
+      "rawSha256": "07a61108b0d5cc441e087e73744bc661ad59bd663c1b63a18400354e2a183da8",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/non-bob-queue-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-031-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-031-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-031-v2-pair.png",
+        "nativeHandsLight": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-031-v2-native-hands-light.png",
+        "nativeHandsDark": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-031-v2-native-hands-dark.png"
+      },
+      "findingSummary": "Locked tiny shredder, two worry notes, fresh blank pages, short protective paper wall and dummy are readable, with no brass currency. Actual light/dark composites show complete framing, crisp tactile paper/felt layers and clear isolation without ghost cloud, checkerboard or unrelated reference furniture."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-032",
+      "file": "redesign/full-library/art/ddb-cmb-core-032__art-v3.png",
+      "filename": "ddb-cmb-core-032__art-v3.png",
+      "version": 3,
+      "rawSha256": "778dbec326e110a834ee89c154e61407bc6255e472a7ada85510ddbbd6278f64",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/bob-pilot-v3-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/DDB-CMB-CORE-032-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/DDB-CMB-CORE-032-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/DDB-CMB-CORE-032-v3-pair.png",
+        "full-scenes-light": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/old002-old007-v2-v3-full-scenes-light.png",
+        "face-details-light": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/old002-old007-v2-v3-face-details-light.png",
+        "native-hand-details-light": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/v2-v3-native-hand-details-light.png",
+        "full-scenes-dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/old002-old007-v2-v3-full-scenes-dark.png",
+        "face-details-dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/old002-old007-v2-v3-face-details-dark.png",
+        "native-hand-details-dark": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/v2-v3-native-hand-details-dark.png"
+      },
+      "findingSummary": "Independent pilot criteria and comparisons in source report."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-033",
+      "file": "redesign/full-library/art/ddb-cmb-core-033__art-v3.png",
+      "filename": "ddb-cmb-core-033__art-v3.png",
+      "version": 3,
+      "rawSha256": "3078756fb67fe4fee980d28f86e1a5c994d7e3f241a02857b569905613637600",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-bob033-034-036-v3-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-033-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-033-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-033-v3-pair.png",
+        "old-scenes-v2-full-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB033-v3-old-scenes-v2-full-light.png",
+        "old-scenes-v2-face-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB033-v3-old-scenes-v2-face-light.png",
+        "native-v2-v3-hands-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB033-v3-v2-native-hands-light.png",
+        "native-v2-v3-hands-dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB033-v3-v2-native-hands-dark.png"
+      },
+      "findingSummary": "Native comparisons show two credible attached guard hands with correctly opposed thumbs and natural wrist/forearm scale. Alice, her elbow pose, rug, costumes and prop framing remain stable. Both actual composites are clear and fully framed; no copied reference props or new actor."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-034",
+      "file": "redesign/full-library/art/ddb-cmb-core-034__art-v3.png",
+      "filename": "ddb-cmb-core-034__art-v3.png",
+      "version": 3,
+      "rawSha256": "1010af4f6a3143cedf2c31fe231ab3400f26811e9b51197360821adc602bfea6",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-bob033-034-036-v3-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-034-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-034-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-034-v3-pair.png",
+        "old-scenes-v2-full-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB034-v3-old-scenes-v2-full-light.png",
+        "old-scenes-v2-face-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB034-v3-old-scenes-v2-face-light.png",
+        "native-v2-v3-hands-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB034-v3-v2-native-hands-light.png",
+        "native-v2-v3-hands-dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB034-v3-v2-native-hands-dark.png"
+      },
+      "findingSummary": "Native comparisons show less puffed napkin pinch and a credible snack pinch with natural thumb opposition and connected wrists. Napkin, sleeve ailment, intact snack wrapper, dummy and crouched scene layout remain. Both actual composites are clean and completely framed, with restrained matte paper/felt depth."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-035",
+      "file": "redesign/full-library/art/ddb-cmb-core-035__art-v2.png",
+      "filename": "ddb-cmb-core-035__art-v2.png",
+      "version": 2,
+      "rawSha256": "ffc7f1fa06cd5d64fcdf5232b9cbe3875e3e9cdac567f18a7c1989e5b8258049",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/non-bob-queue-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-035-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-035-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-035-v2-pair.png",
+        "nativeHandsLight": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-035-v2-native-hands-light.png",
+        "nativeHandsDark": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-035-v2-native-hands-dark.png"
+      },
+      "findingSummary": "One intact folded manila panel falls while adjacent target panels remain; dummy round punched eyes and bent red strip mouth remain intact. Both actual composites have complete prop/actor framing, muted tactile material and clean isolation without haze, checkerboard, writing or injury imagery."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-036",
+      "file": "redesign/full-library/art/ddb-cmb-core-036__art-v3.png",
+      "filename": "ddb-cmb-core-036__art-v3.png",
+      "version": 3,
+      "rawSha256": "2b74c38c7e5768b9505ba56082c5bcb349794cd855604830a855d764c7779221",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-bob033-034-036-v3-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-036-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-036-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-036-v3-pair.png",
+        "old-scenes-v2-full-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB036-v3-old-scenes-v2-full-light.png",
+        "old-scenes-v2-face-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB036-v3-old-scenes-v2-face-light.png",
+        "native-v2-v3-hands-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB036-v3-v2-native-hands-light.png",
+        "native-v2-v3-hands-dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB036-v3-v2-native-hands-dark.png"
+      },
+      "findingSummary": "Native comparisons show credible baton wrap grip and token pinch with natural hand scale, clear thumb opposition and continuous forearms. Hatch, dummy, longer equipped baton and separate discarded old baton retain scene placement. Both actual composites are clear and fully framed with no reference prop contamination."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-037",
+      "file": "redesign/full-library/art/ddb-cmb-core-037__art-v2.png",
+      "filename": "ddb-cmb-core-037__art-v2.png",
+      "version": 2,
+      "rawSha256": "abe610cfd36d80b1d4426fcc2b42f4f19cf01cd5ae21e4094d34df68bda181e7",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-037-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-037-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-037-v2-pair.png"
+      },
+      "findingSummary": "Both actual composites show fully framed figure/protractor/sheet/dummy, crisp matte paper layers and clean outer transparency, without new human eyes, cloud/checkerboard, writing or unrelated props."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-038",
+      "file": "redesign/full-library/art/ddb-cmb-core-038__art-v2.png",
+      "filename": "ddb-cmb-core-038__art-v2.png",
+      "version": 2,
+      "rawSha256": "c66a8661c88e8440c4290c64c89c0b8add832e7970211bcc2c8dddc0969e7f26",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-038-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-038-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-038-v2-pair.png"
+      },
+      "findingSummary": "Stamp-shaped strike cue, blank permit and dummy are physical papercraft. Both actual composites show complete framing, restrained material and clear outer alpha, with no duplicate anatomy, stray reference props, cloud/checkerboard or writing."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-039",
+      "file": "redesign/full-library/art/ddb-cmb-core-039__art-v2.png",
+      "filename": "ddb-cmb-core-039__art-v2.png",
+      "version": 2,
+      "rawSha256": "48afab1365d67860df45c01cd7a6cb5481a1b3ff26be764811587ef150185593",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-039-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-039-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-039-v2-pair.png"
+      },
+      "findingSummary": "Both actual composites show complete prop framing and clear isolation, with no human cast, currency, writing, ghost cloud/checkerboard or broad display stage."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-040",
+      "file": "redesign/full-library/art/ddb-cmb-core-040__art-v2.png",
+      "filename": "ddb-cmb-core-040__art-v2.png",
+      "version": 2,
+      "rawSha256": "5755f75d20b00e765625d462b6e0298d3e8c839496df7d74de2401d541b733d9",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-040-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-040-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-040-v2-pair.png",
+        "full-scenes-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-old002-old007-full-scenes-light.png",
+        "face-details-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-old002-old007-face-details-light.png",
+        "native-hands-light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-native-hands-light.png",
+        "full-scenes-dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-old002-old007-full-scenes-dark.png",
+        "face-details-dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-old002-old007-face-details-dark.png",
+        "native-hands-dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB040-v2-native-hands-dark.png"
+      },
+      "findingSummary": "Soft physical ring ropes, one used folder, tiny corner shredder and dummy match the intended scene. Both actual composites are clear, fully framed and free of ghost cloud/checkerboard/unrelated reference props. This is a pass for this exact new scene, not blanket Bob approval."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-041",
+      "file": "redesign/full-library/art/ddb-cmb-core-041__art-v2.png",
+      "filename": "ddb-cmb-core-041__art-v2.png",
+      "version": 2,
+      "rawSha256": "932681cd22471874122f961bb430ad7a29a99cf368e8fea58e6ddbfdd079c3ce",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-041-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-041-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-041-v2-pair.png"
+      },
+      "findingSummary": "Both actual composites preserve fully framed architectural/folder/stand shapes, muted layered paper/felt material and clear outer space, with no added human cast, haze/checkerboard, logos or writing."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-042",
+      "file": "redesign/full-library/art/ddb-cmb-core-042__art-v2.png",
+      "filename": "ddb-cmb-core-042__art-v2.png",
+      "version": 2,
+      "rawSha256": "4a95443ffd1891c329efdda9c2d030f6eb17e861ca36b9cd315042ccf18d2872",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-parent-completion-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-042-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-042-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-042-v2-pair.png",
+        "old002Old007FullLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB042-v2-old002-old007-full-light.png",
+        "old002Old007FaceLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB042-v2-old002-old007-face-light.png",
+        "nativeHandsLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB042-v2-native-hands-light.png",
+        "nativeHandsDark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB042-v2-native-hands-dark.png"
+      },
+      "findingSummary": "Native light/dark hand crops show both Bob palms with plausible five-digit opposition and attached neutral wrists, plus Alice credible folder grip. Exactly two connected legs each, upright low contact and the small bucket/bounded paper spill remain coherent. Full composites are clear, fully framed and free of significant unrequested cast/props or ghost cloud/checkerboard."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-043",
+      "file": "redesign/full-library/art/ddb-cmb-core-043__art-v3.png",
+      "rawSha256": "48b85422b31f188854d84ea748f9ad57c9a965cb15012b58af451629ee17e441",
+      "version": 3,
+      "result": "pass",
+      "sourceReport": "qa-final-parent-rechecks-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-043__art-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-043__art-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-043__art-v3-pair.png"
+      },
+      "findingSummary": "All three unrequested Alice observers and their attached marks removed; three Bob staff poses, both dummies, staff arcs and doorway retained."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-044",
+      "file": "redesign/full-library/art/ddb-cmb-core-044__art-v2.png",
+      "filename": "ddb-cmb-core-044__art-v2.png",
+      "version": 2,
+      "rawSha256": "0ccf06f18c4878ccee27c8c268a47271dc93347a01deebbcf44b8144c2933245",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-044-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-044-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-044-v2-pair.png"
+      },
+      "findingSummary": "Desk, little blue-paper pond, folded swan, closed envelope box and dummy are coherent requested scene props. Both actual composites are fully framed with tactile angular folds and clean alpha, without ghost cloud/checkerboard or unrelated reference props."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-045",
+      "file": "redesign/full-library/art/ddb-cmb-core-045__art-v3.png",
+      "rawSha256": "bcb0b7381217b375ffe43a3de6f4a67926f4fa9cefd7042e4159e0b9ce8f510f",
+      "version": 3,
+      "result": "pass",
+      "sourceReport": "qa-final-parent-rechecks-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-045__art-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-045__art-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-045__art-v3-pair.png"
+      },
+      "findingSummary": "Left Alice, blue knee pad and her marks removed; kneeling Bob, blanket, stapled high envelope, dummy and separate pillow-envelope retained."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-046",
+      "file": "redesign/full-library/art/ddb-cmb-core-046__art-v2.png",
+      "filename": "ddb-cmb-core-046__art-v2.png",
+      "version": 2,
+      "rawSha256": "e407228f4247a569e175d06f276796699a0f3454903eecb421bcba7945676754",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-046-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-046-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-046-v2-pair.png"
+      },
+      "findingSummary": "Both actual composites show complete spindle/desk/paper framing and clear isolation. Blank lower-shelf filing layers are minor audit-desk staging, not a separate contaminating organizer; no writing, human cast, haze/checkerboard or decorative stage."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-047",
+      "file": "redesign/full-library/art/ddb-cmb-core-047__art-v2.png",
+      "filename": "ddb-cmb-core-047__art-v2.png",
+      "version": 2,
+      "rawSha256": "523fe6719264abfbfc1cfe07e901e4ce1031321afffb9e9cb7688f25863bebd6",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-047-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-047-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-047-v2-pair.png"
+      },
+      "findingSummary": "Both actual composites preserve full framing and matte cut-paper/felt identity. Ribbon/breath strips have physical bounded edges; no added human face, disconnected limb, diffuse haze/checkerboard, text or unrelated props."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-048",
+      "file": "redesign/full-library/art/ddb-cmb-core-048__art-v2.png",
+      "filename": "ddb-cmb-core-048__art-v2.png",
+      "version": 2,
+      "rawSha256": "414a99e74cf113a5ca8a3dda4ac846619385e530118eaf7ddddcd746e0404590",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-048-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-048-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-048-v2-pair.png"
+      },
+      "findingSummary": "Both actual composites show complete cabinet/feet/folder edges, although vertical margins are close; no actual physical crop is visible. Drawer staging is not a style defect. Clear outer transparency, no cloud/checkerboard, cast, writing or significant unintended props."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-049",
+      "file": "redesign/full-library/art/ddb-cmb-core-049__art-v3.png",
+      "rawSha256": "8dfc415ca3cfd4fa1ef0931f51b67096756b84f2afde620ee2179395985cfdbc",
+      "version": 3,
+      "result": "pass",
+      "sourceReport": "qa-final-parent-rechecks-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-049__art-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-049__art-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-049__art-v3-pair.png"
+      },
+      "findingSummary": "Alice attendant removed; supply rack/cards/three cups retained; former held page now rests against rack without a detached hand."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-050",
+      "file": "redesign/full-library/art/ddb-cmb-core-050__art-v2.png",
+      "filename": "ddb-cmb-core-050__art-v2.png",
+      "version": 2,
+      "rawSha256": "60278d8a3cef7c81d4aa9d756d185c26391ccc0c6faa521d5e2a7ad1e79e4bfd",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-050-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-050-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-050-v2-pair.png",
+        "nativeFrameEdgesLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB050-v2-native-frame-edges-light.png",
+        "nativeFrameEdgesDark": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/CMB050-v2-native-frame-edges-dark.png"
+      },
+      "findingSummary": "Both actual composites and native left/right edge crops confirm complete outer elbow/mitten and dummy sheet/base contours, with narrow horizontal margins but no actual crop. Muted angular material and clear alpha remain; no extra human eyes, cloud/checkerboard, writing or unrelated stage."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-051",
+      "file": "redesign/full-library/art/ddb-cmb-core-051__art-v3.png",
+      "rawSha256": "8e4384b0affe1a7dd16a97c1daa9dc177b8f847807dff9e7e79061f3e39a70ce",
+      "version": 3,
+      "result": "pass",
+      "sourceReport": "qa-final-parent-rechecks-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-051__art-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-051__art-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-051__art-v3-pair.png"
+      },
+      "findingSummary": "Rear hand now visibly grips the descending upper-left to lower-right staff; front hand grips the separate ascending staff. Neither staff floats."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-052",
+      "file": "redesign/full-library/art/ddb-cmb-core-052__art-v2.png",
+      "filename": "ddb-cmb-core-052__art-v2.png",
+      "version": 2,
+      "rawSha256": "4e0b1de3977d33e8b2aa6477dbadb3754e1ed9392f38faf4ecfc93e5af39e15d",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-parent-completion-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-052-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-052-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-052-v2-pair.png"
+      },
+      "findingSummary": "Both actual composites preserve restrained paper/felt material, fully framed hands/feet/props and clear outer space, without glow, ghost cloud/checkerboard, extra anatomy, text or unrelated reference props."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-053",
+      "file": "redesign/full-library/art/ddb-cmb-core-053__art-v3.png",
+      "rawSha256": "fdfeda8cf91370fcc2773ee9a67b3ea9d3d9a9bd32e48044d70a1abc16146cd9",
+      "version": 3,
+      "result": "pass",
+      "sourceReport": "qa-final-parent-rechecks-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-053__art-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-053__art-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-053__art-v3-pair.png"
+      },
+      "findingSummary": "Extra chest guard arm/sleeve removed. Exactly two Alice arms remain: upper palm to pad and lower hand to red card. Two folded paper-wing props now attach to the two actual forearms."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-054",
+      "file": "redesign/full-library/art/ddb-cmb-core-054__art-v3.png",
+      "rawSha256": "14e3b0c1d695d41e5277293972ee9da71660cdb2d9157277b4aa38e28587f42d",
+      "version": 3,
+      "result": "pass",
+      "sourceReport": "qa-final-parent-rechecks-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-054__art-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-054__art-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-054__art-v3-pair.png"
+      },
+      "findingSummary": "Left Alice and blue knee pad removed; exact Bob elbow/retrieval pose, two mail slots, open lid, red envelopes and dummy retained."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-055",
+      "file": "redesign/full-library/art/ddb-cmb-core-055__art-v2.png",
+      "filename": "ddb-cmb-core-055__art-v2.png",
+      "version": 2,
+      "rawSha256": "8be117a18dae84a1f8732b2a7c65dab3e7d66c82d4dd0bf2a0426ef26c2f67be",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-parent-completion-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-055-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-055-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-055-v2-pair.png",
+        "old002Old007FullLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB055-v2-old002-old007-full-light.png",
+        "old002Old007FaceLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB055-v2-old002-old007-face-light.png",
+        "nativeHandsLight": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB055-v2-native-hands-light.png",
+        "nativeHandsDark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/CMB055-v2-native-hands-dark.png"
+      },
+      "findingSummary": "Native light/dark crops show credible Bob punch and pad grip, Alice connected return fist/guard hand, natural thumb positions and wrist scale. Both figures have two arms/legs; physical ribbon and tiny cup/two coupon shapes are coherent. Both actual composites are fully framed and clean, with no invented limbs, significant extra cast, haze/checkerboard or text."
+    },
+    {
+      "catalogId": "DDB-CMB-PPR-001",
+      "file": "redesign/full-library/art/ddb-cmb-ppr-001__art-v2.png",
+      "filename": "ddb-cmb-ppr-001__art-v2.png",
+      "version": 2,
+      "rawSha256": "936480a4b1eb70318e0a1ca62add163c08a92754d303743adff03561ba3297ba",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-parent-completion-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-001-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-001-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-001-v2-pair.png"
+      },
+      "findingSummary": "Transparent sleeve, bounded blue paper spill/form and fresh/discard pages are coherent physical props. Both actual composites show complete framing and clean isolation with no ghost cloud/checkerboard, invented anatomy or unrelated reference props; internal form bars are not rendered words/UI."
+    },
+    {
+      "catalogId": "DDB-CMB-PPR-002",
+      "file": "redesign/full-library/art/ddb-cmb-ppr-002__art-v2.png",
+      "filename": "ddb-cmb-ppr-002__art-v2.png",
+      "version": 2,
+      "rawSha256": "d0c8b9ba6ff774eed6d1853d49ab8b370ca0f71617d4f7170630acdd993c4eb1",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-parent-completion-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-002-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-002-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-002-v2-pair.png"
+      },
+      "findingSummary": "Both actual composites show complete prop framing, matte cut-paper/felt depth and clean outer transparency; ink gloss stays localized to ink, not a toy restyle. No cast, haze/checkerboard or broad decorative stage."
+    },
+    {
+      "catalogId": "DDB-CMB-PPR-003",
+      "file": "redesign/full-library/art/ddb-cmb-ppr-003__art-v2.png",
+      "filename": "ddb-cmb-ppr-003__art-v2.png",
+      "version": 2,
+      "rawSha256": "dd7557b5da3815bb47c775aa63ea7488a277e7ab5bd34f2b0659b89a879e3753",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-parent-completion-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-003-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-003-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-003-v2-pair.png"
+      },
+      "findingSummary": "Both actual composites retain muted ivory/rust/navy/teal cut-paper geometry, complete framing and clean outer alpha without diffuse smoke, ghost cloud/checkerboard, writing, cast or broad display stage."
+    },
+    {
+      "catalogId": "DDB-CMB-PPR-004",
+      "file": "redesign/full-library/art/ddb-cmb-ppr-004__art-v2.png",
+      "filename": "ddb-cmb-ppr-004__art-v2.png",
+      "version": 2,
+      "rawSha256": "cadb32a7d5461b86cfbd9c550f0b3b81ab76e4c8643ee3833d90c858a8f8cf54",
+      "result": "pass",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-parent-completion-results.json",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-004-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-004-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-PPR-004-v2-pair.png"
+      },
+      "findingSummary": "Both actual composites show complete actor/prop framing, restrained angular material and clear outer transparency without new human eyes, anatomical duplication, haze/checkerboard, writing or unrelated reference objects."
+    }
+  ],
+  "integrationReadyFiles": [
+    "redesign/full-library/art/ddb-cmb-core-031__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-032__art-v3.png",
+    "redesign/full-library/art/ddb-cmb-core-033__art-v3.png",
+    "redesign/full-library/art/ddb-cmb-core-034__art-v3.png",
+    "redesign/full-library/art/ddb-cmb-core-035__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-036__art-v3.png",
+    "redesign/full-library/art/ddb-cmb-core-037__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-038__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-039__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-040__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-041__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-042__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-043__art-v3.png",
+    "redesign/full-library/art/ddb-cmb-core-044__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-045__art-v3.png",
+    "redesign/full-library/art/ddb-cmb-core-046__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-047__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-048__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-049__art-v3.png",
+    "redesign/full-library/art/ddb-cmb-core-050__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-051__art-v3.png",
+    "redesign/full-library/art/ddb-cmb-core-052__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-053__art-v3.png",
+    "redesign/full-library/art/ddb-cmb-core-054__art-v3.png",
+    "redesign/full-library/art/ddb-cmb-core-055__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-ppr-001__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-ppr-002__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-ppr-003__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-ppr-004__art-v2.png"
+  ],
+  "heldFiles": [],
+  "writes": "Reviewer02 exclusive folder only. No global acceptance metadata, ledger, raws, sidecars, mechanics or Git changed.",
+  "priorIndex": "qa-parent-cmb031-055-ppr-index.json",
+  "correctionReport": "qa-final-parent-rechecks-results.json",
+  "supersededV2HoldFiles": [
+    "redesign/full-library/art/ddb-cmb-core-043__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-045__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-049__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-051__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-053__art-v2.png",
+    "redesign/full-library/art/ddb-cmb-core-054__art-v2.png"
+  ]
+}

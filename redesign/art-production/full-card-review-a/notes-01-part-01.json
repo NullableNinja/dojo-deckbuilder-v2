@@ -1,0 +1,73 @@
+[
+  {
+    "catalogId": "DDB-ATK-CORE-001",
+    "verdict": "retain",
+    "reason": "The Rush Order gate makes the priority stamp a clear Haste payoff: Power 2 becomes 4 only after visible setup. Its single effect is enough to support a distinct purchasing role.",
+    "playChoicesAndCounterplay": "Choose whether to spend another card establishing Rush Order before committing the High punch; matching Guard still answers the strike.",
+    "funAssessment": "The escalating-office joke lands through a short, satisfying burst rather than extra bookkeeping."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-002",
+    "verdict": "retain",
+    "reason": "A Low Power-2 hit that adds Paper Cut gives a cheap attack a useful anti-aggression job. The status taxes later Attack plays rather than pretending to be immediate extra strike damage.",
+    "playChoicesAndCounterplay": "The defender can Block the Low hit to deny the cut, cleanse it, or accept the finite HP cost of attacking through it.",
+    "funAssessment": "The ankle-budget joke and a small persistent consequence make a simple foundational status card engaging."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-003",
+    "verdict": "retain",
+    "reason": "A Power-3 Mid follow-up that replaces one card supports sequencing without requiring the first strike to Hit. It is meaningfully different from First Draft Jab's opener role.",
+    "playChoicesAndCounterplay": "Commit an earlier Attack to unlock the once-per-turn draw; the opponent can still defend damage even though a Block does not cancel the refill.",
+    "funAssessment": "Following a memo with another memo is readable combo glue, not a reason to add complexity."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-004",
+    "verdict": "retain",
+    "reason": "The modes differ tactically: +1 Power can cross a Block threshold, while Crumpled cannot create positive pre-Barrier damage by itself and can survive a Block for a later hit.",
+    "playChoicesAndCounterplay": "Choose immediate penetration or a banked crease before defense; the opponent can commit Guard to deny positive damage and preserve their HP.",
+    "funAssessment": "One concise choice gives the management-layer joke real play decisions."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-005",
+    "verdict": "retain",
+    "reason": "The post-strike Denied notice makes a Low Power-3 attack a bounded economy disruptor even when Blocked. It does not cancel a card or shut off bonus Focus.",
+    "playChoicesAndCounterplay": "Attack damage remains defendable; the opponent chooses which printed Focus gain consumes Denied and can rely on bonus Focus or cleanse.",
+    "funAssessment": "A small bureaucratic inconvenience fits the out-of-office concept without a lockout."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-006",
+    "verdict": "retain",
+    "reason": "Discard-before-draw deliberately creates blind replacement rather than informed looting. On Hit and once per turn bound the reward; 'if able' intentionally makes an empty-hand hit a draw.",
+    "playChoicesAndCounterplay": "Choose which remaining card to surrender without seeing the replacement; High Guard can prevent the entire rider.",
+    "funAssessment": "Uncertain blind-copy selection is a distinct small risk from Circular Memo Kick's draw-first filtering."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-007",
+    "verdict": "retain",
+    "reason": "Power 1 buys a clear setup role: Wet Floor plus +1 next-Attack Power rewards continuing the turn. The shared status supplies its own DEF/Speed rules.",
+    "playChoicesAndCounterplay": "Sequence this before a stronger strike; ordinary Guard and Armor still matter, and the queued bonus expires if no further Attack is available.",
+    "funAssessment": "The rolling chair/spilled-floor concept produces a satisfying follow-through using familiar primitives."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-008",
+    "verdict": "retain",
+    "reason": "A purchasing-power versus strike-power allocation is a useful economy Attack with a real opportunity cost. The renewable option correctly makes the whole choice once per turn.",
+    "playChoicesAndCounterplay": "Read the Market and opponent's defense before choosing one extra Focus or +1 Power; duplicate copies cannot repeat the allocation benefit that turn.",
+    "funAssessment": "The budget joke is expressed by a compact, understandable resource decision."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-009",
+    "verdict": "retain",
+    "reason": "Removing the full three-stack Barrier cap before combat gives the modest Mid strike a precise anti-Barrier niche. It correctly avoids the dead On-Hit Barrier-removal timing.",
+    "playChoicesAndCounterplay": "Choose a protected target; Character DEF, Armor and a Defense card still answer the strike, and no extra damage is granted against an unshielded foe.",
+    "funAssessment": "Three holes versus three protective layers is a clean identity with little reading cost."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-010",
+    "verdict": "retain",
+    "reason": "Guaranteed post-strike Ink Blot makes the notary a basic poison seed rather than an unreliable on-hit engine. Power 2 and High coverage keep its strike modest.",
+    "playChoicesAndCounterplay": "Guard prevents strike damage but not the filed ink; cleansing or ending the fight before later Honor ticks answers the poison.",
+    "funAssessment": "The ink-stamp joke supports an approachable status building block."
+  }
+]
+

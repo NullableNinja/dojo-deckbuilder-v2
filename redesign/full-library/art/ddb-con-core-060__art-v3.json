@@ -1,0 +1,83 @@
+{
+  "catalogId": "DDB-CON-CORE-060",
+  "name": "Water Bottle",
+  "category": "Consumable",
+  "file": "ddb-con-core-060__art-v3.png",
+  "artBrief": "An ivory water bottle stands on a neatly folded teal towel that has absorbed a small floor spill. Three blank cards lean against the bottle in a tidy stack; one gray card is tucked beneath the stack while a folded fist sits on top. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "artMode": "object",
+  "references": [
+    "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-con-core-060__art-v2.png"
+  ],
+  "referenceUsage": "Actual existing raw master supplied as edit target to included image_gen for framing correction; preserve objects and style, add clear transparent margins.",
+  "generatorInputReferences": [
+    "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-con-core-060__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Change ONLY FRAMING of this supplied Paper-Fu raw illustration. Preserve all existing props, exact object counts, physical relationships, angular cut-cardstock/felt materials, muted colors and LOCAL shadows. Do not add, remove or redesign objects. ZOOM OUT markedly so the ENTIRE existing assembly occupies only the central 65 percent of canvas height and 75 percent of its width. Recenter within a landscape 4:3 canvas. Leave a completely clear TRANSPARENT outer border at least 120 native pixels wide at top, bottom, left and right. The original illustration was oversized and almost touched the top/bottom; correct this by making the assembly smaller within the canvas. Every tip and the entire towel/repair mat must be comfortably inside. Genuine transparent alpha in all outside areas and gaps, no cloudy background, checkerboard residue, floor, extra display stage, haze, glow or ambient shadow. Preserve object-local shadowing. No text, letters, digits, labels, extra card frames, people or anatomical limbs. No Bob or other actors. This is only an art framing edit.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-ec993c3a-28fb-4962-8073-ab3f5461150b.png",
+  "sourceSha256": "25b0171ce13a2ea48d365911d73c70142fd2b1e41418222964c64c11d6212f61",
+  "rawSha256": "25b0171ce13a2ea48d365911d73c70142fd2b1e41418222964c64c11d6212f61",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-ec993c3a-28fb-4962-8073-ab3f5461150b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review. Prop-only bottle, towel and stacked cards form a coherent assembly. Raised fist is a folded-paper card emblem with four finger blocks and an opposed thumb, not an extra human limb. Faceted ivory bottle, navy cap, rust strap/emblem and muted teal felt towel match locked paper/Material geometry; no character contamination or toy gloss. Both actual composites have clear air around bottle strap, card corners and towel. Absorbed blue patch stays on the physical towel; no cloudy exterior or broad floor. Complete cap/strap, bottle, all card corners and towel folds with clear margins. Ivory cards and navy cap remain legible on light/dark through local fold/contact shadows; physical icon is unlettered.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
+  "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        25,
+        37,
+        1378,
+        1045
+      ],
+      "1": [
+        339,
+        204,
+        1119,
+        893
+      ],
+      "8": [
+        339,
+        206,
+        1117,
+        891
+      ],
+      "32": [
+        340,
+        207,
+        1117,
+        890
+      ],
+      "128": [
+        340,
+        207,
+        1116,
+        890
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 339,
+      "top": 206,
+      "right": 331,
+      "bottom": 195
+    },
+    "fullyTransparentPixelFraction": 0.7880584638238556,
+    "alphaOnePixelCount": 2421,
+    "alphaPreservedByExactByteCopy": true,
+    "pixelsModified": false,
+    "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
+  },
+  "workerVisualNotes": "Framing correction; prior raw version preserved. Pending independent review.",
+  "createdAtUtc": "2026-12-07T20:52:38.684169+00:00",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-core-060__art-v3--25b0171ce13a-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/consumables-10-results.json#DDB-CON-CORE-060"
+}

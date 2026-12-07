@@ -1,0 +1,73 @@
+[
+  {
+    "catalogId": "DDB-BAT-CORE-008",
+    "verdict": "retain",
+    "reason": "The parking tax singles out the next paid Market acquisition and has a round deadline.",
+    "playChoicesAndCounterplay": "Block Low, make the smallest useful paid purchase, or let Honor expire the charge. Free gains and learning remain paths around it.",
+    "funAssessment": "A parking meter charging once before the round turns gives a clear nuisance to solve."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-009",
+    "verdict": "retain",
+    "reason": "Raised-Floor Collapse bypasses only ongoing Guard, preserving the usual character, Armor and hand defenses.",
+    "playChoicesAndCounterplay": "Equipment and a Low Defense still answer it. Ongoing-Guard builds must keep an alternate defense line.",
+    "funAssessment": "The leased floor defeating a barricade has clear stakes because defenses remain available."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-010",
+    "verdict": "retain",
+    "reason": "Trading a hand card for the ability to Reverse before Honor is a meaningful cost on a successful Hit.",
+    "playChoicesAndCounterplay": "Block the strike, then value the discard against your actual remaining Reversal windows. The empty-handed choice is forced.",
+    "funAssessment": "Keeping or filing an objection captures the meeting joke in one decision."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-011",
+    "verdict": "retain",
+    "reason": "A public Tempo-spend flag gives this Low strike a distinct target-selection pattern with no hidden check.",
+    "playChoicesAndCounterplay": "Judge whether early Tempo is worth exposing the extra Power, or save a low response for the attack.",
+    "funAssessment": "Wet footprints neatly explain how an earlier sprint matters."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-012",
+    "verdict": "retain",
+    "reason": "The full-hand reveal plus defender-chosen Defense discard gives Mid protection a concrete reason to be used now.",
+    "playChoicesAndCounterplay": "Block the Hit or accept revealing the hand and choose which Defense to lose. A hand without Defense still gives away information.",
+    "funAssessment": "Triplicate paperwork fits the reveal, although the reveal is the most intrusive part."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-013",
+    "verdict": "retain",
+    "reason": "The before-Initiate gate pressures late-turn seats in a visible and specific way.",
+    "playChoicesAndCounterplay": "Keep Mid defense for the round's first Boss exchange if your turn comes late. Once Initiate begins, the bonus is gone.",
+    "funAssessment": "An early delivery works as a surprise without hidden bookkeeping."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-014",
+    "verdict": "retain",
+    "reason": "The rope lock targets voluntary Initiate tag for one window and preserves forced KO replacement.",
+    "playChoicesAndCounterplay": "Block Low if the planned tag matters, or use another legal tag timing. The marker still expires if the fighter moves to bench.",
+    "funAssessment": "A short failed-escape story makes a constrained tag lock tolerable."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-015",
+    "verdict": "retain",
+    "reason": "The previous Boss Attack's declared zone creates a readable pattern with a useful fallback branch.",
+    "playChoicesAndCounterplay": "Track the visible High declaration and budget Guard for the raw Power branch. Piercing changes the value of a narrow margin on the other branch.",
+    "funAssessment": "The feint from ceiling to floor feels earned by remembering one public event."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-016",
+    "verdict": "retain",
+    "reason": "The post-strike DEF drop applies through a Block and offers the target a public Reversal opening.",
+    "playChoicesAndCounterplay": "Preserve a Reversal for the new opening or attack before Honor. Copies refresh the window without compounding the drop.",
+    "funAssessment": "The strong overhead swing visibly leaves the Boss exposed."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-017",
+    "verdict": "retain",
+    "reason": "The parallel hit reaches other active fighters, giving the direct rider a multiplayer identity.",
+    "playChoicesAndCounterplay": "The target can guard Mid to prevent the spillover. Benches and solo play naturally reduce the impact.",
+    "funAssessment": "The train joke reads as simultaneous table pressure, with much less spectacle in solo.",
+    "balanceHypothesis": "Compare effective draw strength in solo and multiplayer. The Hit rider has no recipient at a one-player table."
+  }
+]

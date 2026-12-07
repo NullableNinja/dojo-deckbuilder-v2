@@ -1,0 +1,75 @@
+{
+  "id": "ILL-FORM--knee-strike",
+  "actor": "form",
+  "pose": "knee-strike",
+  "name": "Rising knee strike",
+  "index": 22,
+  "file": "form--knee-strike-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/form--knee-strike-v1.png",
+  "sourceReference": "app/assets/forge/actors/form/ready.png",
+  "references": [
+    "app/assets/forge/actors/form/ready.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE independent reusable Paper-Fu Card Forge transparent static pose, NOT a scene, card, sprite sheet or animation strip. Change only pose from supplied approved actor PNG; retain EXACT adult head/body scale, face/costume identity and faceted layered cardstock/felt material. Crisp angular Material geometry, restrained grain, muted ivory/slate-teal/rust/navy, heavy LOCAL fold/contact shadows. No chibi, toy/plastic, rounded doll redesign. Match slight three-quarter right-facing camera unless pose says otherwise. EXACTLY ONE actor only, complete connected silhouette. Genuine alpha-zero background, no atmospheric bloom, checker patterns, stage, ground or floor shadow, scenery, text/UI, labels, watermark, impact symbols, speed marks or duplicate limbs/figures. No weapons or separate props. Frame: landscape 4:3, requested1536x1152 canvas; keep natural body units of current Forge PNG. Upright height about1000px, standing soles near y1080; crouched/seated/fallen poses stay naturally shorter at SAME body scale, never enlarge heads. Center horizontally with generous clear margins, all hair/hands/feet or dummy base inside. Parent standard exporter preserves/contains full raw without cropping/upscaling on1536x1152 and derives alpha-bound bottom-center anchor. FORM LOCK: featureless blank ivory oval head, articulated pale-gray angular paper body, mitten-like paper hands and flat paper feet, small rust joint inserts. No eyes, mouth, face, hair, skin, sash or costume redesign. Identity: Featureless ivory oval head, pale gray articulated paper body, mitten-like hands and flat feet, no face, hair, costume identity or sash. NEW POSE: Balance on one slightly flexed supporting leg; other thigh rises almost horizontal toward screen-right, knee bent about ninety degrees, lower leg tucked down/back. Both hands compact at chest guard. Dedup distinction from existing kick-front/hit-low: Bent knee leads deliberate strike; no extended lower-leg kick or off-balance low-hit flail. No existing pose repaint or horizontal-flip duplicate.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Pilot queued",
+  "pilot": true,
+  "nearestExistingPoseIds": [
+    "kick-front",
+    "hit-low"
+  ],
+  "dedupDifference": "Bent knee leads deliberate strike; no extended lower-leg kick or off-balance low-hit flail.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-80a022ac-b937-426e-8def-d501f2855e28.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/form/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-07T21:57:32.595Z",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "2231757227f53328faf6e0c3fa9c825cbef68b4e5f4a11950671e04166c68676",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      467,
+      4,
+      944,
+      1061
+    ],
+    "nativeMargins": {
+      "left": 467,
+      "top": 4,
+      "right": 504,
+      "bottom": 25
+    },
+    "sourceEdgeAttention": true
+  },
+  "reviewProofs": {
+    "light": "redesign/art-production/forge-poses-25/proofs/form--knee-strike-v1--2231757227f5-light.png",
+    "dark": "redesign/art-production/forge-poses-25/proofs/form--knee-strike-v1--2231757227f5-dark.png",
+    "pair": "redesign/art-production/forge-poses-25/proofs/form--knee-strike-v1--2231757227f5-pair.png"
+  },
+  "proofMethod": "Pillow actual raw RGBA alpha_composite at native size; pair viewing resize. No creative edits or self-approval."
+}

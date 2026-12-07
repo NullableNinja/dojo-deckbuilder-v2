@@ -1,0 +1,1682 @@
+{
+  "reviewer": "A",
+  "batch": "01",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "reviewedAt": "2026-12-07T21:52:06.491048+00:00",
+  "methodology": "methodology.json",
+  "counts": {
+    "retain": 48,
+    "remake": 1,
+    "clarify": 1
+  },
+  "reviewed": 50,
+  "costCurve": {
+    "4": 29,
+    "3": 9,
+    "5": 9,
+    "6": 2,
+    "2": 1
+  },
+  "newSharedVocabularyProposed": [],
+  "abilityCounts": {
+    "1": 45,
+    "2": 5
+  },
+  "effectsPerCard": {
+    "1": 37,
+    "2": 13
+  },
+  "effectCountingMethod": "Count authored do instructions; chooseOne counts as one choice instruction, not the sum of mutually exclusive options.",
+  "proposedChangeIds": [
+    "DDB-ATK-CORE-013",
+    "DDB-ATK-CORE-040"
+  ],
+  "balanceWatchIds": [
+    "DDB-ATK-CORE-013",
+    "DDB-ATK-CORE-014",
+    "DDB-ATK-CORE-016",
+    "DDB-ATK-CORE-030",
+    "DDB-ATK-CORE-039",
+    "DDB-ATK-CORE-040",
+    "DDB-ATK-CORE-045"
+  ],
+  "validation": "Source hashes, unique IDs and model/edition/program parity checked. No runtime simulation or balance trial performed; recommendations remain design hypotheses pending parent integration.",
+  "results": [
+    {
+      "catalogId": "DDB-ATK-CORE-001",
+      "name": "Priority Stamp",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "5c3aa79503753bba5b88eeca21a7b98fe048122e47bfc3106d93416c93d58c34",
+      "currentRules": "As you play this: if you have 1 or more Rush Order, this strike gets +2 Power.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-001",
+        "name": "Priority Stamp",
+        "file": "redesign/full-library/art/ddb-atk-core-001__art-v2.png",
+        "rawSha256": "2e7436da776b4bf45f7379ca7fd37cd337c97c4a112795f533b739920fc87d66",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-production-repairs-03-results.json",
+          "findings": [
+            "Exact old-target comparison preserves Alice identity/pose, stamp grip, guard hand, dummy, physical yellow impact paper and all three flying sheets. Character/prop relationships and restrained paper/felt material remain faithful.",
+            "Actual corrected dark/light panels show clean negative space above/around the flying sheets and between their edges, resolving the broad pale smoky residue. Complete framing and credible attached hands remain; no new props, faces or scene restaging."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-001-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The Rush Order gate makes the priority stamp a clear Haste payoff: Power 2 becomes 4 only after visible setup. Its single effect is enough to support a distinct purchasing role.",
+      "playChoicesAndCounterplay": "Choose whether to spend another card establishing Rush Order before committing the High punch; matching Guard still answers the strike.",
+      "funAssessment": "The escalating-office joke lands through a short, satisfying burst rather than extra bookkeeping.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-002",
+      "name": "Margin Cutter",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "25857fd7074794890435db0339e98758b179beb26e347a140937171d9ffd24ef",
+      "currentRules": "On Hit: give the opponent 1 Paper Cut.",
+      "currentCost": 3,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-002",
+        "name": "Margin Cutter",
+        "file": "redesign/attacks/art/002-art-v1.png",
+        "rawSha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice open/claw guard hands have distinct digits and continuous wrists. Bob low stance and two folder grips remain naturally connected.",
+            "styleAndCast": "Both adult master identities and tactile ivory/teal/rust/navy folds remain intact; surprised face retains iris-white eye construction.",
+            "alpha": "Actual light/dark background is clear around hands/folder. Soft shadows remain under the low stance and shoes, without a filled floor plane.",
+            "framing": "Complete actors, feet, knee padding and folder corners."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/16-DDB-ATK-CORE-002.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A Low Power-2 hit that adds Paper Cut gives a cheap attack a useful anti-aggression job. The status taxes later Attack plays rather than pretending to be immediate extra strike damage.",
+      "playChoicesAndCounterplay": "The defender can Block the Low hit to deny the cut, cleanse it, or accept the finite HP cost of attacking through it.",
+      "funAssessment": "The ankle-budget joke and a small persistent consequence make a simple foundational status card engaging.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-003",
+      "name": "Follow-up Memo",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "95293fcc221b2627311da441c88b12b844706d56c00f313c61396dfe4930198b",
+      "currentRules": "After this Attack resolves: if this is your 2nd or later Attack this turn, draw 1 card. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-003",
+        "name": "Follow-up Memo",
+        "file": "redesign/attacks/art/003-art-v1.png",
+        "rawSha256": "b8f41681ad5a9475795e9cc3a788401daec2ced631a561388cf59795c01c4338",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice elbow and free guard hand are connected; struck arm is plausibly folded behind pad. Bob two pad grips have natural wrists and hidden thumb placement.",
+            "styleAndCast": "Both master faces, adult scale and muted folded gi persist. Envelope and curling paper ribbon remain physical layers.",
+            "alpha": "Light/dark air around paper curl and sleeves is clean; no cloud.",
+            "framing": "Intentional upper-body crop; heads, hands, pad and envelope are whole."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/17-DDB-ATK-CORE-003.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A Power-3 Mid follow-up that replaces one card supports sequencing without requiring the first strike to Hit. It is meaningfully different from First Draft Jab's opener role.",
+      "playChoicesAndCounterplay": "Commit an earlier Attack to unlock the once-per-turn draw; the opponent can still defend damage even though a Block does not cancel the refill.",
+      "funAssessment": "Following a memo with another memo is readable combo glue, not a reason to add complexity.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-004",
+      "name": "Redundancy Axe Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c7c883cac0b3fba3502f67542ff7fe65b04a0c3670ebc8305ecc10de93d45a18",
+      "currentRules": "As you play this: choose one: this strike gets +1 Power; or give the opponent 1 Crumpled.",
+      "currentCost": 5,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-004",
+        "name": "Redundancy Axe Kick",
+        "file": "redesign/attacks/art/ddb-atk-core-004__art-v3.png",
+        "rawSha256": "c81f3c9cbe6e1f2a9cc6f079a34c740672975c6134c886476077334512bdd821",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice raised axe-kick leg connects naturally at knee/hip; two guard palms and lowered leg remain continuous.",
+            "styleAndCast": "Alice adult identity and iris-white eyes persist. Angular gi and dummy punched eyes/bent strip match approved material/cast.",
+            "alpha": "No diffuse backdrop on actual composites. Small shoe/stand shadow accents remain bounded; no broad floor plane.",
+            "framing": "Whole raised shoe, both palms, airborne trailing foot and split dummy shoulder."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/18-DDB-ATK-CORE-004.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The modes differ tactically: +1 Power can cross a Block threshold, while Crumpled cannot create positive pre-Barrier damage by itself and can survive a Block for a later hit.",
+      "playChoicesAndCounterplay": "Choose immediate penetration or a banked crease before defense; the opponent can commit Guard to deny positive damage and preserve their HP.",
+      "funAssessment": "One concise choice gives the management-layer joke real play decisions.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-005",
+      "name": "Out-of-Office Back Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "e0271d0967479328d832f4de87555ff30b070f1c333c52796d24dee50c2da307",
+      "currentRules": "After this Attack resolves: give the opponent 1 Denied.",
+      "currentCost": 4,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-005",
+        "name": "Out-of-Office Back Kick",
+        "file": "redesign/attacks/art/005-art-v1.png",
+        "rawSha256": "1e80b935de064f2b156d901c90c134ed6139e10f4bce1ebe0423fcb82121a511",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob planted leg and back-kick chain are continuous. Envelope support has plausible curled fingers; other arm can remain hidden behind torso.",
+            "styleAndCast": "Bob adult identity and round-eye/bent-strip dummy match masters; rust gi and folded navy trousers retain material depth.",
+            "alpha": "Clean actual light/dark air around kick and envelope; local shoe/calendar/stand shadows remain bounded.",
+            "framing": "Complete actor, envelope, calendar and dummy stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/19-DDB-ATK-CORE-005.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The post-strike Denied notice makes a Low Power-3 attack a bounded economy disruptor even when Blocked. It does not cancel a card or shut off bonus Focus.",
+      "playChoicesAndCounterplay": "Attack damage remains defendable; the opponent chooses which printed Focus gain consumes Denied and can rely on bonus Focus or cleanse.",
+      "funAssessment": "A small bureaucratic inconvenience fits the out-of-office concept without a lockout.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-006",
+      "name": "Blind-Copy Backfist",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "83ce17f324f1a3372d173fedf6a6f29e2effa6ca1b0fafdff5f77240417d0ad2",
+      "currentRules": "On Hit: discard 1 card if able; then draw 1 card. Once per turn.",
+      "currentCost": 3,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-006",
+        "name": "Blind-Copy Backfist",
+        "file": "redesign/attacks/art/006-art-v1.png",
+        "rawSha256": "c055e9c6ecc83e9a83dcea4a80e1ad167710ac2baf2a5545580872b9f4cf1922",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice striking fist, paper hand and both legs connect naturally. Bob open guard palm and padded raised forearm are anatomically plausible.",
+            "styleAndCast": "Both adult identities and iris-white eyes remain recognizable; Bob surprise changes expression without changing eye construction.",
+            "alpha": "Light/dark gaps under functional table and between actors remain clear; no cloudy backdrop.",
+            "framing": "Whole actors, shoes, table, tray and sheets."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/20-DDB-ATK-CORE-006.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Discard-before-draw deliberately creates blind replacement rather than informed looting. On Hit and once per turn bound the reward; 'if able' intentionally makes an empty-hand hit a draw.",
+      "playChoicesAndCounterplay": "Choose which remaining card to surrender without seeing the replacement; High Guard can prevent the entire rider.",
+      "funAssessment": "Uncertain blind-copy selection is a distinct small risk from Circular Memo Kick's draw-first filtering.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-007",
+      "name": "Swivel-Chair Side Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "34308c3432d473e86dfd5e440e43ce04a9325f1752b650b174dcbe6614b30e1e",
+      "currentRules": "After this Attack resolves: give the opponent 1 Wet Floor; then your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 3,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-007",
+        "name": "Swivel-Chair Side Kick",
+        "file": "redesign/attacks/art/ddb-atk-core-007__art-v3.png",
+        "rawSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob has two connected master-style guard palms and a natural chair-supported side-kick chain; fingers and thumbs remain plausible.",
+            "styleAndCast": "Approved ATK007v3 style anchor retains adult Bob identity, paper folds, restrained expression and correct dummy face.",
+            "alpha": "Actual light/dark air around chair arrow, actor and dummy is clean; localized wheel/stand shadows and physical spill remain.",
+            "framing": "Complete actor, chair, arrow, dummy, cup and small spill. Style-anchor status does not override current-design readiness mismatch."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/21-DDB-ATK-CORE-007.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Power 1 buys a clear setup role: Wet Floor plus +1 next-Attack Power rewards continuing the turn. The shared status supplies its own DEF/Speed rules.",
+      "playChoicesAndCounterplay": "Sequence this before a stronger strike; ordinary Guard and Armor still matter, and the queued bonus expires if no further Attack is available.",
+      "funAssessment": "The rolling chair/spilled-floor concept produces a satisfying follow-through using familiar primitives.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-008",
+      "name": "Budget-Cut Backfist",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "d9c5b87a545f4246683d18dbc4bd2abfc4f4976c5dda81af4d14fed0c59089ba",
+      "currentRules": "As you play this: choose one: gain 1 Focus; or this strike gets +1 Power. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-008",
+        "name": "Budget-Cut Backfist",
+        "file": "redesign/attacks/art/008-art-v1.png",
+        "rawSha256": "9dd169567a712e36a46b938377c03fdc1b2091591dfa155f42554cb6b2b1d2cd",
+        "status": "hold",
+        "review": {
+          "status": "hold",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob card pinch, strike hand and wrists are connected; leg stance is credible.",
+            "styleAndCast": "HOLD: dummy has chevron squeezed eyes and an open jagged mouth instead of master round punched eyes and bent red strip. Bob material/identity remain faithful.",
+            "alpha": "Actual light/dark exterior is clear, with shadows concentrated beneath feet/stand; no broad cloudy backdrop.",
+            "framing": "Full actor, struck paper stack, pouch and dummy."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/22-DDB-ATK-CORE-008.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A purchasing-power versus strike-power allocation is a useful economy Attack with a real opportunity cost. The renewable option correctly makes the whole choice once per turn.",
+      "playChoicesAndCounterplay": "Read the Market and opponent's defense before choosing one extra Focus or +1 Power; duplicate copies cannot repeat the allocation benefit that turn.",
+      "funAssessment": "The budget joke is expressed by a compact, understandable resource decision.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-009",
+      "name": "Three-Hole Breach",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "e799b3266f06dc07da5145423b2847457378d41e14b02168dc7f0c49803a5a5c",
+      "currentRules": "As you play this: remove 3 Barrier from the opponent.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-009",
+        "name": "Three-Hole Breach",
+        "file": "redesign/full-library/art/ddb-atk-core-009__art-v2.png",
+        "rawSha256": "49547e65bb07bd0d7dd31fd055d830ebcf56ebd0d9519cf4beeb84f30db80f21",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-production-repairs-03-results.json",
+          "findings": [
+            "Exact old-target comparison replaces the dummy open polygon mouth with the approved single bent red paper strip; round punched eyes, sheet head, accordion torso, punch-tool/holes/cut disks and Alice remain coherent.",
+            "Both actual composites preserve Alice identity, credible two-handle grips, stance, material depth and full framing, with clear alpha and no significant restaging or unrelated props. Existing old scene content is preserved; this is art approval only."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-009-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Removing the full three-stack Barrier cap before combat gives the modest Mid strike a precise anti-Barrier niche. It correctly avoids the dead On-Hit Barrier-removal timing.",
+      "playChoicesAndCounterplay": "Choose a protected target; Character DEF, Armor and a Defense card still answer the strike, and no extra damage is granted against an unshielded foe.",
+      "funAssessment": "Three holes versus three protective layers is a clean identity with little reading cost.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-010",
+      "name": "Notarized Palm",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "8f69d20b19408b21202cb22e1ac8b1e910ec2f07899ccc7d12dbf77d9c4ae4ea",
+      "currentRules": "After this Attack resolves: give the opponent 1 Ink Blot.",
+      "currentCost": 3,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-010",
+        "name": "Notarized Palm",
+        "file": "redesign/attacks/art/ddb-atk-core-010__art-v3.png",
+        "rawSha256": "541da47c26289af3d8f349dcdd8b96c28042e35a25e4c143a4e8062429715ba4",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob straight-palm strike and guard arm attach naturally. Alice has connected certificate grips with plausible hidden digits.",
+            "styleAndCast": "Adult Bob/Alice faces and iris-white eyes persist; dummy retains round eyes/bent strip and ink stays on material.",
+            "alpha": "Clear light/dark exterior around hands/certificate; no cloudy backdrop or decorative stage.",
+            "framing": "Complete actors, certificate, ink blot and dummy."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/24-DDB-ATK-CORE-010.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Guaranteed post-strike Ink Blot makes the notary a basic poison seed rather than an unreliable on-hit engine. Power 2 and High coverage keep its strike modest.",
+      "playChoicesAndCounterplay": "Guard prevents strike damage but not the filed ink; cleansing or ending the fight before later Honor ticks answers the poison.",
+      "funAssessment": "The ink-stamp joke supports an approachable status building block.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-011",
+      "name": "Service-Desk Knee",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c0fc2527f25bb8301095dab93073efe0ef322190d7122fd976803adb39b00806",
+      "currentRules": "On Hit: heal 2 HP. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-011",
+        "name": "Service-Desk Knee",
+        "file": "redesign/attacks/art/011-art-v1.png",
+        "rawSha256": "938b82e5657fabc3b125b28e34820087484bf5082ce3aa566e39dc00bc5ffc75",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice knee and planted leg connect naturally; receipt pinch and guard fingers remain plausible. Bob two pad grips have aligned wrists.",
+            "styleAndCast": "Both adult identities and tactile gi remain. Bob shock/blush is heightened, but hair, face, skin and iris-white construction persist.",
+            "alpha": "Actual light/dark gaps around raised knee and counter are clean; no cloud.",
+            "framing": "Full actors and pad; counter segment is an intentional scene prop with complete top/tray."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/25-DDB-ATK-CORE-011.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "On-Hit healing rewards an injured fighter for taking an offensive risk; Power 3 lets the service-desk knee remain a credible Mid attack. A once-per-turn cap prevents duplicate healing churn.",
+      "playChoicesAndCounterplay": "Prefer an injured user and a target likely to take damage; matching Guard can deny the heal, and maximum HP limits its value.",
+      "funAssessment": "Small support-ticket recovery is a satisfying sustain hook with no need for another mode.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-012",
+      "name": "Final Notice Knee",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4312e33dfe1cf8accb349795aefd7aff4ec18e38e96ed153eaeea711b52b6384",
+      "currentRules": "As you play this: if the opponent has 1 or more Stapled, this strike gets +2 Power. After this Attack resolves: give the opponent 1 Stapled, recording Mid.",
+      "currentCost": 5,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-012",
+        "name": "Final Notice Knee",
+        "file": "redesign/attacks/art/ddb-atk-core-012__art-v2.png",
+        "rawSha256": "92307868cdd27ce92608dea455aa262167d7be6817e5164de2a411815b5c67bb",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob raised knee, support leg and envelope grips remain continuous. Alice card hand and padded receiving arm are naturally connected.",
+            "styleAndCast": "Both adult master identities, iris-white eyes and layered gi remain; sealed ivory envelope retains tactile geometric construction.",
+            "alpha": "Clean actual light/dark air between knee, bodies and paper; no haze.",
+            "framing": "Complete actors, envelope, seal, pad and small card."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/26-DDB-ATK-CORE-012.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Checking Stapled at declaration and reapplying it after the strike gives the final notice a coherent setup/payoff sequence. Mid is explicitly recorded, so it grants no illegal zone access.",
+      "playChoicesAndCounterplay": "Seed Stapled first for the Power-4 payoff; the opponent may discard to remove the staple or make a legal Mid attack to consume it.",
+      "funAssessment": "Repeated notices become a visible paperwork trap with a real escape choice.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-013",
+      "name": "Doorstop Front Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "38eaa372e409834534f4c76b414a5296e90c75946cf375d343906dd3a897c2fa",
+      "currentRules": "After this Attack resolves: return 1 Defense from your discard to your hand, if able. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-013",
+        "name": "Doorstop Front Kick",
+        "file": "redesign/attacks/art/013-art-v1.png",
+        "rawSha256": "ed9ab24b9570f04e7ec952f25fcec3875d126cabfd7584da613d3e67a74777da",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice kick, planted knee and wrist chains are continuous. Folder grip and five-digit upright guard are plausible.",
+            "styleAndCast": "Adult Alice identity, muted angular gi and round-eye/bent-strip dummy remain faithful.",
+            "alpha": "Both backgrounds are clear around kick and folder; foot/folder/stand shadows remain local.",
+            "framing": "Complete actor, folder, doorstop and dummy stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/27-DDB-ATK-CORE-013.png"
+        }
+      },
+      "verdict": "remake",
+      "reason": "The immediate Defense recovery has legal Practice/immediate-Reversal uses, but normal Hide discards that recovered card before later opponents act. At cost 4 it underserves the advertised Defense Recovery/control role; recover at Hide so it can protect the next exchange.",
+      "playChoicesAndCounterplay": "Choose a Defense from the public discard at Hide and carry it through cleanup under the core rule. The opponent then sees the likely defended zone and can attack elsewhere or overwhelm its Guard.",
+      "funAssessment": "A doorstop that actually leaves protection available for the next visitor better delivers the concept without adding another effect.",
+      "proposedReplacement": {
+        "cost": 4,
+        "rules": "At Hide: return 1 Defense from your discard to your hand, if able. Once per turn.",
+        "triggerLabel": "AT HIDE",
+        "limitLabel": "ONCE PER TURN",
+        "abilities": [
+          {
+            "when": "onHide",
+            "do": [
+              {
+                "verb": "returnFromDiscard",
+                "amount": 1,
+                "target": "self",
+                "cardType": "Defense"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onHide",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "choice",
+                "target": "self",
+                "options": {
+                  "operation": "returnDiscardToHand",
+                  "cardType": "Defense",
+                  "amount": 1,
+                  "optional": false,
+                  "otherThanSource": true
+                }
+              }
+            ]
+          }
+        ],
+        "decision": "Recover a defensive doorstop at Hide; cards added by Hide effects are set aside through cleanup under the core rule.",
+        "weakness": "It does not defend the strike that was just made, needs a Defense already in discard, and publicly signals which zone may be guarded.",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHide",
+              "base": 2,
+              "conditionFactor": 1,
+              "total": 2
+            }
+          ],
+          "total": 4,
+          "marketEquivalent": 4,
+          "printedAcquisitionCost": 4,
+          "arithmetic": "0 base + 2 Power + 2 selected Defense recovery = 4",
+          "exception": "Uses the source card's existing provisional 2-Focus selected-recovery price; changing timing does not establish balance.",
+          "provisionalPrices": {
+            "returnFromDiscard": 2
+          },
+          "publishedFormulaComplete": false
+        }
+      },
+      "compatibilityAssessment": "Uses existing onHide, typed discard recovery, oncePerTurn, and core Hide set-aside handling. Parent must validate this combination through the latest shared compiler and runtime; no per-card resolver.",
+      "balanceHypothesis": "Retaining a selected extra Defense may be stronger than the current Practice-focused use. Test post-Hide hand size, duplicate limits and actual incoming defense value before integration.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-014",
+      "name": "Reply-All Side Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3aecf41d6b117ff0721ea41191cba8a13e54ce6dd1d9b64b0600d8d240ae25b7",
+      "currentRules": "After this Attack resolves: deal 1 direct damage to each opposing active fighter.",
+      "currentCost": 4,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-014",
+        "name": "Reply-All Side Kick",
+        "file": "redesign/attacks/art/014-art-v1.png",
+        "rawSha256": "b8bc65c9ca23cae355d660b5444f999c940e63063f3b5b9d3ec4d08cf32bb308",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob side-kick and planted leg connect naturally; both guard palms retain credible thumbs/digits.",
+            "styleAndCast": "Adult Bob and all three paper dummies retain approved face construction and angular layered material.",
+            "alpha": "Actual composites show no pale haze. Low soft ground-shadow accents sit beneath shoe/stands without a filled floor; surrounding air remains transparent.",
+            "framing": "Complete main actor/dummy and two miniature notification scenes."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/28-DDB-ATK-CORE-014.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Reply-all damage accurately enumerates opposing active fighters and excludes benches/teammates. It keeps an ordinary Low attack while giving the email joke an explicit multiplayer expression.",
+      "playChoicesAndCounterplay": "The kick can be Blocked; the one-point direct rider is answered through HP management rather than Guard. Targeting and table retaliation matter in free-for-all.",
+      "funAssessment": "A small guaranteed reply to everyone is memorable without inventing new multiplayer rules.",
+      "balanceHypothesis": "One damage per opponent scales from one to five direct HP in 2-6-player tables. R9 explicitly has no multiplayer premium; compare duel and free-for-all outcomes rather than inventing a new price rule.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-015",
+      "name": "Discount Dim Mak",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "70c8c970f71ac4a5767e162ab9ee8b0b93f204e93abfb1437c65a5ec7bdca640",
+      "currentRules": "As you play this: deal 1 direct damage to the opponent.",
+      "currentCost": 3,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-015",
+        "name": "Discount Dim Mak",
+        "file": "redesign/attacks/art/015-art-v1.png",
+        "rawSha256": "ae5ea8b1c5f4a2927c2d9c75f987812091d13a5298d535d3753b965248bc82a9",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Native close-up shows four extended fingers contacting three badges; thumb can remain tucked behind palm. Wrist is continuous. Bob guard palms remain natural.",
+            "styleAndCast": "Both adult master faces and iris-white eyes persist; muted gi folds and small physical badge disks match tactile material.",
+            "alpha": "Light/dark air around hands and badge strip is clean; no atmospheric residue.",
+            "framing": "Complete two figures, visible hands, feet and badge strip."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/29-DDB-ATK-CORE-015.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Power 1 plus one direct point is a clear cheap pressure-point tool against high defense. It does not falsely count the direct point as a Hit.",
+      "playChoicesAndCounterplay": "Buy it for reliable chip or finishing an almost-KO target; ordinary defenses still stop the separate Mid strike.",
+      "funAssessment": "The discount version of an extravagant martial technique works through intentionally modest numbers.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-016",
+      "name": "Two-Factor Punch",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "92231c02ad9769df260c425cb6a6220d0ed41ea9867bad7eb4b1526110ff2ef6",
+      "currentRules": "As you play this: if you have 1 or more Rush Order and the opponent has 1 or more Crumpled, this strike gets +3 Power.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-016",
+        "name": "Two-Factor Punch",
+        "file": "redesign/attacks/art/016-art-v1.png",
+        "rawSha256": "f8cc47db743ceeeccc206513c44cc03c6e0fd0cc86fca5e553324330d7030a44",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob two fists connect to natural wrists. Alice has a credible ticket pinch and folder-support hand; partly hidden legs remain connected.",
+            "styleAndCast": "Both adult master identities and correct dummy punched-eye/bent-strip face persist; material stays angular and muted.",
+            "alpha": "Actual light/dark gaps around ticket, impact wedges and actors are clear; no cloud.",
+            "framing": "Full actors, ticket, folders and dummy stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/30-DDB-ATK-CORE-016.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Rush Order on self plus Crumpled on the target is a legible two-factor authorization check with a tangible +3 Power reward. Both are existing visible statuses checked before consumption.",
+      "playChoicesAndCounterplay": "Assemble both states before committing the Mid punch; the opponent can cleanse setup or reserve enough Guard for the telegraphed burst.",
+      "funAssessment": "Two visible permissions make the joke and the combo satisfying without history tracking.",
+      "balanceHypothesis": "Two-factor payoff plus Crumpled and Weapon/ATK contributions may concentrate burst. Test actual capped damage and setup frequency; no failure is established.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-017",
+      "name": "Cable-Management Sweep",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "310f7398d16eae9d861150fbed263f223068fcff663b89130bfcc9fcd12c206a",
+      "currentRules": "After this Attack resolves: give the opponent 1 Stapled, recording Low.",
+      "currentCost": 3,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-017",
+        "name": "Cable-Management Sweep",
+        "file": "redesign/attacks/art/ddb-atk-core-017__art-v2.png",
+        "rawSha256": "ed5b2c2acbd8b758639bd19e72da7b6625c6bf95bb83a5aa5faa26f3307182ac",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice low stance, extended leg, open guard hand and wrapped cable grip connect naturally with neutral-looking wrist alignment.",
+            "styleAndCast": "Adult Alice and correct dummy face match masters. Folded gi, physical cable/USB and small hardware retain paper/felt depth.",
+            "alpha": "Actual light/dark gaps through cable loop are clean; local shadows sit by cable, feet and stand.",
+            "framing": "Complete actor, continuous cable, connector, dummy base and attached hardware."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/31-DDB-ATK-CORE-017.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A simple Low Stapled applier is useful infrastructure for recorded-zone play and makes cable binding intuitive. It has a distinct control role from an on-hit damage rider.",
+      "playChoicesAndCounterplay": "The defender cannot Block away the post-strike token, but can discard to remove it or deliberately use a legal Low attack.",
+      "funAssessment": "Bundled feet and a removable restriction create light tactical friction, not a stun lock.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-018",
+      "name": "Emotional Support Headbutt",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c04c9c170d91986290ee08f292d52e5f65fb59e700fa1e4bcf0004d6ee11c37d",
+      "currentRules": "After this Attack resolves: gain 1 Barrier. After this Attack resolves: if you have half your maximum HP or less, heal 1 HP. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-018",
+        "name": "Emotional Support Headbutt",
+        "file": "redesign/attacks/art/ddb-atk-core-018__art-v2.png",
+        "rawSha256": "1afd6b40730bcc479aadbe455cdc0c7cbe37b120fb81331b90fd0df92f09b499",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob pad-hugging hand and both legs connect naturally; other hand is hidden by pad. Alice open presenting palm and fist have credible digit construction.",
+            "styleAndCast": "Adult identities remain faithful; Bob closed eyes are a pose expression. Correct dummy face and physical folded blue ribbon retain tactile style.",
+            "alpha": "Light/dark air around bodies/ribbon is clear; blue translucency is confined to the physical ribbon rather than a background cloud.",
+            "framing": "Whole actors, pad, ribbon and dummy stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/32-DDB-ATK-CORE-018.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "One Barrier after striking and a wounded-only one-HP heal make the headbutt a small safety net. The limited heal and unlimited finite Barrier rider are correctly separate abilities.",
+      "playChoicesAndCounterplay": "Choose offense that also prepares protection; the heal needs half HP or less, and direct/status damage bypasses Barrier.",
+      "funAssessment": "An emotional-support headbutt being partly protective is a readable comic reversal.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-019",
+      "name": "Upward Mobility Dropkick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "26df55547758ec66c20f7e2c1081e16a4509447fb981bb051107730b0f48604e",
+      "currentRules": "As you play this: if this is your 2nd or later Attack this turn, this strike gets +2 Power.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-019",
+        "name": "Upward Mobility Dropkick",
+        "file": "redesign/full-library/art/ddb-atk-core-019__art-v2.png",
+        "rawSha256": "9f0e5884a554174d206647b1dfddb3ff99088210f8e23ecd7530aac98b22a334",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-production-repairs-03-results.json",
+          "findings": [
+            "Exact old-target comparison retains airborne Alice, two-leg double kick, guard fists, original expression, paper sheets/wedges, dummy and four-wheel step stool. Folded costume, adult scale and matte paper/felt identity remain faithful.",
+            "Actual corrected light/dark panels show clear page/wedge gaps instead of the old broad diffuse residue; local object shadows remain. All actor/props are complete, with no invented limbs, significant new objects or checkerboard."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-019-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The second-or-later gate gives this Mid dropkick a clear follow-up role and changes actual sequencing. Reusing the +2 Power primitive is appropriate here.",
+      "playChoicesAndCounterplay": "Playing it first forfeits the bonus; the opponent can plan Mid defense once the attacker commits an opener.",
+      "funAssessment": "The climbing-ladder joke maps to momentum through earlier actual Attacks.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-020",
+      "name": "Fire-Drill Feint",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c21bfe21761ca4a3a37daeb600a0cb055065074c57bb2a71d69f4888dc76df7b",
+      "currentRules": "As you play this: choose one: give the opponent 1 Scorch; or remove 1 Scorch from yourself.",
+      "currentCost": 4,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-020",
+        "name": "Fire-Drill Feint",
+        "file": "redesign/attacks/art/ddb-atk-core-020__art-v2.png",
+        "rawSha256": "eb7118311e3a40a5e8fd86df111bfa9494ede8d9bbb293b0c6e5af840b8381c0",
+        "status": "hold",
+        "review": {
+          "status": "hold",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob has connected pointing index and open striking palm with credible thumb placement; adult stance remains natural.",
+            "styleAndCast": "Bob master identity and correct dummy face persist. Alarm and paper arrows use tactile angular layers.",
+            "alpha": "HOLD: actual dark composite retains diffuse pale glow outside pointing hand, extended palm, arrows and dummy edge. Native detail confirms visible alpha residue.",
+            "framing": "Entire actor, alarm, arrows and dummy stand remain inside frame."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/34-DDB-ATK-CORE-020.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The Scorch/cleanse choice is a functional fire-drill tool with Any-zone flexibility and low printed Power. Removing Scorch on your own Attack has valid timing.",
+      "playChoicesAndCounterplay": "Choose offense when safe or remove your own burn before a future Honor; a single mode cannot do both.",
+      "funAssessment": "Starting or extinguishing the emergency makes the theme visible through a concise decision.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-021",
+      "name": "Emergency Exit Elbow",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "d7377904b8ec3301a020a529435353480f6178107b4ca1083c056b7c907be65c",
+      "currentRules": "As you play this: remove 2 Scorch from yourself; then your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-021",
+        "name": "Emergency Exit Elbow",
+        "file": "redesign/attacks/art/021-art-v1.png",
+        "rawSha256": "180267ef41634923e25c9bde81f68c5686fce83e21ed911c539a42f536c61d84",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice elbow-strike arm, fist and guard hand connect naturally; hips/knees support credible adult stance.",
+            "styleAndCast": "Alice iris-white eyes, master face and folded gi remain. Dummy face, safety sign and miniature door use approved paper construction.",
+            "alpha": "Clean actual light/dark air around elbow and door; no cloudy field.",
+            "framing": "Whole actor, dummy, sign and complete door prop."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/35-DDB-ATK-CORE-021.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Removing two own Scorch stacks at declaration is a valid emergency exit, and next-Attack Power keeps the card usable when no fire is present. It differs from Fire-Drill Feint's one-mode choice.",
+      "playChoicesAndCounterplay": "Use it before another Attack to receive the follow-up bonus; it clears only Scorch and neither moves characters nor changes initiative.",
+      "funAssessment": "Leaving a fire and coming back swinging is a coherent safety-office joke with useful sequencing.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-022",
+      "name": "Air-Mail Front Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a2deda39faf4c0e6c8c9d421675a3ff12940d4d8c02ae905434d6736dfc27025",
+      "currentRules": "After this Attack resolves: gain 1 Rush Order. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-022",
+        "name": "Air-Mail Front Kick",
+        "file": "redesign/attacks/art/ddb-atk-core-022__art-v2.png",
+        "rawSha256": "bda687be0b99315ce09359ed42ec8e443b1013c335c83643cf01f49564e9d572",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice airborne kick leg, tucked trailing leg and two fists connect continuously through natural joints.",
+            "styleAndCast": "Adult Alice identity, angular ivory/teal gi and correct dummy face persist; airmail envelope is a physical paper prop.",
+            "alpha": "Actual light/dark air around flight ribbons and envelope is clear; small bounded shoe/stand shadow accents do not create a filled floor.",
+            "framing": "Complete actor, shoes, envelope/ribbon, dummy and tray."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/36-DDB-ATK-CORE-022.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Post-strike Rush Order makes this kick a delayed delivery of Speed and one future Initiate draw. Cost 4 respects the rule treating Rush Order as card-making.",
+      "playChoicesAndCounterplay": "Play it as a setup for future timing or current status payoffs; refreshing an existing token cannot manufacture another queued draw, and removal can cancel the unused delivery.",
+      "funAssessment": "The intentionally late air-mail delivery is readable and supports Haste decks.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-023",
+      "name": "Ceiling-Tile Knee",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "25427201adf8bec20c78ff4832add6e90ce9e8d0497f642fe99bfcde4f685265",
+      "currentRules": "On Hit: if you have half your maximum HP or less, draw 2 cards; then heal 1 HP. Once per turn.",
+      "currentCost": 6,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-023",
+        "name": "Ceiling-Tile Knee",
+        "file": "redesign/attacks/art/023-art-v1.png",
+        "rawSha256": "c395ab29137a8ec02c72c4ed838596a01b414924a01c236099ac3d26050fc3d2",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob raised knee, trailing leg and both fists are continuously connected with plausible wrist alignment.",
+            "styleAndCast": "Adult Bob face, iris-white eyes, angular gi and correct dummy face match approved identities/material.",
+            "alpha": "Both backgrounds remain clear around floating broken tile and actor; no cloudy halo.",
+            "framing": "Whole actor, both shoes, broken ceiling tile pieces and dummy stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/37-DDB-ATK-CORE-023.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The wounded On-Hit condition earns the larger two-card refill and one heal on a Rare Power-4 knee. Both the comeback gate and successful hit are meaningful.",
+      "playChoicesAndCounterplay": "At half HP or less, choose a High lane you can connect with; blocking the hit denies both draw and healing.",
+      "funAssessment": "A desperate ceiling-breaking payoff is an appropriate showpiece without a special resolver.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-024",
+      "name": "Revolving-Door Crescent",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "70c9ecb0de89d0cc993b6d97966e41fee435b3b4b5fcf2871f34462b7bb68b4d",
+      "currentRules": "After this Attack resolves: your next Attack this turn gets +2 Power on its first strike.",
+      "currentCost": 4,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-024",
+        "name": "Revolving-Door Crescent",
+        "file": "redesign/attacks/art/024-art-v1.png",
+        "rawSha256": "883021ac74464ac6363dec14fda24e307df2f4a96354e11edd1b3797481ee753",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Anonymous form's raised kick, supporting leg and both elbow joints are continuous; mitten hands match the form master.",
+            "styleAndCast": "Blank oval face, gray faceted gi and round-eyed dummy preserve cast construction; revolving door is layered card.",
+            "alpha": "Both real composites are clear between door, kick arc and target; only small foot/base contact shadows.",
+            "framing": "Complete form, curved ribbons, door and target with visible outer margins."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/01-DDB-ATK-CORE-024.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Any-zone Power 2 followed by +2 next-Attack Power gives the crescent a clean flexible setup role. Its bonus is deferred rather than extra immediate damage.",
+      "playChoicesAndCounterplay": "Choose a zone for the opener, then commit a separate Attack before Hide; holding too few Attacks wastes the setup.",
+      "funAssessment": "The revolving movement naturally carries into a follow-up, using one simple effect.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-025",
+      "name": "First Draft Jab",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a9dfe664bbf8a15e446baa05a1c4780746bbb2b58a32914abd321dd7282fc7e0",
+      "currentRules": "As you play this: if this is your first Attack this turn, draw 1 card. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-025",
+        "name": "First Draft Jab",
+        "file": "redesign/attacks/art/ddb-atk-core-025__art-v2.png",
+        "rawSha256": "98c06f79e91a91d00ef2169203b5f219357cafd23827fa1b28162db8144c7f57",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice upper pinch and lower sheet grip connect naturally; wrists and adult stance remain credible.",
+            "styleAndCast": "Alice master features/eyes and correct dummy face persist. Sketch is on a physical sheet; tear bead is a separate small prop detail.",
+            "alpha": "Actual light/dark exterior is clear around lifted paper corner, hands and impact wedges; no broad haze.",
+            "framing": "Entire actor, sketch sheet, lifted dummy corner and two small trays."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/38-DDB-ATK-CORE-025.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A Power-3 High opener that immediately draws is solid deckbuilding glue. Cost 4 correctly avoids pretending the player-controlled first-Attack condition makes cheap draw safe.",
+      "playChoicesAndCounterplay": "Lead with it for the card, or sacrifice that draw when another opener is more urgent; the opponent still defends its damage normally.",
+      "funAssessment": "Writing the first draft before following up produces an intuitive turn-building rhythm.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-026",
+      "name": "Folder-Tab Ridgehand",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "9bc6a339a2ac7105f7f42779cadb47f15c1e17ce4f6c4e1ff265793473769a85",
+      "currentRules": "After this Attack resolves: give the opponent 1 Laminate.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-026",
+        "name": "Folder-Tab Ridgehand",
+        "file": "redesign/attacks/art/026-art-v1.png",
+        "rawSha256": "a54f123b4fcdacf1d9a3532862877eaf57e467a73abd4879e5721df72687eb7f",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob flat striking hand and free guard hand attach naturally; grouped fingers and hidden thumb at contact are plausible.",
+            "styleAndCast": "Bob adult identity, white/iris eyes and correct dummy face persist; teal clipped tab and gi retain paper thickness/local folds.",
+            "alpha": "Both backgrounds are clear around tab, fingers and actor; low soft shadows remain beneath physical figure/stand.",
+            "framing": "Complete actor, tab, clips and dummy stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/39-DDB-ATK-CORE-026.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Applying Laminate after the strike avoids tearing the new token with this same hit. Its Speed/next-strike tradeoff gives the filing-tab attack a distinct control job.",
+      "playChoicesAndCounterplay": "Decide whether to leave the opponent restricted for their next attack or tear the sleeve with a later hit; cleanse and reapplication-lock rules provide answers.",
+      "funAssessment": "Marking a target for later attention works through the established status rather than custom paperwork.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-027",
+      "name": "Stapler Hammerfist",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "424cf509215ffaf80b941890a3394b904c503e169ceff59fdf57132760991a10",
+      "currentRules": "After this Attack resolves: give the opponent 1 Stapled, recording this strike's zone.",
+      "currentCost": 4,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-027",
+        "name": "Stapler Hammerfist",
+        "file": "redesign/attacks/art/ddb-atk-core-027__retained-art-v1.png",
+        "rawSha256": "2657478f866d7d9f78e12fbc856517dc232dacff51ed49bfdc13d8b90de252b2",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice hammerfist, free fist and wrists connect naturally; planted legs have plausible adult joints.",
+            "styleAndCast": "Adult Alice, correct dummy face, rust stapler and ivory paper stack match muted tactile geometry.",
+            "alpha": "Actual light/dark gaps around swing strips and stapler are clear; no cloud.",
+            "framing": "Complete actor, fists, stapler, oversized staple and dummy."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/40-DDB-ATK-CORE-027.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "An Any-zone Stapled applier lets the attacker choose which legal lane is recorded. The premium buys genuine flexibility over Cable-Management Sweep's fixed Low staple.",
+      "playChoicesAndCounterplay": "Choose a zone anticipating the opponent's available attacks; they can pay the discard escape or use a legal attack in that lane.",
+      "funAssessment": "The stapler binds the named lane with a concrete counter-choice.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-028",
+      "name": "Helmet Check",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4fafef2385a466d855ff853d793714e91c3b624043d723e1a2e1d661f6010dda",
+      "currentRules": "As you play this: if the opponent has an equipped Armor, this strike gets +2 Power.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-028",
+        "name": "Helmet Check",
+        "file": "redesign/attacks/art/028-art-v1.png",
+        "rawSha256": "5cfd9c3817de4c6e058bac07f4f7c53a19685327f8c39dcb1f9f3fb473dd6b3d",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob helmet-contact fist and open guard palm are connected. Alice two folder grips have plausible occluded thumbs; knees and feet remain natural.",
+            "styleAndCast": "Both adult identities and iris-white eye construction persist. Oversized helmet is a prop, not an enlarged head.",
+            "alpha": "Actual light/dark background stays clear around helmet and impact wedges; no haze.",
+            "framing": "Whole actors, helmet, paper safety stripe and folder."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/41-DDB-ATK-CORE-028.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Visible opposing Armor is a sensible safety-inspection gate for a High punch. A bonus against any equipped Armor is clearly broader than literal headgear, but the name/art need not diagram every clause.",
+      "playChoicesAndCounterplay": "Select an armored opponent for the Power-4 strike; an unarmored target denies the bonus and Guard still protects the High lane.",
+      "funAssessment": "Inspecting protective equipment is a fitting anti-loadout joke; no extra destruction rider is needed.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-029",
+      "name": "Binder-Ring Hook Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "afd641508765f2f5881aa2b44bd6c2e755c61757e7964e3e902d80e082a8968d",
+      "currentRules": "As you play this: if the opponent has an equipped Gear, this strike gets +2 Power.",
+      "currentCost": 5,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-029",
+        "name": "Binder-Ring Hook Kick",
+        "file": "redesign/attacks/art/029-art-v1.png",
+        "rawSha256": "869b60fc5dddcbaff0ce36e5374d67c2056e778e808cb1e169607b055e0ddaa7",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice high kicking leg and planted leg remain connected; all four visible guard hands have credible thumbs and wrists.",
+            "styleAndCast": "Both adult master identities persist. Bob has a broader open grin, while iris-white eyes and tactile folds remain; physical binder clip/pad fit style.",
+            "alpha": "Light/dark gaps through binder handle and around feet are clear; no pale cloud.",
+            "framing": "Complete actors, raised shoe, binder clip, pad and swing strips."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/42-DDB-ATK-CORE-029.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A stronger Low kick against opposing Gear is an understandable equipment-hunting card. It does not remove attachments despite the flavor joke, and that flavor is not operative rules text.",
+      "playChoicesAndCounterplay": "Prefer a Gear-equipped target; an opponent can remain without Gear or defend Low while retaining their equipment.",
+      "funAssessment": "The hook catching office attachments supports the theme without forcing a literal steal/disarm effect.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-030",
+      "name": "Callback Hook",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "9cfc42680269f5683e6a7a970f0768d55fcb9fd907ba35704e3aca099ac55a19",
+      "currentRules": "After this Attack resolves: return 1 Attack from your discard to your hand, if able. Once per turn.",
+      "currentCost": 5,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-030",
+        "name": "Callback Hook",
+        "file": "redesign/attacks/art/030-art-v1.png",
+        "rawSha256": "f34b405c05eaca3e668381c7d4f5d7d07b6a952f537c50630ec448dd6a0cc395",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob hook fist attaches to continuous forearm with plausible thumb curl; lower card grip and adult stance are natural.",
+            "styleAndCast": "Adult Bob identity persists. Dummy uses round eyes and a narrow red strip; telephone, coiled cord and paper swing arc retain tactile geometry.",
+            "alpha": "Actual light/dark air through phone coil and around arc is clear; no cloudy background.",
+            "framing": "Whole actor, phone, connected cord, marked sheet, tray and dummy stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/43-DDB-ATK-CORE-030.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Selected Attack recovery has immediate offensive utility in the same Yell, unlike a Defense recovered too early. Its once-per-turn limit and existing-discard requirement bound callbacks.",
+      "playChoicesAndCounterplay": "Choose a discarded attack suited to the present target; the current source is not a recovery target and extra copies share the catalog limit.",
+      "funAssessment": "Calling back with a reused attack is an expressive recursion hook that preserves the original concept.",
+      "balanceHypothesis": "Different Attack-recovery catalogs can each trigger once, so test cross-catalog chaining and replay value. Finite per-catalog limits mean this is not evidence of an infinite loop.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-031",
+      "name": "Desk-Clearing Elbow",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "73cadf0b0da56fba5b6e01ea1df507eb11a40f510cb73242451a672b355aa970",
+      "currentRules": "As you play this: if you have 1 or fewer cards in hand, this strike gets +2 Power. After this Attack resolves: give the opponent 1 Crumpled.",
+      "currentCost": 5,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-031",
+        "name": "Desk-Clearing Elbow",
+        "file": "redesign/attacks/art/ddb-atk-core-031__art-v3.png",
+        "rawSha256": "e5cedaa7c1e6eec83e71bd31b67969dfc53845cd6052873296b3c231741ade36",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice elbow-strike fist, free guard hand and wrists attach naturally; planted adult stance is continuous.",
+            "styleAndCast": "Alice master face/eyes, folded gi and correct dummy face persist. Flying folders and pencils remain physical props.",
+            "alpha": "Actual light/dark gaps around paper swing strips, folders and functional desk are clear; dark shadows remain local to feet/desk/stand.",
+            "framing": "Complete actor, three folders, pencil cup, desk and dummy."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/44-DDB-ATK-CORE-031.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The nearly-empty-hand Power bonus makes the desk-clearing elbow a deliberate late-sequence attack. Applying Crumpled afterward provides a later opening rather than incorrectly testing a consumed stack On Hit.",
+      "playChoicesAndCounterplay": "Spend down to one or fewer cards at declaration for Power 4, then consider whether another attacker can exploit the new crease; a Block still prevents strike damage.",
+      "funAssessment": "Clearing desk space to swing is a readable finisher challenge, and its Rare hook comes from the two-stage plan.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-032",
+      "name": "In-Tray Crescent",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "93f0c446ba9181434de0b7167e7453a93574e3140de02a67a0b3ea8650828839",
+      "currentRules": "After this Attack resolves: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-032",
+        "name": "In-Tray Crescent",
+        "file": "redesign/attacks/art/032-art-v1.png",
+        "rawSha256": "b3add396ca4ff908f920a9ac13a32fed1a042927b115b88b121b96feed763a10",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice high crescent-kick leg joins naturally at hip/knee. Raised envelope pinch and free palm connect to aligned forearms.",
+            "styleAndCast": "Adult Alice identity, white/iris eyes and angular gi persist; paper swing arc and tray stand match tactile materials.",
+            "alpha": "Actual light/dark air within broad arc and under tray is clear; no cloudy field.",
+            "framing": "Complete actor, high shoe, envelope, full swing arc and tray stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/45-DDB-ATK-CORE-032.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A bounded top-three Kata search gives the incoming tray a specific setup role with a real miss chance. Revealing the chosen card and bottoming the rest are explicit.",
+      "playChoicesAndCounterplay": "Choose whether to take an available Kata and how to order the remainder; no reshuffle means a nearly empty deck reduces its reach.",
+      "funAssessment": "Finding the right drill in incoming paperwork supports planning without an unrestricted tutor.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-033",
+      "name": "Under-Desk Knee",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "6ef6c9df27f415569af6c782169081b5a69a0517683cda9292e83f5c794aa1d4",
+      "currentRules": "After this Attack resolves: give the opponent 1 Scorch.",
+      "currentCost": 5,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-033",
+        "name": "Under-Desk Knee",
+        "file": "redesign/attacks/art/ddb-atk-core-033__art-v2.png",
+        "rawSha256": "17703e83b57a0578c04d29e23bd2f121d4049369bcab1017ccdeabc372e25b2d",
+        "status": "hold",
+        "review": {
+          "status": "hold",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "HOLD: native open release hand shows two extended finger forms plus thumb; remaining digits are neither distinctly curled nor clearly occluded. It reads as a simplified three-digit claw.",
+            "styleAndCast": "Bob adult identity, iris-white eyes and folded gi remain. Correct dummy face and physical desk/pad retain tactile style.",
+            "alpha": "Actual light/dark air around released envelope and hand is clean; no haze.",
+            "framing": "Whole actor, raised knee, desk, envelope/tray and dummy. Problem hand is exposed and needs clearer anatomy."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/46-DDB-ATK-CORE-033.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A Power-3 Low knee with guaranteed post-strike Scorch is a straightforward burn seed. Scorch's two-Honor duration and Laminate interaction distinguish it from Ink Blot.",
+      "playChoicesAndCounterplay": "The opponent can defend the knee's immediate damage, cleanse before ticks, or remove the fight's time horizon through aggression.",
+      "funAssessment": "The under-desk heat joke does not need an elaborate literal furnace diagram; a simple burn rider fits.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-034",
+      "name": "Letter-Opener Chop",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c08fa3fed42c1f36042cb4829a03ec68edbf0a049f5ad4cc8deb9220f1a59c77",
+      "currentRules": "As you play this: remove 1 Barrier from the opponent. After this Attack resolves: give the opponent 1 Paper Cut.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-034",
+        "name": "Letter-Opener Chop",
+        "file": "redesign/attacks/art/034-art-v1.png",
+        "rawSha256": "9139a773fc5cb76e1ecef61af950b6b122b3099510a36cacdb488d19d1f09f29",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice flat knife-edge hand and free guard hand connect naturally; grouped fingers and tucked thumb are plausible at side-on angle.",
+            "styleAndCast": "Adult Alice identity and correct dummy face persist. Gold paper opener and split sealed envelopes retain angular tactile layering.",
+            "alpha": "Both backgrounds are clear between split envelopes and opener; no diffuse haze.",
+            "framing": "Complete actor, opener, envelope pieces and dummy stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/47-DDB-ATK-CORE-034.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The letter opener removes one Barrier before damage and leaves Paper Cut after resolution. That timing makes both halves useful and distinct from Three-Hole Breach's full-cap removal.",
+      "playChoicesAndCounterplay": "Choose between cracking a small shield and preserving other attacks; Guard/Armor still defend damage, while future Attack plays must face the cut.",
+      "funAssessment": "Opening an envelope and getting a paper cut is a compact two-part theme.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-035",
+      "name": "Expense-Report Body Shot",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "537c1a542be0396a6925ab1b28a425bc1e6691c58661f2ca71fc5eb911d17d20",
+      "currentRules": "On Hit: if the opponent has permanent Equipment, gain 2 Focus. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-035",
+        "name": "Expense-Report Body Shot",
+        "file": "redesign/attacks/art/035-art-v1.png",
+        "rawSha256": "bb02bac4d3cf4bf488f899cc74eea4666f5e99dcf14003e6d70c38744e2dafab",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob punch fist and receipt pinch connect to credible wrists; crouched adult stance is natural.",
+            "styleAndCast": "Bob master face/eyes and correct dummy face persist. Folded paper helmet, receipts and rust/ivory gi match tactile style.",
+            "alpha": "Actual light/dark receipt detail shows a tight pale edge fringe, not a broad cloud. Surrounding air remains clean; shadows stay adjacent to physical props.",
+            "framing": "Complete helmet receipt, hand receipt, lower clipped receipt, actor and dummy stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/48-DDB-ATK-CORE-035.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Equipment-dependent On-Hit Focus gives the expense report a targeted economy role. Its higher Power and stronger condition distinguish it from the cheaper Loading-Dock Lunge.",
+      "playChoicesAndCounterplay": "Attack an equipped opponent and connect to claim the two Focus; a matching Defense denies the reimbursement and unequipped opponents deny the condition.",
+      "funAssessment": "Getting reimbursed for hitting stocked inventory is apt office absurdity with visible requirements.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-036",
+      "name": "Loading-Dock Lunge",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a38200b83a1a4e3c5bf9f171dee0338658300bbf6e7970b5a32ab9e1eb424c9a",
+      "currentRules": "On Hit: gain 2 Focus. Once per turn.",
+      "currentCost": 3,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-036",
+        "name": "Loading-Dock Lunge",
+        "file": "redesign/full-library/art/ddb-atk-core-036__art-v2.png",
+        "rawSha256": "0a07cc42a96d7b66d8d0a6835b1177806919dd768ece9e758408d9483b1d69ee",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-production-repairs-03-results.json",
+          "findings": [
+            "Exact old-target comparison preserves Alice lunge, two top-handle grips, rust tool, original crate/packing paper, existing crate pictogram and foreground checklist marks, dummy and impact wedges. No new text or pictogram was introduced.",
+            "Actual corrected dark/light panels show clean negative space around the checklist instead of diffuse bloom, retaining a tight physical edge shadow. Adult face/eyes, angular costume, full framing and hand connections remain faithful."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-production-repairs-03/DDB-ATK-CORE-036-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Power 2 plus two Focus on Hit is a clear combat-funded purchasing card. Its risk/reward differs from Refundable Elbow's smaller guaranteed return.",
+      "playChoicesAndCounterplay": "Choose a Mid target likely to take damage; a Block removes the entire bonus, so using the attack is also an economy gamble.",
+      "funAssessment": "A successful delivery paying the budget supports an accessible simple economy role.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-037",
+      "name": "Mall Ninja Flying Side Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "24428b092f9c5bb480ebdde1154df3b630c1b3326f90346f44a962ec59e66769",
+      "currentRules": "As you play this: if you have an equipped Weapon, this strike gets +2 Power.",
+      "currentCost": 5,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-037",
+        "name": "Mall Ninja Flying Side Kick",
+        "file": "redesign/attacks/art/037-art-v1.png",
+        "rawSha256": "439f32c964988095d0adbec74afeef22cc0bd5bd3dc8e71256132837cddd8e2f",
+        "status": "hold",
+        "review": {
+          "status": "hold",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob two ruler grips and both airborne legs connect naturally; wrists and thumb placement are plausible.",
+            "styleAndCast": "HOLD: dummy has half-lidded semicircle eyes with horizontal lids instead of round punched master eyes. Bob remains recognizable but has a broad open grin.",
+            "alpha": "Actual light/dark background remains largely clear; slight rim softness appears at tag/ruler edges without a broad cloudy field.",
+            "framing": "Full actor, ruler, tied tag and dummy stand. The isolated low soft shadow is bounded rather than a filled floor plane."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/50-DDB-ATK-CORE-037.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "An equipped Weapon giving the mall kick extra confidence is an intuitive loadout payoff. Reusing a simple +2 Power gate is valid because deckbuilding around self-equipment differs from hunting opposing Gear.",
+      "playChoicesAndCounterplay": "Acquire and equip a Weapon before expecting Power 5; losing the loadout removes the bonus, and Low Guard remains relevant.",
+      "funAssessment": "The kiosk-certified ninja joke is expressed by reliance on purchased equipment.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-038",
+      "name": "Out-Tray Crescent",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "5039a188d8e4cfe9950a7452be611b987902dd0c727db334ca451f615449d3ec",
+      "currentRules": "After this Attack resolves: return 1 Kata from your discard to your hand, if able. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-038",
+        "name": "Out-Tray Crescent",
+        "file": "redesign/attacks/art/038-art-v1.png",
+        "rawSha256": "98c1e4018ef884dee048812d97d7fd2db2a27365f1d7f1f5e2f1cea167678199",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice high kick, guard and document pinch have continuous adult joints; occluded grip digits are plausible.",
+            "styleAndCast": "Alice master face, white/iris eyes and angular teal/ivory gi preserved.",
+            "alpha": "Light/dark air inside swing arc and between trays is clean; shadows remain near props/shoe.",
+            "framing": "Whole raised shoe, card, trays and arc."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/01-DDB-ATK-CORE-038.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Recovering a Kata into the current Yell allows immediate training/setup or economy use. This is a concrete recycling role, not a requirement to invent a unique verb for every crescent.",
+      "playChoicesAndCounterplay": "Select a useful Kata already in discard, then decide when to replay it; no eligible discard means no card created and the catalog limit bounds recursion.",
+      "funAssessment": "Outgoing paperwork becoming another drill is a satisfying reuse pattern.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-039",
+      "name": "Overhead Allocation",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3a442de7996bf45d3df662bc870670145e8ab48fd8896a8d76d1215e39236998",
+      "currentRules": "As you play this: choose one: gain 2 Focus; or this strike gets +2 Power. Once per turn.",
+      "currentCost": 6,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-039",
+        "name": "Overhead Allocation",
+        "file": "redesign/attacks/art/039-art-v1.png",
+        "rawSha256": "ddf6281cd7a17c35d3dbca4ae793ff5720e60fe1ce17a7c6532df7835a455540",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "This is an intentional larger allocation card rather than a needless duplicate: +2 Focus versus +2 Power on a Power-3 attack creates a larger economy/burst commitment at cost 6.",
+      "playChoicesAndCounterplay": "Commit a bigger purchase to get stronger mode leverage; choosing economy forgoes Power 5, and all copies share the renewable-choice limit.",
+      "funAssessment": "The exaggerated overhead budget supports a bigger swing while remaining readable.",
+      "balanceHypothesis": "Retain the source Rare tier provisionally; compare actual buy/play rates against Budget-Cut Backfist before changing rarity or adding complexity.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-040",
+      "name": "Overtime Open-Palm",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "e10f07eb952845417c5077eca30c417cac9bfb35d96b681fdbaf6c62887ec3b3",
+      "currentRules": "On Hit: if you have no cards in hand, draw 2 cards; then gain 1 Focus. Once per turn.",
+      "currentCost": 5,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-040",
+        "name": "Overtime Open-Palm",
+        "file": "redesign/attacks/art/040-art-v1.png",
+        "rawSha256": "e7bc4e5a557adb260978d14a33db1bca733e497ef7a0ea463a34a8c9be3d483e",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice extended palm and free fist attach naturally; four long fingers and tucked thumb read at contact.",
+            "styleAndCast": "Adult Alice retained; excited open mouth is pose-specific, with iris-white eyes and angular gi. Dummy face matches master.",
+            "alpha": "Actual light/dark gaps around paper feed and body are clean.",
+            "framing": "Whole actor, dummy, spring feeder and tray."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/02-DDB-ATK-CORE-040.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The printed On-Hit empty-hand clause reads as current hand state, while its program names handSizeAtDeclaration and the source weakness says declaration. Clarify that timing so an intervening reaction cannot produce two reasonable readings.",
+      "playChoicesAndCounterplay": "Play it as the last card to prepare the two-card refill; the opponent can Block the High strike to deny draw and Focus. The intended hand-state check should remain the declared snapshot.",
+      "funAssessment": "Overtime unexpectedly delivering two more assignments is a strong comeback/last-card payoff; it needs precise wording rather than a new mechanic.",
+      "proposedReplacement": {
+        "rules": "On Hit: if you had no other cards in hand when you declared this Attack, draw 2 cards; then gain 1 Focus. Once per turn."
+      },
+      "compatibilityAssessment": "Text-only patch expresses the existing handSizeAtDeclaration program; abilities, effectProgram, cost 5, art and flavor remain unchanged. Parent should confirm interpreter snapshot semantics and apply the same generic wording rule wherever this predicate occurs, not a single-card resolver.",
+      "balanceHypothesis": "No numerical rebalance proposed. A reaction that changes hand size between declaration and Hit is the targeted behavioral/wording test; this review has not run it.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-041",
+      "name": "Severance Palm",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "59cf1eae13f42b5fea89ac32552d6d54686b3dccd7225f798ddcbb130abe9233",
+      "currentRules": "After this Attack resolves: you may destroy up to 1 Junk from your hand.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-041",
+        "name": "Severance Palm",
+        "file": "redesign/attacks/art/041-art-v1.png",
+        "rawSha256": "c1c76851886c63d4eadd82169be9e2406c5dd31f15b8ad1a18a6cbf5f3edc5ec",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Permanent removal of one Junk from hand is a clear deck-thinning severance. It uses the shared destroyJunk action and does not incorrectly award discard Focus.",
+      "playChoicesAndCounterplay": "Keep a Bad Habit to shred for long-term deck quality or use the core Bad Habit discard rule for immediate Focus; no Junk in hand means the thinning rider is unavailable.",
+      "funAssessment": "Choosing whether to accept severance now or retain short-term buying power makes a simple effect interesting.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-042",
+      "name": "Pop-Up Roundhouse",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b6069ce482785aeb41f22afe405705f974810ebc6b29f9c673d0c3d1e331d2dc",
+      "currentRules": "After this Attack resolves: give the opponent 2 Ink Blot.",
+      "currentCost": 5,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-042",
+        "name": "Pop-Up Roundhouse",
+        "file": "redesign/attacks/art/ddb-atk-core-042__art-v2.png",
+        "rawSha256": "a565b660424b2e4caa47588c64804617bb77d1373547915fd6b72a6847291ddc",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice two fists and kicking leg connect naturally; lower body intentionally hidden inside physical sign pocket.",
+            "styleAndCast": "Alice adult face/iris eyes and correct dummy retain approved cardstock depth.",
+            "alpha": "Light/dark air around kick, hinge and frame is clear.",
+            "framing": "Complete sandwich-board frame, raised lid, shoe and dummy."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/03-DDB-ATK-CORE-042.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Two post-strike Ink Blot stacks are a larger poison seed at an appropriately larger acquisition commitment than Notarized Palm. The same primitive is useful at multiple scales.",
+      "playChoicesAndCounterplay": "Guard can stop immediate Mid damage but not the reopening ink; cleanse, cap management and the remaining Honor horizon affect its value.",
+      "funAssessment": "A pop-up that reappears as delayed poison is a fitting, easy-to-read annoyance.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-043",
+      "name": "Punch-Clock Uppercut",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "acb7e0b690e2adc93c38de4117975f686ded7bf9b70be605db0c41827764c344",
+      "currentRules": "After this Attack resolves: give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-043",
+        "name": "Punch-Clock Uppercut",
+        "file": "redesign/attacks/art/ddb-atk-core-043__art-v2.png",
+        "rawSha256": "c9c9a3630468dd0e8e42b694da2da3e943f794ace9b24686ba277c30e41300c8",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Scorch plus +1 next-Attack Power makes this uppercut a combo setup, whereas Under-Desk Knee invests in its own larger printed strike. That distinction is sufficient.",
+      "playChoicesAndCounterplay": "Plan a follow-up before playing it; if no further Attack is available the queued Power expires, and burn can be cleansed.",
+      "funAssessment": "Clocking in for another shift has a concrete follow-through payoff.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-044",
+      "name": "Clarification Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "512d9fad11509700b0a38b5215136bafbc8ac9ea003c9254f2f743123d67fc1c",
+      "currentRules": "As you play this: choose one: draw 1 card; or give the opponent 1 Stapled, recording this strike's zone. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-044",
+        "name": "Clarification Kick",
+        "file": "redesign/attacks/art/044-art-v1.png",
+        "rawSha256": "ccdaa4e320475293b4f4dd2b60aedc80ba2a1c44413f4a0e7d45b9f5cce7fbba",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The draw-versus-recorded-zone staple choice gives this Any kick a useful hand-flow/control decision. Cost 4 accommodates the unconditional draw option.",
+      "playChoicesAndCounterplay": "Choose a needed card or bind a strategically chosen lane before the strike; the opponent can remove Stapled normally, while Guard still answers damage.",
+      "funAssessment": "Clarifying which lane matters through a visible choice fits the joke without deception rules.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-045",
+      "name": "Carbon-Back Straight",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "14f26ed6d89530a5a5650fb3af40dfcaeba534cf1693f972fb3d35b4d9c41795",
+      "currentRules": "After this Attack resolves: if this is your 2nd or later Attack this turn, return 1 Attack from your discard to your hand, if able. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-045",
+        "name": "Carbon-Back Straight",
+        "file": "redesign/attacks/art/045-art-v1.png",
+        "rawSha256": "2204f6a7f688661bb8f9dbeaa1d0024c25eaefe427225999fe713af5c8f74d88",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Conditional Attack recovery makes the carbon copy a cheaper, weaker follow-up relative to Callback Hook. It recovers an existing card rather than copying stats or text.",
+      "playChoicesAndCounterplay": "Play another actual Attack first and keep an eligible Attack in discard; choose a follow-up that fits the target, with once-per-catalog limits preventing unrestricted repeats.",
+      "funAssessment": "The retained original producing another punching copy is an expressive shared-recursion use.",
+      "balanceHypothesis": "Test cross-catalog recovery chains together with Callback Hook; each separate catalog is once per turn, but their combined throughput is not demonstrated by isolated text inspection.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-046",
+      "name": "Return-Address Thrust",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "2766c7bc0547083b93c33c56ace39d78d9d7e86322226ee3dff87f12ed90ecce",
+      "currentRules": "As you play this: remove 1 Ink Blot from yourself. After this Attack resolves: give the opponent 1 Ink Blot.",
+      "currentCost": 3,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-046",
+        "name": "Return-Address Thrust",
+        "file": "redesign/attacks/art/ddb-atk-core-046__art-v2.png",
+        "rawSha256": "99428d54c915b095db6830973a3c0a045deffb05f36264087a88f7d721e4bda5",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice kick, planted leg, guard palm and card pinch remain continuous and plausible.",
+            "styleAndCast": "Adult Alice and approved dummy eyes/strip preserved; scuffs stay on physical props.",
+            "alpha": "Both backgrounds clear around card, kick and tray; no haze.",
+            "framing": "Complete actor, arrow-marked card, tray and dummy."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/04-DDB-ATK-CORE-046.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Independent removal of one own Ink Blot and application of one opposing Ink Blot captures return-to-sender without a special transfer resolver. Power 1 pays for the flexible cleanse.",
+      "playChoicesAndCounterplay": "Use it while poisoned for the best exchange, or as a modest poison seed when clean; normal status caps/decay and cleansing still apply.",
+      "funAssessment": "Returning unwanted baggage is a satisfying two-clause joke with no memory tracking.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-047",
+      "name": "Receipt-Roll Jab",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "dec99f3ddb5721072db66e299c39070bf28676a1af472fb963fb9896623ee65a",
+      "currentRules": "On Hit: gain 1 Focus. Once per turn.",
+      "currentCost": 2,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-047",
+        "name": "Receipt-Roll Jab",
+        "file": "redesign/attacks/art/047-art-v1.png",
+        "rawSha256": "5b41ec7e474a71019ec420bf58feb841ba9e5332e961053357ce70693ea35761",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "A cost-2 Power-1 High jab with one Focus on Hit is a valid simple economy entry card. It is not required to match larger economy attacks' output or carry a unique rider.",
+      "playChoicesAndCounterplay": "Buy it cheaply and seek an exposed High lane; a small Guard can deny the bonus, and repeats share the turn limit.",
+      "funAssessment": "Retaining a small receipt after a small successful impact is approachable and supports synergy.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-048",
+      "name": "Refundable Elbow",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "27841769bd2604b67841ec44c869112a96c061fd4023a90b28a628c5a8220501",
+      "currentRules": "After this Attack resolves: gain 1 Focus. Once per turn.",
+      "currentCost": 3,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-048",
+        "name": "Refundable Elbow",
+        "file": "redesign/attacks/art/048-art-v1.png",
+        "rawSha256": "d1960c10647cc3a514ee6cd2dff8d7df8fcbabe2100807ce1a0e1aba9d3fbe4f",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "A smaller guaranteed Focus return trades upside for reliability compared with Loading-Dock Lunge. Power 2 and cost 3 give this refund a clear economy baseline.",
+      "playChoicesAndCounterplay": "Accept lower income that survives a Block or choose riskier Hit-based economy cards; the limited rider cannot be farmed across copies that turn.",
+      "funAssessment": "The refund joke remains understandable even though flavor is not a literal condition on whether damage landed.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-049",
+      "name": "Reverse-Charge Punch",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "fdcf0992099dfa2d0c5e102e70a975a52e7fc7f757553ca68511130af17e3df3",
+      "currentRules": "As you play this: give the opponent 1 Denied; then gain 1 Focus. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-049",
+        "name": "Reverse-Charge Punch",
+        "file": "redesign/attacks/art/049-art-v1.png",
+        "rawSha256": "8448bbc055f0bb62df8a1d9ab7c7e90e908221e1fa963b2e4fe45d5e21a64760",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Denied for them and bonus Focus for you expresses reverse charging using independent shared effects. It is not a literal transfer and works even when they have no Focus to lose.",
+      "playChoicesAndCounterplay": "Play it before shopping to secure the point; the opponent can choose the printed gain Denied consumes, cleanse it, or use bonus Focus.",
+      "funAssessment": "Billing another department while funding your own punch is a compact, coherent economic swing.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-050",
+      "name": "Circular Memo Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "bd3108da10a65a00e4c7eef6f6f46e9f5a28c1102ca21e9c8dbe61c98af738a0",
+      "currentRules": "After this Attack resolves: draw 1 card; then discard 1 card if able. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-ATK-CORE-050",
+        "name": "Circular Memo Kick",
+        "file": "redesign/attacks/art/050-art-v1.png",
+        "rawSha256": "eb7db902ed52de052c6f00a0428270b564d5d09c28c2957841edcdf7202480c4",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice high side kick and planted leg connect naturally; free guard and foreshortened presenting palm have plausible digits.",
+            "styleAndCast": "Adult Alice identity, iris-white eyes, angular teal/ivory gi and correct dummy face remain.",
+            "alpha": "Actual light/dark air within circular physical arrow and around flying sheets is clear; no broad cloud.",
+            "framing": "Whole Alice, kick, circular paper path, tray and dummy stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/05-DDB-ATK-CORE-050.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Draw-then-discard is informed filtering, unlike Blind-Copy Backfist's discard-first gamble. Any-zone flexibility and reliable post-strike resolution justify a separate cycling role.",
+      "playChoicesAndCounterplay": "See the drawn card before selecting the outgoing one; it improves selection rather than net hand size, and Guard still answers the strike.",
+      "funAssessment": "Recirculating a memo is a natural, enjoyable hand-selection action without bespoke copying.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    }
+  ]
+}

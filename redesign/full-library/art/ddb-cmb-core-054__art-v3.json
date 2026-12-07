@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-CMB-CORE-054",
+  "name": "Wrong Door, Right Elbow",
+  "file": "ddb-cmb-core-054__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-cmb-core-054__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Remove ONLY the full unrequested ALICE observer atLEFT including her hair, face, ivory/teal clothing, arms/hands/legs, wornbluekneepad and attached shadow. Empty area becomes genuinely transparent. Preserve the EXACT Bob atRIGHT, his old adult angular face/hair/rustgi and existing elbow/envelope retrieval pose, natural connected anatomy, both mail slots with one open lid, existing red envelopes, correctly faced square paper dummy/accordionbody/post/base and Bob's action wedges. Do not change Bob identity/materials or add replacementactors, extra limbs, props, labels or scenery. Keep complete landscape4:3 cutout and local physical shadows only.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-2dab8e5d-9851-44f8-a4f9-893ba709410d.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

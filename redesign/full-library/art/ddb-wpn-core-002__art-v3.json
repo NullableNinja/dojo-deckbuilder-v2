@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-WPN-CORE-002",
+  "name": "Telescoping Presentation Pointer",
+  "file": "ddb-wpn-core-002__art-v3.png",
+  "references": [
+    "redesign/weapons/art/ddb-wpn-core-002__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Make ONE surgical cleanup: remove the small soft WHITE BLOB protruding outside the upper ivory cylindrical pointer edge immediately behind the BLUE practice sheet near its top. Restore genuine transparent exterior there, preserving the actual pointer cylinder, blue sheet, brass shaft, Form body/face/mitten grips, trailing head ribbons, rust curved arrow, waiting red form/tray, original positions/color/material and every other pixel as closely as possible. No other creative changes. Keep exact Paper-Fu angular cardstock construction and alpha. Entire4:3 landscape scene, no text/UI/frame, no atmospheric haze or new props.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-b8e99dad-5b76-4ea0-8316-5b8fd25dcbe8.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

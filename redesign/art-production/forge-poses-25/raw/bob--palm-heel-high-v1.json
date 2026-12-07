@@ -1,0 +1,77 @@
+{
+  "id": "ILL-BOB--palm-heel-high",
+  "actor": "bob",
+  "pose": "palm-heel-high",
+  "name": "Rising palm-heel strike",
+  "index": 20,
+  "file": "bob--palm-heel-high-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/bob--palm-heel-high-v1.png",
+  "sourceReference": "app/assets/forge/actors/bob/punch-high.png",
+  "references": [
+    "app/assets/forge/actors/bob/punch-high.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE independent reusable Paper-Fu Card Forge transparent static pose, NOT a scene, card, sprite sheet or animation strip. Change only pose from supplied approved actor PNG; retain EXACT adult head/body scale, face/costume identity and faceted layered cardstock/felt material. Crisp angular Material geometry, restrained grain, muted ivory/slate-teal/rust/navy, heavy LOCAL fold/contact shadows. No chibi, toy/plastic, rounded doll redesign. Match slight three-quarter right-facing camera unless pose says otherwise. EXACTLY ONE actor only, complete connected silhouette. Genuine alpha-zero background, no atmospheric bloom, checker patterns, stage, ground or floor shadow, scenery, text/UI, labels, watermark, impact symbols, speed marks or duplicate limbs/figures. No weapons or separate props. Frame: landscape 4:3, requested1536x1152 canvas; keep natural body units of current Forge PNG. Upright height about1000px, standing soles near y1080; crouched/seated/fallen poses stay naturally shorter at SAME body scale, never enlarge heads. Center horizontally with generous clear margins, all hair/hands/feet or dummy base inside. Parent standard exporter preserves/contains full raw without cropping/upscaling on1536x1152 and derives alpha-bound bottom-center anchor. BOB LOCK: PRIMARY is image1 actual approved BOB-ONLY Forge sprite; image2 confirmed OLD007 is dominant old-card material/face reference. Preserve old angular cheek/jaw, swept chestnut hair silhouette, broad adult shoulders/body/head scale, natural hand size, white-and-brown-iris eyes, faceted rust gi, ivory belt/navy trousers. OLD002 is QA-only and NOT a generation input. Do not inherit dummy, chair, cup, arrow or any scene props from image2. Bob only; no Alice cameo or other character. ANATOMY: exactly two connected arms/two legs. Natural shoulders/elbows, neutral wrists, four fingers plus opposed thumb per human hand, correct thumb sides and plausible joints. Closed fists are acceptable where specified; no three-prong exposed hands. Identity: Broad stocky adult man, warm light-tan skin, short wavy chestnut hair, clean-shaven face, brick-red gi, navy trousers, plain ivory sash, charcoal shoes. NEW POSE: Compact short stance, rear open palm drives diagonally upward to forehead height toward screen-right, lead fist guards ribs. Full palm has four fingers and one opposed thumb, neutral wrist. Dedup distinction from existing punch-high/lunge: Different open-palm diagonal contact and compact footwork; not horizontal fist punch or long chest-height lunge. No existing pose repaint or horizontal-flip duplicate.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Pilot queued",
+  "pilot": true,
+  "nearestExistingPoseIds": [
+    "punch-high",
+    "lunge"
+  ],
+  "dedupDifference": "Different open-palm diagonal contact and compact footwork; not horizontal fist punch or long chest-height lunge.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-6708bda2-979c-4c7e-b8ed-63459f9c64c7.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/bob/punch-high.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-07T21:52:07.872Z",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "1d72f705434e1ab2dbfb7490c28bff1a055c6dae09eeba5cecefa8a5b63d784a",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      326,
+      39,
+      1133,
+      1056
+    ],
+    "nativeMargins": {
+      "left": 326,
+      "top": 39,
+      "right": 315,
+      "bottom": 30
+    },
+    "sourceEdgeAttention": false
+  },
+  "reviewProofs": {
+    "light": "redesign/art-production/forge-poses-25/proofs/bob--palm-heel-high-v1--1d72f705434e-light.png",
+    "dark": "redesign/art-production/forge-poses-25/proofs/bob--palm-heel-high-v1--1d72f705434e-dark.png",
+    "pair": "redesign/art-production/forge-poses-25/proofs/bob--palm-heel-high-v1--1d72f705434e-pair.png"
+  },
+  "proofMethod": "Pillow actual raw RGBA alpha_composite at native size; pair viewing resize. No creative edits or self-approval."
+}

@@ -1,0 +1,570 @@
+{
+  "afterReviewReproduction": true,
+  "createdAt": "2026-12-07T21:52:54.655237+00:00",
+  "colors": {
+    "light": "#ffffff",
+    "dark": "#0e1e2f"
+  },
+  "sourceSnapshotSha256": "7799c853b7a46c8554a7e36da53a1cc335c2f8ec77f0d8c3ee073cbd21fcddfd",
+  "proofCount": 62,
+  "artifacts": [
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-011-v2-11db866cc234-light.png",
+      "sha256": "6bd7887b50e91dd1b31d1a2c50ba8ae94700884dc4f123d954703d5c82f68c08",
+      "pixelSha256": "f2e416a4731b570108bcb5bf46f37ba912c8a7c91fad12234c6909ff4924e706",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-011-v2-11db866cc234-dark.png",
+      "sha256": "e569b98e10486a890bba1c300c90fd30212d8513bc53fab26e77fac6bb3e5399",
+      "pixelSha256": "50781cc909d05518aed0bb9c8bf0a1a52f5b834a28bbbb6691ef81a89b83cfcc",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-011-v2-11db866cc234-pair.png",
+      "sha256": "7d0c08e0e8e9bcfac52611758353dace7d031689e517b7ca092d5d43c03c5711",
+      "pixelSha256": "0cf98fa609d7af97a37093676219f9029395a760c3fc03eb86be38864c205088",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-012-v2-d911c03f23e1-light.png",
+      "sha256": "449a0681718e0864856d67ca4643d2d8bf20c4da5bc0260094c890166a09abb8",
+      "pixelSha256": "d6bbc6e240b6b8b81c7e782cc819cac852e785ad39ed17d2ca567827f4adf00a",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-012-v2-d911c03f23e1-dark.png",
+      "sha256": "6abefb7f694dec6f09b6571531c1ed28bd5dff21ff9bd6879340831a5069e822",
+      "pixelSha256": "ee5e1ef42f86ba7dee96e15f9b5569c846b964d1bdf80f28219ef987ffdbd642",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-012-v2-d911c03f23e1-pair.png",
+      "sha256": "5481140ad53cc26161970f4e551e6cb45346b8dcfb4404790357cc6801baea3d",
+      "pixelSha256": "c77bb7aef5c120d1f8655c400dc5be04e4a34ad2193db07e66d5f38173823a15",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-013-v2-5cecb1bc8ee0-light.png",
+      "sha256": "5c9c460ea53ac8850f183e013e120e75c4cce4a060598c985fede85a137a65d1",
+      "pixelSha256": "a9e6eb228dd4c2fbdac8d88ef6a862b45b902d68f0a4721902cf569dcf4836b2",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-013-v2-5cecb1bc8ee0-dark.png",
+      "sha256": "07ce045747702036c4c8042df6d8ca72f2afd202c50d4373d161b9e023ff1f3f",
+      "pixelSha256": "34da00f8be71c45c644b4b1b1b675c1613496961f66c36340bb5690937ee49cb",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-013-v2-5cecb1bc8ee0-pair.png",
+      "sha256": "6412d3c690066d8430c92fec07a93040caee1f3025e6a1b86d5c8a264b9327ce",
+      "pixelSha256": "e23ac2aeb8dbc54a4050cf807d2139ceab60534e5dfcbc88ee195fa36b908fea",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-014-v2-2f78be602369-light.png",
+      "sha256": "c07663d3e6f47da094b4566a382d1c746f4be4ac90b2098e5663a6f192c28523",
+      "pixelSha256": "896650b0400537a3dfbf1ef3c229ee4cafaab05fc14ecf925358a5b364a5d47c",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-014-v2-2f78be602369-dark.png",
+      "sha256": "442f65c2a37be76ffeb77d9e8e1aada77fe53e7b8b0019247a930dcf80cc5ae0",
+      "pixelSha256": "7a5602e6ed1f15cbfb1a977a36781b508517c46d9a5424d41e5ae5e2ef5ffae6",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-014-v2-2f78be602369-pair.png",
+      "sha256": "95439b4d72ace63f673f4c0b77fccb234bb6d8ea66891ec2a2617b91b33ec090",
+      "pixelSha256": "4b413edd0333436bee468cb4d642e829e2b59c17b3a4f0413072ce9359adc3c3",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-015-v2-bfa37f044b0b-light.png",
+      "sha256": "8afd25f084c45cb7dae530e23358ebeeebff24ed18bd3cbe0b426c8429074a39",
+      "pixelSha256": "e49e21b24bcdec0075dd4331f45aea38f779f2e43e7b6b7ae984857f824dbab6",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-015-v2-bfa37f044b0b-dark.png",
+      "sha256": "0e2b20b5a79f29e281e9b7faa29f23c94988b73c2765e9f06cc6b874a40ac080",
+      "pixelSha256": "cf26330614ab954a0e1928e50a7dcae26e033522050896d7320bce2523d0637f",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-015-v2-bfa37f044b0b-pair.png",
+      "sha256": "ac90ac3d28e746c902f452fc9c90cb149527f3248392ffbb1cbc6c180f27ebde",
+      "pixelSha256": "245a75e9e61a23d20ab10e1201325421b9d733abaf87d1ca5d07b2e55d428ad6",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-015-v2-bfa37f044b0b-native-detail-pair.png",
+      "sha256": "315ffaf454febb11f64eddf099e3113d39ca8a120d04f43aaa5c61947354244e",
+      "pixelSha256": "e508c8444aa4da2ee8505aae5da780549f770652f082195c049cbc314a66685f",
+      "size": [
+        1720,
+        780
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-016-v2-ff8a10ceb497-light.png",
+      "sha256": "a533f6b9cdc1ee8ec09a7d007f56b312bf8b01c5e1ded577da2b57165f4c904c",
+      "pixelSha256": "033754658099959d5353be37e6e34901f16a6c8e61551777117a36dba76f3d3d",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-016-v2-ff8a10ceb497-dark.png",
+      "sha256": "815caeb57cdb5ec04f7096f919912b719df7b5701294400792d03f07fa451e2b",
+      "pixelSha256": "5bdd162e15120ab38aa3c9e73ad61cc73a94c625502bd80a3904b3f0d9143afc",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-016-v2-ff8a10ceb497-pair.png",
+      "sha256": "4e34c401592379235bf54aaf164dd1ef647aa88abd419acaafba30ecc378bd57",
+      "pixelSha256": "f1706ef132684d604d3a7900e71dd98a20777bb2d6959333cdfcb8000eb898cd",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-016-v2-ff8a10ceb497-native-detail-pair.png",
+      "sha256": "f9bffc9bc782a8698a3119b72b3d6fd445ab04e4b1d7a41ab939703086cd2e76",
+      "pixelSha256": "c5f34ca335b0be151ddb72c0d94946c7f6077d13542849b51717bc7fd6500df5",
+      "size": [
+        1520,
+        620
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-017-v2-30a0700d3045-light.png",
+      "sha256": "ab2978910b87e89bdf80e35905ea15937c781ac5a4492c9740c053aa9810052d",
+      "pixelSha256": "942d00448804ed34b0a9aee7f81140d1d616cb651cca1c6b4f2305ff1bf5ebdf",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-017-v2-30a0700d3045-dark.png",
+      "sha256": "38de4f69deb4530f1230c221a72c1748e33d54a74b0f859e7317d2fac2f08655",
+      "pixelSha256": "8ca1e30c6e5c98c4f0541241eaed9dfa6b61083eb5a708a58e2c796439c53d26",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-017-v2-30a0700d3045-pair.png",
+      "sha256": "d5688ac32ce455d6bd0b0230f53803d0228555767e2e79945808e42ef0d9e7c2",
+      "pixelSha256": "0da347892524fa8b0504f1c4eb2bf32eeb0cd7393d16b4c8d72590adfe482d47",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-018-v2-f5b1f3a1b6d6-light.png",
+      "sha256": "2a1d1b7affb569d360e28afaa0000c4f4d55f4c8f768a44d8f8a58f929e37c5d",
+      "pixelSha256": "cd83975fdd087199881ec22eeeced7dce87974799854da74a5ce8ddcd7a530b1",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-018-v2-f5b1f3a1b6d6-dark.png",
+      "sha256": "a94ba0c3a94db7b2963e39880006623905f88d8927dbe4113be73a168c9bddb6",
+      "pixelSha256": "9e92b2a2e7ce1c22bd9c2631c4bd4acc2d51b6f183f3de7bc8eea5747520946d",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-018-v2-f5b1f3a1b6d6-pair.png",
+      "sha256": "d9d2848b078181867ba04d96d45cd1d45a165a74c09aa57be22448c73bdc3562",
+      "pixelSha256": "47d52257b2f60e50be6167ce5887b34745ebd699e716334d2d0920fffb5891da",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-019-v2-90aa1c2cd7a6-light.png",
+      "sha256": "411f0cb0ec45cd4e819bd79cc145b0a6f5bb4c1901151539bb00bf093066d210",
+      "pixelSha256": "bd1e6f8b29b886b95ca9a4d2d9f18cb448a652fd62a98d1979c43b95c51e1df1",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-019-v2-90aa1c2cd7a6-dark.png",
+      "sha256": "fddc174c0b05dcf91c7775d6e0e3ce33a0499ba612e049936d6f8841d34861e8",
+      "pixelSha256": "b6ba7d154c4141f6953535230510d3d67f11173b57ff98bcc0f80982635bc390",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-019-v2-90aa1c2cd7a6-pair.png",
+      "sha256": "2179c72549c39ff079f1d5f9b26c74356010349ba99280189fb197d89b12cdeb",
+      "pixelSha256": "e394e9f1d0a8901db3960dc140fef4a01bb40adbf3e4e899712ee52c42ad6336",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-020-v2-a7bdc1afc708-light.png",
+      "sha256": "a2c4d269df55c28ec840ef45e19bf958e5c6c37399fc0e065752c70274bafcb0",
+      "pixelSha256": "c896ee2beb2e8747dba60c616ac98d1ca4f5063763cb3368f85e4f413a1aeb4b",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-020-v2-a7bdc1afc708-dark.png",
+      "sha256": "350ca779b6dd2c27652df7c928d5fe2215c138f8326fe39318e070b3d98b5bdd",
+      "pixelSha256": "16676737ee69493fa03ac01a59f17910387ddbf34aa3e739e4e27ce16bd37abb",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-020-v2-a7bdc1afc708-pair.png",
+      "sha256": "707561ee0719a5a6abb33b1ef83eac57e21cc7fb02e5af18215d0c91c4ff8ebc",
+      "pixelSha256": "52eeb16a61a603f5d8315fe5144037a0978eadd9cec0bf9c8cdfe2a84e8b6f24",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-021-v2-a5cb44ec1852-light.png",
+      "sha256": "3ba595cc06b05034e461983f3057cc8cf2d867c9e6d5e8625f9a620fb6da5be0",
+      "pixelSha256": "95f56cea4be960912fa67fb25b4488030511d483dc6bbda43db6403bade4c043",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-021-v2-a5cb44ec1852-dark.png",
+      "sha256": "5795f7a7a18c8edeaca4b099dbc13da6b5b3bfb47c093137294e54fdf014c7bd",
+      "pixelSha256": "34b12f0904dfa0678295588df31c7a7f512e1d8c3e88ea8548bb59ef1b36664d",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-021-v2-a5cb44ec1852-pair.png",
+      "sha256": "3956ebf1ee6fe0873a22516fd6c69e38fe643206f5d6d6565bb4ddac37656d56",
+      "pixelSha256": "bcddb61afd56360cce0aec0d1cdd2d3251d0dff5d46d4591a4c8c1bb9851a130",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-022-v2-faf3d2168152-light.png",
+      "sha256": "662e777c3910032dcb4251b3c4bcda7bc8b22f1f2ed7011deef57dd0d4b96596",
+      "pixelSha256": "afdd15bb087cc893a7f4ffb60ff32b2b60d5ffe5de9d89ac99fdba5da3b087f8",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-022-v2-faf3d2168152-dark.png",
+      "sha256": "c6729c9952dcfdaa3d12b39df1fcf2147b2d1c7d6fcf91371c0804fa49229a97",
+      "pixelSha256": "8d46cc253ab697ee4b52e59dcdb198a6153d5482108db63a8cafea06b722cac9",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-022-v2-faf3d2168152-pair.png",
+      "sha256": "ed96d1b9ac3253135c08f120dae954961551ef87fc5ca660297d7ca47498ec20",
+      "pixelSha256": "432e9f7fc46e8c42decbc415003213210ab3b90bcd2f7e86c130429830200611",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-023-v2-2ef3897e4a6e-light.png",
+      "sha256": "ee07d9e8e9d83be63966c01c08f1302bced524942f16ec88c26c8eb947edf22f",
+      "pixelSha256": "fda952b063e90a3db3c15a8e677eb1aa58826dc31c261de27ce14723a53453ce",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-023-v2-2ef3897e4a6e-dark.png",
+      "sha256": "fbd888c3e246a3f6e12f858a3ea093d033b9a78acf40a447d06acaf346a2d737",
+      "pixelSha256": "3f33a6000adb09d2454679b05668ecb181095adf1d81b3b1f4f015643605bb0e",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-023-v2-2ef3897e4a6e-pair.png",
+      "sha256": "20327e06024cb2a81497e9d24b927f28e740feccc5e9fe7ebe51b6bc3f3b0f88",
+      "pixelSha256": "62b7091efeb8ea337ccd5b38339a279fbe9698114cebb4476da6b500f94b88b9",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-024-v2-c69ec543c713-light.png",
+      "sha256": "9e9ed11c5e5531675da77718e87266fc47c2fd4e897a738ede64c391cc5ae0a3",
+      "pixelSha256": "60ddc217c6f574e5ed58d5ef2b4cf1d392febf0662a0470a2e5a2ce768d0d14a",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-024-v2-c69ec543c713-dark.png",
+      "sha256": "8a4321b517a5f40099518a56121bd922cc3127486f7c2ee6a1b93fe31e1ee8c6",
+      "pixelSha256": "917196bf82d32cf5010a605c7ae844241c368a36ef43a0f26149f14303e739c8",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-024-v2-c69ec543c713-pair.png",
+      "sha256": "334b290a6323d933f62760a78b65ddd27fe3051715bd846a8569cd0c38667f44",
+      "pixelSha256": "5fe15998a8312640051780943bc7c120556b94be99e34c67d6cd73997d3cb501",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-025-v2-bab8142b6718-light.png",
+      "sha256": "6fa93366f6832cf71eaac80699ed218ebc0b16cc5c1e4d4a4c4bc1d8d5367b78",
+      "pixelSha256": "46a8a684a801ad12eccee9456429497fb7eb7b58059f5e11092aa7141b81ca87",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-025-v2-bab8142b6718-dark.png",
+      "sha256": "05cd366fdf18b881951d7bbd4979330f9eb5af1ea2adab39201179fbb2e7d8d1",
+      "pixelSha256": "48929125a7b103a7bc0702ce2c3581d86f2dd28e1963f08a822d5ca80a119f7d",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-025-v2-bab8142b6718-pair.png",
+      "sha256": "17fe190bb2ea816c8eae9f2c71d21c62f6d1642a33776810c1025d723af4229b",
+      "pixelSha256": "54fb161ed0102f61f5391cde385814596bfa4e62ffb8082cfae5290aa985983f",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-026-v2-475721f9385a-light.png",
+      "sha256": "ae7a58e2890364847a8d0ac01ae6b0739b199186b7f78b4198339e13c6080a16",
+      "pixelSha256": "9d8cd05bac1a20ec28f184929d46da04f4f1dc41d84955654af812940398fdb2",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-026-v2-475721f9385a-dark.png",
+      "sha256": "568f664b2bc13ca21581284ae6089e5c63cb401ede54c2f361ae914ba67ae5e0",
+      "pixelSha256": "1d5052aa4487677fd25dc435dca777de6f1f2af5ab323d00ca9d5d7af3ae52b7",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-026-v2-475721f9385a-pair.png",
+      "sha256": "0986d03ec357c8a0222035ee87a7e9b4b81ec09a008c98b5da64a899e435bbd1",
+      "pixelSha256": "1f111404975e28c30a9b7edecfff156dd4e513a00dd0877c5fe2046ea09bf345",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-027-v2-d3d74fa1266f-light.png",
+      "sha256": "82db7cd2be5110557884a493d8443d49e809f6a61d008058a3d24cc0ed013bed",
+      "pixelSha256": "7ef9c1676c2cfeab2e7802e99f3d24dd88cb259e65107d38af902ea19a4d5679",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-027-v2-d3d74fa1266f-dark.png",
+      "sha256": "470b66b03317d19b82668759789b033c817bef5861fdeb4bb2f422721b392369",
+      "pixelSha256": "a747da90841d5d6ccb3364120659de3d4b41e863aabb8bb46ff29a5536a2389a",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-027-v2-d3d74fa1266f-pair.png",
+      "sha256": "0f2128b5a1ac38a329b3d3d8ffcbc0b472aee3731ca6ac8ff431189a56b94381",
+      "pixelSha256": "3bf3447cba78188bdecd55820ba2fa95d474cfec45fade6d192a1cb297c36033",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-028-v2-08499224a6d0-light.png",
+      "sha256": "f864cd784e74c3053b2f579fdb5480b875b1b26a24fcd079be42a4679a814f27",
+      "pixelSha256": "0558079e6d974a0ac2433079e33c009ffaacccddbf36e19efda6fd169e15c05e",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-028-v2-08499224a6d0-dark.png",
+      "sha256": "a7547fd4f530c8295462e1a21f8a16b0946edf3866f836a32690454618841688",
+      "pixelSha256": "71c7edf5a19518a192e6ed6c85039e7595b2cdab2ec6ed38939a259912da88e0",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-028-v2-08499224a6d0-pair.png",
+      "sha256": "ca845b4624fa61cb22b9db82f5428e523705991148c263693d68e1db629e78af",
+      "pixelSha256": "e618e7d4085a6d952e5aa8e60c26bc9db8d8a83edd252e8972761f058cf50025",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-029-v2-91a8d82933c0-light.png",
+      "sha256": "bdcbccdd098273f8242fe225d6d07bea34e314ca8493b35ecfb304b4ad20818b",
+      "pixelSha256": "2cddbb6573f5a9187508190eacbfc69b2be01524dd040647245ac986c1d8de75",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-029-v2-91a8d82933c0-dark.png",
+      "sha256": "09f7ee7c123edafed25be2e4f94f33b5fee6c1fad3990669681d5ce42e4de540",
+      "pixelSha256": "3f65b701927f5827965dc7360a300fa5117342f19dd4099c8b3b6686d79fc4ee",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-029-v2-91a8d82933c0-pair.png",
+      "sha256": "bde78357d085f6ad5336fe7a7f4fa586a7de8a9d5f8959f36f9a8f73c161c5ab",
+      "pixelSha256": "c3d5bbe5c8c5a2ff2b0c9f9d1839e4fdd0f035bfd6d11a71040ac0af916ed50f",
+      "size": [
+        1640,
+        653
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-030-v2-8660fa8d58a7-light.png",
+      "sha256": "446fb55a227920464284b633aee9f3f9e93441e96ba64699362b797797c947c6",
+      "pixelSha256": "1c55579282b7f150ac22252545ddaf144a5e6d8e8c99f1aeee00ba8425f46485",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-030-v2-8660fa8d58a7-dark.png",
+      "sha256": "68deb6d2abb24b6db72e3f43a84c6ef7fa0d2f085ab2d8a8beb832a431911f2d",
+      "pixelSha256": "1bd6c80797229b75006ae6673966acfb531918b9d6a0512ae3b5b2771a62d543",
+      "size": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "file": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-030-v2-8660fa8d58a7-pair.png",
+      "sha256": "b984812b7adc3a7508786de8198443284f78c05cd2282135b8280c8c88066860",
+      "pixelSha256": "d5aeffcf4dfdcd1ce97d749f570805b7a7e5bf1ccfd71b75aeac176597904409",
+      "size": [
+        1640,
+        653
+      ]
+    }
+  ]
+}

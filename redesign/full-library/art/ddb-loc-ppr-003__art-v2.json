@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-LOC-PPR-003",
+  "name": "Archive Basement",
+  "category": "Location",
+  "artBrief": "Cutaway paper office diorama of an archive basement with low beams and rolling shelves: two blank folders lie on a sorting cradle, one lifts toward the top shelf while the other drops into a bottom drawer; a nearby destroyed-records chute feeds a small replacement tray. Dusty ivory stock, teal rails, rust pipes and deep felt shadows. No lettering, people, UI or frame.",
+  "artCastIds": [],
+  "file": "ddb-loc-ppr-003__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+    "redesign/full-library/art/ddb-loc-core-001__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu LOCATION illustration: Archive Basement. Cutaway paper office diorama of an archive basement with low beams and rolling shelves: two blank folders lie on a sorting cradle, one lifts toward the top shelf while the other drops into a bottom drawer; a nearby destroyed-records chute feeds a small replacement tray. Dusty ivory stock, teal rails, rust pipes and deep felt shadows. No lettering, people, UI or frame. Reference 1 supplies approved paper/felt material only; do not copy its ruler, glove or filing trays. Reference 2 supplies bounded architectural vignette format only; do not copy its grate, locks, clipboard or ceiling. Match approved Paper-Fu material exactly: angular layered cardstock, Material-like clean geometry, restrained felt and paper grain, muted ivory/slate-teal/rust/navy and small brass, strong LOCAL overlap shadows. A compact freestanding cutaway/isometric office diorama with its necessary physical walls/floor and furniture is intended for this LOCATION; no extra decorative felt display plinth beyond architecture, no full-frame scenic background, atmosphere, haze, vignette, text/letters/digits, logos, UI, card frame or actors. True transparent outer alpha and generous margins around complete vignette. Landscape 4:3 canvas. Do not copy unrelated reference props.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-0283985f-8b4c-4162-ae83-cb7b8bd6af8a.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

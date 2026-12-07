@@ -1,0 +1,42 @@
+{
+  "catalogId": "DDB-CMB-CORE-026",
+  "modelId": "PF-M026",
+  "name": "Lowered Expectations",
+  "artMode": "instruction",
+  "artBrief": "An anonymous form lifts up to two translucent protective office sleeves into folded boost tabs above a high strike. No low opening is shown; ivory/navy/rust paper relief, no text.",
+  "artCastIds": [
+    "ILL-FORM",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-026__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "primaryReferences": [],
+  "supportingReferences": [
+    "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New unique Learned Combo illustration, NOT a card mockup. LANDSCAPE 3:2 isolated transparent-alpha cutout. Style: layered angular cardstock, crisp Material geometry, restrained paper/felt grain, warm muted ivory/slate-teal/rust/navy; heavy LOCAL contact/fold shadows only. Complete whole composition comfortably within central 84%, clear alpha margins every edge. Background alpha ZERO, no haze, glow, atmosphere, gradients, checker patterns, stage, floor, broad base, room, text, numbers, letters, labels, UI, card frame or watermarks. Any cast/supporting props reference is identity/material ONLY; do not copy unrelated chair, cup, knee pad, glove, ruler or tray unless authored brief asks for it. Adult proportions. Prioritize connected shoulders/elbows/neutral wrists, natural five-digit hand scale, correct thumb sides and credible grips. Two arms and two legs per adult, no extra limbs. Separate repeated poses completely, never merge into one many-limbed body.\nANONYMOUS FORM: ivory/gray angular paper humanoid, adult proportions, completely blank oval face without eyes, mouth or hair. No human-faced trainees or observers.\nDUMMY: stack of square ivory paper sheets for head, EXACTLY TWO ROUND punched dark eyes, ONE bent red paper-strip mouth, brass binder-clip neck, accordion folded-paper torso, post and small square foot base. No human arms, legs, hands, feet or human face. Dummy guard/glove supported only by clipped flat paper panels, no human limb.\n\nAUTHORED BRIEF: An anonymous form lifts up to two translucent protective office sleeves into folded boost tabs above a high strike. No low opening is shown; ivory/navy/rust paper relief, no text.\nCOMPOSITION: One complete faceless figure makes ONE high strike at dummy. Exactly two translucent protective sleeves folded into boost tabs above high contact. No low opening.\nOnly authored cast: ILL-FORM, ILL-DUMMY. All pages unlettered. No extra people, hands or observers.",
+  "reviewStatus": "Pending independent review",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-041c1287-30d8-4ebe-8227-d7807e513d73.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/anonymous-form-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/paper-dummy-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+    ]
+  },
+  "status": "Saved candidate",
+  "createdAt": "2026-12-07T21:17:05.599Z",
+  "inspection": "Pass: Independent visual review. Form's sleeve-grip fist and guarding fist connect through continuous arms/wrists; wide adult stance and feet coherent. No human limbs on dummy. Blank oval Form face and angular gray/ivory costume match master; dummy two round punched eyes and bent strip preserved. Sleeve/boost props retain folded paper planes. Clear air outside translucent sleeve outlines and between bodies/stand; no broad haze or filled display base. Complete Form, hands/feet, high sleeves/tabs and dummy head/torso/post. Ivory/gray Form and navy shadows remain distinct on both themes; intentional sleeve translucency stays inside physical borders.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-026__art-v2--40cc8f69321b-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-CMB-CORE-026",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

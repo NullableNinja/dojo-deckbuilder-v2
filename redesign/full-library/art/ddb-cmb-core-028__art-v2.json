@@ -1,0 +1,46 @@
+{
+  "catalogId": "DDB-CMB-CORE-028",
+  "modelId": "PF-M028",
+  "name": "No, YOU Come Here",
+  "artMode": "scene",
+  "artBrief": "Alice guides Bob's rolled-paper baton into his return hand, then demonstrates one empty-palm counter while her own ruler hangs unused. Approved two figures, slate-teal/brick-red, no text.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "file": "ddb-cmb-core-028__art-v2.png",
+  "references": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "primaryReferences": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "supportingReferences": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "prompt": "Use case: stylized-concept. New unique Learned Combo illustration, NOT a card mockup. LANDSCAPE 3:2 isolated transparent-alpha cutout. Style: layered angular cardstock, crisp Material geometry, restrained paper/felt grain, warm muted ivory/slate-teal/rust/navy; heavy LOCAL contact/fold shadows only. Complete whole composition comfortably within central 84%, clear alpha margins every edge. Background alpha ZERO, no haze, glow, atmosphere, gradients, checker patterns, stage, floor, broad base, room, text, numbers, letters, labels, UI, card frame or watermarks. Any cast/supporting props reference is identity/material ONLY; do not copy unrelated chair, cup, knee pad, glove, ruler or tray unless authored brief asks for it. Adult proportions. Prioritize connected shoulders/elbows/neutral wrists, natural five-digit hand scale, correct thumb sides and credible grips. Two arms and two legs per adult, no extra limbs. Separate repeated poses completely, never merge into one many-limbed body.\nBOB CONSISTENCY OVERRIDE: Image1 old approved Margin Cutter and image2 confirmed Swivel-Chair card scene are PRIMARY and DOMINANT. Match those old scenes' angular cheek/jaw, swept chestnut hair silhouette, broad adult chest/shoulders and head/body scale, natural hands/forearms, faceted layered rust-red gi folds, ivory belt, navy trousers, restrained matte paper skin and felt grain. White sclera and brown irises, restrained expression. Do not reinterpret Bob as round-faced toy, puffed doll, chibi or glossy plastic. Bob master is SUPPORTING ONLY, must not override old scenes. Do not inherit any other people from scene references unless listed in authored cast.\nALICE: Match supporting master identity: adult warm-brown-skinned woman, high curly dark puff, white-and-brown-iris eyes, ivory gi, slate-teal sleeves/trousers, rust sash, dark shoes, restrained expression; adult head/body and natural hands.\n\nAUTHORED BRIEF: Alice guides Bob's rolled-paper baton into his return hand, then demonstrates one empty-palm counter while her own ruler hangs unused. Approved two figures, slate-teal/brick-red, no text.\nCOMPOSITION: Exactly two complete adults, Alice and Bob, four arms total. Alice guides baton into Bob's return hand with one hand, demonstrates empty palm with other. Her ruler hangs unused.\nOnly authored cast: ILL-ALICE, ILL-BOB. All pages unlettered. No extra people, hands or observers.",
+  "reviewStatus": "Pending independent review",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-1decd8a9-f364-4912-8e6d-872785c56fcc.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/attacks/art/002-art-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/alice-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/bob-master-v1.png"
+    ]
+  },
+  "status": "Saved candidate",
+  "createdAt": "2026-12-07T21:18:56.454Z",
+  "inspection": "Pass: Independent visual review. Alice's baton guide grip, open five-digit palm and Bob's receiving hand all attach naturally; Bob guard hand is a plausible side-on fold. Two adult stances, no merged arms. Bob direct old002/007 comparison retains angular cheek/jaw, swept paper forelock, adult broad shoulders/forearms, white/iris eyes and faceted rust gi. Alice old001 identity/puff/eyes/costume maintained. Actual air around shared baton, palms, hanging ruler and actors is clear; no background haze. Both full actors, hands, hair, feet, baton and hanging ruler complete with margins. Muted ivory/slate-teal/rust/navy paper construction and local shadows read clearly on both themes; ruler has physical ticks only.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-028__art-v2--6af908d28b03-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-CMB-CORE-028",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

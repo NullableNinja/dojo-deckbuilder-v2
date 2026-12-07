@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-LOC-CORE-018",
+  "name": "Fire Exit Between Two Training Rooms",
+  "category": "Location",
+  "file": "ddb-loc-core-018__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-7e727b20-d11f-4036-b42c-2dc2c44002e6.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review. Two scuffed teal swing doors connect paired training-room desks; opposed curved push-bars are distinct. Low outgoing chute is below a clearly two-slot incoming tray. Coherent angular paper architecture and restrained palette; actual light/dark alpha is clean, complete silhouette, no actors or wording.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-018, Fire Exit Between Two Training Rooms; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama centered on a double-swing fire door connecting two tiny corporate training rooms. Opposed paper push-bars bend in opposite directions; a low outgoing chute runs beneath a two-slot incoming tray. Scuffed teal door, ivory walls, rust training pads, deep hinge shadows. No words, people, UI or frame.\nRequired visual relationships/counts: Opposing push-bars on the double-swing fire door visibly bend in opposite directions. A low OUTGOING chute passes beneath ONE two-slot INCOMING tray. Two compact training rooms flank it with rust practice pads; no arrows or exit lettering.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Constant approved Paper-Fu MATERIAL reference only: angular cut cardstock, restrained felt, muted palette and local paper-layer shadows; no reference props copied."
+  },
+  "artBrief": "Cutaway paper office diorama centered on a double-swing fire door connecting two tiny corporate training rooms. Opposed paper push-bars bend in opposite directions; a low outgoing chute runs beneath a two-slot incoming tray. Scuffed teal door, ivory walls, rust training pads, deep hinge shadows. No words, people, UI or frame.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "F5B1F3A1B6D6DDC82415E6C5DE791541DE3285CF1082AAC35A7A540C37C893DE",
+  "inspectionProof": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-018-v2-f5b1f3a1b6d6-pair.png",
+  "independentReview": "redesign/art-production/reviews/producer02-other-loc-02/results.json#DDB-LOC-CORE-018",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

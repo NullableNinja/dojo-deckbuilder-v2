@@ -1,0 +1,21 @@
+{
+  "catalogId": "DDB-CMB-CORE-049",
+  "name": "Three-Piece & Hydration",
+  "category": "Learned Combo",
+  "artBrief": "Bob performs two compact padded strikes on the square dummy, takes a drink from a tiny paper water cup, and trades a third folded red punch sheet into a discard tray for one fresh ivory page. The empty cup rests in a supply rack, not the discard tray. Brick-red/navy felt, tactile paper water and deep shadows; no lettering.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-049__art-v2.png",
+  "references": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png"
+  ],
+  "prompt": "Use case: illustration-story. New independent Paper-Fu Three-Piece & Hydration. Bob performs two compact padded strikes on the square dummy, takes a drink from a tiny paper water cup, and trades a third folded red punch sheet into a discard tray for one fresh ivory page. The empty cup rests in a supply rack, not the discard tray. Brick-red/navy felt, tactile paper water and deep shadows; no lettering. Use old approved Bob CARD SCENES1+2 as DOMINANT identity/proportions/material, preserve old angular face/jaw/normal iris-white eyes, swept chestnut paperhair, adult broad shoulders, original head/body and natural hand/forearm scale, sharp layered rustgi/ivorybelt/navytrousers. No flatter round face, chibi/oversizehead, inflated mitt-like HUMAN hands or doll-body. Other indicated cast follows image3. ONE coherent final physical moment and ONE instance of each indicated actor, earlier actions conveyed by placed props. Each human has exactly two connected arms and two legs; correct shoulders/elbows/wrists/5digits or natural occlusion. Exactly one stick perhand iftwo sticks described; keep eachshaft continuous. Dummy has round punched eyes/bentstripmouth/post/base and NO limbs. No copying oldchair, kneepad, folderstrike or arrows. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-d3e85ce8-a673-4db0-8667-1c8c8ed980be.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-LOC-CORE-016",
+  "name": "Employee Recreation Cabinet Room",
+  "category": "Location",
+  "file": "ddb-loc-core-016__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-c89f5e31-abe9-479b-ba5e-8c1c344cf55b.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review. Single blank arcade cabinet, two-slot dispenser and pizza-shaped felt seat match brief. Native spool detail confirms two large connected tickets remain, one wrapped and one hanging, with no printed text. Clean actual light/dark outer alpha and coherent paper/felt construction, no actors.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-016, Employee Recreation Cabinet Room; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a cramped employee recreation room with a single blank-faced arcade cabinet, a prize-ticket spool feeding into a two-slot card dispenser, and a pizza-shaped felt seat. Only two large tickets remain on the spool. Ivory cabinetry, brick-red trim, navy carpet. No text, actors, UI or frame.\nRequired visual relationships/counts: ONE arcade cabinet has an entirely BLANK screen. Exactly TWO large blank tickets remain on the spool feeding a dispenser with TWO separate slots. Include one pizza-shaped felt seat; no cartoon faces, characters or printed game display.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Constant approved Paper-Fu MATERIAL reference only: angular cut cardstock, restrained felt, muted palette and local paper-layer shadows; no reference props copied."
+  },
+  "artBrief": "Cutaway paper office diorama of a cramped employee recreation room with a single blank-faced arcade cabinet, a prize-ticket spool feeding into a two-slot card dispenser, and a pizza-shaped felt seat. Only two large tickets remain on the spool. Ivory cabinetry, brick-red trim, navy carpet. No text, actors, UI or frame.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "FF8A10CEB4975ACDA06AE895B1173FFF60C33FD3C3B68D12A68D6CCC086244FF",
+  "inspectionProof": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-016-v2-ff8a10ceb497-pair.png",
+  "independentReview": "redesign/art-production/reviews/producer02-other-loc-02/results.json#DDB-LOC-CORE-016",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

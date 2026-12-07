@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-LOC-CORE-020",
+  "name": "Night-Shift Reception Kiosk",
+  "category": "Location",
+  "file": "ddb-loc-core-020__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-9a0c258a-abfe-4cd3-8664-59020a812f1f.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review. Night reception kiosk has two incoming folders, two outgoing trays, sagging empty cushion, hollow mug and silent bell under one local warm lamp. Navy negative space belongs to bounded kiosk architecture; exterior remains clean alpha on white/navy. No extra actors, UI, words or clipping.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-020, Night-Shift Reception Kiosk; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a lonely night-shift reception kiosk under one warm desk lamp: two incoming folders face two outgoing trays, a sagging felt cushion slumps behind the desk, and a cold empty mug sits beside a silent bell. Vast navy negative space, teal glass, rust lamp. No letters, people, UI or frame.\nRequired visual relationships/counts: Exactly ONE warm rust desk lamp, TWO incoming folders and TWO outgoing trays. Sagging felt cushion behind desk, ONE empty cold mug and ONE silent bell. Navy negative space is contained within the room's navy paper surfaces, never a broad opaque image background or external vignette.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Constant approved Paper-Fu MATERIAL reference only: angular cut cardstock, restrained felt, muted palette and local paper-layer shadows; no reference props copied."
+  },
+  "artBrief": "Cutaway paper office diorama of a lonely night-shift reception kiosk under one warm desk lamp: two incoming folders face two outgoing trays, a sagging felt cushion slumps behind the desk, and a cold empty mug sits beside a silent bell. Vast navy negative space, teal glass, rust lamp. No letters, people, UI or frame.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "A7BDC1AFC70895AD736229DA4781FE86B00ECE7A90E3FDEE6876DF75CCCF7CDF",
+  "inspectionProof": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-020-v2-a7bdc1afc708-pair.png",
+  "independentReview": "redesign/art-production/reviews/producer02-other-loc-02/results.json#DDB-LOC-CORE-020",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

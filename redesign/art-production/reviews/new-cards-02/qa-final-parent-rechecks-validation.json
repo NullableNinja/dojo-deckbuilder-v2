@@ -1,0 +1,21 @@
+{
+  "validatedAt": "2026-12-07T21:45:44.414950+00:00",
+  "summary": {
+    "reviewed": 13,
+    "pass": 13,
+    "hold": 0,
+    "pending": 0
+  },
+  "currentParentCmbSummary": {
+    "reviewed": 29,
+    "pass": 29,
+    "hold": 0,
+    "pending": 0
+  },
+  "all13RawHashesMatch": true,
+  "all13OldTargetHashesMatch": true,
+  "allProofsExist": true,
+  "proofCount": 74,
+  "priorNineRepairsReportUnmodified": "qa-production-repairs-03-results.json",
+  "noRemainingAssignedArtBlocker": true
+}

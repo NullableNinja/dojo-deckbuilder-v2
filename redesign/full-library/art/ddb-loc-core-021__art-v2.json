@@ -1,0 +1,22 @@
+{
+  "catalogId": "DDB-LOC-CORE-021",
+  "name": "Fastener Supply Counter",
+  "category": "Location",
+  "file": "ddb-loc-core-021__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-bb3bdcb3-882b-4962-839c-23a8f578fc83.png",
+  "generator": "Included image_gen",
+  "inspection": "Pending independent review",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-021, Fastener Supply Counter; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of an internal fastener counter with a tiny installation vice, binder clips arranged in three empty fittings, and a payment slot that accepts an entire blank sheet. An Accessory-sized pegboard niche stands above a teal desk. Brass paper handles, manila stock, heavy soft shadows. No text, people, UI or frame.\nRequired visual relationships/counts: Small installation vice on teal counter, THREE vacant installation fittings with binder clips arranged neatly at them, a sheet-wide payment slot and an accessory-sized pegboard niche above. Entire blank sheet can enter slot. No printed pegboard labels, rulers or extra tools from the material reference.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Constant approved Paper-Fu MATERIAL reference only: angular cut cardstock, restrained felt, muted palette and local paper-layer shadows; no reference props copied."
+  },
+  "artBrief": "Cutaway paper office diorama of an internal fastener counter with a tiny installation vice, binder clips arranged in three empty fittings, and a payment slot that accepts an entire blank sheet. An Accessory-sized pegboard niche stands above a teal desk. Brass paper handles, manila stock, heavy soft shadows. No text, people, UI or frame.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "A5CB44EC1852A153F858FDEB8C2A3F19797099EDD82002DA542917CAF9ADE327"
+}

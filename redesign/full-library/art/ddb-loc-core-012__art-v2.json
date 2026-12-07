@@ -1,0 +1,25 @@
+{
+  "catalogId": "DDB-LOC-CORE-012",
+  "name": "Department Lobby During a Fire Drill",
+  "category": "Location",
+  "file": "ddb-loc-core-012__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-3d136b46-8053-422f-a92c-94804cfb8e9e.png",
+  "generator": "Included image_gen",
+  "inspection": "Pass: Independent visual review. Coherent office fire-drill lobby; open teal doors, continuous evacuation lane, emergency staplers on desk, exactly three abandoned briefcases, crooked bell and blank direction panels. Angular muted cardstock/felt with local shadows; no visible haze/fringe/clipping or actors on either composite.",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-012, Department Lobby During a Fire Drill; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a department lobby mid-fire-drill: an evacuation lane winds around a reception desk piled with emergency staplers and three abandoned briefcases. Open teal doors lead outward; a tiny alarm bell hangs crookedly above blank directional panels. Ivory walls, rust props, deep soft shadows. No writing, actors, UI or frame.\nRequired visual relationships/counts: Exactly THREE abandoned briefcases. The evacuation lane visibly snakes around the overloaded reception desk toward open teal doors. Alarm bell is crooked above BLANK directional panels, without letters or arrows. Staplers are paper props, no real fire, smoke, people or emergency lettering.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Constant approved Paper-Fu MATERIAL reference only: angular cut cardstock, restrained felt, muted palette and local paper-layer shadows; no reference props copied."
+  },
+  "artBrief": "Cutaway paper office diorama of a department lobby mid-fire-drill: an evacuation lane winds around a reception desk piled with emergency staplers and three abandoned briefcases. Open teal doors lead outward; a tiny alarm bell hangs crookedly above blank directional panels. Ivory walls, rust props, deep soft shadows. No writing, actors, UI or frame.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "D911C03F23E1659D3B2404C9C2D3A6C086218C61B9C0241484F726124C38A802",
+  "inspectionProof": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-012-v2-d911c03f23e1-pair.png",
+  "independentReview": "redesign/art-production/reviews/producer02-other-loc-02/results.json#DDB-LOC-CORE-012",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

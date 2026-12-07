@@ -1,0 +1,79 @@
+[
+  {
+    "catalogId": "DDB-ATK-CORE-031",
+    "verdict": "retain",
+    "reason": "The nearly-empty-hand Power bonus makes the desk-clearing elbow a deliberate late-sequence attack. Applying Crumpled afterward provides a later opening rather than incorrectly testing a consumed stack On Hit.",
+    "playChoicesAndCounterplay": "Spend down to one or fewer cards at declaration for Power 4, then consider whether another attacker can exploit the new crease; a Block still prevents strike damage.",
+    "funAssessment": "Clearing desk space to swing is a readable finisher challenge, and its Rare hook comes from the two-stage plan."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-032",
+    "verdict": "retain",
+    "reason": "A bounded top-three Kata search gives the incoming tray a specific setup role with a real miss chance. Revealing the chosen card and bottoming the rest are explicit.",
+    "playChoicesAndCounterplay": "Choose whether to take an available Kata and how to order the remainder; no reshuffle means a nearly empty deck reduces its reach.",
+    "funAssessment": "Finding the right drill in incoming paperwork supports planning without an unrestricted tutor."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-033",
+    "verdict": "retain",
+    "reason": "A Power-3 Low knee with guaranteed post-strike Scorch is a straightforward burn seed. Scorch's two-Honor duration and Laminate interaction distinguish it from Ink Blot.",
+    "playChoicesAndCounterplay": "The opponent can defend the knee's immediate damage, cleanse before ticks, or remove the fight's time horizon through aggression.",
+    "funAssessment": "The under-desk heat joke does not need an elaborate literal furnace diagram; a simple burn rider fits."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-034",
+    "verdict": "retain",
+    "reason": "The letter opener removes one Barrier before damage and leaves Paper Cut after resolution. That timing makes both halves useful and distinct from Three-Hole Breach's full-cap removal.",
+    "playChoicesAndCounterplay": "Choose between cracking a small shield and preserving other attacks; Guard/Armor still defend damage, while future Attack plays must face the cut.",
+    "funAssessment": "Opening an envelope and getting a paper cut is a compact two-part theme."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-035",
+    "verdict": "retain",
+    "reason": "Equipment-dependent On-Hit Focus gives the expense report a targeted economy role. Its higher Power and stronger condition distinguish it from the cheaper Loading-Dock Lunge.",
+    "playChoicesAndCounterplay": "Attack an equipped opponent and connect to claim the two Focus; a matching Defense denies the reimbursement and unequipped opponents deny the condition.",
+    "funAssessment": "Getting reimbursed for hitting stocked inventory is apt office absurdity with visible requirements."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-036",
+    "verdict": "retain",
+    "reason": "Power 2 plus two Focus on Hit is a clear combat-funded purchasing card. Its risk/reward differs from Refundable Elbow's smaller guaranteed return.",
+    "playChoicesAndCounterplay": "Choose a Mid target likely to take damage; a Block removes the entire bonus, so using the attack is also an economy gamble.",
+    "funAssessment": "A successful delivery paying the budget supports an accessible simple economy role."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-037",
+    "verdict": "retain",
+    "reason": "An equipped Weapon giving the mall kick extra confidence is an intuitive loadout payoff. Reusing a simple +2 Power gate is valid because deckbuilding around self-equipment differs from hunting opposing Gear.",
+    "playChoicesAndCounterplay": "Acquire and equip a Weapon before expecting Power 5; losing the loadout removes the bonus, and Low Guard remains relevant.",
+    "funAssessment": "The kiosk-certified ninja joke is expressed by reliance on purchased equipment."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-038",
+    "verdict": "retain",
+    "reason": "Recovering a Kata into the current Yell allows immediate training/setup or economy use. This is a concrete recycling role, not a requirement to invent a unique verb for every crescent.",
+    "playChoicesAndCounterplay": "Select a useful Kata already in discard, then decide when to replay it; no eligible discard means no card created and the catalog limit bounds recursion.",
+    "funAssessment": "Outgoing paperwork becoming another drill is a satisfying reuse pattern."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-039",
+    "verdict": "retain",
+    "reason": "This is an intentional larger allocation card rather than a needless duplicate: +2 Focus versus +2 Power on a Power-3 attack creates a larger economy/burst commitment at cost 6.",
+    "playChoicesAndCounterplay": "Commit a bigger purchase to get stronger mode leverage; choosing economy forgoes Power 5, and all copies share the renewable-choice limit.",
+    "funAssessment": "The exaggerated overhead budget supports a bigger swing while remaining readable.",
+    "balanceHypothesis": "Retain the source Rare tier provisionally; compare actual buy/play rates against Budget-Cut Backfist before changing rarity or adding complexity."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-040",
+    "verdict": "clarify",
+    "reason": "The printed On-Hit empty-hand clause reads as current hand state, while its program names handSizeAtDeclaration and the source weakness says declaration. Clarify that timing so an intervening reaction cannot produce two reasonable readings.",
+    "playChoicesAndCounterplay": "Play it as the last card to prepare the two-card refill; the opponent can Block the High strike to deny draw and Focus. The intended hand-state check should remain the declared snapshot.",
+    "funAssessment": "Overtime unexpectedly delivering two more assignments is a strong comeback/last-card payoff; it needs precise wording rather than a new mechanic.",
+    "proposedReplacement": {
+      "rules": "On Hit: if you had no other cards in hand when you declared this Attack, draw 2 cards; then gain 1 Focus. Once per turn."
+    },
+    "compatibilityAssessment": "Text-only patch expresses the existing handSizeAtDeclaration program; abilities, effectProgram, cost 5, art and flavor remain unchanged. Parent should confirm interpreter snapshot semantics and apply the same generic wording rule wherever this predicate occurs, not a single-card resolver.",
+    "balanceHypothesis": "No numerical rebalance proposed. A reaction that changes hand size between declaration and Hit is the targeted behavioral/wording test; this review has not run it."
+  }
+]
+

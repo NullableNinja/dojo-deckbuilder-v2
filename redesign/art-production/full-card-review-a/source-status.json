@@ -1,16 +1,16 @@
 {
-  "status": "Semantic first pass paused by parent pending authoritative publication source investigation",
+  "status": "RESOLVED: supplied b8 snapshot is authoritative; semantic review resumed from saved observations",
   "snapshotPrepared": "b8a7de739bdf8304129c917daa30dd3a546d495e",
   "newerCandidateUnderInvestigation": "f3a53aad (parent investigating remote dojo-deckbuilder-v2 branch/publication record)",
   "sourceVerification": "B8 input hashes and model/edition/effect parity verified; that does not establish publication authority.",
-  "finalizedVerdicts": 0,
-  "finalizedProposals": 0,
+  "finalizedVerdicts": 50,
+  "finalizedProposals": 2,
   "readForPreliminarySemanticInspection": "ATK CORE001-040 actual rules, abilities, programs and price records, plus complete supplied contract and guides; no verdicts finalized.",
   "preservedFiles": [
     "source-verification.json",
     "methodology.json",
     "selection-snapshot-01.json"
   ],
-  "next": "Await parent authoritative snapshot. Never inherit draft judgments across changed model hashes. Continue current-image audit meanwhile."
+  "next": "Continue remaining596 independent semantic verdicts and pending exact-current artwork QC. B8 snapshot authority resolved by parent.",
+  "authorityConfirmation": "Parent verified remote main and remote dojo-deckbuilder-v2 both point b8a7de739bdf8304129c917daa30dd3a546d495e via GitHub connector and git ls-remote. Local root f3 is an old Dec3 migration checkout; untouched."
 }
-

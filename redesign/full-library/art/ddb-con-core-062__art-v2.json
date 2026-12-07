@@ -1,0 +1,82 @@
+{
+  "catalogId": "DDB-CON-CORE-062",
+  "name": "Pocket Yoyo",
+  "category": "Consumable",
+  "file": "ddb-con-core-062__art-v2.png",
+  "artBrief": "A rust pocket yoyo on an ivory paper string hooks one navy shell-shaped Barrier tab away from a manila practice sleeve. The taut string leaves a single sharp crease in the sleeve while a second shell tab remains intact. No hands, person or background. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "artMode": "object",
+  "references": [
+    "redesign/attacks/art/001-art-v1.png",
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Approved references inspected visually for paper material, geometry and palette; no reference image supplied to generator for this brand-new composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Framing priority: pulled-back wide view, compact assembly occupying only the MIDDLE 65 percent of image height and middle 75 percent of width. At least 120 native pixels of transparent empty space on every side. Never an oversized close-up. Asset: independent Paper-Fu Consumable illustration, never a card/mockup. Subject identity only, never write title: Pocket Yoyo. Exact current art brief: A rust pocket yoyo on an ivory paper string hooks one navy shell-shaped Barrier tab away from a manila practice sleeve. The taut string leaves a single sharp crease in the sleeve while a second shell tab remains intact. No hands, person or background. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.  Exactly TWO navy shell-shaped paper tabs total: one is hooked away by the yoyo string, the other stays attached. The sleeve is EMPTY manila cardboard, never an arm. One sharp crease shows where taut string touches; no fingers or extra loops. Style lock: angular cut cardstock with visible layered paper thickness, restrained felt, simple Material geometry merged with Paper Mario-like paper depth, matte muted ivory/manila/slate-teal/rust/navy; brass only for specified parts. Strong LOCAL contact and overlap shadows. Compact centered landscape 4:3 composition, requested native 1536x1152. Leave generous transparent space around every edge, every object fully inside frame. Genuine transparent alpha in outside canvas and internal gaps; no opaque checkerboard, pale fringe, cloudy haze or unrelated backdrop. No writing, letters, digits, logos, labels, UI, cost symbols or card frame. Use only objects in current brief, no imported rulers, bandage tins, unrelated filing trays or extra people. No humans or anatomical hands/arms. Explicit fist-fold cards are symbolic paper equipment props, never severed hands. Standalone props-only asset; no backdrop, floor, broad display base, ground plane, ambient shadow or photographic table. A brief-specified towel, pad, repair mat or desk corner is a small cropped physical prop wholly contained within the illustration, never a general floor.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-5ac3f3fe-da98-4cfc-9dfa-6b3cda25491e.png",
+  "sourceSha256": "a92d1789b472676150767bd5a70c9ef54abf10fc19375baf613da5e0f4f1f4e3",
+  "rawSha256": "a92d1789b472676150767bd5a70c9ef54abf10fc19375baf613da5e0f4f1f4e3",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-5ac3f3fe-da98-4cfc-9dfa-6b3cda25491e.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review. One rust paper yoyo has a continuous taut ivory string around the lifted navy shell tab on an unmistakably hollow manila sleeve, while a second tab remains in place. Crease and physical connections are readable; no flesh limb or hand. Both actual composites show full sleeve/yoyo/string/tab edges, muted angular cardstock depth and clear outer transparency, without haze/checkerboard, stage or unrelated props.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
+  "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        0,
+        19,
+        1428,
+        1086
+      ],
+      "1": [
+        137,
+        300,
+        1309,
+        826
+      ],
+      "8": [
+        139,
+        302,
+        1308,
+        824
+      ],
+      "32": [
+        139,
+        302,
+        1307,
+        824
+      ],
+      "128": [
+        140,
+        303,
+        1306,
+        823
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 139,
+      "top": 302,
+      "right": 140,
+      "bottom": 262
+    },
+    "fullyTransparentPixelFraction": 0.7774640578736913,
+    "alphaOnePixelCount": 7191,
+    "alphaPreservedByExactByteCopy": true,
+    "pixelsModified": false,
+    "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
+  },
+  "workerVisualNotes": "Generated result viewed; independent approval remains pending.",
+  "createdAtUtc": "2026-12-07T20:54:52.010507+00:00",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CON-CORE-062-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-02/qa-parent-completion-results.json#DDB-CON-CORE-062"
+}

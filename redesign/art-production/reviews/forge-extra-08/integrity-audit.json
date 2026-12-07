@@ -1,0 +1,105 @@
+{
+  "verifiedAt": "2026-12-07T23:48:17.278485+00:00",
+  "pilotChecks": [
+    {
+      "id": "ILL-ALICE--palm-heel-high",
+      "rawHashUnchanged": true,
+      "proofsExact": {
+        "light": true,
+        "dark": true
+      }
+    },
+    {
+      "id": "ILL-ALICE--elbow-horizontal",
+      "rawHashUnchanged": true,
+      "proofsExact": {
+        "light": true,
+        "dark": true
+      }
+    },
+    {
+      "id": "ILL-ALICE--knee-strike",
+      "rawHashUnchanged": true,
+      "proofsExact": {
+        "light": true,
+        "dark": true
+      }
+    },
+    {
+      "id": "ILL-BOB--palm-heel-high",
+      "rawHashUnchanged": true,
+      "proofsExact": {
+        "light": true,
+        "dark": true
+      }
+    },
+    {
+      "id": "ILL-BOB--elbow-horizontal",
+      "rawHashUnchanged": true,
+      "proofsExact": {
+        "light": true,
+        "dark": true
+      }
+    },
+    {
+      "id": "ILL-BOB--knee-strike",
+      "rawHashUnchanged": true,
+      "proofsExact": {
+        "light": true,
+        "dark": true
+      }
+    },
+    {
+      "id": "ILL-FORM--palm-heel-high",
+      "rawHashUnchanged": true,
+      "proofsExact": {
+        "light": true,
+        "dark": true
+      }
+    },
+    {
+      "id": "ILL-FORM--elbow-horizontal",
+      "rawHashUnchanged": true,
+      "proofsExact": {
+        "light": true,
+        "dark": true
+      }
+    },
+    {
+      "id": "ILL-FORM--knee-strike",
+      "rawHashUnchanged": true,
+      "proofsExact": {
+        "light": true,
+        "dark": true
+      }
+    },
+    {
+      "id": "ILL-DUMMY--torsion-quarter",
+      "rawHashUnchanged": true,
+      "proofsExact": {
+        "light": true,
+        "dark": true
+      }
+    },
+    {
+      "id": "ILL-DUMMY--accordion-extended",
+      "rawHashUnchanged": true,
+      "proofsExact": {
+        "light": true,
+        "dark": true
+      }
+    },
+    {
+      "id": "ILL-DUMMY--lateral-shear",
+      "rawHashUnchanged": true,
+      "proofsExact": {
+        "light": true,
+        "dark": true
+      }
+    }
+  ],
+  "existing72Count": 72,
+  "existing72Changed": [],
+  "sidecarPolicy": "Post-review acceptance metadata is not a PNG edit; no sidecar hash freeze.",
+  "passed": true
+}

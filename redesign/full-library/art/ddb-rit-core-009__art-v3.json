@@ -1,0 +1,29 @@
+{
+  "catalogId": "DDB-RIT-CORE-009",
+  "name": "Pop-Up Safety Seminar",
+  "category": "Reaction Item",
+  "file": "ddb-rit-core-009__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-2c631232-ae50-4757-8a9f-858fd94d8632.png",
+  "generator": "Included image_gen",
+  "inspection": "Pending independent review",
+  "prompt": "Use case: precise-object-edit. Edit ONLY the supplied RIT009v2 raw target. Remove the ENTIRE faceless humanoid Form (head, body, arms, hands, legs and feet) and its actor-specific shadows. Replace it with exactly ONE plain blue/slate-gray rectangular guard FORM: a thin blank cut-paper SHEET/PANEL in transit down the SAME existing angled funnel toward the SAME bottom tray. A single small folded corner is permitted to show it is one paper sheet; absolutely no face, eyes, limbs, body, mannequin, person, doll, character or human-shaped silhouette. Keep ONE sheet, do not duplicate it at lectern and tray. Restore the original empty physical ramp surface where the figure was. PRESERVE the target's lectern, open hinged top, banner/front, brass hinges, funnel angle and pose, tray, framing, muted paper/felt materials, layered folds, LOCAL contact shadows and existing clean transparent alpha. Change only the reference-contaminated humanoid into the requested blue paper guard panel. No scene redesign, new props, letters, symbols, UI, background, floor, haze or glow. Genuine transparent alpha; preserve original 4:3 composition. Reviewer03 exact repair request: Remove full humanoid Form and render the single blue guard form as a paper sheet/panel in transit, preserving lectern, funnel, tray, material and alpha.",
+  "references": [
+    "redesign/full-library/art/ddb-rit-core-009__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-rit-core-009__art-v2.png": "Exact held EDIT TARGET; preserve all unaffected scene content and material."
+  },
+  "artBrief": "A small paper safety lectern pops open beside one blue guard form, then funnels that same form toward a bottom tray.",
+  "artCastIds": [
+    "ILL-FORM"
+  ],
+  "editTarget": "redesign/full-library/art/ddb-rit-core-009__art-v2.png",
+  "editTargetRawSha256": "f52bba3612151c846007d7e5e421b78b7d1a1f85f0b44c0dd18979d1bbbe2161",
+  "reviewReport": "redesign/art-production/reviews/new-cards-03/results.json",
+  "reviewerRepairRequest": "Remove full humanoid Form and render the single blue guard form as a paper sheet/panel in transit, preserving lectern, funnel, tray, material and alpha.",
+  "requiredRecheck": "Independent Reviewer03 recheck; producer has not reviewed or selected this repair.",
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; copied raw bytes and alpha preserved. No normalization.",
+  "scope": "Versioned raw repair candidate only; no source/sidecar overwrite, registry selection, mechanics or Git operation.",
+  "sha256": "10EE617CC5A193D7A602680AF96D6570E7E88AFDAFC544EE5B985F3D6951675B"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "ILL-BOB--elbow-horizontal",
+  "actor": "bob",
+  "pose": "elbow-horizontal",
+  "name": "Horizontal elbow strike",
+  "index": 21,
+  "file": "bob--elbow-horizontal-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.png",
+  "sourceReference": "app/assets/forge/actors/bob/punch-high.png",
+  "references": [
+    "app/assets/forge/actors/bob/punch-high.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE independent reusable Paper-Fu Card Forge transparent static pose, NOT a scene, card, sprite sheet or animation strip. Change only pose from supplied approved actor PNG; retain EXACT adult head/body scale, face/costume identity and faceted layered cardstock/felt material. Crisp angular Material geometry, restrained grain, muted ivory/slate-teal/rust/navy, heavy LOCAL fold/contact shadows. No chibi, toy/plastic, rounded doll redesign. Match slight three-quarter right-facing camera unless pose says otherwise. EXACTLY ONE actor only, complete connected silhouette. Genuine alpha-zero background, no atmospheric bloom, checker patterns, stage, ground or floor shadow, scenery, text/UI, labels, watermark, impact symbols, speed marks or duplicate limbs/figures. No weapons or separate props. Frame: landscape 4:3, requested1536x1152 canvas; keep natural body units of current Forge PNG. Upright height about1000px, standing soles near y1080; crouched/seated/fallen poses stay naturally shorter at SAME body scale, never enlarge heads. Center horizontally with generous clear margins, all hair/hands/feet or dummy base inside. Parent standard exporter preserves/contains full raw without cropping/upscaling on1536x1152 and derives alpha-bound bottom-center anchor. BOB LOCK: PRIMARY is image1 actual approved BOB-ONLY Forge sprite; image2 confirmed OLD007 is dominant old-card material/face reference. Preserve old angular cheek/jaw, swept chestnut hair silhouette, broad adult shoulders/body/head scale, natural hand size, white-and-brown-iris eyes, faceted rust gi, ivory belt/navy trousers. OLD002 is QA-only and NOT a generation input. Do not inherit dummy, chair, cup, arrow or any scene props from image2. Bob only; no Alice cameo or other character. ANATOMY: exactly two connected arms/two legs. Natural shoulders/elbows, neutral wrists, four fingers plus opposed thumb per human hand, correct thumb sides and plausible joints. Closed fists are acceptable where specified; no three-prong exposed hands. Identity: Broad stocky adult man, warm light-tan skin, short wavy chestnut hair, clean-shaven face, brick-red gi, navy trousers, plain ivory sash, charcoal shoes. NEW POSE: Torso rotates toward screen-right; forward elbow bent tightly at right angle leads horizontally at shoulder height, that fist stays near own collarbone, opposite hand guards ribs. Stable short stance. Dedup distinction from existing punch-mid/block-mid: Elbow is contact point, arms are not crossed and no fist extends outward. No existing pose repaint or horizontal-flip duplicate.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Pilot queued",
+  "pilot": true,
+  "nearestExistingPoseIds": [
+    "punch-mid",
+    "block-mid"
+  ],
+  "dedupDifference": "Elbow is contact point, arms are not crossed and no fist extends outward.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-3fa90958-3b25-40b4-b670-e3b6933161c0.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/bob/punch-high.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-07T21:53:07.708Z",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "29890cfab3400a4115f0ab44fb93f9cf923ce8bdcc4a271d19ca046f8ce468f2",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      349,
+      20,
+      1082,
+      1077
+    ],
+    "nativeMargins": {
+      "left": 349,
+      "top": 20,
+      "right": 366,
+      "bottom": 9
+    },
+    "sourceEdgeAttention": false
+  },
+  "reviewProofs": {
+    "light": "redesign/art-production/forge-poses-25/proofs/bob--elbow-horizontal-v1--29890cfab340-light.png",
+    "dark": "redesign/art-production/forge-poses-25/proofs/bob--elbow-horizontal-v1--29890cfab340-dark.png",
+    "pair": "redesign/art-production/forge-poses-25/proofs/bob--elbow-horizontal-v1--29890cfab340-pair.png"
+  },
+  "proofMethod": "Pillow actual raw RGBA alpha_composite at native size; pair viewing resize. No creative edits or self-approval."
+}

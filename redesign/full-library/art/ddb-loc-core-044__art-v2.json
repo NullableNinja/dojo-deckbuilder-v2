@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-LOC-CORE-044",
+  "name": "Certification Franchise Office",
+  "category": "Location",
+  "artBrief": "Cutaway paper office diorama of a suspicious certification franchise office: a long folded training scroll enters a tiny desk machine and emerges as one blank miniature certificate beside a single brass paper token. Shelves hold sealed unused manuals. Ivory partitions, teal desk, rust stamp press, heavy soft shadows. No text, people, UI or frame.",
+  "artCastIds": [],
+  "file": "ddb-loc-core-044__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+    "redesign/full-library/art/ddb-loc-core-001__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu LOCATION illustration: Certification Franchise Office. Cutaway paper office diorama of a suspicious certification franchise office: a long folded training scroll enters a tiny desk machine and emerges as one blank miniature certificate beside a single brass paper token. Shelves hold sealed unused manuals. Ivory partitions, teal desk, rust stamp press, heavy soft shadows. No text, people, UI or frame. Reference1suppliesapprovedPAPER/FELTMATERIAL only, no copiedruler/glove/trays; reference2isboundedarchitecturalvignetteformatonly, no copiedgrate/locks/clipboard/ceiling. Match approved Paper-Fu material exactly: angular layered cardstock, Material-like clean geometry, restrained felt and paper grain, muted ivory/slate-teal/rust/navy and small brass, strong LOCAL overlap shadows. A compact freestanding cutaway/isometric office diorama with its necessary physical walls/floor and furniture is intended for this LOCATION; no extra decorative felt display plinth beyond architecture, no full-frame scenic background, atmosphere, haze, vignette, text/letters/digits, logos, UI, card frame or actors. True transparent outer alpha and generous margins around complete vignette. Landscape 4:3 canvas. Do not copy unrelated reference props.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-114575f9-fe2c-4754-8110-b2cc183403b0.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

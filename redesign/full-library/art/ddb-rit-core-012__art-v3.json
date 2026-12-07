@@ -1,0 +1,27 @@
+{
+  "catalogId": "DDB-RIT-CORE-012",
+  "name": "X-Ray Paper",
+  "category": "Reaction Item",
+  "file": "ddb-rit-core-012__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-08ca8780-6985-4d26-9379-2af6e1fe2134.png",
+  "generator": "Included image_gen",
+  "inspection": "Pending independent review",
+  "prompt": "Use case: background-extraction, ALPHA-ONLY correction of supplied RIT012v2 raw target. Remove ONLY the broad smoky pale alpha bloom OUTSIDE the tight physical boundaries of the folded scan sheet, fist and cuff/forearm. Clear the exterior bloom to genuine alpha zero, with crisp natural edge antialiasing. PRESERVE EXACTLY the physical scan sheet silhouette and intended translucency INSIDE its vellum planes, its fold geometry and edge layers, the same diagonal ruler and its existing tick marks, the solid ivory geometric fist with same fingers/thumb, straight wrist/cuff/forearm, every object's position, scale, colors, tactile grain and LOCAL material shadows. Do not make the scan sheet fully opaque or erase its interior transparency. Do not remove the physical sheet, alter the fist/anatomy/ruler, recolor, restage, redraw, add objects or create a floor/background. This is extraction cleanup of exterior residue ONLY, not a creative regeneration or style change. Preserve original 4:3 composition, full framing and all physical objects. Reviewer03 exact repair request: Alpha-only extraction cleanup outside physical scan sheet/fist/cuff. Preserve intentional translucency inside sheet, solid fist, ruler, folds and material shadows.",
+  "references": [
+    "redesign/full-library/art/ddb-rit-core-012__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-rit-core-012__art-v2.png": "Exact held EDIT TARGET; preserve all unaffected scene content and material."
+  },
+  "artBrief": "A translucent unlettered paper scan sheet reveals a ruler-shaped office weapon while the trainee’s ordinary fist remains solid.",
+  "artCastIds": [],
+  "editTarget": "redesign/full-library/art/ddb-rit-core-012__art-v2.png",
+  "editTargetRawSha256": "e29d4b45a4b9ab3a8fc1dbba4b8a533099abfdae1ba24611002bcf3622593d81",
+  "reviewReport": "redesign/art-production/reviews/new-cards-03/results.json",
+  "reviewerRepairRequest": "Alpha-only extraction cleanup outside physical scan sheet/fist/cuff. Preserve intentional translucency inside sheet, solid fist, ruler, folds and material shadows.",
+  "requiredRecheck": "Independent Reviewer03 recheck; producer has not reviewed or selected this repair.",
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; copied raw bytes and alpha preserved. No normalization.",
+  "scope": "Versioned raw repair candidate only; no source/sidecar overwrite, registry selection, mechanics or Git operation.",
+  "sha256": "0E75286B158AF263B42EA5A02513E0AC015B89AA6C92595BA25DB64E2FD15B2A"
+}

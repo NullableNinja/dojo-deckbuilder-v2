@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-DEQ-CORE-016",
+  "name": "Forearm Guards",
+  "file": "ddb-deq-core-016__art-v3.png",
+  "references": [
+    "redesign/armor/art/ddb-deq-core-016__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Reframe this exact Paper-Fu pair of navy/brass forearm guards, two anonymous paper forearms/hands gripping separate blue forms, and rust practice arrow. Preserve exact materials/colors/design and natural existing connected finger grips. Reconstruct ONLY the clipped lower guard rim endings and cropped outer sleeve/cuff edges; then shrink and center the ENTIRE pair+arrow on a wider4:3 transparent canvas so all rims, sleeves, arrowtip and hands have at least8percent clear transparent margin. No guards/hands cut by edge. Keep guards complete hollow sleeve-shaped armor, not new characters. No extra objects, face, body, text, stage, haze or background. Tight local overlap shadows only.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-097758ab-1286-4a7a-9ca9-40fec36d807d.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

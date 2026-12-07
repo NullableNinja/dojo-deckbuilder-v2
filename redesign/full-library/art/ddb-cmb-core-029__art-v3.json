@@ -1,0 +1,42 @@
+{
+  "catalogId": "DDB-CMB-CORE-029",
+  "modelId": "PF-M029",
+  "name": "Not Today, Gravity",
+  "artMode": "scene",
+  "artBrief": "Bob drops one blank ballast page beneath a deck and springs into a kick over a tiny office scale. One incoming training envelope is safely dodged; brick-red/navy/ivory, no digits or writing.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-029__art-v3.png",
+  "references": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/full-library/art/ddb-cmb-core-029__art-v2.png"
+  ],
+  "primaryReferences": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "supportingReferences": [
+    "redesign/full-library/art/ddb-cmb-core-029__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. IMAGE3 is the actual CMB029 edit target. Images1/2 OLD APPROVED Bob card scenes remain PRIMARY style anchors. Make ONE narrow prop-placement change to image3: move the SINGLE loose blank ivory ballast page currently floating ABOVE the deck-shaped paper stack on the tiny office scale to be visibly slipping UNDER the BOTTOM of that same deck stack, between its lowest sheet and scale platform, with one corner protruding. Exactly ONE ballast page, none floating above the deck afterwards. Do not add/remove ordinary deck layers. Preserve EVERYTHING else exactly: Bob's angular old-card face/jaw, swept hair, white/iris eyes, broad adult physique, natural hand size, two connected arms and two airborne legs, kick pose, rust gi/ivory belt/navy folds, dummy's exact round eyes/bent red mouth/accordion/post, one incoming training envelope, physical motion strips, scale geometry/needle without digits, material grain, muted palette, local contact shadows, complete landscape framing and transparent alpha. Do not reinterpret any character or action. No additional props, people, UI/text, haze, checkerboard, floor or stage. Authored brief: Bob drops one blank ballast page beneath a deck and springs into a kick over a tiny office scale. One incoming training envelope is safely dodged; brick-red/navy/ivory, no digits or writing.",
+  "reviewStatus": "Pending independent review",
+  "editTarget": "redesign/full-library/art/ddb-cmb-core-029__art-v2.png",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-c98da918-f22f-4c51-8d37-fc71f406a8b4.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/attacks/art/002-art-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-cmb-core-029__art-v2.png"
+    ]
+  },
+  "status": "Held candidate",
+  "createdAt": "2026-12-07T21:26:36.509Z",
+  "inspection": "Raw generated PNG preserved unchanged. No self-approval; independent review pending.",
+  "holdReason": "Independent reviewer03 new v3 hold; exact repairRequest recorded in higher sibling, raw v3 preserved."
+}

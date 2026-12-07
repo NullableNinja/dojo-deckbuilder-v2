@@ -1,0 +1,90 @@
+[
+  {
+    "catalogId": "DDB-ATK-CORE-067",
+    "result": "pass",
+    "findings": [
+      "Direct comparison with old002 and old007 preserves Bob's swept chestnut paper hair, broad adult torso/head ratio, angular cheek/jaw and faceted rust gi. The extended side-kick leg, planted leg and two guard arms connect naturally. Dummy retains punched round eyes, red strip mouth, accordion torso and post/base. Both saved composites show open exterior transparency, crisp paper edges and local foot/base shadows; no broad pale haze."
+    ],
+    "detailNeeded": false
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-069",
+    "result": "pending-native-detail",
+    "findings": [
+      "Bob's old-card hair silhouette, broad adult physique and paper-fold gi remain recognizable; both legs and raised/guard arms connect naturally. Dummy has the approved punched eyes/strip mouth/post construction. Light/dark exteriors are clear with only compact contact shadows. Raised staple-lifter grip is small at pair scale and requires native detail before verdict."
+    ],
+    "detailNeeded": true
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-070",
+    "result": "pending-native-detail",
+    "findings": [
+      "Bob retains the swept chestnut hair, angular adult face and broad rust/navy body; Alice retains the high curly bun and teal/ivory outfit. Light/dark contours are clear and shadows stay local. Alice's guard fist, raised-elbow area and separate lower slip hand appear to form an extra arm; native connected-arm detail required."
+    ],
+    "detailNeeded": true
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-002",
+    "result": "pass",
+    "findings": [
+      "Bob's broad adult scale, swept layered hair, angular cheek and crisp rust-gi folds compare closely with old002/old007. The standing and kicking legs are separate, and the sleeve-pinching hand connects at a neutral wrist; the opposite hand is a readable guard. Dummy keeps the punched eyes, strip mouth, accordion body and post. The authored translucent sleeve remains bounded around the dummy; both saved composites show clear exterior alpha and local shoe/base/fridge shadows."
+    ],
+    "detailNeeded": false
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-004",
+    "result": "pass",
+    "findings": [
+      "Old-scene Bob face/hair silhouette and broad adult body remain consistent; Alice keeps her curly bun, iris-white eyes and teal/ivory clothing. Bob's open pressing hand has four fingers and thumb; his other hand forms a connected fist. Alice's top grip and lower supporting hand are attached around the folder without duplicate limbs. Crisp card layers and restrained tactile texture remain readable on light/dark; no exterior cloudy backing or clipping is visible."
+    ],
+    "detailNeeded": false
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-006",
+    "result": "pass",
+    "findings": [
+      "Bob's swept hair, adult broad torso and angular paper face/gi match the old scene anchors. Low sweeping and bent supporting legs are separately attached; the caution-sign grip and open guard hand follow connected arms. Dummy uses round punched eyes and red bent-strip mouth. Physical caution glyph is printed on the held prop; no floating UI/frame. Local shoe/base shadows and clean exterior alpha read on both backgrounds."
+    ],
+    "detailNeeded": false
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-008",
+    "result": "pending-native-detail",
+    "findings": [
+      "Bob retains old-card broad body/head scale, swept chestnut hair, angular cheek and rust/navy paper folds. Flying kick and folded trailing leg connect naturally; parcel hand is attached around its box. Dummy face and body stay within the approved design. Light/dark alpha is clean around airborne feet, ribbon and sheets. Raised open hand needs native finger-count/occlusion inspection."
+    ],
+    "detailNeeded": true
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-010",
+    "result": "pass",
+    "findings": [
+      "Bob keeps the old-card adult scale, swept hair, angular cheek and folded rust-gi silhouette. Two arms and legs connect cleanly; forward hand is legitimately concealed by the padded rust glove, and the other is a readable open guard. Dummy retains punched round eyes/strip mouth and accordion/post structure. The shredder, loose strips and casts remain sharply separated on light/dark with compact local shadows and no cloudy backing."
+    ],
+    "detailNeeded": false
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-011",
+    "result": "pass",
+    "findings": [
+      "Alice's high textured curl bun and Bob's old-scene swept hair, angular cheek/jaw and adult broad body are preserved. Both actors have two connected arms/legs; Bob's raised palm and near-side guard hand read as natural foreshortened hands, while Alice pinches the blank sheet with a separate extended palm. Iris-white eyes and restrained paper-fold rendering remain intact. No exterior haze, UI frame or cut-off feet appears on the actual white/navy composites."
+    ],
+    "detailNeeded": false
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-012",
+    "result": "pending-native-detail",
+    "findings": [
+      "Old-card Bob face/hair and broad adult proportions remain recognizable, with one connected raised kick and planted leg. Paper folds, bounded recycling-bin prop and local shadows remain clear on both backgrounds. The raised near-side open hand needs native digit/overlap inspection; no alpha hold is apparent at pair scale."
+    ],
+    "detailNeeded": true
+  },
+  {
+    "catalogId": "DDB-STA-CORE-002",
+    "result": "pass",
+    "findings": [
+      "Bob's swept paper hair, angular face and adult body/head ratio remain compatible with old002/old007; Alice keeps her curly bun and teal/ivory/rust identity. One extended kicking leg and one planted leg connect cleanly; Bob's two fists and Alice's raised palm/folder grip attach at ordinary wrists. Both actors' feet are complete. Layered folders and angular gi folds read crisply with strong local shadows and clear exterior alpha on white/navy."
+    ],
+    "detailNeeded": false
+  }
+]

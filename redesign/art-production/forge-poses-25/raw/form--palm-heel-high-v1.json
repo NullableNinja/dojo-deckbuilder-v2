@@ -1,0 +1,75 @@
+{
+  "id": "ILL-FORM--palm-heel-high",
+  "actor": "form",
+  "pose": "palm-heel-high",
+  "name": "Rising palm-heel strike",
+  "index": 20,
+  "file": "form--palm-heel-high-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/form--palm-heel-high-v1.png",
+  "sourceReference": "app/assets/forge/actors/form/ready.png",
+  "references": [
+    "app/assets/forge/actors/form/ready.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE independent reusable Paper-Fu Card Forge transparent static pose, NOT a scene, card, sprite sheet or animation strip. Change only pose from supplied approved actor PNG; retain EXACT adult head/body scale, face/costume identity and faceted layered cardstock/felt material. Crisp angular Material geometry, restrained grain, muted ivory/slate-teal/rust/navy, heavy LOCAL fold/contact shadows. No chibi, toy/plastic, rounded doll redesign. Match slight three-quarter right-facing camera unless pose says otherwise. EXACTLY ONE actor only, complete connected silhouette. Genuine alpha-zero background, no atmospheric bloom, checker patterns, stage, ground or floor shadow, scenery, text/UI, labels, watermark, impact symbols, speed marks or duplicate limbs/figures. No weapons or separate props. Frame: landscape 4:3, requested1536x1152 canvas; keep natural body units of current Forge PNG. Upright height about1000px, standing soles near y1080; crouched/seated/fallen poses stay naturally shorter at SAME body scale, never enlarge heads. Center horizontally with generous clear margins, all hair/hands/feet or dummy base inside. Parent standard exporter preserves/contains full raw without cropping/upscaling on1536x1152 and derives alpha-bound bottom-center anchor. FORM LOCK: featureless blank ivory oval head, articulated pale-gray angular paper body, mitten-like paper hands and flat paper feet, small rust joint inserts. No eyes, mouth, face, hair, skin, sash or costume redesign. Identity: Featureless ivory oval head, pale gray articulated paper body, mitten-like hands and flat feet, no face, hair, costume identity or sash. NEW POSE: Compact short stance, rear open palm drives diagonally upward to forehead height toward screen-right, lead fist guards ribs. Use existing Form's flat mitten-like paper palm and single thumb shape, neutral paper wrist; do not add human fingers. Dedup distinction from existing punch-high/lunge: Different open-palm diagonal contact and compact footwork; not horizontal fist punch or long chest-height lunge. No existing pose repaint or horizontal-flip duplicate.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Pilot queued",
+  "pilot": true,
+  "nearestExistingPoseIds": [
+    "punch-high",
+    "lunge"
+  ],
+  "dedupDifference": "Different open-palm diagonal contact and compact footwork; not horizontal fist punch or long chest-height lunge.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-bab94757-bb06-4664-ab2e-6874b521b032.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/form/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-07T21:58:33.540Z",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "53fb0088ec8d271b2f6fcd4aa4c530c46b1972506ebd51aa7ac0a35d87621a52",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      399,
+      36,
+      1068,
+      1044
+    ],
+    "nativeMargins": {
+      "left": 399,
+      "top": 36,
+      "right": 380,
+      "bottom": 42
+    },
+    "sourceEdgeAttention": false
+  },
+  "reviewProofs": {
+    "light": "redesign/art-production/forge-poses-25/proofs/form--palm-heel-high-v1--53fb0088ec8d-light.png",
+    "dark": "redesign/art-production/forge-poses-25/proofs/form--palm-heel-high-v1--53fb0088ec8d-dark.png",
+    "pair": "redesign/art-production/forge-poses-25/proofs/form--palm-heel-high-v1--53fb0088ec8d-pair.png"
+  },
+  "proofMethod": "Pillow actual raw RGBA alpha_composite at native size; pair viewing resize. No creative edits or self-approval."
+}

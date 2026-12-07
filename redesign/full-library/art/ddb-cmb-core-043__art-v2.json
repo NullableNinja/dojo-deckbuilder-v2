@@ -1,0 +1,21 @@
+{
+  "catalogId": "DDB-CMB-CORE-043",
+  "name": "Stick Around",
+  "category": "Learned Combo",
+  "artBrief": "Bob uses one long cardboard mailing-tube staff in both hands for a Mid thrust and low sweep at the square dummy, then plants that exact staff diagonally across a narrow office doorway. His final pose is visibly braced rather than attacking. Brick-red/navy felt, ivory tube grain and heavy paper shadows, no text.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-043__art-v2.png",
+  "references": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png"
+  ],
+  "prompt": "Use case: illustration-story. New independent Paper-Fu Stick Around. Bob uses one long cardboard mailing-tube staff in both hands for a Mid thrust and low sweep at the square dummy, then plants that exact staff diagonally across a narrow office doorway. His final pose is visibly braced rather than attacking. Brick-red/navy felt, ivory tube grain and heavy paper shadows, no text. Dominant Bob identity/style references are OLD APPROVED CARD SCENES1+2: exact narrower angular adult cheek/chin, swept layered chestnut hair, normal iris-white eyes, broad adult physique and original head/body ratio, natural hand/forearm scale, sharp folded rustgi, ivorybelt/navytrousers/charcoalshoes; tactile matte cut-paper skin and strong LOCAL fold shadows. Do not drift to rounded toy face/head, puffed glove-like HUMAN hands, flat sticker face or glossy plastic. Preserve indicated other cast from image3. A SINGLE coherent final physical moment, each human has two connected arms/hands and two legs, five digits or natural clear occlusion, correct thumb/wrist anatomy. Dummy ifpresent has two round punched eyes, narrow bent red paper mouth, NO limbs. Don'tcopy oldchair, kneepad, stampstrike, arrows or unrelated props. All full characters and props comfortably inside landscape canvas. Match the supplied approved Paper-Fu references exactly: angular layered cut cardstock and restrained felt texture, Material-like simple geometry, muted ivory/slate-teal/rust/navy, heavy LOCAL overlap shadows. Preserve original adult head/body proportions, white-and-iris human eyes and restrained comic expressions. Genuine transparent alpha, compact landscape 4:3 composition with generous clear margins, all props/heads/hands/feet inside frame. No new chibi/doll makeover, plastic toy shading, room, broad floor/display platform, background haze, text, letters, digits, labels, UI, card frame or cost symbols. Reference backgrounds and unrelated props must not be copied.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-15d71390-ac86-4485-a830-514e40314f94.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

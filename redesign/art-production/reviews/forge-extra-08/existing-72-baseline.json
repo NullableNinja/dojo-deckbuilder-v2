@@ -1,0 +1,583 @@
+{
+  "capturedAt": "2026-12-07T22:31:54.121132+00:00",
+  "count": 72,
+  "changed": [],
+  "files": [
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "ready",
+      "file": "app/assets/forge/actors/alice/ready.png",
+      "sha256": "6a00246299cf90d49810da0fb3a88c3cf126452ac9e549c182cfa228135e69b3",
+      "expectedSha256": "6a00246299cf90d49810da0fb3a88c3cf126452ac9e549c182cfa228135e69b3",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "punch-high",
+      "file": "app/assets/forge/actors/alice/punch-high.png",
+      "sha256": "dfaad0c008c38fbc9a0b86a7862e7bfd94ffe98a3eb6dbfa3a5914a62b70aad6",
+      "expectedSha256": "dfaad0c008c38fbc9a0b86a7862e7bfd94ffe98a3eb6dbfa3a5914a62b70aad6",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "punch-mid",
+      "file": "app/assets/forge/actors/alice/punch-mid.png",
+      "sha256": "53ee6a59d32d081d53a99d9faa1e17fe7d3a627f2e86aaec226a6d5518276bf1",
+      "expectedSha256": "53ee6a59d32d081d53a99d9faa1e17fe7d3a627f2e86aaec226a6d5518276bf1",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "uppercut",
+      "file": "app/assets/forge/actors/alice/uppercut.png",
+      "sha256": "a4a84085a5013b2c58e390b2d7665cc13b90bf6001205dfd8838061f9336e7fa",
+      "expectedSha256": "a4a84085a5013b2c58e390b2d7665cc13b90bf6001205dfd8838061f9336e7fa",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "kick-front",
+      "file": "app/assets/forge/actors/alice/kick-front.png",
+      "sha256": "bb7a65bf3597af2565918e7808efd7516be68ea894a473208be63f8e242e0bde",
+      "expectedSha256": "bb7a65bf3597af2565918e7808efd7516be68ea894a473208be63f8e242e0bde",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "kick-side",
+      "file": "app/assets/forge/actors/alice/kick-side.png",
+      "sha256": "32ba5cff6d3b508d09010e2765edaf5a2796b111eb2c4d6c7bca9eea39449ba4",
+      "expectedSha256": "32ba5cff6d3b508d09010e2765edaf5a2796b111eb2c4d6c7bca9eea39449ba4",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "kick-low",
+      "file": "app/assets/forge/actors/alice/kick-low.png",
+      "sha256": "ab9a7c9298427427c09d85966a8ffa43acdfd203e7b74ab4cd8b55e9c311e10a",
+      "expectedSha256": "ab9a7c9298427427c09d85966a8ffa43acdfd203e7b74ab4cd8b55e9c311e10a",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "block-high",
+      "file": "app/assets/forge/actors/alice/block-high.png",
+      "sha256": "586c7e991d0af95ce351399e0eafe980647273f0a33d5de510b4aff456c53981",
+      "expectedSha256": "586c7e991d0af95ce351399e0eafe980647273f0a33d5de510b4aff456c53981",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "block-mid",
+      "file": "app/assets/forge/actors/alice/block-mid.png",
+      "sha256": "63f58ecb37fd90b69c76b446c91d9e38e85326f0c5a9c4cdd0d1f94d8dd41023",
+      "expectedSha256": "63f58ecb37fd90b69c76b446c91d9e38e85326f0c5a9c4cdd0d1f94d8dd41023",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "block-low",
+      "file": "app/assets/forge/actors/alice/block-low.png",
+      "sha256": "e91790105ea9bb33eff4bb3a82f94c345ec06ea725c32c9017c8270fc34fa16d",
+      "expectedSha256": "e91790105ea9bb33eff4bb3a82f94c345ec06ea725c32c9017c8270fc34fa16d",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "hit-high",
+      "file": "app/assets/forge/actors/alice/hit-high.png",
+      "sha256": "78c0c0dd8b64b5d20b452a5d72e54bab36fb1787dbb4811e6773ec462f6b4d7c",
+      "expectedSha256": "78c0c0dd8b64b5d20b452a5d72e54bab36fb1787dbb4811e6773ec462f6b4d7c",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "hit-mid",
+      "file": "app/assets/forge/actors/alice/hit-mid.png",
+      "sha256": "24d3d248aa3009558bf43aef529354782a92ab932ba093caf74f7c9a5b14eb08",
+      "expectedSha256": "24d3d248aa3009558bf43aef529354782a92ab932ba093caf74f7c9a5b14eb08",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "hit-low",
+      "file": "app/assets/forge/actors/alice/hit-low.png",
+      "sha256": "17b1b840344615f82c1f727da8e63a9333835fc77f1dcda49a4b13dd302826f1",
+      "expectedSha256": "17b1b840344615f82c1f727da8e63a9333835fc77f1dcda49a4b13dd302826f1",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "fallen",
+      "file": "app/assets/forge/actors/alice/fallen.png",
+      "sha256": "40b0f05da54064c6a3a242fdbce432e478cb35ed43dcd70f775737214c75202f",
+      "expectedSha256": "40b0f05da54064c6a3a242fdbce432e478cb35ed43dcd70f775737214c75202f",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "crouch",
+      "file": "app/assets/forge/actors/alice/crouch.png",
+      "sha256": "2e59a17ed68b77c992906d9963a8983f517dcfbf3d54a18ee0be0983c5e3a9da",
+      "expectedSha256": "2e59a17ed68b77c992906d9963a8983f517dcfbf3d54a18ee0be0983c5e3a9da",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "dodge",
+      "file": "app/assets/forge/actors/alice/dodge.png",
+      "sha256": "de1293b7fbd188c43b4e8d1700d25e9a8e9c4ad7bd74e9f7d6a430c66d296499",
+      "expectedSha256": "de1293b7fbd188c43b4e8d1700d25e9a8e9c4ad7bd74e9f7d6a430c66d296499",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "lunge",
+      "file": "app/assets/forge/actors/alice/lunge.png",
+      "sha256": "931ae85f1d5bbb74620c981959802e01d7cd1a84cedf0e75cebc5b7988e3a7b3",
+      "expectedSha256": "931ae85f1d5bbb74620c981959802e01d7cd1a84cedf0e75cebc5b7988e3a7b3",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "jump-kick",
+      "file": "app/assets/forge/actors/alice/jump-kick.png",
+      "sha256": "c10b3ad050de5b25a70dd6e374921bd5f1cb5e7dd44907a7d19e29b6f093e0a7",
+      "expectedSha256": "c10b3ad050de5b25a70dd6e374921bd5f1cb5e7dd44907a7d19e29b6f093e0a7",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "recover",
+      "file": "app/assets/forge/actors/alice/recover.png",
+      "sha256": "99e8795cb1455bdd85847b66bd76fa111d46a179ddd4b6920c0b5deae3f85bea",
+      "expectedSha256": "99e8795cb1455bdd85847b66bd76fa111d46a179ddd4b6920c0b5deae3f85bea",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-ALICE",
+      "poseId": "focus",
+      "file": "app/assets/forge/actors/alice/focus.png",
+      "sha256": "c3247e998c4b2607581c78dfdd21b4503b5f50fc0c849b532eeb8abd74640901",
+      "expectedSha256": "c3247e998c4b2607581c78dfdd21b4503b5f50fc0c849b532eeb8abd74640901",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "ready",
+      "file": "app/assets/forge/actors/bob/ready.png",
+      "sha256": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+      "expectedSha256": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "punch-high",
+      "file": "app/assets/forge/actors/bob/punch-high.png",
+      "sha256": "4433853fc628df792c1c8cb044320e054b8776b32cc8df02200ffabdd337b288",
+      "expectedSha256": "4433853fc628df792c1c8cb044320e054b8776b32cc8df02200ffabdd337b288",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "punch-mid",
+      "file": "app/assets/forge/actors/bob/punch-mid.png",
+      "sha256": "f607a073a85cab5918ad0c6fcd2da76e401d01b55f4d165548746e56bf7ef175",
+      "expectedSha256": "f607a073a85cab5918ad0c6fcd2da76e401d01b55f4d165548746e56bf7ef175",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "uppercut",
+      "file": "app/assets/forge/actors/bob/uppercut.png",
+      "sha256": "a7b44671c82edb0a96f5a5ecb138c77b6db3e850f58099431de3372691bedc58",
+      "expectedSha256": "a7b44671c82edb0a96f5a5ecb138c77b6db3e850f58099431de3372691bedc58",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "kick-front",
+      "file": "app/assets/forge/actors/bob/kick-front.png",
+      "sha256": "d374ec154020f392794dce154d75a8fa1ffd8c364016b8b589d50f13a572e450",
+      "expectedSha256": "d374ec154020f392794dce154d75a8fa1ffd8c364016b8b589d50f13a572e450",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "kick-side",
+      "file": "app/assets/forge/actors/bob/kick-side.png",
+      "sha256": "a55d821766d051ea059eed67be2a61fddbaf7ddb6b0f26735b8fa3488dd03d26",
+      "expectedSha256": "a55d821766d051ea059eed67be2a61fddbaf7ddb6b0f26735b8fa3488dd03d26",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "kick-low",
+      "file": "app/assets/forge/actors/bob/kick-low.png",
+      "sha256": "f55927d0ef030c50fd62cba371ea2b55ae7e9be048673553e9866ec097f7a235",
+      "expectedSha256": "f55927d0ef030c50fd62cba371ea2b55ae7e9be048673553e9866ec097f7a235",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "block-high",
+      "file": "app/assets/forge/actors/bob/block-high.png",
+      "sha256": "dd99eb3ca910c36102edba5b3469d109aa1823e548eb8d57b4a290014aa9a6af",
+      "expectedSha256": "dd99eb3ca910c36102edba5b3469d109aa1823e548eb8d57b4a290014aa9a6af",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "block-mid",
+      "file": "app/assets/forge/actors/bob/block-mid.png",
+      "sha256": "1bcc3dd57352c030246e23799a64e2f897831d83b222931b9ed704a9d895c04e",
+      "expectedSha256": "1bcc3dd57352c030246e23799a64e2f897831d83b222931b9ed704a9d895c04e",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "block-low",
+      "file": "app/assets/forge/actors/bob/block-low.png",
+      "sha256": "bad6b68e15e6fa028c0d90ef6beaf81db096198f817af477821ce48735b61148",
+      "expectedSha256": "bad6b68e15e6fa028c0d90ef6beaf81db096198f817af477821ce48735b61148",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "hit-high",
+      "file": "app/assets/forge/actors/bob/hit-high.png",
+      "sha256": "0b81f64a2e807e6d5e9cce7de846aadef187ba625fdc1d887f0991a3176be0d5",
+      "expectedSha256": "0b81f64a2e807e6d5e9cce7de846aadef187ba625fdc1d887f0991a3176be0d5",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "hit-mid",
+      "file": "app/assets/forge/actors/bob/hit-mid.png",
+      "sha256": "6a7262dd669273b7b81512dfface005ba03953fa1f1aafd5e34fc6ea241c6cd1",
+      "expectedSha256": "6a7262dd669273b7b81512dfface005ba03953fa1f1aafd5e34fc6ea241c6cd1",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "hit-low",
+      "file": "app/assets/forge/actors/bob/hit-low.png",
+      "sha256": "a8c120d29439ea2df1ed106c352b02be3f3d01252e1dc4ba8fca09c6ff6ba0fa",
+      "expectedSha256": "a8c120d29439ea2df1ed106c352b02be3f3d01252e1dc4ba8fca09c6ff6ba0fa",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "fallen",
+      "file": "app/assets/forge/actors/bob/fallen.png",
+      "sha256": "f1d1ff8bb11648e6fbf39638b97da1d197249d7cf10b23d8a60106eb25a79b48",
+      "expectedSha256": "f1d1ff8bb11648e6fbf39638b97da1d197249d7cf10b23d8a60106eb25a79b48",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "crouch",
+      "file": "app/assets/forge/actors/bob/crouch.png",
+      "sha256": "e004dffe123f6e3eacad36f721e23018d8fc0cf7bb663e69608cc81e83746398",
+      "expectedSha256": "e004dffe123f6e3eacad36f721e23018d8fc0cf7bb663e69608cc81e83746398",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "dodge",
+      "file": "app/assets/forge/actors/bob/dodge.png",
+      "sha256": "4d96cbb12d1ac210d8b2831a545e7bce6925649499f85b27a955572edd9232a6",
+      "expectedSha256": "4d96cbb12d1ac210d8b2831a545e7bce6925649499f85b27a955572edd9232a6",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "lunge",
+      "file": "app/assets/forge/actors/bob/lunge.png",
+      "sha256": "f4fb6fa8cb02b9a781c24ffa545cc213f0db0a1bc582a0aacfd20cdf2be00661",
+      "expectedSha256": "f4fb6fa8cb02b9a781c24ffa545cc213f0db0a1bc582a0aacfd20cdf2be00661",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "jump-kick",
+      "file": "app/assets/forge/actors/bob/jump-kick.png",
+      "sha256": "a7a3c3921aa789f6060ca4f88cbc0c51c1855684ba51748c3ceae018f24dc894",
+      "expectedSha256": "a7a3c3921aa789f6060ca4f88cbc0c51c1855684ba51748c3ceae018f24dc894",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "recover",
+      "file": "app/assets/forge/actors/bob/recover.png",
+      "sha256": "a93bc3e304dc16d7cf4aba209b56fbe8eecf255c41e15fd581fad65e403fbb89",
+      "expectedSha256": "a93bc3e304dc16d7cf4aba209b56fbe8eecf255c41e15fd581fad65e403fbb89",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-BOB",
+      "poseId": "focus",
+      "file": "app/assets/forge/actors/bob/focus.png",
+      "sha256": "5082c975cb1d6e67d28e5fdb6f121331f0954039c8b2893d3f60e139b4e696f5",
+      "expectedSha256": "5082c975cb1d6e67d28e5fdb6f121331f0954039c8b2893d3f60e139b4e696f5",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "ready",
+      "file": "app/assets/forge/actors/form/ready.png",
+      "sha256": "c91907fa63dba1fe45e50447e5ac535d2a229a19aca15db1d8ac45996e092a45",
+      "expectedSha256": "c91907fa63dba1fe45e50447e5ac535d2a229a19aca15db1d8ac45996e092a45",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "punch-high",
+      "file": "app/assets/forge/actors/form/punch-high.png",
+      "sha256": "19a1b943cd287df7422e5c4510ebce45b7a02a791bf5034c74d347e38932e505",
+      "expectedSha256": "19a1b943cd287df7422e5c4510ebce45b7a02a791bf5034c74d347e38932e505",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "punch-mid",
+      "file": "app/assets/forge/actors/form/punch-mid.png",
+      "sha256": "72f7ea632bd34efd6b08c1d8eb6806c4dc8de8865083414c79424f29abddb3b4",
+      "expectedSha256": "72f7ea632bd34efd6b08c1d8eb6806c4dc8de8865083414c79424f29abddb3b4",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "uppercut",
+      "file": "app/assets/forge/actors/form/uppercut.png",
+      "sha256": "b66942de9de7a63a16e9af5ba497ca90efcee7a4caafd0dfab2711b7a41437a0",
+      "expectedSha256": "b66942de9de7a63a16e9af5ba497ca90efcee7a4caafd0dfab2711b7a41437a0",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "kick-front",
+      "file": "app/assets/forge/actors/form/kick-front.png",
+      "sha256": "e42b80c529afdc7f3b13ee21ef95e8b23d533d6c86250cae65a0f961ed9d5c0a",
+      "expectedSha256": "e42b80c529afdc7f3b13ee21ef95e8b23d533d6c86250cae65a0f961ed9d5c0a",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "kick-side",
+      "file": "app/assets/forge/actors/form/kick-side.png",
+      "sha256": "60c95153dec4acf911bec335f6d68df6639ef420c3c523441a7474521cee8f1d",
+      "expectedSha256": "60c95153dec4acf911bec335f6d68df6639ef420c3c523441a7474521cee8f1d",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "kick-low",
+      "file": "app/assets/forge/actors/form/kick-low.png",
+      "sha256": "751233c11edac1f5b4b157be43d4d4aad239f079dedc6b5d7b67b17708461833",
+      "expectedSha256": "751233c11edac1f5b4b157be43d4d4aad239f079dedc6b5d7b67b17708461833",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "block-high",
+      "file": "app/assets/forge/actors/form/block-high.png",
+      "sha256": "9e7dfaaae254abe458697cb102908207796345d87ae499249c7a8d5ceab6006d",
+      "expectedSha256": "9e7dfaaae254abe458697cb102908207796345d87ae499249c7a8d5ceab6006d",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "block-mid",
+      "file": "app/assets/forge/actors/form/block-mid.png",
+      "sha256": "f86a12cdb8ae749021b39443d561568bb4efb6deb04c556a86f70ef13ad231f9",
+      "expectedSha256": "f86a12cdb8ae749021b39443d561568bb4efb6deb04c556a86f70ef13ad231f9",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "block-low",
+      "file": "app/assets/forge/actors/form/block-low.png",
+      "sha256": "bdb299582eef52e2964e2377e2e86cf24307f6df3e0a3ce714534ce5c925c12d",
+      "expectedSha256": "bdb299582eef52e2964e2377e2e86cf24307f6df3e0a3ce714534ce5c925c12d",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "hit-high",
+      "file": "app/assets/forge/actors/form/hit-high.png",
+      "sha256": "99b31382ddc545eb6ef6bc2cf28f7a875e75a95faa170cb940d6fb5b1068919b",
+      "expectedSha256": "99b31382ddc545eb6ef6bc2cf28f7a875e75a95faa170cb940d6fb5b1068919b",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "hit-mid",
+      "file": "app/assets/forge/actors/form/hit-mid.png",
+      "sha256": "ff8ffcbc3207afb7c72142859274c33c3062434fba2facf4b5e72e592a6a83f4",
+      "expectedSha256": "ff8ffcbc3207afb7c72142859274c33c3062434fba2facf4b5e72e592a6a83f4",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "hit-low",
+      "file": "app/assets/forge/actors/form/hit-low.png",
+      "sha256": "5d64445984c95fb10dc73fb3ecb92d2f0028715b4d24379456eb626f26c8b945",
+      "expectedSha256": "5d64445984c95fb10dc73fb3ecb92d2f0028715b4d24379456eb626f26c8b945",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "fallen",
+      "file": "app/assets/forge/actors/form/fallen.png",
+      "sha256": "30ddb98e0d41aaca1e039776d5b76f85b49825b6c9fcc3ed28e021713b972711",
+      "expectedSha256": "30ddb98e0d41aaca1e039776d5b76f85b49825b6c9fcc3ed28e021713b972711",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "crouch",
+      "file": "app/assets/forge/actors/form/crouch.png",
+      "sha256": "78e6dea1193d7de4ba86acbb6e9a8f41638fb1fcbd68baf9c8fb5606f3e0cf24",
+      "expectedSha256": "78e6dea1193d7de4ba86acbb6e9a8f41638fb1fcbd68baf9c8fb5606f3e0cf24",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "dodge",
+      "file": "app/assets/forge/actors/form/dodge.png",
+      "sha256": "4cf41d8e4474e69f668532d30fb58a7e604a816b172353c2a8bdf2dfcb9b4e73",
+      "expectedSha256": "4cf41d8e4474e69f668532d30fb58a7e604a816b172353c2a8bdf2dfcb9b4e73",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "lunge",
+      "file": "app/assets/forge/actors/form/lunge.png",
+      "sha256": "6b4713216c280f63e62e4a9ebac030648102876f69b768d9e8fa0aefef31db97",
+      "expectedSha256": "6b4713216c280f63e62e4a9ebac030648102876f69b768d9e8fa0aefef31db97",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "jump-kick",
+      "file": "app/assets/forge/actors/form/jump-kick.png",
+      "sha256": "82579ae399d7e5dd5af91d463267c18ad3be867e6c2ffcdc4b0d644b83fbbd6e",
+      "expectedSha256": "82579ae399d7e5dd5af91d463267c18ad3be867e6c2ffcdc4b0d644b83fbbd6e",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "recover",
+      "file": "app/assets/forge/actors/form/recover.png",
+      "sha256": "3d71ea31a0e48f11761aaae1d9510c27710e5d1874ff56dde86d03614c7e022c",
+      "expectedSha256": "3d71ea31a0e48f11761aaae1d9510c27710e5d1874ff56dde86d03614c7e022c",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-FORM",
+      "poseId": "focus",
+      "file": "app/assets/forge/actors/form/focus.png",
+      "sha256": "ee9517eca344860839042446e52593e9a60669c80702b179e6b170f585839a8f",
+      "expectedSha256": "ee9517eca344860839042446e52593e9a60669c80702b179e6b170f585839a8f",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-DUMMY",
+      "poseId": "ready",
+      "file": "app/assets/forge/actors/dummy/ready.png",
+      "sha256": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+      "expectedSha256": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-DUMMY",
+      "poseId": "hit-high",
+      "file": "app/assets/forge/actors/dummy/hit-high.png",
+      "sha256": "f7c158ef275a361cde83c6fe81a12196feb5e1c5c1ef48c56fba2760dedde4d2",
+      "expectedSha256": "f7c158ef275a361cde83c6fe81a12196feb5e1c5c1ef48c56fba2760dedde4d2",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-DUMMY",
+      "poseId": "hit-mid",
+      "file": "app/assets/forge/actors/dummy/hit-mid.png",
+      "sha256": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479",
+      "expectedSha256": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-DUMMY",
+      "poseId": "hit-low",
+      "file": "app/assets/forge/actors/dummy/hit-low.png",
+      "sha256": "58f1319676e91401a509491ad45ae931dc1fc10f3715145753d22350c464c2ca",
+      "expectedSha256": "58f1319676e91401a509491ad45ae931dc1fc10f3715145753d22350c464c2ca",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-DUMMY",
+      "poseId": "block-high",
+      "file": "app/assets/forge/actors/dummy/block-high.png",
+      "sha256": "63fd6b6b4ac26cca5406e7e8e5aed104bf9b42f5499fd371e46c3f000234de83",
+      "expectedSha256": "63fd6b6b4ac26cca5406e7e8e5aed104bf9b42f5499fd371e46c3f000234de83",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-DUMMY",
+      "poseId": "block-mid",
+      "file": "app/assets/forge/actors/dummy/block-mid.png",
+      "sha256": "f914a0c998ca7463193cbe3e02ee2fd3ee925522b3121e619082d4e041a59033",
+      "expectedSha256": "f914a0c998ca7463193cbe3e02ee2fd3ee925522b3121e619082d4e041a59033",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-DUMMY",
+      "poseId": "block-low",
+      "file": "app/assets/forge/actors/dummy/block-low.png",
+      "sha256": "419d18ffc6e744cfaa4d57e57892d56749065f04517491a08d35e634253dd963",
+      "expectedSha256": "419d18ffc6e744cfaa4d57e57892d56749065f04517491a08d35e634253dd963",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-DUMMY",
+      "poseId": "bent-back",
+      "file": "app/assets/forge/actors/dummy/bent-back.png",
+      "sha256": "47d5a2e0cafde4902dda96e39ead3bc4d61277faa9f506478aa2d403956e11c1",
+      "expectedSha256": "47d5a2e0cafde4902dda96e39ead3bc4d61277faa9f506478aa2d403956e11c1",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-DUMMY",
+      "poseId": "bent-forward",
+      "file": "app/assets/forge/actors/dummy/bent-forward.png",
+      "sha256": "4b76a5c0b0ac54718201846eed71ec2cd299eb3bd86dcf0317ecacc2de62df57",
+      "expectedSha256": "4b76a5c0b0ac54718201846eed71ec2cd299eb3bd86dcf0317ecacc2de62df57",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-DUMMY",
+      "poseId": "fallen",
+      "file": "app/assets/forge/actors/dummy/fallen.png",
+      "sha256": "f551a8ea50de9f786ab9cf062f9bba9ac7b45583bf292abf78ffa14d022dace6",
+      "expectedSha256": "f551a8ea50de9f786ab9cf062f9bba9ac7b45583bf292abf78ffa14d022dace6",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-DUMMY",
+      "poseId": "recover",
+      "file": "app/assets/forge/actors/dummy/recover.png",
+      "sha256": "c78c6930510930306fb38895b72bdfc3c58ec49291442603a49d8f697026ca46",
+      "expectedSha256": "c78c6930510930306fb38895b72bdfc3c58ec49291442603a49d8f697026ca46",
+      "matchesProducerPreexistingHash": true
+    },
+    {
+      "actorId": "ILL-DUMMY",
+      "poseId": "crumpled",
+      "file": "app/assets/forge/actors/dummy/crumpled.png",
+      "sha256": "e64f8c49c8c2ebef475ed2bfd14c9223e16bb002addc1d4dda9f5abea32c6515",
+      "expectedSha256": "e64f8c49c8c2ebef475ed2bfd14c9223e16bb002addc1d4dda9f5abea32c6515",
+      "matchesProducerPreexistingHash": true
+    }
+  ]
+}

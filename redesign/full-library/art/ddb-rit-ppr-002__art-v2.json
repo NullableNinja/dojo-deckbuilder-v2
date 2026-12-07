@@ -1,0 +1,24 @@
+{
+  "catalogId": "DDB-RIT-PPR-002",
+  "name": "Rubber Stamp of Refusal",
+  "category": "Reaction Item",
+  "file": "ddb-rit-ppr-002__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-083f1fb3-8a38-46d3-8b9c-5564a111ade7.png",
+  "generator": "Included image_gen",
+  "inspection": "Pending independent review",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Reaction Item illustration, DDB-RIT-PPR-002, Rubber Stamp of Refusal; card identity is metadata only, render no title.\nExact current art brief: A round navy rubber stamp pins one blank express envelope while its folded speed ribbon comes loose.\nUse the supplied approved image only as the MATERIAL/STYLE reference: tactile angular cut cardstock and restrained felt, Material geometry merged with Paper Mario-like layered paper depth, visible crisp cut edges, muted ivory/slate-teal/rust/navy with small brass accents. Strong LOCAL contact and overlap shadows contained on the props; no diffuse shadow cast onto an invisible ground. Recompose ONLY the listed props for this card. Do not copy reference filing trays, folders, ruler, glove or other unrelated objects. Every requested tray/folder must be newly composed and only appear if this card's brief explicitly requests it. Genuine transparent alpha around the complete isolated composition: no cloudy background, haze, gradient, floor, broad display base or stage, glow, room, backdrop, checkerboard illustration or white background. Wide 4:3 illustration, target 1536x1152, compact grouped subject with generous transparent margins and no cropped edges. No text, title, writing, letters, digits, logos, labels, UI or card frame. When a person is requested, preserve the supplied adult cast identity, costume, skin tone, head/body scale, iris-and-white eyes and restrained expression. Alice has dark curly hair, warm brown skin, ivory/slate-teal gi and rust sash;  Do not borrow their bodies or hands for a prop-only brief. Human limbs connect naturally shoulder to elbow to wrist, correct thumb sides and four fingers plus one thumb when visible; wrists stay neutral. Hands may remain occluded by their props. Anonymous Form remains faceless ivory/gray papercraft with no added human eyes. Keep dry subtle paper grain and folded geometric construction; avoid shiny plastic, smooth clay, photorealistic food or plush toys.\nScene specifics: Props only, no human or full anonymous character. ONE round navy rubber stamp pins ONE blank rust express envelope flat. ONE solid folded-paper speed ribbon detaches from that same envelope and curls loose beside it. No lettering on stamp or envelope; stamping face can stay hidden downward. Anonymous Form reference supplies blank paper/felt construction only. No separate faceless person, human hand, tray, ruler, folder, glove, extra stamp, coins, symbols or background.\nUse supplied cast images solely for the requested actors and anatomy, not their reference backdrop. Use supplied material image solely for texture, layer depth, muted palette and LOCAL shadows; never inherit unrelated trays, ruler, folders or glove. Target 1536x1152, 4:3, genuine transparent alpha, generous clear margins.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Approved material/style reference only; unrelated props excluded."
+  },
+  "artBrief": "A round navy rubber stamp pins one blank express envelope while its folded speed ribbon comes loose.",
+  "artCastIds": [
+    "ILL-FORM"
+  ],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "44F13FCF0487414B31B82FB0CE3B57AE02B29AC58CFA02CC3CDCD39B2B4EC82F"
+}

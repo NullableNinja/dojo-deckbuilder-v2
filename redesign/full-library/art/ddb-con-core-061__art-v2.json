@@ -1,0 +1,80 @@
+{
+  "catalogId": "DDB-CON-CORE-061",
+  "name": "Weighted Vest",
+  "category": "Consumable",
+  "file": "ddb-con-core-061__art-v2.png",
+  "artBrief": "An ivory weighted training vest is folded around a worn navy paper chest plate, bracing one small frayed seam with rust felt pockets. A discarded fist-fold card lies on the repair mat. Show modest reinforcement of the same battered plate, with no gauge, numbers or new duplicate. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "artMode": "object",
+  "references": [
+    "redesign/attacks/art/001-art-v1.png",
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Approved references inspected visually for paper material, geometry and palette; no reference image supplied to generator for this brand-new composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Asset: independent Paper-Fu Consumable illustration, never a card/mockup. Subject identity only, never write title: Weighted Vest. Exact current art brief: An ivory weighted training vest is folded around a worn navy paper chest plate, bracing one small frayed seam with rust felt pockets. A discarded fist-fold card lies on the repair mat. Show modest reinforcement of the same battered plate, with no gauge, numbers or new duplicate. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.  The vest is EMPTY, with no wearer, neck, hands or head. It wraps the SAME single battered navy chest plate; no pristine duplicate plate. One small frayed seam is reinforced by rust felt weight pockets, one discarded fist-fold CARD on the compact repair mat. Style lock: angular cut cardstock with visible layered paper thickness, restrained felt, simple Material geometry merged with Paper Mario-like paper depth, matte muted ivory/manila/slate-teal/rust/navy; brass only for specified parts. Strong LOCAL contact and overlap shadows. Compact centered landscape 4:3 composition, requested native 1536x1152. Leave generous transparent space around every edge, every object fully inside frame. Genuine transparent alpha in outside canvas and internal gaps; no opaque checkerboard, pale fringe, cloudy haze or unrelated backdrop. No writing, letters, digits, logos, labels, UI, cost symbols or card frame. Use only objects in current brief, no imported rulers, bandage tins, unrelated filing trays or extra people. No humans or anatomical hands/arms. Explicit fist-fold cards are symbolic paper equipment props, never severed hands. Standalone props-only asset; no backdrop, floor, broad display base, ground plane, ambient shadow or photographic table. A brief-specified towel, pad, repair mat or desk corner is a small cropped physical prop wholly contained within the illustration, never a general floor.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-813ee98e-d91b-48aa-9383-6844e5ce81b2.png",
+  "sourceSha256": "3d7fe111987b3bd5c1ec2f70ea19c88a990d0e7a61a5f56bd3d515fe1e128ee8",
+  "rawSha256": "3d7fe111987b3bd5c1ec2f70ea19c88a990d0e7a61a5f56bd3d515fe1e128ee8",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-813ee98e-d91b-48aa-9383-6844e5ce81b2.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pending independent review",
+  "publicationGate": "Independent material, exact prop/scene, margin and actual light/dark alpha inspection required; worker does not approve, register, normalize or publish.",
+  "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        0,
+        0,
+        1434,
+        1086
+      ],
+      "1": [
+        87,
+        14,
+        1319,
+        1070
+      ],
+      "8": [
+        92,
+        16,
+        1318,
+        1066
+      ],
+      "32": [
+        92,
+        16,
+        1317,
+        1064
+      ],
+      "128": [
+        93,
+        17,
+        1316,
+        1064
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 92,
+      "top": 16,
+      "right": 130,
+      "bottom": 20
+    },
+    "fullyTransparentPixelFraction": 0.40550565713297315,
+    "alphaOnePixelCount": 11916,
+    "alphaPreservedByExactByteCopy": true,
+    "pixelsModified": false,
+    "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
+  },
+  "workerVisualNotes": "Generated result viewed; independent approval remains pending.",
+  "createdAtUtc": "2026-12-07T20:49:59.612806+00:00"
+}

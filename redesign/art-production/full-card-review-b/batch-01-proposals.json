@@ -1,0 +1,531 @@
+{
+  "reviewer": "B",
+  "proposals": [
+    {
+      "proposalId": "B-040-TIMING",
+      "catalogId": "DDB-ATK-CORE-040",
+      "kind": "clarification",
+      "priority": "medium",
+      "reason": "Printed Hit-time phrasing differs from the declaration snapshot in the compiled program and the explicit weakness. Clarify timing without changing the effect.",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "replacementModel": {
+        "id": "PF-A040",
+        "sourceCatalogId": "DDB-ATK-CORE-040",
+        "name": "Overtime Open-Palm",
+        "type": "Attack",
+        "cost": 5,
+        "focus": 1,
+        "power": 3,
+        "zone": "High",
+        "timing": "Yell; normal Reversal rules apply",
+        "triggerLabel": "ON HIT",
+        "limitLabel": "ONCE / TURN",
+        "rules": "On Hit: if you had no cards left in hand when you declared this Attack, draw 2 cards; then gain 1 Focus. Once per turn.",
+        "flavor": "The shift is over. Here are two more assignments.",
+        "artBrief": "Alice makes a final firm open-palm strike to the paper dummy while an empty in-tray in front of her receives two fresh blank assignment sheets from a tiny spring-loaded desk chute. Alice's face mixes triumph and disbelief.",
+        "artCastIds": [
+          "ILL-ALICE",
+          "ILL-DUMMY"
+        ],
+        "artMode": "scene",
+        "tags": [
+          "Punch",
+          "Hand",
+          "Draw"
+        ],
+        "archetypes": [
+          "Low-Hand Combo",
+          "Draw"
+        ],
+        "decision": "The final assignment refills an empty in-tray and pays a Focus after a successful last-card palm.",
+        "weakness": "It must Hit and the hand must be empty at declaration.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum.  The empty-hand condition uses the declaration snapshot, after the Attack leaves hand, as represented by handSizeAtDeclaration; later Reaction-window hand changes do not change eligibility.",
+        "example": "Declare this as your last card; a Hit draws two and gains 1 Focus. Holding another card denies the refill.",
+        "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
+        "artFile": "040-art-v1.png",
+        "reviewStatus": "Reviewer B unintegrated proposal; parent compiler, runtime and design reconciliation pending.",
+        "sourceCategory": "Attack",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onHit",
+            "conditions": [
+              {
+                "kind": "handSizeAtDeclaration",
+                "value": 0,
+                "operator": "<="
+              }
+            ],
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "draw",
+                "target": "self",
+                "amount": 2
+              },
+              {
+                "action": "gainFocus",
+                "target": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "identityFooter": "COMBAT V3 PLAYTEST",
+        "parentReviewPending": false,
+        "artNeedsRevision": true,
+        "runtimeNotes": [
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "designAssessment": "Individually authored v3 costs, stat line, timing, finite resource exchange and counterplay; retained the illustrated core when appropriate.",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "sourceFields": {
+          "sourceCatalogId": "DDB-ATK-CORE-040",
+          "name": "Overtime Open-Palm",
+          "type": "Attack",
+          "cost": 5,
+          "focus": 0,
+          "timing": "Yell; normal Reversal rules apply",
+          "zone": "High",
+          "power": 4,
+          "rules": "Once per turn, if your hand is empty immediately after declaration, draw 2 after combat. If you draw this way, you cannot play more Attacks this Yell.",
+          "flavor": "The shift is over. Here are two more assignments.",
+          "tags": [
+            "Punch",
+            "Hand",
+            "Finisher",
+            "Hand Refill"
+          ],
+          "archetypes": [
+            "Finisher",
+            "Hand Refill"
+          ],
+          "triggerLabel": "AFTER RESOLUTION",
+          "limitLabel": "SHARED ONCE / TURN"
+        },
+        "mechanicsReviewPending": false,
+        "fullRail": [
+          {
+            "label": "Power",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onHit",
+            "if": [
+              {
+                "is": "handSizeAtMost",
+                "amount": 0
+              }
+            ],
+            "do": [
+              {
+                "verb": "draw",
+                "amount": 2,
+                "target": "self"
+              },
+              {
+                "verb": "gainFocus",
+                "amount": 1,
+                "target": "self"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/01-attacks-001-050.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 3,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 2.5,
+              "conditionFactor": 0.6,
+              "total": 1.5
+            }
+          ],
+          "total": 4.5,
+          "marketEquivalent": 5,
+          "arithmetic": "0 base + 3 stat + 0 zone + 1.5 effects = 4.5 -> 5",
+          "printedAcquisitionCost": 5
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
+      },
+      "replacementEditionCard": {
+        "catalogId": "DDB-ATK-CORE-040",
+        "id": "PF-A040",
+        "name": "Overtime Open-Palm",
+        "cardType": "Technique",
+        "subtype": "Attack",
+        "designType": "Attack",
+        "fpCost": 5,
+        "rarity": "Rare",
+        "focusValue": 1,
+        "zone": "High",
+        "timing": "Yell; normal Reversal rules apply",
+        "stats": {
+          "Attack Power": "3"
+        },
+        "rail": [
+          {
+            "label": "Power",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "High",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Punch",
+          "Hand",
+          "Draw"
+        ],
+        "archetypes": [
+          "Low-Hand Combo",
+          "Draw"
+        ],
+        "triggerLabel": "ON HIT",
+        "limitLabel": "ONCE / TURN",
+        "rulesText": "On Hit: if you had no cards left in hand when you declared this Attack, draw 2 cards; then gain 1 Focus. Once per turn.",
+        "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
+        "flavorText": "The shift is over. Here are two more assignments.",
+        "decision": "The final assignment refills an empty in-tray and pays a Focus after a successful last-card palm.",
+        "weakness": "It must Hit and the hand must be empty at declaration.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum.  The empty-hand condition uses the declaration snapshot, after the Attack leaves hand, as represented by handSizeAtDeclaration; later Reaction-window hand changes do not change eligibility.",
+        "example": "Declare this as your last card; a Hit draws two and gains 1 Focus. Holding another card denies the refill.",
+        "art": {
+          "file": "040-art-v1.png",
+          "castIds": [
+            "ILL-ALICE",
+            "ILL-DUMMY"
+          ],
+          "mode": "scene",
+          "needsRevision": true
+        },
+        "edition": "second-printing"
+      },
+      "replacementEffectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onHit",
+          "conditions": [
+            {
+              "kind": "handSizeAtDeclaration",
+              "value": 0,
+              "operator": "<="
+            }
+          ],
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "draw",
+              "target": "self",
+              "amount": 2
+            },
+            {
+              "action": "gainFocus",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "validationPlan": {
+        "mechanicsChanged": false,
+        "compiledProgramUnchanged": true,
+        "costUnchanged": true,
+        "artUnchanged": true,
+        "newVocabulary": [],
+        "integrationRequirement": "Confirm the engine declaration snapshot excludes the just-played Attack, then update the shared condition renderer for this timing. Do not branch on this catalog ID. Recompile and require an unchanged effectProgram."
+      },
+      "newSingleCardCustomResolver": false,
+      "testedFun": false,
+      "testedBalance": false,
+      "parentIntegrationOnly": true
+    },
+    {
+      "proposalId": "B-048-REFUND",
+      "catalogId": "DDB-ATK-CORE-048",
+      "kind": "optional-retune",
+      "priority": "low",
+      "reason": "Optional design retune: the stopped-elbow deposit-return concept currently pays identically on Hit and Block. A bounded Block payoff restores the refund event and creates a defender economy/damage tradeoff. Existing design is functional; this is not a required bug fix or demand for unique primitives.",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "replacementModel": {
+        "id": "PF-A048",
+        "sourceCatalogId": "DDB-ATK-CORE-048",
+        "name": "Refundable Elbow",
+        "type": "Attack",
+        "cost": 3,
+        "focus": 1,
+        "power": 2,
+        "zone": "Mid",
+        "timing": "Yell; normal Reversal rules apply",
+        "triggerLabel": "ON BLOCK",
+        "limitLabel": "ONCE PER TURN",
+        "rules": "When this Attack is Blocked: gain 2 Focus. Once per turn.",
+        "flavor": "No impact? No charge.",
+        "artBrief": "Alice drives a padded elbow toward Bob's thick practice folder while holding one small brass deposit token over a return tray. The token visibly has a return route to her open hand if the pad stops the elbow.",
+        "artCastIds": [
+          "ILL-ALICE",
+          "ILL-BOB"
+        ],
+        "artMode": "scene",
+        "tags": [
+          "Elbow",
+          "Hand"
+        ],
+        "archetypes": [
+          "Economy",
+          "Anti-Defense"
+        ],
+        "decision": "A stopped elbow refunds two bonus Focus; the defender weighs stopping damage against financing the next purchase.",
+        "weakness": "A Hit grants no bonus Focus. A second copy that turn cannot refund again.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "If the Mid strike is Blocked, gain 2 bonus Focus; its printed Focus was already gained once when played on your own turn.",
+        "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
+        "artFile": "048-art-v1.png",
+        "reviewStatus": "Reviewer B unintegrated proposal; parent compiler, runtime and design reconciliation pending.",
+        "sourceCategory": "Attack",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onBlock",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "gainFocus",
+                "target": "self",
+                "amount": 2
+              }
+            ]
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "identityFooter": "COMBAT V3 PLAYTEST",
+        "parentReviewPending": false,
+        "artNeedsRevision": true,
+        "runtimeNotes": [
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "designAssessment": "Individually authored v3 costs, stat line, timing, finite resource exchange and counterplay; retained the illustrated core when appropriate.",
+        "rail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "sourceFields": {
+          "sourceCatalogId": "DDB-ATK-CORE-048",
+          "name": "Refundable Elbow",
+          "type": "Attack",
+          "cost": 3,
+          "focus": 0,
+          "timing": "Yell; normal Reversal rules apply",
+          "zone": "Mid",
+          "power": 2,
+          "rules": "You may spend 1 Focus before Reactions for +2 Attack Power. If you paid and this is Blocked, refund exactly that 1 Focus after combat.",
+          "flavor": "No impact? No charge.",
+          "tags": [
+            "Elbow",
+            "Hand",
+            "Economy",
+            "Guard Pressure"
+          ],
+          "archetypes": [
+            "Economy",
+            "Guard Pressure"
+          ],
+          "triggerLabel": "ON PLAY",
+          "limitLabel": "PER ACTUAL CARD PLAY"
+        },
+        "mechanicsReviewPending": false,
+        "fullRail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onBlock",
+            "do": [
+              {
+                "verb": "gainFocus",
+                "amount": 2,
+                "target": "self"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/01-attacks-001-050.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onBlock",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "total": 0.8
+            }
+          ],
+          "total": 2.8,
+          "marketEquivalent": 3,
+          "arithmetic": "0 base + 2 Power + (2 Focus x 0.5 x 0.8 onBlock) = 2.8 -> 3",
+          "printedAcquisitionCost": 3,
+          "basis": "Current writing guide R1, R2, R3, R6 and R21. It is bonus Focus, not counter damage (R11)."
+        },
+        "detailsPending": false,
+        "runtimeImplemented": false
+      },
+      "replacementEditionCard": {
+        "catalogId": "DDB-ATK-CORE-048",
+        "id": "PF-A048",
+        "name": "Refundable Elbow",
+        "cardType": "Technique",
+        "subtype": "Attack",
+        "designType": "Attack",
+        "fpCost": 3,
+        "rarity": "Common",
+        "focusValue": 1,
+        "zone": "Mid",
+        "timing": "Yell; normal Reversal rules apply",
+        "stats": {
+          "Attack Power": "2"
+        },
+        "rail": [
+          {
+            "label": "Power",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Elbow",
+          "Hand"
+        ],
+        "archetypes": [
+          "Economy",
+          "Anti-Defense"
+        ],
+        "triggerLabel": "ON BLOCK",
+        "limitLabel": "ONCE PER TURN",
+        "rulesText": "When this Attack is Blocked: gain 2 Focus. Once per turn.",
+        "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
+        "flavorText": "No impact? No charge.",
+        "decision": "A stopped elbow refunds two bonus Focus; the defender weighs stopping damage against financing the next purchase.",
+        "weakness": "A Hit grants no bonus Focus. A second copy that turn cannot refund again.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "If the Mid strike is Blocked, gain 2 bonus Focus; its printed Focus was already gained once when played on your own turn.",
+        "art": {
+          "file": "048-art-v1.png",
+          "castIds": [
+            "ILL-ALICE",
+            "ILL-BOB"
+          ],
+          "mode": "scene",
+          "needsRevision": true
+        },
+        "edition": "second-printing"
+      },
+      "replacementEffectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onBlock",
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "gainFocus",
+              "target": "self",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "validationPlan": {
+        "mechanicsChanged": true,
+        "costUnchanged": true,
+        "powerZoneFocusUnchanged": true,
+        "artUnchanged": true,
+        "newVocabulary": [],
+        "integrationRequirement": "Run the current shared compiler/validator and verify onBlock on an Attack belongs only to this Attack being Blocked, not to a Defense the player used. Test Hit=0 bonus, Block=2 bonus, printed Focus once and shared per-catalog limit across copies. No custom resolver permitted. Fun/counter-economy feel needs actual play observation."
+      },
+      "newSingleCardCustomResolver": false,
+      "testedFun": false,
+      "testedBalance": false,
+      "parentIntegrationOnly": true
+    }
+  ],
+  "sourceGrammar": "abilities plus corresponding effectProgram; current guide rulings R1-R46",
+  "status": "Proposals only, not source mutations or tested runtime approval"
+}

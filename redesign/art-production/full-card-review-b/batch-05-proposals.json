@@ -1,0 +1,254 @@
+{
+  "reviewer": "B",
+  "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "proposalId": "B-CON001-TEXT",
+      "catalogId": "DDB-CON-CORE-001",
+      "kind": "text-clarification",
+      "reason": "Group draw and Focus under the existing shared hand-size predicate and remove the inaccurate once-per-turn weakness; R34 Consumable use already returns the card to the box.",
+      "changedFields": [
+        "rules",
+        "weakness"
+      ],
+      "replacementModel": {
+        "id": "PF-P11",
+        "sourceCatalogId": "DDB-CON-CORE-001",
+        "name": "Emergency Coffee",
+        "type": "Consumable",
+        "cost": 2,
+        "focus": 0,
+        "timing": "Yell",
+        "zone": "—",
+        "tags": [
+          "Consumable",
+          "Draw",
+          "Focus"
+        ],
+        "archetypes": [
+          "Burst Draw",
+          "Catch-Up"
+        ],
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "NO LIMIT",
+        "rules": "When you use this: if you have 1 or fewer cards in hand, draw 2 cards and gain 1 Focus.",
+        "reminder": "Borrow alertness now; pay for the crash at cleanup. At Blue Belt, the normal eight-card hand becomes seven.",
+        "flavor": "Not approved for human consumption. Approved for this deadline.",
+        "decision": "Not approved for human consumption, approved for this deadline: with the hand empty, two cards and a Focus.",
+        "weakness": "Both effects require the shared declaration-time hand-size check to pass. One use, then back to the box.",
+        "artCastIds": [
+          "ILL-ALICE"
+        ],
+        "artMode": "scene",
+        "artBrief": "Alice jolts into a sharp ready stance over an absurdly tiny espresso. A pale paper after-pose of the same Alice slumps beside an empty cup, quietly foreshadowing the crash. Preserve her ivory/slate-teal gi, rust sash, curled puff and adult face across both poses. Warm coffee/manila accents, layered paper depth and heavy soft shadows, no roster fighter or branding.",
+        "artFile": "emergency-coffee-review-v1.png",
+        "example": "Down to your last card, drink it: draw 2 and gain 1 Focus.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "exampleCheck": {
+          "kind": "coffee",
+          "initial": 4,
+          "normalHand": 7,
+          "coffees": 1,
+          "expected": 6,
+          "expectedNextHand": 6
+        },
+        "approvedPrototype": false,
+        "prototypeArtFile": "emergency-coffee-review-v1.png",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "conditions": [
+              {
+                "kind": "handSizeAtDeclaration",
+                "value": 1,
+                "operator": "<="
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "draw",
+                "target": "self",
+                "amount": 2
+              },
+              {
+                "action": "gainFocus",
+                "target": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "playWindows": [
+          "Yell"
+        ],
+        "sourceCategory": "Consumable",
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "parentReviewPending": false,
+        "runtimeNotes": [
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "mechanicsReviewPending": false,
+        "rail": [
+          {
+            "label": "Effect",
+            "value": "2",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Effect",
+            "value": "2",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "handSizeAtMost",
+                "amount": 1
+              }
+            ],
+            "do": [
+              {
+                "verb": "draw",
+                "amount": 2,
+                "target": "self"
+              },
+              {
+                "verb": "gainFocus",
+                "amount": 1,
+                "target": "self"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/06-katas-weapons-armor-gear-consumables.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2.5,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 0.75,
+              "total": 1.5
+            }
+          ],
+          "total": 1.5,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+          "printedAcquisitionCost": 2
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
+      },
+      "replacementEditionCard": {
+        "catalogId": "DDB-CON-CORE-001",
+        "id": "PF-P11",
+        "name": "Emergency Coffee",
+        "cardType": "Item",
+        "subtype": "Consumable",
+        "designType": "Consumable",
+        "fpCost": 2,
+        "rarity": "Common",
+        "focusValue": 0,
+        "zone": "—",
+        "timing": "Yell",
+        "stats": {},
+        "rail": [
+          {
+            "label": "Effect",
+            "value": "2",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "1",
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Consumable",
+          "Draw",
+          "Focus"
+        ],
+        "archetypes": [
+          "Burst Draw",
+          "Catch-Up"
+        ],
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "NO LIMIT",
+        "rulesText": "When you use this: if you have 1 or fewer cards in hand, draw 2 cards and gain 1 Focus.",
+        "reminder": "Borrow alertness now; pay for the crash at cleanup. At Blue Belt, the normal eight-card hand becomes seven.",
+        "flavorText": "Not approved for human consumption. Approved for this deadline.",
+        "decision": "Not approved for human consumption, approved for this deadline: with the hand empty, two cards and a Focus.",
+        "weakness": "Both effects require the shared declaration-time hand-size check to pass. One use, then back to the box.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Down to your last card, drink it: draw 2 and gain 1 Focus.",
+        "art": {
+          "file": "emergency-coffee-review-v1.png",
+          "castIds": [
+            "ILL-ALICE"
+          ],
+          "mode": "scene",
+          "needsRevision": true
+        },
+        "edition": "second-printing"
+      },
+      "replacementEffectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onPlay",
+          "conditions": [
+            {
+              "kind": "handSizeAtDeclaration",
+              "value": 1,
+              "operator": "<="
+            }
+          ],
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "draw",
+              "target": "self",
+              "amount": 2
+            },
+            {
+              "action": "gainFocus",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "programUnchanged": true,
+      "identityArtPriceUnchanged": true,
+      "status": "unintegrated-parent-review-required",
+      "parentValidation": "Confirm the shared renderer displays the same declaration-time hand count as the unchanged predicate. No added limit or resolver.",
+      "testedFun": false,
+      "testedBalance": false
+    }
+  ]
+}

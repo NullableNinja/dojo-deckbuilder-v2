@@ -1,0 +1,82 @@
+{
+  "catalogId": "DDB-LOC-CORE-005",
+  "name": "Indoor Sandbox Wellness Room",
+  "category": "Location",
+  "file": "ddb-loc-core-005__art-v2.png",
+  "artBrief": "Cutaway paper office diorama of a fluorescent wellness room containing a shallow felt sandbox, a desk fan pretending to be sea breeze, and three paper footprints ending at the carpeted doorway. A beach parasol clips awkwardly to an office chair. Manila sand, teal furniture, rust bucket. No words, actors, UI or frame.",
+  "artCastIds": [],
+  "artMode": "location",
+  "references": [
+    "redesign/attacks/art/001-art-v1.png",
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Approved references inspected visually for paper material, geometry and palette; no reference image supplied to generator for this brand-new composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Framing priority: pulled-back wide view, compact assembly occupying only the MIDDLE 65 percent of image height and middle 75 percent of width. At least 120 native pixels of transparent empty space on every side. Never an oversized close-up. Asset: independent Paper-Fu Location illustration, never a card/mockup. Subject identity only, never write title: Indoor Sandbox Wellness Room. Physical staging: The specified room floor is integral architecture, with no external pedestal or background. Exact current art brief: Cutaway paper office diorama of a fluorescent wellness room containing a shallow felt sandbox, a desk fan pretending to be sea breeze, and three paper footprints ending at the carpeted doorway. A beach parasol clips awkwardly to an office chair. Manila sand, teal furniture, rust bucket. No words, actors, UI or frame.  Exactly THREE paper footprint-shaped cutouts end at the carpeted doorway, no body/feet/actors. One small parasol is visibly clipped awkwardly to one office chair; one desk fan faces the shallow miniature felt sandbox. Style lock: angular cut cardstock with visible layered paper thickness, restrained felt, simple Material geometry merged with Paper Mario-like paper depth, matte muted ivory/manila/slate-teal/rust/navy; brass only for specified parts. Strong LOCAL contact and overlap shadows. Compact centered landscape 4:3 composition, requested native 1536x1152. Leave generous transparent space around every edge, every object fully inside frame. Genuine transparent alpha in outside canvas and internal gaps; no opaque checkerboard, pale fringe, cloudy haze or unrelated backdrop. No writing, letters, digits, logos, labels, UI, cost symbols or card frame. Use only objects in current brief, no imported rulers, bandage tins, unrelated filing trays or extra people. No humans or anatomical hands/arms. Explicit fist-fold cards are symbolic paper equipment props, never severed hands. Create one miniature architectural cutaway made of paper: the actual room floor/walls in the brief are integral parts of the small diorama. Entire silhouette isolated in transparent canvas, including clear sky above and clear space around/below its finite room footprint. No extra external ground slab, decorative stage, scenery backdrop, atmospheric glow or continuous canvas-filling background. No live characters. All objects are unlettered, with strong local corner/shelf shadows and clear adult office proportions.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-37448c65-3166-4c9b-a7f6-7bde86d7941c.png",
+  "sourceSha256": "049cd2ab6bcec6b717060a4968607481cac02cb1a936c2e08f0836d9b0ad5534",
+  "rawSha256": "049cd2ab6bcec6b717060a4968607481cac02cb1a936c2e08f0836d9b0ad5534",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-37448c65-3166-4c9b-a7f6-7bde86d7941c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review. No actors or exposed human anatomy; footprints are requested paper props. Manila felt sand and angular teal office furniture retain tactile cardstock construction and localized shadows. Shallow felt sandbox, desk fan, rust bucket, parasol physically clipped to office chair and exactly three footprints ending at the doorway are visible. Room footprint is bounded; no exterior bloom or ground on either background. Parasol, fan, sandbox and three footprints are complete. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
+  "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        0,
+        8,
+        1432,
+        1086
+      ],
+      "1": [
+        111,
+        176,
+        1337,
+        910
+      ],
+      "8": [
+        113,
+        178,
+        1335,
+        908
+      ],
+      "32": [
+        114,
+        178,
+        1335,
+        907
+      ],
+      "128": [
+        114,
+        178,
+        1334,
+        907
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 113,
+      "top": 178,
+      "right": 113,
+      "bottom": 178
+    },
+    "fullyTransparentPixelFraction": 0.43875403172471333,
+    "alphaOnePixelCount": 5652,
+    "alphaPreservedByExactByteCopy": true,
+    "pixelsModified": false,
+    "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
+  },
+  "workerVisualNotes": "Generated result viewed; independent approval remains pending.",
+  "createdAtUtc": "2026-12-07T21:10:50.968843+00:00",
+  "inspectionProof": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-005__art-v2--049cd2ab6bce-pair.png",
+  "independentReview": "redesign/art-production/reviews/producer01-other-loc-01/results.json#DDB-LOC-CORE-005"
+}

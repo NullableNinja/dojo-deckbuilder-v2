@@ -1,0 +1,74 @@
+[
+  {
+    "catalogId": "DDB-ATK-CORE-041",
+    "verdict": "retain",
+    "reason": "Permanent removal of one Junk from hand is a clear deck-thinning severance. It uses the shared destroyJunk action and does not incorrectly award discard Focus.",
+    "playChoicesAndCounterplay": "Keep a Bad Habit to shred for long-term deck quality or use the core Bad Habit discard rule for immediate Focus; no Junk in hand means the thinning rider is unavailable.",
+    "funAssessment": "Choosing whether to accept severance now or retain short-term buying power makes a simple effect interesting."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-042",
+    "verdict": "retain",
+    "reason": "Two post-strike Ink Blot stacks are a larger poison seed at an appropriately larger acquisition commitment than Notarized Palm. The same primitive is useful at multiple scales.",
+    "playChoicesAndCounterplay": "Guard can stop immediate Mid damage but not the reopening ink; cleanse, cap management and the remaining Honor horizon affect its value.",
+    "funAssessment": "A pop-up that reappears as delayed poison is a fitting, easy-to-read annoyance."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-043",
+    "verdict": "retain",
+    "reason": "Scorch plus +1 next-Attack Power makes this uppercut a combo setup, whereas Under-Desk Knee invests in its own larger printed strike. That distinction is sufficient.",
+    "playChoicesAndCounterplay": "Plan a follow-up before playing it; if no further Attack is available the queued Power expires, and burn can be cleansed.",
+    "funAssessment": "Clocking in for another shift has a concrete follow-through payoff."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-044",
+    "verdict": "retain",
+    "reason": "The draw-versus-recorded-zone staple choice gives this Any kick a useful hand-flow/control decision. Cost 4 accommodates the unconditional draw option.",
+    "playChoicesAndCounterplay": "Choose a needed card or bind a strategically chosen lane before the strike; the opponent can remove Stapled normally, while Guard still answers damage.",
+    "funAssessment": "Clarifying which lane matters through a visible choice fits the joke without deception rules."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-045",
+    "verdict": "retain",
+    "reason": "Conditional Attack recovery makes the carbon copy a cheaper, weaker follow-up relative to Callback Hook. It recovers an existing card rather than copying stats or text.",
+    "playChoicesAndCounterplay": "Play another actual Attack first and keep an eligible Attack in discard; choose a follow-up that fits the target, with once-per-catalog limits preventing unrestricted repeats.",
+    "funAssessment": "The retained original producing another punching copy is an expressive shared-recursion use.",
+    "balanceHypothesis": "Test cross-catalog recovery chains together with Callback Hook; each separate catalog is once per turn, but their combined throughput is not demonstrated by isolated text inspection."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-046",
+    "verdict": "retain",
+    "reason": "Independent removal of one own Ink Blot and application of one opposing Ink Blot captures return-to-sender without a special transfer resolver. Power 1 pays for the flexible cleanse.",
+    "playChoicesAndCounterplay": "Use it while poisoned for the best exchange, or as a modest poison seed when clean; normal status caps/decay and cleansing still apply.",
+    "funAssessment": "Returning unwanted baggage is a satisfying two-clause joke with no memory tracking."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-047",
+    "verdict": "retain",
+    "reason": "A cost-2 Power-1 High jab with one Focus on Hit is a valid simple economy entry card. It is not required to match larger economy attacks' output or carry a unique rider.",
+    "playChoicesAndCounterplay": "Buy it cheaply and seek an exposed High lane; a small Guard can deny the bonus, and repeats share the turn limit.",
+    "funAssessment": "Retaining a small receipt after a small successful impact is approachable and supports synergy."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-048",
+    "verdict": "retain",
+    "reason": "A smaller guaranteed Focus return trades upside for reliability compared with Loading-Dock Lunge. Power 2 and cost 3 give this refund a clear economy baseline.",
+    "playChoicesAndCounterplay": "Accept lower income that survives a Block or choose riskier Hit-based economy cards; the limited rider cannot be farmed across copies that turn.",
+    "funAssessment": "The refund joke remains understandable even though flavor is not a literal condition on whether damage landed."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-049",
+    "verdict": "retain",
+    "reason": "Denied for them and bonus Focus for you expresses reverse charging using independent shared effects. It is not a literal transfer and works even when they have no Focus to lose.",
+    "playChoicesAndCounterplay": "Play it before shopping to secure the point; the opponent can choose the printed gain Denied consumes, cleanse it, or use bonus Focus.",
+    "funAssessment": "Billing another department while funding your own punch is a compact, coherent economic swing."
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-050",
+    "verdict": "retain",
+    "reason": "Draw-then-discard is informed filtering, unlike Blind-Copy Backfist's discard-first gamble. Any-zone flexibility and reliable post-strike resolution justify a separate cycling role.",
+    "playChoicesAndCounterplay": "See the drawn card before selecting the outgoing one; it improves selection rather than net hand size, and Guard still answers the strike.",
+    "funAssessment": "Recirculating a memo is a natural, enjoyable hand-selection action without bespoke copying."
+  }
+]
+

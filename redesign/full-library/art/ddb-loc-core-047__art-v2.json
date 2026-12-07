@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-LOC-CORE-047",
+  "name": "Armor Inspection Turntable",
+  "category": "Location",
+  "artBrief": "Cutaway paper office diorama of an armor inspection station inside a compliance office: a rotating turntable holds a layered protective binder stack while a tiny inspection lamp peers through a deliberately opened seam. A padded impact hammer is parked aside to show reduced force. Teal turntable, ivory files, rust lamp and soft deep shadows. No text, people, UI or frame.",
+  "artCastIds": [],
+  "file": "ddb-loc-core-047__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+    "redesign/full-library/art/ddb-loc-core-001__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu LOCATION illustration: Armor Inspection Turntable. Cutaway paper office diorama of an armor inspection station inside a compliance office: a rotating turntable holds a layered protective binder stack while a tiny inspection lamp peers through a deliberately opened seam. A padded impact hammer is parked aside to show reduced force. Teal turntable, ivory files, rust lamp and soft deep shadows. No text, people, UI or frame. Reference 1 supplies approved paper/felt material only; do not copy its ruler, glove or filing trays. Reference 2 supplies bounded architectural vignette format only; do not copy its grate, locks, clipboard or ceiling. Match approved Paper-Fu material exactly: angular layered cardstock, Material-like clean geometry, restrained felt and paper grain, muted ivory/slate-teal/rust/navy and small brass, strong LOCAL overlap shadows. A compact freestanding cutaway/isometric office diorama with its necessary physical walls/floor and furniture is intended for this LOCATION; no extra decorative felt display plinth beyond architecture, no full-frame scenic background, atmosphere, haze, vignette, text/letters/digits, logos, UI, card frame or actors. True transparent outer alpha and generous margins around complete vignette. Landscape 4:3 canvas. Do not copy unrelated reference props.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-c59645d4-4110-43a8-9f1c-cadf99c4bd88.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

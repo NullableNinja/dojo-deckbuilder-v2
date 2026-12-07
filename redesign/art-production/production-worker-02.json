@@ -1914,7 +1914,7 @@
       "artMode": "object",
       "previousModelArtFile": "ddb-con-ppr-008__art-v1.png",
       "status": "generated_pending_independent_review",
-      "prompt": "Use case: stylized-concept. Framing priority: pulled-back wide view, compact assembly occupying only the MIDDLE 65 percent of image height and middle 75 percent of width. At least 120 native pixels of transparent empty space on every side. Never an oversized close-up. Asset: independent Paper-Fu Consumable illustration, never a card/mockup. Subject identity only, never write title: Staple Remover. Physical staging: DO NOT add a rug, stitched felt mat, display stage, foundation slab or platform underneath the props. Only use a towel or repair mat when the exact brief explicitly requires it. Otherwise the objects form an isolated cluster directly on alpha, with local shadows ONLY between overlapping described objects. Exact current art brief: A small navy staple remover lifts one brass staple beside a loosened clear paper-laminate sleeve, with a single clean ivory card sliding free. Keep tool, staple and sleeve distinct physical shapes. No words or humanoid fingers, strong soft drop shadows.  ONE small navy staple-remover tool lifts exactly ONE brass staple; ONE clear rolled paper-laminate sleeve opens and exactly ONE unmarked ivory card slides free. No humanoid fingers, ruler, staple pile or extra desk. Style lock: angular cut cardstock with visible layered paper thickness, restrained felt, simple Material geometry merged with Paper Mario-like paper depth, matte muted ivory/manila/slate-teal/rust/navy; brass only for specified parts. Strong LOCAL contact and overlap shadows. Compact centered landscape 4:3 composition, requested native 1536x1152. Leave generous transparent space around every edge, every object fully inside frame. Genuine transparent alpha in outside canvas and internal gaps; no opaque checkerboard, pale fringe, cloudy haze or unrelated backdrop. No writing, letters, digits, logos, labels, UI, cost symbols or card frame. Use only objects in current brief, no imported rulers, bandage tins, unrelated filing trays or extra people. No humans or anatomical hands/arms. Explicit fist-fold cards are symbolic paper equipment props, never severed hands. Standalone props-only asset; no backdrop, floor, broad display base, ground plane, ambient shadow or photographic table. A brief-specified towel, pad, repair mat or desk corner is a small cropped physical prop wholly contained within the illustration, never a general floor.",
+      "prompt": "Use case: precise-object-edit / transparent alpha correction. Edit the supplied actual Paper-Fu PNG master very narrowly. Preserve the exact navy angular staple remover, both jaws and cream pivot, ONE separate brass staple and its two legs, ONE blank ivory card, the loosened translucent paper-laminate sleeve, its folded surfaces, highlights, pale physical border and curled outer lip. Keep the same position, scale, framing, muted palette, faceted layered cardstock materials and local DARK contact shadows. Change ONLY the diffuse PALE EXTERIOR ALPHA HALO: remove the soft whitish/gray alpha residue immediately BELOW and LEFT of the laminate's bottom perimeter, and OUTSIDE the outer curled sleeve edge. The reviewed dark composite shows that this faint pale bloom extends beyond the actual physical bright edge; eliminate only that exterior bloom so empty space outside the props is truly transparent. Preserve the sleeve's intentional partial transparency and transmitted card/shading INSIDE its physical boundaries; do not make the laminate opaque, erase the sleeve, dull its folds, remove its physical border, or remove the separate tight dark prop shadow. Preserve antialiasing at the actual object edges without extending a pale aura into empty background. Keep genuine transparent alpha and the original landscape 4:3 composition with clear margins. No background color, checkerboard, white fringe, cloudy backdrop, floor, stage or ambient halo. No new objects, ruler, tray, hands, actors, text, numbers, symbols or UI. No general restyling or scene reinterpretation: repair only the identified exterior pale alpha residue.",
       "versions": [
         {
           "raw": "redesign/full-library/art/ddb-con-ppr-008__art-v2.png",
@@ -1928,18 +1928,33 @@
           ],
           "generatorInputReferences": [],
           "inspection": "Pending independent review"
+        },
+        {
+          "raw": "redesign/full-library/art/ddb-con-ppr-008__art-v3.png",
+          "sidecar": "redesign/full-library/art/ddb-con-ppr-008__art-v3.json",
+          "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-69fd5bce-bf98-4180-8fba-aacd7f3f365d.png",
+          "rawSha256": "1eac7c117cc87332c31c62a75df1db97a1ca5062293a65bff4c46f83bc8107f6",
+          "prompt": "Use case: precise-object-edit / transparent alpha correction. Edit the supplied actual Paper-Fu PNG master very narrowly. Preserve the exact navy angular staple remover, both jaws and cream pivot, ONE separate brass staple and its two legs, ONE blank ivory card, the loosened translucent paper-laminate sleeve, its folded surfaces, highlights, pale physical border and curled outer lip. Keep the same position, scale, framing, muted palette, faceted layered cardstock materials and local DARK contact shadows. Change ONLY the diffuse PALE EXTERIOR ALPHA HALO: remove the soft whitish/gray alpha residue immediately BELOW and LEFT of the laminate's bottom perimeter, and OUTSIDE the outer curled sleeve edge. The reviewed dark composite shows that this faint pale bloom extends beyond the actual physical bright edge; eliminate only that exterior bloom so empty space outside the props is truly transparent. Preserve the sleeve's intentional partial transparency and transmitted card/shading INSIDE its physical boundaries; do not make the laminate opaque, erase the sleeve, dull its folds, remove its physical border, or remove the separate tight dark prop shadow. Preserve antialiasing at the actual object edges without extending a pale aura into empty background. Keep genuine transparent alpha and the original landscape 4:3 composition with clear margins. No background color, checkerboard, white fringe, cloudy backdrop, floor, stage or ambient halo. No new objects, ruler, tray, hands, actors, text, numbers, symbols or UI. No general restyling or scene reinterpretation: repair only the identified exterior pale alpha residue.",
+          "references": [
+            "redesign/full-library/art/ddb-con-ppr-008__art-v2.png"
+          ],
+          "generatorInputReferences": [
+            "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-con-ppr-008__art-v2.png"
+          ],
+          "inspection": "Pending independent review; Reviewer03 recheck required."
         }
       ],
-      "raw": "redesign/full-library/art/ddb-con-ppr-008__art-v2.png",
-      "sidecar": "redesign/full-library/art/ddb-con-ppr-008__art-v2.json",
-      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-faf37614-79d5-4dc3-9c1d-887ab553ffd9.png",
-      "rawSha256": "2e96081ae9ebad7610cc007abf6ccd63fbd8c70f32ae375bb1ac61ef6739bfb3",
+      "raw": "redesign/full-library/art/ddb-con-ppr-008__art-v3.png",
+      "sidecar": "redesign/full-library/art/ddb-con-ppr-008__art-v3.json",
+      "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-69fd5bce-bf98-4180-8fba-aacd7f3f365d.png",
+      "rawSha256": "1eac7c117cc87332c31c62a75df1db97a1ca5062293a65bff4c46f83bc8107f6",
       "references": [
-        "redesign/attacks/art/001-art-v1.png",
-        "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+        "redesign/full-library/art/ddb-con-ppr-008__art-v2.png"
       ],
-      "generatorInputReferences": [],
-      "inspection": "Pending independent review",
+      "generatorInputReferences": [
+        "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-con-ppr-008__art-v2.png"
+      ],
+      "inspection": "Pending independent review; Reviewer03 recheck required.",
       "technicalMetadata": {
         "format": "PNG",
         "mode": "RGBA",
@@ -1952,47 +1967,46 @@
         "alphaThresholdBounds": {
           "0": [
             0,
-            28,
-            1434,
-            1086
+            148,
+            1430,
+            1052
           ],
           "1": [
-            135,
-            288,
-            1313,
-            886
+            134,
+            286,
+            1307,
+            878
           ],
           "8": [
             138,
-            290,
-            1307,
-            881
+            288,
+            1306,
+            877
           ],
           "32": [
             138,
-            291,
-            1303,
-            876
+            289,
+            1306,
+            877
           ],
           "128": [
             139,
-            291,
-            1302,
-            868
+            290,
+            1305,
+            873
           ]
         },
         "alphaGt8ContentMarginsPixels": {
           "left": 138,
-          "top": 290,
-          "right": 141,
-          "bottom": 205
+          "top": 288,
+          "right": 142,
+          "bottom": 209
         },
-        "fullyTransparentPixelFraction": 0.7239801135496474,
-        "alphaOnePixelCount": 9928,
-        "alphaPreservedByExactByteCopy": true,
-        "pixelsModified": false,
-        "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
-      }
+        "rawCopiedByteForByte": true,
+        "programmaticAlphaOrPixelChanges": false,
+        "visualApproval": "Pending Reviewer03 independent recheck; numeric alpha metadata is not approval."
+      },
+      "independentRecheckRequired": "Reviewer03"
     },
     "DDB-CON-PPR-009": {
       "catalogId": "DDB-CON-PPR-009",
@@ -4042,9 +4056,9 @@
   },
   "generatedCount": 40,
   "remainingIds": [],
-  "updatedAtUtc": "2026-12-07T21:20:50.364754+00:00",
-  "rawMasterCount": 47,
-  "generatorCallCount": 47,
+  "updatedAtUtc": "2026-12-07T21:59:06.541517+00:00",
+  "rawMasterCount": 48,
+  "generatorCallCount": 48,
   "currentVersions": {
     "DDB-CON-CORE-040": "redesign/full-library/art/ddb-con-core-040__art-v2.png",
     "DDB-CON-CORE-041": "redesign/full-library/art/ddb-con-core-041__art-v2.png",
@@ -4061,7 +4075,7 @@
     "DDB-CON-PPR-005": "redesign/full-library/art/ddb-con-ppr-005__art-v3.png",
     "DDB-CON-PPR-006": "redesign/full-library/art/ddb-con-ppr-006__art-v3.png",
     "DDB-CON-PPR-007": "redesign/full-library/art/ddb-con-ppr-007__art-v3.png",
-    "DDB-CON-PPR-008": "redesign/full-library/art/ddb-con-ppr-008__art-v2.png",
+    "DDB-CON-PPR-008": "redesign/full-library/art/ddb-con-ppr-008__art-v3.png",
     "DDB-CON-PPR-009": "redesign/full-library/art/ddb-con-ppr-009__art-v2.png",
     "DDB-CON-CORE-060": "redesign/full-library/art/ddb-con-core-060__art-v3.png",
     "DDB-CON-CORE-061": "redesign/full-library/art/ddb-con-core-061__art-v3.png",
@@ -4559,7 +4573,9 @@
     "redesign/full-library/art/ddb-loc-core-039__art-v2.json",
     "redesign/full-library/art/ddb-loc-core-040__art-v2.png",
     "redesign/full-library/art/ddb-loc-core-040__art-v2.json",
-    "redesign/art-production/production-worker-02.json"
+    "redesign/art-production/production-worker-02.json",
+    "redesign/full-library/art/ddb-con-ppr-008__art-v3.png",
+    "redesign/full-library/art/ddb-con-ppr-008__art-v3.json"
   ],
   "batches": {
     "consumables-040-049": {
@@ -4675,8 +4691,8 @@
         },
         {
           "id": "DDB-CON-PPR-008",
-          "raw": "redesign/full-library/art/ddb-con-ppr-008__art-v2.png",
-          "sidecar": "redesign/full-library/art/ddb-con-ppr-008__art-v2.json"
+          "raw": "redesign/full-library/art/ddb-con-ppr-008__art-v3.png",
+          "sidecar": "redesign/full-library/art/ddb-con-ppr-008__art-v3.json"
         },
         {
           "id": "DDB-CON-PPR-009",
@@ -5928,12 +5944,37 @@
     "completedAtUtc": "2026-12-07T21:30:12.164Z"
   },
   "reviewHandoff": "Gibbs LOC011-030 v2 independently reviewed on actual white/navy RGBA composites. 19 pass; LOC024 v2 held for two added washer-rotation arrow graphics under no-UI brief. Frozen raw/sidecar SHA256s unchanged for all20. Own CON10/LOC20 remain Pending independent review by another reviewer. No globals/Git or old source edits.",
-  "successfulImageOutputCount": 47,
+  "successfulImageOutputCount": 48,
   "ownCandidateStatus": "Pending independent review; no self-approval",
   "freezeCompliance": {
     "oldRawWrites": 0,
     "oldSidecarWrites": 0,
     "allIndependentReviewInputsHashUnchanged": true,
     "repairsSavedAsHigherVersions": true
+  },
+  "targetedAlphaRepair": {
+    "catalogId": "DDB-CON-PPR-008",
+    "status": "candidate_ready_pending_reviewer03",
+    "raw": "redesign/full-library/art/ddb-con-ppr-008__art-v3.png",
+    "sidecar": "redesign/full-library/art/ddb-con-ppr-008__art-v3.json",
+    "rawSha256": "1eac7c117cc87332c31c62a75df1db97a1ca5062293a65bff4c46f83bc8107f6",
+    "inputRaw": "redesign/full-library/art/ddb-con-ppr-008__art-v2.png",
+    "inputRawSha256": "2e96081ae9ebad7610cc007abf6ccd63fbd8c70f32ae375bb1ac61ef6739bfb3",
+    "inputRawUnchanged": true,
+    "oldSidecarWrittenByWorker": false,
+    "oldSidecarSha256Before": "0a39edf769084385ab03640892dec9497f981aa8612f02c15f6e67acfc62d89f",
+    "oldSidecarSha256After": "0a39edf769084385ab03640892dec9497f981aa8612f02c15f6e67acfc62d89f",
+    "sidecarMetadataChangeDoesNotInvalidatePngReview": true,
+    "reviewer": "Reviewer03",
+    "noSelfApproval": true
+  },
+  "savedIndependentReviewProofs": {
+    "results": "redesign/art-production/reviews/producer02-other-loc-02/results.json",
+    "pairProofs": 20,
+    "nativeThemeProofs": 40,
+    "nativeDetailPairs": 2,
+    "verdictsPreserved": true,
+    "rawHashesPreserved": true,
+    "afterReviewReproduction": true
   }
 }

@@ -74,32 +74,6 @@
           "pair": "redesign/art-production/reviews/new-cards-03/proofs/CMB029-v3-upper-negative-space--84be76ec8e01-detail-pair.png"
         }
       ]
-    },
-    {
-      "catalogId": "DDB-CON-PPR-008",
-      "name": "Staple Remover",
-      "file": "redesign/full-library/art/ddb-con-ppr-008__art-v2.png",
-      "version": 2,
-      "rawSha256": "2e96081ae9ebad7610cc007abf6ccd63fbd8c70f32ae375bb1ac61ef6739bfb3",
-      "failedCriteria": {
-        "alpha": {
-          "result": "hold",
-          "finding": "HOLD: actual dark native bottom-edge crop shows a diffuse pale exterior halo below/left of the laminate and around the outer curled sleeve edge. It extends beyond the physical bright border rather than remaining inside intentional translucency or a tight antialias line. Local dark prop shadow is separate."
-        }
-      },
-      "repairRequest": "Remove only exterior pale alpha residue around laminate perimeter/curl. Preserve transparent material inside sleeve, card, tool, brass staple, folds and localized dark contact shadows.",
-      "proofs": {
-        "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v2--2e96081ae9eb-light.png",
-        "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v2--2e96081ae9eb-dark.png",
-        "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v2--2e96081ae9eb-pair.png"
-      },
-      "nativeDetails": [
-        {
-          "light": "redesign/art-production/reviews/new-cards-03/proofs/CONPPR008-laminate-exterior-alpha--2e96081ae9eb-detail-light.png",
-          "dark": "redesign/art-production/reviews/new-cards-03/proofs/CONPPR008-laminate-exterior-alpha--2e96081ae9eb-detail-dark.png",
-          "pair": "redesign/art-production/reviews/new-cards-03/proofs/CONPPR008-laminate-exterior-alpha--2e96081ae9eb-detail-pair.png"
-        }
-      ]
     }
   ],
   "scope": "Other producers: CMB-CORE002\u2013030; RIT-CORE001\u2013012, RIT-PPR001\u2013003; CON-CORE060\u2013062, CON-PPR002/004\u2013009. Latest actually saved raw versions; own nine repairs excluded.",

@@ -1,0 +1,34 @@
+{
+  "catalogId": "DDB-CMB-CORE-024",
+  "modelId": "PF-M024",
+  "name": "Kata-lytic Converter",
+  "artMode": "object",
+  "artBrief": "One blank lesson curls through a miniature office catalytic converter beneath a deck; three thin cardboard armor plugs fall away before a single attack envelope emerges. Ivory/navy/rust prop comedy; no writing.",
+  "artCastIds": [],
+  "file": "ddb-cmb-core-024__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-cmb-core-024__art-v2.png"
+  ],
+  "primaryReferences": [
+    "redesign/full-library/art/ddb-cmb-core-024__art-v2.png"
+  ],
+  "supportingReferences": [],
+  "prompt": "Use case: precise-object-edit. Make ONE localized quantity correction to the supplied CMB024 target. Remove ALL ivory cardboard strips still protruding out of the three underside slots of the miniature converter. Leave those three slots visibly EMPTY. Below the converter show EXACTLY THREE separated detached thin ivory cardboard armor plugs falling; reuse the existing falling-plug shapes and adjust only enough to make three clear detached plugs total. These three detached plugs are the ONLY armor plugs in the entire image. Do not duplicate their positions or add movement copies. Keep ALL other source details faithfully unchanged: one blank curled incoming lesson page, navy/ivory/rust miniature converter under same deck-shaped red paper stack/tray, ONE blank red attack envelope emerging at right, same geometry, arrangement, restrained paper/felt grain, muted palette, localized heavy contact shadows, original transparent alpha and clear margins. Objects only, absolutely no human/hand/face/dummy. No new parts, text, UI, checker pattern, atmosphere, floor or stage. Exact authored brief: One blank lesson curls through a miniature office catalytic converter beneath a deck; three thin cardboard armor plugs fall away before a single attack envelope emerges. Ivory/navy/rust prop comedy; no writing.",
+  "reviewStatus": "Pending independent review",
+  "editTarget": "redesign/full-library/art/ddb-cmb-core-024__art-v2.png",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-1ae6fe59-c8a7-4266-a2c9-68d38da9903b.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-cmb-core-024__art-v2.png"
+    ]
+  },
+  "status": "Saved candidate",
+  "createdAt": "2026-12-07T21:21:21.672Z",
+  "inspection": "Pass: Independent visual review. Latest v3 prop-only converter, feed sheet, output envelope and three detached tabs form coherent physical paper assembly; empty bottom sockets visible, no anatomy. Angular navy/ivory/rust converter and teal deck tray retain restrained cardstock grain/local overlap shadows. No copied human cast, ruler, glove or chair. Clear actual air around three separated falling plugs and under deck supports; no diffuse bloom, filled background or broad stage. Entire input curl, deck/tray, converter, output envelope, empty sockets and three falling pieces complete with margins. Corrected v3 preserves muted paper relief and separates three falling plugs from three empty output sockets; readable on both themes without lettering/UI.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-024__art-v3--adf6e882e5b1-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-CMB-CORE-024",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

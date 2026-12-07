@@ -1,0 +1,47 @@
+{
+  "catalogId": "DDB-CMB-CORE-015",
+  "modelId": "PF-M015",
+  "name": "Empty Hands, Full Problems",
+  "artMode": "scene",
+  "artBrief": "Bob sets a blue guard folder underneath a paper stack, opens his empty palms in an overconfident shrug, then lunges bare-handed toward the square dummy. An empty weapon hook on the wall and the visibly inaccessible folder sell the commitment. Stocky chestnut-haired illustration Bob, brick-red/navy felt, no text or roster likeness.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-015__art-v3.png",
+  "references": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+    "redesign/full-library/art/ddb-cmb-core-015__art-v2.png",
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "primaryReferences": [
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "supportingReferences": [
+    "redesign/full-library/art/ddb-cmb-core-015__art-v2.png",
+    "redesign/prototype/art/cast/bob-master-v1.png"
+  ],
+  "prompt": "Use case: identity-preserve. Edit IMAGE3 actual CMB015 v2 ONLY at the TWO REACHING HANDS of the foreground LUNGING Bob. IMAGES1/2 old approved Bob card scenes are PRIMARY style anchors; image4 master SUPPORTING ONLY. Reviewer03 native finding: 'near reaching hand reads as three long prongs with no distinct opposed thumb/fourth-finger construction. Far open claw shows a thumb plus only three clearly constructed fingers. These exposed reaching hands do not make missing digits plausibly tucked or occluded.' Correct BOTH reaching hands to natural adult hands, each with exactly FOUR clearly constructed fingers plus ONE opposed thumb, correct thumb side, credible finger lengths, joints and gentle curl, neutral wrist connected to its existing forearm. Keep reaching gesture, hand scale, wrist location and overall two action poses; alter only local digit/palm construction needed. Do not change the standing Bob's shrug hands. Preserve Bob's exact old-card angular cheek/jaw, swept hair silhouette, adult broad body/head relationship, white-and-iris eyes, expressions, all rust gi/ivory belt/navy folds, limb positions outside those hands, dummy, empty hook, blue folder beneath paper stack, all props, material grain, local shadows, transparency and framing. Bob style was independently PASSED; do NOT reinterpret/repaint faces or bodies. No added arms, props, people, text/UI, atmosphere, checkerboard or stage. Narrow correction only.",
+  "reviewStatus": "Pending independent review",
+  "editTarget": "redesign/full-library/art/ddb-cmb-core-015__art-v2.png",
+  "reviewerRequestSource": "redesign/art-production/reviews/new-cards-03/results.json",
+  "noProducerApprovalOrSelection": true,
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-8047cb2c-8e75-4d8c-ae63-da15075421f9.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/attacks/art/002-art-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-cmb-core-015__art-v2.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/bob-master-v1.png"
+    ]
+  },
+  "status": "Held candidate",
+  "createdAt": "2026-12-07T21:25:30.992Z",
+  "inspection": "Raw generated PNG preserved unchanged. No self-approval; independent review pending.",
+  "holdReason": "Independent reviewer03 new v3 hold; exact repairRequest recorded in higher sibling, raw v3 preserved."
+}

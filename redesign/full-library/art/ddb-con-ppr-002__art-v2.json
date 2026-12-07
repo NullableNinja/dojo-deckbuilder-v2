@@ -1,0 +1,80 @@
+{
+  "catalogId": "DDB-CON-PPR-002",
+  "name": "Correction Fluid",
+  "category": "Consumable",
+  "file": "ddb-con-ppr-002__art-v2.png",
+  "artBrief": "An ivory correction-fluid bottle with a short brush paints one clean removable paper patch over two black ink spots on a blank manila recovery form. A small sealed bandage sits beside it; no medical logos, writing or people. Material-like shapes, paper/felt texture, heavy contact shadows.",
+  "artCastIds": [],
+  "artMode": "object",
+  "references": [
+    "redesign/attacks/art/001-art-v1.png",
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Approved references inspected visually for paper material, geometry and palette; no reference image supplied to generator for this brand-new composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Framing priority: pulled-back wide view, compact assembly occupying only the MIDDLE 65 percent of image height and middle 75 percent of width. At least 120 native pixels of transparent empty space on every side. Never an oversized close-up. Asset: independent Paper-Fu Consumable illustration, never a card/mockup. Subject identity only, never write title: Correction Fluid. Exact current art brief: An ivory correction-fluid bottle with a short brush paints one clean removable paper patch over two black ink spots on a blank manila recovery form. A small sealed bandage sits beside it; no medical logos, writing or people. Material-like shapes, paper/felt texture, heavy contact shadows.  Exactly TWO dark ink spots under ONE removable ivory paper repair patch, ONE short brush attached to the correction bottle cap, ONE small sealed bandage nearby. The form remains blank; no cross logo or writing. Do not import a medical box, organizer or rulers. Style lock: angular cut cardstock with visible layered paper thickness, restrained felt, simple Material geometry merged with Paper Mario-like paper depth, matte muted ivory/manila/slate-teal/rust/navy; brass only for specified parts. Strong LOCAL contact and overlap shadows. Compact centered landscape 4:3 composition, requested native 1536x1152. Leave generous transparent space around every edge, every object fully inside frame. Genuine transparent alpha in outside canvas and internal gaps; no opaque checkerboard, pale fringe, cloudy haze or unrelated backdrop. No writing, letters, digits, logos, labels, UI, cost symbols or card frame. Use only objects in current brief, no imported rulers, bandage tins, unrelated filing trays or extra people. No humans or anatomical hands/arms. Explicit fist-fold cards are symbolic paper equipment props, never severed hands. Standalone props-only asset; no backdrop, floor, broad display base, ground plane, ambient shadow or photographic table. A brief-specified towel, pad, repair mat or desk corner is a small cropped physical prop wholly contained within the illustration, never a general floor.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-ca2d6af1-a722-4bdf-a35c-55b4087e9f06.png",
+  "sourceSha256": "d55d1eb22b81698aa9d1d2206ad3415e0f052ad8fe3a0b2732c0435ad6c9799a",
+  "rawSha256": "d55d1eb22b81698aa9d1d2206ad3415e0f052ad8fe3a0b2732c0435ad6c9799a",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-ca2d6af1-a722-4bdf-a35c-55b4087e9f06.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pending independent review",
+  "publicationGate": "Independent material, exact prop/scene, margin and actual light/dark alpha inspection required; worker does not approve, register, normalize or publish.",
+  "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        0,
+        8,
+        1434,
+        1086
+      ],
+      "1": [
+        155,
+        218,
+        1263,
+        972
+      ],
+      "8": [
+        157,
+        220,
+        1262,
+        970
+      ],
+      "32": [
+        158,
+        220,
+        1262,
+        970
+      ],
+      "128": [
+        158,
+        221,
+        1261,
+        969
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 157,
+      "top": 220,
+      "right": 186,
+      "bottom": 116
+    },
+    "fullyTransparentPixelFraction": 0.5911373279203932,
+    "alphaOnePixelCount": 11130,
+    "alphaPreservedByExactByteCopy": true,
+    "pixelsModified": false,
+    "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
+  },
+  "workerVisualNotes": "Generated result viewed; independent approval remains pending.",
+  "createdAtUtc": "2026-12-07T20:55:20.085584+00:00"
+}

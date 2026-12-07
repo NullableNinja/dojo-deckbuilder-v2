@@ -1,0 +1,255 @@
+{
+  "reviewer": "B",
+  "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "proposalId": "B-BPR001-EXPIRY",
+      "catalogId": "DDB-BPR-CORE-001",
+      "kind": "auxiliary-text-clarification",
+      "reason": "The old weakness says Honor, while current rules and program both use nextBossTurnEnd. Align only the weakness with the existing source-of-truth program.",
+      "replacementModel": {
+        "id": "PF-BP001",
+        "artFile": "ddb-bpr-core-001__art-v1.png",
+        "reviewStatus": "Individually reviewed combat-v3 wording and mechanics specification; engine integration and match balance unverified",
+        "sourceCatalogId": "DDB-BPR-CORE-001",
+        "sourceCategory": "Boss Profile",
+        "name": "Archive of Practical Fighting Wisdom, Now Upright",
+        "type": "Boss Profile",
+        "cost": null,
+        "focus": null,
+        "timing": "Boss Setup / after a player plays a Kata",
+        "bossStats": {
+          "atk": 3,
+          "def": 4,
+          "speed": 1,
+          "stageFit": [
+            "Mini-Boss",
+            "Final Boss"
+          ]
+        },
+        "rules": "Stage Fit: Mini-Boss or Final Boss. After each player's first Kata play each round resolves, this Boss gains 1 Barrier (cap 3). Use normal Barrier expiry at the end of its next Boss Turn.",
+        "triggerLabel": "FIRST KATA PER PLAYER",
+        "limitLabel": "ONCE PER PLAYER / ROUND",
+        "rail": [
+          {
+            "label": "ATK / DEF",
+            "value": "3 / 4",
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 1,
+            "role": "utility"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "ATK",
+            "value": 3,
+            "role": "power"
+          },
+          {
+            "label": "DEF",
+            "value": 4,
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 1,
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Boss Profile",
+          "Mini-Boss",
+          "Final Boss",
+          "Barrier",
+          "Kata"
+        ],
+        "archetypes": [
+          "Anti-Setup",
+          "Fortress Puzzle"
+        ],
+        "flavor": "Every useful lesson becomes another sheet between you and the management.",
+        "decision": "Attack before filing a Kata, or accept one extra sheet in exchange for your setup. Co-op partners can sequence their training around the same Barrier pool.",
+        "weakness": "Only the first actual Kata per player adds a sheet. Barrier is finite, expires at the end of the Boss's next Boss Turn, and cannot stop direct HP loss.",
+        "ruling": "Count actual Kata plays per player, not Defense Practice, learned Combos or a tag. Resolve the gain after that Kata, even if its effect did nothing. Barrier spends only what is needed after strike caps and Boss Guard reduction; it cannot stop direct or status HP loss. For a Boss, its next-turn Hide boundary is the end of its next Boss Turn after all scheduled Attacks and riders; this does not create a hand, draw, Focus step or extra action. Reapplication obeys the shared token expiry rather than expiring at Honor. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
+        "example": "A player's first Kata gives the Archive 1 Barrier. A strike totaling 6 against DEF 4 leaves 2 damage; Barrier absorbs 1 and the Boss loses 1 HP. That player's next Kata this round adds nothing; their co-op partner's first Kata can add one.",
+        "artMode": "boss-profile",
+        "artCastIds": [],
+        "artBrief": "The Archive itself: an upright rust-red filing cabinet balancing on two bent drawer runners, with a snarling folder mouth and one newly filed sheet hovering as a little shield. Low camera, cabinet filling the portrait, manila spill at its feet. Tinted Material geometry, tactile cardstock and felt, heavy soft shadows; no lettering, UI, frame, or borrowed playable fighter.",
+        "parentReviewPending": false,
+        "effectProgram": [
+          {
+            "trigger": "afterResolve",
+            "action": "conditional",
+            "target": "self",
+            "conditions": [
+              {
+                "kind": "eventCardType",
+                "operator": "==",
+                "value": "Kata"
+              },
+              {
+                "kind": "eventControllerSide",
+                "operator": "==",
+                "value": "player"
+              },
+              {
+                "kind": "firstKataPlayByEventPlayerThisRound",
+                "operator": "==",
+                "value": true
+              }
+            ],
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "self",
+                "amount": 1,
+                "options": {
+                  "statusDefinition": "authoring-contract.statuses",
+                  "cap": 3,
+                  "expires": "nextBossTurnEnd"
+                },
+                "status": "Barrier"
+              }
+            ],
+            "limit": {
+              "scope": "round",
+              "sharedBy": "eventPlayer+catalogId",
+              "count": 1
+            }
+          }
+        ],
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "governingRules": {
+          "snapshot": "redesign/comparison/current-main/rules.json",
+          "revision": "b06fb4f9642b3f551b3084c4b4104911b3d67aed",
+          "rulings": [
+            "DDB-RUL-003",
+            "DDB-RUL-004",
+            "DDB-RUL-109",
+            "DDB-RUL-110",
+            "DDB-RUL-117",
+            "DDB-RUL-118"
+          ]
+        },
+        "mechanicsReviewPending": false,
+        "detailsPending": false,
+        "runtimeImplemented": false,
+        "runtimeNotes": [
+          "The effectProgram is a complete authored specification, not an engine implementation or a runtime coverage claim. Native effect references identify existing vocabulary; event binding, timing and commands still require integration and tests.",
+          "Host event facts requiring explicit bindings: eventCardType, eventControllerSide, firstKataPlayByEventPlayerThisRound.",
+          "Shared status applications/removals require the combat-v3 status host and its caps, expiry, KO ordering and consumption rules. No printed text is parsed to execute effects."
+        ]
+      },
+      "replacementEditionCard": {
+        "catalogId": "DDB-BPR-CORE-001",
+        "id": "PF-BP001",
+        "name": "Archive of Practical Fighting Wisdom, Now Upright",
+        "cardType": "Boss",
+        "subtype": "Boss Profile",
+        "designType": "Boss Profile",
+        "fpCost": null,
+        "focusValue": null,
+        "zone": null,
+        "timing": "Boss Setup / after a player plays a Kata",
+        "stats": {
+          "ATK / DEF": "3 / 4",
+          "Speed": "1",
+          "ATK": "3",
+          "DEF": "4"
+        },
+        "rail": [
+          {
+            "label": "ATK / DEF",
+            "value": "3 / 4",
+            "role": "power"
+          },
+          {
+            "label": "Speed",
+            "value": 1,
+            "role": "utility"
+          }
+        ],
+        "tags": [
+          "Boss Profile",
+          "Mini-Boss",
+          "Final Boss",
+          "Barrier",
+          "Kata"
+        ],
+        "archetypes": [
+          "Anti-Setup",
+          "Fortress Puzzle"
+        ],
+        "triggerLabel": "FIRST KATA PER PLAYER",
+        "limitLabel": "ONCE PER PLAYER / ROUND",
+        "rulesText": "Stage Fit: Mini-Boss or Final Boss. After each player's first Kata play each round resolves, this Boss gains 1 Barrier (cap 3). Use normal Barrier expiry at the end of its next Boss Turn.",
+        "reminder": null,
+        "flavorText": "Every useful lesson becomes another sheet between you and the management.",
+        "decision": "Attack before filing a Kata, or accept one extra sheet in exchange for your setup. Co-op partners can sequence their training around the same Barrier pool.",
+        "weakness": "Only the first actual Kata per player adds a sheet. Barrier is finite, expires at the end of the Boss's next Boss Turn, and cannot stop direct HP loss.",
+        "ruling": "Count actual Kata plays per player, not Defense Practice, learned Combos or a tag. Resolve the gain after that Kata, even if its effect did nothing. Barrier spends only what is needed after strike caps and Boss Guard reduction; it cannot stop direct or status HP loss. For a Boss, its next-turn Hide boundary is the end of its next Boss Turn after all scheduled Attacks and riders; this does not create a hand, draw, Focus step or extra action. Reapplication obeys the shared token expiry rather than expiring at Honor. The scenario chooses the legal active target under RUL-109 before declaration: solo uses its only eligible active fighter; co-op uses lowest current HP first (ties randomized by the scenario's seeded replay source), then a different eligible player's active fighter when possible. Complete each Attack and all riders before replacement and the next scheduled Attack. Fighter-specific riders stay on their recorded fighter and never jump to a replacement; controller-specific hand/economy riders belong to the recorded player. The Boss has no hand, personal draw deck, Focus, XP, Equipment, player decisions or playable-fighter powers; only Profiles supply its identity rule. Global effects use RUL-110's combat-value, damage and healing scope. A normal player Reversal uses its existing once-round nonchaining allowance; the Boss gains none.",
+        "example": "A player's first Kata gives the Archive 1 Barrier. A strike totaling 6 against DEF 4 leaves 2 damage; Barrier absorbs 1 and the Boss loses 1 HP. That player's next Kata this round adds nothing; their co-op partner's first Kata can add one.",
+        "art": {
+          "file": "ddb-bpr-core-001__art-v1.png",
+          "castIds": [],
+          "mode": "boss-profile",
+          "needsRevision": false
+        },
+        "edition": "second-printing"
+      },
+      "replacementEffectProgram": [
+        {
+          "trigger": "afterResolve",
+          "action": "conditional",
+          "target": "self",
+          "conditions": [
+            {
+              "kind": "eventCardType",
+              "operator": "==",
+              "value": "Kata"
+            },
+            {
+              "kind": "eventControllerSide",
+              "operator": "==",
+              "value": "player"
+            },
+            {
+              "kind": "firstKataPlayByEventPlayerThisRound",
+              "operator": "==",
+              "value": true
+            }
+          ],
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "self",
+              "amount": 1,
+              "options": {
+                "statusDefinition": "authoring-contract.statuses",
+                "cap": 3,
+                "expires": "nextBossTurnEnd"
+              },
+              "status": "Barrier"
+            }
+          ],
+          "limit": {
+            "scope": "round",
+            "sharedBy": "eventPlayer+catalogId",
+            "count": 1
+          }
+        }
+      ],
+      "changedFields": [
+        "weakness"
+      ],
+      "newVocabulary": [],
+      "newSingleCardCustomResolver": false,
+      "testedFun": false,
+      "testedBalance": false,
+      "parentIntegrationOnly": true
+    }
+  ]
+}

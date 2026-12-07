@@ -1,0 +1,22 @@
+{
+  "catalogId": "DDB-LOC-CORE-029",
+  "name": "Bamboo-Partition Design Studio",
+  "category": "Location",
+  "file": "ddb-loc-core-029__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-6a72656b-55d3-48ae-8cee-3c1c0619df3f.png",
+  "generator": "Included image_gen",
+  "inspection": "Pending independent review",
+  "prompt": "Use case: stylized-concept\nAsset type: Paper-Fu standalone Location card illustration, DDB-LOC-CORE-029, Bamboo-Partition Design Studio; metadata only, render no title.\nExact published art brief: Cutaway paper office diorama of a design studio divided by bamboo-like rolled blueprint partitions: one dense screen is dented at torso height while a clear low corridor bends around its edge. Drafting desks hold blank plans and rolled ivory tubes. Slate-teal felt flooring, rust brackets, pronounced soft paper shadows. No text, people, UI or frame.\nRequired visual relationships/counts: Bamboo-like partitions are rolled BLANK blueprint paper tubes. ONE dense screen has a clear dent at torso height while an open LOW corridor visibly bends around its edge. Drafting desks carry blank plans and rolled ivory tubes, no drawn diagrams, rulers, figures or lettering.\nStyle: tactile ANGULAR CUT CARDSTOCK with restrained felt, Material geometry merged with Paper Mario-like paper depth. Crisp folded planes and visibly layered cut edges, matte ivory/slate-teal/rust/navy with restrained manila/brass accents. Strong LOCAL contact/overlap shadows inside the paper construction. Keep dry subtle paper grain; avoid smooth plastic toys, clay or a photoreal room.\nComposition: one compact three-quarter CUTAWAY OFFICE DIORAMA, the room itself a tangible paper maquette. Show only the requested room's own shallow interior floor/carpet footprint and partial folded walls, all within a complete cutout silhouette. The requested room floor is integral to the diorama; add NO external ground plane, broad decorative display pedestal or surrounding floor. Genuine transparent alpha everywhere OUTSIDE the room silhouette and through its openings. No cloudy haze, vignette, environment backdrop or glow outside the cutout.\nUse the approved image ONLY for material, local shadows, muted palette and layer depth. Do not copy its unrelated glove, ruler, folder stack or filing trays; any furniture or trays must be newly composed ONLY where this exact brief requests them. Preserve all stated quantities and spatial relationships.\nCast is empty: NO people, actors, faces, eyes, limbs, body parts, mascots or characters. All plans, folders, panels and screens are entirely blank. No writing, letters, digits, logos, labels, title, UI or card frame. 4:3 landscape, target 1536x1152, generous transparent margins, every diorama edge intact within frame.",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "referenceRoles": {
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png": "Constant approved Paper-Fu MATERIAL reference only: angular cut cardstock, restrained felt, muted palette and local paper-layer shadows; no reference props copied."
+  },
+  "artBrief": "Cutaway paper office diorama of a design studio divided by bamboo-like rolled blueprint partitions: one dense screen is dented at torso height while a clear low corridor bends around its edge. Drafting desks hold blank plans and rolled ivory tubes. Slate-teal felt flooring, rust brackets, pronounced soft paper shadows. No text, people, UI or frame.",
+  "artCastIds": [],
+  "rawMaster": true,
+  "alphaPolicy": "Generated with transparent_background:true; raw bytes and original alpha preserved.",
+  "scope": "Raw illustration only. No card data, manifest, layout, engine, mechanics or Git operation.",
+  "sha256": "91A8D82933C01C7292887A33BB5C3D9AE8251C487521BE756613112F1AB77A30"
+}

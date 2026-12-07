@@ -1,0 +1,1957 @@
+{
+  "reviewer": "independent reviewer02",
+  "updatedAt": "2026-12-07T22:12:32.717877+00:00",
+  "scope": "Exact 15 parent priority CARDIMAGE corrections; original 13 actual inspections reused only after matching unchanged raw hashes, two Location repairs freshly visually inspected.",
+  "summary": {
+    "reviewed": 15,
+    "pass": 15,
+    "hold": 0,
+    "pending": 0
+  },
+  "rendererMethod": "Pillow alpha_composite of unchanged raw RGBA on #f4f0e6 and #16232d at native resolution, saved RGB; pair/grid use LANCZOS viewing resize only. No raw/alpha changes.",
+  "priorThirteenReportSha256": "77771b4441e472687cd5484a2122ea2b68703dc05648b1bb04717c5f5cc24146",
+  "cards": [
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-043__art-v3.png",
+      "rawSha256": "48b85422b31f188854d84ea748f9ad57c9a965cb15012b58af451629ee17e441",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-043__art-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-043__art-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-043__art-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 889139,
+        "partialAlphaPixels": 682604,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1448,
+            1086
+          ],
+          "8": [
+            152,
+            12,
+            1442,
+            1080
+          ],
+          "32": [
+            152,
+            12,
+            1442,
+            1079
+          ],
+          "128": [
+            153,
+            13,
+            1441,
+            1078
+          ],
+          "255": [
+            170,
+            15,
+            1430,
+            1073
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-043",
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-cmb-core-043__art-v2.png",
+        "rawSha256": "7972efa529701a4298b8098298fdebb231c74d1c21e5bb3537022403fa365d23",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-043__art-v3-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-043__art-v3-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-043__art-v3-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 734085,
+          "partialAlphaPixels": 836749,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              0,
+              1448,
+              1086
+            ],
+            "8": [
+              5,
+              0,
+              1441,
+              1077
+            ],
+            "32": [
+              5,
+              2,
+              1440,
+              1076
+            ],
+            "128": [
+              6,
+              3,
+              1439,
+              1076
+            ],
+            "255": [
+              27,
+              9,
+              1426,
+              1072
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Remove ONLY ALL THREE ALICE bystander figures from this Paper-Fu linked staff sequence: the ivory/teal woman at upper left, the ivory/teal woman at middle left, and the small kneeling ivory/teal woman at lower left. Remove their attached shadow/exclamation marks only. Those spaces become genuinely transparent. Preserve EVERY Bob pose EXACTLY with old adult face/hair/gi proportions, all Bob arms/hands/staff grips/feet, the two paper-dummy targets, all staffs, existing action arcs/connecting arrows, open office doorway and local object shadows. Do not replace Alice with another actor or alter Bob/style/composition. No new objects/text/background. True clean transparent alpha with complete landscape4:3 scene.",
+      "status": "pass",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-043__art-v3-old-new.png",
+      "oldBobComparisonProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-043__art-v3-old-Bob-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-043__art-v3-old-Bob-dark.png"
+      },
+      "version": 3,
+      "result": "pass",
+      "findings": {
+        "repair": "All three unrequested Alice observers and their attached marks removed; three Bob staff poses, both dummies, staff arcs and doorway retained.",
+        "anatomy": "Two connected arms and credible opposed-thumb staff grips in each Bob pose; crouched/extended legs remain coherent.",
+        "style": "Direct old002/old007 comparison preserves swept hair, angular adult face/head scale, white-and-iris eyes, broad physique and faceted matte rust gi.",
+        "alpha": "Cleared Alice areas show the true light/dark background; no ghost silhouettes, checker residue or atmospheric cloud.",
+        "framing": "Complete staffs, feet, dummies and doorway; close lower margin remains visibly uncut."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "old002Old007Compared": true,
+      "nativeDetailViewed": false,
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-final-parent-rechecks-results.json",
+      "currentRawHashReverifiedAt": "2026-12-07T22:12:32.717877+00:00",
+      "inspectionReuse": "Exact raw hash unchanged from actual prior independent light/dark old/new inspection, including direct old002/007 Bob comparisons and saved native arm/stick details. No pass inferred from existence."
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-045__art-v3.png",
+      "rawSha256": "bcb0b7381217b375ffe43a3de6f4a67926f4fa9cefd7042e4159e0b9ce8f510f",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-045__art-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-045__art-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-045__art-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 874373,
+        "partialAlphaPixels": 697018,
+        "alphaBBoxes": {
+          "1": [
+            33,
+            14,
+            1439,
+            1086
+          ],
+          "8": [
+            414,
+            17,
+            1437,
+            1076
+          ],
+          "32": [
+            415,
+            17,
+            1433,
+            1075
+          ],
+          "128": [
+            416,
+            17,
+            1428,
+            1074
+          ],
+          "255": [
+            418,
+            18,
+            1425,
+            1046
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-045",
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-cmb-core-045__art-v2.png",
+        "rawSha256": "8bb86940d1b8ba3925426406e01b6b52a40cbc76433b0386900150c3c45feda7",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-045__art-v3-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-045__art-v3-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-045__art-v3-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 590490,
+          "partialAlphaPixels": 980765,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              2,
+              1439,
+              1086
+            ],
+            "8": [
+              14,
+              13,
+              1435,
+              1076
+            ],
+            "32": [
+              17,
+              13,
+              1431,
+              1075
+            ],
+            "128": [
+              20,
+              14,
+              1427,
+              1073
+            ],
+            "255": [
+              31,
+              15,
+              1424,
+              1046
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Remove ONLY the unrequested full ALICE observer at LEFT, including her body, hair, hands/legs, worn BLUE KNEE PAD, and the exclamation wedges belonging to her. Left air becomes genuinely transparent. Preserve Bob atRIGHT COMPLETELY unchanged: old angular adult face/hair, rustgi/ivorybelt/navytrousers, natural fingers/wrists, kneeling pose holding blanket and tapping staple. Preserve the round-eyed paper dummy, wrapped rust/ivory blanket, high reply envelope/staple/exclamation wedges, separate little pillow-envelope and post/base, exact material/colors and local shadows. No other new actors or props, no scene/style redesign. True alpha, complete4:3 landscape illustration.",
+      "status": "pass",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-045__art-v3-old-new.png",
+      "oldBobComparisonProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-045__art-v3-old-Bob-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-045__art-v3-old-Bob-dark.png"
+      },
+      "version": 3,
+      "result": "pass",
+      "findings": {
+        "repair": "Left Alice, blue knee pad and her marks removed; kneeling Bob, blanket, stapled high envelope, dummy and separate pillow-envelope retained.",
+        "anatomy": "Natural connected high staple pinch and lower blanket grip; both hands and kneeling legs remain plausible.",
+        "style": "Old002/007 adult angular face, swept hair, modest head scale and layered rust-gi construction retained against exact v2 target.",
+        "alpha": "Empty former observer area clean on both composites, without a new ground or ghost.",
+        "framing": "Whole high envelope/wedges, dummy base and Bob shoes fit within frame."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "old002Old007Compared": true,
+      "nativeDetailViewed": false,
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-final-parent-rechecks-results.json",
+      "currentRawHashReverifiedAt": "2026-12-07T22:12:32.717877+00:00",
+      "inspectionReuse": "Exact raw hash unchanged from actual prior independent light/dark old/new inspection, including direct old002/007 Bob comparisons and saved native arm/stick details. No pass inferred from existence."
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-049__art-v3.png",
+      "rawSha256": "8dfc415ca3cfd4fa1ef0931f51b67096756b84f2afde620ee2179395985cfdbc",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-049__art-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-049__art-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-049__art-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 770010,
+        "partialAlphaPixels": 800876,
+        "alphaBBoxes": {
+          "1": [
+            99,
+            0,
+            1430,
+            1086
+          ],
+          "8": [
+            109,
+            10,
+            1427,
+            1082
+          ],
+          "32": [
+            110,
+            12,
+            1427,
+            1082
+          ],
+          "128": [
+            110,
+            12,
+            1427,
+            1081
+          ],
+          "255": [
+            112,
+            16,
+            1424,
+            1065
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-049",
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-cmb-core-049__art-v2.png",
+        "rawSha256": "6781755b102955e44a44c6cc8ec93878c4a544bb0cbddaa325851370523a95f4",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-049__art-v3-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-049__art-v3-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-049__art-v3-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 567122,
+          "partialAlphaPixels": 1003439,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              9,
+              1431,
+              1086
+            ],
+            "8": [
+              18,
+              13,
+              1428,
+              1080
+            ],
+            "32": [
+              19,
+              13,
+              1427,
+              1080
+            ],
+            "128": [
+              20,
+              14,
+              1426,
+              1079
+            ],
+            "255": [
+              23,
+              16,
+              1425,
+              1064
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. REMOVE ONLY the unrequested ALICE attendant atLEFT, all her body/hair/hands/legs and attached shadow. Keep the supply rack and its blank cards/three paper cups. Preserve the single blank replacement page she was holding, now resting naturally against the TOP of that rack without any detached hand. Preserve Bob atRIGHT EXACTLY with old angular adult face/hair/proportions/rustgi, closed drinking eyes, believable cup grip, dropping hand/red folded technique sheet and stance. Preserve dummy/stand/base, cup supply rack, rust discard tray and its existing folded red sheets, all materials/color/local shadows. No new actor or anatomy. True transparent air where Alice stood; no background, text, frame or style redesign. Complete4:3 landscape illustration.",
+      "status": "pass",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-049__art-v3-old-new.png",
+      "oldBobComparisonProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-049__art-v3-old-Bob-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-049__art-v3-old-Bob-dark.png"
+      },
+      "version": 3,
+      "result": "pass",
+      "findings": {
+        "repair": "Alice attendant removed; supply rack/cards/three cups retained; former held page now rests against rack without a detached hand.",
+        "anatomy": "Bob cup grip and red-sheet pinch remain connected with credible wrists; drinking closed eyes are the original action expression.",
+        "style": "Bob keeps old-scene adult face/hair/body proportions and restrained folded-paper rendering; no enlarged toy hands.",
+        "alpha": "Former Alice area is genuine clear alpha, including rack gaps; only tight local shadows.",
+        "framing": "All cups, page, rack, red tray, dummy and Bob feet are complete."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "old002Old007Compared": true,
+      "nativeDetailViewed": false,
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-final-parent-rechecks-results.json",
+      "currentRawHashReverifiedAt": "2026-12-07T22:12:32.717877+00:00",
+      "inspectionReuse": "Exact raw hash unchanged from actual prior independent light/dark old/new inspection, including direct old002/007 Bob comparisons and saved native arm/stick details. No pass inferred from existence."
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-051__art-v3.png",
+      "rawSha256": "8e4384b0affe1a7dd16a97c1daa9dc177b8f847807dff9e7e79061f3e39a70ce",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-051__art-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-051__art-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-051__art-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 796992,
+        "partialAlphaPixels": 773685,
+        "alphaBBoxes": {
+          "1": [
+            15,
+            21,
+            1417,
+            1054
+          ],
+          "8": [
+            17,
+            63,
+            1414,
+            1044
+          ],
+          "32": [
+            17,
+            63,
+            1414,
+            1044
+          ],
+          "128": [
+            18,
+            64,
+            1413,
+            1043
+          ],
+          "255": [
+            25,
+            65,
+            1411,
+            1043
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-051",
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-cmb-core-051__art-v2.png",
+        "rawSha256": "3c9934999e4cb0fc6702c28e15d5f8282e86da7581f4d69554e62abb3257dcef",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-051__art-v3-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-051__art-v3-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-051__art-v3-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 758592,
+          "partialAlphaPixels": 812701,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              0,
+              1428,
+              1086
+            ],
+            "8": [
+              17,
+              63,
+              1414,
+              1043
+            ],
+            "32": [
+              18,
+              63,
+              1414,
+              1043
+            ],
+            "128": [
+              18,
+              64,
+              1413,
+              1042
+            ],
+            "255": [
+              25,
+              66,
+              1408,
+              1041
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Fix ONLY the two-stick GRIPS. There are two separate rolled-paper staffs crossing in X. Keep Bob's LOWER/FRONT hand naturally gripping the ascending lower-left→upper-right staff. Move Bob's UPPER/REAR hand to grip the OTHER descending upper-left→lower-right staff, near that staff's lower-right end. That second grip must visibly wrap THAT distinct shaft, with an opposed thumb/four curled fingers and a naturally connected shoulder/elbow/forearm/neutral wrist. Exactly one continuous stick held in EACH hand; neither stick floating, no third stick or extra arm. Preserve Bob old angular face/hair/gi/adult proportions and stance, the two continuous staff designs, dummy face/body/stand/base, guard folder/discard tray, paper material/colors and genuine alpha. No unrelated changes, text, new actor or backdrop.",
+      "status": "pass",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-051__art-v3-old-new.png",
+      "oldBobComparisonProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-051__art-v3-old-Bob-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-051__art-v3-old-Bob-dark.png"
+      },
+      "nativeDetailProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-051__art-v3-native-detail-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-051__art-v3-native-detail-dark.png"
+      },
+      "version": 3,
+      "result": "pass",
+      "findings": {
+        "repair": "Rear hand now visibly grips the descending upper-left to lower-right staff; front hand grips the separate ascending staff. Neither staff floats.",
+        "anatomy": "Native light/dark crop confirms one continuous shaft per hand, opposed rear thumb/four curled fingers, plausible occlusion at front grip and connected neutral forearms. Exactly two arms.",
+        "style": "Old002/007 comparison retains original angular adult face, swept hair, broad body and faceted gi; exact v2 scene otherwise preserved.",
+        "alpha": "Clean negative space through X crossing and both grips, with no cloudy spill.",
+        "framing": "Both staff ends, folder/tray, dummy and actor shoes fully contained."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "old002Old007Compared": true,
+      "nativeDetailViewed": true,
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-final-parent-rechecks-results.json",
+      "currentRawHashReverifiedAt": "2026-12-07T22:12:32.717877+00:00",
+      "inspectionReuse": "Exact raw hash unchanged from actual prior independent light/dark old/new inspection, including direct old002/007 Bob comparisons and saved native arm/stick details. No pass inferred from existence."
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-053__art-v3.png",
+      "rawSha256": "fdfeda8cf91370fcc2773ee9a67b3ea9d3d9a9bd32e48044d70a1abc16146cd9",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-053__art-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-053__art-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-053__art-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 630638,
+        "partialAlphaPixels": 940271,
+        "alphaBBoxes": {
+          "1": [
+            14,
+            32,
+            1448,
+            1072
+          ],
+          "8": [
+            16,
+            35,
+            1438,
+            1070
+          ],
+          "32": [
+            17,
+            36,
+            1438,
+            1070
+          ],
+          "128": [
+            17,
+            37,
+            1437,
+            1069
+          ],
+          "255": [
+            20,
+            39,
+            1436,
+            1068
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-053",
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-cmb-core-053__art-v2.png",
+        "rawSha256": "6c442b0d03a015f130268cf77cd1eede9de6e6e6afaae3bc4e6781812f26ba1b",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-053__art-v3-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-053__art-v3-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-053__art-v3-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 610178,
+          "partialAlphaPixels": 959946,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              8,
+              1448,
+              1072
+            ],
+            "8": [
+              16,
+              37,
+              1437,
+              1069
+            ],
+            "32": [
+              17,
+              37,
+              1437,
+              1069
+            ],
+            "128": [
+              17,
+              38,
+              1437,
+              1069
+            ],
+            "255": [
+              20,
+              39,
+              1428,
+              1068
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Correct Alice's THREE HUMAN ARMS to EXACTLY TWO. REMOVE the EXTRA open guard hand/forearm at CHEST LEVEL and its duplicated sleeve connection, restoring her plain ivory/teal gi underneath. Preserve her ONE raised arm/palm touching the upper rust training pad and her ONE extended lower arm/hand holding the red card. Both remaining arms connect naturally to two shoulders through elbows and neutral wrists; realistic thumb/four-finger construction or natural occlusion. Keep exactly TWO folded carbon-paper wing PROPS, one attached to EACH remaining forearm; move the removed guard arm's paper-wing prop to the existing card forearm if necessary. Paper wings never become extra human limbs. Preserve Alice old adult identity/face/hair/stance, Bob COMPLETELY unchanged with both padded training hands, dummy/stand, office desk and three paper airplanes, colors/material/shadows/truealpha. No new limbs, actor, scenery, text or style redesign.",
+      "status": "pass",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-053__art-v3-old-new.png",
+      "oldBobComparisonProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-053__art-v3-old-Bob-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-053__art-v3-old-Bob-dark.png"
+      },
+      "nativeDetailProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-053__art-v3-native-detail-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-053__art-v3-native-detail-dark.png"
+      },
+      "version": 3,
+      "result": "pass",
+      "findings": {
+        "repair": "Extra chest guard arm/sleeve removed. Exactly two Alice arms remain: upper palm to pad and lower hand to red card. Two folded paper-wing props now attach to the two actual forearms.",
+        "anatomy": "Native light/dark torso details show two shoulder/arm chains, natural five-digit raised palm, credible card pinch and Bob two connected padded arms. No third hand or skin remnant.",
+        "style": "Both adult identities and white/iris eyes preserved; Bob compared directly with old002/007. Folded matte gi/wing materials retained.",
+        "alpha": "Former arm region resolves as plain gi and genuine gaps rather than a ghost; no haze on either theme.",
+        "framing": "Complete feet, pads, dummy, desk legs and three airplanes remain visible."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "old002Old007Compared": true,
+      "nativeDetailViewed": true,
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-final-parent-rechecks-results.json",
+      "currentRawHashReverifiedAt": "2026-12-07T22:12:32.717877+00:00",
+      "inspectionReuse": "Exact raw hash unchanged from actual prior independent light/dark old/new inspection, including direct old002/007 Bob comparisons and saved native arm/stick details. No pass inferred from existence."
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-054__art-v3.png",
+      "rawSha256": "14e3b0c1d695d41e5277293972ee9da71660cdb2d9157277b4aa38e28587f42d",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-054__art-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-054__art-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-054__art-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 917929,
+        "partialAlphaPixels": 653237,
+        "alphaBBoxes": {
+          "1": [
+            43,
+            26,
+            1442,
+            1086
+          ],
+          "8": [
+            353,
+            29,
+            1436,
+            1074
+          ],
+          "32": [
+            355,
+            29,
+            1435,
+            1073
+          ],
+          "128": [
+            357,
+            30,
+            1434,
+            1073
+          ],
+          "255": [
+            363,
+            31,
+            1432,
+            1070
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-054",
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-cmb-core-054__art-v2.png",
+        "rawSha256": "6c437810531027b9c5116064f3c0baf9aaedf65abd1cee17f085e5998b777e9c",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-054__art-v3-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-054__art-v3-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-054__art-v3-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 666542,
+          "partialAlphaPixels": 904535,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              0,
+              1436,
+              1086
+            ],
+            "8": [
+              11,
+              31,
+              1434,
+              1072
+            ],
+            "32": [
+              11,
+              32,
+              1434,
+              1072
+            ],
+            "128": [
+              11,
+              32,
+              1434,
+              1072
+            ],
+            "255": [
+              15,
+              34,
+              1431,
+              1069
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Remove ONLY the full unrequested ALICE observer atLEFT including her hair, face, ivory/teal clothing, arms/hands/legs, wornbluekneepad and attached shadow. Empty area becomes genuinely transparent. Preserve the EXACT Bob atRIGHT, his old adult angular face/hair/rustgi and existing elbow/envelope retrieval pose, natural connected anatomy, both mail slots with one open lid, existing red envelopes, correctly faced square paper dummy/accordionbody/post/base and Bob's action wedges. Do not change Bob identity/materials or add replacementactors, extra limbs, props, labels or scenery. Keep complete landscape4:3 cutout and local physical shadows only.",
+      "status": "pass",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-054__art-v3-old-new.png",
+      "oldBobComparisonProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-054__art-v3-old-Bob-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-054__art-v3-old-Bob-dark.png"
+      },
+      "version": 3,
+      "result": "pass",
+      "findings": {
+        "repair": "Left Alice and blue knee pad removed; exact Bob elbow/retrieval pose, two mail slots, open lid, red envelopes and dummy retained.",
+        "anatomy": "Forward elbow belongs to the original bent arm; retrieving hand has a continuous forearm and believable grip. No replacement actor or extra limb.",
+        "style": "Old002/007 adult angular face, white/iris eyes, swept hair and folded broad rust gi retained; no pose reinterpretation.",
+        "alpha": "Former observer area is clean alpha; no silhouette, detached shadow or display stage.",
+        "framing": "Dummy base, feet, lid and action wedges complete."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "old002Old007Compared": true,
+      "nativeDetailViewed": false,
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-final-parent-rechecks-results.json",
+      "currentRawHashReverifiedAt": "2026-12-07T22:12:32.717877+00:00",
+      "inspectionReuse": "Exact raw hash unchanged from actual prior independent light/dark old/new inspection, including direct old002/007 Bob comparisons and saved native arm/stick details. No pass inferred from existence."
+    },
+    {
+      "file": "redesign/full-library/art/ddb-atk-core-061__art-v2.png",
+      "rawSha256": "feeefeeac1509f37d47a8d30e1105a8422a0ed94c6b2bb4fc4dcb75d3e154e62",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-atk-core-061__art-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-atk-core-061__art-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-atk-core-061__art-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 817585,
+        "partialAlphaPixels": 752625,
+        "alphaBBoxes": {
+          "1": [
+            31,
+            9,
+            1424,
+            1050
+          ],
+          "8": [
+            46,
+            63,
+            1402,
+            1036
+          ],
+          "32": [
+            53,
+            63,
+            1377,
+            1031
+          ],
+          "128": [
+            54,
+            64,
+            1361,
+            1027
+          ],
+          "255": [
+            55,
+            65,
+            1360,
+            1009
+          ]
+        }
+      },
+      "catalogId": "DDB-ATK-CORE-061",
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-atk-core-061__retained-art-v1.png",
+        "rawSha256": "4f5f3bd237ca78738eac5c8d83505949272de56e171c366a846670cd77ce1d1c",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-atk-core-061__art-v2-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-atk-core-061__art-v2-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-atk-core-061__art-v2-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 690378,
+          "partialAlphaPixels": 880855,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              0,
+              1440,
+              1086
+            ],
+            "8": [
+              45,
+              63,
+              1406,
+              1036
+            ],
+            "32": [
+              49,
+              64,
+              1396,
+              1033
+            ],
+            "128": [
+              53,
+              64,
+              1367,
+              1029
+            ],
+            "255": [
+              54,
+              67,
+              1360,
+              1011
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Narrow reference-preserving correction of the supplied approved existing Paper-Fu artwork. Remove ONLY the visible pale atmospheric fringe around the flying ivory paper stacks and impact wedges. Preserve every physical page, arrow, Alice's exact adult face/costume/body pose/natural fists, inbox, dummy and stand, all local dark contact shadows. True clear alpha through air gaps; no erased paper edges, replacement face, backdrop, fog or floor. Preserve genuine transparency. Keep entire scene and all props inside a landscape4:3 canvas with clear margins. No added frame, UI, text, glossy plastic or style reinterpretation. Keep original intact cut-paper/felt construction.",
+      "status": "pass",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-atk-core-061__art-v2-old-new.png",
+      "nativeDetailProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-atk-core-061__art-v2-native-detail-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-atk-core-061__art-v2-native-detail-dark.png"
+      },
+      "version": 2,
+      "result": "pass",
+      "findings": {
+        "repair": "Pale atmospheric fringe around flying sheets/impact wedges removed while all sheets, physical arrow, tray, Alice punch and dummy remain.",
+        "anatomy": "Alice retains two connected arms with plausible guard fist and striking thumb-side closure; stance unchanged.",
+        "style": "Original adult Alice face/hair, white/iris eyes, faceted gi and paper/felt relief retained.",
+        "alpha": "Native light/dark details confirm clear air at paper edges and between wedges; material edges remain intact, with local contact shadows only.",
+        "framing": "Complete flying pages, arrow, tray, shoes and dummy base."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "old002Old007Compared": false,
+      "nativeDetailViewed": true,
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-final-parent-rechecks-results.json",
+      "currentRawHashReverifiedAt": "2026-12-07T22:12:32.717877+00:00",
+      "inspectionReuse": "Exact raw hash unchanged from actual prior independent light/dark old/new inspection, including direct old002/007 Bob comparisons and saved native arm/stick details. No pass inferred from existence."
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-ppr-001__art-v2.png",
+      "rawSha256": "32ec8651676d73770342512d53ca95d99b36c4527757ef1a3ff5973d3648d1f9",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-001__art-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-001__art-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-001__art-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 906237,
+        "partialAlphaPixels": 665469,
+        "alphaBBoxes": {
+          "1": [
+            25,
+            3,
+            1441,
+            1086
+          ],
+          "8": [
+            66,
+            187,
+            1400,
+            942
+          ],
+          "32": [
+            66,
+            188,
+            1399,
+            940
+          ],
+          "128": [
+            67,
+            188,
+            1398,
+            936
+          ],
+          "255": [
+            68,
+            190,
+            1397,
+            907
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-PPR-001",
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-con-ppr-001__art-v1.png",
+        "rawSha256": "0fc1ac37adfbd004f1b56802696f34976986dc050e2cdc99509af64cd9369104",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-001__art-v2-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-001__art-v2-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-001__art-v2-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 636982,
+          "partialAlphaPixels": 934982,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              9,
+              1448,
+              1086
+            ],
+            "8": [
+              11,
+              189,
+              1438,
+              993
+            ],
+            "32": [
+              15,
+              190,
+              1433,
+              988
+            ],
+            "128": [
+              17,
+              190,
+              1427,
+              979
+            ],
+            "255": [
+              18,
+              192,
+              1415,
+              957
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Narrow reference-preserving correction of the supplied approved existing Paper-Fu artwork. Remove ONLY the broad teal rectangular felt floor/display stage beneath the props. Preserve the exact toner cannon, physical cut-paper toner cloud puffs and stream, spotted ivory target and small loose paper scraps, their placement, scale, color, grain and local contact shadows. Keep the intended physical toner-cloud shapes; no new ambient smoke or hazy field. No other prop changes. Preserve genuine transparency. Keep entire scene and all props inside a landscape4:3 canvas with clear margins. No added frame, UI, text, glossy plastic or style reinterpretation. Keep original intact cut-paper/felt construction.",
+      "status": "pass",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-001__art-v2-old-new.png",
+      "version": 2,
+      "result": "pass",
+      "findings": {
+        "repair": "Broad teal rectangular display stage removed; exact cannon, two physical toner streams/puffs, spotted target and three loose scraps retained.",
+        "anatomy": "Prop-only scene; no face or limb introduced.",
+        "style": "Angular matte paper cannon and physical cut-paper toner shapes preserved against old target.",
+        "alpha": "Light/dark backgrounds visible beneath and through prop gaps; intentional toner deposits on target are not atmospheric haze.",
+        "framing": "Cannon, target and every loose scrap fully framed."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "old002Old007Compared": false,
+      "nativeDetailViewed": false,
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-final-parent-rechecks-results.json",
+      "currentRawHashReverifiedAt": "2026-12-07T22:12:32.717877+00:00",
+      "inspectionReuse": "Exact raw hash unchanged from actual prior independent light/dark old/new inspection, including direct old002/007 Bob comparisons and saved native arm/stick details. No pass inferred from existence."
+    },
+    {
+      "file": "redesign/full-library/art/ddb-con-ppr-003__art-v2.png",
+      "rawSha256": "372eda450e71a2ed785089852706cee6cff08cc3c0648d230954ec9d79cd14bd",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-003__art-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-003__art-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-003__art-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 665964,
+        "partialAlphaPixels": 905796,
+        "alphaBBoxes": {
+          "1": [
+            53,
+            15,
+            1419,
+            1086
+          ],
+          "8": [
+            66,
+            18,
+            1405,
+            1022
+          ],
+          "32": [
+            68,
+            20,
+            1401,
+            1016
+          ],
+          "128": [
+            68,
+            20,
+            1401,
+            1011
+          ],
+          "255": [
+            69,
+            22,
+            1400,
+            984
+          ]
+        }
+      },
+      "catalogId": "DDB-CON-PPR-003",
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-con-ppr-003__art-v1.png",
+        "rawSha256": "6cecd459ee10f8d1b601df3567e94d473c99064f3e4fa8f268d04ecdfc194125",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-003__art-v2-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-003__art-v2-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-003__art-v2-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 561707,
+          "partialAlphaPixels": 1010095,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              1,
+              1434,
+              1086
+            ],
+            "8": [
+              24,
+              20,
+              1428,
+              1068
+            ],
+            "32": [
+              24,
+              22,
+              1428,
+              1068
+            ],
+            "128": [
+              25,
+              22,
+              1427,
+              1067
+            ],
+            "255": [
+              31,
+              24,
+              1416,
+              1066
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Narrow reference-preserving correction of the supplied approved existing Paper-Fu artwork. Remove ONLY the broad teal felt display floor beneath the stationery. Preserve the exact blank form pad and manila backing, brass handle, navy/brass stamp, little separate dark tray with curling gray page, all positions/scales/materials and local contact shadows. No new faces, limbs, objects, text or labels. Preserve genuine transparency. Keep entire scene and all props inside a landscape4:3 canvas with clear margins. No added frame, UI, text, glossy plastic or style reinterpretation. Keep original intact cut-paper/felt construction.",
+      "status": "pass",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-003__art-v2-old-new.png",
+      "version": 2,
+      "result": "pass",
+      "findings": {
+        "repair": "Broad teal display floor removed; blank form pad/manila backing, brass handle, navy/brass stamp and separate tray/curling gray sheet preserved.",
+        "anatomy": "No actor, hand, face or unrelated prop introduced.",
+        "style": "Exact original stationery construction, restrained grain and muted material palette remain.",
+        "alpha": "Clean exterior on both themes; small shadows belong to the pad/stamp/tray rather than a false stage.",
+        "framing": "Complete backing, paper corners, stamp and tray, including upper handle."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "old002Old007Compared": false,
+      "nativeDetailViewed": false,
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-final-parent-rechecks-results.json",
+      "currentRawHashReverifiedAt": "2026-12-07T22:12:32.717877+00:00",
+      "inspectionReuse": "Exact raw hash unchanged from actual prior independent light/dark old/new inspection, including direct old002/007 Bob comparisons and saved native arm/stick details. No pass inferred from existence."
+    },
+    {
+      "file": "redesign/full-library/art/ddb-cmb-core-001__art-v2.png",
+      "rawSha256": "6427b9f689c6f91bd1278e570a765518a6789dd61dd11cb2ba2873ea2fe86b90",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-001__art-v2-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-001__art-v2-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-001__art-v2-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 838667,
+        "partialAlphaPixels": 733274,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            5,
+            1434,
+            1086
+          ],
+          "8": [
+            17,
+            43,
+            1419,
+            1050
+          ],
+          "32": [
+            17,
+            44,
+            1418,
+            1049
+          ],
+          "128": [
+            18,
+            44,
+            1417,
+            1046
+          ],
+          "255": [
+            46,
+            55,
+            1382,
+            1015
+          ]
+        }
+      },
+      "catalogId": "DDB-CMB-CORE-001",
+      "oldTarget": {
+        "file": "redesign/combos/art/per-my-last-elbow-review-v1.png",
+        "rawSha256": "f28b9161c2c9934feb0b5d3ac88fe8ce5d965087687598ded8d49575d05851e7",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-001__art-v2-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-001__art-v2-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-001__art-v2-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 434547,
+          "partialAlphaPixels": 1137608,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              0,
+              1448,
+              1086
+            ],
+            "8": [
+              0,
+              0,
+              1418,
+              1048
+            ],
+            "32": [
+              14,
+              45,
+              1415,
+              1045
+            ],
+            "128": [
+              18,
+              46,
+              1413,
+              1042
+            ],
+            "255": [
+              46,
+              100,
+              1412,
+              1023
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: background-extraction. Preserve EXACT supplied Paper-Fu three linked faceless-form poses, dummy targets, connecting physical ivory ribbon, final elbow pose, faces/mittenhands/folds/materials and local dark contact shadows. Remove ONLY broad pale smoky atmospheric halo outside all physical objects, especially the two small figures and spaces between their limbs/targets/ribbon. True clean transparent alpha in air gaps, no glow/cloud, no erased ribbon or material edges. No redesigned characters, copied props, text, UI or floor. Keep complete original composition with clear margins on 4:3 landscape canvas.",
+      "status": "pass",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-001__art-v2-old-new.png",
+      "version": 2,
+      "result": "pass",
+      "findings": {
+        "repair": "Smoky halo around two smaller forms/dummies and ribbon gaps removed; all three linked faceless poses, target stacks, connecting ivory ribbon and final elbow retained.",
+        "anatomy": "Each constructed Form retains two connected arms/legs and approved simple mitten hands; no human eyes introduced.",
+        "style": "Original faceless paper figure geometry and tactile folds preserved, rather than replacing with human fighters.",
+        "alpha": "Actual dark composite now clear through small figure/target gaps and around ribbon; genuine bounded paper ribbon remains.",
+        "framing": "All three poses, targets, connecting ribbon and feet complete."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "old002Old007Compared": false,
+      "nativeDetailViewed": false,
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-final-parent-rechecks-results.json",
+      "currentRawHashReverifiedAt": "2026-12-07T22:12:32.717877+00:00",
+      "inspectionReuse": "Exact raw hash unchanged from actual prior independent light/dark old/new inspection, including direct old002/007 Bob comparisons and saved native arm/stick details. No pass inferred from existence."
+    },
+    {
+      "file": "redesign/full-library/art/ddb-deq-core-016__art-v3.png",
+      "rawSha256": "d8360c11b8bff4ebbe1ec174b7d7e08598eb524890173d5ac5cd68f03bf05c65",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-deq-core-016__art-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-deq-core-016__art-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-deq-core-016__art-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1124349,
+        "partialAlphaPixels": 447718,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            68,
+            1430,
+            1068
+          ],
+          "8": [
+            216,
+            148,
+            1218,
+            952
+          ],
+          "32": [
+            216,
+            148,
+            1216,
+            952
+          ],
+          "128": [
+            217,
+            149,
+            1215,
+            951
+          ],
+          "255": [
+            218,
+            162,
+            1214,
+            950
+          ]
+        }
+      },
+      "catalogId": "DDB-DEQ-CORE-016",
+      "oldTarget": {
+        "file": "redesign/armor/art/ddb-deq-core-016__art-v2.png",
+        "rawSha256": "5b911938cf7b360c93d30842d12c1822b80088b87b9cecee1f444e9b11669d10",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-deq-core-016__art-v3-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-deq-core-016__art-v3-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-deq-core-016__art-v3-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 727596,
+          "partialAlphaPixels": 844494,
+          "alphaBBoxes": {
+            "1": [
+              25,
+              0,
+              1448,
+              1086
+            ],
+            "8": [
+              35,
+              2,
+              1447,
+              1086
+            ],
+            "32": [
+              36,
+              4,
+              1446,
+              1085
+            ],
+            "128": [
+              36,
+              4,
+              1446,
+              1085
+            ],
+            "255": [
+              48,
+              13,
+              1432,
+              1073
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Reframe this exact Paper-Fu pair of navy/brass forearm guards, two anonymous paper forearms/hands gripping separate blue forms, and rust practice arrow. Preserve exact materials/colors/design and natural existing connected finger grips. Reconstruct ONLY the clipped lower guard rim endings and cropped outer sleeve/cuff edges; then shrink and center the ENTIRE pair+arrow on a wider4:3 transparent canvas so all rims, sleeves, arrowtip and hands have at least8percent clear transparent margin. No guards/hands cut by edge. Keep guards complete hollow sleeve-shaped armor, not new characters. No extra objects, face, body, text, stage, haze or background. Tight local overlap shadows only.",
+      "status": "pass",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-deq-core-016__art-v3-old-new.png",
+      "nativeDetailProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-deq-core-016__art-v3-native-detail-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-deq-core-016__art-v3-native-detail-dark.png"
+      },
+      "version": 3,
+      "result": "pass",
+      "findings": {
+        "repair": "Both clipped lower guard rims and outer cuffs completed; entire pair and rust practice arrow reduced and centered with clear margin.",
+        "anatomy": "Native details preserve four curled paper fingers per grip and plausible occluded thumb/palm behind each separate blue form; continuous wrists inside cuffs. No added actor.",
+        "style": "Exact navy/brass hollow forearm-guard geometry and anonymous paper forearms remain consistent.",
+        "alpha": "True clear exterior and between guards on both themes; no haze or stage.",
+        "framing": "Both full oval lower rim endings, entire cuffs, hands and arrow tip now well inside native canvas."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "old002Old007Compared": false,
+      "nativeDetailViewed": true,
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-final-parent-rechecks-results.json",
+      "currentRawHashReverifiedAt": "2026-12-07T22:12:32.717877+00:00",
+      "inspectionReuse": "Exact raw hash unchanged from actual prior independent light/dark old/new inspection, including direct old002/007 Bob comparisons and saved native arm/stick details. No pass inferred from existence."
+    },
+    {
+      "file": "redesign/full-library/art/ddb-wpn-core-002__art-v3.png",
+      "rawSha256": "e058069c67a3099bb980387fe711672423d3a10a5b935c25385b3d48cc83376c",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-002__art-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-002__art-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-002__art-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 1035490,
+        "partialAlphaPixels": 536224,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            13,
+            1447,
+            1086
+          ],
+          "8": [
+            16,
+            51,
+            1434,
+            1039
+          ],
+          "32": [
+            20,
+            51,
+            1434,
+            1038
+          ],
+          "128": [
+            22,
+            52,
+            1434,
+            1036
+          ],
+          "255": [
+            34,
+            78,
+            1420,
+            1016
+          ]
+        }
+      },
+      "catalogId": "DDB-WPN-CORE-002",
+      "oldTarget": {
+        "file": "redesign/weapons/art/ddb-wpn-core-002__art-v2.png",
+        "rawSha256": "f0741080c8a208fbf14df7a30eb634d9a11fd7d043ac16d9c80e8cf58a296b61",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-002__art-v3-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-002__art-v3-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-002__art-v3-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 1059780,
+          "partialAlphaPixels": 511261,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              9,
+              1447,
+              1070
+            ],
+            "8": [
+              15,
+              51,
+              1435,
+              1040
+            ],
+            "32": [
+              18,
+              52,
+              1435,
+              1039
+            ],
+            "128": [
+              22,
+              52,
+              1435,
+              1037
+            ],
+            "255": [
+              23,
+              54,
+              1424,
+              1016
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Make ONE surgical cleanup: remove the small soft WHITE BLOB protruding outside the upper ivory cylindrical pointer edge immediately behind the BLUE practice sheet near its top. Restore genuine transparent exterior there, preserving the actual pointer cylinder, blue sheet, brass shaft, Form body/face/mitten grips, trailing head ribbons, rust curved arrow, waiting red form/tray, original positions/color/material and every other pixel as closely as possible. No other creative changes. Keep exact Paper-Fu angular cardstock construction and alpha. Entire4:3 landscape scene, no text/UI/frame, no atmospheric haze or new props.",
+      "status": "pass",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-002__art-v3-old-new.png",
+      "nativeDetailProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-002__art-v3-native-detail-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-002__art-v3-native-detail-dark.png"
+      },
+      "version": 3,
+      "result": "pass",
+      "findings": {
+        "repair": "Small soft white blob behind upper pointer cylinder/blue sheet removed; cylinder, sheet, brass shaft, Form, head ribbons, curved arrow and waiting red form/tray retained.",
+        "anatomy": "Constructed Form keeps two connected arms with approved mitten grips, blank face and coherent leg stance.",
+        "style": "Exact angular cardstock body/weapon material and palette preserved.",
+        "alpha": "Native light/dark detail shows clean upper cylinder silhouette and empty air where blob protruded; no erased material edge.",
+        "framing": "Entire extended pointer, ribbons, Form feet and red form/tray complete."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "old002Old007Compared": false,
+      "nativeDetailViewed": true,
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-final-parent-rechecks-results.json",
+      "currentRawHashReverifiedAt": "2026-12-07T22:12:32.717877+00:00",
+      "inspectionReuse": "Exact raw hash unchanged from actual prior independent light/dark old/new inspection, including direct old002/007 Bob comparisons and saved native arm/stick details. No pass inferred from existence."
+    },
+    {
+      "file": "redesign/full-library/art/ddb-wpn-core-021__art-v3.png",
+      "rawSha256": "9460605babadca42b3ceb39a56d252f8329dc3d10d8f31a4779b76d402a14a85",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-021__art-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-021__art-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-021__art-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 805840,
+        "partialAlphaPixels": 766288,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            13,
+            1424,
+            1086
+          ],
+          "8": [
+            62,
+            16,
+            1385,
+            1076
+          ],
+          "32": [
+            63,
+            17,
+            1382,
+            1074
+          ],
+          "128": [
+            64,
+            17,
+            1380,
+            1070
+          ],
+          "255": [
+            65,
+            21,
+            1376,
+            891
+          ]
+        }
+      },
+      "catalogId": "DDB-WPN-CORE-021",
+      "oldTarget": {
+        "file": "redesign/weapons/art/ddb-wpn-core-021__art-v2.png",
+        "rawSha256": "825208f87dd76e3b813e8a28e9e2ec6e90bc212b4a6fb2836a3f9ff2333d6b74",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-021__art-v3-old-target-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-021__art-v3-old-target-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-021__art-v3-old-target-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 356200,
+          "partialAlphaPixels": 1215953,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              0,
+              1448,
+              1086
+            ],
+            "8": [
+              0,
+              0,
+              1412,
+              1079
+            ],
+            "32": [
+              65,
+              0,
+              1385,
+              1076
+            ],
+            "128": [
+              66,
+              19,
+              1380,
+              1070
+            ],
+            "255": [
+              68,
+              60,
+              1377,
+              893
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: background-extraction. Preserve the supplied exact Paper-Fu paired ivory outlet blocks, navy padding, ivory handle loops/brass fasteners, ONE continuous rust cord, and central blank ivory practice sheet/orange curl. Remove ONLY the broad mottled gray/white smoky background residue behind the upper outlet and through cord/loop negative-space gaps. Restore true transparent alpha OUTSIDE physical objects while retaining original tight local dark contact/overlap shadows and paper/felt textures. Keep outlet silhouettes, tiny socket holes and continuous cord fully intact, no new faces/limbs, labels/text, floor/stage, props or style redesign. Entire scene complete with transparent margins on4:3 landscape canvas.",
+      "status": "pass",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-021__art-v3-old-new.png",
+      "version": 3,
+      "result": "pass",
+      "findings": {
+        "repair": "Smoky field in cable loop/around sheet cleared; two outlet blocks, wrist loops/brass studs, red cable, green collars, blank sheet and orange paper spark retained.",
+        "anatomy": "Prop-only composition, no invented limbs or faces; outlet slots remain hardware details.",
+        "style": "Exact matte ivory cardstock, red felt cable and navy pads remain; tight black contact shadows are local objects.",
+        "alpha": "Actual light/dark comparison shows clean loop interior and exterior; no broad cloudy blob or artificial floor.",
+        "framing": "Complete cable curve, both blocks/loops and all sheet corners."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "old002Old007Compared": false,
+      "nativeDetailViewed": false,
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-final-parent-rechecks-results.json",
+      "currentRawHashReverifiedAt": "2026-12-07T22:12:32.717877+00:00",
+      "inspectionReuse": "Exact raw hash unchanged from actual prior independent light/dark old/new inspection, including direct old002/007 Bob comparisons and saved native arm/stick details. No pass inferred from existence."
+    },
+    {
+      "file": "redesign/full-library/art/ddb-loc-core-049__art-v3.png",
+      "rawSha256": "a29d649350bf37dc036eaa5b4c04adfff3b901bc6bb71d0e13b9ee5df4c0fd88",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 550437,
+        "partialAlphaPixels": 1021039,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1424,
+            1086
+          ],
+          "8": [
+            131,
+            115,
+            1317,
+            974
+          ],
+          "32": [
+            132,
+            116,
+            1316,
+            972
+          ],
+          "128": [
+            133,
+            117,
+            1315,
+            971
+          ],
+          "255": [
+            148,
+            119,
+            1314,
+            970
+          ]
+        }
+      },
+      "catalogId": "DDB-LOC-CORE-049",
+      "version": 3,
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-loc-core-049__art-v2.png",
+        "rawSha256": "75920c7068e355a19e830b777f9107f78162e486c0b672c3ca96cf6aeed21178",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-old-v2-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-old-v2-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-old-v2-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 562698,
+          "partialAlphaPixels": 1008669,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              17,
+              1432,
+              1066
+            ],
+            "8": [
+              133,
+              117,
+              1315,
+              971
+            ],
+            "32": [
+              133,
+              117,
+              1315,
+              971
+            ],
+            "128": [
+              134,
+              118,
+              1314,
+              970
+            ],
+            "255": [
+              135,
+              119,
+              1313,
+              969
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Change ONLY the rust ARMOR-SHAPED FILE on the RIGHT wall rack: rotate that same armor file about90degrees so it hangs visibly SIDEWAYS, still supported by an existing rack hook and still covering the rack's center. Preserve its exact armor silhouette/material, no new fasteners or replacement armor. Keep all folded chairs, the one open chair and blank sheet wedged under hinge, room/ceiling/floor/walls, palette, grain, local shadows and complete transparent outer margins EXACTLY unchanged. Bounded4:3 Paper-Fu cutaway room, no people, lettering, UI or extra display base.",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-v2-v3-comparison.png",
+      "status": "pass",
+      "nativeDetailProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/DDB-LOC-CORE-049-v3-native-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/DDB-LOC-CORE-049-v3-native-dark.png"
+      },
+      "result": "pass",
+      "findings": {
+        "repair": "The same rust armor-shaped file is rotated roughly 90 degrees clockwise. Native detail shows the upper-right shoulder plate supported by the existing brass hook; the layered armor still covers the rack center.",
+        "preservation": "Exact old cutaway chair room retained: all folded chairs, one open chair, blank sheet under its hinge, ceiling lamps, walls, floor, chair rack and existing hook hardware. No added actor, label, fastener or display base.",
+        "styleAndAnatomy": "No actors or anatomy. Layered muted paper/felt construction, folded geometry and restrained local shadows match the exact old target.",
+        "alpha": "Actual light/dark composites show clean true transparency outside the bounded room; room walls/floor are authored physical diorama parts, not a ghost cloud or false extra stage.",
+        "framing": "Complete roof, floor edge and wall corners have clear exterior margins."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "nativeDetailViewed": true,
+      "reviewedAt": "2026-12-07T22:12:32.717877+00:00",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-priority-loc049-051-v3-results.json"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-loc-core-051__art-v3.png",
+      "rawSha256": "7cd013c5f0341d245606fe4364af42532b8ed57b37bb0865c7fafaeac2eeb692",
+      "proofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-v3-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-v3-dark.png",
+        "pair": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-v3-pair.png"
+      },
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "zeroAlphaPixels": 541313,
+        "partialAlphaPixels": 1030748,
+        "alphaBBoxes": {
+          "1": [
+            0,
+            0,
+            1447,
+            1086
+          ],
+          "8": [
+            151,
+            128,
+            1297,
+            985
+          ],
+          "32": [
+            151,
+            135,
+            1297,
+            983
+          ],
+          "128": [
+            152,
+            136,
+            1296,
+            982
+          ],
+          "255": [
+            180,
+            139,
+            1281,
+            981
+          ]
+        }
+      },
+      "catalogId": "DDB-LOC-CORE-051",
+      "version": 3,
+      "oldTarget": {
+        "file": "redesign/full-library/art/ddb-loc-core-051__art-v2.png",
+        "rawSha256": "dc713773fbf3e242d2c08b5c4e6a2a3907aba5e9af7d8872e8450c93b45a1851",
+        "proofs": {
+          "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-old-v2-light.png",
+          "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-old-v2-dark.png",
+          "pair": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-old-v2-pair.png"
+        },
+        "technical": {
+          "size": [
+            1448,
+            1086
+          ],
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "zeroAlphaPixels": 554099,
+          "partialAlphaPixels": 1018316,
+          "alphaBBoxes": {
+            "1": [
+              0,
+              9,
+              1426,
+              1086
+            ],
+            "8": [
+              153,
+              138,
+              1296,
+              982
+            ],
+            "32": [
+              153,
+              139,
+              1296,
+              980
+            ],
+            "128": [
+              154,
+              139,
+              1295,
+              979
+            ],
+            "255": [
+              182,
+              140,
+              1293,
+              978
+            ]
+          }
+        }
+      },
+      "repairRequest": "Use case: precise-object-edit. Correct ONLY the snack refund route. Add the authored SMALL STACK OF BLANK IVORY CARDS near the lower-right machine floor. Extend/reroute the visible rust side BYPASS carrying the SINGLE blank snack packet so its end visibly slides the packet UNDER THE BOTTOM SHEET of that card stack, NOT into the coin-return cup. Keep the existing separate return cup with EXACTLY TWO brass paper tokens and no snack inside it. Preserve machine casing/window/shelves/snackpackets, meditation cushion/mat, room architecture/floor/walls/plant/books/pipes, color/material/local shadows, clean true outer alpha and full4:3framing. No people, labels, UI, extra snack packets or unrelated props.",
+      "comparisonProof": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-v2-v3-comparison.png",
+      "status": "pass",
+      "nativeDetailProofs": {
+        "light": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/DDB-LOC-CORE-051-v3-native-light.png",
+        "dark": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/DDB-LOC-CORE-051-v3-native-dark.png"
+      },
+      "result": "pass",
+      "findings": {
+        "repair": "Native detail shows the rerouted rust bypass ending beside the new small blank ivory card stack; the single packet left end is tucked under the stack lowest visible sheet edge. The separate return cup holds exactly two brass tokens and no snack.",
+        "preservation": "Machine casing/window, nine shelved packets, shelf coils, meditation cushion/mat, plant/books/box, pipes, bounded room walls/floor and palette retained. No actor, lettering or unrelated prop introduced.",
+        "styleAndAnatomy": "Prop-only cutaway; paper edges, muted felt/cardstock material and local contact shadows retained without a character or style reinterpretation.",
+        "alpha": "Actual light/dark exterior remains clear; no checker residue, broad haze or additional display base. Opaque room interior is physical architecture.",
+        "framing": "Whole machine, route, card stack, packet, coin cup, cushion and complete room edges remain inside the canvas."
+      },
+      "lightDarkCompositesViewed": true,
+      "exactOldTargetCompared": true,
+      "nativeDetailViewed": true,
+      "reviewedAt": "2026-12-07T22:12:32.717877+00:00",
+      "sourceReport": "redesign/art-production/reviews/new-cards-02/qa-priority-loc049-051-v3-results.json"
+    }
+  ],
+  "blockers": [],
+  "priorNineOldRepairPasses": "Preserved unchanged in qa-production-repairs-03-results.json.",
+  "exclusions": "Other workers own the remaining older-image audits and Forge poses. No global completion claimed.",
+  "writes": "Exclusive reviewer02 reports/helpers/proofs only. No image generation, raw edits, globals, mechanics or Git writes."
+}

@@ -1,0 +1,77 @@
+{
+  "catalogId": "DDB-DEQ-CORE-024",
+  "name": "Kote",
+  "file": "redesign/full-library/art/ddb-deq-core-024__art-v3.png",
+  "status": "Pending independent review",
+  "productionStatus": "HOLD: native releasing thumb remained ambiguous; predates corrected Bob references",
+  "selected": false,
+  "approved": false,
+  "source": {
+    "editTarget": "redesign/full-library/art/ddb-deq-core-024__art-v2.png",
+    "sha256": "d1a629d0644aafd3e21404536125cfecc5cc3b5c24e625dfd981b4d340c1abb7",
+    "generationSource": "C:/Users/Thoma/.codex/generated_images/01a25243-2399-7d90-b8a8-4260e44e3a11/exec-3d960717-03a7-454d-a0bc-0a01534bb9f8.png",
+    "recovery": "Original generation finished before interruption; recovered unaltered PNG from this chat's generated_images directory"
+  },
+  "generator": {
+    "tool": "image_gen.imagegen",
+    "mode": "built-in edit",
+    "transparent_background": true,
+    "paidApi": false
+  },
+  "prompt": "Use case: precise-object-edit\nAsset type: Paper-Fu card illustration repair candidate, landscape transparent PNG.\nInput images: Image 1 is the actual edit target and absolute composition/material/identity authority.\nPrimary request: Make a surgical reference-preserving edit of image 1. Correct ONLY Alice's exposed releasing hand at lower right, immediately above the falling ivory card and rust tray. Keep the forearm/sleeve position and release gesture. Render a credible adult hand with exactly four individually distinguishable fingers (index, middle, ring, little) plus one correctly opposed thumb, five digits total, gently separated with natural length progression. Relax the sharply downward-flexed wrist so the forearm flows naturally into the palm with only a mild bend. Show the thumb clearly on its anatomically correct side. Do not change her armored other arm, Bob's hands, ruler, blank card, loose navy/ivory pad, falling card or tray. Keep both faces, hair, costumes, waist-up arrangement and existing intentional lower crop.\nInvariants: Preserve every other feature, object count, cast, placement, scale, pose, costume, expression, palette and material rendering in image 1. This is a repair, not a new illustration. Keep original angular layered cardstock and Material geometry, restrained felt/paper grain, muted ivory/slate-teal/rust/navy, local heavy contact shadows. Human characters retain adult head/body proportions, white-and-iris eyes and natural connected shoulders, elbows, wrists and five-digit hands. Dummy remains a clipped accordion paper stack with TWO round punched eyes and a bent red strip mouth, no human limbs.\nOutput: A complete landscape composition, true transparent RGBA background, clear outer margins around all originally complete objects; preserve any intentional waist-up lower crop. Completely clear negative space. No new objects, no added floor/stage/background/atmosphere, no checker patterns or color fill, no text/UI/logos/watermark, no chibi, toy/plastic or smooth doll redesign. Do not use any visible background haze from reference previews.",
+  "references": [
+    "redesign/full-library/art/ddb-deq-core-024__art-v2.png"
+  ],
+  "inspectedReviewProofs": [
+    "redesign/full-library/art/ddb-deq-core-024__art-v2.png",
+    "redesign/art-production/reviews/proofs-batch-02/14-DDB-DEQ-CORE-024.png",
+    "redesign/art-production/reviews/proofs-batch-02/DDB-DEQ-CORE-024-detail.png"
+  ],
+  "repairRequest": "Reference-preserving hand correction only: credible five-digit release, correct thumb side and relaxed aligned wrist. Keep card/tray, both characters, equipment and composition.",
+  "reviewFindings": {
+    "anatomy": "HOLD: native detail of exposed releasing hand resolves into three long finger strips with unclear thumb/fourth-finger construction and a sharply downward-flexed wrist. Other grips are connected.",
+    "styleAndCast": "Both characters retain adult master faces, iris-white eyes and folded costumes. Navy/ivory kote material itself matches style.",
+    "alpha": "Actual light/dark background is clean around ruler, pad and falling card; no haze.",
+    "framing": "Intentional waist-up crop; problematic hand is fully exposed rather than hidden by prop."
+  },
+  "userStyleHold": {
+    "receivedAt": "2026-12-07T20:51:50.241Z",
+    "instruction": "HOLD all new Bob scenes; await parent-supplied corrected OLD APPROVED CARD ART anchors. Preserve existing outputs as candidates. Continue non-Bob only.",
+    "heldCatalogIds": [
+      "DDB-DEQ-CORE-024",
+      "DDB-ATK-CORE-008",
+      "DDB-ATK-CORE-020",
+      "DDB-ATK-CORE-033",
+      "DDB-ATK-CORE-037"
+    ]
+  },
+  "sha256": "2bcc8345508f84ac53350263f01da52ecbd0431c0775130219bc93dd20b34eda",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "zeroAlphaPixels": 462766,
+    "partialAlphaPixels": 1108485,
+    "opaquePixels": 1277,
+    "alphaBBox": [
+      0,
+      0,
+      1448,
+      1086
+    ],
+    "visibleAlphaBBoxAt8": [
+      0,
+      0,
+      1448,
+      1086
+    ]
+  },
+  "supersedingRepairCandidate": "redesign/full-library/art/ddb-deq-core-024__art-v4.png"
+}

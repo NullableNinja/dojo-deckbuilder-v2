@@ -1,0 +1,17 @@
+{
+  "catalogId": "DDB-LOC-CORE-049",
+  "name": "Assembly-Chair Storage Room",
+  "category": "Location",
+  "artBrief": "Cutaway paper office diorama of an assembly-chair storage room: folded chairs pack one wall while a single chair is being held open by a blank discarded sheet jammed under its hinge. An armor-shaped file hangs sideways yet still covers its rack. Teal felt seats, ivory card frames, rust hinges and layered shadows. No words, people, UI or frame.",
+  "artCastIds": [],
+  "file": "ddb-loc-core-049__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png",
+    "redesign/full-library/art/ddb-loc-core-001__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New independent Paper-Fu LOCATION illustration: Assembly-Chair Storage Room. Cutaway paper office diorama of an assembly-chair storage room: folded chairs pack one wall while a single chair is being held open by a blank discarded sheet jammed under its hinge. An armor-shaped file hangs sideways yet still covers its rack. Teal felt seats, ivory card frames, rust hinges and layered shadows. No words, people, UI or frame. Reference 1 supplies approved paper/felt material only; do not copy its ruler, glove or filing trays. Reference 2 supplies bounded architectural vignette format only; do not copy its grate, locks, clipboard or ceiling. Match approved Paper-Fu material exactly: angular layered cardstock, Material-like clean geometry, restrained felt and paper grain, muted ivory/slate-teal/rust/navy and small brass, strong LOCAL overlap shadows. A compact freestanding cutaway/isometric office diorama with its necessary physical walls/floor and furniture is intended for this LOCATION; no extra decorative felt display plinth beyond architecture, no full-frame scenic background, atmosphere, haze, vignette, text/letters/digits, logos, UI, card frame or actors. True transparent outer alpha and generous margins around complete vignette. Landscape 4:3 canvas. Do not copy unrelated reference props.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-dccc0808-f998-4506-9b4c-bb48311ffc0b.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

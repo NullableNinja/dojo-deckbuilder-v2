@@ -1,0 +1,14 @@
+{
+  "catalogId": "DDB-LOC-CORE-051",
+  "name": "Vending-Machine Meditation Nook",
+  "category": "Location",
+  "file": "ddb-loc-core-051__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-loc-core-051__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Correct ONLY the snack refund route. Add the authored SMALL STACK OF BLANK IVORY CARDS near the lower-right machine floor. Extend/reroute the visible rust side BYPASS carrying the SINGLE blank snack packet so its end visibly slides the packet UNDER THE BOTTOM SHEET of that card stack, NOT into the coin-return cup. Keep the existing separate return cup with EXACTLY TWO brass paper tokens and no snack inside it. Preserve machine casing/window/shelves/snackpackets, meditation cushion/mat, room architecture/floor/walls/plant/books/pipes, color/material/local shadows, clean true outer alpha and full4:3framing. No people, labels, UI, extra snack packets or unrelated props.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-09d3137b-ff8d-4a00-a111-b62b89163978.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

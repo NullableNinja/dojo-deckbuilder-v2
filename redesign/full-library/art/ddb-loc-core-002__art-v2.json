@@ -1,0 +1,82 @@
+{
+  "catalogId": "DDB-LOC-CORE-002",
+  "name": "Projection Training Suite",
+  "category": "Location",
+  "file": "ddb-loc-core-002__art-v2.png",
+  "artBrief": "Cutaway paper office diorama of a tiny training projection suite: blank translucent paper silhouettes overlap on a pull-down screen, while a film loop curls from an outgoing tray back to the projector. Three padded floor positions, ivory acoustic walls, teal machinery, warm rust lens glow. No lettering, actors, UI or frame.",
+  "artCastIds": [],
+  "artMode": "location",
+  "references": [
+    "redesign/attacks/art/001-art-v1.png",
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Approved references inspected visually for paper material, geometry and palette; no reference image supplied to generator for this brand-new composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Framing priority: pulled-back wide view, compact assembly occupying only the MIDDLE 65 percent of image height and middle 75 percent of width. At least 120 native pixels of transparent empty space on every side. Never an oversized close-up. Asset: independent Paper-Fu Location illustration, never a card/mockup. Subject identity only, never write title: Projection Training Suite. Physical staging: The specified room floor is integral architecture, with no external pedestal or background. Exact current art brief: Cutaway paper office diorama of a tiny training projection suite: blank translucent paper silhouettes overlap on a pull-down screen, while a film loop curls from an outgoing tray back to the projector. Three padded floor positions, ivory acoustic walls, teal machinery, warm rust lens glow. No lettering, actors, UI or frame.  Exactly THREE compact padded floor positions. Screen contains only blank overlapping translucent paper silhouette stencils, no real people, faces or Bob. ONE continuous physical film loop clearly returns from an outgoing tray into the projector. No screen writing or digits. Style lock: angular cut cardstock with visible layered paper thickness, restrained felt, simple Material geometry merged with Paper Mario-like paper depth, matte muted ivory/manila/slate-teal/rust/navy; brass only for specified parts. Strong LOCAL contact and overlap shadows. Compact centered landscape 4:3 composition, requested native 1536x1152. Leave generous transparent space around every edge, every object fully inside frame. Genuine transparent alpha in outside canvas and internal gaps; no opaque checkerboard, pale fringe, cloudy haze or unrelated backdrop. No writing, letters, digits, logos, labels, UI, cost symbols or card frame. Use only objects in current brief, no imported rulers, bandage tins, unrelated filing trays or extra people. No humans or anatomical hands/arms. Explicit fist-fold cards are symbolic paper equipment props, never severed hands. Create one miniature architectural cutaway made of paper: the actual room floor/walls in the brief are integral parts of the small diorama. Entire silhouette isolated in transparent canvas, including clear sky above and clear space around/below its finite room footprint. No extra external ground slab, decorative stage, scenery backdrop, atmospheric glow or continuous canvas-filling background. No live characters. All objects are unlettered, with strong local corner/shelf shadows and clear adult office proportions.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-fd8f3d03-3777-4528-aab3-5f4526106ea7.png",
+  "sourceSha256": "f6651d042bd398f005d1d78cc59381f7643abced98d6356575dd69a067ae1e0d",
+  "rawSha256": "f6651d042bd398f005d1d78cc59381f7643abced98d6356575dd69a067ae1e0d",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-fd8f3d03-3777-4528-aab3-5f4526106ea7.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review. Only requested flat, featureless screen projections; no physical actors or malformed anatomy. Folded ivory acoustic panels, teal paper projector, rust padded positions and local shadows retain tactile cardstock construction. Pull-down screen has overlapping featureless projection silhouettes, film loop routes from the projector/tray assembly, and exactly three padded floor positions are visible. Lens glow stays inside the requested room and projection path; exterior is clear on both backgrounds. Projector, screen, film loop and all three pads fit completely. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
+  "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        0,
+        17,
+        1447,
+        1086
+      ],
+      "1": [
+        114,
+        173,
+        1333,
+        961
+      ],
+      "8": [
+        118,
+        175,
+        1328,
+        958
+      ],
+      "32": [
+        118,
+        175,
+        1328,
+        958
+      ],
+      "128": [
+        119,
+        176,
+        1327,
+        957
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 118,
+      "top": 175,
+      "right": 120,
+      "bottom": 128
+    },
+    "fullyTransparentPixelFraction": 0.42698317613422465,
+    "alphaOnePixelCount": 10196,
+    "alphaPreservedByExactByteCopy": true,
+    "pixelsModified": false,
+    "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
+  },
+  "workerVisualNotes": "Generated result viewed; independent approval remains pending.",
+  "createdAtUtc": "2026-12-07T21:08:33.782504+00:00",
+  "inspectionProof": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-002__art-v2--f6651d042bd3-pair.png",
+  "independentReview": "redesign/art-production/reviews/producer01-other-loc-01/results.json#DDB-LOC-CORE-002"
+}

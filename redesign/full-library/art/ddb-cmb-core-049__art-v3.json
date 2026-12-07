@@ -1,0 +1,13 @@
+{
+  "catalogId": "DDB-CMB-CORE-049",
+  "name": "Three-Piece & Hydration",
+  "file": "ddb-cmb-core-049__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-cmb-core-049__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. REMOVE ONLY the unrequested ALICE attendant atLEFT, all her body/hair/hands/legs and attached shadow. Keep the supply rack and its blank cards/three paper cups. Preserve the single blank replacement page she was holding, now resting naturally against the TOP of that rack without any detached hand. Preserve Bob atRIGHT EXACTLY with old angular adult face/hair/proportions/rustgi, closed drinking eyes, believable cup grip, dropping hand/red folded technique sheet and stance. Preserve dummy/stand/base, cup supply rack, rust discard tray and its existing folded red sheets, all materials/color/local shadows. No new actor or anatomy. True transparent air where Alice stood; no background, text, frame or style redesign. Complete4:3 landscape illustration.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-321e6032-470c-4535-916f-65525ad4e7f2.png",
+  "generator": "Included image_gen; approved cast/material references",
+  "inspection": "Pending independent visual review",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+}

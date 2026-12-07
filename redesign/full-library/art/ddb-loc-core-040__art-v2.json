@@ -1,0 +1,80 @@
+{
+  "catalogId": "DDB-LOC-CORE-040",
+  "name": "Rain-Slick Service Corridor",
+  "category": "Location",
+  "file": "ddb-loc-core-040__art-v2.png",
+  "artBrief": "Cutaway paper office diorama of a rain-slick service corridor linking Facilities closets: a single glossy folded-paper puddle lies beneath one dripping ceiling pipe, with a low splash fan aimed at a raised door threshold. Navy felt runner, ivory walls, rust pipe elbows, teal mop cupboard. No text, people, UI or frame.",
+  "artCastIds": [],
+  "artMode": "location",
+  "references": [
+    "redesign/attacks/art/001-art-v1.png",
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Approved references inspected visually for paper material, geometry and palette; no reference image supplied to generator for this brand-new composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Framing priority: pulled-back wide view, compact assembly occupying only the MIDDLE 65 percent of image height and middle 75 percent of width. At least 120 native pixels of transparent empty space on every side. Never an oversized close-up. Asset: independent Paper-Fu Location illustration, never a card/mockup. Subject identity only, never write title: Rain-Slick Service Corridor. Physical staging: The specified room floor is integral architecture, with no external pedestal or background. Exact current art brief: Cutaway paper office diorama of a rain-slick service corridor linking Facilities closets: a single glossy folded-paper puddle lies beneath one dripping ceiling pipe, with a low splash fan aimed at a raised door threshold. Navy felt runner, ivory walls, rust pipe elbows, teal mop cupboard. No text, people, UI or frame.  Exactly ONE finite glossy folded-paper puddle beneath ONE dripping pipe. One low splash fan faces a raised threshold. Use physical paper folds for the wetness, no atmospheric rain, fog, mist or cloud backdrop. Style lock: angular cut cardstock with visible layered paper thickness, restrained felt, simple Material geometry merged with Paper Mario-like paper depth, matte muted ivory/manila/slate-teal/rust/navy; brass only for specified parts. Strong LOCAL contact and overlap shadows. Compact centered landscape 4:3 composition, requested native 1536x1152. Leave generous transparent space around every edge, every object fully inside frame. Genuine transparent alpha in outside canvas and internal gaps; no opaque checkerboard, pale fringe, cloudy haze or unrelated backdrop. No writing, letters, digits, logos, labels, UI, cost symbols or card frame. Use only objects in current brief, no imported rulers, bandage tins, unrelated filing trays or extra people. No humans or anatomical hands/arms. Explicit fist-fold cards are symbolic paper equipment props, never severed hands. Create one miniature architectural cutaway made of paper: the actual room floor/walls in the brief are integral parts of the small diorama. Entire silhouette isolated in transparent canvas, including clear sky above and clear space around/below its finite room footprint. No extra external ground slab, decorative stage, scenery backdrop, atmospheric glow or continuous canvas-filling background. No live characters. All objects are unlettered, with strong local corner/shelf shadows and clear adult office proportions.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-0468637a-1cf1-4c33-9b8f-7cfd1699cc83.png",
+  "sourceSha256": "4bed4ebe9a5f4013801ad03b194c14c4d48c8c79617c7c8dcad7016f4918eb5a",
+  "rawSha256": "4bed4ebe9a5f4013801ad03b194c14c4d48c8c79617c7c8dcad7016f4918eb5a",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-0468637a-1cf1-4c33-9b8f-7cfd1699cc83.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pending independent review",
+  "publicationGate": "Independent material, exact prop/scene, margin and actual light/dark alpha inspection required; worker does not approve, register, normalize or publish.",
+  "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        0,
+        0,
+        1426,
+        1086
+      ],
+      "1": [
+        83,
+        218,
+        1365,
+        880
+      ],
+      "8": [
+        88,
+        220,
+        1362,
+        878
+      ],
+      "32": [
+        88,
+        221,
+        1362,
+        878
+      ],
+      "128": [
+        89,
+        221,
+        1361,
+        877
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 88,
+      "top": 220,
+      "right": 86,
+      "bottom": 208
+    },
+    "fullyTransparentPixelFraction": 0.47428153902506026,
+    "alphaOnePixelCount": 27562,
+    "alphaPreservedByExactByteCopy": true,
+    "pixelsModified": false,
+    "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
+  },
+  "workerVisualNotes": "Generated result viewed; independent approval remains pending.",
+  "createdAtUtc": "2026-12-07T21:20:15.413899+00:00"
+}

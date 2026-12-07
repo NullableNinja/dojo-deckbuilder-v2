@@ -86,7 +86,8 @@ def prepare(batch):
         seen.add(digest)
         if len(selected)==50:break
     assert selected
-    save(OUT/f'selection-snapshot-{batch}.json',{'batch':batch,'snapshotAt':stamp(),'sourceManifestSha256':current['sourceManifestSha256'],'selectionPolicy':queue['policy']+' Unique raw hashes; human scenes first. Bob-containing/mixed scenes deferred under user gate.','bobGateActive':policy.get('deferBob',False),'ledgerCountAtStart':len(ledger['entries']),'duplicatesSkipped':duplicates,'batchSelections':selected})
+    bobnote='Bob-containing/mixed scenes deferred under user gate.' if policy.get('deferBob') else 'Existing Bob scenes individually compared directly with old approved card scenes; no new candidate approval inherited.'
+    save(OUT/f'selection-snapshot-{batch}.json',{'batch':batch,'snapshotAt':stamp(),'sourceManifestSha256':current['sourceManifestSha256'],'selectionPolicy':queue['policy']+' Unique raw hashes; human scenes first. '+bobnote,'bobGateActive':policy.get('deferBob',False),'ledgerCountAtStart':len(ledger['entries']),'duplicatesSkipped':duplicates,'batchSelections':selected})
     print(json.dumps({'batch':batch,'count':len(selected),'ids':[e['catalogId'] for e in selected],'duplicates':len(duplicates)},indent=2))
 
 def detail(batch,cid,box):
@@ -133,7 +134,7 @@ def finish(batch):
         'scope':'Exact current-selected existing raw/hash versions at batch snapshot; reports/proofs/ledger only. No pixels, sidecars, global manifests, card data, mechanics, engine, layout or Git state altered.',
         'method':{'selection':snap['selectionPolicy'],'composites':'Pillow RGBA alpha_composite over #f4f0e6 and #16232d; noncreative contain/downsample and optional native crops. Every selected composite opened for manual inspection.',
                   'alpha':'RGB beneath alpha zero is invisible, never grounds for a hold. Actual visible haze/fringe/background is distinct from localized overlap/contact shadows.',
-                  'references':'Old approved Bob card scenes attacks/art/002-art-v1.png and full-library/art/ddb-atk-core-007__art-v3.png are PRIMARY; Bob master supporting only. Alice, anonymous-form and paper-dummy masters plus accepted WPN004v2 materials. Bob-containing scenes deferred under user gate.',
+                  'references':'Old approved Bob card scenes attacks/art/002-art-v1.png and full-library/art/ddb-atk-core-007__art-v3.png are PRIMARY; Bob master supporting only. Alice, anonymous-form and paper-dummy masters plus accepted WPN004v2 materials. Each existing Bob scene individually assessed against old scene anchors when not deferred by the recorded gate.',
                   'readiness':'Informational only; visually passing legacy art receives no request to regenerate because mechanics/acceptance identity changed.',
                   'integrity':'Every selected raw hash checked again unchanged when saving this report.'},
         'counts':{'reviewed':len(results),'visualPass':len(results)-len(holds),'visualHold':len(holds),'selectionReadiness':dict(Counter(x['selectionReadiness']['status'] for x in results))},

@@ -1,0 +1,82 @@
+{
+  "catalogId": "DDB-LOC-CORE-009",
+  "name": "Concrete Stairwell Between Departments",
+  "category": "Location",
+  "file": "ddb-loc-core-009__art-v2.png",
+  "artBrief": "Cutaway paper office diorama of a brutalist interdepartmental stairwell with three distinct descending landings, each littered with a progressively lower punched-through blank folder. A continuous rust handrail guides the eye down to a teal fire door. Layered gray card concrete and deep stair shadows. No text, people, UI or frame.",
+  "artCastIds": [],
+  "artMode": "location",
+  "references": [
+    "redesign/attacks/art/001-art-v1.png",
+    "redesign/full-library/art/ddb-con-core-003__art-v2.png"
+  ],
+  "referenceUsage": "Approved references inspected visually for paper material, geometry and palette; no reference image supplied to generator for this brand-new composition.",
+  "generatorInputReferences": [],
+  "prompt": "Use case: stylized-concept. Framing priority: pulled-back wide view, compact assembly occupying only the MIDDLE 65 percent of image height and middle 75 percent of width. At least 120 native pixels of transparent empty space on every side. Never an oversized close-up. Asset: independent Paper-Fu Location illustration, never a card/mockup. Subject identity only, never write title: Concrete Stairwell Between Departments. Physical staging: The specified room floor is integral architecture, with no external pedestal or background. Exact current art brief: Cutaway paper office diorama of a brutalist interdepartmental stairwell with three distinct descending landings, each littered with a progressively lower punched-through blank folder. A continuous rust handrail guides the eye down to a teal fire door. Layered gray card concrete and deep stair shadows. No text, people, UI or frame.  Exactly THREE clearly distinct descending landings and one continuous rust handrail ending at the teal fire door. Each landing has one punched-through blank folder at a progressively lower height. No floor-number signs. Style lock: angular cut cardstock with visible layered paper thickness, restrained felt, simple Material geometry merged with Paper Mario-like paper depth, matte muted ivory/manila/slate-teal/rust/navy; brass only for specified parts. Strong LOCAL contact and overlap shadows. Compact centered landscape 4:3 composition, requested native 1536x1152. Leave generous transparent space around every edge, every object fully inside frame. Genuine transparent alpha in outside canvas and internal gaps; no opaque checkerboard, pale fringe, cloudy haze or unrelated backdrop. No writing, letters, digits, logos, labels, UI, cost symbols or card frame. Use only objects in current brief, no imported rulers, bandage tins, unrelated filing trays or extra people. No humans or anatomical hands/arms. Explicit fist-fold cards are symbolic paper equipment props, never severed hands. Create one miniature architectural cutaway made of paper: the actual room floor/walls in the brief are integral parts of the small diorama. Entire silhouette isolated in transparent canvas, including clear sky above and clear space around/below its finite room footprint. No extra external ground slab, decorative stage, scenery backdrop, atmospheric glow or continuous canvas-filling background. No live characters. All objects are unlettered, with strong local corner/shelf shadows and clear adult office proportions.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-f7f05516-8125-4aa3-af21-8962fef8a7a0.png",
+  "sourceSha256": "4349295af1699144dad89af1a05a3d2f13a04269de1b2664955035fa5b7cf32d",
+  "rawSha256": "4349295af1699144dad89af1a05a3d2f13a04269de1b2664955035fa5b7cf32d",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-f7f05516-8125-4aa3-af21-8962fef8a7a0.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review. No people or physical actors. Angular layered gray cardstock concrete and deep local stair shadows match the tactile style. Three descending landings each carry one blank punched-through folder; continuous rust handrail leads down to the teal fire door. Exterior is clean on both light/dark composites; gray stair/floor surfaces remain within the intended cutaway. All three folders, landings, continuous handrail and door are complete. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
+  "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        0,
+        7,
+        1418,
+        1086
+      ],
+      "1": [
+        159,
+        171,
+        1290,
+        940
+      ],
+      "8": [
+        161,
+        173,
+        1287,
+        937
+      ],
+      "32": [
+        161,
+        175,
+        1287,
+        937
+      ],
+      "128": [
+        162,
+        176,
+        1286,
+        936
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 161,
+      "top": 173,
+      "right": 161,
+      "bottom": 149
+    },
+    "fullyTransparentPixelFraction": 0.4755597356613046,
+    "alphaOnePixelCount": 11937,
+    "alphaPreservedByExactByteCopy": true,
+    "pixelsModified": false,
+    "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
+  },
+  "workerVisualNotes": "Generated result viewed; independent approval remains pending.",
+  "createdAtUtc": "2026-12-07T21:13:23.553521+00:00",
+  "inspectionProof": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-009__art-v2--4349295af169-pair.png",
+  "independentReview": "redesign/art-production/reviews/producer01-other-loc-01/results.json#DDB-LOC-CORE-009"
+}

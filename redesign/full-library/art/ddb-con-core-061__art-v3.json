@@ -1,0 +1,83 @@
+{
+  "catalogId": "DDB-CON-CORE-061",
+  "name": "Weighted Vest",
+  "category": "Consumable",
+  "file": "ddb-con-core-061__art-v3.png",
+  "artBrief": "An ivory weighted training vest is folded around a worn navy paper chest plate, bracing one small frayed seam with rust felt pockets. A discarded fist-fold card lies on the repair mat. Show modest reinforcement of the same battered plate, with no gauge, numbers or new duplicate. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
+  "artCastIds": [],
+  "artMode": "object",
+  "references": [
+    "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-con-core-061__art-v2.png"
+  ],
+  "referenceUsage": "Actual existing raw master supplied as edit target to included image_gen for framing correction; preserve objects and style, add clear transparent margins.",
+  "generatorInputReferences": [
+    "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-con-core-061__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Change ONLY FRAMING of this supplied Paper-Fu raw illustration. Preserve all existing props, exact object counts, physical relationships, angular cut-cardstock/felt materials, muted colors and LOCAL shadows. Do not add, remove or redesign objects. ZOOM OUT markedly so the ENTIRE existing assembly occupies only the central 65 percent of canvas height and 75 percent of its width. Recenter within a landscape 4:3 canvas. Leave a completely clear TRANSPARENT outer border at least 120 native pixels wide at top, bottom, left and right. The original illustration was oversized and almost touched the top/bottom; correct this by making the assembly smaller within the canvas. Every tip and the entire towel/repair mat must be comfortably inside. Genuine transparent alpha in all outside areas and gaps, no cloudy background, checkerboard residue, floor, extra display stage, haze, glow or ambient shadow. Preserve object-local shadowing. No text, letters, digits, labels, extra card frames, people or anatomical limbs. No Bob or other actors. This is only an art framing edit.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-ef7e8649-3f05-433a-82c2-1a95b57da773.png",
+  "sourceSha256": "4acd0bad16f411b54d082c9d8ae6ff03109833460bd93a30b8821afffd826e28",
+  "rawSha256": "4acd0bad16f411b54d082c9d8ae6ff03109833460bd93a30b8821afffd826e28",
+  "generator": "Built-in included image_gen",
+  "transparentBackgroundRequested": true,
+  "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-ef7e8649-3f05-433a-82c2-1a95b57da773.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "inspection": "Pass: Independent visual review. Prop-only vest straps/pockets coherently wrap the same fractured navy chest plate; detached fist card is an object, not a humanoid appendage. Angular cut-paper vest, restrained frayed paper seams, rust pockets and brass buckle retain material lock; no smooth plastic or duplicate standing actor. Actual exterior air and strap openings are clean on both themes. Small torn fibers and shadows stay next to the material; repair mat is bounded physical cloth. All shoulder straps, side opening, buckle, mat corners and discarded card complete with margins. Battered navy plate separates from ivory reinforcement and muted teal repair mat on both themes; no gauge, writing or UI.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
+  "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
+  "rawTechnicalMetadata": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 1448,
+    "height": 1086,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaThresholdBounds": {
+      "0": [
+        0,
+        21,
+        1209,
+        1086
+      ],
+      "1": [
+        295,
+        192,
+        1136,
+        915
+      ],
+      "8": [
+        297,
+        194,
+        1134,
+        911
+      ],
+      "32": [
+        297,
+        194,
+        1133,
+        911
+      ],
+      "128": [
+        298,
+        195,
+        1133,
+        910
+      ]
+    },
+    "alphaGt8ContentMarginsPixels": {
+      "left": 297,
+      "top": 194,
+      "right": 314,
+      "bottom": 175
+    },
+    "fullyTransparentPixelFraction": 0.7232449915041258,
+    "alphaOnePixelCount": 3803,
+    "alphaPreservedByExactByteCopy": true,
+    "pixelsModified": false,
+    "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
+  },
+  "workerVisualNotes": "Framing correction; prior raw version preserved. Pending independent review.",
+  "createdAtUtc": "2026-12-07T20:52:44.289220+00:00",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-core-061__art-v3--4acd0bad16f4-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/consumables-10-results.json#DDB-CON-CORE-061"
+}

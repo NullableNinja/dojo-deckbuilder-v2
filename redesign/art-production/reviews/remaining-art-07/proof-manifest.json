@@ -1,0 +1,2665 @@
+{
+  "createdAt": "2026-12-07T22:22:15.324673+00:00",
+  "method": {
+    "colors": {
+      "light": "#ffffff",
+      "dark": "#0e1e2f"
+    },
+    "native": "Pillow Image.alpha_composite at native RGBA dimensions, RGB PNG.",
+    "pair": "820x615 LANCZOS contain per theme; 38px gray header; Arial22 or default.",
+    "rawEdits": false,
+    "hiddenRgb": "RGB beneath alpha zero is invisible and not haze."
+  },
+  "pillow": "13.0.0",
+  "context": {
+    "reviewIndex": {
+      "file": "redesign/art-production/independent-review-current.json",
+      "sha256": "23fd0a1e2d7403678b377e0dc59f17f387689e2214a2e31a54c9da77d57dc1ae"
+    },
+    "jobs": {
+      "file": "redesign/full-library/artwork-jobs.json",
+      "sha256": "ef3c1ad11f26b448db1d262bcdbc07eeb526be012f3b299fb8bc109b415145ee"
+    },
+    "normalizer": {
+      "file": "redesign/artwork/manifest.json",
+      "sha256": "b02188796da0be75481852eaa0bb38595c6f28d810209220a6ea74cbd5244eab"
+    },
+    "styleLock": {
+      "file": "redesign/combat-v3/art-style-lock.json",
+      "sha256": "5d612ce4aae2ea77f086d819cb641780ff5a383da73f40a7129a61e9284cd1aa"
+    }
+  },
+  "records": [
+    {
+      "catalogId": "DDB-ATK-CORE-067",
+      "name": "Turn-the-Page Side Kick",
+      "category": "Attack",
+      "file": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+      "rawSha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
+      "indexedFile": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+      "indexedRawSha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "artBrief": "A turn-the-page side kick rotates one binder armor page while an alternative clear sealing sheet curls above the dummy; exactly one panel moves. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          15,
+          1404,
+          1058
+        ],
+        "zeroPixels": 809833,
+        "partialPixels": 761392,
+        "opaquePixels": 1303,
+        "margins": [
+          0,
+          15,
+          44,
+          28
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-067--ddb-atk-core-067__art-v2--9fdb0b18e067-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-067--ddb-atk-core-067__art-v2--9fdb0b18e067-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-067--ddb-atk-core-067__art-v2--9fdb0b18e067-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-069",
+      "name": "Staple-Lifter Uppercut",
+      "category": "Attack",
+      "file": "redesign/attacks/art/ddb-atk-core-069__art-v2.png",
+      "rawSha256": "c5ce0c2ca05ba9e4936565115ec4c3735ee837e1bda3705d31b176c2552df025",
+      "indexedFile": "redesign/attacks/art/ddb-atk-core-069__art-v2.png",
+      "indexedRawSha256": "c5ce0c2ca05ba9e4936565115ec4c3735ee837e1bda3705d31b176c2552df025",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/ddb-atk-core-069__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "artBrief": "A staple-lifter uppercut lifts one metal paper staple or a clear laminate flap from the trainee sleeve as the fist rises. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          3,
+          1424,
+          1086
+        ],
+        "zeroPixels": 780633,
+        "partialPixels": 791230,
+        "opaquePixels": 665,
+        "margins": [
+          0,
+          3,
+          24,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-069--ddb-atk-core-069__art-v2--c5ce0c2ca05b-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-069--ddb-atk-core-069__art-v2--c5ce0c2ca05b-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-069--ddb-atk-core-069__art-v2--c5ce0c2ca05b-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-070",
+      "name": "Raised-Exception Elbow",
+      "category": "Attack",
+      "file": "redesign/attacks/art/070-art-v1.png",
+      "rawSha256": "5a4ee675f64f808a1d35738a6ef245dc6b9ec1d286c68632b6913a19bf1be355",
+      "indexedFile": "redesign/attacks/art/070-art-v1.png",
+      "indexedRawSha256": "5a4ee675f64f808a1d35738a6ef245dc6b9ec1d286c68632b6913a19bf1be355",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/070-art-v1.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "artBrief": "Alice raises a precise padded elbow toward Bob's high guard while discarding one bright blank exception slip into a tiny appeals box. Bob holds a little speed-pass token that the raised paper barrier politely blocks; no writing.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          11,
+          1441,
+          1086
+        ],
+        "zeroPixels": 702431,
+        "partialPixels": 868956,
+        "opaquePixels": 1141,
+        "margins": [
+          0,
+          11,
+          7,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-070--070-art-v1--5a4ee675f64f-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-070--070-art-v1--5a4ee675f64f-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-070--070-art-v1--5a4ee675f64f-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-002",
+      "name": "Cold Storage Kick",
+      "category": "Attack",
+      "file": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+      "rawSha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
+      "indexedFile": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+      "indexedRawSha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "artBrief": "A cold-storage kick slides a single clear sleeve over the dummy leg while a small spill is wiped into a folded receipt. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroPixels": 619439,
+        "partialPixels": 952166,
+        "opaquePixels": 923,
+        "margins": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-002--ddb-atk-ppr-002__art-v2--63b439e139de-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-002--ddb-atk-ppr-002__art-v2--63b439e139de-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-002--ddb-atk-ppr-002__art-v2--63b439e139de-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-004",
+      "name": "Appeal Rejected",
+      "category": "Attack",
+      "file": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+      "rawSha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
+      "indexedFile": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+      "indexedRawSha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "artBrief": "An appeal-rejected palm places one blank rejection slip into the dummy tray, beside a single previously blocked form. Preserve the existing illustration-only cast (ILL-ALICE, ILL-BOB), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          8,
+          1445,
+          1086
+        ],
+        "zeroPixels": 661587,
+        "partialPixels": 909574,
+        "opaquePixels": 1367,
+        "margins": [
+          0,
+          8,
+          3,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-004--ddb-atk-ppr-004__retained-art-v1--0df0e6742c7e-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-004--ddb-atk-ppr-004__retained-art-v1--0df0e6742c7e-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-004--ddb-atk-ppr-004__retained-art-v1--0df0e6742c7e-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-006",
+      "name": "Slip Sweep",
+      "category": "Attack",
+      "file": "redesign/attacks/art/p006-art-v1.png",
+      "rawSha256": "b7b19675fc5082946572bf52b91c13618af4045d13f172f09a48c6f4eb69e9fa",
+      "indexedFile": "redesign/attacks/art/p006-art-v1.png",
+      "indexedRawSha256": "b7b19675fc5082946572bf52b91c13618af4045d13f172f09a48c6f4eb69e9fa",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/p006-art-v1.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "artBrief": "Bob performs a low sweep along a tiny blue paper spill patch at the paper dummy's base. His free hand catches a small unlettered caution sign just before it falls; one foot sweeps, the other remains planted.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          9,
+          1448,
+          1086
+        ],
+        "zeroPixels": 724043,
+        "partialPixels": 847653,
+        "opaquePixels": 832,
+        "margins": [
+          0,
+          9,
+          0,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-006--p006-art-v1--b7b19675fc50-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-006--p006-art-v1--b7b19675fc50-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-006--p006-art-v1--b7b19675fc50-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-008",
+      "name": "Overnight Delivery Kick",
+      "category": "Attack",
+      "file": "redesign/attacks/art/p008-art-v1.png",
+      "rawSha256": "4286f5e0cff136937f2e83551084f15f8aed9dcda6fa1f2cc1759872b88471f0",
+      "indexedFile": "redesign/attacks/art/p008-art-v1.png",
+      "indexedRawSha256": "4286f5e0cff136937f2e83551084f15f8aed9dcda6fa1f2cc1759872b88471f0",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/p008-art-v1.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "artBrief": "Bob delivers a high flying kick with a small sealed overnight parcel tucked safely under one arm toward the paper dummy's upper pad. A short rush ribbon peels from his wrist toward two incoming blank forms; no courier branding or lettering.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          0,
+          1430,
+          1086
+        ],
+        "zeroPixels": 847968,
+        "partialPixels": 723425,
+        "opaquePixels": 1135,
+        "margins": [
+          0,
+          0,
+          18,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-008--p008-art-v1--4286f5e0cff1-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-008--p008-art-v1--4286f5e0cff1-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-008--p008-art-v1--4286f5e0cff1-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-010",
+      "name": "Paper Shredder",
+      "category": "Attack",
+      "file": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+      "rawSha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
+      "indexedFile": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+      "indexedRawSha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "artBrief": "A paper-shredder strike feeds two visibly creased blank sheets into a compact office shredder; a single sharp offcut points toward the dummy. Preserve the existing illustration-only cast (ILL-BOB, ILL-DUMMY), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          0,
+          1416,
+          1068
+        ],
+        "zeroPixels": 723368,
+        "partialPixels": 847638,
+        "opaquePixels": 1522,
+        "margins": [
+          0,
+          0,
+          32,
+          18
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-010--ddb-atk-ppr-010__art-v2--24f74802648a-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-010--ddb-atk-ppr-010__art-v2--24f74802648a-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-010--ddb-atk-ppr-010__art-v2--24f74802648a-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-011",
+      "name": "Footnote Feint",
+      "category": "Attack",
+      "file": "redesign/attacks/art/ddb-atk-ppr-011__art-v2.png",
+      "rawSha256": "7ab9cb48e34f56693c682846a7b629161a9a91db837782961319267f434757db",
+      "indexedFile": "redesign/attacks/art/ddb-atk-ppr-011__art-v2.png",
+      "indexedRawSha256": "7ab9cb48e34f56693c682846a7b629161a9a91db837782961319267f434757db",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/ddb-atk-ppr-011__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "artBrief": "A footnote feint points from one freshly drawn blank sheet toward a small ink droplet on the dummy; the cited sheet remains visibly in hand. Preserve the existing illustration-only cast (ILL-ALICE, ILL-BOB), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          27,
+          23,
+          1415,
+          1052
+        ],
+        "zeroPixels": 797123,
+        "partialPixels": 774303,
+        "opaquePixels": 1102,
+        "margins": [
+          27,
+          23,
+          33,
+          34
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-011--ddb-atk-ppr-011__art-v2--7ab9cb48e34f-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-011--ddb-atk-ppr-011__art-v2--7ab9cb48e34f-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-011--ddb-atk-ppr-011__art-v2--7ab9cb48e34f-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-012",
+      "name": "Recycling Kick",
+      "category": "Attack",
+      "file": "redesign/attacks/art/ddb-atk-ppr-012__art-v2.png",
+      "rawSha256": "ac9153733141480f81ba2456d1b9d604f44a1799f8e549a950dd7b8ab93891b3",
+      "indexedFile": "redesign/attacks/art/ddb-atk-ppr-012__art-v2.png",
+      "indexedRawSha256": "ac9153733141480f81ba2456d1b9d604f44a1799f8e549a950dd7b8ab93891b3",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/attacks/art/ddb-atk-ppr-012__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB"
+      ],
+      "artBrief": "A recycling kick guides a used blank form into a bottom tray while a blue guard sheet wipes one ink spot from the trainee sleeve. Preserve the existing illustration-only cast (ILL-BOB), silhouettes and approved tinted Material geometry with tactile paper/felt depth and heavy soft shadows. No playable fighter likeness, text, UI or frame. Separate 1536x1152 composition.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          30,
+          38,
+          1432,
+          1068
+        ],
+        "zeroPixels": 887110,
+        "partialPixels": 684573,
+        "opaquePixels": 845,
+        "margins": [
+          30,
+          38,
+          16,
+          18
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-012--ddb-atk-ppr-012__art-v2--ac9153733141-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-012--ddb-atk-ppr-012__art-v2--ac9153733141-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-012--ddb-atk-ppr-012__art-v2--ac9153733141-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-002",
+      "name": "Basic Body Kick",
+      "category": "Starter",
+      "file": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
+      "rawSha256": "23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
+      "indexedFile": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
+      "indexedRawSha256": "23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "artBrief": "Bob delivers one compact straight Mid body kick into a manila file-folder practice pad held at Alice's middle. Her upper guard has opened slightly, showing the opening for a follow-up. Two full adults with cleanly separated attached legs and restrained focused expressions. No cards, extra props or motion diagrams.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          33,
+          0,
+          1430,
+          1086
+        ],
+        "zeroPixels": 868584,
+        "partialPixels": 702382,
+        "opaquePixels": 1562,
+        "margins": [
+          33,
+          0,
+          18,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-002--ddb-sta-core-002__art-v2--23052cafcdd4-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-002--ddb-sta-core-002__art-v2--23052cafcdd4-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-002--ddb-sta-core-002__art-v2--23052cafcdd4-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-006",
+      "name": "Center Guard",
+      "category": "Starter",
+      "file": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
+      "rawSha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
+      "indexedFile": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
+      "indexedRawSha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "artBrief": "Alice holds a compact three-fold blank manila centerline form in her Mid guard while stopping Bob's controlled padded Mid palm. Exactly one spare folded panel remains tucked behind the front guard as a finite extra protective layer. Two connected arms each, full bodies, no duplicate shields, Attack cards or returned punching hand.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          21,
+          26,
+          1384,
+          1086
+        ],
+        "zeroPixels": 814656,
+        "partialPixels": 756225,
+        "opaquePixels": 1647,
+        "margins": [
+          21,
+          26,
+          64,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-006--ddb-sta-core-006__art-v3--16936bc163ea-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-006--ddb-sta-core-006__art-v3--16936bc163ea-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-006--ddb-sta-core-006__art-v3--16936bc163ea-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-007",
+      "name": "Cover Up",
+      "category": "Starter",
+      "file": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
+      "rawSha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
+      "indexedFile": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
+      "indexedRawSha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB"
+      ],
+      "artBrief": "Bob curls behind an oversized folded office tote: one broad flap forms a closed protective cover; with one ordinary connected hand he lifts a small corner and peeks at exactly one fresh blank card inside. The choice is brace the cover OR find a card. No discarded Attack, payment basket, extra human or extra arm. Keep his red gi, navy trousers and ivory belt visible.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          16,
+          1426,
+          1070
+        ],
+        "zeroPixels": 507533,
+        "partialPixels": 1063572,
+        "opaquePixels": 1423,
+        "margins": [
+          0,
+          16,
+          22,
+          16
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-007--ddb-sta-core-007__art-v2--510786ecb2ab-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-007--ddb-sta-core-007__art-v2--510786ecb2ab-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-007--ddb-sta-core-007__art-v2--510786ecb2ab-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-008",
+      "name": "Footwork Drill",
+      "category": "Starter",
+      "file": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
+      "rawSha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
+      "indexedFile": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
+      "indexedRawSha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-ALICE",
+        "ILL-BOB"
+      ],
+      "artBrief": "Alice makes one neat lateral step onto a small clean raised paper floor tile just ahead of upright Bob. One tiny blank folded dispatch form flutters from her rust sash like an expedited delivery slip. They are practicing footwork, not sprinting; clear full feet, no bottom-deck tray, card exchange, words or status UI.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          36,
+          41,
+          1435,
+          1062
+        ],
+        "zeroPixels": 888346,
+        "partialPixels": 682182,
+        "opaquePixels": 2000,
+        "margins": [
+          36,
+          41,
+          13,
+          24
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-008--ddb-sta-core-008__art-v3--ae26fb774d42-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-008--ddb-sta-core-008__art-v3--ae26fb774d42-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-008--ddb-sta-core-008__art-v3--ae26fb774d42-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-009",
+      "name": "High Guard",
+      "category": "Starter",
+      "file": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
+      "rawSha256": "da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
+      "indexedFile": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
+      "indexedRawSha256": "da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "artBrief": "Bob raises a blue-gray blank folder above his brow to intercept Alice's soft straight High practice punch. The folder's stiff folded outside corner catches her padded forearm during the deflection, a tiny comic physical counter-contact. One clear High block, no second punch or revealed reply card. Two full adult figures, no painful injury or impact symbols.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          2,
+          11,
+          1439,
+          1086
+        ],
+        "zeroPixels": 795822,
+        "partialPixels": 774840,
+        "opaquePixels": 1866,
+        "margins": [
+          2,
+          11,
+          9,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-009--ddb-sta-core-009__art-v3--da7c09a77c7d-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-009--ddb-sta-core-009__art-v3--da7c09a77c7d-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-009--ddb-sta-core-009__art-v3--da7c09a77c7d-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-010",
+      "name": "Low Guard",
+      "category": "Starter",
+      "file": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
+      "rawSha256": "b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
+      "indexedFile": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
+      "indexedRawSha256": "b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-ALICE"
+      ],
+      "artBrief": "Bob crouches behind a small padded file folder at shin height, stopping Alice's controlled Low kick. Beside his free hand, exactly one crumpled blank card sits in a modest outgoing tray and exactly one fresh blank card protrudes from a separate incoming tray. A clean single exchange, not literal paper hands. Full connected limbs and no extra feet.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          16,
+          1431,
+          1070
+        ],
+        "zeroPixels": 877401,
+        "partialPixels": 693282,
+        "opaquePixels": 1845,
+        "margins": [
+          0,
+          16,
+          17,
+          16
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-010--ddb-sta-core-010__art-v3--b34477fd543a-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-010--ddb-sta-core-010__art-v3--b34477fd543a-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-010--ddb-sta-core-010__art-v3--b34477fd543a-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-053",
+      "name": "Binder-Clip Trident",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png",
+      "rawSha256": "f1bcc3cd872692ad19a3da08e6f8b56706b1229a72a5c4296d23d5741d62356c",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png",
+      "indexedRawSha256": "f1bcc3cd872692ad19a3da08e6f8b56706b1229a72a5c4296d23d5741d62356c",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "Three binder clips on a short trident close a clear sleeve around a rebounding attack sheet while a teal drill page falls into a discard tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          24,
+          1386,
+          1072
+        ],
+        "zeroPixels": 720927,
+        "partialPixels": 850521,
+        "opaquePixels": 1080,
+        "margins": [
+          0,
+          24,
+          62,
+          14
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-053--ddb-wpn-core-053__art-v2--f1bcc3cd8726-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-053--ddb-wpn-core-053__art-v2--f1bcc3cd8726-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-053--ddb-wpn-core-053__art-v2--f1bcc3cd8726-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-054",
+      "name": "Paper-Ream Scythe",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png",
+      "rawSha256": "9b862a575f7854275b107c6cc2e8134543fbc8b5164f3b9f7732dc30c47d3bdc",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png",
+      "indexedRawSha256": "9b862a575f7854275b107c6cc2e8134543fbc8b5164f3b9f7732dc30c47d3bdc",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A paper-ream scythe scrapes one obsolete blank form into a destruction tray and carries a single navy ink droplet toward a separate practice target. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          18,
+          1440,
+          1086
+        ],
+        "zeroPixels": 779443,
+        "partialPixels": 792347,
+        "opaquePixels": 738,
+        "margins": [
+          0,
+          18,
+          8,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-054--ddb-wpn-core-054__art-v2--9b862a575f78-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-054--ddb-wpn-core-054__art-v2--9b862a575f78-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-054--ddb-wpn-core-054__art-v2--9b862a575f78-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-055",
+      "name": "Three-Section Tripod Staff",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png",
+      "rawSha256": "111af27f38d20b132c32ccd67a3544efe237cc7a329efe6ad0530849ff596a1d",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png",
+      "indexedRawSha256": "111af27f38d20b132c32ccd67a3544efe237cc7a329efe6ad0530849ff596a1d",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A three-section tripod staff opens across High, Mid and Low practice markers; two fresh forms emerge while one old form slides into an out-tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          10,
+          1420,
+          1086
+        ],
+        "zeroPixels": 979174,
+        "partialPixels": 592266,
+        "opaquePixels": 1088,
+        "margins": [
+          0,
+          10,
+          28,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-055--ddb-wpn-core-055__art-v3--111af27f38d2-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-055--ddb-wpn-core-055__art-v3--111af27f38d2-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-055--ddb-wpn-core-055__art-v3--111af27f38d2-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-056",
+      "name": "Utility-Knife Shortsword",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png",
+      "rawSha256": "739f647fdc4cc7c5a4da41ab815ea831351b838c4eb0d0bee1fe963610151bdf",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png",
+      "indexedRawSha256": "739f647fdc4cc7c5a4da41ab815ea831351b838c4eb0d0bee1fe963610151bdf",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A short guarded utility knife trims a tiny paper edge from the second red form in a queue; one harmless nick-shaped tab settles on a cardboard target. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          21,
+          1445,
+          1086
+        ],
+        "zeroPixels": 702765,
+        "partialPixels": 869117,
+        "opaquePixels": 646,
+        "margins": [
+          0,
+          21,
+          3,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-056--ddb-wpn-core-056__art-v2--739f647fdc4c-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-056--ddb-wpn-core-056__art-v2--739f647fdc4c-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-056--ddb-wpn-core-056__art-v2--739f647fdc4c-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-057",
+      "name": "Bulldog-Clip Throwing Star",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png",
+      "rawSha256": "68b0b4c87fbe5882c1c0065e6dee8aebfd0efd8896c89f53f332ef175142b985",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png",
+      "indexedRawSha256": "68b0b4c87fbe5882c1c0065e6dee8aebfd0efd8896c89f53f332ef175142b985",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A rounded bulldog-clip star fastens a blue route ribbon to the Low target as its empty grip lands in a discard tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          2,
+          1445,
+          1086
+        ],
+        "zeroPixels": 837673,
+        "partialPixels": 734340,
+        "opaquePixels": 515,
+        "margins": [
+          0,
+          2,
+          3,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-057--ddb-wpn-core-057__art-v2--68b0b4c87fbe-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-057--ddb-wpn-core-057__art-v2--68b0b4c87fbe-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-057--ddb-wpn-core-057__art-v2--68b0b4c87fbe-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-058",
+      "name": "Staff of Questionable Lineage",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png",
+      "rawSha256": "ce24587d8bdb2604d2d1fe268402eafc3e3d5ec0a2f11300258a4e8ef39f1700",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png",
+      "indexedRawSha256": "ce24587d8bdb2604d2d1fe268402eafc3e3d5ec0a2f11300258a4e8ef39f1700",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A questionable heirloom staff supports a tiny blank paper family tree; one red sheet slides below a deck while one teal drill is selected from three exposed pages. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          13,
+          1434,
+          1086
+        ],
+        "zeroPixels": 941334,
+        "partialPixels": 630889,
+        "opaquePixels": 305,
+        "margins": [
+          0,
+          13,
+          14,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-058--ddb-wpn-core-058__art-v2--ce24587d8bdb-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-058--ddb-wpn-core-058__art-v2--ce24587d8bdb-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-058--ddb-wpn-core-058__art-v2--ce24587d8bdb-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-059",
+      "name": "Tactical Baguette",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png",
+      "rawSha256": "84941890850344b489acfc06da5f3aece324a6c43d5ea4f0fbfbe7d799b1d51f",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png",
+      "indexedRawSha256": "84941890850344b489acfc06da5f3aece324a6c43d5ea4f0fbfbe7d799b1d51f",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A tactical baguette breaks into a tiny comfort slice and a sealed express envelope; its wrapper drops into a discard tray while a spare form slides below a deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          9,
+          1447,
+          1086
+        ],
+        "zeroPixels": 676860,
+        "partialPixels": 895282,
+        "opaquePixels": 386,
+        "margins": [
+          0,
+          9,
+          1,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-059--ddb-wpn-core-059__art-v2--849418908503-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-059--ddb-wpn-core-059__art-v2--849418908503-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-059--ddb-wpn-core-059__art-v2--849418908503-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-060",
+      "name": "Capped Letter Opener",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png",
+      "rawSha256": "15e33452c95c5175f6bdd8095603cbe216d1749a28067e2154a551bb4221950d",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png",
+      "indexedRawSha256": "15e33452c95c5175f6bdd8095603cbe216d1749a28067e2154a551bb4221950d",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A capped letter opener lifts a clear sleeve from an unopened attack envelope; a blue Defense form slides below a deck as a fresh blank sheet rises. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          33,
+          1416,
+          1086
+        ],
+        "zeroPixels": 777363,
+        "partialPixels": 794817,
+        "opaquePixels": 348,
+        "margins": [
+          0,
+          33,
+          32,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-060--ddb-wpn-core-060__art-v2--15e33452c95c-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-060--ddb-wpn-core-060__art-v2--15e33452c95c-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-060--ddb-wpn-core-060__art-v2--15e33452c95c-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-061",
+      "name": "Stapler-Grip Tekko",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png",
+      "rawSha256": "a2d9d10332909bc60c49ed126365973f06fd145267714ba45d20b36743c062d5",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png",
+      "indexedRawSha256": "a2d9d10332909bc60c49ed126365973f06fd145267714ba45d20b36743c062d5",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-FORM"
+      ],
+      "artBrief": "A stapler-grip knuckle tool presses one warm rust staple into a padded paper target; one blue guard sheet drops away as the payment. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          1,
+          1439,
+          1086
+        ],
+        "zeroPixels": 814008,
+        "partialPixels": 757578,
+        "opaquePixels": 942,
+        "margins": [
+          0,
+          1,
+          9,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-061--ddb-wpn-core-061__art-v2--a2d9d1033290-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-061--ddb-wpn-core-061__art-v2--a2d9d1033290-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-061--ddb-wpn-core-061__art-v2--a2d9d1033290-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-062",
+      "name": "Stapler-Handle Tonfa",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png",
+      "rawSha256": "98aca17d2a26a2d6b5a8200c1749cd4494357174f6b0f84eef59a2a19292c4fb",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png",
+      "indexedRawSha256": "98aca17d2a26a2d6b5a8200c1749cd4494357174f6b0f84eef59a2a19292c4fb",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [
+        "ILL-FORM"
+      ],
+      "artBrief": "A stapler-handle tonfa folds the corner of a rebounding red form while a small ivory repair patch rests on its own blue guard sheet. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          0,
+          1428,
+          1069
+        ],
+        "zeroPixels": 933476,
+        "partialPixels": 638359,
+        "opaquePixels": 693,
+        "margins": [
+          0,
+          0,
+          20,
+          17
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-062--ddb-wpn-core-062__art-v3--98aca17d2a26-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-062--ddb-wpn-core-062__art-v3--98aca17d2a26-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-062--ddb-wpn-core-062__art-v3--98aca17d2a26-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-063",
+      "name": "Traffic Cone",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png",
+      "rawSha256": "e0709a4ae661e5ec30a462464aed8377d05b658e834839dea12f67c0dbfeb2f5",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png",
+      "indexedRawSha256": "e0709a4ae661e5ec30a462464aed8377d05b658e834839dea12f67c0dbfeb2f5",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A handheld traffic cone encloses a tiny water sheen; beyond it one blue guard sheet is lifted to the top of a small three-sheet inbox. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          0,
+          1390,
+          1086
+        ],
+        "zeroPixels": 683672,
+        "partialPixels": 888161,
+        "opaquePixels": 695,
+        "margins": [
+          0,
+          0,
+          58,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-063--ddb-wpn-core-063__art-v2--e0709a4ae661-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-063--ddb-wpn-core-063__art-v2--e0709a4ae661-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-063--ddb-wpn-core-063__art-v2--e0709a4ae661-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-064",
+      "name": "Retractable Lanyard Whip",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
+      "rawSha256": "7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
+      "indexedRawSha256": "7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A two-grip retractable lanyard whip reels a blocked red form into a closed waiting envelope while a different red sheet falls into a discard tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          0,
+          1430,
+          1086
+        ],
+        "zeroPixels": 782652,
+        "partialPixels": 789223,
+        "opaquePixels": 653,
+        "margins": [
+          0,
+          0,
+          18,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-064--ddb-wpn-core-064__art-v2--7e8d2f43ed8c-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-064--ddb-wpn-core-064__art-v2--7e8d2f43ed8c-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-064--ddb-wpn-core-064__art-v2--7e8d2f43ed8c-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-065",
+      "name": "Badge-Reel Yo-Yo",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png",
+      "rawSha256": "3e96a127500fb7252c323ab76ed2d6a159bdd66093317ca275ca78d1d3a4ab9e",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png",
+      "indexedRawSha256": "3e96a127500fb7252c323ab76ed2d6a159bdd66093317ca275ca78d1d3a4ab9e",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A badge-reel yo-yo follows a returned shield into a hand tray and pulls one sealed express envelope toward a future Initiate inbox. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroPixels": 863611,
+        "partialPixels": 708594,
+        "opaquePixels": 323,
+        "margins": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-065--ddb-wpn-core-065__art-v2--3e96a127500f-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-065--ddb-wpn-core-065__art-v2--3e96a127500f-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-065--ddb-wpn-core-065__art-v2--3e96a127500f-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-001",
+      "name": "Leaky Fountain Pen",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png",
+      "rawSha256": "c076861db74bbb80ceb50e2763c98927fe2561347a0fdb49bf4c68eeec4f6009",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png",
+      "indexedRawSha256": "c076861db74bbb80ceb50e2763c98927fe2561347a0fdb49bf4c68eeec4f6009",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A leaky fountain pen drops one navy blot onto a distant paper target as its own paper grip loses a tiny blank health tab; one spare form rests atop the deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          9,
+          1432,
+          1086
+        ],
+        "zeroPixels": 568433,
+        "partialPixels": 1003508,
+        "opaquePixels": 587,
+        "margins": [
+          0,
+          9,
+          16,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-001--ddb-wpn-ppr-001__art-v3--c076861db74b-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-001--ddb-wpn-ppr-001__art-v3--c076861db74b-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-001--ddb-wpn-ppr-001__art-v3--c076861db74b-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-002",
+      "name": "Envelope Edge",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png",
+      "rawSha256": "05a99474ddbe287cc5deea2313bdd99c47ed2a39740236426858d3121e2bb108",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png",
+      "indexedRawSha256": "05a99474ddbe287cc5deea2313bdd99c47ed2a39740236426858d3121e2bb108",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A stiff envelope edge leaves one tiny nick-shaped paper tab on a High target before its empty sleeve slides into discard and a fresh form emerges. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          2,
+          1432,
+          1086
+        ],
+        "zeroPixels": 650252,
+        "partialPixels": 921859,
+        "opaquePixels": 417,
+        "margins": [
+          0,
+          2,
+          16,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-002--ddb-wpn-ppr-002__art-v3--05a99474ddbe-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-002--ddb-wpn-ppr-002__art-v3--05a99474ddbe-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-002--ddb-wpn-ppr-002__art-v3--05a99474ddbe-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-003",
+      "name": "Petty Cash Letter Opener",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png",
+      "rawSha256": "20df7d5a90afd55fefd491448879700237e385ecce95823bd3e9329830c277ac",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png",
+      "indexedRawSha256": "20df7d5a90afd55fefd491448879700237e385ecce95823bd3e9329830c277ac",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A petty-cash letter opener sorts one tiny impact receipt into two blank coin-shaped paper tokens while a spare form slides beneath a deck. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          0,
+          1428,
+          1086
+        ],
+        "zeroPixels": 580699,
+        "partialPixels": 990889,
+        "opaquePixels": 940,
+        "margins": [
+          0,
+          0,
+          20,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-003--ddb-wpn-ppr-003__art-v2--20df7d5a90af-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-003--ddb-wpn-ppr-003__art-v2--20df7d5a90af-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-003--ddb-wpn-ppr-003__art-v2--20df7d5a90af-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-004",
+      "name": "Red Pen",
+      "category": "Weapon",
+      "file": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png",
+      "rawSha256": "2c0ef86b7cf89ad48e42517a94f308c66ff5e1387bfe862b9d193c2dc93d81ee",
+      "indexedFile": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png",
+      "indexedRawSha256": "2c0ef86b7cf89ad48e42517a94f308c66ff5e1387bfe862b9d193c2dc93d81ee",
+      "indexHashMatches": true,
+      "jobSourceMatchesIndex": true,
+      "normalizerSource": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png",
+      "normalizerSourceHashMatches": true,
+      "artCastIds": [],
+      "artBrief": "A red pen folds a neat correction corner into an opposing blank draft while a teal drill page goes to discard and two future sheets wait for ordering. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          15,
+          1434,
+          1086
+        ],
+        "zeroPixels": 547764,
+        "partialPixels": 1023605,
+        "opaquePixels": 1159,
+        "margins": [
+          0,
+          15,
+          14,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-004--ddb-wpn-ppr-004__art-v2--2c0ef86b7cf8-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-004--ddb-wpn-ppr-004__art-v2--2c0ef86b7cf8-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-004--ddb-wpn-ppr-004__art-v2--2c0ef86b7cf8-pair.png"
+      }
+    }
+  ],
+  "references": [
+    {
+      "catalogId": "REF-BOB-OLD002",
+      "file": "redesign/attacks/art/002-art-v1.png",
+      "role": "PRIMARY Bob approved old scene Margin Cutter",
+      "rawSha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroPixels": 759570,
+        "partialPixels": 811719,
+        "opaquePixels": 1239,
+        "margins": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/REF-BOB-OLD002--002-art-v1--30ad2e062979-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/REF-BOB-OLD002--002-art-v1--30ad2e062979-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/REF-BOB-OLD002--002-art-v1--30ad2e062979-pair.png"
+      }
+    },
+    {
+      "catalogId": "REF-BOB-OLD007",
+      "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "role": "PRIMARY Bob approved old scene Swivel-Chair",
+      "rawSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          16,
+          1434,
+          1086
+        ],
+        "zeroPixels": 803063,
+        "partialPixels": 767913,
+        "opaquePixels": 1552,
+        "margins": [
+          0,
+          16,
+          14,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/REF-BOB-OLD007--ddb-atk-core-007__art-v3--3de8061bde28-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/REF-BOB-OLD007--ddb-atk-core-007__art-v3--3de8061bde28-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/REF-BOB-OLD007--ddb-atk-core-007__art-v3--3de8061bde28-pair.png"
+      }
+    },
+    {
+      "catalogId": "REF-ALICE-OLD001",
+      "file": "redesign/attacks/art/001-art-v1.png",
+      "role": "Alice approved old scene",
+      "rawSha256": "f83a5637e820ef2e8a03dc11d618fd01830d3734697b930ce1ee5f78f18ed08e",
+      "nativeMode": "RGBA",
+      "size": [
+        1448,
+        1086
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "zeroPixels": 676734,
+        "partialPixels": 894691,
+        "opaquePixels": 1103,
+        "margins": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/REF-ALICE-OLD001--001-art-v1--f83a5637e820-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/REF-ALICE-OLD001--001-art-v1--f83a5637e820-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/REF-ALICE-OLD001--001-art-v1--f83a5637e820-pair.png"
+      }
+    },
+    {
+      "catalogId": "REF-DUMMY",
+      "file": "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+      "role": "Dummy identity",
+      "rawSha256": "c844ab8775e8306a3f7e32b0119005daefcf7a0e67cb3534e8738618ae950b95",
+      "nativeMode": "RGBA",
+      "size": [
+        1024,
+        1536
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          23,
+          1010,
+          1536
+        ],
+        "zeroPixels": 1029903,
+        "partialPixels": 542961,
+        "opaquePixels": 0,
+        "margins": [
+          0,
+          23,
+          14,
+          0
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/REF-DUMMY--paper-dummy-master-v1--c844ab8775e8-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/REF-DUMMY--paper-dummy-master-v1--c844ab8775e8-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/REF-DUMMY--paper-dummy-master-v1--c844ab8775e8-pair.png"
+      }
+    },
+    {
+      "catalogId": "REF-FORM",
+      "file": "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+      "role": "Anonymous Form identity",
+      "rawSha256": "fd3412bb516cb06f2cfb69d1e304b6aa25c21d63edc804cadcf1777852c538f7",
+      "nativeMode": "RGBA",
+      "size": [
+        1086,
+        1448
+      ],
+      "alpha": {
+        "bbox": [
+          0,
+          0,
+          1074,
+          1438
+        ],
+        "zeroPixels": 1077079,
+        "partialPixels": 494396,
+        "opaquePixels": 1053,
+        "margins": [
+          0,
+          0,
+          12,
+          10
+        ]
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/remaining-art-07/proofs/REF-FORM--anonymous-form-master-v1--fd3412bb516c-light.png",
+        "dark": "redesign/art-production/reviews/remaining-art-07/proofs/REF-FORM--anonymous-form-master-v1--fd3412bb516c-dark.png",
+        "pair": "redesign/art-production/reviews/remaining-art-07/proofs/REF-FORM--anonymous-form-master-v1--fd3412bb516c-pair.png"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-067--ddb-atk-core-067__art-v2--9fdb0b18e067-light.png",
+      "sha256": "c6869815abd464806b07b0c627fc2c7ef4763596812b07793ea6c904e51d1bd8",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "592c308519eafed90a85aa76c62f6665cdf0c84803e4a1db11e1ebcb44c5e1f5"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-067--ddb-atk-core-067__art-v2--9fdb0b18e067-dark.png",
+      "sha256": "35c82aebe475ed3abbfc062821fadabc26d7ba97b45cc42c7ab1b57a01a90143",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "7c0a23f1ab625c48df5bb21d2d21036532328a3eab757ae9d92f1d1b96d07ac9"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-067--ddb-atk-core-067__art-v2--9fdb0b18e067-pair.png",
+      "sha256": "4dedc6d0dd4dbe34aaa3d412c97e6e7913b8c90299a71f333d211cf0535c9d45",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "ff1f9364b49e26d28637350cf9b3220889a1a6195f0663cc9c810260c722b3ba"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-069--ddb-atk-core-069__art-v2--c5ce0c2ca05b-light.png",
+      "sha256": "510777107046b9b9603beb011bbcd78b1ebf6d453c766075b9b01f78e0b2c6f9",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "01f1682a2a5e89d4caf6a2c25262b055ece2504af6bed15b8c855889d3e0bbae"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-069--ddb-atk-core-069__art-v2--c5ce0c2ca05b-dark.png",
+      "sha256": "22a3f1e464c681ab0337f9c69952527c27d9bb38744a819c428aa8a1fe0d3dfe",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "8f893585bad4b10fb1f7079494fe1263cc9af0cd6657b7b0fd58cf11f8c93bd1"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-069--ddb-atk-core-069__art-v2--c5ce0c2ca05b-pair.png",
+      "sha256": "41aea877e026ba83062d241a060853fdc46e5a536115fb99e0987913b880ef3a",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "5106728bfe11fc6421f64fad567a92e5269638d110730da5b152f881f3686c0f"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-070--070-art-v1--5a4ee675f64f-light.png",
+      "sha256": "d70cc9a6a9445c3dc15f3c534605ddc6d285f25868944c86cd51ccc882eb21d3",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "e309963bc3fe3f94802a5453662b3f491c0c4d63741341ee91ec1b16d2ac0f67"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-070--070-art-v1--5a4ee675f64f-dark.png",
+      "sha256": "20b330065b541882ab8a8be79f1d76a5819c495221ae2ecfb19d09f015eb658f",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "f079d870105d299187225892627c18e23ceac713964df8b50798b774d533363b"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-CORE-070--070-art-v1--5a4ee675f64f-pair.png",
+      "sha256": "660be74b8f08f8aab9576fc20a476924988c380fa9ab38b98557a2c1a6781784",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "ce80ae7dd5b6e426e74646534d7c2c4ca79493f9da7ece9fd6cf46a632ab70eb"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-002--ddb-atk-ppr-002__art-v2--63b439e139de-light.png",
+      "sha256": "2b9d9a835edd5c504f4bee454d73671a37e08894038f4623f566f25266ffb0ae",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "3944db6865ef9f4a86c07a94d9bc710cf8c33a04a4815d25276b0ec38baad4cf"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-002--ddb-atk-ppr-002__art-v2--63b439e139de-dark.png",
+      "sha256": "b89d6e6e52b4d5197d2b3911b53b21fff8e408662ce6485cfaa0a48f85d922f0",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "38e909d6bea977f82fb6dad423c607d2b1f02424ad60ed608302c9a6b0aaf791"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-002--ddb-atk-ppr-002__art-v2--63b439e139de-pair.png",
+      "sha256": "8ea5473b013ad460332a7c13432d6a1a9ff5b23f88ae7d8aaee045cfcd44ca43",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "0065813282260dbc0b143f5a55733a763896241326f858c66755b8cceb2e899d"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-004--ddb-atk-ppr-004__retained-art-v1--0df0e6742c7e-light.png",
+      "sha256": "3add2aa2faad5aeebcd01f08b2db7dd627465d4f4a40bb152da92a83fb358eb0",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "72e2f9578f9fbeb7dd2fc7db6f62357fff8b89c6f734231d73cb517a2698eab0"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-004--ddb-atk-ppr-004__retained-art-v1--0df0e6742c7e-dark.png",
+      "sha256": "9c21a8b5244379cab19758728b4bf35fac11a3857be3ba9ab8eb7325b6623fcd",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "e70f79657c0cccf1c1f5258b22d06f67ecd3d34bdb05497e6e41513a74a77bbf"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-004--ddb-atk-ppr-004__retained-art-v1--0df0e6742c7e-pair.png",
+      "sha256": "143f8c3586a345edc11c87afee2b0a9c4b4c1d6f2128d637b832d46f00cb04fb",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "1df70de65217e28afb32d3d31b1c83809867d99d4bedde4b57fb22f9ff677085"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-006--p006-art-v1--b7b19675fc50-light.png",
+      "sha256": "a7e3e374c40bbe20d0c6f8f620d1dc1c3cbb14963b8ea4d3ef902ee8e3c4ad43",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "ac119181456582d125f831985121d594ff93d9f43519291a84c97d93e0143c48"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-006--p006-art-v1--b7b19675fc50-dark.png",
+      "sha256": "514639452e3f10e9126838dfd7d4b8e663461a48e066dd374dfa9d7ef05ed4da",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "011ac0b294b0a04128f1191e5d8e9e7d0a7fc37f02497ae255006cfc8709ecfa"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-006--p006-art-v1--b7b19675fc50-pair.png",
+      "sha256": "db5d25a7c5523a2ff9d2ead99ce583951d3b8cecf8b482b1f3f34cb843720bf5",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "40aa457368dd9359a402baa880ce6ccd22b5a4c05f66b8e320d29ebb6abae8f1"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-008--p008-art-v1--4286f5e0cff1-light.png",
+      "sha256": "f1936075e09cfad892bb438b6724eaad26962a5cba23d5ce0005ae4cf822a83a",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "88d98cc33ba02fe147a1a386003c8d59584bbeffb9ea5d21ecd2fd995eb2eed6"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-008--p008-art-v1--4286f5e0cff1-dark.png",
+      "sha256": "bc67970eb2bd9b8248629a10c5a92a4623a0625b467009e5c7637f63d26d26a8",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "4915559870ed60708b49f83a65fd266a5180a425378a1a2840ab05a5d244dd29"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-008--p008-art-v1--4286f5e0cff1-pair.png",
+      "sha256": "01065322806736662b2a093cd74e88d6213427e4fddb155e9af59f44688cf431",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "900cbee061ac6f83b34d67cbc94c09b67c57f2dd552af2e3c3275dfa0a040c71"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-010--ddb-atk-ppr-010__art-v2--24f74802648a-light.png",
+      "sha256": "e66ecbb32eb50ac444553cccbebc3d88a379f5a82dadc2710890c066ddd5d8d9",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "fcc0a66327fbb762afbb6a7a7c88bc0c192aa56d43652896bced49d5511d6f58"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-010--ddb-atk-ppr-010__art-v2--24f74802648a-dark.png",
+      "sha256": "f817ed659b5e65aaae2536142b2eff798678b0c343f33b371c2813cb977f8bee",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "420beb84d92b76657a32957d61cb9fa3470111ca52f8e0af68cacfc8f4a1a615"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-010--ddb-atk-ppr-010__art-v2--24f74802648a-pair.png",
+      "sha256": "4064e2baabbd79bdfc25e173f4a3d7c45e70c412ceb91223de17cfdef4f8b678",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "da65f2d3955bd9f278db39f52a6c30da0714004d72a16d9b545860533deafdcb"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-011--ddb-atk-ppr-011__art-v2--7ab9cb48e34f-light.png",
+      "sha256": "6802068e476c5da6dc6b29f96e4be5851f278354dc768a94cfd73a0c278d44f6",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "076ee869c9b90946745e91e342dc0e1b6109b00b882d487ac4d9f1a2e41a6720"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-011--ddb-atk-ppr-011__art-v2--7ab9cb48e34f-dark.png",
+      "sha256": "fec65606e79e0d19323e8fac842c0e65f7520815c9125040fc12586e0768bd79",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "5fa6cc303ce6332ec9d38b5bcdfc125cc59d140d79b784fca7e6c9ec19cd768a"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-011--ddb-atk-ppr-011__art-v2--7ab9cb48e34f-pair.png",
+      "sha256": "9f01cd1bd95e55e94773c536b5e31ff919ecd1aa3af7eb496afe96f6a52cac60",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "1c01709a3cae3b0c2acb76af9f64c6f688fbbc1a1a99362477017ded17224478"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-012--ddb-atk-ppr-012__art-v2--ac9153733141-light.png",
+      "sha256": "09f1f5fe1b28e1736b13c8b4c6e09171e84c58b26a94bbdae831fd4a1868438e",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "481297155b362b242a293d75afa90acb5eb58086754dc4fb7a03a34c3138eab4"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-012--ddb-atk-ppr-012__art-v2--ac9153733141-dark.png",
+      "sha256": "0f7bfbd243b43804a3179a9326785f4cb0bdf99c59158fff9d0e59015ae8f568",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "184b7793efec2be0016594682fe3dba5cf0735b3dccb2ffde67c6f9bba5df66d"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-ATK-PPR-012--ddb-atk-ppr-012__art-v2--ac9153733141-pair.png",
+      "sha256": "fb3ebac51badedf7f073c8dfa823072bf1ec79f0d9a64b050a3693ec99282754",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "b4b62313cd656243593bf0e0c0a89bd65d76076e1a4bf5fe26f86d84aefb7471"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-002--ddb-sta-core-002__art-v2--23052cafcdd4-light.png",
+      "sha256": "46dac97f1cde72426732727354d503c13552ae643241028a690cbc9e6369909c",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "1b29ca9c798f790ccc41c64c824b34c95b2f9d938ac83c202793f2bafd927538"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-002--ddb-sta-core-002__art-v2--23052cafcdd4-dark.png",
+      "sha256": "8efa7a2955dd1cf064446a04df462ce92c8f013f1411682712393734452983e0",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "9171793d762421bd3800f6d356132a6bad64688e71667e9592edfcc19233026b"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-002--ddb-sta-core-002__art-v2--23052cafcdd4-pair.png",
+      "sha256": "c6e352f9fa25e168baaad77cf1cfc35d9678711356c829b7c8f7467aff80de2f",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "30b636337be96c15f3e69949a41e11cfa59989da4dbcdd23c0e46a394208708d"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-006--ddb-sta-core-006__art-v3--16936bc163ea-light.png",
+      "sha256": "f6b71ca9a4da86e53abfdb6312ed243cf99e71465526240e0cd701ef482945a9",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "012ce254a565e71db0b88aedd4427c2a292dea7b41c200353f4abf2a1380376e"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-006--ddb-sta-core-006__art-v3--16936bc163ea-dark.png",
+      "sha256": "4a040ca36e78f896466f35ccab6c1984f51cc34a5e6828c546de9611b2b9a5ee",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "c53be412977c24bb0b09be031811d338677f78e34fbf1daa8cbaf5537496bbe0"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-006--ddb-sta-core-006__art-v3--16936bc163ea-pair.png",
+      "sha256": "91aed0a44174c58c30c9ae4c5bdef963dcb2f04ec28550e88f3d0a10f3be0a2c",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "e4e71ae502f0855509587e7a73456e3d1195cd55b81bafab1d5276864b08cbbb"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-007--ddb-sta-core-007__art-v2--510786ecb2ab-light.png",
+      "sha256": "5cb08b7dc439a96c03d11c0a4f5b107d125d13ca3601f4a1980555a56861a406",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "05bfd32f4155429c4b8383d816553ea964c0068c980d36dbf689d3f4c4bfc423"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-007--ddb-sta-core-007__art-v2--510786ecb2ab-dark.png",
+      "sha256": "4a67c64c6860e5b40f3a3470fd15e27910be6296fed67bb296e550bfa6274c13",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "68a3d29582af3ee7e2ac2ebf6fc8649d68bdfb02db3b24a75dd79ebd408fc3a8"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-007--ddb-sta-core-007__art-v2--510786ecb2ab-pair.png",
+      "sha256": "03d6cfa135533ca00e461134aa11b3472d2ac36c0879b0f4219ea8b305bdd347",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "b89dcc6e5317a0d95e2f6ca310928f4cb8aaa345ca8d0ec64a9aa8862d4ae270"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-008--ddb-sta-core-008__art-v3--ae26fb774d42-light.png",
+      "sha256": "789c8a6a441d0e6f0bdfc5ab19e43d3ab1abc75e3f381f111dbc2dd1148d1355",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "036e6cc50b898d8b39b0b51db8f48b3a679b8440eebb7dd1070349a85a224100"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-008--ddb-sta-core-008__art-v3--ae26fb774d42-dark.png",
+      "sha256": "5f32e295698d1f39717772d1450a97442087763e4c206cfc00b61598237939d7",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "9197940079d83e67b35bb55028d6634687b736fef0237aa772696c80af58c6e0"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-008--ddb-sta-core-008__art-v3--ae26fb774d42-pair.png",
+      "sha256": "ca7503897d70802cc26038b1a5946abe90a20066252727bcc0344004dcb8adcf",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "68a91bb45622fe991689cec5d60fe0a34008271b017ffe3b750f67fc58be8e8c"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-009--ddb-sta-core-009__art-v3--da7c09a77c7d-light.png",
+      "sha256": "595271fa78e93b2867984c5e9a8b6cd95fa4a865b1f296df33db876949122129",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "cd1b55438500d0a8036aac07519efc6af6564e96d66b66ed786e175145013595"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-009--ddb-sta-core-009__art-v3--da7c09a77c7d-dark.png",
+      "sha256": "de6ba5ae9a1810ab112bf30b1a48af0d7798356146560b0b07ee17c5ca6ab38e",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "a3ac142e33480234d7806cb47a65af1b33e593e7892b360c8a45f87cfacbedc8"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-009--ddb-sta-core-009__art-v3--da7c09a77c7d-pair.png",
+      "sha256": "c093796ded39be21dcc48387db839d2f5e8998acca9737069f401d5797e41ab8",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "7becd1dcbbfe8241a14b56990f6a331b3347cc56d99cf230df01aaefbc84fd59"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-010--ddb-sta-core-010__art-v3--b34477fd543a-light.png",
+      "sha256": "81d758b915857941e871e25b97f9aab32a849aa6ba29289012496f0daeba73eb",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "d7a4fceea8460a6d7ee71d611892fb83d26b796afb6601c153abe7f16434f9be"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-010--ddb-sta-core-010__art-v3--b34477fd543a-dark.png",
+      "sha256": "c197491f1065b73f33438abaa7450f8e6b4f66dcbfbb7008366e531aec419b5f",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "16cc30a46c82d21b4b74f7ae84d42310b57d4613c42583b24402227c84d314d6"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-STA-CORE-010--ddb-sta-core-010__art-v3--b34477fd543a-pair.png",
+      "sha256": "36fed40754ce66cbe1679fa26162084b526b3e374e2b7f9164b4bd33c6da7cd8",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "b4c942d76405cb0f561aaa3039a6b53ff5131e5380ec6c5a419806725346319a"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-053--ddb-wpn-core-053__art-v2--f1bcc3cd8726-light.png",
+      "sha256": "37f65a100150dbbed23953a415be7f793bf793b93cb9ac558f06418466392b05",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "660662e30d31353aef8704ca837ce4ba4092130613f1db25cb299f9645c05536"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-053--ddb-wpn-core-053__art-v2--f1bcc3cd8726-dark.png",
+      "sha256": "a3f6d127fa94f27d9f44367ba6089cf719c0f92b42cd196551a153646b7d04cc",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "201c94b59251a10e553c25a5ee628a5a9f5a2755a5207a1d6dd03d17099d46c8"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-053--ddb-wpn-core-053__art-v2--f1bcc3cd8726-pair.png",
+      "sha256": "35959b22a1e8b56401e31b1d812f33893b23ece1066ef368e95e7ec709ba1fac",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "85cbb775265af7a408f1815de3f8f36facec075c3190cf5cacc3ebdcb3d13203"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-054--ddb-wpn-core-054__art-v2--9b862a575f78-light.png",
+      "sha256": "8b10e69df8711375d55e7ff7b09fce57dc325d3cd65ab19bc67132d5a6d41779",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "7c3682537007bb579ab2d5aeb5f166608e5499d5cfb32ac40b8df2a15efc31d1"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-054--ddb-wpn-core-054__art-v2--9b862a575f78-dark.png",
+      "sha256": "2c494a5181cb812061df2cb926eca65906fb0556cc5b9898a5b73d91151c72eb",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "7508dd59e2b547853d2cdba39ba48ef25ade96839c497c67ab355a3b456d009d"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-054--ddb-wpn-core-054__art-v2--9b862a575f78-pair.png",
+      "sha256": "102a42e3e89170b12e49a0ba58180a3920db3208463280f2fee1e35d85697763",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "eebaf83f0c0d36a39d182dd136bcfa2704a5b8b2b248880067b13f961028b4d5"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-055--ddb-wpn-core-055__art-v3--111af27f38d2-light.png",
+      "sha256": "47e5f5360bb66cdb1c14f20561ef2212bdfbcb6a09e2871d1b0af97b6223fc3a",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "24d54db91381b58a4d88fa546c0892ad83c5702d407f84ebb9f2c3aa219d620e"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-055--ddb-wpn-core-055__art-v3--111af27f38d2-dark.png",
+      "sha256": "88372d87aa99a65e915631b082ebd15bf9a55ca7c2b530348237414ee9b6e727",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "24f1c087c88ac11d9888d25ff132bcbbadbf75d7b57bca54e89748e54c29b0f2"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-055--ddb-wpn-core-055__art-v3--111af27f38d2-pair.png",
+      "sha256": "f5004440606754c3a1c05c316a624093ff4f2e1fa36662e62b8f01ba4a299163",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "3430ed89681bf0cab022fc6e976df3d690de4f8ed4dffc423683bf865f30933b"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-056--ddb-wpn-core-056__art-v2--739f647fdc4c-light.png",
+      "sha256": "f5df2a32c9b4238593425f734a39210bb8710ad5180d9e11160c9c90292fa4a3",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "2c4e3aeaa8df71eec9aa6952d0873f73513ad245b7584e46379af67ac7fcf847"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-056--ddb-wpn-core-056__art-v2--739f647fdc4c-dark.png",
+      "sha256": "26d98e38f3f4ce6a31b9442fe9c55a470e2152c7bf98474e2341d0469e3d0c81",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "10089c2a0991c9ad657648f940dd5e03690cad3bf28302f34ecefb9aa5ec62bb"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-056--ddb-wpn-core-056__art-v2--739f647fdc4c-pair.png",
+      "sha256": "00d9cb7f3233b3815033628dbadad0a8cdebe04f9bd04eabf83dc4a69a3eb790",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "46e19f23eca4cdced6be14dc65bfe42c5916050f30566160cbe530c8c8fe986c"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-057--ddb-wpn-core-057__art-v2--68b0b4c87fbe-light.png",
+      "sha256": "d084af3c61df422a2e667462de4cca0f8aeb1f55488f2e406962bef870442ab8",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "6310eb75fbb96c8dc46f9c7118266bcd14175f85e84f6b0f9be42bbed6283488"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-057--ddb-wpn-core-057__art-v2--68b0b4c87fbe-dark.png",
+      "sha256": "e51b8949b4fd3fe58b81d0a4c923ac576907f990a31effba7624363b8383ddb4",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "ad995c31fc14d42ecd3b0359f0ca8bdc66dceceb14d9a16141e3a391787b7b09"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-057--ddb-wpn-core-057__art-v2--68b0b4c87fbe-pair.png",
+      "sha256": "5896d317dba3000d678370e58d8eddee0672da2f94b35fe12a06aa319f4031b3",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "80b9ee98538cd57a95410d450fa3158108e9e00a5237ce995b2f00f84c260b41"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-058--ddb-wpn-core-058__art-v2--ce24587d8bdb-light.png",
+      "sha256": "b4323056eb638023c9374051b4a3cd4a2916fa575585ec15db291b4699fa2183",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "4fb7c902812b729f4b1c14c145b47095668d83561945d1fb417ebee272f9aa88"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-058--ddb-wpn-core-058__art-v2--ce24587d8bdb-dark.png",
+      "sha256": "da4fea30bb0048abe90fa589515b6ff12beb079ac786f5d975696778ead0529a",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "bc2f219ea86e52b4db7e393b3928063d57927affb2c75e918e725e7653236613"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-058--ddb-wpn-core-058__art-v2--ce24587d8bdb-pair.png",
+      "sha256": "731846316a6ec38d7823c658273f78230cc9d32169e3f502eee47b97f694bc63",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "9f7a7ec116287648a11305093e9dd27087e69524b8acfc145776437dd0c70503"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-059--ddb-wpn-core-059__art-v2--849418908503-light.png",
+      "sha256": "0e3dbe0f868c07b910f727f509072c939a57376915cbc4499574d334e1abc341",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "6b23e46b74a0046a1f58657292c0b9854a7f963781b51c45ae85cd146ebbab56"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-059--ddb-wpn-core-059__art-v2--849418908503-dark.png",
+      "sha256": "f34ab37e78fbfc43dc43156e79312a5f820e679350a805fa4b3bd6ca89154889",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "76b9dcd20b3ec28770a152a2f143808b02ef7d701b59241f27a6dce2f076c425"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-059--ddb-wpn-core-059__art-v2--849418908503-pair.png",
+      "sha256": "13d5e031503e8094db9ed4e9812c45e63ea813212dcd74ac56253d40fa3c8b08",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "707bd80c1f03dfcc80db6ab50486d3f5069d86a0efe2b26dc1d0f1ecfdeed32d"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-060--ddb-wpn-core-060__art-v2--15e33452c95c-light.png",
+      "sha256": "1f235303c5a181f8cdd4f21c2a4ee787bbafc154f4e5821c8abc4413efd6e9f4",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "8adc93a9675d9774536ba104e3b5dc2c222a602f118913b33e64b9aca7631201"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-060--ddb-wpn-core-060__art-v2--15e33452c95c-dark.png",
+      "sha256": "47d74933826f5f2184f499cf5274e2938e7ed0276b0c9ca489b1512221490dde",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "e688ba99f69ffc025bf55f4df18be889d30bc6f180b65e2633e6d09f0f2ee4aa"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-060--ddb-wpn-core-060__art-v2--15e33452c95c-pair.png",
+      "sha256": "d41d962d10b366f5e9d3e14beefbb023be88e364d40dbf6145fcc84d0ecac594",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "2644578c66a1f4d6a7167ab3980253af5532e868d8a0b2a02d749a2b39c5092f"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-061--ddb-wpn-core-061__art-v2--a2d9d1033290-light.png",
+      "sha256": "683cbbdd9aec66123db9ddfd7d831cc371b2fdb94ceb05294ccc9d9e744406c0",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "db28ada60560a0a25caf781ca742f734b96f355d5c20d4c4a3e1a76a51d01d92"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-061--ddb-wpn-core-061__art-v2--a2d9d1033290-dark.png",
+      "sha256": "239bec82731c563a2e2b6a88660f78f5ff108176bf2e3a8ae41ddd46d164b914",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "3894bf80b3be864702e7c18a28aa4d65b78249ec16a4f5371dd7e89b9d223cba"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-061--ddb-wpn-core-061__art-v2--a2d9d1033290-pair.png",
+      "sha256": "9de1093e0405fa6bb33dd3b548e5ad308863226000c3333535ddc77d61d3da0c",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "49539c1037e9fb7fabe343032000f7f003ac1f23e9f556ed26402169e6e0e801"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-062--ddb-wpn-core-062__art-v3--98aca17d2a26-light.png",
+      "sha256": "ee5d403cc24f1ec3112c3a62c2602397a3976c9342065712d8791f65d7100795",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "cf34b70007de3da76ec268cf1d65124080c59c94e29e4bc49fedca688ad97dd2"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-062--ddb-wpn-core-062__art-v3--98aca17d2a26-dark.png",
+      "sha256": "afa69cf362cc0e3e2305a1dea319edb1f846d4b95368209a2097da7bef7a63d0",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "c5c2c3f46da22761baeb883de0f0e73880c1696ae4617da4c86891f089317012"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-062--ddb-wpn-core-062__art-v3--98aca17d2a26-pair.png",
+      "sha256": "de6c3fcdb0d3b205b0a031c6eb9cedabdd74bd924435ac6ead0f2d361d4947f7",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "9e4959f287b68fb7f855694bd6fee2443580d19b4eca7b2d97d4c7c179d00373"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-063--ddb-wpn-core-063__art-v2--e0709a4ae661-light.png",
+      "sha256": "75ad78d4adda6fb059321091fc77ce147f52563949b9b8c92f71bd582fd5daff",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "6b1f8e9972906e4bd55817a204a4e384f79ea3ab07b6b75005485232ce133060"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-063--ddb-wpn-core-063__art-v2--e0709a4ae661-dark.png",
+      "sha256": "bbd98aaa7d6289c33bc1fecfacef239d9d2d105cb7ee86cfd2facbb6321ad08c",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "196858853422209e9f0f732e4100da01a8e864512c00f80353ad6188fe05a27d"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-063--ddb-wpn-core-063__art-v2--e0709a4ae661-pair.png",
+      "sha256": "a74690a15d9ab24d5966f7b00ca46f28f81be136a12c7017cf1ceb5aa8d9d0ca",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "5173a5fafc08b3a3b529cd69dd3da24692085c547db7555fc00039f41f3a7ce3"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-064--ddb-wpn-core-064__art-v2--7e8d2f43ed8c-light.png",
+      "sha256": "c863849a1b2e06d64c7196da8465d3bfca097d57d37db06927b8e1a0a1b44ba7",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "fd00854c8552c94264707b2ebc7cd4bc7a1add733f99ae477beb022f156650b1"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-064--ddb-wpn-core-064__art-v2--7e8d2f43ed8c-dark.png",
+      "sha256": "2d6fdf5a139d8e4dded0153713502393f8a96faca57d0b131fe920e1bc6497b0",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "de5e7ff1f8618df94eee2d2872c2f99757cbff7c669433e32d324e905abba221"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-064--ddb-wpn-core-064__art-v2--7e8d2f43ed8c-pair.png",
+      "sha256": "263c28dc58335fcebd2f6f37ca70a8d60aba3adb6584b2667e8ee2b2aeb5b9cd",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "bdc502accb9ac73133cd1caef5d2bf9264c093e11b7cc661db8e4975850b8409"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-065--ddb-wpn-core-065__art-v2--3e96a127500f-light.png",
+      "sha256": "3b30f60062176f86a5c6c655ee2e23ff7501007c2d1e640e26d48195c5e269f3",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "ba3f2367d1a4b38e57071f5a5b8d14130abc81bf26ba3ba97c170c2a6d03c059"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-065--ddb-wpn-core-065__art-v2--3e96a127500f-dark.png",
+      "sha256": "b3decd49d102e23c0315dcfe0222482703c8330eddad295848e0865c59557627",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "32f857cb843b0d9b6a2adde06914d928b34ce5e44ec6da936a9d495c711874f1"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-CORE-065--ddb-wpn-core-065__art-v2--3e96a127500f-pair.png",
+      "sha256": "5e5d4f691699264b6995bcf6e28550e87d30ada5c2e8c0e9c78d45ddb73e7905",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "c9357af65bb34aabeb27bacccaf3959a7769fb48b64663f4e25893ae20dd6c01"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-001--ddb-wpn-ppr-001__art-v3--c076861db74b-light.png",
+      "sha256": "108b2f677b3d27979a2ca2264d3b1ae8c0bb27760e27e641adb10c47df718c92",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "55adaf158a2fcfa73229c9722de92422f4a353931fc35bd10c7477e1c8b69382"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-001--ddb-wpn-ppr-001__art-v3--c076861db74b-dark.png",
+      "sha256": "ebb685b094570731db5536ee158b5c33efd8d925e2c00871d98945e778761094",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "13e9f0ebe149aef8bc2aeb0e6980e4765f7c11b5186c9c6b1f801869871bdce7"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-001--ddb-wpn-ppr-001__art-v3--c076861db74b-pair.png",
+      "sha256": "e869c63931ca36c58007168aad0937b01c99e3e480477b3b896bf6dd778c2def",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "0fc099cf5ba92a3e12d4c73fab393dc5a5402d665fd40e12f579aa378765144c"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-002--ddb-wpn-ppr-002__art-v3--05a99474ddbe-light.png",
+      "sha256": "71a8ec9959d057c4108440a28d182cd983db5cde21ef078fd809be3203591245",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "a4df32de0f8b507f10058c5ae87197836c62641660f26161609a0c47e0d93425"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-002--ddb-wpn-ppr-002__art-v3--05a99474ddbe-dark.png",
+      "sha256": "ad9f076c9e796b6ea13b5a3176a6bfb0654fdb6053ab97934ae74743b8f74cbc",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "3068c383f341bce2d340eaeabeb4971b6094b1fc79950ccdde90b9e4e5ad4572"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-002--ddb-wpn-ppr-002__art-v3--05a99474ddbe-pair.png",
+      "sha256": "268cf72df16a33485c69edb333a7f37acf3065cc1717cf7c9d01a80d474afe5c",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "ac176bdfb8de552ec27562583724dbadee6e1f873264d6ace73ca6bcdc6b2fba"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-003--ddb-wpn-ppr-003__art-v2--20df7d5a90af-light.png",
+      "sha256": "ee8cd1dccff4974df84f62ffccf45ecab7290bb785d533ce151f6b7cb02b84ab",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "6658cc271ab816db90b7b0737b56a5aa09920a330f86fe428706232a1391abc8"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-003--ddb-wpn-ppr-003__art-v2--20df7d5a90af-dark.png",
+      "sha256": "848891e33e3994947f159179a5e05034547fdf23541daad2303d2b745075191e",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "b1b792b2c711873aaa40b5c44b2828b84197c88c9b65e9bcd4e302c282d58190"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-003--ddb-wpn-ppr-003__art-v2--20df7d5a90af-pair.png",
+      "sha256": "f0580c0a19f82f1f18b03d93d1892c64acf1d0d559aa9b909b7099b5c0dc5847",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "13aba0f2986f743b8509abdcef389ac2ef96afa7fc0f15ff354e4c322e116d3d"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-004--ddb-wpn-ppr-004__art-v2--2c0ef86b7cf8-light.png",
+      "sha256": "a06a825e632f867309ec718615e49f6c9e77c943de68b7d15023ecec1d88e008",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "a47a2f210c2cd9960f1b5a64de7f1eff65db1183558f94cc7552055257707f37"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-004--ddb-wpn-ppr-004__art-v2--2c0ef86b7cf8-dark.png",
+      "sha256": "5fef3c849d8e4d5de0e0669c2b12aaad0af983c55850035a4e6ac622b8f2b779",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "f4fc2155902037f8dc71155da8b99225e858d001b5c800699b9486a6031cd8f0"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/DDB-WPN-PPR-004--ddb-wpn-ppr-004__art-v2--2c0ef86b7cf8-pair.png",
+      "sha256": "8ee4fb1a6a5de1538d2ab92da00abb931ae56ab6962c694ffedfa05f1e5287e0",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "6b6f485459083752ed4baa8b2976b1f610dcf113653eb8ae028a56ffad19c2ed"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/REF-BOB-OLD002--002-art-v1--30ad2e062979-light.png",
+      "sha256": "d623382111b8a99643d82efba4047fa163b9f1f5c132ecb73c90da98c76be542",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "29ca639f7e079cd23aacc722451ef6401e28537d7ac519ca34e6538d21c09ee6"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/REF-BOB-OLD002--002-art-v1--30ad2e062979-dark.png",
+      "sha256": "9f9b2e0a5f6f3a1e73b18d40fcfcf2a6d7eb93ae5cd3dbc6d46f0b27222a1a06",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "9c2fd47845cadf931db94114b1b4c92af6718deae67d0b700c2e6ea9964a29be"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/REF-BOB-OLD002--002-art-v1--30ad2e062979-pair.png",
+      "sha256": "8c0ac13d54065b0e5469c8f315416b63f011d115c9f70469e250a16a85c1fe0c",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "b06141455779c9204752d149806c6771ba7514512186ec419d9b8ba1044c0c43"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/REF-BOB-OLD007--ddb-atk-core-007__art-v3--3de8061bde28-light.png",
+      "sha256": "6f259e295a95a3c239290dd69b44a3151200b3e2a38638dd88f29d6341976a45",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "3f97c3dbb4d4842c254093d37f419b097d8084215d49af9b451dd34c9bb694c7"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/REF-BOB-OLD007--ddb-atk-core-007__art-v3--3de8061bde28-dark.png",
+      "sha256": "da84af010eacef4dc30798804c18fb4d9af7902cd17418fc6cc4ac45260c9705",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "5a6ee7888e18800063f4a0baf7089b1f3de9992a436a985d2a4c7a52c07d25d2"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/REF-BOB-OLD007--ddb-atk-core-007__art-v3--3de8061bde28-pair.png",
+      "sha256": "a63370029d422153a495ce2baddd4d6a5fb2b3a0ae4ed5f7a72136faa62acb43",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "3c220cc4589a37d4c3630b93c080971b5eacf5951d8db4c62a1591d342e86a68"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/REF-ALICE-OLD001--001-art-v1--f83a5637e820-light.png",
+      "sha256": "1f16fa206ea17aa613b7192b0717946b92c83c235d02ad0e84ddc112a09779f6",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "04cfff2aff7c10409aa9044e8cb8513f7880064f07d1bd1ec8eba277af46758a"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/REF-ALICE-OLD001--001-art-v1--f83a5637e820-dark.png",
+      "sha256": "e8efd21f5d017ae47a3bbd798f84fc5f945ddae9ed5d4f5c438e20fb89a9822b",
+      "size": [
+        1448,
+        1086
+      ],
+      "pixelSha256": "663598b4e12b536130138304e768aa50015da2e589c8e59ba1b1b3741134326f"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/REF-ALICE-OLD001--001-art-v1--f83a5637e820-pair.png",
+      "sha256": "e7b11bcf05b6f314df9ebdaaecfa2b7dcd5d0acdcc73e2e81142a62c9062368c",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "44abce250e9f96f4f9c70a4add47c190dcc1ea2e3182477740d5ffd791100b08"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/REF-DUMMY--paper-dummy-master-v1--c844ab8775e8-light.png",
+      "sha256": "bdc696723d5e0c8b209e35868ec5ff25452f0198530abada9e09cc1749c70920",
+      "size": [
+        1024,
+        1536
+      ],
+      "pixelSha256": "f95d4337d6ab213742511b08d1198ab1533da071eaf61ba04038e13a7a7a3c9a"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/REF-DUMMY--paper-dummy-master-v1--c844ab8775e8-dark.png",
+      "sha256": "4e7b8489428daa7264a9e9b667a7f8d93988263d4ce2a0b4294b2af843a5f8d5",
+      "size": [
+        1024,
+        1536
+      ],
+      "pixelSha256": "3fc97f001f6db42d364cd8f91ae2e04c40ef14308e851691669a70652d48a672"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/REF-DUMMY--paper-dummy-master-v1--c844ab8775e8-pair.png",
+      "sha256": "4a83edbaf8edad17a861a8f6fa5969235da227e7edc702807f0a9eea9022dc3b",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "06a361dab2a5d5d277b2b843252e5fd8cdb82471a6bcbb5a30cb06717475284f"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/REF-FORM--anonymous-form-master-v1--fd3412bb516c-light.png",
+      "sha256": "57e96eb52c346c0fc93b89e322284610a9a17dd5a757de2290a632667017289b",
+      "size": [
+        1086,
+        1448
+      ],
+      "pixelSha256": "d828f01d613be3ad374269af179be9bffa5b47b937d31137137b2669c7ad9706"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/REF-FORM--anonymous-form-master-v1--fd3412bb516c-dark.png",
+      "sha256": "f34c1918ce39abe8c6a37227f0b1882cb3a9bd629b2e8e6442f02bd7ec086882",
+      "size": [
+        1086,
+        1448
+      ],
+      "pixelSha256": "e167a4ccff3611e2d7bfc953c544a2b9b7616e288b46b9a91277622718bffedf"
+    },
+    {
+      "file": "redesign/art-production/reviews/remaining-art-07/proofs/REF-FORM--anonymous-form-master-v1--fd3412bb516c-pair.png",
+      "sha256": "0c8d4799fe36eb4bfc80d25f2a22386a472110746f1dcd892e7b0fd547689483",
+      "size": [
+        1640,
+        653
+      ],
+      "pixelSha256": "d13612eb5101b5b11215c2cfdf514170641bdeb5724f291500ba50911d854c02"
+    }
+  ]
+}

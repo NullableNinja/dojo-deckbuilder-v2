@@ -1,0 +1,72 @@
+[
+  {
+    "catalogId": "DDB-ATK-CORE-071",
+    "verdict": "retain",
+    "reason": "A High +2-Power payoff for an already-wet opponent gives spill decks a straightforward finisher. It checks Wet Floor at declaration and does not require remembered earlier hits.",
+    "playChoicesAndCounterplay": "Seed the floor before the kick; a dry target removes the bonus, while Guard and Armor still matter even against the reduced Character DEF.",
+    "funAssessment": "Furniture rotating into full-circle feedback is a clear setup/payoff joke."
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-001",
+    "verdict": "retain",
+    "reason": "A small Power-1 uppercut threatening two Scorch stacks is a deliberate hit-dependent burn supplier. The low strike floor makes setup and support relevant.",
+    "playChoicesAndCounterplay": "Use Weapon/ATK/setup support to connect; High Guard can deny both heat stacks, and cleanse answers later burn ticks.",
+    "funAssessment": "A toaster lightly browning an appeal is memorable without additional effects."
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-002",
+    "verdict": "retain",
+    "reason": "Delayed Laminate application correctly avoids this attack tearing its own new sleeve. The separate Wet-Floor On-Hit draw gives the low-power kick a real spill-combo reward.",
+    "playChoicesAndCounterplay": "Set Wet Floor and land the Low hit for the card; the sleeve arrives afterward, obeys its reapply lock, and can be torn or removed normally.",
+    "funAssessment": "Cold storage slowing momentum and rewarding an icy/slippery setup fits the office fantasy through existing statuses."
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-003",
+    "verdict": "retain",
+    "reason": "Checking Laminate before the strike makes the ripper a valid payoff rather than dead On-Hit detection of an already-torn token. The normal tear rule supplies the rest.",
+    "playChoicesAndCounterplay": "Attack an already-sleeved target for Power 4; a dry/cleansed target has no bonus, and a Block can prevent the normal tear payoff.",
+    "funAssessment": "Ripping protective film is naturally expressed by a stronger hit against that film."
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-004",
+    "verdict": "retain",
+    "reason": "Guaranteed Denied plus +2 next-Attack Power makes a rejected appeal a useful pressure/setup tool. Its own strike stays Power 2 and the follow-up requires another card.",
+    "playChoicesAndCounterplay": "Keep a second Attack available; the opponent can still guard both strikes and choose which printed Focus gain takes Denied's reduction.",
+    "funAssessment": "Filing a stronger appeal after rejection creates a satisfying two-step turn."
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-005",
+    "verdict": "retain",
+    "reason": "A guaranteed Paper Cut seed with first-Attack On-Hit blind cycling is a compact mixed opener. Three total instructions across two abilities remain within the authored per-ability budget.",
+    "playChoicesAndCounterplay": "Lead with it and connect for the discard-before-draw sequence; a Block denies cycling but not the later finite cut.",
+    "funAssessment": "A sharp memo reaching both the recipient's knuckles and the sender's paperwork is clear office comedy."
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-006",
+    "verdict": "retain",
+    "reason": "Wet Floor now versus +2 Power on the next Attack is a real tactical split on a cheap weak sweep. It offers setup choices without copying effects or creating movement exceptions.",
+    "playChoicesAndCounterplay": "Choose immediate Character DEF/Speed pressure or a later burst; the banked modifier requires another Attack before Hide, while Armor/Guard remain answers.",
+    "funAssessment": "Giving physics or payroll the credit makes the two modest routes memorable."
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-007",
+    "verdict": "retain",
+    "reason": "On-Hit Denied and Crumpled turn a successful jam into economy pressure plus a later damage opening. Neither status is incorrectly read after this hit consumes an older token.",
+    "playChoicesAndCounterplay": "Block the Mid strike to deny the new jam, or cleanse the two small statuses; plan later attacks to exploit Crumpled rather than treating it as added damage now.",
+    "funAssessment": "A jam crumpling forms and delaying payment is a coherent pair of familiar consequences."
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-008",
+    "verdict": "retain",
+    "reason": "Rush Order plus a successful High hit earns a Rare two-card delivery and one follow-up Power. Two visible gates justify a larger payoff without automatic cheap draw.",
+    "playChoicesAndCounterplay": "Acquire Rush Order first and connect; a High Block prevents the whole rider, while failure to find a further Attack wastes the queued Power.",
+    "funAssessment": "Signing for an overnight delivery after impact supports a satisfying sequence-extension showpiece."
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-009",
+    "verdict": "retain",
+    "reason": "Power 1 deliberately buys two guaranteed Crumpled stacks for a later hit. A simple setup supplier is useful and does not need another mode.",
+    "playChoicesAndCounterplay": "Follow with an attack that can already reach positive pre-Barrier damage; Crumpled cannot push a zero result into a Hit, and its cap prevents indefinite accumulation.",
+    "funAssessment": "Paper folding before confidence folds makes the delayed payoff easy to grasp."
+  }
+]

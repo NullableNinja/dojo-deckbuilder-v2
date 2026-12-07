@@ -1,0 +1,723 @@
+{
+  "reviewer": "B",
+  "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "proposalId": "B-DEF021-OTHER",
+      "catalogId": "DDB-DEF-CORE-021",
+      "kind": "text-clarification",
+      "reason": "Match the existing otherThanSource program filter; preserve the ability to retrieve a different Defense just discarded by this effect.",
+      "changedFields": [
+        "rules",
+        "weakness"
+      ],
+      "sourceModelSha256": "1dbf8935b087843397c4404db5e8d9ade26535f149d0bfe858546ee055890c6d",
+      "replacementModel": {
+        "id": "PF-D021",
+        "sourceCatalogId": "DDB-DEF-CORE-021",
+        "name": "Internal-Mail Block",
+        "type": "Defense",
+        "cost": 5,
+        "focus": 1,
+        "guard": 2,
+        "zone": "Mid",
+        "timing": "Reaction; protect a legal declared zone",
+        "triggerLabel": "AFTER STRIKE",
+        "limitLabel": "ONCE / TURN",
+        "rules": "After the Attack resolves: discard 1 card if able; then return 1 Defense other than this card from your discard to your hand, if able. Once per turn.",
+        "flavor": "Your complaint has been forwarded to the defensive department.",
+        "artBrief": "Bob turns Alice's padded Mid strike inward with a compact forearm block while exchanging a red blank practice form in an outgoing mail tray for a blue-gray guard form in an incoming tray. One small internal-mail cart, two trays, no text.",
+        "artCastIds": [
+          "ILL-BOB",
+          "ILL-ALICE"
+        ],
+        "artMode": "scene",
+        "tags": [
+          "Recovery"
+        ],
+        "archetypes": [
+          "Defense Recovery",
+          "Hand Trade"
+        ],
+        "decision": "Forward the complaint to the defensive department: trade a card for a Defense back from the discard.",
+        "weakness": "The discard is mandatory if able. Recovery cannot return this Defense; it may return a different Defense just discarded by this effect.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "After the strike, discard a spare Attack and return a discarded Defense to your hand.",
+        "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
+        "artFile": "021-art-v1.png",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+        "sourceCategory": "Defense",
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "mechanicsReviewPending": false,
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "afterResolve",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "discard",
+                "target": "self",
+                "amount": 1,
+                "options": {
+                  "from": "hand",
+                  "controllerChooses": true,
+                  "ifAble": true
+                }
+              },
+              {
+                "action": "choice",
+                "target": "self",
+                "options": {
+                  "operation": "returnDiscardToHand",
+                  "cardType": "Defense",
+                  "amount": 1,
+                  "optional": false,
+                  "otherThanSource": true
+                }
+              }
+            ]
+          }
+        ],
+        "parentReviewPending": false,
+        "runtimeNotes": [
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "afterStrike",
+            "do": [
+              {
+                "verb": "discard",
+                "amount": 1,
+                "target": "self"
+              },
+              {
+                "verb": "returnFromDiscard",
+                "amount": 1,
+                "target": "self",
+                "cardType": "Defense"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "afterStrike",
+              "base": 2,
+              "conditionFactor": 1,
+              "total": 2
+            }
+          ],
+          "crossFamilyPremium": 0.5,
+          "total": 4.5,
+          "marketEquivalent": 5,
+          "arithmetic": "0 base + 2 stat + 0 zone + 2 effects + 0.5 cross-family = 4.5 -> 5",
+          "printedAcquisitionCost": 5,
+          "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+          "provisionalPrices": {
+            "returnFromDiscard": 2
+          },
+          "publishedFormulaComplete": false
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
+      },
+      "replacementEditionCard": {
+        "catalogId": "DDB-DEF-CORE-021",
+        "id": "PF-D021",
+        "name": "Internal-Mail Block",
+        "cardType": "Technique",
+        "subtype": "Defense",
+        "designType": "Defense",
+        "fpCost": 5,
+        "rarity": "Common",
+        "focusValue": 1,
+        "zone": "Mid",
+        "timing": "Reaction; protect a legal declared zone",
+        "stats": {
+          "Guard": "2"
+        },
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Recovery"
+        ],
+        "archetypes": [
+          "Defense Recovery",
+          "Hand Trade"
+        ],
+        "triggerLabel": "AFTER STRIKE",
+        "limitLabel": "ONCE / TURN",
+        "rulesText": "After the Attack resolves: discard 1 card if able; then return 1 Defense other than this card from your discard to your hand, if able. Once per turn.",
+        "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
+        "flavorText": "Your complaint has been forwarded to the defensive department.",
+        "decision": "Forward the complaint to the defensive department: trade a card for a Defense back from the discard.",
+        "weakness": "The discard is mandatory if able. Recovery cannot return this Defense; it may return a different Defense just discarded by this effect.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "After the strike, discard a spare Attack and return a discarded Defense to your hand.",
+        "art": {
+          "file": "021-art-v1.png",
+          "castIds": [
+            "ILL-BOB",
+            "ILL-ALICE"
+          ],
+          "mode": "scene",
+          "needsRevision": true
+        },
+        "edition": "second-printing"
+      },
+      "replacementEffectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "afterResolve",
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "discard",
+              "target": "self",
+              "amount": 1,
+              "options": {
+                "from": "hand",
+                "controllerChooses": true,
+                "ifAble": true
+              }
+            },
+            {
+              "action": "choice",
+              "target": "self",
+              "options": {
+                "operation": "returnDiscardToHand",
+                "cardType": "Defense",
+                "amount": 1,
+                "optional": false,
+                "otherThanSource": true
+              }
+            }
+          ]
+        }
+      ],
+      "programUnchanged": true,
+      "identityArtPriceUnchanged": true,
+      "newCustomResolver": false,
+      "status": "unintegrated-parent-review-required",
+      "parentValidation": "Validate text rendering against unchanged generic event/filter semantics and contract. No program, price, identity or art edits.",
+      "testedFun": false,
+      "testedBalance": false
+    },
+    {
+      "proposalId": "B-DEF026-WEAR",
+      "catalogId": "DDB-DEF-CORE-026",
+      "kind": "text-clarification",
+      "reason": "Latest R45/R46 make Durability optional and off by default. A mere equipment identity check creates no new wear event.",
+      "changedFields": [
+        "weakness"
+      ],
+      "sourceModelSha256": "db20f2061718454a70556dc5ad0da8a5ac91d01b6db0e2451fd3d83151133d41",
+      "replacementModel": {
+        "id": "PF-D026",
+        "sourceCatalogId": "DDB-DEF-CORE-026",
+        "name": "Long-Reach Desk Guard",
+        "type": "Defense",
+        "cost": 4,
+        "focus": 1,
+        "guard": 2,
+        "zone": "Mid",
+        "timing": "Reaction; protect a legal declared zone",
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "NO LIMIT",
+        "rules": "As you play this: if you have an equipped Weapon, this strike gets +2 Guard.",
+        "flavor": "Reach advantage ends when the ruler returns to its drawer.",
+        "artBrief": "Alice holds a long wooden office ruler horizontally in an extended guard, diverting Bob's padded High glove. The far end of the ruler is already sliding toward an open manila carrying sleeve at her side. Full long-arm posture and one clearly held ruler.",
+        "artCastIds": [
+          "ILL-ALICE",
+          "ILL-BOB"
+        ],
+        "artMode": "scene",
+        "tags": [],
+        "archetypes": [
+          "Weapon Synergy",
+          "Guard"
+        ],
+        "decision": "Reach advantage: an equipped Weapon holds the attacker at arm’s length.",
+        "weakness": "Without an equipped Weapon it is Guard 2. Durability wear applies only when that house rule is enabled and the item's normal qualifying-use rules are met.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "With a ruler equipped as a Weapon, defend Mid at Guard 4.",
+        "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
+        "artFile": "026-art-v1.png",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+        "sourceCategory": "Defense",
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "mechanicsReviewPending": false,
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onDefenseDeclared",
+            "conditions": [
+              {
+                "kind": "hasEquipment",
+                "target": "self",
+                "value": "Weapon"
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "modifyGuard",
+                "target": "self",
+                "amount": 2,
+                "duration": "thisStrike"
+              }
+            ]
+          }
+        ],
+        "parentReviewPending": false,
+        "runtimeNotes": [
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "hasEquipment",
+                "equipmentType": "Weapon",
+                "target": "self"
+              }
+            ],
+            "do": [
+              {
+                "verb": "modifyGuard",
+                "amount": 2,
+                "target": "self",
+                "duration": "thisStrike"
+              }
+            ]
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 0.8,
+              "total": 1.6
+            }
+          ],
+          "total": 3.6,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
+      },
+      "replacementEditionCard": {
+        "catalogId": "DDB-DEF-CORE-026",
+        "id": "PF-D026",
+        "name": "Long-Reach Desk Guard",
+        "cardType": "Technique",
+        "subtype": "Defense",
+        "designType": "Defense",
+        "fpCost": 4,
+        "rarity": "Common",
+        "focusValue": 1,
+        "zone": "Mid",
+        "timing": "Reaction; protect a legal declared zone",
+        "stats": {
+          "Guard": "2"
+        },
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 2,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [],
+        "archetypes": [
+          "Weapon Synergy",
+          "Guard"
+        ],
+        "triggerLabel": "ON PLAY",
+        "limitLabel": "NO LIMIT",
+        "rulesText": "As you play this: if you have an equipped Weapon, this strike gets +2 Guard.",
+        "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
+        "flavorText": "Reach advantage ends when the ruler returns to its drawer.",
+        "decision": "Reach advantage: an equipped Weapon holds the attacker at arm’s length.",
+        "weakness": "Without an equipped Weapon it is Guard 2. Durability wear applies only when that house rule is enabled and the item's normal qualifying-use rules are met.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "With a ruler equipped as a Weapon, defend Mid at Guard 4.",
+        "art": {
+          "file": "026-art-v1.png",
+          "castIds": [
+            "ILL-ALICE",
+            "ILL-BOB"
+          ],
+          "mode": "scene",
+          "needsRevision": true
+        },
+        "edition": "second-printing"
+      },
+      "replacementEffectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onDefenseDeclared",
+          "conditions": [
+            {
+              "kind": "hasEquipment",
+              "target": "self",
+              "value": "Weapon"
+            }
+          ],
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "modifyGuard",
+              "target": "self",
+              "amount": 2,
+              "duration": "thisStrike"
+            }
+          ]
+        }
+      ],
+      "programUnchanged": true,
+      "identityArtPriceUnchanged": true,
+      "newCustomResolver": false,
+      "status": "unintegrated-parent-review-required",
+      "parentValidation": "Validate text rendering against unchanged generic event/filter semantics and contract. No program, price, identity or art edits.",
+      "testedFun": false,
+      "testedBalance": false
+    },
+    {
+      "proposalId": "B-DEFPPR003-OTHER",
+      "catalogId": "DDB-DEF-PPR-003",
+      "kind": "text-clarification",
+      "reason": "Printed rules currently omit the existing program's exclusion of this source Defense.",
+      "changedFields": [
+        "rules",
+        "weakness"
+      ],
+      "sourceModelSha256": "a3f6d8366c81f7a1d73d19b22f91caf31ca4561fdd9ffbc4e12e21b4da60aec2",
+      "replacementModel": {
+        "id": "PF-DP003",
+        "sourceCatalogId": "DDB-DEF-PPR-003",
+        "name": "Carbon Copy",
+        "type": "Defense",
+        "cost": 4,
+        "focus": 1,
+        "guard": 1,
+        "zone": "Mid",
+        "timing": "Reaction; protect a legal declared zone",
+        "triggerLabel": "AFTER STRIKE",
+        "limitLabel": "ONCE / TURN",
+        "rules": "After the Attack resolves: return 1 Defense other than this card from your discard to your hand, if able. Once per turn.",
+        "flavor": "The duplicate must match the paperwork, not the person.",
+        "artBrief": "Alice blocks Bob's padded Mid glove with a stiff carbon-paper sheet while lifting one fresh green training form. A second green form with the same simple folded corner slides from a discard tray into a bottom filing slot. No copied people, no text, two distinct matching papers.",
+        "artCastIds": [
+          "ILL-ALICE",
+          "ILL-BOB"
+        ],
+        "artMode": "scene",
+        "tags": [
+          "Recovery"
+        ],
+        "archetypes": [
+          "Defense Recovery",
+          "Guard"
+        ],
+        "decision": "The duplicate must match the paperwork: after the strike, another Defense comes back from the discard.",
+        "weakness": "Guard 1 rarely Blocks alone; it needs a different Defense in your discard and cannot return itself.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Defend a Mid strike, then return another discarded Defense to hand.",
+        "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
+        "artFile": "p003-art-v2.png",
+        "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
+        "plannedArtBrief": "Alice blocks Bob's padded Mid glove with a stiff carbon-paper sheet while lifting one fresh green training form. A second green form with the same simple folded corner slides from a discard tray into a bottom filing slot. No copied people, no text, two distinct matching papers.",
+        "plannedArtCastIds": [
+          "ILL-ALICE",
+          "ILL-BOB"
+        ],
+        "artStatus": "Fresh illustration generated and selected",
+        "illustrationRevision": 2,
+        "sourceCategory": "Defense",
+        "mechanicsContract": "paper-fu-combat-v3-playtest-01",
+        "mechanicsReviewPending": false,
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "afterResolve",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "choice",
+                "target": "self",
+                "options": {
+                  "operation": "returnDiscardToHand",
+                  "cardType": "Defense",
+                  "amount": 1,
+                  "optional": false,
+                  "otherThanSource": true
+                }
+              }
+            ]
+          }
+        ],
+        "parentReviewPending": false,
+        "runtimeNotes": [
+          "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
+        ],
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 1,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "fullRail": [
+          {
+            "label": "Guard",
+            "value": 1,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "abilities": [
+          {
+            "when": "afterStrike",
+            "do": [
+              {
+                "verb": "returnFromDiscard",
+                "amount": 1,
+                "target": "self",
+                "cardType": "Defense"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "sharedEffectsSource": "redesign/shared-effects/batches/03-defenses-018-ppr003-katas-001-014.json",
+        "authoringStandard": "second-printing-shared-effects-01",
+        "costCheck": {
+          "base": 0,
+          "stat": 1,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "afterStrike",
+              "base": 2,
+              "conditionFactor": 1,
+              "total": 2
+            }
+          ],
+          "crossFamilyPremium": 0.5,
+          "total": 3.5,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 1 stat + 0 zone + 2 effects + 0.5 cross-family = 3.5 -> 4",
+          "printedAcquisitionCost": 4,
+          "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included, as in batch 01; balance remains unverified.",
+          "provisionalPrices": {
+            "returnFromDiscard": 2
+          },
+          "publishedFormulaComplete": false
+        },
+        "artNeedsRevision": true,
+        "detailsPending": false,
+        "runtimeImplemented": false
+      },
+      "replacementEditionCard": {
+        "catalogId": "DDB-DEF-PPR-003",
+        "id": "PF-DP003",
+        "name": "Carbon Copy",
+        "cardType": "Technique",
+        "subtype": "Defense",
+        "designType": "Defense",
+        "fpCost": 4,
+        "rarity": "Common",
+        "focusValue": 1,
+        "zone": "Mid",
+        "timing": "Reaction; protect a legal declared zone",
+        "stats": {
+          "Guard": "1"
+        },
+        "rail": [
+          {
+            "label": "Guard",
+            "value": 1,
+            "role": "power"
+          },
+          {
+            "label": "Zone",
+            "value": "Mid",
+            "role": "zone"
+          }
+        ],
+        "tags": [
+          "Recovery"
+        ],
+        "archetypes": [
+          "Defense Recovery",
+          "Guard"
+        ],
+        "triggerLabel": "AFTER STRIKE",
+        "limitLabel": "ONCE / TURN",
+        "rulesText": "After the Attack resolves: return 1 Defense other than this card from your discard to your hand, if able. Once per turn.",
+        "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
+        "flavorText": "The duplicate must match the paperwork, not the person.",
+        "decision": "The duplicate must match the paperwork: after the strike, another Defense comes back from the discard.",
+        "weakness": "Guard 1 rarely Blocks alone; it needs a different Defense in your discard and cannot return itself.",
+        "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
+        "example": "Defend a Mid strike, then return another discarded Defense to hand.",
+        "art": {
+          "file": "p003-art-v2.png",
+          "castIds": [
+            "ILL-ALICE",
+            "ILL-BOB"
+          ],
+          "mode": "scene",
+          "needsRevision": true
+        },
+        "edition": "second-printing"
+      },
+      "replacementEffectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "afterResolve",
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "choice",
+              "target": "self",
+              "options": {
+                "operation": "returnDiscardToHand",
+                "cardType": "Defense",
+                "amount": 1,
+                "optional": false,
+                "otherThanSource": true
+              }
+            }
+          ]
+        }
+      ],
+      "programUnchanged": true,
+      "identityArtPriceUnchanged": true,
+      "newCustomResolver": false,
+      "status": "unintegrated-parent-review-required",
+      "parentValidation": "Validate text rendering against unchanged generic event/filter semantics and contract. No program, price, identity or art edits.",
+      "testedFun": false,
+      "testedBalance": false
+    }
+  ]
+}

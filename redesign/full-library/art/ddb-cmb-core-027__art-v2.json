@@ -1,0 +1,40 @@
+{
+  "catalogId": "DDB-CMB-CORE-027",
+  "modelId": "PF-M027",
+  "name": "Maximum Overdojo",
+  "artMode": "scene",
+  "artBrief": "Alice unfolds one comically enlarged paper dojo powered by three sideways office fixtures; one strike emerges from a chosen doorway. Preserve approved cast, ivory/slate-teal/rust; no second Combo card or lettering.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-DUMMY"
+  ],
+  "file": "ddb-cmb-core-027__art-v2.png",
+  "references": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "primaryReferences": [],
+  "supportingReferences": [
+    "redesign/prototype/art/cast/alice-master-v1.png",
+    "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+    "redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+  ],
+  "prompt": "Use case: stylized-concept. New unique Learned Combo illustration, NOT a card mockup. LANDSCAPE 3:2 isolated transparent-alpha cutout. Style: layered angular cardstock, crisp Material geometry, restrained paper/felt grain, warm muted ivory/slate-teal/rust/navy; heavy LOCAL contact/fold shadows only. Complete whole composition comfortably within central 84%, clear alpha margins every edge. Background alpha ZERO, no haze, glow, atmosphere, gradients, checker patterns, stage, floor, broad base, room, text, numbers, letters, labels, UI, card frame or watermarks. Any cast/supporting props reference is identity/material ONLY; do not copy unrelated chair, cup, knee pad, glove, ruler or tray unless authored brief asks for it. Adult proportions. Prioritize connected shoulders/elbows/neutral wrists, natural five-digit hand scale, correct thumb sides and credible grips. Two arms and two legs per adult, no extra limbs. Separate repeated poses completely, never merge into one many-limbed body.\nALICE: Match supporting master identity: adult warm-brown-skinned woman, high curly dark puff, white-and-brown-iris eyes, ivory gi, slate-teal sleeves/trousers, rust sash, dark shoes, restrained expression; adult head/body and natural hands.\nDUMMY: stack of square ivory paper sheets for head, EXACTLY TWO ROUND punched dark eyes, ONE bent red paper-strip mouth, brass binder-clip neck, accordion folded-paper torso, post and small square foot base. No human arms, legs, hands, feet or human face. Dummy guard/glove supported only by clipped flat paper panels, no human limb.\n\nAUTHORED BRIEF: Alice unfolds one comically enlarged paper dojo powered by three sideways office fixtures; one strike emerges from a chosen doorway. Preserve approved cast, ivory/slate-teal/rust; no second Combo card or lettering.\nCOMPOSITION: One complete Alice unfolds ONE large physical folded dojo prop, powered by exactly three sideways mini fixtures: clock, filing cabinet, printer. ONE strike exits chosen doorway to dummy. No duplicate combo or environment backdrop.\nOnly authored cast: ILL-ALICE, ILL-DUMMY. All pages unlettered. No extra people, hands or observers.",
+  "reviewStatus": "Pending independent review",
+  "generator": "included built-in image_gen reference-based illustration",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25243-22f9-7f72-be6a-2cc03bb24986\\exec-c17512d5-3bdc-4da1-8ce7-c9968fa0130d.png",
+  "modelSource": "redesign/combat-v3/published-models.json",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/alice-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/prototype/art/cast/paper-dummy-master-v1.png",
+      "C:/Users/Thoma/OneDrive/Web Design/Dojo Deckbuilder v2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/full-library/art/ddb-wpn-core-004__art-v2.png"
+    ]
+  },
+  "status": "Held candidate",
+  "createdAt": "2026-12-07T21:18:21.540Z",
+  "inspection": "Raw generated PNG preserved unchanged. No self-approval; independent review pending.",
+  "holdReason": "Producer authored-brief hold: three office fixtures should lie sideways; narrow orientation sibling requested."
+}
