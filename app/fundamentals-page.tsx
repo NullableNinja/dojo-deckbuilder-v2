@@ -153,7 +153,7 @@ function Certificate({ progress }: { progress: FundamentalsProgress }) {
       <p>{finale.narration}</p>
       <p><b>{finale.certification}</b> {finale.next}</p>
       <div className="certificate-next">
-        <button type="button" className="button primary" onClick={() => navigate({ page: "campaigns" })}>Open Campaigns <span aria-hidden="true">→</span></button>
+        <button type="button" className="button primary" onClick={() => navigate({ page: "campaigns", story: {} })}>Begin Story Mode <span aria-hidden="true">→</span></button>
         <button type="button" className="button ghost" onClick={() => navigate({ page: "cards" })}>Visit the Library</button>
       </div>
     </> : <p>Pass all four exhibits and the Department files this certificate with the title Certified Recruit. The exams are recommended, never required.</p>}
