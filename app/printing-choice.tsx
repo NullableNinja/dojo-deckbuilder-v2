@@ -1,6 +1,6 @@
 // Where the player picks their printing (Settings → Play, and Play's Step 3): what each printing is, whether it is open,
 // and what opens it. The edition policy (app/edition-policy.ts) decides; these only say it.
-import { EDITION_POLICY, editionForMode, type ActivityPolicy } from "./edition-policy.ts";
+import { EDITION_POLICY, editionForMode, secondPrintingWaitsFor, type ActivityPolicy } from "./edition-policy.ts";
 import { EDITIONS, editionName, saveEdition, type Edition } from "./editions.ts";
 import { usePrintingOptions, useMatchEdition, type PrintingOption } from "./match-edition";
 import { Segmented } from "./play-setup-parts";
@@ -51,7 +51,7 @@ export function PrintingField({ mode, modeName }: { mode: string; modeName: stri
   const open = options.filter((option) => !option.lock);
   const locked = options.filter((option) => option.lock);
   const lockLine = locked.map((option) => `${EDITIONS[option.edition].name}: ${printingNote(option, cleared)}`).join(" ");
-  const modeLine = current !== picked ? `${modeName} deals the First Printing until the Second Printing engine runs it.` : "";
+  const modeLine = current !== picked ? `${modeName} deals the First Printing until ${secondPrintingWaitsFor(mode).length ? "all of its cards run on the Second Printing engine" : "the Second Printing engine runs it"}.` : "";
   if (open.length > 1 && !modeLine) return <Segmented label="Printing" value={current} onChange={(value) => saveEdition(value as Edition)} options={open.map((option) => ({ id: option.edition, label: editionName(option.edition), hint: EDITIONS[option.edition].blurb }))} />;
   return <div className="play-segmented-field">
     <span className="play-field-label">Printing</span>

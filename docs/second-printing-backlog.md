@@ -5,7 +5,7 @@ Status: **open**. Owner decision (Dec 6): build the plumbing now, move the match
 ## How the switch works
 
 - `content/edition-policy.json` → `"secondPrintingPlayable": false` is the one switch. `app/edition-policy.ts` reads it; every page that starts a match asks `app/match-edition.ts`, which asks the policy.
-- Setting it to `true` moves Quick Duel, the Play formats the Second Printing engine runs (`secondPrintingModes`, Quick Duel today), Fight a Friend, Personnel sparring, campaign chapters, the Daily Bout, the weekly Incident, Orientation and The Fundamentals to the Second Printing. It also locks the First Printing behind Clearance Level 5 for the player's own matches.
+- Setting it to `true` moves Quick Duel, the Play formats the Second Printing engine runs (`secondPrintingModes`: Quick Duel, and Boss fights once their whole ladder runs), the Quarterly Review, Fight a Friend, Personnel sparring, campaign chapters, the Daily Bout, the weekly Incident, Orientation and The Fundamentals to the Second Printing. It also locks the First Printing behind Clearance Level 5 for the player's own matches.
 - Activities whose content still names First Printing cards stay on the First Printing whatever the switch says. Their rule in the policy is `"first-printing"`, with a `waitsFor` pointing at an item below. When an item is done, change that activity's rule to `"main"`. That is the whole migration step for it.
 - Kata Problems stay on the First Printing for good (owner decision). Second Printing puzzles are a new set (item 1).
 - Saves, replays and postcards never ask the policy. They replay in the printing stamped on their setup.
@@ -93,6 +93,8 @@ Each item lists where it lives, what it depends on, and what "done" looks like.
 <a id="other-modes"></a>
 ## 11. Other formats on the Second Printing engine
 
+**Status (Dec 7): Boss Fight built, staged; Tag Team and Free-for-All open.** `dojo-drama` (Boss Blitz in Play, Story Mode's act elites and finale, the Case Files) is listed in `secondPrintingModes` and runs on `SecondPrintingBossGame` (`docs/second-printing-bosses-plan.md`). It waits for its whole ladder: `content/editions/second-printing/modes.json` (generated) lists what is missing, and until it is empty every Boss fight deals the First Printing, for preview players too. The mat looks every card up in the session's printing (`app/session-card-name.ts`), so a Second Printing Boss fight's receipt, log and commentary show the cards it dealt. Saves replay on the engine's own list of modes (`engine/second-printing-modes.mjs`), not the policy. When the Boss cards are redesigned, nothing here changes: readiness follows the dealt cards.
+
 - **Where:** `engine/second-printing-game.mjs` (Quick Duel only), `content/edition-policy.json` (`secondPrintingModes`), `app/engine-session.ts`.
 - **Depends on:** the engine learning Tag Team, Free-for-All (Standard Clash) and Boss Fight (Dojo Drama, which also runs Case Files) with the rewritten cards, and the 45 Boss pieces' programs.
 - **Done looks like:** each mode is added to `secondPrintingModes` once it runs with tests (seeded matches repeat exactly; saves replay). Until then those formats deal the First Printing even when the Second Printing is picked, and Play's Step 3 says so. The v1.7 module preview is retired, so there is no in-between.
@@ -104,7 +106,8 @@ Each of these reads the First Printing catalog (`app/data/cards.json`) and keeps
 
 - `app/bulletin-board.tsx`: the featured Kata Problem (follows item 1).
 - `app/personnel-page.tsx`: favourite filings and card lore (`clashCardByCatalogId`, `#cards/<id>`).
-- `app/career-match.ts` / `engine/card-stamps.mjs`: stamps use `SP:` keys only for Second Printing Quick Duel (`playsSecondPrinting`). Any new mode on the Second Printing engine must stamp `SP:` keys too.
+- `app/career-match.ts` / `engine/card-stamps.mjs`: stamps use `SP:` keys for every session the Second Printing engine plays (`playsSecondPrinting`), Boss fights included. Done.
+- After a match: the Instant Replay reel (`app/replay-reel.ts`), the Incident Report (`app/incident-report-ui.tsx`, `app/incident-charts.tsx`), the K.O. Comic Strip (`app/ko-comic.tsx`), Sensei's Review (`app/sensei-review-ui.tsx`) and the replay page name cards from the First Printing catalog. The mat itself reads the session's printing (`app/session-card-name.ts`, `sessionCard`); these should use the same helper on the replayed game.
 - The classic mat (`app/playtest.tsx`, the retiring "Classic mat" engine) and its runtime modules (`app/defense-effect-resolvers.ts`, `app/equipment-structured.ts`) are First Printing by design. They should be retired, not ported.
 - `scripts/balance-report.mjs` and `docs/BALANCE.md` measure the First Printing. A Second Printing balance pass belongs to Phase 7 of `docs/second-printing-plan.md`.
 

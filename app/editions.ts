@@ -21,7 +21,7 @@ export const SECOND_PRINTING_PACK = "combat-v3";
 
 export const EDITIONS: Record<Edition, { name: string; short: string; blurb: string; preview: boolean }> = {
   "first-printing": { name: "First Printing", short: "1st", blurb: "The original cards and rules. No status effects or item wear: the classic game.", preview: false },
-  "second-printing": { name: "Second Printing", short: "2nd", blurb: "The redesigned cards on their own engine, with status effects like Ink Blot and Scorch, and optional item wear (the Durability house rule). Quick Duel for now; the other formats deal the First Printing until the engine runs them.", preview: true },
+  "second-printing": { name: "Second Printing", short: "2nd", blurb: "The redesigned cards on their own engine, with status effects like Ink Blot and Scorch, and optional item wear (the Durability house rule). Quick Duel for now. Boss fights follow once all their cards run, the Quarterly Review once the Second Printing leaves preview, and the other formats deal the First Printing until the engine runs them.", preview: true },
 };
 
 export const editionName = (edition: Edition) => `${EDITIONS[edition].name}${EDITIONS[edition].preview ? " (preview)" : ""}`;

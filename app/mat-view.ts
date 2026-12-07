@@ -1,6 +1,7 @@
 // Turns canonical engine state into what the mat shows: phase labels, status chips, the latest
 // combat receipt, fight-log lines and decision prompts. Presentation only: no rules live here.
-import { clashCardByCatalogId, type EngineCard } from "./clash-engine.ts";
+import type { EngineCard } from "./clash-engine.ts";
+import { sessionCard, type CardNameSource } from "./session-card-name.ts";
 import arenaEffectsJson from "../content/experimental/status-effects.json" with { type: "json" };
 import type { EngineEvent, EngineGame, EnginePending, EngineSeat, EngineStatus } from "./engine-session.ts";
 import { previewAttack, previewDefense } from "../engine/preview.mjs";
@@ -14,8 +15,9 @@ export type Exchange = {
   zone: string | null; attack: number; block: number; damage: number; reversal: boolean; notes: string[];
 };
 
-const cardName = (catalogId: unknown) => typeof catalogId === "string" ? clashCardByCatalogId(catalogId)?.name ?? catalogId : "a card";
-export const cardByCatalogId = (catalogId: unknown) => typeof catalogId === "string" ? clashCardByCatalogId(catalogId) ?? null : null;
+/** A card by catalog ID, in the printing the game deals (app/session-card-name.ts). */
+const cardIn = (game: EngineGame, catalogId: unknown) => sessionCard(game as unknown as CardNameSource, catalogId);
+const cardNameIn = (game: EngineGame, catalogId: unknown) => cardIn(game, catalogId)?.name ?? (typeof catalogId === "string" ? catalogId : "a card");
 
 /** The mat's phase vocabulary (its CSS keys) for the human seat. */
 export function matPhase(game: EngineGame, human: number): MatPhase {
@@ -174,7 +176,7 @@ export function latestExchange(game: EngineGame): Exchange | null {
     const notes = [...(breakdown?.attackParts ?? []), ...(breakdown?.blockParts ?? [])].filter((part) => part.value).map((part) => `${part.label} ${signed(part.value)}`);
     return {
       key: `${index}`, attacker: Number(event.attacker), defender: Number(event.defender),
-      attackCard: cardByCatalogId(event.card), defenseCard: cardByCatalogId(event.defense),
+      attackCard: cardIn(game, event.card), defenseCard: cardIn(game, event.defense),
       zone: typeof event.zone === "string" ? event.zone : null, attack: Number(event.attack), block: Number(event.block), damage: Number(event.damage),
       reversal: Boolean(event.reversal), notes,
     };
@@ -186,6 +188,7 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
   const name = (id: unknown) => typeof id === "number" && game.players[id] ? (id === human ? "You" : game.players[id].character.name) : "Someone";
   const possessive = (id: unknown) => id === human ? "your" : `${name(id)}'s`;
   const verb = (id: unknown, you: string, other: string) => id === human ? you : other;
+  const cardName = (catalogId: unknown) => cardNameIn(game, catalogId);
   // A Second Printing Location shares its catalog ID with a First Printing one, so its events carry its own name.
   const placeName = (event: EngineEvent) => typeof event.name === "string" ? event.name : cardName(event.location);
   const lines: string[] = [];

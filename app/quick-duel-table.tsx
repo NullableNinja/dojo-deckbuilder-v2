@@ -9,7 +9,8 @@ import { artistUrl, facingProps, fighterIllustrationUrl, hasLocationBackdrop, lo
 import { cardMotionDisabled } from "./card-motion";
 import { SceneReveal } from "./scene-reveal";
 import { useCardMotion } from "./use-card-motion";
-import { clashCardByCatalogId, type EngineCard } from "./clash-engine.ts";
+import type { EngineCard } from "./clash-engine.ts";
+import { sessionCardName, tableCardName, type CardNameSource } from "./session-card-name.ts";
 import { EngineSession, newSeed, type SessionMode, type SessionSetup, type TableOptions, type EngineAction, type EngineGame, type EnginePending, type EngineSeat, type SavedSession } from "./engine-session.ts";
 import { choicePrompt, choiceTitle, comboLimit, fightLog, findInstance, knownCombos, incomingAttack, latestExchange, livePreviews, matPhase, reasonLabel, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
@@ -310,7 +311,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     if (!location || over || seenLocation.current === location.catalogId) return;
     const previous = seenLocation.current;
     seenLocation.current = location.catalogId;
-    setSceneReveal({ key: Date.now(), card: location, previous: previous ? findName(game, previous) : null, opening: previous === null });
+    setSceneReveal({ key: Date.now(), card: location, previous: previous ? tableCardName(game as unknown as CardNameSource, previous) : null, opening: previous === null });
   }, [tick, over]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useCardMotion(shellRef, { deck: ids(human.deck), hand: ids(human.hand), discard: ids(human.discard), playArea: ids(human.played), market: ids(game.market) }, motion, sessionKey);
@@ -547,14 +548,8 @@ function EngineRosterRail({ seat, tags, onTag }: { seat: EngineSeat; tags: Engin
 
 const ids = (cards: EngineCard[]) => cards.map((card) => card.id ?? card.catalogId);
 
-/** A card's printed name from anywhere in the catalog (commentary names cards that have left the table). */
-function findCardName(game: EngineGame, catalogId: string) {
-  return clashCardByCatalogId(catalogId)?.name ?? findName(game, catalogId) ?? "a card";
-}
-
-function findName(game: EngineGame, catalogId: string) {
-  return [game.currentLocation, ...game.market].find((card) => card?.catalogId === catalogId)?.name ?? null;
-}
+/** A card's printed name in the session's printing (app/session-card-name.ts). */
+const findCardName = (game: EngineGame, catalogId: string) => sessionCardName(game as unknown as CardNameSource, catalogId);
 
 /** Experimental status effects (engine/arena-rules.mjs `arena-effect` events) as mat cues: each effect has its own word and
  *  colour, and only heavy, physical moments shake the screen (docs/status-effects-display.md). The prop itself plays
