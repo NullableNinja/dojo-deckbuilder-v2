@@ -173,16 +173,21 @@ test("Rain-Slick Service Corridor: declining the puddle at the first Hit gives n
 
 test("Archive Basement: each player inspects 2 and may keep 1 on top (bottoming the rest); after the first actual Junk destruction each round, draw 1 then discard 1", () => {
   const game = newGame();
-  const me = toPhase(game, "Yell");
+  const me = toPhase(game, "Yell"); const them = game.opponentOf(me);
   const [under, top] = me.deck.slice(-2);
+  const [theirUnder, theirTop] = them.deck.slice(-2);
   const deckSize = me.deck.length;
   stageScene(game, ARCHIVE);
-  const asked = settle(game, { pick: (pending) => pending.playerId === me.id ? top.instanceId : "done" });
+  // The opponent answers second, from the choice queue: their looked-at cards are still offered (they are in the deck).
+  const asked = settle(game, { pick: (pending) => pending.playerId === me.id ? top.instanceId : theirUnder.instanceId });
   assert.match(asked[0].prompt, /^Archive Basement: You may put 1 back on top/);
   assert.ok(asked[0].options.some((option) => option.id === "done"), "keeping none is allowed");
   assert.equal(me.deck.length, deckSize, "not a draw");
   assert.equal(me.deck.at(-1), top, "the kept card is on top");
   assert.equal(me.deck[0], under, "the other went to the bottom");
+  assert.deepEqual(asked[1].options.map((option) => option.id), [theirTop.instanceId, theirUnder.instanceId, "done"], "the second player chooses from their own two cards");
+  assert.equal(them.deck.at(-1), theirUnder, "the second player's kept card is on top");
+  assert.equal(them.deck[0], theirTop, "and their other card went to the bottom");
   // Junk actually destroyed: the optional cycle, once per round.
   const junk = give(game, me.id, BAD_HABIT);
   const jab = give(game, me.id, JAB);

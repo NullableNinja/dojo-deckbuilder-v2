@@ -57,6 +57,8 @@ const STRIKING = new Set([...TECHNIQUES, BOSS_ATTACK]);
 const BOSS_STATS = { "Boss Profile": ["ATK", "DEF", "Speed"], "Boss Defense": ["Guard", "Reduce damage"] };
 const QUALITY = { Flimsy: "Flimsy", "Office Grade": "OfficeGrade", OfficeGrade: "OfficeGrade", Reinforced: "Reinforced", Industrial: "Industrial" };
 const ZONES = ["High", "Mid", "Low"];
+/** A player's own card zones a program choice can offer cards from (a looked-at card is still in the deck). */
+const PROGRAM_CARD_ZONES = Object.freeze(["hand", "deck", "discard", "played", "equipment", "destroyed"]);
 const clone = (value) => structuredClone(value);
 
 /** The engine's card for a Second Printing card: printed values only; equipment bonuses come from the program. */
@@ -1951,7 +1953,15 @@ export class SecondPrintingGame extends Game {
       ? request.options.map((option) => ({ id: `option:${option.index}`, label: option.label }))
       : [...request.cards.map((id) => ({ id, label: this.choiceCard(player, id)?.name ?? id })), ...((request.picked?.length ?? 0) >= request.min ? [{ id: "done", label: "Done" }] : [])];
     const asker = this.choiceAsker(player, continuation);
-    this.offerChoice({ kind: "sp-program", playerId: player.id, prompt: asker ? `${asker}: ${request.prompt}` : request.prompt, continuation, options });
+    // A choice that waits in the queue (another player answers first: "each player inspects 2") is re-checked against
+    // the zones its own cards are in now (a looked-at card is still in the deck), not only the hand.
+    const cardZones = request.kind === "option" ? [] : [...new Set(request.cards.map((id) => this.ownZoneOf(player, id)).filter(Boolean))];
+    this.offerChoice({ kind: "sp-program", playerId: player.id, prompt: asker ? `${asker}: ${request.prompt}` : request.prompt, continuation, options, ...(cardZones.length ? { cardZones } : {}) });
+  }
+
+  /** The zone of this player's that holds the card, or null (a Market card, another seat's card). */
+  ownZoneOf(player, instanceId) {
+    return PROGRAM_CARD_ZONES.find((zone) => (player[zone] ?? []).some((card) => card.instanceId === instanceId)) ?? null;
   }
 
   /** The card a program choice is asked under, when it is not the player's own: the current Location ("Night-Shift
