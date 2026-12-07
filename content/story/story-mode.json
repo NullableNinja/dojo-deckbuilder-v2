@@ -2699,13 +2699,13 @@
       "title": "The Second Witness",
       "text": [
         {
-          "text": "Entry. A student filed a Demonstration Notice at my desk to contest a fee. The form wants two witnesses. She has one, and she is looking at the Recruit.",
+          "text": "Entry. A student filed a Demonstration Notice at my desk to contest a fee. The bout needs two witnesses. She has one, and she is looking at the Recruit.",
           "delivery": "night_book"
         }
       ],
       "choices": [
         {
-          "label": "Sign as her second witness",
+          "label": "Stand as her second witness",
           "effects": {
             "maxHp": 2
           }
@@ -2859,7 +2859,7 @@
           "delivery": "stage_direction"
         },
         {
-          "text": "Ten years of buckets. The landlord takes fifteen per cent of every one.",
+          "text": "Ten years of buckets. Every one a cost recovered, and fifteen per cent of it to the landlord.",
           "delivery": "night_book"
         }
       ],
@@ -4079,7 +4079,7 @@
       "title": "A playbill (first show)",
       "text": [
         {
-          "text": "THE LAST DANCE. Saturday, eight p.m., the hall. EXCLUSIVE. The Baron von Backflip, in the finest finale of your life.",
+          "text": "THE LAST DANCE. Saturday, the hall. EXCLUSIVE. The Baron von Backflip, in the finest finale of your life.",
           "delivery": "stage_direction"
         }
       ],
@@ -4091,7 +4091,7 @@
       "title": "A playbill (second show)",
       "text": [
         {
-          "text": "THE LAST DANCE. Saturday, eight p.m., the hall. EXCLUSIVE. The Baron von Backflip, in a finale with variations.",
+          "text": "THE LAST DANCE. Saturday, the hall. EXCLUSIVE. The Baron von Backflip, in a finale with variations.",
           "delivery": "stage_direction"
         }
       ],
@@ -4103,7 +4103,7 @@
       "title": "A playbill (third show)",
       "text": [
         {
-          "text": "THE LAST DANCE. Saturday, eight p.m., the hall. EXCLUSIVE. The Baron von Backflip. Please do not touch the cape.",
+          "text": "THE LAST DANCE. Saturday, the hall. EXCLUSIVE. The Baron von Backflip. Please do not touch the cape.",
           "delivery": "stage_direction"
         }
       ],
@@ -4688,7 +4688,7 @@
       "act": "V",
       "line": "Librarian Lin has filed the training Dummy's attendance certificate with the building's oldest originals. It has never missed a class.",
       "when": {
-        "all": []
+        "nodeWon": "021-chapter-1"
       },
       "delivery": "night_book"
     },

@@ -221,19 +221,19 @@ Encounter opponents are always one of:
 
 The round 6 Act I card *The Auditor's Terminal* is retired: the Auditor is now his own space with his own lines (5.6).
 
-**Torn Pages the deck awards** (each the paper itself, never more than the player has learned): *Twelve-Minute Renewal*, the coupon's back, "One lifetime of karate, four cents. This lifetime renews every twelve minutes." (Carl's opening), and "Each copy carries a renewal clause the one before it did not." (Carl ch1); *Three Playbills*, three posters for one hall, each "THE LAST DANCE. Saturday, eight p.m., the hall. EXCLUSIVE." with the Baron promising "the finest finale of your life", "a finale with variations" or "Please do not touch the cape" (his opening and ch1; ch3 for the hour); *Another Lot*, "Lot: one registration, holder named overleaf. Remit to: account -0606." (Panda ch2's register); *Carbon Offset*, the method as entered, "date, pressure, offset" (Lin ch2); *Plumbing Issue*, the toner ending at Room 6's door and the slip from its in-tray, "a signature nobody remembers" (Joe ch3). The playbills are also dealt by Act III's Torn Page spaces, so every act now has at least two.
+**Torn Pages the deck awards** (each the paper itself, never more than the player has learned): *Twelve-Minute Renewal*, the coupon's back, "One lifetime of karate, four cents. This lifetime renews every twelve minutes." (Carl's opening), and "Each copy carries a renewal clause the one before it did not." (Carl ch1); *Three Playbills*, three posters for one hall, each "THE LAST DANCE. Saturday, the hall. EXCLUSIVE." with the Baron promising "the finest finale of your life", "a finale with variations" or "Please do not touch the cape" (his opening and ch1); *Another Lot*, "Lot: one registration, holder named overleaf. Remit to: account -0606." (Panda ch2's register); *Carbon Offset*, the method as entered, "date, pressure, offset" (Lin ch2); *Plumbing Issue*, the toner ending at Room 6's door and the slip from its in-tray, "a signature nobody remembers" (Joe ch3). The playbills are also dealt by Act III's Torn Page spaces, so every act now has at least two.
 
 **Office Incidents** (round 8). Besides the choice and puzzle cards above, each act's "?" spaces deal short incidents written as data (`incidents[]`). Every act now has at least three. Each stays inside what its act has revealed by the chapter named.
 
 | Act | Incident | Event | From | What happens (choices) |
 |---|---|---|---|---|
 | I | Help, Itemized | EVT-17 | Parry ch2 | The Recruit helps a student up; an invoice arrives first, "Assistance, instructional, per WX-19 section 4." File a Demonstration Notice (Carbon bout) or help the next one up anyway (HP; the page's fighter remembers it). |
-| I | The Second Witness | EVT-05 | Parry ch2 | A Demonstration Notice needs two witnesses and has one. Sign as the second (max HP) or go on to the mat (move on). |
+| I | The Second Witness | EVT-05 | Parry ch2 | A Demonstration Notice's bout needs two witnesses and has one. Stand as the second (max HP; a witness attends and signs nothing: the finale keeps the first signature made on purpose) or go on to the mat (move on). |
 | I | A Benefit in Kind | EVT-13 | Parry ch2 | Parry's leftovers on the front desk; the terminal lists them as a benefit in kind, and Parry covers it with a tea towel. Eat now (heal) or keep the tub (the leftovers-tub Desk Item). |
 | V | The Original in the Bin | EVT-21 | Lin ch1 | An original attendance slip in the burn bin; "The original outranks the copy. Somebody upstairs would rather it didn't." Carry it to Lin (max HP) or leave it. |
 | V | Two Fees, One Student | EVT-23 | Monk ch2 | A register bills one student twice, Form A and Form B. "One name, one person." Strike the duplicate (Carbon bout) or pay both for now (HP). |
 | V | Sign Here | EVT-23 | Ink Fist ch3 | A sign-in sheet whose small print runs on to a second page. "A signature proves you were there. It does not prove what you agreed to." Read both pages (max HP, one space back) or sign unread (a gamble). |
-| VI | The Tarp | EVT-10 | any page | Rain, the sagging tarp, a full bucket. "Ten years of buckets. The landlord takes fifteen per cent of every one." Empty the bucket (heal) or hold Sensei's ladder (max HP). |
+| VI | The Tarp | EVT-10 | any page | Rain, the sagging tarp, a full bucket. "Ten years of buckets. Every one a cost recovered, and fifteen per cent of it to the landlord." Empty the bucket (heal) or hold Sensei's ladder (max HP). |
 | VI | Nobody on the Line | EVT-13 | any page | The front-desk phone at three a.m., nobody there; she answers anyway, "It is in my job description, and it is polite." Answer the next (heal) or let it ring (move on). |
 | VI | Written Down | EVT-25 | Lee ch1 | Lee's bell rings with nobody at the rope. "Somewhere in this building, somebody has written down now." Find the paper (a gamble) or keep walking (move on). |
 
@@ -315,7 +315,7 @@ Act VI pages before Gramma's carry no mustard exchange: the narrator notes that 
 | II | "The equipment register lists the training Dummy twice: once as a student, once as equipment. It seems fine with both." |
 | III | "The training Dummy has somehow sold out three shows. It has not left its corner of the hall. The reviews are very good." |
 | IV | (from Panda ch2, when the register's lots are known; no line before it) "Register page, last line: 'Lot 0: one training Dummy. Priceless (unsellable).' The only line on the page I agree with." |
-| V | "Librarian Lin has filed the training Dummy's attendance certificate with the building's oldest originals. It has never missed a class." |
+| V | (from Lin ch1, when the Archive and its originals are known; no line before it) "Librarian Lin has filed the training Dummy's attendance certificate with the building's oldest originals. It has never missed a class." |
 | VI | (Minutes) "The Board appoints the training Dummy a non-voting member. Reason, as minuted: 'It has never once interrupted.'" |
 | Finale | "The training Dummy falls over in what Alice insists is applause." (The Fundamentals' own line.) |
 
