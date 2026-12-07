@@ -3,6 +3,7 @@ import { comboTimingAllows, comboContext, comboEffects, evaluateCombo } from "./
 import { CHARACTER_ABILITIES, ZONE_GRANT_SPENT_ON_ELIGIBLE_ATTACK, characterZoneGrants } from "./character-abilities.mjs";
 import { applyHouseRuleCosts, effectiveDefinition, pooledDecks, resolveTableOptions, tableOption, tableOptionsAreDefault } from "./table-options.mjs";
 import { applyExperiments } from "./experiments.mjs";
+import { guaranteePriceCap } from "./market-guarantees.mjs";
 import { applyCustomCards } from "./custom-cards.mjs";
 import { openingPacks } from "./opening-pack.mjs";
 
@@ -308,14 +309,19 @@ export class Game {
     return this.data.cards.filter((card) => this.definition.economy.market.decks.includes(card.deck) && this.inCardPool(card));
   }
 
-  /** The opening row. A balanced Market first pulls one affordable card of each guaranteed kind, in draw order. */
+  /**
+   * The opening row. A balanced Market first pulls one card of each guaranteed kind within the guarantee's price cap
+   * (engine/market-guarantees.mjs), in draw order, then fills normally.
+   */
   dealOpeningMarket() {
     const guarantees = this.tableOptions.balancedMarket ? tableOption(this.definition, "balancedMarket")?.whenOn?.openingRowGuarantees ?? [] : [];
     const rowSize = this.definition.economy.market.rowSize;
+    const pool = this.marketPool();
     for (const guarantee of guarantees) {
       if (this.market.length >= rowSize) break;
+      const priceCap = guaranteePriceCap(guarantee, pool, { isKind: cardIsKind, price: cost, caps: this.tableOptions.balancedMarketCaps });
       const drawOrder = [...this.marketDeck].reverse(); // refillMarket draws from the end of the deck
-      const card = drawOrder.find((candidate) => cardIsKind(candidate, guarantee.kind) && cost(candidate) <= Number(guarantee.maxCost ?? Infinity));
+      const card = drawOrder.find((candidate) => cardIsKind(candidate, guarantee.kind) && cost(candidate) <= priceCap);
       if (!card) continue;
       remove(this.marketDeck, card); this.market.push(card); this.track(card, "offered");
     }

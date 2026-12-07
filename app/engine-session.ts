@@ -81,7 +81,8 @@ export type SessionSetup = {
 /** `cardPool`: the Catalog IDs this table plays with (the seated players' collections); null is the full catalog. */
 /** `experiments`: optional v1.7 test packages (engine/experiments.mjs); left out when none are on. */
 /** `printing`: "combat-v3" plays Quick Duel with the Second Printing cards that run (engine/second-printing-game.mjs). */
-export type TableOptions = { tempo?: boolean; locations?: boolean; balancedMarket?: boolean; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] }; customCards?: unknown[]; printing?: "combat-v3" };
+/** `balancedMarketCaps`: "fixed" keeps a balanced Market's older fixed price caps (set only by currentSetup). */
+export type TableOptions = { tempo?: boolean; locations?: boolean; balancedMarket?: boolean; balancedMarketCaps?: "fixed"; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] }; customCards?: unknown[]; printing?: "combat-v3" };
 export type Decision = { kind: "action"; action: EngineAction } | { kind: "choice"; optionId: string };
 export type SavedSession = { format: 1; setup: SessionSetup; decisions: Decision[] };
 export type BotPolicy = { chooseAction(game: EngineGame, legal: EngineAction[]): EngineAction; chooseChoice(game: EngineGame, pending: EnginePending): { optionId: string } };
@@ -104,23 +105,32 @@ export const playsSecondPrinting = (setup: SessionSetup) => playsSecondPrintingP
 /**
  * The meaning of a table's options, newest last. 1 (Dec 2026): item wear became the optional Durability house rule; a
  * Second Printing table made before it always wore its Weapons and Armor. 2 (Dec 2026): Second Printing Locations
- * follow the table's Locations switch; a Second Printing table made before it never had a Location.
+ * follow the table's Locations switch; a Second Printing table made before it never had a Location. 3 (Dec 2026): a
+ * balanced opening Market widens each guarantee's price cap until enough different cards qualify (engine/
+ * market-guarantees.mjs); a balanced table of either printing made before it kept the caps fixed.
  */
-export const TABLE_REVISION = 2;
+export const TABLE_REVISION = 3;
+
+type TableUpgrade = { revision: number; applies: (setup: SessionSetup) => boolean; upgrade: (table: TableOptions) => TableOptions };
+
+/** What a table set up before each revision must keep to rebuild the game it was played in. */
+const TABLE_UPGRADES: TableUpgrade[] = [
+  { revision: 1, applies: playsSecondPrinting, upgrade: (table) => ({ ...table, houseRules: [...new Set([...(table.houseRules ?? []), DURABILITY])] }) },
+  { revision: 2, applies: playsSecondPrinting, upgrade: (table) => ({ ...table, locations: false }) },
+  { revision: 3, applies: (setup) => setup.table?.balancedMarket === true, upgrade: (table) => ({ ...table, balancedMarketCaps: "fixed" }) },
+];
 
 /**
  * A saved setup brought up to the current table revision, so it rebuilds the game it was played in: an older Second
- * Printing setup plays with Durability, and without Locations. A setup already at the current revision is returned as
- * it is.
+ * Printing setup plays with Durability and without Locations, and an older balanced Market keeps its fixed price caps.
+ * A setup already at the current revision is returned as it is.
  */
 export function currentSetup(setup: SessionSetup): SessionSetup {
   const revision = setup.tableRevision ?? 0;
   if (revision >= TABLE_REVISION) return setup;
-  if (!playsSecondPrinting(setup)) return { ...setup, tableRevision: TABLE_REVISION };
-  let table = { ...setup.table };
-  if (revision < 1) table = { ...table, houseRules: [...new Set([...(table.houseRules ?? []), DURABILITY])] };
-  if (revision < 2) table = { ...table, locations: false };
-  return { ...setup, tableRevision: TABLE_REVISION, table };
+  const upgrades = TABLE_UPGRADES.filter((step) => step.revision > revision && step.applies(setup));
+  if (!upgrades.length) return { ...setup, tableRevision: TABLE_REVISION };
+  return { ...setup, tableRevision: TABLE_REVISION, table: upgrades.reduce((table, step) => step.upgrade(table), { ...setup.table }) };
 }
 
 /** The setup with its card pool decided once, so saves and replays reproduce the same table. */
@@ -157,11 +167,13 @@ export class EngineSession {
   static careerSource: () => boolean = () => collectionActive();
 
   constructor(setup: SessionSetup, policy?: BotPolicy) {
+    // A setup without a revision is a new table; one stamped with an older revision plays the game it was set up for.
+    const { tableRevision, ...revised } = currentSetup({ ...setup, tableRevision: setup.tableRevision ?? TABLE_REVISION });
     // An assist (the Care Package) never joins a shared or friend match, whatever table asked for it, nor one where a
     // seat it would deal a pack to is not the player's.
     const { definition } = clashData();
-    const assisted = withAllowedAssists(withCardPool(setup, EngineSession.cardPoolSource), assistHouseRules(definition), openingPackSeats(definition));
-    this.setup = { ...assisted, edition: editionOf(setup), tableRevision: setup.tableRevision ?? TABLE_REVISION, career: setup.career ?? (setup.table && "cardPool" in setup.table ? Boolean(setup.table.cardPool) : EngineSession.careerSource()) };
+    const assisted = withAllowedAssists(withCardPool(revised, EngineSession.cardPoolSource), assistHouseRules(definition), openingPackSeats(definition));
+    this.setup = { ...assisted, edition: editionOf(setup), tableRevision, career: setup.career ?? (setup.table && "cardPool" in setup.table ? Boolean(setup.table.cardPool) : EngineSession.careerSource()) };
     this.policy = policy ?? (setup.difficulty ? difficultyPolicy(setup.difficulty) as BotPolicy : defaultPolicy);
     const seats = setup.rosters?.length ?? setup.fighters.length;
     if (playsSecondPrinting(this.setup)) {

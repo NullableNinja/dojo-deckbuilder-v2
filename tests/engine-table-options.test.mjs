@@ -6,6 +6,7 @@ import { loadGameData } from "../engine/rules-loader.mjs";
 import { Game } from "../engine/core.mjs";
 import { replayGame, replayMatches } from "../engine/replay.mjs";
 import { tableOption } from "../engine/table-options.mjs";
+import { guaranteePriceCap } from "../engine/market-guarantees.mjs";
 
 const data = await loadGameData();
 const definition = data.definition;
@@ -119,18 +120,65 @@ test("Locations off: no Location is in play and the scene never changes", () => 
 
 // ---- Market -----------------------------------------------------------------------------------
 
-test("a balanced opening Market guarantees an affordable card of each declared kind", () => {
-  const guarantees = tableOption(definition, "balancedMarket").whenOn.openingRowGuarantees;
-  const matches = (card, kind) => kind === "Attack" ? num(card.stats?.["Attack Power"]) > 0 : kind === "Defense" ? card.subtype === "Defense" : card.subtype === kind;
+const guarantees = () => tableOption(definition, "balancedMarket").whenOn.openingRowGuarantees;
+const isKind = (card, kind) => kind === "Attack" ? num(card.stats?.["Attack Power"]) > 0 : kind === "Defense" ? card.subtype === "Defense" : card.subtype === kind;
+const price = (card) => num(card.fpCost);
+const marketPool = data.cards.filter((card) => definition.economy.market.decks.includes(card.deck));
+const priceCap = (guarantee, caps = null) => guaranteePriceCap(guarantee, marketPool, { isKind, price, caps });
+const offersEachGuarantee = (game, caps = null) => guarantees().every((guarantee) => game.market.some((card) => isKind(card, guarantee.kind) && price(card) <= priceCap(guarantee, caps)));
+
+test("a balanced opening Market guarantees a card of each declared kind within its price cap", () => {
   let unbalancedMisses = 0;
   for (let seed = 1; seed <= 25; seed += 1) {
     const game = new Game(data, { seed, table: { balancedMarket: true } });
     assert.equal(game.market.length, definition.economy.market.rowSize);
-    for (const { kind, maxCost } of guarantees) assert.ok(game.market.some((card) => matches(card, kind) && num(card.fpCost) <= maxCost), `seed ${seed} offers an affordable ${kind}`);
-    const plain = new Game(data, { seed });
-    if (!guarantees.every(({ kind, maxCost }) => plain.market.some((card) => matches(card, kind) && num(card.fpCost) <= maxCost))) unbalancedMisses += 1;
+    assert.ok(offersEachGuarantee(game), `seed ${seed} offers a card of each guaranteed kind`);
+    if (!offersEachGuarantee(new Game(data, { seed }))) unbalancedMisses += 1;
   }
   assert.ok(unbalancedMisses > 0, "the unbalanced opening row sometimes misses a kind");
+});
+
+test("a guarantee's price cap widens from maxCost until minChoices different cards qualify", () => {
+  for (const guarantee of guarantees()) {
+    assert.ok(guarantee.minChoices > 0, `${guarantee.kind} declares minChoices`);
+    const cap = priceCap(guarantee);
+    const qualifying = (limit) => new Set(marketPool.filter((card) => isKind(card, guarantee.kind) && price(card) <= limit).map((card) => card.catalogId)).size;
+    assert.ok(cap >= guarantee.maxCost, `${guarantee.kind} never caps below maxCost`);
+    assert.ok(qualifying(cap) >= guarantee.minChoices, `${guarantee.kind} offers at least ${guarantee.minChoices} different cards`);
+    if (cap > guarantee.maxCost) assert.ok(qualifying(cap - 1) < guarantee.minChoices, `${guarantee.kind} widens one cost step at a time, no further than needed`);
+    assert.equal(priceCap(guarantee, "fixed"), guarantee.maxCost, `fixed caps keep ${guarantee.kind} at maxCost`);
+  }
+});
+
+test("price caps: a small pool opens the whole kind, and no minChoices keeps maxCost", () => {
+  const pool = [1, 2, 2, 5, 9].map((fpCost, index) => ({ catalogId: `T-${index}`, subtype: "Kata", fpCost }));
+  const options = { isKind, price };
+  assert.equal(guaranteePriceCap({ kind: "Kata", maxCost: 2, minChoices: 4 }, pool, options), 5, "the fourth cheapest card sets the cap");
+  assert.equal(guaranteePriceCap({ kind: "Kata", maxCost: 2, minChoices: 9 }, pool, options), Infinity, "fewer cards than minChoices open the whole kind");
+  assert.equal(guaranteePriceCap({ kind: "Kata", maxCost: 2, minChoices: 4 }, [...pool, ...pool], options), 5, "copies of one card count once");
+  assert.equal(guaranteePriceCap({ kind: "Kata", maxCost: 2 }, pool, options), 2);
+  assert.equal(guaranteePriceCap({ kind: "Kata", maxCost: 2, minChoices: 4 }, pool, { ...options, caps: "fixed" }), 2);
+});
+
+test("the guaranteed slots vary from game to game; fixed caps deal the older narrow row", () => {
+  const games = 200;
+  const shares = (caps) => {
+    const counts = new Map();
+    for (let seed = 1; seed <= games; seed += 1) {
+      const game = new Game(data, { seed: seed * 7919, table: { balancedMarket: true, ...(caps ? { balancedMarketCaps: caps } : {}) } });
+      assert.ok(offersEachGuarantee(game, caps), `seed ${seed * 7919} offers each guarantee`);
+      for (const card of game.market) counts.set(card.catalogId, (counts.get(card.catalogId) ?? 0) + 1);
+    }
+    return Math.max(...counts.values()) / games;
+  };
+  assert.ok(shares(null) <= 0.12, "no card opens more than about one game in ten");
+  assert.ok(shares("fixed") >= 0.2, "the fixed caps keep the older, narrower deal");
+});
+
+test("balancedMarketCaps is recorded only when set, and only a declared choice is accepted", () => {
+  assert.equal("balancedMarketCaps" in new Game(data, { seed: 2, table: { balancedMarket: true } }).setup.table, false);
+  assert.equal(new Game(data, { seed: 2, table: { balancedMarket: true, balancedMarketCaps: "fixed" } }).setup.table.balancedMarketCaps, "fixed");
+  assert.throws(() => new Game(data, { table: { balancedMarketCaps: "loose" } }), /balancedMarketCaps must be left out or one of: fixed/);
 });
 
 function endRoundAfterPurchase(table) {

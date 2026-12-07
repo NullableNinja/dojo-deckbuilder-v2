@@ -915,23 +915,36 @@
       "type": "boolean",
       "label": "Balanced opening Market",
       "default": false,
-      "description": "The opening Market row starts with the first affordable Attack, Defense and Kata in the shuffled Market Deck, then fills normally. Off: the opening row is the top seven cards.",
+      "description": "The opening Market row starts with the first affordable Attack, Defense and Kata in the shuffled Market Deck, then fills normally. Affordable starts at maxCost and rises one cost step at a time until at least minChoices different cards of that kind can qualify, so the same few cheap cards do not open every game. Off: the opening row is the top seven cards.",
       "whenOn": {
         "openingRowGuarantees": [
           {
             "kind": "Attack",
-            "maxCost": 3
+            "maxCost": 3,
+            "minChoices": 12
           },
           {
             "kind": "Defense",
-            "maxCost": 3
+            "maxCost": 3,
+            "minChoices": 12
           },
           {
             "kind": "Kata",
-            "maxCost": 3
+            "maxCost": 3,
+            "minChoices": 12
           }
         ]
       }
+    },
+    {
+      "id": "balancedMarketCaps",
+      "type": "choice",
+      "label": "Balanced Market price caps",
+      "default": null,
+      "choices": [
+        "fixed"
+      ],
+      "description": "How a balanced opening Market caps the price of its guaranteed cards. Left out (the default): each cap rises from maxCost until minChoices different cards qualify. fixed: each cap stays at maxCost, as at every table set up before table revision 3; saves, replays and postcards from those tables rebuild with it. Not a player setting."
     },
     {
       "id": "houseRules",

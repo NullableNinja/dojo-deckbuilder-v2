@@ -58,3 +58,29 @@ test("Tag Team and Boss Blitz sessions play to a winner and replay exactly", () 
     assert.equal(snapshot(restored), snapshot(session), mode);
   }
 });
+
+test("a balanced table set up before table revision 3 keeps its fixed Market price caps, in either printing", async () => {
+  const { currentSetup, TABLE_REVISION } = await import("../app/engine-session.ts");
+  const { withEdition } = await import("../app/editions.ts");
+  const balanced = (seed, edition, tableRevision) => ({ ...setup(seed), table: withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [], cardPool: null }, edition), ...(tableRevision ? { tableRevision } : {}) });
+  const marketIds = (session) => session.game.market.map((card) => card.catalogId).join();
+  assert.equal(TABLE_REVISION, 3);
+  for (const edition of ["first-printing", "second-printing"]) {
+    assert.equal(currentSetup(balanced(1, edition, 2)).table.balancedMarketCaps, "fixed", `an older ${edition} balanced table keeps fixed caps`);
+    assert.equal(currentSetup(balanced(1, edition)).table.balancedMarketCaps, "fixed", `an unrevised ${edition} save keeps fixed caps`);
+    const unbalanced = { ...balanced(1, edition, 2), table: { ...balanced(1, edition).table, balancedMarket: false } };
+    assert.equal("balancedMarketCaps" in currentSetup(unbalanced).table, false, "an unbalanced table has nothing to keep");
+    let differs = 0;
+    for (let seed = 1; seed <= 12; seed += 1) {
+      const fresh = new EngineSession(balanced(seed, edition));
+      assert.equal(fresh.setup.tableRevision, TABLE_REVISION);
+      assert.equal("balancedMarketCaps" in fresh.setup.table, false, "a new table widens its caps");
+      const old = EngineSession.restore({ format: 1, setup: balanced(seed, edition, 2), decisions: [] });
+      const narrow = new EngineSession({ ...balanced(seed, edition), table: { ...balanced(seed, edition).table, balancedMarketCaps: "fixed" } });
+      assert.equal(marketIds(old), marketIds(narrow), `an older ${edition} save deals the older row (seed ${seed})`);
+      assert.equal(marketIds(new EngineSession(balanced(seed, edition, 2))), marketIds(narrow), "a setup stamped with an older revision plays it, restored or not");
+      if (marketIds(fresh) !== marketIds(narrow)) differs += 1;
+    }
+    assert.ok(differs > 0, `the widened caps change some ${edition} opening rows`);
+  }
+});

@@ -8,7 +8,7 @@
 import { normaliseExperimentsOption } from "./experiments.mjs";
 import { normaliseCustomCardsOption } from "./custom-cards.mjs";
 
-export const TABLE_OPTION_IDS = Object.freeze(["tempo", "locations", "balancedMarket", "houseRules", "cardPool", "experiments", "customCards"]);
+export const TABLE_OPTION_IDS = Object.freeze(["tempo", "locations", "balancedMarket", "balancedMarketCaps", "houseRules", "cardPool", "experiments", "customCards"]);
 
 function optionDefinitions(definition) {
   const declared = Array.isArray(definition?.tableOptions) ? definition.tableOptions : [];
@@ -38,6 +38,14 @@ const FALLBACK_DEFAULTS = Object.freeze({ tempo: true, locations: true, balanced
 function resolveBoolean(declared, id, requested) {
   if (requested === undefined) return Boolean(declared.get(id)?.default ?? FALLBACK_DEFAULTS[id]);
   if (typeof requested !== "boolean") throw new Error(`Table option ${id} must be true or false`);
+  return requested;
+}
+
+/** A choice option (`choices`): left out or null plays its default and is not recorded; anything else must be declared. */
+function resolveChoice(declared, id, requested) {
+  if (requested === undefined || requested === null) return null;
+  const choices = declared.get(id)?.choices ?? [];
+  if (!choices.includes(requested)) throw new Error(`Table option ${id} must be left out or one of: ${choices.join(", ")}`);
   return requested;
 }
 
@@ -90,6 +98,9 @@ export function resolveTableOptions(definition, requested = {}, edition = DEFAUL
     balancedMarket: resolveBoolean(declared, "balancedMarket", requested?.balancedMarket),
     houseRules: resolveHouseRules(definition, requested?.houseRules ?? declared.get("houseRules")?.default ?? [], edition),
   };
+  // Balanced Market price caps are recorded only at a table that keeps the older fixed caps (engine/market-guarantees.mjs).
+  const balancedMarketCaps = resolveChoice(declared, "balancedMarketCaps", requested?.balancedMarketCaps);
+  if (balancedMarketCaps) options.balancedMarketCaps = balancedMarketCaps;
   // The full catalog is recorded by leaving the pool out, so setups, results and fingerprints of
   // tables without a pool stay exactly as they were before pools existed.
   const cardPool = resolveCardPool(requested?.cardPool);
