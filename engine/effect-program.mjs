@@ -73,6 +73,7 @@ const CHOICE_WRAPPER_FLAGS = {
 const ACTING_TARGET_CONTROLLER = "originalTargetController";
 /** Scene choices (engine/location-compositions.mjs) beyond counts and changes, each checked to its exact shape. */
 const isZoneName = (zone) => ZONES.includes(zone);
+const EQUIPMENT_TYPES = ["Weapon", "Gear", "Armor"];
 const SCENE_CHOICES = {
   markEventAttack: (op) => !only(op.options, ["kind", "key"]).length && typeof op.options.key === "string",
   attackSequence: (op) => !only(op.options, ["kind", "key", "match", "mark"]).length && typeof op.options.key === "string" && typeof op.options.mark === "string" && Array.isArray(op.options.match) && op.options.match.length > 0 && op.options.match.every(isZoneName),
@@ -80,6 +81,8 @@ const SCENE_CHOICES = {
   advanceSceneCycle: (op) => !only(op.options, ["kind", "key", "cycle"]).length && op.target === "source" && Array.isArray(op.options.cycle) && op.options.cycle.length > 1 && op.options.cycle.every(isZoneName),
   claimZoneMarker: (op) => !only(op.options, ["kind", "key"]).length && op.target === "source" && typeof op.options.key === "string",
   sceneSpeed: (op) => !only(op.options, ["kind", "amount"]).length && Number.isInteger(op.options.amount) && (op.target ?? "self") === "self",
+  purchaseDiscount: (op) => !only(op.options, ["kind", "amount", "floor", "type", "bind"]).length && Number.isInteger(op.options.amount) && op.options.amount > 0 && Number.isInteger(op.options.floor) && op.options.floor >= 0
+    && (op.options.type === undefined || typeof op.options.type === "string") && (op.options.bind === undefined || typeof op.options.bind === "string") && (op.target ?? "self") === "self",
 };
 // Procedures the interpreter runs, each in exactly the shape the cards print (a fixed set of options, or a check of the
 // whole operation). The Boss host's procedures are performed by the host; for them the interpreter runs nothing.
@@ -190,6 +193,27 @@ const CONDITION_FIELDS = {
   usedConsumableEarlierThisTurn: ["value"],
   equippedOrUsedConsumableEarlierThisTurn: ["value"],
   differentAttackCardBlockedAgainstSameFighterEarlierThisYell: ["value"],
+  // Locations: the equip, exhaust, ready and purchase events (the event's card and what it changed), and this turn's
+  // promotion. "Free Hands before/after" are the Hands the equip found free and left free.
+  equippedType: ["value"],
+  freeHandsBeforeEquip: ["value", "operator"],
+  freeHandsAfterEquip: ["value", "operator"],
+  equippedWeaponCount: ["value", "operator"],
+  exhaustWasPaidCost: ["value"],
+  changedExhaustedToReady: ["value"],
+  outsideInitiate: ["value"],
+  promotedThisTurn: ["value"],
+  purchaseType: ["value"],
+  purchaseUsedThisLocationDiscount: ["value"],
+  consumableActuallyUsed: ["value"],
+  // "A Gear in hand that can legally be equipped now, and N other cards to pay with."
+  handHasLegalEquip: ["value", "otherCards"],
+  returnedConsumableUsedByActor: ["value"],
+  // The event's Attack took a rider named by the binding ("an Attack using this bonus"); its strike's actual HP loss.
+  eventAttackUsedBinding: ["value"],
+  eventStrikeUsedBinding: ["value"],
+  actualStrikeHPLoss: ["value", "operator"],
+  playedAnyAttackThisTurn: ["value"],
   // Learned Combos: the strike of the played Attack (1 is its first), and "after that whole Attack resolves".
   strikeOrdinal: ["value"],
   selectedActionFinished: ["value"],
@@ -224,10 +248,19 @@ const CONDITION_FIELDS = {
  *   afterAttack         the whole Attack has resolved (its attacker's event)
  *   attackResolved      the combat has fully resolved: the Attack, and any Reversal it led to (decision 237: "after a
  *                       combat fully resolves" waits for that Reversal); the original attacker's event
- *   consumableResolve   a Consumable use has resolved (the event's card)
+ *   consumableResolve   a Consumable use has resolved (the event's card); also printed "consumableResolved"
+ *   consumableReturned  a used Consumable has returned to the Supply (the event's card; the player who used it)
+ *   purchasePrice       a Market purchase's price is being worked out (scenePurchaseDiscounts reads the discounts),
+ *                       and again once that purchase is complete and paid (the discounts it used are spent then)
+ *   equipmentEquip      a card was equipped (the event's card; the Hands free before and after the equip)
+ *   equipmentExhaust    an equipped item was exhausted to pay a cost; heard once the action that paid it is over
+ *   equipmentReadied    an exhausted equipped item was readied by an effect (the event's card)
+ *   comboComplete       a Learned Combo's whole payoff has resolved (its Attack included); heard once it is over
  */
-export const LOCATION_EVENTS = Object.freeze(["sceneReveal", "manualSceneAction", "purchase", "junkDestroyed", "attack", "defense", "strikeResult", "block", "afterAttack", "attackResolved", "consumableResolve"]);
-const KNOWN_LOCATION_EVENTS = new Set(LOCATION_EVENTS);
+export const LOCATION_EVENTS = Object.freeze(["sceneReveal", "manualSceneAction", "purchase", "purchasePrice", "junkDestroyed", "attack", "defense", "strikeResult", "block", "afterAttack", "attackResolved", "consumableResolve", "consumableReturned", "equipmentEquip", "equipmentExhaust", "equipmentReadied", "comboComplete"]);
+/** One event printed under two names: "after a Consumable use resolves" (consumableResolve, consumableResolved). */
+const LOCATION_EVENT_NAMES = { consumableResolved: "consumableResolve" };
+const KNOWN_LOCATION_EVENTS = new Set([...LOCATION_EVENTS, ...Object.keys(LOCATION_EVENT_NAMES)]);
 /** Fields a condition must carry exactly as printed (anything else is a different rule). */
 const CONDITION_EXACT = {
   currentHPAtMostHalfMax: { compare: "2*currentHP<=maxHP" },
@@ -386,7 +419,7 @@ export function conditionsPass(run, conditions = []) {
       // "Against a strike with a Weapon ATK bonus": what the attacker's Weapons gave this strike.
       case "strikeHasWeaponBonus": return host.strikeWeaponBonus(run).length > 0;
       case "strikeRole": return ctx.role === condition.value;
-      case "locationEvent": return ctx.locationEvent === condition.value;
+      case "locationEvent": return ctx.locationEvent === (LOCATION_EVENT_NAMES[condition.value] ?? condition.value);
       case "eventCardInDiscard": { const id = ctx.eventCard?.instanceId ?? ctx.eventCardId; return Boolean(id) && host.cards(run.actorId, "discard").some((card) => card.instanceId === id); }
       case "strikeOrdinal": return compare(ctx.strike ?? 1, condition);
       case "eventAttackMarked": return host.eventAttackMarked(run, condition.value);
@@ -408,6 +441,25 @@ export function conditionsPass(run, conditions = []) {
       case "usedConsumableEarlierThisTurn": return compare(host.turnFact(run.actorId, "usedConsumable"), condition);
       case "equippedOrUsedConsumableEarlierThisTurn": return compare(host.turnFact(run.actorId, "equipped") || host.turnFact(run.actorId, "usedConsumable"), condition);
       case "differentAttackCardBlockedAgainstSameFighterEarlierThisYell": return compare(host.blockedEarlierThisYell(run, eventTargetId(run)), condition);
+      case "equippedType": return Boolean(ctx.eventCard) && isType(ctx.eventCard, condition.value);
+      case "freeHandsBeforeEquip": return ctx.freeHandsBefore !== undefined && compare(ctx.freeHandsBefore, condition);
+      case "freeHandsAfterEquip": return ctx.freeHandsAfter !== undefined && compare(ctx.freeHandsAfter, condition);
+      case "equippedWeaponCount": return compare(host.equipment(subject).filter((card) => isType(card, "Weapon")).length, condition);
+      case "exhaustWasPaidCost": return compare(Boolean(ctx.paidCost), condition);
+      case "changedExhaustedToReady": return compare(Boolean(ctx.changedExhaustedToReady), condition);
+      case "outsideInitiate": return compare(host.phase() !== "Initiate", condition);
+      case "promotedThisTurn": return compare(host.promotedThisTurn(run.actorId), condition);
+      case "purchaseType": return Boolean(ctx.eventCard) && isType(ctx.eventCard, condition.value);
+      case "purchaseUsedThisLocationDiscount": return (ctx.sceneDiscounts ?? []).includes(condition.value);
+      case "consumableActuallyUsed": return compare(Boolean(ctx.consumableUsed), condition);
+      case "returnedConsumableUsedByActor": return compare(ctx.consumableUser === run.actorId, condition);
+      case "eventAttackUsedBinding": case "eventStrikeUsedBinding": return host.attackUsedBinding(run, condition.value);
+      case "actualStrikeHPLoss": return compare(Number(ctx.damage) || 0, condition);
+      case "playedAnyAttackThisTurn": return compare(host.attacksThisTurn(run.actorId), ATTACK_COUNT_GATES.playedAnyAttackThisTurn(condition));
+      case "handHasLegalEquip": {
+        const hand = host.cards(run.actorId, "hand");
+        return hand.length > (condition.otherCards ?? 0) && hand.some((card) => isType(card, condition.value) && host.canEquipFromHand(run.actorId, card.instanceId));
+      }
       case "selectedActionFinished": return compare(Boolean(ctx.selectedActionFinished), condition);
       case "removedStackCount": return compare(run.bindings?.removedCounts?.[condition.value] ?? 0, { operator: condition.operator, value: condition.amount });
       // "Play only if X can be newly applied": none on the fighter now, and nothing (Laminate's lock) would refuse it.
@@ -985,7 +1037,7 @@ const ACTION_RULES = {
     if (op.options?.kind === "afterThisStrike") { if (only(op.options, ["kind"]).length || !op.then) reasons.push("afterThisStrike shape"); return; }
     if (op.options?.kind === "powerFromPriorZones") { if (only(op.options, ["kind", "max"]).length) reasons.push("powerFromPriorZones shape"); return; }
     if (op.options?.kind === "powerFromPaidWeapon") { if (only(op.options, ["kind", "binding", "cap"]).length) reasons.push("powerFromPaidWeapon shape"); return; }
-    if (op.options?.operation === "nextAttackRider") { if (only(op.options, ["operation", "power", "flow", "unlessZone", "anyZoneExceptThis", "requiredZone", "requiredTag", "alsoZone", "changedZonePower"]).length) reasons.push("nextAttackRider shape"); return; }
+    if (op.options?.operation === "nextAttackRider") { if (only(op.options, ["operation", "power", "flow", "unlessZone", "anyZoneExceptThis", "requiredZone", "requiredTag", "alsoZone", "changedZonePower", "binding"]).length || (op.options.binding !== undefined && typeof op.options.binding !== "string")) reasons.push("nextAttackRider shape"); return; }
     if (op.options?.kind === "spendTempoForGuard") { if (only(op.options, ["kind", "guard"]).length || !Number.isInteger(op.options.guard)) reasons.push("spendTempoForGuard shape"); return; }
     if (op.options?.operation === "spendReversal") { if (only(op.options, ["operation"]).length) reasons.push("spendReversal shape"); return; }
     if (op.options?.operation === "guardStamp") { if (only(op.options, ["operation", "guard"]).length || !Number.isInteger(op.options.guard)) reasons.push("guardStamp shape"); return; }
@@ -1036,11 +1088,19 @@ const ACTION_RULES = {
       return;
     }
     // "Ready 1 of your exhausted Equipment. Readying does not repair it or reset a use limit."
+    // "You may ready 1 exhausted Gear" (optional, of a type) is the same operation.
     if (op.options?.operation === "readyChosenEquipment") {
       const expected = { operation: "readyChosenEquipment", owner: "self", equipped: true, exhausted: true, preserveCondition: true, preserveUseLimits: true };
-      if (JSON.stringify(Object.keys(op.options).sort()) !== JSON.stringify(Object.keys(expected).sort()) || Object.entries(expected).some(([key, value]) => op.options[key] !== value)) reasons.push("readyChosenEquipment shape");
+      const { optional, type, ...rest } = op.options;
+      if (JSON.stringify(Object.keys(rest).sort()) !== JSON.stringify(Object.keys(expected).sort()) || Object.entries(expected).some(([key, value]) => rest[key] !== value)
+        || (optional !== undefined && optional !== true) || (type !== undefined && !EQUIPMENT_TYPES.includes(type))) reasons.push("readyChosenEquipment shape");
       return;
     }
+    if (op.options?.operation === "returnEquipmentToHand") { if (only(op.options, ["operation", "type"]).length || !EQUIPMENT_TYPES.includes(op.options.type) || (op.target ?? "self") !== "self") reasons.push("returnEquipmentToHand shape"); return; }
+    if (op.options?.operation === "equipFromHand") { if (only(op.options, ["operation", "type", "discard"]).length || !EQUIPMENT_TYPES.includes(op.options.type) || !Number.isInteger(op.options.discard) || op.options.discard < 0 || (op.target ?? "self") !== "self") reasons.push("equipFromHand shape"); return; }
+    if (op.options?.operation === "replaceMarketCard") { if (only(op.options, ["operation"]).length || (op.target ?? "self") !== "self") reasons.push("replaceMarketCard shape"); return; }
+    if (op.options?.operation === "moveDiscardCard") { if (only(op.options, ["operation", "type", "to"]).length || typeof op.options.type !== "string" || !["deckBottom", "deckTop"].includes(op.options.to) || (op.target ?? "self") !== "self") reasons.push("moveDiscardCard shape"); return; }
+    if (op.options?.operation === "discardChosenEquipmentAsCost") { if (only(op.options, ["operation", "type", "ready"]).length || !EQUIPMENT_TYPES.includes(op.options.type) || op.options.ready !== true || (op.target ?? "self") !== "self") reasons.push("discardChosenEquipmentAsCost shape"); return; }
     if (op.options?.operation === "returnSourceToSupply") {
       if (only(op.options, ["operation", "afterSourceCardResolution"]).length) reasons.push("returnSourceToSupply shape");
       return;
@@ -1189,7 +1249,7 @@ function inspectOp(op, reasons, { cost = false } = {}) {
   for (const condition of op.conditions ?? []) inspectCondition(condition, reasons);
   const limit = normalizeLimit(op.limit);
   if (typeof limit === "string") reasons.push(limit);
-  const itemCost = op.action === "choice" && ["exhaustChosenEquipmentAsCost", "destroyRecordedBlockingDefense", "revealFromHand"].includes(op.options?.operation);
+  const itemCost = op.action === "choice" && ["exhaustChosenEquipmentAsCost", "destroyRecordedBlockingDefense", "revealFromHand", "moveDiscardCard", "discardChosenEquipmentAsCost"].includes(op.options?.operation);
   const focusCost = op.action === "gainFocus" && op.amount < 0 && isFocusPayment(op);
   if (cost && !["discard", "exhaustSource", "loseHP", "modifyAttackPower", "destroyJunk", "removeStatus", "bottomDeck", "destroySource", "applyStatus"].includes(op.action) && !isCardResolver(op) && !itemCost && !focusCost) reasons.push(`cost ${op.action}`);
   const rule = ACTION_RULES[op.action];
@@ -1349,9 +1409,11 @@ function payable(run, op) {
       if (op.options?.kind === "atomicCost") return op.options.costs.every((cost) => cost.action === "discard") ? op.options.costs.every((cost) => payable(run, { ...cost, options: { ...cost.options, excludeSource: true } })) : run.host.hasTempo(run.actorId);
       if (op.options?.operation === "topDeckHandAttackAsCost") return handOfType(run, "Attack").length >= op.options.amount;
       if (op.options?.operation === "exhaustChosenEquipmentAsCost") return run.host.readyItems(run.actorId, op.options.type).length > 0;
-      if (op.options?.operation === "readyChosenEquipment") return run.host.exhaustedItems(run.actorId).length > 0;
+      if (op.options?.operation === "readyChosenEquipment") return run.host.exhaustedItems(run.actorId, op.options.type).length > 0;
       if (op.options?.operation === "destroyRecordedBlockingDefense") return recordedBlockers(run).length > 0;
       if (op.options?.operation === "revealFromHand") return handOfType(run, op.options.type).length >= op.options.amount;
+      if (op.options?.operation === "moveDiscardCard") return run.host.cards(run.actorId, "discard").some((card) => isType(card, op.options.type));
+      if (op.options?.operation === "discardChosenEquipmentAsCost") return run.host.readyItems(run.actorId, op.options.type).length > 0;
       return false;
     default: return false;
   }
@@ -1751,7 +1813,7 @@ function step(run, task, queue) {
       if (op.options?.operation === "nextAttackRider") {
         const options = op.options;
         host.addNextAttackRider(run, { power: options.power ?? 0, flow: Boolean(options.flow), unlessZone: options.unlessZone ?? null, exceptZone: options.anyZoneExceptThis ? run.ctx.zone ?? null : undefined,
-          requiredZone: options.requiredZone ?? null, requiredTag: options.requiredTag ?? null, alsoZone: options.alsoZone, changedZonePower: options.changedZonePower ?? 0 });
+          requiredZone: options.requiredZone ?? null, requiredTag: options.requiredTag ?? null, alsoZone: options.alsoZone, changedZonePower: options.changedZonePower ?? 0, binding: options.binding ?? null });
         break;
       }
       if (op.options?.kind === "spendTempoForGuard") {
@@ -1867,13 +1929,57 @@ function step(run, task, queue) {
       if (op.options?.operation === "registerMarketDiscount") { host.registerDiscount(run, { amount: op.options.amount, equipmentAmount: op.options.equipmentAmount, floor: op.options.floor, notStacking: Boolean(op.options.notStacking) }); break; }
       if (op.options?.operation === "registerPurchaseDiscount") { host.registerDiscount(run, { amount: op.options.reduction, floor: op.options.minimumFinalCost, notStacking: false }); break; }
       if (op.options?.operation === "readyChosenEquipment") {
-        const items = host.exhaustedItems(run.actorId);
+        const items = host.exhaustedItems(run.actorId, op.options.type);
         if (!items.length) return null;
-        const answer = items.length === 1 ? [items[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Ready which item?", min: 1, max: 1, cards: items.map((card) => card.instanceId) });
+        // "You may ready": the player may pick none.
+        const answer = items.length === 1 && !op.options.optional ? [items[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Ready which ${op.options.type ?? "item"}?`, min: op.options.optional ? 0 : 1, max: 1, cards: items.map((card) => card.instanceId) });
         if (answer === PENDING) return PENDING;
         const picked = items.find((card) => [].concat(answer).includes(card.instanceId));
         if (!picked) return null;
         host.readyItem(run.actorId, picked.instanceId);
+        after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
+        break;
+      }
+      if (op.options?.operation === "returnEquipmentToHand") {
+        const items = host.equipment(run.actorId).filter((card) => isType(card, op.options.type));
+        if (!items.length) return null;
+        const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Return an equipped ${op.options.type} to your hand?`, min: 0, max: 1, cards: items.map((card) => card.instanceId) });
+        if (answer === PENDING) return PENDING;
+        const picked = items.find((card) => [].concat(answer).includes(card.instanceId));
+        if (!picked) return null;
+        host.returnEquipmentToHand(run, picked.instanceId);
+        break;
+      }
+      if (op.options?.operation === "equipFromHand") { if (equipFromHand(run, task, op.options) === PENDING) return PENDING; break; }
+      if (op.options?.operation === "replaceMarketCard") {
+        const market = host.marketCards();
+        if (!market.length) return null;
+        const answer = ask(run, task, { kind: "cards", actorId: run.actorId, prompt: "Discard a face-up Market card and refill its slot?", min: 0, max: 1, cards: market.map((card) => card.instanceId) });
+        if (answer === PENDING) return PENDING;
+        const picked = market.find((card) => [].concat(answer).includes(card.instanceId));
+        if (picked) host.replaceMarketCard(run, picked.instanceId);
+        break;
+      }
+      if (op.options?.operation === "moveDiscardCard") {
+        const candidates = host.cards(run.actorId, "discard").filter((card) => isType(card, op.options.type));
+        if (!candidates.length) return null;
+        const answer = candidates.length === 1 ? [candidates[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Move which ${op.options.type} from your discard pile to the ${op.options.to === "deckTop" ? "top" : "bottom"} of your deck?`, min: 1, max: 1, cards: candidates.map((card) => card.instanceId) });
+        if (answer === PENDING) return PENDING;
+        const picked = candidates.find((card) => [].concat(answer).includes(card.instanceId));
+        if (!picked) return null;
+        host.revealCards(run, [picked.instanceId]);
+        host.moveCard(run, run.actorId, picked.instanceId, "discard", op.options.to);
+        after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
+        break;
+      }
+      if (op.options?.operation === "discardChosenEquipmentAsCost") {
+        const items = host.readyItems(run.actorId, op.options.type);
+        if (!items.length) return null;
+        const answer = items.length === 1 ? [items[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Discard which ${op.options.type}?`, min: 1, max: 1, cards: items.map((card) => card.instanceId) });
+        if (answer === PENDING) return PENDING;
+        const picked = items.find((card) => [].concat(answer).includes(card.instanceId));
+        if (!picked) return null;
+        host.discardEquipment(run, picked.instanceId);
         after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child })));
         break;
       }
@@ -2174,6 +2280,52 @@ function actedByThem(op, field) {
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
+/**
+ * "Discard N other hand cards to legally Equip 1 Gear from hand": the card to equip is chosen first, then the other
+ * cards are discarded, then it is equipped as a normal hand equip (the host checks slots, Hands and replacement).
+ */
+function equipFromHand(run, task, options) {
+  const { host } = run;
+  const legal = () => host.cards(run.actorId, "hand").filter((card) => isType(card, options.type) && host.canEquipFromHand(run.actorId, card.instanceId));
+  if (!task.equipCard) {
+    const candidates = legal();
+    if (!candidates.length || host.cards(run.actorId, "hand").length <= options.discard) return null;
+    const answer = candidates.length === 1 ? [candidates[0].instanceId] : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Equip which ${options.type}?`, min: 1, max: 1, cards: candidates.map((card) => card.instanceId) });
+    if (answer === PENDING) return PENDING;
+    task.equipCard = candidates.find((card) => [].concat(answer).includes(card.instanceId))?.instanceId ?? candidates[0].instanceId;
+  }
+  if (options.discard > 0 && !task.paid) {
+    const others = host.cards(run.actorId, "hand").filter((card) => card.instanceId !== task.equipCard);
+    if (others.length < options.discard) return null;
+    const answer = others.length === options.discard ? others.map((card) => card.instanceId) : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Discard ${plural(options.discard, "other card")} to pay for it`, min: options.discard, max: options.discard, cards: others.map((card) => card.instanceId) });
+    if (answer === PENDING) return PENDING;
+    host.discard(run.actorId, [].concat(answer).filter((id) => others.some((card) => card.instanceId === id)).slice(0, options.discard));
+    task.paid = true;
+  }
+  // When the Hands are full, the player picks which equipped cards it replaces (any legal set).
+  const ways = host.equipWays(run.actorId, task.equipCard);
+  if (!ways.length) return null;
+  const picked = ways.length === 1 ? 0 : ask(run, task, { kind: "option", actorId: run.actorId, prompt: "Replace which equipment?", options: ways.map((way, index) => ({ index, label: way.replace.length ? `Replace ${way.names.join(" and ")}` : "Keep everything equipped" })) });
+  if (picked === PENDING) return PENDING;
+  host.equipFromHand(run, task.equipCard, (ways[picked] ?? ways[0]).replace);
+  return null;
+}
+
+/**
+ * The Market discounts a program gives this purchase as its price is worked out (the purchasePrice event), read
+ * without spending anything: each purchaseDiscount the program would reach, through conditionals whose conditions
+ * hold and whose limits are open, for a card of its type. The completed purchase hears the event again and spends them.
+ */
+export function scenePurchaseDiscounts(run, program, card) {
+  const reach = (ops) => [].concat(ops ?? []).flatMap((op) => {
+    if (!op || !conditionsPass(run, op.conditions) || !limitOpen(run, op)) return [];
+    if (op.action === "conditional" && !op.options?.procedure) return reach(op.then);
+    if (op.action === "choice" && op.options?.kind === "purchaseDiscount" && (!op.options.type || isType(card, op.options.type))) return [{ amount: op.options.amount, floor: op.options.floor, bind: op.options.bind ?? null }];
+    return [];
+  });
+  return reach(program);
+}
+
 /** A scene choice (SCENE_CHOICES); true when its follow-up (`then`) runs. */
 function sceneChoiceStep(run, op) {
   const { host } = run;
@@ -2190,6 +2342,8 @@ function sceneChoiceStep(run, op) {
     case "advanceSceneCycle": host.advanceSceneCycle(run, options.key, options.cycle); return true;
     case "claimZoneMarker": return host.claimZoneMarker(run, options.key);
     case "sceneSpeed": host.sceneSpeed(run, options.amount); return true;
+    // Heard again once the purchase is complete and paid: the discount it used is named on that purchase.
+    case "purchaseDiscount": host.notePurchaseDiscount(run, options); return true;
     default: return false;
   }
 }

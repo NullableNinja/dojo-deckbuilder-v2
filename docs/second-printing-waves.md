@@ -183,6 +183,30 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   last row (no div, i or em), with "COMBO READY" in stage gold on the dark score bar in both themes. On the phone strip
   it is a line of its own under the stats row, which clips, so status chips are no longer pushed out of sight. The
   Guarded Optimism test now delivers its draw through the real Initiate (startTurn).
+  Locations wave 3 (2026-12-07, card unlocks wave 2): the scene hears five more events (`LOCATION_EVENTS`):
+  `equipmentEquip` (an equip, with the Hands it found and left free), `equipmentExhaust` (an equipped item exhausted to
+  pay a cost), `equipmentReadied` (an actual ready by an effect), `comboComplete` (a Learned Combo's whole payoff,
+  its Attack included), `purchasePrice` (a Market purchase's price) and `consumableReturned` (a used Consumable back in
+  the Supply); "consumableResolved" is the same event as `consumableResolve`. Events printed "after the action"
+  (exhaust, ready, Combo) are queued and heard once the table is quiet (no question waiting, no Attack in progress), by
+  the Location that was current when they happened; one whose Location has left play is dropped. A Location's Market
+  discount (`modifyPurchaseCost`: N less, minimum M, of a type, named for the purchase event) is read without spending
+  anything while prices are worked out (`scenePurchaseDiscounts`), and the completed paid purchase hears
+  `purchasePrice` again, which spends its limit or first opportunity. New compositions: `readyEquipment` (optional,
+  of a type), `moveCards` from the active fighter's Equipment to hand and the optional return of an Attack after a
+  Combo (with its first opportunity), `replaceMarketCard` (discard a face-up Market card and refill its slot),
+  `registerNextAttack` (a named rider on the next Attack this Yell, so the scene can tell which Attack used it),
+  "inspect the top card and leave it or bottom-deck it", Focus "only on your own turn", and new `payCosts` shapes:
+  exhaust an Armor ("Defense Equipment"), bottom-deck an Attack from the discard pile, discard a ready equipped
+  Weapon, and "discard 1 other card to legally Equip 1 Gear" (the Gear is chosen first, then the payment, then a
+  normal hand equip with replacement asked when the Hands are full). The trials stage a Location's rare cause the way
+  a Combo's trial stages an exhausted item: a Location that answers `comboComplete` or `equipmentExhaust` gets a
+  Learned Combo in seat 0's slot (for an exhaust, the first Combo that runs and pays one) with Momentum kept topped up,
+  and one that readies an exhausted item gets one of that type exhausted in seat 0's Yell. 13 Locations: After-Hours
+  Equipment Cage, Projection Training Suite, Accreditation Stamp Room, Renovation Procurement Bay, Employee Recreation
+  Cabinet Room, Fastener Supply Counter, Equipment Locker Room, Canteen Tray-Return Conveyor, Interior Zen Atrium,
+  Under-Desk Night Exchange, No-Parking Loading Dock, Assembly-Chair Storage Room, Vending-Machine Meditation Nook:
+  539 cards run.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
 order finishes about 1.5 cards per piece. Most of the remaining work is card-specific behaviour the published models
@@ -230,8 +254,10 @@ wave 4). Switching to the redesigned starters is a separate decision.
 
 ## Not in the waves yet
 
-- **Locations**: 20 of 56 run (Locations rounds 1 and 2, with the strike-time scene events). The rest wait on their
-  own one-card resolvers and payment shapes (COVERAGE.md lists them).
+- **Locations**: 34 of 56 run (Locations rounds 1 to 3: strike-time scene events, then equips, exhausts, readies,
+  Market prices and completed Combos). The rest wait on their own one-card resolvers and payment shapes (COVERAGE.md
+  lists them); Municipal Budget Hearing Mat needs a payment made as part of a purchase (a purchase that asks a question
+  before it completes).
 - **Learned Combos**: 16 of 59 run, learned in real matches at Belt promotions and by Breakthrough and paid for with
   Momentum. 10 have no program yet: Per My Last Elbow (replays an Attack), Blitzed Expectations (bounded multi-strike),
   Blunt Force Seminar (ignore one named Armor), Breathe In, Violence Out and Hands, Feet, Repeat (a "next Attack this

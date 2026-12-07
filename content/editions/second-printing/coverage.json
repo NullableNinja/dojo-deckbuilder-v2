@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 526,
-    "blocked": 68,
+    "runs": 539,
+    "blocked": 55,
     "unprogrammed": 11,
     "locked": 41
   },
@@ -100,8 +100,8 @@
     },
     "Location": {
       "total": 56,
-      "runs": 21,
-      "blocked": 35,
+      "runs": 34,
+      "blocked": 22,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -129,11 +129,11 @@
   },
   "nextMostWanted": [
     {
-      "piece": "resolver location.v3.payCosts",
-      "cardsBlocked": 10
+      "piece": "native effect core.moveCard",
+      "cardsBlocked": 5
     },
     {
-      "piece": "native effect core.moveCard",
+      "piece": "resolver location.v3.payCosts",
       "cardsBlocked": 5
     },
     {
@@ -177,18 +177,6 @@
       "cardsBlocked": 3
     },
     {
-      "piece": "inspect from ownDeckTop",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "condition locationEvent purchasePrice",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "condition locationEvent equipmentEquip",
-      "cardsBlocked": 3
-    },
-    {
       "piece": "choice operation select from hand,playArea",
       "cardsBlocked": 2
     },
@@ -213,39 +201,11 @@
       "cardsBlocked": 2
     },
     {
-      "piece": "resolver location.v3.readyEquipment",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "condition locationEvent comboComplete",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "resolver location.v3.moveCards",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "condition purchaseUsedThisLocationDiscount",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "resolver location.v3.modifyPurchaseCost",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "condition actualStrikeHPLoss",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "resolver location.v3.registerNextAttack",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "condition equippedType",
-      "cardsBlocked": 2
-    },
-    {
       "piece": "condition firstStrikeBlocked",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "inspect from ownDeckTop",
       "cardsBlocked": 2
     },
     {
@@ -286,6 +246,46 @@
     },
     {
       "piece": "playPhysicalAttack rider onAttackDeclared grantFlow",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "playPhysicalAttack filter printedStrikeCount, printedRepeat, nestedAttackPermission",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "playPhysicalAttack rider onAttackDeclared repeatStrike",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "applyStatus option amountFrom, maxApplied",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "destroyJunk option bind, to, mandatoryPayment",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "draw amount",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "draw option amountFormula, min, max",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "choice operation select from selfStatuses",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "removeStatus amount",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "removeStatus option statusFrom, allStacks, preserveLaminateReapplicationLock",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "choice operation discardChosenArmorOnFirstHit",
       "cardsBlocked": 1
     }
   ],
@@ -359,6 +359,11 @@
       "piece": "resolver location.v3.replaceDefenseDiscard",
       "finishes": 1,
       "runnableAfter": 16
+    },
+    {
+      "piece": "resolver location.v3.costedPurchaseDiscount",
+      "finishes": 1,
+      "runnableAfter": 17
     }
   ],
   "contractExtensions": [
@@ -11541,13 +11546,8 @@
       "catalogId": "DDB-LOC-CORE-001",
       "name": "After-Hours Equipment Cage",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition exhaustWasPaidCost",
-        "condition locationEvent equipmentExhaust",
-        "gainFocus option kind, ownTurnOnly, firstOpportunity, window, requireCurrentLocation",
-        "resolver location.v3.readyEquipment"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -11578,14 +11578,8 @@
       "catalogId": "DDB-LOC-CORE-002",
       "name": "Projection Training Suite",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent comboComplete",
-        "inspect choose shape",
-        "inspect from ownDeckTop",
-        "inspect option optional",
-        "resolver location.v3.moveCards"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -11649,13 +11643,8 @@
       "catalogId": "DDB-LOC-CORE-004",
       "name": "Accreditation Stamp Room",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent purchasePrice",
-        "condition promotedThisTurn",
-        "condition purchaseUsedThisLocationDiscount",
-        "resolver location.v3.modifyPurchaseCost"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -11856,13 +11845,8 @@
       "catalogId": "DDB-LOC-CORE-010",
       "name": "Renovation Procurement Bay",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition actualStrikeHPLoss",
-        "condition eventStrikeUsedBinding",
-        "resolver location.v3.payCosts",
-        "resolver location.v3.registerNextAttack"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12057,11 +12041,8 @@
       "catalogId": "DDB-LOC-CORE-016",
       "name": "Employee Recreation Cabinet Room",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent comboComplete",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12226,13 +12207,8 @@
       "catalogId": "DDB-LOC-CORE-021",
       "name": "Fastener Supply Counter",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition equippedType",
-        "condition locationEvent equipmentEquip",
-        "resolver location.v3.equipFromHand",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12365,7 +12341,6 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition actualStrikeHPLoss",
         "condition firstStrikeBlocked",
         "condition legalLearnedComboFinishingAttackAnnounced",
         "resolver location.v3.optionalEffects"
@@ -12402,13 +12377,8 @@
       "catalogId": "DDB-LOC-CORE-026",
       "name": "Equipment Locker Room",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition equippedType",
-        "condition locationEvent equipmentEquip",
-        "gainFocus option kind, ownTurnOnly, firstOpportunity, requireCurrentLocation",
-        "resolver location.v3.moveCards"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12439,12 +12409,8 @@
       "catalogId": "DDB-LOC-CORE-027",
       "name": "Canteen Tray-Return Conveyor",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent consumableReturned",
-        "condition returnedConsumableUsedByActor",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12475,12 +12441,8 @@
       "catalogId": "DDB-LOC-CORE-028",
       "name": "Interior Zen Atrium",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition eventAttackUsedBinding",
-        "condition playedAnyAttackThisTurn",
-        "resolver location.v3.registerNextAttack"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12553,8 +12515,6 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent purchasePrice",
-        "condition purchaseUsedThisLocationDiscount",
         "resolver location.v3.costedPurchaseDiscount"
       ],
       "needs": {
@@ -12624,13 +12584,8 @@
       "catalogId": "DDB-LOC-CORE-032",
       "name": "Under-Desk Night Exchange",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent purchasePrice",
-        "condition purchaseType",
-        "resolver location.v3.modifyPurchaseCost",
-        "resolver location.v3.replaceMarketCard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12661,13 +12616,8 @@
       "catalogId": "DDB-LOC-CORE-033",
       "name": "No-Parking Loading Dock",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition equippedWeaponCount",
-        "condition freeHandsAfterEquip",
-        "condition freeHandsBeforeEquip",
-        "condition locationEvent equipmentEquip"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13269,14 +13219,8 @@
       "catalogId": "DDB-LOC-CORE-049",
       "name": "Assembly-Chair Storage Room",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition changedExhaustedToReady",
-        "condition locationEvent equipmentReadied",
-        "condition outsideInitiate",
-        "resolver location.v3.payCosts",
-        "resolver location.v3.readyEquipment"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13350,12 +13294,8 @@
       "catalogId": "DDB-LOC-CORE-051",
       "name": "Vending-Machine Meditation Nook",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition consumableActuallyUsed",
-        "condition locationEvent consumableResolved",
-        "gainFocus option kind, ownTurnOnly"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"

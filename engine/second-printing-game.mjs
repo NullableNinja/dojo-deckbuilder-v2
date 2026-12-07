@@ -25,7 +25,7 @@ import { plainProgram } from "./effect-compositions.mjs";
 import { bossHostReasons } from "./boss-procedures.mjs";
 import { fillsSlot, performStrikeProcedure } from "./strike-procedures.mjs";
 import { attackFilterAccepts, grantsAnyZone } from "./combo-programs.mjs";
-import { activationUsable, comboActivationReady, costedUseOpen, eventActionUsable, offeredUseStillPayable, choiceOptions, conditionsPass, inspectCardProgram, PENDING, playAwaitsMoreAttacks, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
+import { activationUsable, comboActivationReady, costedUseOpen, eventActionUsable, offeredUseStillPayable, choiceOptions, conditionsPass, inspectCardProgram, PENDING, playAwaitsMoreAttacks, preflightPasses, resume, runOps, runTrigger, scenePurchaseDiscounts } from "./effect-program.mjs";
 import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
 import { comboContext, evaluateRequirements } from "./combo-runtime.mjs";
 import { addMomentum, breakthroughPatterns, comboLearningRules, comboMomentumCost, draftOffers, strikeMomentum } from "./learned-combos.mjs";
@@ -542,6 +542,8 @@ export class SecondPrintingGame extends Game {
     if (!riders.length) return;
     this.sp().riders = this.sp().riders.filter((rider) => !riders.includes(rider));
     for (const rider of riders) {
+      // A rider named by its source ("an Attack using this bonus"): the scene can tell which Attack took it.
+      if (rider.binding) ((this.sp().attackBindings ??= {})[card.instanceId] ??= []).push(rider.binding);
       if (rider.power && rider.unlessZone !== zone) attacker.nextAttackPower += rider.power;
       // "Gains Flow if it is a Low Kick": the permission is consumed either way.
       if (rider.flow && (!rider.requiredZone || rider.requiredZone === zone) && (!rider.requiredTag || card.tags?.includes(rider.requiredTag))) attacker.nextAttackFlow = true;
@@ -789,11 +791,38 @@ export class SecondPrintingGame extends Game {
     if (player.hand.length > before && player.id === this.activePlayer && this.phase === "Yell") (this.sp().yellDraws ??= {})[player.id] = true;
   }
 
-  /** A Consumable use that resolved is a scene event too. */
+  /** A used Consumable returning to the Supply (the box) is a scene event: the event's card and the player who used it. */
+  returnToBox(player, card) {
+    const returned = super.returnToBox(player, card);
+    if (returned && card?.subtype === "Consumable") this.locationEvent("consumableReturned", player, { eventCard: card, consumableUser: player.id });
+    return returned;
+  }
+
+  /** A Consumable use that resolved is a scene event too, and so is an equip (with the Hands it found and left free). */
   resolvePlayedCard(player, card, options = {}) {
+    const freeHandsBefore = this.freeHands(player);
     const result = super.resolvePlayedCard(player, card, options);
-    if (result !== null && card?.subtype === "Consumable") this.locationEvent("consumableResolve", player, { eventCard: card });
+    if (result !== null && card?.subtype === "Consumable") this.locationEvent("consumableResolve", player, { eventCard: card, consumableUsed: true });
+    if (result !== null && player.equipment.includes(card)) this.locationEvent("equipmentEquip", player, { eventCard: card, freeHandsBefore, freeHandsAfter: this.freeHands(player) });
     return result;
+  }
+
+  /** The Hands of this player's active fighter that no equipped card occupies. */
+  freeHands(player) { return Math.max(0, Number(this.definition.equipment?.weaponHands?.capacity ?? 2) - this.handsOccupied(player)); }
+
+  /** Can this card be equipped from hand now, as a normal hand equip (slots, Hands and replacement respected)? */
+  canEquipFromHand(player, card) {
+    return Boolean(card) && player.hand.includes(card) && ["Weapon", "Gear", "Defense Equipment"].includes(card.subtype) && !player.noEquipThisTurn && this.canPlayCard(player, card) && this.equipReplacementOptions(player, card).length > 0;
+  }
+
+  /** An equipped card back to its owner's hand, keeping its instance and condition (its durability state travels with
+   * the instance); in hand it is no longer ready or exhausted. */
+  returnEquipmentToHand(player, card) {
+    if (!player.equipment.includes(card)) return false;
+    if (this.equipmentIsExhausted(player, card)) this.setEquipmentReady(player, card, true);
+    this.moveCard(player, card, "hand");
+    this.emit({ type: "equipment-returned", player: player.id, card: card.catalogId });
+    return true;
   }
 
   // ---------- Market discounts ----------
@@ -807,7 +836,24 @@ export class SecondPrintingGame extends Game {
   }
 
   purchasePlan(player, card) {
-    return this.withSurcharges(player, this.discountedPlan(player, card));
+    return this.withSurcharges(player, this.withSceneDiscounts(player, card, this.discountedPlan(player, card)));
+  }
+
+  /** "Your Market purchase here costs N less, minimum M": the current Location's discounts for this Market card (the
+   * purchasePrice event, read without spending anything). Each one names itself on the plan when it lowers the price. */
+  withSceneDiscounts(player, card, plan) {
+    const location = this.currentLocation;
+    const program = this.program(location);
+    if (!program || !card || !this.market.includes(card) || !Number.isFinite(plan.price)) return plan;
+    const run = this.runFor(player, location, "passive", this.sceneContext(player, location, "purchasePrice", { eventCard: card }));
+    let { price } = plan;
+    const used = [];
+    for (const discount of scenePurchaseDiscounts(run, program, card)) {
+      if (price <= discount.floor) continue;
+      price = Math.max(discount.floor, price - discount.amount);
+      used.push(discount.bind);
+    }
+    return used.length ? { ...plan, price, sceneDiscounts: used } : plan;
   }
 
   discountedPlan(player, card) {
@@ -845,8 +891,11 @@ export class SecondPrintingGame extends Game {
     if (bought && plan.spDiscount) this.sp().discounts = this.sp().discounts.filter((entry) => entry !== plan.spDiscount);
     // Paying the surcharge removes it.
     if (bought && plan.spSurcharges) this.sp().surcharges = this.sp().surcharges.filter((entry) => !plan.spSurcharges.some((paid) => paid.player === entry.player && paid.catalogId === entry.catalogId));
-    // After the purchase and the Market's refill, the current Location hears it (the bought card is the event's card).
-    if (bought) this.locationEvent("purchase", player, { eventCard: card });
+    // A completed paid purchase spends the Location discounts its price was worked out with (they hear it again).
+    if (bought && plan.price > 0) this.locationEvent("purchasePrice", player, { eventCard: card, purchaseCompleted: true, sceneDiscounts: plan.sceneDiscounts ?? [] });
+    // After the purchase and the Market's refill, the current Location hears it (the bought card is the event's card,
+    // with the Location discounts it used by name).
+    if (bought) this.locationEvent("purchase", player, { eventCard: card, sceneDiscounts: (plan.sceneDiscounts ?? []).filter(Boolean) });
     return bought;
   }
 
@@ -1022,6 +1071,26 @@ export class SecondPrintingGame extends Game {
     this.emit({ type: "scene-exit-requested", location: this.currentLocation?.catalogId ?? null });
   }
 
+  /** Nothing is left of the current action: no question waits, no Attack is in progress. */
+  tableQuiet() { return this.winner === null && !this.pendingChoice && !this.choiceQueue.length && !this.combat && !this.declaredAttack && !this.sp().attack; }
+
+  /** A scene event heard only once the action that caused it is over ("after the cost-paying action", "after the
+   * Combo's whole payoff"): it belongs to the Location current when it happened. */
+  queueSceneEvent(event, player, context = {}) {
+    if (!this.currentLocation || !player) return;
+    (this.sp().sceneQueue ??= []).push({ event, playerId: player.id, locationId: this.currentLocation.instanceId, context });
+  }
+
+  /** Once the table is quiet, the queued scene events are heard in order (one that asks a question waits for it);
+   * an event whose Location has left play is dropped. */
+  settleSceneEvents() {
+    const queue = this.sp().sceneQueue ?? [];
+    while (queue.length && this.tableQuiet()) {
+      const { event, playerId, locationId, context } = queue.shift();
+      if (this.currentLocation?.instanceId === locationId) this.locationEvent(event, this.players[playerId], context);
+    }
+  }
+
   /** The requested Scene Change happens once nothing is left of the action that caused it (choices, an Attack). */
   settleSceneExit() {
     if (!this.sp().sceneExitPending || this.winner !== null || this.pendingChoice || this.choiceQueue.length || this.combat || this.declaredAttack || this.sp().attack) return;
@@ -1116,6 +1185,8 @@ export class SecondPrintingGame extends Game {
     this.checkBeltExam(player);
     const outcome = runTrigger(this.runFor(player, combo, "activate", { attackCard: null }), this.program(combo), "activate");
     if (!outcome.done) this.queueProgramChoice(outcome.continuation);
+    // "After completing a Learned Combo": heard once its whole payoff (its choices, the Attack it played) is over.
+    this.queueSceneEvent("comboComplete", player, { eventCard: combo });
     return true;
   }
 
@@ -1124,6 +1195,7 @@ export class SecondPrintingGame extends Game {
   /** Each Belt promotion offers a free draft of Combos from the supply. */
   promote(player) {
     const promoted = super.promote(player);
+    if (promoted) (this.sp().promoted ??= {})[player.id] = `${this.round}:${this.turns}`;
     if (promoted && this.comboRules?.draft && this.winner === null) this.offerComboDraft(player, draftOffers(this.comboSupply(), this.comboRules.draft.offers, this.rng), "promotion");
     return promoted;
   }
@@ -1376,7 +1448,7 @@ export class SecondPrintingGame extends Game {
     const player = this.players[continuation.actorId];
     const options = request.kind === "option"
       ? request.options.map((option) => ({ id: `option:${option.index}`, label: option.label }))
-      : [...request.cards.map((id) => ({ id, label: this.cardByInstance(player.id, id)?.name ?? this.lookedCard(player, id)?.name ?? id })), ...((request.picked?.length ?? 0) >= request.min ? [{ id: "done", label: "Done" }] : [])];
+      : [...request.cards.map((id) => ({ id, label: this.choiceCard(player, id)?.name ?? id })), ...((request.picked?.length ?? 0) >= request.min ? [{ id: "done", label: "Done" }] : [])];
     const asker = this.choiceAsker(player, continuation);
     this.offerChoice({ kind: "sp-program", playerId: player.id, prompt: asker ? `${asker}: ${request.prompt}` : request.prompt, continuation, options });
   }
@@ -1394,6 +1466,10 @@ export class SecondPrintingGame extends Game {
   seatHolding(instanceId) { return instanceId ? this.players.find((seat) => this.findInstance(seat, instanceId)) ?? null : null; }
 
   lookedCard(player, id) { return player.spLooked?.find((card) => card.instanceId === id) ?? null; }
+
+  /** A card a program choice offers: one of the player's own (equipment included), one they looked at, or a face-up
+   * Market card. */
+  choiceCard(player, id) { return this.findInstance(player, id) ?? this.lookedCard(player, id) ?? this.market.find((card) => card.instanceId === id) ?? null; }
 
   resolveChoiceInner(choice) {
     const pending = this.pendingChoice;
@@ -1525,6 +1601,7 @@ export class SecondPrintingGame extends Game {
     const yell = action?.type === "activate-equipment" && this.yellActivations(player).some((legal) => legal.cardId === action.cardId);
     const result = yell ? this.activateEquipment(player, player.equipment.find((card) => card.instanceId === action.cardId)) : super.applyAction(action);
     this.settleWear();
+    this.settleSceneEvents();
     this.settleSceneExit();
     this.settleBreakthroughs();
     return result;
@@ -1538,6 +1615,7 @@ export class SecondPrintingGame extends Game {
     this.sp().action += 1;
     const result = super.resolveChoice(choice);
     this.settleWear();
+    this.settleSceneEvents();
     this.settleSceneExit();
     this.settleBreakthroughs();
     return result;
@@ -1697,6 +1775,8 @@ export class SecondPrintingGame extends Game {
         const card = game.findInstance(player, run.sourceId);
         if (!card || !player.equipment.includes(card) || game.equipmentIsExhausted(player, card)) return false;
         game.setEquipmentReady(player, card, false); game.markUse(player, card);
+        // "Exhaust this: ..." is the item paying its own cost.
+        game.queueSceneEvent("equipmentExhaust", player, { eventCard: card, paidCost: true });
         return true;
       },
       destroySource: (run) => { const player = seat(run.actorId); const card = game.findInstance(player, run.sourceId); if (card) { game.withdrawContribution(run, card); player.equipment = player.equipment.filter((entry) => entry !== card); game.destroyCard(player, card); } },
@@ -1870,11 +1950,7 @@ export class SecondPrintingGame extends Game {
         const card = player.equipment.find((entry) => entry.instanceId === instanceId);
         if (!card) return 0;
         const hands = game.handsOccupiedBy(card);
-        // Back in hand it is no longer equipment, ready or exhausted (its durability state travels with the instance).
-        if (game.equipmentIsExhausted(player, card)) game.setEquipmentReady(player, card, true);
-        player.equipment = player.equipment.filter((entry) => entry !== card);
-        player.played = player.played.filter((entry) => entry !== card);
-        player.hand.push(card);
+        game.returnEquipmentToHand(player, card);
         return hands;
       },
       /** Hold effects for the incoming strike a Reaction answered: when it is Blocked, or once it has resolved. */
@@ -1920,11 +1996,14 @@ export class SecondPrintingGame extends Game {
       turnBegunThisRound: (id) => { const at = game.turnOrder.indexOf(id); return game.phase !== "Honor" && at >= 0 && at <= game.turnOrderPosition; },
       cleansedThisTurn: (id) => Boolean(game.sp().cleansed[id]),
       /** Exhausted, unbroken equipped items. */
-      exhaustedItems: (id) => (seat(id)?.equipment ?? []).filter((card) => game.equipmentIsExhausted(seat(id), card) && !game.wear.isBroken(game, card)),
-      /** Ready an exhausted item: its condition and its use limits stay as they are. */
+      exhaustedItems: (id, type) => (seat(id)?.equipment ?? []).filter((card) => game.equipmentIsExhausted(seat(id), card) && !game.wear.isBroken(game, card) && (!type || card.subtype === type || card.designType === type)),
+      /** Ready an exhausted item: its condition and its use limits stay as they are. The scene hears an actual ready once
+       * the action is over. */
       readyItem: (id, instanceId) => {
         const card = seat(id)?.equipment.find((entry) => entry.instanceId === instanceId);
-        if (card) game.setEquipmentReady(seat(id), card, true);
+        if (!card || !game.equipmentIsExhausted(seat(id), card)) return;
+        game.setEquipmentReady(seat(id), card, true);
+        game.queueSceneEvent("equipmentReadied", seat(id), { eventCard: card, changedExhaustedToReady: true });
       },
       /** Ready, unbroken equipped items of a type (any type when none is named). */
       readyItems: (id, type) => (seat(id)?.equipment ?? []).filter((card) => !game.equipmentIsExhausted(seat(id), card) && !game.wear.isBroken(game, card) && (!type || card.subtype === type || card.designType === type)),
@@ -1935,6 +2014,7 @@ export class SecondPrintingGame extends Game {
         if (!card || game.equipmentIsExhausted(player, card)) return false;
         game.setEquipmentReady(player, card, false);
         if (wears) game.markUse(player, card);
+        game.queueSceneEvent("equipmentExhaust", player, { eventCard: card, paidCost: true });
         return true;
       },
       revealHand: (run, ids) => game.emit({ type: "cards-revealed", player: run.actorId, cards: ids.map((id) => game.cardByInstance(run.actorId, id)?.catalogId ?? id), source: run.catalogId }),
@@ -1943,7 +2023,38 @@ export class SecondPrintingGame extends Game {
       /** Whether applying a status now would take (Laminate's reapplication lock refuses it). */
       statusApplicable: (id, name) => statusName(game.statusRules, name) !== "Laminate" || game.sp().ledger.honor >= (game.sp().ledger.seats[id]?.laminateLockedUntilHonor ?? 0),
       returnToHand: (id, ids) => { const player = seat(id); for (const instanceId of ids) { const card = player.discard.find((entry) => entry.instanceId === instanceId); if (card) { player.discard.splice(player.discard.indexOf(card), 1); player.hand.push(card); } } },
-      freeHands: (id) => Math.max(0, Number(game.definition.equipment?.weaponHands?.capacity ?? 2) - game.handsOccupied(seat(id))),
+      freeHands: (id) => game.freeHands(seat(id)),
+      promotedThisTurn: (id) => game.sp().promoted?.[id] === `${game.round}:${game.turns}`,
+      canEquipFromHand: (id, instanceId) => game.canEquipFromHand(seat(id), seat(id)?.hand.find((card) => card.instanceId === instanceId)),
+      /** The ways this hand card can be equipped: the equipped cards each would replace (none when it fits). */
+      equipWays: (id, instanceId) => {
+        const player = seat(id);
+        const card = player?.hand.find((entry) => entry.instanceId === instanceId);
+        return card ? game.equipReplacementOptions(player, card).map((ids) => ({ replace: ids, names: ids.map((replaced) => game.findInstance(player, replaced)?.name ?? replaced) })) : [];
+      },
+      /** Equip a hand card as a normal hand equip (its printed Focus, its equip effects; the replaced cards go first). */
+      equipFromHand: (run, instanceId, replaceCardIds = []) => {
+        const player = seat(run.actorId);
+        const card = player.hand.find((entry) => entry.instanceId === instanceId);
+        return Boolean(card) && game.canEquipFromHand(player, card) && game.resolvePlayedCard(player, card, { replaceCardIds }) !== null;
+      },
+      returnEquipmentToHand: (run, instanceId) => { const player = seat(run.actorId); const card = player.equipment.find((entry) => entry.instanceId === instanceId); if (card) { game.withdrawContribution(run, card); game.returnEquipmentToHand(player, card); } },
+      marketCards: () => [...game.market],
+      attackUsedBinding: (run, key) => (game.sp().attackBindings?.[run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId] ?? []).includes(key),
+      /** Discard an equipped item as a payment (what it gave the current strike is taken back first). */
+      discardEquipment: (run, instanceId) => {
+        const player = seat(run.actorId);
+        const card = player.equipment.find((entry) => entry.instanceId === instanceId);
+        if (!card) return;
+        game.withdrawContribution(run, card);
+        game.discardCard(player, card);
+      },
+      replaceMarketCard: (run, instanceId) => game.replaceRevealedCard(seat(run.actorId), { kind: "market", cardId: instanceId }),
+      /** A completed purchase spends the Location discount it was priced with (purchaseDiscount, purchasePrice); the log
+       * names it when it lowered that price. */
+      notePurchaseDiscount: (run, discount) => {
+        if ((run.ctx.sceneDiscounts ?? []).includes(discount.bind ?? null)) game.emitSceneEvent("scene-discount", { player: run.actorId, amount: discount.amount, card: run.ctx.eventCard?.catalogId ?? null });
+      },
       occupiedHands: (id) => game.handsOccupied(seat(id)),
       /** A strike procedure (engine/strike-procedures.mjs): the game performs it. */
       performProcedure: (run, options) => performStrikeProcedure(game, run, options),

@@ -71,7 +71,7 @@ function stage(game, card) {
 /** Stack copies of the card for seat 0: some in hand, some on top of the deck (a Location is staged as the scene, and a
  * Learned Combo takes seat 0's Combo slot). */
 function stack(game, card) {
-  if (card.cardType === "Location") { stage(game, card); return; }
+  if (card.cardType === "Location") { stage(game, card); const combo = sceneCombo(game, game.program?.(card)); if (combo) game.slotLearnedCombo(0, combo); return; }
   if (card.subtype === "Learned Combo") { game.slotLearnedCombo(0, card); refillMomentum(game, card); return; }
   const player = game.players[0];
   for (let copy = 0; copy < COPIES_IN_HAND; copy += 1) player.hand.push(game.cardInstance(card));
@@ -87,17 +87,31 @@ function refillMomentum(game, card) {
 }
 
 /**
- * A Combo that readies an exhausted item needs one exhausted in its own Yell, which only a few cards do (an Armor paid
+ * A Combo (or a Location) that readies an exhausted item needs one exhausted, which only a few cards do (an Armor paid
  * for a scene, another Combo). Like a Location staged as the scene, its trial stages that state: at the start of seat
- * 0's Yell, its first equipped item is exhausted, as if it had been used earlier this Yell.
+ * 0's Yell, its first equipped item of the type the card reads is exhausted, as if it had been used earlier this Yell.
  */
-const readsExhaustedItems = (program) => programOperations(program).some((op) => op.options?.exhausted === true);
-function stageExhaustedItem(game, staged) {
+const exhaustedItemReads = (program) => programOperations(program).filter((op) => op.options?.exhausted === true);
+function stageExhaustedItem(game, staged, reads) {
   const seat = game.players[0];
   const key = `${game.round}:${game.turns}`;
-  if (game.phase !== "Yell" || game.activePlayer !== 0 || game.pendingChoice || staged.has(key) || !seat.equipment.length || seat.exhaustedEquipment.length) return;
+  const item = seat.equipment.find((card) => reads.some((op) => !op.options.type || card.subtype === op.options.type || card.designType === op.options.type));
+  if (game.phase !== "Yell" || game.activePlayer !== 0 || game.pendingChoice || staged.has(key) || !item || seat.exhaustedEquipment.length) return;
   staged.add(key);
-  game.setEquipmentReady(seat, seat.equipment[0], false);
+  game.setEquipmentReady(seat, item, false);
+}
+
+/**
+ * A Location that answers an event only a few cards cause stages that cause, the same way: a completed Learned Combo
+ * (comboComplete) or an Equipment exhaust cost (equipmentExhaust) needs a Learned Combo in seat 0's slot, with its
+ * Momentum kept topped up; for an exhaust cost, the first Combo that runs and pays one. Null for any other Location.
+ */
+const answersEvent = (program, event) => programOperations(program).some((op) => (op.conditions ?? []).some((condition) => condition.kind === "locationEvent" && condition.value === event));
+function sceneCombo(game, program) {
+  const exhausts = answersEvent(program, "equipmentExhaust");
+  if (!exhausts && !answersEvent(program, "comboComplete")) return null;
+  const combos = game.data.cards.filter((card) => card.subtype === "Learned Combo" && game.program?.(card));
+  return combos.find((card) => !exhausts || programOperations(game.program(card)).some((op) => op.options?.operation === "exhaustChosenEquipmentAsCost")) ?? null;
 }
 
 /** The staged Location acted on an event during the last decision (engine event "scene-effect"). */
@@ -110,8 +124,8 @@ export function trialMatch(createGame, card, seed) {
   const policies = [trialPolicy(card.catalogId, difficultyPolicy("master"), seed), difficultyPolicy("master")];
   const mine = usesCard(card.catalogId);
   const result = { seed, plays: 0, steps: 0, finished: false, error: null, invariant: null, stuck: null };
-  const combo = card.subtype === "Learned Combo";
-  const stagesExhaustion = combo && readsExhaustedItems(game.program?.(card));
+  const combo = card.subtype === "Learned Combo" ? card : card.cardType === "Location" ? sceneCombo(game, game.program?.(card)) : null;
+  const reads = card.subtype === "Learned Combo" || card.cardType === "Location" ? exhaustedItemReads(game.program?.(card)) : [];
   const staged = new Set();
   try {
     for (; result.steps < STEP_BUDGET && game.winner === null; result.steps += 1) {
@@ -121,8 +135,8 @@ export function trialMatch(createGame, card, seed) {
       // A question the card's own program asks (a Location's "pay to ..." after a purchase) is a use of the card.
       const asked = game.pendingChoice?.continuation?.catalogId === card.catalogId;
       const eventsBefore = game.events.length;
-      if (combo) refillMomentum(game, card);
-      if (stagesExhaustion) stageExhaustedItem(game, staged);
+      if (combo) refillMomentum(game, combo);
+      if (reads.length) stageExhaustedItem(game, staged, reads);
       const decision = decide(game, policies[seat] ?? policies[1]);
       if (!decision) { result.stuck = game.pendingChoice ? `choice ${game.pendingChoice.kind}` : `no accepted action in ${game.phase}`; break; }
       if (seat === 0 && (mine(decision.action?.cardId) || mine(decision.optionId) || (asked && card.cardType === "Location"))) result.plays += 1;

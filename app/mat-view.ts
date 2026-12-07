@@ -225,6 +225,9 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
       case "attack-spent": return `${possessive(event.attacker).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.card)} finds nobody there: ${name(event.defender)} ${verb(event.defender, "are", "is")} untargetable.`;
       case "unsupported-effect": return `${cardName(event.card)}: part of this effect is not automated yet.`;
       case "cards-revealed": return `${cardName(event.source)}: ${name(event.player)} ${verb(event.player, "reveal", "reveals")} ${revealedList((Array.isArray(event.cards) ? event.cards : []).map(cardName))}.`;
+      case "scene-discount": return `${placeName(event)}: ${possessive(event.player)} ${cardName(event.card)} costs ${event.amount} less Focus.`;
+      case "equipment-returned": return `${name(event.player)} ${verb(event.player, "take", "takes")} ${cardName(event.card)} back to hand.`;
+      case "reveal-replaced": return event.kind === "market" ? `${name(event.player)} ${verb(event.player, "discard", "discards")} ${cardName(event.card)} from the Market; its slot refills.` : null;
       case "purchase-surcharge": return `${cardName(event.card)}: ${possessive(event.player)} next paid Market purchase this round costs ${event.amount} more Focus.`;
       case "fighter-restricted": return restrictionLine(cardName(event.source), name(event.player), event.actions);
       default: return null;

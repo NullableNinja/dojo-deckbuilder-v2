@@ -3075,8 +3075,10 @@ export class Game {
     }
     if (pending.kind === "discard-or-destroy") {
       const player = this.players[pending.playerId]; const card = player.discard.find((candidate) => candidate.instanceId === pending.cardId);
-      if (!card) return false;
+      if (!pending.options.some((option) => option.id === selected)) return false;
       this.pendingChoice = null;
+      // The Junk may have left the discard pile since it was asked about (a draw that reshuffled it): nothing to destroy.
+      if (!card) return true;
       if (selected === "destroy") { this.destroyCard(player, card); this.characterEvent(player, "junkDestroyed", { card }); }
       return true;
     }
