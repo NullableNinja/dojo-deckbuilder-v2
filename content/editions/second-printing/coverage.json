@@ -177,6 +177,10 @@
       "cardsBlocked": 3
     },
     {
+      "piece": "Boss Defense onBlock: the Boss host does not run it yet",
+      "cardsBlocked": 3
+    },
+    {
       "piece": "modifyAttackPower strike each",
       "cardsBlocked": 3
     },
@@ -282,10 +286,6 @@
     },
     {
       "piece": "choice operation select from equipped",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "combo window Own Ascend, between completely resolved purchases",
       "cardsBlocked": 2
     }
   ],
@@ -3549,7 +3549,8 @@
       "status": "blocked",
       "blockers": [
         "condition eventIsAttackConsumingSourceBossGuard",
-        "procedure armNextBossAttackPower"
+        "procedure armNextBossAttackPower",
+        "Boss Defense onBlock: the Boss host does not run it yet"
       ],
       "needs": {
         "triggers": [
@@ -3577,7 +3578,8 @@
       "blockers": [
         "condition sourceIsFaceUpBossGuard",
         "modifyAttackPower option duration",
-        "modifyAttackPower strike each"
+        "modifyAttackPower strike each",
+        "Boss Defense passive: the Boss host does not run it yet"
       ],
       "needs": {
         "triggers": [
@@ -3606,7 +3608,8 @@
       "blockers": [
         "condition eventIsAttackConsumingSourceBossGuard",
         "loseHP option targetFighter, oncePerWholeAttack",
-        "native effect combat.dealDamage"
+        "native effect combat.dealDamage",
+        "Boss Defense onBlock: the Boss host does not run it yet"
       ],
       "needs": {
         "triggers": [
@@ -3635,7 +3638,8 @@
       "status": "blocked",
       "blockers": [
         "condition sourceIsMatchingBossGuardForEventAttack",
-        "modifyAttackPower option eventAttack"
+        "modifyAttackPower option eventAttack",
+        "Boss Defense onAttackDeclared: the Boss host does not run it yet"
       ],
       "needs": {
         "triggers": [
@@ -3665,7 +3669,8 @@
       "status": "blocked",
       "blockers": [
         "condition eventIsAttackConsumingSourceBossGuard",
-        "removeStatus option targetFighter, oncePerWholeAttack"
+        "removeStatus option targetFighter, oncePerWholeAttack",
+        "Boss Defense onBlock: the Boss host does not run it yet"
       ],
       "needs": {
         "triggers": [
@@ -3696,7 +3701,8 @@
       "status": "blocked",
       "blockers": [
         "condition sourceReplacedAsFaceUpBossGuardByNewBossDefense",
-        "heal option cap"
+        "heal option cap",
+        "Boss Defense afterResolve: the Boss host does not run it yet"
       ],
       "needs": {
         "triggers": [

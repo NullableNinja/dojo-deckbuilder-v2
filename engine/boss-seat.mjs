@@ -33,8 +33,10 @@ export const BOSS_EVENTS = Object.freeze({
   equipmentReadied: "equipmentReadied",
 });
 
+/** A stage's Stage Fit word, matched literally whatever characters the ladder data gives it. */
+const literal = (text) => String(text).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Does a Boss Profile's printed Stage Fit ("Stage Fit: Rival or Mini-Boss.") name this stage? */
-export const stageFits = (profile, stage) => new RegExp(`Stage Fit:[^.]*\\b${stage.stageFit}\\b`, "i").test(profile.rulesText ?? "");
+export const stageFits = (profile, stage) => new RegExp(`Stage Fit:[^.]*\\b${literal(stage.stageFit)}\\b`, "i").test(profile.rulesText ?? "");
 
 export function withBossSeat(Base, printing) {
   return class BossSeatGame extends Base {

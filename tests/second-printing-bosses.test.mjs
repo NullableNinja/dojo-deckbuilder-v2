@@ -49,6 +49,20 @@ test("the three Stage cards and the Boss host's procedures run; a Stage card in 
   for (const id of [...fixture.defenses, ...fixture.techniques, ...fixture.profiles]) assert.ok(data.byId.has(id), `${id} is dealt`);
 });
 
+test("a Boss piece with an operation the host never reaches is not dealt, and says why", () => {
+  const programs = structuredClone(fixture.pack.programs);
+  const [defense] = fixture.defenses; const [technique] = fixture.techniques; const [profile] = fixture.profiles;
+  programs[defense].push({ trigger: "onBlock", action: "heal", target: "self", amount: 1 });
+  programs[technique].push({ trigger: "onHit", action: "heal", target: "self", amount: 1 });
+  programs[profile].push({ trigger: "onHide", action: "heal", target: "self", amount: 1 });
+  const dealt = createSecondPrintingData(base, { ...fixture.pack, programs });
+  const why = (id) => dealt.secondPrinting.support.find((entry) => entry.catalogId === id).reasons;
+  assert.deepEqual(why(defense), ["Boss Defense onBlock: the Boss host does not run it yet"]);
+  assert.deepEqual(why(technique), ["Boss Technique onHit: the Boss host does not run it yet"]);
+  assert.deepEqual(why(profile), ["Boss Profile onHide: the Boss host does not run it yet"]);
+  for (const id of [defense, technique, profile]) assert.ok(!dealt.byId.has(id), id);
+});
+
 test("readiness: today's Second Printing cannot deal a Boss fight yet, and says why; the fixture can", () => {
   const reasons = bossReadiness(real);
   for (const stage of LADDER.stages) assert.ok(reasons.includes(`${stage.title}: no Boss Profile that runs fits this stage`), stage.title);
@@ -261,14 +275,21 @@ test("a revealed Technique runs its program with the Boss as actor and the plann
 
 test("a Boss Attack goes through the Second Printing strike pipeline and runs its own program", () => {
   const fan = real.cards.find((card) => card.subtype === "Boss Attack");
-  const strike = (catalogId) => {
+  const guarded = data.cards.find((card) => card.subtype === "Starter" && Number(card.stats?.Guard) > 0 && !data.secondPrinting.programs.get(card.catalogId));
+  const strike = (catalogId, { defend = false } = {}) => {
     const game = withoutScenes(newGame({ seed: 15, bossProfiles: [fixture.profiles[1]] }));
+    const [player] = game.humans();
     const attack = instance(game, catalogId); game.boss.hand.push(attack);
-    return game.resolveAttack(game.boss, game.humans()[0], attack, { zone: "High" });
+    const defenseCard = defend ? instance(game, guarded.catalogId) : undefined;
+    if (defenseCard) player.hand.push(defenseCard);
+    return game.resolveAttack(game.boss, player, attack, { zone: "High", defenseCard });
   };
   const plain = fixture.attacks.find((id) => data.byId.get(id).stats["Attack Power"] === fan.stats["Attack Power"]);
-  // The running Boss Attack prints "If no Defense card is played, this strike gets -1 Power".
+  // The running Boss Attack prints "If a Defense card is played against this strike, it gets -1 Guard (floor 0);
+  // otherwise this strike gets -1 Power".
   assert.equal(strike(fan.catalogId).attack, strike(plain).attack - 1);
+  assert.equal(strike(fan.catalogId, { defend: true }).attack, strike(plain, { defend: true }).attack, "a played Defense keeps the Power");
+  assert.equal(strike(fan.catalogId, { defend: true }).block, strike(plain, { defend: true }).block - 1, "and its Guard drops by 1");
 });
 
 test("the Profile's Boss Rule joins the Boss's own strikes and hears the table's strikes", () => {
@@ -301,4 +322,61 @@ test("statuses can land on the Boss; the Boss gains no Momentum, no Combo draft,
   assert.equal(boss.hand.length, 0, "the Boss never draws");
   for (const type of ["momentum", "combo-draft", "combo-breakthrough", "combo-learned"]) assert.ok(!result.events.some((event) => event.type === type && event.player === boss.id), type);
   assert.ok(result.events.some((event) => event.type === "status" && event.player === boss.id), "the Boss's statuses are reported");
+});
+
+// ---- A different Boss is a data change ----
+/**
+ * A Boss the code has never seen, described only by data: a two-stage ladder with its own stage ids, titles and Stage
+ * Fit words, its own Stage cards (copies of the printed Stage card program with other numbers), a smaller shared
+ * Arsenal and Profiles that fit only the new stages.
+ */
+function otherBossData() {
+  const size = 20;
+  const other = withFixtureBoss(pack, { size, running });
+  const template = pack.cards.find((card) => card.catalogId === LADDER.stages[0].stageCard);
+  const stageCard = (catalogId, name, stageStats) => {
+    const program = structuredClone(pack.programs[template.catalogId]);
+    Object.assign(program[0].options.stageStats, stageStats);
+    return { card: { ...structuredClone(template), catalogId, id: catalogId.toLowerCase(), name }, program };
+  };
+  const stages = [
+    stageCard("FIX-BST-1", "Intern Review", { hp: 18, coopHp: 26, attackBonus: 1, attacksPerTurn: 1, coopAttacksPerRound: 1, enrageThreshold: null, enragedAttacksPerTurn: null }),
+    stageCard("FIX-BST-2", "Manager Review", { hp: 27, coopHp: 39, attackBonus: 3, attacksPerTurn: 1, coopAttacksPerRound: 2, enrageThreshold: 9, enragedAttacksPerTurn: 2 }),
+  ];
+  const cards = other.pack.cards.map((card) => other.profiles.includes(card.catalogId) ? { ...card, rulesText: "Stage Fit: Intern or Manager. A fixture Boss Rule." } : card);
+  const programs = { ...other.pack.programs };
+  for (const { card, program } of stages) { cards.push(card); programs[card.catalogId] = program; }
+  const definition = structuredClone(base.definition);
+  const ladder = ladderOf(definition);
+  ladder.stages = [{ id: "intern", title: "Intern", stageCard: "FIX-BST-1", stageFit: "Intern" }, { id: "manager", title: "Manager", stageCard: "FIX-BST-2", stageFit: "Manager" }];
+  ladder.arsenal.size = size;
+  return createSecondPrintingData({ ...base, definition }, { ...other.pack, cards, programs });
+}
+
+test("a different Boss described only by data (its own ladder, Stage cards, Arsenal size and Profiles) plays with no code change", () => {
+  const other = otherBossData();
+  assert.deepEqual(bossReadiness(other), []);
+  const start = (config = {}) => new SecondPrintingBossGame(other, { seed: 21, mode: "dojo-drama", ...config });
+  const solo = start();
+  assert.deepEqual(solo.stages.map((stage) => stage.id), ["intern", "manager"]);
+  assert.equal(solo.boss.arsenal.length, 20);
+  assert.equal(solo.boss.maxHp, 18);
+  assert.equal(solo.boss.atk, Number(solo.bossProfiles[0].stats.ATK) + 1);
+  solo.loadStage(1); solo.boss.hp = 10;
+  assert.equal(solo.bossAttacksAllowed(), 1);
+  solo.boss.hp = 9;
+  assert.equal(solo.bossAttacksAllowed(), 2, "Enraged at the new Stage card's threshold");
+  assert.equal(start({ players: 2 }).boss.maxHp, 26);
+  assert.deepEqual(start({ stagePlan: ["manager"] }).stages.map((stage) => stage.id), ["manager"]);
+  for (const players of [1, 2]) {
+    const run = () => start({ players }).run({ policy: baselinePolicy, maxSteps: 100000 });
+    const result = run();
+    assert.notEqual(result.winner, null, `${players} player(s) finishes`);
+    assert.deepEqual(result.invariantFailures ?? [], []);
+    assert.ok(result.events.filter((event) => event.type === "boss-stage").every((event) => ["intern", "manager"].includes(event.stage)));
+    assert.equal(JSON.stringify(run().events), JSON.stringify(result.events), "the same on every run");
+  }
+  // A ladder stage no Profile fits is refused by Stage Fit alone, whatever the stage is called.
+  const unfitted = otherBossData(); ladderOf(unfitted.definition).stages[1].stageFit = "Director";
+  assert.ok(bossReadiness(unfitted).includes("Manager: no Boss Profile that runs fits this stage"));
 });

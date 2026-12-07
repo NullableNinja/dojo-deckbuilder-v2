@@ -197,7 +197,7 @@ uses them.
     `bossGuardPlaced`), not a `placeGuard` rule. `guardAgainst` takes `(game, card, zone)`.
   - `coreBossGuardDamageReduction` is registered too (the fixture's Boss Guard needs it); the six Boss Defenses still
     wait for their riders (step 2). A Boss Defense's own program is not run when it is placed yet: only its Boss Guard is
-    read.
+    read, and a Boss Defense that prints any other operation is not dealt (see Review below).
   - The Profile hears: the Boss's own strike (passive and onAttackDeclared, in that strike's context); every other
     fighter's strike as it is declared (a new `attackDeclared` seam in `SecondPrintingGame`); every resolved strike
     (onHit or onBlock, then afterResolve); and the seat's other events (afterResolve). What a Profile does to *another*
@@ -205,10 +205,22 @@ uses them.
   - The Boss never draws (shared seat: a Rush Order on the Boss draws nothing). A status that expires at a Hide stays on
     the Boss until it is removed or ticks out, until question 1 is answered.
   - The browser's runtime pack (`runtime.json`) still leaves Boss pieces out; step 3 adds them with the session plumbing.
-- **Found while building.** *Ceiling-Fan Incident*'s "a Defense card played against this strike gets -1 Guard" is worked
-  out but not applied: an Attack's `onDefenseDeclared` program runs where its Attack Power is final, after the strike has
-  already counted the Attack's Guard changes. Its "-1 Power if no Defense card is played" half works. It is the only card
-  that prints this pattern today. The fix is a strike-pipeline seam, not a boss change, so it is left as a follow-up.
+- **Found while building, fixed in review.** *Ceiling-Fan Incident*'s "a Defense card played against this strike gets
+  -1 Guard" was worked out but not applied: an Attack's `onDefenseDeclared` program runs where its Attack Power is final,
+  after the core had already counted the Attack's Guard changes. The core strike now asks the ruleset for that answer
+  (`trainingGuardFromAttack`, an optional seam the First Printing does not define, so its fingerprint and Boss digest do
+  not move), and the Second Printing holds the Guard change its `onDefenseDeclared` run made. Both halves of the card
+  are tested.
+- **Review (Dec 7).** First Printing Boss digest recomputed independently on `origin/main`'s code: the same
+  `74ea50f6f4a1f9fd1e55b017`. Added:
+  - a test that plays a Boss the code has never seen, described only by data (a two-stage ladder with its own stage
+    ids, titles and Stage Fit words, its own Stage cards, a 20-card Arsenal and Profiles that fit only those stages),
+    solo and co-op, deterministic, invariants clean;
+  - an honesty check (`bossHostReasons` in `engine/boss-procedures.mjs`, used by dealing and by COVERAGE.md through
+    `programReasons`): a Boss Stage, Defense, Technique or Profile whose program holds an operation the host never
+    reaches (a Boss Defense rider, a Technique trigger other than `onPlay`, a Profile trigger outside
+    `BOSS_PROFILE_TRIGGERS`) is not dealt and is reported, instead of being dealt and silently skipped. Step 2 must teach
+    the host to run Boss Defense riders before those six cards can run.
 
 ---
 

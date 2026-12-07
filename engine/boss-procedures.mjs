@@ -70,6 +70,29 @@ export const BOSS_PROCEDURES = Object.freeze({
   coreBossGuardDamageReduction: guardProcedure,
 });
 
+/** The Profile triggers the Second Printing Boss host runs (engine/second-printing-boss.mjs): its own strikes'
+ * passive and declaration effects, every resolved strike's onHit or onBlock, and afterResolve for every Boss seat event. */
+export const BOSS_PROFILE_TRIGGERS = Object.freeze(["passive", "onAttackDeclared", "onHit", "onBlock", "afterResolve"]);
+
+/** Of each Boss piece (Boss Attacks excepted: they strike like any Attack), the top-level operations the host runs. */
+const HOST_RUNS = {
+  "Boss Stage": (op) => op.options?.procedure === "retainedCoreBossStage",
+  "Boss Defense": (op) => op.options?.procedure === "coreBossGuardDamageReduction",
+  "Boss Technique": (op) => op.trigger === "onPlay" || op.options?.procedure === "resumeScenarioArsenalReveal",
+  "Boss Profile": (op) => BOSS_PROFILE_TRIGGERS.includes(op.trigger),
+};
+
+/**
+ * Why the Boss host would leave part of a Boss piece's program unrun (empty when it runs all of it). A card is dealt
+ * only when its whole program runs, so an operation the host never reaches keeps the card off the table and in
+ * COVERAGE.md, instead of being dealt and silently skipped.
+ */
+export function bossHostReasons(card, program) {
+  const runs = HOST_RUNS[card.subtype];
+  if (!runs) return [];
+  return [...new Set((program ?? []).filter((op) => !runs(op)).map((op) => `${card.subtype} ${op.trigger}: the Boss host does not run it yet`))];
+}
+
 const procedureOp = (program, name) => (program ?? []).find((op) => op.options?.procedure === name) ?? null;
 
 /**

@@ -22,6 +22,7 @@ import { Game } from "./core.mjs";
 import { attackPower, focus } from "./bots.mjs";
 import { applyStatus, attackPlayed, beginTurn, characterDefenseDelta, createStatusLedger, hideExpiry, honorTick, printedFocusGain, removeStatus, speedDelta, stacksOf, stapledZone, statusName, statusRules, statusesOf, strikeDamage } from "./status-service.mjs";
 import { plainProgram } from "./effect-compositions.mjs";
+import { bossHostReasons } from "./boss-procedures.mjs";
 import { attackFilterAccepts, grantsAnyZone } from "./combo-programs.mjs";
 import { activationUsable, comboActivationReady, costedUseOpen, eventActionUsable, offeredUseStillPayable, choiceOptions, conditionsPass, inspectCardProgram, PENDING, playAwaitsMoreAttacks, preflightPasses, resume, runOps, runTrigger } from "./effect-program.mjs";
 import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
@@ -97,6 +98,12 @@ function withHandSlotEquipment(definition) {
 }
 
 /**
+ * Why a Second Printing card's program does not run (empty when it does): the interpreter's inspection, and for a Boss
+ * piece, any operation the Boss host never reaches. Dealing and COVERAGE.md both decide by this.
+ */
+export const programReasons = (card, program) => [...inspectCardProgram(card, program), ...bossHostReasons(card, program)];
+
+/**
  * Game data for Second Printing: the canonical rules, fighters and starter deck, plus every Second Printing card whose
  * whole program runs. `pack` is { cards, programs, statuses, learnedCombos? } from content/editions/second-printing/
  * (learnedCombos: how Combos are learned and paid for; without it nothing is drafted or discovered).
@@ -110,7 +117,7 @@ export function createSecondPrintingData(base, pack) {
   for (const card of pack.cards) {
     if (retainedIds.has(card.catalogId) || card.designType === "Fighter") continue;
     const program = pack.programs[card.catalogId];
-    const reasons = program ? inspectCardProgram(card, program) : ["no effect program"];
+    const reasons = program ? programReasons(card, program) : ["no effect program"];
     const runs = !reasons.length && isDealt(card);
     support.push({ catalogId: card.catalogId, name: card.name, type: card.designType, runs, reasons: runs || reasons.length ? reasons : [`not dealt yet: ${card.designType}`] });
     if (!runs) continue;
@@ -239,7 +246,8 @@ export class SecondPrintingGame extends Game {
   trainingAttackPower(attacker, card, power) { return Math.max(0, power + this.attackPowerAfterDefense(attacker, card) - (this.sp().attack?.powerPenalty ?? 0)); }
 
   /** An Attack's own "once the defender has answered" effects ("if the target spends Tempo on its Defense, +1"): they
-   * run where both sides' Tempo is settled, just before the strike's Attack Power is final. Returns the Power they add. */
+   * run where both sides' Tempo is settled, just before the strike's Attack Power is final. Returns the Power they add;
+   * a Guard change they make to the played Defense is held for this strike's Guard (trainingGuardFromAttack). */
   attackPowerAfterDefense(attacker, card) {
     const attack = this.sp().attack;
     const program = this.program(card);
@@ -247,7 +255,14 @@ export class SecondPrintingGame extends Game {
     const ctx = { player: attacker, opponent: this.players[attack.defenderId], sourceCard: card, attackCard: card, defenseCard: attack.defenseCard, role: "attacker" };
     const outcome = runTrigger(this.runFor(attacker, card, "onDefenseDeclared", ctx), program, "onDefenseDeclared");
     if (!outcome.done) this.queueProgramChoice(outcome.continuation);
+    attack.guardFromAnswer = ctx.opponentGuardModifier ?? 0;
     return ctx.attackPowerModifier ?? 0;
+  }
+
+  /** The Guard change this strike's Attack made to the played Defense once the defender answered (0 when none). */
+  trainingGuardFromAttack(card) {
+    const attack = this.sp().attack;
+    return attack && attack.cardId === card?.instanceId ? attack.guardFromAnswer ?? 0 : 0;
   }
   trainingDamage(attacker, defender, card, damage) {
     // "Cap this strike's damage at N before Barrier" (after its vulnerability bonuses).

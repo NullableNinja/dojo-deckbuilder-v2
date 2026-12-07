@@ -2185,7 +2185,9 @@ export class Game {
     const defenseStatus = this.statusValue(defender, "modifyDefense");
     const counted = (stage) => (defenseCard ? stage.guardModifier ?? 0 : 0) + (stage.defenseModifier ?? 0);
     const printedGuard = defenseCard ? guard(defenseCard) : 0;
-    const guardWithModifiers = printedGuard + tempoGuard + guardStatus + (defenseCard ? defenseContext.guardModifier ?? 0 : 0);
+    // An Attack's own answer to the played Defense ("that Defense gets -1 Guard"), where a ruleset runs one.
+    const guardFromAttackAnswer = defenseCard ? this.trainingGuardFromAttack?.(card) ?? 0 : 0;
+    const guardWithModifiers = printedGuard + tempoGuard + guardStatus + (defenseCard ? defenseContext.guardModifier ?? 0 : 0) + guardFromAttackAnswer;
     const cardGuard = defenseCard ? Math.max(0, guardWithModifiers) : 0;
     const armor = this.printedArmorDefense(defender, zone) + (defenseContext.armorDefense ?? 0);
     blockParts.add("Guard", printedGuard);
@@ -2194,7 +2196,7 @@ export class Game {
     blockParts.add("Armor", armor);
     blockParts.add("Status", incomingAttackDefense + defenseStatus + nextDefenseGuard + guardStatus);
     blockParts.add("Reaction", reactionDefense);
-    blockParts.add("Attack effect", fromAttack.defense + (defenseCard ? fromAttack.guard : 0));
+    blockParts.add("Attack effect", fromAttack.defense + (defenseCard ? fromAttack.guard : 0) + guardFromAttackAnswer);
     blockParts.add("Equipment", counted(defenseEquipment) - counted(defenseSeed));
     blockParts.add("Location", counted(defenseBase) - counted(defenseEquipment));
     blockParts.add("Effect", counted(defenseContext) - counted(defenseBase));
