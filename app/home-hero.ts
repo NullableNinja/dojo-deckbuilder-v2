@@ -4,7 +4,7 @@
 import type { StoryModeStatus } from "./story-mode-status.ts";
 import type { FighterRecord } from "./personnel.ts";
 
-/** Two standees on the stage, or one (`opponentId` null) when there is nobody honest to put opposite. */
+/** Two standees on the stage, or one (`opponentId` null) when there is nobody honest to put opposite: Story Mode, the hearing. */
 export type FaceOff = { fighterId: string; opponentId: string | null };
 
 export type HomeHero =
@@ -38,10 +38,10 @@ export function sparringPartner(fighterId: string, rosterIds: readonly string[])
 export function homeHero(story: StoryModeStatus, records: Readonly<Record<string, FighterRecord>>, rosterIds: readonly string[]): HomeHero {
   const own = homeFighter(records, rosterIds);
   if (story.active) {
+    // The run fighter alone: the page's own fighter plays its chapters on the same side, so it is nobody's opponent.
     const { act, page, hp, maxHp, fighterId } = story.active;
-    const runFighter = rosterIds.includes(fighterId) ? fighterId : own.id;
-    const pageFighter = rosterIds.includes(page) && page !== runFighter ? page : sparringPartner(runFighter, rosterIds);
-    return { kind: "story", act, page, hp, maxHp, faceOff: { fighterId: runFighter, opponentId: pageFighter } };
+    const runFighter = [fighterId, page].find((id) => rosterIds.includes(id)) ?? own.id;
+    return { kind: "story", act, page, hp, maxHp, faceOff: { fighterId: runFighter, opponentId: null } };
   }
   if (story.finale === "hearing") return { kind: "hearing", faceOff: { fighterId: own.id, opponentId: null } };
   return { kind: "play", faceOff: { fighterId: own.id, opponentId: sparringPartner(own.id, rosterIds) }, lastPlayed: own.lastPlayed };

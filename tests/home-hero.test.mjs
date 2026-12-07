@@ -31,15 +31,15 @@ test("the sparring partner is the next fighter on the roster, wrapping round, an
   assert.equal(sparringPartner("F1", ["F1"]), null);
 });
 
-test("a Story Mode run in progress leads: act, page and HP, the run fighter facing the fighter whose page it is", () => {
+test("a Story Mode run in progress leads: act, page and HP, the run fighter alone (the page's fighter is on its side)", () => {
   assert.deepEqual(homeHero(run(), { F4: record("2026-12-06T10:00:00Z") }, ROSTER), {
-    kind: "story", act: "II", page: "F3", hp: 14, maxHp: 20, faceOff: { fighterId: "F2", opponentId: "F3" },
+    kind: "story", act: "II", page: "F3", hp: 14, maxHp: 20, faceOff: { fighterId: "F2", opponentId: null },
   });
 });
 
-test("a run on the run fighter's own page, or with an unknown fighter, still shows two different fighters", () => {
-  assert.deepEqual(homeHero(run({ page: "F2" }), {}, ROSTER).faceOff, { fighterId: "F2", opponentId: "F3" });
-  assert.deepEqual(homeHero(run({ fighterId: "" }), { F4: record("2026-12-06T10:00:00Z") }, ROSTER).faceOff, { fighterId: "F4", opponentId: "F3" });
+test("a run whose fighter Home cannot show stands the page's fighter, else the player's own", () => {
+  assert.deepEqual(homeHero(run({ fighterId: "X9" }), { F4: record("2026-12-06T10:00:00Z") }, ROSTER).faceOff, { fighterId: "F3", opponentId: null });
+  assert.deepEqual(homeHero(run({ fighterId: "", page: "X8" }), { F4: record("2026-12-06T10:00:00Z") }, ROSTER).faceOff, { fighterId: "F4", opponentId: null });
 });
 
 test("the Renewal Hearing in session leads when no run is active, with the player's fighter alone on the stage", () => {
@@ -54,5 +54,5 @@ test("Home's hero no longer launches the Daily Bout; Today keeps it as a quiet r
   assert.doesNotMatch(shell, /launchDailyBout|Fight the Daily Bout|Bout of the day/);
   const today = readFileSync(new URL("../app/today-checklist.tsx", import.meta.url), "utf8");
   assert.match(today, /navigate\(\{ page: "daily" \}\)/);
-  assert.doesNotMatch(today, /Begin with The Fundamentals|Today's bout is waiting/);
+  assert.doesNotMatch(today, /Begin with The Fundamentals|fundamentals-progress|Today's bout is waiting/);
 });

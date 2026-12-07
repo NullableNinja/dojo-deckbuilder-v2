@@ -408,7 +408,7 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
       </div>
       <div className={`bout-ring shell${opponent ? "" : " bout-ring--solo"}`}>
         <FighterStandee fighter={fighter} side="left" />
-        {opponent && <><div className="bout-vs" aria-hidden="true"><b>VS</b></div><FighterStandee fighter={opponent} side="right" /></>}
+        {opponent && <><div className="bout-vs"><b aria-hidden="true">VS</b><span className="sr-only">versus</span></div><FighterStandee fighter={opponent} side="right" /></>}
       </div>
       <div className="bout-actions shell">
         <button type="button" className="bout-fight" onClick={copy.go}>{copy.action} <span aria-hidden="true">→</span></button>

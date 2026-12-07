@@ -23,8 +23,8 @@ function storyModeRow(): Row {
   if (status.active) return row("Continue Story Mode", `Act ${status.active.act} · ${status.active.hp}/${status.active.maxHp} HP`, { act: status.active.act as StoryActId });
   if (status.finale === "hearing") return row("Story Mode: the Renewal Hearing", "Every act is filed. The Board is sitting.", { view: "hearing" });
   if (status.finale === "renewed") return row("Story Mode: the Night Book", "Renewed. Read any scene again.", { view: "night-book" });
-  // The Fundamentals is optional practice (decision 224), never a gate: Act I is open from the start.
-  return row("Story Mode", status.actsFiled.length ? `${status.actsFiled.length} of 6 acts filed` : "Act I is open · The Fundamentals is optional practice", {});
+  // Act I is open from the start: The Fundamentals is optional practice (decision 224), so this row never sends you there.
+  return row("Story Mode", status.actsFiled.length ? `${status.actsFiled.length} of 6 acts filed` : "Act I is open · the whole story, one board", {});
 }
 
 /** The Daily Bout, quietly: today's number, filed or not, and a streak once there is one worth naming. */

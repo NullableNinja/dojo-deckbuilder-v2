@@ -1997,7 +1997,7 @@
   .bout h1 { display: grid; justify-items: center; margin: 14px 0 0; color: #fffaf0; font-family: var(--pf-display); font-size: clamp(48px, 8.4vw, 118px); font-weight: 400; line-height: .86; text-transform: uppercase; text-shadow: 5px 6px 0 var(--pf-stage-edge); }
   .bout h1 em { margin-top: 10px; color: #f0dca9; font-size: .3em; font-style: normal; letter-spacing: .04em; text-shadow: 2px 3px 0 var(--pf-stage-edge); }
   .bout-ring { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 0 clamp(4px, 2vw, 30px); min-height: clamp(300px, 46vh, 480px); }
-  /* One standee (the Renewal Hearing: the Board has no standee). */
+  /* One standee: the run fighter in Story Mode, the player's fighter at the Renewal Hearing. */
   .bout-ring.bout-ring--solo { grid-template-columns: minmax(0, 1fr); justify-items: center; }
   .standee { position: relative; display: grid; justify-items: center; margin: 0; }
   .standee-art { position: relative; z-index: 2; height: clamp(250px, 40vh, 430px); aspect-ratio: 2 / 3; }
@@ -2102,6 +2102,8 @@
     .bout-ring { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
     .standee { min-width: 0; }
     .standee-art { width: 100%; height: auto; max-height: 34vh; }
+    /* A lone standee (Story Mode, the hearing) sits under a two-line title: a little shorter keeps the action above the tab bar. */
+    .bout-ring--solo .standee-art { max-height: 28vh; }
     .standee-plate { max-width: 100%; }
     .standee-plate b { font-size: 14px; overflow-wrap: anywhere; }
     .bout-vs b { font-size: 54px; }
