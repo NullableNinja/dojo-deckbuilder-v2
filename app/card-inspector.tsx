@@ -4,6 +4,7 @@ import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode 
 import { createPortal } from "react-dom";
 import cardEffectsJson from "./data/card-effects.json";
 import { FieldDataPanel } from "./field-data";
+import { PageTabs, type PageTab } from "./page-tabs";
 
 type CardEntry = {
   id: string;
@@ -121,6 +122,7 @@ function useInspectorDialog(onClose: () => void, paging: InspectorPaging = {}) {
         return;
       }
       if ((event.key === "ArrowLeft" || event.key === "ArrowRight") && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        if (event.defaultPrevented) return; // the section tabs already moved between sections
         const target = event.target as HTMLElement | null;
         if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
         const { onPrevious, onNext, previousDisabled, nextDisabled } = pagingRef.current;
@@ -361,6 +363,23 @@ function CardInspectorErrorDialog({ onClose }: { onClose: () => void }) {
   );
 }
 
+/** The Dossier's sections, one page each (app/page-tabs.tsx); the title, badges and provenance stay above them. */
+type InspectorSection = "rules" | "breakdown" | "field-data" | "more";
+const SECTIONS: PageTab<InspectorSection>[] = [
+  { id: "rules", label: "Rules" },
+  { id: "breakdown", label: "Breakdown" },
+  { id: "field-data", label: "Field data" },
+  { id: "more", label: "More" },
+];
+
+/** The section on show: kept while paging from card to card, so two cards' breakdowns can be compared. */
+function useInspectorSection(fieldData: boolean) {
+  const sections = fieldData ? SECTIONS : SECTIONS.filter((section) => section.id !== "field-data");
+  const [chosen, setChosen] = useState<InspectorSection>("rules");
+  const shown = sections.some((section) => section.id === chosen) ? chosen : sections[0].id;
+  return { sections, shown, choose: setChosen };
+}
+
 /** A FILED stamp sits on saved cards; it slams down only when the card is saved while you watch. */
 function useFiledStamp(cardId: string, saved: boolean) {
   const previous = useRef({ cardId, saved });
@@ -398,6 +417,7 @@ function CardInspectorContent({
 }: CardInspectorProps) {
   const dialogRef = useInspectorDialog(onClose, { onPrevious, onNext, previousDisabled, nextDisabled });
   const freshlyFiled = useFiledStamp(card.catalogId, saved);
+  const section = useInspectorSection(fieldData);
   const resolvedEffectEntry = effectEntry ?? effectRegistry.cards?.[card.catalogId];
   const resolvedEffectRevision = effectRevision ?? effectRegistry.rulesRevision ?? effectRegistry.rulesVersion;
   const statPairs = Object.entries(card.stats ?? {});
@@ -443,22 +463,25 @@ function CardInspectorContent({
           <div className="card-inspector-badges"><span>{card.deck}</span>{card.lineage && <span>{card.lineage}</span>}{card.category && <span>{card.category}</span>}</div>
           {provenance}
 
-          {(primaryFacts.length > 0 || statPairs.length > 0) && <section className="card-inspector-facts" aria-label="Card statistics">
-            {primaryFacts.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
-            {statPairs.map(([label, value]) => <div key={label}><span>{sentenceCase(label)}</span><strong>{value}</strong></div>)}
-          </section>}
-
-          {card.rulesText && <aside className="card-inspector-rules"><span>Printed rules text</span><p>{card.rulesText}</p></aside>}
-          <StructuredEffectBreakdown entry={resolvedEffectEntry} revision={resolvedEffectRevision} source={effectSource} />
-
-          {(tags.length > 0 || buildPaths.length > 0) && <section className="card-inspector-taxonomy">
-            {tags.length > 0 && <div><span>Tags</span><p>{tags.map((tag) => <b key={tag}>{tag}</b>)}</p></div>}
-            {buildPaths.length > 0 && <div><span>Build paths</span><p>{buildPaths.map((path) => <b key={path}>{path}</b>)}</p></div>}
-          </section>}
-
-          {fieldData && <FieldDataPanel catalogId={card.catalogId} />}
-          {related}
-          <DesignNotes card={card} entry={resolvedEffectEntry} />
+          <PageTabs id="card-inspector-section" label={`${card.name}: sections`} className="card-inspector-pages" tabs={section.sections} value={section.shown} onChange={section.choose}>
+            {section.shown === "rules" && <>
+              {(primaryFacts.length > 0 || statPairs.length > 0) && <section className="card-inspector-facts" aria-label="Card statistics">
+                {primaryFacts.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
+                {statPairs.map(([label, value]) => <div key={label}><span>{sentenceCase(label)}</span><strong>{value}</strong></div>)}
+              </section>}
+              {card.rulesText && <aside className="card-inspector-rules"><span>Printed rules text</span><p>{card.rulesText}</p></aside>}
+              {(tags.length > 0 || buildPaths.length > 0) && <section className="card-inspector-taxonomy">
+                {tags.length > 0 && <div><span>Tags</span><p>{tags.map((tag) => <b key={tag}>{tag}</b>)}</p></div>}
+                {buildPaths.length > 0 && <div><span>Build paths</span><p>{buildPaths.map((path) => <b key={path}>{path}</b>)}</p></div>}
+              </section>}
+            </>}
+            {section.shown === "breakdown" && <StructuredEffectBreakdown entry={resolvedEffectEntry} revision={resolvedEffectRevision} source={effectSource} />}
+            {section.shown === "field-data" && <FieldDataPanel catalogId={card.catalogId} />}
+            {section.shown === "more" && <>
+              {related}
+              <DesignNotes card={card} entry={resolvedEffectEntry} />
+            </>}
+          </PageTabs>
         </section>
       </div>
     </article>

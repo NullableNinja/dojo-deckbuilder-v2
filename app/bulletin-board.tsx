@@ -4,8 +4,8 @@ import cardsJson from "./data/cards.json";
 import { fighterIllustrationUrl } from "./card-art";
 import { bulletinFor } from "./bulletin.ts";
 import { dayLabel, utcDay } from "./daily-bout.ts";
-import kataJson from "../content/kata-problems.json";
-import type { KataProblem } from "./kata-problems.ts";
+import { KATA_POOL } from "./kata-catalog.ts";
+import { EDITIONS } from "./editions.ts";
 import { allRivalries } from "./fighter-voices.ts";
 import { launchKata } from "./kata-launch.ts";
 import { queueLaunch } from "./launch-queue.ts";
@@ -15,17 +15,17 @@ import { navigate } from "./routing";
 type Fighter = { catalogId: string; name: string; cardType: string; flavorText?: string | null };
 const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character" && fighterIllustrationUrl(card));
 const byId = new Map(FIGHTERS.map((card) => [card.catalogId, card]));
-// The puzzle list straight from its JSON, so Home does not load the engine.
-const KATA_PROBLEMS = kataJson.problems as unknown as KataProblem[];
+// The featured Kata Problem comes from every printing's set (the catalog, not the solver: Home does not load the
+// engine). Each problem carries its printing, so it is dealt on its own cards.
 
 export function BulletinBoard() {
   const day = utcDay();
   const rivalries = allRivalries();
-  const board = bulletinFor(day, { fighters: FIGHTERS.length, problems: KATA_PROBLEMS.length, rivalries: rivalries.length });
+  const board = bulletinFor(day, { fighters: FIGHTERS.length, problems: KATA_POOL.length, rivalries: rivalries.length });
   const you = FIGHTERS[board.fighterIndex];
   const them = FIGHTERS[board.opponentIndex];
   const featured = FIGHTERS[(board.fighterIndex + board.problemIndex + 7) % FIGHTERS.length];
-  const problem = KATA_PROBLEMS[board.problemIndex];
+  const problem = KATA_POOL[board.problemIndex];
   const rivalry = rivalries[board.rivalryIndex];
   const answer = () => {
     queueLaunch({ mode: "quick-duel", fighterId: you.catalogId, opponentId: them.catalogId, seed: board.seed, table: matchTable("incident", board.incident.table), difficulty: "certified", event: { kind: "incident", id: `${board.incident.id}-${board.week}` } });
@@ -44,7 +44,7 @@ export function BulletinBoard() {
       </article>
       {problem && <article className="bulletin-notice bulletin-notice--kata">
         <i className="bulletin-pin" aria-hidden="true" />
-        <span className="bulletin-kicker">Practice form of the week</span>
+        <span className="bulletin-kicker">Practice form of the week · {EDITIONS[problem.edition].name}</span>
         <h3>No. {problem.number}: {problem.title}</h3>
         <p>{problem.brief}</p>
         <button type="button" className="button ghost" onClick={() => launchKata(problem)}>Solve it</button>

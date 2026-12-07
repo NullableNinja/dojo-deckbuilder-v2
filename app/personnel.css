@@ -245,6 +245,9 @@
   .pf-sheet .personnel-tabs { flex-wrap: wrap; margin: 0 -6px; padding: 0 6px; gap: 4px 3px; overflow: visible; border-bottom: 2px solid var(--pf-manila-deep); }
   .pf-sheet .personnel-tabs button { position: relative; top: 2px; min-height: 40px; padding: 6px 12px; color: var(--pf-manila-ink); background: color-mix(in srgb, var(--pf-manila) 70%, var(--pf-surface-raised)); border: 1px solid color-mix(in srgb, var(--pf-manila-ink) 30%, transparent); border-bottom: 0; border-radius: 6px 6px 0 0; font: 700 11px/1.2 var(--pf-mono); letter-spacing: .06em; text-transform: uppercase; }
   .pf-sheet .personnel-tabs button.is-on { color: var(--pf-manila-ink); background: var(--pf-manila); z-index: 1; }
+  /* The ‹ 2 of 6 › pager at the end of the dividers on wide screens; its own row on phones (below). */
+  .pf-sheet .personnel-tabs-dock { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 10px; }
+  .pf-sheet .personnel-tabs-dock .page-tabs-pager { padding-bottom: 4px; }
   .pf-sheet .personnel-panel { padding: 16px 2px 0; color: var(--pf-ink); background: none; border: 0; }
   .pf-sheet .personnel-panel h3 { color: var(--pf-action-text); font: 800 11px/1.3 var(--pf-mono); letter-spacing: .12em; text-transform: uppercase; }
   .pf-sheet .personnel-panel p { line-height: 1.6; }
@@ -275,7 +278,7 @@
     .pf-sheet { padding: 18px 14px 20px; }
     /* Phones: the file's tabs stay at the top of the sheet while a long section scrolls, at full touch height. */
     /* The tabs and the ‹ 2 of 6 › pager stick together just under the sticky previous/next bar (56px). */
-    .pf-sheet .personnel-tabs-dock { position: sticky; top: 56px; z-index: 3; margin: 0 -14px; padding: 6px 14px 0; background: var(--pf-surface-raised); }
+    .pf-sheet .personnel-tabs-dock { position: sticky; top: 56px; z-index: 3; display: block; margin: 0 -14px; padding: 6px 14px 0; background: var(--pf-surface-raised); }
     .pf-sheet .personnel-tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px; padding: 0 14px; }
     .pf-sheet .personnel-tabs-dock .page-tabs-pager { padding: 4px 0; }
     .pf-sheet .personnel-panel { scroll-margin-top: 170px; }

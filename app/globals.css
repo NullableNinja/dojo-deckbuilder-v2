@@ -951,25 +951,30 @@
   .page-tabs button:focus-visible { outline: 3px solid var(--pf-blue); outline-offset: -3px; }
   .page-tabpanel { display: grid; gap: 22px; min-width: 0; padding: 22px; background: var(--pf-surface-raised); border: 2px solid var(--pf-line-strong); border-radius: 0 0 8px 8px; }
   .page-tabpanel > * { min-width: 0; }
-  /* The pager (left/right between sections): swipe the panel, or the ‹ › counter. Desktop keeps just the tabs; the
-     counter shows on touch screens and narrow windows. The slide is transform-only and drops with reduced motion. */
+  /* The pager (left/right between sections): swipe the panel (touch or trackpad), or the ‹ › counter, at every width.
+     Wide screens: the counter sits at the end of the tab row, compact. Narrow screens: a row of its own, ‹ and › at
+     the thumbs. The slide is transform-only and drops with reduced motion. */
   .page-tabs-shell { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
   .page-tabs-bar { min-width: 0; }
-  .page-tabs-pager { display: none; align-items: center; justify-content: space-between; gap: 8px; }
+  .page-tabs-pager { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+  .page-tabs-bar:has(> .page-tabs-pager) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 14px; }
+  .page-tabs-bar > .page-tabs-pager { padding-bottom: 6px; }
   .page-tabs-step { min-width: 44px; min-height: 44px; display: grid; place-items: center; color: var(--pf-ink); background: var(--pf-surface); border: 2px solid var(--pf-line-strong); border-radius: 8px; font: 400 26px/1 var(--pf-display); cursor: pointer; }
   .page-tabs-step:not(:disabled):hover { border-color: var(--pf-action); color: var(--pf-action-text); }
   .page-tabs-step:disabled { opacity: .4; cursor: default; }
   .page-tabs-step:focus-visible { outline: 3px solid var(--pf-blue); outline-offset: 2px; }
-  .page-tabs-count { color: var(--pf-ink-soft); font: 700 11px/1 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .page-tabs-count { min-width: 56px; color: var(--pf-ink-soft); font: 700 11px/1 var(--pf-mono); letter-spacing: .08em; text-align: center; text-transform: uppercase; }
   .page-tabs-shell.is-pager .page-tabpanel, .personnel-panel, .result-pages-panel { touch-action: pan-y; }
   .page-tabpanel:focus { outline: none; }
   .page-tabpanel:focus-visible { outline: 3px solid var(--pf-blue); outline-offset: 2px; }
-  @media (max-width: 860px), (pointer: coarse) {
-    .page-tabs-pager { display: flex; padding: 6px 0; }
+  @media (max-width: 860px) {
+    .page-tabs-pager { justify-content: space-between; gap: 8px; }
+    .page-tabs-bar:has(> .page-tabs-pager) { display: block; }
+    .page-tabs-bar > .page-tabs-pager { padding: 6px 0; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    :root:not([data-motion="reduced"]) .is-from-right:is(.page-tabpanel, .personnel-panel, .result-pages-panel) { animation: page-turn-right .2s ease-out; }
-    :root:not([data-motion="reduced"]) .is-from-left:is(.page-tabpanel, .personnel-panel, .result-pages-panel) { animation: page-turn-left .2s ease-out; }
+    :root:not([data-motion="reduced"]) .is-from-right:is(.page-tabpanel, .personnel-panel, .result-pages-panel, .story-chapter-page) { animation: page-turn-right .2s ease-out; }
+    :root:not([data-motion="reduced"]) .is-from-left:is(.page-tabpanel, .personnel-panel, .result-pages-panel, .story-chapter-page) { animation: page-turn-left .2s ease-out; }
   }
   @keyframes page-turn-right { from { transform: translateX(28px); opacity: .35; } }
   @keyframes page-turn-left { from { transform: translateX(-28px); opacity: .35; } }
