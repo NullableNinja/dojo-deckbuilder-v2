@@ -1398,8 +1398,8 @@
 :root[data-theme="dark"] .coach-dialog .turn-coach,
 :root[data-theme="dark"] .effect-choice-options > button { color: #e8f0ea; border-color: #53695c; background: #293d31; }
 
-/* The center stays fixed-size while complete fighter rails own their scroll. */
-@media (min-width: 1000px) and (max-width: 1160px) {
+/* The center stays fixed-size while complete fighter rails own their scroll (narrow desktops; tablets: app/tablet-mat.css). */
+@media (min-width: 1101px) and (max-width: 1160px), (min-width: 1024px) and (max-width: 1160px) and (orientation: landscape) {
   .playtest-shell.playtest-shell--live { width: calc(100% - 14px); }
   .playtest-shell--live .playtest-table { grid-template-columns: minmax(228px, .68fr) minmax(430px, 1.55fr) minmax(205px, .58fr); gap: 7px; }
   .living-fighter-card { padding: 9px; }
@@ -1416,21 +1416,6 @@
 }
 
 @media (min-width: 761px) and (max-width: 999px) {
-  .playtest-shell--live { width: calc(100% - 18px); padding-top: 12px; }
-  .playtest-shell--live .playtest-table {
-    height: auto;
-    min-height: 0;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 535px 465px;
-  }
-  .combat-stage-column { grid-column: 1 / -1; grid-row: 1; height: 535px; }
-  .playtest-shell--live .combat-stage { height: 535px; min-height: 535px; }
-  .fighter-column { height: 465px; }
-  .fighter-column--player { grid-column: 1; grid-row: 2; }
-  .fighter-column--enemy { grid-column: 2; grid-row: 2; }
-  .living-fighter-card,
-  .living-fighter-card.is-enemy { min-height: 490px; }
-
   .playtest-shell--live .hand-counters { display: none; }
   .playtest-utility-dock { align-items: stretch; flex-direction: column; }
   .playtest-utility-group,
@@ -2521,9 +2506,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
   .playtest-shell.playtest-shell--live { --playtest-side-min: 220px; --playtest-center-min: 420px; --playtest-arena-height: clamp(500px, 57dvh, 600px); }
 }
 @media (min-width: 761px) and (max-width: 1023px) {
-  .playtest-shell.playtest-shell--live { --playtest-arena-height: 540px; width: calc(100vw - 16px); padding-inline: 0; }
-  .playtest-shell--live > .playtest-arena { overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; }
-  .playtest-shell--live .playtest-table { min-width: 960px; grid-template-columns: minmax(220px, .72fr) minmax(480px, 1.5fr) minmax(220px, .72fr); }
   .playtest-shell--live .playtest-active-variants { width: min(520px, calc(100vw - 48px)); }
   .playtest-shell--live .hand-panel > header { grid-template-columns: minmax(0, 1fr); }
   .playtest-shell--live .hand-panel > header > .playtest-action-dock { grid-column: 1; }
@@ -3941,26 +3923,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
   .playtest-shell--live .playtest-workspace--hand .play-card-row .play-card { flex-basis: 174px; margin-inline: -8px; }
 }
 
-/* Tablet is a readable field report, not a desktop mat trapped in a scroll
-   rail. The combat stage gets the full row; the two dossiers share the row
-   below it, and the hand remains the only intentional horizontal shelf. */
-@media (min-width: 761px) and (max-width: 1023px) {
-  .playtest-shell--live > .playtest-arena { overflow: visible !important; }
-  .playtest-shell--live .playtest-table {
-    min-width: 0 !important;
-    height: auto !important;
-    min-height: 0 !important;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-    grid-template-rows: 540px 430px !important;
-    gap: 12px;
-  }
-  .playtest-shell--live .combat-stage-column { grid-column: 1 / -1 !important; grid-row: 1 !important; height: 540px !important; min-height: 540px !important; }
-  .playtest-shell--live .fighter-column { height: 430px !important; min-height: 0 !important; }
-  .playtest-shell--live .fighter-column--player { grid-column: 1 !important; grid-row: 2 !important; }
-  .playtest-shell--live .fighter-column--enemy { grid-column: 2 !important; grid-row: 2 !important; }
-  .playtest-shell--live .playtest-workspace--hand .play-card-row { justify-content: safe flex-start; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .playtest-shell--live .playtest-workspace--hand .play-card-row .play-card,
   .playtest-shell--live .playtest-workspace--hand .play-card-row .play-card:hover,
@@ -4840,7 +4802,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
    bottom edge. Empty filing trays collapse and fighter cards compress on short
    screens so the board fits a 768-900px laptop.
    ======================================================================== */
-@media (min-width: 861px) {
+@media (min-width: 1101px), (min-width: 1024px) and (orientation: landscape) {
   .playtest-shell--live > .playtest-workspace--hand {
     position: sticky;
     bottom: 58px;
@@ -4867,24 +4829,24 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
     grid-template-rows: 50px minmax(84px, 1fr) 46px 42px 28px minmax(56px, 86px) 40px;
   }
 }
-@media (min-width: 861px) and (max-height: 960px) {
+@media (min-width: 1101px) and (max-height: 960px), (min-width: 1024px) and (orientation: landscape) and (max-height: 960px) {
   .playtest-shell.playtest-shell--live { --mat-hand-h: 365px; }
   .playtest-shell--live .playtest-workspace--hand .play-card-row { zoom: .7; }
   .playtest-shell--live .hand-panel > header { min-height: 0; padding-block: 8px; }
   .playtest-shell--live .hand-panel > header h2 { font-size: 22px; }
 }
-@media (min-width: 861px) and (max-height: 820px) {
+@media (min-width: 1101px) and (max-height: 820px), (min-width: 1024px) and (orientation: landscape) and (max-height: 820px) {
   .playtest-shell.playtest-shell--live { --mat-hand-h: 318px; }
   .playtest-shell--live .playtest-workspace--hand .play-card-row { zoom: .58; }
   .playtest-shell--live .hand-panel > header .eyebrow { display: none; }
 }
-@media (min-width: 861px) and (max-height: 700px) {
+@media (min-width: 1101px) and (max-height: 700px), (min-width: 1024px) and (orientation: landscape) and (max-height: 700px) {
   .playtest-shell.playtest-shell--live { --mat-hand-h: 285px; }
   .playtest-shell--live .playtest-workspace--hand .play-card-row { zoom: .5; }
 }
 
 /* Phones: pin the next legal action to the bottom edge. */
-@media (max-width: 860px) {
+@media (max-width: 760px) {
   .playtest-shell--live .hand-panel > header > .playtest-action-dock {
     position: fixed;
     inset: auto 8px calc(8px + env(safe-area-inset-bottom, 0px));
@@ -5348,7 +5310,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .playtest-shell.mat-v3 .combat-stage-column { background: transparent !important; background-image: none !important; border: 0 !important; box-shadow: none !important; }
 
 /* ---------- Desktop layout: big stage, peeking hand ---------- */
-@media (min-width: 861px) {
+@media (min-width: 1101px), (min-width: 1024px) and (orientation: landscape) {
   .playtest-shell.playtest-shell--live.mat-v3 {
     --hand-row-h: 210px;
     --playtest-arena-height: clamp(380px, calc(100dvh - 74px - (var(--hand-card-w) * 15 / 11 + 52px) - 150px), 720px);
@@ -5431,7 +5393,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   }
   .playtest-shell.mat-v3 .playtest-action-dock button:not(.dock-secondary):hover { transform: translate(-1px, -2px) rotate(-2.5deg); }
 }
-@media (min-width: 861px) and (max-height: 820px) {
+@media (min-width: 1101px) and (max-height: 820px), (min-width: 1024px) and (orientation: landscape) and (max-height: 820px) {
   .playtest-shell.playtest-shell--live.mat-v3 { --hand-card-w: clamp(100px, 8vw, 122px); }
 }
 @media (prefers-reduced-motion: reduce) { .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card { transition: none !important; } }
@@ -5455,11 +5417,11 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .playtest-shell.mat-v3 .versus-center > span { grid-column: 1; grid-row: 1; }
 .playtest-shell.mat-v3 .versus-center > b { grid-column: 1; grid-row: 2; width: 44px !important; height: 44px !important; font-size: 24px !important; }
 .playtest-shell.mat-v3 .versus-center > .phase-ribbon { grid-column: 2; grid-row: 1 / 3; margin-top: 0; }
-@media (min-width: 861px) {
+@media (min-width: 1101px), (min-width: 1024px) and (orientation: landscape) {
   .playtest-shell.playtest-shell--live.mat-v3 { --playtest-arena-height: clamp(310px, calc(100dvh - 64px - (var(--hand-card-w) * 15 / 11 + 52px) - 140px), 720px) !important; }
   .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row { padding-bottom: 14px !important; height: calc(var(--hand-card-w) * 15 / 11 + 66px) !important; }
 }
-@media (min-width: 861px) and (max-height: 820px) {
+@media (min-width: 1101px) and (max-height: 820px), (min-width: 1024px) and (orientation: landscape) and (max-height: 820px) {
   .playtest-shell.mat-v3 .hand-panel > header .eyebrow { display: none !important; }
   .playtest-shell.mat-v3 .hand-panel > header h2 { font-size: 18px !important; }
   .playtest-shell.mat-v3 .playtest-action-dock button:not(.dock-secondary) { min-height: 44px !important; font-size: 17px !important; }
@@ -5469,14 +5431,14 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   .playtest-shell.mat-v3 .fighter-status-tray, .playtest-shell.mat-v3 .fighter-ability { display: none !important; }
 }
 /* Hover must never move a card out from under the pointer (that flickers). Grow from the base instead of sliding. */
-@media (min-width: 861px) {
+@media (min-width: 1101px), (min-width: 1024px) and (orientation: landscape) {
   .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card:hover,
   .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card:focus-within { transform: rotate(0deg) scale(1.2) !important; }
   .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card.is-selected { transform: rotate(0deg) scale(1.24) !important; }
 }
 /* Arc = a per-card drop (--hand-arc is distance-from-center squared) + a tilt about the card's own base.
    Hover keeps the drop and only straightens/grows, so the card never leaves the pointer. */
-@media (min-width: 861px) {
+@media (min-width: 1101px), (min-width: 1024px) and (orientation: landscape) {
   .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card {
     transform-origin: 50% 100% !important;
     transform: translateY(calc(var(--hand-arc, 0) * 3.5px)) rotate(calc(var(--hand-angle, 0deg) * .8)) !important;
@@ -5487,7 +5449,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 }
 
 /* ---------- Mat v3 on phones: face-off row, clash below, swipeable hand ---------- */
-@media (max-width: 860px) {
+@media (max-width: 760px) {
   /* HUD: name + bar on each side, round badge stacked over the ribbon in the middle. */
   .playtest-shell.mat-v3 > .playtest-topbar.battle-versus-hud { padding: 6px 8px 8px !important; border-radius: 8px 8px 0 0 !important; }
   .playtest-shell.mat-v3 .battle-hud-fighter > span { display: none !important; }
@@ -5509,8 +5471,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   .playtest-shell.mat-v3 .fighter-column--player { grid-column: 1 !important; grid-row: 1 !important; order: 0 !important; min-width: 0; }
   .playtest-shell.mat-v3 .fighter-column--enemy { grid-column: 2 !important; grid-row: 1 !important; order: 0 !important; min-width: 0; }
   .playtest-shell.mat-v3 .combat-stage-column { grid-column: 1 / -1 !important; grid-row: 2 !important; order: 0 !important; }
-  /* The fighters' row sizes to their dossiers: the 761-1023 tablet block's fixed 430px column let a 700px dossier
-     spill under the clash stage (audit L1). The sprite stays inside its column (app/fighter-sprite.css). */
+  /* The fighters' row sizes to their dossiers. The sprite stays inside its column (app/fighter-sprite.css). */
   .playtest-shell.mat-v3 .fighter-column { height: auto !important; }
   .playtest-shell.mat-v3 .fighter-panel.living-fighter-card,
   .playtest-shell.mat-v3 .fighter-panel.living-fighter-card.is-enemy,
@@ -5550,7 +5511,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-meta { display: flex !important; justify-content: center !important; gap: 6px !important; height: 22px !important; margin: 6px 0 0 !important; border: 2px solid var(--stage-ink-deep) !important; border-radius: 999px !important; background: var(--mat-raised) !important; font-size: 10px !important; }
   .playtest-shell.mat-v3 .playtest-workspace--hand .play-card.is-selected .play-card-art-window { box-shadow: 0 0 0 3px var(--pf-action), 0 0 0 5px var(--stage-ink-deep) !important; }
 }
-@media (max-width: 860px) {
+@media (max-width: 760px) {
   .playtest-shell.mat-v3 .fighter-stats.fighter-stats--combat > b { display: flex !important; align-items: center !important; justify-content: center !important; gap: 3px !important; }
   .playtest-shell.mat-v3 .fighter-stats.fighter-stats--combat > b span { display: inline !important; font-size: 15px !important; font-weight: 900 !important; }
   .playtest-shell.mat-v3 .fighter-stats.fighter-stats--combat > b svg { width: 14px !important; height: 14px !important; }
@@ -5574,14 +5535,14 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 }
 .playtest-shell.mat-v3:is(.motion-reduced, .motion-off).ddb-vfx-screen-impact > .playtest-arena,
 .playtest-shell.mat-v3:is(.motion-reduced, .motion-off).ddb-vfx-screen-impact .clash-field { animation: none !important; }
-@media (max-width: 860px) {
+@media (max-width: 760px) {
   .playtest-shell.mat-v3 .phase-ribbon-letters { display: none !important; }
   .playtest-shell.mat-v3 .versus-center > b { transform: rotate(-4deg) translateY(4px); }
   .playtest-shell.mat-v3 .fighter-focus-seal { display: flex !important; align-items: center !important; justify-content: center !important; gap: 3px !important; }
   .playtest-shell.mat-v3 .fighter-focus-seal span { display: inline !important; font-size: 15px !important; font-weight: 900 !important; }
   .playtest-shell.mat-v3 .fighter-focus-seal small { display: none !important; }
 }
-@media (max-width: 860px) {
+@media (max-width: 760px) {
   .playtest-shell.mat-v3 .playtest-table { padding-top: 16px !important; }
   .playtest-shell.mat-v3 .fighter-dossier-name { font-size: 14px !important; }
 }
@@ -5654,7 +5615,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .playtest-shell.mat-v3 .clash-card-slot .clash-card-art { max-height: none !important; max-width: none !important; min-width: 0 !important; }
 .playtest-shell.mat-v3 .clash-card-empty { grid-template-columns: minmax(0, 1fr) !important; width: auto !important; max-width: none !important; }
 .playtest-shell.mat-v3 .clash-field { min-height: clamp(190px, 28vh, 270px) !important; overflow: visible !important; }
-@media (max-width: 860px) {
+@media (max-width: 760px) {
   .playtest-shell.mat-v3 .clash-field { padding: 10px 8px !important; border-radius: 30% / 14% !important; }
   .playtest-shell.mat-v3 .clash-card-slot .clash-card-art, .playtest-shell.mat-v3 .clash-card-empty { height: 130px !important; }
   .playtest-shell.mat-v3 .clash-seal { width: 56px !important; height: 56px !important; }
@@ -5666,7 +5627,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .playtest-shell.mat-v3 .live-mat-play--stage { max-height: 104px !important; min-height: 0 !important; overflow: hidden !important; }
 .playtest-shell.mat-v3 .live-mat-play--stage .mat-lane-cards { max-height: 76px !important; }
 .playtest-shell.mat-v3 .live-mat-play--stage .mat-lane-cards > button { height: 70px !important; min-height: 0 !important; }
-@media (max-width: 860px) {
+@media (max-width: 760px) {
   .playtest-shell.mat-v3 .playtest-combat-desk.combat-stage { grid-template-rows: auto auto auto auto auto !important; overflow: visible !important; }
   .playtest-shell.mat-v3 .live-mat-play--stage { max-height: none !important; }
 }
@@ -5675,7 +5636,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .playtest-shell.mat-v3 .clash-card-empty { height: var(--clash-card-h) !important; }
 .playtest-shell.mat-v3 .playtest-combat-desk.combat-stage { grid-template-rows: auto minmax(calc(var(--clash-card-h) + 72px), 1fr) auto minmax(0, auto) auto !important; }
 .playtest-shell.mat-v3 .clash-field { min-height: calc(var(--clash-card-h) + 72px) !important; }
-@media (max-width: 860px) { .playtest-shell.playtest-shell--live.mat-v3 { --clash-card-h: 130px; } }
+@media (max-width: 760px) { .playtest-shell.playtest-shell--live.mat-v3 { --clash-card-h: 130px; } }
 .playtest-shell.mat-v3 .clash-card-slot > button { grid-auto-flow: row !important; grid-template-areas: none !important; direction: ltr !important; }
 .playtest-shell.mat-v3 .clash-card-slot > button > .clash-card-art { order: 1 !important; grid-area: auto !important; }
 .playtest-shell.mat-v3 .clash-card-slot > button > .clash-card-copy { order: 2 !important; grid-area: auto !important; }
@@ -5684,7 +5645,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
    Hand height is one formula (padding + header + card + meta strip); the stage takes exactly
    what is left, so the Loadout, Combos and filed-card trays sit above the hand. The hand panel
    is frosted and translucent, and its empty space lets clicks fall through to the stage. */
-@media (min-width: 861px) {
+@media (min-width: 1101px), (min-width: 1024px) and (orientation: landscape) {
   .playtest-shell.playtest-shell--live.mat-v3 {
     --hand-card-w: clamp(104px, 8.4vw, 132px);
     --hand-header-h: 62px;
@@ -5713,13 +5674,13 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   .playtest-shell.mat-v3 .hand-panel > header > *,
   .playtest-shell.mat-v3 .hand-panel > :not(header):not(.play-card-row) { pointer-events: auto !important; }
 }
-@media (min-width: 861px) and (max-height: 820px) {
+@media (min-width: 1101px) and (max-height: 820px), (min-width: 1024px) and (orientation: landscape) and (max-height: 820px) {
   .playtest-shell.playtest-shell--live.mat-v3 { --hand-card-w: clamp(92px, 7.2vw, 110px); --hand-header-h: 54px; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .playtest-shell.mat-v3 > .playtest-workspace--hand > .hand-panel { background: var(--mat-surface) !important; backdrop-filter: none; }
 }
-@media (min-width: 861px) and (max-height: 820px) {
+@media (min-width: 1101px) and (max-height: 820px), (min-width: 1024px) and (orientation: landscape) and (max-height: 820px) {
   .playtest-shell.playtest-shell--live.mat-v3 { --clash-card-h: 84px; }
   .playtest-shell.mat-v3 .playtest-table { padding-block: 8px 8px !important; }
   .playtest-shell.mat-v3 .playtest-combat-desk.combat-stage { grid-template-rows: auto minmax(calc(var(--clash-card-h) + 40px), 1fr) auto minmax(0, auto) auto !important; gap: 6px !important; padding: 8px 10px !important; }
@@ -5730,7 +5691,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
   .playtest-shell.mat-v3 .combat-stage-heading > button > b { font-size: 16px !important; }
   .playtest-shell.mat-v3 .combat-zone-board > span { min-height: 28px !important; }
 }
-@media (min-width: 861px) {
+@media (min-width: 1101px), (min-width: 1024px) and (orientation: landscape) {
   .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card { transform: translateY(calc(var(--hand-arc, 0) * 2px)) rotate(calc(var(--hand-angle, 0deg) * .7)) !important; }
   .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card:hover,
   .playtest-shell.mat-v3 .playtest-workspace--hand .play-card-row .play-card:focus-within { transform: translateY(calc(var(--hand-arc, 0) * 2px)) rotate(0deg) scale(1.2) !important; }
@@ -5753,12 +5714,12 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .playtest-shell.mat-v3 .combat-stage-heading > .phase-ribbon { flex: 0 0 auto; display: flex !important; align-items: center; gap: 8px; margin: 0; padding: 4px 10px; border: 3px solid var(--stage-ink-deep); border-radius: 6px; background: var(--stage-ink); box-shadow: 3px 4px 0 var(--stage-ink-deep); }
 .playtest-shell.mat-v3 .combat-stage-heading .phase-ribbon-letters i { width: 24px; height: 24px; font-size: 12px; }
 .playtest-shell.mat-v3 .combat-stage-heading .phase-ribbon small { white-space: nowrap; }
-@media (max-width: 860px) {
+@media (max-width: 760px) {
   .playtest-shell.mat-v3 .combat-stage-heading { flex-wrap: wrap; }
   .playtest-shell.mat-v3 .combat-stage-heading > .phase-ribbon { flex: 1 1 100%; justify-content: center; }
   .playtest-shell.mat-v3 .combat-stage-heading .phase-ribbon-letters { display: flex !important; }
 }
-@media (min-width: 861px) and (max-height: 820px) {
+@media (min-width: 1101px) and (max-height: 820px), (min-width: 1024px) and (orientation: landscape) and (max-height: 820px) {
   .playtest-shell.mat-v3 .combat-stage-heading > .phase-ribbon { padding: 2px 8px; }
   .playtest-shell.mat-v3 .combat-stage-heading .phase-ribbon-letters i { width: 20px; height: 20px; font-size: 10px; }
 }
@@ -5785,7 +5746,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 @media (prefers-reduced-motion: reduce) { .site-frame:has(.playtest-shell--live) .site-header--gameplay .gameplay-menu-tab { animation: none !important; } }
 /* Leave room for the Menu tab above the round badge. */
 .playtest-shell.mat-v3 .versus-center { margin-top: 26px !important; }
-@media (max-width: 860px) { .playtest-shell.mat-v3 .versus-center { margin-top: 18px !important; } }
+@media (max-width: 760px) { .playtest-shell.mat-v3 .versus-center { margin-top: 18px !important; } }
 
 /* ==========================================================================
    ASCEND v3: THE PRO SHOP

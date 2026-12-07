@@ -56,6 +56,7 @@ import "./quick-duel-hand.css";
 import "./hp-bar.css";
 import "./ffa-ring.css";
 import "./choice-dialog.css";
+import "./tablet-mat.css";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
 
@@ -353,7 +354,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   // Phones: the hand is a fixed tray over the page, so bring the clash, its preview and the readout into view above it
   // when a strike arrives or a card is picked. Instant under reduced motion.
   useEffect(() => {
-    if (!(answering || selectedId) || !window.matchMedia("(max-width: 860px)").matches) return;
+    if (!(answering || selectedId) || !window.matchMedia("(max-width: 760px)").matches) return;
     shellRef.current?.querySelector(".combat-stage > .impact-readout")?.scrollIntoView({ block: "nearest", behavior: reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [answering, selectedId]); // eslint-disable-line react-hooks/exhaustive-deps
   // Resting a mouse over the hand raises it like "Show hand"; leaving tucks it again after a beat so the gaps between cards do not flicker.
