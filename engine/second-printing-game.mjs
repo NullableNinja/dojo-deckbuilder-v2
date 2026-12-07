@@ -1377,10 +1377,21 @@ export class SecondPrintingGame extends Game {
     const options = request.kind === "option"
       ? request.options.map((option) => ({ id: `option:${option.index}`, label: option.label }))
       : [...request.cards.map((id) => ({ id, label: this.cardByInstance(player.id, id)?.name ?? this.lookedCard(player, id)?.name ?? id })), ...((request.picked?.length ?? 0) >= request.min ? [{ id: "done", label: "Done" }] : [])];
-    // A choice the current Location asks names it ("Night-Shift Reception Kiosk: Discard 2").
-    const scene = this.currentLocation?.instanceId === continuation.sourceId ? this.currentLocation.name : null;
-    this.offerChoice({ kind: "sp-program", playerId: player.id, prompt: scene ? `${scene}: ${request.prompt}` : request.prompt, continuation, options });
+    const asker = this.choiceAsker(player, continuation);
+    this.offerChoice({ kind: "sp-program", playerId: player.id, prompt: asker ? `${asker}: ${request.prompt}` : request.prompt, continuation, options });
   }
+
+  /** The card a program choice is asked under, when it is not the player's own: the current Location ("Night-Shift
+   * Reception Kiosk: Discard 2"), or another seat's card that hands the choice to this player ("the target's
+   * controller may discard"). Null for a player's own card. */
+  choiceAsker(player, { sourceId, catalogId }) {
+    if (this.currentLocation?.instanceId === sourceId) return this.currentLocation.name;
+    const holder = this.seatHolding(sourceId);
+    return holder && holder !== player ? this.data.byId.get(catalogId)?.name ?? null : null;
+  }
+
+  /** The seat whose zones hold this card instance, or null. */
+  seatHolding(instanceId) { return instanceId ? this.players.find((seat) => this.findInstance(seat, instanceId)) ?? null : null; }
 
   lookedCard(player, id) { return player.spLooked?.find((card) => card.instanceId === id) ?? null; }
 

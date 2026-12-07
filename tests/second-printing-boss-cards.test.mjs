@@ -13,6 +13,7 @@ import { BOSS_EVENTS, stageFits } from "../engine/boss-seat.mjs";
 import { MARK } from "../engine/boss-marks.mjs";
 import { baselinePolicy } from "../engine/policies.mjs";
 import { withFixtureBoss } from "./fixtures/second-printing-boss-fixture.mjs";
+import { fightLog } from "../app/mat-view.ts";
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
 const pack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json"), learnedCombos: read("learned-combos.json") };
@@ -588,6 +589,31 @@ covers("DDB-BAT-CORE-017", "on Hit, every other active player fighter loses 1 HP
   const before = solo.boss.hp;
   bossStrikes(solo.game, "DDB-BAT-CORE-017");
   assert.equal(solo.boss.hp, before, "the Boss is not a player fighter");
+});
+
+test("a choice a Boss card hands the struck player names that card; the reveal, surcharge and restriction reach the fight log", () => {
+  const asked = (catalogId) => {
+    const { game, player } = gameWith([catalogId]);
+    player.hand = [starterDefense(game), playerAttack(game)];
+    bossStrikes(game, catalogId);
+    return { game, player, prompt: pendingFor(game, player)?.prompt };
+  };
+  const meeting = asked("DDB-BAT-CORE-010");
+  assert.equal(meeting.prompt, "Eight-Hour Mandatory Meeting: Choose one", "the Boss Attack that asks is named");
+  meeting.game.resolveChoice({ optionId: pendingFor(meeting.game, meeting.player).options[1].id });
+  const human = meeting.player.id;
+  assert.ok(fightLog(meeting.game, human).includes("Eight-Hour Mandatory Meeting: You cannot make a Reversal before the next Honor."));
+  assert.equal(asked("DDB-BAT-CORE-006").prompt, "Loading-Dock Landslide: Discard 1");
+  const notice = gameWith(["DDB-BAT-CORE-012"]);
+  notice.player.hand = [playerAttack(notice.game)];
+  bossStrikes(notice.game, "DDB-BAT-CORE-012");
+  assert.ok(fightLog(notice.game, notice.player.id).some((line) => /^Triplicate Impact Notice: You reveal Basic /.test(line)));
+  const punt = gameWith(["DDB-BAT-CORE-008"]);
+  bossStrikes(punt.game, "DDB-BAT-CORE-008");
+  assert.ok(fightLog(punt.game, punt.player.id).includes("Parking-Meter Punt: your next paid Market purchase this round costs 1 more Focus."));
+  // A player's own card asks without a name, as before.
+  const own = gameWith([]);
+  assert.equal(own.game.choiceAsker(own.player, { sourceId: (own.player.hand[0] ?? own.player.deck[0]).instanceId, catalogId: "x" }), null);
 });
 
 covers("DDB-BAT-CORE-020", "+2 on declaration if the target's controller holds 3 or fewer cards; on Hit that player draws 1", () => {

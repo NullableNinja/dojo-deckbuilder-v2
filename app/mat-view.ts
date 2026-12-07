@@ -224,10 +224,23 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
       case "reaction": return `${name(event.player)} ${verb(event.player, "react", "reacts")} with ${cardName(event.card)}.`;
       case "attack-spent": return `${possessive(event.attacker).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.card)} finds nobody there: ${name(event.defender)} ${verb(event.defender, "are", "is")} untargetable.`;
       case "unsupported-effect": return `${cardName(event.card)}: part of this effect is not automated yet.`;
+      case "cards-revealed": return `${cardName(event.source)}: ${name(event.player)} ${verb(event.player, "reveal", "reveals")} ${revealedList((Array.isArray(event.cards) ? event.cards : []).map(cardName))}.`;
+      case "purchase-surcharge": return `${cardName(event.card)}: ${possessive(event.player)} next paid Market purchase this round costs ${event.amount} more Focus.`;
+      case "fighter-restricted": return restrictionLine(cardName(event.source), name(event.player), event.actions);
       default: return null;
     }
   }
 }
+
+/** What a restriction on one fighter stops, as the log says it (engine restrictFighter actions). */
+const RESTRICTED_ACTIONS: Record<string, string> = { normalReversal: "make a Reversal before the next Honor", voluntaryTag: "tag out at the next Initiate" };
+function restrictionLine(source: string, who: string, actions: unknown): string | null {
+  const stopped = (Array.isArray(actions) ? actions : []).map((action) => RESTRICTED_ACTIONS[String(action)]).filter(Boolean);
+  return stopped.length ? `${source}: ${who} cannot ${stopped.join(" or ")}.` : null;
+}
+
+/** Revealed cards by name ("Center Guard, Basic Jab"), or an empty hand. */
+function revealedList(names: string[]): string { return names.length ? names.join(", ") : "an empty hand"; }
 
 /** A Location's scene value as the log reads it: a marked zone ("Mark Mid") or the zone markers still here. */
 function sceneStateLine(place: string, value: unknown): string | null {

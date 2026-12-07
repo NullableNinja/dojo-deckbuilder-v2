@@ -346,6 +346,12 @@ export class SecondPrintingBossGame extends withBossSeat(SecondPrintingGame, SEC
 
   findBossCard(instanceId) { return [this.boss.guardCard, ...this.boss.discard, ...this.boss.deck].find((card) => card?.instanceId === instanceId) ?? null; }
 
+  /** The Boss also holds its Profile and its face-up Boss Guard. */
+  seatHolding(instanceId) {
+    const bossOwns = Boolean(instanceId) && (this.boss.character?.instanceId === instanceId || Boolean(this.findBossCard(instanceId)));
+    return bossOwns ? this.boss : super.seatHolding(instanceId);
+  }
+
   // ---- The Boss's ongoing sources -------------------------------------------------------------
   /** The Profile, the face-up Boss Guard and any Guard the event is about, once each. */
   ongoingSources(extra = []) {
