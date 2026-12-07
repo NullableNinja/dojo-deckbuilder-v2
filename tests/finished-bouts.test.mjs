@@ -49,3 +49,10 @@ test("the mat notes a special match's result as it ends, not under the result pa
     "noted in the effect that runs when the match has a winner (the same moment the duel's save is cleared)");
   assert.doesNotMatch(read("match-verdicts.tsx"), /noteFinishedBout/, "the verdict no longer writes a second, later note");
 });
+
+test("a Story Mode bout's result screen leads back to the board, not to a rematch or the Play setup", async () => {
+  const { eventReturn } = await import("../app/match-events.ts");
+  assert.deepEqual(eventReturn("story-mode"), { label: "Back to the board", hash: "#campaigns/story" });
+  assert.equal(eventReturn("daily"), null);
+  assert.equal(eventReturn(undefined), null);
+});
