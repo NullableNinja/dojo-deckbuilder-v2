@@ -25,11 +25,14 @@ const fighters = base.cards.filter((card) => card.cardType === "Character");
 
 /** Durability (item wear) is a house rule, off by default: tests about wear and breaks switch it on. */
 const DURABILITY = { houseRules: ["durability"] };
-function newGame(seed = 7, table = {}) {
+/** A table with no scene in play (Locations now answer strikes, so a random one would change the numbers a test reads);
+ * a test stages the Location it is about (stageScene). `scenes: true` keeps the dealt Location deck. */
+function newGame(seed = 7, table = {}, { scenes = false } = {}) {
   const game = new SecondPrintingGame(data, { seed, characters: [fighters[0], fighters[1]], table });
   for (const player of game.players) { player.deck.push(...player.hand.splice(0)); }
-  return game;
+  return scenes ? game : withoutScenes(game);
 }
+function withoutScenes(game) { game.locationDeck = []; game.locationDiscard = []; game.currentLocation = null; game.clearChoices(); return game; }
 const give = (game, seat, catalogId) => { const card = game.cardInstance(data.byId.get(catalogId)); game.players[seat].hand.push(card); return card; };
 function toYell(game) {
   for (let guard = 0; game.phase !== "Yell" && guard < 20; guard += 1) {
@@ -384,7 +387,7 @@ const waveData = createSecondPrintingData(base, { ...pack, cards: [...pack.cards
 function waveGame(seed) {
   const game = new SecondPrintingGame(waveData, { seed, characters: [fighters[0], fighters[1]] });
   for (const player of game.players) { player.deck.push(...player.hand.splice(0)); }
-  return game;
+  return withoutScenes(game);
 }
 const giveWave = (game, seat, catalogId) => { const card = game.cardInstance(waveData.byId.get(catalogId)); game.players[seat].hand.push(card); return card; };
 
@@ -1871,11 +1874,13 @@ test("Locations wave 1: Locations that run form the deck; one is revealed at set
   const locations = data.cards.filter((card) => card.cardType === "Location");
   assert.ok(locations.length >= 7 && locations.every((card) => card.edition === "second-printing" && card.deck === "Location Deck"), "only Second Printing Locations that run");
   assert.ok(!data.cards.some((card) => card.deck === "Location Deck" && card.cardType !== "Location"));
-  const game = newGame();
+  const game = newGame(7, {}, { scenes: true });
   assert.equal(game.currentLocation?.edition, "second-printing");
   assert.ok(!game.market.some((card) => card.cardType === "Location"), "a Location never enters the Market");
+  settle(game); // the opening scene's On Reveal choices
   const entry = game.scene().entry;
   game.phase = "Honor"; game.advanceAutomaticEvents();
+  settle(game); game.advanceAutomaticEvents();
   assert.equal(game.scene().entry, entry + 1, "Honor starts a new scene entry");
   assert.ok(game.events.filter((event) => event.type === "scene-change").length >= 2);
   // With Locations off there is no scene at all.
@@ -1883,8 +1888,8 @@ test("Locations wave 1: Locations that run form the deck; one is revealed at set
   assert.equal(off.currentLocation, null);
   assert.equal(off.tableOptions.locations, false);
   // A Location effect answering an event the game does not report yet keeps blocking its card.
-  const printed = [{ trigger: "passive", action: "draw", target: "self", amount: 1, conditions: [{ kind: "locationEvent", value: "attack" }] }];
-  assert.deepEqual(inspectProgram(printed), ["condition locationEvent attack"]);
+  const printed = [{ trigger: "passive", action: "draw", target: "self", amount: 1, conditions: [{ kind: "locationEvent", value: "tempoSpent" }] }];
+  assert.deepEqual(inspectProgram(printed), ["condition locationEvent tempoSpent"]);
 });
 
 test("Locations wave 1: Night-Shift Reception Kiosk trades 1 HP for draw 2 then discard 2, once a turn; the second use changes the scene", () => {

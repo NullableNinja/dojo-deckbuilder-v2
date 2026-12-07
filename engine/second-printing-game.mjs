@@ -153,7 +153,7 @@ export class SecondPrintingGame extends Game {
 
   /** Second Printing state, created on first use (the base constructor calls overridden methods before ours runs). */
   sp() {
-    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {}, deferred: [], guardStamps: [], riders: [], kataBonus: {}, strikeMods: {}, weaponSuppressions: [], learned: {}, comboCycleUsed: {}, comboAttacks: {} };
+    return this._sp ??= { ledger: createStatusLedger(this.players?.length ?? 2), usage: {}, precommit: {}, action: 0, used: {}, items: {}, attack: null, strikeCap: Infinity, restrictions: [], finite: [], reserved: [], escrow: [], played: {}, hitSinceHide: {}, blockedSinceHide: {}, turnBound: {}, declaredHand: {}, cleansed: {}, discounts: [], blockedAttacks: {}, blockingDefenses: {}, playBonus: {}, deferred: [], guardStamps: [], riders: [], kataBonus: {}, strikeMods: {}, weaponSuppressions: [], learned: {}, comboCycleUsed: {}, comboAttacks: {}, sceneAttacks: {}, yellDraws: {}, yellStrikes: {} };
   }
 
   get statusRules() { return this.data.secondPrinting.rules; }
@@ -192,7 +192,7 @@ export class SecondPrintingGame extends Game {
     return lost;
   }
 
-  currentSpeed(player) { return Math.max(0, super.currentSpeed(player) + speedDelta(this.sp().ledger, player.id)); }
+  currentSpeed(player) { return Math.max(0, super.currentSpeed(player) + speedDelta(this.sp().ledger, player.id) + this.sceneSpeed(player)); }
   trainingSpeed(player) { return this.currentSpeed(player); }
   trainingCharacterDefense(player) {
     // "Ignore up to N Character DEF for this strike" (the struck fighter's, never below 0).
@@ -265,6 +265,9 @@ export class SecondPrintingGame extends Game {
   startTurn(player) {
     this.liftRestrictions(player.id, (entry) => entry.expires === "nextOwnInitiate");
     this.sp().played[player.id] = [];
+    // "Earlier during their current Yell": draws and strikes of this turn only.
+    (this.sp().yellDraws ??= {})[player.id] = false;
+    (this.sp().yellStrikes ??= {})[player.id] = [];
     // The controller-cycle budget for a Learned Combo resets at that player's Initiate.
     (this.sp().comboCycleUsed ??= {})[player.id] = false;
     this.sp().cleansed = {};
@@ -300,6 +303,8 @@ export class SecondPrintingGame extends Game {
     // A Combo's riders on an Attack that never resolved end with the turn.
     for (const [id, entry] of Object.entries(this.sp().comboAttacks ?? {})) if (entry.player === player.id) delete this.sp().comboAttacks[id];
     delete this.sp().kataBonus[player.id];
+    // A declared Attack that never resolved keeps nothing a Location gave it.
+    for (const [id, record] of Object.entries(this.sp().sceneAttacks ?? {})) if (record.attackerId === player.id) delete this.sp().sceneAttacks[id];
     // A strike that never resolved (cancelled) pays nothing: its held effects end with the turn.
     this.sp().deferred = this.sp().deferred.filter((entry) => entry.player !== player.id);
     // Changes held for a strike that never resolved end with the turn, and so does "for the rest of this turn".
@@ -332,12 +337,24 @@ export class SecondPrintingGame extends Game {
     }
   }
 
+  /**
+   * Honor: status ticks, then the round's Scene Change. The new Location's On Reveal choices are answered before
+   * initiative is decided (owner ruling, decision 226), so Honor waits for them; the core's Honor then finds the
+   * scene already revealed (revealLocation) and decides initiative with whatever those choices changed (Speed).
+   */
   advanceAutomaticEvents() {
     if (this.winner !== null || this.pendingChoice || this.phase !== "Honor") return super.advanceAutomaticEvents();
-    const { losses, events } = honorTick(this.sp().ledger, this.statusRules);
-    for (const loss of losses) { const lost = this.loseHp(this.players[loss.seat], loss.amount, loss.status); if (lost) this.matCue("tick", loss.seat, loss.status, { amount: lost }); }
-    this.spEmit(events);
-    if (this.checkWinner()) return true;
+    if (!this.sp().honorReveal) {
+      const { losses, events } = honorTick(this.sp().ledger, this.statusRules);
+      for (const loss of losses) { const lost = this.loseHp(this.players[loss.seat], loss.amount, loss.status); if (lost) this.matCue("tick", loss.seat, loss.status, { amount: lost }); }
+      this.spEmit(events);
+      if (this.checkWinner()) return true;
+      this.sceneChangedThisRound = false;
+      const revealed = this.revealLocation();
+      this.sp().honorReveal = { revealed };
+      this.presentQueuedChoice();
+      if (this.pendingChoice || this.winner !== null) return true;
+    }
     return super.advanceAutomaticEvents();
   }
 
@@ -372,6 +389,7 @@ export class SecondPrintingGame extends Game {
     this.sp().declaredHand[attacker.id] = attacker.hand.filter((entry) => entry !== card).length;
     const offer = reversal ? null : this.declarationOffers(attacker, defender, card, zone)[0];
     if (!offer && !reversal) this.takeRiders(attacker, card, zone);
+    if (!offer) this.sceneAttackDeclared(attacker, defender, card, zone, reversal);
     if (offer) return this.offerChoice({ kind: "sp-declare-use", playerId: attacker.id, prompt: `As you declare: use ${offer.name}?`, itemId: offer.instanceId, args: { defenderId: defender.id, cardId: card.instanceId, zone, strike }, options: [{ id: "use", label: `Use ${offer.name}` }, { id: "skip", label: "Not now" }] });
     return super.declareAttack(attacker, defender, card, zone, reversal, strike);
   }
@@ -495,6 +513,7 @@ export class SecondPrintingGame extends Game {
         this.applyCardEffects(defender, defenseCard, "afterResolve", { opponent: attacker, attackCard: card, defenseCard, damage: result.damage, zone: landed?.zone ?? null, role: "defender", blocked: result.damage === 0 });
         for (const effect of this.sp().attack.after.splice(0)) effect();
       }
+      this.sceneStrikeResolved(attacker, defender, card, landed, options.reversal);
       if (comboRoot) this.withholdComboFocus(attacker, focusBefore);
       else if (deniedBefore && !options.reversal && attacker.id === this.activePlayer && focus(card) > 0) {
         const { reduction, events: denied } = printedFocusGain(this.sp().ledger, this.statusRules, attacker.id, focus(card), true);
@@ -504,6 +523,7 @@ export class SecondPrintingGame extends Game {
     } finally {
       this.sp().attack = previous;
       delete this.sp().strikeMods[card.instanceId];
+      delete this.sp().sceneAttacks?.[card.instanceId];
       if (comboRoot) delete this.sp().comboAttacks[card.instanceId];
       // Cards revealed and reserved for this combat are free again once it is over.
       if (!previous) this.sp().reserved = [];
@@ -532,6 +552,12 @@ export class SecondPrintingGame extends Game {
       const outcome = runTrigger(this.runFor(defender, item, "afterResolve", { ...ctx, sourceCard: item }), uses, "afterResolve");
       if (!outcome.done) this.queueProgramChoice(outcome.continuation);
     }
+  }
+
+  /** The zones an equipped Armor covers (its program's Armor DEF contribution; "Any" covers all three). */
+  armorZones(card) {
+    const zones = (this.program(card) ?? []).filter((op) => op.options?.handler === "paperfu.armorContribution").flatMap((op) => op.options.zones ?? []);
+    return zones.includes("Any") ? ZONES : zones.filter((zone) => ZONES.includes(zone));
   }
 
   /** A Weapon's printed Weapon ATK: what its program contributes while equipped. */
@@ -609,6 +635,20 @@ export class SecondPrintingGame extends Game {
     if (bonus && bonus.player === player.id && !options.outsideTurn && player.id === this.activePlayer) { delete this.sp().playBonus[card.instanceId]; this.gainFocusFor(player, bonus.amount); }
   }
 
+  /** "Actually drew a card during their current Yell". */
+  draw(player, amount) {
+    const before = player.hand.length;
+    super.draw(player, amount);
+    if (player.hand.length > before && player.id === this.activePlayer && this.phase === "Yell") (this.sp().yellDraws ??= {})[player.id] = true;
+  }
+
+  /** A Consumable use that resolved is a scene event too. */
+  resolvePlayedCard(player, card, options = {}) {
+    const result = super.resolvePlayedCard(player, card, options);
+    if (result !== null && card?.subtype === "Consumable") this.locationEvent("consumableResolve", player, { eventCard: card });
+    return result;
+  }
+
   // ---------- Market discounts ----------
 
   /** The first discount a player registered that applies ("your next purchase"), and what it takes off this card. */
@@ -642,29 +682,93 @@ export class SecondPrintingGame extends Game {
   // is over, and a K.O. change at the same time is the same change. Counters belong to one scene entry.
 
   /** The scene of the current Location: its entry number, its shared counters and whether it has asked to change. */
-  scene() { return this.sp().scene ??= { entry: 0, counts: {}, exitRequested: false }; }
+  scene() { return this.sp().scene ??= { entry: 0, counts: {}, exitRequested: false, state: {}, sequences: {}, speed: {} }; }
 
-  /** A Scene Change (core) also starts a new scene entry and resolves the new Location's On Reveal for each player. */
+  /** A Scene Change (core) also starts a new scene entry and resolves the new Location's On Reveal for each player.
+   * At Honor the scene was already revealed (advanceAutomaticEvents): the core's own reveal call is that one. */
   revealLocation() {
+    const early = this.phase === "Honor" ? this.sp().honorReveal : null;
+    if (early) { delete this.sp().honorReveal; this.sceneChangedThisRound = early.revealed; return early.revealed; }
     const revealed = super.revealLocation();
     if (!revealed) return revealed;
     // The Location names itself on the event: its catalog ID is shared with a First Printing Location.
     const change = this.events.findLast((event) => event.type === "scene-change");
     if (change) change.name = this.currentLocation.name;
-    this.sp().scene = { entry: this.scene().entry + 1, counts: {}, exitRequested: false };
+    this.sp().scene = { entry: this.scene().entry + 1, counts: {}, exitRequested: false, state: {}, sequences: {}, speed: {} };
     this.sp().sceneExitPending = false;
     this.locationEvent("sceneReveal", this.players[this.activePlayer] ?? this.players[0]);
     return revealed;
   }
 
-  /** The current Location's program answers one scene event, as `player` (the event's actor). */
-  locationEvent(event, player, context = {}) {
+  /** The current Location's program answers one scene event, as `player` (the event's actor). Returns the context it
+   * ran in (what its effects added to the strike), or null when no Location answers. `bindings` names fighters
+   * ("target": the fighter the event's Attack targets). */
+  locationEvent(event, player, context = {}, bindings = {}) {
     const location = this.currentLocation;
     const program = this.program(location);
-    if (!program || !player) return;
-    const outcome = runTrigger(this.runFor(player, location, "passive", this.sceneContext(player, location, event, context)), program, "passive");
+    if (!program || !player) return null;
+    const ctx = this.sceneContext(player, location, event, context);
+    const outcome = runTrigger({ ...this.runFor(player, location, "passive", ctx), bindings }, program, "passive");
+    // The scene did something for this event (an effect, a count, a question): the log and the card trials read it.
+    if (outcome.performed) this.emit({ type: "scene-effect", location: location.catalogId, name: location.name, event, player: player.id });
     if (!outcome.done) this.queueProgramChoice(outcome.continuation);
+    return ctx;
   }
+
+  // ---------- Locations at strike time ----------
+  // The current Location hears each strike: "attack" as the Attack is declared (before Reactions), "defense" as a
+  // Defense card is played, then once the strike has resolved "strikeResult" (the attacker), "block" (the defender, when
+  // it dealt no actual HP loss) and "afterAttack" (the attacker). What a Location gives an Attack at declaration (Power,
+  // Flow, marks read later) is held in a record for that Attack until it has resolved.
+
+  /** The Location's record of a declared Attack (by its card instance), if any. */
+  sceneAttack(attackId) { return attackId ? this.sp().sceneAttacks?.[attackId] ?? null : null; }
+
+  /** The Attack is declared: the Location hears it with its target bound. */
+  sceneAttackDeclared(attacker, defender, card, zone, reversal) {
+    if (!this.currentLocation) return null;
+    const record = { attackerId: attacker.id, targetId: defender.id, zone: zone ?? null, power: 0, flow: false, marks: [] };
+    (this.sp().sceneAttacks ??= {})[card.instanceId] = record;
+    this.locationEvent("attack", attacker, { attackCard: card, zone, role: "attacker", opponent: defender, isReversal: Boolean(reversal) }, { fighters: { target: defender.id } });
+    return record;
+  }
+
+  /** The strike's Attack Power counts what the Location gave the Attack ("Location" in the breakdown). */
+  applyLocationEvent(player, locationEvent, context = {}) {
+    const result = super.applyLocationEvent(player, locationEvent, context);
+    const card = context.attackCard;
+    if (locationEvent !== "attack" || !card || !context.opponent) return result;
+    // An Attack resolved without a declaration (none in normal play) is heard now.
+    const record = this.sceneAttack(card.instanceId) ?? this.sceneAttackDeclared(player, context.opponent, card, context.zone, context.isReversal);
+    if (!record) return result;
+    if (record.power) result.attackPowerModifier = (result.attackPowerModifier ?? 0) + record.power;
+    if (record.flow) result.flow = true;
+    return result;
+  }
+
+  /** "Your Defense gets +2 Guard" from the Location: heard after the Defense card's own declaration (its costs paid). */
+  sceneDefense(defender, card, context, result) {
+    const ctx = this.locationEvent("defense", defender, { attackCard: context.attackCard ?? null, zone: context.zone ?? null, role: "defender", opponent: context.opponent ?? opponentSeat(this, defender), defenseCard: card },
+      context.opponent ? { fighters: { target: context.opponent.id } } : {});
+    if (ctx?.guardModifier) result.guardModifier = (result.guardModifier ?? 0) + ctx.guardModifier;
+  }
+
+  /** The strike has resolved: the Location hears its result, a Block (no actual HP loss), then the end of the Attack. */
+  sceneStrikeResolved(attacker, defender, card, landed, reversal) {
+    if (!landed) return;
+    const damage = Number(landed.damage) || 0;
+    const defenseCard = this.sp().attack?.defenseCard ?? null;
+    const strike = { attackCard: card, zone: landed.zone ?? null, damage, blocked: damage === 0, isReversal: Boolean(reversal), defenseCard };
+    const target = { fighters: { target: defender.id } };
+    this.locationEvent("strikeResult", attacker, { ...strike, role: "attacker", opponent: defender }, target);
+    if (damage === 0) this.locationEvent("block", defender, { ...strike, role: "defender", opponent: attacker }, { fighters: { target: attacker.id } });
+    // "Earlier this Yell": the attacker's own Attack cards this turn, with their target and whether they were Blocked.
+    if (!reversal && attacker.id === this.activePlayer && this.phase === "Yell") (this.sp().yellStrikes[attacker.id] ??= []).push({ cardId: card.instanceId, targetId: defender.id, blocked: damage === 0 });
+    this.locationEvent("afterAttack", attacker, { ...strike, role: "attacker", opponent: defender }, target);
+  }
+
+  /** "Their fighter has +1 Speed while this Location is current": the scene's Speed for this player's fighter. */
+  sceneSpeed(player) { return this._sp?.scene?.speed?.[player.id] ?? 0; }
 
   sceneContext(player, location, event, context = {}) {
     return { player, opponent: opponentSeat(this, player), sourceCard: location, attackCard: null, ...context, locationEvent: event };
@@ -833,6 +937,7 @@ export class SecondPrintingGame extends Game {
     if (trigger === "onDefenseDeclared" && isDefense && result) {
       const stamp = this.sp().guardStamps.find((entry) => entry.player === player.id && entry.zone === (context.zone ?? result.zone));
       if (stamp) { this.sp().guardStamps = this.sp().guardStamps.filter((entry) => entry !== stamp); result.guardModifier = (result.guardModifier ?? 0) + stamp.guard; }
+      if (this.sp().attack?.defenseCard === card) this.sceneDefense(player, card, context, result);
     }
     this.applyComboRiders(player, card, trigger, context, result);
     return result;
@@ -1201,6 +1306,8 @@ export class SecondPrintingGame extends Game {
         const ctx = strike(run);
         const player = seat(run.actorId);
         if (scope === "nextAttackThisTurn") { player.nextAttackPower += amount; game.sp().turnBound[player.id] = (game.sp().turnBound[player.id] ?? 0) + amount; return; }
+        // A Location's bonus for the event's Attack: held in that Attack's record until its strike.
+        if (scope === "eventAttack") { const record = game.sceneAttack(ctx.attackCard?.instanceId ?? ctx.attackCardId); if (record && game.isCurrentScene(run)) record.power += amount; return; }
         if (scope === "nextAttack" || !ctx.attackCard) { player.nextAttackPower += amount; return; }
         if (op.target === "opponent") ctx.opponentAttackPowerModifier = (ctx.opponentAttackPowerModifier ?? 0) + amount;
         else ctx.attackPowerModifier = (ctx.attackPowerModifier ?? 0) + amount;
@@ -1213,7 +1320,11 @@ export class SecondPrintingGame extends Game {
         else ctx.guardModifier = (ctx.guardModifier ?? 0) + amount;
       },
       piercing: (run, amount) => { const ctx = strike(run); if (ctx.attackCard) ctx.piercing = (ctx.piercing ?? 0) + amount; else game.addStatus(seat(run.actorId), { action: "piercing", amount, duration: "nextAttack", sourceId: run.sourceId }); },
-      grantFlow: (run) => { const ctx = strike(run); if (ctx.attackCard) ctx.flow = true; else seat(run.actorId).nextAttackFlow = true; },
+      grantFlow: (run, scope) => {
+        const ctx = strike(run);
+        if (scope === "eventAttack") { const record = game.sceneAttack(ctx.attackCard?.instanceId ?? ctx.attackCardId); if (record) record.flow = true; return; }
+        if (ctx.attackCard) ctx.flow = true; else seat(run.actorId).nextAttackFlow = true;
+      },
       exhaustSource: (run) => {
         const player = seat(run.actorId);
         const card = game.findInstance(player, run.sourceId);
@@ -1240,6 +1351,65 @@ export class SecondPrintingGame extends Game {
         if (scene.counts[key] >= threshold) game.requestSceneChange();
       },
       requestSceneChange: (run) => { if (game.isCurrentScene(run)) game.requestSceneChange(); },
+      // Locations at strike time: the event's Attack record, the scene's own values, and this turn's facts.
+      markEventAttack: (run, key) => {
+        const record = game.sceneAttack(run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId);
+        if (!record || !game.isCurrentScene(run)) return false;
+        if (!record.marks.includes(key)) record.marks.push(key);
+        game.emit({ type: "scene-mark", location: run.catalogId, key, player: run.actorId });
+        return true;
+      },
+      eventAttackMarked: (run, key) => Boolean(game.sceneAttack(run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId)?.marks.includes(key)),
+      sceneState: (key) => game.scene().state?.[key] ?? null,
+      setSceneState: (run, key, value) => { if (game.isCurrentScene(run)) { (game.scene().state ??= {})[key] = clone(value); game.emit({ type: "scene-state", location: run.catalogId, key, value: clone(value) }); } },
+      advanceSceneCycle: (run, key, cycle) => {
+        if (!game.isCurrentScene(run)) return;
+        const state = game.scene().state ??= {};
+        state[key] = cycle[(cycle.indexOf(state[key]) + 1) % cycle.length];
+        game.emit({ type: "scene-state", location: run.catalogId, key, value: state[key] });
+      },
+      /** Take the declared zone's marker, if it is still here; the last one taken changes the scene. */
+      claimZoneMarker: (run, key) => {
+        const state = game.scene().state ??= {};
+        const markers = Array.isArray(state[key]) ? state[key] : [];
+        if (!game.isCurrentScene(run) || !markers.includes(run.ctx.zone)) return false;
+        state[key] = markers.filter((zone) => zone !== run.ctx.zone);
+        game.emit({ type: "scene-state", location: run.catalogId, key, value: [...state[key]] });
+        if (!state[key].length) game.requestSceneChange();
+        return true;
+      },
+      /** The declared zones of this player's first Attack cards against the event's target this turn and scene entry
+       * (at most `max`), with this one recorded. */
+      recordAttackSequence: (run, key, max) => {
+        const sequences = game.scene().sequences ??= {};
+        const id = `${key}|${run.actorId}|${run.bindings?.fighters?.target ?? ""}|${game.round}:${game.turns}`;
+        const zones = sequences[id] ??= [];
+        if (zones.length < max && run.ctx.zone) zones.push(run.ctx.zone);
+        return [...zones];
+      },
+      sceneSpeed: (run, amount) => { if (game.isCurrentScene(run)) { const speed = game.scene().speed ??= {}; speed[run.actorId] = (speed[run.actorId] ?? 0) + amount; } },
+      speed: (id) => (seat(id) ? game.currentSpeed(seat(id)) : 0),
+      /** Does an Armor equipped to this fighter cover the zone? */
+      armorCovers: (id, zone) => Boolean(zone) && (seat(id)?.equipment ?? []).some((card) => game.armorZones(card).includes(zone)),
+      /** A different Attack card this player played against that fighter earlier this Yell dealt no actual HP loss. */
+      blockedEarlierThisYell: (run, targetId) => {
+        const current = run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId;
+        return (game.sp().yellStrikes?.[run.actorId] ?? []).some((strike) => strike.blocked && strike.targetId === targetId && strike.cardId !== current);
+      },
+      turnFact: (id, kind) => {
+        const stats = seat(id)?.turnStats ?? {};
+        if (kind === "drewInYell") return Boolean(game.sp().yellDraws?.[id]);
+        if (kind === "playedKata") return (game.sp().played[id] ?? []).some(isKataCard);
+        if (kind === "usedConsumable") return Boolean(stats.usedConsumableThisTurn) && id === game.activePlayer;
+        if (kind === "equipped") return Boolean(stats.equippedThisTurn) && id === game.activePlayer;
+        return false;
+      },
+      canGainStatus: (id, name) => {
+        const player = seat(id);
+        if (!player || player.hp <= 0) return false;
+        const canonical = statusName(game.statusRules, name);
+        return game.host().statusApplicable(id, canonical) && game.statusStacks(player, canonical) < (game.statusRules.caps[canonical] ?? Infinity);
+      },
       /** The follow-up once for each player in turn, each as its own actor (their choices queue in that order). */
       forEachPlayer: (run, ops) => {
         const location = game.currentLocation;

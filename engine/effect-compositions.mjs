@@ -1,4 +1,4 @@
-import { LOCATION_COMPOSITIONS } from "./location-compositions.mjs";
+import { LOCATION_COMPOSITIONS, LOCATION_PATTERNS } from "./location-compositions.mjs";
 
 /**
  * Named compositions: many Second Printing resolvers are an exact combination of pieces the interpreter already runs
@@ -297,6 +297,8 @@ const PATTERNS = [
   (op) => op.action === "gainFocus" && op.duration === "thisTurn" && JSON.stringify(op.conditions) === JSON.stringify([{ kind: "nextActualKataPlayedAfterSourceThisTurn" }, { kind: "ownTurn" }])
     ? { trigger: op.trigger, action: "choice", target: "self", ...(op.limit ? { limit: op.limit } : {}), options: { operation: "nextKataBonus", focus: op.amount } } : null,
 ];
+
+PATTERNS.push(...LOCATION_PATTERNS);
 
 /** The operations with every conditional on exactly `[condition]` replaced by the branch that holds (null if `[condition]`
  * is used any other way). */

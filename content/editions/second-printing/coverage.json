@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 465,
-    "blocked": 128,
+    "runs": 478,
+    "blocked": 115,
     "unprogrammed": 12,
     "locked": 41
   },
@@ -100,8 +100,8 @@
     },
     "Location": {
       "total": 56,
-      "runs": 7,
-      "blocked": 49,
+      "runs": 20,
+      "blocked": 36,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -129,32 +129,8 @@
   },
   "nextMostWanted": [
     {
-      "piece": "condition locationEvent attack",
-      "cardsBlocked": 21
-    },
-    {
       "piece": "resolver location.v3.payCosts",
-      "cardsBlocked": 14
-    },
-    {
-      "piece": "modifyAttackPower scope eventAttackFirstStrike",
-      "cardsBlocked": 12
-    },
-    {
-      "piece": "condition locationEvent afterAttack",
       "cardsBlocked": 10
-    },
-    {
-      "piece": "condition locationEvent strikeResult",
-      "cardsBlocked": 10
-    },
-    {
-      "piece": "condition eventAttackMarked",
-      "cardsBlocked": 9
-    },
-    {
-      "piece": "resolver location.v3.markEventAttack",
-      "cardsBlocked": 7
     },
     {
       "piece": "procedure coreBossGuardDamageReduction",
@@ -166,10 +142,6 @@
     },
     {
       "piece": "native effect core.moveCard",
-      "cardsBlocked": 6
-    },
-    {
-      "piece": "condition locationEvent block",
       "cardsBlocked": 6
     },
     {
@@ -194,14 +166,6 @@
     },
     {
       "piece": "moveCards shape",
-      "cardsBlocked": 4
-    },
-    {
-      "piece": "modifyAttackPower option firstOpportunity, requireCurrentLocation",
-      "cardsBlocked": 4
-    },
-    {
-      "piece": "condition locationEvent defense",
       "cardsBlocked": 4
     },
     {
@@ -265,19 +229,7 @@
       "cardsBlocked": 3
     },
     {
-      "piece": "resolver location.v3.setSceneState",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "modifyGuard component eventPlayedDefense",
-      "cardsBlocked": 3
-    },
-    {
       "piece": "condition locationEvent equipmentEquip",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "grantFlow option scope, obeyExistingFirstFlowDrawPerTurn",
       "cardsBlocked": 3
     },
     {
@@ -286,6 +238,54 @@
     },
     {
       "piece": "procedure exhaustRecordedTargetEquipmentSlot",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "modifyAttackPower option check",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "condition targetControllerHandSizeAtDeclaration",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "modifyAttackPower option eventAttack",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "heal option cap",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "limit shared by eventPlayer+catalogId",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "applyStatus targetFighter recordedAttacker",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "condition recordedAttackerConscious",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "condition eventIsBossAttack",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "condition hasFaceUpBossGuard",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "combo program partial-proposed",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "choice operation select from hand,playArea",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "choice operation snapshot",
       "cardsBlocked": 2
     }
   ],
@@ -409,6 +409,16 @@
       "piece": "resolver ultimate.v3.optionalTrailAttackBottom",
       "finishes": 1,
       "runnableAfter": 30
+    },
+    {
+      "piece": "piercing option component, scope, firstOpportunity, window, requireCurrentLocation",
+      "finishes": 1,
+      "runnableAfter": 31
+    },
+    {
+      "piece": "resolver location.v3.replaceDefenseDiscard",
+      "finishes": 1,
+      "runnableAfter": 32
     }
   ],
   "contractExtensions": [
@@ -11815,8 +11825,6 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent afterAttack",
-        "condition locationEvent attack",
         "piercing option component, scope, firstOpportunity, window, requireCurrentLocation"
       ],
       "needs": {
@@ -11895,11 +11903,7 @@
       "blockers": [
         "condition attackHadFlowAtPlay",
         "condition attackHasFlowAtPlay",
-        "condition locationEvent afterAttack",
-        "condition locationEvent attack",
-        "condition playedKataEarlierThisYell",
-        "modifyAttackPower option firstOpportunity, requireCurrentLocation",
-        "modifyAttackPower scope eventAttackFirstStrike"
+        "modifyAttackPower option firstOpportunity, requireCurrentLocation"
       ],
       "needs": {
         "triggers": [
@@ -11932,13 +11936,8 @@
       "catalogId": "DDB-LOC-CORE-006",
       "name": "Belt Testing Annex, Room 4",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent attack",
-        "modifyAttackPower scope eventAttackFirstStrike",
-        "resolver location.v3.claimZoneMarker",
-        "resolver location.v3.setSceneState"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -11965,15 +11964,8 @@
       "catalogId": "DDB-LOC-CORE-007",
       "name": "Pneumatic Records Transfer Room",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition actualDrawEarlierThisYell",
-        "condition eventAttackMarked",
-        "condition locationEvent afterAttack",
-        "condition locationEvent attack",
-        "modifyAttackPower scope eventAttackFirstStrike",
-        "resolver location.v3.markEventAttack"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12009,15 +12001,8 @@
       "catalogId": "DDB-LOC-CORE-008",
       "name": "Freezer-Storage Annex",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition defenseCardPlayedForStrike",
-        "condition handSizeAfterDefenseCosts",
-        "condition locationEvent block",
-        "condition locationEvent defense",
-        "modifyGuard component eventPlayedDefense",
-        "modifyGuard option scope, firstOpportunity, window, requireCurrentLocation"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12046,14 +12031,8 @@
       "catalogId": "DDB-LOC-CORE-009",
       "name": "Concrete Stairwell Between Departments",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition eventAttackMarked",
-        "condition locationEvent attack",
-        "condition locationEvent strikeResult",
-        "modifyAttackPower scope eventAttackFirstStrike",
-        "resolver location.v3.recordAttackSequence"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12090,8 +12069,6 @@
       "blockers": [
         "condition actualStrikeHPLoss",
         "condition eventStrikeUsedBinding",
-        "condition locationEvent strikeResult",
-        "modifyAttackPower scope eventAttackFirstStrike",
         "resolver location.v3.payCosts",
         "resolver location.v3.registerNextAttack"
       ],
@@ -12131,8 +12108,6 @@
       "status": "blocked",
       "blockers": [
         "condition attackZoneEqualsBinding",
-        "condition locationEvent attack",
-        "condition locationEvent strikeResult",
         "piercing option component, scope, firstOpportunity, requireCurrentLocation",
         "resolver location.v3.collectSceneValues",
         "resolver location.v3.simultaneousZoneChoices"
@@ -12166,14 +12141,8 @@
       "catalogId": "DDB-LOC-CORE-012",
       "name": "Department Lobby During a Fire Drill",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition equippedOrUsedConsumableEarlierThisTurn",
-        "condition locationEvent afterAttack",
-        "condition locationEvent attack",
-        "grantFlow option scope, obeyExistingFirstFlowDrawPerTurn, firstOpportunity, requireCurrentLocation",
-        "resolver location.v3.countSceneEvents"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12267,16 +12236,8 @@
       "catalogId": "DDB-LOC-CORE-015",
       "name": "Elevator of Poor Decisions",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition attackZoneEqualsSceneState",
-        "condition locationEvent afterAttack",
-        "condition locationEvent attack",
-        "modifyAttackPower option requireCurrentLocation",
-        "modifyAttackPower scope eventAttackFirstStrike",
-        "resolver location.v3.advanceSceneCycle",
-        "resolver location.v3.setSceneState"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12379,15 +12340,8 @@
       "catalogId": "DDB-LOC-CORE-018",
       "name": "Fire Exit Between Two Training Rooms",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition actorIsDefender",
-        "condition attackIsNormalReversal",
-        "condition defenseCardPlayedForStrike",
-        "condition locationEvent afterAttack",
-        "condition locationEvent block",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12419,14 +12373,8 @@
       "catalogId": "DDB-LOC-CORE-019",
       "name": "Ergonomics Test Lab",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition activeHasArmorCoveringIncomingZone",
-        "condition locationEvent block",
-        "condition locationEvent defense",
-        "modifyGuard component eventPlayedDefense",
-        "modifyGuard option scope, firstOpportunity, window, requireCurrentLocation"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12558,15 +12506,8 @@
       "catalogId": "DDB-LOC-CORE-023",
       "name": "Staff Birthday Party Room",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent attack",
-        "condition locationEvent consumableResolve",
-        "condition playedKataEarlierThisTurn",
-        "condition usedConsumableEarlierThisTurn",
-        "modifyAttackPower option firstOpportunity, requireCurrentLocation",
-        "modifyAttackPower scope eventAttackFirstStrike"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12599,7 +12540,6 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition locationEvent defense",
         "resolver location.v3.replaceDefenseDiscard"
       ],
       "needs": {
@@ -12637,8 +12577,6 @@
         "condition actualStrikeHPLoss",
         "condition firstStrikeBlocked",
         "condition legalLearnedComboFinishingAttackAnnounced",
-        "condition locationEvent afterAttack",
-        "condition locationEvent strikeResult",
         "resolver location.v3.optionalEffects"
       ],
       "needs": {
@@ -12749,9 +12687,7 @@
       "status": "blocked",
       "blockers": [
         "condition eventAttackUsedBinding",
-        "condition locationEvent afterAttack",
         "condition playedAnyAttackThisTurn",
-        "modifyAttackPower scope eventAttackFirstStrike",
         "resolver location.v3.registerNextAttack"
       ],
       "needs": {
@@ -12788,16 +12724,8 @@
       "catalogId": "DDB-LOC-CORE-029",
       "name": "Bamboo-Partition Design Studio",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition differentAttackCardBlockedAgainstSameFighterEarlierThisYell",
-        "condition eventAttackMarked",
-        "condition locationEvent attack",
-        "condition locationEvent strikeResult",
-        "condition targetZoneHasEquippedArmor",
-        "modifyAttackPower scope eventAttackFirstStrike",
-        "resolver location.v3.markEventAttack"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12868,16 +12796,8 @@
       "catalogId": "DDB-LOC-CORE-031",
       "name": "Janitorial Hydrotherapy Room",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition eventAttackMarked",
-        "condition locationEvent afterAttack",
-        "condition locationEvent attack",
-        "condition targetHasStatusAtDeclaration",
-        "grantFlow option scope, obeyExistingFirstFlowDrawPerTurn",
-        "resolver location.v3.markEventAttack",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12955,10 +12875,7 @@
         "condition equippedWeaponCount",
         "condition freeHandsAfterEquip",
         "condition freeHandsBeforeEquip",
-        "condition locationEvent attack",
-        "condition locationEvent equipmentEquip",
-        "modifyAttackPower option firstOpportunity, requireCurrentLocation",
-        "modifyAttackPower scope eventAttackFirstStrike"
+        "condition locationEvent equipmentEquip"
       ],
       "needs": {
         "triggers": [
@@ -12993,9 +12910,6 @@
       "status": "blocked",
       "blockers": [
         "condition boundCoverageCount",
-        "condition eventAttackMarked",
-        "condition locationEvent attack",
-        "condition locationEvent strikeResult",
         "resolver location.v3.limitMatchingArmorContributors"
       ],
       "needs": {
@@ -13063,10 +12977,7 @@
       "status": "blocked",
       "blockers": [
         "condition declaredZoneDiffersFromPreviousAgainstSameFighter",
-        "condition locationEvent attack",
-        "condition locationEvent block",
         "condition priorAttackExistsAgainstSameFighterThisYell",
-        "modifyAttackPower scope eventAttackFirstStrike",
         "resolver location.v3.chooseAttackZone"
       ],
       "needs": {
@@ -13108,7 +13019,6 @@
         "condition cardType",
         "condition locationEvent coreFlowDraw",
         "condition locationEvent focusGeneration",
-        "grantFlow option scope, obeyExistingFirstFlowDrawPerTurn",
         "resolver location.v3.replacePrintedFocusForFlow"
       ],
       "needs": {
@@ -13142,17 +13052,8 @@
       "catalogId": "DDB-LOC-CORE-038",
       "name": "Permit Office Rooftop Garden",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "action modifySpeed",
-        "condition attackerFasterAtDeclaration",
-        "condition eventAttackMarked",
-        "condition locationEvent afterAttack",
-        "condition locationEvent attack",
-        "grantFlow option scope, obeyExistingFirstFlowDrawPerTurn",
-        "resolver location.v3.markEventAttack",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13233,13 +13134,8 @@
       "status": "blocked",
       "blockers": [
         "condition defenderHasStatusAtResult",
-        "condition eventAttackMarked",
         "condition eventTargetStillConscious",
         "condition firstActualHitOfThisAttack",
-        "condition locationEvent attack",
-        "condition locationEvent block",
-        "condition locationEvent strikeResult",
-        "resolver location.v3.markEventAttack",
         "resolver location.v3.payCosts",
         "resolver location.v3.setSceneState"
       ],
@@ -13286,13 +13182,9 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition eventAttackMarked",
         "condition eventDefenderIsPlayerControlled",
         "condition eventTargetStillConscious",
         "condition firstActualHitOfThisAttack",
-        "condition locationEvent attack",
-        "condition locationEvent strikeResult",
-        "resolver location.v3.markEventAttack",
         "resolver location.v3.offerDefenderPayment"
       ],
       "needs": {
@@ -13335,13 +13227,9 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition eventAttackMarked",
-        "condition locationEvent attack",
-        "condition locationEvent strikeResult",
         "condition locationEvent tempoSpent",
         "condition tempoSpendWasLegal",
         "loseHP option koCredit",
-        "resolver location.v3.markEventAttack",
         "resolver location.v3.replaceTempoAttackBonus",
         "resolver location.v3.resolveEffects"
       ],
@@ -13383,7 +13271,6 @@
       "status": "blocked",
       "blockers": [
         "condition firstActualBlockByPlayedDefenseCard",
-        "condition locationEvent block",
         "resolver location.v3.revealDistinctHighAndLowDefenses"
       ],
       "needs": {
@@ -13456,11 +13343,7 @@
         "condition actorSlowerThanTargetAtDeclaration",
         "condition declarationSpeedsTied",
         "condition defenderFasterAtDeclaration",
-        "condition locationEvent attack",
         "condition locationEvent attackResolved",
-        "condition locationEvent defense",
-        "modifyAttackPower option firstOpportunity, requireCurrentLocation",
-        "modifyAttackPower scope eventAttackFirstStrike",
         "modifyGuard component eventPlayedDefense",
         "modifyGuard option scope, firstOpportunity, requireCurrentLocation"
       ],
@@ -13536,8 +13419,6 @@
       "status": "blocked",
       "blockers": [
         "condition ignoredArmorAtLeast",
-        "condition locationEvent attack",
-        "condition locationEvent strikeResult",
         "condition paidArmorInspection",
         "resolver location.v3.ignoreMatchingArmorForStrike",
         "resolver location.v3.payCosts"
@@ -13796,13 +13677,8 @@
       "catalogId": "DDB-LOC-PPR-001",
       "name": "Server Room",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent attack",
-        "condition targetHasStatus",
-        "removeStatus option firstOpportunity, requireCurrentLocation",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"

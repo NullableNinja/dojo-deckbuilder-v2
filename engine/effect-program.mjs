@@ -59,6 +59,16 @@ const CHOICE_WRAPPER_FLAGS = {
   notDefensePractice: (value, op) => value === true && DEFENSE_TRIGGERS.has(op.trigger),
   window: (value, op) => value === "declarationBeforePrintedFocus" && op.trigger === "onDefenseDeclared",
 };
+/** Scene choices (engine/location-compositions.mjs) beyond counts and changes, each checked to its exact shape. */
+const isZoneName = (zone) => ZONES.includes(zone);
+const SCENE_CHOICES = {
+  markEventAttack: (op) => !only(op.options, ["kind", "key"]).length && typeof op.options.key === "string",
+  attackSequence: (op) => !only(op.options, ["kind", "key", "match", "mark"]).length && typeof op.options.key === "string" && typeof op.options.mark === "string" && Array.isArray(op.options.match) && op.options.match.length > 0 && op.options.match.every(isZoneName),
+  sceneState: (op) => !only(op.options, ["kind", "key", "value"]).length && op.target === "source" && typeof op.options.key === "string" && (isZoneName(op.options.value) || (Array.isArray(op.options.value) && op.options.value.every(isZoneName))),
+  advanceSceneCycle: (op) => !only(op.options, ["kind", "key", "cycle"]).length && op.target === "source" && Array.isArray(op.options.cycle) && op.options.cycle.length > 1 && op.options.cycle.every(isZoneName),
+  claimZoneMarker: (op) => !only(op.options, ["kind", "key"]).length && op.target === "source" && typeof op.options.key === "string",
+  sceneSpeed: (op) => !only(op.options, ["kind", "amount"]).length && Number.isInteger(op.options.amount) && (op.target ?? "self") === "self",
+};
 // Procedures the interpreter runs, each in exactly the shape the cards print.
 const PROCEDURES = {
   // "You cannot make a Reversal from this Block": the defender forgoes this Block's Reversal window only.
@@ -139,6 +149,25 @@ const CONDITION_FIELDS = {
   // discard pile" (the event's card, written by engine/location-compositions.mjs).
   locationEvent: ["value"],
   eventCardInDiscard: [],
+  // Locations at strike time: the event's Attack (declared zone, Flow, marks), its target, the strike's Defense, and
+  // what its player did earlier this turn. "Target" is the fighter the event's Attack targets.
+  eventAttackMarked: ["value"],
+  targetHasStatus: ["value"],
+  targetHasStatusAtDeclaration: ["value"],
+  targetZoneHasEquippedArmor: ["value"],
+  activeHasArmorCoveringIncomingZone: ["value"],
+  attackZoneEqualsSceneState: ["value"],
+  attackerFasterAtDeclaration: ["value"],
+  attackIsNormalReversal: ["value"],
+  actorIsDefender: ["value"],
+  defenseCardPlayedForStrike: ["value"],
+  handSizeAfterDefenseCosts: ["value", "operator"],
+  actualDrawEarlierThisYell: ["value"],
+  playedKataEarlierThisYell: ["value"],
+  playedKataEarlierThisTurn: ["value"],
+  usedConsumableEarlierThisTurn: ["value"],
+  equippedOrUsedConsumableEarlierThisTurn: ["value"],
+  differentAttackCardBlockedAgainstSameFighterEarlierThisYell: ["value"],
   // Learned Combos: the strike of the played Attack (1 is its first), and "after that whole Attack resolves".
   strikeOrdinal: ["value"],
   selectedActionFinished: ["value"],
@@ -150,8 +179,14 @@ const CONDITION_FIELDS = {
  *   manualSceneAction   a player uses the Location's action during their own Yell (a legal action, "use-location")
  *   purchase            a player completed a Market purchase (the bought card is the event's card)
  *   junkDestroyed       Junk was destroyed (the event counts the cards)
+ *   attack              an Attack is declared, before Reactions (its attacker's event; the target is bound)
+ *   defense             a Defense card is played against a strike, after its costs and before its own effects
+ *   strikeResult        the strike has resolved (its attacker's event: damage, Hit)
+ *   block               the strike dealt no actual HP loss (its defender's event, Defense card or not)
+ *   afterAttack         the whole Attack has resolved (its attacker's event)
+ *   consumableResolve   a Consumable use has resolved (the event's card)
  */
-export const LOCATION_EVENTS = Object.freeze(["sceneReveal", "manualSceneAction", "purchase", "junkDestroyed"]);
+export const LOCATION_EVENTS = Object.freeze(["sceneReveal", "manualSceneAction", "purchase", "junkDestroyed", "attack", "defense", "strikeResult", "block", "afterAttack", "consumableResolve"]);
 const KNOWN_LOCATION_EVENTS = new Set(LOCATION_EVENTS);
 /** Fields a condition must carry exactly as printed (anything else is a different rule). */
 const CONDITION_EXACT = {
@@ -310,6 +345,22 @@ export function conditionsPass(run, conditions = []) {
       case "locationEvent": return ctx.locationEvent === condition.value;
       case "eventCardInDiscard": { const id = ctx.eventCard?.instanceId ?? ctx.eventCardId; return Boolean(id) && host.cards(run.actorId, "discard").some((card) => card.instanceId === id); }
       case "strikeOrdinal": return compare(ctx.strike ?? 1, condition);
+      case "eventAttackMarked": return host.eventAttackMarked(run, condition.value);
+      // "Its target has X" (at declaration: the attack event is heard as the Attack is declared).
+      case "targetHasStatus": case "targetHasStatusAtDeclaration": return host.statusStacks(eventTargetId(run), condition.value) > 0;
+      case "targetZoneHasEquippedArmor": return compare(host.armorCovers(eventTargetId(run), ctx.zone ?? null), condition);
+      case "activeHasArmorCoveringIncomingZone": return compare(host.armorCovers(run.actorId, ctx.zone ?? null), condition);
+      case "attackZoneEqualsSceneState": return Boolean(ctx.zone) && ctx.zone === host.sceneState(condition.value);
+      case "attackerFasterAtDeclaration": return compare(host.speed(run.actorId) > host.speed(eventTargetId(run)), condition);
+      case "attackIsNormalReversal": return compare(Boolean(ctx.isReversal), condition);
+      case "actorIsDefender": return compare(ctx.role === "defender", condition);
+      case "defenseCardPlayedForStrike": return compare(Boolean(ctx.defenseCard ?? ctx.defenseCardId), condition);
+      case "handSizeAfterDefenseCosts": return compare(host.cards(run.actorId, "hand").length, condition);
+      case "actualDrawEarlierThisYell": return compare(host.turnFact(run.actorId, "drewInYell"), condition);
+      case "playedKataEarlierThisYell": case "playedKataEarlierThisTurn": return compare(host.turnFact(run.actorId, "playedKata"), condition);
+      case "usedConsumableEarlierThisTurn": return compare(host.turnFact(run.actorId, "usedConsumable"), condition);
+      case "equippedOrUsedConsumableEarlierThisTurn": return compare(host.turnFact(run.actorId, "equipped") || host.turnFact(run.actorId, "usedConsumable"), condition);
+      case "differentAttackCardBlockedAgainstSameFighterEarlierThisYell": return compare(host.blockedEarlierThisYell(run, eventTargetId(run)), condition);
       case "selectedActionFinished": return compare(Boolean(ctx.selectedActionFinished), condition);
       case "removedStackCount": return compare(run.bindings?.removedCounts?.[condition.value] ?? 0, { operator: condition.operator, value: condition.amount });
       // "Play only if X can be newly applied": none on the fighter now, and nothing (Laminate's lock) would refuse it.
@@ -337,6 +388,9 @@ export function conditionsPass(run, conditions = []) {
 
 /** What a cost remembered under this name: this run's bindings, else what the host kept for this card's strike. */
 const paidUnder = (run, name) => run.bindings?.paid?.[name] ?? run.host.paidThisStrike?.(run, name) ?? [];
+
+/** The fighter the event's Attack targets (bound by the game for a scene event), else the opponent. */
+const eventTargetId = (run) => run.bindings?.fighters?.target ?? opponentId(run);
 
 // ---------- Limits ----------
 
@@ -635,7 +689,13 @@ const ACTION_RULES = {
     if (op.options?.strike && op.options.strike !== "first") reasons.push(`piercing strike ${op.options.strike}`);
     if (!Number.isInteger(op.amount) || op.amount < 1) reasons.push("piercing amount");
   },
-  grantFlow: (op, reasons) => { const extra = only(op.options, ["normalSharedFlowLimit"]); if (extra.length) reasons.push(`grantFlow option ${extra.join(", ")}`); },
+  // scope "eventAttack": the Attack of the scene event this answers; Flow still draws at most once a turn (as always).
+  grantFlow: (op, reasons) => {
+    const extra = only(op.options, ["normalSharedFlowLimit", "scope", "obeyExistingFirstFlowDrawPerTurn"]);
+    if (extra.length) reasons.push(`grantFlow option ${extra.join(", ")}`);
+    if (op.options?.scope !== undefined && op.options.scope !== "eventAttack") reasons.push(`grantFlow scope ${op.options.scope}`);
+    if (op.options?.obeyExistingFirstFlowDrawPerTurn !== undefined && op.options.obeyExistingFirstFlowDrawPerTurn !== true) reasons.push("grantFlow obeyExistingFirstFlowDrawPerTurn");
+  },
   // requireReady: only a ready item can pay (as every exhaust cost here already requires).
   exhaustSource: (op, reasons) => { if (only(op.options, ["requireReady"]).length || (op.options?.requireReady !== undefined && op.options.requireReady !== true)) reasons.push(`exhaustSource option ${only(op.options, ["requireReady"]).join(", ") || "requireReady"}`); },
   destroySource: (op, reasons) => {
@@ -874,10 +934,12 @@ const ACTION_RULES = {
     // Scene pieces (engine/location-compositions.mjs): a Location's own counts, scene changes, each player in turn, moves.
     if (op.options?.kind === "sceneCount") {
       const options = op.options;
-      if (only(options, ["kind", "key", "amount", "threshold", "amountFrom"]).length || typeof options.key !== "string" || options.amount !== 1 || !Number.isInteger(options.threshold) || (options.amountFrom !== undefined && options.amountFrom !== "eventJunkCount") || op.target !== "source") reasons.push("sceneCount shape");
+      if (only(options, ["kind", "key", "amount", "threshold", "amountFrom", "perPlayerTurn"]).length || typeof options.key !== "string" || options.amount !== 1 || !Number.isInteger(options.threshold) || (options.amountFrom !== undefined && options.amountFrom !== "eventJunkCount") || (options.perPlayerTurn !== undefined && options.perPlayerTurn !== true) || op.target !== "source") reasons.push("sceneCount shape");
       return;
     }
     if (op.options?.kind === "sceneChange") { if (only(op.options, ["kind"]).length || op.target !== "source") reasons.push("sceneChange shape"); return; }
+    if (SCENE_CHOICES[op.options?.kind]) { if (!SCENE_CHOICES[op.options.kind](op)) reasons.push(`${op.options.kind} shape`); for (const child of [].concat(op.then ?? [])) inspectOp(child, reasons); return; }
+    if (op.options?.operation === "revealFromHand") { if (only(op.options, ["operation", "type", "amount"]).length || typeof op.options.type !== "string" || !Number.isInteger(op.options.amount) || op.options.amount < 1 || (op.target ?? "self") !== "self") reasons.push("revealFromHand shape"); return; }
     if (op.options?.kind === "forEachPlayer") {
       if (only(op.options, ["kind"]).length || op.target !== "source" || !op.then) reasons.push("forEachPlayer shape");
       for (const child of [].concat(op.then ?? [])) inspectOp(child, reasons);
@@ -938,7 +1000,8 @@ function cardMove(op, reasons, action) {
   if (!["self", undefined].includes(op.target)) reasons.push(`${action} target ${op.target}`);
 }
 
-const STRIKE_SCOPES = { currentAttackFirstStrike: "strike", nextAttackFirstStrikeThisYell: "nextAttack", incomingStrike: "strike", boundIncomingStrike: "strike" };
+// eventAttackFirstStrike: the first strike of the scene event's Attack (a Location's bonus, held for that Attack).
+const STRIKE_SCOPES = { currentAttackFirstStrike: "strike", nextAttackFirstStrikeThisYell: "nextAttack", incomingStrike: "strike", boundIncomingStrike: "strike", eventAttackFirstStrike: "eventAttack" };
 function strikeModifier(op, reasons, action) {
   const extra = only(op.options, ["strike", "strikeOrdinals", "nativeEffect", "lockAtDeclaration", "scope", "consumeOnNextAttackEvenIfIneligible", "minimum", "floorFinalPower", "component"]);
   if (extra.length) reasons.push(`${action} option ${extra.join(", ")}`);
@@ -993,9 +1056,9 @@ function inspectOp(op, reasons, { cost = false } = {}) {
   for (const condition of op.conditions ?? []) inspectCondition(condition, reasons);
   const limit = normalizeLimit(op.limit);
   if (typeof limit === "string") reasons.push(limit);
-  const itemCost = op.action === "choice" && ["exhaustChosenEquipmentAsCost", "destroyRecordedBlockingDefense"].includes(op.options?.operation);
+  const itemCost = op.action === "choice" && ["exhaustChosenEquipmentAsCost", "destroyRecordedBlockingDefense", "revealFromHand"].includes(op.options?.operation);
   const focusCost = op.action === "gainFocus" && op.amount < 0 && isFocusPayment(op);
-  if (cost && !["discard", "exhaustSource", "loseHP", "modifyAttackPower", "destroyJunk", "removeStatus", "bottomDeck", "destroySource"].includes(op.action) && !isCardResolver(op) && !itemCost && !focusCost) reasons.push(`cost ${op.action}`);
+  if (cost && !["discard", "exhaustSource", "loseHP", "modifyAttackPower", "destroyJunk", "removeStatus", "bottomDeck", "destroySource", "applyStatus"].includes(op.action) && !isCardResolver(op) && !itemCost && !focusCost) reasons.push(`cost ${op.action}`);
   const rule = ACTION_RULES[op.action];
   if (!rule) reasons.push(`action ${op.action}`);
   else rule(op, reasons);
@@ -1132,6 +1195,8 @@ function payable(run, op) {
     case "destroyJunk": return junkCandidates(run, op).length >= (op.amount ?? 1);
     case "removeStatus": return run.host.statusStacks(targetId(run, op.target), op.status) >= (op.amount === "all" ? 1 : amount);
     case "modifyAttackPower": return Boolean(run.ctx.attackCard);
+    // "Take a status" as a price: it must actually land (room under its cap, nothing refusing it).
+    case "applyStatus": return run.host.canGainStatus(targetId(run, op.target), op.status);
     case "gainFocus": return op.amount >= 0 || run.host.focus(run.actorId) >= -op.amount;
     case "inspect": return isCardResolver(op) ? resolverCandidates(run, op).length >= (op.options.resolver === "revealAndReserveHandCard" ? op.amount : 1) && (!op.options.exactTypes || op.options.exactTypes.every((type, index) => resolverCandidates(run, op).filter((card) => isType(card, type)).length >= op.options.exactTypes.filter((other) => other === type).length)) : false;
     case "choice":
@@ -1140,6 +1205,7 @@ function payable(run, op) {
       if (op.options?.operation === "topDeckHandAttackAsCost") return handOfType(run, "Attack").length >= op.options.amount;
       if (op.options?.operation === "exhaustChosenEquipmentAsCost") return run.host.readyItems(run.actorId, op.options.type).length > 0;
       if (op.options?.operation === "destroyRecordedBlockingDefense") return recordedBlockers(run).length > 0;
+      if (op.options?.operation === "revealFromHand") return handOfType(run, op.options.type).length >= op.options.amount;
       return false;
     default: return false;
   }
@@ -1273,10 +1339,12 @@ function drain(run, queue) {
       if (run.ctx?.defenseCard?.instanceId) strike.defenseCardId = run.ctx.defenseCard.instanceId;
       // The card of a scene event (the card just bought), by instance.
       if (run.ctx?.eventCard?.instanceId) strike.eventCardId = run.ctx.eventCard.instanceId;
-      return { done: false, continuation: structuredClone({ queue: [task, ...queue], bindings: run.bindings, trigger: run.trigger, actionKey: run.actionKey, sourceId: run.sourceId, catalogId: run.catalogId, actorId: run.actorId, request: task.request, strike }) };
+      return { done: false, performed: run.performed ?? 0, continuation: structuredClone({ queue: [task, ...queue], bindings: run.bindings, trigger: run.trigger, actionKey: run.actionKey, sourceId: run.sourceId, catalogId: run.catalogId, actorId: run.actorId, request: task.request, strike }) };
     }
   }
-  return { done: true };
+  // `performed`: how many of the program's operations (other than a conditional's test) passed their conditions and
+  // limits and happened in this run.
+  return { done: true, performed: run.performed ?? 0 };
 }
 
 /** Remember what a cost paid, by name, for what the card reads next (this run, and the host for later in the strike). */
@@ -1398,7 +1466,10 @@ function step(run, task, queue) {
     if (!limitOpen(run, op)) return null;
     task.checked = true;
   }
-  if (task.t === "op") executedOps.add(operationKey(run.catalogId, op));
+  if (task.t === "op") {
+    executedOps.add(operationKey(run.catalogId, op));
+    if (op.action !== "conditional") run.performed = (run.performed ?? 0) + 1;
+  }
   const { host } = run;
   const amount = op.amount ?? 1;
   const after = (tasks) => queue.unshift(...tasks);
@@ -1719,10 +1790,23 @@ function step(run, task, queue) {
       }
       if (op.options?.kind === "sceneCount") {
         const amount = op.options.amountFrom === "eventJunkCount" ? Number(run.ctx.junkCount) || 0 : op.options.amount;
-        if (amount > 0) host.countSceneEvent(run, op.options.key, amount, op.options.threshold);
+        // A count of each player's own for their current turn is kept apart per player and turn.
+        const key = op.options.perPlayerTurn ? `${op.options.key}|${run.actorId}|${host.periodKey("turn")}` : op.options.key;
+        if (amount > 0) host.countSceneEvent(run, key, amount, op.options.threshold);
         break;
       }
       if (op.options?.kind === "sceneChange") { host.requestSceneChange(run); break; }
+      if (SCENE_CHOICES[op.options?.kind]) { if (sceneChoiceStep(run, op) && op.then) after([].concat(op.then).map((child) => ({ t: "op", op: child }))); break; }
+      if (op.options?.operation === "revealFromHand") {
+        const candidates = handOfType(run, op.options.type);
+        if (candidates.length < op.options.amount) return null;
+        const answer = candidates.length === op.options.amount ? candidates.map((card) => card.instanceId) : ask(run, task, { kind: "cards", actorId: run.actorId, prompt: `Reveal ${plural(op.options.amount, op.options.type)} (it stays in your hand)`, min: op.options.amount, max: op.options.amount, cards: candidates.map((card) => card.instanceId) });
+        if (answer === PENDING) return PENDING;
+        const picked = [].concat(answer).filter((id) => candidates.some((card) => card.instanceId === id)).slice(0, op.options.amount);
+        if (picked.length < op.options.amount) return null;
+        host.revealCards(run, picked);
+        break;
+      }
       // The follow-up is run once for each player, each as its own actor (the host visits them in turn order).
       if (op.options?.kind === "forEachPlayer") { host.forEachPlayer(run, [].concat(op.then ?? [])); return null; }
       if (op.options?.operation === "moveCards") {
@@ -1798,7 +1882,7 @@ function step(run, task, queue) {
     }
     case "modifyGuard": host.modifyGuard(run, op, amount); break;
     case "piercing": host.piercing(run, amount); break;
-    case "grantFlow": host.grantFlow(run); break;
+    case "grantFlow": host.grantFlow(run, op.options?.scope); break;
     case "exhaustSource": if (!host.exhaustSource(run)) return null; break;
     case "destroySource": host.destroySource(run); break;
     case "discard": case "bottomDeck": {
@@ -1900,6 +1984,27 @@ function step(run, task, queue) {
   if (FOLLOWS_THROUGH.has(op.action) && op.then) after([].concat(op.then).map((child) => ({ t: "op", op: child })));
   if (task.t === "op" && op.limit) spendLimit(run, op);
   return null;
+}
+
+const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
+
+/** A scene choice (SCENE_CHOICES); true when its follow-up (`then`) runs. */
+function sceneChoiceStep(run, op) {
+  const { host } = run;
+  const options = op.options;
+  switch (options.kind) {
+    case "markEventAttack": return host.markEventAttack(run, options.key);
+    case "attackSequence": {
+      const sequence = host.recordAttackSequence(run, options.key, options.match.length);
+      const complete = sequence.length === options.match.length && sequence.every((zone, index) => zone === options.match[index]);
+      return complete && host.markEventAttack(run, options.mark);
+    }
+    case "sceneState": host.setSceneState(run, options.key, options.value); return true;
+    case "advanceSceneCycle": host.advanceSceneCycle(run, options.key, options.cycle); return true;
+    case "claimZoneMarker": return host.claimZoneMarker(run, options.key);
+    case "sceneSpeed": host.sceneSpeed(run, options.amount); return true;
+    default: return false;
+  }
 }
 
 /** Simple actions whose printed "then" runs right after them (the others queue their follow-ups as they resolve). */

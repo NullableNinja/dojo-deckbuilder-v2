@@ -44,8 +44,9 @@ function yell(config) {
   const game = new SecondPrintingGame(config.data ?? data, { seed: 7, characters: [fighters[0], fighters[1], fighters[2], fighters[3]].slice(0, config.players ?? 2), ...config });
   for (const player of game.players) player.deck.push(...player.hand.splice(0));
   for (let guard = 0; game.phase !== "Yell" && guard < 40; guard += 1) {
-    if (game.phase === "Honor") game.advanceAutomaticEvents();
-    else if (game.pendingChoice) game.resolveChoice(game.defaultChoice());
+    // A Location's On Reveal choice is answered before Honor decides initiative (decision 226): choices come first.
+    if (game.pendingChoice) game.resolveChoice(game.defaultChoice());
+    else if (game.phase === "Honor") game.advanceAutomaticEvents();
     else game.applyAction({ type: "pass", playerId: game.activePlayer });
   }
   assert.equal(game.phase, "Yell");

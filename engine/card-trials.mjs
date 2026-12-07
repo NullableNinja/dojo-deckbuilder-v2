@@ -16,7 +16,9 @@ const COPIES_IN_HAND = 4;
 const COPIES_ON_DECK = 4;
 export const TRIAL_SEEDS = [3, 11, 29];
 /** More seeded matches for a card whose circumstances did not come up in the standard ones, tried in order until it is played. */
-export const RESERVE_SEEDS = [8, 13, 16, 19, 23, 31];
+// A card whose circumstances are rare (a Combo that needs a Knee or Elbow Attack bought from the Market) can go dozens of
+// matches without them; the list stops at the first match that plays it, so cards that come up early cost nothing extra.
+export const RESERVE_SEEDS = [8, 13, 16, 19, 23, 31, ...Array.from({ length: 30 }, (_, index) => 41 + index)];
 
 const usesCard = (catalogId) => (id) => typeof id === "string" && (id === catalogId || id.startsWith(`${catalogId}#`) || id.includes(`${catalogId}#`));
 
@@ -77,6 +79,9 @@ function stack(game, card) {
   for (let copy = 0; copy < COPIES_ON_DECK; copy += 1) player.deck.push(game.cardInstance(card));
 }
 
+/** The staged Location acted on an event during the last decision (engine event "scene-effect"). */
+const sceneActed = (game, since, card) => game.events.slice(since).some((event) => event.type === "scene-effect" && event.location === card.catalogId);
+
 /** One seeded match with the card stacked for seat 0. */
 export function trialMatch(createGame, card, seed) {
   const game = createGame(seed);
@@ -91,9 +96,12 @@ export function trialMatch(createGame, card, seed) {
       const seat = game.pendingChoice ? game.pendingChoice.playerId : game.activePlayer;
       // A question the card's own program asks (a Location's "pay to ..." after a purchase) is a use of the card.
       const asked = game.pendingChoice?.continuation?.catalogId === card.catalogId;
+      const eventsBefore = game.events.length;
       const decision = decide(game, policies[seat] ?? policies[1]);
       if (!decision) { result.stuck = game.pendingChoice ? `choice ${game.pendingChoice.kind}` : `no accepted action in ${game.phase}`; break; }
       if (seat === 0 && (mine(decision.action?.cardId) || mine(decision.optionId) || (asked && card.cardType === "Location"))) result.plays += 1;
+      // A Location belongs to no one: any player's event it acted on is a use of it ("+1 Attack Power here").
+      else if (card.cardType === "Location" && sceneActed(game, eventsBefore, card)) result.plays += 1;
       const failures = game.checkInvariants();
       if (failures.length) { result.invariant = failures[0]; break; }
     }
