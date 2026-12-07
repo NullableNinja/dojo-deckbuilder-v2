@@ -449,7 +449,7 @@ test("the save: round trip, wrong version, an older plan drops the run but keeps
   assert.deepEqual(parseStorySave("{not json"), sm.emptyStorySave());
   const chapter = sm.allSpaces(run.board).find((space) => space.kind === "chapter");
   const status = storyModeStatusFrom(JSON.stringify({ ...save, run: sm.placePeg(run, chapter.id, story, facts) }));
-  assert.deepEqual(status, { active: { act: "I", page: run.page, hp: run.hp, maxHp: run.maxHp }, actsFiled: [], awaitingChapter: "001-chapter-1", finale: "none" });
+  assert.deepEqual(status, { active: { act: "I", page: run.page, fighterId: run.fighterId, hp: run.hp, maxHp: run.maxHp }, actsFiled: [], awaitingChapter: "001-chapter-1", finale: "none" });
   assert.deepEqual(storyModeStatusFrom(null), { active: null, actsFiled: [], awaitingChapter: null, finale: "none" });
 });
 

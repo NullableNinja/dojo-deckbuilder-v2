@@ -14,7 +14,7 @@ export const utcDay = (now = Date.now()) => Math.floor(now / DAY_MS);
 export const dailyNumber = (day: number) => day - DAILY_EPOCH_DAY + 1;
 export const dayLabel = (day: number) => new Date(day * DAY_MS).toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
 
-/** Two different fighters from a list, picked by a seed. Home's "Bout of the day" uses the same pairing. */
+/** Two different fighters from a list, picked by a seed. */
 export function boutPair(seed: number, total: number): [number, number] {
   if (total < 2) return [0, 0];
   const left = ((seed * 7919) % total + total) % total;
@@ -33,7 +33,7 @@ export function daySeed(day: number) {
 
 export type DailyBout = { day: number; number: number; seed: number; fighterId: string; opponentId: string };
 
-/** Today's bout from the ordered list of fighters that have stage art (the same list Home's VS card shows). */
+/** Today's bout from the ordered list of fighters that have stage art. */
 export function dailyBout(day: number, fighterIds: string[]): DailyBout {
   const [left, right] = boutPair(day, fighterIds.length);
   return { day, number: dailyNumber(day), seed: daySeed(day), fighterId: fighterIds[left], opponentId: fighterIds[right] };

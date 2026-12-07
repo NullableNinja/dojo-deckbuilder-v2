@@ -1,28 +1,20 @@
-// "Today" on Home (owner, Dec 5): what is still open today, so a returning player knows where to go. The Daily Bout,
-// the Job Board's contracts and crews, the Quarterly Review's attempts, a Corporate Ladder run in progress, Story Mode
-// (always on offer: the run to continue, the Renewal Hearing, the next act, The Fundamentals first for a newcomer, or
-// the Night Book once renewed). Reads the local stores only (Story Mode's small status record, never its data); every
-// row links to its page.
-import fundamentals from "../content/fundamentals.json" with { type: "json" };
-import { utcDay } from "./daily-bout";
+// "Today" on Home (owner, Dec 5): what is still open today, so a returning player knows where to go. Story Mode
+// (always on offer: the run to continue, the Renewal Hearing, the next act, or the Night Book once renewed), the Job
+// Board's contracts and crews, the Quarterly Review's attempts, the Daily Bout (owner, Dec 7: one quiet row, its number
+// and streak, never a to-do) and the Corporate Ladder. Reads the local stores only (Story Mode's small status record,
+// never its data); every row links to its page.
+import { dailyNumber, streaks, utcDay } from "./daily-bout";
 import { readDailyRecord } from "./daily-store";
 import { fieldTestStatus } from "./field-test-status";
 import { boardFor, completedOn } from "./job-board";
 import { backIn, dispatchesOf } from "./job-dispatch";
 import { attemptsLeft, readReview, REVIEW } from "./quarterly-review";
-import { readFundamentals } from "./fundamentals-progress";
 import { navigate, type StoryActId, type StoryRoute } from "./routing";
 import { storyModeStatus } from "./story-mode-status";
 import "./today-checklist.css";
 
-/** `extra`: always on offer, never counted as open (a Corporate Ladder run you have not started, Story Mode). */
+/** `extra`: on offer, never counted as open (Story Mode, the Daily Bout, a Corporate Ladder run you have not started). */
 type Row = { id: string; label: string; detail: string; done: boolean; extra?: boolean; go: () => void };
-
-/** The Recruit is certified (every examiner of The Fundamentals passed): Story Mode's Act I is open. */
-const certified = () => {
-  const passed = readFundamentals().passed;
-  return (fundamentals as { examiners: { id: string }[] }).examiners.every((examiner) => Boolean(passed[examiner.id]));
-};
 
 /** Story Mode's row, always on offer as what's next: the run, the hearing, the Night Book once renewed, else the story. */
 function storyModeRow(): Row {
@@ -31,12 +23,21 @@ function storyModeRow(): Row {
   if (status.active) return row("Continue Story Mode", `Act ${status.active.act} · ${status.active.hp}/${status.active.maxHp} HP`, { act: status.active.act as StoryActId });
   if (status.finale === "hearing") return row("Story Mode: the Renewal Hearing", "Every act is filed. The Board is sitting.", { view: "hearing" });
   if (status.finale === "renewed") return row("Story Mode: the Night Book", "Renewed. Read any scene again.", { view: "night-book" });
-  if (!certified() && !status.actsFiled.length) return row("Story Mode", "Begin with The Fundamentals, then Act I", {});
-  return row("Story Mode", status.actsFiled.length ? `${status.actsFiled.length} of 6 acts filed` : "The whole story, one board", {});
+  // The Fundamentals is optional practice (decision 224), never a gate: Act I is open from the start.
+  return row("Story Mode", status.actsFiled.length ? `${status.actsFiled.length} of 6 acts filed` : "Act I is open · The Fundamentals is optional practice", {});
+}
+
+/** The Daily Bout, quietly: today's number, filed or not, and a streak once there is one worth naming. */
+function dailyRow(now: number): Row {
+  const today = utcDay(now);
+  const record = readDailyRecord();
+  const filed = Boolean(record.results[today]);
+  const streak = streaks(record, today).played;
+  const detail = [filed ? "Filed today" : "One seeded fight, the same for everyone", streak > 1 ? `${streak}-day streak` : ""].filter(Boolean).join(" · ");
+  return { id: "daily", label: `Daily Bout #${dailyNumber(today)}`, detail, done: filed, extra: true, go: () => navigate({ page: "daily" }) };
 }
 
 function rows(now = Date.now()): Row[] {
-  const dailyDone = Boolean(readDailyRecord().results[utcDay(now)]);
   const board = boardFor();
   const done = completedOn();
   const open = board.filter((contract) => !done.has(contract.id)).length;
@@ -47,9 +48,9 @@ function rows(now = Date.now()): Row[] {
   const ladder = fieldTestStatus().active;
   return [
     storyModeRow(),
-    { id: "daily", label: "Daily Bout", detail: dailyDone ? "Filed for today" : "Today's bout is waiting", done: dailyDone, go: () => navigate({ page: "daily" }) },
     { id: "jobs", label: "Job Board", detail: back ? `${back} crew${back === 1 ? " is" : "s are"} back with a report` : open ? `${open} of ${board.length} contracts open${out.length ? ` · a crew is ${backIn(out[0].readyAt, now)}` : ""}` : "Every contract done today", done: !open && !back, go: () => navigate({ page: "jobs" }) },
     { id: "weekly", label: REVIEW.title, detail: left ? `${left} of ${REVIEW.attemptsPerDay} attempts left today` : "No attempts left today", done: !left, go: () => navigate({ page: "review" }) },
+    dailyRow(now),
     ladder
       ? { id: "ladder", label: "The Corporate Ladder", detail: `Run in progress · Floor ${ladder.floor}, ${ladder.floorName}`, done: false, go: () => navigate({ page: "fieldtest" }) }
       : { id: "ladder", label: "The Corporate Ladder", detail: "Start a run: seven floors, one stop at a time", done: false, extra: true, go: () => navigate({ page: "fieldtest" }) },

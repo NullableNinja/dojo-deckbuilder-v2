@@ -1,7 +1,7 @@
 // What the rest of the site shows about Story Mode (Home, Play, the chapter result) without loading its data or run
-// module: the active run's act, page and HP, the acts filed, the chapter the board is waiting on, and the finale. Reads the same
-// saved record as app/story-mode-store.ts (the pattern of app/field-test-status.ts). A run dealt on another board plan
-// is not shown: Story Mode will drop it when it opens.
+// module: the active run's act, page, fighter and HP, the acts filed, the chapter the board is waiting on, and the
+// finale. Reads the same saved record as app/story-mode-store.ts (the pattern of app/field-test-status.ts). A run dealt
+// on another board plan is not shown: Story Mode will drop it when it opens.
 export const STORY_MODE_KEY = "dojo-deckbuilder-v2:paper-fu-story-mode-v1";
 /**
  * The board plan of content/story/story-mode.json, copied here so this reader stays free of the 125 KB data file.
@@ -57,7 +57,7 @@ export function storyActForFighter(fighterId: string, actsFiled: readonly string
  * opens), while the final bout is not yet won; "renewed" once it is.
  */
 export type StoryModeStatus = {
-  active: { act: string; page: string; hp: number; maxHp: number } | null; actsFiled: string[]; awaitingChapter: string | null;
+  active: { act: string; page: string; fighterId: string; hp: number; maxHp: number } | null; actsFiled: string[]; awaitingChapter: string | null;
   finale: "none" | "hearing" | "renewed";
 };
 const EMPTY: StoryModeStatus = { active: null, actsFiled: [], awaitingChapter: null, finale: "none" };
@@ -73,7 +73,7 @@ export function storyModeStatusFrom(raw: string | null): StoryModeStatus {
     const called = actsFiled.includes(STORY_MODE_FINALE_ACT)
       && seenScenes.some((id) => typeof id === "string" && id.endsWith(`:special:${STORY_MODE_FINALE_OPENS_AFTER}`));
     return {
-      active: run ? { act: String(run.act), page: String(run.page), hp: Number(run.hp) || 0, maxHp: Number(run.maxHp) || 0 } : null,
+      active: run ? { act: String(run.act), page: String(run.page), fighterId: typeof run.fighterId === "string" ? run.fighterId : "", hp: Number(run.hp) || 0, maxHp: Number(run.maxHp) || 0 } : null,
       actsFiled,
       awaitingChapter: run?.pending?.kind === "chapter" && typeof run.pending.nodeId === "string" ? run.pending.nodeId : null,
       finale: saved.story?.finale?.bossWon === true ? "renewed" : called ? "hearing" : "none",

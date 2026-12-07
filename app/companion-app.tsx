@@ -30,20 +30,20 @@ import { QuickstartSetup } from "./quickstart-setup";
 import { StoryPage } from "./story-page";
 import { TodayChecklist } from "./today-checklist";
 import "./rulings-docket.css";
-import { dayNumber } from "./daily-card";
 import SearchPage from "./search-page";
 import DesignLab from "./design-lab";
 import SettingsPage from "./settings-page";
 import CollectionPage from "./collection-page";
-import { boutPair, dailyNumber } from "./daily-bout";
-import { launchDailyBout } from "./daily-launch";
+import { homeHero, type HomeHero } from "./home-hero";
+import { usePersonnel } from "./personnel";
+import { storyModeStatus } from "./story-mode-status";
 import { BulletinBoard } from "./bulletin-board";
 import { applyCosmetics, equipped } from "./cosmetics";
 import "./cosmetics.css";
 import { launchOrientation, orientationStatus, skipOrientation } from "./orientation-launch";
 import { CareerBand, CareerPanel, CareerRing, useCareerSummary } from "./career-ui";
 import { ModeCard } from "./mode-card";
-import { navigate, readRoute, replaceRoute, subscribeToRoute, topLevelRoute, type RulingsTab, type SitePage, type SiteRoute } from "./routing";
+import { navigate, readRoute, replaceRoute, subscribeToRoute, topLevelRoute, type RulingsTab, type SitePage, type SiteRoute, type StoryActId } from "./routing";
 import { SEARCH_GROUP_LABELS, groupSearchResults, normalizeSearchQuery, searchDojo, type CardEntry, type SearchResult } from "./search";
 import { hubItems, MOBILE_BOTTOM_NAVIGATION, NAVIGATION_HUBS, navigationItemIsActive } from "./site-navigation";
 import { AVATAR_OPTIONS, applyThemeToDocument, readInitialTheme, readUserPreferences, THEME_STORAGE_KEY, updateUserPreferences, type AccentKey, type AvatarKey, type PresentationPreferences } from "./user-preferences";
@@ -352,8 +352,9 @@ type HomeFighter = { card: CardEntry; art: string };
 const HOME_FIGHTERS: HomeFighter[] = cardData.cards
   .filter((card) => card.cardType === "Character")
   .flatMap((card) => { const art = FIGHTER_CUTOUTS[fighterSlug(card.name)]; return art ? [{ card, art }] : []; });
-// Today's pairing is the Daily Bout (app/daily-bout.ts); a shuffled pairing is an exhibition.
-const boutFor = (seed: number): [number, number] => boutPair(seed, HOME_FIGHTERS.length);
+const HOME_ROSTER = HOME_FIGHTERS.map((fighter) => fighter.card.catalogId);
+const HOME_FIGHTER_BY_ID = new Map(HOME_FIGHTERS.map((fighter) => [fighter.card.catalogId, fighter]));
+const homeFighterName = (id: string) => HOME_FIGHTER_BY_ID.get(id)?.card.name ?? "a fighter";
 const fighterStat = (card: CardEntry, key: string) => card.stats?.[key] ?? "—";
 
 function FighterStandee({ fighter, side }: { fighter: HomeFighter; side: "left" | "right" }) {
@@ -367,33 +368,52 @@ function FighterStandee({ fighter, side }: { fighter: HomeFighter; side: "left" 
   </figure>;
 }
 
+/** The hero's words and its one action, for what it leads with (app/home-hero.ts). */
+type HeroCopy = { status: string; title: string; subtitle: string; action: string; note: string; go: () => void };
+
+function heroCopy(hero: HomeHero, goTo: (view: ViewId) => void): HeroCopy {
+  const onFile = `${HOME_FIGHTERS.length} fighters on file · two printings · 4 formats · one very tired clipboard`;
+  if (hero.kind === "story") return {
+    status: "Story Mode in progress", title: "Back to the board.", subtitle: `Act ${hero.act} · ${homeFighterName(hero.page)}'s page · ${hero.hp}/${hero.maxHp} HP`,
+    action: "Continue Story Mode", note: `${homeFighterName(hero.faceOff.fighterId)} carries the Recruit's file this act`,
+    go: () => navigate({ page: "campaigns", story: { act: hero.act as StoryActId } }),
+  };
+  if (hero.kind === "hearing") return {
+    status: "Story Mode", title: "The Board is sitting.", subtitle: "Your Renewal Hearing is in session.",
+    action: "Go to the hearing", note: onFile, go: () => navigate({ page: "campaigns", story: { view: "hearing" } }),
+  };
+  return {
+    status: hero.lastPlayed ? "Your last fighter" : "Ready when you are", title: "Pick your fight.", subtitle: "File the paperwork later.",
+    action: "Play", note: hero.lastPlayed ? `Last on the mat: ${homeFighterName(hero.faceOff.fighterId)} · ${HOME_FIGHTERS.length} fighters on file` : onFile,
+    go: () => goTo("playtest"),
+  };
+}
+
 function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void; displayName: string; avatar: AvatarKey }) {
   const careerSummary = useCareerSummary();
+  const personnel = usePersonnel();
   const [oriented, setOriented] = useState(() => orientationStatus().completed);
-  const [boutSeed, setBoutSeed] = useState(dayNumber);
-  const [left, right] = boutFor(boutSeed);
-  const daily = boutSeed === dayNumber();
-  if (!HOME_FIGHTERS.length) return null;
+  const hero = useMemo(() => HOME_ROSTER.length ? homeHero(storyModeStatus(), personnel.fighters, HOME_ROSTER) : null, [personnel]);
+  if (!hero) return null;
+  const copy = heroCopy(hero, goTo);
+  const fighter = HOME_FIGHTER_BY_ID.get(hero.faceOff.fighterId)!;
+  const opponent = hero.faceOff.opponentId ? HOME_FIGHTER_BY_ID.get(hero.faceOff.opponentId) : undefined;
   return <main className="home-v3">
-    {/* 1. The bout: two paper standees face off on a cut-paper stage. */}
+    {/* 1. The player's own game: two paper standees (or one) on a cut-paper stage, and one action. */}
     <section className="bout" aria-labelledby="bout-title">
       <div className="bout-stage" aria-hidden="true"><span className="bout-burst" /><span className="bout-curtain bout-curtain--left" /><span className="bout-curtain bout-curtain--right" /><span className="bout-floor" /></div>
       <div className="bout-copy shell">
-        <span className="bout-eyebrow"><img src={AVATAR_IMAGES[avatar]} alt="" />Welcome back, {displayName || "Paper-Fu Agent"} · {daily ? "Bout of the day" : "Exhibition bout"}</span>
-        <h1 id="bout-title">Pick your fight.<em>File the paperwork later.</em></h1>
+        <span className="bout-eyebrow"><img src={AVATAR_IMAGES[avatar]} alt="" />Welcome back, {displayName || "Paper-Fu Agent"} · {copy.status}</span>
+        <h1 id="bout-title">{copy.title}<em>{copy.subtitle}</em></h1>
       </div>
-      <div className="bout-ring shell" key={boutSeed}>
-        <FighterStandee fighter={HOME_FIGHTERS[left]} side="left" />
-        <div className="bout-vs" aria-hidden="true"><b>VS</b></div>
-        <FighterStandee fighter={HOME_FIGHTERS[right]} side="right" />
+      <div className={`bout-ring shell${opponent ? "" : " bout-ring--solo"}`}>
+        <FighterStandee fighter={fighter} side="left" />
+        {opponent && <><div className="bout-vs" aria-hidden="true"><b>VS</b></div><FighterStandee fighter={opponent} side="right" /></>}
       </div>
       <div className="bout-actions shell">
-        <button type="button" className="bout-fight" onClick={() => daily ? launchDailyBout() : goTo("playtest")}>{daily ? "Fight the Daily Bout" : "Fight now"} <span aria-hidden="true">→</span></button>
-        <button type="button" className="bout-shuffle" onClick={() => setBoutSeed((seed) => seed + 1)}><span aria-hidden="true">↻</span> Shuffle the bout</button>
-        {daily && <button type="button" className="bout-daily-link" onClick={() => navigate({ page: "daily" })}>Daily #{dailyNumber(dayNumber())} · streaks and receipts</button>}
-        <p className="bout-note">{HOME_FIGHTERS.length} fighters on file · two printings · 4 formats · one very tired clipboard</p>
+        <button type="button" className="bout-fight" onClick={copy.go}>{copy.action} <span aria-hidden="true">→</span></button>
+        <p className="bout-note">{copy.note}</p>
       </div>
-      <p className="sr-only" aria-live="polite">{HOME_FIGHTERS[left].card.name} versus {HOME_FIGHTERS[right].card.name}</p>
     </section>
 
     {!oriented && <section className="shell orientation-band" aria-labelledby="orientation-band-title">

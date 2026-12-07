@@ -1,4 +1,4 @@
-// The Daily Bout's launch hand-off, kept light so Home can import it without the Daily Bout page.
+// The Daily Bout's launch hand-off, kept light so other pages can import it without the Daily Bout page.
 import cardsJson from "./data/cards.json";
 import { fighterIllustrationUrl } from "./card-art";
 import { DAILY_DIFFICULTY, DAILY_TABLE, dailyBout, utcDay, type DailyBout } from "./daily-bout.ts";
@@ -10,7 +10,7 @@ export type Fighter = { catalogId: string; name: string; cardType: string; flavo
 const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character" && fighterIllustrationUrl(card));
 export const fighterById = new Map(FIGHTERS.map((card) => [card.catalogId, card]));
 
-/** The fighters Home's "Bout of the day" chooses from, in the same order, so both show the same match-up. */
+/** The fighters the Daily Bout chooses from (every Character with stage art), in catalog order. */
 export const DAILY_FIGHTER_IDS = FIGHTERS.map((card) => card.catalogId);
 export const todaysBout = (day = utcDay()) => dailyBout(day, DAILY_FIGHTER_IDS);
 export const fighterName = (catalogId: string) => fighterById.get(catalogId)?.name ?? "A fighter";
