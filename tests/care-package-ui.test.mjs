@@ -100,6 +100,9 @@ test("shared matches and friend matches never deal it, whatever table asked; oth
   }
   const friend = friendSetup({ seed: 5, fighters: FIGHTERS, rulesVersion: "t", id: "x", kind: "postcard", edition: "second-printing" });
   assert.equal(assistsAllowed(friend), false, "a friend match seats two players");
+  const computerSeat = new EngineSession(setupWith({ humanSeats: [1] }));
+  assert.deepEqual(computerSeat.setup.table.houseRules, [], "a pack's seat that is not the player's: the computer never opens one");
+  assert.equal(carePackageOn(computerSeat.game.definition), false);
   assert.equal(loanedCount(new EngineSession(setupWith({ event: { kind: "story-mode", id: "b" } }))), 5, "a Story Mode bout may");
   assert.deepEqual(withAllowedAssists({ humanSeats: [0], table: { houseRules: ["fast-belts"] }, event: { kind: "daily" } }, [CARE_PACKAGE]).table.houseRules, ["fast-belts"], "other house rules are left alone");
   assert.ok(Object.values(MATCH_EVENTS).filter((spec) => spec.shared).length === 5);
@@ -159,6 +162,9 @@ test("the match summary, the replay and the Incident Report say \"Care Package u
   assert.match(read("replay-page.tsx"), /match\.carePackage \? .*CARE_PACKAGE_USED/);
   assert.match(read("quick-duel-table.tsx"), /carePackageOn\(game\.definition\) && <CarePackageNote/);
   assert.match(read("care-package-parts.tsx"), /CARE_PACKAGE_USED/);
+  // The reveal follows the match's own Combat motion too: Reduced or Off shows the five cards at once, like the device's.
+  assert.match(read("quick-duel-table.tsx"), /<CarePackageReveal [^>]*still=\{reducedMotion\}/);
+  assert.match(read("pack-ceremony.tsx"), /const reduced = still \|\| prefersReducedMotion\(\)/);
 });
 
 // ---- Story Mode ------------------------------------------------------------------------------------

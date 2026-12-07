@@ -22,8 +22,17 @@ export function CarePackageNote({ won }: { won: boolean }) {
   return <p className="result-house-rule care-package-note"><CarePackageStamp /><span><b>{CARE_PACKAGE_USED}.</b> {won ? "The win pays as usual, but it never counts as clean or flawless." : "It pays as usual."}</span></p>;
 }
 
+type PackEntry = ReturnType<typeof carePackageOf>[number];
+const listed = (words: string[]) => words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}` : words.join("");
+
+/** The pack's line, from what was opened: its slots, and its rarity when every card shares one (a slot may fall back). */
+function taglineOf(pack: PackEntry[]) {
+  const rarities = [...new Set(pack.map((entry) => entry.rarity))];
+  return `One ${listed(pack.map((entry) => entry.slot))}${rarities.length === 1 ? `, all ${rarities[0]}` : ""}.`;
+}
+
 /** What the reveal calls the pack, by the ceremony's booster shape (its cards are the seat's, not a series'). */
-const sourceOf = (cards: EngineCard[]): UnlockSource => ({ id: "care-package", kind: "booster", name: "Care Package", tagline: "One Attack, Defense, Armor, Weapon and Consumable, all Common.", catalogIds: cards.map((card) => card.catalogId) });
+const sourceOf = (pack: PackEntry[], cards: EngineCard[]): UnlockSource => ({ id: "care-package", kind: "booster", name: "Care Package", tagline: taglineOf(pack), catalogIds: cards.map((card) => card.catalogId) });
 
 /** The seat's Care Package cards, in the order the pack lists them (at the start of a bout they are all in deck or hand). */
 function packCards(game: EngineGame, seat: number): EngineCard[] {
@@ -38,14 +47,15 @@ function packCards(game: EngineGame, seat: number): EngineCard[] {
 
 /**
  * The reveal before the first bell: the pack-opening ceremony on loan. Tear it open or skip it; with reduced motion
- * the five cards show at once. The cards are already shuffled into the deck either way.
+ * (the device's, or the match's Combat motion set to Reduced or Off: `still`) the five cards show at once. The cards are
+ * already shuffled into the deck either way.
  */
-export function CarePackageReveal({ game, seat, onDone }: { game: EngineGame; seat: number; onDone: () => void }) {
+export function CarePackageReveal({ game, seat, still, onDone }: { game: EngineGame; seat: number; still: boolean; onDone: () => void }) {
   const cards = packCards(game, seat);
   if (!cards.length) return null;
   const entries = cards.map((card) => ({ id: card.instanceId ?? card.catalogId, catalogId: card.catalogId, name: card.name }) as unknown as CardEntry);
   const byEntry = new Map(entries.map((entry, index) => [entry.id, cards[index]]));
-  return <PackCeremony source={sourceOf(cards)} cards={entries} packNumber={1} remaining={0} mode="loan" imageUrlFor={() => ""}
+  return <PackCeremony source={sourceOf(carePackageOf(game, seat), cards)} cards={entries} packNumber={1} remaining={0} mode="loan" still={still} imageUrlFor={() => ""}
     faceFor={(entry) => { const card = byEntry.get(entry.id); return card ? <CardPicture card={card} lazy={false} /> : null; }}
     onKeepGoing={onDone} onDone={onDone} />;
 }

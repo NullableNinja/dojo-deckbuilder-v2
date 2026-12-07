@@ -3020,8 +3020,10 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
     return () => window.removeEventListener("keydown", onKey);
   });
   const allowed = new Set(roster.map((character) => character.id));
-  // A house rule of another printing stays chosen on this device but does not apply to this table, so it is not counted.
-  const activeHouseRuleIds = houseRulesForEdition(settings.houseRuleIds, edition);
+  // A house rule of another printing stays chosen on this device but does not apply to this table, so it is not counted;
+  // nor is one the classic mat does not run (the Care Package), while the classic mat is chosen.
+  const classicTable = !clashMode && settings.rulesEngine === "classic";
+  const activeHouseRuleIds = classicTable ? classicMatHouseRules(settings.houseRuleIds) : houseRulesForEdition(settings.houseRuleIds, edition);
   const houseNames = QUICK_DUEL_HOUSE_RULES.filter((rule) => activeHouseRuleIds.includes(rule.id)).map((rule) => rule.name);
   const printingNames = (editions: string[]) => editions.map((id) => EDITIONS[id as keyof typeof EDITIONS]?.name ?? id).join(" and ");
   const onlyIn = (rule: { id: string; editions?: string[] }) => `Only the ${printingNames(rule.editions ?? [])} has this rule${settings.houseRuleIds.includes(rule.id) ? "; it stays switched on for those matches" : ""}.`;
@@ -3124,7 +3126,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
           { id: "house", label: "House rules", badge: activeHouseRuleIds.length, content: <>
             <h3 className="play-panel-title">Optional house rules</h3>
             <p className="play-field-hint">Only variants the engine can enforce for every fighter appear here.</p>
-            <div className="play-switch-list">{QUICK_DUEL_HOUSE_RULES.map((rule) => { const fits = houseRuleFitsEdition(rule, edition); return <Switch key={rule.id} label={rule.name} badge={rule.editions && fits ? printingNames(rule.editions) : rule.assist ? "Assist" : undefined} description={fits ? rule.summary || rule.rule : `${rule.summary || rule.rule} ${onlyIn(rule)}`} checked={fits && settings.houseRuleIds.includes(rule.id)} disabled={!fits} onChange={() => toggleHouseRule(rule.id)} />; })}</div>
+            <div className="play-switch-list">{QUICK_DUEL_HOUSE_RULES.map((rule) => { const fits = houseRuleFitsEdition(rule, edition); const classicSkips = classicTable && rule.quickDuel.classicMat === false; const plays = fits && !classicSkips; const summary = rule.summary || rule.rule; return <Switch key={rule.id} label={rule.name} badge={rule.editions && fits ? printingNames(rule.editions) : rule.assist ? "Assist" : undefined} description={!fits ? `${summary} ${onlyIn(rule)}` : classicSkips ? `${summary} The classic mat does not run it: choose the Shared engine under Table.` : summary} checked={plays && settings.houseRuleIds.includes(rule.id)} disabled={!plays} onChange={() => toggleHouseRule(rule.id)} />; })}</div>
           </> },
           { id: "about", label: "About", content: <>
             <h3 className="play-panel-title">{selectedMode.title}</h3>

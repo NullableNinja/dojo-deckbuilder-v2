@@ -35,6 +35,8 @@ type PackCeremonyProps = {
   foils?: string[];
   /** A foil reprint of a completed series: every card shown is a new foil, not a new card. */
   reprint?: boolean;
+  /** The caller's own motion setting asks for stillness (a match's Combat motion): cards at once, as with reduced motion. */
+  still?: boolean;
 };
 
 const FOCUSABLE = "button:not([disabled]), [href], [tabindex]:not([tabindex='-1'])";
@@ -49,14 +51,14 @@ function eyebrowFor({ mode, daily, reprint, packNumber }: Pick<PackCeremonyProps
   return mode === "career" ? `Pack ${packNumber} · filed to your collection` : `Preview only · pack ${packNumber}`;
 }
 
-export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], reprint = false }: PackCeremonyProps) {
+export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], reprint = false, still = false }: PackCeremonyProps) {
   const career = mode === "career";
   const loan = mode === "loan";
   const canKeepGoing = !daily && !loan && remaining > 0 && (!career || tickets > 0);
   const dialogRef = useRef<HTMLDivElement>(null);
   const onDoneRef = useRef(onDone);
   onDoneRef.current = onDone;
-  const reduced = prefersReducedMotion();
+  const reduced = still || prefersReducedMotion();
   // Each pack arrives sealed (unless motion is reduced): tearing it is yours to do.
   const [opened, setOpened] = useState(reduced);
   const foilCount = cards.filter((card) => foils.includes(card.catalogId)).length;
@@ -103,7 +105,7 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
   };
 
   return createPortal(<div className="pack-ceremony-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onDone()}>
-    <div ref={dialogRef} className={`pack-ceremony${daily ? " pack-ceremony--daily" : ""}`} role="dialog" aria-modal="true" aria-labelledby="pack-ceremony-title" aria-describedby="pack-ceremony-reveal">
+    <div ref={dialogRef} className={`pack-ceremony${daily ? " pack-ceremony--daily" : ""}${still ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-labelledby="pack-ceremony-title" aria-describedby="pack-ceremony-reveal">
       <header className="pack-ceremony-head">
         <span className="eyebrow">{eyebrowFor({ mode, daily, reprint, packNumber })}</span>
         <h2 id="pack-ceremony-title">{source.name}</h2>

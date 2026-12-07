@@ -19,16 +19,21 @@ export const carePackageUsed = (setup: { table?: TableLike }) => Boolean(setup.t
 /**
  * Whether a match may have an assist: one player against the computer, in a match that is not played alike by
  * everyone (the Daily Bout, the Weekly Incident, the Quarterly Review, Kata Problems, Case Files). A friend match
- * (pass-and-play, postcards, later online) seats two players, so it never may.
+ * (pass-and-play, postcards, later online) seats two players, so it never may. `packSeats` are the seats the engine
+ * deals a pack to (definition.openingPack.seats): every one must be the player's, so a computer never opens one.
  */
-export const assistsAllowed = (setup: SetupLike) => setup.humanSeats.length === 1 && !eventIsShared(setup.event?.kind);
+export const assistsAllowed = (setup: SetupLike, packSeats: readonly number[] = []) =>
+  setup.humanSeats.length === 1 && packSeats.every((seat) => setup.humanSeats.includes(seat)) && !eventIsShared(setup.event?.kind);
 
 /** The setup with its assist house rules (`assists`, by id) taken out when the match may not have one. */
-export function withAllowedAssists<T extends SetupLike>(setup: T, assists: readonly string[]): T {
+export function withAllowedAssists<T extends SetupLike>(setup: T, assists: readonly string[], packSeats: readonly number[] = []): T {
   const houseRules = setup.table?.houseRules;
-  if (!houseRules || assistsAllowed(setup) || !houseRules.some((id) => assists.includes(id))) return setup;
+  if (!houseRules || assistsAllowed(setup, packSeats) || !houseRules.some((id) => assists.includes(id))) return setup;
   return { ...setup, table: { ...setup.table, houseRules: houseRules.filter((id) => !assists.includes(id)) } };
 }
+
+/** The seats a game definition's opening pack is dealt to (definition.openingPack.seats). */
+export const openingPackSeats = (definition: unknown): readonly number[] => (definition as { openingPack?: { seats?: number[] } } | null)?.openingPack?.seats ?? [];
 
 /** Whether a game's rules deal the Care Package (its variant enables `openingPack` in the game definition). */
 export const carePackageOn = (definition: unknown) => Boolean((definition as { openingPack?: { enabled?: boolean } } | null)?.openingPack?.enabled);

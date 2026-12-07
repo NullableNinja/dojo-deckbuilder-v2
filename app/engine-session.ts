@@ -12,7 +12,7 @@ import { collectionActive, tableCardPool } from "./career.ts";
 import arenaEffects from "../content/experimental/status-effects.json" with { type: "json" };
 import { editionOf, playsSecondPrintingPack, type Edition } from "./editions.ts";
 import { DURABILITY } from "./durability.ts";
-import { withAllowedAssists } from "./care-package.ts";
+import { openingPackSeats, withAllowedAssists } from "./care-package.ts";
 import { assistHouseRules } from "../engine/table-options.mjs";
 
 export type EngineOption = { id: string; label: string };
@@ -157,8 +157,10 @@ export class EngineSession {
   static careerSource: () => boolean = () => collectionActive();
 
   constructor(setup: SessionSetup, policy?: BotPolicy) {
-    // An assist (the Care Package) never joins a shared or friend match, whatever table asked for it.
-    const assisted = withAllowedAssists(withCardPool(setup, EngineSession.cardPoolSource), assistHouseRules(clashData().definition));
+    // An assist (the Care Package) never joins a shared or friend match, whatever table asked for it, nor one where a
+    // seat it would deal a pack to is not the player's.
+    const { definition } = clashData();
+    const assisted = withAllowedAssists(withCardPool(setup, EngineSession.cardPoolSource), assistHouseRules(definition), openingPackSeats(definition));
     this.setup = { ...assisted, edition: editionOf(setup), tableRevision: setup.tableRevision ?? TABLE_REVISION, career: setup.career ?? (setup.table && "cardPool" in setup.table ? Boolean(setup.table.cardPool) : EngineSession.careerSource()) };
     this.policy = policy ?? (setup.difficulty ? difficultyPolicy(setup.difficulty) as BotPolicy : defaultPolicy);
     const seats = setup.rosters?.length ?? setup.fighters.length;

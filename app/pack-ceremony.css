@@ -69,6 +69,8 @@
   .pack-ceremony, .pack-card, .pack-card-inner, .pack-card-name, .pack-card-new, .library-card.is-unsealing .library-envelope { animation: none; }
 }
 :root[data-motion="reduced"] :is(.pack-ceremony, .pack-card, .pack-card-inner, .pack-card-name, .pack-card-new, .library-card.is-unsealing .library-envelope) { animation: none; }
+/* A caller's own stillness (a match's Combat motion set to Reduced or Off) drops the same motion for this ceremony. */
+.pack-ceremony.is-still, .pack-ceremony.is-still :is(.pack-card, .pack-card-inner, .pack-card-name, .pack-card-new) { animation: none; }
 /* Foil reveals (the sheen is app/foil.css): it rides the front face of the flipping card. */
 .pack-card-foil { backface-visibility: hidden; border-radius: 7px; }
 .pack-card.is-foil .pack-card-front { filter: drop-shadow(4px 6px 0 rgba(0, 0, 0, .22)) drop-shadow(0 0 6px var(--pf-brass)); }
