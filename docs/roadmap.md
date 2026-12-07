@@ -33,6 +33,20 @@ Backlog:
 - The Department Bulletin's featured Kata problem draws from both printings.
 - Durability follow-ups: name ("Durability" or "Wear and Tear"), price cap (strict 7/8 today), Gear rider pricing.
 
+- **Your avatar and token on the roguelike boards (owner, Dec 7):** "the player should be able to choose an avatar and a
+  token that can be used for the roguelike." The profile avatar already exists (Settings → You); add a chosen board
+  token (the piece that hops along Story Mode's board and the Corporate Ladder's path map), a few to start and more as
+  cosmetics on the Clearance Level track, with the avatar shown on the run panel. Presentation only.
+- **Fighter progression, design proposal first (owner, Dec 7):** "there's no progression for them. They start fresh
+  every round. Shouldn't there be something for completing the campaign? Maybe the characters get a new permanent
+  ability after completing the campaign, or maybe they increase their stats a little bit." Proposal to write for the
+  owner: finishing a fighter's three Story Mode chapters earns that fighter a Field Commendation, a permanent, small,
+  priced upgrade chosen from two or three options (a signature card added to their starting deck, +1 max HP, or a
+  second registered ability), shown on the Personnel File and the fighter's card. It applies in the player's own
+  matches (like the Forge Five), never in shared tables, so the Daily Bout, Kata Problems and duels with friends stay
+  even. It shares its rules and pricing with the Forge's card enhancement idea (parked below), so fighters and cards
+  level up the same way. Build after the owner picks the shape.
+
 ## Phase 2: every Second Printing card works, in every mode
 
 - Card unlocks: Locations round 2 (the 49 waiting on other location events), choice cards and Learned Combos (the
