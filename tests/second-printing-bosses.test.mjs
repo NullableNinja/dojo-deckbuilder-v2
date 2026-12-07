@@ -66,8 +66,9 @@ test("a Boss piece with an operation the host never reaches is not dealt, and sa
   for (const id of [defense, technique, profile]) assert.ok(!dealt.byId.has(id), id);
 });
 
-test("readiness: today's Second Printing cannot deal a Boss fight yet, and says why; the fixture can", () => {
+test("readiness: the real Second Printing reports what a Boss fight still lacks (nothing, now the whole Arsenal runs); so does the fixture", () => {
   const reasons = bossReadiness(real);
+  assert.deepEqual(reasons, [], "every Stage card, a Profile for every stage and the whole Arsenal run");
   const profiles = real.cards.filter((card) => card.subtype === "Boss Profile");
   for (const stage of LADDER.stages) assert.equal(reasons.includes(`${stage.title}: no Boss Profile that runs fits this stage`), !profiles.some((card) => stageFits(card, stage)), stage.title);
   assert.equal(reasons.some((reason) => reason.startsWith(`Boss Arsenal cards that run: ${running},`)), running !== LADDER.arsenal.size);
@@ -197,8 +198,9 @@ test("countering a telegraphed Attack damages or exposes the Boss", () => {
   assert.equal(game.events.findLast((event) => event.type === "boss-countered").selfDamage, 2);
 });
 
-test("an encounter naming a Boss card that does not run in the Second Printing is refused", () => {
-  const blocked = read("coverage.json").cards.find((card) => card.type === "Boss Attack" && card.status === "blocked").catalogId;
+test("an encounter naming a Boss card that is not dealt in this data is refused", () => {
+  // A real Boss Attack the fixture leaves out is not dealt here, as a card that does not run would not be.
+  const blocked = pack.cards.find((card) => card.subtype === "Boss Attack" && !data.byId.has(card.catalogId)).catalogId;
   const encounter = { ...structuredClone(finale), arsenal: { universal: [blocked] } };
   assert.ok(validateEncounter(encounter, data.byId).some((error) => error.includes(blocked)));
   assert.throws(() => newGame({ encounters: [encounter] }), /Boss encounter/);
@@ -326,6 +328,42 @@ test("statuses can land on the Boss; the Boss gains no Momentum, no Combo draft,
   assert.equal(boss.hand.length, 0, "the Boss never draws");
   for (const type of ["momentum", "combo-draft", "combo-breakthrough", "combo-learned"]) assert.ok(!result.events.some((event) => event.type === type && event.player === boss.id), type);
   assert.ok(result.events.some((event) => event.type === "status" && event.player === boss.id), "the Boss's statuses are reported");
+});
+
+test("statuses on the Boss follow decision 241: its Boss Turn ends like a Hide, Paper Cut costs HP per Boss Attack, Stapled costs a mismatched Attack 1 Power", () => {
+  const strike = (game, zone) => {
+    const attack = instance(game, fixture.attacks[0]);
+    game.boss.hand.push(attack);
+    return game.resolveAttack(game.boss, game.humans()[0], attack, { zone });
+  };
+  // A Barrier given between Boss Turns lasts through the Boss's next Boss Turn and expires at its end.
+  const timed = withoutScenes(newGame({ seed: 18 }));
+  timed.giveStatus(timed.boss, "Barrier", 2);
+  timed.bossTurn = { attacks: 0, firstTargetId: null }; timed.beginBossTurn();
+  assert.equal(timed.statusStacks(timed.boss, "Barrier"), 2, "it lasts through that Boss Turn");
+  timed.endBossTurn();
+  assert.equal(timed.statusStacks(timed.boss, "Barrier"), 0, "and expires at its end");
+  // Paper Cut: each Boss Attack declared costs the Boss HP.
+  const cut = withoutScenes(newGame({ seed: 18 }));
+  cut.giveStatus(cut.boss, "Paper Cut", 2);
+  strike(cut, "High");
+  const lost = cut.events.filter((event) => event.type === "direct-hp-loss" && event.player === cut.boss.id && event.source === "Paper Cut");
+  assert.deepEqual(lost.map((event) => event.amount), [2], "1 HP per stack, once for the Attack");
+  assert.equal(cut.statusStacks(cut.boss, "Paper Cut"), 1, "and it fades by 1");
+  // Stapled: the next Boss Attack takes the staple; -1 Power unless it is declared in the recorded zone.
+  const power = (zone, stapled) => {
+    const game = withoutScenes(newGame({ seed: 18 }));
+    if (stapled) game.giveStatus(game.boss, "Stapled", 1, { zone: "Low" });
+    const attack = instance(game, fixture.attacks[0]);
+    game.boss.hand.push(attack);
+    game.beginAttack(game.boss.id, attack, { targetId: game.humans()[0].id, zone });
+    while (game.pendingChoice && game.pendingChoice.playerId !== game.boss.id) game.resolveChoice(game.defaultChoice());
+    const struck = game.events.findLast((event) => event.type === "attack");
+    return { attack: struck?.attack, stapled: game.statusStacks(game.boss, "Stapled"), asked: game.events.some((event) => event.type === "choice" && event.kind === "sp-stapled") };
+  };
+  const plain = power("High", false);
+  assert.deepEqual(power("High", true), { attack: plain.attack - 1, stapled: 0, asked: false }, "another zone: -1, staple spent, no question");
+  assert.deepEqual(power("Low", true), { ...power("Low", false), stapled: 0 }, "the recorded zone: no penalty, staple spent");
 });
 
 // ---- A different Boss is a data change ----

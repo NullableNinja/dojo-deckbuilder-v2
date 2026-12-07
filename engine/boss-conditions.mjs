@@ -34,6 +34,10 @@ export const BOSS_CONDITION_FIELDS = Object.freeze({
   eventIsBossGuardReplacement: FACT,
   firstBossGuardReplacementThisRound: FACT,
   firstBossAttackBlockThisRound: FACT,
+  // The card an event is about and who played it ("after each player's first Kata play each round resolves").
+  eventCardType: FACT,
+  eventControllerSide: FACT,
+  firstKataPlayByEventPlayerThisRound: FACT,
   // Market purchases, and the flags a Boss Rule leaves on a player until Honor (flagEventPlayerUntilHonor): any named
   // flag, and the "large Market payment" one as a named instance of it.
   eventIsCompletedPlayerMarketPurchase: FACT,

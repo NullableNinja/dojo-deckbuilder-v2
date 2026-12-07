@@ -1,9 +1,8 @@
 // Boss fights as a Second Printing mode (docs/second-printing-bosses-plan.md, step 3a to 3c): the engine's own list of
 // modes, one factory, the generated readiness the edition policy reads, the session plumbing (rosters, planned Profiles,
 // stages and encounters, SP: card stamps, replays), and every Story Mode act elite, the finale and every Case File
-// built on the Second Printing engine. Today's real Boss Arsenal does not run in full yet, so the fights here are
-// completed by the test fixture's Attacks (tests/fixtures/second-printing-boss-fixture.mjs); every real Profile and
-// Arsenal card that runs is kept.
+// built on the Second Printing engine. Most fights here deal the real Boss cards plus the test fixture's Profiles
+// (tests/fixtures/second-printing-boss-fixture.mjs); the "real cards only" tests deal exactly the browser's runtime pack.
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
@@ -83,6 +82,42 @@ test("the runtime pack carries the Boss pieces that run, and modes.json is the r
   assert.deepEqual(modes.waitsFor, secondPrintingReadiness(runtimeData, { bossFights }), "regenerate with node scripts/build-second-printing.mjs");
   assert.deepEqual(modes.waitsFor["quick-duel"], []);
   assert.deepEqual(EDITION_POLICY.secondPrintingWaits, modes.waitsFor, "the policy reads the generated readiness");
+});
+
+// ---- Boss Blitz on real cards only: the whole Arsenal runs, so the gate is open -------------------
+
+const realArsenal = runtimeData.cards.filter((card) => LADDER.arsenal.subtypes.includes(card.subtype)).map((card) => card.catalogId);
+
+test("the real Second Printing deals a whole Boss ladder: the full Arsenal, a Profile for every stage, every planned fight; the gate reports ready", () => {
+  assert.equal(realArsenal.length, LADDER.arsenal.size, "the whole shared Arsenal runs");
+  assert.deepEqual(bossReadiness(runtimeData), []);
+  assert.deepEqual(secondPrintingReadiness(runtimeData, { bossFights })["dojo-drama"], [], "every fight Story Mode and the Case Files plan can be dealt");
+  assert.deepEqual(read("content/editions/second-printing/modes.json").waitsFor["dojo-drama"], []);
+  assert.deepEqual(secondPrintingWaitsFor("dojo-drama"), [], "the policy waits for nothing");
+});
+
+test("seeded Boss Blitz games on real cards only (no fixture) play to a finish, solo and co-op, the same on every run, revealing every Arsenal card", () => {
+  const revealed = new Set();
+  for (const players of [1, 2]) for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
+    const play = () => new SecondPrintingBossGame(runtimeData, { seed, mode: "dojo-drama", players }).run({ policy: baselinePolicy, maxSteps: 100000 });
+    const result = play();
+    assert.notEqual(result.winner, null, `${players} player(s), seed ${seed}`);
+    assert.deepEqual(result.invariantFailures ?? [], []);
+    for (const event of result.events) if (event.type === "boss-reveal") revealed.add(event.card);
+    if (seed === 1) assert.equal(JSON.stringify(play().events), JSON.stringify(result.events), "the same game on every run");
+  }
+  assert.deepEqual([...revealed].filter((id) => !realArsenal.includes(id)), [], "only real cards");
+  assert.deepEqual(realArsenal.filter((id) => !revealed.has(id)), [], "every real Arsenal card was played");
+});
+
+test("every Story Mode elite, the finale and every Case File plays on the real Second Printing pack the browser deals", () => {
+  for (const fight of [...storyFights, ...caseFights]) {
+    const session = playOut(new EngineSession(bossSetup({ seed: 21, ...fight.fields })));
+    assert.ok(session.game instanceof SecondPrintingBossGame, fight.name);
+    assert.deepEqual(session.game.bossProfiles.map((card) => card.catalogId), fight.profiles, fight.name);
+    assert.ok(session.over, `${fight.name} finishes`);
+    assert.equal(session.game.invariantFailure ?? null, null);
+  }
 });
 
 test("Boss pieces in the runtime pack never reach a Quick Duel's Market", () => {
@@ -204,13 +239,18 @@ test("every Case File ladder and Story elite still builds on the First Printing"
 
 test("a complete ladder still waits while a fight Story Mode or a Case File plans names a Profile that is not dealt", () => {
   assert.deepEqual(bossReadiness(completed), [], "the fixture completes the shared ladder");
-  const waits = secondPrintingReadiness(completed, { bossFights })["dojo-drama"];
-  const blocked = bossFights.filter((fight) => fight.bossProfiles.some((id) => notRunning.has(id)));
-  assert.ok(blocked.length > 0, "today's content names a Profile that does not run");
+  assert.deepEqual(secondPrintingReadiness(completed, { bossFights })["dojo-drama"], [], "today every planned Profile runs");
+  // Leave out one Profile that content plans (as a Profile that stopped running would be): its fights wait.
+  const planned = bossFights.flatMap((fight) => fight.bossProfiles)[0];
+  const withoutPlanned = { ...runtimePack, programs: Object.fromEntries(Object.entries(runtimePack.programs).filter(([id]) => id !== planned)) };
+  const lacking = createSecondPrintingData(base, withFixtureBoss(withoutPlanned, { size: LADDER.arsenal.size, keep: realBoss.filter((id) => id !== planned), attacksOnly: true }).pack);
+  const waits = secondPrintingReadiness(lacking, { bossFights })["dojo-drama"];
+  const blocked = bossFights.filter((fight) => fight.bossProfiles.includes(planned));
+  assert.ok(blocked.length > 0);
   assert.equal(waits.length, blocked.length);
-  for (const fight of blocked) assert.ok(waits.some((reason) => reason.startsWith(`${fight.name}: Boss Profile `) && reason.includes("is not dealt (planned for ")), fight.name);
+  for (const fight of blocked) assert.ok(waits.some((reason) => reason.startsWith(`${fight.name}: Boss Profile ${planned}`) && reason.includes("is not dealt (planned for ")), fight.name);
   const withoutThem = bossFights.filter((fight) => !blocked.includes(fight));
-  assert.deepEqual(secondPrintingReadiness(completed, { bossFights: withoutThem })["dojo-drama"], [], "nothing else waits");
+  assert.deepEqual(secondPrintingReadiness(lacking, { bossFights: withoutThem })["dojo-drama"], [], "nothing else waits");
   assert.equal(secondPrintingRuns("dojo-drama", { ...ON, secondPrintingWaits: { "dojo-drama": waits } }), false, "the policy keeps those fights on the First Printing");
 });
 

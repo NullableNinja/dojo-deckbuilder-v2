@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 514,
-    "blocked": 80,
+    "runs": 526,
+    "blocked": 68,
     "unprogrammed": 11,
     "locked": 41
   },
@@ -16,8 +16,8 @@
     },
     "Boss Attack": {
       "total": 20,
-      "runs": 10,
-      "blocked": 10,
+      "runs": 20,
+      "blocked": 0,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -30,8 +30,8 @@
     },
     "Boss Profile": {
       "total": 10,
-      "runs": 9,
-      "blocked": 1,
+      "runs": 10,
+      "blocked": 0,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -100,8 +100,8 @@
     },
     "Location": {
       "total": 56,
-      "runs": 20,
-      "blocked": 36,
+      "runs": 21,
+      "blocked": 35,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -189,14 +189,6 @@
       "cardsBlocked": 3
     },
     {
-      "piece": "condition locationEvent attackResolved",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "procedure exhaustRecordedTargetEquipmentSlot",
-      "cardsBlocked": 2
-    },
-    {
       "piece": "choice operation select from hand,playArea",
       "cardsBlocked": 2
     },
@@ -269,23 +261,31 @@
       "cardsBlocked": 2
     },
     {
-      "piece": "condition targetHasFeetArmor",
+      "piece": "choice operation select from playArea",
       "cardsBlocked": 1
     },
     {
-      "piece": "condition targetOccupiedHands",
+      "piece": "playPhysicalAttack target undefined",
       "cardsBlocked": 1
     },
     {
-      "piece": "discard option owner",
+      "piece": "discard from ownEquipped",
       "cardsBlocked": 1
     },
     {
-      "piece": "discard target opponent",
+      "piece": "discard option bind, to, mandatoryPayment, preserveCondition",
       "cardsBlocked": 1
     },
     {
-      "piece": "procedure capCurrentStrikeDamage",
+      "piece": "bottomDeck from hand,playArea",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "playPhysicalAttack rider activate choice",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "playPhysicalAttack rider onAttackDeclared grantFlow",
       "cardsBlocked": 1
     }
   ],
@@ -296,99 +296,69 @@
       "runnableAfter": 3
     },
     {
-      "piece": "procedure nextPaidMarketPurchaseSurcharge",
+      "piece": "resolver ultimate.v3.exhaustTwoHandWeaponAndBrace",
       "finishes": 1,
       "runnableAfter": 4
     },
     {
-      "piece": "procedure ignoreGuardComponent",
+      "piece": "resolver ultimate.v3.routeDiscardAttacks",
       "finishes": 1,
       "runnableAfter": 5
     },
     {
-      "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
+      "piece": "resolver ultimate.v3.atomicHandCosts",
       "finishes": 1,
       "runnableAfter": 6
     },
     {
-      "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
+      "piece": "resolver ultimate.v3.revealHandsPowerReplacementKick",
       "finishes": 1,
       "runnableAfter": 7
     },
     {
-      "piece": "procedure directHPToOtherActivePlayerFighters",
+      "piece": "resolver ultimate.v3.dualWeaponDefenseRecovery",
       "finishes": 1,
       "runnableAfter": 8
     },
     {
-      "piece": "procedure drawForRecordedDefendingController",
+      "piece": "resolver ultimate.v3.exhaustWeaponForSerenity",
       "finishes": 1,
       "runnableAfter": 9
     },
     {
-      "piece": "resolver ultimate.v3.exhaustTwoHandWeaponAndBrace",
+      "piece": "combo window Reaction immediately after your played Defense Blocks",
       "finishes": 1,
       "runnableAfter": 10
     },
     {
-      "piece": "resolver ultimate.v3.routeDiscardAttacks",
+      "piece": "resolver ultimate.v3.atomicStatusConversion",
       "finishes": 1,
       "runnableAfter": 11
     },
     {
-      "piece": "resolver ultimate.v3.atomicHandCosts",
+      "piece": "resolver ultimate.v3.inkfireConversion",
       "finishes": 1,
       "runnableAfter": 12
     },
     {
-      "piece": "resolver ultimate.v3.revealHandsPowerReplacementKick",
+      "piece": "resolver ultimate.v3.creaseToScorch",
       "finishes": 1,
       "runnableAfter": 13
     },
     {
-      "piece": "resolver ultimate.v3.dualWeaponDefenseRecovery",
+      "piece": "resolver ultimate.v3.optionalTrailAttackBottom",
       "finishes": 1,
       "runnableAfter": 14
     },
     {
-      "piece": "resolver ultimate.v3.exhaustWeaponForSerenity",
+      "piece": "piercing option component, scope, firstOpportunity, window, requireCurrentLocation",
       "finishes": 1,
       "runnableAfter": 15
     },
     {
-      "piece": "combo window Reaction immediately after your played Defense Blocks",
-      "finishes": 1,
-      "runnableAfter": 16
-    },
-    {
-      "piece": "resolver ultimate.v3.atomicStatusConversion",
-      "finishes": 1,
-      "runnableAfter": 17
-    },
-    {
-      "piece": "resolver ultimate.v3.inkfireConversion",
-      "finishes": 1,
-      "runnableAfter": 18
-    },
-    {
-      "piece": "resolver ultimate.v3.creaseToScorch",
-      "finishes": 1,
-      "runnableAfter": 19
-    },
-    {
-      "piece": "resolver ultimate.v3.optionalTrailAttackBottom",
-      "finishes": 1,
-      "runnableAfter": 20
-    },
-    {
-      "piece": "piercing option component, scope, firstOpportunity, window, requireCurrentLocation",
-      "finishes": 1,
-      "runnableAfter": 21
-    },
-    {
       "piece": "resolver location.v3.replaceDefenseDiscard",
       "finishes": 1,
-      "runnableAfter": 22
+      "runnableAfter": 16
     }
   ],
   "contractExtensions": [
@@ -2968,11 +2938,8 @@
       "catalogId": "DDB-BAT-CORE-001",
       "name": "Caster-Lock Sweep",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "condition targetHasFeetArmor",
-        "procedure exhaustRecordedTargetEquipmentSlot"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit",
@@ -3025,11 +2992,8 @@
       "catalogId": "DDB-BAT-CORE-003",
       "name": "Belt-Loop Eviction",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "condition targetOccupiedHands",
-        "procedure exhaustRecordedTargetEquipmentSlot"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit",
@@ -3106,12 +3070,8 @@
       "catalogId": "DDB-BAT-CORE-006",
       "name": "Loading-Dock Landslide",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "discard option owner",
-        "discard target opponent",
-        "procedure capCurrentStrikeDamage"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit",
@@ -3161,10 +3121,8 @@
       "catalogId": "DDB-BAT-CORE-008",
       "name": "Parking-Meter Punt",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "procedure nextPaidMarketPurchaseSurcharge"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -3184,10 +3142,8 @@
       "catalogId": "DDB-BAT-CORE-009",
       "name": "Raised-Floor Collapse",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "procedure ignoreGuardComponent"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -3207,11 +3163,8 @@
       "catalogId": "DDB-BAT-CORE-010",
       "name": "Eight-Hour Mandatory Meeting",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "choice wrapper actingController, noCardAvailable, optionalCostBeforeBenefit",
-        "procedure preventRecordedFighterNormalReversal"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -3258,10 +3211,8 @@
       "catalogId": "DDB-BAT-CORE-012",
       "name": "Triplicate Impact Notice",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "procedure revealAndDiscardRecordedDefenderHandCard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -3306,10 +3257,8 @@
       "catalogId": "DDB-BAT-CORE-014",
       "name": "Queue-Rope Sweep",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "procedure preventNextVoluntaryInitiateTagByRecordedFighter"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -3378,10 +3327,8 @@
       "catalogId": "DDB-BAT-CORE-017",
       "name": "Parallel-Track Roundhouse",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "procedure directHPToOtherActivePlayerFighters"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -3455,10 +3402,8 @@
       "catalogId": "DDB-BAT-CORE-020",
       "name": "Lunch-Bell Shoulder",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "procedure drawForRecordedDefendingController"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onAttackDeclared",
@@ -3639,12 +3584,8 @@
       "catalogId": "DDB-BPR-CORE-001",
       "name": "Archive of Practical Fighting Wisdom, Now Upright",
       "type": "Boss Profile",
-      "status": "blocked",
-      "blockers": [
-        "condition eventCardType",
-        "condition eventControllerSide",
-        "condition firstKataPlayByEventPlayerThisRound"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve"
@@ -13188,15 +13129,8 @@
       "catalogId": "DDB-LOC-CORE-045",
       "name": "Executive Skybridge Queue",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition actorSlowerThanTargetAtDeclaration",
-        "condition declarationSpeedsTied",
-        "condition defenderFasterAtDeclaration",
-        "condition locationEvent attackResolved",
-        "modifyGuard component eventPlayedDefense",
-        "modifyGuard option scope, firstOpportunity, requireCurrentLocation"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13231,7 +13165,6 @@
       "status": "blocked",
       "blockers": [
         "condition eventCardIsOwnMarkedBet",
-        "condition locationEvent attackResolved",
         "resolver location.v3.markRevealedHandAttackBet",
         "resolver location.v3.settleExactCardBet"
       ],
@@ -13383,7 +13316,6 @@
       "status": "blocked",
       "blockers": [
         "condition firstStrikeBlocked",
-        "condition locationEvent attackResolved",
         "condition targetIsPlayerControlled",
         "loseHP option koCredit",
         "resolver location.v3.taxOverequippedBlockedTarget"

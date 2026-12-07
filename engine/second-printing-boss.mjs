@@ -22,7 +22,9 @@
  *   - Boss Attacks go through the normal Second Printing strike pipeline (statuses, Barrier, Laminate, Reversals,
  *     Reaction Items, Locations).
  * The Boss never gains Momentum, is never offered a Learned Combo and is not watched for Breakthroughs. Statuses can
- * land on it; what a status that reads a hand, Focus or a Hide does to a Boss waits for the owner (plan question 1).
+ * land on it (decision 241): the end of each Boss Turn is its end-of-turn step (statuses expire there as at a Hide),
+ * Paper Cut costs it HP for each Boss Attack declared, Denied does nothing (it gains no Focus), and Stapled costs its
+ * next Attack 1 Power unless that Attack is declared in the recorded zone.
  * Nothing here branches on a Boss's or a card's name or ID.
  */
 import { SecondPrintingGame } from "./second-printing-game.mjs";
@@ -31,8 +33,8 @@ import { validateEncounter } from "./boss-encounter.mjs";
 import { guardFromProgram, stageFromProgram } from "./boss-procedures.mjs";
 import { BOSS_CONDITIONS } from "./boss-conditions.mjs";
 import { MARK, marksOf, markTotal, placeMark, takeMarks } from "./boss-marks.mjs";
-import { createStatusLedger } from "./status-service.mjs";
-import { runTrigger } from "./effect-program.mjs";
+import { beginTurn, createStatusLedger, hideExpiry, stapledZone } from "./status-service.mjs";
+import { actualCardType, runTrigger } from "./effect-program.mjs";
 import { plainProgram } from "./effect-compositions.mjs";
 
 const BOSS_MODE = "dojo-drama";
@@ -42,6 +44,7 @@ const STRIKE_DECLARED = "strikeDeclared";
 const OWN_STRIKE_TRIGGERS = new Set(["passive", "onAttackDeclared"]);
 /** What the strike's context collects from a source that joins it. */
 const STRIKE_TOTALS = ["attackPowerModifier", "piercing"];
+const KATA = "Kata";
 /** The flag a "large Market payment" condition reads (flagEventPlayerUntilHonor names it). */
 const LARGE_MARKET_PAYMENT = "largeMarketPayment";
 
@@ -135,6 +138,9 @@ function eventTriggers(type, event) {
 }
 
 const heard = (run) => run.ctx.heard ?? {};
+const isKata = (card) => Boolean(card) && actualCardType(card) === KATA;
+/** Which side a seat is on: "boss" or "player" (null when the event has no controller). */
+const sideOf = (game, seatId) => seatId === undefined ? null : game.players[seatId]?.isBoss ? "boss" : "player";
 const sum = (marks) => marks.reduce((total, mark) => total + mark.amount, 0);
 
 /** The value of each Boss condition (engine/boss-conditions.mjs), read from the seat, the event its sources hear and the
@@ -158,6 +164,9 @@ const BOSS_FACTS = {
   eventIsBossGuardReplacement: (game, run) => heard(run).replacedId !== undefined,
   firstBossGuardReplacementThisRound: (game) => game.roundFacts().guardReplacements === 1,
   firstBossAttackBlockThisRound: (game) => game.roundFacts().bossAttacksBlocked === 1,
+  eventCardType: (game, run) => run.ctx.eventCard ? actualCardType(run.ctx.eventCard) : null,
+  eventControllerSide: (game, run) => sideOf(game, heard(run).controllerId),
+  firstKataPlayByEventPlayerThisRound: (game, run) => heard(run).type === BOSS_EVENTS.cardPlayed && isKata(run.ctx.eventCard) && game.roundFacts().kataPlays?.[heard(run).controllerId] === 1,
   eventIsCompletedPlayerMarketPurchase: (game, run) => heard(run).type === BOSS_EVENTS.marketPurchase,
   actualFocusPaidForEventPurchase: (game, run) => heard(run).paid ?? 0,
   targetControllerHasFlag: (game, run, condition) => game.hasFlag(run.bindings?.fighters?.target, condition.flag),
@@ -218,20 +227,23 @@ export class SecondPrintingBossGame extends withBossSeat(SecondPrintingGame, SEC
   /** The interpreter's host, with the Boss seat's facts, procedures and card moves. */
   host() {
     const game = this;
+    const base = super.host();
     return {
-      ...super.host(),
+      ...base,
       bossFact: (run, kind, condition) => BOSS_FACTS[kind](game, run, condition),
-      performProcedure: (run, options) => PERFORMED[options.procedure](game, run, options),
+      // A Boss host procedure, else a strike procedure any card may print (the base host's).
+      performProcedure: (run, options) => PERFORMED[options.procedure] ? PERFORMED[options.procedure](game, run, options) : base.performProcedure(run, options),
       moveHostCard: (run) => game.moveGuardToArsenalBottom(run),
     };
   }
 
   // ---- This round's facts and the marker ledger ------------------------------------------
-  /** Counts kept for this round: Boss Guard replacements, Boss Attacks Blocked, Attack cards against the Boss. */
+  /** Counts kept for this round: Boss Guard replacements, Boss Attacks Blocked, Attack cards against the Boss, each
+   * player's Kata plays. */
   roundFacts() {
     const facts = this.sp().bossRound;
     if (facts?.round === this.round) return facts;
-    return this.sp().bossRound = { round: this.round, guardReplacements: 0, bossAttacksBlocked: 0, teamAttacks: 0, playerAttacks: {} };
+    return this.sp().bossRound = { round: this.round, guardReplacements: 0, bossAttacksBlocked: 0, teamAttacks: 0, playerAttacks: {}, kataPlays: {} };
   }
 
   /** The clock markers live by: this round, and the Boss Turn in progress (null between Boss Turns). */
@@ -260,10 +272,28 @@ export class SecondPrintingBossGame extends withBossSeat(SecondPrintingGame, SEC
     return player === this.boss ? Math.max(0, defense + markTotal(this.marks(), this.markClock(), MARK.bossDefense)) : defense;
   }
 
+  /** A Boss Turn is the Boss's turn for its statuses (decision 241): it begins like an Initiate (a Rush Order draw
+   * draws nothing), and its end is the Boss's end-of-turn step, where statuses expire as at a Hide. */
   beginBossTurn() {
     this.sp().bossTurnSerial = (this.sp().bossTurnSerial ?? 0) + 1;
     this.bossTurn.zones = [];
+    beginTurn(this.sp().ledger, this.boss.id);
     super.beginBossTurn();
+  }
+
+  endBossTurn() {
+    this.spEmit(hideExpiry(this.sp().ledger, this.statusRules, this.boss.id));
+    super.endBossTurn();
+  }
+
+  /** Stapled on the Boss (decision 241): it cannot discard, so its next Attack takes the staple, and gets -1 Power
+   * unless it is declared in the recorded zone. */
+  beginAttack(playerId, card, action = {}) {
+    const staple = this.players[playerId] === this.boss && !action.stapleSettled ? stapledZone(this.sp().ledger, playerId) : null;
+    if (!staple) return super.beginAttack(playerId, card, action);
+    this.takeStatus(this.boss, "Stapled");
+    if ((action.zone ?? card?.zone) !== staple) this.addStatus(this.boss, { action: "modifyAttackPower", amount: -1, duration: "nextAttack", sourceId: "Stapled" });
+    return super.beginAttack(playerId, card, { ...action, stapleSettled: true });
   }
 
   // ---- Boss Guard ---------------------------------------------------------------------------
@@ -342,6 +372,7 @@ export class SecondPrintingBossGame extends withBossSeat(SecondPrintingGame, SEC
     if (!triggers.length) return;
     if (type === BOSS_EVENTS.bossGuardPlaced && event.replaced) this.roundFacts().guardReplacements += 1;
     if (type === BOSS_EVENTS.strikeResolved && event.attacker === this.boss && event.result.damage === 0) this.roundFacts().bossAttacksBlocked += 1;
+    if (type === BOSS_EVENTS.cardPlayed && isKata(event.card)) { const plays = this.roundFacts().kataPlays ??= {}; plays[event.player.id] = (plays[event.player.id] ?? 0) + 1; }
     const spent = type === BOSS_EVENTS.strikeResolved ? this.guardSpentBy(event.card) : null;
     const ctx = this.eventContext(type, event, spent);
     const sources = this.ongoingSources([spent, event.replaced]);
@@ -367,7 +398,7 @@ export class SecondPrintingBossGame extends withBossSeat(SecondPrintingGame, SEC
     const boss = this.boss;
     const other = [event.player, event.attacker, event.defender].find((fighter) => fighter && fighter !== boss) ?? this.opponentOf(boss);
     const strike = event.result ? { damage: event.result.damage, blocked: event.result.damage === 0, defenseCard: event.result.defense ?? null } : {};
-    const heardFacts = { type, attackerId: event.attacker?.id, defenderId: event.defender?.id, zone: event.zone ?? null, guardId: spentGuard?.instanceId, replacedId: event.replaced?.instanceId, paid: event.paid };
+    const heardFacts = { type, attackerId: event.attacker?.id, defenderId: event.defender?.id, controllerId: (event.player ?? event.attacker)?.id, zone: event.zone ?? null, guardId: spentGuard?.instanceId, replacedId: event.replaced?.instanceId, paid: event.paid };
     const role = event.attacker === boss ? "attacker" : event.defender === boss ? "defender" : null;
     // A strike's card is its Attack; any other event's card is the card it is about (played, bought, readied, placed).
     return { player: boss, opponent: other, attackCard: event.attacker ? event.card : null, eventCard: event.card ?? null, zone: event.zone ?? null, role, bossEvent: type,

@@ -264,3 +264,51 @@ test("an event's player shares a limit; once per whole Attack; the Attack a sour
   runTrigger(runOf(declared, { attackCard: attack }), heard, "onAttackDeclared");
   assert.deepEqual(declared.log, [["power", -2, "heardAttack"]]);
 });
+
+test("strike procedures run only in their exact shape, and the host performs them", () => {
+  const cap = { ...procedure("capCurrentStrikeDamage", { maximum: 3, order: "afterPreCapBonusesBeforeBarrier" }), trigger: "passive" };
+  const slot = { ...procedure("exhaustRecordedTargetEquipmentSlot", { slot: "Feet Armor", maximum: 1, ifPresent: true, passiveArmorRemains: true }), trigger: "onHit" };
+  assert.deepEqual(inspectProgram([cap, slot]), []);
+  assert.deepEqual(inspectProgram([{ ...cap, options: { ...cap.options, order: "afterBarrier" } }]), ["procedure capCurrentStrikeDamage"]);
+  assert.deepEqual(inspectProgram([{ ...slot, options: { ...slot.options, slot: "Pocket" } }]), ["procedure exhaustRecordedTargetEquipmentSlot"], "a slot the rules do not have");
+  assert.deepEqual(inspectProgram([{ ...slot, options: { ...slot.options, slot: "Feet Weapon" } }]), ["procedure exhaustRecordedTargetEquipmentSlot"]);
+  const performed = [];
+  const host = { ...fakeHost(), performProcedure: (_run, options) => performed.push(options.procedure) };
+  runTrigger(runOf(host), [cap], "passive");
+  runTrigger(runOf(host), [slot], "onHit");
+  assert.deepEqual(performed, ["capCurrentStrikeDamage", "exhaustRecordedTargetEquipmentSlot"]);
+});
+
+test("Equipment in one of the target's slots, and the Hands its Equipment occupies", () => {
+  const boots = { subtype: "Defense Equipment", stats: { Slot: "Feet" } };
+  const charm = { subtype: "Gear", stats: { Slot: "Accessory" } };
+  const ifHolds = (condition, equipment, hands = 0) => {
+    const program = [{ trigger: "passive", action: "draw", target: "self", amount: 1, conditions: [condition] }];
+    assert.deepEqual(inspectProgram(program), []);
+    const host = { ...fakeHost(), equipment: (id) => id === 1 ? equipment : [], occupiedHands: (id) => id === 1 ? hands : 0 };
+    runTrigger(runOf(host), program, "passive");
+    return host.log.some(([kind]) => kind === "draw");
+  };
+  assert.equal(ifHolds({ kind: "targetHasFeetArmor", operator: "==", value: true }, [boots]), true);
+  assert.equal(ifHolds({ kind: "targetHasFeetArmor", operator: "==", value: false }, [charm]), true, "an Accessory is not Feet Armor");
+  assert.equal(ifHolds({ kind: "targetEquipmentInSlot", slot: "Accessory", operator: "==", value: true }, [charm]), true, "any Equipment in the slot");
+  assert.equal(ifHolds({ kind: "targetEquipmentInSlot", slot: "Feet Gear", operator: "==", value: true }, [boots]), false, "narrowed to Gear");
+  assert.equal(ifHolds({ kind: "targetOccupiedHands", operator: "==", value: 2 }, [], 2), true);
+  assert.deepEqual(inspectProgram([{ trigger: "passive", action: "draw", amount: 1, conditions: [{ kind: "targetEquipmentInSlot", slot: "Pocket", operator: "==", value: true }] }]), ["condition targetEquipmentInSlot slot Pocket"]);
+});
+
+test("the target's controller discards, or makes a choice, as themselves", () => {
+  const discard = { trigger: "onHit", action: "discard", target: "opponent", amount: 1, options: { from: "hand", controllerChooses: true, ifAble: true, owner: "originalTargetController" } };
+  assert.deepEqual(inspectProgram([discard]), []);
+  assert.deepEqual(inspectProgram([{ ...discard, target: "self" }]), ["discard owner originalTargetController"], "only the target's controller");
+  assert.deepEqual(inspectProgram([{ ...discard, options: { ...discard.options, owner: "anyone" } }]), ["discard owner anyone", "discard target opponent"]);
+  const choice = { trigger: "onHit", action: "choice", target: "self", options: { chooser: "playerController", actingController: "originalTargetController", noCardAvailable: "Keep", optionalCostBeforeBenefit: true,
+    options: [{ label: "Pay", costs: [{ action: "discard", target: "self", amount: 1, options: { from: "hand" } }], effects: [] }, { label: "Keep", costs: [], effects: [{ action: "draw", target: "self", amount: 1 }] }] } };
+  assert.deepEqual(inspectProgram([choice]), []);
+  assert.deepEqual(inspectProgram([{ ...choice, options: { ...choice.options, noCardAvailable: "Pay" } }]), ["choice wrapper noCardAvailable"], "the fallback option must cost nothing");
+  assert.deepEqual(inspectProgram([{ ...choice, options: { ...choice.options, actingController: "boss" } }]), ["choice wrapper actingController"]);
+  const handed = [];
+  const host = { ...fakeHost(), actAsFighter: (run, fighterId, ops) => handed.push([fighterId, ops.map((op) => [op.action, op.target, op.options.owner ?? op.options.actingController ?? null])]) };
+  runTrigger(runOf(host), [discard, choice], "onHit");
+  assert.deepEqual(handed, [[1, [["discard", "self", null]]], [1, [["choice", "self", null]]]], "handed to the target's controller, who is \"self\" to them");
+});

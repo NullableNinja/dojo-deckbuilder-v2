@@ -250,7 +250,8 @@ const SCENE_EFFECT_OPTIONS = {
   grantFlow: (options) => exactly(options, { scope: "eventAttack", obeyExistingFirstFlowDrawPerTurn: true }) ? options : null,
   removeStatus: (options) => options,
   // "Your Defense gets +2 Guard" for that strike, as the Defense is played (after its costs, before its own effects).
-  modifyGuard: (options) => exactly(options, { component: "eventPlayedDefense", scope: "eventStrike", window: "afterCostsBeforeDefenseEffects" }) ? { component: "playedDefenseOnly" } : null,
+  // Printed with or without its window: a Location hears a played Defense only then.
+  modifyGuard: (options) => exactly(options, { component: "eventPlayedDefense", scope: "eventStrike", window: "afterCostsBeforeDefenseEffects" }) || exactly(options, { component: "eventPlayedDefense", scope: "eventStrike" }) ? { component: "playedDefenseOnly" } : null,
 };
 function sceneEffect(op) {
   if (!(op.conditions ?? []).some((condition) => condition.kind === "locationEvent") || Array.isArray(op.options) || op.options?.resolver) return null;

@@ -1,7 +1,8 @@
 # Boss fights on the Second Printing: stage 1 plan
 
-Status: **engineering plan** (Dec 7); **step 1 built** (see "Step 1 as built"); **step 2 part 1 built** (see "Step 2 as
-built"); **step 3 built** (see "Step 3 as built"; Boss fights still deal the First Printing until step 2 is finished). Owner approval: "Yes, go ahead and do so, just know that this will be a work in
+Status: **engineering plan** (Dec 7); **step 1 built** (see "Step 1 as built"); **step 2 parts 1 and 2 built** (see "Step 2 as
+built"); **step 3 built** (see "Step 3 as built"; since step 2 part 2 every Boss card runs and the gate is open, so Boss
+fights deal the Second Printing wherever the edition policy deals it). Owner approval: "Yes, go ahead and do so, just know that this will be a work in
 progress for a while as it will require staged changes (example, the bosses will change down the road)." The edition
 switch (`secondPrintingPlayable` in `content/edition-policy.json`) stays **off**. Flipping it is the owner's call.
 
@@ -345,6 +346,53 @@ the blocked Learned Combos and Locations. Each needs its own engine test that do
   - *A Boss procedure may not carry its own limit* (it would be checked but never spent); the conditional around it does.
   - Left as is: "the solo Final Boss" for Technique 001 means the last stage of the planned ladder, the reading the seat
     already uses for stage rules (question 2 is still open). `turnBegunThisRound` answers false during Honor.
+
+### Step 2 as built, part 2 (Dec 7): the whole Arsenal and *Archive* run; the gate is open
+
+- **Coverage.** Before: 514 run, 80 blocked; Boss cards 34 of 45. After: 526 run, 68 blocked; Boss cards **45 of 45**
+  (all 20 Boss Attacks, all 10 Profiles). One Location also runs (*Executive Skybridge Queue*, below). `bossReadiness`
+  and every fight Story Mode and the Case Files plan are ready, so `modes.json` waits for nothing in `dojo-drama`: Boss
+  fights deal the Second Printing wherever the policy deals it (preview players now; everyone once the switch is on).
+- **Strike procedures** (`engine/strike-procedures.mjs`, any card may print them; exact shapes, shared with the Boss
+  procedures through `engine/procedure-shapes.mjs`): exhaust the struck fighter's Equipment in one slot ("Feet Armor",
+  "Accessory": a ready one first; not a use, its passive stays), cap this strike's damage before Barrier, ignore Guard
+  granted by Ongoing effects (a Location's Guard to the played Defense; DEF, Armor and the Defense's own Guard stay),
+  a surcharge on the struck player's next paid Market purchase this round (after discounts; a free acquisition neither
+  pays nor spends it; each card's own one, replaced not stacked; paid or Honor ends it), no Reversal for the struck
+  fighter before the next Honor, reveal the hand and discard a card of a type (they choose), no voluntary tag at their
+  next Initiate (ends with that turn; K.O. replacement unaffected), direct HP loss for every other active player
+  fighter (never a Boss), and a draw for the struck player.
+- **The target's controller acts** (`effect-program.mjs`): a `discard` printed with `owner: "originalTargetController"`
+  and a labelled choice with `actingController: "originalTargetController"` are handed to that player
+  (`host.actAsFighter`): they choose and pay, a choice waits for them, and an option they cannot pay is never offered
+  (so "if they cannot, they keep their hand" needs nothing more; `noCardAvailable` must name a cost-free option).
+- **Facts about the target:** `targetEquipmentInSlot` (slot named as above) with `targetHasFeetArmor` as a named instance,
+  and `targetOccupiedHands`. A restriction can bind one fighter (`restrictFighter`): it holds only while that fighter is
+  the active one.
+- **Profile 001, *Archive*:** `eventCardType`, `eventControllerSide` and `firstKataPlayByEventPlayerThisRound` are Boss
+  conditions (the seat counts each player's Kata plays per round as it hears them). Its Barrier uses decision 241.
+- **Statuses on the Boss (decision 241, built):** each Boss Turn begins like an Initiate and ends like a Hide for the
+  status ledger, so a Boss's Barrier given between its turns expires at the end of its next Boss Turn; Paper Cut costs
+  HP for each Boss Attack declared (it already did); Denied does nothing (the Boss gains no Focus); Stapled is taken by
+  the Boss's next Attack, which gets -1 Power unless it is declared in the recorded zone (the Boss is never asked to
+  discard).
+- **`attackResolved`, a Location event** ("after a combat fully resolves", decision 237): heard by the original
+  attacker once the Attack has resolved and, when a Block opened a Reversal window, once that window closed unused or the
+  Reversal resolved. Speeds are recorded as an Attack is declared (`actorSlowerThanTargetAtDeclaration`,
+  `defenderFasterAtDeclaration`, `declarationSpeedsTied`), and a Location's Guard to a played Defense may be printed
+  without its window (a Location hears a Defense only then). *Executive Skybridge Queue* runs; *Live-Demo Boardroom*
+  and *After-Hours Disciplinary Pit* still wait for their other pieces (their bet and tax resolvers).
+- **Tests.** One test per newly running Boss card in `tests/second-printing-boss-cards.test.mjs` (the real card in play),
+  vocabulary tests on fixture programs in `tests/effect-program.test.mjs`, decision 241 in
+  `tests/second-printing-bosses.test.mjs`, the Location and the Reversal timing in
+  `tests/second-printing-locations.test.mjs`, and in `tests/second-printing-boss-modes.test.mjs` **real cards only**: the
+  gate is open, 16 seeded Boss Blitz games (solo and co-op) on the runtime pack finish with invariants clean, replay
+  exactly and reveal all 32 Arsenal cards, and every Story elite, the finale and every Case File plays on the pack the
+  browser deals.
+- **Read as printed, worth knowing.** In those 16 seeded games the players win every fight (baseline bots). Balance waits
+  for the boss redesign, as planned.
+- **The First Printing did not move.** Quick Duel fingerprint `faa460963bf8e556baf2bbbc` (balanced table
+  `5b3430d35b11f3d30530d647`) and the Boss Blitz digest are unchanged.
 
 ---
 

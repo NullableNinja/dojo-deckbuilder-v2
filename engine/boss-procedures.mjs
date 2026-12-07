@@ -17,15 +17,9 @@
 // ledger (engine/boss-marks.mjs). The readers below give the host its numbers from the card's own program. Nothing here
 // knows a card's name or ID.
 
+import { DESCRIPTIVE, describes, exactly, hasExactly, isText, isTextList, isWhole, sameJson } from "./procedure-shapes.mjs";
+
 const ZONES = ["High", "Mid", "Low"];
-const isWhole = (value, min = 0, max = Infinity) => Number.isInteger(value) && value >= min && value <= max;
-const isText = (value) => typeof value === "string" && value.length > 0;
-const isTextList = (value) => Array.isArray(value) && value.every(isText);
-const sameJson = (left, right) => JSON.stringify(left) === JSON.stringify(right);
-const hasExactly = (object, keys) => Boolean(object) && typeof object === "object" && sameJson(Object.keys(object).sort(), [...keys].sort());
-/** Fields every host procedure prints: it happens on its own, and the program only describes it. */
-const DESCRIPTIVE = { automatic: true, descriptiveOnly: true };
-const describes = (options) => options.automatic === DESCRIPTIVE.automatic && options.descriptiveOnly === DESCRIPTIVE.descriptiveOnly;
 
 /**
  * Who a Boss Attack aims at: the only player fighter in solo; in co-op the conscious active fighter with the lowest
@@ -74,21 +68,6 @@ function guardProcedure(op) {
   return op.trigger === "onPlay" && isWhole(reduction, 0, 10) && ZONES.includes(zone) && sameJson(Object.entries(rules).sort(), Object.entries(GUARD_RULES).sort());
 }
 
-/**
- * A procedure printed in exactly these options (besides `procedure`, `automatic` and `descriptiveOnly`): `required`
- * maps each option to its value or a test of it; `optional` the same for options a card may leave out.
- */
-function exactly(required, optional = {}) {
-  const accepts = (expected, value) => typeof expected === "function" ? expected(value) : sameJson(expected, value);
-  return (op) => {
-    const { procedure: _name, ...options } = op.options;
-    // A procedure carries no condition, branch or limit of its own: the conditional around it does.
-    if (!describes(options) || op.then || op.else || op.conditions?.length || op.limit) return false;
-    const keys = Object.keys(options).filter((key) => !(key in DESCRIPTIVE));
-    return Object.keys(required).every((key) => key in options && accepts(required[key], options[key]))
-      && keys.every((key) => key in required || (key in optional && accepts(optional[key], options[key])));
-  };
-}
 const power = (value) => isWhole(Math.abs(value), 1, 5);
 /** "This does not stack with itself": a new marker replaces the same card's old one. */
 const OWN_MARKER = "replaceSameCatalogMarker";

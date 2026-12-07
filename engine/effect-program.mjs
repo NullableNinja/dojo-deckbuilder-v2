@@ -18,6 +18,7 @@ import { plainProgram } from "./effect-compositions.mjs";
 import { ACTUAL_FILTER_FIELDS, actualFilterReasons, comboChoiceReasons, comboProgramReasons, formulaParts, grantsAnyZone, isBlockedAttackSelect, isTargetSelect, learnedComboReasons, matchesActualFilter } from "./combo-programs.mjs";
 import { BOSS_PROCEDURES, hostCardMoveReasons } from "./boss-procedures.mjs";
 import { BOSS_CONDITION_FIELDS, bossConditionReasons, isBossCondition } from "./boss-conditions.mjs";
+import { fillsSlot, slotSelector, STRIKE_PROCEDURES } from "./strike-procedures.mjs";
 
 const ZONES = ["High", "Mid", "Low"];
 const FIGHTER_TARGETS = new Set(["self", "opponent"]);
@@ -61,7 +62,15 @@ const CHOICE_WRAPPER_FLAGS = {
   spendLimitOnlyOnPaidExchange: (value) => value === true,
   notDefensePractice: (value, op) => value === true && DEFENSE_TRIGGERS.has(op.trigger),
   window: (value, op) => value === "declarationBeforePrintedFocus" && op.trigger === "onDefenseDeclared",
+  // "The target's controller may ...": the struck fighter's controller makes the choice and pays its costs.
+  actingController: (value) => value === ACTING_TARGET_CONTROLLER,
+  // "If they cannot pay, they take this option": an option without costs (an unpayable option is never offered).
+  noCardAvailable: (value, op) => labelledOptions(op)?.some((option) => option.label === value && !(option.costs ?? []).length),
+  // The optional cost is offered as one of the options, before its benefit (as every labelled choice is).
+  optionalCostBeforeBenefit: (value) => value === true,
 };
+/** "The target's controller" as a card prints it: the controller of the fighter the effect's strike targeted. */
+const ACTING_TARGET_CONTROLLER = "originalTargetController";
 /** Scene choices (engine/location-compositions.mjs) beyond counts and changes, each checked to its exact shape. */
 const isZoneName = (zone) => ZONES.includes(zone);
 const SCENE_CHOICES = {
@@ -78,6 +87,7 @@ const PROCEDURES = {
   // "You cannot make a Reversal from this Block": the defender forgoes this Block's Reversal window only.
   forgoNormalReversalFromThisBlock: { automatic: true, descriptiveOnly: true, doesNotSpendUnusedAllowanceForLaterBlocks: true },
   ...BOSS_PROCEDURES,
+  ...STRIKE_PROCEDURES,
 };
 /** The labelled options of a choice, plain or wrapped; null when the choice is some other kind. */
 const labelledOptions = (op) => Array.isArray(op.options) ? op.options : Array.isArray(op.options?.options) ? op.options.options : null;
@@ -165,6 +175,11 @@ const CONDITION_FIELDS = {
   activeHasArmorCoveringIncomingZone: ["value"],
   attackZoneEqualsSceneState: ["value"],
   attackerFasterAtDeclaration: ["value"],
+  // Speeds as the event's Attack was declared (recorded then): the actor slower than its target, the defender faster
+  // than its attacker, and the two tied.
+  actorSlowerThanTargetAtDeclaration: ["value"],
+  defenderFasterAtDeclaration: ["value"],
+  declarationSpeedsTied: ["value"],
   attackIsNormalReversal: ["value"],
   actorIsDefender: ["value"],
   defenseCardPlayedForStrike: ["value"],
@@ -187,6 +202,11 @@ const CONDITION_FIELDS = {
   targetControllerHandSizeAtDeclaration: ["operator", "value"],
   targetTempoUsed: ["operator", "value"],
   targetControllerInitiateBegunThisRound: ["operator", "value"],
+  // Equipment in one slot of the target ("Feet Armor", "Accessory"; engine/strike-procedures.mjs slotSelector), and
+  // "the target has no Feet Armor equipped" as a named instance of it; the Hands the target's Equipment occupies.
+  targetEquipmentInSlot: ["slot", "operator", "value"],
+  targetHasFeetArmor: ["operator", "value"],
+  targetOccupiedHands: ["operator", "value"],
   // The Boss host's conditions (engine/boss-conditions.mjs), answered by the host.
   ...BOSS_CONDITION_FIELDS,
 };
@@ -202,9 +222,11 @@ const CONDITION_FIELDS = {
  *   strikeResult        the strike has resolved (its attacker's event: damage, Hit)
  *   block               the strike dealt no actual HP loss (its defender's event, Defense card or not)
  *   afterAttack         the whole Attack has resolved (its attacker's event)
+ *   attackResolved      the combat has fully resolved: the Attack, and any Reversal it led to (decision 237: "after a
+ *                       combat fully resolves" waits for that Reversal); the original attacker's event
  *   consumableResolve   a Consumable use has resolved (the event's card)
  */
-export const LOCATION_EVENTS = Object.freeze(["sceneReveal", "manualSceneAction", "purchase", "junkDestroyed", "attack", "defense", "strikeResult", "block", "afterAttack", "consumableResolve"]);
+export const LOCATION_EVENTS = Object.freeze(["sceneReveal", "manualSceneAction", "purchase", "junkDestroyed", "attack", "defense", "strikeResult", "block", "afterAttack", "attackResolved", "consumableResolve"]);
 const KNOWN_LOCATION_EVENTS = new Set(LOCATION_EVENTS);
 /** Fields a condition must carry exactly as printed (anything else is a different rule). */
 const CONDITION_EXACT = {
@@ -225,6 +247,7 @@ function inspectCondition(condition, reasons) {
   if (condition.kind === "strikeRole" && !["attacker", "defender"].includes(condition.value)) reasons.push(`condition strikeRole ${condition.value}`);
   if (isBossCondition(condition.kind)) reasons.push(...bossConditionReasons(condition));
   if (condition.kind === "locationEvent" && !KNOWN_LOCATION_EVENTS.has(condition.value)) reasons.push(`condition locationEvent ${condition.value}`);
+  if (condition.kind === "targetEquipmentInSlot" && !slotSelector(condition.slot)) reasons.push(`condition targetEquipmentInSlot slot ${condition.slot}`);
   if (condition.kind === "earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn" && JSON.stringify(condition.exclude) !== '["expiry","consumption","opponentEffect"]') reasons.push("condition earlierOwnEffectRemovedNegativeStatus exclude");
 }
 
@@ -373,6 +396,9 @@ export function conditionsPass(run, conditions = []) {
       case "activeHasArmorCoveringIncomingZone": return compare(host.armorCovers(run.actorId, ctx.zone ?? null), condition);
       case "attackZoneEqualsSceneState": return Boolean(ctx.zone) && ctx.zone === host.sceneState(condition.value);
       case "attackerFasterAtDeclaration": return compare(host.speed(run.actorId) > host.speed(eventTargetId(run)), condition);
+      case "actorSlowerThanTargetAtDeclaration": return compare(declaredSpeed(run, run.actorId) < declaredSpeed(run, eventTargetId(run)), condition);
+      case "defenderFasterAtDeclaration": return compare(ctx.role === "defender" && declaredSpeed(run, run.actorId) > declaredSpeed(run, eventTargetId(run)), condition);
+      case "declarationSpeedsTied": return compare(declaredSpeed(run, run.actorId) === declaredSpeed(run, eventTargetId(run)), condition);
       case "attackIsNormalReversal": return compare(Boolean(ctx.isReversal), condition);
       case "actorIsDefender": return compare(ctx.role === "defender", condition);
       case "defenseCardPlayedForStrike": return compare(Boolean(ctx.defenseCard ?? ctx.defenseCardId), condition);
@@ -402,6 +428,9 @@ export function conditionsPass(run, conditions = []) {
       case "targetControllerHandSizeAtDeclaration": return compare(host.targetHandAtDeclaration(run), condition);
       case "targetTempoUsed": return compare(host.tempoSpent(targetId(run, "opponent")), condition);
       case "targetControllerInitiateBegunThisRound": return compare(host.turnBegunThisRound(targetId(run, "opponent")), condition);
+      case "targetEquipmentInSlot": return compare(targetFillsSlot(run, condition.slot), condition);
+      case "targetHasFeetArmor": return compare(targetFillsSlot(run, FEET_ARMOR), condition);
+      case "targetOccupiedHands": return compare(host.occupiedHands(targetId(run, "opponent")), condition);
       case "handEmptyAtDeclaration": return host.handAtDeclaration(run.actorId) === 0;
       // "If you removed a negative status from your fighter earlier this turn" (by your own effects).
       case "earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn": return host.cleansedThisTurn(run.actorId);
@@ -419,8 +448,15 @@ export function conditionsPass(run, conditions = []) {
   });
 }
 
+const FEET_ARMOR = "Feet Armor";
+/** Whether the target has Equipment in that slot (ready or exhausted: exhausted Equipment is still equipped). */
+const targetFillsSlot = (run, slot) => run.host.equipment(targetId(run, "opponent")).some((card) => fillsSlot(card, slotSelector(slot)));
+
 /** What a cost remembered under this name: this run's bindings, else what the host kept for this card's strike. */
 const paidUnder = (run, name) => run.bindings?.paid?.[name] ?? run.host.paidThisStrike?.(run, name) ?? [];
+
+/** A fighter's Speed as the event's Attack was declared (the host's record of it), else now. */
+const declaredSpeed = (run, id) => run.host.speedAtDeclaration?.(run, id) ?? run.host.speed(id);
 
 /** The fighter the event's Attack targets (bound by the game for a scene event), else the opponent. */
 const eventTargetId = (run) => run.bindings?.fighters?.target ?? opponentId(run);
@@ -1069,7 +1105,10 @@ function cardMove(op, reasons, action) {
   if (op.options?.cardType !== undefined && !["Attack", "Defense", "Kata", "Junk"].includes(op.options.cardType)) reasons.push(`${action} cardType ${op.options.cardType}`);
   if (op.options?.choice !== undefined && op.options.choice !== "controller") reasons.push(`${action} choice ${op.options.choice}`);
   if (op.options?.requireExact !== undefined && op.options.requireExact !== true) reasons.push(`${action} requireExact`);
-  const extra = only(op.options, ["from", "origin", "controllerChooses", "otherThanSource", "excludeSource", "filter", "cardType", "rememberAs", "requireExact", "mandatory", "ifAble", "upToAvailable", "cost", "role", "preflight", "order", "optional", "failure", "preflightBeforePlayAndPrintedFocus", "choice", ...(action === "discard" ? ["entireHand", "minimum"] : [])]);
+  // "The target's controller discards": the struck fighter's controller pays from their own hand.
+  const byTargetController = action === "discard" && op.options?.owner === ACTING_TARGET_CONTROLLER;
+  if (op.options?.owner !== undefined && !(byTargetController && op.target === "opponent")) reasons.push(`${action} owner ${op.options.owner}`);
+  const extra = only(op.options, ["from", "origin", "controllerChooses", "otherThanSource", "excludeSource", "filter", "cardType", "rememberAs", "requireExact", "mandatory", "ifAble", "upToAvailable", "cost", "role", "preflight", "order", "optional", "failure", "preflightBeforePlayAndPrintedFocus", "choice", "owner", ...(action === "discard" ? ["entireHand", "minimum"] : [])]);
   // "Discard your entire remaining hand, at least N cards" (written by a composition).
   if (op.options?.entireHand !== undefined && (op.options.entireHand !== true || !Number.isInteger(op.options.minimum) || op.options.minimum < 1)) reasons.push(`${action} entireHand`);
   if (op.options?.failure !== undefined && !COST_FAILURES.has(op.options.failure)) reasons.push(`${action} failure ${op.options.failure}`);
@@ -1078,7 +1117,7 @@ function cardMove(op, reasons, action) {
   if (only(op.options?.filter, CARD_FILTER_FIELDS).length) reasons.push(`${action} filter ${only(op.options.filter, CARD_FILTER_FIELDS).join(", ")}`);
   if (op.options?.role && !["cost", "mandatoryCost"].includes(op.options.role)) reasons.push(`${action} role ${op.options.role}`);
   if (!Number.isInteger(op.amount ?? 1) || (op.amount ?? 1) < 1) reasons.push(`${action} amount`);
-  if (!["self", undefined].includes(op.target)) reasons.push(`${action} target ${op.target}`);
+  if (!["self", undefined].includes(op.target) && !byTargetController) reasons.push(`${action} target ${op.target}`);
 }
 
 // eventAttackFirstStrike: the first strike of the scene event's Attack (a Location's bonus, held for that Attack).
@@ -1209,7 +1248,7 @@ function starterKind(card) {
   return (card.tags ?? []).find((tag) => tag === "Kata" || tag === "Junk") ?? null;
 }
 /** A card's actual type: a starter by its playable function, any other card by its printed type. */
-const actualCardType = (card) => starterKind(card) ?? card.designType ?? card.subtype;
+export const actualCardType = (card) => starterKind(card) ?? card.designType ?? card.subtype;
 /** Picks in order, keeping only the first of each group when the request groups its cards (one per card type). */
 export function distinctPicks(ids, groups) {
   if (!groups) return ids;
@@ -1593,7 +1632,8 @@ function step(run, task, queue) {
   switch (op.action) {
     case "conditional": {
       if (op.options?.procedure === "forgoNormalReversalFromThisBlock") { host.forgoBlockReversal(run); return null; }
-      // A Boss host procedure: the host performs it (one its own loops already perform needs nothing more).
+      // A host procedure (a strike procedure, or a Boss host's): the host performs it (one the Boss host's own loops
+      // already perform needs nothing more).
       if (op.options?.procedure) { host.performProcedure?.(run, op.options); return null; }
       const branch = [].concat((task.branchPass ?? true) ? op.then ?? [] : op.else ?? []);
       after([...branch.map((child) => ({ t: "op", op: child })), ...(op.limit && branch.length ? [{ t: "spend", op }] : [])]);
@@ -1949,6 +1989,7 @@ function step(run, task, queue) {
       }
       const labelled = labelledOptions(op);
       if (!labelled) { host.contribution(run, op); return null; }
+      if (op.options.actingController === ACTING_TARGET_CONTROLLER) { host.actAsFighter(run, targetId(run, "opponent"), [actedByThem(op, "actingController")]); break; }
       // The options on offer are fixed when the choice is asked, so a resumed answer means the same option.
       const available = task.offered ? task.offered.map((index) => ({ index, option: labelled[index] })) : choiceOptions(run, op);
       task.offered = available.map(({ index }) => index);
@@ -2022,6 +2063,7 @@ function step(run, task, queue) {
     case "destroySource": host.destroySource(run); break;
     case "discard": case "bottomDeck": {
       if (op.action === "discard" && op.target === "source") { host.discardSource(run); break; }
+      if (op.options?.owner === ACTING_TARGET_CONTROLLER) { host.actAsFighter(run, targetId(run, "opponent"), [actedByThem(op, "owner")]); break; }
       // A move from a host zone: what follows needs the card to have moved.
       if (op.options?.sourceZone !== undefined) { if (!host.moveHostCard?.(run, op.options)) return null; after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child }))); break; }
       const candidates = handCandidates(run, op);
@@ -2121,6 +2163,13 @@ function step(run, task, queue) {
   if (FOLLOWS_THROUGH.has(op.action) && op.then) after([].concat(op.then).map((child) => ({ t: "op", op: child })));
   if (task.t === "op" && op.limit) spendLimit(run, op);
   return null;
+}
+
+/** The operation as the struck fighter's controller performs it (they are "self"), without the field that handed it to
+ * them, or the conditions and limit this run already judged. */
+function actedByThem(op, field) {
+  const { [field]: _handedOver, ...options } = op.options;
+  return { ...op, target: op.target === "opponent" ? "self" : op.target, conditions: undefined, limit: undefined, options };
 }
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;

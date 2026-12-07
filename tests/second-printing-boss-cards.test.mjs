@@ -424,6 +424,203 @@ covers("DDB-BAT-CORE-019", "if it is Blocked, the Boss loses 1 HP directly", () 
   assert.equal(boss.hp, hp - 1);
 });
 
+/** A real Second Printing card of this subtype whose printed stat matches, equipped to the fighter. */
+function equip(game, player, subtype, stat, value) {
+  const card = game.cardInstance(game.data.cards.find((entry) => entry.subtype === subtype && String(entry.stats?.[stat]) === value));
+  player.equipment.push(card); player.played.push(card);
+  return card;
+}
+/** What a Boss Attack's own program added to its strike as it was declared (its passive and declaration effects). */
+function declaredBy(game, catalogId, options) {
+  const added = {};
+  const apply = game.applyCardEffects.bind(game);
+  game.applyCardEffects = (player, card, trigger, context) => {
+    const result = apply(player, card, trigger, context);
+    if (card?.catalogId === catalogId && ["passive", "onAttackDeclared"].includes(trigger)) Object.assign(added, { piercing: result.piercing ?? 0 });
+    return result;
+  };
+  const result = bossStrikes(game, catalogId, options);
+  game.applyCardEffects = apply;
+  return { ...result, piercing: added.piercing };
+}
+/** The choice the player is now asked (a program choice waits for its player once the strike is over). */
+const pendingFor = (game, player) => (game.pendingChoice?.playerId === player.id ? game.pendingChoice : null);
+const realOf = (game, test) => game.data.cards.find(test);
+
+covers("DDB-BAT-CORE-001", "Piercing 1 unless the target has Feet Armor equipped; on Hit their Feet Armor is exhausted", () => {
+  const { game, player } = gameWith(["DDB-BAT-CORE-001"]);
+  assert.equal(declaredBy(game, "DDB-BAT-CORE-001").piercing, 1, "no Feet Armor: Piercing 1");
+  const boots = equip(game, player, "Defense Equipment", "Slot", "Feet");
+  const armored = declaredBy(game, "DDB-BAT-CORE-001");
+  assert.equal(armored.piercing, 0, "Feet Armor equipped: no Piercing");
+  assert.ok(armored.damage > 0);
+  assert.ok(game.equipmentIsExhausted(player, boots), "on Hit, the Feet Armor is exhausted");
+  assert.ok(player.equipment.includes(boots), "exhausted, still equipped");
+  assert.equal(declaredBy(game, "DDB-BAT-CORE-001").piercing, 0, "an exhausted Feet Armor is still equipped");
+});
+
+covers("DDB-BAT-CORE-003", "+1 if both the target's Hands are occupied; on Hit their Accessory is exhausted", () => {
+  const { game, player } = gameWith(["DDB-BAT-CORE-003"]);
+  const free = power(game, "DDB-BAT-CORE-003");
+  equip(game, player, "Weapon", "Hands", "2");
+  assert.equal(game.handsOccupied(player), 2);
+  const accessory = equip(game, player, "Gear", "Slot", "Accessory");
+  assert.equal(power(game, "DDB-BAT-CORE-003"), free + 1, "both Hands occupied (the Weapon's ATK aside, it is the target's)");
+  assert.ok(game.equipmentIsExhausted(player, accessory), "on Hit, the Accessory is exhausted");
+});
+
+covers("DDB-BAT-CORE-006", "deals at most 3 damage before Barrier; on Hit the target's controller discards 1 card of their choice", () => {
+  const { game, boss, player } = gameWith(["DDB-BAT-CORE-006"]);
+  boss.atk = 10;
+  const [keep, toss] = [starterDefense(game), playerAttack(game)];
+  player.hand = [keep, toss];
+  assert.equal(bossStrikes(game, "DDB-BAT-CORE-006").damage, 3, "capped at 3");
+  const choice = pendingFor(game, player);
+  assert.ok(choice, "the struck player chooses the card");
+  assert.deepEqual(choice.options.map((option) => option.id).sort(), [keep.instanceId, toss.instanceId].sort());
+  game.resolveChoice({ optionId: toss.instanceId });
+  assert.deepEqual(player.hand, [keep]);
+  assert.ok(player.discard.includes(toss));
+  player.hand = [];
+  game.giveStatus(player, "Barrier", 2);
+  assert.equal(bossStrikes(game, "DDB-BAT-CORE-006").damage, 1, "the cap comes before Barrier");
+  assert.equal(pendingFor(game, player), null, "an empty hand discards nothing");
+});
+
+covers("DDB-BAT-CORE-008", "on Hit, the target's next paid Market purchase this round costs +1 (one surcharge from this card; paying or Honor ends it)", () => {
+  const { game, player } = gameWith(["DDB-BAT-CORE-008"]);
+  const card = game.market.find((entry) => game.purchaseCost(player, entry) > 0);
+  const price = game.purchaseCost(player, card);
+  bossStrikes(game, "DDB-BAT-CORE-008"); bossStrikes(game, "DDB-BAT-CORE-008");
+  assert.equal(game.purchaseCost(player, card), price + 1, "+1, not stacked with itself");
+  player.focus = 20; game.phase = "Ascend"; game.activePlayer = player.id;
+  assert.ok(game.buy(player, card));
+  assert.equal(player.focus, 20 - price - 1, "the purchase paid it");
+  const next = game.market.find((entry) => game.purchaseCost(player, entry) > 0);
+  const nextPrice = game.purchaseCost(player, next);
+  bossStrikes(game, "DDB-BAT-CORE-008");
+  assert.equal(game.purchaseCost(player, next), nextPrice + 1);
+  nextRound(game);
+  assert.equal(game.purchaseCost(player, next), nextPrice, "the next Honor ends it");
+});
+
+covers("DDB-BAT-CORE-009", "ignores Guard a Location's Ongoing rule grants; the played Defense's own Guard, DEF and Armor still apply", () => {
+  // "Each player's first Defense here each round gets +2 Guard if no Armor covers the incoming zone" (an Ongoing rule).
+  const scene = "DDB-LOC-CORE-019";
+  const block = (attack, { withScene }) => {
+    const { game, player } = gameWith(["DDB-BAT-CORE-009"]);
+    if (withScene) game.currentLocation = game.cardInstance(game.data.byId.get(scene));
+    player.def = 1;
+    return bossStrikes(game, attack(game), { zone: "Low", defenseCard: starterDefense(game) }).block;
+  };
+  const control = block(plainBossAttack, { withScene: false });
+  assert.equal(block(plainBossAttack, { withScene: true }), control + 2, "the Location gives a plain Attack's Defense +2 Guard");
+  assert.equal(block(() => "DDB-BAT-CORE-009", { withScene: true }), control, "this strike ignores it; DEF and the Defense's own Guard remain");
+});
+
+covers("DDB-BAT-CORE-010", "on Hit, the target's controller may discard 1 card; if they do not, that fighter cannot make a Reversal before the next Honor", () => {
+  const keepHand = gameWith(["DDB-BAT-CORE-010"]);
+  keepHand.player.hand = [starterDefense(keepHand.game)];
+  bossStrikes(keepHand.game, "DDB-BAT-CORE-010");
+  const choice = pendingFor(keepHand.game, keepHand.player);
+  assert.deepEqual(choice.options.map((option) => option.label), ["Discard one card", "Keep your hand"]);
+  keepHand.game.resolveChoice({ optionId: choice.options[1].id });
+  assert.equal(keepHand.player.hand.length, 1);
+  assert.ok(keepHand.game.restricted(keepHand.player.id, "normalReversal"), "no Reversal before the next Honor");
+
+  const pays = gameWith(["DDB-BAT-CORE-010"]);
+  const card = starterDefense(pays.game);
+  pays.player.hand = [card];
+  bossStrikes(pays.game, "DDB-BAT-CORE-010");
+  pays.game.resolveChoice({ optionId: pendingFor(pays.game, pays.player).options[0].id });
+  const pick = pendingFor(pays.game, pays.player);
+  if (pick) pays.game.resolveChoice({ optionId: card.instanceId });
+  assert.deepEqual(pays.player.hand, [], "the discard was paid");
+  assert.ok(pays.player.discard.includes(card));
+  assert.equal(pays.game.restricted(pays.player.id, "normalReversal"), false, "paid: Reversals stay open");
+
+  const empty = gameWith(["DDB-BAT-CORE-010"]);
+  empty.player.hand = [];
+  bossStrikes(empty.game, "DDB-BAT-CORE-010");
+  assert.equal(pendingFor(empty.game, empty.player), null, "no card: they keep their hand, unasked");
+  assert.ok(empty.game.restricted(empty.player.id, "normalReversal"));
+  empty.game.round += 1;
+  empty.game.startTurn(empty.player);
+  assert.equal(empty.game.restricted(empty.player.id, "normalReversal"), false, "gone after the next Honor");
+});
+
+covers("DDB-BAT-CORE-012", "on Hit, the target's controller reveals their hand and discards 1 Defense of their choice, if able", () => {
+  const { game, player } = gameWith(["DDB-BAT-CORE-012"]);
+  const attack = playerAttack(game);
+  const [first, second] = [starterDefense(game), starterDefense(game)];
+  player.hand = [attack, first, second];
+  bossStrikes(game, "DDB-BAT-CORE-012");
+  assert.deepEqual(game.events.findLast((event) => event.type === "cards-revealed").cards.length, 3, "the whole hand is revealed");
+  const choice = pendingFor(game, player);
+  assert.deepEqual(choice.options.map((option) => option.id).filter((id) => id !== "done").sort(), [first.instanceId, second.instanceId].sort(), "only Defenses");
+  game.resolveChoice({ optionId: second.instanceId });
+  assert.deepEqual(player.hand, [attack, first]);
+  bossStrikes(game, "DDB-BAT-CORE-012");
+  assert.deepEqual(player.hand, [attack], "one Defense left: it is discarded without asking");
+  bossStrikes(game, "DDB-BAT-CORE-012");
+  assert.deepEqual(player.hand, [attack], "no Defense: nothing");
+});
+
+covers("DDB-BAT-CORE-014", "on Hit, the target cannot voluntarily tag at its controller's next Initiate; the restriction ends after that turn", () => {
+  const { game, player } = gameWith(["DDB-BAT-CORE-014"], { rosters: [["DDB-CHR-CORE-001", "DDB-CHR-CORE-002", "DDB-CHR-CORE-003"]] });
+  assert.ok(game.tagActions(player).length > 0, "a benched fighter could tag in");
+  bossStrikes(game, "DDB-BAT-CORE-014");
+  assert.deepEqual(game.tagActions(player), [], "the struck fighter cannot tag out");
+  game.startTurn(player);
+  assert.deepEqual(game.tagActions(player), [], "during that Initiate");
+  game.hide(player);
+  assert.ok(game.tagActions(player).length > 0, "removed after that Initiate's turn");
+});
+
+covers("DDB-BAT-CORE-017", "on Hit, every other active player fighter loses 1 HP directly; nobody else in solo", () => {
+  const { game, player } = gameWith(["DDB-BAT-CORE-017"], { players: 2 });
+  const [, other] = game.humans();
+  const [hp, otherHp] = [player.hp, other.hp];
+  const result = bossStrikes(game, "DDB-BAT-CORE-017");
+  assert.equal(player.hp, hp - result.damage, "the target takes only the strike");
+  assert.equal(other.hp, otherHp - 1);
+  const solo = gameWith(["DDB-BAT-CORE-017"]);
+  const before = solo.boss.hp;
+  bossStrikes(solo.game, "DDB-BAT-CORE-017");
+  assert.equal(solo.boss.hp, before, "the Boss is not a player fighter");
+});
+
+covers("DDB-BAT-CORE-020", "+2 on declaration if the target's controller holds 3 or fewer cards; on Hit that player draws 1", () => {
+  const { game, player } = gameWith(["DDB-BAT-CORE-020"]);
+  player.hand = Array.from({ length: 4 }, () => starterDefense(game));
+  const full = power(game, "DDB-BAT-CORE-020");
+  assert.equal(player.hand.length, 5, "on Hit, they drew 1");
+  player.hand = Array.from({ length: 3 }, () => starterDefense(game));
+  assert.equal(power(game, "DDB-BAT-CORE-020"), full + 2);
+});
+
+covers("DDB-BPR-CORE-001", "after each player's first Kata play each round resolves, the Boss gains 1 Barrier (cap 3), which expires at the end of its next Boss Turn", () => {
+  const { game, boss, player } = gameWith(["DDB-BPR-CORE-001"], { players: 2 });
+  const [, other] = game.humans();
+  const kata = realOf(game, (card) => card.subtype === "Kata");
+  const attack = realOf(game, (card) => card.subtype === "Attack");
+  const plays = (who, card) => game.sourcesHearEvent(BOSS_EVENTS.cardPlayed, { player: who, card, subtype: card.subtype, phase: "Yell" });
+  plays(player, attack);
+  assert.equal(game.statusStacks(boss, "Barrier"), 0, "an Attack is not a Kata");
+  plays(player, kata);
+  assert.equal(game.statusStacks(boss, "Barrier"), 1);
+  plays(player, kata);
+  assert.equal(game.statusStacks(boss, "Barrier"), 1, "only that player's first Kata play this round");
+  plays(other, kata);
+  assert.equal(game.statusStacks(boss, "Barrier"), 2, "each player's first");
+  nextRound(game);
+  plays(player, kata); plays(other, kata);
+  assert.equal(game.statusStacks(boss, "Barrier"), 3, "capped at 3");
+  startBossTurn(game);
+  game.endBossTurn();
+  assert.equal(game.statusStacks(boss, "Barrier"), 0, "it expires at the end of the Boss's next Boss Turn");
+});
+
 test("seeded games with every running real Boss card (fixture Attacks fill the Arsenal) play to a finish, invariants clean", () => {
   const running = coverage.filter((card) => card.type.startsWith("Boss") && card.type !== "Boss Stage" && card.status === "runs").map((card) => card.catalogId);
   const data = createSecondPrintingData(base, withFixtureBoss(pack, { size: LADDER.arsenal.size, keep: running, attacksOnly: true }).pack);

@@ -26,7 +26,7 @@ const SPARE_WRAP = "DDB-CON-CORE-050", TEMPO_METER = "DDB-GEA-CORE-005", BIKE_HE
 const SERVER_ROOM = "DDB-LOC-PPR-001", BREAK_ROOM_SINK = "DDB-LOC-PPR-002", PNEUMATIC = "DDB-LOC-CORE-007", HYDROTHERAPY = "DDB-LOC-CORE-031";
 const BIRTHDAY = "DDB-LOC-CORE-023", SANDBOX = "DDB-LOC-CORE-005", STAIRWELL = "DDB-LOC-CORE-009", ELEVATOR = "DDB-LOC-CORE-015";
 const BELT_ANNEX = "DDB-LOC-CORE-006", BAMBOO = "DDB-LOC-CORE-029", ERGONOMICS = "DDB-LOC-CORE-019", FREEZER = "DDB-LOC-CORE-008";
-const FIRE_EXIT = "DDB-LOC-CORE-018", FIRE_DRILL = "DDB-LOC-CORE-012", ROOFTOP = "DDB-LOC-CORE-038";
+const FIRE_EXIT = "DDB-LOC-CORE-018", FIRE_DRILL = "DDB-LOC-CORE-012", ROOFTOP = "DDB-LOC-CORE-038", SKYBRIDGE = "DDB-LOC-CORE-045";
 const NEXT = "DDB-LOC-CORE-053"; // a quiet Location waiting under the one a test is about
 
 /** A seeded table with no scene in play until a test stages one; both fighters with empty hands and no DEF. */
@@ -410,6 +410,48 @@ test("Wash-off ruling holds for every printed wash-off choice: Stand-Up Reassess
   assert.equal(lastAttack(game).damage, 0, "Blocked");
   assert.ok(!asked.some((pending) => (pending.options ?? []).some((option) => /Ink Blot/.test(option.label))), "Ink Blot is never offered");
   assert.equal(game.statusStacks(them, "Scorch"), 0, "the only wash-off on offer was taken");
+});
+
+test("Executive Skybridge Queue: +1 for the slower attacker's first Attack each turn, +1 Guard for the faster defender's first Defense each round", () => {
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  stageScene(game, SKYBRIDGE);
+  me.speed = 1; them.speed = 3;
+  attack(game, me.id, JAB);
+  assert.equal(part(lastAttack(game), "Location"), 1, "slower than its target");
+  attack(game, me.id, JAB);
+  assert.equal(part(lastAttack(game), "Location"), 0, "the first Attack each own turn only");
+  // (Tempo spent, so a faster defender's Tempo Guard does not blur the comparison.)
+  const guarded = () => { them.tempo = false; attack(game, me.id, JAB, { defense: give(game, them.id, HIGH_GUARD).instanceId }); return lastAttack(game).block; };
+  game.round += 1;
+  const faster = guarded();
+  const later = guarded();
+  assert.equal(faster - later, 1, "the faster defender's first Defense this round gets +1 Guard");
+  assert.ok(sceneIs(game, SKYBRIDGE), "no combat was declared at tied Speed");
+});
+
+test("attackResolved waits for the Reversal (decision 237): Executive Skybridge Queue changes the scene only once a tied-Speed combat is fully over", () => {
+  const tiedCombat = (reverse) => {
+    const game = newGame();
+    const me = toYell(game); const them = game.opponentOf(me);
+    stageScene(game, SKYBRIDGE);
+    me.speed = 2; them.speed = 2; them.def = 20;
+    const guard = give(game, them.id, HIGH_GUARD);
+    const counter = give(game, them.id, JAB);
+    const card = give(game, me.id, JAB);
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: card.instanceId }));
+    const during = [];
+    for (let guardCount = 0; game.pendingChoice && guardCount < 30; guardCount += 1) {
+      const pending = game.pendingChoice;
+      if (pending.kind === "reversal") during.push(sceneIs(game, SKYBRIDGE));
+      const id = pending.kind === "defense" ? (pending.options.some((option) => option.id === guard.instanceId) ? guard.instanceId : "pass")
+        : pending.kind === "reversal" ? (reverse ? counter.instanceId : "pass") : pending.kind === "reaction" ? "pass" : pending.options[0].id;
+      assert.ok(game.resolveChoice({ optionId: id }), `${pending.kind} → ${id}`);
+    }
+    return { during, after: sceneIs(game, NEXT), reversed: game.events.some((event) => event.type === "attack" && event.reversal) };
+  };
+  assert.deepEqual(tiedCombat(false), { during: [true], after: true, reversed: false }, "the window declined: the combat is over");
+  assert.deepEqual(tiedCombat(true), { during: [true], after: true, reversed: true }, "the Reversal resolved first");
 });
 
 test("seeded matches with every Location that runs finish legally, and the strike-time scene events happen", async () => {

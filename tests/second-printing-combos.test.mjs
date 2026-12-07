@@ -28,7 +28,8 @@ const BODY_KICK = "DDB-STA-CORE-002", JAB = "DDB-STA-CORE-003", CENTER_GUARD = "
 const attackTagged = (tag) => data.cards.find((card) => card.edition === "second-printing" && card.subtype === "Attack" && card.tags.includes(tag));
 
 function newGame(seed = 7) {
-  const game = new SecondPrintingGame(data, { seed, characters: [fighters[0], fighters[1]] });
+  // No Locations: a scene's own rules would change the numbers these tests read.
+  const game = new SecondPrintingGame(data, { seed, characters: [fighters[0], fighters[1]], table: { locations: false } });
   for (const player of game.players) player.deck.push(...player.hand.splice(0));
   // Every Combo costs its printed Momentum; these tests pay for several uses up front (this data has no meter cap).
   for (const player of game.players) game.gainMomentum(player, 1000, "test");
