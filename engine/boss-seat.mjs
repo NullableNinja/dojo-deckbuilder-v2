@@ -358,8 +358,9 @@ export function withBossSeat(Base, printing) {
     }
 
     buy(player, card) {
+      const paid = this.purchaseCost(player, card); // the Focus this purchase costs, after discounts
       const bought = super.buy(player, card);
-      if (bought && !player.isBoss) printing.profileEvent(this, BOSS_EVENTS.marketPurchase, { player, card });
+      if (bought && !player.isBoss) printing.profileEvent(this, BOSS_EVENTS.marketPurchase, { player, card, paid });
       return bought;
     }
 

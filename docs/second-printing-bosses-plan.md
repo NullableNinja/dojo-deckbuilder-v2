@@ -1,6 +1,7 @@
 # Boss fights on the Second Printing: stage 1 plan
 
-Status: **engineering plan** (Dec 7); **step 1 built** (see "Step 1 as built"). Owner approval: "Yes, go ahead and do so, just know that this will be a work in
+Status: **engineering plan** (Dec 7); **step 1 built** (see "Step 1 as built"); **step 2 part 1 built** (see "Step 2 as
+built"). Owner approval: "Yes, go ahead and do so, just know that this will be a work in
 progress for a while as it will require staged changes (example, the bosses will change down the road)." The edition
 switch (`secondPrintingPlayable` in `content/edition-policy.json`) stays **off**. Flipping it is the owner's call.
 
@@ -279,6 +280,56 @@ the blocked Learned Combos and Locations. Each needs its own engine test that do
 - A seeded whole-ladder test on the **real** boss pieces (solo and co-op) once `bossReadiness` is empty for the full
   ladder. Until then it is skipped and reports the readiness reasons, which keeps the remaining work visible.
 - `npm test` and `npm run build` green. Commit per group (A, B, C, D, E), so each commit is small and reviewable.
+
+### Step 2 as built, part 1 (Dec 7)
+
+- **Coverage.** Before: 484 run, 110 blocked; Boss cards 4 of 45. After: 514 run, 80 blocked; Boss cards 34 of 45: all 3
+  Stage cards, all 6 Techniques, all 6 Defenses, 9 of 10 Profiles and 10 of 20 Attacks. No other card changed.
+  `bossReadiness` now says only "Boss Arsenal cards that run: 22, the ladder needs exactly 32" (every stage has a running
+  Profile).
+- **Files.** `engine/boss-conditions.mjs` (the Boss conditions and their fields), `engine/boss-marks.mjs` (the marker
+  ledger: pure functions over a saved array), `engine/boss-procedures.mjs` (nine more host procedures, each an exact
+  shape, and the one host card move), `engine/second-printing-boss.mjs` (`BOSS_FACTS` answers each Boss condition,
+  `PERFORMED` does each procedure; the Boss's ongoing sources), `engine/effect-program.mjs` (the generic vocabulary).
+- **The Boss's ongoing sources** are its Profile and its Boss Guard: the face-up one, plus the one an event is about (the
+  Guard an Attack spent, the Guard a new one replaced). They join the Boss's own strikes and hear every declaration,
+  strike and seat event, so a Boss Defense's rider runs exactly like a Profile's Boss Rule.
+- **Markers** ("the next Boss Attack gets +1", "until Honor the Boss gets +1 DEF", "each player's next Attack against the
+  Boss") live in one ledger. "Until the next Honor" means while the round it was made in lasts; "this Boss Turn" while
+  that Boss Turn lasts. A card's new marker replaces its own old one, which is how "does not stack with itself" reads.
+- **Generic vocabulary** (any card may use it): `recordedTarget/Attacker/DefenderConscious`,
+  `targetPermanentEquipmentCount`, `targetControllerHandSizeAtDeclaration` (recorded as the Attack is declared),
+  `targetTempoUsed`, `targetControllerInitiateBegunThisRound`; limits shared by `boss+catalogId`, `eventPlayer+catalogId`
+  and `eventDefendingPlayer+catalogId`; `targetFighter` on `loseHP` and `removeStatus`; `oncePerWholeAttack`;
+  `modifyAttackPower` with `eventAttack` (held for the Attack the source heard declared), `strike: each`,
+  `maximumFromSource`, `check: finalCombatCalculation`; `heal` capped at `stageMaxHP`; `loseHP` labelled
+  `combat.dealDamage`. One optional core seam, `attackFlowDecided`, tells a ruleset whether an Attack has Flow (the First
+  Printing does not define it).
+- **Tests.** `tests/second-printing-boss-cards.test.mjs`: one test per running Boss card (31), each playing the real card
+  inside the fixture Boss, plus seeded solo and co-op games with every running real Boss card. Vocabulary tests on
+  fixture programs in `tests/effect-program.test.mjs`. The fixture Boss now leaves out every real Profile and Arsenal card
+  a test does not keep, so the step 1 tests do not move as more real cards run. Boss cards have no entry in
+  `trials.json`: the card trials play Quick Duels, where Boss cards are never dealt. The per-card tests stand in for them
+  until a Boss trial harness exists.
+- **The First Printing did not move.** Boss Blitz digest `74ea50f6f4a1f9fd1e55b017` and Quick Duel fingerprint
+  `faa460963bf8e556baf2bbbc` unchanged.
+- **Still blocked (11), and why.**
+  - Profile 001 *Archive*: `eventCardType`, `eventControllerSide`, `firstKataPlayByEventPlayerThisRound` are not
+    registered. They are easy, but the card gives the Boss Barrier, and Barrier's expiry on a Boss is question 1, so it
+    stays off the table until that is answered.
+  - Attacks 001 and 003: `targetHasFeetArmor` / `targetOccupiedHands` and `exhaustRecordedTargetEquipmentSlot` (group C/E).
+  - Attacks 006, 008, 009, 010, 012, 014, 017, 020: one group E procedure each (`capCurrentStrikeDamage`,
+    `nextPaidMarketPurchaseSurcharge`, `ignoreGuardComponent`, `preventRecordedFighterNormalReversal` with the
+    `actingController` choice wrapper, `revealAndDiscardRecordedDefenderHandCard`,
+    `preventNextVoluntaryInitiateTagByRecordedFighter`, `directHPToOtherActivePlayerFighters`,
+    `drawForRecordedDefendingController`); 006 also needs a discard by the target's controller.
+- **Read as printed, worth knowing.** "If this strike is Blocked" on a Boss Attack's own program (*Elevator-Door Elbow*)
+  uses the interpreter's existing `attackBlocked`: no HP lost **and** a Defense card played. A Boss Rule or Boss Guard
+  hearing a strike counts any strike with no actual HP loss as Blocked (the glossary's meaning). Whether a player's DEF
+  alone "Blocks" for an Attack's own text is a pre-existing interpreter choice this step did not change.
+- **Differences from the plan above.** Profile 001 stays blocked (question 1). Technique 001 runs with the Stage card's
+  Enrage (question 2). The groups were not committed one by one: the Boss cards need pieces from several groups at once,
+  so part 1 is one commit (A, B, D and the C conditions the running cards use).
 
 ---
 

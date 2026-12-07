@@ -1,7 +1,8 @@
 // A Boss for testing the Second Printing Boss host (docs/second-printing-bosses-plan.md, step 1d). Fixture IDs only,
 // programs written only in today's runnable vocabulary; it is test data, not a Boss that ships. The real Stage cards
-// and the one real Boss Attack that runs (whatever runs in the pack) complete it: the fixture fills the shared Arsenal
-// up to the ladder's size.
+// complete it, with any real Boss pieces a test keeps (`keep`); every other real Boss Profile and Arsenal card is left
+// out (its program removed, so it is not dealt), so the fixture's games do not change as more real Boss cards run.
+// The fixture fills the shared Arsenal up to the ladder's size.
 
 const ZONES = ["High", "Mid", "Low"];
 /** Boss Guard exactly as the Boss Defense cards print it (decision 52), with this card's zone and reduction. */
@@ -25,17 +26,28 @@ const PROFILES = [
 const attackProgram = (index) => index % 2 ? [{ trigger: "onHit", action: "applyStatus", target: "opponent", status: "Ink Blot", amount: 1 }] : [{ trigger: "onHit", action: "heal", target: "self", amount: 1 }];
 const techniqueProgram = (index) => [index % 2 ? { trigger: "onPlay", action: "applyStatus", target: "opponent", status: "Paper Cut", amount: 1 } : { trigger: "onPlay", action: "heal", target: "self", amount: 2 }, { trigger: "afterResolve", action: "conditional", target: "self", options: RESUME_REVEAL }];
 
+/** The real Boss pieces a fixture Boss replaces: every Profile and Arsenal card (the Stage cards stay). */
+const REPLACED = new Set(["Boss Profile", "Boss Attack", "Boss Defense", "Boss Technique"]);
+const ARSENAL = new Set(["Boss Attack", "Boss Defense", "Boss Technique"]);
+
 /**
  * The pack with the fixture Boss added: { pack, profiles, defenses, techniques, attacks } (catalog IDs). `size` is the
- * shared Arsenal's size; `running` the Boss Arsenal cards of the pack that already run.
+ * shared Arsenal's size; `keep` the real Boss Profiles and Arsenal cards to keep (they must run). With `attacksOnly`
+ * the fixture adds no Defenses or Techniques: the kept real ones stand in for them.
  */
-export function withFixtureBoss(pack, { size, running }) {
+export function withFixtureBoss(pack, { size, keep = [], attacksOnly = false }) {
   const cards = [], programs = {};
+  const kept = new Set(keep);
+  const realPrograms = Object.fromEntries(Object.entries(pack.programs).filter(([catalogId]) => {
+    const real = pack.cards.find((entry) => entry.catalogId === catalogId);
+    return !real || !REPLACED.has(real.subtype) || kept.has(catalogId);
+  }));
+  const running = pack.cards.filter((entry) => kept.has(entry.catalogId) && ARSENAL.has(entry.subtype)).length;
   const add = (entry, program) => { cards.push(entry); programs[entry.catalogId] = program; return entry.catalogId; };
   const profiles = PROFILES.map((profile, index) => add(card(`FIX-BPR-${index + 1}`, profile.name, "Boss Profile", { stats: profile.stats, rulesText: "Stage Fit: Rival, Mini-Boss or Final Boss. A fixture Boss Rule." }), profile.program));
-  const defenses = ZONES.flatMap((zone, index) => [2, 3].map((reduction, copy) => add(card(`FIX-BDF-${index * 2 + copy + 1}`, `Fixture ${zone} Guard ${reduction}`, "Boss Defense", { zone, stats: { Guard: String(reduction), "Reduce damage": String(reduction) } }), [{ trigger: "onPlay", action: "conditional", target: "self", options: guardProcedure(zone, reduction) }])));
-  const techniques = Array.from({ length: 6 }, (_, index) => add(card(`FIX-BTQ-${index + 1}`, `Fixture Technique ${index + 1}`, "Boss Technique", {}), techniqueProgram(index)));
+  const defenses = attacksOnly ? [] : ZONES.flatMap((zone, index) => [2, 3].map((reduction, copy) => add(card(`FIX-BDF-${index * 2 + copy + 1}`, `Fixture ${zone} Guard ${reduction}`, "Boss Defense", { zone, stats: { Guard: String(reduction), "Reduce damage": String(reduction) } }), [{ trigger: "onPlay", action: "conditional", target: "self", options: guardProcedure(zone, reduction) }])));
+  const techniques = Array.from({ length: attacksOnly ? 0 : 6 }, (_, index) => add(card(`FIX-BTQ-${index + 1}`, `Fixture Technique ${index + 1}`, "Boss Technique", {}), techniqueProgram(index)));
   const attackCount = size - defenses.length - techniques.length - running;
   const attacks = Array.from({ length: attackCount }, (_, index) => add(card(`FIX-BAT-${index + 1}`, `Fixture Attack ${index + 1}`, "Boss Attack", { zone: ZONES[index % 3], stats: { "Attack Power": String(2 + (index % 3)) } }), attackProgram(index)));
-  return { pack: { ...pack, cards: [...pack.cards, ...cards], programs: { ...pack.programs, ...programs } }, profiles, defenses, techniques, attacks };
+  return { pack: { ...pack, cards: [...pack.cards, ...cards], programs: { ...realPrograms, ...programs } }, profiles, defenses, techniques, attacks };
 }

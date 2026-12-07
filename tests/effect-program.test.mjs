@@ -101,7 +101,11 @@ test("conditions decide whether an operation happens; a conditional picks then o
 test("limits are shared per player and catalog entry, per action, turn or round", () => {
   assert.deepEqual(normalizeLimit({ scope: "player+catalog", period: "turn", max: 1, survivesMovementReadyAndReplay: true }), { period: "turn", max: 1, ability: "" });
   assert.deepEqual(normalizeLimit({ count: 1, period: "round", scope: "playerCatalog" }), { period: "round", max: 1, ability: "" });
-  assert.match(normalizeLimit({ scope: "round", sharedBy: "boss+catalogId", count: 1 }), /shared by/);
+  assert.match(normalizeLimit({ scope: "round", sharedBy: "team+catalogId", count: 1 }), /shared by/);
+  // A Boss's own limit is its actor's; "once per player" on a Boss Rule is counted for the event's player.
+  assert.deepEqual(normalizeLimit({ scope: "round", sharedBy: "boss+catalogId", count: 1 }), { period: "round", max: 1, ability: "" });
+  assert.deepEqual(normalizeLimit({ scope: "round", sharedBy: "eventPlayer+catalogId", count: 1 }), { period: "round", max: 1, ability: "", seat: "eventPlayer" });
+  assert.deepEqual(normalizeLimit({ scope: "round", sharedBy: "eventDefendingPlayer+catalogId", count: 1 }), { period: "round", max: 1, ability: "", seat: "eventDefender" });
   const host = fakeHost();
   const program = [{ trigger: "onPlay", action: "draw", target: "self", amount: 1, limit: { scope: "player+catalog", period: "turn", max: 1 } }];
   runTrigger(runOf(host), program, "onPlay");
@@ -193,4 +197,70 @@ test("a used Consumable returns to the Supply after it resolves", () => {
   runTrigger(runOf(host), program, "onPlay");
   runTrigger(runOf(host), program, "afterResolve");
   assert.deepEqual(host.log, [["draw", 0, 1], ["supply"]]);
+});
+
+// ---- Boss plan, step 2: the vocabulary the Boss cards use, on fixture programs ----
+const DESCRIBED = { automatic: true, descriptiveOnly: true };
+const procedure = (name, options) => ({ trigger: "onPlay", action: "conditional", target: "self", options: { procedure: name, ...DESCRIBED, ...options } });
+
+test("Boss host procedures run only in their exact shape, and the host performs them", () => {
+  const arm = procedure("armNextBossAttackPower", { stacking: "replaceSameCatalogMarker", amount: 2, strike: "first", consume: "nextBossAttackDeclaration", expires: "nextHonor" });
+  assert.deepEqual(inspectProgram([arm]), []);
+  assert.deepEqual(inspectProgram([{ ...arm, options: { ...arm.options, expires: "nextMonday" } }]), ["procedure armNextBossAttackPower"]);
+  assert.deepEqual(inspectProgram([{ ...arm, options: { ...arm.options, extra: 1 } }]), ["procedure armNextBossAttackPower"]);
+  const { descriptiveOnly: _dropped, ...undescribed } = arm.options;
+  assert.deepEqual(inspectProgram([{ ...arm, options: undescribed }]), ["procedure armNextBossAttackPower"]);
+  // A procedure's native effect is part of its shape (combat.modifyDefense is not a native effect elsewhere).
+  assert.deepEqual(inspectProgram([procedure("modifyBossProfileDEF", { stacking: "replaceSameCatalogMarker", nativeEffect: "combat.modifyDefense", amount: -1, floor: 0, expires: "nextHonor", beforeNormalReversal: true, affectsBossGuardReduction: false })]), []);
+  const performed = [];
+  const host = { ...fakeHost(), performProcedure: (_run, options) => performed.push(options.procedure) };
+  runTrigger(runOf(host), [arm], "onPlay");
+  assert.deepEqual(performed, ["armNextBossAttackPower"]);
+  runTrigger(runOf(fakeHost()), [arm], "onPlay"); // a host without a Boss seat performs nothing
+});
+
+test("Boss conditions are answered by the host; without a Boss seat they never hold", () => {
+  const program = [{ trigger: "afterResolve", action: "heal", target: "self", amount: 1, conditions: [{ kind: "teamAttackCardOrdinalAgainstBossThisRound", operator: "==", value: 3 }] }];
+  assert.deepEqual(inspectProgram(program), []);
+  assert.deepEqual(inspectProgram([{ ...program[0], conditions: [{ kind: "hasFaceUpBossGuard", operator: "==", value: true, zone: "High" }] }]), ["condition hasFaceUpBossGuard (zone)"]);
+  const asked = (value) => { const host = { ...fakeHost({ hp: [10, 20] }), bossFact: (_run, kind) => kind === "teamAttackCardOrdinalAgainstBossThisRound" ? value : null }; runTrigger(runOf(host), program, "afterResolve"); return host.state.hp[0]; };
+  assert.equal(asked(3), 11);
+  assert.equal(asked(2), 10);
+  const plain = fakeHost({ hp: [10, 20] });
+  runTrigger(runOf(plain), program, "afterResolve");
+  assert.equal(plain.state.hp[0], 10);
+});
+
+test("facts about a recorded fighter and an Attack's target", () => {
+  const ifHolds = (condition, host) => { const program = [{ trigger: "onHit", action: "draw", target: "self", amount: 1, conditions: [condition] }]; assert.deepEqual(inspectProgram(program), []); runTrigger(runOf(host), program, "onHit"); return host.log.some(([kind]) => kind === "draw"); };
+  const host = (fields = {}) => ({ ...fakeHost({ hp: [20, 0] }), equipment: () => [{}, {}, {}], tempoSpent: () => true, turnBegunThisRound: () => false, targetHandAtDeclaration: () => 6, ...fields });
+  assert.equal(ifHolds({ kind: "recordedTargetConscious", operator: "==", value: true }, host()), false, "the target is at 0 HP");
+  assert.equal(ifHolds({ kind: "recordedAttackerConscious", operator: "==", value: false }, host()), true);
+  assert.equal(ifHolds({ kind: "targetPermanentEquipmentCount", operator: ">=", value: 3 }, host()), true);
+  assert.equal(ifHolds({ kind: "targetPermanentEquipmentCount", operator: ">=", value: 3 }, host({ equipment: () => [{}] })), false);
+  assert.equal(ifHolds({ kind: "targetTempoUsed", operator: "==", value: true }, host()), true);
+  assert.equal(ifHolds({ kind: "targetControllerInitiateBegunThisRound", operator: "==", value: false }, host()), true);
+  assert.equal(ifHolds({ kind: "targetControllerHandSizeAtDeclaration", operator: "<=", value: 3 }, host()), false);
+  assert.equal(ifHolds({ kind: "actualStrikeHpLoss", operator: ">=", value: 3 }, host()), false, "only the struck side's run");
+});
+
+test("an event's player shares a limit; once per whole Attack; the Attack a source heard declared", () => {
+  const program = [{ trigger: "onHit", action: "heal", target: "self", amount: 1, limit: { scope: "round", sharedBy: "eventPlayer+catalogId", count: 1 } }];
+  const host = fakeHost({ hp: [10, 20] });
+  for (const eventPlayer of [1, 1, 2]) runTrigger(runOf(host, { eventSeats: { eventPlayer } }), program, "onHit");
+  assert.equal(host.state.hp[0], 12, "once for player 1, once for player 2");
+  const whole = [{ trigger: "onBlock", action: "loseHP", target: "opponent", amount: 1, options: { targetFighter: "recordedAttacker", oncePerWholeAttack: true, damageClass: "direct", nativeEffect: "combat.dealDamage" } }];
+  assert.deepEqual(inspectProgram(whole), []);
+  assert.deepEqual(inspectProgram([{ ...whole[0], options: { ...whole[0].options, targetFighter: "boundWearerOrPlayingFighter" } }]), ["loseHP targetFighter boundWearerOrPlayingFighter"]);
+  const struck = fakeHost();
+  const attack = card("attack#1");
+  for (let strike = 0; strike < 2; strike += 1) runTrigger(runOf(struck, { attackCard: attack }), whole, "onBlock");
+  runTrigger({ ...runOf(struck, { attackCard: attack }), actionKey: 2 }, whole, "onBlock");
+  assert.equal(struck.state.hp[1], 18, "one per Attack: its two strikes once, a later play of the card again");
+  const heard = [{ trigger: "onAttackDeclared", action: "modifyAttackPower", target: "opponent", amount: -2, options: { strike: "first", eventAttack: true } }];
+  assert.deepEqual(inspectProgram(heard), []);
+  assert.deepEqual(inspectProgram([{ ...heard[0], target: "self" }]), ["modifyAttackPower eventAttack shape"]);
+  const declared = fakeHost();
+  runTrigger(runOf(declared, { attackCard: attack }), heard, "onAttackDeclared");
+  assert.deepEqual(declared.log, [["power", -2, "heardAttack"]]);
 });

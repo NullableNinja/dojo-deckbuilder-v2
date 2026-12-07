@@ -243,7 +243,16 @@ export class SecondPrintingGame extends Game {
     const ignored = attack && attack.defenderId === player.id ? this.sp().strikeMods[attack.cardId]?.ignoreCharacterDefense ?? 0 : 0;
     return Math.max(0, player.def + characterDefenseDelta(this.sp().ledger, player.id) - ignored);
   }
-  trainingAttackPower(attacker, card, power) { return Math.max(0, power + this.attackPowerAfterDefense(attacker, card) - (this.sp().attack?.powerPenalty ?? 0)); }
+  trainingAttackPower(attacker, card, power) { return Math.max(0, power + this.attackPowerAfterDefense(attacker, card) + this.heardAttackPower(card) - (this.sp().attack?.powerPenalty ?? 0)); }
+
+  /** What sources that heard this Attack declared gave it ("each player's second Attack against this Boss gets -2"). */
+  heardAttackPower(card) { return this.sp().strikeMods[card?.instanceId]?.heardPower ?? 0; }
+  /** Hold a Power change for a declared Attack until its strike (gone once that Attack has resolved). */
+  holdHeardAttackPower(card, amount) {
+    if (!card?.instanceId || !amount) return;
+    const mods = this.sp().strikeMods[card.instanceId] ??= {};
+    mods.heardPower = (mods.heardPower ?? 0) + amount;
+  }
 
   /** An Attack's own "once the defender has answered" effects ("if the target spends Tempo on its Defense, +1"): they
    * run where both sides' Tempo is settled, just before the strike's Attack Power is final. Returns the Power they add;
@@ -456,8 +465,9 @@ export class SecondPrintingGame extends Game {
    * fires with the strike, so the player decides it and never has it decided for them mid-strike.
    */
   declareAttack(attacker, defender, card, zone, reversal, strike = {}) {
-    // "Immediately after declaration": the hand without the Attack, as it is declared.
+    // "Immediately after declaration": the hand without the Attack, as it is declared; and the target's hand then.
     this.sp().declaredHand[attacker.id] = attacker.hand.filter((entry) => entry !== card).length;
+    (this.sp().declaredTargetHand ??= {})[card.instanceId] = defender.hand.length;
     const offer = reversal ? null : this.declarationOffers(attacker, defender, card, zone)[0];
     if (!offer && !reversal) this.takeRiders(attacker, card, zone);
     if (!offer) this.attackDeclared(attacker, defender, card, zone, reversal);
@@ -602,6 +612,7 @@ export class SecondPrintingGame extends Game {
       this.sp().attack = previous;
       delete this.sp().strikeMods[card.instanceId];
       delete this.sp().sceneAttacks?.[card.instanceId];
+      delete this.sp().declaredTargetHand?.[card.instanceId];
       if (comboRoot) delete this.sp().comboAttacks[card.instanceId];
       // Cards revealed and reserved for this combat are free again once it is over.
       if (!previous) this.sp().reserved = [];
@@ -1539,6 +1550,8 @@ export class SecondPrintingGame extends Game {
         if (scope === "nextAttackThisTurn") { player.nextAttackPower += amount; game.sp().turnBound[player.id] = (game.sp().turnBound[player.id] ?? 0) + amount; return; }
         // A Location's bonus for the event's Attack: held in that Attack's record until its strike.
         if (scope === "eventAttack") { const record = game.sceneAttack(ctx.attackCard?.instanceId ?? ctx.attackCardId); if (record && game.isCurrentScene(run)) record.power += amount; return; }
+        // The Attack whose declaration this source heard: held for that Attack until its strike.
+        if (scope === "heardAttack") { game.holdHeardAttackPower(ctx.attackCard ?? { instanceId: ctx.attackCardId }, amount); return; }
         if (scope === "nextAttack" || !ctx.attackCard) { player.nextAttackPower += amount; return; }
         if (op.target === "opponent") ctx.opponentAttackPowerModifier = (ctx.opponentAttackPowerModifier ?? 0) + amount;
         else ctx.attackPowerModifier = (ctx.attackPowerModifier ?? 0) + amount;
@@ -1771,6 +1784,15 @@ export class SecondPrintingGame extends Game {
         game.sp().discounts.push({ ...discount, player: run.actorId, catalogId: run.catalogId });
       },
       handAtDeclaration: (id) => game.sp().declaredHand[id] ?? null,
+      /** The hand of the run's Attack's target as that Attack was declared (its current hand when none was recorded). */
+      targetHandAtDeclaration: (run) => {
+        const id = run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId;
+        const recorded = id ? game.sp().declaredTargetHand?.[id] : undefined;
+        const target = run.bindings?.fighters?.target ?? game.opponentOf(seat(run.actorId))?.id;
+        return recorded ?? seat(target)?.hand.length ?? 0;
+      },
+      /** Has this player begun a turn this round (its own Initiate has come, or is in progress)? */
+      turnBegunThisRound: (id) => { const at = game.turnOrder.indexOf(id); return game.phase !== "Honor" && at >= 0 && at <= game.turnOrderPosition; },
       cleansedThisTurn: (id) => Boolean(game.sp().cleansed[id]),
       /** Exhausted, unbroken equipped items. */
       exhaustedItems: (id) => (seat(id)?.equipment ?? []).filter((card) => game.equipmentIsExhausted(seat(id), card) && !game.wear.isBroken(game, card)),

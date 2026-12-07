@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 484,
-    "blocked": 110,
+    "runs": 514,
+    "blocked": 80,
     "unprogrammed": 11,
     "locked": 41
   },
@@ -16,22 +16,22 @@
     },
     "Boss Attack": {
       "total": 20,
-      "runs": 1,
-      "blocked": 19,
+      "runs": 10,
+      "blocked": 10,
       "unprogrammed": 0,
       "locked": 0
     },
     "Boss Defense": {
       "total": 6,
-      "runs": 0,
-      "blocked": 6,
+      "runs": 6,
+      "blocked": 0,
       "unprogrammed": 0,
       "locked": 0
     },
     "Boss Profile": {
       "total": 10,
-      "runs": 0,
-      "blocked": 10,
+      "runs": 9,
+      "blocked": 1,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -44,8 +44,8 @@
     },
     "Boss Technique": {
       "total": 6,
-      "runs": 0,
-      "blocked": 6,
+      "runs": 6,
+      "blocked": 0,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -134,15 +134,7 @@
     },
     {
       "piece": "native effect core.moveCard",
-      "cardsBlocked": 6
-    },
-    {
-      "piece": "native effect combat.dealDamage",
-      "cardsBlocked": 4
-    },
-    {
-      "piece": "limit shared by boss+catalogId",
-      "cardsBlocked": 4
+      "cardsBlocked": 5
     },
     {
       "piece": "playPhysicalAttack shape",
@@ -159,34 +151,6 @@
     {
       "piece": "moveCards shape",
       "cardsBlocked": 4
-    },
-    {
-      "piece": "procedure discardFaceUpBossGuard",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "condition recordedTargetConscious",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "condition eventIsAttackConsumingSourceBossGuard",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "procedure armNextBossAttackPower",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "Boss Defense onBlock: the Boss host does not run it yet",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "modifyAttackPower strike each",
-      "cardsBlocked": 3
-    },
-    {
-      "piece": "condition eventTargetIsSourceBoss",
-      "cardsBlocked": 3
     },
     {
       "piece": "bottomDeck option bind, to, mandatoryPayment",
@@ -233,42 +197,6 @@
       "cardsBlocked": 2
     },
     {
-      "piece": "modifyAttackPower option check",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "condition targetControllerHandSizeAtDeclaration",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "modifyAttackPower option eventAttack",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "heal option cap",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "limit shared by eventPlayer+catalogId",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "applyStatus targetFighter recordedAttacker",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "condition recordedAttackerConscious",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "condition eventIsBossAttack",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "condition hasFaceUpBossGuard",
-      "cardsBlocked": 2
-    },
-    {
       "piece": "choice operation select from hand,playArea",
       "cardsBlocked": 2
     },
@@ -287,6 +215,78 @@
     {
       "piece": "choice operation select from equipped",
       "cardsBlocked": 2
+    },
+    {
+      "piece": "combo window Own Ascend, between completely resolved purchases",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "resolver location.v3.readyEquipment",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "condition locationEvent comboComplete",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "resolver location.v3.moveCards",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "condition purchaseUsedThisLocationDiscount",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "resolver location.v3.modifyPurchaseCost",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "condition actualStrikeHPLoss",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "resolver location.v3.registerNextAttack",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "condition equippedType",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "condition firstStrikeBlocked",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "condition eventTargetStillConscious",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "condition firstActualHitOfThisAttack",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "loseHP option koCredit",
+      "cardsBlocked": 2
+    },
+    {
+      "piece": "condition targetHasFeetArmor",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "condition targetOccupiedHands",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "discard option owner",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "discard target opponent",
+      "cardsBlocked": 1
+    },
+    {
+      "piece": "procedure capCurrentStrikeDamage",
+      "cardsBlocked": 1
     }
   ],
   "unlockOrder": [
@@ -296,134 +296,99 @@
       "runnableAfter": 3
     },
     {
-      "piece": "condition recordedTargetConscious",
-      "finishes": 2,
-      "runnableAfter": 5
-    },
-    {
-      "piece": "condition targetControllerHandSizeAtDeclaration",
+      "piece": "procedure nextPaidMarketPurchaseSurcharge",
       "finishes": 1,
-      "runnableAfter": 6
+      "runnableAfter": 4
     },
     {
       "piece": "procedure ignoreGuardComponent",
       "finishes": 1,
-      "runnableAfter": 7
-    },
-    {
-      "piece": "condition targetTempoUsed",
-      "finishes": 1,
-      "runnableAfter": 8
+      "runnableAfter": 5
     },
     {
       "piece": "procedure revealAndDiscardRecordedDefenderHandCard",
       "finishes": 1,
-      "runnableAfter": 9
-    },
-    {
-      "piece": "condition targetControllerInitiateBegunThisRound",
-      "finishes": 1,
-      "runnableAfter": 10
+      "runnableAfter": 6
     },
     {
       "piece": "procedure preventNextVoluntaryInitiateTagByRecordedFighter",
       "finishes": 1,
-      "runnableAfter": 11
-    },
-    {
-      "piece": "condition previousBossAttackDeclaredZoneThisBossTurn",
-      "finishes": 1,
-      "runnableAfter": 12
+      "runnableAfter": 7
     },
     {
       "piece": "procedure directHPToOtherActivePlayerFighters",
       "finishes": 1,
-      "runnableAfter": 13
+      "runnableAfter": 8
     },
     {
       "piece": "procedure drawForRecordedDefendingController",
       "finishes": 1,
-      "runnableAfter": 14
-    },
-    {
-      "piece": "procedure markEachPlayerNextAttackAgainstBoss",
-      "finishes": 1,
-      "runnableAfter": 15
-    },
-    {
-      "piece": "procedure removeBarrierFromEachActivePlayerFighter",
-      "finishes": 1,
-      "runnableAfter": 16
-    },
-    {
-      "piece": "procedure twoSidedInspectionScreen",
-      "finishes": 1,
-      "runnableAfter": 17
+      "runnableAfter": 9
     },
     {
       "piece": "resolver ultimate.v3.exhaustTwoHandWeaponAndBrace",
       "finishes": 1,
-      "runnableAfter": 18
+      "runnableAfter": 10
     },
     {
       "piece": "resolver ultimate.v3.routeDiscardAttacks",
       "finishes": 1,
-      "runnableAfter": 19
+      "runnableAfter": 11
     },
     {
       "piece": "resolver ultimate.v3.atomicHandCosts",
       "finishes": 1,
-      "runnableAfter": 20
+      "runnableAfter": 12
     },
     {
       "piece": "resolver ultimate.v3.revealHandsPowerReplacementKick",
       "finishes": 1,
-      "runnableAfter": 21
+      "runnableAfter": 13
     },
     {
       "piece": "resolver ultimate.v3.dualWeaponDefenseRecovery",
       "finishes": 1,
-      "runnableAfter": 22
+      "runnableAfter": 14
     },
     {
       "piece": "resolver ultimate.v3.exhaustWeaponForSerenity",
       "finishes": 1,
-      "runnableAfter": 23
+      "runnableAfter": 15
     },
     {
       "piece": "combo window Reaction immediately after your played Defense Blocks",
       "finishes": 1,
-      "runnableAfter": 24
+      "runnableAfter": 16
     },
     {
       "piece": "resolver ultimate.v3.atomicStatusConversion",
       "finishes": 1,
-      "runnableAfter": 25
+      "runnableAfter": 17
     },
     {
       "piece": "resolver ultimate.v3.inkfireConversion",
       "finishes": 1,
-      "runnableAfter": 26
+      "runnableAfter": 18
     },
     {
       "piece": "resolver ultimate.v3.creaseToScorch",
       "finishes": 1,
-      "runnableAfter": 27
+      "runnableAfter": 19
     },
     {
       "piece": "resolver ultimate.v3.optionalTrailAttackBottom",
       "finishes": 1,
-      "runnableAfter": 28
+      "runnableAfter": 20
     },
     {
       "piece": "piercing option component, scope, firstOpportunity, window, requireCurrentLocation",
       "finishes": 1,
-      "runnableAfter": 29
+      "runnableAfter": 21
     },
     {
       "piece": "resolver location.v3.replaceDefenseDiscard",
       "finishes": 1,
-      "runnableAfter": 30
+      "runnableAfter": 22
     }
   ],
   "contractExtensions": [
@@ -3006,7 +2971,6 @@
       "status": "blocked",
       "blockers": [
         "condition targetHasFeetArmor",
-        "piercing option check",
         "procedure exhaustRecordedTargetEquipmentSlot"
       ],
       "needs": {
@@ -3064,7 +3028,6 @@
       "status": "blocked",
       "blockers": [
         "condition targetOccupiedHands",
-        "modifyAttackPower option check",
         "procedure exhaustRecordedTargetEquipmentSlot"
       ],
       "needs": {
@@ -3092,10 +3055,8 @@
       "catalogId": "DDB-BAT-CORE-004",
       "name": "Duplicate-Form Press",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "condition targetControllerHandSizeAtDeclaration"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onAttackDeclared"
@@ -3119,12 +3080,8 @@
       "catalogId": "DDB-BAT-CORE-005",
       "name": "Archive-Lid Guillotine",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "condition faceUpBossGuardZone",
-        "modifyAttackPower option check",
-        "procedure discardFaceUpBossGuard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -3177,10 +3134,8 @@
       "catalogId": "DDB-BAT-CORE-007",
       "name": "Rubber-Stamp Halo",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "condition recordedTargetConscious"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -3208,7 +3163,6 @@
       "type": "Boss Attack",
       "status": "blocked",
       "blockers": [
-        "native effect economy.modifyCost",
         "procedure nextPaidMarketPurchaseSurcharge"
       ],
       "needs": {
@@ -3279,10 +3233,8 @@
       "catalogId": "DDB-BAT-CORE-011",
       "name": "Wet-Paint Hopscotch",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "condition targetTempoUsed"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onAttackDeclared"
@@ -3329,10 +3281,8 @@
       "catalogId": "DDB-BAT-CORE-013",
       "name": "Delivery-Window Body Check",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "condition targetControllerInitiateBegunThisRound"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onAttackDeclared"
@@ -3358,7 +3308,6 @@
       "type": "Boss Attack",
       "status": "blocked",
       "blockers": [
-        "condition recordedTargetConscious",
         "procedure preventNextVoluntaryInitiateTagByRecordedFighter"
       ],
       "needs": {
@@ -3382,10 +3331,8 @@
       "catalogId": "DDB-BAT-CORE-015",
       "name": "Floor-Plan Guillotine",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "condition previousBossAttackDeclaredZoneThisBossTurn"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onAttackDeclared"
@@ -3410,11 +3357,8 @@
       "catalogId": "DDB-BAT-CORE-016",
       "name": "Meteorology Stapler",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "native effect combat.modifyDefense",
-        "procedure modifyBossProfileDEF"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve"
@@ -3457,10 +3401,8 @@
       "catalogId": "DDB-BAT-CORE-018",
       "name": "Accordion-Rib Compression",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "condition recordedTargetConscious"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -3486,11 +3428,8 @@
       "catalogId": "DDB-BAT-CORE-019",
       "name": "Elevator-Door Elbow",
       "type": "Boss Attack",
-      "status": "blocked",
-      "blockers": [
-        "loseHP option beforeNormalReversal",
-        "native effect combat.dealDamage"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -3518,7 +3457,6 @@
       "type": "Boss Attack",
       "status": "blocked",
       "blockers": [
-        "condition targetControllerHandSizeAtDeclaration",
         "procedure drawForRecordedDefendingController"
       ],
       "needs": {
@@ -3546,12 +3484,8 @@
       "catalogId": "DDB-BDF-CORE-001",
       "name": "Hard-Hat Complaint Box",
       "type": "Boss Defense",
-      "status": "blocked",
-      "blockers": [
-        "condition eventIsAttackConsumingSourceBossGuard",
-        "procedure armNextBossAttackPower",
-        "Boss Defense onBlock: the Boss host does not run it yet"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock",
@@ -3574,13 +3508,8 @@
       "catalogId": "DDB-BDF-CORE-002",
       "name": "Ballast-Paper Cocoon",
       "type": "Boss Defense",
-      "status": "blocked",
-      "blockers": [
-        "condition sourceIsFaceUpBossGuard",
-        "modifyAttackPower option duration",
-        "modifyAttackPower strike each",
-        "Boss Defense passive: the Boss host does not run it yet"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onPlay",
@@ -3604,13 +3533,8 @@
       "catalogId": "DDB-BDF-CORE-003",
       "name": "Self-Addressed Torso Envelope",
       "type": "Boss Defense",
-      "status": "blocked",
-      "blockers": [
-        "condition eventIsAttackConsumingSourceBossGuard",
-        "loseHP option targetFighter, oncePerWholeAttack",
-        "native effect combat.dealDamage",
-        "Boss Defense onBlock: the Boss host does not run it yet"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock",
@@ -3635,12 +3559,8 @@
       "catalogId": "DDB-BDF-CORE-004",
       "name": "Root-Directory Barricade",
       "type": "Boss Defense",
-      "status": "blocked",
-      "blockers": [
-        "condition sourceIsMatchingBossGuardForEventAttack",
-        "modifyAttackPower option eventAttack",
-        "Boss Defense onAttackDeclared: the Boss host does not run it yet"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onAttackDeclared",
@@ -3666,12 +3586,8 @@
       "catalogId": "DDB-BDF-CORE-005",
       "name": "Ribbed-Inbox Baffle",
       "type": "Boss Defense",
-      "status": "blocked",
-      "blockers": [
-        "condition eventIsAttackConsumingSourceBossGuard",
-        "removeStatus option targetFighter, oncePerWholeAttack",
-        "Boss Defense onBlock: the Boss host does not run it yet"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock",
@@ -3698,12 +3614,8 @@
       "catalogId": "DDB-BDF-CORE-006",
       "name": "Folded-Roof Escape Hatch",
       "type": "Boss Defense",
-      "status": "blocked",
-      "blockers": [
-        "condition sourceReplacedAsFaceUpBossGuardByNewBossDefense",
-        "heal option cap",
-        "Boss Defense afterResolve: the Boss host does not run it yet"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -3731,8 +3643,7 @@
       "blockers": [
         "condition eventCardType",
         "condition eventControllerSide",
-        "condition firstKataPlayByEventPlayerThisRound",
-        "limit shared by eventPlayer+catalogId"
+        "condition firstKataPlayByEventPlayerThisRound"
       ],
       "needs": {
         "triggers": [
@@ -3760,13 +3671,8 @@
       "catalogId": "DDB-BPR-CORE-002",
       "name": "Captain Cone, Prophet of the Double-Parked Path",
       "type": "Boss Profile",
-      "status": "blocked",
-      "blockers": [
-        "condition declaredZoneMatchesEventPlayerFirstAttack",
-        "condition eventPlayerAttackOrdinalAgainstBossThisRound",
-        "condition eventTargetIsSourceBoss",
-        "modifyAttackPower option eventAttack"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onAttackDeclared"
@@ -3792,13 +3698,8 @@
       "catalogId": "DDB-BPR-CORE-003",
       "name": "Chairman Foldwell, Supreme Director of Seating",
       "type": "Boss Profile",
-      "status": "blocked",
-      "blockers": [
-        "condition eventIsBossGuardReplacement",
-        "condition firstBossGuardReplacementThisRound",
-        "limit shared by boss+catalogId",
-        "procedure armNextBossAttackPower"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve"
@@ -3821,14 +3722,8 @@
       "catalogId": "DDB-BPR-CORE-004",
       "name": "Chief Inspector Buffer, Keeper of the Wet Floor",
       "type": "Boss Profile",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus targetFighter recordedAttacker",
-        "condition eventAttackHasFlow",
-        "condition eventTargetIsSourceBoss",
-        "condition recordedAttackerConscious",
-        "limit shared by eventPlayer+catalogId"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -3856,14 +3751,8 @@
       "catalogId": "DDB-BPR-CORE-005",
       "name": "Director Clipwell and the Three Staplers of Doom",
       "type": "Boss Profile",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus targetFighter recordedAttacker",
-        "condition eventIsPlayerAttackAgainstBoss",
-        "condition recordedAttackerConscious",
-        "condition teamAttackCardOrdinalAgainstBossThisRound",
-        "limit shared by boss+catalogId"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve"
@@ -3891,12 +3780,8 @@
       "catalogId": "DDB-BPR-CORE-006",
       "name": "Lord Leasehold, Parking-Lot Dragon and Commercial Landlord",
       "type": "Boss Profile",
-      "status": "blocked",
-      "blockers": [
-        "condition targetPermanentEquipmentCount",
-        "modifyAttackPower option maximumFromSource, check",
-        "modifyAttackPower strike each"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -3920,15 +3805,8 @@
       "catalogId": "DDB-BPR-CORE-007",
       "name": "Madam Misdemeanor, Leaseholder of the Unlicensed Trolley",
       "type": "Boss Profile",
-      "status": "blocked",
-      "blockers": [
-        "condition actualFocusPaidForEventPurchase",
-        "condition eventIsCompletedPlayerMarketPurchase",
-        "condition targetControllerHasLargeMarketPaymentFlag",
-        "modifyAttackPower option maximumFromSource",
-        "modifyAttackPower strike each",
-        "procedure flagEventPlayerUntilHonor"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -3955,13 +3833,8 @@
       "catalogId": "DDB-BPR-CORE-008",
       "name": "Sister Cinder, Court-Appointed Counsel for the Flaming Monks",
       "type": "Boss Profile",
-      "status": "blocked",
-      "blockers": [
-        "applyStatus targetFighter recordedDefender",
-        "condition eventIsBossAttack",
-        "condition recordedDefenderConscious",
-        "limit shared by eventDefendingPlayer+catalogId"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -3989,14 +3862,8 @@
       "catalogId": "DDB-BPR-CORE-009",
       "name": "Snack-Fu 5000: Vending Machine of Refund Denial",
       "type": "Boss Profile",
-      "status": "blocked",
-      "blockers": [
-        "condition actualStrikeHpLoss (value)",
-        "condition eventTargetIsSourceBoss",
-        "limit shared by boss+catalogId",
-        "native effect combat.dealDamage",
-        "procedure discardFaceUpBossGuard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onHit"
@@ -4020,13 +3887,8 @@
       "catalogId": "DDB-BPR-CORE-010",
       "name": "The Warranty Void: Combat Robot Sold Some Assembly Required",
       "type": "Boss Profile",
-      "status": "blocked",
-      "blockers": [
-        "condition eventIsBossAttack",
-        "condition firstBossAttackBlockThisRound",
-        "limit shared by boss+catalogId",
-        "procedure armNextBossAttackPiercing"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "onBlock"
@@ -4112,11 +3974,8 @@
       "catalogId": "DDB-BTQ-CORE-001",
       "name": "Final-Notice Bell",
       "type": "Boss Technique",
-      "status": "blocked",
-      "blockers": [
-        "condition soloFinalBossEnragedAtReveal",
-        "procedure armNextBossAttackPower"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -4139,12 +3998,8 @@
       "catalogId": "DDB-BTQ-CORE-002",
       "name": "Unscheduled Repair Break",
       "type": "Boss Technique",
-      "status": "blocked",
-      "blockers": [
-        "condition hasFaceUpBossGuard",
-        "heal option cap",
-        "procedure discardFaceUpBossGuard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -4168,10 +4023,8 @@
       "catalogId": "DDB-BTQ-CORE-003",
       "name": "Compulsory Demonstration",
       "type": "Boss Technique",
-      "status": "blocked",
-      "blockers": [
-        "procedure markEachPlayerNextAttackAgainstBoss"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -4192,10 +4045,8 @@
       "catalogId": "DDB-BTQ-CORE-004",
       "name": "Emergency Air-Horn Drill",
       "type": "Boss Technique",
-      "status": "blocked",
-      "blockers": [
-        "procedure removeBarrierFromEachActivePlayerFighter"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -4216,10 +4067,8 @@
       "catalogId": "DDB-BTQ-CORE-005",
       "name": "Two-Sided Inspection Screen",
       "type": "Boss Technique",
-      "status": "blocked",
-      "blockers": [
-        "procedure twoSidedInspectionScreen"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",
@@ -4240,13 +4089,8 @@
       "catalogId": "DDB-BTQ-CORE-006",
       "name": "Return-Route Drill",
       "type": "Boss Technique",
-      "status": "blocked",
-      "blockers": [
-        "bottomDeck option sourceZone, destination, cardInstance, noShuffle, countsAsReplacement, nativeEffect",
-        "condition hasFaceUpBossGuard",
-        "native effect core.moveCard",
-        "procedure returnRouteBossAttackPower"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "afterResolve",

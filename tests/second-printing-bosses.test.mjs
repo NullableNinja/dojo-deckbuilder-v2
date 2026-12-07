@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
 import { createSecondPrintingData } from "../engine/second-printing-game.mjs";
 import { bossReadiness, SecondPrintingBossGame } from "../engine/second-printing-boss.mjs";
+import { stageFits } from "../engine/boss-seat.mjs";
 import { inspectCardProgram } from "../engine/effect-program.mjs";
 import { validateEncounter } from "../engine/boss-encounter.mjs";
 import { baselinePolicy } from "../engine/policies.mjs";
@@ -24,7 +25,9 @@ const ARSENAL = new Set(LADDER.arsenal.subtypes);
 
 const real = createSecondPrintingData(base, pack);
 const running = real.cards.filter((card) => ARSENAL.has(card.subtype)).length;
-const fixture = withFixtureBoss(pack, { size: LADDER.arsenal.size, running });
+/** The one real Boss Attack the fixture keeps: "a Defense card played against this strike gets -1 Guard". */
+const FAN = real.cards.find((card) => card.subtype === "Boss Attack" && pack.programs[card.catalogId].some((op) => op.trigger === "onDefenseDeclared")).catalogId;
+const fixture = withFixtureBoss(pack, { size: LADDER.arsenal.size, keep: [FAN] });
 const data = createSecondPrintingData(base, fixture.pack);
 
 const newGame = (config = {}) => new SecondPrintingBossGame(data, { seed: 3, mode: "dojo-drama", ...config });
@@ -52,12 +55,12 @@ test("the three Stage cards and the Boss host's procedures run; a Stage card in 
 test("a Boss piece with an operation the host never reaches is not dealt, and says why", () => {
   const programs = structuredClone(fixture.pack.programs);
   const [defense] = fixture.defenses; const [technique] = fixture.techniques; const [profile] = fixture.profiles;
-  programs[defense].push({ trigger: "onBlock", action: "heal", target: "self", amount: 1 });
+  programs[defense].push({ trigger: "onHide", action: "heal", target: "self", amount: 1 });
   programs[technique].push({ trigger: "onHit", action: "heal", target: "self", amount: 1 });
   programs[profile].push({ trigger: "onHide", action: "heal", target: "self", amount: 1 });
   const dealt = createSecondPrintingData(base, { ...fixture.pack, programs });
   const why = (id) => dealt.secondPrinting.support.find((entry) => entry.catalogId === id).reasons;
-  assert.deepEqual(why(defense), ["Boss Defense onBlock: the Boss host does not run it yet"]);
+  assert.deepEqual(why(defense), ["Boss Defense onHide: the Boss host does not run it yet"]);
   assert.deepEqual(why(technique), ["Boss Technique onHit: the Boss host does not run it yet"]);
   assert.deepEqual(why(profile), ["Boss Profile onHide: the Boss host does not run it yet"]);
   for (const id of [defense, technique, profile]) assert.ok(!dealt.byId.has(id), id);
@@ -65,8 +68,9 @@ test("a Boss piece with an operation the host never reaches is not dealt, and sa
 
 test("readiness: today's Second Printing cannot deal a Boss fight yet, and says why; the fixture can", () => {
   const reasons = bossReadiness(real);
-  for (const stage of LADDER.stages) assert.ok(reasons.includes(`${stage.title}: no Boss Profile that runs fits this stage`), stage.title);
-  assert.ok(reasons.some((reason) => reason.startsWith(`Boss Arsenal cards that run: ${running},`)));
+  const profiles = real.cards.filter((card) => card.subtype === "Boss Profile");
+  for (const stage of LADDER.stages) assert.equal(reasons.includes(`${stage.title}: no Boss Profile that runs fits this stage`), !profiles.some((card) => stageFits(card, stage)), stage.title);
+  assert.equal(reasons.some((reason) => reason.startsWith(`Boss Arsenal cards that run: ${running},`)), running !== LADDER.arsenal.size);
   assert.ok(!reasons.some((reason) => reason.includes("Stage card")), "every Stage card runs");
   assert.deepEqual(bossReadiness(data), []);
   assert.deepEqual(bossReadiness(data, ["rival"]), []);
@@ -247,8 +251,8 @@ test("a revealed Boss Defense replaces the old Guard, and the Profile hears the 
   const game = withoutScenes(newGame({ seed: 13 }));
   const boss = game.boss;
   const heard = [];
-  const hears = game.profileHears.bind(game);
-  game.profileHears = (trigger, ctx) => { heard.push(ctx.bossEvent); hears(trigger, ctx); };
+  const hears = game.sourceHears.bind(game);
+  game.sourceHears = (source, trigger, ctx) => { heard.push(ctx.bossEvent); return hears(source, trigger, ctx); };
   const [first, second] = [guardIn("High", 2), guardIn("Mid", 2)].map((id) => instance(game, id));
   const attack = instance(game, fixture.attacks[0]);
   boss.guardCard = first; boss.deck = [attack, second];
@@ -274,7 +278,7 @@ test("a revealed Technique runs its program with the Boss as actor and the plann
 });
 
 test("a Boss Attack goes through the Second Printing strike pipeline and runs its own program", () => {
-  const fan = real.cards.find((card) => card.subtype === "Boss Attack");
+  const fan = real.byId.get(FAN);
   const guarded = data.cards.find((card) => card.subtype === "Starter" && Number(card.stats?.Guard) > 0 && !data.secondPrinting.programs.get(card.catalogId));
   const strike = (catalogId, { defend = false } = {}) => {
     const game = withoutScenes(newGame({ seed: 15, bossProfiles: [fixture.profiles[1]] }));
@@ -332,7 +336,7 @@ test("statuses can land on the Boss; the Boss gains no Momentum, no Combo draft,
  */
 function otherBossData() {
   const size = 20;
-  const other = withFixtureBoss(pack, { size, running });
+  const other = withFixtureBoss(pack, { size, keep: [FAN] });
   const template = pack.cards.find((card) => card.catalogId === LADDER.stages[0].stageCard);
   const stageCard = (catalogId, name, stageStats) => {
     const program = structuredClone(pack.programs[template.catalogId]);

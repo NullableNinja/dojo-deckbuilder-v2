@@ -16,7 +16,8 @@ export const PENDING = Object.freeze({ pending: true });
 
 import { plainProgram } from "./effect-compositions.mjs";
 import { ACTUAL_FILTER_FIELDS, actualFilterReasons, comboChoiceReasons, comboProgramReasons, formulaParts, grantsAnyZone, isBlockedAttackSelect, isTargetSelect, learnedComboReasons, matchesActualFilter } from "./combo-programs.mjs";
-import { BOSS_PROCEDURES } from "./boss-procedures.mjs";
+import { BOSS_PROCEDURES, hostCardMoveReasons } from "./boss-procedures.mjs";
+import { BOSS_CONDITION_FIELDS, isBossCondition } from "./boss-conditions.mjs";
 
 const ZONES = ["High", "Mid", "Low"];
 const FIGHTER_TARGETS = new Set(["self", "opponent"]);
@@ -36,7 +37,8 @@ const DURATION_SHAPES = {
 const TRIGGERS = new Set(["onPlay", "onHit", "onBlock", "afterResolve", "onEquip", "onInitiate", "onHide", "onAttackDeclared", "onDefenseDeclared", "passive", "activate"]);
 const NATIVE = new Set(["core.destroy", "core.draw", "core.heal", "core.gainFocus", "combat.modifyAttackPower", "combat.modifyGuard", "combat.piercing", "combat.preventDamage", "core.discard"]);
 // A nativeEffect option that names the operation's own First Printing effect is a label only (it changes nothing).
-const NATIVE_OF = { destroySource: "core.destroy", draw: "core.draw", discard: "core.discard", heal: "core.heal", gainFocus: "core.gainFocus", modifyAttackPower: "combat.modifyAttackPower", modifyGuard: "combat.modifyGuard", piercing: "combat.piercing" };
+// loseHP is direct HP loss (no Armor, Guard or Barrier), which is what "deal N direct damage" prints as combat.dealDamage.
+const NATIVE_OF = { destroySource: "core.destroy", draw: "core.draw", discard: "core.discard", heal: "core.heal", gainFocus: "core.gainFocus", modifyAttackPower: "combat.modifyAttackPower", modifyGuard: "combat.modifyGuard", piercing: "combat.piercing", loseHP: "combat.dealDamage" };
 // An operation-level nativeEffect that names that operation's own effect (a label only): "equipment.exhaust" on an
 // exhaust cost.
 const NATIVE_LABEL = { "equipment.exhaust": "exhaustSource", "core.choice": "choice", "combat.chooseZone": "chooseZone", "core.moveCard": "choice" };
@@ -123,7 +125,7 @@ const CONDITION_FIELDS = {
   canNewlyApplyStatus: ["target", "status", "respectReapplicationLock"],
   snapshotContainsTypes: ["binding", "types"],
   handEmptyAtDeclaration: [],
-  actualStrikeHpLoss: ["target", "operator", "amount"],
+  actualStrikeHpLoss: ["target", "operator", "amount", "value"],
   previousAttackOppositeHighLow: [],
   lastThreeAttackZonesDistinct: [],
   earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn: ["exclude"],
@@ -176,6 +178,17 @@ const CONDITION_FIELDS = {
   // Learned Combos: the strike of the played Attack (1 is its first), and "after that whole Attack resolves".
   strikeOrdinal: ["value"],
   selectedActionFinished: ["value"],
+  // Step 2 of the Boss plan: facts about a recorded fighter and the target of a strike, for any card. "Recorded" is the
+  // fighter the effect's event names (the Attack's target, the attacker or defender of a strike the source heard).
+  recordedTargetConscious: ["operator", "value"],
+  recordedAttackerConscious: ["operator", "value"],
+  recordedDefenderConscious: ["operator", "value"],
+  targetPermanentEquipmentCount: ["operator", "value"],
+  targetControllerHandSizeAtDeclaration: ["operator", "value"],
+  targetTempoUsed: ["operator", "value"],
+  targetControllerInitiateBegunThisRound: ["operator", "value"],
+  // The Boss host's conditions (engine/boss-conditions.mjs), answered by the host.
+  ...BOSS_CONDITION_FIELDS,
 };
 /**
  * The scene events the game reports to the current Location (SecondPrintingGame.locationEvent). A Location effect
@@ -378,7 +391,14 @@ export function conditionsPass(run, conditions = []) {
       case "previousAttackOppositeHighLow": { const previous = host.attackFacts(run.actorId).at(-1)?.zone; return ["High", "Low"].includes(previous) && ["High", "Low"].includes(ctx.zone) && previous !== ctx.zone; }
       // "If this completes three consecutive Attack plays this Yell in three different zones" (after it resolves).
       case "lastThreeAttackZonesDistinct": { const last = host.attackFacts(run.actorId).slice(-3); return last.length === 3 && new Set(last.map((fact) => fact.zone)).size === 3; }
-      case "actualStrikeHpLoss": return run.ctx.role === "defender" && compare(Number(run.ctx.damage) || 0, { operator: condition.operator, value: condition.amount });
+      // The threshold is printed as `amount` or as `value`.
+      case "actualStrikeHpLoss": return run.ctx.role === "defender" && compare(Number(run.ctx.damage) || 0, { operator: condition.operator, value: condition.amount ?? condition.value });
+      case "recordedTargetConscious": case "recordedAttackerConscious": case "recordedDefenderConscious": return compare(host.hp(targetId(run, "opponent")) > 0, condition);
+      // "Permanent Equipment cards equipped": every card in the target's equipment.
+      case "targetPermanentEquipmentCount": return compare(host.equipment(targetId(run, "opponent")).length, condition);
+      case "targetControllerHandSizeAtDeclaration": return compare(host.targetHandAtDeclaration(run), condition);
+      case "targetTempoUsed": return compare(host.tempoSpent(targetId(run, "opponent")), condition);
+      case "targetControllerInitiateBegunThisRound": return compare(host.turnBegunThisRound(targetId(run, "opponent")), condition);
       case "handEmptyAtDeclaration": return host.handAtDeclaration(run.actorId) === 0;
       // "If you removed a negative status from your fighter earlier this turn" (by your own effects).
       case "earlierOwnEffectRemovedNegativeStatusFromSameFighterThisTurn": return host.cleansedThisTurn(run.actorId);
@@ -388,7 +408,10 @@ export function conditionsPass(run, conditions = []) {
         const earlier = host.playedThisTurn(run.actorId, run.sourceId);
         return ["Punch", "Kick"].every((tag) => earlier.some((card) => card.tags?.includes(tag))) && earlier.some((card) => isType(card, "Kata"));
       }
-      default: throw new Error(`Unsupported condition ${condition.kind}`);
+      default:
+        // A Boss condition is a fact of the Boss seat: a host that seats no Boss has none, so it never holds there.
+        if (isBossCondition(condition.kind)) return host.bossFact ? compare(host.bossFact(run, condition.kind), condition) : false;
+        throw new Error(`Unsupported condition ${condition.kind}`);
     }
   });
 }
@@ -404,6 +427,13 @@ const eventTargetId = (run) => run.bindings?.fighters?.target ?? opponentId(run)
 const SHARED_BY_PLAYER_AND_CATALOG = new Set(["player+catalog", "playerCatalog", "playerAndCatalog", "player+catalogId", "player+sourceCatalogId"]);
 /** "Once per round across all Reimburse sources": one use per player, shared by every card carrying the keyword. */
 const SHARED_BY_PLAYER_AND_KEYWORD = "player+keyword";
+/**
+ * Limits shared by a card and a fighter other than its actor: "once per player per round" on a Boss Rule is counted for
+ * the player of the event it hears (the event's player, or the defending player of a strike). The Boss's own limit
+ * ("once per round") is its actor's, like any card's. The host names the event's fighters in ctx.eventSeats.
+ */
+const SHARED_BY_EVENT_SEAT = { "eventPlayer+catalogId": "eventPlayer", "eventDefendingPlayer+catalogId": "eventDefender" };
+const SHARED_BY_BOSS_AND_CATALOG = "boss+catalogId";
 
 /** A keyword as limits share it: "Reimburse" and "reimburse" are one keyword, so one limit. */
 const keywordKey = (keyword) => keyword.trim().toLowerCase();
@@ -423,7 +453,8 @@ export function normalizeLimit(limit) {
   if (!["turn", "round"].includes(period)) return `limit period ${period ?? limit.scope}`;
   const shared = limit.sharedBy ?? (["turn", "round"].includes(limit.scope) ? null : limit.scope);
   if (shared === SHARED_BY_PLAYER_AND_KEYWORD) return typeof limit.keyword === "string" && limit.keyword.trim() ? { period, max, ability: "", keyword: keywordKey(limit.keyword) } : "limit keyword";
-  if (!SHARED_BY_PLAYER_AND_CATALOG.has(shared)) return `limit shared by ${shared}`;
+  if (SHARED_BY_EVENT_SEAT[shared]) return { period, max, ability: limit.ability ?? "", seat: SHARED_BY_EVENT_SEAT[shared] };
+  if (!SHARED_BY_PLAYER_AND_CATALOG.has(shared) && shared !== SHARED_BY_BOSS_AND_CATALOG) return `limit shared by ${shared}`;
   return { period, max, ability: limit.ability ?? "" };
 }
 
@@ -461,12 +492,26 @@ function unsupportedLimitKeywords(printed, tags = []) {
 function limitKey(run, op, limit) {
   const window = limit.period === "action" ? `action:${run.actionKey}` : `${limit.period}:${run.host.periodKey(limit.period)}`;
   const sharedBy = limit.keyword ? `keyword:${limit.keyword}` : run.catalogId;
-  return `${run.actorId}|${sharedBy}|${limit.ability}|${window}|${limit.period === "action" ? opIndexKey(op) : ""}`;
+  const owner = limit.seat ? `${limit.seat}:${run.ctx.eventSeats?.[limit.seat] ?? run.actorId}` : run.actorId;
+  return `${owner}|${sharedBy}|${limit.ability}|${window}|${limit.period === "action" ? opIndexKey(op) : ""}`;
 }
 // "Once per action" belongs to each printed effect: two effects with the same trigger and action (a first stack, and a
 // second stack under a condition) each get their own use, so the key is the whole printed record.
 const opKeys = new WeakMap();
 const opIndexKey = (op) => { if (op.id) return op.id; if (!opKeys.has(op)) opKeys.set(op, JSON.stringify(op)); return opKeys.get(op); };
+/**
+ * "Once per whole Attack": an effect a strike triggers happens at most once for each Attack (its strikes share it),
+ * counted per source and printed effect. True when it may happen now (and counts it).
+ */
+function wholeAttackOnce(run, op) {
+  const attackId = run.ctx.attackCard?.instanceId ?? run.ctx.attackCardId;
+  if (!op.options?.oncePerWholeAttack || !attackId) return true;
+  // An Attack resolves within one action, so the action and the Attack card together name this play of it.
+  const key = `wholeAttack|${run.actionKey}|${run.sourceId}|${attackId}|${opIndexKey(op)}`;
+  if (run.host.limitUses(key) > 0) return false;
+  run.host.useLimit(key);
+  return true;
+}
 const limitOpen = (run, op) => { const limit = normalizeLimit(op.limit); return !limit || run.host.limitUses(limitKey(run, op, limit)) < limit.max; };
 const spendLimit = (run, op) => { const limit = normalizeLimit(op.limit); if (limit) run.host.useLimit(limitKey(run, op, limit)); };
 
@@ -571,7 +616,14 @@ const DESCRIPTIVE_STATUS_OPTIONS = ["obeyContractLifecycle", "statusDefinition",
 // function: the card's function ("discard 1 Attack"), read like a type (starter Attacks included).
 const CARD_FILTER_FIELDS = ["type", "typeIn", "numericPrintedFocus", "printedGuard", "function", ...ACTUAL_FILTER_FIELDS];
 /** Fighter selectors and the side each one names ("either": the op's own target). */
-const FIGHTER_SELECTORS = { recordedTarget: "opponent", chosenActive: "either", boundWearerOrPlayingFighter: "self", chosenLivingActiveOpponent: "opponent" };
+const FIGHTER_SELECTORS = { recordedTarget: "opponent", recordedAttacker: "opponent", recordedDefender: "opponent", chosenActive: "either", boundWearerOrPlayingFighter: "self", chosenLivingActiveOpponent: "opponent" };
+/** "Which fighter of that side" on an operation: the selector names the operation's own side. */
+const selectorReasons = (op, action) => {
+  const selector = op.options?.targetFighter;
+  return selector === undefined || FIGHTER_SELECTORS[selector] === (op.target ?? "self") || FIGHTER_SELECTORS[selector] === "either" ? [] : [`${action} targetFighter ${selector}`];
+};
+/** "Once per whole Attack" on an effect a strike triggers: true only (the host keys it by the source and that Attack). */
+const wholeAttackReasons = (op, action) => op.options?.oncePerWholeAttack === undefined || op.options.oncePerWholeAttack === true ? [] : [`${action} oncePerWholeAttack`];
 /** Actions a card can forbid for a while (restrictActions), when they expire and what lifts them early. */
 const RESTRICTABLE = new Set(["playAttack", "playKata", "normalReversal"]);
 const RESTRICTION_EXPIRY = new Set(["thisTurnEnd", "nextOwnInitiate", "thisRound"]);
@@ -635,8 +687,9 @@ const ACTION_RULES = {
   removeStatus: (op, reasons) => {
     // preserveRemainingCounter: the stacks left keep their timer (the ledger never resets it on a removal).
     // recordActualRemoved: the stacks actually removed are recorded (the interpreter always records them).
-    const extra = only(op.options, ["requireExact", "explicitRemovalNoTearBonus", "noTearBonus", "explicitRemoval", "noTearDamage", "upTo", "cancelPendingDraw", "preserveRemainingCounter", "cost", "bindRemovedCount", "bindActualRemoved", "recordActualRemoved"]);
+    const extra = only(op.options, ["requireExact", "explicitRemovalNoTearBonus", "noTearBonus", "explicitRemoval", "noTearDamage", "upTo", "cancelPendingDraw", "preserveRemainingCounter", "cost", "bindRemovedCount", "bindActualRemoved", "recordActualRemoved", "targetFighter", "oncePerWholeAttack"]);
     if (extra.length) reasons.push(`removeStatus option ${extra.join(", ")}`);
+    reasons.push(...selectorReasons(op, "removeStatus"), ...wholeAttackReasons(op, "removeStatus"));
     if (op.options?.recordActualRemoved !== undefined && op.options.recordActualRemoved !== true) reasons.push("removeStatus recordActualRemoved");
     if (op.amount !== "all" && (!Number.isInteger(op.amount) || op.amount < 1)) reasons.push("removeStatus amount");
     if (!FIGHTER_TARGETS.has(op.target ?? "self")) reasons.push(`removeStatus target ${op.target}`);
@@ -652,13 +705,17 @@ const ACTION_RULES = {
     if (op.amount < 0 && !isFocusPayment(op)) reasons.push("gainFocus negative without payment");
     if ((op.target ?? "self") !== "self") reasons.push(`gainFocus target ${op.target}`);
   },
-  heal: (op, reasons) => { const extra = only(op.options, ["capAtMaxHP", "cappedAtMaxHP", "cannotRevive", "consciousOnly", "consciousOriginalSourceOnly", "maxHP", "nativeEffect", "revive"]); if (op.options?.revive === true) reasons.push("heal revive"); if (extra.length) reasons.push(`heal option ${extra.join(", ")}`); if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("heal amount"); if ((op.target ?? "self") !== "self") reasons.push(`heal target ${op.target}`); },
+  // cap "stageMaxHP": a Boss's Max HP is its stage's, so healing capped at Max HP (as always) is capped there.
+  heal: (op, reasons) => { const extra = only(op.options, ["capAtMaxHP", "cappedAtMaxHP", "cannotRevive", "consciousOnly", "consciousOriginalSourceOnly", "maxHP", "nativeEffect", "revive", "cap"]); if (op.options?.revive === true) reasons.push("heal revive"); if (op.options?.cap !== undefined && op.options.cap !== "stageMaxHP") reasons.push(`heal cap ${op.options.cap}`); if (extra.length) reasons.push(`heal option ${extra.join(", ")}`); if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("heal amount"); if ((op.target ?? "self") !== "self") reasons.push(`heal target ${op.target}`); },
   loseHP: (op, reasons) => {
     // finishCommittedEffectBeforeKOReplacement: the effect finishes before any K.O. is handled (one fighter a side: it always does).
     // mustRemainConscious: as a cost it needs more HP than it takes (as every HP cost here already does).
     if (op.options?.mustRemainConscious !== undefined && (op.options.mustRemainConscious !== true || op.options.reason !== "cost")) reasons.push("loseHP mustRemainConscious");
-    const extra = only(op.options, ["mustRemainConscious", "damageClass", "damageKind", "bypassArmorGuardBarrier", "bypassProtection", "generatesMomentum", "noMomentum", "noHit", "noMomentumOrHit", "nativeEffect", "cost", "preventable", "reason", "finishCommittedEffectBeforeKOReplacement"]);
+    // beforeNormalReversal: an Attack's own effect after its strike happens before the Reversal window opens (as always).
+    const extra = only(op.options, ["mustRemainConscious", "damageClass", "damageKind", "bypassArmorGuardBarrier", "bypassProtection", "generatesMomentum", "noMomentum", "noHit", "noMomentumOrHit", "nativeEffect", "cost", "preventable", "reason", "finishCommittedEffectBeforeKOReplacement", "targetFighter", "oncePerWholeAttack", "beforeNormalReversal"]);
     if (op.options?.reason !== undefined && op.options.reason !== "cost") reasons.push(`loseHP reason ${op.options.reason}`);
+    if (op.options?.beforeNormalReversal !== undefined && op.options.beforeNormalReversal !== true) reasons.push("loseHP beforeNormalReversal");
+    reasons.push(...selectorReasons(op, "loseHP"), ...wholeAttackReasons(op, "loseHP"));
     if (extra.length) reasons.push(`loseHP option ${extra.join(", ")}`);
     if (op.options?.preventable === true) reasons.push("loseHP preventable");
     if (!Number.isInteger(op.amount) || op.amount < 0) reasons.push("loseHP amount");
@@ -691,8 +748,9 @@ const ACTION_RULES = {
     if (!FIGHTER_TARGETS.has(op.target ?? "self") && !sourceThisStrike) reasons.push(`modifyGuard target ${op.target}`);
   },
   piercing: (op, reasons) => {
-    const extra = only(op.options, ["nativeEffect", "strike"]);
+    const extra = only(op.options, ["nativeEffect", "strike", "check"]);
     if (extra.length) reasons.push(`piercing option ${extra.join(", ")}`);
+    if (op.options?.check !== undefined && op.options.check !== FINAL_CHECK) reasons.push(`piercing check ${op.options.check}`);
     if (op.options?.strike && op.options.strike !== "first") reasons.push(`piercing strike ${op.options.strike}`);
     if (!Number.isInteger(op.amount) || op.amount < 1) reasons.push("piercing amount");
   },
@@ -997,6 +1055,8 @@ const ACTION_RULES = {
 };
 
 function cardMove(op, reasons, action) {
+  // A move from a zone the host keeps (the face-up Boss Guard): its exact shape (engine/boss-procedures.mjs).
+  if (op.options?.sourceZone !== undefined) { reasons.push(...hostCardMoveReasons(op)); return; }
   // Discarding the source item itself (a printed cost): its own shape.
   if (action === "discard" && op.target === "source") {
     if (only(op.options, ["origin", "destination", "reason"]).length || (op.options?.destination && op.options.destination !== "ownerDiscard")) reasons.push("discard source shape");
@@ -1020,11 +1080,22 @@ function cardMove(op, reasons, action) {
 
 // eventAttackFirstStrike: the first strike of the scene event's Attack (a Location's bonus, held for that Attack).
 const STRIKE_SCOPES = { currentAttackFirstStrike: "strike", nextAttackFirstStrikeThisYell: "nextAttack", incomingStrike: "strike", boundIncomingStrike: "strike", eventAttackFirstStrike: "eventAttack" };
+/** "Checked at the final combat calculation": a strike's own effects are judged as its numbers are worked out (the
+ * Reaction Window before it changes no equipment and no Boss Guard). */
+const FINAL_CHECK = "finalCombatCalculation";
 function strikeModifier(op, reasons, action) {
-  const extra = only(op.options, ["strike", "strikeOrdinals", "nativeEffect", "lockAtDeclaration", "scope", "consumeOnNextAttackEvenIfIneligible", "minimum", "floorFinalPower", "component"]);
+  // eventAttack: the Attack whose declaration this source heard (its first strike), held for that Attack.
+  // maximumFromSource: "at most +N from this rule per strike" (the source adds its amount once per strike).
+  // duration whileSourceIsFaceUpBossGuard: the host runs a Boss Guard's passive only while it is face up.
+  const extra = only(op.options, ["strike", "strikeOrdinals", "nativeEffect", "lockAtDeclaration", "scope", "consumeOnNextAttackEvenIfIneligible", "minimum", "floorFinalPower", "component", "check", "eventAttack", "maximumFromSource", "duration"]);
   if (extra.length) reasons.push(`${action} option ${extra.join(", ")}`);
   const options = op.options ?? {};
-  if (options.strike && options.strike !== "first") reasons.push(`${action} strike ${options.strike}`);
+  // A strike's effect lands on every strike it runs for: "each" names that, "first" the only strike of a one-strike Attack.
+  if (options.strike && !["first", "each"].includes(options.strike)) reasons.push(`${action} strike ${options.strike}`);
+  if (options.check !== undefined && options.check !== FINAL_CHECK) reasons.push(`${action} check ${options.check}`);
+  if (options.eventAttack !== undefined && (options.eventAttack !== true || op.target !== "opponent" || options.strike !== "first")) reasons.push(`${action} eventAttack shape`);
+  if (options.maximumFromSource !== undefined && !(Number.isInteger(options.maximumFromSource) && Math.abs(op.amount) <= options.maximumFromSource)) reasons.push(`${action} maximumFromSource`);
+  if (options.duration !== undefined && options.duration !== "whileSourceIsFaceUpBossGuard") reasons.push(`${action} duration ${options.duration}`);
   if (options.strikeOrdinals && JSON.stringify(options.strikeOrdinals) !== "[1]") reasons.push(`${action} strike ordinals`);
   if (options.scope && !STRIKE_SCOPES[options.scope]) reasons.push(`${action} scope ${options.scope}`);
   if (options.component && options.component !== "AttackPower") reasons.push(`${action} component ${options.component}`);
@@ -1061,7 +1132,9 @@ function inspectOp(op, reasons, { cost = false } = {}) {
   if (op.duration === "afterThisStrike" && op.action !== "applyStatus") reasons.push(`duration afterThisStrike on ${op.action}`);
   if (DURATION_SHAPES[op.duration] && !DURATION_SHAPES[op.duration](op)) reasons.push(`duration ${op.duration} on ${op.action} ${op.target ?? "self"}`);
   if (op.nativeEffect !== undefined && !NATIVE.has(op.nativeEffect) && NATIVE_LABEL[op.nativeEffect] !== op.action) reasons.push(`native effect ${op.nativeEffect}`);
-  if (op.options?.nativeEffect !== undefined && typeof op.options.nativeEffect === "string" && !NATIVE.has(op.options.nativeEffect)) reasons.push(`native effect ${op.options.nativeEffect}`);
+  // A host procedure or host move names its native effect as part of its exact shape (checked there).
+  const hostShape = Boolean(op.options?.procedure) || op.options?.sourceZone !== undefined;
+  if (!hostShape && op.options?.nativeEffect !== undefined && typeof op.options.nativeEffect === "string" && !NATIVE.has(op.options.nativeEffect)) reasons.push(`native effect ${op.options.nativeEffect}`);
   if (op.options && !Array.isArray(op.options) && typeof op.options.resolver === "string" && op.action !== "choice" && op.action !== "conditional") {
     const validate = op.action === "inspect" ? CARD_RESOLVERS[op.options.resolver] : null;
     if (!validate) { reasons.push(`resolver ${op.options.resolver}`); return; }
@@ -1505,6 +1578,8 @@ function step(run, task, queue) {
   switch (op.action) {
     case "conditional": {
       if (op.options?.procedure === "forgoNormalReversalFromThisBlock") { host.forgoBlockReversal(run); return null; }
+      // A Boss host procedure: the host performs it (one its own loops already perform needs nothing more).
+      if (op.options?.procedure) { host.performProcedure?.(run, op.options); return null; }
       const branch = [].concat((task.branchPass ?? true) ? op.then ?? [] : op.else ?? []);
       after([...branch.map((child) => ({ t: "op", op: child })), ...(op.limit && branch.length ? [{ t: "spend", op }] : [])]);
       return null;
@@ -1895,6 +1970,7 @@ function step(run, task, queue) {
       break;
     }
     case "removeStatus": {
+      if (!wholeAttackOnce(run, op)) return null;
       const subject = targetId(run, op.target);
       run.bindings.removed = { ...(run.bindings.removed ?? {}), [subject]: { ...(run.bindings.removed?.[subject] ?? {}), [op.status]: host.statusStacks(subject, op.status) } };
       const had = host.statusStacks(subject, op.status);
@@ -1909,12 +1985,14 @@ function step(run, task, queue) {
     case "gainFocus": if (amount > 0 && op.duration === "afterCombat" && run.ctx.attackCard) host.afterStrike(run, () => host.gainFocus(run, amount, { printed: false })); else if (amount < 0) { if (!host.spendFocus(run.actorId, -amount)) return null; } else host.gainFocus(run, amount, { printed: Boolean(op.options?.printed) }); break;
     case "heal": if (host.hp(run.actorId) > 0 || !(op.options?.cannotRevive || op.options?.revive === false || op.options?.consciousOriginalSourceOnly)) host.heal(run.actorId, amount); break;
     case "loseHP": {
+      if (!wholeAttackOnce(run, op)) return null;
       // Each opponent in turn; once a hit ends the match, the rest of the list is not touched.
       for (const id of targetIds(run, op.target)) { if (host.isOver?.()) break; host.loseHP(run, id, amount); }
       break;
     }
     case "modifyAttackPower": {
       if (op.options?.amountFormula !== undefined) { host.modifyAttackPower(run, op, formulaAmount(run, op.options), "strike"); break; }
+      if (op.options?.eventAttack) { host.modifyAttackPower(run, op, amount, "heardAttack"); break; }
       if (op.duration === "nextAttackThisTurnFirstStrike") { host.modifyAttackPower(run, op, amount, "nextAttackThisTurn"); break; }
       // A Reaction's change to the Attack it answers: nothing to change outside that Attack.
       if (op.duration === "boundPendingAttackFirstStrike" && !run.ctx.attackCard) break;
@@ -1928,6 +2006,8 @@ function step(run, task, queue) {
     case "destroySource": host.destroySource(run); break;
     case "discard": case "bottomDeck": {
       if (op.action === "discard" && op.target === "source") { host.discardSource(run); break; }
+      // A move from a host zone: what follows needs the card to have moved.
+      if (op.options?.sourceZone !== undefined) { if (!host.moveHostCard?.(run, op.options)) return null; after([].concat(op.then ?? []).map((child) => ({ t: "op", op: child }))); break; }
       const candidates = handCandidates(run, op);
       // The entire remaining hand: every card, and only when there are at least the printed minimum.
       if (op.options?.entireHand) {

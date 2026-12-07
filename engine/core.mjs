@@ -2130,6 +2130,8 @@ export class Game {
     this.activateCombos(attacker, "onAttackDeclared", card, zone, { context, isReversal: reversal });
     const afterCombos = context.attackPowerModifier ?? 0;
     this.characterEvent(attacker, "attackDeclared", { card, zone, context });
+    // Whether this Attack has Flow, for a ruleset that reads it (an optional seam the First Printing does not define).
+    this.attackFlowDecided?.(attacker, card, Boolean(flow || context.flow));
     const modifierAt = (stage) => stage.attackPowerModifier ?? 0;
     attackParts.add("Card", attackPower(card), { keep: true });
     attackParts.add("ATK", attacker.atk);

@@ -1,0 +1,441 @@
+// Today's Boss cards on the Second Printing Boss host (docs/second-printing-bosses-plan.md, step 2): one test per Boss
+// card that runs, so a later rewrite that breaks a card fails here. Each test plays the real card under test inside the
+// fixture Boss (tests/fixtures/second-printing-boss-fixture.mjs), which fills the rest of the ladder, and reads what the
+// card prints from the game: Attack Power, DEF, HP, statuses, the Boss Guard and the Arsenal. The engine never looks at
+// these IDs; the tests name them only to find the printed card.
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFileSync } from "node:fs";
+import { loadGameData } from "../engine/rules-loader.mjs";
+import { createSecondPrintingData } from "../engine/second-printing-game.mjs";
+import { SecondPrintingBossGame } from "../engine/second-printing-boss.mjs";
+import { BOSS_EVENTS, stageFits } from "../engine/boss-seat.mjs";
+import { MARK } from "../engine/boss-marks.mjs";
+import { baselinePolicy } from "../engine/policies.mjs";
+import { withFixtureBoss } from "./fixtures/second-printing-boss-fixture.mjs";
+
+const read = (file) => JSON.parse(readFileSync(new URL(`../content/editions/second-printing/${file}`, import.meta.url), "utf8"));
+const pack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json"), learnedCombos: read("learned-combos.json") };
+const coverage = read("coverage.json").cards;
+const base = await loadGameData();
+const LADDER = base.definition.modes.find((mode) => mode.id === "dojo-drama").boss;
+
+const dataFor = new Map();
+/** Second Printing data with the fixture Boss and these real Boss cards kept. */
+function dataKeeping(ids) {
+  const key = ids.join(",");
+  if (!dataFor.has(key)) dataFor.set(key, createSecondPrintingData(base, withFixtureBoss(pack, { size: LADDER.arsenal.size, keep: ids }).pack));
+  return dataFor.get(key);
+}
+
+/**
+ * A solo game with these real cards in it, no scene in play, a player who blocks nothing by DEF, and a Boss whose DEF
+ * stops nothing. The Boss is a real Profile among the cards, on a stage it fits, or else the fixture's Courier (whose
+ * only rule is "on Hit, Ink Blot"), so no other Boss Rule changes the numbers a test reads.
+ */
+function gameWith(ids, config = {}) {
+  const data = dataKeeping(ids);
+  const real = ids.map((id) => data.byId.get(id)).find((card) => card?.subtype === "Boss Profile");
+  const profile = real ?? data.cards.find((card) => card.name === "Fixture Courier");
+  const stagePlan = config.stagePlan ?? [LADDER.stages.find((entry) => stageFits(profile, entry)).id];
+  const game = new SecondPrintingBossGame(data, { seed: 5, mode: "dojo-drama", ...config, stagePlan, bossProfiles: stagePlan.map(() => profile.catalogId) });
+  game.locationDeck = []; game.locationDiscard = []; game.currentLocation = null;
+  const [player] = game.humans();
+  player.def = 0; game.boss.def = 0;
+  return { game, data, boss: game.boss, player };
+}
+const instance = (game, catalogId) => game.cardInstance(game.data.byId.get(catalogId));
+
+/** The Boss strikes the player with a Boss Attack (in its hand, as the Boss Turn plays it). */
+function bossStrikes(game, catalogId, { zone, defenseCard } = {}) {
+  const attack = instance(game, catalogId);
+  game.boss.hand.push(attack);
+  const [player] = game.humans();
+  if (defenseCard) player.hand.push(defenseCard);
+  return game.resolveAttack(game.boss, player, attack, { zone: zone ?? attack.zone, defenseCard });
+}
+/** A player Attack card (a plain starter, or a printed card) in the player's hand. */
+function playerAttack(game, catalogId = null) {
+  const card = catalogId ? instance(game, catalogId) : game.cardInstance(game.data.cards.find((entry) => entry.subtype === "Starter" && Number(entry.stats?.["Attack Power"]) > 0));
+  game.humans()[0].hand.push(card);
+  return card;
+}
+/** The player declares an Attack against the Boss (the sources hear it) and it resolves. */
+function playerStrikes(game, card, zone) {
+  const [player] = game.humans();
+  game.attackDeclared(player, game.boss, card, zone, false);
+  return game.resolveAttack(player, game.boss, card, { zone });
+}
+/** A Defense card the player can block with (a starter Defense). */
+const starterDefense = (game) => game.cardInstance(game.data.cards.find((card) => card.subtype === "Starter" && Number(card.stats?.Guard) > 0 && !game.data.secondPrinting.programs.get(card.catalogId)));
+/** A Boss Attack the fixture keeps with no Power rule of its own (a control strike). */
+const plainBossAttack = (game) => game.data.cards.find((card) => card.catalogId.startsWith("FIX-BAT")).catalogId;
+/** The Boss's Attack Power on a plain Boss Attack, beyond its own card: what Boss markers and rules add. */
+const bossBonus = (game) => { const id = plainBossAttack(game); return bossStrikes(game, id).attack - Number(game.data.byId.get(id).stats["Attack Power"]) - game.boss.atk; };
+const reveal = (game, ...cards) => { game.boss.deck = [instance(game, plainBossAttack(game)), ...cards.reverse()]; return game.revealUntilAttack(game.humans()[0]); };
+const startBossTurn = (game) => { game.bossTurn = { attacks: 0, firstTargetId: null }; game.beginBossTurn(); };
+const nextRound = (game) => { game.round += 1; };
+const guard = (game, catalogId) => { game.boss.guardCard = instance(game, catalogId); return game.boss.guardCard; };
+const fixtureGuard = (game, zone) => game.data.cards.find((card) => card.catalogId.startsWith("FIX-BDF") && card.zone === zone).catalogId;
+
+const COVERED = [];
+const covers = (id, title, body) => { COVERED.push(id); test(`${id}: ${title}`, body); };
+
+// ---- Boss Techniques ----
+covers("DDB-BTQ-CORE-001", "the next Boss Attack this Boss Turn gets +1, or +2 when the solo Final Boss is Enraged; not after the turn", () => {
+  const bonus = (enraged) => {
+    const { game, boss } = gameWith(["DDB-BTQ-CORE-001"], { stagePlan: ["final-boss"] });
+    if (enraged) boss.hp = game.stageRules().enrage.hpAtMost;
+    startBossTurn(game);
+    reveal(game, instance(game, "DDB-BTQ-CORE-001"));
+    return [bossBonus(game), bossBonus(game)];
+  };
+  assert.deepEqual(bonus(false), [1, 0], "+1 once, not stacked onto the turn's other Attacks");
+  assert.deepEqual(bonus(true), [2, 0]);
+  const { game } = gameWith(["DDB-BTQ-CORE-001"]);
+  startBossTurn(game); reveal(game, instance(game, "DDB-BTQ-CORE-001")); game.bossTurn = null;
+  assert.equal(bossBonus(game), 0, "the marker ends with the Boss Turn");
+});
+
+covers("DDB-BTQ-CORE-002", "the Boss heals 2, and 1 more by discarding its face-up Guard, capped at stage Max HP", () => {
+  const { game, boss } = gameWith(["DDB-BTQ-CORE-002"]);
+  boss.hp = boss.maxHp - 5;
+  const old = guard(game, fixtureGuard(game, "Mid"));
+  reveal(game, instance(game, "DDB-BTQ-CORE-002"));
+  assert.equal(boss.hp, boss.maxHp - 2);
+  assert.equal(boss.guardCard, null); assert.ok(boss.discard.includes(old));
+  reveal(game, instance(game, "DDB-BTQ-CORE-002"));
+  assert.equal(boss.hp, boss.maxHp, "capped at the stage's Max HP; no Guard, no extra heal");
+});
+
+covers("DDB-BTQ-CORE-003", "until Honor each player's next Attack against the Boss gets -1 if its printed Power is 3+; any Attack takes the mark", () => {
+  const heavy = (marked, { lightFirst = false } = {}) => {
+    const { game } = gameWith(["DDB-BTQ-CORE-003"]);
+    if (marked) reveal(game, instance(game, "DDB-BTQ-CORE-003"));
+    if (lightFirst) playerStrikes(game, playerAttack(game), "Mid");
+    return playerStrikes(game, playerAttack(game, "DDB-ATK-CORE-005"), "Low").attack;
+  };
+  assert.equal(heavy(true), heavy(false) - 1);
+  assert.equal(heavy(true, { lightFirst: true }), heavy(false, { lightFirst: true }), "an earlier light Attack took the mark");
+  const light = (marked) => { const { game } = gameWith(["DDB-BTQ-CORE-003"]); if (marked) reveal(game, instance(game, "DDB-BTQ-CORE-003")); return playerStrikes(game, playerAttack(game), "Mid").attack; };
+  assert.equal(light(true), light(false), "a light Attack is not changed");
+  const { game } = gameWith(["DDB-BTQ-CORE-003"]);
+  reveal(game, instance(game, "DDB-BTQ-CORE-003"));
+  playerStrikes(game, playerAttack(game), "Mid");
+  assert.equal(game.marks().filter((mark) => mark.kind === MARK.playerNextAttack).length, 0, "the light Attack took the mark");
+});
+
+covers("DDB-BTQ-CORE-004", "removes 1 Barrier from each active player fighter, if any", () => {
+  const { game, player } = gameWith(["DDB-BTQ-CORE-004"], { players: 2 });
+  const [, other] = game.humans();
+  game.giveStatus(player, "Barrier", 2);
+  reveal(game, instance(game, "DDB-BTQ-CORE-004"));
+  assert.equal(game.statusStacks(player, "Barrier"), 1);
+  assert.equal(game.statusStacks(other, "Barrier"), 0);
+});
+
+covers("DDB-BTQ-CORE-005", "until Honor the Boss gets +1 DEF and its Attacks -1 Power; copies do not stack", () => {
+  const { game, boss } = gameWith(["DDB-BTQ-CORE-005"]);
+  boss.def = 2;
+  reveal(game, instance(game, "DDB-BTQ-CORE-005"), instance(game, "DDB-BTQ-CORE-005"));
+  assert.equal(game.trainingCharacterDefense(boss), 3);
+  assert.equal(bossBonus(game), -1);
+  assert.equal(bossBonus(game), -1, "on every Boss Attack until Honor");
+  nextRound(game);
+  assert.equal(game.trainingCharacterDefense(boss), 2);
+  assert.equal(bossBonus(game), 0);
+});
+
+covers("DDB-BTQ-CORE-006", "the face-up Guard goes to the bottom of the Arsenal and Boss Attacks get +1 until Honor; no Guard, nothing", () => {
+  const { game, boss } = gameWith(["DDB-BTQ-CORE-006"]);
+  const old = guard(game, fixtureGuard(game, "High"));
+  reveal(game, instance(game, "DDB-BTQ-CORE-006"));
+  assert.equal(boss.guardCard, null);
+  assert.equal(boss.deck[0], old, "on the bottom (the deck draws from its end)");
+  assert.equal(bossBonus(game), 1);
+  const bare = gameWith(["DDB-BTQ-CORE-006"]).game;
+  reveal(bare, instance(bare, "DDB-BTQ-CORE-006"));
+  assert.equal(bossBonus(bare), 0);
+});
+
+// ---- Boss Defenses: Boss Guard plus one rider ----
+/** The player's Attack in the Guard's zone, Blocked by the Boss's DEF (no actual HP loss). */
+function blockedOnGuard(game, zone) { game.boss.def = 30; return playerStrikes(game, playerAttack(game), zone); }
+
+covers("DDB-BDF-CORE-001", "if the Attack it meets is Blocked, the next Boss Attack before Honor gets -1 on its first strike", () => {
+  const { game, boss } = gameWith(["DDB-BDF-CORE-001"]);
+  guard(game, "DDB-BDF-CORE-001");
+  assert.equal(blockedOnGuard(game, "High").damage, 0);
+  assert.ok(boss.discard.some((card) => card.catalogId === "DDB-BDF-CORE-001"), "the Guard is spent");
+  boss.def = 0;
+  assert.equal(bossBonus(game), -1);
+  assert.equal(bossBonus(game), 0, "first strike of the next Boss Attack only");
+  const other = gameWith(["DDB-BDF-CORE-001"]).game;
+  guard(other, "DDB-BDF-CORE-001");
+  blockedOnGuard(other, "Mid");
+  other.boss.def = 0;
+  assert.equal(bossBonus(other), 0, "an Attack in another zone does not meet it");
+});
+
+covers("DDB-BDF-CORE-002", "while it is the face-up Boss Guard, Boss Attacks get -1 Power", () => {
+  const { game, boss } = gameWith(["DDB-BDF-CORE-002"]);
+  guard(game, "DDB-BDF-CORE-002");
+  assert.equal(bossBonus(game), -1);
+  boss.guardCard = null;
+  assert.equal(bossBonus(game), 0);
+});
+
+covers("DDB-BDF-CORE-003", "if the Attack it meets is Blocked, its attacker loses 1 HP directly", () => {
+  const { game, player } = gameWith(["DDB-BDF-CORE-003"]);
+  guard(game, "DDB-BDF-CORE-003");
+  const hp = player.hp;
+  blockedOnGuard(game, "Mid");
+  assert.equal(player.hp, hp - 1);
+});
+
+covers("DDB-BDF-CORE-004", "a Kick it would meet gets -1 Power on its first strike; another Attack does not", () => {
+  const strike = (catalogId, withGuard) => { const { game } = gameWith(["DDB-BDF-CORE-004"]); if (withGuard) guard(game, "DDB-BDF-CORE-004"); const card = playerAttack(game, catalogId); game.attackDeclared(game.humans()[0], game.boss, card, "Low", false); return game.heardAttackPower(card); };
+  assert.equal(strike("DDB-ATK-CORE-005", true), -1, "a Low Kick");
+  assert.equal(strike("DDB-ATK-CORE-005", false), 0);
+  assert.equal(strike("DDB-ATK-PPR-001", true), 0, "a Punch, not a Kick");
+});
+
+covers("DDB-BDF-CORE-005", "if the Attack it meets is Blocked, remove 1 Barrier from its attacker", () => {
+  const { game, player } = gameWith(["DDB-BDF-CORE-005"]);
+  guard(game, "DDB-BDF-CORE-005");
+  game.giveStatus(player, "Barrier", 2);
+  blockedOnGuard(game, "Mid");
+  assert.equal(game.statusStacks(player, "Barrier"), 1);
+});
+
+covers("DDB-BDF-CORE-006", "if another Boss Defense replaces it while face up, the Boss heals 1, capped at stage Max HP", () => {
+  const { game, boss } = gameWith(["DDB-BDF-CORE-006"]);
+  boss.hp = boss.maxHp - 3;
+  guard(game, "DDB-BDF-CORE-006");
+  reveal(game, instance(game, fixtureGuard(game, "Low")));
+  assert.equal(boss.hp, boss.maxHp - 2);
+  reveal(game, instance(game, fixtureGuard(game, "Mid")));
+  assert.equal(boss.hp, boss.maxHp - 2, "only when it is the one replaced");
+});
+
+// ---- Boss Profiles ----
+covers("DDB-BPR-CORE-002", "each player's second Attack against the Boss each round gets -2 if declared in the zone of their first", () => {
+  const second = (firstZone, secondZone) => {
+    const { game } = gameWith(["DDB-BPR-CORE-002"]);
+    playerStrikes(game, playerAttack(game), firstZone);
+    const card = playerAttack(game);
+    game.attackDeclared(game.humans()[0], game.boss, card, secondZone, false);
+    return game.heardAttackPower(card);
+  };
+  assert.equal(second("Mid", "Mid"), -2);
+  assert.equal(second("Mid", "Low"), 0);
+  const { game } = gameWith(["DDB-BPR-CORE-002"]);
+  for (let count = 0; count < 2; count += 1) playerStrikes(game, playerAttack(game), "High");
+  const third = playerAttack(game); game.attackDeclared(game.humans()[0], game.boss, third, "High", false);
+  assert.equal(game.heardAttackPower(third), 0, "the third is not changed");
+  nextRound(game);
+  const fresh = playerAttack(game); game.attackDeclared(game.humans()[0], game.boss, fresh, "High", false);
+  assert.equal(game.heardAttackPower(fresh), 0, "a new round starts the count again");
+});
+
+covers("DDB-BPR-CORE-003", "the first Guard replacement each round arms +2 on the next Boss Attack; the first placement does not", () => {
+  const { game } = gameWith(["DDB-BPR-CORE-003"]);
+  reveal(game, instance(game, fixtureGuard(game, "Low")));
+  assert.equal(bossBonus(game), 0, "placing the first Guard does not qualify");
+  reveal(game, instance(game, fixtureGuard(game, "Mid")));
+  reveal(game, instance(game, fixtureGuard(game, "High")));
+  assert.equal(bossBonus(game), 2);
+  assert.equal(bossBonus(game), 0, "once per round, taken by one Attack");
+});
+
+covers("DDB-BPR-CORE-004", "once per player per round, a Flow Attack that Hits the Boss gives its attacker Wet Floor", () => {
+  const { game, player } = gameWith(["DDB-BPR-CORE-004"]);
+  const flowHit = (flow) => { player.nextAttackFlow = flow; player.nextAttackPower = 5; return playerStrikes(game, playerAttack(game), "Mid"); };
+  assert.ok(flowHit(false).damage > 0);
+  assert.equal(game.statusStacks(player, "Wet Floor"), 0, "not a Flow Attack");
+  flowHit(true);
+  assert.equal(game.statusStacks(player, "Wet Floor"), 1);
+  game.takeStatus(player, "Wet Floor");
+  flowHit(true);
+  assert.equal(game.statusStacks(player, "Wet Floor"), 0, "once per player per round");
+});
+
+covers("DDB-BPR-CORE-005", "after the team's third Attack card against the Boss each round resolves, that attacker gets Stapled (Mid)", () => {
+  const { game, player } = gameWith(["DDB-BPR-CORE-005"], { players: 2 });
+  const [, other] = game.humans();
+  const strike = (attacker) => {
+    const card = playerAttack(game);
+    game.humans()[0].hand.splice(game.humans()[0].hand.indexOf(card), 1); attacker.hand.push(card);
+    game.attackDeclared(attacker, game.boss, card, "Mid", false);
+    game.resolveAttack(attacker, game.boss, card, { zone: "Mid" });
+  };
+  strike(player); strike(other);
+  assert.equal(game.statusStacks(player, "Stapled") + game.statusStacks(other, "Stapled"), 0);
+  strike(player);
+  assert.equal(game.statusStacks(player, "Stapled"), 1, "the third, whoever's it is");
+  game.takeStatus(player, "Stapled");
+  strike(other); strike(other);
+  assert.equal(game.statusStacks(other, "Stapled"), 0, "once per round");
+});
+
+covers("DDB-BPR-CORE-006", "Boss Attacks get +1 against a fighter with at least 3 permanent Equipment cards", () => {
+  const { game, player } = gameWith(["DDB-BPR-CORE-006"]);
+  assert.equal(bossBonus(game), 0);
+  const gear = game.data.cards.filter((card) => card.subtype === "Gear").slice(0, 3).map((card) => game.cardInstance(card));
+  player.equipment.push(...gear); player.played.push(...gear);
+  assert.equal(bossBonus(game), 1);
+});
+
+covers("DDB-BPR-CORE-007", "Boss Attacks get +1 against a player who paid 5+ Focus for one Market purchase this round", () => {
+  const { game, player } = gameWith(["DDB-BPR-CORE-007"]);
+  const bought = game.data.cards.find((card) => card.subtype === "Kata");
+  game.sourcesHearEvent(BOSS_EVENTS.marketPurchase, { player, card: bought, paid: 4 });
+  assert.equal(bossBonus(game), 0);
+  game.sourcesHearEvent(BOSS_EVENTS.marketPurchase, { player, card: bought, paid: 5 });
+  assert.equal(bossBonus(game), 1);
+  assert.equal(bossBonus(game), 1, "every Boss Attack until Honor");
+  nextRound(game);
+  assert.equal(bossBonus(game), 0);
+});
+
+covers("DDB-BPR-CORE-008", "once per player per round, a Defense they played that Blocks a Boss Attack costs that fighter 1 Scorch", () => {
+  const { game, player } = gameWith(["DDB-BPR-CORE-008"]);
+  player.def = 30;
+  bossStrikes(game, plainBossAttack(game));
+  assert.equal(game.statusStacks(player, "Scorch"), 0, "Blocked without a Defense card");
+  bossStrikes(game, plainBossAttack(game), { defenseCard: starterDefense(game) });
+  assert.equal(game.statusStacks(player, "Scorch"), 1);
+  bossStrikes(game, plainBossAttack(game), { defenseCard: starterDefense(game) });
+  assert.equal(game.statusStacks(player, "Scorch"), 1, "once per player per round");
+});
+
+covers("DDB-BPR-CORE-009", "once per round, a player strike of 3+ actual HP damage costs the Boss 1 more HP and its face-up Guard", () => {
+  const { game, boss, player } = gameWith(["DDB-BPR-CORE-009"]);
+  guard(game, fixtureGuard(game, "High"));
+  player.nextAttackPower = 6;
+  const hp = boss.hp;
+  const result = playerStrikes(game, playerAttack(game), "Mid");
+  assert.ok(result.damage >= 3);
+  assert.equal(boss.hp, hp - result.damage - 1);
+  assert.equal(boss.guardCard, null);
+  player.nextAttackPower = 6;
+  const again = boss.hp;
+  const second = playerStrikes(game, playerAttack(game), "Mid");
+  assert.equal(boss.hp, again - second.damage, "once per round");
+});
+
+covers("DDB-BPR-CORE-010", "the first Boss Attack Blocked each round arms Piercing 2 on the next Boss Attack", () => {
+  const { game, player } = gameWith(["DDB-BPR-CORE-010"]);
+  player.def = 30;
+  const armed = () => game.marks().filter((mark) => mark.kind === MARK.nextBossAttackPiercing).map((mark) => mark.amount);
+  bossStrikes(game, plainBossAttack(game));
+  assert.deepEqual(armed(), [2]);
+  assert.deepEqual(game.bossAttackMarks(), { attackPowerModifier: 0, piercing: 2 }, "the next Boss Attack takes it");
+  bossStrikes(game, plainBossAttack(game));
+  assert.deepEqual(armed(), [], "the round's second Block arms nothing");
+  nextRound(game);
+  bossStrikes(game, plainBossAttack(game));
+  assert.deepEqual(armed(), [2], "a new round's first Block arms it again");
+});
+
+// ---- Boss Attacks ----
+const power = (game, catalogId, options) => bossStrikes(game, catalogId, options).attack;
+
+covers("DDB-BAT-CORE-004", "+2 on declaration if the target's controller holds at least 6 cards", () => {
+  const { game, player } = gameWith(["DDB-BAT-CORE-004"]);
+  player.hand = [];
+  const low = power(game, "DDB-BAT-CORE-004");
+  player.hand = Array.from({ length: 6 }, () => starterDefense(game));
+  assert.equal(power(game, "DDB-BAT-CORE-004"), low + 2);
+});
+
+covers("DDB-BAT-CORE-005", "+1 if the face-up Guard protects High; afterwards the face-up Guard is discarded", () => {
+  const { game, boss } = gameWith(["DDB-BAT-CORE-005"]);
+  guard(game, fixtureGuard(game, "Mid"));
+  const plain = power(game, "DDB-BAT-CORE-005");
+  assert.equal(boss.guardCard, null, "discarded after the strike");
+  guard(game, fixtureGuard(game, "High"));
+  assert.equal(power(game, "DDB-BAT-CORE-005"), plain + 1);
+});
+
+covers("DDB-BAT-CORE-007", "on Hit, the target gets Denied", () => {
+  const { game, player } = gameWith(["DDB-BAT-CORE-007"]);
+  assert.ok(bossStrikes(game, "DDB-BAT-CORE-007").damage > 0);
+  assert.equal(game.statusStacks(player, "Denied"), 1);
+});
+
+covers("DDB-BAT-CORE-011", "+2 on declaration if the target's controller has spent Tempo this round", () => {
+  const { game, player } = gameWith(["DDB-BAT-CORE-011"]);
+  player.tempo = true;
+  const fresh = power(game, "DDB-BAT-CORE-011");
+  player.tempo = false;
+  assert.equal(power(game, "DDB-BAT-CORE-011"), fresh + 2);
+});
+
+covers("DDB-BAT-CORE-013", "+2 on declaration if the target's controller has not begun a turn this round", () => {
+  const { game, boss, player } = gameWith(["DDB-BAT-CORE-013"]);
+  game.phase = "Yell";
+  game.turnOrder = [player.id, boss.id]; game.turnOrderPosition = 1;
+  const begun = power(game, "DDB-BAT-CORE-013");
+  game.turnOrder = [boss.id, player.id]; game.turnOrderPosition = 0;
+  assert.equal(power(game, "DDB-BAT-CORE-013"), begun + 2);
+});
+
+covers("DDB-BAT-CORE-015", "+2 if the previous Boss Attack this Boss Turn was declared High, otherwise Piercing 1", () => {
+  const strike = (previous) => {
+    const { game } = gameWith(["DDB-BAT-CORE-015"]);
+    startBossTurn(game); game.bossTurn.zones = previous;
+    let declared = null;
+    const apply = game.applyCardEffects.bind(game);
+    game.applyCardEffects = (player, card, trigger, context) => { const result = apply(player, card, trigger, context); if (trigger === "onAttackDeclared" && card.catalogId === "DDB-BAT-CORE-015") declared = result; return result; };
+    return { attack: power(game, "DDB-BAT-CORE-015"), piercing: declared.piercing ?? 0 };
+  };
+  const high = strike(["High"]); const other = strike(["Mid"]); const first = strike([]);
+  assert.equal(high.attack, other.attack + 2);
+  assert.equal(high.piercing, 0);
+  assert.equal(other.piercing, 1);
+  assert.deepEqual(first, other, "the turn's first Attack has no previous one");
+});
+
+covers("DDB-BAT-CORE-016", "after it resolves the Boss gets -1 DEF until Honor (minimum 0), not stacked across copies", () => {
+  const { game, boss } = gameWith(["DDB-BAT-CORE-016"]);
+  boss.def = 1;
+  bossStrikes(game, "DDB-BAT-CORE-016"); bossStrikes(game, "DDB-BAT-CORE-016");
+  assert.equal(game.trainingCharacterDefense(boss), 0);
+  boss.def = 0;
+  assert.equal(game.trainingCharacterDefense(boss), 0, "never below 0");
+  nextRound(game); boss.def = 1;
+  assert.equal(game.trainingCharacterDefense(boss), 1);
+});
+
+covers("DDB-BAT-CORE-018", "on Hit, the target gets Paper Cut", () => {
+  const { game, player } = gameWith(["DDB-BAT-CORE-018"]);
+  bossStrikes(game, "DDB-BAT-CORE-018");
+  assert.equal(game.statusStacks(player, "Paper Cut"), 1);
+});
+
+covers("DDB-BAT-CORE-019", "if it is Blocked, the Boss loses 1 HP directly", () => {
+  const { game, boss, player } = gameWith(["DDB-BAT-CORE-019"]);
+  const hp = boss.hp;
+  bossStrikes(game, "DDB-BAT-CORE-019");
+  assert.equal(boss.hp, hp, "a Hit costs the Boss nothing");
+  player.def = 30;
+  bossStrikes(game, "DDB-BAT-CORE-019", { defenseCard: starterDefense(game) });
+  assert.equal(boss.hp, hp - 1);
+});
+
+test("seeded games with every running real Boss card (fixture Attacks fill the Arsenal) play to a finish, invariants clean", () => {
+  const running = coverage.filter((card) => card.type.startsWith("Boss") && card.type !== "Boss Stage" && card.status === "runs").map((card) => card.catalogId);
+  const data = createSecondPrintingData(base, withFixtureBoss(pack, { size: LADDER.arsenal.size, keep: running, attacksOnly: true }).pack);
+  for (const players of [1, 2]) {
+    const result = new SecondPrintingBossGame(data, { seed: 9, mode: "dojo-drama", players }).run({ policy: baselinePolicy, maxSteps: 100000 });
+    assert.notEqual(result.winner, null);
+    assert.deepEqual(result.invariantFailures ?? [], []);
+  }
+});
+
+test("every Boss card this test file covers runs; the ones it does not still say why", () => {
+  const boss = coverage.filter((card) => card.type.startsWith("Boss"));
+  for (const id of COVERED) assert.equal(boss.find((card) => card.catalogId === id)?.status, "runs", id);
+  for (const card of boss.filter((entry) => entry.status !== "runs")) assert.ok(card.blockers.length > 0, card.catalogId);
+});

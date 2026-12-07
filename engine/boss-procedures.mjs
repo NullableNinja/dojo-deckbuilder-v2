@@ -1,10 +1,21 @@
-// Boss host procedures (docs/second-printing-bosses-plan.md, step 1): the parts of a Boss card's program that the Boss
-// host performs itself. A program names one with `options.procedure`; the interpreter (engine/effect-program.mjs)
-// accepts it only in exactly the shape checked here and runs nothing for it, because the host does the work:
-//   retainedCoreBossStage         a Stage card's numbers (HP, Attack bonus, Attacks, Enrage, KO XP, victory heal);
-//   resumeScenarioArsenalReveal   a Boss Technique's "continue revealing" (the host's reveal loop goes on);
-//   coreBossGuardDamageReduction  a Boss Defense's Boss Guard: "reduce damage from the next <zone> Attack by up to N".
-// The readers below give the host those numbers from the card's own program. Nothing here knows a card's name or ID.
+// Boss host procedures (docs/second-printing-bosses-plan.md, steps 1 and 2): the parts of a Boss card's program that the
+// Boss host performs itself. A program names one with `options.procedure`; the interpreter (engine/effect-program.mjs)
+// accepts it only in exactly the shape checked here and hands it to the host (`host.performProcedure`), which does the
+// work. The ones the host's own loops already perform (the stage, the reveal loop, Boss Guard) need nothing more.
+//   retainedCoreBossStage                   a Stage card's numbers (HP, Attack bonus, Attacks, Enrage, KO XP, victory heal);
+//   resumeScenarioArsenalReveal             a Boss Technique's "continue revealing" (the host's reveal loop goes on);
+//   coreBossGuardDamageReduction            a Boss Defense's Boss Guard: "reduce damage from the next <zone> Attack by up to N";
+//   discardFaceUpBossGuard                  the face-up Boss Guard goes to the Arsenal discard (no replacement event);
+//   armNextBossAttackPower / ...Piercing    the next Boss Attack's first strike gets +N Power / Piercing N;
+//   modifyBossProfileDEF                    the Boss's DEF changes until the next Honor (minimum 0);
+//   twoSidedInspectionScreen                the Boss's DEF and every Boss Attack's Power change until the next Honor;
+//   returnRouteBossAttackPower              every Boss Attack's Power changes until the next Honor, if the Guard moved;
+//   markEachPlayerNextAttackAgainstBoss     each player's next Attack against the Boss is marked (a Power change);
+//   removeBarrierFromEachActivePlayerFighter  Barrier comes off each active player fighter;
+//   flagEventPlayerUntilHonor               the event's player carries a named flag until the next Honor.
+// "Until the next Honor", "replace the same card's marker" and "consumed by the next Boss Attack" are the host's marker
+// ledger (engine/boss-marks.mjs). The readers below give the host its numbers from the card's own program. Nothing here
+// knows a card's name or ID.
 
 const ZONES = ["High", "Mid", "Low"];
 const isWhole = (value, min = 0, max = Infinity) => Number.isInteger(value) && value >= min && value <= max;
@@ -63,21 +74,75 @@ function guardProcedure(op) {
   return op.trigger === "onPlay" && isWhole(reduction, 0, 10) && ZONES.includes(zone) && sameJson(Object.entries(rules).sort(), Object.entries(GUARD_RULES).sort());
 }
 
+/**
+ * A procedure printed in exactly these options (besides `procedure`, `automatic` and `descriptiveOnly`): `required`
+ * maps each option to its value or a test of it; `optional` the same for options a card may leave out.
+ */
+function exactly(required, optional = {}) {
+  const accepts = (expected, value) => typeof expected === "function" ? expected(value) : sameJson(expected, value);
+  return (op) => {
+    const { procedure: _name, ...options } = op.options;
+    if (!describes(options) || op.then || op.else || op.conditions?.length) return false;
+    const keys = Object.keys(options).filter((key) => !(key in DESCRIPTIVE));
+    return Object.keys(required).every((key) => key in options && accepts(required[key], options[key]))
+      && keys.every((key) => key in required || (key in optional && accepts(optional[key], options[key])));
+  };
+}
+const power = (value) => isWhole(Math.abs(value), 1, 5);
+/** "This does not stack with itself": a new marker replaces the same card's old one. */
+const OWN_MARKER = "replaceSameCatalogMarker";
+/** "Until the next Honor", or for a Technique "this Boss Turn". */
+const UNTIL = (value) => ["nextHonor", "currentBossTurnEnd"].includes(value);
+const NEXT_BOSS_ATTACK = { stacking: OWN_MARKER, strike: "first", consume: "nextBossAttackDeclaration", expires: UNTIL };
+
+const discardGuard = exactly({ reason: "directRemoval" }, { evenAtFullHP: true, ifPresent: true, beforeNormalReversal: true });
+const armPower = exactly({ ...NEXT_BOSS_ATTACK, amount: power });
+const armPiercing = exactly({ ...NEXT_BOSS_ATTACK, amount: (value) => isWhole(value, 1, 5), nativeEffect: "combat.piercing" });
+const bossDefense = exactly({ stacking: OWN_MARKER, nativeEffect: "combat.modifyDefense", amount: power, floor: 0, expires: "nextHonor", beforeNormalReversal: true, affectsBossGuardReduction: false });
+const playerMark = exactly({ stacking: OWN_MARKER, check: "numericPrintedPowerUsedAfterSubstitution", threshold: (value) => isWhole(value, 0, 10), powerDelta: power, strike: "first",
+  consumeOnAnyAttackAgainstBoss: true, expires: "nextHonor", targetScope: "eachEligiblePlayerController" });
+const barrierOff = exactly({ amount: (value) => isWhole(value, 1, 5), ifPresent: true, benchesExcluded: true, notDamage: true, opensDefenseWindow: false });
+const inspectionScreen = exactly({ stacking: OWN_MARKER, defDelta: power, attackPowerDelta: power, attackStrikes: "each", expires: "nextHonor", components: ["BossProfileDEF", "BossAttackPower"], neverArmorOrBossGuard: true });
+const returnRoute = exactly({ stacking: OWN_MARKER, amount: power, strike: "each", expires: "nextHonor", requireActualGuardMove: true });
+const flagPlayer = exactly({ stacking: OWN_MARKER, flag: isText, expires: "nextHonor", scope: "player" });
+
 /** The host procedures, each a check of the exact shape a card may print it in. */
 export const BOSS_PROCEDURES = Object.freeze({
   retainedCoreBossStage: stageProcedure,
   resumeScenarioArsenalReveal: resumeProcedure,
   coreBossGuardDamageReduction: guardProcedure,
+  discardFaceUpBossGuard: discardGuard,
+  armNextBossAttackPower: armPower,
+  armNextBossAttackPiercing: armPiercing,
+  modifyBossProfileDEF: bossDefense,
+  markEachPlayerNextAttackAgainstBoss: playerMark,
+  removeBarrierFromEachActivePlayerFighter: barrierOff,
+  twoSidedInspectionScreen: inspectionScreen,
+  returnRouteBossAttackPower: returnRoute,
+  flagEventPlayerUntilHonor: flagPlayer,
 });
 
-/** The Profile triggers the Second Printing Boss host runs (engine/second-printing-boss.mjs): its own strikes'
- * passive and declaration effects, every resolved strike's onHit or onBlock, and afterResolve for every Boss seat event. */
+/**
+ * Card moves the host performs for a program ("put the face-up Boss Guard on the bottom of the Boss Arsenal"): a
+ * bottomDeck whose options name a host zone, checked to the exact shape. The move is the host's; the then-branch reads
+ * whether it happened.
+ */
+const GUARD_TO_ARSENAL_BOTTOM = { sourceZone: "faceUpBossGuard", destination: "scenarioArsenalBottom", cardInstance: "actualWaitingBossDefense", noShuffle: true, countsAsReplacement: false, nativeEffect: "core.moveCard" };
+export function hostCardMoveReasons(op) {
+  const exact = op.action === "bottomDeck" && (op.target ?? "self") === "self" && op.amount === 1 && sameJson(Object.entries(op.options).sort(), Object.entries(GUARD_TO_ARSENAL_BOTTOM).sort());
+  return exact ? [] : [`${op.action} host move ${op.options.sourceZone}`];
+}
+
+/** The triggers the Second Printing Boss host runs for the Boss's ongoing sources, its Profile and its Boss Guard
+ * (engine/second-printing-boss.mjs): its own strikes' passive and declaration effects, every other Attack's declaration,
+ * every resolved strike's onHit or onBlock, and afterResolve for every Boss seat event. */
 export const BOSS_PROFILE_TRIGGERS = Object.freeze(["passive", "onAttackDeclared", "onHit", "onBlock", "afterResolve"]);
 
 /** Of each Boss piece (Boss Attacks excepted: they strike like any Attack), the top-level operations the host runs. */
 const HOST_RUNS = {
   "Boss Stage": (op) => op.options?.procedure === "retainedCoreBossStage",
-  "Boss Defense": (op) => op.options?.procedure === "coreBossGuardDamageReduction",
+  // Its Boss Guard when placed, and its riders as one of the Boss's ongoing sources.
+  "Boss Defense": (op) => op.trigger === "onPlay" ? op.options?.procedure === "coreBossGuardDamageReduction" : BOSS_PROFILE_TRIGGERS.includes(op.trigger),
   "Boss Technique": (op) => op.trigger === "onPlay" || op.options?.procedure === "resumeScenarioArsenalReveal",
   "Boss Profile": (op) => BOSS_PROFILE_TRIGGERS.includes(op.trigger),
 };
