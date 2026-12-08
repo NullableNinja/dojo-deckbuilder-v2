@@ -6,11 +6,8 @@
   },
   "includedFiles": [
     "redesign/art-production/RESUME-NEXT-CHAT.md",
-    "redesign/art-production/forge-poses-25/HANDOFF.md",
-    "redesign/art-production/forge-poses-25/production.json",
-    "redesign/art-production/reviews/recovery-card-art-09/handoff.json",
-    "redesign/art-production/reviews/recovery-card-art-09/inspected-detail-notes.json",
-    "redesign/art-production/reviews/recovery-card-art-09/results.json"
+    "redesign/art-production/inspections/resumed-targeted-corrections/HANDOFF.md",
+    "redesign/art-production/reviews/recovery-card-art-09/HANDOFF.md"
   ],
   "publishedEdition": false,
   "continuation": "redesign/art-production/CONTINUE-LATEST.md"
