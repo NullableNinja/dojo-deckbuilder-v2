@@ -5,6 +5,16 @@
       "name": "Alice",
       "poses": [
         {
+          "id": "back-kick",
+          "name": "Backward heel kick",
+          "box": [
+            0.18,
+            0.045,
+            0.874,
+            0.958
+          ]
+        },
+        {
           "id": "backfist-outward",
           "name": "Outward backfist",
           "box": [
@@ -75,6 +85,16 @@
           ]
         },
         {
+          "id": "duck-weave",
+          "name": "Forward duck and weave",
+          "box": [
+            0.223,
+            0.323,
+            0.734,
+            0.901
+          ]
+        },
+        {
           "id": "elbow-horizontal",
           "name": "Horizontal elbow strike",
           "box": [
@@ -92,6 +112,16 @@
             0.036,
             0.711,
             0.967
+          ]
+        },
+        {
+          "id": "elbow-rising",
+          "name": "Rising elbow",
+          "box": [
+            0.283,
+            0.035,
+            0.715,
+            0.969
           ]
         },
         {
@@ -125,6 +155,26 @@
           ]
         },
         {
+          "id": "hands-on-hips",
+          "name": "Confident hands on hips",
+          "box": [
+            0.311,
+            0.035,
+            0.668,
+            0.965
+          ]
+        },
+        {
+          "id": "heel-drop",
+          "name": "Heel-drop chamber",
+          "box": [
+            0.303,
+            0.033,
+            0.695,
+            0.96
+          ]
+        },
+        {
           "id": "hit-high",
           "name": "Taking a high hit",
           "box": [
@@ -152,6 +202,16 @@
             0.04,
             0.674,
             0.964
+          ]
+        },
+        {
+          "id": "hook-body",
+          "name": "Short body hook",
+          "box": [
+            0.264,
+            0.033,
+            0.712,
+            0.962
           ]
         },
         {
@@ -235,6 +295,36 @@
           ]
         },
         {
+          "id": "parry-inside",
+          "name": "Inside body parry",
+          "box": [
+            0.354,
+            0.075,
+            0.622,
+            0.931
+          ]
+        },
+        {
+          "id": "parry-outside",
+          "name": "Outside high parry",
+          "box": [
+            0.38,
+            0.071,
+            0.617,
+            0.929
+          ]
+        },
+        {
+          "id": "pivot-rear-guard",
+          "name": "Rear-quarter pivot guard",
+          "box": [
+            0.285,
+            0.04,
+            0.678,
+            0.955
+          ]
+        },
+        {
           "id": "punch-high",
           "name": "High straight punch",
           "box": [
@@ -275,6 +365,86 @@
           ]
         },
         {
+          "id": "roll-tuck",
+          "name": "Compact rolling tuck",
+          "box": [
+            0.182,
+            0.491,
+            0.466,
+            0.915
+          ]
+        },
+        {
+          "id": "roundhouse-mid",
+          "name": "Mid roundhouse kick",
+          "box": [
+            0.242,
+            0.038,
+            0.814,
+            0.962
+          ]
+        },
+        {
+          "id": "seated-guard",
+          "name": "Seated guard",
+          "box": [
+            0.207,
+            0.306,
+            0.797,
+            0.957
+          ]
+        },
+        {
+          "id": "shin-check",
+          "name": "Controlled shin check",
+          "box": [
+            0.348,
+            0.031,
+            0.688,
+            0.957
+          ]
+        },
+        {
+          "id": "shoulder-check",
+          "name": "Shoulder check",
+          "box": [
+            0.307,
+            0.099,
+            0.674,
+            0.938
+          ]
+        },
+        {
+          "id": "side-kick-chamber",
+          "name": "Side-kick chamber",
+          "box": [
+            0.32,
+            0.035,
+            0.65,
+            0.962
+          ]
+        },
+        {
+          "id": "sidestep-guard",
+          "name": "Cross-step guard",
+          "box": [
+            0.362,
+            0.056,
+            0.616,
+            0.955
+          ]
+        },
+        {
+          "id": "standing-salute",
+          "name": "Standing martial salute",
+          "box": [
+            0.353,
+            0.035,
+            0.59,
+            0.958
+          ]
+        },
+        {
           "id": "uppercut",
           "name": "Uppercut",
           "box": [
@@ -289,6 +459,16 @@
     "bob": {
       "name": "Bob",
       "poses": [
+        {
+          "id": "back-kick",
+          "name": "Backward heel kick",
+          "box": [
+            0.132,
+            0.047,
+            0.866,
+            0.953
+          ]
+        },
         {
           "id": "backfist-outward",
           "name": "Outward backfist",
@@ -350,6 +530,26 @@
           ]
         },
         {
+          "id": "double-palm-push",
+          "name": "Two-palm push",
+          "box": [
+            0.151,
+            0.033,
+            0.763,
+            0.964
+          ]
+        },
+        {
+          "id": "duck-weave",
+          "name": "Forward duck and weave",
+          "box": [
+            0.096,
+            0.125,
+            0.872,
+            0.903
+          ]
+        },
+        {
           "id": "elbow-horizontal",
           "name": "Horizontal elbow strike",
           "box": [
@@ -367,6 +567,16 @@
             0.056,
             0.753,
             0.943
+          ]
+        },
+        {
+          "id": "elbow-rising",
+          "name": "Rising elbow",
+          "box": [
+            0.25,
+            0.033,
+            0.74,
+            0.972
           ]
         },
         {
@@ -400,6 +610,26 @@
           ]
         },
         {
+          "id": "hands-on-hips",
+          "name": "Confident hands on hips",
+          "box": [
+            0.238,
+            0.042,
+            0.719,
+            0.958
+          ]
+        },
+        {
+          "id": "heel-drop",
+          "name": "Heel-drop chamber",
+          "box": [
+            0.232,
+            0.038,
+            0.783,
+            0.962
+          ]
+        },
+        {
           "id": "hit-high",
           "name": "Taking a high hit",
           "box": [
@@ -426,6 +656,16 @@
             0.276,
             0.052,
             0.697,
+            0.955
+          ]
+        },
+        {
+          "id": "hook-body",
+          "name": "Short body hook",
+          "box": [
+            0.208,
+            0.049,
+            0.738,
             0.955
           ]
         },
@@ -510,6 +750,36 @@
           ]
         },
         {
+          "id": "parry-inside",
+          "name": "Inside body parry",
+          "box": [
+            0.254,
+            0.042,
+            0.717,
+            0.951
+          ]
+        },
+        {
+          "id": "parry-outside",
+          "name": "Outside high parry",
+          "box": [
+            0.279,
+            0.043,
+            0.674,
+            0.958
+          ]
+        },
+        {
+          "id": "pivot-rear-guard",
+          "name": "Rear-quarter pivot guard",
+          "box": [
+            0.259,
+            0.038,
+            0.716,
+            0.965
+          ]
+        },
+        {
           "id": "punch-high",
           "name": "High straight punch",
           "box": [
@@ -550,6 +820,86 @@
           ]
         },
         {
+          "id": "roll-tuck",
+          "name": "Compact rolling tuck",
+          "box": [
+            0.284,
+            0.347,
+            0.716,
+            0.917
+          ]
+        },
+        {
+          "id": "roundhouse-mid",
+          "name": "Mid roundhouse kick",
+          "box": [
+            0.142,
+            0.036,
+            0.848,
+            0.958
+          ]
+        },
+        {
+          "id": "seated-guard",
+          "name": "Seated guard",
+          "box": [
+            0.085,
+            0.203,
+            0.859,
+            0.932
+          ]
+        },
+        {
+          "id": "shin-check",
+          "name": "Controlled shin check",
+          "box": [
+            0.267,
+            0.033,
+            0.802,
+            0.962
+          ]
+        },
+        {
+          "id": "shoulder-check",
+          "name": "Shoulder check",
+          "box": [
+            0.199,
+            0.066,
+            0.741,
+            0.943
+          ]
+        },
+        {
+          "id": "side-kick-chamber",
+          "name": "Side-kick chamber",
+          "box": [
+            0.27,
+            0.035,
+            0.706,
+            0.965
+          ]
+        },
+        {
+          "id": "sidestep-guard",
+          "name": "Cross-step guard",
+          "box": [
+            0.297,
+            0.038,
+            0.715,
+            0.965
+          ]
+        },
+        {
+          "id": "standing-salute",
+          "name": "Standing martial salute",
+          "box": [
+            0.323,
+            0.036,
+            0.661,
+            0.962
+          ]
+        },
+        {
           "id": "uppercut",
           "name": "Uppercut",
           "box": [
@@ -572,6 +922,16 @@
             0.036,
             0.617,
             0.964
+          ]
+        },
+        {
+          "id": "base-corner-rock",
+          "name": "Corner-balanced stand",
+          "box": [
+            0.307,
+            0.062,
+            0.681,
+            0.957
           ]
         },
         {
@@ -635,6 +995,26 @@
           ]
         },
         {
+          "id": "diagonal-tip",
+          "name": "Diagonal tipping target",
+          "box": [
+            0.258,
+            0.064,
+            0.841,
+            0.962
+          ]
+        },
+        {
+          "id": "edge-on-recoil",
+          "name": "Edge-on target recoil",
+          "box": [
+            0.368,
+            0.059,
+            0.594,
+            0.962
+          ]
+        },
+        {
           "id": "fallen",
           "name": "Toppled target",
           "box": [
@@ -645,6 +1025,56 @@
           ]
         },
         {
+          "id": "fallen-face-down-quarter",
+          "name": "Front-quarter topple",
+          "box": [
+            0.128,
+            0.082,
+            0.885,
+            0.931
+          ]
+        },
+        {
+          "id": "fallen-face-up",
+          "name": "Face-up topple",
+          "box": [
+            0.057,
+            0.163,
+            0.953,
+            0.858
+          ]
+        },
+        {
+          "id": "fold-over-base",
+          "name": "Folded over base",
+          "box": [
+            0.22,
+            0.085,
+            0.776,
+            0.931
+          ]
+        },
+        {
+          "id": "folded-flat-sprawl",
+          "name": "Zigzag sprawl",
+          "box": [
+            0.117,
+            0.113,
+            0.911,
+            0.92
+          ]
+        },
+        {
+          "id": "head-corner-buckle",
+          "name": "Buckled head corner",
+          "box": [
+            0.352,
+            0.064,
+            0.616,
+            0.964
+          ]
+        },
+        {
           "id": "head-nod",
           "name": "Head-stack nod",
           "box": [
@@ -652,6 +1082,16 @@
             0.049,
             0.616,
             0.964
+          ]
+        },
+        {
+          "id": "head-roll-tilt",
+          "name": "Head-stack side tilt",
+          "box": [
+            0.354,
+            0.052,
+            0.646,
+            0.957
           ]
         },
         {
@@ -695,6 +1135,16 @@
           ]
         },
         {
+          "id": "hourglass-pleats",
+          "name": "Hourglass pleat recoil",
+          "box": [
+            0.339,
+            0.056,
+            0.625,
+            0.953
+          ]
+        },
+        {
           "id": "lateral-shear",
           "name": "Sideways shear reaction",
           "box": [
@@ -702,6 +1152,16 @@
             0.056,
             0.617,
             0.964
+          ]
+        },
+        {
+          "id": "lower-pleat-fan",
+          "name": "Lower pleat fan",
+          "box": [
+            0.294,
+            0.05,
+            0.673,
+            0.958
           ]
         },
         {
@@ -725,6 +1185,16 @@
           ]
         },
         {
+          "id": "rebound-overshoot",
+          "name": "Rebound overshoot",
+          "box": [
+            0.35,
+            0.043,
+            0.69,
+            0.962
+          ]
+        },
+        {
           "id": "recover",
           "name": "Springing upright",
           "box": [
@@ -732,6 +1202,26 @@
             0.057,
             0.673,
             0.941
+          ]
+        },
+        {
+          "id": "recovery-accordion-push",
+          "name": "Accordion recovery push",
+          "box": [
+            0.346,
+            0.033,
+            0.654,
+            0.951
+          ]
+        },
+        {
+          "id": "split-compression",
+          "name": "Split compression rebound",
+          "box": [
+            0.339,
+            0.052,
+            0.638,
+            0.964
           ]
         },
         {
@@ -745,12 +1235,42 @@
           ]
         },
         {
+          "id": "torso-corkscrew",
+          "name": "Corkscrew torso compression",
+          "box": [
+            0.355,
+            0.066,
+            0.612,
+            0.953
+          ]
+        },
+        {
+          "id": "torso-v-fold",
+          "name": "Deep V torso fold",
+          "box": [
+            0.35,
+            0.059,
+            0.667,
+            0.938
+          ]
+        },
+        {
           "id": "uniform-squash",
           "name": "Uniform accordion squash",
           "box": [
             0.349,
             0.26,
             0.622,
+            0.964
+          ]
+        },
+        {
+          "id": "upper-pleat-slump",
+          "name": "Upper pleat slump",
+          "box": [
+            0.344,
+            0.059,
+            0.621,
             0.964
           ]
         },
@@ -769,6 +1289,16 @@
     "form": {
       "name": "Anonymous form",
       "poses": [
+        {
+          "id": "back-kick",
+          "name": "Backward heel kick",
+          "box": [
+            0.186,
+            0.075,
+            0.832,
+            0.922
+          ]
+        },
         {
           "id": "backfist-outward",
           "name": "Outward backfist",
@@ -830,6 +1360,26 @@
           ]
         },
         {
+          "id": "double-palm-push",
+          "name": "Two-palm push",
+          "box": [
+            0.31,
+            0.031,
+            0.738,
+            0.958
+          ]
+        },
+        {
+          "id": "duck-weave",
+          "name": "Forward duck and weave",
+          "box": [
+            0.253,
+            0.413,
+            0.701,
+            0.934
+          ]
+        },
+        {
           "id": "elbow-horizontal",
           "name": "Horizontal elbow strike",
           "box": [
@@ -837,6 +1387,26 @@
             0.038,
             0.69,
             0.95
+          ]
+        },
+        {
+          "id": "elbow-rear",
+          "name": "Rear elbow check",
+          "box": [
+            0.263,
+            0.038,
+            0.708,
+            0.962
+          ]
+        },
+        {
+          "id": "elbow-rising",
+          "name": "Rising elbow",
+          "box": [
+            0.263,
+            0.036,
+            0.706,
+            0.957
           ]
         },
         {
@@ -870,6 +1440,26 @@
           ]
         },
         {
+          "id": "hands-on-hips",
+          "name": "Confident hands on hips",
+          "box": [
+            0.329,
+            0.099,
+            0.655,
+            0.918
+          ]
+        },
+        {
+          "id": "heel-drop",
+          "name": "Heel-drop chamber",
+          "box": [
+            0.323,
+            0.095,
+            0.665,
+            0.905
+          ]
+        },
+        {
           "id": "hit-high",
           "name": "Taking a high hit",
           "box": [
@@ -897,6 +1487,16 @@
             0.078,
             0.661,
             0.932
+          ]
+        },
+        {
+          "id": "hook-body",
+          "name": "Short body hook",
+          "box": [
+            0.272,
+            0.031,
+            0.647,
+            0.953
           ]
         },
         {
@@ -950,6 +1550,16 @@
           ]
         },
         {
+          "id": "knifehand-out",
+          "name": "Outward knifehand",
+          "box": [
+            0.266,
+            0.035,
+            0.784,
+            0.962
+          ]
+        },
+        {
           "id": "lunge",
           "name": "Forward lunge",
           "box": [
@@ -967,6 +1577,36 @@
             0.059,
             0.724,
             0.934
+          ]
+        },
+        {
+          "id": "parry-inside",
+          "name": "Inside body parry",
+          "box": [
+            0.37,
+            0.116,
+            0.618,
+            0.877
+          ]
+        },
+        {
+          "id": "parry-outside",
+          "name": "Outside high parry",
+          "box": [
+            0.34,
+            0.043,
+            0.609,
+            0.938
+          ]
+        },
+        {
+          "id": "pivot-rear-guard",
+          "name": "Rear-quarter pivot guard",
+          "box": [
+            0.305,
+            0.073,
+            0.685,
+            0.932
           ]
         },
         {
@@ -1007,6 +1647,86 @@
             0.087,
             0.822,
             0.932
+          ]
+        },
+        {
+          "id": "roll-tuck",
+          "name": "Compact rolling tuck",
+          "box": [
+            0.342,
+            0.479,
+            0.641,
+            0.927
+          ]
+        },
+        {
+          "id": "roundhouse-mid",
+          "name": "Mid roundhouse kick",
+          "box": [
+            0.207,
+            0.134,
+            0.814,
+            0.877
+          ]
+        },
+        {
+          "id": "seated-guard",
+          "name": "Seated guard",
+          "box": [
+            0.148,
+            0.389,
+            0.711,
+            0.927
+          ]
+        },
+        {
+          "id": "shin-check",
+          "name": "Controlled shin check",
+          "box": [
+            0.326,
+            0.061,
+            0.729,
+            0.948
+          ]
+        },
+        {
+          "id": "shoulder-check",
+          "name": "Shoulder check",
+          "box": [
+            0.299,
+            0.179,
+            0.651,
+            0.889
+          ]
+        },
+        {
+          "id": "side-kick-chamber",
+          "name": "Side-kick chamber",
+          "box": [
+            0.333,
+            0.031,
+            0.673,
+            0.951
+          ]
+        },
+        {
+          "id": "sidestep-guard",
+          "name": "Cross-step guard",
+          "box": [
+            0.384,
+            0.078,
+            0.654,
+            0.944
+          ]
+        },
+        {
+          "id": "standing-salute",
+          "name": "Standing martial salute",
+          "box": [
+            0.38,
+            0.049,
+            0.603,
+            0.948
           ]
         },
         {
