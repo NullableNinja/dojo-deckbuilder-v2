@@ -90,7 +90,9 @@ test("the Night Book lists every testimony scene seen, chapters won in the old f
 
 test("the Night Book replays a testimony's scenes in place: opening, each chapter won with its victory, the ending", () => {
   const book = readFileSync(new URL("../app/story-night-book.tsx", import.meta.url), "utf8");
-  assert.match(book, /\[\.\.\.chapterIntro\(dossier, node, false\), \{ beats: node\.victory, pose: "victory" \}\]/);
+  const runner = readFileSync(new URL("../app/story-runner.tsx", import.meta.url), "utf8");
+  assert.match(book, /\[\.\.\.chapterIntro\(dossier, node, false\), chapterResultScript\(node, true\)\]/);
+  assert.match(runner, /beats: won \? node\.victory : node\.defeat, pose: won \? "victory" : "defeat", chapterId: node\.id/);
   assert.match(book, /campaignOutro\(dossier\)/);
   assert.doesNotMatch(book, /fighterId|navigate\(/, "no link out to a retired campaign sheet");
 });

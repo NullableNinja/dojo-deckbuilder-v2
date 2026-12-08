@@ -2,12 +2,14 @@
 // file has no errors, and each rule catches its own kind of break in a copy of the data.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import { loadStoryModeContext, storyModeProblems } from "../scripts/story-mode-check.mjs";
 import { ACTS, CAMPAIGNS, STORY, campaignOrder, conditionMet, pathCampaigns } from "../app/story-mode-data.ts";
 
 const DATA = JSON.parse(readFileSync(new URL("../content/story/story-mode.json", import.meta.url), "utf8"));
-const CONTEXT = loadStoryModeContext(new URL("..", import.meta.url).pathname);
+const CONTEXT = loadStoryModeContext(fileURLToPath(new URL("..", import.meta.url)));
 const broken = (change) => { const copy = structuredClone(DATA); change(copy); return storyModeProblems(copy, CONTEXT).errors; };
 const expectError = (rule, change, pattern) => {
   const errors = broken(change);
@@ -21,6 +23,15 @@ test("the shipped Story Mode data has no errors", () => {
   assert.deepEqual(errors, []);
   assert.ok(warnings.every((line) => /^\[(draft|incidents|torn-pages|key-objects)\]/.test(line)), warnings.join("\n"));
   assert.equal(typeof drafts.corkboard, "number");
+});
+
+test("every Story Mode chapter has exactly one encounter illustration", () => {
+  const directory = fileURLToPath(new URL("../app/assets/story/campaigns/", import.meta.url));
+  const expected = DATA.campaigns.flatMap((campaign) => campaign.chapters.map(({ nodeId }) => `${nodeId.slice(0, 3)}/${nodeId}.webp`));
+  const artwork = readdirSync(directory, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".webp"))
+    .map((entry) => relative(directory, join(entry.parentPath, entry.name)).split(sep).join("/"));
+  assert.deepEqual(artwork.sort(), expected.sort());
 });
 
 test("the typed view: 24 key testimonies and 41 in full order, grouped by act, six acts", () => {
