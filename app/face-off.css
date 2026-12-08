@@ -64,3 +64,16 @@
 /* The site header and the mat's menu tab sit above the face-off: keep the banner below them. */
 .face-off { padding-top: 128px; }
 @media (max-width: 760px) { .face-off { padding-top: 112px; gap: 8px; } .face-off-rivalry { padding: 6px 12px; } .face-off-rivalry b { font-size: 20px; } }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .phone-shell .face-off {
+    gap: 8px;
+    padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+  .phone-shell .face-off-rays { inset: 0; }
+  .phone-shell .face-off-fighter { gap: 6px; }
+  .phone-shell .face-off-fighter img { max-height: 28dvh; }
+  .phone-shell .face-off-fighter figcaption { font-size: 16px; }
+}
