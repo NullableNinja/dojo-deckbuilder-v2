@@ -1213,7 +1213,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Choose total 2 Focus at Power 2, or total 1 Focus at Power 3, before other modifiers.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "008-art-v1.png",
+      "artFile": "ddb-atk-core-008__art-v2.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -1257,7 +1257,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
       ],
@@ -1354,7 +1354,16 @@
         "printedAcquisitionCost": 4
       },
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Exact old-target comparison replaces the dummy squeezed chevron eyes with two full round punched-paper eyes while preserving the existing bent red mouth strip, head/torso/stand, Bob folder impact, drawn card and pouch. Direct old002/old007/old-target/candidate comparison retains Bob recognizable swept hair, adult physique/head scale, white/iris eyes, restrained old expression, natural connected grips and faceted costume. Warm matte paper/felt remains in the old scene family; no new Bob restyle, hazy backdrop, checkerboard or prop substitution. Producer pending style label is not treated as a permanent hold.",
+      "artSource": {
+        "tool": "image_gen.imagegen",
+        "mode": "built-in edit",
+        "transparent_background": true,
+        "paidApi": false
+      },
+      "artVersion": "ddb-atk-core-008__art-v2.png"
     },
     {
       "id": "PF-A009",
@@ -3258,7 +3267,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Choose to give 1 Scorch, or remove your own Laminate, before the strike.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "ddb-atk-core-020__art-v2.png",
+      "artFile": "ddb-atk-core-020__art-v3.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -3303,7 +3312,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
       ],
@@ -3353,9 +3362,14 @@
       },
       "mechanicsReviewPending": false,
       "artReused": false,
-      "artAcceptance": "Compared with approved original: Bob face, proportions, feint, alarm and paper motion preserved. Added one rust paper ember and browned fold only; restrained Scorch cue, no restyling.",
-      "artSource": "included image_gen",
-      "artVersion": "ddb-atk-core-020__art-v2.png",
+      "artAcceptance": "Pass: Independent visual review. Actual corrected dark/light panels show clean negative space around the bell, curved paper arrows, palm and dummy instead of the old diffuse halo; the physical paper edges, local material shadows and original gesture/props remain. Direct old002/old007/old-target/candidate comparison preserves the original upward-looking Bob face/eyes, hair, broad adult pose, natural pointing/guard hands and folded rust/navy costume. No new head enlargement, toy-body treatment or scene restaging; fully framed and clean alpha. Producer pending style label is not treated as a permanent hold.",
+      "artSource": {
+        "tool": "image_gen.imagegen",
+        "mode": "built-in edit",
+        "transparent_background": true,
+        "paidApi": false
+      },
+      "artVersion": "ddb-atk-core-020__art-v3.png",
       "fullRail": [
         {
           "label": "Power",
@@ -5456,7 +5470,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After resolution give 1 Scorch, following the existing two-Honor timer.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "ddb-atk-core-033__art-v2.png",
+      "artFile": "ddb-atk-core-033__art-v3.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -5483,7 +5497,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
       ],
@@ -5533,9 +5547,14 @@
       },
       "mechanicsReviewPending": false,
       "artReused": false,
-      "artAcceptance": "Compared with approved original: Bob face, adult proportions, knee/pad/table pose and dummy retained. Added only a small warm desk vent and browned practice-sheet corner for Scorch. Clear alpha backdrop, no fire or electrical effects.",
-      "artSource": "included image_gen",
-      "artVersion": "ddb-atk-core-033__art-v2.png",
+      "artAcceptance": "Pass: Independent visual review. Native exact-old/candidate comparison shows four distinct curved releasing fingers plus one properly opposed near-side thumb, five digits total, with a credible relaxed wrist continuous with the original forearm. Envelope and motion strips remain below the hand in the original arrangement. Direct old002/old007/old-target/candidate comparison preserves original Bob face/hair, adult scale, guard hand, matte paper skin and faceted gi/trousers. Desk, tray, vent/pad, raised knee and correct dummy remain; both actual alpha composites are clean and fully framed. Producer pending style label is not treated as a permanent hold.",
+      "artSource": {
+        "tool": "image_gen.imagegen",
+        "mode": "built-in edit",
+        "transparent_background": true,
+        "paidApi": false
+      },
+      "artVersion": "ddb-atk-core-033__art-v3.png",
       "fullRail": [
         {
           "label": "Power",
@@ -6082,7 +6101,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "With a Weapon equipped, this strike gets +2 Power. It does not ready the Weapon or grant an extra use.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "037-art-v1.png",
+      "artFile": "ddb-atk-core-037__art-v2.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -6116,7 +6135,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
       ],
@@ -6211,7 +6230,16 @@
         "printedAcquisitionCost": 6
       },
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Exact old-target comparison restores two complete round punched dummy eyes and removes the horizontal lids; bent red mouth strip, torso/clips/stand, impact pieces, ruler/ticks, tied tag and flying pose remain. Direct old002/old007/old-target/candidate comparison retains Bob adult head/body relationship, swept hair, white/iris eyes, natural connected ruler grips and layered rust/navy material. The broad grin is the preserved original action expression, not a newly imposed generic smile. Actual light/dark composites are clear and completely framed, with no new reference props.",
+      "artSource": {
+        "tool": "image_gen.imagegen",
+        "mode": "built-in edit",
+        "transparent_background": true,
+        "paidApi": false
+      },
+      "artVersion": "ddb-atk-core-037__art-v2.png"
     },
     {
       "id": "PF-A038",
@@ -21920,7 +21948,7 @@
     },
     {
       "id": "PF-M008",
-      "artFile": "ddb-cmb-core-008__art-v1.png",
+      "artFile": "ddb-cmb-core-008__art-v3.png",
       "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-CORE-008",
       "name": "Breathe In, Violence Out",
@@ -22083,9 +22111,13 @@
       ],
       "designAssessment": "Made breathing-to-violence a concrete zone exchange; no remembered draw-origin sequence is required.",
       "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Three distinct Form bodies retain continuous adult limb chains; page/fan grips and punch are plausible. No extra human limbs on dummy. Blank oval Form faces and angular gray/ivory construction match master. Round dummy eyes and bent red strip retained; no unintended Alice/Bob. Corrected v3 native breathing-strip crop shows clean actual air through all gaps and outside physical strips. Diffuse pale bloom from held v2 is removed; tight material shadows remain. All three forms, fan/deck, red page, paper ribbon and complete dummy post remain intact with margins. Muted paper relief and local shadows remain legible on light/dark; no atmospheric backdrop.",
+      "artSource": "included built-in image_gen reference-based illustration",
+      "artVersion": "ddb-cmb-core-008__art-v3.png"
     },
     {
       "id": "PF-M009",
@@ -23874,7 +23906,7 @@
     },
     {
       "id": "PF-M019",
-      "artFile": "ddb-cmb-core-019__art-v2.png",
+      "artFile": "ddb-cmb-core-019__art-v3.png",
       "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-CORE-019",
       "name": "Head, Shoulders, Knees & Regret",
@@ -24041,9 +24073,9 @@
       "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
       "mechanicsReviewPending": false,
       "artStatus": "Illustration visually inspected and accepted for this design.",
-      "artAcceptance": "Pass: Independent visual review. Three separated Bob figures have connected joints; high palm, near-dummy hand and low pad grip attach naturally. Kneeling feet/shoes remain continuous; no human limbs on dummy. Old002/007 comparison preserves swept hair, angular cheek/chin, white/iris eyes and broad adult physique; faceted rust/navy gi. Paper helmets, round dummy eyes and bent strips coherent. Air through descending paper ribbon, basket handles and between poses is clear; no broad background residue. All three figures, helmets, hands, shoes, pads, basket and posts complete with margins. Rust/teal/ivory/navy layers and local shadows read on both themes.",
+      "artAcceptance": "Pass: Independent visual review. Latest corrected v3: high-palm, shoulder-check and raised padded-knee figures each have two connected arms/legs. Knee/ankle/shoe continuity and guard hands are plausible; no dummy human limbs. Direct old002/007 comparison retains angular cheek/chin, swept layered hair, white/iris eyes and broad adult physique in all three poses; faceted rust/navy gi and correct round-eyed/bent-strip paper dummies. Clear air between descending ribbon, physical wedges, knee and basket/stands on both actual backgrounds; no broad bloom. All three complete figures, shoes, helmets, hands, knee pad, dropped greave, basket and posts fit. Muted paper planes and local shadows read on both themes; v3 individually re-inspected, no verdict inherited from v2.",
       "artSource": "included built-in image_gen reference-based illustration",
-      "artVersion": "ddb-cmb-core-019__art-v2.png"
+      "artVersion": "ddb-cmb-core-019__art-v3.png"
     },
     {
       "id": "PF-M020",
@@ -24494,7 +24526,7 @@
     },
     {
       "id": "PF-M022",
-      "artFile": "ddb-cmb-core-022__art-v1.png",
+      "artFile": "ddb-cmb-core-022__art-v3.png",
       "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-CORE-022",
       "name": "Improvised Curriculum",
@@ -24807,13 +24839,17 @@
       "identityFooter": "COMBAT V3 PLAYTEST",
       "designAssessment": "Preserves Improvised Curriculum's office-comedy identity as a complete Yell ultimate: Trade a permanent teaching aid for one improvised demonstration and a replacement lesson page.",
       "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Reopened exact v3 raw: releasing wrist/fingers remain naturally connected with opposed thumb and overlapping four-finger depth; stapler hand has a credible wrap. Prior native v3 detail on identical hash remains valid. Direct old002/007 comparison retains angular face/jaw, swept hair, adult broad shoulders/forearms, natural hand scale and faceted rust/navy gi. Dummy round eyes/bent strip correct. Actual re-rendered light/dark exterior remains clear around falling roll, sheet, tray and actor; no haze or stage. Full Bob, hands/shoes, stapler, single falling baton, empty tray, sheet and dummy post complete with margins. Exactly one falling baton and empty tray retained; corrected prop count and muted paper relief remain sound on both themes.",
+      "artSource": "included built-in image_gen reference-based illustration",
+      "artVersion": "ddb-cmb-core-022__art-v3.png"
     },
     {
       "id": "PF-M023",
-      "artFile": "ddb-cmb-core-023__art-v1.png",
+      "artFile": "ddb-cmb-core-023__art-v2.png",
       "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-CORE-023",
       "name": "Inner Peace Was a Mistake",
@@ -25070,13 +25106,17 @@
       "identityFooter": "COMBAT V3 PLAYTEST",
       "designAssessment": "Preserves Inner Peace Was a Mistake's office-comedy identity as a complete Yell ultimate: Permanently shred one lesson to buy immediate relief and two fresh ideas.",
       "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Alice's certificate edge grip and crank-handle fist attach to natural wrists; crouch has continuous knees/ankles/shoes. No extra limbs. Alice old001 high puff, warm face, white/iris eyes, adult scale and angular ivory/teal/rust gi retained. Nearby dummy is explicitly authored cast in sidecar, with round eyes/bent strip and no human limbs. Clear air through shredder openings/strips and around loose pages/sleeve on both themes; shadows contained in paper layers. Whole Alice, crank, certificate, shredder, two fresh sheets, detached sleeve and dummy stand complete. Muted paper relief and matte grain remain coherent on light and dark; no stage, writing or atmosphere.",
+      "artSource": "included built-in image_gen reference-based illustration",
+      "artVersion": "ddb-cmb-core-023__art-v2.png"
     },
     {
       "id": "PF-M024",
-      "artFile": "ddb-cmb-core-024__art-v1.png",
+      "artFile": "ddb-cmb-core-024__art-v3.png",
       "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-CORE-024",
       "name": "Kata-lytic Converter",
@@ -25392,13 +25432,17 @@
       "identityFooter": "COMBAT V3 PLAYTEST",
       "designAssessment": "Preserves Kata-lytic Converter's office-comedy identity as a complete Yell ultimate: Feed a real lesson into the converter to punch through one armor layer and cycle a page.",
       "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Latest v3 prop-only converter, feed sheet, output envelope and three detached tabs form coherent physical paper assembly; empty bottom sockets visible, no anatomy. Angular navy/ivory/rust converter and teal deck tray retain restrained cardstock grain/local overlap shadows. No copied human cast, ruler, glove or chair. Clear actual air around three separated falling plugs and under deck supports; no diffuse bloom, filled background or broad stage. Entire input curl, deck/tray, converter, output envelope, empty sockets and three falling pieces complete with margins. Corrected v3 preserves muted paper relief and separates three falling plugs from three empty output sockets; readable on both themes without lettering/UI.",
+      "artSource": "included built-in image_gen reference-based illustration",
+      "artVersion": "ddb-cmb-core-024__art-v3.png"
     },
     {
       "id": "PF-M025",
-      "artFile": "ddb-cmb-core-025__art-v1.png",
+      "artFile": "ddb-cmb-core-025__art-v2.png",
       "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-CORE-025",
       "name": "Low-Hanging Fruit",
@@ -25619,13 +25663,17 @@
       "identityFooter": "COMBAT V3 PLAYTEST",
       "designAssessment": "Preserves Low-Hanging Fruit's office-comedy identity as a complete Yell ultimate: Harvest two genuinely low-hanging techniques from a bounded patch of curriculum.",
       "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Bob's two envelope pinches attach to neutral wrists and substantial adult forearms; hidden grip digits plausibly occluded by envelope edges. Crouch/ankles/shoes continuous. Old002/007 comparison preserves angular cheek/chin, swept layered hair, white/iris eyes, broad adult body and faceted rust/navy gi. Authored dummy retains round eyes/bent strip; tree is angular paper. Leaf gaps, envelope corners, drawer opening and actor/dummy exterior stay clear on light/dark; no atmospheric residue. Full Bob, both hands, all leaves/envelopes, page stack, drawer and dummy post complete. Muted teal leaves and rust drawer keep paper palette; ivory envelopes and navy trousers readable on both themes.",
+      "artSource": "included built-in image_gen reference-based illustration",
+      "artVersion": "ddb-cmb-core-025__art-v2.png"
     },
     {
       "id": "PF-M026",
-      "artFile": "ddb-cmb-core-026__art-v1.png",
+      "artFile": "ddb-cmb-core-026__art-v2.png",
       "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-CORE-026",
       "name": "Lowered Expectations",
@@ -25894,13 +25942,17 @@
       "identityFooter": "COMBAT V3 PLAYTEST",
       "designAssessment": "Preserves Lowered Expectations's office-comedy identity as a complete Yell ultimate: Turn removed protective sleeves into a measured overhead escalation.",
       "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Form's sleeve-grip fist and guarding fist connect through continuous arms/wrists; wide adult stance and feet coherent. No human limbs on dummy. Blank oval Form face and angular gray/ivory costume match master; dummy two round punched eyes and bent strip preserved. Sleeve/boost props retain folded paper planes. Clear air outside translucent sleeve outlines and between bodies/stand; no broad haze or filled display base. Complete Form, hands/feet, high sleeves/tabs and dummy head/torso/post. Ivory/gray Form and navy shadows remain distinct on both themes; intentional sleeve translucency stays inside physical borders.",
+      "artSource": "included built-in image_gen reference-based illustration",
+      "artVersion": "ddb-cmb-core-026__art-v2.png"
     },
     {
       "id": "PF-M027",
-      "artFile": "ddb-cmb-core-027__art-v1.png",
+      "artFile": "ddb-cmb-core-027__art-v3.png",
       "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-CORE-027",
       "name": "Maximum Overdojo",
@@ -26219,13 +26271,17 @@
       "identityFooter": "COMBAT V3 PLAYTEST",
       "designAssessment": "Preserves Maximum Overdojo's office-comedy identity as a complete Yell ultimate: Commit the installed office infrastructure to one oversized demonstration under the single ultimate slot.",
       "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Alice's upper/lower unfolding-sheet grips remain continuously attached with natural wrists. One lower leg is naturally hidden behind physical dojo; visible adult limb scale coherent. Old001 Alice face, high puff, white/iris eyes and ivory/teal/rust gi retained. Dummy round eyes/bent strip correct; three revised fixtures remain faceted paper props. Both actual composites and native upper-negative-space crop show clean air outside physical hair/sheet/roof; no mottled fill, haze or broad stage. Complete physical roof/sheet, Alice hair/hands/visible shoe, sideways fixtures, paper strike and dummy post within margins. Revised fixtures and large bounded paper dojo retain muted Material geometry and local fold shadows on both themes, with no text/UI.",
+      "artSource": "included built-in image_gen reference-based illustration",
+      "artVersion": "ddb-cmb-core-027__art-v3.png"
     },
     {
       "id": "PF-M028",
-      "artFile": "ddb-cmb-core-028__art-v1.png",
+      "artFile": "ddb-cmb-core-028__art-v2.png",
       "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-CORE-028",
       "name": "No, YOU Come Here",
@@ -26494,9 +26550,13 @@
       "identityFooter": "COMBAT V3 PLAYTEST",
       "designAssessment": "Preserves No, YOU Come Here's office-comedy identity as a complete Reversal ultimate: Make the attacker carry their implement back to the returns counter while you counter without your own weapon bonus.",
       "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Alice's baton guide grip, open five-digit palm and Bob's receiving hand all attach naturally; Bob guard hand is a plausible side-on fold. Two adult stances, no merged arms. Bob direct old002/007 comparison retains angular cheek/jaw, swept paper forelock, adult broad shoulders/forearms, white/iris eyes and faceted rust gi. Alice old001 identity/puff/eyes/costume maintained. Actual air around shared baton, palms, hanging ruler and actors is clear; no background haze. Both full actors, hands, hair, feet, baton and hanging ruler complete with margins. Muted ivory/slate-teal/rust/navy paper construction and local shadows read clearly on both themes; ruler has physical ticks only.",
+      "artSource": "included built-in image_gen reference-based illustration",
+      "artVersion": "ddb-cmb-core-028__art-v2.png"
     },
     {
       "id": "PF-M029",
@@ -26788,7 +26848,7 @@
     },
     {
       "id": "PF-M030",
-      "artFile": "ddb-cmb-core-030__art-v1.png",
+      "artFile": "ddb-cmb-core-030__art-v2.png",
       "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-CORE-030",
       "name": "One-Two-Oh-No",
@@ -27060,9 +27120,13 @@
       "identityFooter": "COMBAT V3 PLAYTEST",
       "designAssessment": "Preserves One-Two-Oh-No's office-comedy identity as a complete Yell ultimate: Add one conspicuously unlisted follow-up punch to a genuinely single-strike agenda.",
       "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Exactly two separately constructed adult Form figures have four connected arms total and two legs each; overlap does not merge limb chains. Punch grips and return fists attach naturally. Both faces remain blank ovals with master-style angular gray/ivory paper bodies. One dummy retains round punched eyes, bent solid red strip, accordion torso and post without human limbs. Clear actual air around agenda tab, physical surprise burst, overlapping actors and tilted dummy post; no diffuse background residue. Complete two figures, both sets of feet/hands, tab/burst and dummy head/post fit with clear margins. Muted ivory/gray/navy/rust relief and localized layer shadows remain readable on both backgrounds; no letters or UI.",
+      "artSource": "included built-in image_gen reference-based illustration",
+      "artVersion": "ddb-cmb-core-030__art-v2.png"
     },
     {
       "id": "PF-M031",
@@ -30209,7 +30273,7 @@
     },
     {
       "id": "PF-M042",
-      "artFile": "ddb-cmb-core-042__art-v1.png",
+      "artFile": "ddb-cmb-core-042__art-v2.png",
       "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-CORE-042",
       "name": "Shin Happens",
@@ -30429,9 +30493,13 @@
       "identityFooter": "COMBAT V3 PLAYTEST",
       "designAssessment": "Preserves Shin Happens's office-comedy identity as a complete Counter ultimate: Commit the actual round-limited counter to a strong Low punish.",
       "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Direct old002/old007 full-scene/feature comparison preserves Bob angular adult cheek/chin, swept paper hair, white/iris eyes, broad body/head relationship and sharply layered gi. Worried balance expression is scene-specific; it is not a new generic face or doll/chibi conversion. Alice also retains adult identity and folded costume. Native light/dark hand crops show both Bob palms with plausible five-digit opposition and attached neutral wrists, plus Alice credible folder grip. Exactly two connected legs each, upright low contact and the small bucket/bounded paper spill remain coherent. Full composites are clear, fully framed and free of significant unrequested cast/props or ghost cloud/checkerboard.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-cmb-core-042__art-v2.png"
     },
     {
       "id": "PF-M043",
@@ -32463,7 +32531,7 @@
     },
     {
       "id": "PF-M052",
-      "artFile": "ddb-cmb-core-052__art-v1.png",
+      "artFile": "ddb-cmb-core-052__art-v2.png",
       "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-CORE-052",
       "name": "Weaponized Serenity",
@@ -32669,9 +32737,13 @@
       "identityFooter": "COMBAT V3 PLAYTEST",
       "designAssessment": "Preserves Weaponized Serenity's office-comedy identity as a complete Yell ultimate: Put a real tool down to buy a quiet recovery interval.",
       "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Alice retains approved adult face/eyes/hair/costume, two attached open palms with plausible five-digit construction and a coherent seated cross-legged pose. One rolled-paper weapon rests on the small physical cushion beside the fan and correct dummy. Both actual composites preserve restrained paper/felt material, fully framed hands/feet/props and clear outer space, without glow, ghost cloud/checkerboard, extra anatomy, text or unrelated reference props.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-cmb-core-052__art-v2.png"
     },
     {
       "id": "PF-M053",
@@ -33124,7 +33196,7 @@
     },
     {
       "id": "PF-M055",
-      "artFile": "ddb-cmb-core-055__art-v1.png",
+      "artFile": "ddb-cmb-core-055__art-v2.png",
       "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-CORE-055",
       "name": "You Missed, Congratulations",
@@ -33347,13 +33419,17 @@
       "identityFooter": "COMBAT V3 PLAYTEST",
       "designAssessment": "Preserves You Missed, Congratulations's office-comedy identity as a complete Dodge ultimate: Convert an earned dodge into a cleaner hand and the same physical defensive option.",
       "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Direct old002/old007 full-scene/feature comparison preserves Bob swept cut-paper hair, angular adult face/white-iris eye construction, broad adult physique and faceted rust/navy gi. The startled reaction fits this particular scene rather than replacing identity with a generic smile. Alice retains approved adult face/hair/costume. Native light/dark crops show credible Bob punch and pad grip, Alice connected return fist/guard hand, natural thumb positions and wrist scale. Both figures have two arms/legs; physical ribbon and tiny cup/two coupon shapes are coherent. Both actual composites are fully framed and clean, with no invented limbs, significant extra cast, haze/checkerboard or text.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-cmb-core-055__art-v2.png"
     },
     {
       "id": "PF-MP001",
-      "artFile": "ddb-cmb-ppr-001__art-v1.png",
+      "artFile": "ddb-cmb-ppr-001__art-v2.png",
       "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-PPR-001",
       "name": "Slip and Seal",
@@ -33588,13 +33664,17 @@
       "identityFooter": "COMBAT V3 PLAYTEST",
       "designAssessment": "Preserves Slip and Seal's office-comedy identity as a complete Yell ultimate: Commit a live footing setup to a different debuff while protecting your next exchange.",
       "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Alice retains adult identity, iris-white eyes, curled hair and ivory/slate/rust gi with two attached arms/legs and plausible guard/laminate-edge hand positions. Dummy retains round punched eyes and bent red strip. Transparent sleeve, bounded blue paper spill/form and fresh/discard pages are coherent physical props. Both actual composites show complete framing and clean isolation with no ghost cloud/checkerboard, invented anatomy or unrelated reference props; internal form bars are not rendered words/UI.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-cmb-ppr-001__art-v2.png"
     },
     {
       "id": "PF-MP002",
-      "artFile": "ddb-cmb-ppr-002__art-v1.png",
+      "artFile": "ddb-cmb-ppr-002__art-v2.png",
       "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-PPR-002",
       "name": "Inkfire",
@@ -33801,13 +33881,17 @@
       "identityFooter": "COMBAT V3 PLAYTEST",
       "designAssessment": "Preserves Inkfire's office-comedy identity as a complete Yell ultimate: Cash one burn tick into immediate damage while maintaining the poison clock.",
       "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Ink bottle, one small scorched form, a bounded orange folded-paper flame, closed metal-paper cash-out tray and separate intact wet-ink form remain a coherent props-only scene. Paper lines/blocks are physical form marks, with no words. Both actual composites show complete prop framing, matte cut-paper/felt depth and clean outer transparency; ink gloss stays localized to ink, not a toy restyle. No cast, haze/checkerboard or broad decorative stage.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-cmb-ppr-002__art-v2.png"
     },
     {
       "id": "PF-MP003",
-      "artFile": "ddb-cmb-ppr-003__art-v1.png",
+      "artFile": "ddb-cmb-ppr-003__art-v2.png",
       "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-PPR-003",
       "name": "Carbon-Copy Bonfire",
@@ -34026,13 +34110,17 @@
       "identityFooter": "COMBAT V3 PLAYTEST",
       "designAssessment": "Preserves Carbon-Copy Bonfire's office-comedy identity as a complete Yell ultimate: Convert a visible next-hit weakness into a longer burn and a bounded hand payoff.",
       "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Two sharply folded paper forms/flame tongues occupy a small contained burner beside an empty grated office brazier. The teal footed housing functions as the expressly requested brazier, not an unrelated organizer carrying reference folders. Both actual composites retain muted ivory/rust/navy/teal cut-paper geometry, complete framing and clean outer alpha without diffuse smoke, ghost cloud/checkerboard, writing, cast or broad display stage.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-cmb-ppr-003__art-v2.png"
     },
     {
       "id": "PF-MP004",
-      "artFile": "ddb-cmb-ppr-004__art-v1.png",
+      "artFile": "ddb-cmb-ppr-004__art-v2.png",
       "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
       "sourceCatalogId": "DDB-CMB-PPR-004",
       "name": "Paper Trail",
@@ -34260,9 +34348,13 @@
       "identityFooter": "COMBAT V3 PLAYTEST",
       "designAssessment": "Preserves Paper Trail's office-comedy identity as a complete Yell ultimate: Leave a real attack-play tax, then reuse the history of a physical spent Attack for a tempo reward.",
       "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Faceless form retains blank oval head, simple paper mitts and two connected arms/legs, with one high and one low physical contact beside the correct dummy. Red-edged ribbon, blank technique sheets and one sharp tab remain paper props. Both actual composites show complete actor/prop framing, restrained angular material and clear outer transparency without new human eyes, anatomical duplication, haze/checkerboard, writing or unrelated reference objects.",
+      "artSource": "Included image_gen; approved cast/material references",
+      "artVersion": "ddb-cmb-ppr-004__art-v2.png"
     },
     {
       "id": "PF-P11",
@@ -34914,7 +35006,7 @@
     },
     {
       "id": "PF-CP002",
-      "artFile": "ddb-con-ppr-002__art-v1.png",
+      "artFile": "ddb-con-ppr-002__art-v3.png",
       "reviewStatus": "Authored playtest proposal; runtime and match balance pending",
       "type": "Consumable",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -34985,7 +35077,12 @@
         "Explicit program is a proposed implementation plan, not verified runtime support."
       ],
       "approvedPrototype": false,
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Prop-only brush stem/bristles, open bottle, removable patch and sealed bandage have coherent physical joins; no hands or person. Faceted ivory bottle/cap, folded white patch, manila sheet and paper bandage wrapper retain restrained cut-paper grain/local depth; no medical logo or human cast. Clear actual air around brush/cap, bottle mouth, wrapper teeth and sheet edges; no broad pale fringe on either background. Complete bottle neck, cap/brush, patch, form and sealed bandage with margins. Ivory-on-manila shapes remain distinct through local cut-edge shadows on light, and clean silhouettes on dark; ink spots are physical marks without writing.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-con-ppr-002__art-v3.png"
     },
     {
       "id": "PF-CP003",
@@ -35095,7 +35192,7 @@
     },
     {
       "id": "PF-CP004",
-      "artFile": "ddb-con-ppr-004__art-v1.png",
+      "artFile": "ddb-con-ppr-004__art-v2.png",
       "reviewStatus": "Authored playtest proposal; runtime and match balance pending",
       "type": "Consumable",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -35207,11 +35304,16 @@
         "Explicit program is a proposed implementation plan, not verified runtime support."
       ],
       "approvedPrototype": false,
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. One tape roll with physically continuous loose strips, patched slit sleeve and cracked chest folder; no humanoid hand/limb contamination. Ivory tape/manila sleeve, slate-teal/navy folder, brass corners and bounded felt work mat stay angular paper/Material geometry; restrained texture. Sleeve bore, tape-roll opening and exterior air remain clear on both composites. Crack and contact shadows are confined to physical props. Complete sleeve cuffs, tape roll/ends, folder corners and mat edges fit inside clear margins. Muted navy/ivory/rust/teal palette reads on both themes; tape patches are physical objects, not diagram arrows or UI.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-con-ppr-004__art-v2.png"
     },
     {
       "id": "PF-CP005",
-      "artFile": "ddb-con-ppr-005__art-v1.png",
+      "artFile": "ddb-con-ppr-005__art-v3.png",
       "reviewStatus": "Authored playtest proposal; runtime and match balance pending",
       "type": "Consumable",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -35324,11 +35426,16 @@
         "Explicit program is a proposed implementation plan, not verified runtime support."
       ],
       "approvedPrototype": false,
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Bucket handle hinges/wheels, folded towel and bounded paper puddle are mechanically coherent; no human limbs or face. Faceted slate-teal cardstock bucket, brass handle, rust grip and ivory towel match material lock; flat manila caution wedge is unlettered. Clear actual air outside bucket/towel/puddle and through wedge handle; water is opaque bounded blue paper, no diffuse atmospheric spill. Entire bucket rim/handle/wheels, towel, puddle/drop and flat caution wedge complete. Muted teal/navy/ivory/rust materials and local shadows read clearly on light/dark; no broad stage or UI.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-con-ppr-005__art-v3.png"
     },
     {
       "id": "PF-CP006",
-      "artFile": "ddb-con-ppr-006__art-v1.png",
+      "artFile": "ddb-con-ppr-006__art-v3.png",
       "reviewStatus": "Authored playtest proposal; runtime and match balance pending",
       "type": "Consumable",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -35389,11 +35496,16 @@
         "Explicit program is a proposed implementation plan, not verified runtime support."
       ],
       "approvedPrototype": false,
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Envelope has exactly two intentionally authored folded-paper shoes/short paper joins, no human body or face. One card fits one attached pouch; tray construction coherent. Rust cardstock envelope, ivory/teal angular shoes, manila pouch, brass clasp and navy tray retain paper/felt geometry. No borrowed actors, wings or toy/plastic face. Clear air under envelope and around shoes/pouch/tray on both composites. Bounded small shoe shadows are local, not a broad floor or cloudy field. All envelope corners, both shoes, pouch/card and outgoing tray complete with margins. Muted rust/navy/teal/ivory planes stay readable on both themes; single blank card, no clock digits or writing.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-con-ppr-006__art-v3.png"
     },
     {
       "id": "PF-CP007",
-      "artFile": "ddb-con-ppr-007__art-v1.png",
+      "artFile": "ddb-con-ppr-007__art-v3.png",
       "reviewStatus": "Authored playtest proposal; runtime and match balance pending",
       "type": "Consumable",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -35498,7 +35610,12 @@
         "Explicit program is a proposed implementation plan, not verified runtime support."
       ],
       "approvedPrototype": false,
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Prop-only open manual, two margin notes and mesh wastebasket with separate clean/crumpled paper are physically coherent; no unwanted hands/person. Angular book/card layers, restrained paper creases, charcoal basket strips, rust cover and brass corners match material lock; basket lattice is a real object, not a background pattern. Actual air around book corners, note edges and emerging clean sheet stays clear on both themes; interior basket darkness is physically bounded. Complete manual spine/corners, both notes, wastebasket rim/base and all loose paper with margins. Blank ivory/manila pages contrast through local layer shadows on light, and clean silhouettes on dark; no handwriting/symbols/UI.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-con-ppr-007__art-v3.png"
     },
     {
       "id": "PF-CP008",
@@ -35610,7 +35727,7 @@
     },
     {
       "id": "PF-CP009",
-      "artFile": "ddb-con-ppr-009__art-v1.png",
+      "artFile": "ddb-con-ppr-009__art-v2.png",
       "reviewStatus": "Authored playtest proposal; runtime and match balance pending",
       "type": "Consumable",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -35695,7 +35812,12 @@
         "Explicit program is a proposed implementation plan, not verified runtime support."
       ],
       "approvedPrototype": false,
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artNeedsRevision": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Prop-only small brush, shredded paper strips, token/receipt and one tray have coherent physical joins; no cast or human limbs. Authored bounded desk corner is angular slate-teal paper/felt with restrained grain; manila tray, ivory receipt, gray scraps and unmarked brass token fit palette/relief. Both actual backgrounds remain clear outside the physical desk-corner silhouette; no ambient room fill, haze or added oversized stage. All desk edges, tray corners, brush/scraps, token and receipt teeth complete with margins. Muted teal/manila/ivory/rust surfaces and local heavy overlap shadows read equally on both themes; no prices, lettering or UI.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-con-ppr-009__art-v2.png"
     },
     {
       "id": "PF-P04",
@@ -43074,7 +43196,7 @@
     },
     {
       "id": "PF-E024",
-      "artFile": "ddb-deq-core-024__art-v2.png",
+      "artFile": "ddb-deq-core-024__art-v4.png",
       "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-DEQ-CORE-024",
       "sourceCategory": "Defense Equipment",
@@ -43369,9 +43491,14 @@
       "artStatus": "Illustration visually inspected and accepted for this design.",
       "artReused": false,
       "approvedPrototype": false,
-      "artAcceptance": "Pass: exact adult Bob/Alice identities, four connected hands, kote catches ruler-bearing wrist, Bob holds alternate ivory card and Alice pays separate ivory card to discard.",
-      "artSource": "included image_gen reference-based cast/prop illustration",
-      "artVersion": "ddb-deq-core-024__art-v2.png"
+      "artAcceptance": "Pass: Independent visual review. Native exact-old/candidate comparison resolves Alice releasing hand into four separately readable fingers plus a clearly opposed thumb with web gap; five fingertips are visible. Wrist now flows gently from the existing forearm, with natural adult hand scale. Exact waist-up cast/prop comparison preserves Alice face, armored other arm, falling card/rust tray/pad and Bob card/ruler grips. Direct old002/old007/old-target/candidate comparison preserves the old target Bob identity, hair, white/iris eyes, broad adult torso and layered gi/material rather than reinterpreting the scene. Both alpha composites are clear; original intentional bottom crop is preserved.",
+      "artSource": {
+        "tool": "image_gen.imagegen",
+        "mode": "built-in edit",
+        "transparent_background": true,
+        "paidApi": false
+      },
+      "artVersion": "ddb-deq-core-024__art-v4.png"
     },
     {
       "id": "PF-E025",
@@ -60872,7 +60999,7 @@
     },
     {
       "id": "PF-L001",
-      "artFile": "ddb-loc-core-001__art-v1.png",
+      "artFile": "ddb-loc-core-001__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-001",
       "name": "After-Hours Equipment Cage",
@@ -61030,12 +61157,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "3 paid exhausts"
+      "artNeedsRevision": false,
+      "sceneExit": "3 paid exhausts",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. No actors, anatomy or faces. Angular layered paper mesh/architecture, restrained felt and muted teal/ivory/rust match the material lock. One open return hatch, exactly three empty hooks and a blank oversized clipboard hanging outside the padlock are visible; mesh cage and shelving remain coherent. Clear exterior and mesh openings on both light/dark native-alpha composites; no unintended floor or cloud. Complete cage, clipboard and floor footprint have generous margins. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-loc-core-001__art-v2.png"
     },
     {
       "id": "PF-L002",
-      "artFile": "ddb-loc-core-002__art-v1.png",
+      "artFile": "ddb-loc-core-002__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-002",
       "name": "Projection Training Suite",
@@ -61191,12 +61322,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "2 learned Combos"
+      "artNeedsRevision": false,
+      "sceneExit": "2 learned Combos",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Only requested flat, featureless screen projections; no physical actors or malformed anatomy. Folded ivory acoustic panels, teal paper projector, rust padded positions and local shadows retain tactile cardstock construction. Pull-down screen has overlapping featureless projection silhouettes, film loop routes from the projector/tray assembly, and exactly three padded floor positions are visible. Lens glow stays inside the requested room and projection path; exterior is clear on both backgrounds. Projector, screen, film loop and all three pads fit completely. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-loc-core-002__art-v2.png"
     },
     {
       "id": "PF-L003",
-      "artFile": "ddb-loc-core-003__art-v1.png",
+      "artFile": "ddb-loc-core-003__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-003",
       "name": "Service Alley Behind Payroll",
@@ -61369,12 +61504,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "3 Low Attacks"
+      "artNeedsRevision": false,
+      "sceneExit": "3 Low Attacks",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. No people or body parts. Layered card concrete, slate-teal bins and rust pipes have tactile edges and localized depth. File-bin barricade is raised above an unobstructed ankle-height drainage channel; overhead windows, delivery hatch, rust pipes and damp gray pavement are visible. Clear isolated perimeter on both backgrounds; damp patches are contained on the requested alley pavement. Complete alley cutaway and drainage remain within margins. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-loc-core-003__art-v2.png"
     },
     {
       "id": "PF-L004",
-      "artFile": "ddb-loc-core-004__art-v1.png",
+      "artFile": "ddb-loc-core-004__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-004",
       "name": "Accreditation Stamp Room",
@@ -61559,12 +61698,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "2 certified purchases"
+      "artNeedsRevision": false,
+      "sceneExit": "2 certified purchases",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. No human or faceless reference actor. Ivory desks, layered teal partitions and rust stamps retain approved paper/felt palette and relief. Dense stamp forest, one blank bordered certificate entering the supply hatch and a wastebasket of crumpled forms are all legible. Exterior and window cutout remain clear on both opaque backgrounds; no false exterior floor. All stamps, certificate, hatch and wastebasket are intact inside the cutaway. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-loc-core-004__art-v2.png"
     },
     {
       "id": "PF-L005",
-      "artFile": "ddb-loc-core-005__art-v1.png",
+      "artFile": "ddb-loc-core-005__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-005",
       "name": "Indoor Sandbox Wellness Room",
@@ -61689,12 +61832,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "3 Flow Attacks"
+      "artNeedsRevision": false,
+      "sceneExit": "3 Flow Attacks",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. No actors or exposed human anatomy; footprints are requested paper props. Manila felt sand and angular teal office furniture retain tactile cardstock construction and localized shadows. Shallow felt sandbox, desk fan, rust bucket, parasol physically clipped to office chair and exactly three footprints ending at the doorway are visible. Room footprint is bounded; no exterior bloom or ground on either background. Parasol, fan, sandbox and three footprints are complete. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-loc-core-005__art-v2.png"
     },
     {
       "id": "PF-L006",
-      "artFile": "ddb-loc-core-006__art-v1.png",
+      "artFile": "ddb-loc-core-006__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-006",
       "name": "Belt Testing Annex, Room 4",
@@ -61799,12 +61946,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "3 station markers"
+      "artNeedsRevision": false,
+      "sceneExit": "3 station markers",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. No test subject, actors, faces or limbs. Faceted ivory panels, rust padding and slate-teal door match the approved material/palette. Exactly three padded shelves occupy high, middle and low positions; each has one blank removable colored tab beside the examination desk. Clear exterior isolation on both backgrounds; requested floor and acoustic walls remain within the cutaway. All three targets and the desk/door fit fully; no cropped target. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-loc-core-006__art-v2.png"
     },
     {
       "id": "PF-L007",
-      "artFile": "ddb-loc-core-007__art-v1.png",
+      "artFile": "ddb-loc-core-007__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-007",
       "name": "Pneumatic Records Transfer Room",
@@ -61995,12 +62146,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "2 arrival bonuses"
+      "artNeedsRevision": false,
+      "sceneExit": "2 arrival bonuses",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. No people or reference actors. Angular ivory architecture, teal tube bands and rust machinery retain layered papercraft depth. Transparent rolled-paper overhead tube meets a flared brass mouth and arrived capsule; one folder straddles receiving tray and outgoing tube visibly drops under the floor. Exterior isolation and intentional tube translucency read cleanly on both actual backgrounds. Entire incoming assembly, capsule, folder and under-floor tube exit are visible. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-loc-core-007__art-v2.png"
     },
     {
       "id": "PF-L008",
-      "artFile": "ddb-loc-core-008__art-v1.png",
+      "artFile": "ddb-loc-core-008__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-008",
       "name": "Freezer-Storage Annex",
@@ -62113,12 +62268,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "2 passive Blocks"
+      "artNeedsRevision": false,
+      "sceneExit": "2 passive Blocks",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. No actors, bodies or eyes; rack slots are empty props. Layered gray/teal construction, restrained felt frost and rust hinges match approved material language. Exactly two large unattended binders barricade the aisle; narrow insulated door, frost-edged files and small two-slot rack are present. Frost is physical ivory cut-paper/blue felt inside the scene; no atmospheric cloud outside the cutout. Both barricades, rack, shelves and door remain intact with margins. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-loc-core-008__art-v2.png"
     },
     {
       "id": "PF-L009",
-      "artFile": "ddb-loc-core-009__art-v1.png",
+      "artFile": "ddb-loc-core-009__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-009",
       "name": "Concrete Stairwell Between Departments",
@@ -62251,12 +62410,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "boosted Low Hit"
+      "artNeedsRevision": false,
+      "sceneExit": "boosted Low Hit",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. No people or physical actors. Angular layered gray cardstock concrete and deep local stair shadows match the tactile style. Three descending landings each carry one blank punched-through folder; continuous rust handrail leads down to the teal fire door. Exterior is clean on both light/dark composites; gray stair/floor surfaces remain within the intended cutaway. All three folders, landings, continuous handrail and door are complete. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-loc-core-009__art-v2.png"
     },
     {
       "id": "PF-L010",
-      "artFile": "ddb-loc-core-010__art-v1.png",
+      "artFile": "ddb-loc-core-010__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-010",
       "name": "Renovation Procurement Bay",
@@ -62423,12 +62586,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "demolition 3+ HP"
+      "artNeedsRevision": false,
+      "sceneExit": "demolition 3+ HP",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. No actors, faces or limbs. Cut-card breach/rubble, rust safety props and teal furniture retain faceted paper geometry. Giant ruler-shaped blank plank is surrendered in the demolition hopper; a matching long empty rack position is obvious. One large paper wall breach, cones, rubble and teal desk are present. Clear perimeter and paper breach opening on both backgrounds, without exterior haze. Hopper/ruler, empty rack slot, breach, desk and cones are all contained. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-loc-core-010__art-v2.png"
     },
     {
       "id": "PF-L011",
-      "artFile": "ddb-loc-core-011__art-v1.png",
+      "artFile": "ddb-loc-core-011__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-011",
       "name": "Corporate Conference Room",
@@ -62566,12 +62733,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "Hit all 3 zones"
+      "artNeedsRevision": false,
+      "sceneExit": "Hit all 3 zones",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Tactile faceted conference-room cutaway; one triangular ivory table, three blank rust agenda folders at high/mid/floor heights, matching oriented chairs and featureless clock. Clean outer alpha and window cutouts on white/navy; no haze, broad outside floor, letters or actors.",
+      "artSource": "Included image_gen",
+      "artVersion": "ddb-loc-core-011__art-v2.png"
     },
     {
       "id": "PF-L012",
-      "artFile": "ddb-loc-core-012__art-v1.png",
+      "artFile": "ddb-loc-core-012__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-012",
       "name": "Department Lobby During a Fire Drill",
@@ -62699,12 +62870,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "3 Attacks in one Yell"
+      "artNeedsRevision": false,
+      "sceneExit": "3 Attacks in one Yell",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Coherent office fire-drill lobby; open teal doors, continuous evacuation lane, emergency staplers on desk, exactly three abandoned briefcases, crooked bell and blank direction panels. Angular muted cardstock/felt with local shadows; no visible haze/fringe/clipping or actors on either composite.",
+      "artSource": "Included image_gen",
+      "artVersion": "ddb-loc-core-012__art-v2.png"
     },
     {
       "id": "PF-L013",
-      "artFile": "ddb-loc-core-013__art-v1.png",
+      "artFile": "ddb-loc-core-013__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-013",
       "name": "Surplus Supply Grand Reopening",
@@ -62853,12 +63028,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "2 Market purchases"
+      "artNeedsRevision": false,
+      "sceneExit": "2 Market purchases",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Surplus-store cutaway has sagging blank ribbons, practical shelves, one unmarked parcel at elevated express-chute mouth and clearly separate overflowing low returns bin. Adult office scale, angular layered paper and local shadows; actual white/navy composites show clean outer silhouette without haze, text or actors.",
+      "artSource": "Included image_gen",
+      "artVersion": "ddb-loc-core-013__art-v2.png"
     },
     {
       "id": "PF-L014",
-      "artFile": "ddb-loc-core-014__art-v1.png",
+      "artFile": "ddb-loc-core-014__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-014",
       "name": "Shredding Bay Behind Records",
@@ -63009,12 +63188,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "2 shredding claims"
+      "artNeedsRevision": false,
+      "sceneExit": "2 shredding claims",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Squat shredder receives one crumpled sheet, with ivory shred strips below. Conveyor visually lifts a single clean folder from above the outgoing top stack; no second accessible lower folder or unrelated actors. Muted cardstock geometry and contact shadows; clean actual light/dark alpha, complete margins.",
+      "artSource": "Included image_gen",
+      "artVersion": "ddb-loc-core-014__art-v2.png"
     },
     {
       "id": "PF-L015",
-      "artFile": "ddb-loc-core-015__art-v1.png",
+      "artFile": "ddb-loc-core-015__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-015",
       "name": "Elevator of Poor Decisions",
@@ -63148,12 +63331,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "6 Attack cards"
+      "artNeedsRevision": false,
+      "sceneExit": "6 Attack cards",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Three-floor elevator cutaway, car at middle landing, three blank colored buttons and pointer. Native detail confirms six fallen folders (folder flaps are not extra folders). Faceted muted materials and physical shaft shadows; clean light/dark alpha and no clipping, lettering or actors.",
+      "artSource": "Included image_gen",
+      "artVersion": "ddb-loc-core-015__art-v2.png"
     },
     {
       "id": "PF-L016",
-      "artFile": "ddb-loc-core-016__art-v1.png",
+      "artFile": "ddb-loc-core-016__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-016",
       "name": "Employee Recreation Cabinet Room",
@@ -63285,12 +63472,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "2 learned Combos"
+      "artNeedsRevision": false,
+      "sceneExit": "2 learned Combos",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Single blank arcade cabinet, two-slot dispenser and pizza-shaped felt seat match brief. Native spool detail confirms two large connected tickets remain, one wrapped and one hanging, with no printed text. Clean actual light/dark outer alpha and coherent paper/felt construction, no actors.",
+      "artSource": "Included image_gen",
+      "artVersion": "ddb-loc-core-016__art-v2.png"
     },
     {
       "id": "PF-L017",
-      "artFile": "ddb-loc-core-017__art-v1.png",
+      "artFile": "ddb-loc-core-017__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-017",
       "name": "Wellness Produce Counter",
@@ -63435,12 +63626,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "2 recovery actions"
+      "artNeedsRevision": false,
+      "sceneExit": "2 recovery actions",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Giant faceted paper pear and folded red practice form share exchange tray between filing cabinets; small fruit cart connects to bench-side delivery chute. No unrequested actors/labels. Tactile muted cardstock/felt and local shadows; no visible outer haze, fringe, clipping or opaque background on actual white/navy composites.",
+      "artSource": "Included image_gen",
+      "artVersion": "ddb-loc-core-017__art-v2.png"
     },
     {
       "id": "PF-L018",
-      "artFile": "ddb-loc-core-018__art-v1.png",
+      "artFile": "ddb-loc-core-018__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-018",
       "name": "Fire Exit Between Two Training Rooms",
@@ -63583,12 +63778,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "2 normal Reversals"
+      "artNeedsRevision": false,
+      "sceneExit": "2 normal Reversals",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Two scuffed teal swing doors connect paired training-room desks; opposed curved push-bars are distinct. Low outgoing chute is below a clearly two-slot incoming tray. Coherent angular paper architecture and restrained palette; actual light/dark alpha is clean, complete silhouette, no actors or wording.",
+      "artSource": "Included image_gen",
+      "artVersion": "ddb-loc-core-018__art-v2.png"
     },
     {
       "id": "PF-L019",
-      "artFile": "ddb-loc-core-019__art-v1.png",
+      "artFile": "ddb-loc-core-019__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-019",
       "name": "Ergonomics Test Lab",
@@ -63696,12 +63895,16 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "3 Blocked strikes"
+      "artNeedsRevision": false,
+      "sceneExit": "3 Blocked strikes",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Ergonomics lab has empty adjustable chair with padded torso supports and conspicuously open head/ankle areas, exactly three compression-test blocks and separate small inspection desk. Coherent faceted paper geometry and restrained felt; no outside haze, floor, clipped edges, lettering or actor on white/navy composites.",
+      "artSource": "Included image_gen",
+      "artVersion": "ddb-loc-core-019__art-v2.png"
     },
     {
       "id": "PF-L020",
-      "artFile": "ddb-loc-core-020__art-v1.png",
+      "artFile": "ddb-loc-core-020__art-v2.png",
       "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
       "sourceCatalogId": "DDB-LOC-CORE-020",
       "name": "Night-Shift Reception Kiosk",
@@ -63841,8 +64044,12 @@
       "runtimeNotes": [
         "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
       ],
-      "artNeedsRevision": true,
-      "sceneExit": "2 reception exchanges"
+      "artNeedsRevision": false,
+      "sceneExit": "2 reception exchanges",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Night reception kiosk has two incoming folders, two outgoing trays, sagging empty cushion, hollow mug and silent bell under one local warm lamp. Navy negative space belongs to bounded kiosk architecture; exterior remains clean alpha on white/navy. No extra actors, UI, words or clipping.",
+      "artSource": "Included image_gen",
+      "artVersion": "ddb-loc-core-020__art-v2.png"
     },
     {
       "id": "PF-L021",
@@ -91272,14 +91479,14 @@
     },
     {
       "id": "PF-C060",
-      "artFile": "ddb-con-core-060__art-v1.png",
+      "artFile": "ddb-con-core-060__art-v3.png",
       "reviewStatus": "Individually authored combat-v3 proposal; artwork, runtime and match balance pending",
       "type": "Consumable",
       "sourceCategory": "Consumable",
       "sourceBaseline": "redesign/combat-v3/baseline/models.json",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "runtimeImplemented": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artworkStatus": "Art brief only; no new artwork supplied",
       "sourceCatalogId": "DDB-CON-CORE-060",
       "name": "Water Bottle",
@@ -91404,18 +91611,22 @@
       "artCastIds": [],
       "artBrief": "An ivory water bottle stands on a neatly folded teal towel that has absorbed a small floor spill. Three blank cards lean against the bottle in a tidy stack; one gray card is tucked beneath the stack while a folded fist sits on top. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
       "supplyDisposition": "Return to Supply",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Prop-only bottle, towel and stacked cards form a coherent assembly. Raised fist is a folded-paper card emblem with four finger blocks and an opposed thumb, not an extra human limb. Faceted ivory bottle, navy cap, rust strap/emblem and muted teal felt towel match locked paper/Material geometry; no character contamination or toy gloss. Both actual composites have clear air around bottle strap, card corners and towel. Absorbed blue patch stays on the physical towel; no cloudy exterior or broad floor. Complete cap/strap, bottle, all card corners and towel folds with clear margins. Ivory cards and navy cap remain legible on light/dark through local fold/contact shadows; physical icon is unlettered.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-con-core-060__art-v3.png"
     },
     {
       "id": "PF-C061",
-      "artFile": "ddb-con-core-061__art-v1.png",
+      "artFile": "ddb-con-core-061__art-v3.png",
       "reviewStatus": "Individually authored combat-v3 proposal; artwork, runtime and match balance pending",
       "type": "Consumable",
       "sourceCategory": "Consumable",
       "sourceBaseline": "redesign/combat-v3/baseline/models.json",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "runtimeImplemented": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artworkStatus": "Art brief only; no new artwork supplied",
       "sourceCatalogId": "DDB-CON-CORE-061",
       "name": "Weighted Vest",
@@ -91524,18 +91735,22 @@
       "artCastIds": [],
       "artBrief": "An ivory weighted training vest is folded around a worn navy paper chest plate, bracing one small frayed seam with rust felt pockets. A discarded fist-fold card lies on the repair mat. Show modest reinforcement of the same battered plate, with no gauge, numbers or new duplicate. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
       "supplyDisposition": "Return to Supply",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Prop-only vest straps/pockets coherently wrap the same fractured navy chest plate; detached fist card is an object, not a humanoid appendage. Angular cut-paper vest, restrained frayed paper seams, rust pockets and brass buckle retain material lock; no smooth plastic or duplicate standing actor. Actual exterior air and strap openings are clean on both themes. Small torn fibers and shadows stay next to the material; repair mat is bounded physical cloth. All shoulder straps, side opening, buckle, mat corners and discarded card complete with margins. Battered navy plate separates from ivory reinforcement and muted teal repair mat on both themes; no gauge, writing or UI.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-con-core-061__art-v3.png"
     },
     {
       "id": "PF-C062",
-      "artFile": "ddb-con-core-062__art-v1.png",
+      "artFile": "ddb-con-core-062__art-v2.png",
       "reviewStatus": "Individually authored combat-v3 proposal; artwork, runtime and match balance pending",
       "type": "Consumable",
       "sourceCategory": "Consumable",
       "sourceBaseline": "redesign/combat-v3/baseline/models.json",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "runtimeImplemented": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artworkStatus": "Art brief only; no new artwork supplied",
       "sourceCatalogId": "DDB-CON-CORE-062",
       "name": "Pocket Yoyo",
@@ -91645,7 +91860,11 @@
       "artCastIds": [],
       "artBrief": "A rust pocket yoyo on an ivory paper string hooks one navy shell-shaped Barrier tab away from a manila practice sleeve. The taut string leaves a single sharp crease in the sleeve while a second shell tab remains intact. No hands, person or background. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
       "supplyDisposition": "Return to Supply",
-      "mechanicsReviewPending": false
+      "mechanicsReviewPending": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. One rust paper yoyo has a continuous taut ivory string around the lifted navy shell tab on an unmistakably hollow manila sleeve, while a second tab remains in place. Crease and physical connections are readable; no flesh limb or hand. Both actual composites show full sleeve/yoyo/string/tab edges, muted angular cardstock depth and clear outer transparency, without haze/checkerboard, stage or unrelated props.",
+      "artSource": "Built-in included image_gen",
+      "artVersion": "ddb-con-core-062__art-v2.png"
     }
   ]
 }

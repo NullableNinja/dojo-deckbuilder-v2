@@ -68,15 +68,21 @@
       "provenance": "redesign/full-library/art/ddb-atk-core-018__art-v2.json"
     },
     "DDB-ATK-CORE-020": {
-      "artFile": "ddb-atk-core-020__art-v2.png",
-      "modelArtIdentity": "6b8846536a0181cc2b55254bbd729caac6728bc262f5ab87ba6bf4f3b22c8298",
-      "rawSha256": "eb7118311e3a40a5e8fd86df111bfa9494ede8d9bbb293b0c6e5af840b8381c0",
+      "artFile": "ddb-atk-core-020__art-v3.png",
+      "modelArtIdentity": "5ca1d5ac74872d44c48f7ded006b763a7acf9c491514d68dcd9e374cc18fff1d",
+      "rawSha256": "6fc005b6bf902f809eae0bdee63046c3e28a3542660410968992d361a884ac91",
       "nativeCanvas": {
         "width": 1448,
         "height": 1086
       },
-      "inspection": "Compared with approved original: Bob face, proportions, feint, alarm and paper motion preserved. Added one rust paper ember and browned fold only; restrained Scorch cue, no restyling.",
-      "provenance": "redesign/full-library/art/ddb-atk-core-020__art-v2.json"
+      "inspection": "Pass: Independent visual review. Actual corrected dark/light panels show clean negative space around the bell, curved paper arrows, palm and dummy instead of the old diffuse halo; the physical paper edges, local material shadows and original gesture/props remain. Direct old002/old007/old-target/candidate comparison preserves the original upward-looking Bob face/eyes, hair, broad adult pose, natural pointing/guard hands and folded rust/navy costume. No new head enlargement, toy-body treatment or scene restaging; fully framed and clean alpha. Producer pending style label is not treated as a permanent hold.",
+      "method": {
+        "tool": "image_gen.imagegen",
+        "mode": "built-in edit",
+        "transparent_background": true,
+        "paidApi": false
+      },
+      "provenance": "redesign/full-library/art/ddb-atk-core-020__art-v3.json"
     },
     "DDB-ATK-CORE-022": {
       "artFile": "ddb-atk-core-022__art-v2.png",
@@ -124,15 +130,21 @@
       "provenance": "redesign/full-library/art/ddb-atk-core-031__art-v3.json"
     },
     "DDB-ATK-CORE-033": {
-      "artFile": "ddb-atk-core-033__art-v2.png",
-      "modelArtIdentity": "74c49f56c7bd1a9f86c1c7e9a60b290ad8d08cd059e3ab88b76154d180b51615",
-      "rawSha256": "17703e83b57a0578c04d29e23bd2f121d4049369bcab1017ccdeabc372e25b2d",
+      "artFile": "ddb-atk-core-033__art-v3.png",
+      "modelArtIdentity": "4fdaa40bbf394c7d9cc604d283158877db60d9796f9c63099e4e171fb1b982a2",
+      "rawSha256": "733216a24a280c83ceafa2debca9ac6df1fb2bf7afcc1ab130386d73a33a0e03",
       "nativeCanvas": {
         "width": 1448,
         "height": 1086
       },
-      "inspection": "Compared with approved original: Bob face, adult proportions, knee/pad/table pose and dummy retained. Added only a small warm desk vent and browned practice-sheet corner for Scorch. Clear alpha backdrop, no fire or electrical effects.",
-      "provenance": "redesign/full-library/art/ddb-atk-core-033__art-v2.json"
+      "inspection": "Pass: Independent visual review. Native exact-old/candidate comparison shows four distinct curved releasing fingers plus one properly opposed near-side thumb, five digits total, with a credible relaxed wrist continuous with the original forearm. Envelope and motion strips remain below the hand in the original arrangement. Direct old002/old007/old-target/candidate comparison preserves original Bob face/hair, adult scale, guard hand, matte paper skin and faceted gi/trousers. Desk, tray, vent/pad, raised knee and correct dummy remain; both actual alpha composites are clean and fully framed. Producer pending style label is not treated as a permanent hold.",
+      "method": {
+        "tool": "image_gen.imagegen",
+        "mode": "built-in edit",
+        "transparent_background": true,
+        "paidApi": false
+      },
+      "provenance": "redesign/full-library/art/ddb-atk-core-033__art-v3.json"
     },
     "DDB-ATK-CORE-042": {
       "artFile": "ddb-atk-core-042__art-v2.png",
@@ -2391,16 +2403,21 @@
       "provenance": "redesign/full-library/art/ddb-deq-core-023__art-v2.json"
     },
     "DDB-DEQ-CORE-024": {
-      "artFile": "ddb-deq-core-024__art-v2.png",
+      "artFile": "ddb-deq-core-024__art-v4.png",
       "modelArtIdentity": "9a8f7de5e28b150aeb9b3153824e4d1890024f2732f2d214d446d964004c83c7",
-      "rawSha256": "d1a629d0644aafd3e21404536125cfecc5cc3b5c24e625dfd981b4d340c1abb7",
+      "rawSha256": "e6b215a4faac502a0a8fb0464595d98222f52094e7cb2186f348645b4946fa65",
       "nativeCanvas": {
         "width": 1448,
         "height": 1086
       },
-      "inspection": "Pass: exact adult Bob/Alice identities, four connected hands, kote catches ruler-bearing wrist, Bob holds alternate ivory card and Alice pays separate ivory card to discard.",
-      "method": "included image_gen reference-based cast/prop illustration",
-      "provenance": "redesign/full-library/art/ddb-deq-core-024__art-v2.json"
+      "inspection": "Pass: Independent visual review. Native exact-old/candidate comparison resolves Alice releasing hand into four separately readable fingers plus a clearly opposed thumb with web gap; five fingertips are visible. Wrist now flows gently from the existing forearm, with natural adult hand scale. Exact waist-up cast/prop comparison preserves Alice face, armored other arm, falling card/rust tray/pad and Bob card/ruler grips. Direct old002/old007/old-target/candidate comparison preserves the old target Bob identity, hair, white/iris eyes, broad adult torso and layered gi/material rather than reinterpreting the scene. Both alpha composites are clear; original intentional bottom crop is preserved.",
+      "method": {
+        "tool": "image_gen.imagegen",
+        "mode": "built-in edit",
+        "transparent_background": true,
+        "paidApi": false
+      },
+      "provenance": "redesign/full-library/art/ddb-deq-core-024__art-v4.json"
     },
     "DDB-STA-CORE-001": {
       "artFile": "ddb-sta-core-001__art-v2.png",
@@ -4055,16 +4072,16 @@
       "provenance": "redesign/full-library/art/ddb-cmb-core-018__art-v2.json"
     },
     "DDB-CMB-CORE-019": {
-      "artFile": "ddb-cmb-core-019__art-v2.png",
+      "artFile": "ddb-cmb-core-019__art-v3.png",
       "modelArtIdentity": "a56e49bc714f39d48b03894ba63b391c5849dc9d5f0f8f2722d302d017a43a6f",
-      "rawSha256": "514b6d64266e67a3075c837c7201c7b521b44706a94f773cfb1e271bcfc66b6b",
+      "rawSha256": "86113b35179cd43dab1ddf21addcf6b1fa7713b0ec98391fcdcfe84ff13e34a8",
       "nativeCanvas": {
         "width": 1536,
         "height": 1024
       },
-      "inspection": "Pass: Independent visual review. Three separated Bob figures have connected joints; high palm, near-dummy hand and low pad grip attach naturally. Kneeling feet/shoes remain continuous; no human limbs on dummy. Old002/007 comparison preserves swept hair, angular cheek/chin, white/iris eyes and broad adult physique; faceted rust/navy gi. Paper helmets, round dummy eyes and bent strips coherent. Air through descending paper ribbon, basket handles and between poses is clear; no broad background residue. All three figures, helmets, hands, shoes, pads, basket and posts complete with margins. Rust/teal/ivory/navy layers and local shadows read on both themes.",
+      "inspection": "Pass: Independent visual review. Latest corrected v3: high-palm, shoulder-check and raised padded-knee figures each have two connected arms/legs. Knee/ankle/shoe continuity and guard hands are plausible; no dummy human limbs. Direct old002/007 comparison retains angular cheek/chin, swept layered hair, white/iris eyes and broad adult physique in all three poses; faceted rust/navy gi and correct round-eyed/bent-strip paper dummies. Clear air between descending ribbon, physical wedges, knee and basket/stands on both actual backgrounds; no broad bloom. All three complete figures, shoes, helmets, hands, knee pad, dropped greave, basket and posts fit. Muted paper planes and local shadows read on both themes; v3 individually re-inspected, no verdict inherited from v2.",
       "method": "included built-in image_gen reference-based illustration",
-      "provenance": "redesign/full-library/art/ddb-cmb-core-019__art-v2.json"
+      "provenance": "redesign/full-library/art/ddb-cmb-core-019__art-v3.json"
     },
     "DDB-CMB-CORE-020": {
       "artFile": "ddb-cmb-core-020__art-v2.png",
@@ -4425,6 +4442,580 @@
       "inspection": "Pass: Independent visual review. Alice's sheet-peel pinch and supporting palm attach through natural wrists; hidden fingers plausibly occluded by backing. Bob compact fist and forearm connect naturally. Bob retains old002/007 angular cheek/jaw, swept paper hair, adult broad shoulders/forearm and faceted rust folds. Alice old001 puff/white-iris eyes/warm skin/ivory-teal costume remains, with an alert expression. Clear air around peeling pass, backing, paper strike and sleeve wedges on light/dark; no cloudy halo. Intentional waist-up illustration; both heads, hair, hands, pass/backing and paper strike complete with outer margins. Matte rust/teal/navy/ivory paper material and local overlap shadows stay readable on both themes.",
       "method": "Included image_gen",
       "provenance": "redesign/full-library/art/ddb-rit-core-010__art-v2.json"
+    },
+    "DDB-ATK-CORE-008": {
+      "artFile": "ddb-atk-core-008__art-v2.png",
+      "modelArtIdentity": "0b55dd878431385e0d4a0988885207c4b23fddf4308660e53469d085d404b0b6",
+      "rawSha256": "028518129ef731dfb3097277fb4111e03a44975d9b07bc5f3c6ab9904930283f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Exact old-target comparison replaces the dummy squeezed chevron eyes with two full round punched-paper eyes while preserving the existing bent red mouth strip, head/torso/stand, Bob folder impact, drawn card and pouch. Direct old002/old007/old-target/candidate comparison retains Bob recognizable swept hair, adult physique/head scale, white/iris eyes, restrained old expression, natural connected grips and faceted costume. Warm matte paper/felt remains in the old scene family; no new Bob restyle, hazy backdrop, checkerboard or prop substitution. Producer pending style label is not treated as a permanent hold.",
+      "method": {
+        "tool": "image_gen.imagegen",
+        "mode": "built-in edit",
+        "transparent_background": true,
+        "paidApi": false
+      },
+      "provenance": "redesign/full-library/art/ddb-atk-core-008__art-v2.json"
+    },
+    "DDB-ATK-CORE-037": {
+      "artFile": "ddb-atk-core-037__art-v2.png",
+      "modelArtIdentity": "8799dd23cf48b53873f34692bd82f1a778e8f058f7b47d20043831e470d892c4",
+      "rawSha256": "439d77396ce485f1a5a89607b681051e42699153152e31a00a91e4f3d4c7e5f0",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Exact old-target comparison restores two complete round punched dummy eyes and removes the horizontal lids; bent red mouth strip, torso/clips/stand, impact pieces, ruler/ticks, tied tag and flying pose remain. Direct old002/old007/old-target/candidate comparison retains Bob adult head/body relationship, swept hair, white/iris eyes, natural connected ruler grips and layered rust/navy material. The broad grin is the preserved original action expression, not a newly imposed generic smile. Actual light/dark composites are clear and completely framed, with no new reference props.",
+      "method": {
+        "tool": "image_gen.imagegen",
+        "mode": "built-in edit",
+        "transparent_background": true,
+        "paidApi": false
+      },
+      "provenance": "redesign/full-library/art/ddb-atk-core-037__art-v2.json"
+    },
+    "DDB-CMB-CORE-008": {
+      "artFile": "ddb-cmb-core-008__art-v3.png",
+      "modelArtIdentity": "b68eb2d2f1324faddcbf9230cf08331b5c075f20ac961ad0dff987120d046253",
+      "rawSha256": "f6495ebee8a6110d4b0a54fddb7c5ac44434d432ae2c593550343f1cbed29427",
+      "nativeCanvas": {
+        "width": 1536,
+        "height": 1024
+      },
+      "inspection": "Pass: Independent visual review. Three distinct Form bodies retain continuous adult limb chains; page/fan grips and punch are plausible. No extra human limbs on dummy. Blank oval Form faces and angular gray/ivory construction match master. Round dummy eyes and bent red strip retained; no unintended Alice/Bob. Corrected v3 native breathing-strip crop shows clean actual air through all gaps and outside physical strips. Diffuse pale bloom from held v2 is removed; tight material shadows remain. All three forms, fan/deck, red page, paper ribbon and complete dummy post remain intact with margins. Muted paper relief and local shadows remain legible on light/dark; no atmospheric backdrop.",
+      "method": "included built-in image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-cmb-core-008__art-v3.json"
+    },
+    "DDB-CMB-CORE-022": {
+      "artFile": "ddb-cmb-core-022__art-v3.png",
+      "modelArtIdentity": "eca9ea66cc094c354575b9c8fe6b8b801b2a9a1154b67f1f96345eafd1fe4dbf",
+      "rawSha256": "57ae423e06300efa1701d718687a762b965ffdc95af33c71319c03b0fd1a9227",
+      "nativeCanvas": {
+        "width": 1536,
+        "height": 1024
+      },
+      "inspection": "Pass: Independent visual review. Reopened exact v3 raw: releasing wrist/fingers remain naturally connected with opposed thumb and overlapping four-finger depth; stapler hand has a credible wrap. Prior native v3 detail on identical hash remains valid. Direct old002/007 comparison retains angular face/jaw, swept hair, adult broad shoulders/forearms, natural hand scale and faceted rust/navy gi. Dummy round eyes/bent strip correct. Actual re-rendered light/dark exterior remains clear around falling roll, sheet, tray and actor; no haze or stage. Full Bob, hands/shoes, stapler, single falling baton, empty tray, sheet and dummy post complete with margins. Exactly one falling baton and empty tray retained; corrected prop count and muted paper relief remain sound on both themes.",
+      "method": "included built-in image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-cmb-core-022__art-v3.json"
+    },
+    "DDB-CMB-CORE-023": {
+      "artFile": "ddb-cmb-core-023__art-v2.png",
+      "modelArtIdentity": "1fbb2b2fbecfcff937cb87f1056b28d4845d3ae4c19f0edf76ab86a2e091a669",
+      "rawSha256": "e45761c3fc2596987340db9691679280d095d3c65db91b09482ea4be44a49687",
+      "nativeCanvas": {
+        "width": 1536,
+        "height": 1024
+      },
+      "inspection": "Pass: Independent visual review. Alice's certificate edge grip and crank-handle fist attach to natural wrists; crouch has continuous knees/ankles/shoes. No extra limbs. Alice old001 high puff, warm face, white/iris eyes, adult scale and angular ivory/teal/rust gi retained. Nearby dummy is explicitly authored cast in sidecar, with round eyes/bent strip and no human limbs. Clear air through shredder openings/strips and around loose pages/sleeve on both themes; shadows contained in paper layers. Whole Alice, crank, certificate, shredder, two fresh sheets, detached sleeve and dummy stand complete. Muted paper relief and matte grain remain coherent on light and dark; no stage, writing or atmosphere.",
+      "method": "included built-in image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-cmb-core-023__art-v2.json"
+    },
+    "DDB-CMB-CORE-024": {
+      "artFile": "ddb-cmb-core-024__art-v3.png",
+      "modelArtIdentity": "db67180a72c87e1a4e07ddb32848c561c3a929f3315f2fcf9cc6359140abf27c",
+      "rawSha256": "adf6e882e5b1fa851359e922a05b1ea26938c7d6042e91b048831af10df86263",
+      "nativeCanvas": {
+        "width": 1536,
+        "height": 1024
+      },
+      "inspection": "Pass: Independent visual review. Latest v3 prop-only converter, feed sheet, output envelope and three detached tabs form coherent physical paper assembly; empty bottom sockets visible, no anatomy. Angular navy/ivory/rust converter and teal deck tray retain restrained cardstock grain/local overlap shadows. No copied human cast, ruler, glove or chair. Clear actual air around three separated falling plugs and under deck supports; no diffuse bloom, filled background or broad stage. Entire input curl, deck/tray, converter, output envelope, empty sockets and three falling pieces complete with margins. Corrected v3 preserves muted paper relief and separates three falling plugs from three empty output sockets; readable on both themes without lettering/UI.",
+      "method": "included built-in image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-cmb-core-024__art-v3.json"
+    },
+    "DDB-CMB-CORE-025": {
+      "artFile": "ddb-cmb-core-025__art-v2.png",
+      "modelArtIdentity": "008a6354a7759b5ce85fd3f6b7f62f108f322e059a12c5e85c5075c9f88f1186",
+      "rawSha256": "4e12620f933f6d33718b51b28a9f17c8a45dce5c84850df295f1ba195206c4ba",
+      "nativeCanvas": {
+        "width": 1536,
+        "height": 1024
+      },
+      "inspection": "Pass: Independent visual review. Bob's two envelope pinches attach to neutral wrists and substantial adult forearms; hidden grip digits plausibly occluded by envelope edges. Crouch/ankles/shoes continuous. Old002/007 comparison preserves angular cheek/chin, swept layered hair, white/iris eyes, broad adult body and faceted rust/navy gi. Authored dummy retains round eyes/bent strip; tree is angular paper. Leaf gaps, envelope corners, drawer opening and actor/dummy exterior stay clear on light/dark; no atmospheric residue. Full Bob, both hands, all leaves/envelopes, page stack, drawer and dummy post complete. Muted teal leaves and rust drawer keep paper palette; ivory envelopes and navy trousers readable on both themes.",
+      "method": "included built-in image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-cmb-core-025__art-v2.json"
+    },
+    "DDB-CMB-CORE-026": {
+      "artFile": "ddb-cmb-core-026__art-v2.png",
+      "modelArtIdentity": "a454fb4e039081bd6d21abbd4d509034e3fa0058df76af2765bf1c1e53a5d66c",
+      "rawSha256": "40cc8f69321bd94a9d0250c60c1e8c6eadf14edd05b88d82bc3a6788f914708a",
+      "nativeCanvas": {
+        "width": 1536,
+        "height": 1024
+      },
+      "inspection": "Pass: Independent visual review. Form's sleeve-grip fist and guarding fist connect through continuous arms/wrists; wide adult stance and feet coherent. No human limbs on dummy. Blank oval Form face and angular gray/ivory costume match master; dummy two round punched eyes and bent strip preserved. Sleeve/boost props retain folded paper planes. Clear air outside translucent sleeve outlines and between bodies/stand; no broad haze or filled display base. Complete Form, hands/feet, high sleeves/tabs and dummy head/torso/post. Ivory/gray Form and navy shadows remain distinct on both themes; intentional sleeve translucency stays inside physical borders.",
+      "method": "included built-in image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-cmb-core-026__art-v2.json"
+    },
+    "DDB-CMB-CORE-027": {
+      "artFile": "ddb-cmb-core-027__art-v3.png",
+      "modelArtIdentity": "d7fd017bf26b7a06d8a542bbeee27631ef2645b118724d32e0c77db7dd353365",
+      "rawSha256": "94e0a80e4becf3d246a34afef2a1ff4e03fdeee490e7b04d45c8a9c07f34fd7a",
+      "nativeCanvas": {
+        "width": 1536,
+        "height": 1024
+      },
+      "inspection": "Pass: Independent visual review. Alice's upper/lower unfolding-sheet grips remain continuously attached with natural wrists. One lower leg is naturally hidden behind physical dojo; visible adult limb scale coherent. Old001 Alice face, high puff, white/iris eyes and ivory/teal/rust gi retained. Dummy round eyes/bent strip correct; three revised fixtures remain faceted paper props. Both actual composites and native upper-negative-space crop show clean air outside physical hair/sheet/roof; no mottled fill, haze or broad stage. Complete physical roof/sheet, Alice hair/hands/visible shoe, sideways fixtures, paper strike and dummy post within margins. Revised fixtures and large bounded paper dojo retain muted Material geometry and local fold shadows on both themes, with no text/UI.",
+      "method": "included built-in image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-cmb-core-027__art-v3.json"
+    },
+    "DDB-CMB-CORE-028": {
+      "artFile": "ddb-cmb-core-028__art-v2.png",
+      "modelArtIdentity": "ed8f4b383ee540f7d28b98f8925588494fccd39f6cad9435376be6b9560f97df",
+      "rawSha256": "6af908d28b03c29d6f31fc1f6d5c091477175346a29d8ecdce6f9641e6c6b61e",
+      "nativeCanvas": {
+        "width": 1536,
+        "height": 1024
+      },
+      "inspection": "Pass: Independent visual review. Alice's baton guide grip, open five-digit palm and Bob's receiving hand all attach naturally; Bob guard hand is a plausible side-on fold. Two adult stances, no merged arms. Bob direct old002/007 comparison retains angular cheek/jaw, swept paper forelock, adult broad shoulders/forearms, white/iris eyes and faceted rust gi. Alice old001 identity/puff/eyes/costume maintained. Actual air around shared baton, palms, hanging ruler and actors is clear; no background haze. Both full actors, hands, hair, feet, baton and hanging ruler complete with margins. Muted ivory/slate-teal/rust/navy paper construction and local shadows read clearly on both themes; ruler has physical ticks only.",
+      "method": "included built-in image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-cmb-core-028__art-v2.json"
+    },
+    "DDB-CMB-CORE-030": {
+      "artFile": "ddb-cmb-core-030__art-v2.png",
+      "modelArtIdentity": "f189c56da60820f15b51fc30ec20d1a37729e73f091acd6e3510ed365d922576",
+      "rawSha256": "090e5d1bf7e51738a7088ebf34271bba4ce238ae237ba09be4f7cdaf01bf2c1a",
+      "nativeCanvas": {
+        "width": 1536,
+        "height": 1024
+      },
+      "inspection": "Pass: Independent visual review. Exactly two separately constructed adult Form figures have four connected arms total and two legs each; overlap does not merge limb chains. Punch grips and return fists attach naturally. Both faces remain blank ovals with master-style angular gray/ivory paper bodies. One dummy retains round punched eyes, bent solid red strip, accordion torso and post without human limbs. Clear actual air around agenda tab, physical surprise burst, overlapping actors and tilted dummy post; no diffuse background residue. Complete two figures, both sets of feet/hands, tab/burst and dummy head/post fit with clear margins. Muted ivory/gray/navy/rust relief and localized layer shadows remain readable on both backgrounds; no letters or UI.",
+      "method": "included built-in image_gen reference-based illustration",
+      "provenance": "redesign/full-library/art/ddb-cmb-core-030__art-v2.json"
+    },
+    "DDB-CMB-CORE-042": {
+      "artFile": "ddb-cmb-core-042__art-v2.png",
+      "modelArtIdentity": "c14c6f4b4c9e13d682a0b1bfd4b03ee9f3e089a4e02ff9644be80a0f229ebd9a",
+      "rawSha256": "4a95443ffd1891c329efdda9c2d030f6eb17e861ca36b9cd315042ccf18d2872",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Direct old002/old007 full-scene/feature comparison preserves Bob angular adult cheek/chin, swept paper hair, white/iris eyes, broad body/head relationship and sharply layered gi. Worried balance expression is scene-specific; it is not a new generic face or doll/chibi conversion. Alice also retains adult identity and folded costume. Native light/dark hand crops show both Bob palms with plausible five-digit opposition and attached neutral wrists, plus Alice credible folder grip. Exactly two connected legs each, upright low contact and the small bucket/bounded paper spill remain coherent. Full composites are clear, fully framed and free of significant unrequested cast/props or ghost cloud/checkerboard.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-cmb-core-042__art-v2.json"
+    },
+    "DDB-CMB-CORE-052": {
+      "artFile": "ddb-cmb-core-052__art-v2.png",
+      "modelArtIdentity": "0f5f411b22160896980788ccca324ac6b8d85c644345a6b77461b868d8eb6f03",
+      "rawSha256": "4e0b1de3977d33e8b2aa6477dbadb3754e1ed9392f38faf4ecfc93e5af39e15d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Alice retains approved adult face/eyes/hair/costume, two attached open palms with plausible five-digit construction and a coherent seated cross-legged pose. One rolled-paper weapon rests on the small physical cushion beside the fan and correct dummy. Both actual composites preserve restrained paper/felt material, fully framed hands/feet/props and clear outer space, without glow, ghost cloud/checkerboard, extra anatomy, text or unrelated reference props.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-cmb-core-052__art-v2.json"
+    },
+    "DDB-CMB-CORE-055": {
+      "artFile": "ddb-cmb-core-055__art-v2.png",
+      "modelArtIdentity": "a64754deaa03169c7cfd7aa59ba2e36d4d20d3878683ac0d07eb0ef87a6285a9",
+      "rawSha256": "8be117a18dae84a1f8732b2a7c65dab3e7d66c82d4dd0bf2a0426ef26c2f67be",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Direct old002/old007 full-scene/feature comparison preserves Bob swept cut-paper hair, angular adult face/white-iris eye construction, broad adult physique and faceted rust/navy gi. The startled reaction fits this particular scene rather than replacing identity with a generic smile. Alice retains approved adult face/hair/costume. Native light/dark crops show credible Bob punch and pad grip, Alice connected return fist/guard hand, natural thumb positions and wrist scale. Both figures have two arms/legs; physical ribbon and tiny cup/two coupon shapes are coherent. Both actual composites are fully framed and clean, with no invented limbs, significant extra cast, haze/checkerboard or text.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-cmb-core-055__art-v2.json"
+    },
+    "DDB-CMB-PPR-001": {
+      "artFile": "ddb-cmb-ppr-001__art-v2.png",
+      "modelArtIdentity": "2748c22f05b519ab28ca7ee882b51cea37de62e6f0fce963f1a03c8e00b35a88",
+      "rawSha256": "936480a4b1eb70318e0a1ca62add163c08a92754d303743adff03561ba3297ba",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Alice retains adult identity, iris-white eyes, curled hair and ivory/slate/rust gi with two attached arms/legs and plausible guard/laminate-edge hand positions. Dummy retains round punched eyes and bent red strip. Transparent sleeve, bounded blue paper spill/form and fresh/discard pages are coherent physical props. Both actual composites show complete framing and clean isolation with no ghost cloud/checkerboard, invented anatomy or unrelated reference props; internal form bars are not rendered words/UI.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-cmb-ppr-001__art-v2.json"
+    },
+    "DDB-CMB-PPR-002": {
+      "artFile": "ddb-cmb-ppr-002__art-v2.png",
+      "modelArtIdentity": "da5d913f41264384ba8b3b95a3b05eece392f16de262f5259cb5afa88c220281",
+      "rawSha256": "d0c8b9ba6ff774eed6d1853d49ab8b370ca0f71617d4f7170630acdd993c4eb1",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Ink bottle, one small scorched form, a bounded orange folded-paper flame, closed metal-paper cash-out tray and separate intact wet-ink form remain a coherent props-only scene. Paper lines/blocks are physical form marks, with no words. Both actual composites show complete prop framing, matte cut-paper/felt depth and clean outer transparency; ink gloss stays localized to ink, not a toy restyle. No cast, haze/checkerboard or broad decorative stage.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-cmb-ppr-002__art-v2.json"
+    },
+    "DDB-CMB-PPR-003": {
+      "artFile": "ddb-cmb-ppr-003__art-v2.png",
+      "modelArtIdentity": "ab8b625ca3508ed24ef8d02213ecd07e1b7e4833a60a0a562fc37074ab249edd",
+      "rawSha256": "dd7557b5da3815bb47c775aa63ea7488a277e7ab5bd34f2b0659b89a879e3753",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Two sharply folded paper forms/flame tongues occupy a small contained burner beside an empty grated office brazier. The teal footed housing functions as the expressly requested brazier, not an unrelated organizer carrying reference folders. Both actual composites retain muted ivory/rust/navy/teal cut-paper geometry, complete framing and clean outer alpha without diffuse smoke, ghost cloud/checkerboard, writing, cast or broad display stage.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-cmb-ppr-003__art-v2.json"
+    },
+    "DDB-CMB-PPR-004": {
+      "artFile": "ddb-cmb-ppr-004__art-v2.png",
+      "modelArtIdentity": "28fc40db40cf2d78615d3936651511e0e60a5c9dffe3708850e1e78abf4b109e",
+      "rawSha256": "cadb32a7d5461b86cfbd9c550f0b3b81ab76e4c8643ee3833d90c858a8f8cf54",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Faceless form retains blank oval head, simple paper mitts and two connected arms/legs, with one high and one low physical contact beside the correct dummy. Red-edged ribbon, blank technique sheets and one sharp tab remain paper props. Both actual composites show complete actor/prop framing, restrained angular material and clear outer transparency without new human eyes, anatomical duplication, haze/checkerboard, writing or unrelated reference objects.",
+      "method": "Included image_gen; approved cast/material references",
+      "provenance": "redesign/full-library/art/ddb-cmb-ppr-004__art-v2.json"
+    },
+    "DDB-CON-CORE-060": {
+      "artFile": "ddb-con-core-060__art-v3.png",
+      "modelArtIdentity": "0a989474aed616b332cffe78592fa62fc8333a927e5b36443259882b8e9cd5de",
+      "rawSha256": "25b0171ce13a2ea48d365911d73c70142fd2b1e41418222964c64c11d6212f61",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Prop-only bottle, towel and stacked cards form a coherent assembly. Raised fist is a folded-paper card emblem with four finger blocks and an opposed thumb, not an extra human limb. Faceted ivory bottle, navy cap, rust strap/emblem and muted teal felt towel match locked paper/Material geometry; no character contamination or toy gloss. Both actual composites have clear air around bottle strap, card corners and towel. Absorbed blue patch stays on the physical towel; no cloudy exterior or broad floor. Complete cap/strap, bottle, all card corners and towel folds with clear margins. Ivory cards and navy cap remain legible on light/dark through local fold/contact shadows; physical icon is unlettered.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-060__art-v3.json"
+    },
+    "DDB-CON-CORE-061": {
+      "artFile": "ddb-con-core-061__art-v3.png",
+      "modelArtIdentity": "e920d3aebe6ca301e366edacdd1513d35e9fb50b4b2ad4ec540b4053ab646f96",
+      "rawSha256": "4acd0bad16f411b54d082c9d8ae6ff03109833460bd93a30b8821afffd826e28",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Prop-only vest straps/pockets coherently wrap the same fractured navy chest plate; detached fist card is an object, not a humanoid appendage. Angular cut-paper vest, restrained frayed paper seams, rust pockets and brass buckle retain material lock; no smooth plastic or duplicate standing actor. Actual exterior air and strap openings are clean on both themes. Small torn fibers and shadows stay next to the material; repair mat is bounded physical cloth. All shoulder straps, side opening, buckle, mat corners and discarded card complete with margins. Battered navy plate separates from ivory reinforcement and muted teal repair mat on both themes; no gauge, writing or UI.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-061__art-v3.json"
+    },
+    "DDB-CON-CORE-062": {
+      "artFile": "ddb-con-core-062__art-v2.png",
+      "modelArtIdentity": "094928ee6ea4925edcd0185a33f5f1ddd0b2498e430c1c2ebfb05a097ebf70a1",
+      "rawSha256": "a92d1789b472676150767bd5a70c9ef54abf10fc19375baf613da5e0f4f1f4e3",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. One rust paper yoyo has a continuous taut ivory string around the lifted navy shell tab on an unmistakably hollow manila sleeve, while a second tab remains in place. Crease and physical connections are readable; no flesh limb or hand. Both actual composites show full sleeve/yoyo/string/tab edges, muted angular cardstock depth and clear outer transparency, without haze/checkerboard, stage or unrelated props.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-core-062__art-v2.json"
+    },
+    "DDB-CON-PPR-002": {
+      "artFile": "ddb-con-ppr-002__art-v3.png",
+      "modelArtIdentity": "7ec6a9c7b5c77939e1eee2e95a8180513816540faf619d5ab0e2ac931d65e1b9",
+      "rawSha256": "279ff0b1a62625331ae845d64d1de6c6eeb812c45b9760cae9002e85ab42e00c",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Prop-only brush stem/bristles, open bottle, removable patch and sealed bandage have coherent physical joins; no hands or person. Faceted ivory bottle/cap, folded white patch, manila sheet and paper bandage wrapper retain restrained cut-paper grain/local depth; no medical logo or human cast. Clear actual air around brush/cap, bottle mouth, wrapper teeth and sheet edges; no broad pale fringe on either background. Complete bottle neck, cap/brush, patch, form and sealed bandage with margins. Ivory-on-manila shapes remain distinct through local cut-edge shadows on light, and clean silhouettes on dark; ink spots are physical marks without writing.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-ppr-002__art-v3.json"
+    },
+    "DDB-CON-PPR-004": {
+      "artFile": "ddb-con-ppr-004__art-v2.png",
+      "modelArtIdentity": "a68c82a4c7b1c33e3bc73a4ee67edd95be66d12c37e8591a943b5bc5b974a1f6",
+      "rawSha256": "e27f4c023e57fa3dead23edb9b552cbac6d816ee954de09300003617ffaf4b94",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. One tape roll with physically continuous loose strips, patched slit sleeve and cracked chest folder; no humanoid hand/limb contamination. Ivory tape/manila sleeve, slate-teal/navy folder, brass corners and bounded felt work mat stay angular paper/Material geometry; restrained texture. Sleeve bore, tape-roll opening and exterior air remain clear on both composites. Crack and contact shadows are confined to physical props. Complete sleeve cuffs, tape roll/ends, folder corners and mat edges fit inside clear margins. Muted navy/ivory/rust/teal palette reads on both themes; tape patches are physical objects, not diagram arrows or UI.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-ppr-004__art-v2.json"
+    },
+    "DDB-CON-PPR-005": {
+      "artFile": "ddb-con-ppr-005__art-v3.png",
+      "modelArtIdentity": "d418a25d551290279dbb9f8b17aae481afc647aa8f3e1683efa5f8dbe98b007d",
+      "rawSha256": "826ab05c52bbc5712bb5542b8da4ac67064575bba52993c0f60962f1f304ebf8",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Bucket handle hinges/wheels, folded towel and bounded paper puddle are mechanically coherent; no human limbs or face. Faceted slate-teal cardstock bucket, brass handle, rust grip and ivory towel match material lock; flat manila caution wedge is unlettered. Clear actual air outside bucket/towel/puddle and through wedge handle; water is opaque bounded blue paper, no diffuse atmospheric spill. Entire bucket rim/handle/wheels, towel, puddle/drop and flat caution wedge complete. Muted teal/navy/ivory/rust materials and local shadows read clearly on light/dark; no broad stage or UI.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-ppr-005__art-v3.json"
+    },
+    "DDB-CON-PPR-006": {
+      "artFile": "ddb-con-ppr-006__art-v3.png",
+      "modelArtIdentity": "8e46b3d5519ca71fbef1fc5b1145e3e0a4d4f8c5928ae3ea10194e177c20e4ea",
+      "rawSha256": "dbf81c0e195dbaf360e3cc5f3e6fe33825e7985d1af88e9ea93bec3fc3da1e8d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Envelope has exactly two intentionally authored folded-paper shoes/short paper joins, no human body or face. One card fits one attached pouch; tray construction coherent. Rust cardstock envelope, ivory/teal angular shoes, manila pouch, brass clasp and navy tray retain paper/felt geometry. No borrowed actors, wings or toy/plastic face. Clear air under envelope and around shoes/pouch/tray on both composites. Bounded small shoe shadows are local, not a broad floor or cloudy field. All envelope corners, both shoes, pouch/card and outgoing tray complete with margins. Muted rust/navy/teal/ivory planes stay readable on both themes; single blank card, no clock digits or writing.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-ppr-006__art-v3.json"
+    },
+    "DDB-CON-PPR-007": {
+      "artFile": "ddb-con-ppr-007__art-v3.png",
+      "modelArtIdentity": "cefa2c229b710ee5777e796c8da97688c1d8e3e9648142f1d4793e550fbb50ac",
+      "rawSha256": "9d7f37915fb7c755300c7553bbcac1427d103419d58fb7c43f0036527d3b7c66",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Prop-only open manual, two margin notes and mesh wastebasket with separate clean/crumpled paper are physically coherent; no unwanted hands/person. Angular book/card layers, restrained paper creases, charcoal basket strips, rust cover and brass corners match material lock; basket lattice is a real object, not a background pattern. Actual air around book corners, note edges and emerging clean sheet stays clear on both themes; interior basket darkness is physically bounded. Complete manual spine/corners, both notes, wastebasket rim/base and all loose paper with margins. Blank ivory/manila pages contrast through local layer shadows on light, and clean silhouettes on dark; no handwriting/symbols/UI.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-ppr-007__art-v3.json"
+    },
+    "DDB-CON-PPR-009": {
+      "artFile": "ddb-con-ppr-009__art-v2.png",
+      "modelArtIdentity": "19204c92a74f225efd55ffb7d9a697c305524ad320d41f34b0682c1f1e00c9a2",
+      "rawSha256": "726e6a762b504b1f049fb6762518bf4fc5a845da24bd290182996254abfe53b5",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Prop-only small brush, shredded paper strips, token/receipt and one tray have coherent physical joins; no cast or human limbs. Authored bounded desk corner is angular slate-teal paper/felt with restrained grain; manila tray, ivory receipt, gray scraps and unmarked brass token fit palette/relief. Both actual backgrounds remain clear outside the physical desk-corner silhouette; no ambient room fill, haze or added oversized stage. All desk edges, tray corners, brush/scraps, token and receipt teeth complete with margins. Muted teal/manila/ivory/rust surfaces and local heavy overlap shadows read equally on both themes; no prices, lettering or UI.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-con-ppr-009__art-v2.json"
+    },
+    "DDB-LOC-CORE-001": {
+      "artFile": "ddb-loc-core-001__art-v2.png",
+      "modelArtIdentity": "3cd4b57b992979500533604ec3952809e0b600426b3edbbb5b323c0ca0cefd3a",
+      "rawSha256": "132d73447a6fd37ae2c55cb73da672118db4f4e3acad54874e5c9574e52994c8",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. No actors, anatomy or faces. Angular layered paper mesh/architecture, restrained felt and muted teal/ivory/rust match the material lock. One open return hatch, exactly three empty hooks and a blank oversized clipboard hanging outside the padlock are visible; mesh cage and shelving remain coherent. Clear exterior and mesh openings on both light/dark native-alpha composites; no unintended floor or cloud. Complete cage, clipboard and floor footprint have generous margins. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-001__art-v2.json"
+    },
+    "DDB-LOC-CORE-002": {
+      "artFile": "ddb-loc-core-002__art-v2.png",
+      "modelArtIdentity": "373dc078d73d47d440cada395fac65ec3192aeafa8bff570c997bf34883a8409",
+      "rawSha256": "f6651d042bd398f005d1d78cc59381f7643abced98d6356575dd69a067ae1e0d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Only requested flat, featureless screen projections; no physical actors or malformed anatomy. Folded ivory acoustic panels, teal paper projector, rust padded positions and local shadows retain tactile cardstock construction. Pull-down screen has overlapping featureless projection silhouettes, film loop routes from the projector/tray assembly, and exactly three padded floor positions are visible. Lens glow stays inside the requested room and projection path; exterior is clear on both backgrounds. Projector, screen, film loop and all three pads fit completely. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-002__art-v2.json"
+    },
+    "DDB-LOC-CORE-003": {
+      "artFile": "ddb-loc-core-003__art-v2.png",
+      "modelArtIdentity": "5cad60cd218fd886a645ceb6a579c9d0552eee845c77b645471b4b72918bcffe",
+      "rawSha256": "3fd76630e5975e119b7a4e24a141d75df582ebd9fb9a136e3ff8cc14c25ece58",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. No people or body parts. Layered card concrete, slate-teal bins and rust pipes have tactile edges and localized depth. File-bin barricade is raised above an unobstructed ankle-height drainage channel; overhead windows, delivery hatch, rust pipes and damp gray pavement are visible. Clear isolated perimeter on both backgrounds; damp patches are contained on the requested alley pavement. Complete alley cutaway and drainage remain within margins. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-003__art-v2.json"
+    },
+    "DDB-LOC-CORE-004": {
+      "artFile": "ddb-loc-core-004__art-v2.png",
+      "modelArtIdentity": "056b6a1e51a255bece2a6fd0d9078f8e168d1c6c18ce16f1dfa2fbd98e948440",
+      "rawSha256": "184f7ac225cf71133cb9357c7199824d12350c2d3786457e3a82c03e800e88d9",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. No human or faceless reference actor. Ivory desks, layered teal partitions and rust stamps retain approved paper/felt palette and relief. Dense stamp forest, one blank bordered certificate entering the supply hatch and a wastebasket of crumpled forms are all legible. Exterior and window cutout remain clear on both opaque backgrounds; no false exterior floor. All stamps, certificate, hatch and wastebasket are intact inside the cutaway. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-004__art-v2.json"
+    },
+    "DDB-LOC-CORE-005": {
+      "artFile": "ddb-loc-core-005__art-v2.png",
+      "modelArtIdentity": "244d78af92b78b68c4af844b7126d995d07b5d0d0ca455040f6349780d4e7ec9",
+      "rawSha256": "049cd2ab6bcec6b717060a4968607481cac02cb1a936c2e08f0836d9b0ad5534",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. No actors or exposed human anatomy; footprints are requested paper props. Manila felt sand and angular teal office furniture retain tactile cardstock construction and localized shadows. Shallow felt sandbox, desk fan, rust bucket, parasol physically clipped to office chair and exactly three footprints ending at the doorway are visible. Room footprint is bounded; no exterior bloom or ground on either background. Parasol, fan, sandbox and three footprints are complete. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-005__art-v2.json"
+    },
+    "DDB-LOC-CORE-006": {
+      "artFile": "ddb-loc-core-006__art-v2.png",
+      "modelArtIdentity": "7658d2f9bc42632907e62bfde8d2f64ce4fe8f88ef921e49e49307d877cc0db9",
+      "rawSha256": "d8bf20ff19725fd5eef1411b4a76e9c5ef8493a36323b3228e64921d7563d328",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. No test subject, actors, faces or limbs. Faceted ivory panels, rust padding and slate-teal door match the approved material/palette. Exactly three padded shelves occupy high, middle and low positions; each has one blank removable colored tab beside the examination desk. Clear exterior isolation on both backgrounds; requested floor and acoustic walls remain within the cutaway. All three targets and the desk/door fit fully; no cropped target. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-006__art-v2.json"
+    },
+    "DDB-LOC-CORE-007": {
+      "artFile": "ddb-loc-core-007__art-v2.png",
+      "modelArtIdentity": "1fdff2b13cf13259697c461e771148477b0a5feccf0f6af2973ebbb1e999027b",
+      "rawSha256": "621b41558751158c1540f733ba8abe486a8945d0aae6fc2424b33ffbf501b10e",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. No people or reference actors. Angular ivory architecture, teal tube bands and rust machinery retain layered papercraft depth. Transparent rolled-paper overhead tube meets a flared brass mouth and arrived capsule; one folder straddles receiving tray and outgoing tube visibly drops under the floor. Exterior isolation and intentional tube translucency read cleanly on both actual backgrounds. Entire incoming assembly, capsule, folder and under-floor tube exit are visible. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-007__art-v2.json"
+    },
+    "DDB-LOC-CORE-008": {
+      "artFile": "ddb-loc-core-008__art-v2.png",
+      "modelArtIdentity": "5d1b8d643c7518c9a83ed41c8dbc0ec71f99aa10f4aab24836bbf34284a77e65",
+      "rawSha256": "4fff4fd99516e8621cb000ab6f9c409c6e962f0470f38d28d794c8ff5c3288c5",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. No actors, bodies or eyes; rack slots are empty props. Layered gray/teal construction, restrained felt frost and rust hinges match approved material language. Exactly two large unattended binders barricade the aisle; narrow insulated door, frost-edged files and small two-slot rack are present. Frost is physical ivory cut-paper/blue felt inside the scene; no atmospheric cloud outside the cutout. Both barricades, rack, shelves and door remain intact with margins. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-008__art-v2.json"
+    },
+    "DDB-LOC-CORE-009": {
+      "artFile": "ddb-loc-core-009__art-v2.png",
+      "modelArtIdentity": "d344fe17a528ad426c67f392cb33cbadc70783b94b6cb3d6042cffed34cbba0e",
+      "rawSha256": "4349295af1699144dad89af1a05a3d2f13a04269de1b2664955035fa5b7cf32d",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. No people or physical actors. Angular layered gray cardstock concrete and deep local stair shadows match the tactile style. Three descending landings each carry one blank punched-through folder; continuous rust handrail leads down to the teal fire door. Exterior is clean on both light/dark composites; gray stair/floor surfaces remain within the intended cutaway. All three folders, landings, continuous handrail and door are complete. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-009__art-v2.json"
+    },
+    "DDB-LOC-CORE-010": {
+      "artFile": "ddb-loc-core-010__art-v2.png",
+      "modelArtIdentity": "48d8637dbc30aa4ab5792047516a8eb2ddf77834a882c093a196ab204a78441f",
+      "rawSha256": "4a014bb7e74a36301cb593b33a966d9ea60698c5db4d5ca0c78bd350d15c3aed",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. No actors, faces or limbs. Cut-card breach/rubble, rust safety props and teal furniture retain faceted paper geometry. Giant ruler-shaped blank plank is surrendered in the demolition hopper; a matching long empty rack position is obvious. One large paper wall breach, cones, rubble and teal desk are present. Clear perimeter and paper breach opening on both backgrounds, without exterior haze. Hopper/ruler, empty rack slot, breach, desk and cones are all contained. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+      "method": "Built-in included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-010__art-v2.json"
+    },
+    "DDB-LOC-CORE-011": {
+      "artFile": "ddb-loc-core-011__art-v2.png",
+      "modelArtIdentity": "4bd2259f8d4bab355f0edb742bca7f3b78d53a2c773fd9191ffdc9bc97ed59e9",
+      "rawSha256": "11db866cc234d42939d06601755a2a9196880e19cfb5dae0ca7c6f7186b6f7ee",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Tactile faceted conference-room cutaway; one triangular ivory table, three blank rust agenda folders at high/mid/floor heights, matching oriented chairs and featureless clock. Clean outer alpha and window cutouts on white/navy; no haze, broad outside floor, letters or actors.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-011__art-v2.json"
+    },
+    "DDB-LOC-CORE-012": {
+      "artFile": "ddb-loc-core-012__art-v2.png",
+      "modelArtIdentity": "3d2388b0653ebfd261828269bbda4214c0323d246b64da2088dfc2d7a7e9aac8",
+      "rawSha256": "d911c03f23e1659d3b2404c9c2d3a6c086218c61b9c0241484f726124c38a802",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Coherent office fire-drill lobby; open teal doors, continuous evacuation lane, emergency staplers on desk, exactly three abandoned briefcases, crooked bell and blank direction panels. Angular muted cardstock/felt with local shadows; no visible haze/fringe/clipping or actors on either composite.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-012__art-v2.json"
+    },
+    "DDB-LOC-CORE-013": {
+      "artFile": "ddb-loc-core-013__art-v2.png",
+      "modelArtIdentity": "7dc1557e1a47f24e21197098ed4da59d789bb09fd8b01691ba777ef1cda6ffae",
+      "rawSha256": "5cecb1bc8ee0b3af6a16c7a079274e6d6f4107498bcc156e2d620e4f81235e5f",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Surplus-store cutaway has sagging blank ribbons, practical shelves, one unmarked parcel at elevated express-chute mouth and clearly separate overflowing low returns bin. Adult office scale, angular layered paper and local shadows; actual white/navy composites show clean outer silhouette without haze, text or actors.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-013__art-v2.json"
+    },
+    "DDB-LOC-CORE-014": {
+      "artFile": "ddb-loc-core-014__art-v2.png",
+      "modelArtIdentity": "d3681d6efc496a48b65e7bb1f963dfdddc141aed359a5d193ca681c45b0a56c0",
+      "rawSha256": "2f78be602369fc5698696029059e16dc054fd71fadc1be3c64dfbe1f5616fe1a",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Squat shredder receives one crumpled sheet, with ivory shred strips below. Conveyor visually lifts a single clean folder from above the outgoing top stack; no second accessible lower folder or unrelated actors. Muted cardstock geometry and contact shadows; clean actual light/dark alpha, complete margins.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-014__art-v2.json"
+    },
+    "DDB-LOC-CORE-015": {
+      "artFile": "ddb-loc-core-015__art-v2.png",
+      "modelArtIdentity": "5de9f9f11060b0990dc90b402f64d7d8c7b6c4f560898a85f74d2ca6edee7c8d",
+      "rawSha256": "bfa37f044b0babf54d7ad87b0386c6b79126e66e33b14cac6473d6f07f4e951b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Three-floor elevator cutaway, car at middle landing, three blank colored buttons and pointer. Native detail confirms six fallen folders (folder flaps are not extra folders). Faceted muted materials and physical shaft shadows; clean light/dark alpha and no clipping, lettering or actors.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-015__art-v2.json"
+    },
+    "DDB-LOC-CORE-016": {
+      "artFile": "ddb-loc-core-016__art-v2.png",
+      "modelArtIdentity": "c40f82eefbecfaab7d7d734a0ebebcc9a9137f0d31d2845bdf3911f91bdfbf90",
+      "rawSha256": "ff8a10ceb4975acda06ae895b1173fff60c33fd3c3b68d12a68d6ccc086244ff",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Single blank arcade cabinet, two-slot dispenser and pizza-shaped felt seat match brief. Native spool detail confirms two large connected tickets remain, one wrapped and one hanging, with no printed text. Clean actual light/dark outer alpha and coherent paper/felt construction, no actors.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-016__art-v2.json"
+    },
+    "DDB-LOC-CORE-017": {
+      "artFile": "ddb-loc-core-017__art-v2.png",
+      "modelArtIdentity": "4f37fa6ddea8b4a74dd47810adcbbd75b417459a5cc8328fad3a8fa0be735111",
+      "rawSha256": "30a0700d3045aafee1a7de302fabd3a6594e68dfe29cc46b0b7b0a6527a20b17",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Giant faceted paper pear and folded red practice form share exchange tray between filing cabinets; small fruit cart connects to bench-side delivery chute. No unrequested actors/labels. Tactile muted cardstock/felt and local shadows; no visible outer haze, fringe, clipping or opaque background on actual white/navy composites.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-017__art-v2.json"
+    },
+    "DDB-LOC-CORE-018": {
+      "artFile": "ddb-loc-core-018__art-v2.png",
+      "modelArtIdentity": "73ba660752bdf2fdcdbc0aa670eb889f345bc691ad3ba85900090eb9c1903b40",
+      "rawSha256": "f5b1f3a1b6d6ddc82415e6c5de791541de3285cf1082aac35a7a540c37c893de",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Two scuffed teal swing doors connect paired training-room desks; opposed curved push-bars are distinct. Low outgoing chute is below a clearly two-slot incoming tray. Coherent angular paper architecture and restrained palette; actual light/dark alpha is clean, complete silhouette, no actors or wording.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-018__art-v2.json"
+    },
+    "DDB-LOC-CORE-019": {
+      "artFile": "ddb-loc-core-019__art-v2.png",
+      "modelArtIdentity": "72d5e9054812e3e8f71d649b3a0d454951e972d838155caf7be7a71b50ce4dd7",
+      "rawSha256": "90aa1c2cd7a65a4590917e2fcebb33a6e934387f01d10dfbca5afc1c6b18eb1b",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Ergonomics lab has empty adjustable chair with padded torso supports and conspicuously open head/ankle areas, exactly three compression-test blocks and separate small inspection desk. Coherent faceted paper geometry and restrained felt; no outside haze, floor, clipped edges, lettering or actor on white/navy composites.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-019__art-v2.json"
+    },
+    "DDB-LOC-CORE-020": {
+      "artFile": "ddb-loc-core-020__art-v2.png",
+      "modelArtIdentity": "f75c236ab2904e2dc6fd50ba330e297e4c3832faedcb8597140f2109b5366fb9",
+      "rawSha256": "a7bdc1afc70895ad736229da4781fe86b00ece7a90e3fdee6876df75cccf7cdf",
+      "nativeCanvas": {
+        "width": 1448,
+        "height": 1086
+      },
+      "inspection": "Pass: Independent visual review. Night reception kiosk has two incoming folders, two outgoing trays, sagging empty cushion, hollow mug and silent bell under one local warm lamp. Navy negative space belongs to bounded kiosk architecture; exterior remains clean alpha on white/navy. No extra actors, UI, words or clipping.",
+      "method": "Included image_gen",
+      "provenance": "redesign/full-library/art/ddb-loc-core-020__art-v2.json"
     }
   },
   "rejectedStyleExamples": {
