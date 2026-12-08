@@ -1,0 +1,864 @@
+{
+  "fighter": "flaming-monk-dude-broski",
+  "reviewer": "Independent production review",
+  "results": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/01-ready-stance-v1.png",
+      "rawSha256": "6533602115d220093be76bc69a2afad2bc3782fd3742869426f33b001749733e",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-01-ready-stance-v1--6533602115d2-pair.png",
+      "sourceAlphaBounds": [
+        29,
+        16,
+        1113,
+        1364
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Exuberant orange beard and brows, rooted hair flame, paired red glove flames, cloth belt, shorts decals and the original tan sandals all match the portrait. Two connected guards and grounded feet are intact, with no loose fire haze or silhouette clipping in either theme.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/02-strike-high-v1.png",
+      "rawSha256": "badbbdd1c95d7e55164388d145a2bf0f6d0a681e68cf3cefc04e930fce92888a",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-02-strike-high-v1--badbbdd1c95d-pair.png",
+      "sourceAlphaBounds": [
+        28,
+        35,
+        1115,
+        1364
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Committed upward glove, tucked opposite glove and grounded sandals form a clear high strike. Attached flames and orange/gold styling remain crisp on both backgrounds.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/03-strike-mid-v1.png",
+      "rawSha256": "7c3940a8b9cf3a71be5431afdccad4f869a178bb4769934e0b5f1bbe204f132c",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-03-strike-mid-v1--7c3940a8b9cf-pair.png",
+      "sourceAlphaBounds": [
+        32,
+        15,
+        1127,
+        1358
+      ],
+      "nativeSize": [
+        1149,
+        1369
+      ],
+      "status": "pass",
+      "findings": "Mid-height straight glove contrasts with the high strike. Arms and feet are whole, and the rooted flame shapes stay separate from the face.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/04-strike-low-v1.png",
+      "rawSha256": "1305682a19ddbc0df3958861d9c06816ad04dc18a15041b3f15ec5301bec89c3",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-04-strike-low-v1--1305682a19dd-pair.png",
+      "sourceAlphaBounds": [
+        34,
+        53,
+        1106,
+        1347
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Low squat and dropped attacking glove clearly target below the belt. Both rooted flame gloves, sandals and paper folds remain coherent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/05-guard-high-v1.png",
+      "rawSha256": "92958b4ead751a8770065da0dc109e0476a95cbb63f31f0465b1c7e5c414a95b",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-05-guard-high-v1--92958b4ead75-pair.png",
+      "sourceAlphaBounds": [
+        28,
+        15,
+        1112,
+        1363
+      ],
+      "nativeSize": [
+        1145,
+        1373
+      ],
+      "status": "pass",
+      "findings": "Both guards rise over the face and still leave the orange brows and beard recognizable. Connected arms, complete soles and clean margins.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/06-guard-mid-v1.png",
+      "rawSha256": "f22066ca38036337c7c0f5eaee8c44ac49c0255b93e8a977b827229eafe82088",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-06-guard-mid-v1--f22066ca3803-pair.png",
+      "sourceAlphaBounds": [
+        30,
+        12,
+        1114,
+        1362
+      ],
+      "nativeSize": [
+        1146,
+        1373
+      ],
+      "status": "pass",
+      "findings": "Both flaming mitts settle at torso height, distinct from overhead and low guard. Original flame decals and anchored orange shapes remain legible.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/07-guard-low-v1.png",
+      "rawSha256": "aace7cc3fab8633d3b89beab4f763a680424cf4f71ced3c375a024cec5bd94bf",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-07-guard-low-v1--aace7cc3fab8-pair.png",
+      "sourceAlphaBounds": [
+        35,
+        78,
+        1093,
+        1354
+      ],
+      "nativeSize": [
+        1143,
+        1376
+      ],
+      "status": "pass",
+      "findings": "Tight lower guard with one glove near the hip and the other near the knee, both joined to their arms. Ready-state layering and clean full margins carry through.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/08-block-impact-v1.png",
+      "rawSha256": "e93bd0be5073e584271412bae094dcf7450b35b14be7359758ea1d68f1144d13",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-08-block-impact-v1--e93bd0be5073-pair.png",
+      "sourceAlphaBounds": [
+        63,
+        13,
+        1103,
+        1358
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Crossed glowing mitts cover the center with a tight impact expression. Each glove and flame connects coherently and the stance is intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/09-hit-reel-v1.png",
+      "rawSha256": "b1b4bd5e74a71dda56ecfe1e60f41216c56cfe664bbe7c165b6e9ebf70d9914f",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-09-hit-reel-v1--b1b4bd5e74a7-pair.png",
+      "sourceAlphaBounds": [
+        16,
+        19,
+        1113,
+        1362
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Distinct surprised recoil with two complete separated gloves and well-rooted flames. Sandals and chest motifs remain visible.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/10-dodge-v1.png",
+      "rawSha256": "c230ba5a4356959803860ecb4faafe6ac241fc800c4a5aee80444c32630168da",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-10-dodge-v1--c230ba5a4356-pair.png",
+      "sourceAlphaBounds": [
+        50,
+        135,
+        1087,
+        1337
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Deep offset squat reads as an evasive drop. Both complete arms remain distinct and all hair and glove flame shapes are bounded.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/11-attack-windup-v1.png",
+      "rawSha256": "f374ba6464f1be78d2c26629efbc1d6f62bd06d831b34cbfaf56c15de4310e3b",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-11-attack-windup-v1--f374ba6464f1-pair.png",
+      "sourceAlphaBounds": [
+        31,
+        27,
+        1112,
+        1355
+      ],
+      "nativeSize": [
+        1146,
+        1372
+      ],
+      "status": "pass",
+      "findings": "Rear raised glove and loaded hips convey a windup. Opposite chambered glove and both feet stay visible with the original warm palette.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/12-attack-recovery-v1.png",
+      "rawSha256": "2afadcbabf2a98c182f5ebd528482c72c307cdeeb7a54a9917f55e9483861043",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-12-attack-recovery-v1--2afadcbabf2a-pair.png",
+      "sourceAlphaBounds": [
+        25,
+        22,
+        1114,
+        1364
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Both gloves draw down from the attack in a settled stance. Attached flame curls and canonical folds remain clean in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/13-advance-lunge-v1.png",
+      "rawSha256": "1a1195c0096e7dfd6c2d10978546abae6d99792a7e064d2ca77f6d570aadcb33",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-13-advance-lunge-v1--1a1195c0096e-pair.png",
+      "sourceAlphaBounds": [
+        23,
+        80,
+        1119,
+        1299
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Forward leg plants while trailing sandal stays complete, and the opposed arms lead the movement. Original flame, shorts and beard identity preserved.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/14-retreat-v1.png",
+      "rawSha256": "021cbf50777dea86335bd917b2265c8ceba36f543279fbb1d51a1b4f0aca71dc",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-14-retreat-v1--021cbf50777d-pair.png",
+      "sourceAlphaBounds": [
+        112,
+        15,
+        1025,
+        1365
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Rear boot supports a readable backward step and the raised sandal remains complete. Both glove roots, blaze hair and saturated cut-paper palette are intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/15-counterattack-v1.png",
+      "rawSha256": "82af2cdb0a89997de2b2fbe1f5a78f913b72fd94f00d564dea9be81c75864305",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-15-counterattack-v1--82af2cdb0a89-pair.png",
+      "sourceAlphaBounds": [
+        29,
+        18,
+        1118,
+        1362
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Short returning counter with the reverse mitt low and a stable base. No disconnected flames or body edges.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/16-knockdown-v1.png",
+      "rawSha256": "608cf790e2e3dc0d54c642aef70b3cf923e7025add4f79accb5c7bdcb1d9d2c5",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-16-knockdown-v1--608cf790e2e3-pair.png",
+      "sourceAlphaBounds": [
+        21,
+        86,
+        1126,
+        1340
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Seated knockdown with two complete bent legs, one grounded glove and the other distinct beside his face. All heel, flame and garment contours remain legible.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/17-get-up-v1.png",
+      "rawSha256": "4b661d49b275273e6b71a369ab30e09a0f52d3d94528be4ba85e73f677312d10",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-17-get-up-v1--4b661d49b275-pair.png",
+      "sourceAlphaBounds": [
+        39,
+        65,
+        1102,
+        1337
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "One knee and a supporting glove read as the rise from the mat. Whole sandal soles and two connected shoulders are visible without overlap errors.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/18-critical-strike-v1.png",
+      "rawSha256": "c03fcff31d6720352a4ec7bacabb47cd6d16ccdc6841e7856900e2ae1dd87fcc",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-18-critical-strike-v1--c03fcff31d67-pair.png",
+      "sourceAlphaBounds": [
+        25,
+        15,
+        1135,
+        1359
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Committed diagonal critical strike with intact extended glove and attached flame, even near its tight edge. Canonical cloak-free shorts, chest marks and stance are consistent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/19-critical-impact-v1.png",
+      "rawSha256": "4164283df9613ace5d5ba87ca892e55227a738d1bb4c498fd0ccb9a2085cabef",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-19-critical-impact-v1--4164283df961-pair.png",
+      "sourceAlphaBounds": [
+        19,
+        40,
+        1126,
+        1362
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Wide-open recoil with a complete lifted sole and two attached, separated flaming mitts. The original orange hair construction and frame margins hold.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/20-focus-v1.png",
+      "rawSha256": "7a00917b5f52cad6c6a4c4d0d8f07ec41de8e3a20f31968d811f8e6d6a6fa0f2",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-20-focus-v1--7a00917b5f52-pair.png",
+      "sourceAlphaBounds": [
+        133,
+        15,
+        983,
+        1367
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Fists held close and a slightly lowered expression read as focus. The attached glove flames stay small and both soles are complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/21-kata-v1.png",
+      "rawSha256": "34decb2f535b691e194b2d95d23a7ed1dc6943f2ae6f1b189ffbb4c32ecb1e02",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-21-kata-v1--34decb2f535b-pair.png",
+      "sourceAlphaBounds": [
+        30,
+        13,
+        1112,
+        1361
+      ],
+      "nativeSize": [
+        1145,
+        1373
+      ],
+      "status": "pass",
+      "findings": "Measured stance with separated gloves at different heights reads as kata. Original proportions, rooted orange fire and both sandal soles remain intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/22-use-item-v1.png",
+      "rawSha256": "ce8058095d301a58dd05105fb1a4a0b1f8c703a4c06609036283137be9d7c442",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-22-use-item-v1--ce8058095d30-pair.png",
+      "sourceAlphaBounds": [
+        27,
+        14,
+        1115,
+        1364
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "One small item is held by the near glove while the remaining glove guards. Attached flame layers and the warm paper palette remain crisp.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/23-signature-attack-v1.png",
+      "rawSha256": "e2842644c9e4c9109975ede7affe4b889039c884ccec1cf5dfd670a40ee199b1",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-23-signature-attack-v1--e2842644c9e4-pair.png",
+      "sourceAlphaBounds": [
+        27,
+        48,
+        1117,
+        1341
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "Signature drives one whole glove with an attached swept paper flame, distinct from the plain mid punch. All two-arm and foot connections stay complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/24-power-up-v1.png",
+      "rawSha256": "e2339ff2d0379f1dda181b96fd6fa17b51e047880180a5c3d58da928a22f1770",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-24-power-up-v1--e2339ff2d037-pair.png",
+      "sourceAlphaBounds": [
+        29,
+        11,
+        1116,
+        1361
+      ],
+      "nativeSize": [
+        1146,
+        1372
+      ],
+      "status": "pass",
+      "findings": "Expanded chest and symmetrical raised gloves read as a charge pose. Both glove flame shapes and head crest stay separate and bounded.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/25-recover-heal-v1.png",
+      "rawSha256": "01e1c66c375b9fd27c0c85848ef6784ba546aefe8471736bff95d49799ee8d01",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-25-recover-heal-v1--01e1c66c375b-pair.png",
+      "sourceAlphaBounds": [
+        86,
+        16,
+        1027,
+        1367
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Closed-eye kneel and a hand to the chest read as recovery. Clean cuff and ankle contours, both sandals represented, and no floating anatomy.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/26-thinking-v1.png",
+      "rawSha256": "35cd2b97857c3c03ac83f2ffbcba5d2ef3b318a93844e62a7f50f53a99cad36f",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-26-thinking-v1--35cd2b97857c-pair.png",
+      "sourceAlphaBounds": [
+        39,
+        14,
+        1050,
+        1436
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Glove against chin and the opposite settled mitt give a clear thinking expression. Complete attached limbs and sandals, unchanged hair and beard silhouette.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/27-status-affliction-v1.png",
+      "rawSha256": "812fa78cef79b909b316c1e0fc75e6a5ccd7df12f771fc206b96e1c35c097fcc",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-27-status-affliction-v1--812fa78cef79-pair.png",
+      "sourceAlphaBounds": [
+        32,
+        17,
+        1111,
+        1363
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "hold",
+      "findings": "The large isolated flame above the rear glove introduces a third floating flame that reads separately from both gloves and the head. Preserve concerned pose and both rooted flames; remove the detached shape.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/28-weakened-v1.png",
+      "rawSha256": "0a7012ecbfef86ae107fe2d5bbd0d440f1082b02a75c8bc9a72a2ba86951c4aa",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-28-weakened-v1--0a7012ecbfef-pair.png",
+      "sourceAlphaBounds": [
+        34,
+        81,
+        965,
+        1345
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Slumped head and dropped mitts give a clear weakened pose. Both subdued fire accents stay rooted to gloves and both sandal soles remain intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/29-entrance-v1.png",
+      "rawSha256": "100710577f4b3e92ce17a830a74fad78fe7a1ef9c8ac3d3d54caf251b43a2940",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-29-entrance-v1--100710577f4b-pair.png",
+      "sourceAlphaBounds": [
+        54,
+        14,
+        1048,
+        1351
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Forward jog entry with one complete raised sandal, connected legs and opposing mitts. The original face and colors carry through.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/30-taunt-v1.png",
+      "rawSha256": "34921a186522c64043dbb3c75a4a2996626e1f6f73468fb5f11939d7700ab6c9",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-30-taunt-v1--34921a186522-pair.png",
+      "sourceAlphaBounds": [
+        78,
+        11,
+        1103,
+        1371
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Beckoning raised glove and opposite hip glove read as taunt. Native bottom crop confirms both sandals and rounded soles fully present with true alpha.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/31-victory-v1.png",
+      "rawSha256": "87daa5bc3d2500e6aa01c600705119413d984d4a611b28713fc27d08499f9f54",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-31-victory-v1--87daa5bc3d25-pair.png",
+      "sourceAlphaBounds": [
+        35,
+        21,
+        1114,
+        1363
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Raised glove and jubilant posture convey victory. Both feet and gloves stay complete, with bright bounded flame shapes matching the portrait.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/27-status-affliction-v2.png",
+      "rawSha256": "a98d527109ab7a971da772affa4c09bf8e534ad92accfa705cddec36a6d045a6",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-27-status-affliction-v2--a98d527109ab-pair.png",
+      "sourceAlphaBounds": [
+        29,
+        13,
+        1114,
+        1364
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "The detached spare flame is gone; both rooted glove flames and hair crest remain. Worried stance, two connected arms, feet and clean theme silhouettes are preserved.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/32-defeat-v1.png",
+      "rawSha256": "517eb0b43052ddc440167ea3a582685d255d70f3a7e6b9b69d2a739b611f94cf",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-32-defeat-v1--517eb0b43052-pair.png",
+      "sourceAlphaBounds": [
+        21,
+        146,
+        1107,
+        1304
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Low seated defeat with one whole planted glove, the other arm over the raised knee, and both visible sandals. The expressive head and bounded fire retain their original styling.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    }
+  ]
+}
