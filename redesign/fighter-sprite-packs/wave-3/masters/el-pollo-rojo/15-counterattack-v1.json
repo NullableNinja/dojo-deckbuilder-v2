@@ -1,0 +1,49 @@
+{
+  "fighter": "el-pollo-rojo",
+  "catalogId": "DDB-CHR-CORE-011",
+  "poseNumber": 15,
+  "poseKey": "counterattack",
+  "version": 1,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Create one full-body game standee of El Pollo Rojo from the exact attached authored Paper-Fu fighter design. He is a stocky, powerful adult HUMAN professional wrestler with warm light-tan skin, an oversized stern rooster MASK, a broad bare square chest and human shoulders, thick forearms and sturdy short human legs. The matte carmine paper mask wraps his full head, with the original raised three-lobed carmine crown comb, exactly two long red wattles beneath the lower mask, one folded yellow beak with two simple overlapping paper planes, and a pair of pointed cream eye apertures with proud dark oval eyes. Keep the typical angular back and round lower mask contour and the red raised brow plates. Human eyes belong in the eye apertures only. The beak is a mask piece, the wattles do not extend into the chest or shoulders, and no other rooster features extend from the mask. Preserve the original gold center medallion on his broad black champion belt, with restrained original red strap tab details. He wears matching carmine red trunks, one red wrist cuff on each forearm and long red wrestling boots with dark-red soles and a few softly scored paper panels. He always has exactly two anatomically connected human arms with two hands and exactly two anatomically joined human legs ending in two distinct complete boots. In open hands preserve one natural thumb and four articulated fingers; in closed hands show the realistic folded fingers and opposing thumb with believable occlusion. Give the whole design a flat layered matte cardstock build, crisp stacked edges and soft shallow shadow inside overlapping paper, with restrained consistent red and tan palette and no glossy highlight. Preserve stocky chest, realistic joining of thick limbs, original mask-to-body ratio, original anatomical proportions and general physical scale. Three-quarter toward screen-right with clearly readable rightward intent and recognizable mask. Full portrait frame proportion 1147 x 1372. Generous genuinely transparent space around the outermost complete comb, beak, hands and two entire boots. Standing boots near the common low baseline with 5% clear margin beneath them. Low poses hold the same bodily scale and are low in the frame. Return a single high-quality clean cutout, with no scene, floor, shadow outside body, hue spill, white halo, scenery, stripes, artifacts, background, lettering, rings, weapons, wings, feathers on body, bird feet, other people, inset, crop or border.\nThe attached independently approved full-figure Ready sprite is the sole authority for precise appearance and frame scale. Keep the human torso and limbs, two layered red wattles, folded yellow beak, the angular red eye surrounds and comb, red wrist cuffs, trunks and red tall boots, and the black belt with one plain round gold disc. Each side of his torso must support exactly one arm, each side of his hips exactly one leg, each arm one recognizable human hand. Raw generated margins are real alpha and must be physically uncut.\nPose 15 (counterattack). Make a poised torso turn out of guard with one tucked forearm diagonally crossing to an upward-right closed fist at eye height, and the opposite distinct fist remaining lower above his belt. Legs shift and engage into the turn, front boot angled outward. Keep the forward fist safe from overlapping the eye or beak and keep every limb attached.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-3/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/01-ready-stance-v1.png",
+      "sha256": "06d2690204b80b78d85cb0ef2221ae99183639296604a838b25fcc40aaa0baa2",
+      "role": "independently approved exact Ready master; identity, anatomical proportions, paper layering, mask and gear"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-3/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-3/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/01-ready-stance-v1.png": "06d2690204b80b78d85cb0ef2221ae99183639296604a838b25fcc40aaa0baa2"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-ae0e3d9d-98f1-487e-9a23-926fbd94aba7.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-3/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/15-counterattack-v1.png",
+  "rawSha256": "402197e537b348f502605eb5f743200bde44eea8e8a19d650004fc76868c6827",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1083,
+    1452
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    48,
+    38,
+    1038,
+    1416
+  ],
+  "rawEdgeAlphaMaxima": [
+    1,
+    1,
+    1,
+    0
+  ],
+  "savedAt": "2026-12-08T03:20:57.011720+00:00"
+}

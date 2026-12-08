@@ -1,0 +1,37 @@
+{
+  "fighter": "glitterpunch",
+  "name": "Ready Stance",
+  "key": "ready-stance",
+  "number": 1,
+  "version": 1,
+  "raw": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/01-ready-stance-v1.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Image 1 is the authoritative canonical portrait of the user's original Glitterpunch. Rebuild only the intended character as one clean game standee, preserving the exact visual identity and gold glitter paper style. The transparency in the old portrait has several broad horizontal color streaks and detached edge leaks. Remove every streak and mark outside the intended original figure. New individual pose 01 Ready Stance. Create the first identity anchor. Use a natural alert stance with both shoes planted, forward foot slightly to SCREEN RIGHT and rear foot back, knees lightly bent. Torso turns right in a slight three-quarter view. Hold both distinct boxing gloves up but apart around upper chest height, one a little forward and the rear one near her chin. Confident friendly closed-mouth smile, lively open eyes (or a mild source-accurate wink), retain both cheek stars, no hit pose. Her single high ponytail sweeps to the rear, with no cut pieces detached. Rebuild only the approved isolated figure and disregard the glitchy horizontal streaks in the portrait. Retain the established original Glitterpunch from reference. She has a friendly lively rounded face of the same apparent age and body proportion, warm peach skin, small raised nose, dark oval eyes, mustard-blond brows, one pink star on the near cheek and one small gold-yellow star on the far cheek. Her blond hair is a softly layered side-swept curl fringe and a single huge high gathered gold sculpted curly ponytail anchored firmly behind the large fuchsia pink bow; one bright yellow five-point star centered on the bow. Preserve exactly two chunky rounded gold-glitter boxing mitts, one attached at each bare forearm wrist; gold cardstock mitten with smooth inner thumb seam, the large pink star and a smaller matching star on the established near mitt when its outer surface is visible, fuchsia wrist cuffs trimmed gold with star accent. Sleeveless shiny paper gold crossover martial-arts top, gold cropped trousers with the original contrasting pink five-point star motifs and gold trim, one hot-pink waist sash with centered knot and its two readable pink tie tabs, pink-trimmed ivory ankle socks and chunky rounded gold-and-pink trainers with pale layered soles and yellow stars on their pink straps. The material looks metallic and glittery inside gold paper shapes like the portrait; no rays or separate glitter flakes. Retain her identity, age, body measurements, original color, proportions, mitts, high bow, and recognisable hair in every pose. No handheld prop; her two distinct original padded boxing mitts are always worn. One full isolated sprite only, 2D layered tactile paper craft standee for the original Dojo Deckbuilder. Portrait about 5:6 with target export 1147×1372, in slight three-quarter view facing SCREEN RIGHT. Compose with 7% safe clear space around all curls, bow, both gloves, waist ties, and both entire sneakers. Place actual ground contact near a shared lower baseline with clear padding. Low poses stay naturally low at the original head and torso scale, with ample alpha above. The whole character, all body parts, original outfit and two attached gloves are completely visible, without crop. True RGBA background, all open regions should be fully transparent. Clean flat cut-paper edge, restrained shallow overlaps and rich color; no frame, stripe remnants, tone bands, stage, cast floor shadow, noise outside the figure, disconnected particles, fantasy effects, motion lines, injury, other figure, lettering, sketches or clutter. A solid simple human silhouette with exactly two arms, two padded attached mitts, two legs, and two feet, and one continuous distinct mass of ponytail connected to the head. Clear separation between limbs, hair, streamers and background.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-8b2cdd66-d130-4832-987d-88e951d92c09.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1149,
+    1369
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    74,
+    17,
+    1131,
+    1369
+  ],
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-3/dojo-deckbuilder-v2/app/assets/fighters/glitterpunch/portrait.webp",
+      "sha256": "85395fb3813af338020a7862fd6797617757b4151771709aa3f6950c8d935b3f"
+    }
+  ],
+  "sourceSha256": "70a9190fb698b208b037d89a6646d86b327b8acb90c004030c3ca6ac66b37c6c",
+  "rawSha256": "70a9190fb698b208b037d89a6646d86b327b8acb90c004030c3ca6ac66b37c6c",
+  "createdAt": "2026-12-08T03:09:30.327353+00:00",
+  "status": "Pending independent visual review"
+}
