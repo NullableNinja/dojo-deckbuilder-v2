@@ -1,0 +1,37 @@
+{
+  "fighter": "custodian-kwon",
+  "name": "Signature Attack",
+  "key": "signature-attack",
+  "number": 23,
+  "version": 1,
+  "raw": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/23-signature-attack-v1.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Image 1 is the authoritative already-approved ready sprite of Custodian Kwon and the reference for exact identity, facial geometry, dress, existing props and 2D cut-paper style. Make ONE separate standee for this same character in the Dojo Deckbuilder playable fighter pose library. Slot 23, Signature Attack. Show Custodian Kwon in his individual stylized paper-game signature action, a powerful two-hand broom sweep to SCREEN RIGHT. Use precisely the one existing wood-handled straw broom with the teal collar from the reference. He is low and stable with one leg lunged forward to screen right and the other foot pushing off to screen left. Torso turns slightly right and the whole straw head extends diagonally upward to the right in the foreground, around chest height, as if he has just swept a broad arc up and across. Render the simple broom straight, long and clearly readable, with a bundle of angular yellow straw sized like the original. Both closed hands sit at clearly separate locations along that one handle in front of his own chest and hip. He has exactly two hands. Keep fingers gripping the handle simply and visibly, no other held paper, and no companion. Maintain generous clear alpha around hair, both shoes, one broom tip and the straw end. Show action through angle and body form alone. Retain the exact original established adult human proportions and golden-yellow paper skin shade throughout, stern black eyebrows and very thin frown, squared black-rim glasses (both eyes remain visible wherever perspective permits), swept charcoal hair with two silver-gray temple bands, broad teal fold-cut gi, mustard golden tied sash, the same small charcoal pouch on his near hip with a brass ring, dark charcoal pants, and flat teal slippers with dark soles. Preserve relatively flat tactile layers of angular cut paper, thin edge seams and shallow local papercraft shadows, the tidy colors and exact existing right-facing family. Complete full figure on a portrait 5:6 canvas (target export 1147×1372), 6% clear alpha lateral margins or more, the bottommost ground contact near the foot baseline with safe transparent margin. A low or fallen body must stay naturally short at the same figure scale. True alpha transparency in all negative areas. No implied drawn floor, ground shadows, stage, blur, halo, unrelated characters, new emblems, motion indices, text, debris or overlay. Exactly two human arms and two human legs, hands naturally joined to the wrists with correct digit construction. No visible cleaning supplies except his one established wood-handled yellow-straw teal-collared broom where the pose calls for it. Exactly one version of this character.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-9453ad59-0804-451e-bb3c-dc6ac4152a33.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1148,
+    1371
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    0,
+    21,
+    1135,
+    1347
+  ],
+  "references": [
+    {
+      "path": "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png",
+      "sha256": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd"
+    }
+  ],
+  "sourceSha256": "30e8f1cd01324c6cfbcd3c4c04a77e83719dcb6eb8a3b2217f3e21432029d7ed",
+  "rawSha256": "30e8f1cd01324c6cfbcd3c4c04a77e83719dcb6eb8a3b2217f3e21432029d7ed",
+  "createdAt": "2026-12-08T01:57:00.236535+00:00",
+  "status": "Pending independent visual review"
+}

@@ -1,0 +1,43 @@
+{
+  "fighter": "custodian-kwon",
+  "poseNumber": 32,
+  "poseKey": "defeat",
+  "version": 2,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Make a very localized hand anatomy correction to reference 1, the existing entire Paper-Fu Custodian Kwon 32 defeat fighter sprite. Reference 1 establishes this exact pose and composition. Reference 2 confirms the identity and crisp cardstock design. Retain the original face, hair and proportions, one charcoal pouch, two connected wrists and legs, flat shoes, gold belt, teal gi and precisely one original broom. Correct only the relaxed hands, which are both fully visible and each currently shows one missing finger. For the supporting hand at the lower-left, show four separate realistic fingertips touching the floor plane, with a believable new fourth long finger at the outer edge of the resting hand and the opposing thumb remaining separate. For the hand draped from the forearm down over the knee, add one smaller curved fourth long finger along the outer edge of the finger group, with a tapered thumb resting slightly apart against the top side of the knee. Use subtle finger-separation cut lines, visible real anatomy and four fingers with one thumb per hand. Keep his seated slump, downward eyes and disappointment, the two distinct shoes, and his single original broom laid low. Preserve complete anatomical proportions and give the bottom broom edge conspicuous clear alpha padding, with no contact with the image boundary. On the complete image, retain true fully transparent alpha immediately outside the crisp overlapping cardstock. Preserve all pose and room in the portrait frame with no hue spill, detached bits, outlines, shadows, floor, text or effects around him. Return one full unchanged-aside-from-the-fix sprite.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-playable-fighter-poses/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/32-defeat-v1.png",
+      "sha256": "75679d9450e85d5807b4115f8be1ca01280be704b66a99cfb5cc4e18765cb265",
+      "role": "prior pose raw master, composition and target hand anatomy"
+    },
+    {
+      "path": "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png",
+      "sha256": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd",
+      "role": "canonical identity support"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-playable-fighter-poses/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/32-defeat-v1.png",
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-playable-fighter-poses/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/32-defeat-v1.png": "75679d9450e85d5807b4115f8be1ca01280be704b66a99cfb5cc4e18765cb265",
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-a36502bf-00c2-434c-a55f-6f05c30ff0d7.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-playable-fighter-poses/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/32-defeat-v2.png",
+  "rawSha256": "c05a25f6084e1ea2566f1cfebc820c79795b1668311f8243dc0895d5a12a20b8",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1148,
+    1371
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "savedAt": "2026-12-08T02:00:47.499965+00:00"
+}
