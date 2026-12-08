@@ -97,11 +97,9 @@
             "status": "Scorch"
           },
           {
-            "verb": "modifyAttackPower",
+            "verb": "heal",
             "amount": 1,
-            "target": "self",
-            "duration": "thisTurn",
-            "appliesTo": "nextAttack"
+            "target": "self"
           }
         ]
       }
@@ -113,13 +111,13 @@
     ],
     "archetypes": [
       "Scorch",
-      "Setup"
+      "Recovery"
     ],
-    "designIntent": "The nutritional value is mostly momentum and a hot pan: a Scorch and +1 on the next Attack.",
-    "weakness": "Scorch can be cleansed; the Power expires at Hide.",
-    "example": "Give 1 Scorch, then your next Attack gets +1 first-strike Power.",
+    "designIntent": "Keep the pan hot and patch up between exchanges: give the opponent 1 Scorch, then recover 1 HP.",
+    "weakness": "The opponent can cleanse Scorch, and recovery is capped at your maximum HP.",
+    "example": "At 1 HP below your maximum, give the opponent 1 Scorch and recover the missing HP.",
     "cost": 2,
-    "text": "When you use this: give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike.",
+    "text": "When you use this: give the opponent 1 Scorch; then heal 1 HP.",
     "costCheck": {
       "base": 0,
       "stat": 0,

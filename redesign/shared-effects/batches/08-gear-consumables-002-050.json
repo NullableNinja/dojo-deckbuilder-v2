@@ -669,15 +669,24 @@
         "do": [
           {
             "verb": "gainFocus",
-            "amount": 2,
+            "amount": 3,
             "target": "self"
-          },
+          }
+        ]
+      },
+      {
+        "when": "onPlay",
+        "if": [
           {
-            "verb": "modifyAttackPower",
-            "amount": 2,
-            "target": "self",
-            "duration": "thisTurn",
-            "appliesTo": "nextAttack"
+            "is": "handSizeAtMost",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
           }
         ]
       }
@@ -685,17 +694,18 @@
     "flavor": "Valid on almost everything you can already afford.",
     "tags": [
       "Consumable",
-      "Focus"
+      "Focus",
+      "Draw"
     ],
     "archetypes": [
       "Economy",
-      "Setup"
+      "Catch-Up"
     ],
-    "designIntent": "Valid on almost everything you can already afford: 2 Focus for the Market and +2 on the next Attack.",
-    "weakness": "A one-time swing; the Power expires at Hide.",
-    "example": "Gain 2 Focus, then your next Attack gets +2 first-strike Power.",
+    "designIntent": "Redeem the coupon after spending down to one other card for an extra draw, or use it early for Focus alone.",
+    "weakness": "Gain 3 bonus Focus either way. The draw needs 1 or fewer other cards at declaration.",
+    "example": "With 1 other card in hand, gain 3 bonus Focus and draw 1. With 2 other cards, gain only the Focus.",
     "cost": 2,
-    "text": "When you use this: gain 2 Focus; then your next Attack this turn gets +2 Power on its first strike.",
+    "text": "When you use this: gain 3 Focus. When you use this: if you have 1 or fewer cards in hand, draw 1 card.",
     "costCheck": {
       "base": 0,
       "stat": 0,
@@ -703,15 +713,22 @@
       "effects": [
         {
           "when": "onPlay",
-          "base": 2,
+          "base": 1.5,
           "conditionFactor": 1,
           "lifetimeFactor": 0.75,
-          "total": 1.5
+          "total": 1.125
+        },
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 0.6
         }
       ],
-      "total": 1.5,
+      "total": 1.725,
       "marketEquivalent": 2,
-      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.725 effects = 1.725 -> 2",
       "printedAcquisitionCost": 2
     }
   },

@@ -1333,20 +1333,21 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: if you have 1 or fewer cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+        "Rules Text": "As you play this: if you have 1 or fewer cards in hand, choose one: draw 1 card; or gain 1 Rush Order. Once per turn.",
         "Flavor Text": "We close when the till stops screaming.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "We close when the till stops screaming: with the hand nearly spent, one last push and a delivery booked.",
-        "Playtest Focus": "It needs 1 or fewer other cards in hand; Rush Order cannot be refreshed for a second draw.",
+        "Design Purpose": "Close the till with a decision: draw now to continue the Yell, or queue Rush Order for the next Initiate.",
+        "Playtest Focus": "It needs 1 or fewer other cards in hand. Refreshing Rush Order cannot queue a second draw.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "ONCE / TURN",
         "Value": "—"
       },
       "buildPaths": [
         "Low-Hand Combo",
-        "Rush Order"
+        "Rush Order",
+        "Draw"
       ],
       "rulesVersion": "v2.3",
       "name": "Last Customer Meditation",
@@ -1357,10 +1358,11 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: if you have 1 or fewer cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+      "rulesText": "As you play this: if you have 1 or fewer cards in hand, choose one: draw 1 card; or gain 1 Rush Order. Once per turn.",
       "flavorText": "We close when the till stops screaming.",
       "tags": [
         "Kata",
+        "Draw",
         "Rush Order"
       ],
       "stats": {

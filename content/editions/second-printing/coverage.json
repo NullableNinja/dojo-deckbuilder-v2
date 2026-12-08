@@ -9984,8 +9984,8 @@
         ],
         "actions": [
           "applyStatus",
-          "conditional",
-          "modifyAttackPower"
+          "choice",
+          "draw"
         ],
         "targets": [
           "self"
@@ -15517,7 +15517,9 @@
         "statuses": [
           "Crumpled"
         ],
-        "conditions": [],
+        "conditions": [
+          "firstAttack"
+        ],
         "resolvers": []
       }
     },
@@ -16150,14 +16152,16 @@
         ],
         "actions": [
           "conditional",
-          "gainFocus",
-          "modifyAttackPower"
+          "draw",
+          "gainFocus"
         ],
         "targets": [
           "self"
         ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "handSizeAtDeclaration"
+        ],
         "resolvers": []
       }
     },
@@ -17094,7 +17098,7 @@
         "actions": [
           "applyStatus",
           "conditional",
-          "modifyAttackPower"
+          "heal"
         ],
         "targets": [
           "opponent",

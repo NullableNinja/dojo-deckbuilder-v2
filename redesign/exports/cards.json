@@ -8660,15 +8660,16 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "When you use this: gain 2 Focus; then your next Attack this turn gets +2 Power on its first strike.",
+      "rulesText": "When you use this: gain 3 Focus. When you use this: if you have 1 or fewer cards in hand, draw 1 card.",
       "flavorText": "Valid on almost everything you can already afford.",
       "tags": [
         "Consumable",
-        "Focus"
+        "Focus",
+        "Draw"
       ],
       "buildPaths": [
         "Economy",
-        "Setup"
+        "Catch-Up"
       ],
       "stats": {
         "Value": "—"
@@ -8686,15 +8687,15 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "When you use this: gain 2 Focus; then your next Attack this turn gets +2 Power on its first strike.",
+        "Rules Text": "When you use this: gain 3 Focus. When you use this: if you have 1 or fewer cards in hand, draw 1 card.",
         "Flavor Text": "Valid on almost everything you can already afford.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Valid on almost everything you can already afford: 2 Focus for the Market and +2 on the next Attack.",
-        "Playtest Focus": "A one-time swing; the Power expires at Hide.",
-        "Trigger / Requirement": "ON PLAY",
-        "Limit": "NO LIMIT",
+        "Design Purpose": "Redeem the coupon after spending down to one other card for an extra draw, or use it early for Focus alone.",
+        "Playtest Focus": "Gain 3 bonus Focus either way. The draw needs 1 or fewer other cards at declaration.",
+        "Trigger / Requirement": "ON PLAY / ON PLAY",
+        "Limit": "NO LIMIT · NO LIMIT",
         "Value": "—"
       },
       "deck": "Item Deck",
@@ -17602,20 +17603,21 @@
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "As you play this: if you have 1 or fewer cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+        "Rules Text": "As you play this: if you have 1 or fewer cards in hand, choose one: draw 1 card; or gain 1 Rush Order. Once per turn.",
         "Flavor Text": "We close when the till stops screaming.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "We close when the till stops screaming: with the hand nearly spent, one last push and a delivery booked.",
-        "Playtest Focus": "It needs 1 or fewer other cards in hand; Rush Order cannot be refreshed for a second draw.",
+        "Design Purpose": "Close the till with a decision: draw now to continue the Yell, or queue Rush Order for the next Initiate.",
+        "Playtest Focus": "It needs 1 or fewer other cards in hand. Refreshing Rush Order cannot queue a second draw.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "ONCE / TURN",
         "Value": "—"
       },
       "buildPaths": [
         "Low-Hand Combo",
-        "Rush Order"
+        "Rush Order",
+        "Draw"
       ],
       "rulesVersion": "v2.3",
       "name": "Last Customer Meditation",
@@ -17626,10 +17628,11 @@
       "focusValue": 1,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "As you play this: if you have 1 or fewer cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+      "rulesText": "As you play this: if you have 1 or fewer cards in hand, choose one: draw 1 card; or gain 1 Rush Order. Once per turn.",
       "flavorText": "We close when the till stops screaming.",
       "tags": [
         "Kata",
+        "Draw",
         "Rush Order"
       ],
       "stats": {
@@ -30976,7 +30979,7 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "When you use this: give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike.",
+      "rulesText": "When you use this: give the opponent 1 Scorch; then heal 1 HP.",
       "flavorText": "The nutritional value is mostly momentum and a hot pan.",
       "tags": [
         "Consumable",
@@ -30984,7 +30987,7 @@
       ],
       "buildPaths": [
         "Scorch",
-        "Setup"
+        "Recovery"
       ],
       "stats": {
         "Value": "—"
@@ -31002,13 +31005,13 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "When you use this: give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike.",
+        "Rules Text": "When you use this: give the opponent 1 Scorch; then heal 1 HP.",
         "Flavor Text": "The nutritional value is mostly momentum and a hot pan.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "The nutritional value is mostly momentum and a hot pan: a Scorch and +1 on the next Attack.",
-        "Playtest Focus": "Scorch can be cleansed; the Power expires at Hide.",
+        "Design Purpose": "Keep the pan hot and patch up between exchanges: give the opponent 1 Scorch, then recover 1 HP.",
+        "Playtest Focus": "The opponent can cleanse Scorch, and recovery is capped at your maximum HP.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "NO LIMIT",
         "Value": "—"
@@ -34740,18 +34743,19 @@
       "category": "Weapon",
       "rulesVersion": "v2.3",
       "lineage": null,
-      "fpCost": 6,
+      "fpCost": 7,
       "chiCost": null,
       "focusValue": 1,
       "zone": "—",
       "timing": "Initiate · Equip; printed activation windows",
-      "rulesText": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Crumpled.",
+      "rulesText": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 2 Crumpled.",
       "flavorText": "Fold the tripod. Reopen the department.",
       "tags": [
         "Weapon",
         "Crumpled"
       ],
       "buildPaths": [
+        "Opening Hit",
         "Vulnerability Setup",
         "Weapon"
       ],
@@ -34769,17 +34773,17 @@
         "Card Type": "Item",
         "Subtype": "Weapon",
         "Category": "Weapon",
-        "Focus Cost": 6,
+        "Focus Cost": 7,
         "Focus Value": 1,
         "Zone": "—",
         "Timing": "Initiate · Equip; printed activation windows",
-        "Rules Text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Crumpled.",
+        "Rules Text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 2 Crumpled.",
         "Flavor Text": "Fold the tripod. Reopen the department.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Fold the tripod, reopen the department: every Hit leaves a crease.",
-        "Playtest Focus": "It occupies both Hands; Crumpled is consumed on their next actual Hit taken.",
+        "Design Purpose": "Fold the tripod if your first Attack Hits, then follow through against 2 Crumpled.",
+        "Playtest Focus": "It occupies both Hands. Attacks played after the first Attack cannot apply Crumpled through this Weapon.",
         "Trigger / Requirement": "WHILE EQUIPPED / ON HIT",
         "Limit": "NO LIMIT",
         "Attack Bonus": "1",

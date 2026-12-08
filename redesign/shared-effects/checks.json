@@ -5369,7 +5369,7 @@
       "catalogId": "DDB-KAT-CORE-011",
       "abilities": 1,
       "effects": [
-        2
+        1
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -10617,16 +10617,16 @@
         "effects": [
           {
             "when": "onHit",
-            "base": 1,
-            "conditionFactor": 0.8,
+            "base": 2,
+            "conditionFactor": 0.6,
             "lifetimeFactor": 2.25,
-            "total": 1.8
+            "total": 2.7
           }
         ],
-        "total": 5.55,
-        "marketEquivalent": 6,
-        "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 1.8 effects = 5.55 -> 6",
-        "printedAcquisitionCost": 6,
+        "total": 6.45,
+        "marketEquivalent": 7,
+        "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.45 -> 7",
+        "printedAcquisitionCost": 7,
         "byHouseRule": {
           "durability": {
             "base": 0.5,
@@ -10636,16 +10636,16 @@
             "effects": [
               {
                 "when": "onHit",
-                "base": 1,
-                "conditionFactor": 0.8,
+                "base": 2,
+                "conditionFactor": 0.6,
                 "lifetimeFactor": 1.5,
-                "total": 1.2
+                "total": 1.8
               }
             ],
-            "total": 3.7,
-            "marketEquivalent": 4,
-            "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.2 effects = 3.7 -> 4",
-            "printedAcquisitionCost": 4,
+            "total": 4.3,
+            "marketEquivalent": 5,
+            "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+            "printedAcquisitionCost": 5,
             "quality": "Office Grade",
             "qualityMultiplier": 1
           }
@@ -15493,9 +15493,10 @@
     },
     {
       "catalogId": "DDB-CON-CORE-011",
-      "abilities": 1,
+      "abilities": 2,
       "effects": [
-        2
+        1,
+        1
       ],
       "runtime": {
         "status": "interpreter-supported",
@@ -15509,15 +15510,22 @@
         "effects": [
           {
             "when": "onPlay",
-            "base": 2,
+            "base": 1.5,
             "conditionFactor": 1,
             "lifetimeFactor": 0.75,
-            "total": 1.5
+            "total": 1.125
+          },
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 0.6
           }
         ],
-        "total": 1.5,
+        "total": 1.725,
         "marketEquivalent": 2,
-        "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.725 effects = 1.725 -> 2",
         "printedAcquisitionCost": 2
       },
       "namePreserved": true,

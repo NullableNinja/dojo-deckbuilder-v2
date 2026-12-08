@@ -2792,17 +2792,21 @@
         ],
         "do": [
           {
-            "verb": "applyStatus",
-            "amount": 1,
+            "verb": "chooseOne",
             "target": "self",
-            "status": "Rush Order"
-          },
-          {
-            "verb": "modifyAttackPower",
-            "amount": 1,
-            "target": "self",
-            "duration": "thisTurn",
-            "appliesTo": "nextAttack"
+            "options": [
+              {
+                "verb": "draw",
+                "amount": 1,
+                "target": "self"
+              },
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "self",
+                "status": "Rush Order"
+              }
+            ]
           }
         ],
         "limit": "oncePerTurn"
@@ -2811,17 +2815,19 @@
     "flavor": "We close when the till stops screaming.",
     "tags": [
       "Kata",
+      "Draw",
       "Rush Order"
     ],
     "archetypes": [
       "Low-Hand Combo",
-      "Rush Order"
+      "Rush Order",
+      "Draw"
     ],
-    "designIntent": "We close when the till stops screaming: with the hand nearly spent, one last push and a delivery booked.",
-    "weakness": "It needs 1 or fewer other cards in hand; Rush Order cannot be refreshed for a second draw.",
-    "example": "With one card left, gain Rush Order and +1 first-strike Power on your next Attack.",
+    "designIntent": "Close the till with a decision: draw now to continue the Yell, or queue Rush Order for the next Initiate.",
+    "weakness": "It needs 1 or fewer other cards in hand. Refreshing Rush Order cannot queue a second draw.",
+    "example": "With one other card left and Rush Order already active, take the immediate draw. If you are done playing cards, choose Rush Order to prepare the next Initiate.",
     "cost": 3,
-    "text": "As you play this: if you have 1 or fewer cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+    "text": "As you play this: if you have 1 or fewer cards in hand, choose one: draw 1 card; or gain 1 Rush Order. Once per turn.",
     "costCheck": {
       "base": 1,
       "stat": 0,

@@ -780,10 +780,15 @@
     "abilities": [
       {
         "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
         "do": [
           {
             "verb": "applyStatus",
-            "amount": 1,
+            "amount": 2,
             "target": "opponent",
             "status": "Crumpled"
           }
@@ -796,17 +801,18 @@
       "Crumpled"
     ],
     "archetypes": [
+      "Opening Hit",
       "Vulnerability Setup",
       "Weapon"
     ],
-    "designIntent": "Fold the tripod, reopen the department: every Hit leaves a crease.",
-    "weakness": "It occupies both Hands; Crumpled is consumed on their next actual Hit taken.",
-    "example": "A Hit gives 1 Crumpled; your next Hit gains +1 damage.",
-    "cost": 6,
+    "designIntent": "Fold the tripod if your first Attack Hits, then follow through against 2 Crumpled.",
+    "weakness": "It occupies both Hands. Attacks played after the first Attack cannot apply Crumpled through this Weapon.",
+    "example": "A Hit by your first Attack this turn gives 2 Crumpled. A repeated strike of that same Attack can still qualify.",
+    "cost": 7,
     "costByHouseRule": {
-      "durability": 4
+      "durability": 5
     },
-    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Crumpled.",
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 2 Crumpled.",
     "costCheck": {
       "base": 0.5,
       "stat": 3.25,
@@ -815,16 +821,16 @@
       "effects": [
         {
           "when": "onHit",
-          "base": 1,
-          "conditionFactor": 0.8,
+          "base": 2,
+          "conditionFactor": 0.6,
           "lifetimeFactor": 2.25,
-          "total": 1.8
+          "total": 2.7
         }
       ],
-      "total": 5.55,
-      "marketEquivalent": 6,
-      "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 1.8 effects = 5.55 -> 6",
-      "printedAcquisitionCost": 6,
+      "total": 6.45,
+      "marketEquivalent": 7,
+      "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.45 -> 7",
+      "printedAcquisitionCost": 7,
       "byHouseRule": {
         "durability": {
           "base": 0.5,
@@ -834,16 +840,16 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 1,
-              "conditionFactor": 0.8,
+              "base": 2,
+              "conditionFactor": 0.6,
               "lifetimeFactor": 1.5,
-              "total": 1.2
+              "total": 1.8
             }
           ],
-          "total": 3.7,
-          "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.2 effects = 3.7 -> 4",
-          "printedAcquisitionCost": 4,
+          "total": 4.3,
+          "marketEquivalent": 5,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+          "printedAcquisitionCost": 5,
           "quality": "Office Grade",
           "qualityMultiplier": 1
         }

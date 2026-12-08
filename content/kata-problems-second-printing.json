@@ -173,8 +173,8 @@
       "number": 4,
       "title": "Inbox Zero",
       "difficulty": 2,
-      "brief": "Last Customer Meditation only works when your hand is nearly empty. Priority Stamp hits harder with a Rush Order on file. Steve is on 7 HP.",
-      "hint": "Clear your desk before you meditate, and stamp straight after.",
+      "brief": "With a nearly empty hand, Last Customer Meditation lets you draw or gain Rush Order. Priority Stamp hits harder with Rush Order on file. Steve is on 6 HP.",
+      "hint": "Clear your desk before you meditate, then choose Rush Order and stamp.",
       "lesson": "A Kata sets up the next Attack, but some Katas need the stage set first. Read the condition, then play into it.",
       "fighters": [
         "DDB-CHR-CORE-030",
@@ -194,7 +194,7 @@
             ]
           },
           {
-            "hp": 7,
+          "hp": 6,
             "hand": [
               "DDB-STA-CORE-001",
               "DDB-STA-CORE-001"
@@ -205,6 +205,7 @@
       "solution": [
         "Attack Basic Jab",
         "Play Last Customer Meditation",
+        "choose gain 1 Rush Order",
         "Attack Priority Stamp"
       ],
       "nearMisses": [
@@ -216,7 +217,14 @@
         [
           "Attack Priority Stamp",
           "Play Last Customer Meditation",
+          "choose gain 1 Rush Order",
           "Attack Basic Jab"
+        ],
+        [
+          "Attack Basic Jab",
+          "Play Last Customer Meditation",
+          "choose draw 1 card",
+          "Attack Priority Stamp"
         ]
       ]
     },

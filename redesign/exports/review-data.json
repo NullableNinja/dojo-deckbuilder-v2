@@ -28492,15 +28492,17 @@
         "cost": 3,
         "focus": 1,
         "timing": "Yell",
-        "rules": "As you play this: if you have 1 or fewer cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+        "rules": "As you play this: if you have 1 or fewer cards in hand, choose one: draw 1 card; or gain 1 Rush Order. Once per turn.",
         "flavor": "We close when the till stops screaming.",
         "tags": [
           "Kata",
+          "Draw",
           "Rush Order"
         ],
         "archetypes": [
           "Low-Hand Combo",
-          "Rush Order"
+          "Rush Order",
+          "Draw"
         ],
         "triggerLabel": "ON PLAY",
         "limitLabel": "ONCE / TURN",
@@ -28509,12 +28511,39 @@
         "artCastIds": [
           "ILL-ALICE"
         ],
-        "decision": "We close when the till stops screaming: with the hand nearly spent, one last push and a delivery booked.",
-        "weakness": "It needs 1 or fewer other cards in hand; Rush Order cannot be refreshed for a second draw.",
+        "decision": "Close the till with a decision: draw now to continue the Yell, or queue Rush Order for the next Initiate.",
+        "weakness": "It needs 1 or fewer other cards in hand. Refreshing Rush Order cannot queue a second draw.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "With one card left, gain Rush Order and +1 first-strike Power on your next Attack.",
+        "example": "With one other card left and Rush Order already active, take the immediate draw. If you are done playing cards, choose Rush Order to prepare the next Initiate.",
         "effectProgram": [
           {
+            "action": "choice",
+            "target": "self",
+            "options": [
+              {
+                "label": "draw 1 card",
+                "costs": [],
+                "effects": [
+                  {
+                    "action": "draw",
+                    "target": "self",
+                    "amount": 1
+                  }
+                ]
+              },
+              {
+                "label": "gain 1 Rush Order",
+                "costs": [],
+                "effects": [
+                  {
+                    "action": "applyStatus",
+                    "target": "self",
+                    "amount": 1,
+                    "status": "Rush Order"
+                  }
+                ]
+              }
+            ],
             "id": "shared-ability-1",
             "trigger": "onPlay",
             "conditions": [
@@ -28528,23 +28557,7 @@
               "per": "turn",
               "count": 1,
               "scope": "playerAndCatalog"
-            },
-            "action": "conditional",
-            "target": "self",
-            "then": [
-              {
-                "action": "applyStatus",
-                "target": "self",
-                "amount": 1,
-                "status": "Rush Order"
-              },
-              {
-                "action": "modifyAttackPower",
-                "target": "self",
-                "amount": 1,
-                "duration": "nextAttackThisTurnFirstStrike"
-              }
-            ]
+            }
           }
         ],
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -28566,30 +28579,8 @@
         "artSource": "included image_gen reference edit",
         "artVersion": "ddb-kat-core-011__art-v3.png",
         "zone": "—",
-        "rail": [
-          {
-            "label": "Gain",
-            "value": "Rush Order",
-            "role": "utility"
-          },
-          {
-            "label": "Next Power",
-            "value": "+1",
-            "role": "utility"
-          }
-        ],
-        "fullRail": [
-          {
-            "label": "Gain",
-            "value": "Rush Order",
-            "role": "utility"
-          },
-          {
-            "label": "Next Power",
-            "value": "+1",
-            "role": "utility"
-          }
-        ],
+        "rail": [],
+        "fullRail": [],
         "abilities": [
           {
             "when": "onPlay",
@@ -28601,17 +28592,21 @@
             ],
             "do": [
               {
-                "verb": "applyStatus",
-                "amount": 1,
+                "verb": "chooseOne",
                 "target": "self",
-                "status": "Rush Order"
-              },
-              {
-                "verb": "modifyAttackPower",
-                "amount": 1,
-                "target": "self",
-                "duration": "thisTurn",
-                "appliesTo": "nextAttack"
+                "options": [
+                  {
+                    "verb": "draw",
+                    "amount": 1,
+                    "target": "self"
+                  },
+                  {
+                    "verb": "applyStatus",
+                    "amount": 1,
+                    "target": "self",
+                    "status": "Rush Order"
+                  }
+                ]
               }
             ],
             "limit": "oncePerTurn"
@@ -39300,21 +39295,21 @@
         "cost": 2,
         "focus": 0,
         "timing": "Yell",
-        "triggerLabel": "ON PLAY",
-        "limitLabel": "NO LIMIT",
+        "triggerLabel": "ON PLAY / ON PLAY",
+        "limitLabel": "NO LIMIT · NO LIMIT",
         "rail": [
           {
             "label": "Effect",
-            "value": "2",
+            "value": "3",
             "role": "utility"
           },
           {
-            "label": "Next Power",
-            "value": "+2",
+            "label": "Effect",
+            "value": "1",
             "role": "utility"
           }
         ],
-        "rules": "When you use this: gain 2 Focus; then your next Attack this turn gets +2 Power on its first strike.",
+        "rules": "When you use this: gain 3 Focus. When you use this: if you have 1 or fewer cards in hand, draw 1 card.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
@@ -39325,13 +39320,27 @@
               {
                 "action": "gainFocus",
                 "target": "self",
-                "amount": 2
-              },
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "id": "shared-ability-2",
+            "trigger": "onPlay",
+            "conditions": [
               {
-                "action": "modifyAttackPower",
+                "kind": "handSizeAtDeclaration",
+                "value": 1,
+                "operator": "<="
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "draw",
                 "target": "self",
-                "amount": 2,
-                "duration": "nextAttackThisTurnFirstStrike"
+                "amount": 1
               }
             ]
           }
@@ -39341,17 +39350,18 @@
         ],
         "tags": [
           "Consumable",
-          "Focus"
+          "Focus",
+          "Draw"
         ],
         "archetypes": [
           "Economy",
-          "Setup"
+          "Catch-Up"
         ],
         "flavor": "Valid on almost everything you can already afford.",
-        "decision": "Valid on almost everything you can already afford: 2 Focus for the Market and +2 on the next Attack.",
-        "weakness": "A one-time swing; the Power expires at Hide.",
+        "decision": "Redeem the coupon after spending down to one other card for an extra draw, or use it early for Focus alone.",
+        "weakness": "Gain 3 bonus Focus either way. The draw needs 1 or fewer other cards at declaration.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Gain 2 Focus, then your next Attack gets +2 first-strike Power.",
+        "example": "With 1 other card in hand, gain 3 bonus Focus and draw 1. With 2 other cards, gain only the Focus.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "A small ivory coupon has two geometric bite-shaped notches and is held flat by a heavy rust validation punch. A single blank purchase token sits in its narrow teal redemption tray; the paper contains no marks resembling writing. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
@@ -39361,12 +39371,12 @@
         "fullRail": [
           {
             "label": "Effect",
-            "value": "2",
+            "value": "3",
             "role": "utility"
           },
           {
-            "label": "Next Power",
-            "value": "+2",
+            "label": "Effect",
+            "value": "1",
             "role": "utility"
           }
         ],
@@ -39376,15 +39386,24 @@
             "do": [
               {
                 "verb": "gainFocus",
-                "amount": 2,
+                "amount": 3,
                 "target": "self"
-              },
+              }
+            ]
+          },
+          {
+            "when": "onPlay",
+            "if": [
               {
-                "verb": "modifyAttackPower",
-                "amount": 2,
-                "target": "self",
-                "duration": "thisTurn",
-                "appliesTo": "nextAttack"
+                "is": "handSizeAtMost",
+                "amount": 1
+              }
+            ],
+            "do": [
+              {
+                "verb": "draw",
+                "amount": 1,
+                "target": "self"
               }
             ]
           }
@@ -39398,15 +39417,22 @@
           "effects": [
             {
               "when": "onPlay",
-              "base": 2,
+              "base": 1.5,
               "conditionFactor": 1,
               "lifetimeFactor": 0.75,
-              "total": 1.5
+              "total": 1.125
+            },
+            {
+              "when": "onPlay",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 0.75,
+              "total": 0.6
             }
           ],
-          "total": 1.5,
+          "total": 1.725,
           "marketEquivalent": 2,
-          "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.725 effects = 1.725 -> 2",
           "printedAcquisitionCost": 2
         },
         "detailsPending": false,
@@ -138662,16 +138688,17 @@
         "sourceCategory": "Weapon",
         "type": "Weapon",
         "name": "Three-Section Tripod Staff",
-        "cost": 6,
+        "cost": 7,
         "focus": 1,
         "timing": "Initiate · Equip; printed activation windows",
-        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Crumpled.",
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 2 Crumpled.",
         "flavor": "Fold the tripod. Reopen the department.",
         "tags": [
           "Weapon",
           "Crumpled"
         ],
         "archetypes": [
+          "Opening Hit",
           "Vulnerability Setup",
           "Weapon"
         ],
@@ -138683,10 +138710,10 @@
         "artMode": "object",
         "artNeedsRevision": true,
         "artStatus": "Illustration visually inspected and accepted for this design.",
-        "decision": "Fold the tripod, reopen the department: every Hit leaves a crease.",
-        "weakness": "It occupies both Hands; Crumpled is consumed on their next actual Hit taken.",
+        "decision": "Fold the tripod if your first Attack Hits, then follow through against 2 Crumpled.",
+        "weakness": "It occupies both Hands. Attacks played after the first Attack cannot apply Crumpled through this Weapon.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "A Hit gives 1 Crumpled; your next Hit gains +1 damage.",
+        "example": "A Hit by your first Attack this turn gives 2 Crumpled. A repeated strike of that same Attack can still qualify.",
         "effectProgram": [
           {
             "id": "lasting-attack-bonus",
@@ -138705,13 +138732,19 @@
           {
             "id": "shared-ability-1",
             "trigger": "onHit",
+            "conditions": [
+              {
+                "kind": "firstAttack",
+                "value": true
+              }
+            ],
             "action": "conditional",
             "target": "self",
             "then": [
               {
                 "action": "applyStatus",
                 "target": "opponent",
-                "amount": 1,
+                "amount": 2,
                 "status": "Crumpled"
               }
             ]
@@ -138778,7 +138811,7 @@
         "artVersion": "ddb-wpn-core-055__art-v3.png",
         "zone": "—",
         "costByHouseRule": {
-          "durability": 4
+          "durability": 5
         },
         "fullRail": [
           {
@@ -138800,10 +138833,15 @@
         "abilities": [
           {
             "when": "onHit",
+            "if": [
+              {
+                "is": "firstAttackThisTurn"
+              }
+            ],
             "do": [
               {
                 "verb": "applyStatus",
-                "amount": 1,
+                "amount": 2,
                 "target": "opponent",
                 "status": "Crumpled"
               }
@@ -138820,16 +138858,16 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 1,
-              "conditionFactor": 0.8,
+              "base": 2,
+              "conditionFactor": 0.6,
               "lifetimeFactor": 2.25,
-              "total": 1.8
+              "total": 2.7
             }
           ],
-          "total": 5.55,
-          "marketEquivalent": 6,
-          "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 1.8 effects = 5.55 -> 6",
-          "printedAcquisitionCost": 6,
+          "total": 6.45,
+          "marketEquivalent": 7,
+          "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.45 -> 7",
+          "printedAcquisitionCost": 7,
           "byHouseRule": {
             "durability": {
               "base": 0.5,
@@ -138839,16 +138877,16 @@
               "effects": [
                 {
                   "when": "onHit",
-                  "base": 1,
-                  "conditionFactor": 0.8,
+                  "base": 2,
+                  "conditionFactor": 0.6,
                   "lifetimeFactor": 1.5,
-                  "total": 1.2
+                  "total": 1.8
                 }
               ],
-              "total": 3.7,
-              "marketEquivalent": 4,
-              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.2 effects = 3.7 -> 4",
-              "printedAcquisitionCost": 4,
+              "total": 4.3,
+              "marketEquivalent": 5,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+              "printedAcquisitionCost": 5,
               "quality": "Office Grade",
               "qualityMultiplier": 1
             }
@@ -146966,12 +147004,12 @@
             "role": "utility"
           },
           {
-            "label": "Next Power",
-            "value": "+1",
+            "label": "Heal",
+            "value": "1",
             "role": "utility"
           }
         ],
-        "rules": "When you use this: give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike.",
+        "rules": "When you use this: give the opponent 1 Scorch; then heal 1 HP.",
         "effectProgram": [
           {
             "id": "shared-ability-1",
@@ -146986,10 +147024,9 @@
                 "status": "Scorch"
               },
               {
-                "action": "modifyAttackPower",
+                "action": "heal",
                 "target": "self",
-                "amount": 1,
-                "duration": "nextAttackThisTurnFirstStrike"
+                "amount": 1
               }
             ]
           }
@@ -147003,13 +147040,13 @@
         ],
         "archetypes": [
           "Scorch",
-          "Setup"
+          "Recovery"
         ],
         "flavor": "The nutritional value is mostly momentum and a hot pan.",
-        "decision": "The nutritional value is mostly momentum and a hot pan: a Scorch and +1 on the next Attack.",
-        "weakness": "Scorch can be cleansed; the Power expires at Hide.",
+        "decision": "Keep the pan hot and patch up between exchanges: give the opponent 1 Scorch, then recover 1 HP.",
+        "weakness": "The opponent can cleanse Scorch, and recovery is capped at your maximum HP.",
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-        "example": "Give 1 Scorch, then your next Attack gets +1 first-strike Power.",
+        "example": "At 1 HP below your maximum, give the opponent 1 Scorch and recover the missing HP.",
         "artMode": "object",
         "artCastIds": [],
         "artBrief": "Three folded teal spinach leaves sizzle on a tiny rust paper pan. One bright orange steam curl joins an existing burn curl above an opposing manila pad, and a small ivory practice fist waits at the pan's handle. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
@@ -147023,8 +147060,8 @@
             "role": "utility"
           },
           {
-            "label": "Next Power",
-            "value": "+1",
+            "label": "Heal",
+            "value": "1",
             "role": "utility"
           }
         ],
@@ -147039,11 +147076,9 @@
                 "status": "Scorch"
               },
               {
-                "verb": "modifyAttackPower",
+                "verb": "heal",
                 "amount": 1,
-                "target": "self",
-                "duration": "thisTurn",
-                "appliesTo": "nextAttack"
+                "target": "self"
               }
             ]
           }

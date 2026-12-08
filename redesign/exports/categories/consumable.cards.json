@@ -585,15 +585,16 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "When you use this: gain 2 Focus; then your next Attack this turn gets +2 Power on its first strike.",
+      "rulesText": "When you use this: gain 3 Focus. When you use this: if you have 1 or fewer cards in hand, draw 1 card.",
       "flavorText": "Valid on almost everything you can already afford.",
       "tags": [
         "Consumable",
-        "Focus"
+        "Focus",
+        "Draw"
       ],
       "buildPaths": [
         "Economy",
-        "Setup"
+        "Catch-Up"
       ],
       "stats": {
         "Value": "—"
@@ -611,15 +612,15 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "When you use this: gain 2 Focus; then your next Attack this turn gets +2 Power on its first strike.",
+        "Rules Text": "When you use this: gain 3 Focus. When you use this: if you have 1 or fewer cards in hand, draw 1 card.",
         "Flavor Text": "Valid on almost everything you can already afford.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "Valid on almost everything you can already afford: 2 Focus for the Market and +2 on the next Attack.",
-        "Playtest Focus": "A one-time swing; the Power expires at Hide.",
-        "Trigger / Requirement": "ON PLAY",
-        "Limit": "NO LIMIT",
+        "Design Purpose": "Redeem the coupon after spending down to one other card for an extra draw, or use it early for Focus alone.",
+        "Playtest Focus": "Gain 3 bonus Focus either way. The draw needs 1 or fewer other cards at declaration.",
+        "Trigger / Requirement": "ON PLAY / ON PLAY",
+        "Limit": "NO LIMIT · NO LIMIT",
         "Value": "—"
       },
       "deck": "Item Deck",
@@ -3044,7 +3045,7 @@
       "focusValue": 0,
       "zone": "—",
       "timing": "Yell",
-      "rulesText": "When you use this: give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike.",
+      "rulesText": "When you use this: give the opponent 1 Scorch; then heal 1 HP.",
       "flavorText": "The nutritional value is mostly momentum and a hot pan.",
       "tags": [
         "Consumable",
@@ -3052,7 +3053,7 @@
       ],
       "buildPaths": [
         "Scorch",
-        "Setup"
+        "Recovery"
       ],
       "stats": {
         "Value": "—"
@@ -3070,13 +3071,13 @@
         "Focus Value": 0,
         "Zone": "—",
         "Timing": "Yell",
-        "Rules Text": "When you use this: give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike.",
+        "Rules Text": "When you use this: give the opponent 1 Scorch; then heal 1 HP.",
         "Flavor Text": "The nutritional value is mostly momentum and a hot pan.",
         "Availability": "Proposed",
         "v2 Status": "Proposed",
         "Rules Version": "v2.3",
-        "Design Purpose": "The nutritional value is mostly momentum and a hot pan: a Scorch and +1 on the next Attack.",
-        "Playtest Focus": "Scorch can be cleansed; the Power expires at Hide.",
+        "Design Purpose": "Keep the pan hot and patch up between exchanges: give the opponent 1 Scorch, then recover 1 HP.",
+        "Playtest Focus": "The opponent can cleanse Scorch, and recovery is capped at your maximum HP.",
         "Trigger / Requirement": "ON PLAY",
         "Limit": "NO LIMIT",
         "Value": "—"
