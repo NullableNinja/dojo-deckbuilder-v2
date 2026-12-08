@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "edition": "second-printing",
-  "source": "3d1fe8a6e3c4c36250c18361e91e2b96ff3c315d0d111e1ea5b9b1c8279b01a0",
+  "source": "8c7c64d2c3447a57679771e36dccbfe01eeff0e2e91038bdb0e35f28929d2ad9",
   "waitsFor": {
     "quick-duel": [],
     "dojo-drama": []

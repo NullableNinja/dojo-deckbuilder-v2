@@ -5,6 +5,16 @@
       "name": "Alice",
       "poses": [
         {
+          "id": "backfist-outward",
+          "name": "Outward backfist",
+          "box": [
+            0.281,
+            0.033,
+            0.715,
+            0.969
+          ]
+        },
+        {
           "id": "block-high",
           "name": "High block",
           "box": [
@@ -55,6 +65,36 @@
           ]
         },
         {
+          "id": "double-palm-push",
+          "name": "Two-palm push",
+          "box": [
+            0.289,
+            0.033,
+            0.706,
+            0.96
+          ]
+        },
+        {
+          "id": "elbow-horizontal",
+          "name": "Horizontal elbow strike",
+          "box": [
+            0.279,
+            0.033,
+            0.668,
+            0.958
+          ]
+        },
+        {
+          "id": "elbow-rear",
+          "name": "Rear elbow check",
+          "box": [
+            0.288,
+            0.036,
+            0.711,
+            0.967
+          ]
+        },
+        {
           "id": "fallen",
           "name": "Fallen on the ground",
           "box": [
@@ -72,6 +112,16 @@
             0.057,
             0.676,
             0.939
+          ]
+        },
+        {
+          "id": "hammerfist-down",
+          "name": "Descending hammerfist",
+          "box": [
+            0.276,
+            0.033,
+            0.717,
+            0.967
           ]
         },
         {
@@ -145,6 +195,26 @@
           ]
         },
         {
+          "id": "knee-strike",
+          "name": "Rising knee strike",
+          "box": [
+            0.349,
+            0.033,
+            0.65,
+            0.964
+          ]
+        },
+        {
+          "id": "knifehand-out",
+          "name": "Outward knifehand",
+          "box": [
+            0.281,
+            0.033,
+            0.749,
+            0.967
+          ]
+        },
+        {
           "id": "lunge",
           "name": "Forward lunge",
           "box": [
@@ -152,6 +222,16 @@
             0.045,
             0.891,
             0.943
+          ]
+        },
+        {
+          "id": "palm-heel-high",
+          "name": "Rising palm-heel strike",
+          "box": [
+            0.309,
+            0.036,
+            0.704,
+            0.964
           ]
         },
         {
@@ -210,6 +290,16 @@
       "name": "Bob",
       "poses": [
         {
+          "id": "backfist-outward",
+          "name": "Outward backfist",
+          "box": [
+            0.204,
+            0.045,
+            0.777,
+            0.95
+          ]
+        },
+        {
           "id": "block-high",
           "name": "High block",
           "box": [
@@ -260,6 +350,26 @@
           ]
         },
         {
+          "id": "elbow-horizontal",
+          "name": "Horizontal elbow strike",
+          "box": [
+            0.255,
+            0.043,
+            0.733,
+            0.964
+          ]
+        },
+        {
+          "id": "elbow-rear",
+          "name": "Rear elbow check",
+          "box": [
+            0.202,
+            0.056,
+            0.753,
+            0.943
+          ]
+        },
+        {
           "id": "fallen",
           "name": "Fallen on the ground",
           "box": [
@@ -277,6 +387,16 @@
             0.043,
             0.707,
             0.958
+          ]
+        },
+        {
+          "id": "hammerfist-down",
+          "name": "Descending hammerfist",
+          "box": [
+            0.23,
+            0.057,
+            0.746,
+            0.944
           ]
         },
         {
@@ -350,6 +470,26 @@
           ]
         },
         {
+          "id": "knee-strike",
+          "name": "Rising knee strike",
+          "box": [
+            0.275,
+            0.038,
+            0.689,
+            0.958
+          ]
+        },
+        {
+          "id": "knifehand-out",
+          "name": "Outward knifehand",
+          "box": [
+            0.197,
+            0.059,
+            0.809,
+            0.931
+          ]
+        },
+        {
           "id": "lunge",
           "name": "Forward lunge",
           "box": [
@@ -357,6 +497,16 @@
             0.042,
             0.954,
             0.939
+          ]
+        },
+        {
+          "id": "palm-heel-high",
+          "name": "Rising palm-heel strike",
+          "box": [
+            0.241,
+            0.062,
+            0.767,
+            0.946
           ]
         },
         {
@@ -414,6 +564,16 @@
     "dummy": {
       "name": "Paper dummy",
       "poses": [
+        {
+          "id": "accordion-extended",
+          "name": "Accordion rebound stretch",
+          "box": [
+            0.352,
+            0.036,
+            0.617,
+            0.964
+          ]
+        },
         {
           "id": "bent-back",
           "name": "Bent backward",
@@ -485,6 +645,26 @@
           ]
         },
         {
+          "id": "head-nod",
+          "name": "Head-stack nod",
+          "box": [
+            0.327,
+            0.049,
+            0.616,
+            0.964
+          ]
+        },
+        {
+          "id": "head-sheets-fan",
+          "name": "Fanned head-stack recoil",
+          "box": [
+            0.352,
+            0.038,
+            0.664,
+            0.964
+          ]
+        },
+        {
           "id": "hit-high",
           "name": "High impact",
           "box": [
@@ -515,6 +695,26 @@
           ]
         },
         {
+          "id": "lateral-shear",
+          "name": "Sideways shear reaction",
+          "box": [
+            0.275,
+            0.056,
+            0.617,
+            0.964
+          ]
+        },
+        {
+          "id": "lower-zigzag",
+          "name": "Lower zigzag buckle",
+          "box": [
+            0.353,
+            0.05,
+            0.618,
+            0.964
+          ]
+        },
+        {
           "id": "ready",
           "name": "Ready target",
           "box": [
@@ -533,12 +733,52 @@
             0.673,
             0.941
           ]
+        },
+        {
+          "id": "torsion-quarter",
+          "name": "Torsion recoil",
+          "box": [
+            0.353,
+            0.05,
+            0.616,
+            0.964
+          ]
+        },
+        {
+          "id": "uniform-squash",
+          "name": "Uniform accordion squash",
+          "box": [
+            0.349,
+            0.26,
+            0.622,
+            0.964
+          ]
+        },
+        {
+          "id": "upper-zigzag",
+          "name": "Upper zigzag buckle",
+          "box": [
+            0.348,
+            0.05,
+            0.638,
+            0.964
+          ]
         }
       ]
     },
     "form": {
       "name": "Anonymous form",
       "poses": [
+        {
+          "id": "backfist-outward",
+          "name": "Outward backfist",
+          "box": [
+            0.266,
+            0.033,
+            0.707,
+            0.957
+          ]
+        },
         {
           "id": "block-high",
           "name": "High block",
@@ -590,6 +830,16 @@
           ]
         },
         {
+          "id": "elbow-horizontal",
+          "name": "Horizontal elbow strike",
+          "box": [
+            0.279,
+            0.038,
+            0.69,
+            0.95
+          ]
+        },
+        {
           "id": "fallen",
           "name": "Fallen on the ground",
           "box": [
@@ -607,6 +857,16 @@
             0.066,
             0.682,
             0.939
+          ]
+        },
+        {
+          "id": "hammerfist-down",
+          "name": "Descending hammerfist",
+          "box": [
+            0.255,
+            0.071,
+            0.699,
+            0.946
           ]
         },
         {
@@ -680,6 +940,16 @@
           ]
         },
         {
+          "id": "knee-strike",
+          "name": "Rising knee strike",
+          "box": [
+            0.332,
+            0.031,
+            0.643,
+            0.95
+          ]
+        },
+        {
           "id": "lunge",
           "name": "Forward lunge",
           "box": [
@@ -687,6 +957,16 @@
             0.064,
             0.927,
             0.946
+          ]
+        },
+        {
+          "id": "palm-heel-high",
+          "name": "Rising palm-heel strike",
+          "box": [
+            0.288,
+            0.059,
+            0.724,
+            0.934
           ]
         },
         {
