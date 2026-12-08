@@ -365,11 +365,14 @@ function ActView({ act, save, facts, play, onDrawer }: { act: ActId; save: Story
     case "board": {
       const run = screen.run;
       const campaign = campaignById(run.page);
+      const board = <PageBoard run={run} pageStyle={campaign?.pageStyle ?? "record"} />;
+      const atChapter = run.pending?.kind === "chapter";
       main = <>
-        <PageBoard run={run} pageStyle={campaign?.pageStyle ?? "record"} />
+        {!atChapter && board}
         {run.pending?.kind === "ruling" ? <RulingScreen act={act} save={save} facts={facts} play={play} />
           : run.pending?.kind === "page-done" ? <PageDoneScreen title={campaign?.title ?? "This page"} onFile={finish} />
           : <SpaceScreen run={run} save={save} facts={facts} dossier={dossier} commit={commitRun} play={play} onSpun={onSpun} lastSpin={lastSpin} onWitnessCall={callFromPanel} />}
+        {atChapter && board}
         <p className="sr-only" aria-live="polite">{announce}</p>
       </>;
       break;

@@ -24,6 +24,18 @@ const CHARACTERS = new Map((cardsJson as unknown as { cards: Card[] }).cards.fil
 export const fighterName = (id: string | null) => (id && CHARACTERS.get(id)?.name) || "";
 
 const CHAPTER_ART = import.meta.glob<string>("./assets/story/campaigns/*/*.webp", { eager: true, query: "?url&no-inline", import: "default" });
+const chapterArtwork = (chapterId: string) => CHAPTER_ART[`./assets/story/campaigns/${chapterId.slice(0, 3)}/${chapterId}.webp`];
+
+/** An illustration from the chapter's file, also shown in the scene reader. */
+export function ChapterArtwork({ chapterId, className, caption, lazy = false }: { chapterId: string; className: string; caption?: string; lazy?: boolean }) {
+  const artwork = chapterArtwork(chapterId);
+  const [failedArtwork, setFailedArtwork] = useState<string>();
+  if (!artwork || artwork === failedArtwork) return null;
+  return <figure className={className}>
+    <img src={artwork} width={1920} height={1080} alt="" decoding="async" loading={lazy ? "lazy" : undefined} onError={() => setFailedArtwork(artwork)} />
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>;
+}
 
 /** A scene to show: an intertitle card, then beats. `pose` picks the speaker's sprite pose when they have one. */
 export type StoryScript = { intertitle?: string; kicker?: string; beats: Beat[]; pose?: PoseId; chapterId?: string };
@@ -85,7 +97,7 @@ export function StoryScene({ scripts, template = "standard", label, onDone, onCa
   const script = scripts[frame.script];
   const pose = script.pose ?? "ready-stance";
   const chapterId = script.chapterId;
-  const artwork = chapterId && CHAPTER_ART[`./assets/story/campaigns/${chapterId.slice(0, 3)}/${chapterId}.webp`];
+  const artwork = chapterId && chapterArtwork(chapterId);
   const showArtwork = artwork && !failedArtwork.has(artwork);
   const speaker = frame.kind === "beat" ? frame.beat.speakerId : null;
   const note = frame.kind === "beat" ? DELIVERY_NOTE[frame.beat.delivery] ?? "" : "";

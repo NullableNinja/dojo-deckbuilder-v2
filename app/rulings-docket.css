@@ -40,8 +40,7 @@
   .ruling-list .docket-slip:not(.is-full) { margin-top: 8px; padding: 16px 12px 12px 26px; }
   .docket-slip:not(.is-full) :is(.docket-body p, .docket-side) { display: none; }
   .docket-slip:not(.is-full) .docket-body h3 { margin-top: 2px; font-size: 18px; }
-  .docket-slip:not(.is-full) .docket-read { position: absolute; top: 4px; right: 10px; }
-  .docket-read { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; padding: 0; border: 0; color: var(--pf-action-text); background: none; font: 700 13px/1.2 var(--pf-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .docket-read { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; padding: 0 8px; border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); color: var(--pf-action-text); background: var(--pf-surface); font: 700 13px/1.2 var(--pf-sans); cursor: pointer; }
   .docket-read:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
   .docket-topics { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .docket-topics::-webkit-scrollbar { display: none; }

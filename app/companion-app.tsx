@@ -547,17 +547,19 @@ function RulingsView({ initialTab = "official", initialQuery = "" }: { initialTa
   const visibleCount = tab === "official" ? rulings.length : variants.length;
   return <main className={`page-shell shell rulings-page rulings-variants-page is-${tab}`}>
     <SectionHeader eyebrow="Department Guidance" title="Rulings & Variants" intro="Official clarifications stay mandatory. Optional variants stay optional. One filing cabinet, two clearly labeled drawers." art={headerRulingsUrl} />
+    <div className="reference-tools rulings-tools">
     <nav className="rulings-variant-tabs" role="tablist" aria-label="Rulings and variants sections">
       <button type="button" role="tab" data-rulings-tab="official" aria-selected={tab === "official"} tabIndex={tab === "official" ? 0 : -1} className={tab === "official" ? "active" : ""} onClick={() => chooseTab("official")} onKeyDown={(event) => handleTabKeyDown(event, "official")}><span>Official</span><b>Official Rulings</b></button>
       <button type="button" role="tab" data-rulings-tab="house" aria-selected={tab === "house"} tabIndex={tab === "house" ? 0 : -1} className={tab === "house" ? "active" : ""} onClick={() => chooseTab("house")} onKeyDown={(event) => handleTabKeyDown(event, "house")}><span>Optional</span><b>House Rules</b></button>
     </nav>
+    <div className="rulings-shared-search"><label className="search-box large"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={tab === "official" ? "Search official rulings…" : "Search house rules…"} aria-label={tab === "official" ? "Search official rulings" : "Search house rules"} />{query && <button type="button" onClick={() => setQuery("")} aria-label="Clear guidance search">×</button>}</label><span role="status">{visibleCount} of {tab === "official" ? OFFICIAL_RULINGS.length : rulesData.houseRules.length} shown</span></div>
+    </div>
     <section className={`guidance-status-banner ${tab === "official" ? "is-official" : "is-optional"}`}>
       <strong>{tab === "official" ? "OFFICIAL · APPLIES TO ALL GAMES" : "OPTIONAL · AGREE BEFORE PLAY"}</strong>
       <p>{tab === "official" ? "These clarifications settle how the published rules are played. They are not optional variants." : "These variants change the current game only. Printed card text and the official rules remain unchanged."}</p>
     </section>
-    <div className="rulings-shared-search"><label className="search-box large"><span>⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={tab === "official" ? "Search official rulings…" : "Search house rules…"} aria-label={tab === "official" ? "Search official rulings" : "Search house rules"} />{query && <button onClick={() => setQuery("")} aria-label="Clear guidance search">×</button>}</label><span>{visibleCount} of {tab === "official" ? OFFICIAL_RULINGS.length : rulesData.houseRules.length} shown</span></div>
     {tab === "official" ? <>
-      <section className="priority-panel"><div><span className="eyebrow">Rule priority</span><h2>When two things disagree</h2><p>Use this order. Stop as soon as the conflict is resolved.</p></div><ol>{RULE_PRIORITY.map((rule, index) => <li key={rule}><span>{index + 1}</span>{rule}</li>)}</ol></section>
+      <details className="reference-disclosure rulings-priority"><summary>Rule priority</summary><section className="priority-panel"><div><h2>When two things disagree</h2><p>Use this order. Stop as soon as the conflict is resolved.</p></div><ol>{RULE_PRIORITY.map((rule, index) => <li key={rule}><span>{index + 1}</span>{rule}</li>)}</ol></section></details>
       <section className="ruling-list-section"><div className="rulings-heading"><div><span className="eyebrow">Official clarifications</span><h2>{OFFICIAL_RULINGS.length} current rulings</h2></div></div>
         <div className="docket-topics" role="group" aria-label="Settle a dispute by topic"><span>Settle a dispute about</span>{["", ...RULING_TOPICS].map((entry) => <button type="button" key={entry || "all"} aria-pressed={topic === entry} onClick={() => setTopic(entry)}>{entry || "Anything"}<small>{entry ? OFFICIAL_RULINGS.filter((ruling) => ruling.tag === entry).length : OFFICIAL_RULINGS.length}</small></button>)}</div>
         {rulings.length ? <div className="ruling-list docket">{rulings.map((entry) => { const full = Boolean(normalizedQuery) || readRulings.has(entry.id); return <article className={`docket-slip${full ? " is-full" : ""}`} key={entry.id}>
@@ -637,7 +639,7 @@ export default function CompanionApp() {
   // Once per visit, on the way in, remind the player that Booster Tickets are waiting. Never during a match or on the pages that already show them.
   const ticketsWaiting = careerSummary?.tickets ?? 0;
   useEffect(() => {
-    if (!ticketsWaiting || route.page === "playtest" || route.page === "cards" || route.page === "collection") return;
+    if (!ticketsWaiting || route.page === "playtest" || route.page === "cards" || route.page === "collection" || route.page === "forge") return;
     try {
       if (window.sessionStorage.getItem("dojo-deckbuilder-v2:ddb-ticket-toast")) return;
       window.sessionStorage.setItem("dojo-deckbuilder-v2:ddb-ticket-toast", "1");
@@ -986,7 +988,7 @@ export default function CompanionApp() {
       </div>
     </aside></>}
     {searchOpen && <div className="search-palette-backdrop" onMouseDown={(event) => event.target === event.currentTarget && closeSearch()}><div className="search-palette" id="dojo-search-palette" role="dialog" aria-modal="true" aria-label="Search the dojo">
-      <label className="search-palette-field"><span aria-hidden="true">⌕</span><input ref={searchInputRef} value={globalSearch} onChange={(event) => setGlobalSearch(event.target.value)} onKeyDown={handleGlobalSearchKeyDown} placeholder="Search cards, rules, rulings, glossary…" aria-label="Search cards, rules, rulings, variants, and glossary" role="combobox" aria-autocomplete="list" aria-controls="dojo-global-results" aria-expanded={globalResults.length > 0} aria-activedescendant={globalActiveDescendant} /><kbd aria-hidden="true">Esc</kbd></label>
+      <div className="search-palette-field"><span aria-hidden="true">⌕</span><input ref={searchInputRef} value={globalSearch} onChange={(event) => setGlobalSearch(event.target.value)} onKeyDown={handleGlobalSearchKeyDown} placeholder="Search the Dojo" aria-label="Search cards, rules, rulings, variants, and glossary" role="combobox" aria-autocomplete="list" aria-controls="dojo-global-results" aria-expanded={globalResults.length > 0} aria-activedescendant={globalActiveDescendant} /><button type="button" className="search-palette-close" aria-label="Close search" onClick={() => closeSearch()}>×</button></div>
       <p className="sr-only" role="status">{globalSearch.trim().length >= 2 ? `${globalResults.length} ${globalResults.length === 1 ? "result" : "results"}` : ""}</p>
       {globalResults.length > 0 ? renderGlobalResults("global-results", "dojo-global-results") : <div className="search-palette-empty">{globalSearch.trim().length >= 2 ? <p>No matching filing number. Try a shorter search.</p> : <><span>Try a filing</span><div>{["Basic Jab", "Tempo", "Combo", "Belt", "Reaction"].map((hint) => <button type="button" key={hint} onClick={() => { setGlobalSearch(hint); searchInputRef.current?.focus(); }}>{hint}</button>)}</div></>}</div>}
       <footer className="search-palette-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></footer>

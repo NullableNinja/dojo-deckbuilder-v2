@@ -138,7 +138,7 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     description: fieldTestSummary,
     mobileBottom: true,
     mobileBottomIcon: "run",
-    mobileRelatedPages: ["playtest", "campaigns", "cases", "duel"],
+    mobileRelatedPages: ["playtest", "campaigns", "cases", "duel", "fundamentals", "kata", "replay"],
     order: 55.8,
   },
   {

@@ -48,13 +48,13 @@ export default function KataMat({ problemId, guided, motion }: { problemId: stri
   const nextProblem = nextOpenProblem(problem, solvedHere);
   const clean = Boolean(progress[problem.id]?.clean);
   const target = problem.position.seats?.[1]?.hp ?? 0;
-  return <>
-    <aside className="kata-goal" aria-label={`${printing} Kata Problem ${problem.number}: ${problem.title}`}>
+  const briefing = <aside className="kata-goal" aria-label={`${printing} Kata Problem ${problem.number}: ${problem.title}`}>
       <span className="kata-goal-number">No. {problem.number}</span>
       <div><b><span className="kata-goal-printing"><span aria-hidden="true">{EDITIONS[problem.edition].short}</span><span className="sr-only">{printing}: </span></span>{problem.title}</b><span>Knock out {session.game.players[1].character.name} ({session.game.players[1].hp} of {target} HP left) before your Yell ends. <span aria-label={`Difficulty ${problem.difficulty} of 3`}>{stars(problem.difficulty)}</span></span>{hint && <em>{problem.hint}</em>}</div>
       <div className="kata-goal-actions"><button type="button" onClick={() => { setHint((value) => !value); setHinted(true); }} aria-pressed={hint}>Hint</button><button type="button" onClick={reset}>Reset</button><button type="button" onClick={allProblems}>All problems</button></div>
-    </aside>
-    <QuickDuelTable key={attempt} session={session} sessionKey={attempt} agentName="You" guided={guided} motion={motion} resultless
+    </aside>;
+  return <>
+    <QuickDuelTable key={attempt} session={session} sessionKey={attempt} agentName="You" guided={guided} motion={motion} resultless briefing={briefing}
       onSave={afterMove} onExit={allProblems} onRematch={reset} />
     {status !== "solving" && <div className="kata-sheet" role="dialog" aria-modal="true" aria-labelledby="kata-sheet-title">
       <div className={`kata-sheet-card is-${status}`}>

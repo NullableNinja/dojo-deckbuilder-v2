@@ -75,7 +75,7 @@ export function LadderMap({ run, portrait }: { run: FieldRun; portrait: (catalog
     </ol>
     <div className="ladder-floor">
       <header><span className="eyebrow">Floor {floorIndex + 1} of {FLOORS.length}</span><b>{FLOORS[floorIndex].name}</b></header>
-      <ol ref={pathRef} className="ladder-path" aria-label={`${FLOORS[floorIndex].name}: stops`}>
+      <ol ref={pathRef} className="ladder-path" tabIndex={0} aria-label={`${FLOORS[floorIndex].name}: stops`}>
         {path.map((stop, step) => {
           const state = done(stop.index) ? "done" : here && stop.index === run.stop ? "here" : "ahead";
           const boss = stop.kind === "boss" ? opponentFor({ ...run, stop: stop.index }) : null;

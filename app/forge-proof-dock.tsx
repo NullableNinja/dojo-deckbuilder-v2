@@ -6,7 +6,7 @@
 // hidden by CSS and the sticky preview beside the editor does the same job.
 import { useState, type ReactNode } from "react";
 import { CardFace } from "./card-face";
-import { faceFor, type ForgeDesign } from "./card-forge";
+import { costOf, faceFor, FORGE_MENU, type ForgeDesign } from "./card-forge";
 import { DetailModal } from "./detail-modal";
 import { PricedLike, RequisitionSlip } from "./forge-slip";
 
@@ -22,26 +22,55 @@ export function ForgeProof({ design, pictures, eyebrow, onClose }: { design: For
   </DetailModal>;
 }
 
+function ForgeChange({ label, from, to }: { label: string; from: number | "—"; to: number }) {
+  return <div>
+    <dt>{label}</dt>
+    <dd><span>{from}</span><span className="forge-change-arrow" aria-hidden="true">→</span><span className="sr-only">to</span><b>{to}</b></dd>
+  </div>;
+}
+
+export function ForgeComparison({ original, design, pictures }: { original: ForgeDesign; design: ForgeDesign; pictures: Record<string, string> }) {
+  const [proof, setProof] = useState<"original" | "preview" | null>(null);
+  const faces = [{ id: "original", label: "Original", card: original }, { id: "preview", label: "Forged preview", card: design }] as const;
+  const selected = faces.find((face) => face.id === proof);
+  const stat = FORGE_MENU.kinds[design.kind].stat;
+  return <section className="forge-compare" aria-label="Compare the original and forged card">
+    <div className="forge-compare-cards">{faces.map(({ id, label, card }) => <figure key={id}>
+      <figcaption>{label}</figcaption>
+      <div className="forge-compare-face">
+        <div aria-hidden="true"><CardFace card={faceFor(card, pictures)} finish={card.foil ? "foil" : "plain"} size="sm" /></div>
+        <button type="button" aria-label={`Inspect ${label.toLowerCase()}: ${card.name}`} aria-haspopup="dialog" onClick={() => setProof(id)} />
+      </div>
+    </figure>)}</div>
+    <dl className="forge-changes">
+      {stat && <ForgeChange label={stat} from={FORGE_MENU.kinds[original.kind].stat === stat ? original.power : "—"} to={design.power} />}
+      <ForgeChange label="Focus cost" from={costOf(original)} to={costOf(design)} />
+    </dl>
+    {selected && <ForgeProof design={selected.card} pictures={pictures} eyebrow={`Card Forge · ${selected.label}`} onClose={() => setProof(null)} />}
+  </section>;
+}
+
 /** Once the card is filed: "Forge slots 1 of 1" and the next slot to earn ("Slot 2 at Clearance Level 5"), or null. */
 export type DockSlots = { line: string; next: string | null };
 /** `filed`: the rubber stamp of a first save, landing on the dock while it shows. */
-type DockProps = { design: ForgeDesign; pictures: Record<string, string>; action: DockAction; pulse: string | undefined; fresh: boolean; slots: DockSlots | null; filed?: ReactNode };
+type DockProps = { design: ForgeDesign; pictures: Record<string, string>; action: DockAction; pulse: string | undefined; fresh: boolean; slots: DockSlots | null; actionOnly: boolean; filed?: ReactNode };
 
-export function ForgeProofDock({ design, pictures, action, pulse, fresh, slots, filed }: DockProps) {
+export function ForgeProofDock({ design, pictures, action, pulse, fresh, slots, actionOnly, filed }: DockProps) {
   const [open, setOpen] = useState(false);
-  const face = faceFor(design, pictures);
+  const face = actionOnly ? null : faceFor(design, pictures);
   return <>
-    <div className="forge-dock" role="region" aria-label="Your card" data-pulse={pulse} data-fresh={fresh || undefined}>
-      <button type="button" className="forge-dock-thumb" onClick={() => setOpen(true)} aria-label={`Show ${design.name} at full size, with its price`}>
-        <CardFace card={face} finish={design.foil ? "foil" : "plain"} size="sm" />
-      </button>
-      <div className="forge-dock-copy">
-        <b>{design.name}</b>
-        {/* Filed: the slots take the rules' place (the full proof is a tap away); otherwise the cost and rules. */}
-        <span><span className="forge-dock-cost">Cost {face.fpCost}</span> {slots ? <span className="forge-dock-slots">{slots.line}</span> : face.rulesText || "No effect yet."}</span>
-        {slots?.next && <small className="forge-dock-next">{slots.next}</small>}
-      </div>
-      <button type="button" className={`button primary forge-dock-act${action.done ? " is-done" : ""}`} aria-disabled={action.done || undefined} onClick={action.onAct}>{action.label}</button>
+    <div className={`forge-dock${actionOnly ? " forge-dock--action" : ""}`} role="region" aria-label="Your card" data-pulse={pulse} data-fresh={fresh || undefined}>
+      {face && <>
+        <button type="button" className="forge-dock-thumb" onClick={() => setOpen(true)} aria-label={`Show ${design.name} at full size, with its price`}>
+          <CardFace card={face} finish={design.foil ? "foil" : "plain"} size="sm" />
+        </button>
+        <div className="forge-dock-copy">
+          <b>{design.name}</b>
+          <span><span className="forge-dock-cost">Cost {face.fpCost}</span> {slots ? <span className="forge-dock-slots">{slots.line}</span> : face.rulesText || "No effect yet."}</span>
+          {slots?.next && <small className="forge-dock-next">{slots.next}</small>}
+        </div>
+      </>}
+      <button type="button" className={`button primary forge-dock-act${action.done ? " is-done" : ""}`} aria-disabled={action.done || undefined} onClick={action.onAct}>{actionOnly && action.label === "Save" ? "Save to Binder" : action.label}</button>
       {filed}
     </div>
     {open && <ForgeProof design={design} pictures={pictures} eyebrow="Card Forge · Proof" onClose={() => setOpen(false)} />}

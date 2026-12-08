@@ -89,7 +89,10 @@
   @media (prefers-reduced-motion: reduce) { .story-scene .story-intertitle h2 { transform: none !important; } .story-scene-tape { transform: translateX(-50%); } }
   :root:is([data-motion="reduced"], [data-motion="off"]) .story-scene .story-intertitle h2 { transform: none; }
   @media (max-width: 560px) {
-    .story-scene { --story-corner: 22px; }
+    .story-scene { --story-corner: 22px; gap: 10px; padding-inline: 12px; }
+    .story-card { filter: drop-shadow(1px 0 0 var(--story-edge)) drop-shadow(-1px 0 0 var(--story-edge)) drop-shadow(0 1px 0 var(--story-edge)) drop-shadow(0 -1px 0 var(--story-edge)) drop-shadow(4px 5px 0 var(--story-shadow)); }
+    .story-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+    .story-controls .primary { grid-column: 1 / -1; min-height: 50px; }
     .story-beat { grid-template-columns: minmax(0, 1fr); justify-items: start; }
     .story-speaker-art { width: 104px; }
     .story-line { font-size: 19px; }

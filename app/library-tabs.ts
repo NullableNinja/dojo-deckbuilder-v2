@@ -11,11 +11,14 @@ export const LIBRARY_TABS: PageTab<LibraryTab>[] = [
 ];
 const EVENT = "dojo:library-tab";
 
-/** Ask the Card Library to show its Packs tab: remembered for the visit, and told to an open library at once. */
-export function preferLibraryPacks() {
-  try { window.sessionStorage.setItem(LIBRARY_TAB_KEY, "packs"); } catch { /* storage blocked: the event still reaches an open library */ }
-  window.dispatchEvent(new CustomEvent(EVENT, { detail: "packs" }));
+/** Remember the requested tab and tell an already-open Card Library immediately. */
+function preferLibraryTab(tab: LibraryTab) {
+  try { window.sessionStorage.setItem(LIBRARY_TAB_KEY, tab); } catch { /* The event still reaches an open library. */ }
+  window.dispatchEvent(new CustomEvent(EVENT, { detail: tab }));
 }
+
+export const preferLibraryPacks = () => preferLibraryTab("packs");
+export const preferLibraryBrowse = () => preferLibraryTab("browse");
 
 /** Follow requests for a tab while the library is open. */
 export function onLibraryTabRequest(choose: (tab: LibraryTab) => void) {

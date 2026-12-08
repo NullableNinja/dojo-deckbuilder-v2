@@ -86,6 +86,8 @@ type TableProps = {
   friendly?: boolean;
   /** No result certificate or payroll (a Kata Problem shows its own sheet). */
   resultless?: boolean;
+  /** An activity's current objective, reserved in the phone layout above the fighters. */
+  briefing?: ReactNode;
   /** Answers a decision for a human seat that is not here (a postcard friend's standing orders), or null to wait. */
   autoChoice?: (game: EngineGame, pending: EnginePending) => string | null;
 };
@@ -137,7 +139,7 @@ const IMPACT_WORDS = [
 ];
 
 /** The engine-driven game mat. Exported for the experimental status-effects feature, which hosts it with the arena rule variant. */
-export function QuickDuelTable({ session, sessionKey, agentName, guided, motion, onSave, onExit, onRematch, seatOverlay, seatDecor: hostDecor, nudge, sprites, viewSeat = 0, opponentTitle, friendly, autoChoice, resultless }: TableProps) {
+export function QuickDuelTable({ session, sessionKey, agentName, guided, motion, onSave, onExit, onRematch, seatOverlay, seatDecor: hostDecor, nudge, sprites, viewSeat = 0, opponentTitle, friendly, autoChoice, resultless, briefing }: TableProps) {
   const game = session.game;
   const HUMAN = viewSeat;
   // A Free-for-All has several opponents: the big panel shows whoever is attacking you, else the fighter you target.
@@ -409,6 +411,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     };
   };
   const phoneProps: PhoneMatProps = {
+    briefing,
     telegraph: computer.isBoss && !over ? <BossTelegraphStrip game={game} tick={tick} still={reducedMotion} /> : null,
     game, me: human, them: computer, phase, over, still: reducedMotion,
     names: { me: agentName, meKicker: friendly ? undefined : wornTitle !== "Field Agent" ? wornTitle : undefined, them: computer.isBoss ? "Boss" : opponentTitle ?? (crowd ? "Target" : "Computer"), themKicker: opponentTitle ? "Opponent" : undefined },
@@ -437,6 +440,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {vfx && <><div className="playtest-vfx-layer" aria-hidden="true"><div className={`playtest-vfx-cue playtest-vfx-cue--combat playtest-vfx-cue--${vfx.tone}${vfx.accent ? ` arena-cue arena-cue--${vfx.accent}` : ""}`} style={{ "--cue-scale": vfx.cueScale ?? 1, "--beat-ms": `${vfx.ms ?? 1100}ms` } as CSSProperties} key={vfx.id}><strong>{vfx.cue}</strong><small>{vfx.announcement}</small></div>{vfx.promotion && <div className={`playtest-belt-promotion playtest-belt-promotion--${vfx.promotion.side === "human" ? "player" : "ai"}`} key={`promotion-${vfx.id}`}><span>{vfx.promotion.side === "human" ? "CERTIFICATION APPROVED" : "OPPONENT FILING"}</span><strong>{vfx.promotion.belt} BELT</strong><small>{vfx.promotion.previous} → {vfx.promotion.belt}</small></div>}</div><div className="playtest-vfx-announcer" role="status" aria-live="polite">{vfx.announcement}</div></>}
 
     {phone ? <PhoneMat {...phoneProps} /> : <>
+      {briefing}
       <header className="playtest-topbar battle-versus-hud">
         <HudFighter game={game} seat={human} side="player" title={agentName} kicker={friendly ? undefined : wornTitle} />
         <div className="versus-center" aria-label={`Round ${game.round}`}><span>ROUND</span><b>{game.round}</b>{(wearTable === "on" || assisted) && <div className="versus-wear">{wearTable === "on" && <DurabilityStamp size="sm" />}{assisted && <CarePackageStamp size="sm" />}</div>}</div>

@@ -1,7 +1,7 @@
 // The Collection: your Clearance Level, the whole level track and what each level pays, your card series,
 // the fighters and Bosses still locked, and how Merit is earned. One page that makes the career feel like
 // the game's second layer. Presentation only: every number comes from the career store and content/packs.json.
-import { preferLibraryPacks } from "./library-tabs";
+import { preferLibraryBrowse, preferLibraryPacks } from "./library-tabs";
 import { useEffect, useMemo, useRef, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
@@ -10,6 +10,9 @@ import { plural, rewardLabel, titleCase } from "./career-labels";
 import { careerStore, economy, type Reward } from "./career";
 import { useCareer } from "./use-career";
 import { navigate } from "./routing";
+import { EDITION_POLICY } from "./edition-policy";
+import type { Edition } from "./editions";
+import { COLLECTION_PRINTINGS, CollectionShelf, collectionPrintingLabel, collectionSeriesName, seriesForPrinting } from "./collection-shelf";
 import "./collection-page.css";
 import { DiplomaWall, Wardrobe } from "./wardrobe";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
@@ -24,6 +27,7 @@ const COLLECTION_TABS: PageTab<CollectionTab>[] = [
   { id: "cards", label: "Card series", hint: "What you have collected" },
   { id: "wardrobe", label: "Wardrobe", hint: "Card backs, tokens, titles, Diplomas" },
 ];
+const PRINTING_TABS: PageTab<Edition>[] = COLLECTION_PRINTINGS.map((id) => ({ id, label: collectionPrintingLabel(id) }));
 
 type CatalogCard = { catalogId: string; name: string; image?: string };
 const CARDS = new Map((cardsJson as unknown as { cards: CatalogCard[] }).cards.map((card) => [card.catalogId, card]));
@@ -59,6 +63,10 @@ export default function CollectionPage() {
   const roster = useMemo(() => (state ? economy.unlockedRoster(state) : null), [state]);
   const unlocks = useUnlocks(roster);
   const series = useMemo(() => (state ? economy.seriesStatus(state) : []), [state]);
+  const preferred = EDITION_POLICY.libraryEdition;
+  const initialEdition = seriesForPrinting(series, preferred).some((entry) => entry.unlocked) ? preferred : "first-printing";
+  const printingOrder = initialEdition === PRINTING_TABS[0].id ? PRINTING_TABS : [...PRINTING_TABS].reverse();
+  const [edition, chooseEdition] = usePageTab(printingOrder, "dojo-deckbuilder-v2:paper-fu-collection-printing");
   const currentRef = useRef<HTMLLIElement>(null);
   const [tab, chooseTab] = usePageTab(COLLECTION_TABS, "dojo-deckbuilder-v2:paper-fu-collection-tab");
   const [showAllUnlocks, setShowAllUnlocks] = useState(false);
@@ -74,7 +82,8 @@ export default function CollectionPage() {
 
   if (!summary || !state) {
     return <main className="page-shell shell collection-page" aria-labelledby="collection-title">
-      <header className="collection-hero"><div><span className="eyebrow">Dojo record</span><h1 id="collection-title">No record on file</h1><p>{economy.unlockEverything ? "Everything is unlocked in this build, so there is nothing to earn. Play any card, fighter or Boss." : "This browser is not keeping records, so Merit and Booster Tickets cannot be saved here. Turn on site storage to start a career."}</p></div></header>
+      <header className="collection-heading"><h1 id="collection-title">Collection</h1></header>
+      <section className="collection-note" aria-label="Dojo record"><p>{economy.unlockEverything ? "Everything is unlocked in this build. Play any card, fighter or Boss." : "Turn on site storage to save your Dojo Record, Merit and Booster Tickets."}</p><button type="button" className="button ghost" onClick={() => { preferLibraryBrowse(); navigate({ page: "cards" }); }}>Browse all cards <span aria-hidden="true">→</span></button></section>
     </main>;
   }
 
@@ -89,30 +98,41 @@ export default function CollectionPage() {
   const loss = economy.packs.earnRules.matchResults.loss as Record<string, number>;
   const multipliers = economy.packs.earnRules.difficultyMeritMultipliers as Record<string, number>;
   const bonus = (id: string) => (economy.packs.earnRules.bonuses.find((entry) => entry.id === id)?.grants ?? {}) as Record<string, number>;
-  const ownedPct = Math.round((summary.owned / summary.total) * 100);
+  const editionSeries = seriesForPrinting(series, edition);
+  const filed = editionSeries.reduce((total, entry) => total + entry.owned, 0);
+  const inSeries = editionSeries.reduce((total, entry) => total + entry.total, 0);
 
   return <main className="page-shell shell collection-page" aria-labelledby="collection-title">
-    <header className="collection-hero">
-      <CareerRing fraction={summary.fraction} size={132} stroke={9} className="collection-ring"><b>{summary.level}</b><small>Level</small></CareerRing>
-      <div className="collection-hero-copy">
-        <span className="eyebrow">Dojo record · {summary.diploma}</span>
-        <h1 id="collection-title">Clearance Level {summary.level}</h1>
-        <div className="collection-meter" role="progressbar" aria-label="Merit toward the next Clearance Level" aria-valuemin={0} aria-valuemax={summary.progress.span || 1} aria-valuenow={summary.progress.into}><i style={{ width: `${Math.round(summary.fraction * 100)}%` }} /></div>
-        <p className="collection-merit">{meritText(summary)}{summary.nextLevel && <> · <b>Level {summary.nextLevel.level}</b> pays {rewardChips(summary.nextLevel.rewards).map((chip) => chip.label).join(", ")}</>}</p>
-      </div>
-      <div className="collection-wallet" aria-label="Booster Tickets and Ticket Stubs">
-        <div className="collection-ticket"><b>{summary.tickets}</b><span>Booster {summary.tickets === 1 ? "Ticket" : "Tickets"}</span></div>
-        <span className="collection-stubs" role="img" aria-label={`${summary.stubs} of ${summary.stubRate} stubs`}>{Array.from({ length: summary.stubRate }, (_, index) => <i key={index} className={index < summary.stubs ? "is-held" : ""} />)}<small>{summary.stubs}/{summary.stubRate} stubs</small></span>
-        {summary.tickets > 0
-          ? <button type="button" className="button primary" onClick={() => { preferLibraryPacks(); navigate({ page: "cards" }); }}>Open packs →</button>
-          : <button type="button" className="button ghost" onClick={() => navigate({ page: "playtest" })}>Play a match to earn one</button>}
-      </div>
+    <header className="collection-heading">
+      <h1 id="collection-title">Collection</h1>
+      <span>Clearance Level {summary.level}</span>
     </header>
+    <div className="collection-printings" role="group" aria-label="Collection printing">
+      {COLLECTION_PRINTINGS.map((printing) => <button key={printing} type="button" aria-pressed={printing === edition} onClick={() => chooseEdition(printing)}>{collectionPrintingLabel(printing)}</button>)}
+    </div>
 
     {state.openDojo && <aside className="collection-note" role="note"><p><b>Open Dojo is on.</b> The full catalog is on loan and matches pay nothing. Your record is safe.</p><button type="button" className="button ghost" onClick={() => careerStore.setOpenDojo(false)}>Back to My Collection</button></aside>}
+    <CollectionShelf edition={edition} series={editionSeries} state={state} readOnly={summary.readOnly} />
 
-    <PageTabs id="collection" label="Collection" tabs={COLLECTION_TABS} value={tab} onChange={chooseTab}>
+    <PageTabs id="collection" label="Collection details" tabs={COLLECTION_TABS} value={tab} onChange={chooseTab}>
       {tab === "progress" && <>
+        <header className="collection-hero">
+          <CareerRing fraction={summary.fraction} size={132} stroke={9} className="collection-ring"><b>{summary.level}</b><small>Level</small></CareerRing>
+          <div className="collection-hero-copy">
+            <span className="eyebrow">Dojo record · {summary.diploma}</span>
+            <h2>Clearance Level {summary.level}</h2>
+            <div className="collection-meter" role="progressbar" aria-label="Merit toward the next Clearance Level" aria-valuemin={0} aria-valuemax={summary.progress.span || 1} aria-valuenow={summary.progress.into}><i style={{ width: `${Math.round(summary.fraction * 100)}%` }} /></div>
+            <p className="collection-merit">{meritText(summary)}{summary.nextLevel && <> · <b>Level {summary.nextLevel.level}</b> pays {rewardChips(summary.nextLevel.rewards).map((chip) => chip.label).join(", ")}</>}</p>
+          </div>
+          <div className="collection-wallet" aria-label="Booster Tickets and Ticket Stubs">
+            <div className="collection-ticket"><b>{summary.tickets}</b><span>Booster {summary.tickets === 1 ? "Ticket" : "Tickets"}</span></div>
+            <span className="collection-stubs" role="img" aria-label={`${summary.stubs} of ${summary.stubRate} stubs`}>{Array.from({ length: summary.stubRate }, (_, index) => <i key={index} className={index < summary.stubs ? "is-held" : ""} />)}<small>{summary.stubs}/{summary.stubRate} stubs</small></span>
+            {summary.tickets > 0
+              ? <button type="button" className="button primary" onClick={() => { preferLibraryPacks(); navigate({ page: "cards", edition }); }}>Open packs →</button>
+              : <button type="button" className="button ghost" onClick={() => navigate({ page: "playtest" })}>Play a match to earn one</button>}
+          </div>
+        </header>
+
         <section className="collection-block" aria-labelledby="track-title">
           <header><span className="eyebrow">The level track</span><h2 id="track-title">{economy.levels.length} levels of paperwork</h2><p>Every level pays Booster Tickets, and most open a fighter, a Boss, a booster series or a keepsake. Merit comes from every match you finish.</p></header>
           <ol className="level-track">
@@ -163,16 +183,16 @@ export default function CollectionPage() {
       </>}
       {tab === "cards" && <>
         <section className="collection-block" aria-labelledby="series-title">
-          <header><span className="eyebrow">Your cards · {summary.owned} of {summary.total} collected ({ownedPct}%)</span><h2 id="series-title">Card series</h2><p>Boosters only ever hold cards you do not own yet, five at a time. Finish a series for its completion reward.</p></header>
+          <header><span className="eyebrow">{collectionPrintingLabel(edition)} · {filed} of {inSeries} series cards filed</span><h2 id="series-title">Card series</h2><p>Booster packs contain up to five cards you can add to your collection. Finish a series for its completion reward.</p></header>
           <div className="series-grid">
-            {series.map((entry) => <article key={entry.id} className={`series-card${entry.unlocked ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}`}>
-              <h3>{entry.name}</h3>
+            {editionSeries.map((entry) => <article key={entry.id} className={`series-card${entry.unlocked ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}`}>
+              <h3>{collectionSeriesName(entry.name)}</h3>
               <div className="series-bar" role="img" aria-label={`${entry.owned} of ${entry.total} cards`}><i style={{ width: `${entry.total ? Math.round((entry.owned / entry.total) * 100) : 0}%` }} /></div>
               <p><b>{entry.owned}/{entry.total}</b> {entry.complete ? "· complete" : entry.unlocked ? "· open" : `· opens at Clearance Level ${entry.unlockLevel}`}</p>
               {entry.completionReward && <small>Complete: {rewardLabel(entry.completionReward)}</small>}
             </article>)}
           </div>
-          <div className="collection-actions"><button type="button" className="button ghost" onClick={() => navigate({ page: "cards" })}>Open the Card Library <span aria-hidden="true">→</span></button></div>
+          <div className="collection-actions"><button type="button" className="button ghost" onClick={() => { preferLibraryPacks(); navigate({ page: "cards", edition }); }}>View booster packs <span aria-hidden="true">→</span></button></div>
         </section>
       </>}
       {tab === "wardrobe" && <>
