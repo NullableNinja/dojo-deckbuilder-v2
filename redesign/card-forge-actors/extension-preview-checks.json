@@ -1,0 +1,38 @@
+{
+  "verified": true,
+  "sprites": 100,
+  "receipts": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "actor": "alice",
+      "pose": "palm-heel-high",
+      "opponent": "dummy",
+      "previewFits": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "actor": "alice",
+      "pose": "palm-heel-high",
+      "opponent": "dummy",
+      "previewFits": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "actor": "alice",
+      "pose": "palm-heel-high",
+      "opponent": "dummy",
+      "previewFits": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "actor": "alice",
+      "pose": "palm-heel-high",
+      "opponent": "dummy",
+      "previewFits": true
+    }
+  ]
+}

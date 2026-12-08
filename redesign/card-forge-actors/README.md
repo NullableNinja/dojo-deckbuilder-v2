@@ -1,6 +1,6 @@
 # Card Forge actor sprite packs
 
-72 separate transparent sprites: 20 poses each for Alice, Bob and the faceless form, plus 12 target/reaction poses for the paper dummy. Each pack includes the existing approved ready pose. The other 68 poses use the original actor master as an identity and material reference, generated separately with the included image tool and targeted corrections where needed. Exact prompts, references and generator outputs are preserved in `jobs.json` and `masters/`.
+The original pack contains 72 separate transparent sprites: 20 poses each for Alice, Bob and the faceless form, plus 12 target/reaction poses for the paper dummy. Each pack includes the existing approved ready pose. The other 68 poses use the original actor master as an identity and material reference, generated separately with the included image tool and targeted corrections where needed. Exact prompts, references and generator outputs are preserved in `jobs.json` and `masters/`.
 
 ## Contents
 
@@ -23,4 +23,4 @@ The gallery at `/redesign/card-forge-actors/index.html` is an isolated compositi
 
 `export_actors.py --review-only` generates actual alpha composites for source inspection. Default export requires an inspected master for every pose, validates alpha and lossless WebP pixels, writes atlases, contact sheets and four ZIPs. `--package-only` refreshes ZIPs after browser verification without regenerating images. `checks.json`, `preview-checks.json` and `package-checks.json` describe completed checks.
 
-The user resumed work specifically to build these actor packs. The remaining 304 library illustrations, card mechanics and canon remain on hold. Do not infer authorization to continue unrelated library work from this asset request.
+Use `export_actors.py --add-reviewed <hash-report.json>` to append reviewed expansion poses. The exporter checks the source SHA-256 for each new pose and verifies existing PNGs and WebPs before and after export. Additional ZIPs contain the new poses and their own atlas. Open the manifest for the current totals and package links.

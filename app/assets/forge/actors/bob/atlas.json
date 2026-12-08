@@ -359,6 +359,132 @@
         "x": 0.489258,
         "y": 0.958333
       }
+    },
+    "palm-heel-high": {
+      "frame": {
+        "x": 0,
+        "y": 2304,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.503581,
+        "y": 0.945312
+      }
+    },
+    "elbow-horizontal": {
+      "frame": {
+        "x": 768,
+        "y": 2304,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.494466,
+        "y": 0.963542
+      }
+    },
+    "knee-strike": {
+      "frame": {
+        "x": 1536,
+        "y": 2304,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.482096,
+        "y": 0.957465
+      }
+    },
+    "hammerfist-down": {
+      "frame": {
+        "x": 2304,
+        "y": 2304,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.488607,
+        "y": 0.944444
+      }
+    },
+    "backfist-outward": {
+      "frame": {
+        "x": 3072,
+        "y": 2304,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.49056,
+        "y": 0.948785
+      }
+    },
+    "knifehand-out": {
+      "frame": {
+        "x": 0,
+        "y": 2880,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.502604,
+        "y": 0.929688
+      }
+    },
+    "elbow-rear": {
+      "frame": {
+        "x": 768,
+        "y": 2880,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.477214,
+        "y": 0.94184
+      }
     }
   },
   "meta": {
@@ -366,7 +492,7 @@
     "format": "RGBA8888",
     "size": {
       "w": 3840,
-      "h": 2304
+      "h": 3456
     },
     "scale": "0.5",
     "notes": "Static pose atlas at half the individual sprite resolution. Frames untrimmed; use separate full-resolution files for large cards."

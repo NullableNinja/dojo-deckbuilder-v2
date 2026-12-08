@@ -3,24 +3,56 @@
     "actor": "alice",
     "sprites": 20,
     "bytes": 34134436,
-    "crc": "passed"
+    "crc": "passed",
+    "extensions": [
+      {
+        "file": "redesign/card-forge-actors/packs/alice-sprite-extension-01.zip",
+        "sprites": 8,
+        "bytes": 9823013,
+        "crc": "passed"
+      }
+    ]
   },
   {
     "actor": "bob",
     "sprites": 20,
     "bytes": 44393372,
-    "crc": "passed"
+    "crc": "passed",
+    "extensions": [
+      {
+        "file": "redesign/card-forge-actors/packs/bob-sprite-extension-01.zip",
+        "sprites": 7,
+        "bytes": 12317789,
+        "crc": "passed"
+      }
+    ]
   },
   {
     "actor": "form",
     "sprites": 20,
     "bytes": 27698242,
-    "crc": "passed"
+    "crc": "passed",
+    "extensions": [
+      {
+        "file": "redesign/card-forge-actors/packs/form-sprite-extension-01.zip",
+        "sprites": 5,
+        "bytes": 5299514,
+        "crc": "passed"
+      }
+    ]
   },
   {
     "actor": "dummy",
     "sprites": 12,
     "bytes": 16022327,
-    "crc": "passed"
+    "crc": "passed",
+    "extensions": [
+      {
+        "file": "redesign/card-forge-actors/packs/dummy-sprite-extension-01.zip",
+        "sprites": 8,
+        "bytes": 8212314,
+        "crc": "passed"
+      }
+    ]
   }
 ]

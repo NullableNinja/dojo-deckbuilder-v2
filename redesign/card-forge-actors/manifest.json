@@ -9,7 +9,7 @@
     "colorMode": "RGBA"
   },
   "actorCount": 4,
-  "spriteCount": 72,
+  "spriteCount": 100,
   "pathBase": "repository root",
   "scope": "Static illustration key poses, not a frame-by-frame animation. Props remain separate. Dummy remains an inanimate target without limbs.",
   "readiness": "Art asset delivery. Forge runtime/schema wiring belongs to the game project.",
@@ -524,6 +524,222 @@
             "png": "c3247e998c4b2607581c78dfdd21b4503b5f50fc0c849b532eeb8abd74640901",
             "webp": "c90b76e23789cfd17dd64bb11d1bc0692f1d9c07f617ce0a938007844a8f582e"
           }
+        },
+        {
+          "id": "palm-heel-high",
+          "name": "Rising palm-heel strike",
+          "png": "app/assets/forge/actors/alice/palm-heel-high.png",
+          "webp": "app/assets/forge/actors/alice/palm-heel-high.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            475,
+            42,
+            1081,
+            1109
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.50651,
+            "y": 0.962674
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/alice--palm-heel-high-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/alice--palm-heel-high-v1.json",
+          "sha256": {
+            "png": "9cdf310402d3538bcc8d358f54e70ecf4d1f688541b4f3f812f362724b7fc559",
+            "webp": "da0b8cfbebd3882a05a1d4a523d35b5e2e1c6064980751790f567f12e077fe8a"
+          },
+          "sourceSha256": "042b38a1f475c480e39100632a24a67e94c7b92d9a204306c02494caf0e17e2a",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "elbow-horizontal",
+          "name": "Horizontal elbow strike",
+          "png": "app/assets/forge/actors/alice/elbow-horizontal.png",
+          "webp": "app/assets/forge/actors/alice/elbow-horizontal.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            429,
+            38,
+            1025,
+            1103
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.473307,
+            "y": 0.957465
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/alice--elbow-horizontal-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/alice--elbow-horizontal-v1.json",
+          "sha256": {
+            "png": "84931d630292e825d70b4380ee721ea2753152e3a543c2a2e72594e786121307",
+            "webp": "1ecb8be6ac2ebf17948439c62ea3043d07b38129a4463aa4779f80c99e2fa539"
+          },
+          "sourceSha256": "0f8d54712e5701175755664bddba13177df8d335231cdf8812870971d5e0f753",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "knee-strike",
+          "name": "Rising knee strike",
+          "png": "app/assets/forge/actors/alice/knee-strike.png",
+          "webp": "app/assets/forge/actors/alice/knee-strike.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            535,
+            39,
+            997,
+            1110
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.498698,
+            "y": 0.963542
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/alice--knee-strike-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/alice--knee-strike-v1.json",
+          "sha256": {
+            "png": "a349360052fe59253b5e1ba9b48c5f06706f7e957333fb7ac8bdb04a3ebaae29",
+            "webp": "c9dc60c24769445a8572826f69fd8f313b13897c0c8f45da93a6b0a1fb672760"
+          },
+          "sourceSha256": "3fe467175f4b347a8f54b535c3d4d3d2c79e7d91b9a87e5e1e669660a93fd70f",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "hammerfist-down",
+          "name": "Descending hammerfist",
+          "png": "app/assets/forge/actors/alice/hammerfist-down.png",
+          "webp": "app/assets/forge/actors/alice/hammerfist-down.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            424,
+            39,
+            1102,
+            1113
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.496745,
+            "y": 0.966146
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/alice--hammerfist-down-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/alice--hammerfist-down-v1.json",
+          "sha256": {
+            "png": "263b8ea54ae50f826c0472cd60050807b04e8a240701623c7af4ed086e94986e",
+            "webp": "e6247772d733d8864da9dc9d475423a33e984d3c723bea3e0c32f19995fbd507"
+          },
+          "sourceSha256": "6ac2a602466831652e80d4483b3d6b737e2f936586f0cace1f63d9fd15f8e9dc",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "backfist-outward",
+          "name": "Outward backfist",
+          "png": "app/assets/forge/actors/alice/backfist-outward.png",
+          "webp": "app/assets/forge/actors/alice/backfist-outward.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            432,
+            38,
+            1098,
+            1115
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.498047,
+            "y": 0.967882
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/alice--backfist-outward-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/alice--backfist-outward-v1.json",
+          "sha256": {
+            "png": "174bda779bd828ebfc48e7aeaaf77662a9170c3ebc170b512d9d5601a4b9bac8",
+            "webp": "9bb6234c286c969d94c86ed749ee409749f194624259959a048a28052c0173c7"
+          },
+          "sourceSha256": "1e03486645a30fceb3c04669c72e25072485f44ecdbdf3ec3cb4540079f618d2",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "knifehand-out",
+          "name": "Outward knifehand",
+          "png": "app/assets/forge/actors/alice/knifehand-out.png",
+          "webp": "app/assets/forge/actors/alice/knifehand-out.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            432,
+            39,
+            1151,
+            1113
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.515299,
+            "y": 0.966146
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/alice--knifehand-out-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/alice--knifehand-out-v1.json",
+          "sha256": {
+            "png": "edfc1e9cc5b225d9858c38a139c187ec0db408694f6968035c4b4ab1b40741dd",
+            "webp": "832334b106e68931633743562fc02d244192bff3a66e9b6c492ca609ca7915fb"
+          },
+          "sourceSha256": "4c90cb65802615ed3ef266563bdd69a5331efa4cf0685d3a1679d5c152f0ad67",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "double-palm-push",
+          "name": "Two-palm push",
+          "png": "app/assets/forge/actors/alice/double-palm-push.png",
+          "webp": "app/assets/forge/actors/alice/double-palm-push.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            445,
+            39,
+            1084,
+            1105
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.497721,
+            "y": 0.959201
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/alice--double-palm-push-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/alice--double-palm-push-v1.json",
+          "sha256": {
+            "png": "e2cf81335a00debf7545d1aa844f8097e7ede01c76e80c513e1d6e0334a199eb",
+            "webp": "9320427c835bf9a76fce9737e81d5eb69ddbc78586881827f3195c1eae508eaa"
+          },
+          "sourceSha256": "23738da7cb0e34eddbdd0a2628d328e7fdb0b1fc770c9e6ac82d97b73340981b",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "elbow-rear",
+          "name": "Rear elbow check",
+          "png": "app/assets/forge/actors/alice/elbow-rear.png",
+          "webp": "app/assets/forge/actors/alice/elbow-rear.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            442,
+            42,
+            1092,
+            1114
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.499349,
+            "y": 0.967014
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/alice--elbow-rear-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/alice--elbow-rear-v1.json",
+          "sha256": {
+            "png": "5ec67a16386e293aa3e315ead5274316cfc1f53a15a56a18c4a9267b9f8bc3a9",
+            "webp": "2099c1d1159f1e0b2ec7ea2265597f41be63f5e55a900700efcbc9839f4f9a01"
+          },
+          "sourceSha256": "3e7de89969ac4bfb540633e394a6f36a107432596479523c72abbab8602b79d3",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
         }
       ],
       "defaultFacing": "right",
@@ -534,9 +750,17 @@
         "tileWidth": 768,
         "tileHeight": 576,
         "columns": 5,
-        "rows": 4,
+        "rows": 6,
         "scale": 0.5
-      }
+      },
+      "extensionDownloads": [
+        {
+          "file": "redesign/card-forge-actors/packs/alice-sprite-extension-01.zip",
+          "sprites": 8,
+          "bytes": 9823013,
+          "crc": "passed"
+        }
+      ]
     },
     {
       "id": "ILL-BOB",
@@ -1048,6 +1272,195 @@
             "png": "5082c975cb1d6e67d28e5fdb6f121331f0954039c8b2893d3f60e139b4e696f5",
             "webp": "00f01a8ed1f1f936146f01bcc947c3cd0d8c426bf762d044b7e59c95e23b97cc"
           }
+        },
+        {
+          "id": "palm-heel-high",
+          "name": "Rising palm-heel strike",
+          "png": "app/assets/forge/actors/bob/palm-heel-high.png",
+          "webp": "app/assets/forge/actors/bob/palm-heel-high.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            370,
+            72,
+            1177,
+            1089
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.503581,
+            "y": 0.945312
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/bob--palm-heel-high-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/bob--palm-heel-high-v1.json",
+          "sha256": {
+            "png": "cd0e1090f2b30e1e8cbbac02f47dc13f9db2170ed03a31bc70be10613a3578f4",
+            "webp": "11c517a0da9f18de0dca018e54b407d1629e26fa15d3f631634fa83a8e1e7bfc"
+          },
+          "sourceSha256": "1d72f705434e1ab2dbfb7490c28bff1a055c6dae09eeba5cecefa8a5b63d784a",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "elbow-horizontal",
+          "name": "Horizontal elbow strike",
+          "png": "app/assets/forge/actors/bob/elbow-horizontal.png",
+          "webp": "app/assets/forge/actors/bob/elbow-horizontal.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            393,
+            50,
+            1126,
+            1110
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.494466,
+            "y": 0.963542
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v2.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v2.json",
+          "sha256": {
+            "png": "181f45bb04edca7c241edc361f43c1cbb6989b6d8c35bc35733f9a675d2a81ff",
+            "webp": "26ee70b137a3b1ac6889440d9312723a93e92cf59a597b4502f80e4925fb6bab"
+          },
+          "sourceSha256": "3d578dff1b081c63d4c533c6677b3100bcaecb5a0a08da5363eaf31acb9f161c",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "knee-strike",
+          "name": "Rising knee strike",
+          "png": "app/assets/forge/actors/bob/knee-strike.png",
+          "webp": "app/assets/forge/actors/bob/knee-strike.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            422,
+            44,
+            1059,
+            1103
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.482096,
+            "y": 0.957465
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/bob--knee-strike-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/bob--knee-strike-v1.json",
+          "sha256": {
+            "png": "9bb9b408ef632c934884b25420d4f6d309b69be266372a49fd4ef5d4a24b64e5",
+            "webp": "cee0476d05210b76d8403d5bea1da75d5e82d9ae73b78b219e0072eae6355537"
+          },
+          "sourceSha256": "95569fd7407399c05e4866eef05a5fdbdbc29c0b3a4d8eba871cbbab6641a627",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "hammerfist-down",
+          "name": "Descending hammerfist",
+          "png": "app/assets/forge/actors/bob/hammerfist-down.png",
+          "webp": "app/assets/forge/actors/bob/hammerfist-down.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            355,
+            66,
+            1146,
+            1088
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.488607,
+            "y": 0.944444
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/bob--hammerfist-down-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/bob--hammerfist-down-v1.json",
+          "sha256": {
+            "png": "94e48ec8d30c649eb467bf1bfe923f32fe20c2d0061ec89dff48dbfc258644de",
+            "webp": "f68ba22b63d8a622cfeb96509955f0bd780a95e7c5c60b8cfe74998a89111e78"
+          },
+          "sourceSha256": "528e69db79f4f8b2e31888eabf45cead8cf88c8f182fa4b295f3df56f3ac0680",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "backfist-outward",
+          "name": "Outward backfist",
+          "png": "app/assets/forge/actors/bob/backfist-outward.png",
+          "webp": "app/assets/forge/actors/bob/backfist-outward.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            314,
+            52,
+            1193,
+            1093
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.49056,
+            "y": 0.948785
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/bob--backfist-outward-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/bob--backfist-outward-v1.json",
+          "sha256": {
+            "png": "ffeea3a01c389e561f7c7700c9be639b0c0de726fedfee01dbfedd7081e04360",
+            "webp": "acb55b157429ce24ac3d3e90e606b59fdb1ec40f1c1f0443d815c81708785889"
+          },
+          "sourceSha256": "a45e79765cb522b48cb34bffcdb0cdb4b2f441977c609c796bdd3f42debc5617",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "knifehand-out",
+          "name": "Outward knifehand",
+          "png": "app/assets/forge/actors/bob/knifehand-out.png",
+          "webp": "app/assets/forge/actors/bob/knifehand-out.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            302,
+            68,
+            1242,
+            1071
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.502604,
+            "y": 0.929688
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/bob--knifehand-out-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/bob--knifehand-out-v1.json",
+          "sha256": {
+            "png": "d9907fde88322602caf89a0145507c205141e2a1285d6ae83b21c10c5b422b5c",
+            "webp": "8078a6a4e881add8d2381e9b2169017f67adcc93fd9a01cb650f5af0cbbff6e8"
+          },
+          "sourceSha256": "500b5ca7df3a57da8712d7bcdb63263d1b627ecd70ef92d5295a3423f72b5ba1",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "elbow-rear",
+          "name": "Rear elbow check",
+          "png": "app/assets/forge/actors/bob/elbow-rear.png",
+          "webp": "app/assets/forge/actors/bob/elbow-rear.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            311,
+            64,
+            1155,
+            1085
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.477214,
+            "y": 0.94184
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/bob--elbow-rear-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/bob--elbow-rear-v1.json",
+          "sha256": {
+            "png": "0bfa4faf1891da9246c9d041a332ccedf799f26662670cf8eeb0753ae2983db0",
+            "webp": "b1b90b25728829794152ab55c5ee940f47214d3682426f39556454650cb38915"
+          },
+          "sourceSha256": "0d676054899e89896ff80118ae011ac1e78cac10a320452d5432c6cf843dbd0b",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
         }
       ],
       "defaultFacing": "right",
@@ -1058,9 +1471,17 @@
         "tileWidth": 768,
         "tileHeight": 576,
         "columns": 5,
-        "rows": 4,
+        "rows": 6,
         "scale": 0.5
-      }
+      },
+      "extensionDownloads": [
+        {
+          "file": "redesign/card-forge-actors/packs/bob-sprite-extension-01.zip",
+          "sprites": 7,
+          "bytes": 12317789,
+          "crc": "passed"
+        }
+      ]
     },
     {
       "id": "ILL-FORM",
@@ -1572,6 +1993,141 @@
             "png": "ee9517eca344860839042446e52593e9a60669c80702b179e6b170f585839a8f",
             "webp": "2ed8d978438885bfbbad0eeac9ede82f2366af2e7590d46000ae123a6bd32137"
           }
+        },
+        {
+          "id": "palm-heel-high",
+          "name": "Rising palm-heel strike",
+          "png": "app/assets/forge/actors/form/palm-heel-high.png",
+          "webp": "app/assets/forge/actors/form/palm-heel-high.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            443,
+            69,
+            1112,
+            1077
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.506185,
+            "y": 0.934896
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/form--palm-heel-high-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/form--palm-heel-high-v1.json",
+          "sha256": {
+            "png": "2cfca73b393912d2fb918785bf5e010b09347c67a829de8e8a84411ffd4e1723",
+            "webp": "78af01f87e9aab5996756d9d56a7639441e98abbf47e9d23fd106322459d4d31"
+          },
+          "sourceSha256": "53fb0088ec8d271b2f6fcd4aa4c530c46b1972506ebd51aa7ac0a35d87621a52",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "elbow-horizontal",
+          "name": "Horizontal elbow strike",
+          "png": "app/assets/forge/actors/form/elbow-horizontal.png",
+          "webp": "app/assets/forge/actors/form/elbow-horizontal.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            428,
+            44,
+            1059,
+            1093
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.484049,
+            "y": 0.948785
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/form--elbow-horizontal-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/form--elbow-horizontal-v1.json",
+          "sha256": {
+            "png": "74964cebc50a279cd0b16f67bc4b699df8dd2fadc7009be1f576994096df0691",
+            "webp": "b5fa5b8d7ca4b5d7d918632b6cab6712eb9ad38bebe57326eb6758fe3d7fdb76"
+          },
+          "sourceSha256": "c10de594bf41531e0d2859f4c307ba68aaf8395dea32a1b88c6c390cded2c4ea",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "knee-strike",
+          "name": "Rising knee strike",
+          "png": "app/assets/forge/actors/form/knee-strike.png",
+          "webp": "app/assets/forge/actors/form/knee-strike.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            511,
+            37,
+            988,
+            1094
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.487956,
+            "y": 0.949653
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/form--knee-strike-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/form--knee-strike-v1.json",
+          "sha256": {
+            "png": "d24fdd1537d4a5a99231ffe3def18f124e6c1a7ac91a281aa34644d0d97c61fb",
+            "webp": "0830db3a8eff374e8fa72e432b20649d94d0abcbfb9947336711b637268726cb"
+          },
+          "sourceSha256": "2231757227f53328faf6e0c3fa9c825cbef68b4e5f4a11950671e04166c68676",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "hammerfist-down",
+          "name": "Descending hammerfist",
+          "png": "app/assets/forge/actors/form/hammerfist-down.png",
+          "webp": "app/assets/forge/actors/form/hammerfist-down.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            393,
+            82,
+            1074,
+            1089
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.477539,
+            "y": 0.945312
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/form--hammerfist-down-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/form--hammerfist-down-v1.json",
+          "sha256": {
+            "png": "4f0fe3e6fe5c7e6b9ccfc7c095725f02644fec4d8a4e7e2d45546f89d6b1b26b",
+            "webp": "ece18d757b0b717621a8ea9b56d13697912f5a45a09568616ac330ec31bb5ca5"
+          },
+          "sourceSha256": "fa1da19d1388ba5f72be098f9ee7049a17e38d16e17f51322ce36fe8fdb936a8",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "backfist-outward",
+          "name": "Outward backfist",
+          "png": "app/assets/forge/actors/form/backfist-outward.png",
+          "webp": "app/assets/forge/actors/form/backfist-outward.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            409,
+            38,
+            1086,
+            1102
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.486654,
+            "y": 0.956597
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/form--backfist-outward-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/form--backfist-outward-v1.json",
+          "sha256": {
+            "png": "027d04e289b76dd6600b6625f07e1160b6ba02d7accfb9d32fc3ea4c6a053fc3",
+            "webp": "424f76f02ef52a290d26b699052cd770e7997a24d0a0805086e9a16249b808a2"
+          },
+          "sourceSha256": "2197a2af897df9c25f92172fd8fbd757eb608fa5add6258b1051de299e904b64",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
         }
       ],
       "defaultFacing": "right",
@@ -1582,9 +2138,17 @@
         "tileWidth": 768,
         "tileHeight": 576,
         "columns": 5,
-        "rows": 4,
+        "rows": 5,
         "scale": 0.5
-      }
+      },
+      "extensionDownloads": [
+        {
+          "file": "redesign/card-forge-actors/packs/form-sprite-extension-01.zip",
+          "sprites": 5,
+          "bytes": 5299514,
+          "crc": "passed"
+        }
+      ]
     },
     {
       "id": "ILL-DUMMY",
@@ -1896,6 +2460,222 @@
             "png": "e64f8c49c8c2ebef475ed2bfd14c9223e16bb002addc1d4dda9f5abea32c6515",
             "webp": "fa6e5937dbdc5b2483d0110d20e4347b22c78df25425a35485883ad4c6e02c19"
           }
+        },
+        {
+          "id": "torsion-quarter",
+          "name": "Torsion recoil",
+          "png": "app/assets/forge/actors/dummy/torsion-quarter.png",
+          "webp": "app/assets/forge/actors/dummy/torsion-quarter.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            543,
+            58,
+            946,
+            1109
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.484701,
+            "y": 0.962674
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/dummy--torsion-quarter-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/dummy--torsion-quarter-v1.json",
+          "sha256": {
+            "png": "c1aa14fd4b2d0c2a28193917efc39101b07a92a6ebc51c14b878607b45eda4ba",
+            "webp": "bc0dc11991bce32c50356c8f694b483ef05548d9f4f50d7002d4341c74d3b745"
+          },
+          "sourceSha256": "dd7bde1b3995348bc3fdb0db892bbe4d8ff34319ef5d9fbb1447d16689915f9b",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "accordion-extended",
+          "name": "Accordion rebound stretch",
+          "png": "app/assets/forge/actors/dummy/accordion-extended.png",
+          "webp": "app/assets/forge/actors/dummy/accordion-extended.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            541,
+            43,
+            948,
+            1110
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.484701,
+            "y": 0.963542
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/dummy--accordion-extended-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/dummy--accordion-extended-v1.json",
+          "sha256": {
+            "png": "90c8d81c5308bfd270e37cc6ad37cdb4411ef6acb1ca835f84c1ab365a6c36f0",
+            "webp": "465ac2687eecd75aad97b647eeae186563718a2ef977c02d7306adda8e3cffc7"
+          },
+          "sourceSha256": "8fb741bd02d50e071fd4ea92d166f9c5a511d6c4850cc3430da43232d3a28133",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "lateral-shear",
+          "name": "Sideways shear reaction",
+          "png": "app/assets/forge/actors/dummy/lateral-shear.png",
+          "webp": "app/assets/forge/actors/dummy/lateral-shear.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            423,
+            65,
+            948,
+            1110
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.446289,
+            "y": 0.963542
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/dummy--lateral-shear-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/dummy--lateral-shear-v1.json",
+          "sha256": {
+            "png": "42365fe8c7378766ed97f5f82a3fa1d9808b726615a08723c3d34736f255acee",
+            "webp": "06e1f46bae2a71742137ae45fc8aae1cf8b745beaf579ed48d56e1cf2d30f285"
+          },
+          "sourceSha256": "ec23a876226bff737abc6a7c3e559db1c7e9d78c20783790c8e8737a212f2e1b",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "uniform-squash",
+          "name": "Uniform accordion squash",
+          "png": "app/assets/forge/actors/dummy/uniform-squash.png",
+          "webp": "app/assets/forge/actors/dummy/uniform-squash.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            537,
+            301,
+            956,
+            1110
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.486003,
+            "y": 0.963542
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/dummy--uniform-squash-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/dummy--uniform-squash-v1.json",
+          "sha256": {
+            "png": "fc109a6ab229ab1b182d9a9d0219ee929245f46375d72f51f4775401d17c589d",
+            "webp": "943543a7bbea494591521a4ea3e91d4af3bdb36d283c089580b3859dc423e48d"
+          },
+          "sourceSha256": "87e72cf2ac8f9dc7ddf9c82583c3fd6edcc35d0ae9677de6e7f726dad58fc652",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "upper-zigzag",
+          "name": "Upper zigzag buckle",
+          "png": "app/assets/forge/actors/dummy/upper-zigzag.png",
+          "webp": "app/assets/forge/actors/dummy/upper-zigzag.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            534,
+            58,
+            979,
+            1110
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.492513,
+            "y": 0.963542
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/dummy--upper-zigzag-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/dummy--upper-zigzag-v1.json",
+          "sha256": {
+            "png": "442c0540446201e88f08b64d664d3e18a02a73ef563b1011fb31dc798c2e3d92",
+            "webp": "5f77f03f588bcb91832e9372fdae6293a941f97f4b4a881a0830b830ce3c7ddd"
+          },
+          "sourceSha256": "a9197bd073dfc4003cf3735f59062803cf895e7b8e7968271cce7b65831fe45d",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "lower-zigzag",
+          "name": "Lower zigzag buckle",
+          "png": "app/assets/forge/actors/dummy/lower-zigzag.png",
+          "webp": "app/assets/forge/actors/dummy/lower-zigzag.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            542,
+            58,
+            949,
+            1110
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.485352,
+            "y": 0.963542
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/dummy--lower-zigzag-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/dummy--lower-zigzag-v1.json",
+          "sha256": {
+            "png": "b147d1f1dcf48223a62a3d335778e408702ddb332f60f453240c6dc680a3b2c5",
+            "webp": "161fb6cd616e7dff67dffd010d7747e60cfabe59842ee69efb8659671eded706"
+          },
+          "sourceSha256": "4020d24ab2234a900d763e5b97ab6b5aeb0891e2175d0968362e6d8910aefe7c",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "head-nod",
+          "name": "Head-stack nod",
+          "png": "app/assets/forge/actors/dummy/head-nod.png",
+          "webp": "app/assets/forge/actors/dummy/head-nod.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            502,
+            57,
+            946,
+            1109
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.471354,
+            "y": 0.962674
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/dummy--head-nod-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/dummy--head-nod-v1.json",
+          "sha256": {
+            "png": "edc4fb3f736e81a5ff12b9fd13162f8db148aa026b04e3348795b7cc14269108",
+            "webp": "4bb35d221b35e5cf4ed675812bbe60c224753dd917167de38101b699b46d2de3"
+          },
+          "sourceSha256": "5037fd1beecb9e97d36732d899357f2d009f34b2f3104e1c4614f4a0550a6ba3",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+        },
+        {
+          "id": "head-sheets-fan",
+          "name": "Fanned head-stack recoil",
+          "png": "app/assets/forge/actors/dummy/head-sheets-fan.png",
+          "webp": "app/assets/forge/actors/dummy/head-sheets-fan.webp",
+          "width": 1536,
+          "height": 1152,
+          "visibleAlphaBounds": [
+            540,
+            44,
+            1020,
+            1110
+          ],
+          "visibleAlphaThreshold": 16,
+          "bottomCenterAnchor": {
+            "x": 0.507812,
+            "y": 0.963542
+          },
+          "master": "redesign/art-production/forge-poses-25/raw/dummy--head-sheets-fan-v1.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/dummy--head-sheets-fan-v1.json",
+          "sha256": {
+            "png": "d45b88173ab8f89f9da289fb187c81f1af04cfe506d68a24a200ee5a20f9807c",
+            "webp": "b7f04379ca14ccac399c4effe556cbf18aa0f964f9d7def10e81675e0849214e"
+          },
+          "sourceSha256": "396ae0bc76569dbd2e7b51f4c9fbf4352a9ceab8ff6a9c6279cf59d1a4999635",
+          "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
         }
       ],
       "defaultFacing": "right",
@@ -1906,9 +2686,17 @@
         "tileWidth": 768,
         "tileHeight": 576,
         "columns": 5,
-        "rows": 3,
+        "rows": 4,
         "scale": 0.5
-      }
+      },
+      "extensionDownloads": [
+        {
+          "file": "redesign/card-forge-actors/packs/dummy-sprite-extension-01.zip",
+          "sprites": 8,
+          "bytes": 8212314,
+          "crc": "passed"
+        }
+      ]
     }
   ]
 }

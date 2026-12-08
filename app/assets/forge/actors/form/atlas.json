@@ -359,6 +359,96 @@
         "x": 0.492188,
         "y": 0.939236
       }
+    },
+    "palm-heel-high": {
+      "frame": {
+        "x": 0,
+        "y": 2304,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.506185,
+        "y": 0.934896
+      }
+    },
+    "elbow-horizontal": {
+      "frame": {
+        "x": 768,
+        "y": 2304,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.484049,
+        "y": 0.948785
+      }
+    },
+    "knee-strike": {
+      "frame": {
+        "x": 1536,
+        "y": 2304,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.487956,
+        "y": 0.949653
+      }
+    },
+    "hammerfist-down": {
+      "frame": {
+        "x": 2304,
+        "y": 2304,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.477539,
+        "y": 0.945312
+      }
+    },
+    "backfist-outward": {
+      "frame": {
+        "x": 3072,
+        "y": 2304,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.486654,
+        "y": 0.956597
+      }
     }
   },
   "meta": {
@@ -366,7 +456,7 @@
     "format": "RGBA8888",
     "size": {
       "w": 3840,
-      "h": 2304
+      "h": 2880
     },
     "scale": "0.5",
     "notes": "Static pose atlas at half the individual sprite resolution. Frames untrimmed; use separate full-resolution files for large cards."

@@ -96,7 +96,7 @@
 <a class="link skip" href="#library">Skip to pose gallery</a>
 <main>
   <header class="masthead">
-    <div><div class="eyebrow">Paper-Fu / Card Forge / actor workshop</div><h1>Four actors. 72 poses.</h1><p>Inspect a pose, compare two actors, or layer a generic office prop. Alice, Bob and Practice Form have 20 poses each. Dummy has 12 target reactions and no limbs.</p></div>
+    <div><div class="eyebrow">Paper-Fu / Card Forge / actor workshop</div><h1>Card Forge poses</h1><p>Inspect a pose, compare two actors, or layer an office prop.</p></div>
     <button class="theme" id="theme" type="button" aria-pressed="false" aria-label="Dark theme">Dark theme: off</button>
   </header>
   <nav aria-label="Workshop resources">
@@ -118,7 +118,7 @@
       </div>
       <p class="caption" id="stage-note">Scale uses the full transparent canvas. Each layer has its own position and mirror control; the stage clips art outside its edges.</p>
       <div class="actions" id="pose-downloads" hidden><a id="png-download" class="link" download>Selected PNG</a><a id="webp-download" class="link" download>Selected WebP</a></div>
-      <div class="downloads" id="pack-downloads" hidden><p class="caption">Selected actor pack &amp; atlas</p><div class="actions"><a id="pack-download" class="link" download>Actor ZIP</a><a id="atlas-png" class="link" download>Atlas PNG</a><a id="atlas-json" class="link">Atlas JSON</a></div></div>
+      <div class="downloads" id="pack-downloads" hidden><p class="caption">Selected actor pack &amp; atlas</p><div class="actions"><a id="pack-download" class="link" download>Actor ZIP</a><a id="atlas-png" class="link" download>Atlas PNG</a><a id="atlas-json" class="link">Atlas JSON</a></div><div class="actions" id="extension-downloads"></div></div>
     </section>
     <section class="panel" aria-labelledby="compose-heading">
       <h2 id="compose-heading">Arrange the scene</h2><p class="caption">Choose layers, then adjust each independently.</p>
@@ -230,7 +230,16 @@
     for (const panel of document.querySelectorAll('[role="tabpanel"]')) panel.hidden = panel.dataset.actor !== actor.slug;
     $('#library-heading').textContent = `${actor.name} / ${actor.poses.length} ${actor.slug === 'dummy' ? 'target reactions' : 'poses'}`;
     $('#library-note').textContent = actor.slug === 'dummy' ? 'Dummy is a limbless practice target. Select a reaction to inspect it at full size.' : 'Select a thumbnail to inspect the primary pose. The second actor and prop keep their own placements.';
-    $('#pack-download').textContent = `${actor.name} ZIP`;
+    const extensionDownloads = actor.extensionDownloads ?? [];
+    $('#pack-download').textContent = extensionDownloads.length ? 'Original pose pack' : 'Actor ZIP';
+    $('#extension-downloads').replaceChildren(...extensionDownloads.map(({ file }, index) => {
+      const link = document.createElement('a');
+      link.className = 'link';
+      link.download = '';
+      link.href = assetUrl(file);
+      link.textContent = extensionDownloads.length === 1 ? 'Additional poses ZIP' : `Additional poses ZIP ${index + 1}`;
+      return link;
+    }));
     setDownload('#pack-download', actor.download); setDownload('#atlas-png', actor.atlas.png); setDownload('#atlas-json', actor.atlas.json);
     $('#pack-downloads').hidden = false;
   }
@@ -251,7 +260,7 @@
     const panel = document.createElement('div'); panel.id = `gallery-${actor.slug}`; panel.dataset.actor = actor.slug; panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', tab.id); panel.hidden = true; panel.className = 'grid';
     for (const pose of actor.poses) {
       const button = document.createElement('button'); button.type = 'button'; button.className = 'tile'; button.dataset.actor = actor.slug; button.dataset.pose = pose.id; button.setAttribute('aria-pressed', 'false');
-      const image = new Image(1536, 1152); image.alt = ''; image.src = assetUrl(pose.png); image.loading = 'eager'; image.decoding = 'async';
+      const image = new Image(1536, 1152); image.alt = ''; image.src = assetUrl(pose.png); image.loading = 'lazy'; image.decoding = 'async';
       const name = document.createElement('strong'); name.textContent = pose.name;
       const id = document.createElement('small'); id.textContent = pose.id;
       button.append(image, name, id); button.addEventListener('click', () => { $(`#pose-one`).value = pose.id; selectPose('one'); }); panel.append(button);
@@ -263,9 +272,10 @@
     if (manifest.schemaVersion !== 1 || manifest.canvas?.width !== 1536 || manifest.canvas?.height !== 1152 || !Array.isArray(manifest.actors) || manifest.actors.length !== 4) throw new Error('Expected schema v1, a 1536 × 1152 canvas and four actors');
     for (const [slug, count] of Object.entries(expectedCounts)) {
       const matches = manifest.actors.filter(actor => actor.slug === slug); const actor = matches[0];
-      if (matches.length !== 1 || !actor.id || !actor.name || !Array.isArray(actor.poses) || actor.poses.length !== count || new Set(actor.poses.map(pose => pose.id)).size !== count) throw new Error(`Expected ${count} unique poses for ${slug}`);
+      if (matches.length !== 1 || !actor.id || !actor.name || !Array.isArray(actor.poses) || actor.poses.length < count || actor.poses.length > count + 25 || new Set(actor.poses.map(pose => pose.id)).size !== actor.poses.length) throw new Error(`Expected ${count} unique poses for ${slug}`);
       for (const pose of actor.poses) { if (!pose.id || !pose.name) throw new Error(`Missing pose label for ${slug}`); assetUrl(pose.png); assetUrl(pose.webp); }
       assetUrl(actor.download); assetUrl(actor.atlas?.png); assetUrl(actor.atlas?.json);
+      for (const { file } of actor.extensionDownloads ?? []) assetUrl(file);
     }
     return Object.keys(expectedCounts).map(slug => manifest.actors.find(actor => actor.slug === slug));
   }
@@ -276,7 +286,8 @@
       for (const actor of state.actors) renderActor(actor);
       $('#primary-controls').disabled = false; $('#secondary-controls').disabled = false;
       $('#cast-one').value = 'alice'; selectActor('one'); selectActor('two');
-      $('#status').textContent = '72 poses / Alice 20 · Bob 20 · Practice Form 20 · Dummy 12';
+      const total = state.actors.reduce((count, actor) => count + actor.poses.length, 0);
+      $('#status').textContent = `${total} poses / ${state.actors.map(actor => `${actor.name} ${actor.poses.length}`).join(' · ')}`;
       document.documentElement.dataset.ready = 'true';
     } catch (error) {
       $('#status').textContent = `Actor preview unavailable: ${error.message}. Add the manifest and assets, then reload.`;

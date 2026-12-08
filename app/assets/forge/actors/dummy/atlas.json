@@ -215,6 +215,150 @@
         "x": 0.482096,
         "y": 0.967014
       }
+    },
+    "torsion-quarter": {
+      "frame": {
+        "x": 1536,
+        "y": 1152,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.484701,
+        "y": 0.962674
+      }
+    },
+    "accordion-extended": {
+      "frame": {
+        "x": 2304,
+        "y": 1152,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.484701,
+        "y": 0.963542
+      }
+    },
+    "lateral-shear": {
+      "frame": {
+        "x": 3072,
+        "y": 1152,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.446289,
+        "y": 0.963542
+      }
+    },
+    "uniform-squash": {
+      "frame": {
+        "x": 0,
+        "y": 1728,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.486003,
+        "y": 0.963542
+      }
+    },
+    "upper-zigzag": {
+      "frame": {
+        "x": 768,
+        "y": 1728,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.492513,
+        "y": 0.963542
+      }
+    },
+    "lower-zigzag": {
+      "frame": {
+        "x": 1536,
+        "y": 1728,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.485352,
+        "y": 0.963542
+      }
+    },
+    "head-nod": {
+      "frame": {
+        "x": 2304,
+        "y": 1728,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.471354,
+        "y": 0.962674
+      }
+    },
+    "head-sheets-fan": {
+      "frame": {
+        "x": 3072,
+        "y": 1728,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.507812,
+        "y": 0.963542
+      }
     }
   },
   "meta": {
@@ -222,7 +366,7 @@
     "format": "RGBA8888",
     "size": {
       "w": 3840,
-      "h": 1728
+      "h": 2304
     },
     "scale": "0.5",
     "notes": "Static pose atlas at half the individual sprite resolution. Frames untrimmed; use separate full-resolution files for large cards."
