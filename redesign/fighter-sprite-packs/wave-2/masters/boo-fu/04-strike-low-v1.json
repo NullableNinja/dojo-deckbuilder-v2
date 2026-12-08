@@ -1,0 +1,49 @@
+{
+  "fighter": "boo-fu",
+  "catalogId": "DDB-CHR-CORE-004",
+  "poseNumber": 4,
+  "poseKey": "strike-low",
+  "version": 1,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Create exactly one new full-figure game standee of Boo-Fu, the authored Dojo Deckbuilder Paper-Fu fighter shown in the reference. Preserve a compact ghost and two arms with an ivory matte cardstock construction. The single head is an adult hoodlike rounded egg of lightly warm ivory paper, with one unmistakable small curved crown flick pointing backward, two plain deep gray elongated oval eye hollows and one plain deep gray open oval mouth. The three recessed charcoal-gray shapes are the only facial marks; no pupils, brows, nose, lips or teeth. An ivory folded crossover gi with two wide paper sleeves, same layered lapels, a tied cream sash with two loose ends, and the original single solid ghost bottom narrowing into three individually readable connected curling tips. Exactly two arms anatomically connected to opposite shoulders. Each cuff has one same-color sensible stylized papercraft hand attached to a clear short wrist. Keep controlled hands with rounded fold layer edges and no unexplained extra digit or limb. The ghost has one connected lower silhouette and has no legs, feet, shoes, robe hem hiding feet, duplicated body or detached tail. The head, cuffs, belt and tail read as the original lightly textured flat cut-cardstock with small inner seam shadows and soft warm shading that preserves the pale ivory palette. No vivid accent colors, outline stroke, lighting halos, transparency through the ghost body, blur or high-gloss sculpture. Face screen-right in a readable three-quarter view with both oval eyes visible as far as the angle allows. Portrait 1147\u00d71372 game canvas. Put the entire cutout with breathing room around head, all hands and the fan of tail tips, centered above the low shared anchor with complete margins. Keep body scale and anatomy coherent even on the low poses. Zero scenery, stage, floor, projected shadows, atmosphere, glow, lettering, effects, faux checkerboard, guide lines, banding, grain outside the subject, borders or background imagery. Empty canvas around the silhouette is genuinely transparent alpha as soon as the paper edge ends.  Return a single centered isolated finished sprite.\nThe attached approved exact full-body Boo-Fu Ready standee is the sole design reference. Change only his body pose, hands, folds driven by the pose and expressive tilt. The tail's contour stops as THREE and only three curling tips separated by only two negative-space notches, preserving the attached v2 construction. No sail, fourth side spur or ghost leg. Keep a matching match-ready palette, face proportions and deep oval shadows, with no change of costume or age. Retain the original cutout visual scale and generous empty margins. Any lower pose must be lower because of the body curve, never because the model exaggerated the head or zoomed the figure.\nPose 04 (strike-low). Compress the tail into a low forward body curl while one long-arm paper-hand sweep reaches screen-right below the sash and the other stays loosely near the ribs. The head looks in that direction. Keep the soft tail and the outstretched hand separate, and all three tail tips distinct.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-2/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-2/masters/boo-fu/01-ready-stance-v2.png",
+      "sha256": "f3210189a0a524c99b3e5c66bc5064e8ef7cbbefe4df80642fe05cb78d245bee",
+      "role": "independently approved exact v2 Ready sprite; authoritative identity, scale, construction and three-tip silhouette"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-2/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-2/masters/boo-fu/01-ready-stance-v2.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-2/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-2/masters/boo-fu/01-ready-stance-v2.png": "f3210189a0a524c99b3e5c66bc5064e8ef7cbbefe4df80642fe05cb78d245bee"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-6fc93c7a-4e9a-484f-b977-fd85d3127015.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-2/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-2/masters/boo-fu/04-strike-low-v1.png",
+  "rawSha256": "1fa6ac20032d6bf45c52e5b8c4e5d9d45e80639f66ead143c781a8e430b8c217",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1083,
+    1452
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    113,
+    277,
+    1003,
+    1252
+  ],
+  "rawEdgeAlphaMaxima": [
+    0,
+    1,
+    0,
+    0
+  ],
+  "savedAt": "2026-12-08T02:23:02.611571+00:00"
+}

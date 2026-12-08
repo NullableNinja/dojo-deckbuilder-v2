@@ -1,0 +1,916 @@
+{
+  "fighter": "coach-karen",
+  "reviewer": "Independent production review",
+  "results": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/01-ready-stance-v1.png",
+      "rawSha256": "8ceaf2da5bfedb5c8719ab652e2f8c3b1cc15e8ad40693b42105021a6f9dc999",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-01-ready-stance-v1--8ceaf2da5bfe-pair.png",
+      "sourceAlphaBounds": [
+        227,
+        15,
+        866,
+        1359
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Exact Ready portrait anchor. Preserves the canonical blond swoop, mature scowl and asymmetric lash, coral polo, olive tie, tan cropped trousers and shoes. Both connected arms and the one clipboard read clearly, she faces screen right, and the light and dark game-size proofs have clear edges and gaps.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/02-strike-high-v1.png",
+      "rawSha256": "afc8658bd24500661fdd2f2ad5e4ed6d01bf4e0a1f174bd5a1975f13971040a4",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-02-strike-high-v1--afc8658bd245-pair.png",
+      "sourceAlphaBounds": [
+        106,
+        22,
+        1050,
+        1346
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "High punch over the guarded torso; two connected arms, complete staggered feet and distinct aiming line. Canonical haircut, polo, olive tie and clean two-theme silhouette.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/03-strike-mid-v1.png",
+      "rawSha256": "da02d344651e42d27ad2344ccf67e801569941975fdeec9a7a526c2574956985",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-03-strike-mid-v1--da02d344651e-pair.png",
+      "sourceAlphaBounds": [
+        96,
+        94,
+        1067,
+        1336
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Straight mid-torso punch below the High punch with the opposite fist guarding the jaw. Connected arms and shoes, consistent coach styling, clean contained silhouette.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/04-strike-low-v1.png",
+      "rawSha256": "0f0bdee1bcb934f3bd737e513a6c438aa826c678d9e91730a508d3ec517f3d14",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-04-strike-low-v1--0f0bdee1bcb9-pair.png",
+      "sourceAlphaBounds": [
+        53,
+        123,
+        1096,
+        1279
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Clear low leg sweep with full outward foot and planted support shoe. Relaxed hand balances, the other guards. No clipping in either theme and canonical costume remains.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/05-guard-high-v1.png",
+      "rawSha256": "0525cdf250e90454cfd4146b6ef41f21dee5d67f37a3048fcaf3e98faf654ec0",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-05-guard-high-v1--0525cdf250e9-pair.png",
+      "sourceAlphaBounds": [
+        214,
+        14,
+        885,
+        1360
+      ],
+      "nativeSize": [
+        1146,
+        1372
+      ],
+      "status": "pass",
+      "findings": "Forearm and closed fist shield the brow, other fist tucks near torso. Full standing silhouette and paper layering remain consistent on both backgrounds.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/06-guard-mid-v1.png",
+      "rawSha256": "359ffb96fad502ccbb6bef700289fc2654784627b68794ba5644a83b0e0790c8",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-06-guard-mid-v1--359ffb96fad5-pair.png",
+      "sourceAlphaBounds": [
+        228,
+        14,
+        877,
+        1361
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Connected forearms cross at chest height in a readable mid guard. Complete lower body, clean overlap and consistent coral and olive styling.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/07-guard-low-v1.png",
+      "rawSha256": "7a3678a416bcafac8cfaa51da296fab16c2ac7603ca81564d2a851d71ef6aea8",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-07-guard-low-v1--7a3678a416bc-pair.png",
+      "sourceAlphaBounds": [
+        217,
+        23,
+        809,
+        1423
+      ],
+      "nativeSize": [
+        1086,
+        1448
+      ],
+      "status": "pass",
+      "findings": "Both closed hands guard low around the thighs, with one grounded shoe and bent legs. Full light/dark silhouettes and established likeness.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/08-block-impact-v1.png",
+      "rawSha256": "70f509e50c040582b8508b9575c46a08b322253b3f909e6d0d51f73d63ea292a",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-08-block-impact-v1--70f509e50c04-pair.png",
+      "sourceAlphaBounds": [
+        151,
+        49,
+        858,
+        1418
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Complete bent knees and both forearms brace in front for block impact. The face, hair and costume match the Ready anchor, and both backgrounds stay clear.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/09-hit-reel-v1.png",
+      "rawSha256": "f993d85712a5110204830b9e5d48e5649c69810db4470bb1076060abc6beab85",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-09-hit-reel-v1--f993d85712a5-pair.png",
+      "sourceAlphaBounds": [
+        234,
+        21,
+        862,
+        1352
+      ],
+      "nativeSize": [
+        1146,
+        1372
+      ],
+      "status": "pass",
+      "findings": "Coherent backward recoil with two hands near the collar, a distinct wince and both shoes visible. Consistent layered paper and clean dual-theme cutout.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/10-dodge-v1.png",
+      "rawSha256": "c43064c8152b12b2747febd4d7d13bb301df838ff1baedcdef6b698924676b86",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-10-dodge-v1--c43064c8152b-pair.png",
+      "sourceAlphaBounds": [
+        97,
+        209,
+        1079,
+        1305
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "hold",
+      "findings": "The uncovered trailing balance hand shows only three long fingers plus a clear thumb at native scale. Preserve the duck and correct its small fourth finger, or close the hand anatomically.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/11-attack-windup-v1.png",
+      "rawSha256": "cba6542452a1dbcc52fa771471f7f57ddd7cf28a27cafe27a54f89bca7785992",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-11-attack-windup-v1--cba6542452a1-pair.png",
+      "sourceAlphaBounds": [
+        95,
+        41,
+        969,
+        1419
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Rear loaded fist and opposite guard signal windup. Native wrist crop shows a coherent folded fist and complete forearm. No clipping or surrounding effects.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/12-attack-recovery-v1.png",
+      "rawSha256": "99e2d244dcf8b1cc6f07ab4003db4a83525c5753800125f5fd233de1489dcdb5",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-12-attack-recovery-v1--99e2d244dcf8-pair.png",
+      "sourceAlphaBounds": [
+        167,
+        42,
+        856,
+        1415
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Settled stance with both hands retracted at the waist shows attack recovery. Complete feet and consistent Coach styling, clean alpha around sleeves and legs.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/13-advance-lunge-v1.png",
+      "rawSha256": "5cb0c295946d87c1a97b664dc48e86e11c06c6d292b5deeffee313272a92a537",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-13-advance-lunge-v1--5cb0c295946d-pair.png",
+      "sourceAlphaBounds": [
+        35,
+        90,
+        1060,
+        1376
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Strong forward step with planted lead shoe, trailing raised heel and complete elevated guide hand. Silhouette remains distinct from a punch, with consistent face and paper folds.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/14-retreat-v1.png",
+      "rawSha256": "9734d4f0f67c9a96272dc5104df7b41f000ac82caddaa55e0f4d56aab138a100",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-14-retreat-v1--9734d4f0f67c-pair.png",
+      "sourceAlphaBounds": [
+        189,
+        51,
+        884,
+        1409
+      ],
+      "nativeSize": [
+        1086,
+        1448
+      ],
+      "status": "pass",
+      "findings": "Rearward weight and unplanted forward foot communicate retreat with both guards available. Fully framed coach silhouette and clean alpha.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/15-counterattack-v1.png",
+      "rawSha256": "1c040ae37e66925303c793e9fc1d0c54229020b4fa786b1f31bb19f8f10579df",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-15-counterattack-v1--1c040ae37e66-pair.png",
+      "sourceAlphaBounds": [
+        66,
+        25,
+        1014,
+        1410
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Clear counter palm with tucked opposite fist and braced legs. Accurate coral/olive clothing and connected arms and feet in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/16-knockdown-v1.png",
+      "rawSha256": "d32d380b8e2a2dcee320f2a742cd55a86b3d0f7cecffdc5bd9197ec0ddc87466",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-16-knockdown-v1--d32d380b8e2a-pair.png",
+      "sourceAlphaBounds": [
+        88,
+        445,
+        1056,
+        1313
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Seated knockdown shows startled face, two legs and a planted support hand. Native crop confirms coherent compressed fingers and connected wrist; all edges remain present.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/17-get-up-v1.png",
+      "rawSha256": "a2a584fc4df6c9c44447c6ca6b46209e360fcd862e8979f006f6108a0c8e4225",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-17-get-up-v1--a2a584fc4df6-pair.png",
+      "sourceAlphaBounds": [
+        42,
+        48,
+        996,
+        1364
+      ],
+      "nativeSize": [
+        1086,
+        1448
+      ],
+      "status": "pass",
+      "findings": "One knee and supported fist are down, while the other leg and guarded arm visibly prepare to rise. Distinct expression and unchanged paper material.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/18-critical-strike-v1.png",
+      "rawSha256": "a3952902cc6611e9de2e2a123c645a0ec3fca7b27516482d557235c71f93c296",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-18-critical-strike-v1--a3952902cc66-pair.png",
+      "sourceAlphaBounds": [
+        88,
+        49,
+        1068,
+        1346
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Forceful upward closed fist and deep long stance. Complete second arm and both feet remain distinct from the ordinary high punch, with clean full margins.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/19-critical-impact-v1.png",
+      "rawSha256": "36b8eb0cf504827af8bf35fc261835541cb94a62c81d1e7ad6723ab8a0b2a442",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-19-critical-impact-v1--36b8eb0cf504-pair.png",
+      "sourceAlphaBounds": [
+        102,
+        19,
+        1065,
+        1355
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Hard recoil with a lifted front leg and off-balance torso, grimace and two complete arms. Individual shoes and hair remain framed on ivory and navy.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/10-dodge-v2.png",
+      "rawSha256": "9a0d08b716278ec8905edbdc8e76be544121dedf43412b86a833399d31a8c725",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-10-dodge-v2--9a0d08b71627-pair.png",
+      "sourceAlphaBounds": [
+        128,
+        206,
+        1079,
+        1306
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "The revised trailing closed fist removes the missing visible digit while preserving the deep duck, front guard and both complete shoes. No extra prop or haze.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/20-focus-v1.png",
+      "rawSha256": "047a49e7a4f9b07ac9224107a53053b00ea9fde546c598f0ce9a3701ff6a2d4c",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-20-focus-v1--047a49e7a4f9-pair.png",
+      "sourceAlphaBounds": [
+        218,
+        27,
+        883,
+        1335
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Eyes closed with two palms meeting and both folded legs read as a focused kneel. Hairstyle, outfit and transparent margins are intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/21-kata-v1.png",
+      "rawSha256": "399846acc8d0dfeb5e0685f49def24d98cf3f456698983b2827591aafb731b04",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-21-kata-v1--399846acc8d0-pair.png",
+      "sourceAlphaBounds": [
+        204,
+        16,
+        1002,
+        1424
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Controlled one-foot stance, raised knee and two coherent open palms. Native hand crop reads naturally and all limbs remain in the source.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/22-use-item-v1.png",
+      "rawSha256": "124c4f2d740b76db00f81363e4ed4e456fb102376f06db3618ca4c577eccfc6d",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-22-use-item-v1--124c4f2d740b-pair.png",
+      "sourceAlphaBounds": [
+        244,
+        21,
+        805,
+        1427
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One original clipboard is held and pointed to, with a clear reading expression. Both complete arms, full feet and established silhouette remain.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/23-signature-attack-v1.png",
+      "rawSha256": "6e3eab55a15125d5f98f437df9f17de08eb4a13aa719fcd9cbca9ba97f430a31",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-23-signature-attack-v1--6e3eab55a151-pair.png",
+      "sourceAlphaBounds": [
+        74,
+        35,
+        1026,
+        1339
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Active presenting lunge, one intact hand-held clipboard and opposite chambered hand. Complete board, fingers and legs with clean alpha around all.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/24-power-up-v1.png",
+      "rawSha256": "3afb91088ba4fcee2632edd65e01825871fd1e69101f4dc21ebf952d6907d41c",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-24-power-up-v1--3afb91088ba4-pair.png",
+      "sourceAlphaBounds": [
+        174,
+        15,
+        968,
+        1350
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Planted legs and clenched low fists show a clear tense power-up without effects. Unchanged mixed-material outfit and real clean transparent gaps.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/25-recover-heal-v1.png",
+      "rawSha256": "d46aa8d697402f09d469f835b31fb7e6d3eac94a1fa1f12ffd905c08a701586f",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-25-recover-heal-v1--d46aa8d69740-pair.png",
+      "sourceAlphaBounds": [
+        291,
+        16,
+        828,
+        1355
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "hold",
+      "findings": "The shoulder-touching forearm ends against the front of the polo with no coherent path back to either sleeve. Keep the calm expression, attach that bent arm visibly to the screen-right sleeve and place its hand at the chest.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/26-thinking-v1.png",
+      "rawSha256": "03714877312088a068e563d7f916b47cb850815413b8c101c2f4651589a6d848",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-26-thinking-v1--037148773120-pair.png",
+      "sourceAlphaBounds": [
+        256,
+        16,
+        868,
+        1359
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Coherent chin-touch and supported elbow with thoughtful expression. Distinct stance and canonical blond/coral/olive construction.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/27-status-affliction-v1.png",
+      "rawSha256": "f0e639a57dc7a1e070a6bcf8ff9da245b21b3c12192d37ddeed01c3308b5f441",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-27-status-affliction-v1--f0e639a57dc7-pair.png",
+      "sourceAlphaBounds": [
+        151,
+        70,
+        913,
+        1419
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Discomfort in the torso and forward hand are distinct from recoil. Native crop confirms four curved fingers and opposed thumb, with full wrists and shoes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/28-weakened-v1.png",
+      "rawSha256": "9681a3d165284126eddd284a566cdcfafa77c7b3f0ca6d4bfde8fd96e18616c7",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-28-weakened-v1--9681a3d16528-pair.png",
+      "sourceAlphaBounds": [
+        154,
+        128,
+        995,
+        1320
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Slumped torso and supporting hand against the knee read as weakened. Both connected arms and legs stay framed, with the familiar coach silhouette and subtle paper bandage.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/29-entrance-v1.png",
+      "rawSha256": "a1e049d5bf5e90232ec3b63a3cc31d45a701e3f0af5c2bc42c57d0ad87bdf805",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-29-entrance-v1--a1e049d5bf5e-pair.png",
+      "sourceAlphaBounds": [
+        159,
+        15,
+        961,
+        1354
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "hold",
+      "findings": "The lowered leading hand has an ambiguous three-pronged outer silhouette at native. Preserve the stride and use a coherent relaxed fist connected to the same wrist.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/30-taunt-v1.png",
+      "rawSha256": "40f624d43f1d75fae38073d894a7de5cbfc4543aea6d79caa0f3a9922db427c7",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-30-taunt-v1--40f624d43f1d-pair.png",
+      "sourceAlphaBounds": [
+        176,
+        20,
+        864,
+        1438
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Expressive raised pointer, complete folded supporting digits and opposite hand on hip. Eyes, hair and layered coral/olive costume remain recognizable.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/31-victory-v1.png",
+      "rawSha256": "f0f7ed85ead8604d3100a48dad413542f3a17cbe946610af44124b6c4bebd52d",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-31-victory-v1--f0f7ed85ead8-pair.png",
+      "sourceAlphaBounds": [
+        262,
+        40,
+        888,
+        1356
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Raised complete fist, hip-set opposite hand and slight composed smile convey victory with canonical Coach paper styling and feet.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/32-defeat-v1.png",
+      "rawSha256": "8c5d73924e02a67c103e03c888e13d203dc9b13640441d0d1480d0b60135f699",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-32-defeat-v1--8c5d73924e02-pair.png",
+      "sourceAlphaBounds": [
+        158,
+        423,
+        908,
+        1418
+      ],
+      "nativeSize": [
+        1086,
+        1448
+      ],
+      "status": "pass",
+      "findings": "Deep dejected seated crouch with both relaxed arms over grounded knees and complete shoes. Original silhouette remains legible with clear dark and light margins.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/25-recover-heal-v2.png",
+      "rawSha256": "43d5759dca835a21d52e47f62290be4254e7b1abc574b6c69fb2013bb74f4e23",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-25-recover-heal-v2--43d5759dca83-pair.png",
+      "sourceAlphaBounds": [
+        289,
+        14,
+        827,
+        1357
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "The affected shoulder is now connected through the visible right sleeve and bent elbow to the hand on the sternum, while the reverse hand rests at the hip. Closed eyes and the full stance keep the quiet recovery. Clean theme edges.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/29-entrance-v2.png",
+      "rawSha256": "20822711eff77ac03a980234373973d13025f9357b34d7317c91d0b2231090cb",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-29-entrance-v2--20822711eff7-pair.png",
+      "sourceAlphaBounds": [
+        157,
+        14,
+        964,
+        1355
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "The relaxed swinging hand is now a complete closed fist attached at the wrist. The same stride, posture, expression and clothes remain readable on both backgrounds.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    }
+  ]
+}

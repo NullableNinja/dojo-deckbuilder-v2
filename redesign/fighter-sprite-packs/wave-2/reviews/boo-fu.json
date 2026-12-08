@@ -1,0 +1,864 @@
+{
+  "fighter": "boo-fu",
+  "reviewer": "Independent production review",
+  "results": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/01-ready-stance-v2.png",
+      "rawSha256": "f3210189a0a524c99b3e5c66bc5064e8ef7cbbefe4df80642fe05cb78d245bee",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-01-ready-stance-v2--f3210189a0a5-pair.png",
+      "sourceAlphaBounds": [
+        146,
+        83,
+        933,
+        1376
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Ivory folded ghost hood with the signature curl, two dark oval eyes and oval mouth, wrapped gi and knot, and two complete paper arms. Three coherent lower tips are fully framed. Complete clear gaps and clean alpha in navy and ivory previews.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/01-ready-stance-v1.png",
+      "rawSha256": "a903d15594fbf8920c0d0a9e6b1b6c2998a0429cf17af37ed76f877e959cc828",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-01-ready-stance-v1--a903d15594fb-pair.png",
+      "sourceAlphaBounds": [
+        146,
+        84,
+        932,
+        1368
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "Early Ready attempt has an additional body tip on the right. The selected v2 restores the approved three-tip lower silhouette for the set.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/02-strike-high-v1.png",
+      "rawSha256": "12ee7670a36c4eac5be0a2316aa51254e6976bc5b532b225dda8147162a192ae",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-02-strike-high-v1--12ee7670a36c-pair.png",
+      "sourceAlphaBounds": [
+        90,
+        122,
+        1008,
+        1377
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "High punch rises diagonally as the ghost tail streams, opposite fist remains compact at the collar. Two complete paper arms and three connected tips, clean navy and ivory edges.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/03-strike-mid-v1.png",
+      "rawSha256": "6c8a2fdaeca0299e76d51cc5e4b824cf9d67b3463b43071f66c8bd464af28248",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-03-strike-mid-v1--6c8a2fdaeca0-pair.png",
+      "sourceAlphaBounds": [
+        114,
+        142,
+        1006,
+        1353
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Clear straight chest-level punch and separate tucked guard. The three connected ghost tips, facial holes and ivory folded gi match the approved anchor.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/04-strike-low-v1.png",
+      "rawSha256": "1fa6ac20032d6bf45c52e5b8c4e5d9d45e80639f66ead143c781a8e430b8c217",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-04-strike-low-v1--1fa6ac20032d-pair.png",
+      "sourceAlphaBounds": [
+        113,
+        277,
+        1003,
+        1252
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Distinct low palm sweep with the lower body compressed into a continuous curled tail. Second hand stays tucked, no legs appear. Complete clean plate.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/05-guard-high-v1.png",
+      "rawSha256": "78de318f58b9a9f0b47f58f265ee305e0624e20e335fc60e48bdff26707b3629",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-05-guard-high-v1--78de318f58b9-pair.png",
+      "sourceAlphaBounds": [
+        219,
+        101,
+        926,
+        1377
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Two connected forearms rise in an unmistakable overhead guard. Established face cutouts, three connected lower tips and complete cuffs remain clear.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/06-guard-mid-v1.png",
+      "rawSha256": "d58a3315475e4b3efcfe230931766fa7c30be88ac08a5a991e7d1f8d201ff4c5",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-06-guard-mid-v1--d58a3315475e-pair.png",
+      "sourceAlphaBounds": [
+        232,
+        129,
+        838,
+        1342
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Both fists turn inward around chest height in a complete closed guard. Original ivory collar and ghost silhouette remain legible in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/07-guard-low-v1.png",
+      "rawSha256": "28364dca8a8b22b2a318a97852e9d90f0a81f752643bd9f4be89151ec760bc55",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-07-guard-low-v1--28364dca8a8b-pair.png",
+      "sourceAlphaBounds": [
+        186,
+        191,
+        864,
+        1362
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The hands lower toward the waist with the original three-tip tail and complete paper sleeves. No added limbs or outside haze.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/08-block-impact-v1.png",
+      "rawSha256": "8d26716a3b413ca0c89873abc20cf9121fa480373dc06f40c2f206e00ca19120",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-08-block-impact-v1--8d26716a3b41-pair.png",
+      "sourceAlphaBounds": [
+        92,
+        124,
+        883,
+        1345
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Two compact arms brace inward and the upper body twists behind them, with the tail tucked back. The three connected ends and ivory folds retain the Ready silhouette.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/09-hit-reel-v1.png",
+      "rawSha256": "0541eef00a682139dd43db611f7f8fe71bb3f95428e5d9c16a51b1a52c7d6da5",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-09-hit-reel-v1--0541eef00a68-pair.png",
+      "sourceAlphaBounds": [
+        107,
+        134,
+        951,
+        1313
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Head and torso recoil, supported by two separated arms with rounded ghost hands. Three curled tips and complete matte folds remain in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/10-dodge-v1.png",
+      "rawSha256": "71937c2f1d338cba38fec1b612822ebf3876d657f93a30bb70b633b7f6e9b13e",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-10-dodge-v1--71937c2f1d33-pair.png",
+      "sourceAlphaBounds": [
+        133,
+        163,
+        1023,
+        1076
+      ],
+      "nativeSize": [
+        1327,
+        1185
+      ],
+      "status": "pass",
+      "findings": "Low tight dodge bends the head and tail sideways with two coherent guarding arms. The wide plate is clear at all edges in both backgrounds.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/11-attack-windup-v1.png",
+      "rawSha256": "350b2ab64285f5732a284aa31e6ecbfeca7250330706861b0f23f3dac0c2559a",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-11-attack-windup-v1--350b2ab64285-pair.png",
+      "sourceAlphaBounds": [
+        125,
+        134,
+        865,
+        1338
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One whole elbow and fist wind back while the opposite hand guards. The tightened continuous ghost tail and approved face cutouts remain consistent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/12-attack-recovery-v1.png",
+      "rawSha256": "f7d6e27c05fc355e62569d3b2d3e0dce77a89d385a0bb2b1afed1cb05536758e",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-12-attack-recovery-v1--f7d6e27c05fc-pair.png",
+      "sourceAlphaBounds": [
+        214,
+        114,
+        898,
+        1386
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Resetting guard shows an extended lower hand and the other returning, with the familiar three-tip tail. Matte ivory gi and alpha match the set.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/13-advance-lunge-v1.png",
+      "rawSha256": "6ae80b2c7ccd2b323589f51abe90ebdec647dac2ced1fa485858e3d7b2dad553",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-13-advance-lunge-v1--6ae80b2c7ccd-pair.png",
+      "sourceAlphaBounds": [
+        39,
+        286,
+        1056,
+        1235
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Whole body surges right, one clear arm leading and the other guarding, followed by three attached curling tips. Full silhouette and clean gaps.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/14-retreat-v1.png",
+      "rawSha256": "0e1b291f817da1f98451e33e0304dbe662454cbbcc96e7fdb793c7af08b12fbf",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-14-retreat-v1--0e1b291f817d-pair.png",
+      "sourceAlphaBounds": [
+        137,
+        194,
+        942,
+        1266
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Raised guard palm and three forward-folded tips show a drifting retreat while the ghost remains turned screen right. Entire ivory figure stays in frame.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/15-counterattack-v1.png",
+      "rawSha256": "628960d51c35f73cc6d6249d291f6c6f9d90587b51743d1c6b28520c295c93e4",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-15-counterattack-v1--628960d51c35-pair.png",
+      "sourceAlphaBounds": [
+        209,
+        107,
+        904,
+        1383
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One whole counter fist is projected and one guards the waist while the three-tip tail remains folded in a single mass. Clean anatomy and matching face.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/16-knockdown-v1.png",
+      "rawSha256": "142b1adf46dcf6586583557cc011144b2c480b913746d4c9a4953926f9730681",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-16-knockdown-v1--142b1adf46dc-pair.png",
+      "sourceAlphaBounds": [
+        115,
+        276,
+        1202,
+        1011
+      ],
+      "nativeSize": [
+        1327,
+        1185
+      ],
+      "status": "pass",
+      "findings": "Low sideways knockdown with one complete hand down and a continuous three-point horizontal tail. Distinct silhouette, feet-free ghost proportions preserved.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/17-get-up-v1.png",
+      "rawSha256": "2ecdae13b782490970905fa06676e05dd37835b0d0a5b6bc7d877335e2531727",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-17-get-up-v1--2ecdae13b782-pair.png",
+      "sourceAlphaBounds": [
+        115,
+        321,
+        922,
+        1285
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One hand props the rising chest; the other guards. Native crop confirms exactly three connected curled tail tips, with clean gaps and unchanged ivory gi.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/18-critical-strike-v1.png",
+      "rawSha256": "bb2aeea1ebca221ce63cbdaae6950c92ed92355c79d64f0cc4749ccaa30faa56",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-18-critical-strike-v1--bb2aeea1ebca-pair.png",
+      "sourceAlphaBounds": [
+        121,
+        182,
+        937,
+        1379
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Committed forceful downward fist contrasts with the high and mid attacks. Complete opposite arm, forward paper folds and full three-tip lower body.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/19-critical-impact-v1.png",
+      "rawSha256": "1c344c89a3b1a89ee45cd392ba7cb6e805d9363c6285972aec3fb306b4e3581a",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-19-critical-impact-v1--1c344c89a3b1-pair.png",
+      "sourceAlphaBounds": [
+        82,
+        221,
+        991,
+        1325
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Strong backward arch and both open ghost hands convey critical impact. Three connected sweeping tail ends stay inside the image, with clear alpha on both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/20-focus-v1.png",
+      "rawSha256": "7d32c6321c6d58f2cc6b9270fa67d8467223d6d6cf580858a14b0c8845132b31",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-20-focus-v1--7d32c6321c6d-pair.png",
+      "sourceAlphaBounds": [
+        285,
+        107,
+        781,
+        1333
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Joined palms and bowed hood read as Focus. Three attached lower tips and clean ivory folds remain inside the frame.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/21-kata-v1.png",
+      "rawSha256": "6dade58fd9da2050999e71413b384e3bc508237e8108ce5ebe7a3465dc80f85a",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-21-kata-v1--6dade58fd9da-pair.png",
+      "sourceAlphaBounds": [
+        145,
+        109,
+        989,
+        1381
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Two related open paper palms make a controlled kata. The alpha gaps, face cutouts and curled lower body retain the approved styling.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/22-use-item-v1.png",
+      "rawSha256": "e9eaac88b24797ea32cb6adcb831b8e261d42dd5feea45cf7a27d63c305a0d73",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-22-use-item-v1--e9eaac88b247-pair.png",
+      "sourceAlphaBounds": [
+        200,
+        114,
+        898,
+        1370
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Exactly one blank folded slip is held between the rounded fingers. The free hand and three connected tips are separately legible, with clean edges.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/23-signature-attack-v1.png",
+      "rawSha256": "e61a98d48cc67519690ef7d695160696d94d95eba8d4a6f803a03349f68f4126",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-23-signature-attack-v1--e61a98d48cc6-pair.png",
+      "sourceAlphaBounds": [
+        51,
+        212,
+        1034,
+        1301
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Two complete attached rounded paper hands project from distinct arms as the ghost surges. The full tail is attached and there is no surrounding haze.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/24-power-up-v1.png",
+      "rawSha256": "a6f2b71d87d1c9bfbe65b89bf336ccfcfe513fbb200d7a6ca7e25da9235837ac",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-24-power-up-v1--a6f2b71d87d1-pair.png",
+      "sourceAlphaBounds": [
+        206,
+        71,
+        821,
+        1369
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Both fists draw back around the centered upright body while the three tips flare. Face and folded gi stay coherent, no extra props or background.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/25-recover-heal-v1.png",
+      "rawSha256": "fd1872775c88ecb6a79c946afa09b53d23923baaedfd85cb90f25a3181c09a00",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-25-recover-heal-v1--fd1872775c88-pair.png",
+      "sourceAlphaBounds": [
+        171,
+        218,
+        804,
+        1329
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One hand rests over the chest, the second relaxes, and the lowered paper tail is fully visible. Reads as a calm recovery with original materials.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/26-thinking-v1.png",
+      "rawSha256": "74b49817737d76733924085109a4e67a8447c2451bbd028d9f7ddd6b3b10faad",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-26-thinking-v1--74b49817737d-pair.png",
+      "sourceAlphaBounds": [
+        222,
+        131,
+        765,
+        1396
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Two connected arms form a readable chin-touch and forearm cross. Ivory hood, face cutouts and continuous curled lower body remain consistent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/27-status-affliction-v1.png",
+      "rawSha256": "3fce31a2edbd6855ee49b5eecd5d8357b204939a7b9d8c9ad1f3e0d6a8ebba82",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-27-status-affliction-v1--3fce31a2edbd-pair.png",
+      "sourceAlphaBounds": [
+        166,
+        128,
+        846,
+        1375
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Open hand rises toward the head while the other braces at the torso, giving a readable afflicted reaction without altering the ghost costume.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/28-weakened-v1.png",
+      "rawSha256": "5614edd35aa8dd0e1a7e5a4b6c2bfc80f8f6f8716f396e33aeecd6f361ad8e6e",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-28-weakened-v1--5614edd35aa8-pair.png",
+      "sourceAlphaBounds": [
+        222,
+        204,
+        825,
+        1327
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Slumped neck, relaxed downward hand and folded lower silhouette convey weakness. Complete limbs and connected tail, clean dual-theme alpha.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/29-entrance-v1.png",
+      "rawSha256": "807692b3a134a918ea48fc4071121abe16b80a89d74e89529036ba14e0667a33",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-29-entrance-v1--807692b3a134-pair.png",
+      "sourceAlphaBounds": [
+        128,
+        153,
+        1036,
+        1325
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Distinct floating entry with one coherent guiding hand and the reverse arm trailing. Continuous curled body and full hood margins stay clear.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/30-taunt-v1.png",
+      "rawSha256": "362c054aa3ccb96ef9826f678eb77d9919010b301f435d817a4095154191f782",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-30-taunt-v1--362c054aa3cc-pair.png",
+      "sourceAlphaBounds": [
+        196,
+        160,
+        967,
+        1322
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One paper hand beckons while the other sits near the belt. Rounded stylized digits, complete cuffs and familiar three-tip ghost silhouette.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/31-victory-v1.png",
+      "rawSha256": "de5dfc10f739fbd7f1400045e3bf87f2883a9a07a244370a013c2ede82e8e64a",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-31-victory-v1--de5dfc10f739-pair.png",
+      "sourceAlphaBounds": [
+        166,
+        95,
+        883,
+        1374
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One whole fist lifts high and the other is tucked for a clear victory. Both arms, hood curl and all three lower tips remain in frame.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "redesign/fighter-sprite-packs/wave-2/masters/boo-fu/32-defeat-v1.png",
+      "rawSha256": "0c960cf2a4916c8b9a59b0732d5cbc9ad3e6dab9988c7c3133e606e06b0a578c",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/boo-fu-32-defeat-v1--0c960cf2a491-pair.png",
+      "sourceAlphaBounds": [
+        153,
+        668,
+        922,
+        1394
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A slumped low seated ghost with one hand supporting the body, one lowered hand and a compressed connected tail. Distinct from horizontal knockdown, all visible shapes remain complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    }
+  ]
+}
