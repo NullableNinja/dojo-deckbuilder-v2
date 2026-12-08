@@ -1,0 +1,49 @@
+{
+  "id": "ILL-DUMMY--split-compression",
+  "actorId": "ILL-DUMMY",
+  "actor": "dummy",
+  "poseId": "split-compression",
+  "name": "Split compression rebound",
+  "description": "Upper torso folds tightly compressed while lower folds expand tall, making broad squat top over stretched lower pleats; intact head and planted base.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/dummy--split-compression-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-841bc011-010e-4ffc-80be-e035b2b972f0.png",
+  "rawSha256": "765551ae30c28aaa8f0b87f04b8de6b8da8ad4eaf6d89d6f4b1029e8048941a7",
+  "references": [
+    "app/assets/forge/actors/dummy/ready.png",
+    "app/assets/forge/actors/dummy/hit-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/dummy/ready.png": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+    "app/assets/forge/actors/dummy/hit-mid.png": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479"
+  },
+  "prompt": "Distinct solo Paper-Fu Card Forge illustration 'Split compression rebound'. Upper torso folds tightly compressed while lower folds expand tall, making broad squat top over stretched lower pleats; intact head and planted base. First input establishes this exact approved actor. Second is a material reference only. Same limbless inanimate paper target, with layered square ivory head, two round punched eyes and bent red paper strip mouth, two brass clips, ochre accordion torso, charcoal post with red socket and small square blue base. All original components remain intact and attached. Matte angular cut cardstock and subtle grain. One static sprite, complete silhouette with generous margin, no added prop, surface, text or environmental air effects. Clean fully transparent 4:3 RGBA exterior.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:42:41.951645+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      0,
+      19,
+      1366,
+      1086
+    ],
+    "alphaBoundsAbove16": [
+      476,
+      27,
+      935,
+      1076
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/dummy--split-compression-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

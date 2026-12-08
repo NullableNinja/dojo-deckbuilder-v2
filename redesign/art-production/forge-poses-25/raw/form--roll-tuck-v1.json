@@ -1,0 +1,69 @@
+{
+  "id": "ILL-FORM--roll-tuck",
+  "actor": "form",
+  "pose": "roll-tuck",
+  "name": "Compact rolling tuck",
+  "index": 41,
+  "file": "form--roll-tuck-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/form--roll-tuck-v1.png",
+  "sourceReference": "app/assets/forge/actors/form/ready.png",
+  "references": [
+    "app/assets/forge/actors/form/ready.png"
+  ],
+  "prompt": "Make a single full-figure transparent RGBA Paper-Fu Card Forge sprite, using Image 1 to preserve exact Formless material and identity. Featureless ivory oval head, pale-gray articulated layered cardstock with rust only at thin hinge inserts, ivory two-lobed solid paper mitts with no separate digits, folded ivory flat feet. Maintain adult head-body proportion and exact light neutral colors. Pose: A compact side-on recovery tuck low in canvas: back curved, both knees close to chest and feet distinct, forearms protect head; full connected body with no drawn ground. Keep legs and both arms clearly related to torso, tuck tightly so top two-thirds of canvas remains open. Show only one connected figure with two arms and two legs. Crisp angular folded-cardstock material with local crease shadows and restrained paper grain. Landscape 4:3 with generous actual clear-alpha space above head and below both feet. Keep natural existing figure scale, so seated or rolled pose uses less vertical space. No backdrop, floor, extra figures, overlays, shadows outside the figure, or text. This silhouette is distinct from fallen and recover.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "fallen",
+    "recover"
+  ],
+  "dedupDifference": "Tucked rolling silhouette, not extended side-lying or one-knee get-up.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-8a1ffdf9-960b-4194-b7a1-972d53be4453.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/form/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:30:52.493942+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "34e2297a6c748bc22f71db8f8cec0813cb0f7557049e08bc7ca267b96b6f84ad",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      27,
+      54,
+      1402,
+      1038
+    ],
+    "nativeMargins": {
+      "left": 27,
+      "top": 54,
+      "right": 46,
+      "bottom": 48
+    },
+    "sourceEdgeAttention": false
+  }
+}

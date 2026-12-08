@@ -1,0 +1,68 @@
+{
+  "id": "ILL-ALICE--parry-outside",
+  "actor": "alice",
+  "pose": "parry-outside",
+  "name": "Outside high parry",
+  "index": 35,
+  "file": "alice--parry-outside-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/alice--parry-outside-v1.png",
+  "sourceReference": "app/assets/forge/actors/alice/ready.png",
+  "references": [
+    "app/assets/forge/actors/alice/ready.png"
+  ],
+  "prompt": "Make one reusable transparent RGBA Paper-Fu Card Forge standalone sprite of warm medium-brown Alice, high dark curly puff, white/brown iris eyes, ivory and teal origami gi, red sash, charcoal slip-ons. Image 1 is the approved identity and costume reference; change only the body's pose and perspective as directed. Lead open palm sweeps outward beside temple with vertical forearm; rear fist at chest, torso shifted slightly away, feet narrow and knees soft. The active wrist and elbow stack beside the head on the outside of the shoulder, rounded open palm, clearly vertical. The second hand protects the ribs. Crisp cut-and-fold angular cardstock with restrained felt grain and local shadows. Match adult head-to-body dimensions and physical color/material of the approved reference. Draw two anatomically connected arms and two legs. Preserve plausible wrists, thumbs and fingers for Alice, or original two-lobed simplified paper mitts for Formless. Single whole character on a 4:3 landscape canvas. Set it safely inside the canvas with at least twice the reference's head and feet margins, and preserve natural scale for crouched poses. Keep a genuinely alpha-transparent space all around and between limbs. No floor shadow, extra scene, characters, text, glow, border, or imitation checkerboard. Pose must differ meaningfully from block-high.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "block-high"
+  ],
+  "dedupDifference": "Palm beside head with vertical forearm, not overhead forearm roof.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-750f3c1c-3336-44d6-987c-055f3a801312.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/alice/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:18:26.863160+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "27d4af6d29b0ca5bda0c1bf3cebc41955b65bfd9160931763d8ec202a67f44b3",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      0,
+      31,
+      1357,
+      1039
+    ],
+    "nativeMargins": {
+      "left": 0,
+      "top": 31,
+      "right": 91,
+      "bottom": 47
+    },
+    "sourceEdgeAttention": true
+  }
+}

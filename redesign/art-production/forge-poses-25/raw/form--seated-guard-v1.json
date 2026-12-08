@@ -1,0 +1,69 @@
+{
+  "id": "ILL-FORM--seated-guard",
+  "actor": "form",
+  "pose": "seated-guard",
+  "name": "Seated guard",
+  "index": 42,
+  "file": "form--seated-guard-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/form--seated-guard-v1.png",
+  "sourceReference": "app/assets/forge/actors/form/ready.png",
+  "references": [
+    "app/assets/forge/actors/form/ready.png"
+  ],
+  "prompt": "Make a single full-figure transparent RGBA Paper-Fu Card Forge sprite, using Image 1 to preserve exact Formless material and identity. Featureless ivory oval head, pale-gray articulated layered cardstock with rust only at thin hinge inserts, ivory two-lobed solid paper mitts with no separate digits, folded ivory flat feet. Maintain adult head-body proportion and exact light neutral colors. Pose: Seated upright low in canvas with one leg extended diagonally and the other folded beside hip; one forearm guards chest and other palm braces beside hip. No ground drawn.  Show only one connected figure with two arms and two legs. Crisp angular folded-cardstock material with local crease shadows and restrained paper grain. Landscape 4:3 with generous actual clear-alpha space above head and below both feet. Keep natural existing figure scale, so seated or rolled pose uses less vertical space. No backdrop, floor, extra figures, overlays, shadows outside the figure, or text. This silhouette is distinct from fallen and focus.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "fallen",
+    "focus"
+  ],
+  "dedupDifference": "Upright seated asymmetric legs, unlike lying side pose or symmetrical kneeling meditation.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-40767445-b33f-4e8e-8917-a6d71e80fa53.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/form/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:31:20.487838+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "fc1c0f8a14765eb6ab4d75aeca98ae06dd42d4270a07ce5d641205e166b55100",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      0,
+      32,
+      1418,
+      1067
+    ],
+    "nativeMargins": {
+      "left": 0,
+      "top": 32,
+      "right": 30,
+      "bottom": 19
+    },
+    "sourceEdgeAttention": true
+  }
+}

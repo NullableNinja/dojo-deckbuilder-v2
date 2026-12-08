@@ -359,6 +359,312 @@
         "x": 0.507812,
         "y": 0.963542
       }
+    },
+    "head-roll-tilt": {
+      "frame": {
+        "x": 0,
+        "y": 2304,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.956597
+      }
+    },
+    "head-corner-buckle": {
+      "frame": {
+        "x": 768,
+        "y": 2304,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.484049,
+        "y": 0.962674
+      }
+    },
+    "torso-corkscrew": {
+      "frame": {
+        "x": 1536,
+        "y": 2304,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.483073,
+        "y": 0.952257
+      }
+    },
+    "torso-v-fold": {
+      "frame": {
+        "x": 2304,
+        "y": 2304,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.508138,
+        "y": 0.936632
+      }
+    },
+    "base-corner-rock": {
+      "frame": {
+        "x": 3072,
+        "y": 2304,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.493815,
+        "y": 0.955729
+      }
+    },
+    "rebound-overshoot": {
+      "frame": {
+        "x": 0,
+        "y": 2880,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.519857,
+        "y": 0.961806
+      }
+    },
+    "fallen-face-up": {
+      "frame": {
+        "x": 768,
+        "y": 2880,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.505534,
+        "y": 0.856771
+      }
+    },
+    "fallen-face-down-quarter": {
+      "frame": {
+        "x": 1536,
+        "y": 2880,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.506185,
+        "y": 0.929688
+      }
+    },
+    "diagonal-tip": {
+      "frame": {
+        "x": 2304,
+        "y": 2880,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.549154,
+        "y": 0.960938
+      }
+    },
+    "fold-over-base": {
+      "frame": {
+        "x": 3072,
+        "y": 2880,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.498372,
+        "y": 0.930556
+      }
+    },
+    "hourglass-pleats": {
+      "frame": {
+        "x": 0,
+        "y": 3456,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.481771,
+        "y": 0.953125
+      }
+    },
+    "lower-pleat-fan": {
+      "frame": {
+        "x": 768,
+        "y": 3456,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.483724,
+        "y": 0.958333
+      }
+    },
+    "upper-pleat-slump": {
+      "frame": {
+        "x": 1536,
+        "y": 3456,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.482096,
+        "y": 0.963542
+      }
+    },
+    "folded-flat-sprawl": {
+      "frame": {
+        "x": 2304,
+        "y": 3456,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.514323,
+        "y": 0.920139
+      }
+    },
+    "recovery-accordion-push": {
+      "frame": {
+        "x": 3072,
+        "y": 3456,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.499674,
+        "y": 0.951389
+      }
+    },
+    "split-compression": {
+      "frame": {
+        "x": 0,
+        "y": 4032,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.487956,
+        "y": 0.962674
+      }
+    },
+    "edge-on-recoil": {
+      "frame": {
+        "x": 768,
+        "y": 4032,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.48112,
+        "y": 0.960938
+      }
     }
   },
   "meta": {
@@ -366,7 +672,7 @@
     "format": "RGBA8888",
     "size": {
       "w": 3840,
-      "h": 2304
+      "h": 4608
     },
     "scale": "0.5",
     "notes": "Static pose atlas at half the individual sprite resolution. Frames untrimmed; use separate full-resolution files for large cards."

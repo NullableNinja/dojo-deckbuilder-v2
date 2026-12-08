@@ -1,0 +1,49 @@
+{
+  "id": "ILL-BOB--duck-weave",
+  "actorId": "ILL-BOB",
+  "actor": "bob",
+  "poseId": "duck-weave",
+  "name": "Forward duck and weave",
+  "description": "Deep forward hip hinge with knees bent and head tucked just to one side of front knee; both fists guard temples, heels down, back diagonal.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/bob--duck-weave-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-05f87a42-8a70-4c54-86d5-2d4f6dea352d.png",
+  "rawSha256": "556c38ee87f282c790547dd5e3f9227534106460d5324f70c03b6add2eb53d60",
+  "references": [
+    "app/assets/forge/actors/bob/ready.png",
+    "app/assets/forge/actors/bob/punch-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/bob/ready.png": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+    "app/assets/forge/actors/bob/punch-mid.png": "f607a073a85cab5918ad0c6fcd2da76e401d01b55f4d165548746e56bf7ef175"
+  },
+  "prompt": "One isolated game illustration for the Paper-Fu Card Forge, named Forward duck and weave. Target pose: Deep forward hip hinge with knees bent and head tucked just to one side of front knee; both fists guard temples, heels down, back diagonal. The first reference gives the exact actor identity and full-body proportions. The second anchors material and paper construction; do not copy its pose. Bob is the same adult with swept layered chestnut hair, angular cheek and iris-white eyes, folded rust jacket, tied ivory sash, navy trousers and charcoal shoes. Preserve coordinated connected limbs, natural wrist-to-hand transitions and the exact outfit. Same tactile matte layered cut cardstock and restrained grain. Depict this clear distinct static pose from a three-quarter angle as appropriate for the brief. Show the complete sprite centered inside the wide landscape canvas with transparent margin all around, no backdrop, edge haze, floor, lettering, motion streaks, checkerboard or added objects. True transparent RGBA artwork.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:35:06.649416+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      0,
+      17,
+      1416,
+      1062
+    ],
+    "alphaBoundsAbove16": [
+      104,
+      111,
+      1295,
+      1007
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/bob--duck-weave-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ILL-BOB--seated-guard",
+  "actorId": "ILL-BOB",
+  "actor": "bob",
+  "poseId": "seated-guard",
+  "name": "Seated guard",
+  "description": "Seated upright low in canvas with one leg extended diagonally and the other folded beside hip; one forearm guards chest and other palm braces beside hip. No ground drawn.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/bob--seated-guard-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-1e4d4d1a-9497-4faf-b4af-463f3c243c7e.png",
+  "rawSha256": "092c2ef2008157bc59dcbeff36ea34da5ab833e4df9c8f2b0da7648b0ce4e095",
+  "references": [
+    "app/assets/forge/actors/bob/ready.png",
+    "app/assets/forge/actors/bob/punch-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/bob/ready.png": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+    "app/assets/forge/actors/bob/punch-mid.png": "f607a073a85cab5918ad0c6fcd2da76e401d01b55f4d165548746e56bf7ef175"
+  },
+  "prompt": "Distinct solo Paper-Fu Card Forge illustration 'Seated guard'. Seated upright low in canvas with one leg extended diagonally and the other folded beside hip; one forearm guards chest and other palm braces beside hip. No ground drawn. First input establishes this exact approved actor. Second is a material reference only. Same mature Bob, exact angular cheek and white/iris eyes, chestnut layered forelock, folded rust red gi, ivory sash, navy trousers and charcoal shoes. Whole connected body, plausible matching left and right hands. Matte angular cut cardstock and subtle grain. One static sprite, complete silhouette with generous margin, no added prop, surface, text or environmental air effects. Clean fully transparent 4:3 RGBA exterior.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:42:38.164565+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      83,
+      21,
+      1380,
+      1086
+    ],
+    "alphaBoundsAbove16": [
+      87,
+      202,
+      1276,
+      1040
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/bob--seated-guard-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

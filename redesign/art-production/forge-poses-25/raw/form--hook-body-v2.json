@@ -1,0 +1,72 @@
+{
+  "id": "ILL-FORM--hook-body",
+  "actor": "form",
+  "pose": "hook-body",
+  "name": "Short body hook",
+  "index": 25,
+  "file": "form--hook-body-v2.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/form--hook-body-v2.png",
+  "sourceReference": "app/assets/forge/actors/form/ready.png",
+  "references": [
+    "redesign/art-production/forge-poses-25/raw/form--hook-body-v1.png",
+    "app/assets/forge/actors/form/ready.png"
+  ],
+  "prompt": "Identity-preserving targeted edit for ONE Paper-Fu Card Forge transparent pose. Image 1 is the exact candidate to edit. Image 2 is the approved character identity and construction reference. Redraw only this attack gesture: his trailing open mitten at the waist becomes a closed flat simple ivory paper fist at the end of a clearly bent arm, with an air gap between the fist and body and elbow visibly set outward. The bent forearm cuts sideways across the front of the body at waist level, elbow bent roughly ninety degrees, fist beyond the silhouette. The blank oval head, angular folds, rust inserts, correct mitten-like construction and opposite guard stay. No human fingers. Retain complete full-figure cardinal framing on true transparent alpha, true faceted layered cardstock with tactile folds, original palette, existing adult body/head proportions, existing costume and face construction. Keep feet and all complete silhouette inside a landscape 4:3 canvas with breathing room. No new props, scenery, motion lines, floor or text.",
+  "mode": "edit",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "punch-mid"
+  ],
+  "dedupDifference": "Bent hooking arc rather than extended straight body punch.",
+  "version": 2,
+  "editTarget": "redesign/art-production/forge-poses-25/raw/form--hook-body-v1.png",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-2d8ede5a-8656-4bc0-8714-760157ac71f0.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/art-production/forge-poses-25/raw/form--hook-body-v1.png",
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/form/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:15:41.043264+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "f240d2f937cee62316e0a648c269e1afe4fa2a23613f5e878c2a3e71700cfdad",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      79,
+      0,
+      1392,
+      1086
+    ],
+    "nativeMargins": {
+      "left": 79,
+      "top": 0,
+      "right": 56,
+      "bottom": 0
+    },
+    "sourceEdgeAttention": true
+  }
+}

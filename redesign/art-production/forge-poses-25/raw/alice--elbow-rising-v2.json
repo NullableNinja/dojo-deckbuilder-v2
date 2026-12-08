@@ -1,0 +1,73 @@
+{
+  "id": "ILL-ALICE--elbow-rising",
+  "actor": "alice",
+  "pose": "elbow-rising",
+  "name": "Rising elbow",
+  "index": 28,
+  "file": "alice--elbow-rising-v2.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/alice--elbow-rising-v2.png",
+  "sourceReference": "app/assets/forge/actors/alice/ready.png",
+  "references": [
+    "redesign/art-production/forge-poses-25/raw/alice--elbow-rising-v1.png",
+    "app/assets/forge/actors/alice/ready.png"
+  ],
+  "prompt": "Identity-preserving targeted edit for ONE Paper-Fu Card Forge transparent pose. Image 1 is the exact candidate to edit. Image 2 is the approved character identity and construction reference. Raise the SAME active bent elbow from chest level until the tip of the elbow cuff sits at Alice's eye level and projects forward to the RIGHT of her face silhouette. The forearm doubles BACK toward her head so the fist at her ear is visually behind the elbow tip, not higher or farther forward. This silhouette is a rising elbow with shoulder flexed and fist folded toward hair. Keep the other guard low and in place. Retain complete full-figure cardinal framing on true transparent alpha, true faceted layered cardstock with tactile folds, original palette, existing adult body/head proportions, existing costume and face construction. Keep feet and all complete silhouette inside a landscape 4:3 canvas with breathing room. No new props, scenery, motion lines, floor or text.",
+  "mode": "edit",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "uppercut",
+    "block-high"
+  ],
+  "dedupDifference": "Elbow leads at face level while fist remains beside ear, unlike fist uppercut or horizontal forearm roof.",
+  "version": 2,
+  "editTarget": "redesign/art-production/forge-poses-25/raw/alice--elbow-rising-v1.png",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-60c94371-4c77-4271-bdf3-698b9c0ff453.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/art-production/forge-poses-25/raw/alice--elbow-rising-v1.png",
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/alice/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:17:04.913566+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "9e6ae7e99084b42019b0d46642bb32c75105aca0a65c4d1749a36bd84f24ef65",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      0,
+      0,
+      1408,
+      1086
+    ],
+    "nativeMargins": {
+      "left": 0,
+      "top": 0,
+      "right": 40,
+      "bottom": 0
+    },
+    "sourceEdgeAttention": true
+  }
+}

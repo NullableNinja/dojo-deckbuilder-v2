@@ -1,0 +1,49 @@
+{
+  "id": "ILL-BOB--back-kick",
+  "actorId": "ILL-BOB",
+  "actor": "bob",
+  "poseId": "back-kick",
+  "name": "Backward heel kick",
+  "description": "Torso leans forward toward screen-left while head looks toward screen-right; one leg drives straight backward to screen-right at hip height, heel leading, both hands near chest.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/bob--back-kick-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-653c8838-32e7-4a9d-be9e-27a5ed2c54a4.png",
+  "rawSha256": "b91e8d73ccecb8282a60d7bab3d65e34aa28abfeef2b10e72a1ebd6062259e60",
+  "references": [
+    "app/assets/forge/actors/bob/ready.png",
+    "app/assets/forge/actors/bob/punch-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/bob/ready.png": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+    "app/assets/forge/actors/bob/punch-mid.png": "f607a073a85cab5918ad0c6fcd2da76e401d01b55f4d165548746e56bf7ef175"
+  },
+  "prompt": "One original full-body transparent Paper-Fu Card Forge sprite, Bob pose 'back-kick'. First reference strictly anchors this exact existing actor and ready scale. Second reinforces the approved paper material and silhouette only. One full side view: shoulders and torso lean distinctly toward screen-left, face looks back over same shoulder toward screen-right. One straightened leg projects horizontally behind Bob to screen-right with heel leading and sole visible. Other leg alone supports him, both hands held near chest. Keep his adult stocky torso, angular face with white-and-iris eyes, dark side-swept layered chestnut forelock, calm expression, muted brick paper gi, cream sash, deep navy trousers and charcoal shoes. Natural continuous adult hands and joints. Tactile folded-cut-cardstock with crisp angular folds and restrained grain. One single isolated centered character, entirely inside 4:3 landscape with 5 percent transparent margins. True RGBA transparent space with no scenery, text, haze, checker, ground shadows or extra objects.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:21:18.505096+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      57,
+      17,
+      1378,
+      1070
+    ],
+    "alphaBoundsAbove16": [
+      159,
+      22,
+      1285,
+      1066
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/bob--back-kick-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

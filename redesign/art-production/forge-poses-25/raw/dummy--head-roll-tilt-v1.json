@@ -1,0 +1,49 @@
+{
+  "id": "ILL-DUMMY--head-roll-tilt",
+  "actorId": "ILL-DUMMY",
+  "actor": "dummy",
+  "poseId": "head-roll-tilt",
+  "name": "Head-stack side tilt",
+  "description": "Head rolls diagonally about forty degrees at clip while torso remains level and post upright; top corners unmistakably diagonal, face intact with two round eyes.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/dummy--head-roll-tilt-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-d972a55a-f749-4fd9-8a93-6fb683bfc145.png",
+  "rawSha256": "701d183f5477b4b8b46eea3beeeb1c87188bdf567dfc25d28e262b7128ad8c10",
+  "references": [
+    "app/assets/forge/actors/dummy/ready.png",
+    "app/assets/forge/actors/dummy/hit-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/dummy/ready.png": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+    "app/assets/forge/actors/dummy/hit-mid.png": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479"
+  },
+  "prompt": "Use case: stylized-concept. One new isolated full-body static Paper-Fu Card Forge sprite for the limbless Paper Dummy, pose head-roll-tilt. Input 1 is the exact approved identity and cardstock construction; input 2 is an established approved dummy reaction and material comparison only. Exactly the same assembled object as the approved ready pose. The square head stack rolls 40 degrees clockwise around its neck clip with noticeably diagonal corners. The closed brass clip still joins it to the flat level torso. All torso pleats remain level; post vertical and square base flat. Preserve four-part construction: square layered ivory head with two round punched black eyes and one bent red paper strip mouth, ochre accordion torso, both small brass clips, charcoal post with small red foot and slate-blue square base. This is an inanimate paper practice target and has no limbs. Authored folded cut cardstock with restrained felt grain and tactile contact shadows. Medium full view, centered, entire silhouette and both ends fully visible with clear margins, paper sprite scaled consistently to the ready reference. Four-by-three RGBA with genuine clear exterior transparency, no ground, halo, sparks, motion lines, text, scenery, decorative platform or extra actor.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:16:27.740341+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      49,
+      21,
+      1372,
+      1072
+    ],
+    "alphaBoundsAbove16": [
+      500,
+      28,
+      948,
+      1069
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/dummy--head-roll-tilt-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

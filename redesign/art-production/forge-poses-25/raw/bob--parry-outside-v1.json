@@ -1,0 +1,49 @@
+{
+  "id": "ILL-BOB--parry-outside",
+  "actorId": "ILL-BOB",
+  "actor": "bob",
+  "poseId": "parry-outside",
+  "name": "Outside high parry",
+  "description": "Lead open palm sweeps outward beside temple with vertical forearm; rear fist at chest, torso shifted slightly away, feet narrow and knees soft.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/bob--parry-outside-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-5ecf7472-ce41-428f-8cc8-563fbfb9863f.png",
+  "rawSha256": "9c19c6219ea5b0fa7a6a2049c5594b53d69a8079cf7811e5ef262028c69dd938",
+  "references": [
+    "app/assets/forge/actors/bob/ready.png",
+    "app/assets/forge/actors/bob/punch-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/bob/ready.png": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+    "app/assets/forge/actors/bob/punch-mid.png": "f607a073a85cab5918ad0c6fcd2da76e401d01b55f4d165548746e56bf7ef175"
+  },
+  "prompt": "One isolated game illustration for the Paper-Fu Card Forge, named Outside high parry. Target pose: Lead open palm sweeps outward beside temple with vertical forearm; rear fist at chest, torso shifted slightly away, feet narrow and knees soft. The first reference gives the exact actor identity and full-body proportions. The second anchors material and paper construction; do not copy its pose. Bob is the same adult with swept layered chestnut hair, angular cheek and iris-white eyes, folded rust jacket, tied ivory sash, navy trousers and charcoal shoes. Preserve coordinated connected limbs, natural wrist-to-hand transitions and the exact outfit. Same tactile matte layered cut cardstock and restrained grain. Depict this clear distinct static pose from a three-quarter angle as appropriate for the brief. Show the complete sprite centered inside the wide landscape canvas with transparent margin all around, no backdrop, edge haze, floor, lettering, motion streaks, checkerboard or added objects. True transparent RGBA artwork.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:35:05.615093+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      67,
+      15,
+      1404,
+      1086
+    ],
+    "alphaBoundsAbove16": [
+      384,
+      18,
+      992,
+      1071
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/bob--parry-outside-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

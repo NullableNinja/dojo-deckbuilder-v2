@@ -1,0 +1,49 @@
+{
+  "id": "ILL-DUMMY--head-corner-buckle",
+  "actorId": "ILL-DUMMY",
+  "actor": "dummy",
+  "poseId": "head-corner-buckle",
+  "name": "Buckled head corner",
+  "description": "One upper corner of attached head paper stack folds gently inward; face sheet stays broadly square with intact two round holes and bent red mouth, torso steady.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/dummy--head-corner-buckle-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-082d2c17-44ae-4af2-9766-3d755fc39683.png",
+  "rawSha256": "73ef51aec91894b508c1a003c14b72bd5e9f1f4fbcf1894ca36d633ae368615b",
+  "references": [
+    "app/assets/forge/actors/dummy/ready.png",
+    "app/assets/forge/actors/dummy/hit-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/dummy/ready.png": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+    "app/assets/forge/actors/dummy/hit-mid.png": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479"
+  },
+  "prompt": "Use case: stylized-concept. One new isolated full-body static Paper-Fu Card Forge sprite for the limbless Paper Dummy, pose head-corner-buckle. Input 1 is the exact approved identity and cardstock construction; input 2 is an established approved dummy reaction and material comparison only. Exactly the same assembled upright object as the approved ready pose. Fold only the upper right corner of the head's paper stack inward into one clearly visible dog-eared paper crease. The face remains square with two round black eyes and the bent red strip mouth undisturbed, torso pleats horizontal and post straight. Preserve four-part construction: square layered ivory head with two round punched black eyes and one bent red paper strip mouth, ochre accordion torso, both small brass clips, charcoal post with small red foot and slate-blue square base. This is an inanimate paper practice target and has no limbs. Authored folded cut cardstock with restrained felt grain and tactile contact shadows. Medium full view, centered, entire silhouette and both ends fully visible with clear margins, paper sprite scaled consistently to the ready reference. Four-by-three RGBA with genuine clear exterior transparency, no ground, halo, sparks, motion lines, text, scenery, decorative platform or extra actor.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:16:28.314963+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      81,
+      35,
+      1283,
+      1086
+    ],
+    "alphaBoundsAbove16": [
+      497,
+      42,
+      902,
+      1076
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/dummy--head-corner-buckle-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ILL-BOB--shoulder-check",
+  "actorId": "ILL-BOB",
+  "actor": "bob",
+  "poseId": "shoulder-check",
+  "name": "Shoulder check",
+  "description": "Short advancing crouch with one shoulder projecting toward screen-right, head safely tilted behind shoulder, both fists chambered tight at ribs; no arm extended.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/bob--shoulder-check-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-ab262a28-7924-461a-9ae6-870bac4d323c.png",
+  "rawSha256": "4396d6f5daa770e9d9a8d54ab629a1899741b2e6fae26b1b018339db855d54ab",
+  "references": [
+    "app/assets/forge/actors/bob/ready.png",
+    "app/assets/forge/actors/bob/punch-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/bob/ready.png": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+    "app/assets/forge/actors/bob/punch-mid.png": "f607a073a85cab5918ad0c6fcd2da76e401d01b55f4d165548746e56bf7ef175"
+  },
+  "prompt": "One isolated game illustration for the Paper-Fu Card Forge, named Shoulder check. Target pose: Short advancing crouch with one shoulder projecting toward screen-right, head safely tilted behind shoulder, both fists chambered tight at ribs; no arm extended. The first reference gives the exact actor identity and full-body proportions. The second anchors material and paper construction; do not copy its pose. Bob is the same adult with swept layered chestnut hair, angular cheek and iris-white eyes, folded rust jacket, tied ivory sash, navy trousers and charcoal shoes. Preserve coordinated connected limbs, natural wrist-to-hand transitions and the exact outfit. Same tactile matte layered cut cardstock and restrained grain. Depict this clear distinct static pose from a three-quarter angle as appropriate for the brief. Show the complete sprite centered inside the wide landscape canvas with transparent margin all around, no backdrop, edge haze, floor, lettering, motion streaks, checkerboard or added objects. True transparent RGBA artwork.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:35:08.300706+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      0,
+      37,
+      1434,
+      1062
+    ],
+    "alphaBoundsAbove16": [
+      262,
+      43,
+      1094,
+      1052
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/bob--shoulder-check-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

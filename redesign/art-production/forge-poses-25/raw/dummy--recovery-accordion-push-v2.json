@@ -1,0 +1,49 @@
+{
+  "id": "ILL-DUMMY--recovery-accordion-push",
+  "actorId": "ILL-DUMMY",
+  "actor": "dummy",
+  "poseId": "recovery-accordion-push",
+  "name": "Accordion recovery push",
+  "description": "Square base flat, post nearly vertical, compressed lower pleats expand upward while upper torso remains diagonally lowered, head rises with top clip. No hands.",
+  "version": 2,
+  "file": "redesign/art-production/forge-poses-25/raw/dummy--recovery-accordion-push-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-e3d89192-74c2-42e1-a83d-5559b9bbe75e.png",
+  "rawSha256": "c55b23c33b7b8d254ca00e93fcf92f93ea8381d27fcc4bb2f11a883d4582b26a",
+  "references": [
+    "redesign/art-production/forge-poses-25/raw/dummy--recovery-accordion-push-v1.png",
+    "app/assets/forge/actors/dummy/ready.png"
+  ],
+  "referenceSha256": {
+    "redesign/art-production/forge-poses-25/raw/dummy--recovery-accordion-push-v1.png": "e77d160effd75b71bfe38c34b299ac1f2bcfd537f71bd3d0e9170f6c56a47b8c",
+    "app/assets/forge/actors/dummy/ready.png": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5"
+  },
+  "prompt": "Edit image 1 as one distinct Paper-Fu dummy recovery pose. Keep its base flat and post vertical. Open and extend the lower two ochre accordion pleats upward and diagonally about twice their current height with wide visible zigzag gaps. The upper two pleats remain visibly compressed in a squat cluster, slanted down toward the opposite side. This uneven torso bend and separation must be clearly different from the standard straight evenly folded ready dummy in image 2. Upper clip and square head stay attached, rising and angled a little. Keep exactly the original limbless construction, layered square ivory face with two round punched eyes and red bent strip, both brass clips, small square slate base and charcoal post. True transparent 4:3 background and no backdrop, extra folds, visual indicators, arms, legs, floor or shadow.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:51:48.088790+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      25,
+      0,
+      1420,
+      1073
+    ],
+    "alphaBoundsAbove16": [
+      487,
+      6,
+      960,
+      1063
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/dummy--recovery-accordion-push-v2-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

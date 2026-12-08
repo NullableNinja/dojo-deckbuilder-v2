@@ -1,0 +1,71 @@
+{
+  "id": "ILL-BOB--hook-body",
+  "actor": "bob",
+  "pose": "hook-body",
+  "name": "Short body hook",
+  "index": 25,
+  "file": "bob--hook-body-v2.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/bob--hook-body-v2.png",
+  "sourceReference": "app/assets/forge/actors/bob/ready.png",
+  "references": [
+    "redesign/art-production/forge-poses-25/raw/bob--hook-body-v1.png",
+    "app/assets/forge/actors/bob/ready.png"
+  ],
+  "mode": "edit",
+  "version": 2,
+  "editTarget": "redesign/art-production/forge-poses-25/raw/bob--hook-body-v1.png",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "punch-mid"
+  ],
+  "dedupDifference": "Bent hooking arc rather than extended straight body punch.",
+  "prompt": "Edit Image 1, the exact Bob side guard Card Forge pose. Image 2 is the approved solo Bob character reference. Make a precise correction to his existing LOW CLOSED FIST and its attached arm. This active fist must no longer rest at the belt. Swing the elbow visibly OUT away from ribcage, keeping a sharply bent arm at about ninety degrees and its forearm at lower-rib height. The closed fist is passing diagonally inward and reaches across in front of the belly, several inches clear of the torso, with a clearly visible transparent gap between the moving fist and his red gi. Turn that shoulder slightly forward to support it and keep the opposite hand near the cheek at high guard. Preserve EXACT Bob adult face identity, costume, slightly broad proportions, angular mat paper and felt, connected hands and wrists, legs and shoes and pose scale. One complete figure with two arms and two legs, all visible on clear margin landscape 4:3 genuinely transparent RGBA. No other actors, scenery, text, trails, floor or symbols.",
+  "status": "Candidate raw saved",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-8a297242-d3b5-4be3-9119-d1b45037bfae.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/art-production/forge-poses-25/raw/bob--hook-body-v1.png",
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/bob/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:46:12.503570+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "c1fe037a56f3fce5f1c1214cfb52517b25025c406aa64897a9eca92a61c75082",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      33,
+      22,
+      1428,
+      1070
+    ],
+    "nativeMargins": {
+      "left": 33,
+      "top": 22,
+      "right": 20,
+      "bottom": 16
+    },
+    "sourceEdgeAttention": true
+  }
+}

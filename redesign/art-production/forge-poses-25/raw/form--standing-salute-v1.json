@@ -1,0 +1,69 @@
+{
+  "id": "ILL-FORM--standing-salute",
+  "actor": "form",
+  "pose": "standing-salute",
+  "name": "Standing martial salute",
+  "index": 43,
+  "file": "form--standing-salute-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/form--standing-salute-v1.png",
+  "sourceReference": "app/assets/forge/actors/form/ready.png",
+  "references": [
+    "app/assets/forge/actors/form/ready.png"
+  ],
+  "prompt": "Make a single full-figure transparent RGBA Paper-Fu Card Forge sprite, using Image 1 to preserve exact Formless material and identity. Featureless ivory oval head, pale-gray articulated layered cardstock with rust only at thin hinge inserts, ivory two-lobed solid paper mitts with no separate digits, folded ivory flat feet. Maintain adult head-body proportion and exact light neutral colors. Pose: Stand tall with feet together, one fist gently covered by the other open palm at sternum, elbows relaxed, restrained calm expression, facing right three-quarter. Cover one closed simple oval mitt with the other open flat thumb-lobed mitt across sternum; keep both clearly attached. Feet together and body relaxed. Show only one connected figure with two arms and two legs. Crisp angular folded-cardstock material with local crease shadows and restrained paper grain. Landscape 4:3 with generous actual clear-alpha space above head and below both feet. Keep natural existing figure scale, so seated or rolled pose uses less vertical space. No backdrop, floor, extra figures, overlays, shadows outside the figure, or text. This silhouette is distinct from focus and ready.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "focus",
+    "ready"
+  ],
+  "dedupDifference": "Upright feet-together salute, not kneeling focus or broad combat guard.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-6f86669c-4f85-42d1-8805-519d4d138d03.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/form/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:31:37.771777+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "d65ebe9a174ece415f2906c2180c6001934e7276bf2f0715ee3fb717271d15c5",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      39,
+      21,
+      1404,
+      1062
+    ],
+    "nativeMargins": {
+      "left": 39,
+      "top": 21,
+      "right": 44,
+      "bottom": 24
+    },
+    "sourceEdgeAttention": false
+  }
+}

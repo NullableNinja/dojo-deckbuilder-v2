@@ -1,0 +1,49 @@
+{
+  "id": "ILL-DUMMY--folded-flat-sprawl",
+  "actorId": "ILL-DUMMY",
+  "actor": "dummy",
+  "poseId": "folded-flat-sprawl",
+  "name": "Zigzag sprawl",
+  "description": "Complete attached head/torso/post/base rest in a low zigzag across canvas, torso pleats partly unfolded sideways and post bent into two angles. No separate debris or floor.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/dummy--folded-flat-sprawl-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-691491a5-3100-4b88-a75e-302b74f53ee6.png",
+  "rawSha256": "36c50808335aa9d1e0d238cf7d87417ff2a5b9f9b730e8410e4b78f8b59730c6",
+  "references": [
+    "app/assets/forge/actors/dummy/ready.png",
+    "app/assets/forge/actors/dummy/hit-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/dummy/ready.png": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+    "app/assets/forge/actors/dummy/hit-mid.png": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479"
+  },
+  "prompt": "Distinct solo Paper-Fu Card Forge illustration 'Zigzag sprawl'. Complete attached head/torso/post/base rest in a low zigzag across canvas, torso pleats partly unfolded sideways and post bent into two angles. No separate debris or floor. First input establishes this exact approved actor. Second is a material reference only. Same limbless inanimate paper target, with layered square ivory head, two round punched eyes and bent red paper strip mouth, two brass clips, ochre accordion torso, charcoal post with red socket and small square blue base. All original components remain intact and attached. Matte angular cut cardstock and subtle grain. One static sprite, complete silhouette with generous margin, no added prop, surface, text or environmental air effects. Clean fully transparent 4:3 RGBA exterior.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:42:40.854496+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      0,
+      0,
+      1426,
+      1062
+    ],
+    "alphaBoundsAbove16": [
+      137,
+      96,
+      1355,
+      1027
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/dummy--folded-flat-sprawl-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

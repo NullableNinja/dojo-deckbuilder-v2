@@ -1,0 +1,49 @@
+{
+  "id": "ILL-BOB--elbow-rising",
+  "actorId": "ILL-BOB",
+  "actor": "bob",
+  "poseId": "elbow-rising",
+  "name": "Rising elbow",
+  "description": "One elbow rises vertically before the face with fist folded beside same-side ear, other hand guards ribs; chin visible beside upper arm.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-rising-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-df045101-b7b7-478a-b60c-c8c5d72afead.png",
+  "rawSha256": "4dde18f65ad2639fada98874f137b8a62959ede68f0b1f7246c4be9a52bc2766",
+  "references": [
+    "app/assets/forge/actors/bob/ready.png",
+    "app/assets/forge/actors/bob/punch-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/bob/ready.png": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+    "app/assets/forge/actors/bob/punch-mid.png": "f607a073a85cab5918ad0c6fcd2da76e401d01b55f4d165548746e56bf7ef175"
+  },
+  "prompt": "Use case: stylized-concept. One new isolated full-body static Paper-Fu Card Forge sprite for Bob, pose elbow-rising. Input 1 is the exact approved identity and cardstock construction; input 2 is an established approved Bob body scale and layering comparison only. One bent elbow rises vertically directly in front of him; the fist of the same arm stays folded right beside the same-side ear. The opposite hand guards his ribs, chin visible beside upper arm, staggered feet keep one balanced static pose. Keep Bob's exact approved adult broad proportions, angular cheek and brow, swept layered brown forelock, iris-white eyes, ochre skin, russet folded gi, ivory tied sash, navy trousers and charcoal shoes. Two connected hands, two feet and a neutral natural wrist on each hand. Authored folded cut cardstock with restrained felt grain and tactile contact shadows. Medium full view, centered, entire silhouette and both ends fully visible with clear margins, paper sprite scaled consistently to the ready reference. Four-by-three RGBA with genuine clear exterior transparency, no ground, halo, sparks, motion lines, text, scenery, decorative platform or extra actor.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:16:26.888044+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      51,
+      0,
+      1418,
+      1086
+    ],
+    "alphaBoundsAbove16": [
+      341,
+      9,
+      1091,
+      1086
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/bob--elbow-rising-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

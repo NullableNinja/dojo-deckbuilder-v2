@@ -1,0 +1,69 @@
+{
+  "id": "ILL-ALICE--parry-inside",
+  "actor": "alice",
+  "pose": "parry-inside",
+  "name": "Inside body parry",
+  "index": 36,
+  "file": "alice--parry-inside-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/alice--parry-inside-v1.png",
+  "sourceReference": "app/assets/forge/actors/alice/ready.png",
+  "references": [
+    "app/assets/forge/actors/alice/ready.png"
+  ],
+  "prompt": "Make one reusable transparent RGBA Paper-Fu Card Forge standalone sprite of warm medium-brown Alice, high dark curly puff, white/brown iris eyes, ivory and teal origami gi, red sash, charcoal slip-ons. Image 1 is the approved identity and costume reference; change only the body's pose and perspective as directed. One open palm sweeps across own lower ribs with forearm horizontal; other hand at cheek; upright short stance with visible gap between arms. Show the active open hand sweeping diagonally CROSSBODY from its attached near shoulder across to the far side of the chest. The elbow sits at ribs, and the other hand is still at the near shoulder. Crisp cut-and-fold angular cardstock with restrained felt grain and local shadows. Match adult head-to-body dimensions and physical color/material of the approved reference. Draw two anatomically connected arms and two legs. Preserve plausible wrists, thumbs and fingers for Alice, or original two-lobed simplified paper mitts for Formless. Single whole character on a 4:3 landscape canvas. Set it safely inside the canvas with at least twice the reference's head and feet margins, and preserve natural scale for crouched poses. Keep a genuinely alpha-transparent space all around and between limbs. No floor shadow, extra scene, characters, text, glow, border, or imitation checkerboard. Pose must differ meaningfully from block-mid and block-low.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "block-mid",
+    "block-low"
+  ],
+  "dedupDifference": "Single open cross-body parry at ribs, not crossed fists or downward thigh block.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-5e870b71-445d-4948-8737-34420f6de717.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/alice/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:19:21.104792+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "d0823751a7a395059dfb0cf066b991cc332492940be992a9a16cd924ee969259",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      0,
+      0,
+      1420,
+      1052
+    ],
+    "nativeMargins": {
+      "left": 0,
+      "top": 0,
+      "right": 28,
+      "bottom": 34
+    },
+    "sourceEdgeAttention": true
+  }
+}

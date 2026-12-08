@@ -1,0 +1,49 @@
+{
+  "id": "ILL-DUMMY--diagonal-tip",
+  "actorId": "ILL-DUMMY",
+  "actor": "dummy",
+  "poseId": "diagonal-tip",
+  "name": "Diagonal tipping target",
+  "description": "Entire straight dummy tilts steeply about fifty-five degrees across canvas around one base edge, head high to one side, no bowed post.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/dummy--diagonal-tip-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-3b5f16ce-d4a8-4ba7-909a-04bf956307a7.png",
+  "rawSha256": "609a8f6f33607e9faf680d4d5c9340b0c32fc1fd42f103f90acf64512c4554ee",
+  "references": [
+    "app/assets/forge/actors/dummy/ready.png",
+    "app/assets/forge/actors/dummy/hit-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/dummy/ready.png": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+    "app/assets/forge/actors/dummy/hit-mid.png": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479"
+  },
+  "prompt": "One isolated game illustration for the Paper-Fu Card Forge, named Diagonal tipping target. Target pose: Entire straight dummy tilts steeply about fifty-five degrees across canvas around one base edge, head high to one side, no bowed post. The first reference gives the exact actor identity and full-body proportions. The second anchors material and paper construction; do not copy its pose. The inanimate training dummy has one square layered ivory head, exactly two black round punched eyes and its bent rust-red paper strip mouth, two brass clips, ochre accordion-fold body, charcoal paper post and square slate-blue base with red socket. Preserve all components, full intact connections, and its limbless construction. Same tactile matte layered cut cardstock and restrained grain. Depict this clear distinct static pose from a three-quarter angle as appropriate for the brief. Show the complete sprite centered inside the wide landscape canvas with transparent margin all around, no backdrop, edge haze, floor, lettering, motion streaks, checkerboard or added objects. True transparent RGBA artwork.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:35:11.857283+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      65,
+      35,
+      1408,
+      1086
+    ],
+    "alphaBoundsAbove16": [
+      352,
+      40,
+      1247,
+      1074
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/dummy--diagonal-tip-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

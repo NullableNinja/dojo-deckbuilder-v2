@@ -1,3 +1,13 @@
+## Final Forge package
+
+The 100 new poses passed exact-file independent visual review and shipped as individual transparent 1536 × 1152 PNG and lossless WebP pairs. Alice, Bob and Formless now have 45 poses each. The paper dummy has 37 limbless reactions and poses. All 72 original PNG and WebP pairs passed a byte-hash comparison.
+
+The actor manifest lists the combined 768 × 576 tile atlases and the separately downloadable extension ZIPs. All extension archives passed CRC and size checks. The preview exercised a new pose and a second actor at 390 and 1440 pixels in both themes. The underlying 115 versioned raw candidates, including revised versions, retain their individual prompts and hashes in \`raw/\`.
+
+See \`production.json\` for exact candidate lineage and \`../reviews/forge-extra-08/results.json\` for each independent decision.
+
+Previous checkpoint follows.
+
 # Forge pose handoff
 
 Checkpoint captured 2026-12-08T00:03:11+00:00 in `D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7`.
@@ -37,3 +47,4 @@ Saved **28 of 100 planned pose IDs** across **29 raw PNG versions**. **15 pose I
 - Verified all 72 original poses against their saved PNG and WebP hashes, along with the three global Forge source files.
 - Every counted raw has a matching SHA-256, prompt sidecar, and light, dark, and paired proof files.
 - Generation and new review requests were stopped for handoff. No commits or deployments were made.
+- Stop requests were sent to all producer chats. Alice and Formless acknowledgements were pending when this checkpoint was closed. No finished unsaved producer images were found.

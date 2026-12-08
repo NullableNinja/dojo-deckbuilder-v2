@@ -1,0 +1,49 @@
+{
+  "id": "ILL-DUMMY--torso-corkscrew",
+  "actorId": "ILL-DUMMY",
+  "actor": "dummy",
+  "poseId": "torso-corkscrew",
+  "name": "Corkscrew torso compression",
+  "description": "Successive torso pleats rotate progressively into a compact corkscrew around post axis, front head readable and base planted; no added spring.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/dummy--torso-corkscrew-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-1d04e0e9-6ccf-4bc2-b6a5-594c6253eb40.png",
+  "rawSha256": "4d48b91c5fe53e56cf2d84f4324d6bf90892dfae2f084b0ae46b640a5f96009e",
+  "references": [
+    "app/assets/forge/actors/dummy/ready.png",
+    "app/assets/forge/actors/dummy/hit-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/dummy/ready.png": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+    "app/assets/forge/actors/dummy/hit-mid.png": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479"
+  },
+  "prompt": "One original full-body transparent Paper-Fu Card Forge sprite, the paper practice dummy pose 'torso-corkscrew'. First reference strictly anchors this exact existing actor and ready scale. Second reinforces the approved paper material and silhouette only. Whole practice object plants its square base. The four torso folds progressively turn clockwise on the vertical axis, so they form a compressed twisted accordion corkscrew of folded cardstock. Attached head still reads clearly and faces predominantly forward. Original brass clips and charcoal post, no external spring. Maintain the inanimate limbless original construction: ivory square layered head with exactly two dark circular punched eyes and one red bent strip mouth, two brass clips, ochre accordion folds, narrow charcoal paper post, red foot and small slate-blue square base. Tactile folded-cut-cardstock with crisp angular folds and restrained grain. One single isolated centered character, entirely inside 4:3 landscape with 5 percent transparent margins. True RGBA transparent space with no scenery, text, haze, checker, ground shadows or extra objects.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:21:20.445829+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      0,
+      27,
+      1362,
+      1068
+    ],
+    "alphaBoundsAbove16": [
+      501,
+      43,
+      895,
+      1064
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/dummy--torso-corkscrew-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

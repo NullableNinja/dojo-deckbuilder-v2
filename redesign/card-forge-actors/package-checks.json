@@ -7,8 +7,8 @@
     "extensions": [
       {
         "file": "redesign/card-forge-actors/packs/alice-sprite-extension-01.zip",
-        "sprites": 8,
-        "bytes": 9823013,
+        "sprites": 25,
+        "bytes": 28608358,
         "crc": "passed"
       }
     ]
@@ -21,8 +21,8 @@
     "extensions": [
       {
         "file": "redesign/card-forge-actors/packs/bob-sprite-extension-01.zip",
-        "sprites": 7,
-        "bytes": 12317789,
+        "sprites": 25,
+        "bytes": 42523858,
         "crc": "passed"
       }
     ]
@@ -35,8 +35,8 @@
     "extensions": [
       {
         "file": "redesign/card-forge-actors/packs/form-sprite-extension-01.zip",
-        "sprites": 5,
-        "bytes": 5299514,
+        "sprites": 25,
+        "bytes": 23654060,
         "crc": "passed"
       }
     ]
@@ -49,8 +49,8 @@
     "extensions": [
       {
         "file": "redesign/card-forge-actors/packs/dummy-sprite-extension-01.zip",
-        "sprites": 8,
-        "bytes": 8212314,
+        "sprites": 25,
+        "bytes": 30357498,
         "crc": "passed"
       }
     ]

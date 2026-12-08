@@ -1,0 +1,68 @@
+{
+  "id": "ILL-FORM--pivot-rear-guard",
+  "actor": "form",
+  "pose": "pivot-rear-guard",
+  "name": "Rear-quarter pivot guard",
+  "index": 39,
+  "file": "form--pivot-rear-guard-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/form--pivot-rear-guard-v1.png",
+  "sourceReference": "app/assets/forge/actors/form/ready.png",
+  "references": [
+    "app/assets/forge/actors/form/ready.png"
+  ],
+  "prompt": "Make a single full-figure transparent RGBA Paper-Fu Card Forge sprite, using Image 1 to preserve exact Formless material and identity. Featureless ivory oval head, pale-gray articulated layered cardstock with rust only at thin hinge inserts, ivory two-lobed solid paper mitts with no separate digits, folded ivory flat feet. Maintain adult head-body proportion and exact light neutral colors. Pose: Three-quarter back view, head turns toward screen-right over shoulder; feet pivoted, both fists guard, same costume back folds and face profile visible. Rear-three-quarter body, show layered back plates. Blank oval head rotated backward over shoulder. Show only one connected figure with two arms and two legs. Crisp angular folded-cardstock material with local crease shadows and restrained paper grain. Landscape 4:3 with generous actual clear-alpha space above head and below both feet. Keep natural existing figure scale, so seated or rolled pose uses less vertical space. No backdrop, floor, extra figures, overlays, shadows outside the figure, or text. This silhouette is distinct from ready.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "ready"
+  ],
+  "dedupDifference": "New rear-quarter camera/body orientation, not horizontal flip of ready.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-8a352f11-7414-4751-8306-555ff824fd0c.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/form/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:29:55.130141+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "61418877e3c0ae7fe4d5cb3936cf7b1752c92ef2b27a203c7798085c2af7e267",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      41,
+      19,
+      1426,
+      1044
+    ],
+    "nativeMargins": {
+      "left": 41,
+      "top": 19,
+      "right": 22,
+      "bottom": 42
+    },
+    "sourceEdgeAttention": true
+  }
+}

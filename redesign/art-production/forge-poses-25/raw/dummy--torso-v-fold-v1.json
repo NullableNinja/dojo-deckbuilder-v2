@@ -1,0 +1,49 @@
+{
+  "id": "ILL-DUMMY--torso-v-fold",
+  "actorId": "ILL-DUMMY",
+  "actor": "dummy",
+  "poseId": "torso-v-fold",
+  "name": "Deep V torso fold",
+  "description": "Torso forms one broad sideways V at its middle, upper and lower accordion halves intact on opposite angles, head connected. Post only gently flexes.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/dummy--torso-v-fold-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-e1e16b34-1b76-4143-8900-6b7621e38b7e.png",
+  "rawSha256": "c138141cb625db49ed6fcd84041cf59bf18cf6545cc5d201acebec525dc5f5d2",
+  "references": [
+    "app/assets/forge/actors/dummy/ready.png",
+    "app/assets/forge/actors/dummy/hit-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/dummy/ready.png": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+    "app/assets/forge/actors/dummy/hit-mid.png": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479"
+  },
+  "prompt": "One original full-body transparent Paper-Fu Card Forge sprite, the paper practice dummy pose 'torso-v-fold'. First reference strictly anchors this exact existing actor and ready scale. Second reinforces the approved paper material and silhouette only. Head and both brass fasteners remain attached. Upper and lower halves of the accordion body bend in opposite directions into a large obvious V at the middle, creating one strong sideways kink. The support post flexes only slightly and base remains completely visible. Maintain the inanimate limbless original construction: ivory square layered head with exactly two dark circular punched eyes and one red bent strip mouth, two brass clips, ochre accordion folds, narrow charcoal paper post, red foot and small slate-blue square base. Tactile folded-cut-cardstock with crisp angular folds and restrained grain. One single isolated centered character, entirely inside 4:3 landscape with 5 percent transparent margins. True RGBA transparent space with no scenery, text, haze, checker, ground shadows or extra objects.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:21:21.713244+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      49,
+      9,
+      1426,
+      1062
+    ],
+    "alphaBoundsAbove16": [
+      494,
+      36,
+      979,
+      1046
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/dummy--torso-v-fold-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "ILL-ALICE--standing-salute",
+  "actor": "alice",
+  "pose": "standing-salute",
+  "name": "Standing martial salute",
+  "index": 43,
+  "file": "alice--standing-salute-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/alice--standing-salute-v1.png",
+  "sourceReference": "app/assets/forge/actors/alice/ready.png",
+  "references": [
+    "app/assets/forge/actors/alice/ready.png"
+  ],
+  "prompt": "Single full-figure transparent RGBA game sprite, Paper-Fu Card Forge. Image 1 is the approved identity/material reference. Precisely match its adult proportions, material, hue, and costume shape for warm medium-brown Alice, high dark curly puff, white/brown iris eyes, ivory and teal origami gi, red sash, charcoal slip-ons. Stand tall with feet together, one fist gently covered by the other open palm at sternum, elbows relaxed, restrained calm expression, facing right three-quarter. Feet together, few centimeters of gap for visible shoe silhouettes. Right closed fist at middle of sternum with left open palm gently supported against it. Both hands visible and plausible, shoulders relaxed, elbows angled naturally down. Two arms and two legs, anatomically credible linked limbs and wrists, faithful hands. Tactile layered cut cardstock with lightly rough felt grain and hard crease shadows only inside figure. Landscape 4:3, isolated character, generous true transparent space around full body, no cropping, no backdrop or floor, props, text, shadows outside actor, particles, light effects, or fake checkerboard. Preserve actor's natural body units so physically shorter poses remain lower on canvas. This pose must be distinct from focus and ready.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "focus",
+    "ready"
+  ],
+  "dedupDifference": "Upright feet-together salute, not kneeling focus or broad combat guard.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-8ae51cb1-b785-418a-95c5-2d080d733710.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/alice/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:25:25.976791+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "62d94cf2dad99a592fe2c6d6bc1a3357edb1cd7b06c2bd2af1b287db4d9f73ba",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      39,
+      0,
+      1416,
+      1073
+    ],
+    "nativeMargins": {
+      "left": 39,
+      "top": 0,
+      "right": 32,
+      "bottom": 13
+    },
+    "sourceEdgeAttention": true
+  }
+}

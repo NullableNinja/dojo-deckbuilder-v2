@@ -1,0 +1,49 @@
+{
+  "id": "ILL-DUMMY--fallen-face-down-quarter",
+  "actorId": "ILL-DUMMY",
+  "actor": "dummy",
+  "poseId": "fallen-face-down-quarter",
+  "name": "Front-quarter topple",
+  "description": "Entire intact dummy lies diagonally low with front face turned partly downward but both round eyes visible in three-quarter view; base raised edge-on behind post.",
+  "version": 2,
+  "file": "redesign/art-production/forge-poses-25/raw/dummy--fallen-face-down-quarter-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-719242fa-4ad0-45a7-9475-6febabc97239.png",
+  "rawSha256": "161bd8205d1b235c54e6ab8d40b1595322182e49778b007e40a8dacadb7ce38f",
+  "references": [
+    "redesign/art-production/forge-poses-25/raw/dummy--fallen-face-down-quarter-v1.png",
+    "app/assets/forge/actors/dummy/ready.png"
+  ],
+  "referenceSha256": {
+    "redesign/art-production/forge-poses-25/raw/dummy--fallen-face-down-quarter-v1.png": "ee8d02fd03edda4c7683bd4d2163b95283b85f5a0b8977938f19965118e89537",
+    "app/assets/forge/actors/dummy/ready.png": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5"
+  },
+  "prompt": "Reference-preserving edit for the Paper-Fu Card Forge. Use image 1 as the exact intact diagonally fallen inanimate paper dummy. Rotate its head and accordion torso together around the long body axis so the ivory face tips down and away from camera by about sixty degrees. Make the thick layered side edges and back of the head dominate; the face is a small foreshortened sliver in a front-quarter view, with both tiny round punched eyes and the bent strip still discernible in perspective. Do not show a broad square face looking up. Keep the angled raised, edge-on square base, attached post, both brass clips and ochre accordion folds. Exact approved construction from reference 2. Full landscape frame, all physical parts intact, generous empty clear alpha, no floor, arms, legs, debris or glow.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:49:05.733018+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      0,
+      35,
+      1418,
+      1086
+    ],
+    "alphaBoundsAbove16": [
+      152,
+      61,
+      1315,
+      1038
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/dummy--fallen-face-down-quarter-v2-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

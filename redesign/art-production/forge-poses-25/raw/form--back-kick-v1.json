@@ -1,0 +1,68 @@
+{
+  "id": "ILL-FORM--back-kick",
+  "actor": "form",
+  "pose": "back-kick",
+  "name": "Backward heel kick",
+  "index": 31,
+  "file": "form--back-kick-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/form--back-kick-v1.png",
+  "sourceReference": "app/assets/forge/actors/form/ready.png",
+  "references": [
+    "app/assets/forge/actors/form/ready.png"
+  ],
+  "prompt": "Make one reusable transparent RGBA Paper-Fu Card Forge standalone sprite of Formless, the exact oval blank ivory face, pale-gray articulated layered cardstock with rust-colored paper hinges, thick ivory mitten hands and folded ivory feet. Zero facial features or clothes. Image 1 is the approved identity and costume reference; change only the body's pose and perspective as directed. Torso leans forward toward screen-left while head looks toward screen-right; one leg drives straight backward to screen-right at hip height, heel leading, both hands near chest. Most of the upper back faces us, then look back in a distinct over-the-shoulder pose. Hip and heel extend horizontally behind it. Remain recognizably the origami actor. Crisp cut-and-fold angular cardstock with restrained felt grain and local shadows. Match adult head-to-body dimensions and physical color/material of the approved reference. Draw two anatomically connected arms and two legs. Preserve plausible wrists, thumbs and fingers for Alice, or original two-lobed simplified paper mitts for Formless. Single whole character on a 4:3 landscape canvas. Set it safely inside the canvas with at least twice the reference's head and feet margins, and preserve natural scale for crouched poses. Keep a genuinely alpha-transparent space all around and between limbs. No floor shadow, extra scene, characters, text, glow, border, or imitation checkerboard. Pose must differ meaningfully from kick-side.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "kick-side"
+  ],
+  "dedupDifference": "Back-facing hip line and forward torso hinge distinguish from side-on high kick.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-5d3a6ebc-bf1e-4d51-8882-2cb06f24d097.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/form/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:18:55.623087+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "c4273c953347d8df12bb8190137ff73dd42c5ff5c133afafc5aacad269d0ecf5",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      23,
+      19,
+      1432,
+      1086
+    ],
+    "nativeMargins": {
+      "left": 23,
+      "top": 19,
+      "right": 16,
+      "bottom": 0
+    },
+    "sourceEdgeAttention": true
+  }
+}

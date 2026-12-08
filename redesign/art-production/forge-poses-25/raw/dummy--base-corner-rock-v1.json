@@ -1,0 +1,49 @@
+{
+  "id": "ILL-DUMMY--base-corner-rock",
+  "actorId": "ILL-DUMMY",
+  "actor": "dummy",
+  "poseId": "base-corner-rock",
+  "name": "Corner-balanced stand",
+  "description": "Head, torso and post remain straight as original square base rocks onto one corner at a shallow diagonal. No S curve or motion lines.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/dummy--base-corner-rock-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-ad0d56f8-eea9-44b9-837a-c074319fd2c9.png",
+  "rawSha256": "6b2e1ed37d6d1695decfe7bc24119c1426c7646c0ad4a3b51f23385117f06695",
+  "references": [
+    "app/assets/forge/actors/dummy/ready.png",
+    "app/assets/forge/actors/dummy/hit-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/dummy/ready.png": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+    "app/assets/forge/actors/dummy/hit-mid.png": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479"
+  },
+  "prompt": "One original full-body transparent Paper-Fu Card Forge sprite, the paper practice dummy pose 'base-corner-rock'. First reference strictly anchors this exact existing actor and ready scale. Second reinforces the approved paper material and silhouette only. Keep the rigid head, torso folds and rectangular post aligned in one straight shape. Tilt the entire assembled dummy as a rigid object fifteen degrees to the right, resting visually on a single corner of its original slate-blue square base with the other base corners visibly raised. No floor or speed marks. Maintain the inanimate limbless original construction: ivory square layered head with exactly two dark circular punched eyes and one red bent strip mouth, two brass clips, ochre accordion folds, narrow charcoal paper post, red foot and small slate-blue square base. Tactile folded-cut-cardstock with crisp angular folds and restrained grain. One single isolated centered character, entirely inside 4:3 landscape with 5 percent transparent margins. True RGBA transparent space with no scenery, text, haze, checker, ground shadows or extra objects.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:21:22.269150+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      21,
+      23,
+      1418,
+      1071
+    ],
+    "alphaBoundsAbove16": [
+      428,
+      39,
+      1001,
+      1068
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/dummy--base-corner-rock-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

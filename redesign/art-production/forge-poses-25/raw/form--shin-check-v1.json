@@ -1,0 +1,69 @@
+{
+  "id": "ILL-FORM--shin-check",
+  "actor": "form",
+  "pose": "shin-check",
+  "name": "Controlled shin check",
+  "index": 32,
+  "file": "form--shin-check-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/form--shin-check-v1.png",
+  "sourceReference": "app/assets/forge/actors/form/ready.png",
+  "references": [
+    "app/assets/forge/actors/form/ready.png"
+  ],
+  "prompt": "Make one reusable transparent RGBA Paper-Fu Card Forge standalone sprite of Formless, the exact oval blank ivory face, pale-gray articulated layered cardstock with rust-colored paper hinges, thick ivory mitten hands and folded ivory feet. Zero facial features or clothes. Image 1 is the approved identity and costume reference; change only the body's pose and perspective as directed. Upright balanced defensive pose with one knee lifted outward, lower leg vertical and toes down; both forearms close in a compact cheek guard, no hit reaction. Non-attacking check. Raised shin is nearly vertical and doesn't lead as a knee strike. Foot close to support leg and full compact blocks at chest. Crisp cut-and-fold angular cardstock with restrained felt grain and local shadows. Match adult head-to-body dimensions and physical color/material of the approved reference. Draw two anatomically connected arms and two legs. Preserve plausible wrists, thumbs and fingers for Alice, or original two-lobed simplified paper mitts for Formless. Single whole character on a 4:3 landscape canvas. Set it safely inside the canvas with at least twice the reference's head and feet margins, and preserve natural scale for crouched poses. Keep a genuinely alpha-transparent space all around and between limbs. No floor shadow, extra scene, characters, text, glow, border, or imitation checkerboard. Pose must differ meaningfully from hit-low and kick-front.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "hit-low",
+    "kick-front"
+  ],
+  "dedupDifference": "Controlled vertical shin shield and tight guard, no flailing or extended kick.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-a6dd9eb8-ae7c-4b64-8701-3887fe55fcc4.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/form/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:21:36.682653+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "3212a0953d16696f0f793c024cb36fc1e591101c37172119172a7e6cb91cb98a",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      25,
+      28,
+      1430,
+      1060
+    ],
+    "nativeMargins": {
+      "left": 25,
+      "top": 28,
+      "right": 18,
+      "bottom": 26
+    },
+    "sourceEdgeAttention": true
+  }
+}

@@ -1819,6 +1819,654 @@
       "file": "redesign/art-production/forge-poses-25/raw/dummy--head-sheets-fan-v1.png",
       "rawSha256": "396ae0bc76569dbd2e7b51f4c9fbf4352a9ceab8ff6a9c6279cf59d1a4999635",
       "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--hook-body",
+      "actor": "alice",
+      "pose": "hook-body",
+      "name": "Short body hook",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--hook-body-v2.png",
+      "rawSha256": "bbdf8de5aed2c02b2b699121feb29726d63e51c4cf00f7d5147cd995b2eb609e",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--elbow-rising",
+      "actor": "alice",
+      "pose": "elbow-rising",
+      "name": "Rising elbow",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-rising-v2.png",
+      "rawSha256": "9e6ae7e99084b42019b0d46642bb32c75105aca0a65c4d1749a36bd84f24ef65",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--roundhouse-mid",
+      "actor": "alice",
+      "pose": "roundhouse-mid",
+      "name": "Mid roundhouse kick",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--roundhouse-mid-v1.png",
+      "rawSha256": "96c24c20a92c5f5d308d86ccf6e0e1ba1c5df301ef80aecfcc7f8ef2e4a3fed0",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--back-kick",
+      "actor": "alice",
+      "pose": "back-kick",
+      "name": "Backward heel kick",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--back-kick-v1.png",
+      "rawSha256": "033b5938cf550d61809880001a18e03949f501fd0157c63655b79ce749ea57a7",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--heel-drop",
+      "actor": "alice",
+      "pose": "heel-drop",
+      "name": "Heel-drop chamber",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--heel-drop-v1.png",
+      "rawSha256": "da3ada4ed9ae75a439c2fbd4a189ac394fb623ce3c8725216f523878ca78bdfa",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--side-kick-chamber",
+      "actor": "alice",
+      "pose": "side-kick-chamber",
+      "name": "Side-kick chamber",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--side-kick-chamber-v1.png",
+      "rawSha256": "5b8bd02a2122d8173a18726182eac17012fc8bba8460079973e80c1524783de5",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--parry-outside",
+      "actor": "alice",
+      "pose": "parry-outside",
+      "name": "Outside high parry",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--parry-outside-v1.png",
+      "rawSha256": "27d4af6d29b0ca5bda0c1bf3cebc41955b65bfd9160931763d8ec202a67f44b3",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--parry-inside",
+      "actor": "alice",
+      "pose": "parry-inside",
+      "name": "Inside body parry",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--parry-inside-v1.png",
+      "rawSha256": "d0823751a7a395059dfb0cf066b991cc332492940be992a9a16cd924ee969259",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--duck-weave",
+      "actor": "alice",
+      "pose": "duck-weave",
+      "name": "Forward duck and weave",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--duck-weave-v1.png",
+      "rawSha256": "e2ad82cf9536aa774aa446930453dd4d2c3a66474258c0df55ea70c9d514a75e",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--sidestep-guard",
+      "actor": "alice",
+      "pose": "sidestep-guard",
+      "name": "Cross-step guard",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--sidestep-guard-v1.png",
+      "rawSha256": "76e98fb4d2f0b5aa9d023e4bd9198324e8f56aa149baae616c1597fadf2a3355",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--roundhouse-mid",
+      "actor": "bob",
+      "pose": "roundhouse-mid",
+      "name": "Mid roundhouse kick",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--roundhouse-mid-v1.png",
+      "rawSha256": "48a8f9e0b0090714741904ccdf697f3b83d87cc0b452a72084bf4df09e2c376a",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--back-kick",
+      "actor": "bob",
+      "pose": "back-kick",
+      "name": "Backward heel kick",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--back-kick-v1.png",
+      "rawSha256": "b91e8d73ccecb8282a60d7bab3d65e34aa28abfeef2b10e72a1ebd6062259e60",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--hook-body",
+      "actor": "form",
+      "pose": "hook-body",
+      "name": "Short body hook",
+      "file": "redesign/art-production/forge-poses-25/raw/form--hook-body-v2.png",
+      "rawSha256": "f240d2f937cee62316e0a648c269e1afe4fa2a23613f5e878c2a3e71700cfdad",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--knifehand-out",
+      "actor": "form",
+      "pose": "knifehand-out",
+      "name": "Outward knifehand",
+      "file": "redesign/art-production/forge-poses-25/raw/form--knifehand-out-v1.png",
+      "rawSha256": "a3b8e6c48b01ab0dcaf948b632c182b11383aef7139df29eca6557f0d9d612cd",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--double-palm-push",
+      "actor": "form",
+      "pose": "double-palm-push",
+      "name": "Two-palm push",
+      "file": "redesign/art-production/forge-poses-25/raw/form--double-palm-push-v1.png",
+      "rawSha256": "ae39f7b0cde6ffed6cf83554cd722ffc54019272149a0048e04c87e0a075b18d",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--elbow-rear",
+      "actor": "form",
+      "pose": "elbow-rear",
+      "name": "Rear elbow check",
+      "file": "redesign/art-production/forge-poses-25/raw/form--elbow-rear-v1.png",
+      "rawSha256": "523e9a07705e024b893186105afc809c2f29bc8e2fe0528acdb91a279f400a34",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--roundhouse-mid",
+      "actor": "form",
+      "pose": "roundhouse-mid",
+      "name": "Mid roundhouse kick",
+      "file": "redesign/art-production/forge-poses-25/raw/form--roundhouse-mid-v1.png",
+      "rawSha256": "93375bbb30a2605584c19dae65d468d6112141ea902ad53fa7686131ec63ee2a",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--back-kick",
+      "actor": "form",
+      "pose": "back-kick",
+      "name": "Backward heel kick",
+      "file": "redesign/art-production/forge-poses-25/raw/form--back-kick-v1.png",
+      "rawSha256": "c4273c953347d8df12bb8190137ff73dd42c5ff5c133afafc5aacad269d0ecf5",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--heel-drop",
+      "actor": "form",
+      "pose": "heel-drop",
+      "name": "Heel-drop chamber",
+      "file": "redesign/art-production/forge-poses-25/raw/form--heel-drop-v1.png",
+      "rawSha256": "8e4509e583fcb28ba82716e95ab11d9414d991ddb48867a4aa9388edcef7143a",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--head-roll-tilt",
+      "actor": "dummy",
+      "pose": "head-roll-tilt",
+      "name": "Head-stack side tilt",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-roll-tilt-v1.png",
+      "rawSha256": "701d183f5477b4b8b46eea3beeeb1c87188bdf567dfc25d28e262b7128ad8c10",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--head-corner-buckle",
+      "actor": "dummy",
+      "pose": "head-corner-buckle",
+      "name": "Buckled head corner",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-corner-buckle-v1.png",
+      "rawSha256": "73ef51aec91894b508c1a003c14b72bd5e9f1f4fbcf1894ca36d633ae368615b",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--torso-corkscrew",
+      "actor": "dummy",
+      "pose": "torso-corkscrew",
+      "name": "Corkscrew torso compression",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--torso-corkscrew-v1.png",
+      "rawSha256": "4d48b91c5fe53e56cf2d84f4324d6bf90892dfae2f084b0ae46b640a5f96009e",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--torso-v-fold",
+      "actor": "dummy",
+      "pose": "torso-v-fold",
+      "name": "Deep V torso fold",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--torso-v-fold-v1.png",
+      "rawSha256": "c138141cb625db49ed6fcd84041cf59bf18cf6545cc5d201acebec525dc5f5d2",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--base-corner-rock",
+      "actor": "dummy",
+      "pose": "base-corner-rock",
+      "name": "Corner-balanced stand",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--base-corner-rock-v1.png",
+      "rawSha256": "6b2e1ed37d6d1695decfe7bc24119c1426c7646c0ad4a3b51f23385117f06695",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--shin-check",
+      "actor": "alice",
+      "pose": "shin-check",
+      "name": "Controlled shin check",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--shin-check-v2.png",
+      "rawSha256": "7fc942f83c72021d2e37f428c9ae6656e3c146c2d7d1835fc439ad4fb3ca2934",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--pivot-rear-guard",
+      "actor": "alice",
+      "pose": "pivot-rear-guard",
+      "name": "Rear-quarter pivot guard",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--pivot-rear-guard-v1.png",
+      "rawSha256": "c1ff4b23cb51b4f006c305293cd5d4eb29dbbba601bca2c62039cc4e8cc20b88",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--shoulder-check",
+      "actor": "alice",
+      "pose": "shoulder-check",
+      "name": "Shoulder check",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--shoulder-check-v1.png",
+      "rawSha256": "d8753709eef5a06638f34b404faaaefbbfa1d44389a8386e03d1150f3bdeb29e",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--roll-tuck",
+      "actor": "alice",
+      "pose": "roll-tuck",
+      "name": "Compact rolling tuck",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--roll-tuck-v1.png",
+      "rawSha256": "c6b770e851fc39f2cc13e0d6610da22debe4558261519064ef8269cf276ac3a7",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--seated-guard",
+      "actor": "alice",
+      "pose": "seated-guard",
+      "name": "Seated guard",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--seated-guard-v1.png",
+      "rawSha256": "1335a77294d80a463d49949ba5da87f9909a8a4fbbb647ec43fa56abf4586ec2",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--standing-salute",
+      "actor": "alice",
+      "pose": "standing-salute",
+      "name": "Standing martial salute",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--standing-salute-v1.png",
+      "rawSha256": "62d94cf2dad99a592fe2c6d6bc1a3357edb1cd7b06c2bd2af1b287db4d9f73ba",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-ALICE--hands-on-hips",
+      "actor": "alice",
+      "pose": "hands-on-hips",
+      "name": "Confident hands on hips",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--hands-on-hips-v1.png",
+      "rawSha256": "1e2663a870706f911986f8a0ca8928047950985d2d72a2c407709a1d6b423840",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--hook-body",
+      "actor": "bob",
+      "pose": "hook-body",
+      "name": "Short body hook",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--hook-body-v2.png",
+      "rawSha256": "c1fe037a56f3fce5f1c1214cfb52517b25025c406aa64897a9eca92a61c75082",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--double-palm-push",
+      "actor": "bob",
+      "pose": "double-palm-push",
+      "name": "Two-palm push",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--double-palm-push-v2.png",
+      "rawSha256": "e936d51ffa6928fc9d934eb8486550085a882e9abbd0027e581218066d053417",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--elbow-rising",
+      "actor": "bob",
+      "pose": "elbow-rising",
+      "name": "Rising elbow",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-rising-v2.png",
+      "rawSha256": "95c963089b5bc6adc3274555a64501cca3ccf018e45470cfececd38c7c6859ce",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--shin-check",
+      "actor": "bob",
+      "pose": "shin-check",
+      "name": "Controlled shin check",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--shin-check-v3.png",
+      "rawSha256": "fbe2897f1e306fc2c526c30a2fd4eb7a3cfc0c79a3d27d3add794afd5196d563",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--heel-drop",
+      "actor": "bob",
+      "pose": "heel-drop",
+      "name": "Heel-drop chamber",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--heel-drop-v1.png",
+      "rawSha256": "456b063112f65e4ed666d8c9b3b072e2b0af1d128604fffd78c43f02da262537",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--side-kick-chamber",
+      "actor": "bob",
+      "pose": "side-kick-chamber",
+      "name": "Side-kick chamber",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--side-kick-chamber-v1.png",
+      "rawSha256": "5cb742b22f2ef9b26bb402db5f771aba671085b0271c6f9c1655a07f1749855f",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--parry-outside",
+      "actor": "bob",
+      "pose": "parry-outside",
+      "name": "Outside high parry",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--parry-outside-v1.png",
+      "rawSha256": "9c19c6219ea5b0fa7a6a2049c5594b53d69a8079cf7811e5ef262028c69dd938",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--parry-inside",
+      "actor": "bob",
+      "pose": "parry-inside",
+      "name": "Inside body parry",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--parry-inside-v1.png",
+      "rawSha256": "00dc77441cae632ab641a14772e9bba91fd29ca7839ec935b5e4b76f5671cd7c",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--duck-weave",
+      "actor": "bob",
+      "pose": "duck-weave",
+      "name": "Forward duck and weave",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--duck-weave-v1.png",
+      "rawSha256": "556c38ee87f282c790547dd5e3f9227534106460d5324f70c03b6add2eb53d60",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--sidestep-guard",
+      "actor": "bob",
+      "pose": "sidestep-guard",
+      "name": "Cross-step guard",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--sidestep-guard-v1.png",
+      "rawSha256": "f30c6a3cc4935a8c3db4e965528acfae7605d2dd451a83231626fbaaa79f9355",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--pivot-rear-guard",
+      "actor": "bob",
+      "pose": "pivot-rear-guard",
+      "name": "Rear-quarter pivot guard",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--pivot-rear-guard-v1.png",
+      "rawSha256": "f211d11753b345ca6232e14017c518a7cdeac4a1266b2df44828b83ea7d149b6",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--shoulder-check",
+      "actor": "bob",
+      "pose": "shoulder-check",
+      "name": "Shoulder check",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--shoulder-check-v1.png",
+      "rawSha256": "4396d6f5daa770e9d9a8d54ab629a1899741b2e6fae26b1b018339db855d54ab",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--roll-tuck",
+      "actor": "bob",
+      "pose": "roll-tuck",
+      "name": "Compact rolling tuck",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--roll-tuck-v1.png",
+      "rawSha256": "e4901a40325261ae5636caebbe450c6e7f6c995e7a69d6e637fc3ea891cd88d4",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--seated-guard",
+      "actor": "bob",
+      "pose": "seated-guard",
+      "name": "Seated guard",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--seated-guard-v1.png",
+      "rawSha256": "092c2ef2008157bc59dcbeff36ea34da5ab833e4df9c8f2b0da7648b0ce4e095",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--standing-salute",
+      "actor": "bob",
+      "pose": "standing-salute",
+      "name": "Standing martial salute",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--standing-salute-v1.png",
+      "rawSha256": "a7dd8ef1ff67a29c895987b92d87ee788573f24a7da100206b3faa3f7cb8fb08",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-BOB--hands-on-hips",
+      "actor": "bob",
+      "pose": "hands-on-hips",
+      "name": "Confident hands on hips",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--hands-on-hips-v1.png",
+      "rawSha256": "ed3d2be17da6ed35e59e799fb241c60b12670395196eaaeecd6ad9864c3ac915",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--elbow-rising",
+      "actor": "form",
+      "pose": "elbow-rising",
+      "name": "Rising elbow",
+      "file": "redesign/art-production/forge-poses-25/raw/form--elbow-rising-v2.png",
+      "rawSha256": "128859cb9b9507890bf8c7ef35e0e6bf778cc4fedafaabde68938ea9f86ce4f2",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--shin-check",
+      "actor": "form",
+      "pose": "shin-check",
+      "name": "Controlled shin check",
+      "file": "redesign/art-production/forge-poses-25/raw/form--shin-check-v2.png",
+      "rawSha256": "f504bed5cff605b4737412060144d23a31a62960df23712061912a5636f0c554",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--side-kick-chamber",
+      "actor": "form",
+      "pose": "side-kick-chamber",
+      "name": "Side-kick chamber",
+      "file": "redesign/art-production/forge-poses-25/raw/form--side-kick-chamber-v1.png",
+      "rawSha256": "53df35fd66f46d036e39b1f0869b0f6f4197fe8c3d62e5ef519a7561f7b924ed",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--parry-outside",
+      "actor": "form",
+      "pose": "parry-outside",
+      "name": "Outside high parry",
+      "file": "redesign/art-production/forge-poses-25/raw/form--parry-outside-v1.png",
+      "rawSha256": "bb07630c1b0c9f6e41f45bff42c8a2b40902450eb5cf01af4a4a23651fa875ba",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--parry-inside",
+      "actor": "form",
+      "pose": "parry-inside",
+      "name": "Inside body parry",
+      "file": "redesign/art-production/forge-poses-25/raw/form--parry-inside-v1.png",
+      "rawSha256": "24429d65103c29346befba10104259dc9b6d3c80e0685ff32ed5eef67d708753",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--duck-weave",
+      "actor": "form",
+      "pose": "duck-weave",
+      "name": "Forward duck and weave",
+      "file": "redesign/art-production/forge-poses-25/raw/form--duck-weave-v1.png",
+      "rawSha256": "4b467f6ac4b56b3c536b24ab3781bced99cd733d695663f3c0d7322f460cf97c",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--sidestep-guard",
+      "actor": "form",
+      "pose": "sidestep-guard",
+      "name": "Cross-step guard",
+      "file": "redesign/art-production/forge-poses-25/raw/form--sidestep-guard-v1.png",
+      "rawSha256": "83ca619bee27d8af2e0e28a581e452d49f9bb4369521d9c6bc1a7a924d012e1b",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--pivot-rear-guard",
+      "actor": "form",
+      "pose": "pivot-rear-guard",
+      "name": "Rear-quarter pivot guard",
+      "file": "redesign/art-production/forge-poses-25/raw/form--pivot-rear-guard-v1.png",
+      "rawSha256": "61418877e3c0ae7fe4d5cb3936cf7b1752c92ef2b27a203c7798085c2af7e267",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--shoulder-check",
+      "actor": "form",
+      "pose": "shoulder-check",
+      "name": "Shoulder check",
+      "file": "redesign/art-production/forge-poses-25/raw/form--shoulder-check-v1.png",
+      "rawSha256": "8ef6da4870f64ad0c3a6ce37332057eba944afd90f1dff5a74d4c769b36de72e",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--roll-tuck",
+      "actor": "form",
+      "pose": "roll-tuck",
+      "name": "Compact rolling tuck",
+      "file": "redesign/art-production/forge-poses-25/raw/form--roll-tuck-v1.png",
+      "rawSha256": "34e2297a6c748bc22f71db8f8cec0813cb0f7557049e08bc7ca267b96b6f84ad",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--seated-guard",
+      "actor": "form",
+      "pose": "seated-guard",
+      "name": "Seated guard",
+      "file": "redesign/art-production/forge-poses-25/raw/form--seated-guard-v1.png",
+      "rawSha256": "fc1c0f8a14765eb6ab4d75aeca98ae06dd42d4270a07ce5d641205e166b55100",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--standing-salute",
+      "actor": "form",
+      "pose": "standing-salute",
+      "name": "Standing martial salute",
+      "file": "redesign/art-production/forge-poses-25/raw/form--standing-salute-v1.png",
+      "rawSha256": "d65ebe9a174ece415f2906c2180c6001934e7276bf2f0715ee3fb717271d15c5",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-FORM--hands-on-hips",
+      "actor": "form",
+      "pose": "hands-on-hips",
+      "name": "Confident hands on hips",
+      "file": "redesign/art-production/forge-poses-25/raw/form--hands-on-hips-v2.png",
+      "rawSha256": "c9683e8da6456eed3bb05d26c10958658fdcb4bf474d2888d0b8f444a5c4ce98",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--rebound-overshoot",
+      "actor": "dummy",
+      "pose": "rebound-overshoot",
+      "name": "Rebound overshoot",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--rebound-overshoot-v1.png",
+      "rawSha256": "42c11e6f4c567c9baf9911a02416f096ed120c1d2f20f494eec8140454c742d9",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--fallen-face-up",
+      "actor": "dummy",
+      "pose": "fallen-face-up",
+      "name": "Face-up topple",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--fallen-face-up-v1.png",
+      "rawSha256": "1a3ae53e57c1d36eeeec71a15b3704bdec2cdf35c6fac4ec1b9698a802a1267b",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--fallen-face-down-quarter",
+      "actor": "dummy",
+      "pose": "fallen-face-down-quarter",
+      "name": "Front-quarter topple",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--fallen-face-down-quarter-v2.png",
+      "rawSha256": "161bd8205d1b235c54e6ab8d40b1595322182e49778b007e40a8dacadb7ce38f",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--diagonal-tip",
+      "actor": "dummy",
+      "pose": "diagonal-tip",
+      "name": "Diagonal tipping target",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--diagonal-tip-v1.png",
+      "rawSha256": "609a8f6f33607e9faf680d4d5c9340b0c32fc1fd42f103f90acf64512c4554ee",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--fold-over-base",
+      "actor": "dummy",
+      "pose": "fold-over-base",
+      "name": "Folded over base",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--fold-over-base-v1.png",
+      "rawSha256": "382849bfb46752b709cb0e560fb2656e7f423e3d7db21d047d1a036f62191873",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--hourglass-pleats",
+      "actor": "dummy",
+      "pose": "hourglass-pleats",
+      "name": "Hourglass pleat recoil",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--hourglass-pleats-v1.png",
+      "rawSha256": "e11baafdd5dddc9e8ce38dea4f4263555980f6efebed92f46febf2229a571ab9",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--lower-pleat-fan",
+      "actor": "dummy",
+      "pose": "lower-pleat-fan",
+      "name": "Lower pleat fan",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--lower-pleat-fan-v1.png",
+      "rawSha256": "2c64ad583aee1e16dc2fa266a81e4ca22f13dfd9794e8cbc3feadf63605a515b",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--upper-pleat-slump",
+      "actor": "dummy",
+      "pose": "upper-pleat-slump",
+      "name": "Upper pleat slump",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--upper-pleat-slump-v1.png",
+      "rawSha256": "612650e0770769236d88ce572f11f8dbbe062f2377e37d26001b487948d25737",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--folded-flat-sprawl",
+      "actor": "dummy",
+      "pose": "folded-flat-sprawl",
+      "name": "Zigzag sprawl",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--folded-flat-sprawl-v1.png",
+      "rawSha256": "36c50808335aa9d1e0d238cf7d87417ff2a5b9f9b730e8410e4b78f8b59730c6",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--recovery-accordion-push",
+      "actor": "dummy",
+      "pose": "recovery-accordion-push",
+      "name": "Accordion recovery push",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--recovery-accordion-push-v2.png",
+      "rawSha256": "c55b23c33b7b8d254ca00e93fcf92f93ea8381d27fcc4bb2f11a883d4582b26a",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--split-compression",
+      "actor": "dummy",
+      "pose": "split-compression",
+      "name": "Split compression rebound",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--split-compression-v1.png",
+      "rawSha256": "765551ae30c28aaa8f0b87f04b8de6b8da8ad4eaf6d89d6f4b1029e8048941a7",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
+    },
+    {
+      "id": "ILL-DUMMY--edge-on-recoil",
+      "actor": "dummy",
+      "pose": "edge-on-recoil",
+      "name": "Edge-on target recoil",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--edge-on-recoil-v1.png",
+      "rawSha256": "e128823becbd42fbb2c35de93e103b97e717e6489ef7f6708e348db703451be6",
+      "independentReview": "redesign/art-production/reviews/forge-extra-08/export-eligible-hashes.json"
     }
   ]
 }

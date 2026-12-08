@@ -1,0 +1,69 @@
+{
+  "id": "ILL-ALICE--roundhouse-mid",
+  "actor": "alice",
+  "pose": "roundhouse-mid",
+  "name": "Mid roundhouse kick",
+  "index": 30,
+  "file": "alice--roundhouse-mid-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/alice--roundhouse-mid-v1.png",
+  "sourceReference": "app/assets/forge/actors/alice/ready.png",
+  "references": [
+    "app/assets/forge/actors/alice/ready.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE independent reusable Paper-Fu Card Forge transparent static pose, NOT a scene, card, sprite sheet or animation strip. Change only pose from supplied approved actor PNG; retain EXACT adult head/body scale, face/costume identity and faceted layered cardstock/felt material. Crisp angular Material geometry, restrained grain, muted ivory/slate-teal/rust/navy, heavy LOCAL fold/contact shadows. No chibi, toy/plastic, rounded doll redesign. Match slight three-quarter right-facing camera unless pose says otherwise. EXACTLY ONE actor only, complete connected silhouette. Genuine alpha-zero background, no atmospheric bloom, checker patterns, stage, ground or floor shadow, scenery, text/UI, labels, watermark, impact symbols, speed marks or duplicate limbs/figures. No weapons or separate props. Frame: landscape 4:3, requested1536x1152 canvas; keep natural body units of current Forge PNG. Upright height about1000px, standing soles near y1080; crouched/seated/fallen poses stay naturally shorter at SAME body scale, never enlarge heads. Center horizontally with generous clear margins, all hair/hands/feet or dummy base inside. Parent standard exporter preserves/contains full raw without cropping/upscaling on1536x1152 and derives alpha-bound bottom-center anchor. ALICE LOCK: preserve warm medium-brown skin, high curly dark puff, white-and-brown-iris eyes, ivory/slate-teal gi with rust sash and charcoal shoes; restrained closed expression. ANATOMY: exactly two connected arms/two legs. Natural shoulders/elbows, neutral wrists, four fingers plus opposed thumb per human hand, correct thumb sides and plausible joints. Closed fists are acceptable where specified; no three-prong exposed hands. Identity: Lean adult woman, warm medium-brown skin, dark curled high puff, ivory gi with slate-teal sleeves and trousers, plain rust-red sash, charcoal training shoes. NEW POSE: Support foot pivots, hips turn, one bent-then-extended leg arcs sideways at torso height with instep leading; kicking knee remains softly bent, hands guard. Dedup distinction from existing kick-front/kick-side: Rotated hip and instep-leading curved kick, not heel-leading straight front or side kick. No existing pose repaint or horizontal-flip duplicate. Image 1 is the approved material and identity reference. Keep exactly its costumes, scale, details and proportions, and change only pose. The high point of hair or head must clear the top canvas by at least one fifth of a head height. The lowest sole must also be visibly inside the bottom canvas. Landscape and full figure. ",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "kick-front",
+    "kick-side"
+  ],
+  "dedupDifference": "Rotated hip and instep-leading curved kick, not heel-leading straight front or side kick.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-be70fc85-9177-4c2f-a605-039c131e4054.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/alice/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:11:47.591338+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "96c24c20a92c5f5d308d86ccf6e0e1ba1c5df301ef80aecfcc7f8ef2e4a3fed0",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      69,
+      8,
+      1434,
+      1086
+    ],
+    "nativeMargins": {
+      "left": 69,
+      "top": 8,
+      "right": 14,
+      "bottom": 0
+    },
+    "sourceEdgeAttention": true
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "ILL-ALICE--roll-tuck",
+  "actor": "alice",
+  "pose": "roll-tuck",
+  "name": "Compact rolling tuck",
+  "index": 41,
+  "file": "alice--roll-tuck-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/alice--roll-tuck-v1.png",
+  "sourceReference": "app/assets/forge/actors/alice/ready.png",
+  "references": [
+    "app/assets/forge/actors/alice/ready.png"
+  ],
+  "prompt": "Single full-figure transparent RGBA game sprite, Paper-Fu Card Forge. Image 1 is the approved identity/material reference. Precisely match its adult proportions, material, hue, and costume shape for warm medium-brown Alice, high dark curly puff, white/brown iris eyes, ivory and teal origami gi, red sash, charcoal slip-ons. A compact side-on recovery tuck low in canvas: back curved, both knees close to chest and feet distinct, forearms protect head; full connected body with no drawn ground. Illustrate the mid-roll position, knees tightly tucked toward ribs, chin pressed down, back round, shoes visible, arms wrapped close. Compact shape roughly a basketball-sized silhouette of adult body folded tightly. Place lower left center on the vast transparent canvas; natural scale relative to the existing ready pose. No mat. Two arms and two legs, anatomically credible linked limbs and wrists, faithful hands. Tactile layered cut cardstock with lightly rough felt grain and hard crease shadows only inside figure. Landscape 4:3, isolated character, generous true transparent space around full body, no cropping, no backdrop or floor, props, text, shadows outside actor, particles, light effects, or fake checkerboard. Preserve actor's natural body units so physically shorter poses remain lower on canvas. This pose must be distinct from fallen and recover.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "fallen",
+    "recover"
+  ],
+  "dedupDifference": "Tucked rolling silhouette, not extended side-lying or one-knee get-up.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-a1987d57-f936-4c48-80d4-694f36a4f580.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/alice/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:25:00.141130+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "c6b770e851fc39f2cc13e0d6610da22debe4558261519064ef8269cf276ac3a7",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      162,
+      32,
+      1416,
+      1024
+    ],
+    "nativeMargins": {
+      "left": 162,
+      "top": 32,
+      "right": 32,
+      "bottom": 62
+    },
+    "sourceEdgeAttention": false
+  }
+}

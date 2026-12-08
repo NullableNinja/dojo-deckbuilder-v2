@@ -1,0 +1,49 @@
+{
+  "id": "ILL-BOB--parry-inside",
+  "actorId": "ILL-BOB",
+  "actor": "bob",
+  "poseId": "parry-inside",
+  "name": "Inside body parry",
+  "description": "One open palm sweeps across own lower ribs with forearm horizontal; other hand at cheek; upright short stance with visible gap between arms.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/bob--parry-inside-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-c3b62e35-5779-4d4f-9aeb-40cb8c98dc8f.png",
+  "rawSha256": "00dc77441cae632ab641a14772e9bba91fd29ca7839ec935b5e4b76f5671cd7c",
+  "references": [
+    "app/assets/forge/actors/bob/ready.png",
+    "app/assets/forge/actors/bob/punch-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/bob/ready.png": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+    "app/assets/forge/actors/bob/punch-mid.png": "f607a073a85cab5918ad0c6fcd2da76e401d01b55f4d165548746e56bf7ef175"
+  },
+  "prompt": "One isolated game illustration for the Paper-Fu Card Forge, named Inside body parry. Target pose: One open palm sweeps across own lower ribs with forearm horizontal; other hand at cheek; upright short stance with visible gap between arms. The first reference gives the exact actor identity and full-body proportions. The second anchors material and paper construction; do not copy its pose. Bob is the same adult with swept layered chestnut hair, angular cheek and iris-white eyes, folded rust jacket, tied ivory sash, navy trousers and charcoal shoes. Preserve coordinated connected limbs, natural wrist-to-hand transitions and the exact outfit. Same tactile matte layered cut cardstock and restrained grain. Depict this clear distinct static pose from a three-quarter angle as appropriate for the brief. Show the complete sprite centered inside the wide landscape canvas with transparent margin all around, no backdrop, edge haze, floor, lettering, motion streaks, checkerboard or added objects. True transparent RGBA artwork.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:35:06.171100+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      0,
+      14,
+      1356,
+      1086
+    ],
+    "alphaBoundsAbove16": [
+      345,
+      16,
+      1057,
+      1062
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/bob--parry-inside-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

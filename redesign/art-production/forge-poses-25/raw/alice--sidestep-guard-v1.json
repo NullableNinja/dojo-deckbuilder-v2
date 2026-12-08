@@ -1,0 +1,69 @@
+{
+  "id": "ILL-ALICE--sidestep-guard",
+  "actor": "alice",
+  "pose": "sidestep-guard",
+  "name": "Cross-step guard",
+  "index": 38,
+  "file": "alice--sidestep-guard-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/alice--sidestep-guard-v1.png",
+  "sourceReference": "app/assets/forge/actors/alice/ready.png",
+  "references": [
+    "app/assets/forge/actors/alice/ready.png"
+  ],
+  "prompt": "Make one reusable transparent RGBA Paper-Fu Card Forge standalone sprite of warm medium-brown Alice, high dark curly puff, white/brown iris eyes, ivory and teal origami gi, red sash, charcoal slip-ons. Image 1 is the approved identity and costume reference; change only the body's pose and perspective as directed. One foot crosses behind the other in a lateral evasive step; upright torso and close two-hand guard face screen-right. Both feet clearly separate. Visible distinct opposite feet and crossing trajectories at ankles, with a negative-space triangular break between legs, narrow stance and upper body guard. Crisp cut-and-fold angular cardstock with restrained felt grain and local shadows. Match adult head-to-body dimensions and physical color/material of the approved reference. Draw two anatomically connected arms and two legs. Preserve plausible wrists, thumbs and fingers for Alice, or original two-lobed simplified paper mitts for Formless. Single whole character on a 4:3 landscape canvas. Set it safely inside the canvas with at least twice the reference's head and feet margins, and preserve natural scale for crouched poses. Keep a genuinely alpha-transparent space all around and between limbs. No floor shadow, extra scene, characters, text, glow, border, or imitation checkerboard. Pose must differ meaningfully from ready and lunge.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "ready",
+    "lunge"
+  ],
+  "dedupDifference": "Crossed footwork and narrow stance distinguish from broad ready or advancing lunge.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-53807726-90b8-41cd-9a03-7a54f81655a8.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/alice/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:20:50.460070+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "76e98fb4d2f0b5aa9d023e4bd9198324e8f56aa149baae616c1597fadf2a3355",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      33,
+      30,
+      1382,
+      1070
+    ],
+    "nativeMargins": {
+      "left": 33,
+      "top": 30,
+      "right": 66,
+      "bottom": 16
+    },
+    "sourceEdgeAttention": true
+  }
+}

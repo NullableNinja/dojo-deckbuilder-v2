@@ -1,0 +1,68 @@
+{
+  "id": "ILL-FORM--shoulder-check",
+  "actor": "form",
+  "pose": "shoulder-check",
+  "name": "Shoulder check",
+  "index": 40,
+  "file": "form--shoulder-check-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/form--shoulder-check-v1.png",
+  "sourceReference": "app/assets/forge/actors/form/ready.png",
+  "references": [
+    "app/assets/forge/actors/form/ready.png"
+  ],
+  "prompt": "Make a single full-figure transparent RGBA Paper-Fu Card Forge sprite, using Image 1 to preserve exact Formless material and identity. Featureless ivory oval head, pale-gray articulated layered cardstock with rust only at thin hinge inserts, ivory two-lobed solid paper mitts with no separate digits, folded ivory flat feet. Maintain adult head-body proportion and exact light neutral colors. Pose: Short advancing crouch with one shoulder projecting toward screen-right, head safely tilted behind shoulder, both fists chambered tight at ribs; no arm extended. Shoulder prominently moves horizontally ahead of both tucked mitts, unlike a forward palm or punch. Show only one connected figure with two arms and two legs. Crisp angular folded-cardstock material with local crease shadows and restrained paper grain. Landscape 4:3 with generous actual clear-alpha space above head and below both feet. Keep natural existing figure scale, so seated or rolled pose uses less vertical space. No backdrop, floor, extra figures, overlays, shadows outside the figure, or text. This silhouette is distinct from lunge.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "lunge"
+  ],
+  "dedupDifference": "Shoulder leads contact with both hands retracted; no forward palm.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-005f9ac0-204d-420e-84c2-36159f4a6774.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/form/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:30:25.888569+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "8ef6da4870f64ad0c3a6ce37332057eba944afd90f1dff5a74d4c769b36de72e",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      19,
+      32,
+      1420,
+      1062
+    ],
+    "nativeMargins": {
+      "left": 19,
+      "top": 32,
+      "right": 28,
+      "bottom": 24
+    },
+    "sourceEdgeAttention": true
+  }
+}

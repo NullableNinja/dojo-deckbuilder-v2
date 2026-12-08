@@ -1,0 +1,49 @@
+{
+  "id": "ILL-BOB--double-palm-push",
+  "actorId": "ILL-BOB",
+  "actor": "bob",
+  "poseId": "double-palm-push",
+  "name": "Two-palm push",
+  "description": "Both connected arms extend forward at distinct shoulder-width positions, open palms facing screen-right, fingers naturally together, balanced staggered feet, torso upright.",
+  "version": 2,
+  "file": "redesign/art-production/forge-poses-25/raw/bob--double-palm-push-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-dc67bc75-7d5a-4522-91a9-cca1d29f480e.png",
+  "rawSha256": "e936d51ffa6928fc9d934eb8486550085a882e9abbd0027e581218066d053417",
+  "references": [
+    "redesign/art-production/forge-poses-25/raw/bob--double-palm-push-v1.png",
+    "app/assets/forge/actors/bob/ready.png"
+  ],
+  "referenceSha256": {
+    "redesign/art-production/forge-poses-25/raw/bob--double-palm-push-v1.png": "c010cfb833bdb69c91ebe0c553acbd805321d81638acd029ae37009c7666cdb5",
+    "app/assets/forge/actors/bob/ready.png": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c"
+  },
+  "prompt": "Edit image 1, the existing isolated Bob Paper-Fu sprite. Image 2 is an approved character identity and material anchor only. Fix only the two hands. The nearer hand turns so the back and knuckles face camera, fingers rise together and its own thumb is on the medial edge toward the other hand. The far hand remains almost edge-on with its palm pushing right, showing its separate opposite-handed thumb only if visible. Wrist alignment and finger lengths natural. Two different believable left and right hands on the original arms. Preserve body, stance and face. Keep exact adult old Bob proportions, layered chestnut hair, russet cardstock gi, ivory tied sash, navy trousers and intact shoes. Same matte angular paper folds. Full body clear with ample framing and fully transparent exterior on landscape RGBA, no extra actors, text, shadow or scenery.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:42:35.094503+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      0,
+      0,
+      1408,
+      1086
+    ],
+    "alphaBoundsAbove16": [
+      188,
+      5,
+      1127,
+      1077
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/bob--double-palm-push-v2-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

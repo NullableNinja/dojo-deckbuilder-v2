@@ -1,0 +1,72 @@
+{
+  "id": "ILL-FORM--hands-on-hips",
+  "actor": "form",
+  "pose": "hands-on-hips",
+  "name": "Confident hands on hips",
+  "index": 44,
+  "file": "form--hands-on-hips-v2.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/form--hands-on-hips-v2.png",
+  "sourceReference": "app/assets/forge/actors/form/ready.png",
+  "references": [
+    "redesign/art-production/forge-poses-25/raw/form--hands-on-hips-v1.png",
+    "app/assets/forge/actors/form/ready.png"
+  ],
+  "prompt": "Image 1 is the exact previously generated candidate to edit. Image 2 is the approved character and paper construction reference. Erase only the thin brown smile line on the ivory oval. His head is a completely blank matte ivory cut cardstock oval, a faceless training form. No features of any kind. No eyes, line, hole, indentation, brows, nose, mouth, smile, cheeks, or lettering. Preserve the exact position, scale, angle, and shading of the oval and preserve the exact arms-akimbo pose, folded hand and foot anatomy, matte paper fibers, body scale/colors, existing body construction, clothing-free articulated layers. Preserve the clear alpha of the landscape 4:3 isolated game sprite, complete head and feet, no ambient glow, floor, backdrop, alphamask residue, text, or extra objects.",
+  "mode": "edit",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "ready"
+  ],
+  "dedupDifference": "Arms akimbo and relaxed torso differ from all existing guarded stances.",
+  "version": 2,
+  "editTarget": "redesign/art-production/forge-poses-25/raw/form--hands-on-hips-v1.png",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-90e08ae9-f6b7-4159-b2a3-a5b98d3b61ff.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/art-production/forge-poses-25/raw/form--hands-on-hips-v1.png",
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/form/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:35:33.957053+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "c9683e8da6456eed3bb05d26c10958658fdcb4bf474d2888d0b8f444a5c4ce98",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      73,
+      31,
+      1422,
+      1046
+    ],
+    "nativeMargins": {
+      "left": 73,
+      "top": 31,
+      "right": 26,
+      "bottom": 40
+    },
+    "sourceEdgeAttention": false
+  }
+}

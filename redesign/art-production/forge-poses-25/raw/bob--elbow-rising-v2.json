@@ -1,0 +1,49 @@
+{
+  "id": "ILL-BOB--elbow-rising",
+  "actorId": "ILL-BOB",
+  "actor": "bob",
+  "poseId": "elbow-rising",
+  "name": "Rising elbow",
+  "description": "One elbow rises vertically before the face with fist folded beside same-side ear, other hand guards ribs; chin visible beside upper arm.",
+  "version": 2,
+  "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-rising-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-d43a79c1-7bef-4565-826b-539d323df29a.png",
+  "rawSha256": "95c963089b5bc6adc3274555a64501cca3ccf018e45470cfececd38c7c6859ce",
+  "references": [
+    "redesign/art-production/forge-poses-25/raw/bob--elbow-rising-v1.png",
+    "app/assets/forge/actors/bob/ready.png"
+  ],
+  "referenceSha256": {
+    "redesign/art-production/forge-poses-25/raw/bob--elbow-rising-v1.png": "4dde18f65ad2639fada98874f137b8a62959ede68f0b1f7246c4be9a52bc2766",
+    "app/assets/forge/actors/bob/ready.png": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c"
+  },
+  "prompt": "Edit image 1, the existing isolated Bob Paper-Fu sprite. Image 2 is an approved character identity and material anchor only. Change the prominent bent lead arm. Its elbow must be the high point, visibly rising to eye height in front of the face and pointing upward. Upper arm angles up from shoulder; forearm folds downward and back toward the actor so the fist is tucked at the side of his ear, unquestionably below the point of the elbow. Chin still visible beside the upper arm. Other fist by ribs. This is a bent rising-elbow key pose, with no upright raised-fist silhouette. Keep exact adult old Bob proportions, layered chestnut hair, russet cardstock gi, ivory tied sash, navy trousers and intact shoes. Same matte angular paper folds. Full body clear with ample framing and fully transparent exterior on landscape RGBA, no extra actors, text, shadow or scenery.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:42:36.017516+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      0,
+      0,
+      1420,
+      1086
+    ],
+    "alphaBoundsAbove16": [
+      340,
+      6,
+      1092,
+      1086
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/bob--elbow-rising-v2-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ILL-BOB--roll-tuck",
+  "actorId": "ILL-BOB",
+  "actor": "bob",
+  "poseId": "roll-tuck",
+  "name": "Compact rolling tuck",
+  "description": "A compact side-on recovery tuck low in canvas: back curved, both knees close to chest and feet distinct, forearms protect head; full connected body with no drawn ground.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/bob--roll-tuck-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-97adb396-e5e0-48a4-bde9-62a4b8e89247.png",
+  "rawSha256": "e4901a40325261ae5636caebbe450c6e7f6c995e7a69d6e637fc3ea891cd88d4",
+  "references": [
+    "app/assets/forge/actors/bob/ready.png",
+    "app/assets/forge/actors/bob/punch-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/bob/ready.png": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+    "app/assets/forge/actors/bob/punch-mid.png": "f607a073a85cab5918ad0c6fcd2da76e401d01b55f4d165548746e56bf7ef175"
+  },
+  "prompt": "Distinct solo Paper-Fu Card Forge illustration 'Compact rolling tuck'. A compact side-on recovery tuck low in canvas: back curved, both knees close to chest and feet distinct, forearms protect head; full connected body with no drawn ground. First input establishes this exact approved actor. Second is a material reference only. Same mature Bob, exact angular cheek and white/iris eyes, chestnut layered forelock, folded rust red gi, ivory sash, navy trousers and charcoal shoes. Whole connected body, plausible matching left and right hands. Matte angular cut cardstock and subtle grain. One static sprite, complete silhouette with generous margin, no added prop, surface, text or environmental air effects. Clean fully transparent 4:3 RGBA exterior.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:42:37.485627+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      25,
+      21,
+      1424,
+      1027
+    ],
+    "alphaBoundsAbove16": [
+      393,
+      367,
+      1055,
+      1024
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/bob--roll-tuck-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

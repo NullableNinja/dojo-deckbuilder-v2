@@ -1,0 +1,72 @@
+{
+  "id": "ILL-ALICE--hook-body",
+  "actor": "alice",
+  "pose": "hook-body",
+  "name": "Short body hook",
+  "index": 25,
+  "file": "alice--hook-body-v2.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/alice--hook-body-v2.png",
+  "sourceReference": "app/assets/forge/actors/alice/ready.png",
+  "references": [
+    "redesign/art-production/forge-poses-25/raw/alice--hook-body-v1.png",
+    "app/assets/forge/actors/alice/ready.png"
+  ],
+  "prompt": "Identity-preserving targeted edit for ONE Paper-Fu Card Forge transparent pose. Image 1 is the exact candidate to edit. Image 2 is the approved character identity and construction reference. Move the EXISTING closed fist off the belt and across the front, far enough to show a clear air gap between fist and gi. Rear arm is still visibly bent at roughly ninety degrees, with elbow displaced outward away from the side as a clear elbow bend, and its forearm traveling laterally at lower-rib level. Torso and shoulders rotate to follow the fist. Continue Alice's skin and gi and two hands, no extra arms or new marks. Retain complete full-figure cardinal framing on true transparent alpha, true faceted layered cardstock with tactile folds, original palette, existing adult body/head proportions, existing costume and face construction. Keep feet and all complete silhouette inside a landscape 4:3 canvas with breathing room. No new props, scenery, motion lines, floor or text.",
+  "mode": "edit",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "punch-mid"
+  ],
+  "dedupDifference": "Bent hooking arc rather than extended straight body punch.",
+  "version": 2,
+  "editTarget": "redesign/art-production/forge-poses-25/raw/alice--hook-body-v1.png",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-6dec1f1c-af08-4d2f-96ae-aba1eb26e5d9.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/art-production/forge-poses-25/raw/alice--hook-body-v1.png",
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/alice/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:16:08.403351+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "bbdf8de5aed2c02b2b699121feb29726d63e51c4cf00f7d5147cd995b2eb609e",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      33,
+      0,
+      1430,
+      1086
+    ],
+    "nativeMargins": {
+      "left": 33,
+      "top": 0,
+      "right": 18,
+      "bottom": 0
+    },
+    "sourceEdgeAttention": true
+  }
+}

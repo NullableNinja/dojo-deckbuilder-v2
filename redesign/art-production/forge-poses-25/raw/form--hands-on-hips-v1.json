@@ -1,0 +1,68 @@
+{
+  "id": "ILL-FORM--hands-on-hips",
+  "actor": "form",
+  "pose": "hands-on-hips",
+  "name": "Confident hands on hips",
+  "index": 44,
+  "file": "form--hands-on-hips-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/form--hands-on-hips-v1.png",
+  "sourceReference": "app/assets/forge/actors/form/ready.png",
+  "references": [
+    "app/assets/forge/actors/form/ready.png"
+  ],
+  "prompt": "Make a single full-figure transparent RGBA Paper-Fu Card Forge sprite, using Image 1 to preserve exact Formless material and identity. Featureless ivory oval head, pale-gray articulated layered cardstock with rust only at thin hinge inserts, ivory two-lobed solid paper mitts with no separate digits, folded ivory flat feet. Maintain adult head-body proportion and exact light neutral colors. Pose: Stand broad but relaxed, both hands resting naturally on own hips with elbows pointing outward, head level, restrained closed smile for human.  Show only one connected figure with two arms and two legs. Crisp angular folded-cardstock material with local crease shadows and restrained paper grain. Landscape 4:3 with generous actual clear-alpha space above head and below both feet. Keep natural existing figure scale, so seated or rolled pose uses less vertical space. No backdrop, floor, extra figures, overlays, shadows outside the figure, or text. This silhouette is distinct from ready.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "ready"
+  ],
+  "dedupDifference": "Arms akimbo and relaxed torso differ from all existing guarded stances.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-b5def2ba-ccc6-4ba3-8258-53590afe196f.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/form/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:32:32.369445+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "6a52540dbd33fc9c422e713c11569b35a74285e1316415d9e95802c335f0b28b",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      0,
+      19,
+      1428,
+      1053
+    ],
+    "nativeMargins": {
+      "left": 0,
+      "top": 19,
+      "right": 20,
+      "bottom": 33
+    },
+    "sourceEdgeAttention": true
+  }
+}

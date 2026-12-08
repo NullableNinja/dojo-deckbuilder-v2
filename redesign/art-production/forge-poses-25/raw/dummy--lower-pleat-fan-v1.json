@@ -1,0 +1,49 @@
+{
+  "id": "ILL-DUMMY--lower-pleat-fan",
+  "actorId": "ILL-DUMMY",
+  "actor": "dummy",
+  "poseId": "lower-pleat-fan",
+  "name": "Lower pleat fan",
+  "description": "Lowest three torso folds fan radially outward as a reaction while upper torso/head remain stable; these are original folds, not skirt prop or limbs.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/dummy--lower-pleat-fan-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-2c68b60f-e8d7-4251-b185-7fda1fef5942.png",
+  "rawSha256": "2c64ad583aee1e16dc2fa266a81e4ca22f13dfd9794e8cbc3feadf63605a515b",
+  "references": [
+    "app/assets/forge/actors/dummy/ready.png",
+    "app/assets/forge/actors/dummy/hit-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/dummy/ready.png": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+    "app/assets/forge/actors/dummy/hit-mid.png": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479"
+  },
+  "prompt": "One isolated game illustration for the Paper-Fu Card Forge, named Lower pleat fan. Target pose: Lowest three torso folds fan radially outward as a reaction while upper torso/head remain stable; these are original folds, not skirt prop or limbs. The first reference gives the exact actor identity and full-body proportions. The second anchors material and paper construction; do not copy its pose. The inanimate training dummy has one square layered ivory head, exactly two black round punched eyes and its bent rust-red paper strip mouth, two brass clips, ochre accordion-fold body, charcoal paper post and square slate-blue base with red socket. Preserve all components, full intact connections, and its limbless construction. Same tactile matte layered cut cardstock and restrained grain. Depict this clear distinct static pose from a three-quarter angle as appropriate for the brief. Show the complete sprite centered inside the wide landscape canvas with transparent margin all around, no backdrop, edge haze, floor, lettering, motion streaks, checkerboard or added objects. True transparent RGBA artwork.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:35:13.965389+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      65,
+      23,
+      1428,
+      1073
+    ],
+    "alphaBoundsAbove16": [
+      408,
+      26,
+      990,
+      1071
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/dummy--lower-pleat-fan-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ILL-BOB--heel-drop",
+  "actorId": "ILL-BOB",
+  "actor": "bob",
+  "poseId": "heel-drop",
+  "name": "Heel-drop chamber",
+  "description": "One leg lifts steeply forward with knee nearly straight and heel above waist ready to descend; torso upright, other foot planted, hands close in guard.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/bob--heel-drop-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-5d963016-4fd3-40bc-9a49-318bb8620ff8.png",
+  "rawSha256": "456b063112f65e4ed666d8c9b3b072e2b0af1d128604fffd78c43f02da262537",
+  "references": [
+    "app/assets/forge/actors/bob/ready.png",
+    "app/assets/forge/actors/bob/punch-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/bob/ready.png": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+    "app/assets/forge/actors/bob/punch-mid.png": "f607a073a85cab5918ad0c6fcd2da76e401d01b55f4d165548746e56bf7ef175"
+  },
+  "prompt": "One isolated game illustration for the Paper-Fu Card Forge, named Heel-drop chamber. Target pose: One leg lifts steeply forward with knee nearly straight and heel above waist ready to descend; torso upright, other foot planted, hands close in guard. The first reference gives the exact actor identity and full-body proportions. The second anchors material and paper construction; do not copy its pose. Bob is the same adult with swept layered chestnut hair, angular cheek and iris-white eyes, folded rust jacket, tied ivory sash, navy trousers and charcoal shoes. Preserve coordinated connected limbs, natural wrist-to-hand transitions and the exact outfit. Same tactile matte layered cut cardstock and restrained grain. Depict this clear distinct static pose from a three-quarter angle as appropriate for the brief. Show the complete sprite centered inside the wide landscape canvas with transparent margin all around, no backdrop, edge haze, floor, lettering, motion streaks, checkerboard or added objects. True transparent RGBA artwork.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:35:04.261756+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      0,
+      1,
+      1434,
+      1086
+    ],
+    "alphaBoundsAbove16": [
+      312,
+      10,
+      1158,
+      1074
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/bob--heel-drop-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

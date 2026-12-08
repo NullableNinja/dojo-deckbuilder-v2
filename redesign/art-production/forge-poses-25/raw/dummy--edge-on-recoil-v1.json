@@ -1,0 +1,49 @@
+{
+  "id": "ILL-DUMMY--edge-on-recoil",
+  "actorId": "ILL-DUMMY",
+  "actor": "dummy",
+  "poseId": "edge-on-recoil",
+  "name": "Edge-on target recoil",
+  "description": "Dummy rotates around post into a narrow three-quarter edge-on torso silhouette; square front face angled enough that both round eyes/red mouth remain visible. Base shows corresponding rotated geometry.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/dummy--edge-on-recoil-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-e19f2767-7bde-468b-8d57-04160384a7af.png",
+  "rawSha256": "e128823becbd42fbb2c35de93e103b97e717e6489ef7f6708e348db703451be6",
+  "references": [
+    "app/assets/forge/actors/dummy/ready.png",
+    "app/assets/forge/actors/dummy/hit-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/dummy/ready.png": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+    "app/assets/forge/actors/dummy/hit-mid.png": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479"
+  },
+  "prompt": "Distinct solo Paper-Fu Card Forge illustration 'Edge-on target recoil'. Dummy rotates around post into a narrow three-quarter edge-on torso silhouette; square front face angled enough that both round eyes/red mouth remain visible. Base shows corresponding rotated geometry. First input establishes this exact approved actor. Second is a material reference only. Same limbless inanimate paper target, with layered square ivory head, two round punched eyes and bent red paper strip mouth, two brass clips, ochre accordion torso, charcoal post with red socket and small square blue base. All original components remain intact and attached. Matte angular cut cardstock and subtle grain. One static sprite, complete silhouette with generous margin, no added prop, surface, text or environmental air effects. Clean fully transparent 4:3 RGBA exterior.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:42:42.467960+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      31,
+      23,
+      1422,
+      1076
+    ],
+    "alphaBoundsAbove16": [
+      522,
+      35,
+      868,
+      1074
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/dummy--edge-on-recoil-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

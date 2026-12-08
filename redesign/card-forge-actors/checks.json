@@ -1,6 +1,6 @@
 {
   "result": "passed",
-  "spriteCount": 100,
+  "spriteCount": 172,
   "checks": [
     {
       "actor": "alice",
@@ -3101,6 +3101,2238 @@
       "upscaled": false,
       "losslessWebpAlphaAndVisiblePixelsMatch": true,
       "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "hook-body",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        406,
+        39,
+        1094,
+        1107
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "elbow-rising",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        435,
+        39,
+        1098,
+        1116
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "roundhouse-mid",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        372,
+        44,
+        1250,
+        1107
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "back-kick",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        276,
+        52,
+        1343,
+        1104
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "heel-drop",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        467,
+        37,
+        1068,
+        1105
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "side-kick-chamber",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        491,
+        40,
+        997,
+        1108
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "parry-outside",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        584,
+        82,
+        948,
+        1069
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "parry-inside",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        545,
+        87,
+        956,
+        1071
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "duck-weave",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        342,
+        372,
+        1128,
+        1037
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "sidestep-guard",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        556,
+        65,
+        945,
+        1099
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "roundhouse-mid",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        219,
+        43,
+        1302,
+        1104
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "back-kick",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        203,
+        55,
+        1329,
+        1099
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "hook-body",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        417,
+        35,
+        993,
+        1098
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "knifehand-out",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        408,
+        41,
+        1203,
+        1107
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "double-palm-push",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        475,
+        36,
+        1134,
+        1105
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "elbow-rear",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        405,
+        44,
+        1088,
+        1108
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "roundhouse-mid",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        319,
+        155,
+        1249,
+        1009
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "back-kick",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        286,
+        85,
+        1277,
+        1061
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "heel-drop",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        497,
+        110,
+        1022,
+        1042
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "head-roll-tilt",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        544,
+        61,
+        992,
+        1102
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "head-corner-buckle",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        541,
+        75,
+        946,
+        1109
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "torso-corkscrew",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        545,
+        76,
+        939,
+        1097
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "torso-v-fold",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        538,
+        69,
+        1023,
+        1079
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "base-corner-rock",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        472,
+        72,
+        1045,
+        1101
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "shin-check",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        535,
+        36,
+        1056,
+        1101
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "pivot-rear-guard",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        438,
+        47,
+        1042,
+        1101
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "shoulder-check",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        472,
+        114,
+        1036,
+        1080
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "roll-tuck",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        280,
+        566,
+        716,
+        1054
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "seated-guard",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        318,
+        352,
+        1223,
+        1102
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "standing-salute",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        542,
+        41,
+        906,
+        1104
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "alice",
+      "pose": "hands-on-hips",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        479,
+        40,
+        1026,
+        1111
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "hook-body",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        320,
+        57,
+        1134,
+        1100
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "double-palm-push",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        232,
+        38,
+        1171,
+        1110
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "elbow-rising",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        384,
+        39,
+        1136,
+        1119
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "shin-check",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        410,
+        38,
+        1231,
+        1108
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "heel-drop",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        356,
+        43,
+        1202,
+        1107
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "side-kick-chamber",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        415,
+        41,
+        1084,
+        1111
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "parry-outside",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        428,
+        51,
+        1036,
+        1104
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "parry-inside",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        389,
+        49,
+        1101,
+        1095
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "duck-weave",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        148,
+        144,
+        1339,
+        1040
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "sidestep-guard",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        457,
+        44,
+        1097,
+        1111
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "pivot-rear-guard",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        398,
+        44,
+        1100,
+        1111
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "shoulder-check",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        306,
+        76,
+        1138,
+        1085
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "roll-tuck",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        437,
+        400,
+        1099,
+        1057
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "seated-guard",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        131,
+        235,
+        1320,
+        1073
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "standing-salute",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        496,
+        43,
+        1017,
+        1108
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "bob",
+      "pose": "hands-on-hips",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        367,
+        48,
+        1103,
+        1104
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "elbow-rising",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        405,
+        42,
+        1084,
+        1102
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "shin-check",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        501,
+        71,
+        1119,
+        1092
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "side-kick-chamber",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        512,
+        37,
+        1034,
+        1096
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "parry-outside",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        522,
+        50,
+        935,
+        1080
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "parry-inside",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        568,
+        134,
+        950,
+        1010
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "duck-weave",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        388,
+        476,
+        1076,
+        1075
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "sidestep-guard",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        590,
+        90,
+        1005,
+        1087
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "pivot-rear-guard",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        468,
+        84,
+        1052,
+        1074
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "shoulder-check",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        460,
+        207,
+        1001,
+        1024
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "roll-tuck",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        526,
+        552,
+        983,
+        1068
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "seated-guard",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        228,
+        448,
+        1091,
+        1069
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "standing-salute",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        585,
+        57,
+        925,
+        1091
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "form",
+      "pose": "hands-on-hips",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        506,
+        114,
+        1005,
+        1057
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "rebound-overshoot",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        538,
+        51,
+        1059,
+        1108
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "fallen-face-up",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        254
+      ],
+      "exportAlphaRange": [
+        0,
+        254
+      ],
+      "visibleAlphaBounds": [
+        89,
+        188,
+        1464,
+        987
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "fallen-face-down-quarter",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        196,
+        94,
+        1359,
+        1071
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "diagonal-tip",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        396,
+        73,
+        1291,
+        1107
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "fold-over-base",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        339,
+        98,
+        1192,
+        1072
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "hourglass-pleats",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        520,
+        64,
+        960,
+        1098
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "lower-pleat-fan",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        452,
+        59,
+        1034,
+        1104
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "upper-pleat-slump",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        527,
+        68,
+        954,
+        1110
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "folded-flat-sprawl",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        181,
+        129,
+        1399,
+        1060
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "recovery-accordion-push",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        531,
+        39,
+        1004,
+        1096
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "split-compression",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        520,
+        60,
+        979,
+        1109
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
+    },
+    {
+      "actor": "dummy",
+      "pose": "edge-on-recoil",
+      "sourceSize": [
+        1448,
+        1086
+      ],
+      "exportSize": [
+        1536,
+        1152
+      ],
+      "mode": "RGBA",
+      "sourceAlphaRange": [
+        0,
+        255
+      ],
+      "exportAlphaRange": [
+        0,
+        255
+      ],
+      "visibleAlphaBounds": [
+        566,
+        68,
+        912,
+        1107
+      ],
+      "fullSourcePreserved": true,
+      "upscaled": false,
+      "losslessWebpAlphaAndVisiblePixelsMatch": true,
+      "visualInspection": "Passed independent visual review of the exact source SHA-256."
     }
   ],
   "visualReview": {
@@ -3139,5 +5371,5 @@
     }
   },
   "baselineSpritesPreserved": 72,
-  "reviewedExtensionSprites": 28
+  "reviewedExtensionSprites": 100
 }

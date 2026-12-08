@@ -485,6 +485,330 @@
         "x": 0.477214,
         "y": 0.94184
       }
+    },
+    "roundhouse-mid": {
+      "frame": {
+        "x": 1536,
+        "y": 2880,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.495117,
+        "y": 0.958333
+      }
+    },
+    "back-kick": {
+      "frame": {
+        "x": 2304,
+        "y": 2880,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.498698,
+        "y": 0.953993
+      }
+    },
+    "hook-body": {
+      "frame": {
+        "x": 3072,
+        "y": 2880,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.473307,
+        "y": 0.954861
+      }
+    },
+    "double-palm-push": {
+      "frame": {
+        "x": 0,
+        "y": 3456,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.456706,
+        "y": 0.963542
+      }
+    },
+    "elbow-rising": {
+      "frame": {
+        "x": 768,
+        "y": 3456,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.494792,
+        "y": 0.971354
+      }
+    },
+    "shin-check": {
+      "frame": {
+        "x": 1536,
+        "y": 3456,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.53418,
+        "y": 0.961806
+      }
+    },
+    "heel-drop": {
+      "frame": {
+        "x": 2304,
+        "y": 3456,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.507161,
+        "y": 0.960938
+      }
+    },
+    "side-kick-chamber": {
+      "frame": {
+        "x": 3072,
+        "y": 3456,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.487956,
+        "y": 0.96441
+      }
+    },
+    "parry-outside": {
+      "frame": {
+        "x": 0,
+        "y": 4032,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.476562,
+        "y": 0.958333
+      }
+    },
+    "parry-inside": {
+      "frame": {
+        "x": 768,
+        "y": 4032,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.485026,
+        "y": 0.950521
+      }
+    },
+    "duck-weave": {
+      "frame": {
+        "x": 1536,
+        "y": 4032,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.484049,
+        "y": 0.902778
+      }
+    },
+    "sidestep-guard": {
+      "frame": {
+        "x": 2304,
+        "y": 4032,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.505859,
+        "y": 0.96441
+      }
+    },
+    "pivot-rear-guard": {
+      "frame": {
+        "x": 3072,
+        "y": 4032,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.48763,
+        "y": 0.96441
+      }
+    },
+    "shoulder-check": {
+      "frame": {
+        "x": 0,
+        "y": 4608,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.470052,
+        "y": 0.94184
+      }
+    },
+    "roll-tuck": {
+      "frame": {
+        "x": 768,
+        "y": 4608,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.917535
+      }
+    },
+    "seated-guard": {
+      "frame": {
+        "x": 1536,
+        "y": 4608,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.472331,
+        "y": 0.931424
+      }
+    },
+    "standing-salute": {
+      "frame": {
+        "x": 2304,
+        "y": 4608,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.492513,
+        "y": 0.961806
+      }
+    },
+    "hands-on-hips": {
+      "frame": {
+        "x": 3072,
+        "y": 4608,
+        "w": 768,
+        "h": 576
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 768,
+        "h": 576
+      },
+      "pivot": {
+        "x": 0.478516,
+        "y": 0.958333
+      }
     }
   },
   "meta": {
@@ -492,7 +816,7 @@
     "format": "RGBA8888",
     "size": {
       "w": 3840,
-      "h": 3456
+      "h": 5184
     },
     "scale": "0.5",
     "notes": "Static pose atlas at half the individual sprite resolution. Frames untrimmed; use separate full-resolution files for large cards."

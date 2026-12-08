@@ -1,0 +1,49 @@
+{
+  "id": "ILL-BOB--shin-check",
+  "actorId": "ILL-BOB",
+  "actor": "bob",
+  "poseId": "shin-check",
+  "name": "Controlled shin check",
+  "description": "Upright balanced defensive pose with one knee lifted outward, lower leg vertical and toes down; both forearms close in a compact cheek guard, no hit reaction.",
+  "version": 3,
+  "file": "redesign/art-production/forge-poses-25/raw/bob--shin-check-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-5d73f54f-4d37-449a-bdb2-28a943e3dc16.png",
+  "rawSha256": "fbe2897f1e306fc2c526c30a2fd4eb7a3cfc0c79a3d27d3add794afd5196d563",
+  "references": [
+    "redesign/art-production/forge-poses-25/raw/bob--shin-check-v2.png",
+    "redesign/art-production/forge-poses-25/raw/alice--shin-check-v2.png"
+  ],
+  "referenceSha256": {
+    "redesign/art-production/forge-poses-25/raw/bob--shin-check-v2.png": "e8fdd8670b5c32bd25f6c9a2d88f12d09db60a57f546fa017e50b3a096dbc37d",
+    "redesign/art-production/forge-poses-25/raw/alice--shin-check-v2.png": "7fc942f83c72021d2e37f428c9ae6656e3c146c2d7d1835fc439ad4fb3ca2934"
+  },
+  "prompt": "Edit only the raised leg of Bob in Image 1. Image 2, Alice, is only a pose geometry diagram, never a cast member in the result. Match the diagonal from Alice's raised knee out to her lifted shoe: for Bob, move the raised shoe clearly a full shoe width farther to screen-right than the knee, so the shin slopes at about 45 degrees outward and down and the defensive silhouette is clearly different from a vertical shin or rising knee strike. The thigh has its knee below the hip and points out slightly; the foot angle is natural and aligned with the outward shin. Keep the support foot and upper dual fist guard of Bob from Image 1. Use Bob's original exact paper colors, adult face, hair, proportions, folded gi, tied sash and shoes. Bob alone, no Alice visible. Full clear 4:3 transparent exterior and no scenery, floor or markings.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:51:47.710825+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      47,
+      0,
+      1329,
+      1086
+    ],
+    "alphaBoundsAbove16": [
+      366,
+      5,
+      1187,
+      1075
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/bob--shin-check-v3-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

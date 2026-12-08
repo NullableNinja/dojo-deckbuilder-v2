@@ -1,0 +1,73 @@
+{
+  "id": "ILL-FORM--elbow-rising",
+  "actor": "form",
+  "pose": "elbow-rising",
+  "name": "Rising elbow",
+  "index": 28,
+  "file": "form--elbow-rising-v2.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/form--elbow-rising-v2.png",
+  "sourceReference": "app/assets/forge/actors/form/ready.png",
+  "references": [
+    "redesign/art-production/forge-poses-25/raw/form--elbow-rising-v1.png",
+    "app/assets/forge/actors/form/ready.png"
+  ],
+  "prompt": "Image 1 is the exact previously generated candidate to edit. Image 2 is the approved character/material reference. Edit the pose only, preserve the established whole-body scale, palette, texture, costume, proportions and recognizable silhouette. Raise the same sharply folded lead arm as a unit, raising the actual red rust-paper elbow tip to the center height of the blank oval face. The bent elbow projects distinctly in front of the face, and the close simple paper mitten folds back to the side of the head rather than sticking out high. The wrist and two-lobed mitten remain visibly connected; no fingers. Keep other guard, focused plain oval, clothing-free articulated cardstock construction, and leg stance. One complete reusable Paper-Fu Card Forge character on a landscape 4:3 transparent RGBA canvas, no floor, scene, trails, props or type. No alpha haze or crop.",
+  "mode": "edit",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "uppercut",
+    "block-high"
+  ],
+  "dedupDifference": "Elbow leads at face level while fist remains beside ear, unlike fist uppercut or horizontal forearm roof.",
+  "version": 2,
+  "editTarget": "redesign/art-production/forge-poses-25/raw/form--elbow-rising-v1.png",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-896c4e53-b218-464f-a9ad-d58b9504492e.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/art-production/forge-poses-25/raw/form--elbow-rising-v1.png",
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/form/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:33:01.382806+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "128859cb9b9507890bf8c7ef35e0e6bf778cc4fedafaabde68938ea9f86ce4f2",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      57,
+      0,
+      1434,
+      1086
+    ],
+    "nativeMargins": {
+      "left": 57,
+      "top": 0,
+      "right": 14,
+      "bottom": 0
+    },
+    "sourceEdgeAttention": true
+  }
+}

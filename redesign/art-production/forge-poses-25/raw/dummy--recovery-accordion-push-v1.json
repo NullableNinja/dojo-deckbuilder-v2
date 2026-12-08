@@ -1,0 +1,49 @@
+{
+  "id": "ILL-DUMMY--recovery-accordion-push",
+  "actorId": "ILL-DUMMY",
+  "actor": "dummy",
+  "poseId": "recovery-accordion-push",
+  "name": "Accordion recovery push",
+  "description": "Square base flat, post nearly vertical, compressed lower pleats expand upward while upper torso remains diagonally lowered, head rises with top clip. No hands.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/dummy--recovery-accordion-push-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-b0c3d2f8-f6f3-43d5-8482-5c3fa6fff580.png",
+  "rawSha256": "e77d160effd75b71bfe38c34b299ac1f2bcfd537f71bd3d0e9170f6c56a47b8c",
+  "references": [
+    "app/assets/forge/actors/dummy/ready.png",
+    "app/assets/forge/actors/dummy/hit-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/dummy/ready.png": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+    "app/assets/forge/actors/dummy/hit-mid.png": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479"
+  },
+  "prompt": "Distinct solo Paper-Fu Card Forge illustration 'Accordion recovery push'. Square base flat, post nearly vertical, compressed lower pleats expand upward while upper torso remains diagonally lowered, head rises with top clip. No hands. First input establishes this exact approved actor. Second is a material reference only. Same limbless inanimate paper target, with layered square ivory head, two round punched eyes and bent red paper strip mouth, two brass clips, ochre accordion torso, charcoal post with red socket and small square blue base. All original components remain intact and attached. Matte angular cut cardstock and subtle grain. One static sprite, complete silhouette with generous margin, no added prop, surface, text or environmental air effects. Clean fully transparent 4:3 RGBA exterior.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:42:41.386656+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      17,
+      18,
+      1424,
+      1086
+    ],
+    "alphaBoundsAbove16": [
+      496,
+      21,
+      906,
+      1075
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/dummy--recovery-accordion-push-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

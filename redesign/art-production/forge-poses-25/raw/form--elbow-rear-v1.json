@@ -1,0 +1,68 @@
+{
+  "id": "ILL-FORM--elbow-rear",
+  "actor": "form",
+  "pose": "elbow-rear",
+  "name": "Rear elbow check",
+  "index": 29,
+  "file": "form--elbow-rear-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/form--elbow-rear-v1.png",
+  "sourceReference": "app/assets/forge/actors/form/ready.png",
+  "references": [
+    "app/assets/forge/actors/form/ready.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE independent reusable Paper-Fu Card Forge transparent static pose, NOT a scene, card, sprite sheet or animation strip. Change only pose from supplied approved actor PNG; retain EXACT adult head/body scale, face/costume identity and faceted layered cardstock/felt material. Crisp angular Material geometry, restrained grain, muted ivory/slate-teal/rust/navy, heavy LOCAL fold/contact shadows. No chibi, toy/plastic, rounded doll redesign. Match slight three-quarter right-facing camera unless pose says otherwise. EXACTLY ONE actor only, complete connected silhouette. Genuine alpha-zero background, no atmospheric bloom, checker patterns, stage, ground or floor shadow, scenery, text/UI, labels, watermark, impact symbols, speed marks or duplicate limbs/figures. No weapons or separate props. Frame: landscape 4:3, requested1536x1152 canvas; keep natural body units of current Forge PNG. Upright height about1000px, standing soles near y1080; crouched/seated/fallen poses stay naturally shorter at SAME body scale, never enlarge heads. Center horizontally with generous clear margins, all hair/hands/feet or dummy base inside. Parent standard exporter preserves/contains full raw without cropping/upscaling on1536x1152 and derives alpha-bound bottom-center anchor. FORM LOCK: featureless blank ivory oval head, articulated pale-gray angular paper body, mitten-like paper hands and flat paper feet, small rust joint inserts. No eyes, mouth, face, hair, skin, sash or costume redesign. Identity: Featureless ivory oval head, pale gray articulated paper body, mitten-like hands and flat feet, no face, hair, costume identity or sash. NEW POSE: Torso quarter-turns away while head looks over shoulder toward screen-right; rear elbow draws back at rib height, its fist close to waist; other hand guards front. Dedup distinction from existing punch-mid: Rearward elbow contact and turned back distinguish from forward punch. No existing pose repaint or horizontal-flip duplicate. Image 1 is the approved material and identity reference. Keep exactly its costumes, scale, details and proportions, and change only pose. Full figure in landscape 4:3, with clear margin above intact hair or head and below both shoes.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "punch-mid"
+  ],
+  "dedupDifference": "Rearward elbow contact and turned back distinguish from forward punch.",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-6d20fc88-a57e-4ebd-a32d-a0d05f71c5af.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/form/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:17:23.472610+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "523e9a07705e024b893186105afc809c2f29bc8e2fe0528acdb91a279f400a34",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      33,
+      0,
+      1428,
+      1086
+    ],
+    "nativeMargins": {
+      "left": 33,
+      "top": 0,
+      "right": 20,
+      "bottom": 0
+    },
+    "sourceEdgeAttention": true
+  }
+}

@@ -57,7 +57,15 @@ def comparison_sheet(name, entries):
     return rel(output)
 
 
-def source_candidates(report):
+def recorded_hash(meta):
+    technical = meta.get("technical", {}).get("rawSha256")
+    direct = meta.get("rawSha256")
+    if technical and direct and technical != direct:
+        raise ValueError(f"Conflicting provenance hashes for {meta.get('id')}")
+    return technical or direct
+
+
+def source_candidates(report, actor_filter=None):
     reviewed = {
         (entry["id"], entry["rawSha256"])
         for entry in (*report["results"], *report.get("supersededResults", []))
@@ -68,6 +76,8 @@ def source_candidates(report):
             meta = read(sidecar)
         except (OSError, ValueError):
             continue
+        if actor_filter and meta.get("actor") != actor_filter:
+            continue
         plan = plans.get(meta.get("id"))
         raw = sidecar.with_suffix(".png")
         version = re.search(r"-v(\d+)$", raw.stem)
@@ -77,21 +87,25 @@ def source_candidates(report):
         if raw.stem[:version.start()] != expected_basename:
             continue
         digest = sha(raw)
-        expected = meta.get("technical", {}).get("rawSha256")
+        expected = recorded_hash(meta)
         if digest != expected or (meta["id"], digest) in reviewed:
             continue
         yield meta, raw, sidecar, int(version[1]), digest
 
 
-def prepare(limit):
+def prepare(limit, actor_filter=None):
     report = read(RESULTS)
     verified = read(BASELINE)["files"]
     baseline = collections.defaultdict(dict)
     for entry in verified:
         baseline[entry["actorId"]][entry["poseId"]] = entry
     INTAKE.mkdir(exist_ok=True)
+    planned_comparisons = {(row["actor"], row["pose"]): row["nearestExisting"].split("/")
+                           for row in read(PROD / "pose-plan.json")["poses"]}
     prepared = []
-    for meta, raw, sidecar, version, digest in source_candidates(report):
+    for meta, raw, sidecar, version, digest in source_candidates(report, actor_filter):
+        actor = meta["actor"]
+        pose = meta.get("pose") or meta["poseId"]
         file = rel(raw)
         key = f"{raw.stem}--{digest[:12]}"
         intake_file = INTAKE / f"{key}.json"
@@ -105,16 +119,16 @@ def prepare(limit):
         if not bounds:
             raise ValueError(f"No visible alpha for {file}")
         candidate_mask = silhouette(candidate)
-        actor = meta["actor"]
         legacies = baseline[f"ILL-{actor.upper()}"]
         images = {pose: sprite(info["file"]) for pose, info in legacies.items()}
         closest = sorted(images, key=lambda pose: overlap(candidate_mask, silhouette(images[pose])),
                          reverse=True)
-        poses = list(dict.fromkeys([*meta["nearestExistingPoseIds"], *closest[:2], "ready"]))
-        comparison_inputs = [(f"Candidate: {meta['pose']}", candidate)]
+        authored = meta.get("nearestExistingPoseIds") or planned_comparisons[actor, pose]
+        poses = list(dict.fromkeys([*(name for name in authored if name in legacies), *closest[:2], "ready"]))
+        comparison_inputs = [(f"Candidate: {pose}", candidate)]
         comparison_inputs.extend((pose, images[pose]) for pose in poses)
         previous = [entry for entry in report["results"]
-                    if entry["actor"] == actor and entry["poseId"] != meta["pose"]
+                    if entry["actor"] == actor and entry["poseId"] != pose
                     and entry["result"] == "pass"]
         previous_sprite = None
         if previous:
@@ -148,7 +162,7 @@ def prepare(limit):
             comparable.append({field: previous_sprite[field] for field in ("file", "rawSha256")})
         row = {
             "id": meta["id"], "actorId": f"ILL-{actor.upper()}", "actor": actor,
-            "poseId": meta["pose"], "name": meta["name"], "pilot": meta.get("pilot", False),
+            "poseId": pose, "name": meta["name"], "pilot": meta.get("pilot", False),
             "file": file, "filename": raw.name, "version": version, "rawSha256": digest,
             "sidecar": rel(sidecar), "sidecarSha256": sha(sidecar),
             "proofs": evidence["proofs"],
@@ -207,7 +221,7 @@ def publish(entries):
         evidence = read(INTAKE / f"{key}.json")
         source = ROOT / evidence["file"]
         digest = evidence["rawSha256"]
-        if digest != sha(source) or digest != read(ROOT / evidence["sidecar"])["technical"]["rawSha256"]:
+        if digest != sha(source) or digest != recorded_hash(read(ROOT / evidence["sidecar"])):
             raise ValueError(f"Source changed after the proof was prepared for {evidence['id']}")
         if any(row["id"] == evidence["id"] and row["rawSha256"] == digest for row in report["results"]):
             continue
@@ -251,8 +265,9 @@ if __name__ == "__main__":
     command = argparse.ArgumentParser(description=__doc__)
     command.add_argument("mode", choices=("prepare", "publish", "refresh"))
     command.add_argument("--limit", type=int, default=8)
+    command.add_argument("--actor", choices=("alice", "bob", "dummy", "form"))
     args = command.parse_args()
     if args.mode == "prepare":
-        print(json.dumps(prepare(args.limit)))
+        print(json.dumps(prepare(args.limit, args.actor)))
     else:
         print(json.dumps(publish(json.load(sys.stdin) if args.mode == "publish" else {})))

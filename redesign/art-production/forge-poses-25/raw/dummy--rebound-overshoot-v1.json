@@ -1,0 +1,49 @@
+{
+  "id": "ILL-DUMMY--rebound-overshoot",
+  "actorId": "ILL-DUMMY",
+  "actor": "dummy",
+  "poseId": "rebound-overshoot",
+  "name": "Rebound overshoot",
+  "description": "Base planted flat while post flexes into a shallow reverse arc and upper torso stretches back upward; head overshoots slightly to one side, all connected.",
+  "version": 1,
+  "file": "redesign/art-production/forge-poses-25/raw/dummy--rebound-overshoot-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-c2455901-2aee-4830-b868-e1a3b1add897.png",
+  "rawSha256": "42c11e6f4c567c9baf9911a02416f096ed120c1d2f20f494eec8140454c742d9",
+  "references": [
+    "app/assets/forge/actors/dummy/ready.png",
+    "app/assets/forge/actors/dummy/hit-mid.png"
+  ],
+  "referenceSha256": {
+    "app/assets/forge/actors/dummy/ready.png": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+    "app/assets/forge/actors/dummy/hit-mid.png": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479"
+  },
+  "prompt": "One isolated game illustration for the Paper-Fu Card Forge, named Rebound overshoot. Target pose: Base planted flat while post flexes into a shallow reverse arc and upper torso stretches back upward; head overshoots slightly to one side, all connected. The first reference gives the exact actor identity and full-body proportions. The second anchors material and paper construction; do not copy its pose. The inanimate training dummy has one square layered ivory head, exactly two black round punched eyes and its bent rust-red paper strip mouth, two brass clips, ochre accordion-fold body, charcoal paper post and square slate-blue base with red socket. Preserve all components, full intact connections, and its limbless construction. Same tactile matte layered cut cardstock and restrained grain. Depict this clear distinct static pose from a three-quarter angle as appropriate for the brief. Show the complete sprite centered inside the wide landscape canvas with transparent margin all around, no backdrop, edge haze, floor, lettering, motion streaks, checkerboard or added objects. True transparent RGBA artwork.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "createdAt": "2026-12-08T00:35:08.967931+00:00",
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "nonzeroAlphaBounds": [
+      31,
+      15,
+      1418,
+      1086
+    ],
+    "alphaBoundsAbove16": [
+      494,
+      18,
+      1015,
+      1075
+    ]
+  },
+  "producerProof": "redesign/art-production/forge-poses-25/proofs/dummy--rebound-overshoot-v1-light-dark.png",
+  "reviewStatus": "Pending independent review"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "ILL-ALICE--shin-check",
+  "actor": "alice",
+  "pose": "shin-check",
+  "name": "Controlled shin check",
+  "index": 32,
+  "file": "alice--shin-check-v2.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/alice--shin-check-v2.png",
+  "sourceReference": "app/assets/forge/actors/alice/ready.png",
+  "references": [
+    "redesign/art-production/forge-poses-25/raw/alice--shin-check-v1.png",
+    "app/assets/forge/actors/alice/ready.png"
+  ],
+  "prompt": "Image 1 is the exact previously generated candidate to edit. Image 2 is the approved character/material reference. Edit the pose only, preserve the established whole-body scale, palette, texture, costume, proportions and recognizable silhouette. The lifted foot currently hangs directly beneath the active knee like her other knee-strike. Revise only her LIFTED leg and slightly rotate her hip. Keep the lifted knee nearer her body center, and move the ankle OUTWARD to the right of the knee, with a visible air gap between the raised ankle and support leg. The raised shin is thus clearly diagonally OUT across the body's front, with its visible front face as the shield. Lower the folded lifted knee somewhat and keep both close fists and torso, entire puff and both shoes inside the frame. This is neither a knee aimed forward nor a horizontal tucked side-kick chamber. One complete reusable Paper-Fu Card Forge character on a landscape 4:3 transparent RGBA canvas, no floor, scene, trails, props or type. No alpha haze or crop.",
+  "mode": "edit",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "hit-low",
+    "kick-front"
+  ],
+  "dedupDifference": "Controlled vertical shin shield and tight guard, no flailing or extended kick.",
+  "version": 2,
+  "editTarget": "redesign/art-production/forge-poses-25/raw/alice--shin-check-v1.png",
+  "generator": "included built-in image_gen, one independent call per pose",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-01acbbc5-a747-4a53-a4a1-4fe49220affc.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/art-production/forge-poses-25/raw/alice--shin-check-v1.png",
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/alice/ready.png"
+    ]
+  },
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None; parent/reviewer consistency gate",
+  "createdAt": "2026-12-08T00:32:05.976942+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "rawSha256": "7fc942f83c72021d2e37f428c9ae6656e3c146c2d7d1835fc439ad4fb3ca2934",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "standardExportPending": true,
+    "nativeVisibleAlphaBounds": [
+      65,
+      0,
+      1408,
+      1072
+    ],
+    "nativeMargins": {
+      "left": 65,
+      "top": 0,
+      "right": 40,
+      "bottom": 14
+    },
+    "sourceEdgeAttention": true
+  }
+}
