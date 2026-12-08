@@ -16,6 +16,8 @@ Card Forge has a raw candidate for all 100 planned extension poses. The exact-ha
 
 Both independent design audits cover all 646 cards. Their reconciliation is in `full-card-review-a/reconciled-review-crosswalk.json`. Four tested remakes are in [pull request 2](https://github.com/NullableNinja/dojo-deckbuilder-v2/pull/2).
 
+The [live Second Printing site](https://nullableninja.github.io/dojo-deckbuilder-v2/) serves 601 game-ready card WebPs and all 172 Forge poses from deployed commit 973d324fc63869e20d51e6266b00009c72de9f20. The build stamp, seven sampled asset hashes, and the card and Forge picker routes passed live verification at desktop and mobile widths. The deployment succeeded in [GitHub Actions](https://github.com/NullableNinja/dojo-deckbuilder-v2/actions/runs/47962830441).
+
 Older checkpoint history follows.
 
 # Latest steering — December 7, 2026
