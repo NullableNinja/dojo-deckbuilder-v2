@@ -1,0 +1,56 @@
+{
+  "fighter": "librarian-lin",
+  "catalogId": "DDB-CHR-CORE-021",
+  "poseNumber": 12,
+  "poseKey": "attack-recovery",
+  "version": 2,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Edit the first attached full figure of Librarian Lin Attack Recovery. Only remove BOTH pale cream paper technique pages from her LOW hand to screen-right. This is a moment of unarmed recovery, so there is NO paper, book or leaf in either hand. The low hand ends near her bent thigh in a small relaxed curl, keep its forearm angle, wrist position, native warm gold tone, exact cuff and original attached arm. Replace the two removed papers with genuine fully transparent alpha all the way to the edge. The single wine-backed rolled scroll worn securely on her shoulder remains and is unrelated to the removed loose sheets. Keep the existing brown-black bob, intricate black glasses, warm face, cream/navy gi, burgundy belt, upper arm/fist structure, retreating pose, foot positions and the whole silhouette except for the removed loose sheets. Second attachment is identity only; do not introduce its papers into this revision. Transparent background, whole subject, no effects or shadows. One corrected PNG.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/12-attack-recovery-v1.png",
+      "sha256": "479ec27a0896b42e10f52804108f4acb7f3eb2d2822f8cec7a4a88d17f2daed3",
+      "role": "exact held attack-recovery v1, primary subject and pose to repair"
+    },
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/01-ready-stance-v1.png",
+      "sha256": "b0fdf93d5fc497779bcf25a11ff4de8d32ffb8d728371b9218171fbd54548d8f",
+      "role": "approved identity, costume, material and coherent anatomy reference only"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/12-attack-recovery-v1.png",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/12-attack-recovery-v1.png": "479ec27a0896b42e10f52804108f4acb7f3eb2d2822f8cec7a4a88d17f2daed3",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/01-ready-stance-v1.png": "b0fdf93d5fc497779bcf25a11ff4de8d32ffb8d728371b9218171fbd54548d8f"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-cab482e6-47b7-4059-80cd-76921af8cfe5.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/12-attack-recovery-v2.png",
+  "rawSha256": "97cb505a51bad3a098ecde017d7aae8c9843f0be52e2839f194511eccf24c84b",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1148,
+    1371
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    125,
+    46,
+    897,
+    1345
+  ],
+  "rawEdgeAlphaMaxima": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "savedAt": "2026-12-08T05:41:00.764471+00:00"
+}

@@ -1,0 +1,56 @@
+{
+  "fighter": "librarian-lin",
+  "catalogId": "DDB-CHR-CORE-021",
+  "poseNumber": 9,
+  "poseKey": "hit-reel",
+  "version": 2,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Edit the first exact Librarian Lin transparent Hit Reel image only in the small area of her lowered open hand near the lower left of the figure (screen-left of her waist). Her lower bare golden hand currently shows only thumb and three fingers: preserve the broad thumb low/right of its palm and the existing three clean finger tips and add a fourth finger, a short little finger following the normal outer edge at the upper-left of that hand. It must emerge neatly from the existing knuckle at the outer side and read as one smaller rounded fingertip separated from its neighbor by a tiny curved gap, making four human fingers plus one thumb. If needed rotate the lower hand a small amount while keeping the wrist and cuff at original position and the original same balance gesture. Match gold paper color, crisp cut edges, and existing minimal shallow paper shadows. The upper raised hand already has coherent thumb and four fingers and should stay identical. Keep every other rendered detail, boot shapes, posture, glasses, recoil expression, rear scroll, navy gi, cream edges and burgundy sash identical to that first attachment. Second attachment is optional reference for the established character only. Keep canvas and fully transparent alpha with ample boundaries and no scene, effect, or floor. Return one corrected full transparent hit-reel cutout.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/09-hit-reel-v1.png",
+      "sha256": "1217195c2ac565323d9df5b25e09c115152bc7d1b63cf3406015fa9fe4262888",
+      "role": "exact held Hit Reel v1, edit lower screen-left hand only"
+    },
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/01-ready-stance-v1.png",
+      "sha256": "b0fdf93d5fc497779bcf25a11ff4de8d32ffb8d728371b9218171fbd54548d8f",
+      "role": "approved Ready identity and template for naturally attached complete human digits"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/09-hit-reel-v1.png",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/09-hit-reel-v1.png": "1217195c2ac565323d9df5b25e09c115152bc7d1b63cf3406015fa9fe4262888",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/01-ready-stance-v1.png": "b0fdf93d5fc497779bcf25a11ff4de8d32ffb8d728371b9218171fbd54548d8f"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-96ee37b5-1a40-4035-988e-7b3e88815e87.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/09-hit-reel-v2.png",
+  "rawSha256": "d434a8e79dc314049cd9a959861df066d2dea3c98ba4e13c440d566ffa927a40",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1147,
+    1371
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    153,
+    13,
+    945,
+    1353
+  ],
+  "rawEdgeAlphaMaxima": [
+    0,
+    0,
+    1,
+    0
+  ],
+  "savedAt": "2026-12-08T05:38:28.016712+00:00"
+}

@@ -1,0 +1,49 @@
+{
+  "fighter": "librarian-lin",
+  "catalogId": "DDB-CHR-CORE-021",
+  "poseNumber": 8,
+  "poseKey": "block-impact",
+  "version": 1,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Create only one full-length original Paper-Fu game sprite of the exact Librarian Lin in the supplied reference. Use real isolated transparent alpha and no fabric or scenery behind her. Preserve her unmistakable warm golden ochre face and hands, matte charcoal side-swept short asymmetric bob with blunt ends beside her jaw (no ponytail), thin black rectangular glasses visibly seated on the bridge and behind ears, dark paper eyes and sharply shaped brows, a deep muted midnight navy gi jacket and loose trousers with cream crossover lapel and wide cream cuff lining, one burgundy cloth sash with two original down-hanging tied ends, warm golden uncovered ankles and exactly two dark navy cloth slippers with a slate-charcoal thin sole. Keep the single original burgundy rolled scroll secured diagonally behind her far shoulder; show its rounded cream paper end and muted tan retaining cord where visible, plausibly occluded around the body if her pose demands. When requested only, her original pair of short overlapping ivory technique sheets with loosely rolled edge and sparse charcoal silhouette pictograms are physically held by an authentic grip; no legible lettering, loose pieces or other scrolls. Both human arms and forearms must be visibly attached to correct shoulders and wrists with exactly two natural five-digit human hands (four fingers and one thumb, natural overlap in curled grips). Exactly two attached human legs and two complete shoes. Flat tactile layered matte cut cardstock, crisp intentional stacked paper edges and shallow quiet contact shade only inside silhouette. Readable silhouette at 30 percent gameplay scale. Roster creature scale, same proportions as reference with head correctly oversized for Paper-Fu, mainly three quarters toward screen-right. Tall portrait framing aiming at 1147 by 1372, show entire character and props with generous genuinely transparent buffer all around. Blank alpha outside artwork including under shoes: no background bands, floors, cast shadows, extra lines, motion graphics, particles, glow or effects. A single finished cutout only.\nThe attached independently approved Ready full-body sprite establishes her original dark bob, glasses, navy and cream uniform, burgundy belt, two slippers, single secured rear scroll, and exactly two ivory technique leaves only if called for here. Adapt just pose/expression and specified use of papers while preserving identity, anchored props and true alpha.\nPose 08 (block-impact). Between lowered knees and turned shoulders, an empty left forearm braced transversely in front of chest, the other palm visibly supports her first forearm from behind. Torso and bob subtly tilt away from contact, brow set. Keep two distinct joined arms, two grounded shoes and no graphic motion marks.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/01-ready-stance-v1.png",
+      "sha256": "b0fdf93d5fc497779bcf25a11ff4de8d32ffb8d728371b9218171fbd54548d8f",
+      "role": "independently approved exact Ready master; identity, uniform, equipment, accessory placement and scale"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/01-ready-stance-v1.png": "b0fdf93d5fc497779bcf25a11ff4de8d32ffb8d728371b9218171fbd54548d8f"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-014fa0b1-a115-4e8d-b357-aabe25883cff.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/08-block-impact-v1.png",
+  "rawSha256": "8c53d7f536d6d8f84ef658f96552f624fd10bd94acc6b646eb37f76c3973cf0c",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1148,
+    1371
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    133,
+    27,
+    1017,
+    1349
+  ],
+  "rawEdgeAlphaMaxima": [
+    0,
+    0,
+    1,
+    0
+  ],
+  "savedAt": "2026-12-08T05:33:28.710663+00:00"
+}

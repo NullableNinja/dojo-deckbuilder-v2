@@ -1,0 +1,56 @@
+{
+  "fighter": "librarian-lin",
+  "catalogId": "DDB-CHR-CORE-021",
+  "poseNumber": 28,
+  "poseKey": "weakened",
+  "version": 2,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Edit the first attached exact Librarian Lin Weakened cutout. Correct only the screen-right warm gold hand braced on the knee. Keep the same attached wrist, navy sleeve and cream cuff, thumb on the left side of the palm and the existing grip around the front of the raised knee, but clearly show four separate relaxed rounded fingers curling around the outer side of the knee in natural length order. There are currently just three, so add one small attached pinky at the outer screen-right edge of the existing palm, lower knuckle and small rounded tip visible against navy fabric, continuing the existing parallel finger arcs. Alternatively gently rotate her hand onto the knee just enough that a short partially tucked fourth finger becomes evident against the navy. Four fingers plus an anatomically opposing thumb total. Keep the other downward hanging hand and original calm exhausted expression, bob, glasses, cream cuffs, wine sash, one strapped scroll, complete shoes and slumped stance unchanged. The second attachment supplies only character identity, not its prop or pose. Preserve genuine clean alpha, no added prop or effects, and original clear framing at all edges. One corrected transparent cutout only.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/28-weakened-v1.png",
+      "sha256": "b03cb4f1138554977ede60ec480dd05ffcbe49ae75704d97fb9c5db7be006c4d",
+      "role": "exact prior artwork and primary localized edit target"
+    },
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/01-ready-stance-v1.png",
+      "sha256": "b0fdf93d5fc497779bcf25a11ff4de8d32ffb8d728371b9218171fbd54548d8f",
+      "role": "approved Ready anchor for identity and authentic cut-paper anatomy"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/28-weakened-v1.png",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/28-weakened-v1.png": "b03cb4f1138554977ede60ec480dd05ffcbe49ae75704d97fb9c5db7be006c4d",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/01-ready-stance-v1.png": "b0fdf93d5fc497779bcf25a11ff4de8d32ffb8d728371b9218171fbd54548d8f"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-e637de9b-6526-405c-a7cd-3e1c33514737.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/28-weakened-v2.png",
+  "rawSha256": "e013a75e10f8726bbb902024ecdafbeeb21836b4f767f699b7ea472b9d8ed0b1",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1147,
+    1371
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    205,
+    39,
+    871,
+    1351
+  ],
+  "rawEdgeAlphaMaxima": [
+    0,
+    0,
+    1,
+    0
+  ],
+  "savedAt": "2026-12-08T05:56:22.440302+00:00"
+}

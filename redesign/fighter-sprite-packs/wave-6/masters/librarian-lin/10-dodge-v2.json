@@ -1,0 +1,56 @@
+{
+  "fighter": "librarian-lin",
+  "catalogId": "DDB-CHR-CORE-021",
+  "poseNumber": 10,
+  "poseKey": "dodge",
+  "version": 2,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Make one tiny correction to Librarian Lin in the first attached exact Dodge cutout. At far screen-left, the only open hand (extension behind her near the outside of the image) has thumb plus only three fingers. Add the shorter fourth finger at the upper/outside side just past the current upper three, as an anatomically connected, slightly curled little finger with its own rounded fingertip, or gently turn the hand so its connected fingers read clearly as an ordinary hand with thumb and four fingers in natural perspective. Shift the whole hand slightly inward by shortening the forearm a tiny amount if needed for clear transparent border margin. Keep the opposite guard fist, wry face, torso, rear scroll, both full stretched legs and both navy slippers, direction and full low silhouette from the FIRST attachment. The second attachment is identity only. Keep the original warm flat golden paper hand surface, all colors and edges, original untouched canvas framing and transparent alpha. No scenery, shadow or extra props. Return the corrected complete transparent Dodge sprite only.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/10-dodge-v1.png",
+      "sha256": "830d923656cd98a9cb26b092a5e8abe1616e53b05c3c9f046f9c960b37bf25c6",
+      "role": "exact held dodge v1, primary subject and pose to repair"
+    },
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/01-ready-stance-v1.png",
+      "sha256": "b0fdf93d5fc497779bcf25a11ff4de8d32ffb8d728371b9218171fbd54548d8f",
+      "role": "approved identity, costume, material and coherent anatomy reference only"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/10-dodge-v1.png",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/10-dodge-v1.png": "830d923656cd98a9cb26b092a5e8abe1616e53b05c3c9f046f9c960b37bf25c6",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/01-ready-stance-v1.png": "b0fdf93d5fc497779bcf25a11ff4de8d32ffb8d728371b9218171fbd54548d8f"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-bc99d00a-9b58-41a6-ab91-29f0597e856a.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/librarian-lin/10-dodge-v2.png",
+  "rawSha256": "5ac21436c023ad5414f322d3bf29b7b83e7a2d112923925e90ab54dda289598b",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1147,
+    1371
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    31,
+    199,
+    1112,
+    1271
+  ],
+  "rawEdgeAlphaMaxima": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "savedAt": "2026-12-08T05:41:00.670749+00:00"
+}

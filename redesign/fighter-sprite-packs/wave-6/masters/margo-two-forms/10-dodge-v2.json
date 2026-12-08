@@ -1,0 +1,37 @@
+{
+  "fighter": "margo-two-forms",
+  "name": "Dodge",
+  "key": "dodge",
+  "number": 10,
+  "version": 2,
+  "raw": "redesign/fighter-sprite-packs/wave-6/masters/margo-two-forms/10-dodge-v2.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Exact surgical native transparent sprite edit. Replace only Margo’s lower trailing empty open hand at far screen-left with a compact relaxed golden cut-paper closed fist, four curled fingers with short outer knuckle and tucked thumb, pointing back/down and visibly joined to the same unmodified wrist. Preserve pixel-faithful silhouette and location of the forearm, exact low forward duck, front protective fist near chin, hair, face, eyes, smile, original anatomically fixed cream/coral and mint/teal costume and exact planted and rear shoes, transparent void and composition. One person with exactly two arms and two believable hands and all footwear visible. Preserve the current margin. No other changes.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-42d65828-86c6-4c6b-aee3-d140cf5a19f8.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1083,
+    1452
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    0,
+    38,
+    1063,
+    1434
+  ],
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/margo-two-forms/10-dodge-v1.png",
+      "sha256": "db633fc8c1abaae6260d9fa7a001dfa72de9aff93064537f35ef041fd0c273f1"
+    }
+  ],
+  "sourceSha256": "bdfc13ff2823d7f703b1111b0f23d711ec1a376ce349c11674fbc2340ebdb059",
+  "rawSha256": "bdfc13ff2823d7f703b1111b0f23d711ec1a376ce349c11674fbc2340ebdb059",
+  "createdAt": "2026-12-08T05:46:13.783701+00:00",
+  "status": "Pending independent visual review"
+}
