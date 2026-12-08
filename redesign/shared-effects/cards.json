@@ -10717,17 +10717,21 @@
         ],
         "do": [
           {
-            "verb": "applyStatus",
-            "amount": 1,
+            "verb": "chooseOne",
             "target": "self",
-            "status": "Rush Order"
-          },
-          {
-            "verb": "modifyAttackPower",
-            "amount": 1,
-            "target": "self",
-            "duration": "thisTurn",
-            "appliesTo": "nextAttack"
+            "options": [
+              {
+                "verb": "draw",
+                "amount": 1,
+                "target": "self"
+              },
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "self",
+                "status": "Rush Order"
+              }
+            ]
           }
         ],
         "limit": "oncePerTurn"
@@ -10736,17 +10740,19 @@
     "flavor": "We close when the till stops screaming.",
     "tags": [
       "Kata",
+      "Draw",
       "Rush Order"
     ],
     "archetypes": [
       "Low-Hand Combo",
-      "Rush Order"
+      "Rush Order",
+      "Draw"
     ],
-    "designIntent": "We close when the till stops screaming: with the hand nearly spent, one last push and a delivery booked.",
-    "weakness": "It needs 1 or fewer other cards in hand; Rush Order cannot be refreshed for a second draw.",
-    "example": "With one card left, gain Rush Order and +1 first-strike Power on your next Attack.",
+    "designIntent": "Close the till with a decision: draw now to continue the Yell, or queue Rush Order for the next Initiate.",
+    "weakness": "It needs 1 or fewer other cards in hand. Refreshing Rush Order cannot queue a second draw.",
+    "example": "With one other card left and Rush Order already active, take the immediate draw. If you are done playing cards, choose Rush Order to prepare the next Initiate.",
     "cost": 3,
-    "text": "As you play this: if you have 1 or fewer cards in hand, gain 1 Rush Order; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+    "text": "As you play this: if you have 1 or fewer cards in hand, choose one: draw 1 card; or gain 1 Rush Order. Once per turn.",
     "costCheck": {
       "base": 1,
       "stat": 0,
@@ -20161,10 +20167,15 @@
     "abilities": [
       {
         "when": "onHit",
+        "if": [
+          {
+            "is": "firstAttackThisTurn"
+          }
+        ],
         "do": [
           {
             "verb": "applyStatus",
-            "amount": 1,
+            "amount": 2,
             "target": "opponent",
             "status": "Crumpled"
           }
@@ -20177,17 +20188,18 @@
       "Crumpled"
     ],
     "archetypes": [
+      "Opening Hit",
       "Vulnerability Setup",
       "Weapon"
     ],
-    "designIntent": "Fold the tripod, reopen the department: every Hit leaves a crease.",
-    "weakness": "It occupies both Hands; Crumpled is consumed on their next actual Hit taken.",
-    "example": "A Hit gives 1 Crumpled; your next Hit gains +1 damage.",
-    "cost": 6,
+    "designIntent": "Fold the tripod if your first Attack Hits, then follow through against 2 Crumpled.",
+    "weakness": "It occupies both Hands. Attacks played after the first Attack cannot apply Crumpled through this Weapon.",
+    "example": "A Hit by your first Attack this turn gives 2 Crumpled. A repeated strike of that same Attack can still qualify.",
+    "cost": 7,
     "costByHouseRule": {
-      "durability": 4
+      "durability": 5
     },
-    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Crumpled.",
+    "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 2 Crumpled.",
     "costCheck": {
       "base": 0.5,
       "stat": 3.25,
@@ -20196,16 +20208,16 @@
       "effects": [
         {
           "when": "onHit",
-          "base": 1,
-          "conditionFactor": 0.8,
+          "base": 2,
+          "conditionFactor": 0.6,
           "lifetimeFactor": 2.25,
-          "total": 1.8
+          "total": 2.7
         }
       ],
-      "total": 5.55,
-      "marketEquivalent": 6,
-      "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 1.8 effects = 5.55 -> 6",
-      "printedAcquisitionCost": 6,
+      "total": 6.45,
+      "marketEquivalent": 7,
+      "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.45 -> 7",
+      "printedAcquisitionCost": 7,
       "byHouseRule": {
         "durability": {
           "base": 0.5,
@@ -20215,16 +20227,16 @@
           "effects": [
             {
               "when": "onHit",
-              "base": 1,
-              "conditionFactor": 0.8,
+              "base": 2,
+              "conditionFactor": 0.6,
               "lifetimeFactor": 1.5,
-              "total": 1.2
+              "total": 1.8
             }
           ],
-          "total": 3.7,
-          "marketEquivalent": 4,
-          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.2 effects = 3.7 -> 4",
-          "printedAcquisitionCost": 4,
+          "total": 4.3,
+          "marketEquivalent": 5,
+          "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+          "printedAcquisitionCost": 5,
           "quality": "Office Grade",
           "qualityMultiplier": 1
         }
@@ -28589,15 +28601,24 @@
         "do": [
           {
             "verb": "gainFocus",
-            "amount": 2,
+            "amount": 3,
             "target": "self"
-          },
+          }
+        ]
+      },
+      {
+        "when": "onPlay",
+        "if": [
           {
-            "verb": "modifyAttackPower",
-            "amount": 2,
-            "target": "self",
-            "duration": "thisTurn",
-            "appliesTo": "nextAttack"
+            "is": "handSizeAtMost",
+            "amount": 1
+          }
+        ],
+        "do": [
+          {
+            "verb": "draw",
+            "amount": 1,
+            "target": "self"
           }
         ]
       }
@@ -28605,17 +28626,18 @@
     "flavor": "Valid on almost everything you can already afford.",
     "tags": [
       "Consumable",
-      "Focus"
+      "Focus",
+      "Draw"
     ],
     "archetypes": [
       "Economy",
-      "Setup"
+      "Catch-Up"
     ],
-    "designIntent": "Valid on almost everything you can already afford: 2 Focus for the Market and +2 on the next Attack.",
-    "weakness": "A one-time swing; the Power expires at Hide.",
-    "example": "Gain 2 Focus, then your next Attack gets +2 first-strike Power.",
+    "designIntent": "Redeem the coupon after spending down to one other card for an extra draw, or use it early for Focus alone.",
+    "weakness": "Gain 3 bonus Focus either way. The draw needs 1 or fewer other cards at declaration.",
+    "example": "With 1 other card in hand, gain 3 bonus Focus and draw 1. With 2 other cards, gain only the Focus.",
     "cost": 2,
-    "text": "When you use this: gain 2 Focus; then your next Attack this turn gets +2 Power on its first strike.",
+    "text": "When you use this: gain 3 Focus. When you use this: if you have 1 or fewer cards in hand, draw 1 card.",
     "costCheck": {
       "base": 0,
       "stat": 0,
@@ -28623,15 +28645,22 @@
       "effects": [
         {
           "when": "onPlay",
-          "base": 2,
+          "base": 1.5,
           "conditionFactor": 1,
           "lifetimeFactor": 0.75,
-          "total": 1.5
+          "total": 1.125
+        },
+        {
+          "when": "onPlay",
+          "base": 1,
+          "conditionFactor": 0.8,
+          "lifetimeFactor": 0.75,
+          "total": 0.6
         }
       ],
-      "total": 1.5,
+      "total": 1.725,
       "marketEquivalent": 2,
-      "arithmetic": "0 base + 0 stat + 0 zone + 1.5 effects = 1.5 -> 2",
+      "arithmetic": "0 base + 0 stat + 0 zone + 1.725 effects = 1.725 -> 2",
       "printedAcquisitionCost": 2
     },
     "runtime": {
@@ -31454,11 +31483,9 @@
             "status": "Scorch"
           },
           {
-            "verb": "modifyAttackPower",
+            "verb": "heal",
             "amount": 1,
-            "target": "self",
-            "duration": "thisTurn",
-            "appliesTo": "nextAttack"
+            "target": "self"
           }
         ]
       }
@@ -31470,13 +31497,13 @@
     ],
     "archetypes": [
       "Scorch",
-      "Setup"
+      "Recovery"
     ],
-    "designIntent": "The nutritional value is mostly momentum and a hot pan: a Scorch and +1 on the next Attack.",
-    "weakness": "Scorch can be cleansed; the Power expires at Hide.",
-    "example": "Give 1 Scorch, then your next Attack gets +1 first-strike Power.",
+    "designIntent": "Keep the pan hot and patch up between exchanges: give the opponent 1 Scorch, then recover 1 HP.",
+    "weakness": "The opponent can cleanse Scorch, and recovery is capped at your maximum HP.",
+    "example": "At 1 HP below your maximum, give the opponent 1 Scorch and recover the missing HP.",
     "cost": 2,
-    "text": "When you use this: give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike.",
+    "text": "When you use this: give the opponent 1 Scorch; then heal 1 HP.",
     "costCheck": {
       "base": 0,
       "stat": 0,

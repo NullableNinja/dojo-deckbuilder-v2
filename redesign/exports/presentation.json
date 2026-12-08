@@ -13817,31 +13817,31 @@
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
+      "renderedModelMatches": false,
       "catchupDeliverablesReady": false,
       "statRail": [
         {
           "label": "Effect",
-          "value": "2",
+          "value": "3",
           "role": "utility"
         },
         {
-          "label": "Next Power",
-          "value": "+2",
+          "label": "Effect",
+          "value": "1",
           "role": "utility"
         }
       ],
       "printedPowerLabel": null,
       "basePrintedPower": null,
-      "triggerLabel": "ON PLAY",
-      "limitLabel": "NO LIMIT",
+      "triggerLabel": "ON PLAY / ON PLAY",
+      "limitLabel": "NO LIMIT · NO LIMIT",
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A small ivory coupon has two geometric bite-shaped notches and is held flat by a heavy rust validation punch. A single blank purchase token sits in its narrow teal redemption tray; the paper contains no marks resembling writing. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
-      "counterplay": "A one-time swing; the Power expires at Hide.",
-      "decision": "Valid on almost everything you can already afford: 2 Focus for the Market and +2 on the next Attack.",
+      "counterplay": "Gain 3 bonus Focus either way. The draw needs 1 or fewer other cards at declaration.",
+      "decision": "Redeem the coupon after spending down to one other card for an extra draw, or use it early for Focus alone.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Gain 2 Focus, then your next Attack gets +2 first-strike Power.",
+      "example": "With 1 other card in hand, gain 3 bonus Focus and draw 1. With 2 other cards, gain only the Focus.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -13853,13 +13853,27 @@
             {
               "action": "gainFocus",
               "target": "self",
-              "amount": 2
-            },
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-2",
+          "trigger": "onPlay",
+          "conditions": [
             {
-              "action": "modifyAttackPower",
+              "kind": "handSizeAtDeclaration",
+              "value": 1,
+              "operator": "<="
+            }
+          ],
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "draw",
               "target": "self",
-              "amount": 2,
-              "duration": "nextAttackThisTurnFirstStrike"
+              "amount": 1
             }
           ]
         }
@@ -28380,20 +28394,9 @@
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
+      "renderedModelMatches": false,
       "catchupDeliverablesReady": false,
-      "statRail": [
-        {
-          "label": "Gain",
-          "value": "Rush Order",
-          "role": "utility"
-        },
-        {
-          "label": "Next Power",
-          "value": "+1",
-          "role": "utility"
-        }
-      ],
+      "statRail": [],
       "printedPowerLabel": null,
       "basePrintedPower": null,
       "triggerLabel": "ON PLAY",
@@ -28403,13 +28406,40 @@
         "ILL-ALICE"
       ],
       "artBrief": "Alice meditates beside an empty brass payment tray and a closed purchase folder. Two fresh blank sheets wait behind a taller next-hand packet. Ivory and teal paper, rust accents, soft felt shadows; no currency signs or numerals.",
-      "counterplay": "It needs 1 or fewer other cards in hand; Rush Order cannot be refreshed for a second draw.",
-      "decision": "We close when the till stops screaming: with the hand nearly spent, one last push and a delivery booked.",
+      "counterplay": "It needs 1 or fewer other cards in hand. Refreshing Rush Order cannot queue a second draw.",
+      "decision": "Close the till with a decision: draw now to continue the Yell, or queue Rush Order for the next Initiate.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "With one card left, gain Rush Order and +1 first-strike Power on your next Attack.",
+      "example": "With one other card left and Rush Order already active, take the immediate draw. If you are done playing cards, choose Rush Order to prepare the next Initiate.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
+          "action": "choice",
+          "target": "self",
+          "options": [
+            {
+              "label": "draw 1 card",
+              "costs": [],
+              "effects": [
+                {
+                  "action": "draw",
+                  "target": "self",
+                  "amount": 1
+                }
+              ]
+            },
+            {
+              "label": "gain 1 Rush Order",
+              "costs": [],
+              "effects": [
+                {
+                  "action": "applyStatus",
+                  "target": "self",
+                  "amount": 1,
+                  "status": "Rush Order"
+                }
+              ]
+            }
+          ],
           "id": "shared-ability-1",
           "trigger": "onPlay",
           "conditions": [
@@ -28423,23 +28453,7 @@
             "per": "turn",
             "count": 1,
             "scope": "playerAndCatalog"
-          },
-          "action": "conditional",
-          "target": "self",
-          "then": [
-            {
-              "action": "applyStatus",
-              "target": "self",
-              "amount": 1,
-              "status": "Rush Order"
-            },
-            {
-              "action": "modifyAttackPower",
-              "target": "self",
-              "amount": 1,
-              "duration": "nextAttackThisTurnFirstStrike"
-            }
-          ]
+          }
         }
       ],
       "playWindows": null,
@@ -50870,7 +50884,7 @@
       "quality": null,
       "hiddenDurability": null,
       "statColumns": null,
-      "renderedModelMatches": true,
+      "renderedModelMatches": false,
       "catchupDeliverablesReady": false,
       "statRail": [
         {
@@ -50879,8 +50893,8 @@
           "role": "utility"
         },
         {
-          "label": "Next Power",
-          "value": "+1",
+          "label": "Heal",
+          "value": "1",
           "role": "utility"
         }
       ],
@@ -50891,10 +50905,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "Three folded teal spinach leaves sizzle on a tiny rust paper pan. One bright orange steam curl joins an existing burn curl above an opposing manila pad, and a small ivory practice fist waits at the pan's handle. Standalone 1536x1152 transparent 4:3 illustration, hybrid Material geometry with tactile paper/felt and heavy soft contact shadows. No title, lettering, frame, UI or full background.",
-      "counterplay": "Scorch can be cleansed; the Power expires at Hide.",
-      "decision": "The nutritional value is mostly momentum and a hot pan: a Scorch and +1 on the next Attack.",
+      "counterplay": "The opponent can cleanse Scorch, and recovery is capped at your maximum HP.",
+      "decision": "Keep the pan hot and patch up between exchanges: give the opponent 1 Scorch, then recover 1 HP.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "Give 1 Scorch, then your next Attack gets +1 first-strike Power.",
+      "example": "At 1 HP below your maximum, give the opponent 1 Scorch and recover the missing HP.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -50910,10 +50924,9 @@
               "status": "Scorch"
             },
             {
-              "action": "modifyAttackPower",
+              "action": "heal",
               "target": "self",
-              "amount": 1,
-              "duration": "nextAttackThisTurnFirstStrike"
+              "amount": 1
             }
           ]
         }
@@ -57097,7 +57110,7 @@
         "persistAcrossMoves": true
       },
       "statColumns": null,
-      "renderedModelMatches": true,
+      "renderedModelMatches": false,
       "catchupDeliverablesReady": false,
       "statRail": [
         {
@@ -57123,10 +57136,10 @@
       "artMode": "object",
       "artCastIds": [],
       "artBrief": "A three-section tripod staff opens across High, Mid and Low practice markers; two fresh forms emerge while one old form slides into an out-tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
-      "counterplay": "It occupies both Hands; Crumpled is consumed on their next actual Hit taken.",
-      "decision": "Fold the tripod, reopen the department: every Hit leaves a crease.",
+      "counterplay": "It occupies both Hands. Attacks played after the first Attack cannot apply Crumpled through this Weapon.",
+      "decision": "Fold the tripod if your first Attack Hits, then follow through against 2 Crumpled.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
-      "example": "A Hit gives 1 Crumpled; your next Hit gains +1 damage.",
+      "example": "A Hit by your first Attack this turn gives 2 Crumpled. A repeated strike of that same Attack can still qualify.",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "effectProgram": [
         {
@@ -57146,13 +57159,19 @@
         {
           "id": "shared-ability-1",
           "trigger": "onHit",
+          "conditions": [
+            {
+              "kind": "firstAttack",
+              "value": true
+            }
+          ],
           "action": "conditional",
           "target": "self",
           "then": [
             {
               "action": "applyStatus",
               "target": "opponent",
-              "amount": 1,
+              "amount": 2,
               "status": "Crumpled"
             }
           ]
