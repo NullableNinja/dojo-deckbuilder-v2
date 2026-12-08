@@ -9,6 +9,9 @@
   "prompt": "Use case: precise-object-edit. Change ONLY the rust ARMOR-SHAPED FILE on the RIGHT wall rack: rotate that same armor file about90degrees so it hangs visibly SIDEWAYS, still supported by an existing rack hook and still covering the rack's center. Preserve its exact armor silhouette/material, no new fasteners or replacement armor. Keep all folded chairs, the one open chair and blank sheet wedged under hinge, room/ceiling/floor/walls, palette, grain, local shadows and complete transparent outer margins EXACTLY unchanged. Bounded4:3 Paper-Fu cutaway room, no people, lettering, UI or extra display base.",
   "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-cde173f4-83c8-47e7-8f52-d3e5c8b84188.png",
   "generator": "Included image_gen; approved cast/material references",
-  "inspection": "Pending independent visual review",
-  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+  "inspection": "Pass: Independent visual review. The same rust armor-shaped file is rotated roughly 90 degrees clockwise. Native detail shows the upper-right shoulder plate supported by the existing brass hook; the layered armor still covers the rack center. Exact old cutaway chair room retained: all folded chairs, one open chair, blank sheet under its hinge, ceiling lamps, walls, floor, chair rack and existing hook hardware. No added actor, label, fastener or display base. No actors or anatomy. Layered muted paper/felt construction, folded geometry and restrained local shadows match the exact old target. Actual light/dark composites show clean true transparency outside the bounded room; room walls/floor are authored physical diorama parts, not a ghost cloud or false extra stage. Complete roof, floor edge and wall corners have clear exterior margins.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-v3-pair.png",
+  "independentReview": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json#DDB-LOC-CORE-049",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
 }

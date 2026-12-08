@@ -19,8 +19,8 @@
   "generator": "Built-in included image_gen",
   "transparentBackgroundRequested": true,
   "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-2f7eca28-8157-49f0-8927-8e5a6b00355f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-  "inspection": "Pending independent review",
-  "publicationGate": "Independent material, exact prop/scene, margin and actual light/dark alpha inspection required; worker does not approve, register, normalize or publish.",
+  "inspection": "Pass: Independent visual review. No actors or anatomical figures. Ivory rails, faceted arches, teal shelves and rust switch lever retain layered card depth. Rail-mounted records trolley and clear two-way switch are visible; one blue folder descends at left toward lower stack while one red folder rises at the upper outgoing tray. Native-alpha light/dark composites have clear outer isolation and contained architecture shadows. Both moving folders, track fork, trolley and mezzanine architecture are complete. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
   "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
   "rawTechnicalMetadata": {
     "format": "PNG",
@@ -76,5 +76,7 @@
     "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
   },
   "workerVisualNotes": "Generated result viewed; independent approval remains pending.",
-  "createdAtUtc": "2026-12-07T21:17:47.124398+00:00"
+  "createdAtUtc": "2026-12-07T21:17:47.124398+00:00",
+  "inspectionProof": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-035__art-v2--093205e23e73-pair.png",
+  "independentReview": "redesign/art-production/reviews/producer01-other-loc-01/results.json#DDB-LOC-CORE-035"
 }

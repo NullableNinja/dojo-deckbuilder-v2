@@ -2249,7 +2249,7 @@
         ],
         "artMode": "instruction",
         "artBrief": "The anonymous paper form appears in three clear linked poses: two strikes to the same upper part of the paper dummy, then an exaggerated elbow to its accordion torso. A single attachment ribbon connects the sequence. Keep the form faceless so height and order read immediately. The final elbow dominates; warm paper relief, navy/brick-red spot accents and heavy cast shadows, no words.",
-        "artFile": "per-my-last-elbow-review-v1.png",
+        "artFile": "ddb-cmb-core-001__art-v2.png",
         "example": "Priority Stamp remains in play after attacking Mid. Pay 100 to replay that instance at the same fighter in Mid with +2 on its first strike. Its own bounded repeat works; no participant earns Momentum or Focus from the replay.",
         "ruling": "Record the selected physical Attack, its original declared zone and original target; reject an unavailable/moved source or illegal replay before spending. Play that same card again with +2 first-strike Power; normal printed costs, declaration taxes, legal reactions and bounded printed repeats still resolve. Suppress all Focus rewards and all fighters' Momentum throughout this replay and its descendants; do not pay printed Focus a second time. A repeated strike is not another card play. Normal one-Defense-per-strike reactions, legal zones, Character DEF, Armor, Guard, strike caps and Barrier remain. A first-strike benefit never repeats. Actual post-cap, post-Barrier positive HP loss is a Hit. Finish source riders on the recorded fighter before KO replacement; never transfer an effect/strike to a replacement fighter. No entry grants a Reversal or reopens its window. A Reversal enhancement requires the real enabling played Defense/explicit dodge, normal unspent once/round allowance, legal hand Attack, all ordinary costs and an incoming action that is not itself a Reversal. Passive Armor/ongoing Guard alone never qualifies. Declare once; cannot chain.",
         "approvedPrototype": true,
@@ -2390,7 +2390,11 @@
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
         "artNeedsRevision": false,
         "artReview": "Keep the existing approved pilot art and all art metadata; no new image was generated.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Smoky halo around two smaller forms/dummies and ribbon gaps removed; all three linked faceless poses, target stacks, connecting ivory ribbon and final elbow retained. Each constructed Form retains two connected arms/legs and approved simple mitten hands; no human eyes introduced. Original faceless paper figure geometry and tactile folds preserved, rather than replacing with human fighters. Actual dark composite now clear through small figure/target gaps and around ribbon; genuine bounded paper ribbon remains. All three poses, targets, connecting ribbon and feet complete.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-001__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -2515,13 +2519,13 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-001__aisle-three-ambush__original.png",
       "artwork": {
-        "sourceUrl": "/redesign/combos/art/per-my-last-elbow-review-v1.png",
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-001__art-v2.png",
         "current": true,
         "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-001.png",
         "needsRevision": false
       },
-      "png": "/redesign/combos/output/rebuilt/DDB-CMB-CORE-001__per-my-last-elbow__new.png",
-      "comparison": "/redesign/combos/output/comparisons/DDB-CMB-CORE-001__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-ATK-CORE-003",
@@ -12455,7 +12459,7 @@
         ],
         "triggerLabel": "POINT OUT THE OPENING",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-002__art-v2.png",
+        "artFile": "ddb-wpn-core-002__art-v3.png",
         "artBrief": "A telescoping brass presentation pointer extends from a blocked blue practice sheet toward a waiting red counterattack form; its long two-handed grip remains unmistakable. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [
           "ILL-FORM"
@@ -12584,9 +12588,9 @@
         "mechanicsReviewPending": false,
         "artReused": false,
         "approvedPrototype": false,
-        "artAcceptance": "Pass: completely faceless anonymous form, two connected hands on distinct pointer grips, blocked guard sheet and waiting counterattack folder. Single layered paper cue arrow is a physical illustration prop, no UI.",
-        "artSource": "included image_gen reference edit",
-        "artVersion": "ddb-wpn-core-002__art-v2.png"
+        "artAcceptance": "Pass: Independent visual review. Small soft white blob behind upper pointer cylinder/blue sheet removed; cylinder, sheet, brass shaft, Form, head ribbons, curved arrow and waiting red form/tray retained. Constructed Form keeps two connected arms with approved mitten grips, blank face and coherent leg stance. Exact angular cardstock body/weapon material and palette preserved. Native light/dark detail shows clean upper cylinder silhouette and empty air where blob protruded; no erased material edge. Entire extended pointer, ribbons, Form feet and red form/tray complete.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-wpn-core-002__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -12725,13 +12729,13 @@
       },
       "originalPng": "/redesign/weapons/output/originals/DDB-WPN-CORE-002__bo-staff-long-staff__original.png",
       "artwork": {
-        "sourceUrl": "/redesign/weapons/art/ddb-wpn-core-002__art-v2.png",
+        "sourceUrl": "/redesign/full-library/art/ddb-wpn-core-002__art-v3.png",
         "current": true,
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-002.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-002__telescoping-presentation-pointer__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-002__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-WPN-CORE-003",
@@ -47376,7 +47380,7 @@
       "catalogId": "DDB-CMB-CORE-015",
       "model": {
         "id": "PF-M015",
-        "artFile": "ddb-cmb-core-015__art-v1.png",
+        "artFile": "ddb-cmb-core-015__art-v7.png",
         "reviewStatus": "Provisional combat-v3 individual design review; runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-015",
         "name": "Empty Hands, Full Problems",
@@ -47539,9 +47543,13 @@
         ],
         "designAssessment": "Preserved the defensive opportunity cost and empty-hand identity without a Kata opening requirement.",
         "balanceHypothesis": "100 Momentum competes with four 25-point, two 50-point, or 75+25 universal uses across legal cycles. Concentrating the payoff into one cycle and its setup/counters require actual match testing.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Existing image and every art field are preserved as reference. Its sequence choreography has not been approved as a depiction of this ultimate; parent must review before presenting it as updated art.",
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. The near palm has four distinguishable fingertips stepping naturally down to a shorter fourth finger and a separate opposed thumb. Wrist and forearm remain continuous. The farther hand retains its five-digit construction. Both depictions retain Bob's folded rust and navy clothing, established head scale, layers and features. The loose hook, stored blank forms and limbless paper dummy remain fully visible. Native and card-scale composites over both ivory and navy show clean edges around the reaching wrists, sleeves, hook and dummy. The colored stepped bleed recorded in v6 is absent. Both Bobs and all props remain fully inside the source and standard contain-and-pad export.",
+        "artSource": "Included built-in image_gen.imagegen",
+        "artVersion": "ddb-cmb-core-015__art-v7.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -47682,10 +47690,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-015__empty-hands-full-problems__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-015__art-v7.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-015.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -49830,7 +49838,7 @@
         ],
         "triggerLabel": "FRICTION BURNS THE CORD",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-wpn-core-021__art-v2.png",
+        "artFile": "ddb-wpn-core-021__art-v3.png",
         "artBrief": "Two unplugged extension sockets swing on a red cord whose felt sheath rubs against a paper target, making one tiny theatrical friction ember; no electrical spark, wall outlet or real flame. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [],
         "artMode": "object",
@@ -49965,9 +49973,9 @@
         "mechanicsReviewPending": false,
         "artReused": false,
         "approvedPrototype": false,
-        "artAcceptance": "Pass: two disconnected-from-power socket blocks and one red cord, two grips, single theatrical friction ember on paper target; no electrical sparks. Background samples confirm true low/zero alpha outside localized shadows.",
-        "artSource": "included image_gen reference-based illustration",
-        "artVersion": "ddb-wpn-core-021__art-v2.png"
+        "artAcceptance": "Pass: Independent visual review. Smoky field in cable loop/around sheet cleared; two outlet blocks, wrist loops/brass studs, red cable, green collars, blank sheet and orange paper spark retained. Prop-only composition, no invented limbs or faces; outlet slots remain hardware details. Exact matte ivory cardstock, red felt cable and navy pads remain; tight black contact shadows are local objects. Actual light/dark comparison shows clean loop interior and exterior; no broad cloudy blob or artificial floor. Complete cable curve, both blocks/loops and all sheet corners.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-wpn-core-021__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -50090,13 +50098,13 @@
       },
       "originalPng": "/redesign/weapons/output/originals/DDB-WPN-CORE-021__extension-cord-nunchaku__original.png",
       "artwork": {
-        "sourceUrl": "/redesign/weapons/art/ddb-wpn-core-021__art-v2.png",
+        "sourceUrl": "/redesign/full-library/art/ddb-wpn-core-021__art-v3.png",
         "current": true,
         "normalizedUrl": "/redesign/artwork/DDB-WPN-CORE-021.png",
         "needsRevision": false
       },
-      "png": "/redesign/weapons/output/rebuilt/DDB-WPN-CORE-021__extension-cord-nunchaku__new.png",
-      "comparison": "/redesign/weapons/output/comparisons/DDB-WPN-CORE-021__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-LOC-CORE-016",
@@ -57213,7 +57221,7 @@
         ],
         "triggerLabel": "BRACE BOTH SUPPORTING FORMS",
         "limitLabel": "SHARED ONCE / ROUND",
-        "artFile": "ddb-deq-core-016__art-v2.png",
+        "artFile": "ddb-deq-core-016__art-v3.png",
         "artBrief": "Two anonymous paper forearms brace paired guards behind two distinct blue forms, blunting a narrow practice piercing arrow before it reaches the armor. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
         "artCastIds": [
           "ILL-FORM"
@@ -57364,9 +57372,9 @@
         "mechanicsReviewPending": false,
         "artReused": false,
         "approvedPrototype": false,
-        "artAcceptance": "Pass: two connected paper forearms in paired guards, ordinary ivory fingers reveal two visibly distinct blue rectangular cards, one blunt paper practice dart held off; no discarded card.",
-        "artSource": "included image_gen reference-based cast/prop illustration",
-        "artVersion": "ddb-deq-core-016__art-v2.png"
+        "artAcceptance": "Pass: Independent visual review. Both clipped lower guard rims and outer cuffs completed; entire pair and rust practice arrow reduced and centered with clear margin. Native details preserve four curled paper fingers per grip and plausible occluded thumb/palm behind each separate blue form; continuous wrists inside cuffs. No added actor. Exact navy/brass hollow forearm-guard geometry and anonymous paper forearms remain consistent. True clear exterior and between guards on both themes; no haze or stage. Both full oval lower rim endings, entire cuffs, hands and arrow tip now well inside native canvas.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-deq-core-016__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -57493,13 +57501,13 @@
       },
       "originalPng": "/redesign/armor/output/originals/DDB-DEQ-CORE-016__forearm-guards__original.png",
       "artwork": {
-        "sourceUrl": "/redesign/armor/art/ddb-deq-core-016__art-v2.png",
+        "sourceUrl": "/redesign/full-library/art/ddb-deq-core-016__art-v3.png",
         "current": true,
         "normalizedUrl": "/redesign/artwork/DDB-DEQ-CORE-016.png",
         "needsRevision": false
       },
-      "png": "/redesign/armor/output/rebuilt/DDB-DEQ-CORE-016__forearm-guards__new.png",
-      "comparison": "/redesign/armor/output/comparisons/DDB-DEQ-CORE-016__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-KAT-CORE-022",
@@ -64466,7 +64474,7 @@
       "catalogId": "DDB-LOC-CORE-021",
       "model": {
         "id": "PF-L021",
-        "artFile": "ddb-loc-core-021__art-v1.png",
+        "artFile": "ddb-loc-core-021__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-021",
         "name": "Fastener Supply Counter",
@@ -64620,8 +64628,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "3 Gear Equips"
+        "artNeedsRevision": false,
+        "sceneExit": "3 Gear Equips",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Fastener counter shows small vice, exactly three binder clips and three empty fittings, whole blank sheet entering payment slot, and empty pegboard niche. Faceted muted paper/felt scene, clean outer alpha on light/dark, complete margins, no labels, people or UI.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-loc-core-021__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -64760,10 +64772,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-021__hardware-store-aisle-12__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-021__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-021.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -64772,7 +64784,7 @@
       "catalogId": "DDB-LOC-CORE-022",
       "model": {
         "id": "PF-L022",
-        "artFile": "ddb-loc-core-022__art-v1.png",
+        "artFile": "ddb-loc-core-022__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-022",
         "name": "Basement Lost-Property Office",
@@ -64925,8 +64937,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "3 Junk destroyed"
+        "artNeedsRevision": false,
+        "sceneExit": "3 Junk destroyed",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Lost-property basement cubbies contain abandoned creased training props; open claim hatch presents exactly two pristine blank folders, separate locked waste slot swallows one ragged sheet. Correct tactile materials/local shadows; no ghost, person, text, clipping, background haze or broad outside floor on actual composites.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-loc-core-022__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -65063,10 +65079,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-022__haunted-dojo__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-022__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-022.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -78465,7 +78481,7 @@
       "catalogId": "DDB-LOC-CORE-023",
       "model": {
         "id": "PF-L023",
-        "artFile": "ddb-loc-core-023__art-v1.png",
+        "artFile": "ddb-loc-core-023__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-023",
         "name": "Staff Birthday Party Room",
@@ -78589,8 +78605,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "3 Consumable uses"
+        "artNeedsRevision": false,
+        "sceneExit": "3 Consumable uses",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Birthday-room cutaway shows cake, rolled exercise mat and empty wrapper in one clear three-prop line; exactly three cupcake wells on buffet tray. Blank folder plates and restrained rust bunting, no actors/text. Clean actual white/navy alpha and full margins; faceted paper/felt depth matches style.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-loc-core-023__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -78729,10 +78749,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-023__kids-birthday-party__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-023__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-023.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -83824,7 +83844,7 @@
       "catalogId": "DDB-LOC-CORE-024",
       "model": {
         "id": "PF-L024",
-        "artFile": "ddb-loc-core-024__art-v1.png",
+        "artFile": "ddb-loc-core-024__art-v3.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-024",
         "name": "Uniform Laundry Room",
@@ -83984,8 +84004,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "2 laundered Defenses"
+        "artNeedsRevision": false,
+        "sceneExit": "2 laundered Defenses",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Both gold rotation arrows were removed. The washer, press, folded sheets, steam, rack and outgoing folder bin remain distinct. The intact cutaway has 2 px top and 1 px bottom raw margins at alpha above 8. The official 1536 × 1152 contain-and-pad canvas adds 33 px top and bottom, producing 35 px and 34 px margins at that threshold without cutting artwork. Constructed wall and floor are bounded parts of the diorama. Cut cardstock, palette, brass details and contact shadows read at card size in both themes. Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts.",
+        "artSource": "Included built-in image_gen.imagegen",
+        "artVersion": "ddb-loc-core-024__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -84124,10 +84148,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-024__laundromat-of-pain__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-024__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-024.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -86388,7 +86412,7 @@
       "catalogId": "DDB-LOC-CORE-025",
       "model": {
         "id": "PF-L025",
-        "artFile": "ddb-loc-core-025__art-v1.png",
+        "artFile": "ddb-loc-core-025__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-025",
         "name": "Compliance Recording Studio",
@@ -86532,8 +86556,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "Combo finisher 3+ HP"
+        "artNeedsRevision": false,
+        "sceneExit": "Combo finisher 3+ HP",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Recording booth has one faceted camera aimed at padded spot, one creased filmstrip routed into an outtake tray containing exactly two clean blank sheets, and separate pristine reel behind glass. No words or actors; restrained teal/rust/ivory materials, local shadows, clean light/dark alpha and full crop margins.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-loc-core-025__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -86660,10 +86688,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-025__local-access-television-studio__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-025__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-025.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -86672,7 +86700,7 @@
       "catalogId": "DDB-LOC-CORE-026",
       "model": {
         "id": "PF-L026",
-        "artFile": "ddb-loc-core-026__art-v1.png",
+        "artFile": "ddb-loc-core-026__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-026",
         "name": "Equipment Locker Room",
@@ -86844,8 +86872,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "2 own-turn Armor Equips"
+        "artNeedsRevision": false,
+        "sceneExit": "2 own-turn Armor Equips",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Empty torso-shaped locker holds one protective accordion file on a paper hanger; surrounding body-slot cubbies remain empty. Mirror reflects an unmistakable faceted empty armor stand, not a person. Angular paper/felt geometry and restrained palette; clean actual white/navy alpha, no haze, clipping, text or UI.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-loc-core-026__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -86984,10 +87016,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-026__locker-room__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-026__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-026.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -89826,7 +89858,7 @@
       "catalogId": "DDB-LOC-CORE-027",
       "model": {
         "id": "PF-L027",
-        "artFile": "ddb-loc-core-027__art-v1.png",
+        "artFile": "ddb-loc-core-027__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-027",
         "name": "Canteen Tray-Return Conveyor",
@@ -89967,8 +89999,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "2 Attack recycles"
+        "artNeedsRevision": false,
+        "sceneExit": "2 Attack recycles",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Canteen conveyor has one continuous teal belt visibly looping under cutaway floor, an empty used snack tray with minor felt crumbs, one folded sheet at bottom of vertical sorter and one fresh sheet exiting above. Physical rust rollers and paper architecture, clean actual light/dark alpha, no labels, arrows, people or clipped edges.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-loc-core-027__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -90107,10 +90143,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-027__mall-food-court__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-027__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-027.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -92190,7 +92226,7 @@
       "catalogId": "DDB-LOC-CORE-028",
       "model": {
         "id": "PF-L028",
-        "artFile": "ddb-loc-core-028__art-v1.png",
+        "artFile": "ddb-loc-core-028__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-028",
         "name": "Interior Zen Atrium",
@@ -92359,8 +92395,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "penalized opener resolves"
+        "artNeedsRevision": false,
+        "sceneExit": "penalized opener resolves",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Glass-walled zen atrium shows one red folder partly visible beneath layered sand circle and exactly two clean blank pages on faceted stone-like paper seat. Raked felt gravel, ivory leaves and muted teal framing; actual light/dark alpha is clean around exterior/windows, no haze, UI, words or actors.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-loc-core-028__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -92501,10 +92541,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-028__meditation-garden__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-028__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-028.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -94405,7 +94445,7 @@
       "catalogId": "DDB-LOC-CORE-029",
       "model": {
         "id": "PF-L029",
-        "artFile": "ddb-loc-core-029__art-v1.png",
+        "artFile": "ddb-loc-core-029__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-029",
         "name": "Bamboo-Partition Design Studio",
@@ -94553,8 +94593,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "2 boosted gap Hits"
+        "artNeedsRevision": false,
+        "sceneExit": "2 boosted gap Hits",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Bamboo-like rolled-paper blueprint partition has an obvious torso-height dent and a clear low route around its edge; blank drafting plans and rolled tubes on desks. Muted faceted paper/felt office diorama, no people or labels. Actual white/navy composites show clean outer alpha and uncut silhouette.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-loc-core-029__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -94693,10 +94737,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-029__moonlit-bamboo-grove__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-029__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-029.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -95504,7 +95548,7 @@
       "catalogId": "DDB-LOC-CORE-030",
       "model": {
         "id": "PF-L030",
-        "artFile": "ddb-loc-core-030__art-v1.png",
+        "artFile": "ddb-loc-core-030__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-030",
         "name": "Municipal Budget Hearing Mat",
@@ -95643,8 +95687,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "2 budget discounts"
+        "artNeedsRevision": false,
+        "sceneExit": "2 budget discounts",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Small witness-area practice mat replaces chair; one red practice sheet is in a physical guillotine and exactly two blank voucher sheets sit beside it. Tiered ivory benches, teal floor and rust microphones match brief. No actors, wording, UI overlay or backdrop haze; complete clean alpha on white/navy.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-loc-core-030__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -95765,10 +95813,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-030__municipal-budget-hearing-mat__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-030__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-030.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -96063,7 +96111,7 @@
       "catalogId": "DDB-LOC-CORE-031",
       "model": {
         "id": "PF-L031",
-        "artFile": "ddb-loc-core-031__art-v1.png",
+        "artFile": "ddb-loc-core-031__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-031",
         "name": "Janitorial Hydrotherapy Room",
@@ -96244,8 +96292,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "2 Flow grants resolve"
+        "artNeedsRevision": false,
+        "sceneExit": "2 Flow grants resolve",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. No people, faces, limbs or warning symbols. Faceted paper bucket, ivory folded water and restrained felt towels remain tactile rather than glossy toy geometry. Huge mop bucket has a miniature pool ladder, and one continuous folded-paper puddle leads directly from it into the waiting tray; towels and rust plumbing are visible. Puddle stays on intended teal floor and exterior remains clear on both composites. Bucket handle, ladder, puddle and receiving tray are fully in frame. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+        "artSource": "Built-in included image_gen",
+        "artVersion": "ddb-loc-core-031__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -96370,10 +96422,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-031__municipal-pool-after-closing__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-031__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-031.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -98401,7 +98453,7 @@
       "catalogId": "DDB-LOC-CORE-032",
       "model": {
         "id": "PF-L032",
-        "artFile": "ddb-loc-core-032__art-v1.png",
+        "artFile": "ddb-loc-core-032__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-032",
         "name": "Under-Desk Night Exchange",
@@ -98563,8 +98615,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "3 Consumable purchases"
+        "artNeedsRevision": false,
+        "sceneExit": "3 Consumable purchases",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. No actors or unwanted reference figures. Angular desk/teal legs, matte blank packets, ivory paper chutes and navy recess shadows align with the style. Miniature rotating snack shelf sits under the ordinary desk; dusty package enters left return slot and separate folded replacement chute rises toward the desktop underside. Warm light is localized inside under-desk space; no exterior haze or unintended platform. Both transfer chutes, shelf and complete desk cutaway remain visible. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+        "artSource": "Built-in included image_gen",
+        "artVersion": "ddb-loc-core-032__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -98703,10 +98759,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-032__night-market__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-032__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-032.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -99732,7 +99788,7 @@
       "catalogId": "DDB-LOC-CORE-033",
       "model": {
         "id": "PF-L033",
-        "artFile": "ddb-loc-core-033__art-v1.png",
+        "artFile": "ddb-loc-core-033__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-033",
         "name": "No-Parking Loading Dock",
@@ -99851,8 +99907,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "Equip fills last Hand"
+        "artNeedsRevision": false,
+        "sceneExit": "Equip fills last Hand",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. No people, faces or body parts. Layered paper rolling door, teal frame and restrained matte parcels align with the approved tactile style. One long ruler-shaped parcel occupies one loading lane while the second remains clear; round shield-like package visibly demonstrates the rolling-door obstruction. Rust bollards and manila pallets are present. Room/dock silhouette is clean against light and dark backgrounds, without external pavement or fog. Both lane positions, the round parcel and full dock frame are intact. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+        "artSource": "Built-in included image_gen",
+        "artVersion": "ddb-loc-core-033__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -99977,10 +100037,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-033__no-parking-loading-dock__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-033__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-033.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -100732,7 +100792,7 @@
       "catalogId": "DDB-CMB-CORE-029",
       "model": {
         "id": "PF-M029",
-        "artFile": "ddb-cmb-core-029__art-v1.png",
+        "artFile": "ddb-cmb-core-029__art-v4.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-029",
         "name": "Not Today, Gravity",
@@ -101014,10 +101074,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Not Today, Gravity's office-comedy identity as a complete Reversal ultimate: Drop a real ballast page to make one airborne return technique pass a narrow armor seam.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Bob’s folded and extended legs connect naturally at knees and ankles. Both guard hands retain connected forearms, wrist alignment and plausible overlapping fingers and thumbs. Direct comparison with old Margin Cutter and the approved Swivel-Chair Side Kick retains Bob’s broad angular jaw, layered swooped hair, iris-and-white eye construction, adult proportions and folded costume. The dummy retains both punched eyes and a bent red strip. The marked scale supports the stacked deck, with a separate page below the deck. The moving envelope, Bob and the dummy remain readable. All objects and figures are complete. The official canvas adds 64 px above and below the 1536 × 1024 raw. Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts. The upper-left area is clean.",
+        "artSource": "Included built-in image_gen.imagegen",
+        "artVersion": "ddb-cmb-core-029__art-v4.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -101158,10 +101222,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-029__not-today-gravity__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-029__art-v4.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-029.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -101712,7 +101776,7 @@
       "catalogId": "DDB-LOC-CORE-034",
       "model": {
         "id": "PF-L034",
-        "artFile": "ddb-loc-core-034__art-v1.png",
+        "artFile": "ddb-loc-core-034__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-034",
         "name": "Office Cubicle Maze",
@@ -101840,8 +101904,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "opener Hits 2+ Armor"
+        "artNeedsRevision": false,
+        "sceneExit": "opener Hits 2+ Armor",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Empty cubicles; no reference actors or faces. Angular ivory cubicle partitions, felt-teal carpet, rust lamps and strong local shadows match the style. Narrow turnstile admits the thick binder edge-on while exactly two broad protective folders remain jammed outside; the dense maze has deep interior shadows. Only requested maze footprint and walls are opaque; exterior is clean on both themes. Turnstile, three foreground folders/binder and full maze fit within margins. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+        "artSource": "Built-in included image_gen",
+        "artVersion": "ddb-loc-core-034__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -101980,10 +102048,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-034__office-cubicle-maze__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-034__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-034.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -102495,7 +102563,7 @@
       "catalogId": "DDB-LOC-CORE-035",
       "model": {
         "id": "PF-L035",
-        "artFile": "ddb-loc-core-035__art-v1.png",
+        "artFile": "ddb-loc-core-035__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-035",
         "name": "Rail Archive Mezzanine",
@@ -102645,8 +102713,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "2 rail transfers"
+        "artNeedsRevision": false,
+        "sceneExit": "2 rail transfers",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. No actors or anatomical figures. Ivory rails, faceted arches, teal shelves and rust switch lever retain layered card depth. Rail-mounted records trolley and clear two-way switch are visible; one blue folder descends at left toward lower stack while one red folder rises at the upper outgoing tray. Native-alpha light/dark composites have clear outer isolation and contained architecture shadows. Both moving folders, track fork, trolley and mezzanine architecture are complete. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+        "artSource": "Built-in included image_gen",
+        "artVersion": "ddb-loc-core-035__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -102787,10 +102859,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-035__old-train-yard__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-035__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-035.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -107434,7 +107506,7 @@
       "catalogId": "DDB-LOC-CORE-036",
       "model": {
         "id": "PF-L036",
-        "artFile": "ddb-loc-core-036__art-v1.png",
+        "artFile": "ddb-loc-core-036__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-036",
         "name": "Spiral Records Ramp",
@@ -107592,8 +107664,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "2 Blocked Spin strikes"
+        "artNeedsRevision": false,
+        "sceneExit": "2 Blocked Spin strikes",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. No physical actors, faces or limbs. Faceted ivory ramp architecture, teal rails and rust wheels match the tactile cut-paper style. Continuous spiral trolley ramp coils around central file-lift shaft between two open office landings; exactly two padded/crumpled paper parcels sit by outer rails on rust-wheeled carriers. Openings through curved architecture and outer silhouette remain clear; no atmospheric background. Complete spiral, file-lift pulley, both landings and both outer-rail parcels fit within margins. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+        "artSource": "Built-in included image_gen",
+        "artVersion": "ddb-loc-core-036__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -107734,10 +107810,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-036__parking-garage-spiral__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-036__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-036.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -107746,7 +107822,7 @@
       "catalogId": "DDB-LOC-CORE-037",
       "model": {
         "id": "PF-L037",
-        "artFile": "ddb-loc-core-037__art-v1.png",
+        "artFile": "ddb-loc-core-037__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-037",
         "name": "Visitor Parking Validation Booth",
@@ -107888,8 +107964,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "3 actual Flow draws"
+        "artNeedsRevision": false,
+        "sceneExit": "3 actual Flow draws",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. No people or unwanted characters; machine aperture is a physical punch opening. Faceted teal booth, rust barrier and ivory paper concrete retain tactile paper relief. Blank ticket feeds punch machine and a single folded output ribbon extends toward raised gate; exactly three punched circles collect in transparent tray. Transparent tray and open gate remain clear on both backgrounds; no exterior glow or residue. Raised barrier, ticket/ribbon and all three punched circles remain complete. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+        "artSource": "Built-in included image_gen",
+        "artVersion": "ddb-loc-core-037__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -108030,10 +108110,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-037__parking-lot-behind-the-dojo__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-037__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-037.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -109223,7 +109303,7 @@
       "catalogId": "DDB-LOC-CORE-038",
       "model": {
         "id": "PF-L038",
-        "artFile": "ddb-loc-core-038__art-v1.png",
+        "artFile": "ddb-loc-core-038__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-038",
         "name": "Permit Office Rooftop Garden",
@@ -109416,8 +109496,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "2 faster High routes"
+        "artNeedsRevision": false,
+        "sceneExit": "2 faster High routes",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. No actors, faces or body parts. Layered rooftop/card drawers, matte plants and flat paper sun/cloud shapes retain tactile diorama construction. Open filing-drawer herb planters surround one wind-lifted blank perforated sheet; narrow stair reaches open roof hatch, with ivory windblown leaves, teal irrigation and rust tools. Requested low-sun backdrop is a bounded physical cut-paper/felt panel, not diffuse exterior haze; isolation remains clear on both themes. Roof hatch lid, stair, planters and floating sheet are completely within margins. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+        "artSource": "Built-in included image_gen",
+        "artVersion": "ddb-loc-core-038__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -109542,10 +109626,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-038__permit-office-rooftop-garden__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-038__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-038.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -114808,7 +114892,7 @@
       "catalogId": "DDB-RIT-CORE-009",
       "model": {
         "id": "PF-R009",
-        "artFile": "ddb-rit-core-009__art-v1.png",
+        "artFile": "ddb-rit-core-009__art-v3.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-RIT-CORE-009",
         "sourceCategory": "Reaction Item",
@@ -115026,7 +115110,11 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Corrected prop-only assembly has coherent lectern hinge, funnel/ramp and receiving tray; no humanoid anatomy remains. Unwanted full Form from held v2 is replaced by one blue guard sheet/panel with an integral folded corner. Layered teal/ivory/rust/navy paper construction retained; no face or limbs. Clear actual air outside lectern, ramp and tray on both themes; shadows remain within physical construction, no figure-shaped residue. Entire open lectern, blue sheet in transit, ramp edges and lower tray complete with margins. Single physical guard sheet restores requested prop-only scene; muted paper palette/relief readable on light and dark without text or UI.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-rit-core-009__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -115147,10 +115235,10 @@
       },
       "originalPng": "/redesign/reactions/output/originals/DDB-RIT-CORE-009__pop-up-safety-seminar__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-rit-core-009__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-RIT-CORE-009.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -116166,7 +116254,7 @@
       "catalogId": "DDB-LOC-CORE-039",
       "model": {
         "id": "PF-L039",
-        "artFile": "ddb-loc-core-039__art-v1.png",
+        "artFile": "ddb-loc-core-039__art-v3.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-039",
         "name": "Policy Reference Library",
@@ -116339,8 +116427,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "2 paid consultations"
+        "artNeedsRevision": false,
+        "sceneExit": "2 paid consultations",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. The cradle holds two independently closed, differently colored volumes with separate covers, spines and page blocks. Brass slot and three-level sorter remain readable. Full bounded room, plinth, shelves, and both ladders remain in frame with ample surrounding transparent area. Layered paper facade, restrained ivory, teal and rust palette, and local shadows read clearly on both themes. Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts.",
+        "artSource": "Included built-in image_gen.imagegen",
+        "artVersion": "ddb-loc-core-039__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -116481,10 +116573,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-039__public-library__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-039__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-039.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -118687,7 +118779,7 @@
       "catalogId": "DDB-LOC-CORE-040",
       "model": {
         "id": "PF-L040",
-        "artFile": "ddb-loc-core-040__art-v1.png",
+        "artFile": "ddb-loc-core-040__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-040",
         "name": "Rain-Slick Service Corridor",
@@ -118885,8 +118977,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "Wet Floor fighter Blocks"
+        "artNeedsRevision": false,
+        "sceneExit": "Wet Floor fighter Blocks",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. No people, faces or body parts. Angular ivory walls, faceted pipework, folded glossy water and restrained felt runner retain approved material language. Single folded-paper puddle sits below the dripping ceiling pipe; low floor fan faces the raised threshold, with navy runner, rust elbows and teal mop cupboard. Puddle and drops are physical cut-paper objects; no cloudy or opaque background beyond the room perimeter. Pipe, drops, puddle, fan, cupboard and raised threshold remain fully visible. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+        "artSource": "Built-in included image_gen",
+        "artVersion": "ddb-loc-core-040__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -119027,10 +119123,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-040__rain-slick-alley__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-040__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-040.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -122244,7 +122340,7 @@
         "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Limits are shared across copies and tags. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
         "example": "After the elbow resolves gain 1 bonus Focus in addition to normal printed Focus.",
         "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-        "artFile": "048-art-v1.png",
+        "artFile": "ddb-atk-core-048__art-v3.png",
         "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
         "sourceCategory": "Attack",
         "effectProgram": [
@@ -122270,7 +122366,7 @@
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
         "identityFooter": "COMBAT V3 PLAYTEST",
         "parentReviewPending": false,
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "runtimeNotes": [
           "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
         ],
@@ -122356,7 +122452,11 @@
           "printedAcquisitionCost": 4
         },
         "detailsPending": false,
-        "runtimeImplemented": false
+        "runtimeImplemented": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. The tray floor is empty and its red printed return arrows remain. The dashed path reads clearly and the scene contains exactly one brass deposit token, resting in Alice’s open receiving palm. The receiving palm connects through its wrist and forearm. Both figures retain coherent adult anatomy, natural poses and connected limbs, with Bob’s hands visibly gripping the pad. The established faces, hair, layered uniforms, body scale and material style are preserved from the source edit target. The unchanged source RGBA composites read cleanly at native size and at card scale in both themes, without visible haze or checkerboard. Both figures and all props are intact. The 5 px top and 7 px bottom clear margins at raw alpha above 8 become 38 px and 40 px with the official 33 px vertical contain-and-pad placement.",
+        "artSource": "Included built-in image_gen.imagegen",
+        "artVersion": "ddb-atk-core-048__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -122487,10 +122587,10 @@
       },
       "originalPng": "/redesign/attacks/output/originals/DDB-ATK-CORE-048__refundable-elbow__original.png",
       "artwork": {
-        "sourceUrl": "/redesign/attacks/art/048-art-v1.png",
-        "current": false,
+        "sourceUrl": "/redesign/full-library/art/ddb-atk-core-048__art-v3.png",
+        "current": true,
         "normalizedUrl": "/redesign/artwork/DDB-ATK-CORE-048.png",
-        "needsRevision": true
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -124197,7 +124297,7 @@
       "catalogId": "DDB-LOC-CORE-041",
       "model": {
         "id": "PF-L041",
-        "artFile": "ddb-loc-core-041__art-v1.png",
+        "artFile": "ddb-loc-core-041__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-041",
         "name": "Mail-Canal Sorting Dock",
@@ -124384,8 +124484,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "Push returns Gear"
+        "artNeedsRevision": false,
+        "sceneExit": "Push returns Gear",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Narrow teal indoor canal, left dock/toll slot with one blank card and right binder-clip return boat are present; bins and rust mooring posts fit brief. Both actual composites show clean outer air; no diffuse surrounding haze or checker residue. Complete cutaway roof/walls, dock and canal floor remain inside margins. Angular ivory/teal/rust/navy paper construction, restrained grain and local shadows read on both themes. No actors, lettering, UI or frame. Intrinsic room walls/floor are bounded physical diorama elements.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-core-041__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -124524,10 +124628,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-041__river-dock__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-041__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-041.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -125429,7 +125533,7 @@
       "catalogId": "DDB-LOC-CORE-042",
       "model": {
         "id": "PF-L042",
-        "artFile": "ddb-loc-core-042__art-v1.png",
+        "artFile": "ddb-loc-core-042__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-042",
         "name": "Skylight Pitch Terrace",
@@ -125612,8 +125716,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "Tempo opener Blocked"
+        "artNeedsRevision": false,
+        "sceneExit": "Tempo opener Blocked",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Raised glazed skylight, very tall blank easel, tiny practice platform and padded rust folder safety net all present. Clean exterior isolation on light and dark; warm light is confined to physical skylight/room surfaces. Whole skylight, roof edges, easel and room base retain clear margins. Faceted cut-paper ribs and layered felt furniture remain coherent and readable on both themes. No people, text/UI or extra display stage; small practice platform is explicitly authored.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-core-042__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -125752,10 +125860,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-042__rooftop-at-sunset__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-042__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-042.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -128731,7 +128839,7 @@
       "catalogId": "DDB-LOC-CORE-043",
       "model": {
         "id": "PF-L043",
-        "artFile": "ddb-loc-core-043__art-v1.png",
+        "artFile": "ddb-loc-core-043__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-043",
         "name": "First-Aid Certification Classroom",
@@ -128859,8 +128967,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "3 distinct Defense Blocks"
+        "artNeedsRevision": false,
+        "sceneExit": "3 distinct Defense Blocks",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Two blank folders hang at distinct heights above one translucent safety screen; bandage boxes align below teaching desk with teal chairs and rust floor blocks. Actual light/dark composites clear outside bounded classroom silhouette; intentional screen translucency remains inside screen. All cutaway wall/roof edges, chairs, hanging folders and floor fit inside canvas. Ivory/teal/rust paper geometry and local relief shadows read on both themes. No actors or lettering/UI. Medical cross is a physical first-aid symbol, not text. Classroom floor is intrinsic, not an added stage.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-core-043__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -128999,10 +129111,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-043__school-gymnasium__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-043__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-043.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -140092,7 +140204,7 @@
       "catalogId": "DDB-CMB-CORE-043",
       "model": {
         "id": "PF-M043",
-        "artFile": "ddb-cmb-core-043__art-v1.png",
+        "artFile": "ddb-cmb-core-043__art-v3.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-043",
         "name": "Stick Around",
@@ -140298,10 +140410,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Stick Around's office-comedy identity as a complete Yell ultimate: Use a long office tool as a temporary defensive brace without giving up its passive identity.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. All three unrequested Alice observers and their attached marks removed; three Bob staff poses, both dummies, staff arcs and doorway retained. Two connected arms and credible opposed-thumb staff grips in each Bob pose; crouched/extended legs remain coherent. Direct old002/old007 comparison preserves swept hair, angular adult face/head scale, white-and-iris eyes, broad physique and faceted matte rust gi. Cleared Alice areas show the true light/dark background; no ghost silhouettes, checker residue or atmospheric cloud. Complete staffs, feet, dummies and doorway; close lower margin remains visibly uncut.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-043__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -140444,10 +140560,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-043__stick-around__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-043__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-043.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -140973,7 +141089,7 @@
       "catalogId": "DDB-LOC-CORE-044",
       "model": {
         "id": "PF-L044",
-        "artFile": "ddb-loc-core-044__art-v1.png",
+        "artFile": "ddb-loc-core-044__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-044",
         "name": "Certification Franchise Office",
@@ -141083,8 +141199,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "3 Kata shortcuts"
+        "artNeedsRevision": false,
+        "sceneExit": "3 Kata shortcuts",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Continuous folded training scroll enters desk machine and one blank miniature certificate emerges beside one brass token; sealed manuals occupy shelves and rust stamp press is present. Both composites show clean outer negative space; desk/scroll shadows stay on physical surfaces. Entire room, scroll roll, press, tabletop and certificate remain inside margins. Muted ivory/teal/rust paper/felt construction and local layer depth match lock on both themes. No people, text or UI; fine certificate border is an intrinsic blank prop detail, not a surrounding image frame.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-core-044__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -141225,10 +141345,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-044__strip-mall-mcdojo__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-044__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-044.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -141544,7 +141664,7 @@
       "catalogId": "DDB-LOC-CORE-045",
       "model": {
         "id": "PF-L045",
-        "artFile": "ddb-loc-core-045__art-v1.png",
+        "artFile": "ddb-loc-core-045__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-045",
         "name": "Executive Skybridge Queue",
@@ -141687,8 +141807,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "Tied-Speed combat"
+        "artNeedsRevision": false,
+        "sceneExit": "Tied-Speed combat",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Teal glazed bridge between two department sections contains crossing ascending-folder and descending-tray conveyors with a pair of identical packages meeting at central bottleneck. Actual air above bridge and under raised cross-span reads cleanly on both backgrounds; no diffuse exterior haze. Both department cutaways, complete bridge ribs/rails and integral lower floor fit inside canvas. Angular ivory structural ribs, teal glazing and rust rails preserve restrained tactile depth and contrast. No actors or writing/UI. Bounded department floor and bridge structure are intrinsic diorama components.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-core-045__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -141827,10 +141951,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-045__subway-platform__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-045__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-045.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -143728,7 +143852,7 @@
       "catalogId": "DDB-CMB-CORE-045",
       "model": {
         "id": "PF-M045",
-        "artFile": "ddb-cmb-core-045__art-v1.png",
+        "artFile": "ddb-cmb-core-045__art-v3.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-045",
         "name": "Sweep Dreams",
@@ -143959,10 +144083,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Sweep Dreams's office-comedy identity as a complete Yell ultimate: Convert a grounded strike into a constrained reply and a visible next-hit weakness.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Left Alice, blue knee pad and her marks removed; kneeling Bob, blanket, stapled high envelope, dummy and separate pillow-envelope retained. Natural connected high staple pinch and lower blanket grip; both hands and kneeling legs remain plausible. Old002/007 adult angular face, swept hair, modest head scale and layered rust-gi construction retained against exact v2 target. Empty former observer area clean on both composites, without a new ground or ghost. Whole high envelope/wedges, dummy base and Bob shoes fit within frame.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-045__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -144103,10 +144231,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-045__sweep-dreams__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-045__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-045.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -147842,7 +147970,7 @@
         "ruling": "Only own Yell offers the choice. Cards stay in hand but cannot pay other costs during combat. Each later play is a separate legal Attack. Use actual post-Barrier HP loss for Hit/Block. Defense Practice resolves no program. Normal Reversals retain the existing once/round, nonchaining allowance; this card never creates another. Direct/status HP loss bypasses Guard, Armor and Barrier and grants no Momentum. Repeated strikes are not new Attack plays. Costs are paid atomically before benefits; failed or declined costs grant nothing. Printed Focus is handled once by the host, only in a legal own-turn play/Practice window. Effects stay with the affected fighter through tags; finish source riders before KO replacement.",
         "example": "Reveal two kicks, use Power 4, then release them after combat; playing either later follows normal rules.",
         "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-        "artFile": "ddb-atk-core-061__retained-art-v1.png",
+        "artFile": "ddb-atk-core-061__art-v2.png",
         "reviewStatus": "Individually assessed v3 proposal; runtime adapter and match balance unverified",
         "sourceCategory": "Attack",
         "effectProgram": [
@@ -147952,9 +148080,9 @@
         },
         "mechanicsReviewPending": false,
         "artReused": true,
-        "artAcceptance": "Viewed against the current rules: Alice makes one Mid punch, two separate blank envelopes are reserved above the route, and the inbox/dummy remain. The illustration already expresses the reserved-Attack condition without free plays. Approved established proportions, eyes, palette, folds and alpha retained.",
-        "artSource": "reviewed existing illustration retained; no generation",
-        "artVersion": "ddb-atk-core-061__retained-art-v1.png"
+        "artAcceptance": "Pass: Independent visual review. Pale atmospheric fringe around flying sheets/impact wedges removed while all sheets, physical arrow, tray, Alice punch and dummy remain. Alice retains two connected arms with plausible guard fist and striking thumb-side closure; stance unchanged. Original adult Alice face/hair, white/iris eyes, faceted gi and paper/felt relief retained. Native light/dark details confirm clear air at paper edges and between wedges; material edges remain intact, with local contact shadows only. Complete flying pages, arrow, tray, shoes and dummy base.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-atk-core-061__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -148089,19 +148217,19 @@
       },
       "originalPng": "/redesign/attacks/output/originals/DDB-ATK-CORE-061__the-blitz__original.png",
       "artwork": {
-        "sourceUrl": "/redesign/attacks/art/ddb-atk-core-061__retained-art-v1.png",
+        "sourceUrl": "/redesign/full-library/art/ddb-atk-core-061__art-v2.png",
         "current": true,
         "normalizedUrl": "/redesign/artwork/DDB-ATK-CORE-061.png",
         "needsRevision": false
       },
-      "png": "/redesign/attacks/output/rebuilt/DDB-ATK-CORE-061__inbox-blitz__new.png",
-      "comparison": "/redesign/attacks/output/comparisons/DDB-ATK-CORE-061__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-LOC-CORE-046",
       "model": {
         "id": "PF-L046",
-        "artFile": "ddb-loc-core-046__art-v1.png",
+        "artFile": "ddb-loc-core-046__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-046",
         "name": "Live-Demo Boardroom",
@@ -148253,8 +148381,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "2 settled bets"
+        "artNeedsRevision": false,
+        "sceneExit": "2 settled bets",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. One red blank practice folder on easel faces three thick padded chair-back target forms; two-slot reward tray and one tilted rejection stool present around ivory table. Exterior isolation clean on light/dark. Spotlight illumination is confined within authored room/easel surfaces, with no surrounding atmospheric field. Full roof, lamp, easel, tilted stool, targets/chairs and bounded floor fit with margins. Teal wall panels, layered rust pads and ivory table show coherent matte paper/felt relief on both themes. No actors, text or UI; room walls and floor are legitimate authored physical construction.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-core-046__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -148385,10 +148517,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-046__the-demonstration-of-unnecessary-confidence__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-046__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-046.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -150848,7 +150980,7 @@
       "catalogId": "DDB-CMB-CORE-049",
       "model": {
         "id": "PF-M049",
-        "artFile": "ddb-cmb-core-049__art-v1.png",
+        "artFile": "ddb-cmb-core-049__art-v3.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-049",
         "name": "Three-Piece & Hydration",
@@ -151083,10 +151215,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Three-Piece & Hydration's office-comedy identity as a complete Yell ultimate: Turn combat supplies into real recovery and replacement cards.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Alice attendant removed; supply rack/cards/three cups retained; former held page now rests against rack without a detached hand. Bob cup grip and red-sheet pinch remain connected with credible wrists; drinking closed eyes are the original action expression. Bob keeps old-scene adult face/hair/body proportions and restrained folded-paper rendering; no enlarged toy hands. Former Alice area is genuine clear alpha, including rack gaps; only tight local shadows. All cups, page, rack, red tray, dummy and Bob feet are complete.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-049__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -151229,10 +151365,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-049__three-piece-hydration__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-049__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-049.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -154651,7 +154787,7 @@
       "catalogId": "DDB-LOC-CORE-047",
       "model": {
         "id": "PF-L047",
-        "artFile": "ddb-loc-core-047__art-v1.png",
+        "artFile": "ddb-loc-core-047__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-047",
         "name": "Armor Inspection Turntable",
@@ -154790,8 +154926,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "Ignore 3+ Armor and Hit"
+        "artNeedsRevision": false,
+        "sceneExit": "Ignore 3+ Armor and Hit",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Teal inspection turntable supports protective binder stack with an opened seam under rust lamp; padded impact hammer is parked in right shelf. Both actual composites have clear outer air; light/shadow stays local to lamp, binder seam and room surfaces. Complete room rim, turntable foot, lamp and shelves have margins. Muted ivory/teal/rust folded-paper geometry and restrained felt grain remain readable on both themes. No actors, letters or UI. Compliance-room walls/floor are intrinsic.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-core-047__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -154930,10 +155070,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-047__tournament-mat__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-047__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-047.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -154942,7 +155082,7 @@
       "catalogId": "DDB-LOC-CORE-048",
       "model": {
         "id": "PF-L048",
-        "artFile": "ddb-loc-core-048__art-v1.png",
+        "artFile": "ddb-loc-core-048__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-048",
         "name": "Heritage Training Office",
@@ -155036,8 +155176,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "Normal Honor / KO"
+        "artNeedsRevision": false,
+        "sceneExit": "Normal Honor / KO",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Ceremonial low desk, old filing drawers, one blank folded drill form and one removable rust tab in front of small guard rack; ivory scrolls and teal mat present. Actual air outside room silhouette clean on both backgrounds; no atmospheric residue. Roof edges, low desk, cabinetry, guard rack and bounded floor complete with margins. Angular paper joins and local felt/paper shadows fit muted palette and stay legible on light/dark. No people, lettering or UI; authored mat and room floor are not unrequested stages.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-core-048__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -155178,10 +155322,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-048__traditional-dojo__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-048__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-048.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -156971,7 +157115,7 @@
       "catalogId": "DDB-CMB-CORE-051",
       "model": {
         "id": "PF-M051",
-        "artFile": "ddb-cmb-core-051__art-v1.png",
+        "artFile": "ddb-cmb-core-051__art-v3.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-051",
         "name": "Two Sticks, No Plan",
@@ -157184,10 +157328,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Two Sticks, No Plan's office-comedy identity as a complete Yell ultimate: Commit dual tools to rebuilding an actual defensive hand.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Rear hand now visibly grips the descending upper-left to lower-right staff; front hand grips the separate ascending staff. Neither staff floats. Native light/dark crop confirms one continuous shaft per hand, opposed rear thumb/four curled fingers, plausible occlusion at front grip and connected neutral forearms. Exactly two arms. Old002/007 comparison retains original angular adult face, swept hair, broad body and faceted gi; exact v2 scene otherwise preserved. Clean negative space through X crossing and both grips, with no cloudy spill. Both staff ends, folder/tray, dummy and actor shoes fully contained.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-051__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -157328,10 +157476,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-051__two-sticks-no-plan__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-051__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-051.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -157884,7 +158032,7 @@
       "catalogId": "DDB-LOC-CORE-049",
       "model": {
         "id": "PF-L049",
-        "artFile": "ddb-loc-core-049__art-v1.png",
+        "artFile": "ddb-loc-core-049__art-v3.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-049",
         "name": "Assembly-Chair Storage Room",
@@ -158098,8 +158246,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "2 outside-Initiate readies"
+        "artNeedsRevision": false,
+        "sceneExit": "2 outside-Initiate readies",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. The same rust armor-shaped file is rotated roughly 90 degrees clockwise. Native detail shows the upper-right shoulder plate supported by the existing brass hook; the layered armor still covers the rack center. Exact old cutaway chair room retained: all folded chairs, one open chair, blank sheet under its hinge, ceiling lamps, walls, floor, chair rack and existing hook hardware. No added actor, label, fastener or display base. No actors or anatomy. Layered muted paper/felt construction, folded geometry and restrained local shadows match the exact old target. Actual light/dark composites show clean true transparency outside the bounded room; room walls/floor are authored physical diorama parts, not a ghost cloud or false extra stage. Complete roof, floor edge and wall corners have clear exterior margins.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-core-049__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -158226,10 +158378,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-049__unattended-folding-chair-warehouse__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-049__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-049.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -158238,7 +158390,7 @@
       "catalogId": "DDB-LOC-CORE-050",
       "model": {
         "id": "PF-L050",
-        "artFile": "ddb-loc-core-050__art-v1.png",
+        "artFile": "ddb-loc-core-050__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-050",
         "name": "After-Hours Disciplinary Pit",
@@ -158361,8 +158513,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "2 disciplinary HP losses"
+        "artNeedsRevision": false,
+        "sceneExit": "2 disciplinary HP losses",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Records floor above recessed navy hearing area; exactly three loaded hooks press folders into citation punch, with two blank circular scraps beneath desk. Outer cutaway silhouette clean on light/dark; desk lamp lighting stays bounded to physical room. Stairs, upper records floor, hooks, punch, desk and two scraps complete with margins. Ivory stock, navy recess, teal files and rust mechanism have restrained paper/felt texture and local shadows. No actors, lettering/UI or extra stage; two-level floor/steps are part of authored pit.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-core-050__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -158501,10 +158657,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-050__underground-fight-club__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-050__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-050.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -159074,7 +159230,7 @@
       "catalogId": "DDB-LOC-CORE-051",
       "model": {
         "id": "PF-L051",
-        "artFile": "ddb-loc-core-051__art-v1.png",
+        "artFile": "ddb-loc-core-051__art-v3.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-051",
         "name": "Vending-Machine Meditation Nook",
@@ -159221,8 +159377,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "3 Consumable uses"
+        "artNeedsRevision": false,
+        "sceneExit": "3 Consumable uses",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Native detail shows the rerouted rust bypass ending beside the new small blank ivory card stack; the single packet left end is tucked under the stack lowest visible sheet edge. The separate return cup holds exactly two brass tokens and no snack. Machine casing/window, nine shelved packets, shelf coils, meditation cushion/mat, plant/books/box, pipes, bounded room walls/floor and palette retained. No actor, lettering or unrelated prop introduced. Prop-only cutaway; paper edges, muted felt/cardstock material and local contact shadows retained without a character or style reinterpretation. Actual light/dark exterior remains clear; no checker residue, broad haze or additional display base. Opaque room interior is physical architecture. Whole machine, route, card stack, packet, coin cup, cushion and complete room edges remain inside the canvas.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-core-051__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -159343,10 +159503,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-051__vending-machine-meditation-nook__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-051__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-051.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -160037,7 +160197,7 @@
       "catalogId": "DDB-LOC-CORE-052",
       "model": {
         "id": "PF-L052",
-        "artFile": "ddb-loc-core-052__art-v1.png",
+        "artFile": "ddb-loc-core-052__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-052",
         "name": "Bulk Records Pallet Bay",
@@ -160181,8 +160341,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "Normal Honor / KO"
+        "artNeedsRevision": false,
+        "sceneExit": "Normal Honor / KO",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Oversized side-mounted guillotine/trimmer with two visible hand grips supports one sealed red folder on raised pallet above one-sheet dispenser; rust pallet jack and teal bay doors present. Both actual backgrounds show clear air outside bounded bay; local machine/room shadows only. Complete machine blade/hinge/grips, raised pallet/folder, dispenser, jack and room rim remain inside canvas. Faceted ivory/teal/rust construction and matte paper grain maintain both-theme readability. No actors, text, numbers or UI; bay floor is intrinsic physical cutaway.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-core-052__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -160321,10 +160485,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-052__warehouse-after-hours__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-052__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-052.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -163551,7 +163715,7 @@
       "catalogId": "DDB-CMB-CORE-053",
       "model": {
         "id": "PF-M053",
-        "artFile": "ddb-cmb-core-053__art-v1.png",
+        "artFile": "ddb-cmb-core-053__art-v3.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-053",
         "name": "Wing It",
@@ -163769,10 +163933,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Wing It's office-comedy identity as a complete Block ultimate: Read the next hand after earning a real defensive stop.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Extra chest guard arm/sleeve removed. Exactly two Alice arms remain: upper palm to pad and lower hand to red card. Two folded paper-wing props now attach to the two actual forearms. Native light/dark torso details show two shoulder/arm chains, natural five-digit raised palm, credible card pinch and Bob two connected padded arms. No third hand or skin remnant. Both adult identities and white/iris eyes preserved; Bob compared directly with old002/007. Folded matte gi/wing materials retained. Former arm region resolves as plain gi and genuine gaps rather than a ghost; no haze on either theme. Complete feet, pads, dummy, desk legs and three airplanes remain visible.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-053__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -163911,10 +164079,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-053__wing-it__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-053__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-053.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -164111,7 +164279,7 @@
       "catalogId": "DDB-RIT-CORE-011",
       "model": {
         "id": "PF-R011",
-        "artFile": "ddb-rit-core-011__art-v1.png",
+        "artFile": "ddb-rit-core-011__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-RIT-CORE-011",
         "sourceCategory": "Reaction Item",
@@ -164265,7 +164433,11 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Native card-hand crop shows a separate thumb and layered four-finger construction over card. Alice guard palm and crouching legs continuous; Bob padded punch follows a credible arm and guard hand. Bob compared with old002/007 retains angular cheek/jaw, swept hair, adult shoulders/forearms and faceted rust gi. Alice old001 puff, white/iris eyes and ivory/teal costume retained. Clear actual air around crayon, low card, shield and both figures; no haze or broad floor plane. Full hair, feet, palms, crayon/card and complete shield stand fit inside margins. Rust/teal/ivory/navy paper contrast and local folds readable on both themes.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-rit-core-011__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -164386,10 +164558,10 @@
       },
       "originalPng": "/redesign/reactions/output/originals/DDB-RIT-CORE-011__witness-statement-in-crayon__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-rit-core-011__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-RIT-CORE-011.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -164398,7 +164570,7 @@
       "catalogId": "DDB-CMB-CORE-054",
       "model": {
         "id": "PF-M054",
-        "artFile": "ddb-cmb-core-054__art-v1.png",
+        "artFile": "ddb-cmb-core-054__art-v3.png",
         "reviewStatus": "Complete individual v3 authored design; provisional runtime and match balance unverified",
         "sourceCatalogId": "DDB-CMB-CORE-054",
         "name": "Wrong Door, Right Elbow",
@@ -164617,10 +164789,14 @@
         "identityFooter": "COMBAT V3 PLAYTEST",
         "designAssessment": "Preserves Wrong Door, Right Elbow's office-comedy identity as a complete Yell ultimate: Use a precise elbow-height opening to recover a small follow-up.",
         "balanceHypothesis": "100 Momentum consumes the same cycle budget as universal abilities. The specific hand/equipment/status commitment and visible counterplay must be evaluated in combined matches.",
-        "artNeedsRevision": true,
+        "artNeedsRevision": false,
         "artReview": "Text brief updated only. Existing image, cast and frame metadata retained as reference; no new art generated or approved for the changed action.",
         "mechanicsReviewPending": false,
-        "parentReviewPending": false
+        "parentReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Left Alice and blue knee pad removed; exact Bob elbow/retrieval pose, two mail slots, open lid, red envelopes and dummy retained. Forward elbow belongs to the original bent arm; retrieving hand has a continuous forearm and believable grip. No replacement actor or extra limb. Old002/007 adult angular face, white/iris eyes, swept hair and folded broad rust gi retained; no pose reinterpretation. Former observer area is clean alpha; no silhouette, detached shadow or display stage. Dummy base, feet, lid and action wedges complete.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-cmb-core-054__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -164747,10 +164923,10 @@
       },
       "originalPng": "/redesign/combos/output/originals/DDB-CMB-CORE-054__wrong-door-right-elbow__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-cmb-core-054__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CMB-CORE-054.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -164759,7 +164935,7 @@
       "catalogId": "DDB-RIT-CORE-012",
       "model": {
         "id": "PF-R012",
-        "artFile": "ddb-rit-core-012__art-v1.png",
+        "artFile": "ddb-rit-core-012__art-v3.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-RIT-CORE-012",
         "sourceCategory": "Reaction Item",
@@ -164912,7 +165088,11 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Geometric fist retains coherent curled block fingers, opposed thumb and straight sleeve/wrist; ruler and folded scan-sheet joins intact. Anonymous ivory/gray paper fist, muted cuff, translucent folded scan sheet and physical ruler remain consistent with Form/prop material; no face or toy/plastic conversion. Corrected v3 native outer-edge crop has clean actual dark air beyond the physical scan-sheet rim. Broad smoky exterior bloom around sheet/fist from held v2 is removed; intentional material/translucency remains inside borders. Full scan-sheet perimeter, ruler, fist and cuff complete with clear margins. Tight physical edges and local layer shadows read cleanly on both themes; no atmospheric field, lettering or UI.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-rit-core-012__art-v3.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -165033,10 +165213,10 @@
       },
       "originalPng": "/redesign/reactions/output/originals/DDB-RIT-CORE-012__x-ray-paper__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-rit-core-012__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-RIT-CORE-012.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -165980,7 +166160,7 @@
       "catalogId": "DDB-LOC-CORE-053",
       "model": {
         "id": "PF-L053",
-        "artFile": "ddb-loc-core-053__art-v1.png",
+        "artFile": "ddb-loc-core-053__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-CORE-053",
         "name": "Wellness Stretch Office",
@@ -166138,8 +166318,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "Normal Honor / KO"
+        "artNeedsRevision": false,
+        "sceneExit": "Normal Honor / KO",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Long teal mat passes under harmless staple-lifter arch; exactly two jagged tabs in disposal cup beside one folded bandage, with ivory blinds and rust rail. Clean outer air on actual light/dark composites; no diffuse halo field. Complete room, arch feet, long mat, cup/tabs and bandage have margins. Restrained paper/felt texture, angular folds and local shadows retain both-theme readability. No people, text or UI. Mat, floor and walls are explicitly authored physical room elements.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-core-053__art-v2.png"
       },
       "change": "changed",
       "origin": "existing",
@@ -166280,10 +166464,10 @@
       },
       "originalPng": "/redesign/locations/output/originals/DDB-LOC-CORE-053__yoga-studio__original.png",
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-core-053__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-CORE-053.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -167314,7 +167498,7 @@
       "catalogId": "DDB-RIT-PPR-001",
       "model": {
         "id": "PF-RP001",
-        "artFile": "ddb-rit-ppr-001__art-v1.png",
+        "artFile": "ddb-rit-ppr-001__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-RIT-PPR-001",
         "sourceCategory": "Reaction Item",
@@ -167517,7 +167701,11 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Alice's padded fist/forearm and guard palm are naturally connected; Bob's shield grip can remain hidden behind shield. Both adult stances have continuous feet/joints. Bob directly retains old002/007 swept hair, angular face, white/iris eyes, adult broad body and faceted rust folds. Alice old001 identity persists with purposeful startled expression; physical burn notice has no glowing fire/smoke. Clean actual air around curl/brown edge, shield and actors; no smoke, haze or backdrop. Full actors, shoes, shield and entire curled burn notice complete with margins. Muted paper palette and local deep folds/readable shield planes on both themes; no words or decorative atmosphere.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-rit-ppr-001__art-v2.png"
       },
       "change": "new",
       "origin": "candidate",
@@ -167561,10 +167749,10 @@
       "currentOriginal": null,
       "originalPng": null,
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-rit-ppr-001__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-RIT-PPR-001.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -167789,7 +167977,7 @@
       "catalogId": "DDB-CON-PPR-001",
       "model": {
         "id": "PF-CP001",
-        "artFile": "ddb-con-ppr-001__art-v1.png",
+        "artFile": "ddb-con-ppr-001__art-v2.png",
         "reviewStatus": "Authored playtest proposal; runtime and match balance pending",
         "type": "Consumable",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -167855,7 +168043,12 @@
           "Explicit program is a proposed implementation plan, not verified runtime support."
         ],
         "approvedPrototype": false,
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Broad teal rectangular display stage removed; exact cannon, two physical toner streams/puffs, spotted target and three loose scraps retained. Prop-only scene; no face or limb introduced. Angular matte paper cannon and physical cut-paper toner shapes preserved against old target. Light/dark backgrounds visible beneath and through prop gaps; intentional toner deposits on target are not atmospheric haze. Cannon, target and every loose scrap fully framed.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-con-ppr-001__art-v2.png"
       },
       "change": "new",
       "origin": "candidate",
@@ -167898,13 +168091,13 @@
       "currentOriginal": null,
       "originalPng": null,
       "artwork": {
-        "sourceUrl": "/redesign/consumables/art/ddb-con-ppr-001__art-v1.png",
+        "sourceUrl": "/redesign/full-library/art/ddb-con-ppr-001__art-v2.png",
         "current": true,
         "normalizedUrl": "/redesign/artwork/DDB-CON-PPR-001.png",
         "needsRevision": false
       },
-      "png": "/redesign/consumables/output/rebuilt/DDB-CON-PPR-001__toner-cloud__new.png",
-      "comparison": "/redesign/consumables/output/comparisons/DDB-CON-PPR-001__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-CON-PPR-002",
@@ -168907,7 +169100,7 @@
       "catalogId": "DDB-CON-PPR-003",
       "model": {
         "id": "PF-CP003",
-        "artFile": "ddb-con-ppr-003__art-v1.png",
+        "artFile": "ddb-con-ppr-003__art-v2.png",
         "reviewStatus": "Authored playtest proposal; runtime and match balance pending",
         "type": "Consumable",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -169009,7 +169202,11 @@
           "Explicit program is a proposed implementation plan, not verified runtime support."
         ],
         "approvedPrototype": false,
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Broad teal display floor removed; blank form pad/manila backing, brass handle, navy/brass stamp and separate tray/curling gray sheet preserved. No actor, hand, face or unrelated prop introduced. Exact original stationery construction, restrained grain and muted material palette remain. Clean exterior on both themes; small shadows belong to the pad/stamp/tray rather than a false stage. Complete backing, paper corners, stamp and tray, including upper handle.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-con-ppr-003__art-v2.png"
       },
       "change": "new",
       "origin": "candidate",
@@ -169053,13 +169250,13 @@
       "currentOriginal": null,
       "originalPng": null,
       "artwork": {
-        "sourceUrl": "/redesign/consumables/art/ddb-con-ppr-003__art-v1.png",
+        "sourceUrl": "/redesign/full-library/art/ddb-con-ppr-003__art-v2.png",
         "current": true,
         "normalizedUrl": "/redesign/artwork/DDB-CON-PPR-003.png",
         "needsRevision": false
       },
-      "png": "/redesign/consumables/output/rebuilt/DDB-CON-PPR-003__form-27-b__new.png",
-      "comparison": "/redesign/consumables/output/comparisons/DDB-CON-PPR-003__comparison.png"
+      "png": null,
+      "comparison": null
     },
     {
       "catalogId": "DDB-DEQ-PPR-001",
@@ -169316,7 +169513,7 @@
       "catalogId": "DDB-RIT-PPR-002",
       "model": {
         "id": "PF-RP002",
-        "artFile": "ddb-rit-ppr-002__art-v1.png",
+        "artFile": "ddb-rit-ppr-002__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-RIT-PPR-002",
         "sourceCategory": "Reaction Item",
@@ -169488,7 +169685,11 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Prop-only round stamp, envelope and curled torn ribbon are physically coherent; no anatomical elements. Faceted navy stamp, brass bands, rust envelope and ivory ribbon retain layered cardstock/felt material; no face/actor contamination. Ribbon-loop openings and exterior gaps reveal true light/dark backgrounds without broad residue; shadows remain on props. Complete stamp knob/base, envelope corners and detached curling ribbon with clear margins. Dark navy stamp remains legible against navy theme via facet/value separation; ivory/rust surfaces clear on light, no text.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-rit-ppr-002__art-v2.png"
       },
       "change": "new",
       "origin": "candidate",
@@ -169530,10 +169731,10 @@
       "currentOriginal": null,
       "originalPng": null,
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-rit-ppr-002__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-RIT-PPR-002.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -173799,7 +174000,7 @@
       "catalogId": "DDB-LOC-PPR-001",
       "model": {
         "id": "PF-LP001",
-        "artFile": "ddb-loc-ppr-001__art-v1.png",
+        "artFile": "ddb-loc-ppr-001__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-PPR-001",
         "name": "Server Room",
@@ -173953,8 +174154,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "Normal Honor / KO"
+        "artNeedsRevision": false,
+        "sceneExit": "Normal Honor / KO",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Blank layered server racks face rust grounding clamp; one translucent sheet peels toward floor grate; repeated folded overhead baffles define narrow aisle. Outer air clean on both themes; translucency is confined to the bounded physical sheet. Complete rack tops, baffles, cabling, clamp and grate remain inside cutaway margins. Slate-teal cabinets, ivory cables and navy felt floor preserve faceted tactile relief and contrast. No actors, labels, text or UI; room floor/ceiling/walls are legitimate.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-ppr-001__art-v2.png"
       },
       "change": "new",
       "origin": "candidate",
@@ -173995,10 +174200,10 @@
       "currentOriginal": null,
       "originalPng": null,
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-ppr-001__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-PPR-001.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -174007,7 +174212,7 @@
       "catalogId": "DDB-LOC-PPR-002",
       "model": {
         "id": "PF-LP002",
-        "artFile": "ddb-loc-ppr-002__art-v1.png",
+        "artFile": "ddb-loc-ppr-002__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-PPR-002",
         "name": "Break Room Sink",
@@ -174157,8 +174362,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "Normal Honor / KO"
+        "artNeedsRevision": false,
+        "sceneExit": "Normal Honor / KO",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Overflowing blank mugs, one charred paper corner on drainboard, inky folded towel over basin and physical spill channel toward floor drain all present. Exterior room silhouette clean on both actual backgrounds; glossy paper-water highlights remain on bounded physical stream/spill. Whole cabinet/roof cutaway, faucet, mugs, towel, draining board and drain channel fit with margins. Ivory card ceramic, teal cabinets, rust faucet and authored glossy paper water read consistently on both themes. No people, words/UI or extra stage; water spill lies on intrinsic break-room floor.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-ppr-002__art-v2.png"
       },
       "change": "new",
       "origin": "candidate",
@@ -174201,10 +174410,10 @@
       "currentOriginal": null,
       "originalPng": null,
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-ppr-002__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-PPR-002.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -174213,7 +174422,7 @@
       "catalogId": "DDB-LOC-PPR-003",
       "model": {
         "id": "PF-LP003",
-        "artFile": "ddb-loc-ppr-003__art-v1.png",
+        "artFile": "ddb-loc-ppr-003__art-v2.png",
         "reviewStatus": "Complete individual Location wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-LOC-PPR-003",
         "name": "Archive Basement",
@@ -174337,8 +174546,12 @@
         "runtimeNotes": [
           "Explicit scene programs require event/binding/selection handlers; this is not a runtime support claim."
         ],
-        "artNeedsRevision": true,
-        "sceneExit": "Normal Honor / KO"
+        "artNeedsRevision": false,
+        "sceneExit": "Normal Honor / KO",
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Low beams, rolling archive shelves and sorting cradle show separate upward-folder and bottom-drawer routes; destroyed-records chute feeds a replacement tray at left. Both actual theme composites have clear outer air and bounded physical paper routing strips; no ambient dust haze. Full cutaway beams/pipes, shelving rails/wheels, cradle, open lower drawer and chute/tray complete with margins. Dusty ivory stock, teal rails/shelves, rust pipes and deep local felt shadows remain legible on both backgrounds. No people, lettering, UI or added display stage; basement floor/ceiling are legitimate room elements.",
+        "artSource": "Included image_gen; approved cast/material references",
+        "artVersion": "ddb-loc-ppr-003__art-v2.png"
       },
       "change": "new",
       "origin": "candidate",
@@ -174379,10 +174592,10 @@
       "currentOriginal": null,
       "originalPng": null,
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-loc-ppr-003__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-LOC-PPR-003.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null
@@ -175262,7 +175475,7 @@
       "catalogId": "DDB-CON-PPR-008",
       "model": {
         "id": "PF-CP008",
-        "artFile": "ddb-con-ppr-008__art-v1.png",
+        "artFile": "ddb-con-ppr-008__art-v3.png",
         "reviewStatus": "Authored playtest proposal; runtime and match balance pending",
         "type": "Consumable",
         "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -175366,7 +175579,12 @@
           "Explicit program is a proposed implementation plan, not verified runtime support."
         ],
         "approvedPrototype": false,
-        "mechanicsReviewPending": false
+        "mechanicsReviewPending": false,
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Angular remover jaws, staple legs, single card and continuous translucent laminate curl remain coherent; no actors or anatomy to distort. Paper/Material tool and restrained laminate rendering retained from held original; no unrelated props or cast introduced. Viewed full actual light/dark composites and native dark PNG proof. Exterior backdrop is visually clear; bright laminate boundary remains tight and translucent fill stays inside its physical contour. Prior diffuse outside glow is cleared; local dark contact shadow remains localized. Whole tool, staple, curled laminate and card retain clear meaningful visible margins. Subvisual alpha bounds are not physical clipping. Navy, ivory and brass remain readable on both backgrounds with no visible checker residue or atmosphere.",
+        "artSource": "Built-in included image_gen edit",
+        "artVersion": "ddb-con-ppr-008__art-v3.png"
       },
       "change": "new",
       "origin": "candidate",
@@ -175411,9 +175629,9 @@
       "currentOriginal": null,
       "originalPng": null,
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
+        "sourceUrl": "/redesign/full-library/art/ddb-con-ppr-008__art-v3.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-CON-PPR-008.png",
         "needsRevision": false
       },
       "png": null,
@@ -176040,7 +176258,7 @@
       "catalogId": "DDB-RIT-PPR-003",
       "model": {
         "id": "PF-RP003",
-        "artFile": "ddb-rit-ppr-003__art-v1.png",
+        "artFile": "ddb-rit-ppr-003__art-v2.png",
         "reviewStatus": "Complete individual equipment/reaction wording and mechanical specification; runtime and match balance unverified",
         "sourceCatalogId": "DDB-RIT-PPR-003",
         "sourceCategory": "Reaction Item",
@@ -176232,7 +176450,11 @@
         "runtimeNotes": [
           "Named procedures and event windows are explicit implementation specifications, not installed handlers."
         ],
-        "artNeedsRevision": true
+        "artNeedsRevision": false,
+        "artStatus": "Illustration visually inspected and accepted for this design.",
+        "artAcceptance": "Pass: Independent visual review. Alice's stamp grip has believable curled fingers and opposed thumb; feed-hand digits naturally pinch/occlude around sheet. Continuous elbows/wrists; no extra limbs. Alice old001 face/high puff, warm paper skin, white/iris eyes and ivory/teal/rust gi preserved. Stamp/chute remain geometric layered paper. Native loose-sheet crop confirms tight physical paper edge and clear dark air outside; no diffuse bloom around stamp, page or actor. Intentional waist-up scene; full hair, both hands, stamp/chute, fed sheet and outside sheet complete with margins. Muted rust/teal/navy/ivory planes and local cut-paper shadows readable on both themes; sheets unlettered.",
+        "artSource": "Included image_gen",
+        "artVersion": "ddb-rit-ppr-003__art-v2.png"
       },
       "change": "new",
       "origin": "candidate",
@@ -176273,10 +176495,10 @@
       "currentOriginal": null,
       "originalPng": null,
       "artwork": {
-        "sourceUrl": null,
-        "current": false,
-        "normalizedUrl": null,
-        "needsRevision": true
+        "sourceUrl": "/redesign/full-library/art/ddb-rit-ppr-003__art-v2.png",
+        "current": true,
+        "normalizedUrl": "/redesign/artwork/DDB-RIT-PPR-003.png",
+        "needsRevision": false
       },
       "png": null,
       "comparison": null

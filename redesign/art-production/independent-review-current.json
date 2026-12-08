@@ -1,43 +1,26 @@
 {
   "scope": "Exact current exported sources only. Retained fighter portraits remain unchanged. Historical superseded versions do not satisfy current review.",
-  "sourceManifestSha256": "0d6795e4afafe9be257b59601044f55c3d7b16ae085ddd21c3ecf4ba8e0b096a",
+  "sourceManifestSha256": "f68bdeaadb8dba9d3a514090aa66baecb67d5356acfa15489a3621f8fa8c3832",
   "counts": {
-    "pass": 411,
+    "pass": 532,
     "hold": 28,
-    "pending-independent-review": 70,
+    "pending-independent-review": 0,
     "retained-original-portrait": 41
   },
   "selectedVisualHolds": [
     {
-      "catalogId": "DDB-ATK-CORE-048",
-      "name": "Refundable Elbow",
-      "file": "redesign/attacks/art/048-art-v1.png",
-      "rawSha256": "d1960c10647cc3a514ee6cd2dff8d7df8fcbabe2100807ce1a0e1aba9d3fbe4f",
+      "catalogId": "DDB-ATK-CORE-067",
+      "name": "Turn-the-Page Side Kick",
+      "file": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+      "rawSha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
       "status": "hold",
       "review": {
         "status": "hold",
-        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "report": "redesign/art-production/reviews/resumed-selected-attack-starter/results.json",
         "findings": [
-          "HOLD: native detail shows the open receiving palm above Alice's sash without a wrist/forearm connection. Near sleeve already connects to the coin-pinching hand; raised elbow sleeve ends separately. Bob's pad grips remain plausible.",
-          "Bob retains old face/head scale, adult broad body, layered hair and faceted rust/navy gi. Alice face/curls/iris-white eyes are faithful; detached palm is an anatomy defect.",
-          "Both actual composites are clear around actors and dashed paper arrows; no broad haze.",
-          "Both figures, pad, receiving-palm cue and small tray are contained."
+          "The shoe rotates one attached ivory binder panel. The other ivory panel remains flat and the tiny exposed backing corner stays attached. No distinct transparent sealing sheet curls above the dummy as authored. The face, attached limbs, dummy and isolated edges otherwise read."
         ],
-        "proof": "redesign/art-production/reviews/proofs-batch-06/07-DDB-ATK-CORE-048.png"
-      }
-    },
-    {
-      "catalogId": "DDB-ATK-CORE-061",
-      "name": "Inbox Blitz",
-      "file": "redesign/attacks/art/ddb-atk-core-061__retained-art-v1.png",
-      "rawSha256": "4f5f3bd237ca78738eac5c8d83505949272de56e171c366a846670cd77ce1d1c",
-      "status": "hold",
-      "review": {
-        "status": "hold",
-        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
-        "findings": [
-          "Alice's dark curly bun and layered ivory, teal, and rust gi match the reference. Her lunge and both fists read coherently, and one punch compresses the accordion torso of the round-eyed, red-strip-mouthed Dummy. Alice, the inbox, and the Dummy are fully framed on white and navy. Both hands are closed into fists while the two blank paper stacks float along the arrow, leaving the authored in-hand envelope cue missing."
-        ]
+        "proof": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-CORE-067-pair.png"
       }
     },
     {
@@ -55,6 +38,51 @@
       }
     },
     {
+      "catalogId": "DDB-ATK-PPR-002",
+      "name": "Cold Storage Kick",
+      "file": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+      "rawSha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
+      "status": "hold",
+      "review": {
+        "status": "hold",
+        "report": "redesign/art-production/reviews/resumed-selected-attack-starter/results.json",
+        "findings": [
+          "The transparent sleeve hangs from Bob’s hand around the wide middle of the dummy like a basin; it does not sit on the narrow support above the base. The red strip, eye holes and folded receipt survive, but the large exposed blue puddle reads as a spill still on the floor."
+        ],
+        "proof": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-PPR-002-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-004",
+      "name": "Appeal Rejected",
+      "file": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+      "rawSha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
+      "status": "hold",
+      "review": {
+        "status": "hold",
+        "report": "redesign/art-production/reviews/resumed-selected-attack-starter/results.json",
+        "findings": [
+          "Bob contacts a blank envelope on Alice’s held folder. The small outgoing tray holds a crumpled paper ball and a stamp, with no flat blank rejection slip entering it beside the blocked form. The characters and cut-paper anatomy otherwise read clearly."
+        ],
+        "proof": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-PPR-004-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-010",
+      "name": "Paper Shredder",
+      "file": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+      "rawSha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
+      "status": "hold",
+      "review": {
+        "status": "hold",
+        "report": "redesign/art-production/reviews/resumed-selected-attack-starter/results.json",
+        "findings": [
+          "Two creased sheets visibly enter the shredder. Several detached straight offcuts fall away below the impact instead of a single sharp one directed toward the dummy. The punch, blank cast face and shredder geometry are intact."
+        ],
+        "proof": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-PPR-010-pair.png"
+      }
+    },
+    {
       "catalogId": "DDB-ATK-PPR-012",
       "name": "Recycling Kick",
       "file": "redesign/attacks/art/ddb-atk-ppr-012__art-v2.png",
@@ -65,52 +93,6 @@
         "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
         "findings": [
           "Bob’s side kick and the curved paper accents carry the crumpled form toward the open recycling tray. The blue guard sheet is visible at his raised cuff, but the exposed sleeve and sheet show no ink spot or visible trace of a wipe at native size on either background. The matte folded layers stay readable, and the full composition fits with cast shadows tied to the foot, tray, and paper stack."
-        ]
-      }
-    },
-    {
-      "catalogId": "DDB-CMB-CORE-001",
-      "name": "Per My Last Elbow",
-      "file": "redesign/combos/art/per-my-last-elbow-review-v1.png",
-      "rawSha256": "f28b9161c2c9934feb0b5d3ac88fe8ce5d965087687598ded8d49575d05851e7",
-      "status": "hold",
-      "review": {
-        "status": "hold",
-        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
-        "findings": [
-          "Three anonymous-form poses have continuous arms/legs; foreground elbow and tucked mitten hand have plausible paper joint overlap.",
-          "Faceted gi, blank oval heads and layered accordion targets keep the paper language. Mouth strips are more arched but remain closed cut-paper strips with round punched eyes.",
-          "HOLD: native dark composite shows a broad pale smoky halo around both small figures, targets and connecting ribbon, visibly entering their negative-space gaps.",
-          "All three sequence poses and targets fit; no crop."
-        ],
-        "proof": "redesign/art-production/reviews/proofs-batch-04/06-DDB-CMB-CORE-001.png"
-      }
-    },
-    {
-      "catalogId": "DDB-CON-PPR-001",
-      "name": "Toner Cloud",
-      "file": "redesign/consumables/art/ddb-con-ppr-001__art-v1.png",
-      "rawSha256": "0fc1ac37adfbd004f1b56802696f34976986dc050e2cdc99509af64cd9369104",
-      "status": "hold",
-      "review": {
-        "status": "hold",
-        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
-        "findings": [
-          "Two distinct folded charcoal puffs emerge from the cartridge slot and overlap the cream target. The powder marks stay on the target face, and the complete matte paper and felt silhouette reads on white and navy. The foreground beside the cartridge contains three flat angular scraps. The round disk is mounted on the cartridge end, leaving the requested loose ivory cap missing."
-        ]
-      }
-    },
-    {
-      "catalogId": "DDB-CON-PPR-003",
-      "name": "Form 27-B",
-      "file": "redesign/consumables/art/ddb-con-ppr-003__art-v1.png",
-      "rawSha256": "6cecd459ee10f8d1b601df3567e94d473c99064f3e4fa8f268d04ecdfc194125",
-      "status": "hold",
-      "review": {
-        "status": "hold",
-        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
-        "findings": [
-          "Two blank ivory forms layer beneath a brass staple against the manila divider. The round navy seal rests at lower left, and the gray form curls behind the front lip of the charcoal tray at right. The paper edges and local shadows are legible, and all props are fully framed on white and navy. A broad teal felt display slab runs beneath the entire arrangement and nearly fills the lower frame width."
         ]
       }
     },
@@ -367,552 +349,78 @@
       }
     },
     {
-      "catalogId": "DDB-DEQ-CORE-016",
-      "name": "Forearm Guards",
-      "file": "redesign/armor/art/ddb-deq-core-016__art-v2.png",
-      "rawSha256": "5b911938cf7b360c93d30842d12c1822b80088b87b9cecee1f444e9b11669d10",
-      "status": "hold",
-      "review": {
-        "status": "hold",
-        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
-        "findings": [
-          "Native crop shows four curled fingers on each grip; thumbs are plausibly hidden behind held blue forms. Both hands connect naturally to neutral cuffs.",
-          "Paired navy/brass guards, folded sleeves and rust practice arrow match angular cardstock materials.",
-          "Open exterior and arrow gaps remain clean on both real composites.",
-          "HOLD: both lower guard openings meet the native bottom boundary and their lower rims are clipped; right sleeve also reaches side boundary."
-        ],
-        "proof": "redesign/art-production/reviews/proofs-batch-04/13-DDB-DEQ-CORE-016.png"
-      }
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-002",
-      "name": "Telescoping Presentation Pointer",
-      "file": "redesign/weapons/art/ddb-wpn-core-002__art-v2.png",
-      "rawSha256": "f0741080c8a208fbf14df7a30eb634d9a11fd7d043ac16d9c80e8cf58a296b61",
-      "status": "hold",
-      "review": {
-        "status": "hold",
-        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
-        "findings": [
-          "Two-handed long grip and both forearms connect to anonymous form; stance and wrists are coherent.",
-          "Blank oval form, angular gi, brass shaft and folded practice sheet preserve approved construction.",
-          "HOLD: native actual composites show a small soft white blob protruding outside the upper cylinder edge immediately behind the blue practice sheet.",
-          "Full pointer tip, sheet, arrow, waiting red form and actor fit."
-        ],
-        "proof": "redesign/art-production/reviews/proofs-batch-04/50-DDB-WPN-CORE-002.png"
-      }
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-021",
-      "name": "Extension-Cord Nunchaku",
-      "file": "redesign/weapons/art/ddb-wpn-core-021__art-v2.png",
-      "rawSha256": "825208f87dd76e3b813e8a28e9e2ec6e90bc212b4a6fb2836a3f9ff2333d6b74",
-      "status": "hold",
-      "review": {
-        "status": "hold",
-        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
-        "findings": [
-          "Props only; no anatomy.",
-          "Outlet blocks, folded loops and continuous rust cord preserve paper/felt construction.",
-          "HOLD: actual dark composite and native crop show broad mottled gray smoke behind the upper outlet and extending through cord negative space.",
-          "Both outlet blocks, loops, connecting cord and central sheet are complete."
-        ],
-        "proof": "redesign/art-production/reviews/proofs-batch-05/19-DDB-WPN-CORE-021.png"
-      }
-    }
-  ],
-  "pending": [
-    {
-      "catalogId": "DDB-ATK-CORE-067",
-      "name": "Turn-the-Page Side Kick",
-      "file": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
-      "rawSha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-ATK-PPR-002",
-      "name": "Cold Storage Kick",
-      "file": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
-      "rawSha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-ATK-PPR-004",
-      "name": "Appeal Rejected",
-      "file": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
-      "rawSha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-ATK-PPR-010",
-      "name": "Paper Shredder",
-      "file": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
-      "rawSha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-CORE-007",
-      "name": "Calculated Flinch",
-      "file": "redesign/defenses/art/ddb-def-core-007__art-v2.png",
-      "rawSha256": "27c6372c917dce0a399e84edfb57d2291590000ae51e74dff629d121326355de",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-CORE-034",
-      "name": "Receipt-Check Guard",
-      "file": "redesign/defenses/art/ddb-def-core-034__art-v2.png",
-      "rawSha256": "0b6c6e7a5d083609456468986a544b668c60a22138c2e214f13f9d51ecf0f154",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-CORE-037",
-      "name": "Quick-Release Guard",
-      "file": "redesign/defenses/art/037-art-v1.png",
-      "rawSha256": "93b228323cc95dc138a21be8ce919af26c44b43a806b55fc8894beb28d21b1c4",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-CORE-038",
-      "name": "Hands-Up Roll Call",
-      "file": "redesign/defenses/art/038-art-v1.png",
-      "rawSha256": "bcccc6454bb927f82bae5bd35d52e27051ce1fe78c6ac82240034c6afffc95db",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-CORE-039",
-      "name": "In-Tray Shell Guard",
-      "file": "redesign/defenses/art/ddb-def-core-039__art-v2.png",
-      "rawSha256": "97aac8ff7bf8c40db04b02ae315ddc6e2812a4cd1e372f14f29cb2908d4244f3",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-CORE-040",
-      "name": "Shin-Splint Check",
-      "file": "redesign/defenses/art/040-art-v1.png",
-      "rawSha256": "69cda9507cf918628dd8c76c696397b504d9dcac9381a8098bcd24b4c419b0fc",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-CORE-041",
-      "name": "Liability Shoulder Roll",
-      "file": "redesign/defenses/art/041-art-v1.png",
-      "rawSha256": "a44076bf7610bbff7cc5197fb5446bf2b578e93b045f1cc9df261173dc771a3f",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-CORE-042",
-      "name": "Out-of-Office Slip",
-      "file": "redesign/defenses/art/042-art-v1.png",
-      "rawSha256": "5099e804699448dfe17207537b49006c104a0bf3c4cfd3f17ee0c212f015c883",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-CORE-043",
-      "name": "Sprawl on the Backlog",
-      "file": "redesign/defenses/art/ddb-def-core-043__art-v2.png",
-      "rawSha256": "f76eea33032ba66a208fa07d45cd8a0dd3cbdd2c4764630627ad4f4b35d1218b",
-      "status": "pending-independent-review"
-    },
-    {
       "catalogId": "DDB-DEF-CORE-044",
       "name": "Step-Back Revision",
       "file": "redesign/defenses/art/044-art-v1.png",
       "rawSha256": "162839174ed4bf1574c5fa3d7fc9253bbac17b95e451129d37bf90ed6fb64d36",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-CORE-045",
-      "name": "Expense-Account Wing",
-      "file": "redesign/defenses/art/045-art-v1.png",
-      "rawSha256": "9640fd2365ead31bdac9052100025253f2cbd91c9635af7d7e2315323a529080",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-CORE-046",
-      "name": "Palm-Up Paperwork",
-      "file": "redesign/defenses/art/046-art-v1.png",
-      "rawSha256": "549b694a284f0df22b5a7408de1c9ff03b47fc68efea1f17c21b456c8eaa9122",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-CORE-047",
-      "name": "Stand-Up Reassessment",
-      "file": "redesign/defenses/art/047-art-v1.png",
-      "rawSha256": "4b050ad09331eccdfb6a41d791be7bf4dfe88c2d51d4125e969785142b2539af",
-      "status": "pending-independent-review"
+      "status": "hold",
+      "review": {
+        "status": "hold",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "visual": {
+            "result": "hold",
+            "finding": "The step back, incoming glove, crumpled paper, clean pages and two-tier filing cart all read, but the dark artificial ground streak links the characters and cart below the feet across much of the composition. Confine shading to local contact at the shoes and wheels."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-048",
       "name": "Department of No, You",
       "file": "redesign/defenses/art/048-art-v1.png",
       "rawSha256": "ae25ce2d2a41b8f06002f429b3860def00869dda4b9e36ea01e253de79d26eae",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-CORE-049",
-      "name": "Two-Handrail Tuck",
-      "file": "redesign/defenses/art/049-art-v1.png",
-      "rawSha256": "d2f9c3d6ef6ba6b85fbc9301cff628f8f3cd17f75d0bdce534cb8139734f018d",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-CORE-050",
-      "name": "Witness-Protection Posture",
-      "file": "redesign/defenses/art/050-art-v1.png",
-      "rawSha256": "81bd57a08d5ed65a1fdea2e9b867ee0fcf7349c3b349759605d1ef0141f8a8ba",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-PPR-001",
-      "name": "Pinning Stance",
-      "file": "redesign/defenses/art/p001-art-v1.png",
-      "rawSha256": "d3be8d9c20c4bf44064acf77f93d7009f3d52be5eeb1164b0622b9d6c3407c99",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-PPR-002",
-      "name": "File in Triplicate",
-      "file": "redesign/defenses/art/p002-art-v2.png",
-      "rawSha256": "7d9e56a406bd9e1fc2d2d18b1e5b8e6006b32e47b59f2b93e61800dd8b75daed",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-DEF-PPR-003",
-      "name": "Carbon Copy",
-      "file": "redesign/defenses/art/p003-art-v2.png",
-      "rawSha256": "25b61e02600a73fa4d75b114ff77e46dac538eebb55072bd775d4e88c3e09803",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-002",
-      "name": "Exit Interview",
-      "file": "redesign/katas/art/exit-interview-review-v1.png",
-      "rawSha256": "df1351d64c475a225e369c49fb76e7d60c23201cc55731612111667a6813b812",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-004",
-      "name": "Capital Expenditure Hearing",
-      "file": "redesign/katas/art/ddb-kat-core-004__art-v2.png",
-      "rawSha256": "9391dd3197a4c4e987b9d8c6d9487db0481545f0bde80620d1693fe5be23ba1b",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-008",
-      "name": "Syncopated Paper Jam",
-      "file": "redesign/katas/art/ddb-kat-core-008__art-v2.png",
-      "rawSha256": "dd814fb20a91d775249c08b30a0613aa7bdabd39604645a9b6d83458a88dde39",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-010",
-      "name": "Desktop Spring Cleaning",
-      "file": "redesign/katas/art/ddb-kat-core-010__art-v2.png",
-      "rawSha256": "22ddb4d8d9f23a8ee9f0dd2948bbdaf5c5f3438496a2236aaec6094f696a3d27",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-012",
-      "name": "Two-Item Shopping Pilgrimage",
-      "file": "redesign/katas/art/ddb-kat-core-012__art-v1.png",
-      "rawSha256": "88876974ccc0d70f194cd8362bd508c90511bf1737dda09fb20a49d47e1a32fb",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-015",
-      "name": "Upwardly Mobile Swallow",
-      "file": "redesign/katas/art/ddb-kat-core-015__art-v1.png",
-      "rawSha256": "818139552175c86b4a6eb75b309baef57d44368cdd4941474ccd168360173145",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-017",
-      "name": "Read the Exploded Diagram",
-      "file": "redesign/katas/art/ddb-kat-core-017__art-v1.png",
-      "rawSha256": "37d2d3245d7fc9489f57a7f922f8e5742badf2f2711c2197d217edb2a0abc4e9",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-022",
-      "name": "Form 27B: Replace the Problem",
-      "file": "redesign/katas/art/ddb-kat-core-022__art-v1.png",
-      "rawSha256": "79cda17b24de94045275d3b577babec88a329b4b04862680e5391a67ea43306a",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-024",
-      "name": "Apology With Attachments",
-      "file": "redesign/katas/art/ddb-kat-core-024__art-v1.png",
-      "rawSha256": "2e1fee002601ae318d2cba93d6bc1deb9c67db221f487f6668dda2733ed626e2",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-027",
-      "name": "Peaceful Retirement of the Fist",
-      "file": "redesign/katas/art/ddb-kat-core-027__art-v2.png",
-      "rawSha256": "1e905f550c57e63ee5f97613f0383a49202e8610216521f599e34a7f8c1859fb",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-031",
-      "name": "Bad-Habit Buyback Scheme",
-      "file": "redesign/katas/art/ddb-kat-core-031__art-v2.png",
-      "rawSha256": "22dedb6700c0bea4bcfe5eb0635a96bb1ae8895fe8b0c6fc9fc20662a7bae101",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-032",
-      "name": "Look Up, File Down",
-      "file": "redesign/katas/art/ddb-kat-core-032__art-v2.png",
-      "rawSha256": "598860ee821c899d24985641b3aedf274eaca4ff3b85bcb797a3f69416df8bfe",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-036",
-      "name": "Mall Demonstration Waiver",
-      "file": "redesign/katas/art/ddb-kat-core-036__art-v2.png",
-      "rawSha256": "aab7b9ea471c16499b64bd0bca01b206beb20d1b3f1018c5df11eaef1b575eb9",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-038",
-      "name": "Mirror the Overflowing Inbox",
-      "file": "redesign/katas/art/ddb-kat-core-038__art-v2.png",
-      "rawSha256": "fc9bd1f4c6fb66814c0ac70c0062b1378fe68f66b3e50de246fcf05718808ac2",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-039",
-      "name": "Morning-Shift Waste Sorting",
-      "file": "redesign/katas/art/ddb-kat-core-039__art-v2.png",
-      "rawSha256": "39b772e02bb6aade159338694fbd39efccb0d44d4f881c0aa29a2ea740f14ffd",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-042",
-      "name": "One More Time From the Top",
-      "file": "redesign/katas/art/ddb-kat-core-042__art-v2.png",
-      "rawSha256": "97004ccb2fb0088333d291daa96889948f9cd6badd0f52258cbc1310375dc5a0",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-046",
-      "name": "Provisional Equipment Seminar",
-      "file": "redesign/katas/art/ddb-kat-core-046__art-v2.png",
-      "rawSha256": "8d37ccbc1bc2d1002559069bd4a72aaaf79b6a166daa3e6627d9c3c3e929fe02",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-047",
-      "name": "Recovery Stance: Desk Duty",
-      "file": "redesign/katas/art/ddb-kat-core-047__art-v2.png",
-      "rawSha256": "cf911481384612180013ae1b7cb7f4d9121096946c0c94db5a56c13b99c9ab20",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-049",
-      "name": "Saifa: Unpick the Binder",
-      "file": "redesign/katas/art/ddb-kat-core-049__art-v2.png",
-      "rawSha256": "72ecc3a457b898a54297ed8006cb78a39e006a7040758364ed83db85f023d750",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-052",
-      "name": "Second-Cup Centering",
-      "file": "redesign/katas/art/ddb-kat-core-052__art-v2.png",
-      "rawSha256": "158ff31f87525502cd85f9bf86ef27826f387965da03826f07dde3907cabf1f7",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-054",
-      "name": "Seisan: Count the Bruises",
-      "file": "redesign/katas/art/ddb-kat-core-054__art-v2.png",
-      "rawSha256": "0bd97a471800c6a6ba4c318b4cbd5fd8eb717731e27fca377d20aad7146a16d3",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-059",
-      "name": "Three-Receipt Rhythm",
-      "file": "redesign/katas/art/ddb-kat-core-059__art-v2.png",
-      "rawSha256": "a6f0b84f597f8e028590b91bcb7a88a1f8efd6cb4a952512003d11e310db284e",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-CORE-061",
-      "name": "Weapon Familiarization: Appendix B",
-      "file": "redesign/katas/art/ddb-kat-core-061__art-v2.png",
-      "rawSha256": "8f8215d480b51d2f338447287d2b7aa1fb584cfaaac0129ca4bae4cbc89d50de",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-KAT-PPR-003",
-      "name": "Carpet Shuffle",
-      "file": "redesign/katas/art/ddb-kat-ppr-003__art-v2.png",
-      "rawSha256": "7eba5e0a4bc068c8cb73f41d1846e0f64f40f87c29750e94b4d45c0defbec6de",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-STA-CORE-002",
-      "name": "Basic Body Kick",
-      "file": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
-      "rawSha256": "23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
-      "status": "pending-independent-review"
+      "status": "hold",
+      "review": {
+        "status": "hold",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "Alice’s sleeve, hand and returned accent are distinct from Bob’s pointing hand and attached glove.",
+          "styleAndCast": "The routing form, pointing reaction and one red returned impact cutout read clearly.",
+          "framing": "Both characters fit. Detached pale clouds are nevertheless visible above the routing form, near Alice’s cuff and near the loose paper accents at native scale on navy. Remove only that alpha haze and retain all cardstock silhouettes and local shadows.",
+          "alpha": "Hold: actual navy composite shows pale disconnected haze patches near the form, sleeve and isolated accents."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-048__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-STA-CORE-006",
       "name": "Center Guard",
       "file": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
       "rawSha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-STA-CORE-007",
-      "name": "Cover Up",
-      "file": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
-      "rawSha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-STA-CORE-008",
-      "name": "Footwork Drill",
-      "file": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
-      "rawSha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-STA-CORE-009",
-      "name": "High Guard",
-      "file": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
-      "rawSha256": "da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-STA-CORE-010",
-      "name": "Low Guard",
-      "file": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
-      "rawSha256": "b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-053",
-      "name": "Binder-Clip Trident",
-      "file": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png",
-      "rawSha256": "f1bcc3cd872692ad19a3da08e6f8b56706b1229a72a5c4296d23d5741d62356c",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-054",
-      "name": "Paper-Ream Scythe",
-      "file": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png",
-      "rawSha256": "9b862a575f7854275b107c6cc2e8134543fbc8b5164f3b9f7732dc30c47d3bdc",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-055",
-      "name": "Three-Section Tripod Staff",
-      "file": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png",
-      "rawSha256": "111af27f38d20b132c32ccd67a3544efe237cc7a329efe6ad0530849ff596a1d",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-056",
-      "name": "Utility-Knife Shortsword",
-      "file": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png",
-      "rawSha256": "739f647fdc4cc7c5a4da41ab815ea831351b838c4eb0d0bee1fe963610151bdf",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-057",
-      "name": "Bulldog-Clip Throwing Star",
-      "file": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png",
-      "rawSha256": "68b0b4c87fbe5882c1c0065e6dee8aebfd0efd8896c89f53f332ef175142b985",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-058",
-      "name": "Staff of Questionable Lineage",
-      "file": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png",
-      "rawSha256": "ce24587d8bdb2604d2d1fe268402eafc3e3d5ec0a2f11300258a4e8ef39f1700",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-059",
-      "name": "Tactical Baguette",
-      "file": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png",
-      "rawSha256": "84941890850344b489acfc06da5f3aece324a6c43d5ea4f0fbfbe7d799b1d51f",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-060",
-      "name": "Capped Letter Opener",
-      "file": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png",
-      "rawSha256": "15e33452c95c5175f6bdd8095603cbe216d1749a28067e2154a551bb4221950d",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-061",
-      "name": "Stapler-Grip Tekko",
-      "file": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png",
-      "rawSha256": "a2d9d10332909bc60c49ed126365973f06fd145267714ba45d20b36743c062d5",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-062",
-      "name": "Stapler-Handle Tonfa",
-      "file": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png",
-      "rawSha256": "98aca17d2a26a2d6b5a8200c1749cd4494357174f6b0f84eef59a2a19292c4fb",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-063",
-      "name": "Traffic Cone",
-      "file": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png",
-      "rawSha256": "e0709a4ae661e5ec30a462464aed8377d05b658e834839dea12f67c0dbfeb2f5",
-      "status": "pending-independent-review"
+      "status": "hold",
+      "review": {
+        "status": "hold",
+        "report": "redesign/art-production/reviews/resumed-selected-attack-starter/results.json",
+        "findings": [
+          "The manila folded form and spare behind it read, but the forward palm is visibly bare from fingertips through its neutral wrist. The authored practice padding is missing. Both actors, materials and exterior alpha otherwise read."
+        ],
+        "proof": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-006-pair.png"
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-064",
       "name": "Retractable Lanyard Whip",
       "file": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
       "rawSha256": "7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-CORE-065",
-      "name": "Badge-Reel Yo-Yo",
-      "file": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png",
-      "rawSha256": "3e96a127500fb7252c323ab76ed2d6a159bdd66093317ca275ca78d1d3a4ab9e",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-PPR-001",
-      "name": "Leaky Fountain Pen",
-      "file": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png",
-      "rawSha256": "c076861db74bbb80ceb50e2763c98927fe2561347a0fdb49bf4c68eeec4f6009",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-PPR-002",
-      "name": "Envelope Edge",
-      "file": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png",
-      "rawSha256": "05a99474ddbe287cc5deea2313bdd99c47ed2a39740236426858d3121e2bb108",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-PPR-003",
-      "name": "Petty Cash Letter Opener",
-      "file": "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png",
-      "rawSha256": "20df7d5a90afd55fefd491448879700237e385ecce95823bd3e9329830c277ac",
-      "status": "pending-independent-review"
-    },
-    {
-      "catalogId": "DDB-WPN-PPR-004",
-      "name": "Red Pen",
-      "file": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png",
-      "rawSha256": "2c0ef86b7cf89ad48e42517a94f308c66ff5e1387bfe862b9d193c2dc93d81ee",
-      "status": "pending-independent-review"
+      "status": "hold",
+      "review": {
+        "status": "hold",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "hold",
+            "finding": "The main tool has two bodyless hands and sleeves joined into one continuous arm-like loop across the top. A third teal form also drifts next to the only two red Attack forms the brief needs. Use a visibly separate handle/strap assembly without floating limbs, and retain only the red recovery and discard cues."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     }
   ],
+  "pending": [],
   "cards": [
     {
       "catalogId": "DDB-ATK-CORE-001",
@@ -1747,19 +1255,20 @@
     {
       "catalogId": "DDB-ATK-CORE-048",
       "name": "Refundable Elbow",
-      "file": "redesign/attacks/art/048-art-v1.png",
-      "rawSha256": "d1960c10647cc3a514ee6cd2dff8d7df8fcbabe2100807ce1a0e1aba9d3fbe4f",
-      "status": "hold",
+      "file": "redesign/full-library/art/ddb-atk-core-048__art-v3.png",
+      "rawSha256": "5002918a19079914367deec4da1bd2d2941f9e341219e1c4fd751dd1d4cbc737",
+      "status": "pass",
       "review": {
-        "status": "hold",
-        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json",
         "findings": [
-          "HOLD: native detail shows the open receiving palm above Alice's sash without a wrist/forearm connection. Near sleeve already connects to the coin-pinching hand; raised elbow sleeve ends separately. Bob's pad grips remain plausible.",
-          "Bob retains old face/head scale, adult broad body, layered hair and faceted rust/navy gi. Alice face/curls/iris-white eyes are faithful; detached palm is an anatomy defect.",
-          "Both actual composites are clear around actors and dashed paper arrows; no broad haze.",
-          "Both figures, pad, receiving-palm cue and small tray are contained."
+          "The tray floor is empty and its red printed return arrows remain. The dashed path reads clearly and the scene contains exactly one brass deposit token, resting in Alice’s open receiving palm.",
+          "The receiving palm connects through its wrist and forearm. Both figures retain coherent adult anatomy, natural poses and connected limbs, with Bob’s hands visibly gripping the pad.",
+          "The established faces, hair, layered uniforms, body scale and material style are preserved from the source edit target.",
+          "The unchanged source RGBA composites read cleanly at native size and at card scale in both themes, without visible haze or checkerboard.",
+          "Both figures and all props are intact. The 5 px top and 7 px bottom clear margins at raw alpha above 8 become 38 px and 40 px with the official 33 px vertical contain-and-pad placement."
         ],
-        "proof": "redesign/art-production/reviews/proofs-batch-06/07-DDB-ATK-CORE-048.png"
+        "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-atk-core-048__art-v3-light-dark.png"
       }
     },
     {
@@ -1981,15 +1490,20 @@
     {
       "catalogId": "DDB-ATK-CORE-061",
       "name": "Inbox Blitz",
-      "file": "redesign/attacks/art/ddb-atk-core-061__retained-art-v1.png",
-      "rawSha256": "4f5f3bd237ca78738eac5c8d83505949272de56e171c366a846670cd77ce1d1c",
-      "status": "hold",
+      "file": "redesign/full-library/art/ddb-atk-core-061__art-v2.png",
+      "rawSha256": "feeefeeac1509f37d47a8d30e1105a8422a0ed94c6b2bb4fc4dcb75d3e154e62",
+      "status": "pass",
       "review": {
-        "status": "hold",
+        "status": "pass",
         "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
         "findings": [
-          "Alice's dark curly bun and layered ivory, teal, and rust gi match the reference. Her lunge and both fists read coherently, and one punch compresses the accordion torso of the round-eyed, red-strip-mouthed Dummy. Alice, the inbox, and the Dummy are fully framed on white and navy. Both hands are closed into fists while the two blank paper stacks float along the arrow, leaving the authored in-hand envelope cue missing."
-        ]
+          "Pale atmospheric fringe around flying sheets/impact wedges removed while all sheets, physical arrow, tray, Alice punch and dummy remain.",
+          "Alice retains two connected arms with plausible guard fist and striking thumb-side closure; stance unchanged.",
+          "Original adult Alice face/hair, white/iris eyes, faceted gi and paper/felt relief retained.",
+          "Native light/dark details confirm clear air at paper edges and between wedges; material edges remain intact, with local contact shadows only.",
+          "Complete flying pages, arrow, tray, shoes and dummy base."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-atk-core-061__art-v2-pair.png"
       }
     },
     {
@@ -2087,7 +1601,15 @@
       "name": "Turn-the-Page Side Kick",
       "file": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
       "rawSha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
-      "status": "pending-independent-review"
+      "status": "hold",
+      "review": {
+        "status": "hold",
+        "report": "redesign/art-production/reviews/resumed-selected-attack-starter/results.json",
+        "findings": [
+          "The shoe rotates one attached ivory binder panel. The other ivory panel remains flat and the tiny exposed backing corner stays attached. No distinct transparent sealing sheet curls above the dummy as authored. The face, attached limbs, dummy and isolated edges otherwise read."
+        ],
+        "proof": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-CORE-067-pair.png"
+      }
     },
     {
       "catalogId": "DDB-ATK-CORE-068",
@@ -2176,7 +1698,15 @@
       "name": "Cold Storage Kick",
       "file": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
       "rawSha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
-      "status": "pending-independent-review"
+      "status": "hold",
+      "review": {
+        "status": "hold",
+        "report": "redesign/art-production/reviews/resumed-selected-attack-starter/results.json",
+        "findings": [
+          "The transparent sleeve hangs from Bob’s hand around the wide middle of the dummy like a basin; it does not sit on the narrow support above the base. The red strip, eye holes and folded receipt survive, but the large exposed blue puddle reads as a spill still on the floor."
+        ],
+        "proof": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-PPR-002-pair.png"
+      }
     },
     {
       "catalogId": "DDB-ATK-PPR-003",
@@ -2201,7 +1731,15 @@
       "name": "Appeal Rejected",
       "file": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
       "rawSha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
-      "status": "pending-independent-review"
+      "status": "hold",
+      "review": {
+        "status": "hold",
+        "report": "redesign/art-production/reviews/resumed-selected-attack-starter/results.json",
+        "findings": [
+          "Bob contacts a blank envelope on Alice’s held folder. The small outgoing tray holds a crumpled paper ball and a stamp, with no flat blank rejection slip entering it beside the blocked form. The characters and cut-paper anatomy otherwise read clearly."
+        ],
+        "proof": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-PPR-004-pair.png"
+      }
     },
     {
       "catalogId": "DDB-ATK-PPR-005",
@@ -2290,7 +1828,15 @@
       "name": "Paper Shredder",
       "file": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
       "rawSha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
-      "status": "pending-independent-review"
+      "status": "hold",
+      "review": {
+        "status": "hold",
+        "report": "redesign/art-production/reviews/resumed-selected-attack-starter/results.json",
+        "findings": [
+          "Two creased sheets visibly enter the shredder. Several detached straight offcuts fall away below the impact instead of a single sharp one directed toward the dummy. The punch, blank cast face and shredder geometry are intact."
+        ],
+        "proof": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-PPR-010-pair.png"
+      }
     },
     {
       "catalogId": "DDB-ATK-PPR-011",
@@ -2610,19 +2156,20 @@
     {
       "catalogId": "DDB-CMB-CORE-001",
       "name": "Per My Last Elbow",
-      "file": "redesign/combos/art/per-my-last-elbow-review-v1.png",
-      "rawSha256": "f28b9161c2c9934feb0b5d3ac88fe8ce5d965087687598ded8d49575d05851e7",
-      "status": "hold",
+      "file": "redesign/full-library/art/ddb-cmb-core-001__art-v2.png",
+      "rawSha256": "6427b9f689c6f91bd1278e570a765518a6789dd61dd11cb2ba2873ea2fe86b90",
+      "status": "pass",
       "review": {
-        "status": "hold",
+        "status": "pass",
         "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
         "findings": [
-          "Three anonymous-form poses have continuous arms/legs; foreground elbow and tucked mitten hand have plausible paper joint overlap.",
-          "Faceted gi, blank oval heads and layered accordion targets keep the paper language. Mouth strips are more arched but remain closed cut-paper strips with round punched eyes.",
-          "HOLD: native dark composite shows a broad pale smoky halo around both small figures, targets and connecting ribbon, visibly entering their negative-space gaps.",
-          "All three sequence poses and targets fit; no crop."
+          "Smoky halo around two smaller forms/dummies and ribbon gaps removed; all three linked faceless poses, target stacks, connecting ivory ribbon and final elbow retained.",
+          "Each constructed Form retains two connected arms/legs and approved simple mitten hands; no human eyes introduced.",
+          "Original faceless paper figure geometry and tactile folds preserved, rather than replacing with human fighters.",
+          "Actual dark composite now clear through small figure/target gaps and around ribbon; genuine bounded paper ribbon remains.",
+          "All three poses, targets, connecting ribbon and feet complete."
         ],
-        "proof": "redesign/art-production/reviews/proofs-batch-04/06-DDB-CMB-CORE-001.png"
+        "proof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-001__art-v2-pair.png"
       }
     },
     {
@@ -3053,6 +2600,24 @@
       }
     },
     {
+      "catalogId": "DDB-CMB-CORE-015",
+      "name": "Empty Hands, Full Problems",
+      "file": "redesign/full-library/art/ddb-cmb-core-015__art-v7.png",
+      "rawSha256": "14d1111bb6cd8461bf549c130487132e6cdfdce8b7f6a403556ab83c1ca55f7f",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json",
+        "findings": [
+          "The near palm has four distinguishable fingertips stepping naturally down to a shorter fourth finger and a separate opposed thumb. Wrist and forearm remain continuous. The farther hand retains its five-digit construction.",
+          "Both depictions retain Bob's folded rust and navy clothing, established head scale, layers and features. The loose hook, stored blank forms and limbless paper dummy remain fully visible.",
+          "Native and card-scale composites over both ivory and navy show clean edges around the reaching wrists, sleeves, hook and dummy. The colored stepped bleed recorded in v6 is absent.",
+          "Both Bobs and all props remain fully inside the source and standard contain-and-pad export."
+        ],
+        "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-cmb-core-015__art-v7-light-dark.png"
+      }
+    },
+    {
       "catalogId": "DDB-CMB-CORE-016",
       "name": "Flexible Schedule",
       "file": "redesign/full-library/art/ddb-cmb-core-016__art-v2.png",
@@ -3375,6 +2940,25 @@
       }
     },
     {
+      "catalogId": "DDB-CMB-CORE-029",
+      "name": "Not Today, Gravity",
+      "file": "redesign/full-library/art/ddb-cmb-core-029__art-v4.png",
+      "rawSha256": "1287e46c86e06d1d356fb065b597116b43816ed1888f5e097ec7ce5b112e7442",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json",
+        "findings": [
+          "Bob’s folded and extended legs connect naturally at knees and ankles. Both guard hands retain connected forearms, wrist alignment and plausible overlapping fingers and thumbs.",
+          "Direct comparison with old Margin Cutter and the approved Swivel-Chair Side Kick retains Bob’s broad angular jaw, layered swooped hair, iris-and-white eye construction, adult proportions and folded costume. The dummy retains both punched eyes and a bent red strip.",
+          "The marked scale supports the stacked deck, with a separate page below the deck. The moving envelope, Bob and the dummy remain readable.",
+          "All objects and figures are complete. The official canvas adds 64 px above and below the 1536 × 1024 raw.",
+          "Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts. The upper-left area is clean."
+        ],
+        "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-cmb-core-029__art-v4-light-dark.png"
+      }
+    },
+    {
       "catalogId": "DDB-CMB-CORE-030",
       "name": "One-Two-Oh-No",
       "file": "redesign/full-library/art/ddb-cmb-core-030__art-v2.png",
@@ -3614,6 +3198,25 @@
       }
     },
     {
+      "catalogId": "DDB-CMB-CORE-043",
+      "name": "Stick Around",
+      "file": "redesign/full-library/art/ddb-cmb-core-043__art-v3.png",
+      "rawSha256": "48b85422b31f188854d84ea748f9ad57c9a965cb15012b58af451629ee17e441",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "All three unrequested Alice observers and their attached marks removed; three Bob staff poses, both dummies, staff arcs and doorway retained.",
+          "Two connected arms and credible opposed-thumb staff grips in each Bob pose; crouched/extended legs remain coherent.",
+          "Direct old002/old007 comparison preserves swept hair, angular adult face/head scale, white-and-iris eyes, broad physique and faceted matte rust gi.",
+          "Cleared Alice areas show the true light/dark background; no ghost silhouettes, checker residue or atmospheric cloud.",
+          "Complete staffs, feet, dummies and doorway; close lower margin remains visibly uncut."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-043__art-v3-pair.png"
+      }
+    },
+    {
       "catalogId": "DDB-CMB-CORE-044",
       "name": "Swan Song",
       "file": "redesign/full-library/art/ddb-cmb-core-044__art-v2.png",
@@ -3627,6 +3230,25 @@
           "Desk, little blue-paper pond, folded swan, closed envelope box and dummy are coherent requested scene props. Both actual composites are fully framed with tactile angular folds and clean alpha, without ghost cloud/checkerboard or unrelated reference props."
         ],
         "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-044-v2-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-045",
+      "name": "Sweep Dreams",
+      "file": "redesign/full-library/art/ddb-cmb-core-045__art-v3.png",
+      "rawSha256": "bcb0b7381217b375ffe43a3de6f4a67926f4fa9cefd7042e4159e0b9ce8f510f",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Left Alice, blue knee pad and her marks removed; kneeling Bob, blanket, stapled high envelope, dummy and separate pillow-envelope retained.",
+          "Natural connected high staple pinch and lower blanket grip; both hands and kneeling legs remain plausible.",
+          "Old002/007 adult angular face, swept hair, modest head scale and layered rust-gi construction retained against exact v2 target.",
+          "Empty former observer area clean on both composites, without a new ground or ghost.",
+          "Whole high envelope/wedges, dummy base and Bob shoes fit within frame."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-045__art-v3-pair.png"
       }
     },
     {
@@ -3678,6 +3300,25 @@
       }
     },
     {
+      "catalogId": "DDB-CMB-CORE-049",
+      "name": "Three-Piece & Hydration",
+      "file": "redesign/full-library/art/ddb-cmb-core-049__art-v3.png",
+      "rawSha256": "8dfc415ca3cfd4fa1ef0931f51b67096756b84f2afde620ee2179395985cfdbc",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Alice attendant removed; supply rack/cards/three cups retained; former held page now rests against rack without a detached hand.",
+          "Bob cup grip and red-sheet pinch remain connected with credible wrists; drinking closed eyes are the original action expression.",
+          "Bob keeps old-scene adult face/hair/body proportions and restrained folded-paper rendering; no enlarged toy hands.",
+          "Former Alice area is genuine clear alpha, including rack gaps; only tight local shadows.",
+          "All cups, page, rack, red tray, dummy and Bob feet are complete."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-049__art-v3-pair.png"
+      }
+    },
+    {
       "catalogId": "DDB-CMB-CORE-050",
       "name": "Three-Piece, No Biscuit",
       "file": "redesign/full-library/art/ddb-cmb-core-050__art-v2.png",
@@ -3694,6 +3335,25 @@
       }
     },
     {
+      "catalogId": "DDB-CMB-CORE-051",
+      "name": "Two Sticks, No Plan",
+      "file": "redesign/full-library/art/ddb-cmb-core-051__art-v3.png",
+      "rawSha256": "8e4384b0affe1a7dd16a97c1daa9dc177b8f847807dff9e7e79061f3e39a70ce",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Rear hand now visibly grips the descending upper-left to lower-right staff; front hand grips the separate ascending staff. Neither staff floats.",
+          "Native light/dark crop confirms one continuous shaft per hand, opposed rear thumb/four curled fingers, plausible occlusion at front grip and connected neutral forearms. Exactly two arms.",
+          "Old002/007 comparison retains original angular adult face, swept hair, broad body and faceted gi; exact v2 scene otherwise preserved.",
+          "Clean negative space through X crossing and both grips, with no cloudy spill.",
+          "Both staff ends, folder/tray, dummy and actor shoes fully contained."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-051__art-v3-pair.png"
+      }
+    },
+    {
       "catalogId": "DDB-CMB-CORE-052",
       "name": "Weaponized Serenity",
       "file": "redesign/full-library/art/ddb-cmb-core-052__art-v2.png",
@@ -3707,6 +3367,44 @@
           "Both actual composites preserve restrained paper/felt material, fully framed hands/feet/props and clear outer space, without glow, ghost cloud/checkerboard, extra anatomy, text or unrelated reference props."
         ],
         "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-parent-completion/DDB-CMB-CORE-052-v2-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-053",
+      "name": "Wing It",
+      "file": "redesign/full-library/art/ddb-cmb-core-053__art-v3.png",
+      "rawSha256": "fdfeda8cf91370fcc2773ee9a67b3ea9d3d9a9bd32e48044d70a1abc16146cd9",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Extra chest guard arm/sleeve removed. Exactly two Alice arms remain: upper palm to pad and lower hand to red card. Two folded paper-wing props now attach to the two actual forearms.",
+          "Native light/dark torso details show two shoulder/arm chains, natural five-digit raised palm, credible card pinch and Bob two connected padded arms. No third hand or skin remnant.",
+          "Both adult identities and white/iris eyes preserved; Bob compared directly with old002/007. Folded matte gi/wing materials retained.",
+          "Former arm region resolves as plain gi and genuine gaps rather than a ghost; no haze on either theme.",
+          "Complete feet, pads, dummy, desk legs and three airplanes remain visible."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-053__art-v3-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-054",
+      "name": "Wrong Door, Right Elbow",
+      "file": "redesign/full-library/art/ddb-cmb-core-054__art-v3.png",
+      "rawSha256": "14e3b0c1d695d41e5277293972ee9da71660cdb2d9157277b4aa38e28587f42d",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Left Alice and blue knee pad removed; exact Bob elbow/retrieval pose, two mail slots, open lid, red envelopes and dummy retained.",
+          "Forward elbow belongs to the original bent arm; retrieving hand has a continuous forearm and believable grip. No replacement actor or extra limb.",
+          "Old002/007 adult angular face, white/iris eyes, swept hair and folded broad rust gi retained; no pose reinterpretation.",
+          "Former observer area is clean alpha; no silhouette, detached shadow or display stage.",
+          "Dummy base, feet, lid and action wedges complete."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-054__art-v3-pair.png"
       }
     },
     {
@@ -4819,15 +4517,20 @@
     {
       "catalogId": "DDB-CON-PPR-001",
       "name": "Toner Cloud",
-      "file": "redesign/consumables/art/ddb-con-ppr-001__art-v1.png",
-      "rawSha256": "0fc1ac37adfbd004f1b56802696f34976986dc050e2cdc99509af64cd9369104",
-      "status": "hold",
+      "file": "redesign/full-library/art/ddb-con-ppr-001__art-v2.png",
+      "rawSha256": "32ec8651676d73770342512d53ca95d99b36c4527757ef1a3ff5973d3648d1f9",
+      "status": "pass",
       "review": {
-        "status": "hold",
+        "status": "pass",
         "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
         "findings": [
-          "Two distinct folded charcoal puffs emerge from the cartridge slot and overlap the cream target. The powder marks stay on the target face, and the complete matte paper and felt silhouette reads on white and navy. The foreground beside the cartridge contains three flat angular scraps. The round disk is mounted on the cartridge end, leaving the requested loose ivory cap missing."
-        ]
+          "Broad teal rectangular display stage removed; exact cannon, two physical toner streams/puffs, spotted target and three loose scraps retained.",
+          "Prop-only scene; no face or limb introduced.",
+          "Angular matte paper cannon and physical cut-paper toner shapes preserved against old target.",
+          "Light/dark backgrounds visible beneath and through prop gaps; intentional toner deposits on target are not atmospheric haze.",
+          "Cannon, target and every loose scrap fully framed."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-001__art-v2-pair.png"
       }
     },
     {
@@ -4852,15 +4555,20 @@
     {
       "catalogId": "DDB-CON-PPR-003",
       "name": "Form 27-B",
-      "file": "redesign/consumables/art/ddb-con-ppr-003__art-v1.png",
-      "rawSha256": "6cecd459ee10f8d1b601df3567e94d473c99064f3e4fa8f268d04ecdfc194125",
-      "status": "hold",
+      "file": "redesign/full-library/art/ddb-con-ppr-003__art-v2.png",
+      "rawSha256": "372eda450e71a2ed785089852706cee6cff08cc3c0648d230954ec9d79cd14bd",
+      "status": "pass",
       "review": {
-        "status": "hold",
+        "status": "pass",
         "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
         "findings": [
-          "Two blank ivory forms layer beneath a brass staple against the manila divider. The round navy seal rests at lower left, and the gray form curls behind the front lip of the charcoal tray at right. The paper edges and local shadows are legible, and all props are fully framed on white and navy. A broad teal felt display slab runs beneath the entire arrangement and nearly fills the lower frame width."
-        ]
+          "Broad teal display floor removed; blank form pad/manila backing, brass handle, navy/brass stamp and separate tray/curling gray sheet preserved.",
+          "No actor, hand, face or unrelated prop introduced.",
+          "Exact original stationery construction, restrained grain and muted material palette remain.",
+          "Clean exterior on both themes; small shadows belong to the pad/stamp/tray rather than a false stage.",
+          "Complete backing, paper corners, stamp and tray, including upper handle."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-003__art-v2-pair.png"
       }
     },
     {
@@ -4937,6 +4645,25 @@
           "Blank ivory/manila pages contrast through local layer shadows on light, and clean silhouettes on dark; no handwriting/symbols/UI."
         ],
         "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-007__art-v3--9d7f37915fb7-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-CON-PPR-008",
+      "name": "Staple Remover",
+      "file": "redesign/full-library/art/ddb-con-ppr-008__art-v3.png",
+      "rawSha256": "1eac7c117cc87332c31c62a75df1db97a1ca5062293a65bff4c46f83bc8107f6",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Angular remover jaws, staple legs, single card and continuous translucent laminate curl remain coherent; no actors or anatomy to distort.",
+          "Paper/Material tool and restrained laminate rendering retained from held original; no unrelated props or cast introduced.",
+          "Viewed full actual light/dark composites and native dark PNG proof. Exterior backdrop is visually clear; bright laminate boundary remains tight and translucent fill stays inside its physical contour. Prior diffuse outside glow is cleared; local dark contact shadow remains localized.",
+          "Whole tool, staple, curled laminate and card retain clear meaningful visible margins. Subvisual alpha bounds are not physical clipping.",
+          "Navy, ivory and brass remain readable on both backgrounds with no visible checker residue or atmosphere."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v3--1eac7c117cc8-pair.png"
       }
     },
     {
@@ -5047,7 +4774,18 @@
       "name": "Calculated Flinch",
       "file": "redesign/defenses/art/ddb-def-core-007__art-v2.png",
       "rawSha256": "27c6372c917dce0a399e84edfb57d2291590000ae51e74dff629d121326355de",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "Alice’s compass grip and her separate supporting hand connect through the open sleeves. Bob has one extended padded glove and an open guard.",
+          "styleAndCast": "The old-scene cast reads in red and teal. A single shoulder star, compass and blank sheet tell the measured flinch.",
+          "framing": "Both full figures and the compass points fit inside the cutout.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-007__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-008",
@@ -5418,7 +5156,18 @@
       "name": "Receipt-Check Guard",
       "file": "redesign/defenses/art/ddb-def-core-034__art-v2.png",
       "rawSha256": "0b6c6e7a5d083609456468986a544b668c60a22138c2e214f13f9d51ecf0f154",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "One hand pinches the top receipt and the other supports its matching stub. Bob’s fist remains inside the attached teal pad.",
+          "styleAndCast": "Exactly two receipt silhouettes bear matching red seals and use no lettering. The lower filing tray remains distinct from Alice’s feet.",
+          "framing": "Both hair outlines, raised items, limbs and tray rims are complete.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-034__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-035",
@@ -5453,119 +5202,305 @@
       "name": "Quick-Release Guard",
       "file": "redesign/defenses/art/037-art-v1.png",
       "rawSha256": "93b228323cc95dc138a21be8ce919af26c44b43a806b55fc8894beb28d21b1c4",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "The native crop shows four folded fingertips and a separate thumb on Bob’s far guard. Alice holds both strap ends with attached hands.",
+          "styleAndCast": "The broad chair strap takes the padded kick. The brass clasp and low paper puddle remain distinct props.",
+          "framing": "Both visible soles, clasp corners and separate puddle are contained.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-037__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-038",
       "name": "Hands-Up Roll Call",
       "file": "redesign/defenses/art/038-art-v1.png",
       "rawSha256": "bcccc6454bb927f82bae5bd35d52e27051ce1fe78c6ac82240034c6afffc95db",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "Native detail confirms four fingers and an inward thumb on each of Bob’s open palms. Alice’s palm joins the forearm at the Mid contact.",
+          "styleAndCast": "Bob and Alice remain recognizable in the exaggerated roll-call pose. The desk holds red and green forms.",
+          "framing": "Open hands, faces and table legs fit without a slipped border.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-038__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-039",
       "name": "In-Tray Shell Guard",
       "file": "redesign/defenses/art/ddb-def-core-039__art-v2.png",
       "rawSha256": "97aac8ff7bf8c40db04b02ae315ddc6e2812a4cd1e372f14f29cb2908d4244f3",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "Both of Bob’s hands grip the binder edges. Alice’s leg connects naturally into its protective posture, with the impact on torn cardstock.",
+          "styleAndCast": "The sacrificial manila sheet separates from the intact metal rings. The visible tears affect a prop only.",
+          "framing": "The full shoes, main binder, raised glove and paper flaps are contained.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-039__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-040",
       "name": "Shin-Splint Check",
       "file": "redesign/defenses/art/040-art-v1.png",
       "rawSha256": "69cda9507cf918628dd8c76c696397b504d9dcac9381a8098bcd24b4c419b0fc",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "A connected kicking leg meets the folded folder on Alice’s raised shin. The padded tip, supporting foot and free gesturing hands are continuous.",
+          "styleAndCast": "The paper sliver and isolated impact star emphasize contact. The scene retains the established red and teal adult figures.",
+          "framing": "The whole pose, including the shoe under the shin guard and small paper accent, fits the frame.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-040__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-041",
       "name": "Liability Shoulder Roll",
       "file": "redesign/defenses/art/041-art-v1.png",
       "rawSha256": "a44076bf7610bbff7cc5197fb5446bf2b578e93b045f1cc9df261173dc771a3f",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "Alice’s extended glove and rear hand belong to one continuous body. Bob’s turning upper body and two guard hands align with the rolling step.",
+          "styleAndCast": "The folded shoulder form and the separate backward claim stub tell the two-way liability joke.",
+          "framing": "Both outer shoes, shoulders and the loose stub remain completely visible.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-041__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-042",
       "name": "Out-of-Office Slip",
       "file": "redesign/defenses/art/042-art-v1.png",
       "rawSha256": "5099e804699448dfe17207537b49006c104a0bf3c4cfd3f17ee0c212f015c883",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "Native detail confirms a continuous arm and two clearly overlapping spare forms entering the tray.",
+          "styleAndCast": "Alice ducks beneath the red padded High glove. The two check-box forms are blank of lettering and the upright binders frame the movement.",
+          "framing": "Both standing binders, glove edges and the two paper corners are contained.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-042__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-043",
       "name": "Sprawl on the Backlog",
       "file": "redesign/defenses/art/ddb-def-core-043__art-v2.png",
       "rawSha256": "f76eea33032ba66a208fa07d45cd8a0dd3cbdd2c4764630627ad4f4b35d1218b",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "Native detail shows a continuous supporting wrist, four splayed fingers and a distinct thumb. Bob uses one braced palm and one raised guard.",
+          "styleAndCast": "The two separate old paper stacks support the low sprawl. Alice’s wrapped fist stops at the forearm.",
+          "framing": "The extended leg and both fully distinct stack bases remain within the canvas.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-043__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-044",
       "name": "Step-Back Revision",
       "file": "redesign/defenses/art/044-art-v1.png",
       "rawSha256": "162839174ed4bf1574c5fa3d7fc9253bbac17b95e451129d37bf90ed6fb64d36",
-      "status": "pending-independent-review"
+      "status": "hold",
+      "review": {
+        "status": "hold",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "visual": {
+            "result": "hold",
+            "finding": "The step back, incoming glove, crumpled paper, clean pages and two-tier filing cart all read, but the dark artificial ground streak links the characters and cart below the feet across much of the composition. Confine shading to local contact at the shoes and wheels."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-045",
       "name": "Expense-Account Wing",
       "file": "redesign/defenses/art/045-art-v1.png",
       "rawSha256": "9640fd2365ead31bdac9052100025253f2cbd91c9635af7d7e2315323a529080",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "The off hand visibly pinches the purchase claim. The folded wing covers the other forearm at the point of contact with Alice’s pad.",
+          "styleAndCast": "The shield reads as folded, ruled blank expense paper. Bob and Alice match the established cast.",
+          "framing": "Full wing point, claim coupon and all four shoes remain visible.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-045__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-046",
       "name": "Palm-Up Paperwork",
       "file": "redesign/defenses/art/046-art-v1.png",
       "rawSha256": "549b694a284f0df22b5a7408de1c9ff03b47fc68efea1f17c21b456c8eaa9122",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "Native detail shows continuous wrists and two distinct palm-up shapes. One actually supports the glove with the other free for the folded form.",
+          "styleAndCast": "Alice’s green form and the small manila reservation sleeve stay separate from the red and teal fighters.",
+          "framing": "Both hands hold their margins and the separate reservation sleeve base is complete.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-046__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-047",
       "name": "Stand-Up Reassessment",
       "file": "redesign/defenses/art/047-art-v1.png",
       "rawSha256": "4b050ad09331eccdfb6a41d791be7bf4dfe88c2d51d4125e969785142b2539af",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "Native detail shows a five-digit support hand, an attached kneeling leg and the second shin checking the low padded contact.",
+          "styleAndCast": "Bob uses the stool to rise and removes a folded sheet. The mesh bin and spare paper read as separate objects.",
+          "framing": "The stool wheels, bin and both actors fit.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-047__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-048",
       "name": "Department of No, You",
       "file": "redesign/defenses/art/048-art-v1.png",
       "rawSha256": "ae25ce2d2a41b8f06002f429b3860def00869dda4b9e36ea01e253de79d26eae",
-      "status": "pending-independent-review"
+      "status": "hold",
+      "review": {
+        "status": "hold",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "Alice’s sleeve, hand and returned accent are distinct from Bob’s pointing hand and attached glove.",
+          "styleAndCast": "The routing form, pointing reaction and one red returned impact cutout read clearly.",
+          "framing": "Both characters fit. Detached pale clouds are nevertheless visible above the routing form, near Alice’s cuff and near the loose paper accents at native scale on navy. Remove only that alpha haze and retain all cardstock silhouettes and local shadows.",
+          "alpha": "Hold: actual navy composite shows pale disconnected haze patches near the form, sleeve and isolated accents."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-048__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-049",
       "name": "Two-Handrail Tuck",
       "file": "redesign/defenses/art/049-art-v1.png",
       "rawSha256": "d2f9c3d6ef6ba6b85fbc9301cff628f8f3cd17f75d0bdce534cb8139734f018d",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "The native crop shows four folded fingers and a thumb around a rail. The matching hand has a separate grip around the other rail.",
+          "styleAndCast": "The two independent rail structures frame a compact Bob tuck. Alice’s glove passes outside the space.",
+          "framing": "The rightmost rail flange is tight. Its complete rounding and a slim transparent border are visible in the native crop.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-049__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-050",
       "name": "Witness-Protection Posture",
       "file": "redesign/defenses/art/050-art-v1.png",
       "rawSha256": "81bd57a08d5ed65a1fdea2e9b867ee0fcf7349c3b349759605d1ef0141f8a8ba",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "Alice’s hand anchors the privacy barrier. Bob’s kicking leg connects cleanly to the bent torso. The witness has a blank oval face without human features.",
+          "styleAndCast": "Three expected actors appear: Alice, Bob and the small Formless witness. The low privacy screen partly obscures only its intended occupant.",
+          "framing": "The silhouettes, barrier top and low screen base are complete and read in both themes.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-050__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-PPR-001",
       "name": "Pinning Stance",
       "file": "redesign/defenses/art/p001-art-v1.png",
       "rawSha256": "d3be8d9c20c4bf44064acf77f93d7009f3d52be5eeb1164b0622b9d6c3407c99",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "Alice’s fingers hold the stapler handle. Bob’s pad rests flat, with the long form underneath its cuff area and away from skin.",
+          "styleAndCast": "The tall staple lands on the loose cardstock. Bob’s raised free hand and the simple desk preserve the joke.",
+          "framing": "The cast, table legs and long page fit.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-ppr-001__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-PPR-002",
       "name": "File in Triplicate",
       "file": "redesign/defenses/art/p002-art-v2.png",
       "rawSha256": "7d9e56a406bd9e1fc2d2d18b1e5b8e6006b32e47b59f2b93e61800dd8b75daed",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "Bob’s two bare hands wrap the front shield and reach for the two reserve tabs. Alice has one supported attacking glove.",
+          "styleAndCast": "One opaque thick cream plate and two distinct slate copies make exactly three readable sheets.",
+          "framing": "The shield tabs and pocket remain contained alongside complete shoes and gloves.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-ppr-002__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEF-PPR-003",
       "name": "Carbon Copy",
       "file": "redesign/defenses/art/p003-art-v2.png",
       "rawSha256": "25b61e02600a73fa4d75b114ff77e46dac538eebb55072bd775d4e88c3e09803",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-defense/results.json",
+        "findings": {
+          "anatomy": "Alice’s near palm supports the carbon sheet. Her raised hand holds the other green form, and Bob’s navy glove is attached.",
+          "styleAndCast": "Two distinct fresh green papers share a folded corner. One is raised and one feeds the bottom cabinet slot.",
+          "framing": "The charcoal sheet, cabinet and both full fighters remain contained.",
+          "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-ppr-003__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-DEQ-CORE-001",
@@ -5840,19 +5775,20 @@
     {
       "catalogId": "DDB-DEQ-CORE-016",
       "name": "Forearm Guards",
-      "file": "redesign/armor/art/ddb-deq-core-016__art-v2.png",
-      "rawSha256": "5b911938cf7b360c93d30842d12c1822b80088b87b9cecee1f444e9b11669d10",
-      "status": "hold",
+      "file": "redesign/full-library/art/ddb-deq-core-016__art-v3.png",
+      "rawSha256": "d8360c11b8bff4ebbe1ec174b7d7e08598eb524890173d5ac5cd68f03bf05c65",
+      "status": "pass",
       "review": {
-        "status": "hold",
+        "status": "pass",
         "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
         "findings": [
-          "Native crop shows four curled fingers on each grip; thumbs are plausibly hidden behind held blue forms. Both hands connect naturally to neutral cuffs.",
-          "Paired navy/brass guards, folded sleeves and rust practice arrow match angular cardstock materials.",
-          "Open exterior and arrow gaps remain clean on both real composites.",
-          "HOLD: both lower guard openings meet the native bottom boundary and their lower rims are clipped; right sleeve also reaches side boundary."
+          "Both clipped lower guard rims and outer cuffs completed; entire pair and rust practice arrow reduced and centered with clear margin.",
+          "Native details preserve four curled paper fingers per grip and plausible occluded thumb/palm behind each separate blue form; continuous wrists inside cuffs. No added actor.",
+          "Exact navy/brass hollow forearm-guard geometry and anonymous paper forearms remain consistent.",
+          "True clear exterior and between guards on both themes; no haze or stage.",
+          "Both full oval lower rim endings, entire cuffs, hands and arrow tip now well inside native canvas."
         ],
-        "proof": "redesign/art-production/reviews/proofs-batch-04/13-DDB-DEQ-CORE-016.png"
+        "proof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-deq-core-016__art-v3-pair.png"
       }
     },
     {
@@ -6938,7 +6874,18 @@
       "name": "Exit Interview",
       "file": "redesign/katas/art/exit-interview-review-v1.png",
       "rawSha256": "df1351d64c475a225e369c49fb76e7d60c23201cc55731612111667a6813b812",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "The bowed pose shows continuous sleeves, prayer hand and open palm supporting the sealed envelope.",
+          "styleAndCast": "Solo Bob, with old-scene face, hair and red gi. The blank form enters the visible shredder.",
+          "framing": "The wearer and shredder are complete. The heel sits close to the left edge with a clear visible seam.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-002__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-003",
@@ -6963,7 +6910,18 @@
       "name": "Capital Expenditure Hearing",
       "file": "redesign/katas/art/ddb-kat-core-004__art-v2.png",
       "rawSha256": "9391dd3197a4c4e987b9d8c6d9487db0481545f0bde80620d1693fe5be23ba1b",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "The raised open hand has a readable thumb. The opposite forearm visibly joins the issued pad inside the packet.",
+          "styleAndCast": "Solo Bob with the red folder, official brass stamp, chairs and a slash on a blank permit.",
+          "framing": "All three chair frames and the foam pad fit. The rearmost chair has a narrow transparent right margin.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-004__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-005",
@@ -7024,7 +6982,18 @@
       "name": "Syncopated Paper Jam",
       "file": "redesign/katas/art/ddb-kat-core-008__art-v2.png",
       "rawSha256": "dd814fb20a91d775249c08b30a0613aa7bdabd39604645a9b6d83458a88dde39",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "The extended palm and compact guard attach to the sleeves. The low leg is supported by the wide stance.",
+          "styleAndCast": "Bob trains against the limbless accordion dummy with paired punched eyes. The out-tray and falling sheets communicate rhythm.",
+          "framing": "The full shoes, dummy post, base and printer fit. Short floor shadows remain attached to their objects.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-008__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-009",
@@ -7049,7 +7018,18 @@
       "name": "Desktop Spring Cleaning",
       "file": "redesign/katas/art/ddb-kat-core-010__art-v2.png",
       "rawSha256": "22ddb4d8d9f23a8ee9f0dd2948bbdaf5c5f3438496a2236aaec6094f696a3d27",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "Native detail shows a complete cuff, connected wrist, thumb and fingers around the brush handle.",
+          "styleAndCast": "Solo Bob with red gi, two pale sheets, paper shredder and a physically represented ink bead.",
+          "framing": "Hair and loose foreground sheets have tight borders and complete tips. Both paper-brush and shredder silhouettes read at card scale.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-010__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-011",
@@ -7074,7 +7054,18 @@
       "name": "Two-Item Shopping Pilgrimage",
       "file": "redesign/katas/art/ddb-kat-core-012__art-v1.png",
       "rawSha256": "88876974ccc0d70f194cd8362bd508c90511bf1737dda09fb20a49d47e1a32fb",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "Native detail shows the forward hand with a separated thumb and overlapping bent fingers. The other hand holds the two packet straps.",
+          "styleAndCast": "The stepping Bob leads the viewer past two folders and a tray. Blank receipts and cardstock folds keep the shopping joke legible.",
+          "framing": "The wider source keeps both ends and shoes intact. Loose papers remain inside the composition.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-012__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-013",
@@ -7117,7 +7108,18 @@
       "name": "Upwardly Mobile Swallow",
       "file": "redesign/katas/art/ddb-kat-core-015__art-v1.png",
       "rawSha256": "818139552175c86b4a6eb75b309baef57d44368cdd4941474ccd168360173145",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "The low stance is supported by both shoes. His forward palm and rear hand are attached and readable.",
+          "styleAndCast": "The square limbless dummy and audience-facing swallow fold use the established material and colors.",
+          "framing": "Hair, dummy base, cue triangles and two sheet edges fit with visible margins.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-015__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-016",
@@ -7142,7 +7144,18 @@
       "name": "Read the Exploded Diagram",
       "file": "redesign/katas/art/ddb-kat-core-017__art-v1.png",
       "rawSha256": "37d2d3245d7fc9489f57a7f922f8e5742badf2f2711c2197d217edb2a0abc4e9",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "The papers obscure rear fingers as expected. The other wrist meets the wood surface with a natural resting grip.",
+          "styleAndCast": "Bob reads two deliberately drawn line diagrams. The hanging navy glove, bench and trays are contained office props.",
+          "framing": "A tall composition with a small gap over the hair and under the shoe soles. The far bench leg is complete.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-017__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-018",
@@ -7221,7 +7234,18 @@
       "name": "Form 27B: Replace the Problem",
       "file": "redesign/katas/art/ddb-kat-core-022__art-v1.png",
       "rawSha256": "79cda17b24de94045275d3b577babec88a329b4b04862680e5391a67ea43306a",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "The lifted folder is pinched along the top edge. The lowered hand wraps the trapdoor lever, with both arms attached.",
+          "styleAndCast": "The two stations show a stapler and a rising folded binder. Bob’s approval folder remains blank.",
+          "framing": "The raised folder and base cabinet fit. One shoe sits very close to the raw lower edge with its sole visible.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-022__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-023",
@@ -7246,7 +7270,18 @@
       "name": "Apology With Attachments",
       "file": "redesign/katas/art/ddb-kat-core-024__art-v1.png",
       "rawSha256": "2e1fee002601ae318d2cba93d6bc1deb9c67db221f487f6668dda2733ed626e2",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "The near hand cradles the folder across the connected palm. A loose crease sits between the fingers of the extended hand.",
+          "styleAndCast": "The bow, red gi and plain folder match Bob and the apology brief. Rectangular replacement sheets contrast with the folded attachment.",
+          "framing": "The two trays, front document and shoes remain separate with complete edges.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-024__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-025",
@@ -7289,7 +7324,18 @@
       "name": "Peaceful Retirement of the Fist",
       "file": "redesign/katas/art/ddb-kat-core-027__art-v2.png",
       "rawSha256": "1e905f550c57e63ee5f97613f0383a49202e8610216521f599e34a7f8c1859fb",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "Native detail shows a believable thumb-and-index pinch on the retiring folder, with curled rear fingers behind it.",
+          "styleAndCast": "Solo Bob with layered trousers, red filing cue, paper shredder, and fresh sheets in a separate tray.",
+          "framing": "Tight top clearance around the hair. Complete shredder base, paper corners and both feet.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-027__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-028",
@@ -7350,14 +7396,36 @@
       "name": "Bad-Habit Buyback Scheme",
       "file": "redesign/katas/art/ddb-kat-core-031__art-v2.png",
       "rawSha256": "22dedb6700c0bea4bcfe5eb0635a96bb1ae8895fe8b0c6fc9fc20662a7bae101",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "Native detail shows a continuous forearm and a clean pinch gap between thumb and index finger over the crumpled ball.",
+          "styleAndCast": "The staggered sorting station reads as a teal tabletop with two trays. The worn paper and new pale sheets stay distinct.",
+          "framing": "The table feet and rear kneeling shoes fit. The opaque tabletop assembly has a narrow raw margin at its lowest foot.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-031__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-032",
       "name": "Look Up, File Down",
       "file": "redesign/katas/art/ddb-kat-core-032__art-v2.png",
       "rawSha256": "598860ee821c899d24985641b3aedf274eaca4ff3b85bcb797a3f69416df8bfe",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "Native detail shows Alice’s attached thumb on the folder and Bob’s fingers folded around the shield. The torso and leg guards remain continuous.",
+          "styleAndCast": "Teal Alice and red Bob are identifiable against the Margin Cutter anchor. The high distraction and exposed low area read clearly.",
+          "framing": "All shoes, folder tabs and the small blank-paper tray fit. The separated silhouettes hold on both backgrounds.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-032__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-033",
@@ -7418,7 +7486,18 @@
       "name": "Mall Demonstration Waiver",
       "file": "redesign/katas/art/ddb-kat-core-036__art-v2.png",
       "rawSha256": "aab7b9ea471c16499b64bd0bca01b206beb20d1b3f1018c5df11eaef1b575eb9",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "Bob’s fanned prop grip and the presenting hand emerge from complete sleeves. The open hand has a distinct thumb and stacked fingers.",
+          "styleAndCast": "Only the requested Bob is present. His low stage, three cardlike props and rejected permit support the demonstration.",
+          "framing": "The stage has a complete low profile and paper-shadow contact. It remains distinct from the permit tray.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-036__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-037",
@@ -7443,14 +7522,36 @@
       "name": "Mirror the Overflowing Inbox",
       "file": "redesign/katas/art/ddb-kat-core-038__art-v2.png",
       "rawSha256": "fc9bd1f4c6fb66814c0ac70c0062b1378fe68f66b3e50de246fcf05718808ac2",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "Native detail shows reflected wrists and fingers attached, with open gaps between thumbs and fingers. Alice holds the small tray with a readable support hand.",
+          "styleAndCast": "Alice and Bob appear in the intended split. Bob appears inside the physical mirror with an overfilled tray, and blank loose sheets bridge it.",
+          "framing": "The mirror support and Alice’s shoes are tight but visibly complete. The standing mirror preserves a clean cutout.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-038__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-039",
       "name": "Morning-Shift Waste Sorting",
       "file": "redesign/katas/art/ddb-kat-core-039__art-v2.png",
       "rawSha256": "39b772e02bb6aade159338694fbd39efccb0d44d4f881c0aa29a2ea740f14ffd",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "Both office-prop grips remain attached. The right fingers retain a readable pinch on the folded paper waste.",
+          "styleAndCast": "Solo Bob at a compact teal sorting table. One small black bead and a brass disk remain deliberate local props.",
+          "framing": "Furniture, shears and shoe contours are complete. The image has narrow upper and lower clearance.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-039__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-040",
@@ -7493,7 +7594,18 @@
       "name": "One More Time From the Top",
       "file": "redesign/katas/art/ddb-kat-core-042__art-v2.png",
       "rawSha256": "97004ccb2fb0088333d291daa96889948f9cd6badd0f52258cbc1310375dc5a0",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "The lifted cue has a closed grip. The lowered hand rests palm-down on the visible folder without disappearing into the table.",
+          "styleAndCast": "Bob, podium and stacked paper keep the rehearsal motif in ordinary office materials. No written notation appears.",
+          "framing": "Native right-edge detail confirms a complete tabletop corner and leg with a narrow clearance.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-042__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-043",
@@ -7554,14 +7666,36 @@
       "name": "Provisional Equipment Seminar",
       "file": "redesign/katas/art/ddb-kat-core-046__art-v2.png",
       "rawSha256": "8d37ccbc1bc2d1002559069bd4a72aaaf79b6a166daa3e6627d9c3c3e929fe02",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "Native detail shows both connected wrists, opposing thumbs and foreshortened curled fingers in the two open palms.",
+          "styleAndCast": "Solo Bob wearing the small teal head device, with two free-floating physical sheets separated from both hands.",
+          "framing": "The gadget and both soles remain visible, though the raw upper and lower borders are particularly tight.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-046__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-047",
       "name": "Recovery Stance: Desk Duty",
       "file": "redesign/katas/art/ddb-kat-core-047__art-v2.png",
       "rawSha256": "cf911481384612180013ae1b7cb7f4d9121096946c0c94db5a56c13b99c9ab20",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "Both resting wrists, knees and shoe tips are identifiable. The separate red mitt has a readable cuff and thumb silhouette.",
+          "styleAndCast": "Bob remains the sole actor. The teal chair and small stool with one sheet carry the desk-duty scene.",
+          "framing": "Chair casters, stool and mounted peg stay inside the cutout. Dark ground contact stays local to the separate props.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-047__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-048",
@@ -7586,7 +7720,18 @@
       "name": "Saifa: Unpick the Binder",
       "file": "redesign/katas/art/ddb-kat-core-049__art-v2.png",
       "rawSha256": "72ecc3a457b898a54297ed8006cb78a39e006a7040758364ed83db85f023d750",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "Native detail confirms the index-and-thumb contact on the brass ring and a clear negative-space hole. The other hand grips the folder.",
+          "styleAndCast": "Only Bob and the limbless square dummy appear. The opened chest sheet stays attached to one ring while the accordion plates remain distinct.",
+          "framing": "The folder, released panel, tray and complete dummy base have clear visual separation.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-049__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-050",
@@ -7629,7 +7774,18 @@
       "name": "Second-Cup Centering",
       "file": "redesign/katas/art/ddb-kat-core-052__art-v2.png",
       "rawSha256": "158ff31f87525502cd85f9bf86ef27826f387965da03826f07dde3907cabf1f7",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "Native detail confirms connected wrist, thumb and folded fingers around the mug handle. The drip stays under the cup.",
+          "styleAndCast": "Solo Bob handles two distinct cream mugs. The curling cardstock and tinted coffee drop are crisp physical effects.",
+          "framing": "Feet, target legs and both sheets fit. The ascending curl runs near the top but has a complete tip.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-052__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-053",
@@ -7654,7 +7810,18 @@
       "name": "Seisan: Count the Bruises",
       "file": "redesign/katas/art/ddb-kat-core-054__art-v2.png",
       "rawSha256": "0bd97a471800c6a6ba4c318b4cbd5fd8eb717731e27fca377d20aad7146a16d3",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "One connected hand points at a dented pad. The other pinches the abacus with the thumb and index separate.",
+          "styleAndCast": "Bob’s auburn hair, brows and gi match the reference. Folded felt pads and brass beads communicate the count.",
+          "framing": "Narrow top and bottom whitespace. The outlined shoes, pads and plain loose sheets remain intact.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-054__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-055",
@@ -7733,7 +7900,18 @@
       "name": "Three-Receipt Rhythm",
       "file": "redesign/katas/art/ddb-kat-core-059__art-v2.png",
       "rawSha256": "a6f0b84f597f8e028590b91bcb7a88a1f8efd6cb4a952512003d11e310db284e",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "The bare hand wraps the rolled page. The other arm joins the worn red pad at the wrist.",
+          "styleAndCast": "Solo Bob works the printer with distinct padded mitt, rolled paper and clipped blank wrapper. The three paper strips remain separate.",
+          "framing": "Both feet and every hinged stand leg are contained. Each pale receipt remains legible on navy.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-059__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-060",
@@ -7758,7 +7936,18 @@
       "name": "Weapon Familiarization: Appendix B",
       "file": "redesign/katas/art/ddb-kat-core-061__art-v2.png",
       "rawSha256": "8f8215d480b51d2f338447287d2b7aa1fb584cfaaac0129ca4bae4cbc89d50de",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "The tool has a distinct three-finger wrap with the thumb at its side. The other hand holds the folded paper with a clear wrist.",
+          "styleAndCast": "Bob’s folding manual, padded navy handle and pocket organizer remain in the approved construction.",
+          "framing": "The raised paper, ruler-shaped tool, folder holder and shoes are contained, with quiet negative space around their edges.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-061__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-CORE-062",
@@ -7819,7 +8008,18 @@
       "name": "Carpet Shuffle",
       "file": "redesign/katas/art/ddb-kat-ppr-003__art-v2.png",
       "rawSha256": "7eba5e0a4bc068c8cb73f41d1846e0f64f40f87c29750e94b4d45c0defbec6de",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-kata/results.json",
+        "findings": {
+          "anatomy": "Both hands read as connected extended and guarding palms. The shown socked feet land on the carpet cleanly.",
+          "styleAndCast": "Bob and the limb-free training target are the only actors. The pad, puddle and folded attack papers are separate physical objects.",
+          "framing": "The shoes, carpet edge, trays and dummy base stay entirely within the cutout.",
+          "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+        },
+        "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-ppr-003__light-dark.png"
+      }
     },
     {
       "catalogId": "DDB-KAT-PPR-004",
@@ -8226,6 +8426,661 @@
       }
     },
     {
+      "catalogId": "DDB-LOC-CORE-021",
+      "name": "Fastener Supply Counter",
+      "file": "redesign/full-library/art/ddb-loc-core-021__art-v2.png",
+      "rawSha256": "a5cb44ec1852a153f858fdeb8c2a3f19797099edd82002da542917caf9ade327",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Fastener counter shows small vice, exactly three binder clips and three empty fittings, whole blank sheet entering payment slot, and empty pegboard niche. Faceted muted paper/felt scene, clean outer alpha on light/dark, complete margins, no labels, people or UI."
+        ],
+        "proof": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-021-v2-a5cb44ec1852-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-022",
+      "name": "Basement Lost-Property Office",
+      "file": "redesign/full-library/art/ddb-loc-core-022__art-v2.png",
+      "rawSha256": "faf3d21681526f6dc100fd9f67e8f90e39858948ffa3bc30adba9c08ec6f5189",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Lost-property basement cubbies contain abandoned creased training props; open claim hatch presents exactly two pristine blank folders, separate locked waste slot swallows one ragged sheet. Correct tactile materials/local shadows; no ghost, person, text, clipping, background haze or broad outside floor on actual composites."
+        ],
+        "proof": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-022-v2-faf3d2168152-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-023",
+      "name": "Staff Birthday Party Room",
+      "file": "redesign/full-library/art/ddb-loc-core-023__art-v2.png",
+      "rawSha256": "2ef3897e4a6e5b546acb2c4d24142a550a2056a71a73cf055ba3aeec070dea90",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Birthday-room cutaway shows cake, rolled exercise mat and empty wrapper in one clear three-prop line; exactly three cupcake wells on buffet tray. Blank folder plates and restrained rust bunting, no actors/text. Clean actual white/navy alpha and full margins; faceted paper/felt depth matches style."
+        ],
+        "proof": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-023-v2-2ef3897e4a6e-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-024",
+      "name": "Uniform Laundry Room",
+      "file": "redesign/full-library/art/ddb-loc-core-024__art-v3.png",
+      "rawSha256": "d9fff47be224ea1e469a580208f8217c39ccbdeefcfd6d2a1590131bdb199821",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json",
+        "findings": [
+          "Both gold rotation arrows were removed. The washer, press, folded sheets, steam, rack and outgoing folder bin remain distinct.",
+          "The intact cutaway has 2 px top and 1 px bottom raw margins at alpha above 8. The official 1536 × 1152 contain-and-pad canvas adds 33 px top and bottom, producing 35 px and 34 px margins at that threshold without cutting artwork.",
+          "Constructed wall and floor are bounded parts of the diorama. Cut cardstock, palette, brass details and contact shadows read at card size in both themes.",
+          "Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts."
+        ],
+        "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-loc-core-024__art-v3-light-dark.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-025",
+      "name": "Compliance Recording Studio",
+      "file": "redesign/full-library/art/ddb-loc-core-025__art-v2.png",
+      "rawSha256": "bab8142b671823e80f0f15c503064d928f489bbd88552a7deb7368cc39aa391e",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Recording booth has one faceted camera aimed at padded spot, one creased filmstrip routed into an outtake tray containing exactly two clean blank sheets, and separate pristine reel behind glass. No words or actors; restrained teal/rust/ivory materials, local shadows, clean light/dark alpha and full crop margins."
+        ],
+        "proof": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-025-v2-bab8142b6718-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-026",
+      "name": "Equipment Locker Room",
+      "file": "redesign/full-library/art/ddb-loc-core-026__art-v2.png",
+      "rawSha256": "475721f9385a7c62df333c36c9c616804fb399d05791f1eb5b4e43923c275e84",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Empty torso-shaped locker holds one protective accordion file on a paper hanger; surrounding body-slot cubbies remain empty. Mirror reflects an unmistakable faceted empty armor stand, not a person. Angular paper/felt geometry and restrained palette; clean actual white/navy alpha, no haze, clipping, text or UI."
+        ],
+        "proof": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-026-v2-475721f9385a-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-027",
+      "name": "Canteen Tray-Return Conveyor",
+      "file": "redesign/full-library/art/ddb-loc-core-027__art-v2.png",
+      "rawSha256": "d3d74fa1266fabef64aef7226bb617067ad478952095f039a24f6c3f2426df51",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Canteen conveyor has one continuous teal belt visibly looping under cutaway floor, an empty used snack tray with minor felt crumbs, one folded sheet at bottom of vertical sorter and one fresh sheet exiting above. Physical rust rollers and paper architecture, clean actual light/dark alpha, no labels, arrows, people or clipped edges."
+        ],
+        "proof": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-027-v2-d3d74fa1266f-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-028",
+      "name": "Interior Zen Atrium",
+      "file": "redesign/full-library/art/ddb-loc-core-028__art-v2.png",
+      "rawSha256": "08499224a6d0e230897dffff48fc3466af2c6e015dfdd237ea7fb6418e6aa33f",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Glass-walled zen atrium shows one red folder partly visible beneath layered sand circle and exactly two clean blank pages on faceted stone-like paper seat. Raked felt gravel, ivory leaves and muted teal framing; actual light/dark alpha is clean around exterior/windows, no haze, UI, words or actors."
+        ],
+        "proof": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-028-v2-08499224a6d0-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-029",
+      "name": "Bamboo-Partition Design Studio",
+      "file": "redesign/full-library/art/ddb-loc-core-029__art-v2.png",
+      "rawSha256": "91a8d82933c01c7292887a33bb5c3d9ae8251c487521be756613112f1ab77a30",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Bamboo-like rolled-paper blueprint partition has an obvious torso-height dent and a clear low route around its edge; blank drafting plans and rolled tubes on desks. Muted faceted paper/felt office diorama, no people or labels. Actual white/navy composites show clean outer alpha and uncut silhouette."
+        ],
+        "proof": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-029-v2-91a8d82933c0-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-030",
+      "name": "Municipal Budget Hearing Mat",
+      "file": "redesign/full-library/art/ddb-loc-core-030__art-v2.png",
+      "rawSha256": "8660fa8d58a781410cc32bd8c5cf5a54243787c6a6ecfe59ba21c13f9fae8879",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Small witness-area practice mat replaces chair; one red practice sheet is in a physical guillotine and exactly two blank voucher sheets sit beside it. Tiered ivory benches, teal floor and rust microphones match brief. No actors, wording, UI overlay or backdrop haze; complete clean alpha on white/navy."
+        ],
+        "proof": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-030-v2-8660fa8d58a7-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-031",
+      "name": "Janitorial Hydrotherapy Room",
+      "file": "redesign/full-library/art/ddb-loc-core-031__art-v2.png",
+      "rawSha256": "3264fd36844a774cba89673f6ea96be1c77b684a1ec70a5639c96b886e7c3c42",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "No people, faces, limbs or warning symbols.",
+          "Faceted paper bucket, ivory folded water and restrained felt towels remain tactile rather than glossy toy geometry.",
+          "Huge mop bucket has a miniature pool ladder, and one continuous folded-paper puddle leads directly from it into the waiting tray; towels and rust plumbing are visible.",
+          "Puddle stays on intended teal floor and exterior remains clear on both composites.",
+          "Bucket handle, ladder, puddle and receiving tray are fully in frame.",
+          "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        ],
+        "proof": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-031__art-v2--3264fd36844a-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-032",
+      "name": "Under-Desk Night Exchange",
+      "file": "redesign/full-library/art/ddb-loc-core-032__art-v2.png",
+      "rawSha256": "df49ef8b21e74c078a12911990fda98e9de7e8280a87200f104fe284ede7758a",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "No actors or unwanted reference figures.",
+          "Angular desk/teal legs, matte blank packets, ivory paper chutes and navy recess shadows align with the style.",
+          "Miniature rotating snack shelf sits under the ordinary desk; dusty package enters left return slot and separate folded replacement chute rises toward the desktop underside.",
+          "Warm light is localized inside under-desk space; no exterior haze or unintended platform.",
+          "Both transfer chutes, shelf and complete desk cutaway remain visible.",
+          "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        ],
+        "proof": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-032__art-v2--df49ef8b21e7-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-033",
+      "name": "No-Parking Loading Dock",
+      "file": "redesign/full-library/art/ddb-loc-core-033__art-v2.png",
+      "rawSha256": "3565996629895c899a1fb0c731d8ac3ee535d66a015f59bba6b972ce5c8cbd7f",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "No people, faces or body parts.",
+          "Layered paper rolling door, teal frame and restrained matte parcels align with the approved tactile style.",
+          "One long ruler-shaped parcel occupies one loading lane while the second remains clear; round shield-like package visibly demonstrates the rolling-door obstruction. Rust bollards and manila pallets are present.",
+          "Room/dock silhouette is clean against light and dark backgrounds, without external pavement or fog.",
+          "Both lane positions, the round parcel and full dock frame are intact.",
+          "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        ],
+        "proof": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-033__art-v2--356599662989-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-034",
+      "name": "Office Cubicle Maze",
+      "file": "redesign/full-library/art/ddb-loc-core-034__art-v2.png",
+      "rawSha256": "adfb01e9b4ccfaea36f48724e70ee01d168fcb8611dea264ea417c63c6687dda",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Empty cubicles; no reference actors or faces.",
+          "Angular ivory cubicle partitions, felt-teal carpet, rust lamps and strong local shadows match the style.",
+          "Narrow turnstile admits the thick binder edge-on while exactly two broad protective folders remain jammed outside; the dense maze has deep interior shadows.",
+          "Only requested maze footprint and walls are opaque; exterior is clean on both themes.",
+          "Turnstile, three foreground folders/binder and full maze fit within margins.",
+          "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        ],
+        "proof": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-034__art-v2--adfb01e9b4cc-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-035",
+      "name": "Rail Archive Mezzanine",
+      "file": "redesign/full-library/art/ddb-loc-core-035__art-v2.png",
+      "rawSha256": "093205e23e73ff15ff153d1062f89641130535525f67fce0912da6601e458d17",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "No actors or anatomical figures.",
+          "Ivory rails, faceted arches, teal shelves and rust switch lever retain layered card depth.",
+          "Rail-mounted records trolley and clear two-way switch are visible; one blue folder descends at left toward lower stack while one red folder rises at the upper outgoing tray.",
+          "Native-alpha light/dark composites have clear outer isolation and contained architecture shadows.",
+          "Both moving folders, track fork, trolley and mezzanine architecture are complete.",
+          "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        ],
+        "proof": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-035__art-v2--093205e23e73-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-036",
+      "name": "Spiral Records Ramp",
+      "file": "redesign/full-library/art/ddb-loc-core-036__art-v2.png",
+      "rawSha256": "24f8d2e2067b22595040f15900fc22a049fa175c3f883a6e92a73ddd943a30bc",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "No physical actors, faces or limbs.",
+          "Faceted ivory ramp architecture, teal rails and rust wheels match the tactile cut-paper style.",
+          "Continuous spiral trolley ramp coils around central file-lift shaft between two open office landings; exactly two padded/crumpled paper parcels sit by outer rails on rust-wheeled carriers.",
+          "Openings through curved architecture and outer silhouette remain clear; no atmospheric background.",
+          "Complete spiral, file-lift pulley, both landings and both outer-rail parcels fit within margins.",
+          "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        ],
+        "proof": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-036__art-v2--24f8d2e2067b-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-037",
+      "name": "Visitor Parking Validation Booth",
+      "file": "redesign/full-library/art/ddb-loc-core-037__art-v2.png",
+      "rawSha256": "847cab449563b5ce33af05b29d454aaf48ccd5d1215743d3de1d6e2471ff7ceb",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "No people or unwanted characters; machine aperture is a physical punch opening.",
+          "Faceted teal booth, rust barrier and ivory paper concrete retain tactile paper relief.",
+          "Blank ticket feeds punch machine and a single folded output ribbon extends toward raised gate; exactly three punched circles collect in transparent tray.",
+          "Transparent tray and open gate remain clear on both backgrounds; no exterior glow or residue.",
+          "Raised barrier, ticket/ribbon and all three punched circles remain complete.",
+          "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        ],
+        "proof": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-037__art-v2--847cab449563-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-038",
+      "name": "Permit Office Rooftop Garden",
+      "file": "redesign/full-library/art/ddb-loc-core-038__art-v2.png",
+      "rawSha256": "1c1b88893ceecfa8903dfa0fa0fe7e1fef89e880be0a53ad512fba672ac2284e",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "No actors, faces or body parts.",
+          "Layered rooftop/card drawers, matte plants and flat paper sun/cloud shapes retain tactile diorama construction.",
+          "Open filing-drawer herb planters surround one wind-lifted blank perforated sheet; narrow stair reaches open roof hatch, with ivory windblown leaves, teal irrigation and rust tools.",
+          "Requested low-sun backdrop is a bounded physical cut-paper/felt panel, not diffuse exterior haze; isolation remains clear on both themes.",
+          "Roof hatch lid, stair, planters and floating sheet are completely within margins.",
+          "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        ],
+        "proof": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-038__art-v2--1c1b88893cee-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-039",
+      "name": "Policy Reference Library",
+      "file": "redesign/full-library/art/ddb-loc-core-039__art-v3.png",
+      "rawSha256": "d06081ce38e18952f13506d9af4b22a69be3470621888d52383b30d37278d2e7",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json",
+        "findings": [
+          "The cradle holds two independently closed, differently colored volumes with separate covers, spines and page blocks. Brass slot and three-level sorter remain readable.",
+          "Full bounded room, plinth, shelves, and both ladders remain in frame with ample surrounding transparent area.",
+          "Layered paper facade, restrained ivory, teal and rust palette, and local shadows read clearly on both themes.",
+          "Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts."
+        ],
+        "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-loc-core-039__art-v3-light-dark.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-040",
+      "name": "Rain-Slick Service Corridor",
+      "file": "redesign/full-library/art/ddb-loc-core-040__art-v2.png",
+      "rawSha256": "4bed4ebe9a5f4013801ad03b194c14c4d48c8c79617c7c8dcad7016f4918eb5a",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "No people, faces or body parts.",
+          "Angular ivory walls, faceted pipework, folded glossy water and restrained felt runner retain approved material language.",
+          "Single folded-paper puddle sits below the dripping ceiling pipe; low floor fan faces the raised threshold, with navy runner, rust elbows and teal mop cupboard.",
+          "Puddle and drops are physical cut-paper objects; no cloudy or opaque background beyond the room perimeter.",
+          "Pipe, drops, puddle, fan, cupboard and raised threshold remain fully visible.",
+          "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+        ],
+        "proof": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-040__art-v2--4bed4ebe9a5f-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-041",
+      "name": "Mail-Canal Sorting Dock",
+      "file": "redesign/full-library/art/ddb-loc-core-041__art-v2.png",
+      "rawSha256": "a3ffa7807efd8143783ee0dec47a75dd75b9d90de416b03514b89375dbec8daf",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Narrow teal indoor canal, left dock/toll slot with one blank card and right binder-clip return boat are present; bins and rust mooring posts fit brief.",
+          "Both actual composites show clean outer air; no diffuse surrounding haze or checker residue.",
+          "Complete cutaway roof/walls, dock and canal floor remain inside margins.",
+          "Angular ivory/teal/rust/navy paper construction, restrained grain and local shadows read on both themes.",
+          "No actors, lettering, UI or frame. Intrinsic room walls/floor are bounded physical diorama elements."
+        ],
+        "proof": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-041__art-v2--a3ffa7807efd-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-042",
+      "name": "Skylight Pitch Terrace",
+      "file": "redesign/full-library/art/ddb-loc-core-042__art-v2.png",
+      "rawSha256": "5c92b31d99beb24d38f17671c5c89a1cf69fd8eb206b96c98dcedb8e6612e70a",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Raised glazed skylight, very tall blank easel, tiny practice platform and padded rust folder safety net all present.",
+          "Clean exterior isolation on light and dark; warm light is confined to physical skylight/room surfaces.",
+          "Whole skylight, roof edges, easel and room base retain clear margins.",
+          "Faceted cut-paper ribs and layered felt furniture remain coherent and readable on both themes.",
+          "No people, text/UI or extra display stage; small practice platform is explicitly authored."
+        ],
+        "proof": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-042__art-v2--5c92b31d99be-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-043",
+      "name": "First-Aid Certification Classroom",
+      "file": "redesign/full-library/art/ddb-loc-core-043__art-v2.png",
+      "rawSha256": "2a2ddf142aac842bced172752e29d7bc58a11098a92b360d47f72b960b0a6f9e",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Two blank folders hang at distinct heights above one translucent safety screen; bandage boxes align below teaching desk with teal chairs and rust floor blocks.",
+          "Actual light/dark composites clear outside bounded classroom silhouette; intentional screen translucency remains inside screen.",
+          "All cutaway wall/roof edges, chairs, hanging folders and floor fit inside canvas.",
+          "Ivory/teal/rust paper geometry and local relief shadows read on both themes.",
+          "No actors or lettering/UI. Medical cross is a physical first-aid symbol, not text. Classroom floor is intrinsic, not an added stage."
+        ],
+        "proof": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-043__art-v2--2a2ddf142aac-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-044",
+      "name": "Certification Franchise Office",
+      "file": "redesign/full-library/art/ddb-loc-core-044__art-v2.png",
+      "rawSha256": "8ad78f705fb67ee2227b511490d05a15c673e12514f41c986baf3891f39c429e",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Continuous folded training scroll enters desk machine and one blank miniature certificate emerges beside one brass token; sealed manuals occupy shelves and rust stamp press is present.",
+          "Both composites show clean outer negative space; desk/scroll shadows stay on physical surfaces.",
+          "Entire room, scroll roll, press, tabletop and certificate remain inside margins.",
+          "Muted ivory/teal/rust paper/felt construction and local layer depth match lock on both themes.",
+          "No people, text or UI; fine certificate border is an intrinsic blank prop detail, not a surrounding image frame."
+        ],
+        "proof": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-044__art-v2--8ad78f705fb6-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-045",
+      "name": "Executive Skybridge Queue",
+      "file": "redesign/full-library/art/ddb-loc-core-045__art-v2.png",
+      "rawSha256": "e4bceddf22865d2288f537a0cb6b2d25acced478624fc02146b09d1298334b72",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Teal glazed bridge between two department sections contains crossing ascending-folder and descending-tray conveyors with a pair of identical packages meeting at central bottleneck.",
+          "Actual air above bridge and under raised cross-span reads cleanly on both backgrounds; no diffuse exterior haze.",
+          "Both department cutaways, complete bridge ribs/rails and integral lower floor fit inside canvas.",
+          "Angular ivory structural ribs, teal glazing and rust rails preserve restrained tactile depth and contrast.",
+          "No actors or writing/UI. Bounded department floor and bridge structure are intrinsic diorama components."
+        ],
+        "proof": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-045__art-v2--e4bceddf2286-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-046",
+      "name": "Live-Demo Boardroom",
+      "file": "redesign/full-library/art/ddb-loc-core-046__art-v2.png",
+      "rawSha256": "0ebad8af1b666dfa4c47fdaf93834aa4cf301e139b7c613c56f63515594fd96c",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "One red blank practice folder on easel faces three thick padded chair-back target forms; two-slot reward tray and one tilted rejection stool present around ivory table.",
+          "Exterior isolation clean on light/dark. Spotlight illumination is confined within authored room/easel surfaces, with no surrounding atmospheric field.",
+          "Full roof, lamp, easel, tilted stool, targets/chairs and bounded floor fit with margins.",
+          "Teal wall panels, layered rust pads and ivory table show coherent matte paper/felt relief on both themes.",
+          "No actors, text or UI; room walls and floor are legitimate authored physical construction."
+        ],
+        "proof": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-046__art-v2--0ebad8af1b66-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-047",
+      "name": "Armor Inspection Turntable",
+      "file": "redesign/full-library/art/ddb-loc-core-047__art-v2.png",
+      "rawSha256": "cc6010414ed4103620054a4c94bc00e478e0b968e10cd224024066a0d84aada3",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Teal inspection turntable supports protective binder stack with an opened seam under rust lamp; padded impact hammer is parked in right shelf.",
+          "Both actual composites have clear outer air; light/shadow stays local to lamp, binder seam and room surfaces.",
+          "Complete room rim, turntable foot, lamp and shelves have margins.",
+          "Muted ivory/teal/rust folded-paper geometry and restrained felt grain remain readable on both themes.",
+          "No actors, letters or UI. Compliance-room walls/floor are intrinsic."
+        ],
+        "proof": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-047__art-v2--cc6010414ed4-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-048",
+      "name": "Heritage Training Office",
+      "file": "redesign/full-library/art/ddb-loc-core-048__art-v2.png",
+      "rawSha256": "20a5874e5321c2b4deb06baad2b32349bf18d18cb1acc7ac4a1700e7dfe22d83",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Ceremonial low desk, old filing drawers, one blank folded drill form and one removable rust tab in front of small guard rack; ivory scrolls and teal mat present.",
+          "Actual air outside room silhouette clean on both backgrounds; no atmospheric residue.",
+          "Roof edges, low desk, cabinetry, guard rack and bounded floor complete with margins.",
+          "Angular paper joins and local felt/paper shadows fit muted palette and stay legible on light/dark.",
+          "No people, lettering or UI; authored mat and room floor are not unrequested stages."
+        ],
+        "proof": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-048__art-v2--20a5874e5321-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-049",
+      "name": "Assembly-Chair Storage Room",
+      "file": "redesign/full-library/art/ddb-loc-core-049__art-v3.png",
+      "rawSha256": "a29d649350bf37dc036eaa5b4c04adfff3b901bc6bb71d0e13b9ee5df4c0fd88",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "The same rust armor-shaped file is rotated roughly 90 degrees clockwise. Native detail shows the upper-right shoulder plate supported by the existing brass hook; the layered armor still covers the rack center.",
+          "Exact old cutaway chair room retained: all folded chairs, one open chair, blank sheet under its hinge, ceiling lamps, walls, floor, chair rack and existing hook hardware. No added actor, label, fastener or display base.",
+          "No actors or anatomy. Layered muted paper/felt construction, folded geometry and restrained local shadows match the exact old target.",
+          "Actual light/dark composites show clean true transparency outside the bounded room; room walls/floor are authored physical diorama parts, not a ghost cloud or false extra stage.",
+          "Complete roof, floor edge and wall corners have clear exterior margins."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC049-v3-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-050",
+      "name": "After-Hours Disciplinary Pit",
+      "file": "redesign/full-library/art/ddb-loc-core-050__art-v2.png",
+      "rawSha256": "825c5d60a32ed045af628384ee44e7f3cdd1021c705926cfd1def6f74cf5ddd9",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Records floor above recessed navy hearing area; exactly three loaded hooks press folders into citation punch, with two blank circular scraps beneath desk.",
+          "Outer cutaway silhouette clean on light/dark; desk lamp lighting stays bounded to physical room.",
+          "Stairs, upper records floor, hooks, punch, desk and two scraps complete with margins.",
+          "Ivory stock, navy recess, teal files and rust mechanism have restrained paper/felt texture and local shadows.",
+          "No actors, lettering/UI or extra stage; two-level floor/steps are part of authored pit."
+        ],
+        "proof": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-050__art-v2--825c5d60a32e-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-051",
+      "name": "Vending-Machine Meditation Nook",
+      "file": "redesign/full-library/art/ddb-loc-core-051__art-v3.png",
+      "rawSha256": "7cd013c5f0341d245606fe4364af42532b8ed57b37bb0865c7fafaeac2eeb692",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Native detail shows the rerouted rust bypass ending beside the new small blank ivory card stack; the single packet left end is tucked under the stack lowest visible sheet edge. The separate return cup holds exactly two brass tokens and no snack.",
+          "Machine casing/window, nine shelved packets, shelf coils, meditation cushion/mat, plant/books/box, pipes, bounded room walls/floor and palette retained. No actor, lettering or unrelated prop introduced.",
+          "Prop-only cutaway; paper edges, muted felt/cardstock material and local contact shadows retained without a character or style reinterpretation.",
+          "Actual light/dark exterior remains clear; no checker residue, broad haze or additional display base. Opaque room interior is physical architecture.",
+          "Whole machine, route, card stack, packet, coin cup, cushion and complete room edges remain inside the canvas."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-02/proofs-priority-loc049-051-v3/LOC051-v3-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-052",
+      "name": "Bulk Records Pallet Bay",
+      "file": "redesign/full-library/art/ddb-loc-core-052__art-v2.png",
+      "rawSha256": "52df1200b779bc16c12d2c4c819e7dbb3a15fd65cbdd2e36892fa0fbb2740c5c",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Oversized side-mounted guillotine/trimmer with two visible hand grips supports one sealed red folder on raised pallet above one-sheet dispenser; rust pallet jack and teal bay doors present.",
+          "Both actual backgrounds show clear air outside bounded bay; local machine/room shadows only.",
+          "Complete machine blade/hinge/grips, raised pallet/folder, dispenser, jack and room rim remain inside canvas.",
+          "Faceted ivory/teal/rust construction and matte paper grain maintain both-theme readability.",
+          "No actors, text, numbers or UI; bay floor is intrinsic physical cutaway."
+        ],
+        "proof": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-052__art-v2--52df1200b779-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-053",
+      "name": "Wellness Stretch Office",
+      "file": "redesign/full-library/art/ddb-loc-core-053__art-v2.png",
+      "rawSha256": "010b63ca76ecb51e25f7dd65fc0db9e44a5d0a63fd8dab63f3f5973cdd34c147",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Long teal mat passes under harmless staple-lifter arch; exactly two jagged tabs in disposal cup beside one folded bandage, with ivory blinds and rust rail.",
+          "Clean outer air on actual light/dark composites; no diffuse halo field.",
+          "Complete room, arch feet, long mat, cup/tabs and bandage have margins.",
+          "Restrained paper/felt texture, angular folds and local shadows retain both-theme readability.",
+          "No people, text or UI. Mat, floor and walls are explicitly authored physical room elements."
+        ],
+        "proof": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-core-053__art-v2--010b63ca76ec-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-PPR-001",
+      "name": "Server Room",
+      "file": "redesign/full-library/art/ddb-loc-ppr-001__art-v2.png",
+      "rawSha256": "127bf8cd0067a8f1d423b26aee9e32b6d89a90d2def2087e0ea40b6e2f992b54",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Blank layered server racks face rust grounding clamp; one translucent sheet peels toward floor grate; repeated folded overhead baffles define narrow aisle.",
+          "Outer air clean on both themes; translucency is confined to the bounded physical sheet.",
+          "Complete rack tops, baffles, cabling, clamp and grate remain inside cutaway margins.",
+          "Slate-teal cabinets, ivory cables and navy felt floor preserve faceted tactile relief and contrast.",
+          "No actors, labels, text or UI; room floor/ceiling/walls are legitimate."
+        ],
+        "proof": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-ppr-001__art-v2--127bf8cd0067-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-PPR-002",
+      "name": "Break Room Sink",
+      "file": "redesign/full-library/art/ddb-loc-ppr-002__art-v2.png",
+      "rawSha256": "7181d07d4c3ced30461b9177a36245c8ea5ec3cdff0fa5b6741198a76536e1e8",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Overflowing blank mugs, one charred paper corner on drainboard, inky folded towel over basin and physical spill channel toward floor drain all present.",
+          "Exterior room silhouette clean on both actual backgrounds; glossy paper-water highlights remain on bounded physical stream/spill.",
+          "Whole cabinet/roof cutaway, faucet, mugs, towel, draining board and drain channel fit with margins.",
+          "Ivory card ceramic, teal cabinets, rust faucet and authored glossy paper water read consistently on both themes.",
+          "No people, words/UI or extra stage; water spill lies on intrinsic break-room floor."
+        ],
+        "proof": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-ppr-002__art-v2--7181d07d4c3c-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-LOC-PPR-003",
+      "name": "Archive Basement",
+      "file": "redesign/full-library/art/ddb-loc-ppr-003__art-v2.png",
+      "rawSha256": "92336ab4c06a719f3af4371a3fb67ba47ac9cf1ea4c4bfe9518421706f0a24fd",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Low beams, rolling archive shelves and sorting cradle show separate upward-folder and bottom-drawer routes; destroyed-records chute feeds a replacement tray at left.",
+          "Both actual theme composites have clear outer air and bounded physical paper routing strips; no ambient dust haze.",
+          "Full cutaway beams/pipes, shelving rails/wheels, cradle, open lower drawer and chute/tray complete with margins.",
+          "Dusty ivory stock, teal rails/shelves, rust pipes and deep local felt shadows remain legible on both backgrounds.",
+          "No people, lettering, UI or added display stage; basement floor/ceiling are legitimate room elements."
+        ],
+        "proof": "redesign/art-production/reviews/parent-locations-04/proofs/ddb-loc-ppr-003__art-v2--92336ab4c06a-pair.png"
+      }
+    },
+    {
       "catalogId": "DDB-RIT-CORE-001",
       "name": "Caution: Wet Floor",
       "file": "redesign/full-library/art/ddb-rit-core-001__art-v3.png",
@@ -8498,6 +9353,25 @@
       }
     },
     {
+      "catalogId": "DDB-RIT-CORE-009",
+      "name": "Pop-Up Safety Seminar",
+      "file": "redesign/full-library/art/ddb-rit-core-009__art-v3.png",
+      "rawSha256": "10ee617cc5a193d7a602680af96d6570e7e88afdafc544ee5b985f3d6951675b",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Corrected prop-only assembly has coherent lectern hinge, funnel/ramp and receiving tray; no humanoid anatomy remains.",
+          "Unwanted full Form from held v2 is replaced by one blue guard sheet/panel with an integral folded corner. Layered teal/ivory/rust/navy paper construction retained; no face or limbs.",
+          "Clear actual air outside lectern, ramp and tray on both themes; shadows remain within physical construction, no figure-shaped residue.",
+          "Entire open lectern, blue sheet in transit, ramp edges and lower tray complete with margins.",
+          "Single physical guard sheet restores requested prop-only scene; muted paper palette/relief readable on light and dark without text or UI."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-009__art-v3--10ee617cc5a1-pair.png"
+      }
+    },
+    {
       "catalogId": "DDB-RIT-CORE-010",
       "name": "Temporary Tattoo Pass",
       "file": "redesign/full-library/art/ddb-rit-core-010__art-v2.png",
@@ -8532,6 +9406,101 @@
       }
     },
     {
+      "catalogId": "DDB-RIT-CORE-011",
+      "name": "Witness Statement in Crayon",
+      "file": "redesign/full-library/art/ddb-rit-core-011__art-v2.png",
+      "rawSha256": "572fe1874f3cdbf28b6becb6cda1589626b4f6155155b8c4a28077b17163756f",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Native card-hand crop shows a separate thumb and layered four-finger construction over card. Alice guard palm and crouching legs continuous; Bob padded punch follows a credible arm and guard hand.",
+          "Bob compared with old002/007 retains angular cheek/jaw, swept hair, adult shoulders/forearms and faceted rust gi. Alice old001 puff, white/iris eyes and ivory/teal costume retained.",
+          "Clear actual air around crayon, low card, shield and both figures; no haze or broad floor plane.",
+          "Full hair, feet, palms, crayon/card and complete shield stand fit inside margins.",
+          "Rust/teal/ivory/navy paper contrast and local folds readable on both themes."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-011__art-v2--572fe1874f3c-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-012",
+      "name": "X-Ray Paper",
+      "file": "redesign/full-library/art/ddb-rit-core-012__art-v3.png",
+      "rawSha256": "0e75286b158af263b42ea5a02513e0ac015b89aa6c92595ba25db64e2fd15b2a",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Geometric fist retains coherent curled block fingers, opposed thumb and straight sleeve/wrist; ruler and folded scan-sheet joins intact.",
+          "Anonymous ivory/gray paper fist, muted cuff, translucent folded scan sheet and physical ruler remain consistent with Form/prop material; no face or toy/plastic conversion.",
+          "Corrected v3 native outer-edge crop has clean actual dark air beyond the physical scan-sheet rim. Broad smoky exterior bloom around sheet/fist from held v2 is removed; intentional material/translucency remains inside borders.",
+          "Full scan-sheet perimeter, ruler, fist and cuff complete with clear margins.",
+          "Tight physical edges and local layer shadows read cleanly on both themes; no atmospheric field, lettering or UI."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-012__art-v3--0e75286b158a-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-001",
+      "name": "Burn After Reading",
+      "file": "redesign/full-library/art/ddb-rit-ppr-001__art-v2.png",
+      "rawSha256": "8e3927cdc9a7d7e6b606ab572b2ec60f4bd800d473e834f08bb2df87e84b2fb3",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Alice's padded fist/forearm and guard palm are naturally connected; Bob's shield grip can remain hidden behind shield. Both adult stances have continuous feet/joints.",
+          "Bob directly retains old002/007 swept hair, angular face, white/iris eyes, adult broad body and faceted rust folds. Alice old001 identity persists with purposeful startled expression; physical burn notice has no glowing fire/smoke.",
+          "Clean actual air around curl/brown edge, shield and actors; no smoke, haze or backdrop.",
+          "Full actors, shoes, shield and entire curled burn notice complete with margins.",
+          "Muted paper palette and local deep folds/readable shield planes on both themes; no words or decorative atmosphere."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-ppr-001__art-v2--8e3927cdc9a7-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-002",
+      "name": "Rubber Stamp of Refusal",
+      "file": "redesign/full-library/art/ddb-rit-ppr-002__art-v2.png",
+      "rawSha256": "44f13fcf0487414b31b82fb0ce3b57ae02b29ac58cfa02cc3cdcd39b2b4ec82f",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Prop-only round stamp, envelope and curled torn ribbon are physically coherent; no anatomical elements.",
+          "Faceted navy stamp, brass bands, rust envelope and ivory ribbon retain layered cardstock/felt material; no face/actor contamination.",
+          "Ribbon-loop openings and exterior gaps reveal true light/dark backgrounds without broad residue; shadows remain on props.",
+          "Complete stamp knob/base, envelope corners and detached curling ribbon with clear margins.",
+          "Dark navy stamp remains legible against navy theme via facet/value separation; ivory/rust surfaces clear on light, no text."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-ppr-002__art-v2--44f13fcf0487-pair.png"
+      }
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-003",
+      "name": "Unfiled Appeal",
+      "file": "redesign/full-library/art/ddb-rit-ppr-003__art-v2.png",
+      "rawSha256": "a235d72fc9f3adcd14c5de8b9af8ef4d12a85b0a30a6ab05ea9fcc46871fbad8",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
+        "findings": [
+          "Alice's stamp grip has believable curled fingers and opposed thumb; feed-hand digits naturally pinch/occlude around sheet. Continuous elbows/wrists; no extra limbs.",
+          "Alice old001 face/high puff, warm paper skin, white/iris eyes and ivory/teal/rust gi preserved. Stamp/chute remain geometric layered paper.",
+          "Native loose-sheet crop confirms tight physical paper edge and clear dark air outside; no diffuse bloom around stamp, page or actor.",
+          "Intentional waist-up scene; full hair, both hands, stamp/chute, fed sheet and outside sheet complete with margins.",
+          "Muted rust/teal/navy/ivory planes and local cut-paper shadows readable on both themes; sheets unlettered."
+        ],
+        "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-ppr-003__art-v2--a235d72fc9f3-pair.png"
+      }
+    },
+    {
       "catalogId": "DDB-STA-CORE-001",
       "name": "Bad Habit",
       "file": "redesign/starters/art/ddb-sta-core-001__art-v2.png",
@@ -8554,7 +9523,15 @@
       "name": "Basic Body Kick",
       "file": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
       "rawSha256": "23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-attack-starter/results.json",
+        "findings": [
+          "One intact attached straight kick reaches the manila folder at middle height. Alice supports the folder with one hand and lets her other palm rise away from the center line. Both adults, limbs, faces and shoes fit and read on both backgrounds."
+        ],
+        "proof": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-002-pair.png"
+      }
     },
     {
       "catalogId": "DDB-STA-CORE-003",
@@ -8615,35 +9592,75 @@
       "name": "Center Guard",
       "file": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
       "rawSha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
-      "status": "pending-independent-review"
+      "status": "hold",
+      "review": {
+        "status": "hold",
+        "report": "redesign/art-production/reviews/resumed-selected-attack-starter/results.json",
+        "findings": [
+          "The manila folded form and spare behind it read, but the forward palm is visibly bare from fingertips through its neutral wrist. The authored practice padding is missing. Both actors, materials and exterior alpha otherwise read."
+        ],
+        "proof": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-006-pair.png"
+      }
     },
     {
       "catalogId": "DDB-STA-CORE-007",
       "name": "Cover Up",
       "file": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
       "rawSha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-attack-starter/results.json",
+        "findings": [
+          "The single oversized paper tote shields the crouched adult Bob. One connected hand lifts its folded corner, revealing a single blank card while the other braces the tote directly. Bob’s shoes, red jacket, navy trousers and ivory belt remain within the full frame."
+        ],
+        "proof": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-007-pair.png"
+      }
     },
     {
       "catalogId": "DDB-STA-CORE-008",
       "name": "Footwork Drill",
       "file": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
       "rawSha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-attack-starter/results.json",
+        "findings": [
+          "One foot lands clearly on the small raised cardstock tile while the other remains grounded and visible. Bob stays upright in guard, and a single tucked-paper dispatch slips from Alice’s sash with two paper motion accents. Both adults have complete silhouettes and clean exterior edges."
+        ],
+        "proof": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-008-pair.png"
+      }
     },
     {
       "catalogId": "DDB-STA-CORE-009",
       "name": "High Guard",
       "file": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
       "rawSha256": "da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-attack-starter/results.json",
+        "findings": [
+          "Bob’s raised blue-gray folder is held above the forehead and its angular edge meets Alice’s one extended wrapped high practice arm. The other arm remains in guard. The adult cast and complete silhouettes read in both themes."
+        ],
+        "proof": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-009-pair.png"
+      }
     },
     {
       "catalogId": "DDB-STA-CORE-010",
       "name": "Low Guard",
       "file": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
       "rawSha256": "b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-attack-starter/results.json",
+        "findings": [
+          "Alice’s one connected low kick meets the small folded guard braced by crouching Bob. Each tray contains its own single form, one crumpled and one fresh. Both characters’ limbs and clothing remain continuous and the composition has clear exterior margins."
+        ],
+        "proof": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-010-pair.png"
+      }
     },
     {
       "catalogId": "DDB-STA-CORE-011",
@@ -8684,19 +9701,20 @@
     {
       "catalogId": "DDB-WPN-CORE-002",
       "name": "Telescoping Presentation Pointer",
-      "file": "redesign/weapons/art/ddb-wpn-core-002__art-v2.png",
-      "rawSha256": "f0741080c8a208fbf14df7a30eb634d9a11fd7d043ac16d9c80e8cf58a296b61",
-      "status": "hold",
+      "file": "redesign/full-library/art/ddb-wpn-core-002__art-v3.png",
+      "rawSha256": "e058069c67a3099bb980387fe711672423d3a10a5b935c25385b3d48cc83376c",
+      "status": "pass",
       "review": {
-        "status": "hold",
+        "status": "pass",
         "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
         "findings": [
-          "Two-handed long grip and both forearms connect to anonymous form; stance and wrists are coherent.",
-          "Blank oval form, angular gi, brass shaft and folded practice sheet preserve approved construction.",
-          "HOLD: native actual composites show a small soft white blob protruding outside the upper cylinder edge immediately behind the blue practice sheet.",
-          "Full pointer tip, sheet, arrow, waiting red form and actor fit."
+          "Small soft white blob behind upper pointer cylinder/blue sheet removed; cylinder, sheet, brass shaft, Form, head ribbons, curved arrow and waiting red form/tray retained.",
+          "Constructed Form keeps two connected arms with approved mitten grips, blank face and coherent leg stance.",
+          "Exact angular cardstock body/weapon material and palette preserved.",
+          "Native light/dark detail shows clean upper cylinder silhouette and empty air where blob protruded; no erased material edge.",
+          "Entire extended pointer, ribbons, Form feet and red form/tray complete."
         ],
-        "proof": "redesign/art-production/reviews/proofs-batch-04/50-DDB-WPN-CORE-002.png"
+        "proof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-002__art-v3-pair.png"
       }
     },
     {
@@ -9026,19 +10044,20 @@
     {
       "catalogId": "DDB-WPN-CORE-021",
       "name": "Extension-Cord Nunchaku",
-      "file": "redesign/weapons/art/ddb-wpn-core-021__art-v2.png",
-      "rawSha256": "825208f87dd76e3b813e8a28e9e2ec6e90bc212b4a6fb2836a3f9ff2333d6b74",
-      "status": "hold",
+      "file": "redesign/full-library/art/ddb-wpn-core-021__art-v3.png",
+      "rawSha256": "9460605babadca42b3ceb39a56d252f8329dc3d10d8f31a4779b76d402a14a85",
+      "status": "pass",
       "review": {
-        "status": "hold",
+        "status": "pass",
         "report": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json",
         "findings": [
-          "Props only; no anatomy.",
-          "Outlet blocks, folded loops and continuous rust cord preserve paper/felt construction.",
-          "HOLD: actual dark composite and native crop show broad mottled gray smoke behind the upper outlet and extending through cord negative space.",
-          "Both outlet blocks, loops, connecting cord and central sheet are complete."
+          "Smoky field in cable loop/around sheet cleared; two outlet blocks, wrist loops/brass studs, red cable, green collars, blank sheet and orange paper spark retained.",
+          "Prop-only composition, no invented limbs or faces; outlet slots remain hardware details.",
+          "Exact matte ivory cardstock, red felt cable and navy pads remain; tight black contact shadows are local objects.",
+          "Actual light/dark comparison shows clean loop interior and exterior; no broad cloudy blob or artificial floor.",
+          "Complete cable curve, both blocks/loops and all sheet corners."
         ],
-        "proof": "redesign/art-production/reviews/proofs-batch-05/19-DDB-WPN-CORE-021.png"
+        "proof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-021__art-v3-pair.png"
       }
     },
     {
@@ -9604,119 +10623,357 @@
       "name": "Binder-Clip Trident",
       "file": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png",
       "rawSha256": "f1bcc3cd872692ad19a3da08e6f8b56706b1229a72a5c4296d23d5741d62356c",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "Three intact clips connect the trident tines to the clear sleeve around the rust Attack form. The teal discard packet and separate rust tray read clearly."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-054",
       "name": "Paper-Ream Scythe",
       "file": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png",
       "rawSha256": "9b862a575f7854275b107c6cc2e8134543fbc8b5164f3b9f7732dc30c47d3bdc",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "Layered ream blade, distinct shredder and discard tray, and a single navy drop aimed toward a separate target distinguish the Junk destruction, discard and Ink Blot cues."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-055",
       "name": "Three-Section Tripod Staff",
       "file": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png",
       "rawSha256": "111af27f38d20b132c32ccd67a3544efe237cc7a329efe6ad0530849ff596a1d",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "Three joined padded sections sit over three distinct markers. Two clean sheets are visibly above the stack and one worn sheet is in the out-tray. The v2 haze is absent at native size."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-056",
       "name": "Utility-Knife Shortsword",
       "file": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png",
       "rawSha256": "739f647fdc4cc7c5a4da41ab815ea831351b838c4eb0d0bee1fe963610151bdf",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "Guarded blade meets one of two rust forms, with a distinct nick-shaped tab on a separate target. The continuity of the blade and the intended separation of the paper cues are visible."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-057",
       "name": "Bulldog-Clip Throwing Star",
       "file": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png",
       "rawSha256": "68b0b4c87fbe5882c1c0065e6dee8aebfd0efd8896c89f53f332ef175142b985",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "Rounded clip fastens one blue ribbon low on the fully visible target; its separately formed grip is in the out-tray."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-058",
       "name": "Staff of Questionable Lineage",
       "file": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png",
       "rawSha256": "ce24587d8bdb2604d2d1fe268402eafc3e3d5ec0a2f11300258a4e8ef39f1700",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "Blank branching paper family tree hangs from the rounded staff. One teal and two ivory options fan above the stack with a rust form distinctly below it."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-059",
       "name": "Tactical Baguette",
       "file": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png",
       "rawSha256": "84941890850344b489acfc06da5f3aece324a6c43d5ea4f0fbfbe7d799b1d51f",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "Broken bread weapon, separate comfort slice and sealed express envelope form a readable choice. The discarded wrapper and the separate ivory slip below the deck remain clear."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-060",
       "name": "Capped Letter Opener",
       "file": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png",
       "rawSha256": "15e33452c95c5175f6bdd8095603cbe216d1749a28067e2154a551bb4221950d",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "Intact capped opener lifts a genuine clear sleeve over an unopened rust envelope. One blue form sits below the separate page stack and one fresh sheet lifts above it."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-061",
       "name": "Stapler-Grip Tekko",
       "file": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png",
       "rawSha256": "a2d9d10332909bc60c49ed126365973f06fd145267714ba45d20b36743c062d5",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "Formless's stylized cut-paper grip, warm staple and pinned padded target are visibly connected. One blue guard sheet drops into a separate red tray. The forearm is a bounded illustration detail."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-062",
       "name": "Stapler-Handle Tonfa",
       "file": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png",
       "rawSha256": "98aca17d2a26a2d6b5a8200c1749cd4494357174f6b0f84eef59a2a19292c4fb",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "Formless has a normally connected simple paper hand at each prop. The corrected tonfa shaft is continuous from grip to red form, and the ivory repair patch remains attached to its own blue guard."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-063",
       "name": "Traffic Cone",
       "file": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png",
       "rawSha256": "e0709a4ae661e5ec30a462464aed8377d05b658e834839dea12f67c0dbfeb2f5",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "Water sheen stays inside the cone. One highlighted blue folder above the deck and two individually separated ivory sheets underneath depict the deck-order step."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-064",
       "name": "Retractable Lanyard Whip",
       "file": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
       "rawSha256": "7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
-      "status": "pending-independent-review"
+      "status": "hold",
+      "review": {
+        "status": "hold",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "hold",
+            "finding": "The main tool has two bodyless hands and sleeves joined into one continuous arm-like loop across the top. A third teal form also drifts next to the only two red Attack forms the brief needs. Use a visibly separate handle/strap assembly without floating limbs, and retain only the red recovery and discard cues."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-CORE-065",
       "name": "Badge-Reel Yo-Yo",
       "file": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png",
       "rawSha256": "3e96a127500fb7252c323ab76ed2d6a159bdd66093317ca275ca78d1d3a4ab9e",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "The cord continuously connects the badge reel to a sealed teal envelope at the future inbox. A separate shield bundle and hand tray remain visible."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-PPR-001",
       "name": "Leaky Fountain Pen",
       "file": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png",
       "rawSha256": "c076861db74bbb80ceb50e2763c98927fe2561347a0fdb49bf4c68eeec4f6009",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "Pen barrel, grip wrap and nib stay separate from the large physical envelope it rests across. One navy blot, one loose grip tab, and one spare sheet atop the deck are visible."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-PPR-002",
       "name": "Envelope Edge",
       "file": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png",
       "rawSha256": "05a99474ddbe287cc5deea2313bdd99c47ed2a39740236426858d3121e2bb108",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "A genuine paper envelope edge replaces the inherited cutter handle. The single rust nick tab, separate navy discard sleeve and rising new sheet are preserved."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-PPR-003",
       "name": "Petty Cash Letter Opener",
       "file": "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png",
       "rawSha256": "20df7d5a90afd55fefd491448879700237e385ecce95823bd3e9329830c277ac",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "One red receipt emerges with two individual round tokens below it. The spare corner remains visible below its stack while the brass opener and holder keep distinct boundaries."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     },
     {
       "catalogId": "DDB-WPN-PPR-004",
       "name": "Red Pen",
       "file": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png",
       "rawSha256": "2c0ef86b7cf89ad48e42517a94f308c66ff5e1387bfe862b9d193c2dc93d81ee",
-      "status": "pending-independent-review"
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "findings": {
+          "brief": {
+            "result": "pass",
+            "finding": "One folded correction corner, one teal discard sheet, and two clearly separate future sheets remain readable with the pen and paper holder fully framed."
+          },
+          "materialAndTransparency": {
+            "result": "pass",
+            "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+          }
+        }
+      }
     }
   ]
 }

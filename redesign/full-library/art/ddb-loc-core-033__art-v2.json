@@ -19,8 +19,8 @@
   "generator": "Built-in included image_gen",
   "transparentBackgroundRequested": true,
   "generatorOutputHint": "Generated images are saved to C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622 as C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5329-7360-8522-90ca336ac622\\exec-3e7e8397-526d-40aa-8098-42c902b6b212.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
-  "inspection": "Pending independent review",
-  "publicationGate": "Independent material, exact prop/scene, margin and actual light/dark alpha inspection required; worker does not approve, register, normalize or publish.",
+  "inspection": "Pass: Independent visual review. No people, faces or body parts. Layered paper rolling door, teal frame and restrained matte parcels align with the approved tactile style. One long ruler-shaped parcel occupies one loading lane while the second remains clear; round shield-like package visibly demonstrates the rolling-door obstruction. Rust bollards and manila pallets are present. Room/dock silhouette is clean against light and dark backgrounds, without external pavement or fog. Both lane positions, the round parcel and full dock frame are intact. Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
   "scope": "Raw card illustration and sidecar only. No card wording, rules, cost, native JSON, mechanics, engine, page layout, globals or Git edits.",
   "rawTechnicalMetadata": {
     "format": "PNG",
@@ -76,5 +76,7 @@
     "compositeInspection": "Pending independent review of actual light/dark alpha composites. Alpha-zero hidden RGB is not visible haze."
   },
   "workerVisualNotes": "Generated result viewed; independent approval remains pending.",
-  "createdAtUtc": "2026-12-07T21:16:16.807581+00:00"
+  "createdAtUtc": "2026-12-07T21:16:16.807581+00:00",
+  "inspectionProof": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-033__art-v2--356599662989-pair.png",
+  "independentReview": "redesign/art-production/reviews/producer01-other-loc-01/results.json#DDB-LOC-CORE-033"
 }

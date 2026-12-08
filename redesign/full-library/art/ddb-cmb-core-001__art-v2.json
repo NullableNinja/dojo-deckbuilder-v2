@@ -8,6 +8,9 @@
   "prompt": "Use case: background-extraction. Preserve EXACT supplied Paper-Fu three linked faceless-form poses, dummy targets, connecting physical ivory ribbon, final elbow pose, faces/mittenhands/folds/materials and local dark contact shadows. Remove ONLY broad pale smoky atmospheric halo outside all physical objects, especially the two small figures and spaces between their limbs/targets/ribbon. True clean transparent alpha in air gaps, no glow/cloud, no erased ribbon or material edges. No redesigned characters, copied props, text, UI or floor. Keep complete original composition with clear margins on 4:3 landscape canvas.",
   "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-729a25cb-caab-44d7-99e4-ffb9aee6f086.png",
   "generator": "Included image_gen; approved cast/material references",
-  "inspection": "Pending independent visual review",
-  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+  "inspection": "Pass: Independent visual review. Smoky halo around two smaller forms/dummies and ribbon gaps removed; all three linked faceless poses, target stacks, connecting ivory ribbon and final elbow retained. Each constructed Form retains two connected arms/legs and approved simple mitten hands; no human eyes introduced. Original faceless paper figure geometry and tactile folds preserved, rather than replacing with human fighters. Actual dark composite now clear through small figure/target gaps and around ribbon; genuine bounded paper ribbon remains. All three poses, targets, connecting ribbon and feet complete.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-001__art-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json#DDB-CMB-CORE-001",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
 }

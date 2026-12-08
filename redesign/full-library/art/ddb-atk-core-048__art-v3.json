@@ -1,0 +1,54 @@
+{
+  "catalogId": "DDB-ATK-CORE-048",
+  "name": "Refundable Elbow",
+  "artBrief": "Alice drives a padded elbow toward Bob's thick practice folder while holding one small brass deposit token over a return tray. The token visibly has a return route to her open hand if the pad stops the elbow.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "reviewerRequestSource": "redesign/art-production/reviews/priority-results-06.json",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "proofMethod": "Composite unchanged native PNG RGBA over ivory and navy before scaling the diagnostic.",
+  "version": 3,
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-73855568-99f1-4660-ab71-a160dad2319b.png",
+  "prompt": "Use case: precise-object-edit. Make a surgical correction to input 1, the existing Paper-Fu Refundable Elbow illustration. Remove ONLY the round brass token at the center of the floor of the tan tray at bottom center (inside the flat red circular return marking). Replace that coin and its shadow with matching continuous plain tan paper tray floor. Preserve both red arrows of the tray's printed circular return marking, the dashed cardstock route, the exact whole tray and stand, and the single brass square-holed token in Alice's connected open palm at center left. Preserve Alice and Bob's exact faces, hairstyles, limbs, hands, clothing, stance and the navy practice pad. Keep their precise scale and paper folds. Preserve the full scene with clean transparent alpha around it and clear margin on all four edges, no background, haze, bubbles, or new objects. One 4:3 landscape RGBA original artwork. Exactly one coin is visible in the result, in Alice's palm.",
+  "file": "ddb-atk-core-048__art-v3.png",
+  "editTarget": "redesign/full-library/art/ddb-atk-core-048__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-atk-core-048__art-v2.png"
+  ],
+  "referenceHashes": {
+    "redesign/full-library/art/ddb-atk-core-048__art-v2.png": "d09ca9d6ad06f69b98ef8f34a1d39474804ec25862435d7678a337d00efd18fc"
+  },
+  "editTargetSha256": "d09ca9d6ad06f69b98ef8f34a1d39474804ec25862435d7678a337d00efd18fc",
+  "rawSha256": "5002918a19079914367deec4da1bd2d2941f9e341219e1c4fd751dd1d4cbc737",
+  "createdAt": "2026-12-08T00:09:54.263468+00:00",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "fullyTransparentPixels": 623756,
+    "alphaBoundsAbove8": [
+      13,
+      5,
+      1435,
+      1079
+    ]
+  },
+  "status": "Generated candidate",
+  "reviewStatus": "Pending independent review",
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-atk-core-048__art-v3-light-dark.png",
+  "inspection": "Pass: Independent visual review. The tray floor is empty and its red printed return arrows remain. The dashed path reads clearly and the scene contains exactly one brass deposit token, resting in Alice’s open receiving palm. The receiving palm connects through its wrist and forearm. Both figures retain coherent adult anatomy, natural poses and connected limbs, with Bob’s hands visibly gripping the pad. The established faces, hair, layered uniforms, body scale and material style are preserved from the source edit target. The unchanged source RGBA composites read cleanly at native size and at card scale in both themes, without visible haze or checkerboard. Both figures and all props are intact. The 5 px top and 7 px bottom clear margins at raw alpha above 8 become 38 px and 40 px with the official 33 px vertical contain-and-pad placement.",
+  "inspectionProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-atk-core-048__art-v3-light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-ATK-CORE-048",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

@@ -1,0 +1,49 @@
+{
+  "catalogId": "DDB-CMB-CORE-015",
+  "name": "Empty Hands, Full Problems",
+  "artBrief": "Bob sets a blue guard folder underneath a paper stack, opens his empty palms in an overconfident shrug, then lunges bare-handed toward the square dummy. An empty weapon hook on the wall and the visibly inaccessible folder sell the commitment. Stocky chestnut-haired illustration Bob, brick-red/navy felt, no text or roster likeness.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "proofMethod": "Composite unchanged native PNG RGBA over ivory and navy before scaling the diagnostic.",
+  "version": 5,
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-a781f557-0f81-4f6e-bf7b-ccc198e409f5.png",
+  "prompt": "Use case: identity-preserve precise illustration edit. Input image 1 is the Paper-Fu scene Empty Hands, Full Problems. Correct ONLY Bob's nearer reaching hand in the foreground, the lower of the two reaching hands on the crouching figure. Preserve the same connected muscular forearm, wrist, elbow, reach direction and character position. Render a naturally half-open relaxed right hand in three-quarter view with the palm visible at an oblique angle, thumb clearly leaving the opposite side of the palm at its own distinct broad basal joint, and four short softly curved natural fingers in a gentle reaching arc. Make all five digit connections readable without counting artifacts. Keep the thumb distinct from the little finger with visible negative space. Small adult hand with faceted folded cardstock, proportionate nails, and a smooth join to the unchanged wrist. Preserve the far reaching hand, both beats of Bob's pose and exact adult facial identity and hair from the existing image, the paper training dummy, empty brass hook and blank paper deck with folder. Keep cut cardstock grain and layered angular folds. Keep all props and figures entirely within the landscape image frame with clear margin; genuinely transparent alpha throughout exterior negative space, no colored wash, haze, backdrop or checkerboard. This is an edit to one hand, preserving the rest of the existing illustration.",
+  "file": "ddb-cmb-core-015__art-v5.png",
+  "editTarget": "redesign/full-library/art/ddb-cmb-core-015__art-v4.png",
+  "references": [
+    "redesign/full-library/art/ddb-cmb-core-015__art-v4.png"
+  ],
+  "referenceHashes": {
+    "redesign/full-library/art/ddb-cmb-core-015__art-v4.png": "6234c61278373abcb0ed7bb47f5523f3256b50b16203aaa1047d1a8b28c0d11e"
+  },
+  "editTargetSha256": "6234c61278373abcb0ed7bb47f5523f3256b50b16203aaa1047d1a8b28c0d11e",
+  "rawSha256": "0ff29e44abbc60a454ef6f7ae8e5355cc04dbe6aa39eb670c7d669a8b7e50614",
+  "createdAt": "2026-12-08T00:14:00.667520+00:00",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 808145,
+    "alphaBoundsAbove8": [
+      17,
+      39,
+      1456,
+      991
+    ]
+  },
+  "status": "Generated candidate",
+  "reviewStatus": "Pending independent review",
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-cmb-core-015__art-v5-light-dark.png"
+}

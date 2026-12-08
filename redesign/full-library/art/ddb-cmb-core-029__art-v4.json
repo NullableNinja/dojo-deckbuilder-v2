@@ -53,5 +53,9 @@
   "status": "Generated candidate",
   "reviewStatus": "Pending independent review",
   "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-cmb-core-029__art-v4-light-dark.png",
-  "proofMethod": "Composite unchanged native PNG RGBA over ivory and navy before scaling the diagnostic."
+  "proofMethod": "Composite unchanged native PNG RGBA over ivory and navy before scaling the diagnostic.",
+  "inspection": "Pass: Independent visual review. Bob’s folded and extended legs connect naturally at knees and ankles. Both guard hands retain connected forearms, wrist alignment and plausible overlapping fingers and thumbs. Direct comparison with old Margin Cutter and the approved Swivel-Chair Side Kick retains Bob’s broad angular jaw, layered swooped hair, iris-and-white eye construction, adult proportions and folded costume. The dummy retains both punched eyes and a bent red strip. The marked scale supports the stacked deck, with a separate page below the deck. The moving envelope, Bob and the dummy remain readable. All objects and figures are complete. The official canvas adds 64 px above and below the 1536 × 1024 raw. Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts. The upper-left area is clean.",
+  "inspectionProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-cmb-core-029__art-v4-light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-CMB-CORE-029",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
 }

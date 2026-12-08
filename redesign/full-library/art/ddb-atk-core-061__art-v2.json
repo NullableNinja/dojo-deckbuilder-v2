@@ -8,6 +8,9 @@
   "prompt": "Use case: precise-object-edit. Narrow reference-preserving correction of the supplied approved existing Paper-Fu artwork. Remove ONLY the visible pale atmospheric fringe around the flying ivory paper stacks and impact wedges. Preserve every physical page, arrow, Alice's exact adult face/costume/body pose/natural fists, inbox, dummy and stand, all local dark contact shadows. True clear alpha through air gaps; no erased paper edges, replacement face, backdrop, fog or floor. Preserve genuine transparency. Keep entire scene and all props inside a landscape4:3 canvas with clear margins. No added frame, UI, text, glossy plastic or style reinterpretation. Keep original intact cut-paper/felt construction.",
   "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-abe07fba-bb23-41df-b9d2-9836a94af5e0.png",
   "generator": "Included image_gen; approved cast/material references",
-  "inspection": "Pending independent visual review",
-  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+  "inspection": "Pass: Independent visual review. Pale atmospheric fringe around flying sheets/impact wedges removed while all sheets, physical arrow, tray, Alice punch and dummy remain. Alice retains two connected arms with plausible guard fist and striking thumb-side closure; stance unchanged. Original adult Alice face/hair, white/iris eyes, faceted gi and paper/felt relief retained. Native light/dark details confirm clear air at paper edges and between wedges; material edges remain intact, with local contact shadows only. Complete flying pages, arrow, tray, shoes and dummy base.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-atk-core-061__art-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json#DDB-ATK-CORE-061",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
 }

@@ -10,7 +10,7 @@ const output=process.argv[2];
 assert.match(output||'',/^redesign\/art-production\/batch-\d+\.json$/);
 const log=read('redesign/art-production/manifest.json'),lock=read('redesign/combat-v3/art-style-lock.json');
 const rows=[];
-for(const dir of ['redesign/art-production/reviews/new-cards-02','redesign/art-production/reviews/new-cards-03','redesign/art-production/reviews/producer01-other-loc-01','redesign/art-production/reviews/producer02-other-loc-02','redesign/art-production/reviews/parent-locations-04']){
+for(const dir of ['redesign/art-production/reviews/new-cards-02','redesign/art-production/reviews/new-cards-03','redesign/art-production/reviews/producer01-other-loc-01','redesign/art-production/reviews/producer02-other-loc-02','redesign/art-production/reviews/parent-locations-04','redesign/art-production/reviews/recovery-card-art-09','redesign/art-production/reviews/resumed-targeted-corrections-10']){
  if(!fs.existsSync(path.join(root,dir)))continue;
  for(const name of fs.readdirSync(path.join(root,dir)).filter(name=>name.endsWith('results.json')||name==='results.json')){
   const file=dir+'/'+name;

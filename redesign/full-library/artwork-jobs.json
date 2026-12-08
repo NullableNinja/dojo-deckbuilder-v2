@@ -487,7 +487,7 @@
       "catalogId": "DDB-ATK-CORE-048",
       "name": "Refundable Elbow",
       "category": "Attack",
-      "source": "redesign/attacks/art/048-art-v1.png",
+      "source": "redesign/full-library/art/ddb-atk-core-048__art-v3.png",
       "output": "redesign/artwork/DDB-ATK-CORE-048.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-048.png",
       "cardPng": null,
@@ -617,10 +617,10 @@
       "catalogId": "DDB-ATK-CORE-061",
       "name": "Inbox Blitz",
       "category": "Attack",
-      "source": "redesign/attacks/art/ddb-atk-core-061__retained-art-v1.png",
+      "source": "redesign/full-library/art/ddb-atk-core-061__art-v2.png",
       "output": "redesign/artwork/DDB-ATK-CORE-061.png",
       "imageUrl": "/artwork/DDB-ATK-CORE-061.png",
-      "cardPng": "attacks/output/rebuilt/DDB-ATK-CORE-061__inbox-blitz__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1257,10 +1257,10 @@
       "catalogId": "DDB-CMB-CORE-001",
       "name": "Per My Last Elbow",
       "category": "Learned Combo",
-      "source": "redesign/combos/art/per-my-last-elbow-review-v1.png",
+      "source": "redesign/full-library/art/ddb-cmb-core-001__art-v2.png",
       "output": "redesign/artwork/DDB-CMB-CORE-001.png",
       "imageUrl": "/artwork/DDB-CMB-CORE-001.png",
-      "cardPng": "combos/output/rebuilt/DDB-CMB-CORE-001__per-my-last-elbow__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1277,20 +1277,20 @@
       "catalogId": "DDB-CON-PPR-001",
       "name": "Toner Cloud",
       "category": "Consumable",
-      "source": "redesign/consumables/art/ddb-con-ppr-001__art-v1.png",
+      "source": "redesign/full-library/art/ddb-con-ppr-001__art-v2.png",
       "output": "redesign/artwork/DDB-CON-PPR-001.png",
       "imageUrl": "/artwork/DDB-CON-PPR-001.png",
-      "cardPng": "consumables/output/rebuilt/DDB-CON-PPR-001__toner-cloud__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
       "catalogId": "DDB-CON-PPR-003",
       "name": "Form 27-B",
       "category": "Consumable",
-      "source": "redesign/consumables/art/ddb-con-ppr-003__art-v1.png",
+      "source": "redesign/full-library/art/ddb-con-ppr-003__art-v2.png",
       "output": "redesign/artwork/DDB-CON-PPR-003.png",
       "imageUrl": "/artwork/DDB-CON-PPR-003.png",
-      "cardPng": "consumables/output/rebuilt/DDB-CON-PPR-003__form-27-b__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -1977,10 +1977,10 @@
       "catalogId": "DDB-DEQ-CORE-016",
       "name": "Forearm Guards",
       "category": "Defense Equipment",
-      "source": "redesign/armor/art/ddb-deq-core-016__art-v2.png",
+      "source": "redesign/full-library/art/ddb-deq-core-016__art-v3.png",
       "output": "redesign/artwork/DDB-DEQ-CORE-016.png",
       "imageUrl": "/artwork/DDB-DEQ-CORE-016.png",
-      "cardPng": "armor/output/rebuilt/DDB-DEQ-CORE-016__forearm-guards__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -2877,10 +2877,10 @@
       "catalogId": "DDB-WPN-CORE-002",
       "name": "Telescoping Presentation Pointer",
       "category": "Weapon",
-      "source": "redesign/weapons/art/ddb-wpn-core-002__art-v2.png",
+      "source": "redesign/full-library/art/ddb-wpn-core-002__art-v3.png",
       "output": "redesign/artwork/DDB-WPN-CORE-002.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-002.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-002__telescoping-presentation-pointer__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -3067,10 +3067,10 @@
       "catalogId": "DDB-WPN-CORE-021",
       "name": "Extension-Cord Nunchaku",
       "category": "Weapon",
-      "source": "redesign/weapons/art/ddb-wpn-core-021__art-v2.png",
+      "source": "redesign/full-library/art/ddb-wpn-core-021__art-v3.png",
       "output": "redesign/artwork/DDB-WPN-CORE-021.png",
       "imageUrl": "/artwork/DDB-WPN-CORE-021.png",
-      "cardPng": "weapons/output/rebuilt/DDB-WPN-CORE-021__extension-cord-nunchaku__new.png",
+      "cardPng": null,
       "retained": false
     },
     {
@@ -5510,6 +5510,516 @@
       "source": "redesign/full-library/art/ddb-loc-core-020__art-v2.png",
       "output": "redesign/artwork/DDB-LOC-CORE-020.png",
       "imageUrl": "/artwork/DDB-LOC-CORE-020.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-015",
+      "name": "Empty Hands, Full Problems",
+      "category": "Learned Combo",
+      "source": "redesign/full-library/art/ddb-cmb-core-015__art-v7.png",
+      "output": "redesign/artwork/DDB-CMB-CORE-015.png",
+      "imageUrl": "/artwork/DDB-CMB-CORE-015.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-029",
+      "name": "Not Today, Gravity",
+      "category": "Learned Combo",
+      "source": "redesign/full-library/art/ddb-cmb-core-029__art-v4.png",
+      "output": "redesign/artwork/DDB-CMB-CORE-029.png",
+      "imageUrl": "/artwork/DDB-CMB-CORE-029.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-043",
+      "name": "Stick Around",
+      "category": "Learned Combo",
+      "source": "redesign/full-library/art/ddb-cmb-core-043__art-v3.png",
+      "output": "redesign/artwork/DDB-CMB-CORE-043.png",
+      "imageUrl": "/artwork/DDB-CMB-CORE-043.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-045",
+      "name": "Sweep Dreams",
+      "category": "Learned Combo",
+      "source": "redesign/full-library/art/ddb-cmb-core-045__art-v3.png",
+      "output": "redesign/artwork/DDB-CMB-CORE-045.png",
+      "imageUrl": "/artwork/DDB-CMB-CORE-045.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-049",
+      "name": "Three-Piece & Hydration",
+      "category": "Learned Combo",
+      "source": "redesign/full-library/art/ddb-cmb-core-049__art-v3.png",
+      "output": "redesign/artwork/DDB-CMB-CORE-049.png",
+      "imageUrl": "/artwork/DDB-CMB-CORE-049.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-051",
+      "name": "Two Sticks, No Plan",
+      "category": "Learned Combo",
+      "source": "redesign/full-library/art/ddb-cmb-core-051__art-v3.png",
+      "output": "redesign/artwork/DDB-CMB-CORE-051.png",
+      "imageUrl": "/artwork/DDB-CMB-CORE-051.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-053",
+      "name": "Wing It",
+      "category": "Learned Combo",
+      "source": "redesign/full-library/art/ddb-cmb-core-053__art-v3.png",
+      "output": "redesign/artwork/DDB-CMB-CORE-053.png",
+      "imageUrl": "/artwork/DDB-CMB-CORE-053.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-054",
+      "name": "Wrong Door, Right Elbow",
+      "category": "Learned Combo",
+      "source": "redesign/full-library/art/ddb-cmb-core-054__art-v3.png",
+      "output": "redesign/artwork/DDB-CMB-CORE-054.png",
+      "imageUrl": "/artwork/DDB-CMB-CORE-054.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-CON-PPR-008",
+      "name": "Staple Remover",
+      "category": "Consumable",
+      "source": "redesign/full-library/art/ddb-con-ppr-008__art-v3.png",
+      "output": "redesign/artwork/DDB-CON-PPR-008.png",
+      "imageUrl": "/artwork/DDB-CON-PPR-008.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-021",
+      "name": "Fastener Supply Counter",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-021__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-021.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-021.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-022",
+      "name": "Basement Lost-Property Office",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-022__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-022.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-022.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-023",
+      "name": "Staff Birthday Party Room",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-023__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-023.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-023.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-024",
+      "name": "Uniform Laundry Room",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-024__art-v3.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-024.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-024.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-025",
+      "name": "Compliance Recording Studio",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-025__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-025.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-025.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-026",
+      "name": "Equipment Locker Room",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-026__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-026.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-026.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-027",
+      "name": "Canteen Tray-Return Conveyor",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-027__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-027.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-027.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-028",
+      "name": "Interior Zen Atrium",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-028__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-028.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-028.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-029",
+      "name": "Bamboo-Partition Design Studio",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-029__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-029.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-029.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-030",
+      "name": "Municipal Budget Hearing Mat",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-030__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-030.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-030.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-031",
+      "name": "Janitorial Hydrotherapy Room",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-031__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-031.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-031.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-032",
+      "name": "Under-Desk Night Exchange",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-032__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-032.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-032.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-033",
+      "name": "No-Parking Loading Dock",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-033__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-033.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-033.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-034",
+      "name": "Office Cubicle Maze",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-034__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-034.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-034.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-035",
+      "name": "Rail Archive Mezzanine",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-035__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-035.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-035.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-036",
+      "name": "Spiral Records Ramp",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-036__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-036.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-036.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-037",
+      "name": "Visitor Parking Validation Booth",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-037__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-037.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-037.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-038",
+      "name": "Permit Office Rooftop Garden",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-038__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-038.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-038.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-039",
+      "name": "Policy Reference Library",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-039__art-v3.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-039.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-039.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-040",
+      "name": "Rain-Slick Service Corridor",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-040__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-040.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-040.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-041",
+      "name": "Mail-Canal Sorting Dock",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-041__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-041.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-041.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-042",
+      "name": "Skylight Pitch Terrace",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-042__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-042.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-042.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-043",
+      "name": "First-Aid Certification Classroom",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-043__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-043.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-043.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-044",
+      "name": "Certification Franchise Office",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-044__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-044.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-044.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-045",
+      "name": "Executive Skybridge Queue",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-045__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-045.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-045.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-046",
+      "name": "Live-Demo Boardroom",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-046__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-046.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-046.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-047",
+      "name": "Armor Inspection Turntable",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-047__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-047.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-047.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-048",
+      "name": "Heritage Training Office",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-048__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-048.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-048.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-049",
+      "name": "Assembly-Chair Storage Room",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-049__art-v3.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-049.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-049.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-050",
+      "name": "After-Hours Disciplinary Pit",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-050__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-050.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-050.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-051",
+      "name": "Vending-Machine Meditation Nook",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-051__art-v3.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-051.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-051.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-052",
+      "name": "Bulk Records Pallet Bay",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-052__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-052.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-052.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-053",
+      "name": "Wellness Stretch Office",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-core-053__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-CORE-053.png",
+      "imageUrl": "/artwork/DDB-LOC-CORE-053.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-PPR-001",
+      "name": "Server Room",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-ppr-001__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-PPR-001.png",
+      "imageUrl": "/artwork/DDB-LOC-PPR-001.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-PPR-002",
+      "name": "Break Room Sink",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-ppr-002__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-PPR-002.png",
+      "imageUrl": "/artwork/DDB-LOC-PPR-002.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-LOC-PPR-003",
+      "name": "Archive Basement",
+      "category": "Location",
+      "source": "redesign/full-library/art/ddb-loc-ppr-003__art-v2.png",
+      "output": "redesign/artwork/DDB-LOC-PPR-003.png",
+      "imageUrl": "/artwork/DDB-LOC-PPR-003.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-009",
+      "name": "Pop-Up Safety Seminar",
+      "category": "Reaction Item",
+      "source": "redesign/full-library/art/ddb-rit-core-009__art-v3.png",
+      "output": "redesign/artwork/DDB-RIT-CORE-009.png",
+      "imageUrl": "/artwork/DDB-RIT-CORE-009.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-011",
+      "name": "Witness Statement in Crayon",
+      "category": "Reaction Item",
+      "source": "redesign/full-library/art/ddb-rit-core-011__art-v2.png",
+      "output": "redesign/artwork/DDB-RIT-CORE-011.png",
+      "imageUrl": "/artwork/DDB-RIT-CORE-011.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-012",
+      "name": "X-Ray Paper",
+      "category": "Reaction Item",
+      "source": "redesign/full-library/art/ddb-rit-core-012__art-v3.png",
+      "output": "redesign/artwork/DDB-RIT-CORE-012.png",
+      "imageUrl": "/artwork/DDB-RIT-CORE-012.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-001",
+      "name": "Burn After Reading",
+      "category": "Reaction Item",
+      "source": "redesign/full-library/art/ddb-rit-ppr-001__art-v2.png",
+      "output": "redesign/artwork/DDB-RIT-PPR-001.png",
+      "imageUrl": "/artwork/DDB-RIT-PPR-001.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-002",
+      "name": "Rubber Stamp of Refusal",
+      "category": "Reaction Item",
+      "source": "redesign/full-library/art/ddb-rit-ppr-002__art-v2.png",
+      "output": "redesign/artwork/DDB-RIT-PPR-002.png",
+      "imageUrl": "/artwork/DDB-RIT-PPR-002.png",
+      "cardPng": null,
+      "retained": false
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-003",
+      "name": "Unfiled Appeal",
+      "category": "Reaction Item",
+      "source": "redesign/full-library/art/ddb-rit-ppr-003__art-v2.png",
+      "output": "redesign/artwork/DDB-RIT-PPR-003.png",
+      "imageUrl": "/artwork/DDB-RIT-PPR-003.png",
       "cardPng": null,
       "retained": false
     }

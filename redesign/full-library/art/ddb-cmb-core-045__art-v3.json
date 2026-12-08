@@ -8,6 +8,9 @@
   "prompt": "Use case: precise-object-edit. Remove ONLY the unrequested full ALICE observer at LEFT, including her body, hair, hands/legs, worn BLUE KNEE PAD, and the exclamation wedges belonging to her. Left air becomes genuinely transparent. Preserve Bob atRIGHT COMPLETELY unchanged: old angular adult face/hair, rustgi/ivorybelt/navytrousers, natural fingers/wrists, kneeling pose holding blanket and tapping staple. Preserve the round-eyed paper dummy, wrapped rust/ivory blanket, high reply envelope/staple/exclamation wedges, separate little pillow-envelope and post/base, exact material/colors and local shadows. No other new actors or props, no scene/style redesign. True alpha, complete4:3 landscape illustration.",
   "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-abe49eb7-aa36-4887-9b25-63099a3cdb90.png",
   "generator": "Included image_gen; approved cast/material references",
-  "inspection": "Pending independent visual review",
-  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+  "inspection": "Pass: Independent visual review. Left Alice, blue knee pad and her marks removed; kneeling Bob, blanket, stapled high envelope, dummy and separate pillow-envelope retained. Natural connected high staple pinch and lower blanket grip; both hands and kneeling legs remain plausible. Old002/007 adult angular face, swept hair, modest head scale and layered rust-gi construction retained against exact v2 target. Empty former observer area clean on both composites, without a new ground or ghost. Whole high envelope/wedges, dummy base and Bob shoes fit within frame.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-045__art-v3-pair.png",
+  "independentReview": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json#DDB-CMB-CORE-045",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
 }

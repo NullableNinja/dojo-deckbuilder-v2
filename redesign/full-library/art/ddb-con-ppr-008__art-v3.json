@@ -25,8 +25,8 @@
   "repairRequest": "Remove only exterior pale alpha residue below/left of laminate perimeter and outer curl. Preserve inside translucency, physical folds/edges, navy tool, brass staple, blank card, and local dark shadow.",
   "independentReviewEvidence": "redesign/art-production/reviews/new-cards-03/consumables-10-results.json#DDB-CON-PPR-008",
   "independentRecheckRequired": "Reviewer03",
-  "inspection": "Pending independent review; Reviewer03 recheck required.",
-  "publicationGate": "No acceptance or publication until Reviewer03 independently rechecks actual native light/dark alpha and confirms the requested exterior-halo correction.",
+  "inspection": "Pass: Independent visual review. Angular remover jaws, staple legs, single card and continuous translucent laminate curl remain coherent; no actors or anatomy to distort. Paper/Material tool and restrained laminate rendering retained from held original; no unrelated props or cast introduced. Viewed full actual light/dark composites and native dark PNG proof. Exterior backdrop is visually clear; bright laminate boundary remains tight and translucent fill stays inside its physical contour. Prior diffuse outside glow is cleared; local dark contact shadow remains localized. Whole tool, staple, curled laminate and card retain clear meaningful visible margins. Subvisual alpha bounds are not physical clipping. Navy, ivory and brass remain readable on both backgrounds with no visible checker residue or atmosphere.",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review.",
   "scope": "Only new CON-PPR008 v3 raw and sidecar; original v2 PNG/sidecar unchanged. No global metadata, mechanics, normalization or Git edits.",
   "rawTechnicalMetadata": {
     "format": "PNG",
@@ -79,5 +79,7 @@
     "programmaticAlphaOrPixelChanges": false,
     "visualApproval": "Pending Reviewer03 independent recheck; numeric alpha metadata is not approval."
   },
-  "createdAtUtc": "2026-12-07T21:59:06.504505+00:00"
+  "createdAtUtc": "2026-12-07T21:59:06.504505+00:00",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-con-ppr-008__art-v3--1eac7c117cc8-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/consumables-10-results.json#DDB-CON-PPR-008"
 }

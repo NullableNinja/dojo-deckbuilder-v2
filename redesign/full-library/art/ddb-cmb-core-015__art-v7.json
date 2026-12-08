@@ -1,0 +1,55 @@
+{
+  "catalogId": "DDB-CMB-CORE-015",
+  "name": "Empty Hands, Full Problems",
+  "artBrief": "Bob sets a blue guard folder underneath a paper stack, opens his empty palms in an overconfident shrug, then lunges bare-handed toward the square dummy. An empty weapon hook on the wall and the visibly inaccessible folder sell the commitment. Stocky chestnut-haired illustration Bob, brick-red/navy felt, no text or roster likeness.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "proofMethod": "Composite unchanged native PNG RGBA over ivory and navy before scaling the diagnostic.",
+  "version": 7,
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-3fcd3a2e-5eb9-431f-a6a3-6033a65ee382.png",
+  "prompt": "Surgical Paper-Fu cut-paper illustration edit. Image 1 is the main target, the clean-transparent version. Preserve Image 1's alpha channel exactly outside the tiny hand edit zone; empty pixels must stay alpha zero. Image 2 is a secondary reference ONLY for the five-digit shape of the lower foreground hand on the crouching Bob (do not copy its background or any other pixel). On Image 1, retain the thumb and three main long fingers. Add the short curled fourth finger where Image 2 shows a small lower fingertip attached to the pinkie side of his palm, with the correct length taper. The final hand must visibly show one thumb plus four fingers, wrist attached. Keep everything outside that tiny hand edge unchanged from Image 1, both Bob beats, detached empty brass hook, blank blue folder/deck, and the paper dummy. Absolutely clear full exterior alpha. Under and around both figures preserve the original exact clean negative space between the limbs and props. No colored blocks, soft fill or background. One landscape transparent RGBA illustration.",
+  "file": "ddb-cmb-core-015__art-v7.png",
+  "editTarget": "redesign/full-library/art/ddb-cmb-core-015__art-v5.png",
+  "references": [
+    "redesign/full-library/art/ddb-cmb-core-015__art-v5.png",
+    "redesign/full-library/art/ddb-cmb-core-015__art-v6.png"
+  ],
+  "referenceHashes": {
+    "redesign/full-library/art/ddb-cmb-core-015__art-v5.png": "0ff29e44abbc60a454ef6f7ae8e5355cc04dbe6aa39eb670c7d669a8b7e50614",
+    "redesign/full-library/art/ddb-cmb-core-015__art-v6.png": "e9e24dca1156edf3ab29a56095ee2c6825f1caeddf435cd487ec670246a5c36d"
+  },
+  "editTargetSha256": "0ff29e44abbc60a454ef6f7ae8e5355cc04dbe6aa39eb670c7d669a8b7e50614",
+  "rawSha256": "14d1111bb6cd8461bf549c130487132e6cdfdce8b7f6a403556ab83c1ca55f7f",
+  "createdAt": "2026-12-08T00:19:58.424475+00:00",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 804078,
+    "alphaBoundsAbove8": [
+      17,
+      37,
+      1457,
+      991
+    ]
+  },
+  "status": "Generated candidate",
+  "reviewStatus": "Pending independent review",
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-cmb-core-015__art-v7-light-dark.png",
+  "inspection": "Pass: Independent visual review. The near palm has four distinguishable fingertips stepping naturally down to a shorter fourth finger and a separate opposed thumb. Wrist and forearm remain continuous. The farther hand retains its five-digit construction. Both depictions retain Bob's folded rust and navy clothing, established head scale, layers and features. The loose hook, stored blank forms and limbless paper dummy remain fully visible. Native and card-scale composites over both ivory and navy show clean edges around the reaching wrists, sleeves, hook and dummy. The colored stepped bleed recorded in v6 is absent. Both Bobs and all props remain fully inside the source and standard contain-and-pad export.",
+  "inspectionProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-cmb-core-015__art-v7-light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-CMB-CORE-015",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

@@ -49,5 +49,9 @@
   "status": "Generated candidate",
   "reviewStatus": "Pending independent review",
   "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-loc-core-039__art-v3-light-dark.png",
-  "proofMethod": "Composite unchanged native PNG RGBA over ivory and navy before scaling the diagnostic."
+  "proofMethod": "Composite unchanged native PNG RGBA over ivory and navy before scaling the diagnostic.",
+  "inspection": "Pass: Independent visual review. The cradle holds two independently closed, differently colored volumes with separate covers, spines and page blocks. Brass slot and three-level sorter remain readable. Full bounded room, plinth, shelves, and both ladders remain in frame with ample surrounding transparent area. Layered paper facade, restrained ivory, teal and rust palette, and local shadows read clearly on both themes. Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts.",
+  "inspectionProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-loc-core-039__art-v3-light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-LOC-CORE-039",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
 }

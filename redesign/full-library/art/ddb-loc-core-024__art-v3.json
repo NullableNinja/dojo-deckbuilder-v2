@@ -49,5 +49,9 @@
   "status": "Generated candidate",
   "reviewStatus": "Pending independent review",
   "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-loc-core-024__art-v3-light-dark.png",
-  "proofMethod": "Composite unchanged native PNG RGBA over ivory and navy before scaling the diagnostic."
+  "proofMethod": "Composite unchanged native PNG RGBA over ivory and navy before scaling the diagnostic.",
+  "inspection": "Pass: Independent visual review. Both gold rotation arrows were removed. The washer, press, folded sheets, steam, rack and outgoing folder bin remain distinct. The intact cutaway has 2 px top and 1 px bottom raw margins at alpha above 8. The official 1536 × 1152 contain-and-pad canvas adds 33 px top and bottom, producing 35 px and 34 px margins at that threshold without cutting artwork. Constructed wall and floor are bounded parts of the diorama. Cut cardstock, palette, brass details and contact shadows read at card size in both themes. Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts.",
+  "inspectionProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-loc-core-024__art-v3-light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-LOC-CORE-024",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
 }

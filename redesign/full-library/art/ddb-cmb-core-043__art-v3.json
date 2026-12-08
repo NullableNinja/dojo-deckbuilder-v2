@@ -8,6 +8,9 @@
   "prompt": "Use case: precise-object-edit. Remove ONLY ALL THREE ALICE bystander figures from this Paper-Fu linked staff sequence: the ivory/teal woman at upper left, the ivory/teal woman at middle left, and the small kneeling ivory/teal woman at lower left. Remove their attached shadow/exclamation marks only. Those spaces become genuinely transparent. Preserve EVERY Bob pose EXACTLY with old adult face/hair/gi proportions, all Bob arms/hands/staff grips/feet, the two paper-dummy targets, all staffs, existing action arcs/connecting arrows, open office doorway and local object shadows. Do not replace Alice with another actor or alter Bob/style/composition. No new objects/text/background. True clean transparent alpha with complete landscape4:3 scene.",
   "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-56bdd4ab-11fb-49d6-b792-289ef6274d06.png",
   "generator": "Included image_gen; approved cast/material references",
-  "inspection": "Pending independent visual review",
-  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+  "inspection": "Pass: Independent visual review. All three unrequested Alice observers and their attached marks removed; three Bob staff poses, both dummies, staff arcs and doorway retained. Two connected arms and credible opposed-thumb staff grips in each Bob pose; crouched/extended legs remain coherent. Direct old002/old007 comparison preserves swept hair, angular adult face/head scale, white-and-iris eyes, broad physique and faceted matte rust gi. Cleared Alice areas show the true light/dark background; no ghost silhouettes, checker residue or atmospheric cloud. Complete staffs, feet, dummies and doorway; close lower margin remains visibly uncut.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-cmb-core-043__art-v3-pair.png",
+  "independentReview": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json#DDB-CMB-CORE-043",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
 }

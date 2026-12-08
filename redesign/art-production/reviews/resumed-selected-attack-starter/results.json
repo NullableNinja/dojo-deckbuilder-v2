@@ -1,0 +1,155 @@
+{
+  "method": "Independent inspection of the selected source at native and card scale using actual RGBA composited on ivory and navy. Each result records the exact selected SHA-256.",
+  "results": [
+    {
+      "catalogId": "DDB-ATK-CORE-067",
+      "file": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+      "rawSha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
+      "result": "hold",
+      "visuallyInspected": true,
+      "findings": [
+        "The shoe rotates one attached ivory binder panel. The other ivory panel remains flat and the tiny exposed backing corner stays attached. No distinct transparent sealing sheet curls above the dummy as authored. The face, attached limbs, dummy and isolated edges otherwise read."
+      ],
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-CORE-067-pair.png",
+        "light": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-CORE-067-native-light.png",
+        "dark": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-CORE-067-native-dark.png"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-002",
+      "file": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+      "rawSha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
+      "result": "hold",
+      "visuallyInspected": true,
+      "findings": [
+        "The transparent sleeve hangs from Bob’s hand around the wide middle of the dummy like a basin; it does not sit on the narrow support above the base. The red strip, eye holes and folded receipt survive, but the large exposed blue puddle reads as a spill still on the floor."
+      ],
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-PPR-002-pair.png",
+        "light": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-PPR-002-native-light.png",
+        "dark": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-PPR-002-native-dark.png"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-004",
+      "file": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+      "rawSha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
+      "result": "hold",
+      "visuallyInspected": true,
+      "findings": [
+        "Bob contacts a blank envelope on Alice’s held folder. The small outgoing tray holds a crumpled paper ball and a stamp, with no flat blank rejection slip entering it beside the blocked form. The characters and cut-paper anatomy otherwise read clearly."
+      ],
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-PPR-004-pair.png",
+        "light": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-PPR-004-native-light.png",
+        "dark": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-PPR-004-native-dark.png"
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-010",
+      "file": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+      "rawSha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
+      "result": "hold",
+      "visuallyInspected": true,
+      "findings": [
+        "Two creased sheets visibly enter the shredder. Several detached straight offcuts fall away below the impact instead of a single sharp one directed toward the dummy. The punch, blank cast face and shredder geometry are intact."
+      ],
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-PPR-010-pair.png",
+        "light": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-PPR-010-native-light.png",
+        "dark": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-ATK-PPR-010-native-dark.png"
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-002",
+      "file": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
+      "rawSha256": "23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
+      "result": "pass",
+      "visuallyInspected": true,
+      "findings": [
+        "One intact attached straight kick reaches the manila folder at middle height. Alice supports the folder with one hand and lets her other palm rise away from the center line. Both adults, limbs, faces and shoes fit and read on both backgrounds."
+      ],
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-002-pair.png",
+        "light": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-002-native-light.png",
+        "dark": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-002-native-dark.png"
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-006",
+      "file": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
+      "rawSha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
+      "result": "hold",
+      "visuallyInspected": true,
+      "findings": [
+        "The manila folded form and spare behind it read, but the forward palm is visibly bare from fingertips through its neutral wrist. The authored practice padding is missing. Both actors, materials and exterior alpha otherwise read."
+      ],
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-006-pair.png",
+        "light": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-006-native-light.png",
+        "dark": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-006-native-dark.png"
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-007",
+      "file": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
+      "rawSha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
+      "result": "pass",
+      "visuallyInspected": true,
+      "findings": [
+        "The single oversized paper tote shields the crouched adult Bob. One connected hand lifts its folded corner, revealing a single blank card while the other braces the tote directly. Bob’s shoes, red jacket, navy trousers and ivory belt remain within the full frame."
+      ],
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-007-pair.png",
+        "light": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-007-native-light.png",
+        "dark": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-007-native-dark.png"
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-008",
+      "file": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
+      "rawSha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
+      "result": "pass",
+      "visuallyInspected": true,
+      "findings": [
+        "One foot lands clearly on the small raised cardstock tile while the other remains grounded and visible. Bob stays upright in guard, and a single tucked-paper dispatch slips from Alice’s sash with two paper motion accents. Both adults have complete silhouettes and clean exterior edges."
+      ],
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-008-pair.png",
+        "light": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-008-native-light.png",
+        "dark": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-008-native-dark.png"
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-009",
+      "file": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
+      "rawSha256": "da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
+      "result": "pass",
+      "visuallyInspected": true,
+      "findings": [
+        "Bob’s raised blue-gray folder is held above the forehead and its angular edge meets Alice’s one extended wrapped high practice arm. The other arm remains in guard. The adult cast and complete silhouettes read in both themes."
+      ],
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-009-pair.png",
+        "light": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-009-native-light.png",
+        "dark": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-009-native-dark.png"
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-010",
+      "file": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
+      "rawSha256": "b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
+      "result": "pass",
+      "visuallyInspected": true,
+      "findings": [
+        "Alice’s one connected low kick meets the small folded guard braced by crouching Bob. Each tray contains its own single form, one crumpled and one fresh. Both characters’ limbs and clothing remain continuous and the composition has clear exterior margins."
+      ],
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-010-pair.png",
+        "light": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-010-native-light.png",
+        "dark": "redesign/art-production/reviews/resumed-selected-attack-starter/proofs/DDB-STA-CORE-010-native-dark.png"
+      }
+    }
+  ]
+}

@@ -8,6 +8,9 @@
   "prompt": "Use case: precise-object-edit. Reframe this exact Paper-Fu pair of navy/brass forearm guards, two anonymous paper forearms/hands gripping separate blue forms, and rust practice arrow. Preserve exact materials/colors/design and natural existing connected finger grips. Reconstruct ONLY the clipped lower guard rim endings and cropped outer sleeve/cuff edges; then shrink and center the ENTIRE pair+arrow on a wider4:3 transparent canvas so all rims, sleeves, arrowtip and hands have at least8percent clear transparent margin. No guards/hands cut by edge. Keep guards complete hollow sleeve-shaped armor, not new characters. No extra objects, face, body, text, stage, haze or background. Tight local overlap shadows only.",
   "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-097758ab-1286-4a7a-9ca9-40fec36d807d.png",
   "generator": "Included image_gen; approved cast/material references",
-  "inspection": "Pending independent visual review",
-  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+  "inspection": "Pass: Independent visual review. Both clipped lower guard rims and outer cuffs completed; entire pair and rust practice arrow reduced and centered with clear margin. Native details preserve four curled paper fingers per grip and plausible occluded thumb/palm behind each separate blue form; continuous wrists inside cuffs. No added actor. Exact navy/brass hollow forearm-guard geometry and anonymous paper forearms remain consistent. True clear exterior and between guards on both themes; no haze or stage. Both full oval lower rim endings, entire cuffs, hands and arrow tip now well inside native canvas.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-deq-core-016__art-v3-pair.png",
+  "independentReview": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json#DDB-DEQ-CORE-016",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
 }

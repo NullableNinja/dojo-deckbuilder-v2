@@ -8,6 +8,9 @@
   "prompt": "Use case: precise-object-edit. Make ONE surgical cleanup: remove the small soft WHITE BLOB protruding outside the upper ivory cylindrical pointer edge immediately behind the BLUE practice sheet near its top. Restore genuine transparent exterior there, preserving the actual pointer cylinder, blue sheet, brass shaft, Form body/face/mitten grips, trailing head ribbons, rust curved arrow, waiting red form/tray, original positions/color/material and every other pixel as closely as possible. No other creative changes. Keep exact Paper-Fu angular cardstock construction and alpha. Entire4:3 landscape scene, no text/UI/frame, no atmospheric haze or new props.",
   "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-b8e99dad-5b76-4ea0-8316-5b8fd25dcbe8.png",
   "generator": "Included image_gen; approved cast/material references",
-  "inspection": "Pending independent visual review",
-  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+  "inspection": "Pass: Independent visual review. Small soft white blob behind upper pointer cylinder/blue sheet removed; cylinder, sheet, brass shaft, Form, head ribbons, curved arrow and waiting red form/tray retained. Constructed Form keeps two connected arms with approved mitten grips, blank face and coherent leg stance. Exact angular cardstock body/weapon material and palette preserved. Native light/dark detail shows clean upper cylinder silhouette and empty air where blob protruded; no erased material edge. Entire extended pointer, ribbons, Form feet and red form/tray complete.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-wpn-core-002__art-v3-pair.png",
+  "independentReview": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json#DDB-WPN-CORE-002",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
 }

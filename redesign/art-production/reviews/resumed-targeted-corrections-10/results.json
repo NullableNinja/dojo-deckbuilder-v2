@@ -1,0 +1,387 @@
+{
+  "reviewer": "Independent artwork reviewer",
+  "reviewedAt": "2026-12-08T00:10:36.242Z",
+  "method": "Compared approved cast anchors where applicable. Viewed paired ivory and navy composites at card scale and independently rendered source RGBA over both solid backgrounds at native scale. Verified each raw SHA-256 and provenance card identifier.",
+  "results": [
+    {
+      "catalogId": "DDB-LOC-CORE-024",
+      "file": "redesign/full-library/art/ddb-loc-core-024__art-v3.png",
+      "version": 3,
+      "rawSha256": "d9fff47be224ea1e469a580208f8217c39ccbdeefcfd6d2a1590131bdb199821",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-loc-core-024__art-v3-light-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "Both gold rotation arrows were removed. The washer, press, folded sheets, steam, rack and outgoing folder bin remain distinct."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "The intact cutaway has 2 px top and 1 px bottom raw margins at alpha above 8. The official 1536 × 1152 contain-and-pad canvas adds 33 px top and bottom, producing 35 px and 34 px margins at that threshold without cutting artwork."
+        },
+        "style": {
+          "result": "pass",
+          "finding": "Constructed wall and floor are bounded parts of the diorama. Cut cardstock, palette, brass details and contact shadows read at card size in both themes."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts."
+        }
+      },
+      "findings": [
+        "Both gold rotation arrows were removed. The washer, press, folded sheets, steam, rack and outgoing folder bin remain distinct.",
+        "The intact cutaway has 2 px top and 1 px bottom raw margins at alpha above 8. The official 1536 × 1152 contain-and-pad canvas adds 33 px top and bottom, producing 35 px and 34 px margins at that threshold without cutting artwork.",
+        "Constructed wall and floor are bounded parts of the diorama. Cut cardstock, palette, brass details and contact shadows read at card size in both themes.",
+        "Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts."
+      ]
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-039",
+      "file": "redesign/full-library/art/ddb-loc-core-039__art-v3.png",
+      "version": 3,
+      "rawSha256": "d06081ce38e18952f13506d9af4b22a69be3470621888d52383b30d37278d2e7",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-loc-core-039__art-v3-light-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "The cradle holds two independently closed, differently colored volumes with separate covers, spines and page blocks. Brass slot and three-level sorter remain readable."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Full bounded room, plinth, shelves, and both ladders remain in frame with ample surrounding transparent area."
+        },
+        "style": {
+          "result": "pass",
+          "finding": "Layered paper facade, restrained ivory, teal and rust palette, and local shadows read clearly on both themes."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts."
+        }
+      },
+      "findings": [
+        "The cradle holds two independently closed, differently colored volumes with separate covers, spines and page blocks. Brass slot and three-level sorter remain readable.",
+        "Full bounded room, plinth, shelves, and both ladders remain in frame with ample surrounding transparent area.",
+        "Layered paper facade, restrained ivory, teal and rust palette, and local shadows read clearly on both themes.",
+        "Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts."
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-015",
+      "file": "redesign/full-library/art/ddb-cmb-core-015__art-v4.png",
+      "version": 4,
+      "rawSha256": "6234c61278373abcb0ed7bb47f5523f3256b50b16203aaa1047d1a8b28c0d11e",
+      "result": "hold",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-cmb-core-015__art-v4-light-dark.png"
+      },
+      "criteria": {
+        "anatomy": {
+          "result": "hold",
+          "finding": "The crouching foreground Bob’s near hand, in front of his chest at lower center, shows four fingertips and no distinct opposed thumb or thumb base. Restore the near thumb with a plausible connection and keep both wrists and the far hand unchanged."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Bob retains the broad jaw, sweep-layered hair, adult shoulders, red gi and layered navy trousers. The dummy retains its two punched eyes and bent red strip."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Both figures, hanging hook, papers and the dummy’s base are fully included."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts."
+        }
+      },
+      "findings": [
+        "The crouching foreground Bob’s near hand, in front of his chest at lower center, shows four fingertips and no distinct opposed thumb or thumb base. Restore the near thumb with a plausible connection and keep both wrists and the far hand unchanged.",
+        "Bob retains the broad jaw, sweep-layered hair, adult shoulders, red gi and layered navy trousers. The dummy retains its two punched eyes and bent red strip.",
+        "Both figures, hanging hook, papers and the dummy’s base are fully included.",
+        "Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts."
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-029",
+      "file": "redesign/full-library/art/ddb-cmb-core-029__art-v4.png",
+      "version": 4,
+      "rawSha256": "1287e46c86e06d1d356fb065b597116b43816ed1888f5e097ec7ce5b112e7442",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-cmb-core-029__art-v4-light-dark.png"
+      },
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Bob’s folded and extended legs connect naturally at knees and ankles. Both guard hands retain connected forearms, wrist alignment and plausible overlapping fingers and thumbs."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Direct comparison with old Margin Cutter and the approved Swivel-Chair Side Kick retains Bob’s broad angular jaw, layered swooped hair, iris-and-white eye construction, adult proportions and folded costume. The dummy retains both punched eyes and a bent red strip."
+        },
+        "brief": {
+          "result": "pass",
+          "finding": "The marked scale supports the stacked deck, with a separate page below the deck. The moving envelope, Bob and the dummy remain readable."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "All objects and figures are complete. The official canvas adds 64 px above and below the 1536 × 1024 raw."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts. The upper-left area is clean."
+        }
+      },
+      "findings": [
+        "Bob’s folded and extended legs connect naturally at knees and ankles. Both guard hands retain connected forearms, wrist alignment and plausible overlapping fingers and thumbs.",
+        "Direct comparison with old Margin Cutter and the approved Swivel-Chair Side Kick retains Bob’s broad angular jaw, layered swooped hair, iris-and-white eye construction, adult proportions and folded costume. The dummy retains both punched eyes and a bent red strip.",
+        "The marked scale supports the stacked deck, with a separate page below the deck. The moving envelope, Bob and the dummy remain readable.",
+        "All objects and figures are complete. The official canvas adds 64 px above and below the 1536 × 1024 raw.",
+        "Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts. The upper-left area is clean."
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-048",
+      "file": "redesign/full-library/art/ddb-atk-core-048__art-v2.png",
+      "version": 2,
+      "rawSha256": "d09ca9d6ad06f69b98ef8f34a1d39474804ec25862435d7678a337d00efd18fc",
+      "result": "hold",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-atk-core-048__art-v2-light-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "hold",
+          "finding": "One brass token sits in Alice’s connected receiving palm and another brass token still sits at the center of the return tray. Remove only the tray token and preserve the return marking, dashed path, and palm token."
+        },
+        "anatomy": {
+          "result": "pass",
+          "finding": "Alice’s receiving palm has a continuous wrist and forearm, and Bob’s pad grips attach to his forearms."
+        },
+        "style": {
+          "result": "pass",
+          "finding": "Established face, body, material and costume rendering are retained."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts."
+        }
+      },
+      "findings": [
+        "One brass token sits in Alice’s connected receiving palm and another brass token still sits at the center of the return tray. Remove only the tray token and preserve the return marking, dashed path, and palm token.",
+        "Alice’s receiving palm has a continuous wrist and forearm, and Bob’s pad grips attach to his forearms.",
+        "Established face, body, material and costume rendering are retained.",
+        "Viewed actual source RGBA over ivory and navy at native and card scale. No visible haze, checkerboard or blocking alpha artifacts."
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-048",
+      "file": "redesign/full-library/art/ddb-atk-core-048__art-v3.png",
+      "version": 3,
+      "rawSha256": "5002918a19079914367deec4da1bd2d2941f9e341219e1c4fd751dd1d4cbc737",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-atk-core-048__art-v3-light-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "The tray floor is empty and its red printed return arrows remain. The dashed path reads clearly and the scene contains exactly one brass deposit token, resting in Alice’s open receiving palm."
+        },
+        "anatomy": {
+          "result": "pass",
+          "finding": "The receiving palm connects through its wrist and forearm. Both figures retain coherent adult anatomy, natural poses and connected limbs, with Bob’s hands visibly gripping the pad."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "The established faces, hair, layered uniforms, body scale and material style are preserved from the source edit target."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "The unchanged source RGBA composites read cleanly at native size and at card scale in both themes, without visible haze or checkerboard."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Both figures and all props are intact. The 5 px top and 7 px bottom clear margins at raw alpha above 8 become 38 px and 40 px with the official 33 px vertical contain-and-pad placement."
+        }
+      },
+      "findings": [
+        "The tray floor is empty and its red printed return arrows remain. The dashed path reads clearly and the scene contains exactly one brass deposit token, resting in Alice’s open receiving palm.",
+        "The receiving palm connects through its wrist and forearm. Both figures retain coherent adult anatomy, natural poses and connected limbs, with Bob’s hands visibly gripping the pad.",
+        "The established faces, hair, layered uniforms, body scale and material style are preserved from the source edit target.",
+        "The unchanged source RGBA composites read cleanly at native size and at card scale in both themes, without visible haze or checkerboard.",
+        "Both figures and all props are intact. The 5 px top and 7 px bottom clear margins at raw alpha above 8 become 38 px and 40 px with the official 33 px vertical contain-and-pad placement."
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-015",
+      "file": "redesign/full-library/art/ddb-cmb-core-015__art-v5.png",
+      "version": 5,
+      "rawSha256": "0ff29e44abbc60a454ef6f7ae8e5355cc04dbe6aa39eb670c7d669a8b7e50614",
+      "result": "hold",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-cmb-core-015__art-v5-light-dark.png"
+      },
+      "criteria": {
+        "anatomy": {
+          "result": "hold",
+          "finding": "The foreground near hand now has a clearly connected opposed thumb. The exposed, front-on palm has only three long fingertips, without a fourth silhouette, seam, or visible tucked base. No object or credible perspective overlap explains the missing finger. Preserve the improved thumb and wrist and show a believable fourth, shorter curved digit or a closed, naturally occluded guard."
+        },
+        "cast": {
+          "result": "pass",
+          "finding": "Both Bob depictions retain the approved adult face, layered hair, gi and broad body proportions. The paper dummy and the farther hand remain coherent."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Unchanged source RGBA composites are clear at native and card scale in both themes."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Both depictions, the hook, the paper stack and the dummy and base remain intact."
+        }
+      },
+      "findings": [
+        "The foreground near hand now has a clearly connected opposed thumb. The exposed, front-on palm has only three long fingertips, without a fourth silhouette, seam, or visible tucked base. No object or credible perspective overlap explains the missing finger. Preserve the improved thumb and wrist and show a believable fourth, shorter curved digit or a closed, naturally occluded guard.",
+        "Both Bob depictions retain the approved adult face, layered hair, gi and broad body proportions. The paper dummy and the farther hand remain coherent.",
+        "Unchanged source RGBA composites are clear at native and card scale in both themes.",
+        "Both depictions, the hook, the paper stack and the dummy and base remain intact."
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-015",
+      "file": "redesign/full-library/art/ddb-cmb-core-015__art-v6.png",
+      "version": 6,
+      "rawSha256": "e9e24dca1156edf3ab29a56095ee2c6825f1caeddf435cd487ec670246a5c36d",
+      "result": "hold",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-cmb-core-015__art-v6-light-dark.png"
+      },
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "The foreground near hand now shows four long finger silhouettes, the separately opposed thumb, and a continuous natural wrist."
+        },
+        "alpha": {
+          "result": "hold",
+          "finding": "Actual native RGBA on both themes reveals broad blocky color bleed around both figures, the wall hook, the dummy and the loose papers. The stair-step halo is particularly visible below the reaching wrists and around the standing figure's left outer sleeve. Remove the exterior haze and colored blocks while retaining all five digits and the prior cast details."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "The 1536 × 1024 source shows intact subjects. The leftmost column reaches only alpha 14 and meaningful contours start at x16 above alpha 32. The observed defect is colored exterior opacity around the art."
+        }
+      },
+      "findings": [
+        "The foreground near hand now shows four long finger silhouettes, the separately opposed thumb, and a continuous natural wrist.",
+        "Actual native RGBA on both themes reveals broad blocky color bleed around both figures, the wall hook, the dummy and the loose papers. The stair-step halo is particularly visible below the reaching wrists and around the standing figure's left outer sleeve. Remove the exterior haze and colored blocks while retaining all five digits and the prior cast details.",
+        "The 1536 × 1024 source shows intact subjects. The leftmost column reaches only alpha 14 and meaningful contours start at x16 above alpha 32. The observed defect is colored exterior opacity around the art."
+      ]
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-015",
+      "file": "redesign/full-library/art/ddb-cmb-core-015__art-v7.png",
+      "version": 7,
+      "rawSha256": "14d1111bb6cd8461bf549c130487132e6cdfdce8b7f6a403556ab83c1ca55f7f",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-cmb-core-015__art-v7-light-dark.png"
+      },
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "The near palm has four distinguishable fingertips stepping naturally down to a shorter fourth finger and a separate opposed thumb. Wrist and forearm remain continuous. The farther hand retains its five-digit construction."
+        },
+        "castAndBrief": {
+          "result": "pass",
+          "finding": "Both depictions retain Bob's folded rust and navy clothing, established head scale, layers and features. The loose hook, stored blank forms and limbless paper dummy remain fully visible."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Native and card-scale composites over both ivory and navy show clean edges around the reaching wrists, sleeves, hook and dummy. The colored stepped bleed recorded in v6 is absent."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Both Bobs and all props remain fully inside the source and standard contain-and-pad export."
+        }
+      },
+      "findings": [
+        "The near palm has four distinguishable fingertips stepping naturally down to a shorter fourth finger and a separate opposed thumb. Wrist and forearm remain continuous. The farther hand retains its five-digit construction.",
+        "Both depictions retain Bob's folded rust and navy clothing, established head scale, layers and features. The loose hook, stored blank forms and limbless paper dummy remain fully visible.",
+        "Native and card-scale composites over both ivory and navy show clean edges around the reaching wrists, sleeves, hook and dummy. The colored stepped bleed recorded in v6 is absent.",
+        "Both Bobs and all props remain fully inside the source and standard contain-and-pad export."
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-070",
+      "file": "redesign/full-library/art/ddb-atk-core-070__art-v2.png",
+      "version": 2,
+      "rawSha256": "cb06d3779532011424bf3d25e8eda73cd4f26091a54fa00518a48953e770325e",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-atk-core-070__art-v2-light-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "Alice has two connected arms: the upper elbow and partly hidden forearm behind the curved paper cue, and the clearly attached lower hand filing one ballot. The extra arm is gone. Bob's guard and token grip connect, and the full prop composition and the exterior alpha pass."
+        }
+      },
+      "findings": [
+        "Alice has two connected arms: the upper elbow and partly hidden forearm behind the curved paper cue, and the clearly attached lower hand filing one ballot. The extra arm is gone. Bob's guard and token grip connect, and the full prop composition and the exterior alpha pass."
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-004",
+      "file": "redesign/full-library/art/ddb-def-core-004__art-v2.png",
+      "version": 2,
+      "rawSha256": "0c5577ac2983c07749a1241dc0d0d4d5b44d7238b8c5dd0f24b4bdf83240b02d",
+      "result": "hold",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-004__art-v2-light-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "The padded glove is connected correctly, but a diffuse pale ring remains outside the glove on both native RGBA composites. A broad dark ground streak runs between both figures and the telephone as well. Remove the pale exterior spill and preserve only tight local ground contact around shoes and telephone."
+        }
+      },
+      "findings": [
+        "The padded glove is connected correctly, but a diffuse pale ring remains outside the glove on both native RGBA composites. A broad dark ground streak runs between both figures and the telephone as well. Remove the pale exterior spill and preserve only tight local ground contact around shoes and telephone."
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-022",
+      "file": "redesign/full-library/art/ddb-def-core-022__art-v2.png",
+      "version": 2,
+      "rawSha256": "5fe3305c5802b882e740f984615c572096bae1e70f5974ef93c4e3cae296fdeb",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-022__art-v2-light-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The added padded High glove is visibly secured with a single connected wrist and cuff. The padding and layered paper style read clearly, and Alice retains two independently attached hands, angle gauge, blank card, and draw cue. The cast, props, and edges remain complete on both backgrounds."
+        }
+      },
+      "findings": [
+        "The added padded High glove is visibly secured with a single connected wrist and cuff. The padding and layered paper style read clearly, and Alice retains two independently attached hands, angle gauge, blank card, and draw cue. The cast, props, and edges remain complete on both backgrounds."
+      ]
+    }
+  ]
+}

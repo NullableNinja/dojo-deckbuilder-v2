@@ -1,0 +1,716 @@
+{
+  "reviewer": "Independent artwork reviewer",
+  "reviewedAt": "2026-12-08T00:39:14.853387+00:00",
+  "scope": "Selected artwork entries pending at the recovery handoff. This report applies only to the exact PNG hashes below.",
+  "method": "Compared the authored card briefs, checked exact SHA-256 for raw and saved proofs, then reviewed light and dark actual-RGBA composites at card scale and native details.",
+  "results": [
+    {
+      "catalogId": "DDB-WPN-CORE-053",
+      "name": "Binder-Clip Trident",
+      "file": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png",
+      "version": 2,
+      "rawSha256": "f1bcc3cd872692ad19a3da08e6f8b56706b1229a72a5c4296d23d5741d62356c",
+      "jobSource": "redesign/weapons/art/ddb-wpn-core-053__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-053--f1bcc3cd8726-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-053--f1bcc3cd8726-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "Three intact clips connect the trident tines to the clear sleeve around the rust Attack form. The teal discard packet and separate rust tray read clearly."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-054",
+      "name": "Paper-Ream Scythe",
+      "file": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png",
+      "version": 2,
+      "rawSha256": "9b862a575f7854275b107c6cc2e8134543fbc8b5164f3b9f7732dc30c47d3bdc",
+      "jobSource": "redesign/weapons/art/ddb-wpn-core-054__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-054--9b862a575f78-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-054--9b862a575f78-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "Layered ream blade, distinct shredder and discard tray, and a single navy drop aimed toward a separate target distinguish the Junk destruction, discard and Ink Blot cues."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-055",
+      "name": "Three-Section Tripod Staff",
+      "file": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png",
+      "version": 3,
+      "rawSha256": "111af27f38d20b132c32ccd67a3544efe237cc7a329efe6ad0530849ff596a1d",
+      "jobSource": "redesign/weapons/art/ddb-wpn-core-055__art-v3.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-055--111af27f38d2-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-055--111af27f38d2-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "Three joined padded sections sit over three distinct markers. Two clean sheets are visibly above the stack and one worn sheet is in the out-tray. The v2 haze is absent at native size."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-056",
+      "name": "Utility-Knife Shortsword",
+      "file": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png",
+      "version": 2,
+      "rawSha256": "739f647fdc4cc7c5a4da41ab815ea831351b838c4eb0d0bee1fe963610151bdf",
+      "jobSource": "redesign/weapons/art/ddb-wpn-core-056__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-056--739f647fdc4c-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-056--739f647fdc4c-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "Guarded blade meets one of two rust forms, with a distinct nick-shaped tab on a separate target. The continuity of the blade and the intended separation of the paper cues are visible."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-057",
+      "name": "Bulldog-Clip Throwing Star",
+      "file": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png",
+      "version": 2,
+      "rawSha256": "68b0b4c87fbe5882c1c0065e6dee8aebfd0efd8896c89f53f332ef175142b985",
+      "jobSource": "redesign/weapons/art/ddb-wpn-core-057__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-057--68b0b4c87fbe-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-057--68b0b4c87fbe-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "Rounded clip fastens one blue ribbon low on the fully visible target; its separately formed grip is in the out-tray."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-058",
+      "name": "Staff of Questionable Lineage",
+      "file": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png",
+      "version": 2,
+      "rawSha256": "ce24587d8bdb2604d2d1fe268402eafc3e3d5ec0a2f11300258a4e8ef39f1700",
+      "jobSource": "redesign/weapons/art/ddb-wpn-core-058__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-058--ce24587d8bdb-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-058--ce24587d8bdb-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "Blank branching paper family tree hangs from the rounded staff. One teal and two ivory options fan above the stack with a rust form distinctly below it."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-059",
+      "name": "Tactical Baguette",
+      "file": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png",
+      "version": 2,
+      "rawSha256": "84941890850344b489acfc06da5f3aece324a6c43d5ea4f0fbfbe7d799b1d51f",
+      "jobSource": "redesign/weapons/art/ddb-wpn-core-059__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-059--849418908503-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-059--849418908503-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "Broken bread weapon, separate comfort slice and sealed express envelope form a readable choice. The discarded wrapper and the separate ivory slip below the deck remain clear."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-060",
+      "name": "Capped Letter Opener",
+      "file": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png",
+      "version": 2,
+      "rawSha256": "15e33452c95c5175f6bdd8095603cbe216d1749a28067e2154a551bb4221950d",
+      "jobSource": "redesign/weapons/art/ddb-wpn-core-060__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-060--15e33452c95c-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-060--15e33452c95c-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "Intact capped opener lifts a genuine clear sleeve over an unopened rust envelope. One blue form sits below the separate page stack and one fresh sheet lifts above it."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-061",
+      "name": "Stapler-Grip Tekko",
+      "file": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png",
+      "version": 2,
+      "rawSha256": "a2d9d10332909bc60c49ed126365973f06fd145267714ba45d20b36743c062d5",
+      "jobSource": "redesign/weapons/art/ddb-wpn-core-061__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-061--a2d9d1033290-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-061--a2d9d1033290-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "Formless's stylized cut-paper grip, warm staple and pinned padded target are visibly connected. One blue guard sheet drops into a separate red tray. The forearm is a bounded illustration detail."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-062",
+      "name": "Stapler-Handle Tonfa",
+      "file": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png",
+      "version": 3,
+      "rawSha256": "98aca17d2a26a2d6b5a8200c1749cd4494357174f6b0f84eef59a2a19292c4fb",
+      "jobSource": "redesign/weapons/art/ddb-wpn-core-062__art-v3.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-062--98aca17d2a26-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-062--98aca17d2a26-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "Formless has a normally connected simple paper hand at each prop. The corrected tonfa shaft is continuous from grip to red form, and the ivory repair patch remains attached to its own blue guard."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-063",
+      "name": "Traffic Cone",
+      "file": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png",
+      "version": 2,
+      "rawSha256": "e0709a4ae661e5ec30a462464aed8377d05b658e834839dea12f67c0dbfeb2f5",
+      "jobSource": "redesign/weapons/art/ddb-wpn-core-063__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-063--e0709a4ae661-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-063--e0709a4ae661-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "Water sheen stays inside the cone. One highlighted blue folder above the deck and two individually separated ivory sheets underneath depict the deck-order step."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-064",
+      "name": "Retractable Lanyard Whip",
+      "file": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
+      "version": 2,
+      "rawSha256": "7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
+      "jobSource": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
+      "visuallyInspected": true,
+      "result": "hold",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-064--7e8d2f43ed8c-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-064--7e8d2f43ed8c-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "hold",
+          "finding": "The main tool has two bodyless hands and sleeves joined into one continuous arm-like loop across the top. A third teal form also drifts next to the only two red Attack forms the brief needs. Use a visibly separate handle/strap assembly without floating limbs, and retain only the red recovery and discard cues."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-065",
+      "name": "Badge-Reel Yo-Yo",
+      "file": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png",
+      "version": 2,
+      "rawSha256": "3e96a127500fb7252c323ab76ed2d6a159bdd66093317ca275ca78d1d3a4ab9e",
+      "jobSource": "redesign/weapons/art/ddb-wpn-core-065__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-065--3e96a127500f-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-CORE-065--3e96a127500f-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "The cord continuously connects the badge reel to a sealed teal envelope at the future inbox. A separate shield bundle and hand tray remain visible."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-001",
+      "name": "Leaky Fountain Pen",
+      "file": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png",
+      "version": 3,
+      "rawSha256": "c076861db74bbb80ceb50e2763c98927fe2561347a0fdb49bf4c68eeec4f6009",
+      "jobSource": "redesign/weapons/art/ddb-wpn-ppr-001__art-v3.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-PPR-001--c076861db74b-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-PPR-001--c076861db74b-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "Pen barrel, grip wrap and nib stay separate from the large physical envelope it rests across. One navy blot, one loose grip tab, and one spare sheet atop the deck are visible."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-002",
+      "name": "Envelope Edge",
+      "file": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png",
+      "version": 3,
+      "rawSha256": "05a99474ddbe287cc5deea2313bdd99c47ed2a39740236426858d3121e2bb108",
+      "jobSource": "redesign/weapons/art/ddb-wpn-ppr-002__art-v3.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-PPR-002--05a99474ddbe-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-PPR-002--05a99474ddbe-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "A genuine paper envelope edge replaces the inherited cutter handle. The single rust nick tab, separate navy discard sleeve and rising new sheet are preserved."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-003",
+      "name": "Petty Cash Letter Opener",
+      "file": "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png",
+      "version": 2,
+      "rawSha256": "20df7d5a90afd55fefd491448879700237e385ecce95823bd3e9329830c277ac",
+      "jobSource": "redesign/weapons/art/ddb-wpn-ppr-003__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-PPR-003--20df7d5a90af-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-PPR-003--20df7d5a90af-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "One red receipt emerges with two individual round tokens below it. The spare corner remains visible below its stack while the brass opener and holder keep distinct boundaries."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-004",
+      "name": "Red Pen",
+      "file": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png",
+      "version": 2,
+      "rawSha256": "2c0ef86b7cf89ad48e42517a94f308c66ff5e1387bfe862b9d193c2dc93d81ee",
+      "jobSource": "redesign/weapons/art/ddb-wpn-ppr-004__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-PPR-004--2c0ef86b7cf8-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-WPN-PPR-004--2c0ef86b7cf8-dark.png"
+      },
+      "criteria": {
+        "brief": {
+          "result": "pass",
+          "finding": "One folded correction corner, one teal discard sheet, and two clearly separate future sheets remain readable with the pen and paper holder fully framed."
+        },
+        "materialAndTransparency": {
+          "result": "pass",
+          "finding": "The actual RGBA on light ivory and dark navy keeps its bounded paper construction, without visible checkerboard, broad exterior haze or cut prop edges."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-067",
+      "name": "Turn-the-Page Side Kick",
+      "file": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+      "version": 2,
+      "rawSha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
+      "jobSource": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+      "visuallyInspected": true,
+      "result": "hold",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-ATK-CORE-067--9fdb0b18e067-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-ATK-CORE-067--9fdb0b18e067-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "The kick moves one ivory armor page while the second remains seated. The tiny transparent curl sits under the neck clip immediately adjoining the armor sheet and disappears into its corner at card scale. Add one distinct see-through Laminate sheet above the target without moving a second armor panel."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-002",
+      "name": "Cold Storage Kick",
+      "file": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+      "version": 2,
+      "rawSha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
+      "jobSource": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+      "visuallyInspected": true,
+      "result": "hold",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-ATK-PPR-002--63b439e139de-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-ATK-PPR-002--63b439e139de-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "The laminate reads as a large open pouch enveloping the lower accordion torso. The post that substitutes for the limbless dummy's leg still extends uncovered. Use a leg-sized clear sleeve around the lower stand/post and retain the distinct meltwater ribbon, receipt and freezer."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-004",
+      "name": "Appeal Rejected",
+      "file": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+      "version": 1,
+      "rawSha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
+      "jobSource": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+      "visuallyInspected": true,
+      "result": "hold",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-ATK-PPR-004--0df0e6742c7e-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-ATK-PPR-004--0df0e6742c7e-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "The palm presses an envelope against Alice's folder. The bottom tray contains a crumpled form and a rubber stamp, with no new blank rejection slip entering or beside the previously blocked form. Keep the approved cast and add the separate rejection slip cue."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-010",
+      "name": "Paper Shredder",
+      "file": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+      "version": 2,
+      "rawSha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
+      "jobSource": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+      "visuallyInspected": true,
+      "result": "hold",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-ATK-PPR-010--24f74802648a-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-ATK-PPR-010--24f74802648a-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "Two creased blank sheets enter the shredder. Nearby offcuts hang down toward the shredder rather than pointing toward the dummy. Add one distinct pointed offcut toward the dummy to make the Paper Cut cue separate from shredded waste."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-007",
+      "name": "Calculated Flinch",
+      "file": "redesign/defenses/art/ddb-def-core-007__art-v2.png",
+      "version": 2,
+      "rawSha256": "27c6372c917dce0a399e84edfb57d2291590000ae51e74dff629d121326355de",
+      "jobSource": "redesign/defenses/art/ddb-def-core-007__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-007--27c6372c917d-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-007--27c6372c917d-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The small navy splatter is a single Ink Blot on the attacker's pale glove cuff, which matches the current card text. It is separate from the yellow shoulder impact and visible in the native proof. The tiny gap, compass and calculation sheet remain explicit."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-034",
+      "name": "Receipt-Check Guard",
+      "file": "redesign/defenses/art/ddb-def-core-034__art-v2.png",
+      "version": 2,
+      "rawSha256": "0b6c6e7a5d083609456468986a544b668c60a22138c2e214f13f9d51ecf0f154",
+      "jobSource": "redesign/defenses/art/ddb-def-core-034__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-034--0b6c6e7a5d08-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-034--0b6c6e7a5d08-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "Two identically shaped receipts carry matching isolated red seals, with the shallow filing tray retained. The dark irregular mark on the attacker's ivory glove cuff reads as the one Ink Blot the live card applies when the matching payment blocks."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-037",
+      "name": "Quick-Release Guard",
+      "file": "redesign/defenses/art/037-art-v1.png",
+      "version": 1,
+      "rawSha256": "93b228323cc95dc138a21be8ce919af26c44b43a806b55fc8894beb28d21b1c4",
+      "jobSource": "redesign/defenses/art/037-art-v1.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-037--93b228323cc9-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-037--93b228323cc9-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "A continuous padded strap catches the low kick while the hands grip both strap and separated brass fastener. One unified small puddle and its adjacent droplet sit near the ankle. Both figures, footwear and strap edges remain intact."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-038",
+      "name": "Hands-Up Roll Call",
+      "file": "redesign/defenses/art/038-art-v1.png",
+      "version": 1,
+      "rawSha256": "bcccc6454bb927f82bae5bd35d52e27051ce1fe78c6ac82240034c6afffc95db",
+      "jobSource": "redesign/defenses/art/038-art-v1.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-038--bcccc6454bb9-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-038--bcccc6454bb9-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "Bob's palms each show four fingers and an opposed thumb with a connected wrist. Alice's padded palm motion and the tiny desk are clear, with only rust and green card stacks evident and no blue-gray Defense form."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-039",
+      "name": "In-Tray Shell Guard",
+      "file": "redesign/defenses/art/ddb-def-core-039__art-v2.png",
+      "version": 2,
+      "rawSha256": "97aac8ff7bf8c40db04b02ae315ddc6e2812a4cd1e372f14f29cb2908d4244f3",
+      "jobSource": "redesign/defenses/art/ddb-def-core-039__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-039--97aac8ff7bf8-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-039--97aac8ff7bf8-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "Alice's Mid kick visibly meets the removable manila cover, which peels away from an intact binder and Bob's connected grips. A small singed paper tab on her shoe supplies the Scorch cue and the ragged edges stay confined to paper."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-040",
+      "name": "Shin-Splint Check",
+      "file": "redesign/defenses/art/040-art-v1.png",
+      "version": 1,
+      "rawSha256": "69cda9507cf918628dd8c76c696397b504d9dcac9381a8098bcd24b4c419b0fc",
+      "jobSource": "redesign/defenses/art/040-art-v1.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-040--69cda9507cf9-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-040--69cda9507cf9-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The folder physically braces Alice's raised shin at the padded low-kick contact. Small pointed curled paper pieces and one yellow impact star stay separate near the pad, clearly suggesting the Paper Cut effect."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-041",
+      "name": "Liability Shoulder Roll",
+      "file": "redesign/defenses/art/041-art-v1.png",
+      "version": 1,
+      "rawSha256": "a44076bf7610bbff7cc5197fb5446bf2b578e93b045f1cc9df261173dc771a3f",
+      "jobSource": "redesign/defenses/art/041-art-v1.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-041--a44076bf7610-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-041--a44076bf7610-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The shoulder roll, near miss and detachable matching notched stubs are distinct, with one stub borne back toward Alice. The cast, connected hands and restrained paper impact markers remain intact."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-042",
+      "name": "Out-of-Office Slip",
+      "file": "redesign/defenses/art/042-art-v1.png",
+      "version": 1,
+      "rawSha256": "5099e804699448dfe17207537b49006c104a0bf3c4cfd3f17ee0c212f015c883",
+      "jobSource": "redesign/defenses/art/042-art-v1.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-042--5099e8046994-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-042--5099e8046994-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "She ducks left below the padded High glove and guides two distinct outlined blank forms into the bottom slot framed by two upright folders. The folded dialog geometry and both figures are complete at card scale."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-043",
+      "name": "Sprawl on the Backlog",
+      "file": "redesign/defenses/art/ddb-def-core-043__art-v2.png",
+      "version": 2,
+      "rawSha256": "f76eea33032ba66a208fa07d45cd8a0dd3cbdd2c4764630627ad4f4b35d1218b",
+      "jobSource": "redesign/defenses/art/ddb-def-core-043__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-043--f76eea33032b-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-043--f76eea33032b-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "Bob braces on exactly two folded paper stacks with one hand spread and the other forearm stopping Alice's glove. A little singed paper corner on the glove distinguishes the Scorch cue. Full plates, wrists and feet remain intact."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-044",
+      "name": "Step-Back Revision",
+      "file": "redesign/defenses/art/044-art-v1.png",
+      "version": 1,
+      "rawSha256": "162839174ed4bf1574c5fa3d7fc9253bbac17b95e451129d37bf90ed6fb64d36",
+      "jobSource": "redesign/defenses/art/044-art-v1.png",
+      "visuallyInspected": true,
+      "result": "hold",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-044--162839174ed4-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-044--162839174ed4-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "The step back, incoming glove, crumpled paper, clean pages and two-tier filing cart all read, but the dark artificial ground streak links the characters and cart below the feet across much of the composition. Confine shading to local contact at the shoes and wheels."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-045",
+      "name": "Expense-Account Wing",
+      "file": "redesign/defenses/art/045-art-v1.png",
+      "version": 1,
+      "rawSha256": "9640fd2365ead31bdac9052100025253f2cbd91c9635af7d7e2315323a529080",
+      "jobSource": "redesign/defenses/art/045-art-v1.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-045--9640fd2365ea-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-045--9640fd2365ea-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "A folded paper wing clearly meets one High padded glove, while Bob holds a single separate purchase slip with a physical stapler coupon. Both hands and the wing shape read at card scale and remain complete."
+        }
+      }
+    }
+  ]
+}

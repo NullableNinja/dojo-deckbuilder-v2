@@ -1,0 +1,859 @@
+{
+  "reviewer": "independent selected Defense review",
+  "reviewedAt": "2026-12-08T00:43:29.445626+00:00",
+  "scope": "19 Defense raw selections that were pending when this queue was prepared. Concurrent verdicts in resumed-selected-art-11 are tagged when they match the exact raw hash.",
+  "method": "Composited the exact original RGBA pixels over #f2ede2 and #151b2a before scaling to paired 560 px images. Inspected each pair and the attached native-resolution crops for suspected anatomy or boundary details. Compared Bob and Alice against the older Margin Cutter appearance and checked cast and props against the authored Defense briefs. Rehashed all raw files against the latest selected manifest immediately before recording the review.",
+  "results": [
+    {
+      "catalogId": "DDB-DEF-CORE-007",
+      "name": "Calculated Flinch",
+      "file": "redesign/defenses/art/ddb-def-core-007__art-v2.png",
+      "rawSha256": "27c6372c917dce0a399e84edfb57d2291590000ae51e74dff629d121326355de",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-007__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-007__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          20,
+          1448,
+          1086
+        ],
+        "bboxAtLeast16": [
+          19,
+          30,
+          1432,
+          1075
+        ],
+        "bboxAtLeast200": [
+          20,
+          32,
+          1424,
+          1070
+        ]
+      },
+      "otherExactReview": {
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "status": "pass"
+      },
+      "findings": {
+        "anatomy": "Alice\u2019s compass grip and her separate supporting hand connect through the open sleeves. Bob has one extended padded glove and an open guard.",
+        "styleAndCast": "The old-scene cast reads in red and teal. A single shoulder star, compass and blank sheet tell the measured flinch.",
+        "framing": "Both full figures and the compass points fit inside the cutout.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-034",
+      "name": "Receipt-Check Guard",
+      "file": "redesign/defenses/art/ddb-def-core-034__art-v2.png",
+      "rawSha256": "0b6c6e7a5d083609456468986a544b668c60a22138c2e214f13f9d51ecf0f154",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-034__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-034__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          16,
+          0,
+          1436,
+          1070
+        ],
+        "bboxAtLeast16": [
+          19,
+          9,
+          1433,
+          1066
+        ],
+        "bboxAtLeast200": [
+          23,
+          11,
+          1432,
+          1061
+        ]
+      },
+      "otherExactReview": {
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "status": "pass"
+      },
+      "findings": {
+        "anatomy": "One hand pinches the top receipt and the other supports its matching stub. Bob\u2019s fist remains inside the attached teal pad.",
+        "styleAndCast": "Exactly two receipt silhouettes bear matching red seals and use no lettering. The lower filing tray remains distinct from Alice\u2019s feet.",
+        "framing": "Both hair outlines, raised items, limbs and tray rims are complete.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-037",
+      "name": "Quick-Release Guard",
+      "file": "redesign/defenses/art/037-art-v1.png",
+      "rawSha256": "93b228323cc95dc138a21be8ce919af26c44b43a806b55fc8894beb28d21b1c4",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-037__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-037__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-037__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          25,
+          1448,
+          1056
+        ],
+        "bboxAtLeast16": [
+          24,
+          53,
+          1439,
+          1050
+        ],
+        "bboxAtLeast200": [
+          25,
+          54,
+          1438,
+          1046
+        ]
+      },
+      "otherExactReview": {
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "status": "pass"
+      },
+      "findings": {
+        "anatomy": "The native crop shows four folded fingertips and a separate thumb on Bob\u2019s far guard. Alice holds both strap ends with attached hands.",
+        "styleAndCast": "The broad chair strap takes the padded kick. The brass clasp and low paper puddle remain distinct props.",
+        "framing": "Both visible soles, clasp corners and separate puddle are contained.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-038",
+      "name": "Hands-Up Roll Call",
+      "file": "redesign/defenses/art/038-art-v1.png",
+      "rawSha256": "bcccc6454bb927f82bae5bd35d52e27051ce1fe78c6ac82240034c6afffc95db",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-038__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-038__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-038__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          18,
+          1447,
+          1086
+        ],
+        "bboxAtLeast16": [
+          13,
+          21,
+          1435,
+          1075
+        ],
+        "bboxAtLeast200": [
+          17,
+          23,
+          1434,
+          1071
+        ]
+      },
+      "otherExactReview": {
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "status": "pass"
+      },
+      "findings": {
+        "anatomy": "Native detail confirms four fingers and an inward thumb on each of Bob\u2019s open palms. Alice\u2019s palm joins the forearm at the Mid contact.",
+        "styleAndCast": "Bob and Alice remain recognizable in the exaggerated roll-call pose. The desk holds red and green forms.",
+        "framing": "Open hands, faces and table legs fit without a slipped border.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-039",
+      "name": "In-Tray Shell Guard",
+      "file": "redesign/defenses/art/ddb-def-core-039__art-v2.png",
+      "rawSha256": "97aac8ff7bf8c40db04b02ae315ddc6e2812a4cd1e372f14f29cb2908d4244f3",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-039__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-039__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          10,
+          1434,
+          1086
+        ],
+        "bboxAtLeast16": [
+          38,
+          13,
+          1432,
+          1078
+        ],
+        "bboxAtLeast200": [
+          39,
+          14,
+          1428,
+          1075
+        ]
+      },
+      "otherExactReview": {
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "status": "pass"
+      },
+      "findings": {
+        "anatomy": "Both of Bob\u2019s hands grip the binder edges. Alice\u2019s leg connects naturally into its protective posture, with the impact on torn cardstock.",
+        "styleAndCast": "The sacrificial manila sheet separates from the intact metal rings. The visible tears affect a prop only.",
+        "framing": "The full shoes, main binder, raised glove and paper flaps are contained.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-040",
+      "name": "Shin-Splint Check",
+      "file": "redesign/defenses/art/040-art-v1.png",
+      "rawSha256": "69cda9507cf918628dd8c76c696397b504d9dcac9381a8098bcd24b4c419b0fc",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-040__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-040__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          19,
+          0,
+          1448,
+          1086
+        ],
+        "bboxAtLeast16": [
+          24,
+          7,
+          1442,
+          1074
+        ],
+        "bboxAtLeast200": [
+          25,
+          8,
+          1441,
+          1070
+        ]
+      },
+      "otherExactReview": {
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "status": "pass"
+      },
+      "findings": {
+        "anatomy": "A connected kicking leg meets the folded folder on Alice\u2019s raised shin. The padded tip, supporting foot and free gesturing hands are continuous.",
+        "styleAndCast": "The paper sliver and isolated impact star emphasize contact. The scene retains the established red and teal adult figures.",
+        "framing": "The whole pose, including the shoe under the shin guard and small paper accent, fits the frame.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-041",
+      "name": "Liability Shoulder Roll",
+      "file": "redesign/defenses/art/041-art-v1.png",
+      "rawSha256": "a44076bf7610bbff7cc5197fb5446bf2b578e93b045f1cc9df261173dc771a3f",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-041__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-041__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          17,
+          1434,
+          1086
+        ],
+        "bboxAtLeast16": [
+          1,
+          26,
+          1425,
+          1078
+        ],
+        "bboxAtLeast200": [
+          13,
+          27,
+          1424,
+          1072
+        ]
+      },
+      "otherExactReview": {
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "status": "pass"
+      },
+      "findings": {
+        "anatomy": "Alice\u2019s extended glove and rear hand belong to one continuous body. Bob\u2019s turning upper body and two guard hands align with the rolling step.",
+        "styleAndCast": "The folded shoulder form and the separate backward claim stub tell the two-way liability joke.",
+        "framing": "Both outer shoes, shoulders and the loose stub remain completely visible.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-042",
+      "name": "Out-of-Office Slip",
+      "file": "redesign/defenses/art/042-art-v1.png",
+      "rawSha256": "5099e804699448dfe17207537b49006c104a0bf3c4cfd3f17ee0c212f015c883",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-042__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-042__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-042__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          17,
+          1445,
+          1086
+        ],
+        "bboxAtLeast16": [
+          59,
+          64,
+          1415,
+          1039
+        ],
+        "bboxAtLeast200": [
+          60,
+          66,
+          1399,
+          1034
+        ]
+      },
+      "otherExactReview": {
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "status": "pass"
+      },
+      "findings": {
+        "anatomy": "Native detail confirms a continuous arm and two clearly overlapping spare forms entering the tray.",
+        "styleAndCast": "Alice ducks beneath the red padded High glove. The two check-box forms are blank of lettering and the upright binders frame the movement.",
+        "framing": "Both standing binders, glove edges and the two paper corners are contained.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-043",
+      "name": "Sprawl on the Backlog",
+      "file": "redesign/defenses/art/ddb-def-core-043__art-v2.png",
+      "rawSha256": "f76eea33032ba66a208fa07d45cd8a0dd3cbdd2c4764630627ad4f4b35d1218b",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-043__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-043__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-043__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          40,
+          1448,
+          1068
+        ],
+        "bboxAtLeast16": [
+          6,
+          114,
+          1448,
+          1008
+        ],
+        "bboxAtLeast200": [
+          12,
+          115,
+          1436,
+          1004
+        ]
+      },
+      "otherExactReview": {
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "status": "pass"
+      },
+      "findings": {
+        "anatomy": "Native detail shows a continuous supporting wrist, four splayed fingers and a distinct thumb. Bob uses one braced palm and one raised guard.",
+        "styleAndCast": "The two separate old paper stacks support the low sprawl. Alice\u2019s wrapped fist stops at the forearm.",
+        "framing": "The extended leg and both fully distinct stack bases remain within the canvas.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-044",
+      "name": "Step-Back Revision",
+      "file": "redesign/defenses/art/044-art-v1.png",
+      "rawSha256": "162839174ed4bf1574c5fa3d7fc9253bbac17b95e451129d37bf90ed6fb64d36",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-044__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-044__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-044__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          17,
+          1442,
+          1086
+        ],
+        "bboxAtLeast16": [
+          39,
+          48,
+          1433,
+          1045
+        ],
+        "bboxAtLeast200": [
+          41,
+          50,
+          1419,
+          1040
+        ]
+      },
+      "otherExactReview": {
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "status": "hold"
+      },
+      "findings": {
+        "anatomy": "Connected left and right arms handle the crumple and new sheet. The retreat places one complete shoe in front and one behind the floor marks.",
+        "styleAndCast": "The red and teal cast, compact blue cart and clean replacement pages match the scene. The glove remains padded.",
+        "framing": "The native floor crop shows recognizably connected shoe and cart contact shadows. The motion marks remain separate from both feet.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-045",
+      "name": "Expense-Account Wing",
+      "file": "redesign/defenses/art/045-art-v1.png",
+      "rawSha256": "9640fd2365ead31bdac9052100025253f2cbd91c9635af7d7e2315323a529080",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-045__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-045__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          21,
+          1434,
+          1086
+        ],
+        "bboxAtLeast16": [
+          37,
+          36,
+          1417,
+          1077
+        ],
+        "bboxAtLeast200": [
+          38,
+          37,
+          1415,
+          1076
+        ]
+      },
+      "otherExactReview": {
+        "report": "redesign/art-production/reviews/resumed-selected-art-11/results.json",
+        "status": "pass"
+      },
+      "findings": {
+        "anatomy": "The off hand visibly pinches the purchase claim. The folded wing covers the other forearm at the point of contact with Alice\u2019s pad.",
+        "styleAndCast": "The shield reads as folded, ruled blank expense paper. Bob and Alice match the established cast.",
+        "framing": "Full wing point, claim coupon and all four shoes remain visible.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-046",
+      "name": "Palm-Up Paperwork",
+      "file": "redesign/defenses/art/046-art-v1.png",
+      "rawSha256": "549b694a284f0df22b5a7408de1c9ff03b47fc68efea1f17c21b456c8eaa9122",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-046__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-046__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-046__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "bboxAtLeast16": [
+          20,
+          17,
+          1438,
+          1070
+        ],
+        "bboxAtLeast200": [
+          29,
+          18,
+          1430,
+          1065
+        ]
+      },
+      "findings": {
+        "anatomy": "Native detail shows continuous wrists and two distinct palm-up shapes. One actually supports the glove with the other free for the folded form.",
+        "styleAndCast": "Alice\u2019s green form and the small manila reservation sleeve stay separate from the red and teal fighters.",
+        "framing": "Both hands hold their margins and the separate reservation sleeve base is complete.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-047",
+      "name": "Stand-Up Reassessment",
+      "file": "redesign/defenses/art/047-art-v1.png",
+      "rawSha256": "4b050ad09331eccdfb6a41d791be7bf4dfe88c2d51d4125e969785142b2539af",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-047__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-047__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-047__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          4,
+          1447,
+          1086
+        ],
+        "bboxAtLeast16": [
+          25,
+          67,
+          1431,
+          1034
+        ],
+        "bboxAtLeast200": [
+          26,
+          68,
+          1430,
+          1028
+        ]
+      },
+      "findings": {
+        "anatomy": "Native detail shows a five-digit support hand, an attached kneeling leg and the second shin checking the low padded contact.",
+        "styleAndCast": "Bob uses the stool to rise and removes a folded sheet. The mesh bin and spare paper read as separate objects.",
+        "framing": "The stool wheels, bin and both actors fit.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-048",
+      "name": "Department of No, You",
+      "file": "redesign/defenses/art/048-art-v1.png",
+      "rawSha256": "ae25ce2d2a41b8f06002f429b3860def00869dda4b9e36ea01e253de79d26eae",
+      "status": "hold",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-048__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-048__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-048__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "bboxAtLeast16": [
+          16,
+          11,
+          1438,
+          1077
+        ],
+        "bboxAtLeast200": [
+          19,
+          12,
+          1437,
+          1074
+        ]
+      },
+      "findings": {
+        "anatomy": "Alice\u2019s sleeve, hand and returned accent are distinct from Bob\u2019s pointing hand and attached glove.",
+        "styleAndCast": "The routing form, pointing reaction and one red returned impact cutout read clearly.",
+        "framing": "Both characters fit. Detached pale clouds are nevertheless visible above the routing form, near Alice\u2019s cuff and near the loose paper accents at native scale on navy. Remove only that alpha haze and retain all cardstock silhouettes and local shadows.",
+        "alpha": "Hold: actual navy composite shows pale disconnected haze patches near the form, sleeve and isolated accents."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-049",
+      "name": "Two-Handrail Tuck",
+      "file": "redesign/defenses/art/049-art-v1.png",
+      "rawSha256": "d2f9c3d6ef6ba6b85fbc9301cff628f8f3cd17f75d0bdce534cb8139734f018d",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-049__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-049__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-049__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "bboxAtLeast16": [
+          10,
+          6,
+          1448,
+          1072
+        ],
+        "bboxAtLeast200": [
+          17,
+          7,
+          1445,
+          1068
+        ]
+      },
+      "findings": {
+        "anatomy": "The native crop shows four folded fingers and a thumb around a rail. The matching hand has a separate grip around the other rail.",
+        "styleAndCast": "The two independent rail structures frame a compact Bob tuck. Alice\u2019s glove passes outside the space.",
+        "framing": "The rightmost rail flange is tight. Its complete rounding and a slim transparent border are visible in the native crop.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-050",
+      "name": "Witness-Protection Posture",
+      "file": "redesign/defenses/art/050-art-v1.png",
+      "rawSha256": "81bd57a08d5ed65a1fdea2e9b867ee0fcf7349c3b349759605d1ef0141f8a8ba",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-050__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-core-050__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          19,
+          1442,
+          1086
+        ],
+        "bboxAtLeast16": [
+          29,
+          45,
+          1432,
+          1063
+        ],
+        "bboxAtLeast200": [
+          31,
+          47,
+          1431,
+          1057
+        ]
+      },
+      "findings": {
+        "anatomy": "Alice\u2019s hand anchors the privacy barrier. Bob\u2019s kicking leg connects cleanly to the bent torso. The witness has a blank oval face without human features.",
+        "styleAndCast": "Three expected actors appear: Alice, Bob and the small Formless witness. The low privacy screen partly obscures only its intended occupant.",
+        "framing": "The silhouettes, barrier top and low screen base are complete and read in both themes.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-001",
+      "name": "Pinning Stance",
+      "file": "redesign/defenses/art/p001-art-v1.png",
+      "rawSha256": "d3be8d9c20c4bf44064acf77f93d7009f3d52be5eeb1164b0622b9d6c3407c99",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-ppr-001__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-ppr-001__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "bboxAtLeast16": [
+          21,
+          11,
+          1424,
+          1083
+        ],
+        "bboxAtLeast200": [
+          23,
+          13,
+          1423,
+          1078
+        ]
+      },
+      "findings": {
+        "anatomy": "Alice\u2019s fingers hold the stapler handle. Bob\u2019s pad rests flat, with the long form underneath its cuff area and away from skin.",
+        "styleAndCast": "The tall staple lands on the loose cardstock. Bob\u2019s raised free hand and the simple desk preserve the joke.",
+        "framing": "The cast, table legs and long page fit.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-002",
+      "name": "File in Triplicate",
+      "file": "redesign/defenses/art/p002-art-v2.png",
+      "rawSha256": "7d9e56a406bd9e1fc2d2d18b1e5b8e6006b32e47b59f2b93e61800dd8b75daed",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-ppr-002__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-ppr-002__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          21,
+          1428,
+          1086
+        ],
+        "bboxAtLeast16": [
+          36,
+          55,
+          1411,
+          1064
+        ],
+        "bboxAtLeast200": [
+          38,
+          56,
+          1410,
+          1060
+        ]
+      },
+      "findings": {
+        "anatomy": "Bob\u2019s two bare hands wrap the front shield and reach for the two reserve tabs. Alice has one supported attacking glove.",
+        "styleAndCast": "One opaque thick cream plate and two distinct slate copies make exactly three readable sheets.",
+        "framing": "The shield tabs and pocket remain contained alongside complete shoes and gloves.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-003",
+      "name": "Carbon Copy",
+      "file": "redesign/defenses/art/p003-art-v2.png",
+      "rawSha256": "25b61e02600a73fa4d75b114ff77e46dac538eebb55072bd775d4e88c3e09803",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-ppr-003__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-defense/proofs/ddb-def-ppr-003__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          8,
+          1447,
+          1086
+        ],
+        "bboxAtLeast16": [
+          16,
+          86,
+          1435,
+          1067
+        ],
+        "bboxAtLeast200": [
+          17,
+          87,
+          1432,
+          1061
+        ]
+      },
+      "findings": {
+        "anatomy": "Alice\u2019s near palm supports the carbon sheet. Her raised hand holds the other green form, and Bob\u2019s navy glove is attached.",
+        "styleAndCast": "Two distinct fresh green papers share a folded corner. One is raised and one feeds the bottom cabinet slot.",
+        "framing": "The charcoal sheet, cabinet and both full fighters remain contained.",
+        "alpha": "Actual light and dark composites show contact shadows and clear spaces between the cutouts."
+      }
+    }
+  ]
+}

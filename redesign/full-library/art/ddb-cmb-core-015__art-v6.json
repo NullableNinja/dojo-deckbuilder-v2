@@ -1,0 +1,49 @@
+{
+  "catalogId": "DDB-CMB-CORE-015",
+  "name": "Empty Hands, Full Problems",
+  "artBrief": "Bob sets a blue guard folder underneath a paper stack, opens his empty palms in an overconfident shrug, then lunges bare-handed toward the square dummy. An empty weapon hook on the wall and the visibly inaccessible folder sell the commitment. Stocky chestnut-haired illustration Bob, brick-red/navy felt, no text or roster likeness.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "proofMethod": "Composite unchanged native PNG RGBA over ivory and navy before scaling the diagnostic.",
+  "version": 6,
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-04ae94c7-d273-42f2-ae90-b6c0932147c6.png",
+  "prompt": "Use case: precise-object-edit. Fix one small local drawing defect in the provided Paper-Fu illustration. Focus on the lower (foreground) hand of the crouching red-gi Bob near image center, the larger hand with palm facing us. It already has a good thumb at top and three horizontal fingers to screen-right. Keep the thumb and the three existing fingers exactly as drawn. Add just one very short pinkie below those three: curl it downward along the lower rim of the existing palm with a distinct fingertip and a small visible crease at its attached base. It should read as a naturally tucked fourth finger and must remain connected to the lower side of that same palm. The hand must now show one thumb, index, middle, ring, and the short curled pinkie. Change nothing outside the narrow strip immediately below the existing three fingers. Preserve original paper medium, transparent canvas, characters, props, framing, and exact edges. The coloured preview pixels outside the scene should remain fully transparent. One existing landscape illustration with true alpha, no background added.",
+  "file": "ddb-cmb-core-015__art-v6.png",
+  "editTarget": "redesign/full-library/art/ddb-cmb-core-015__art-v5.png",
+  "references": [
+    "redesign/full-library/art/ddb-cmb-core-015__art-v5.png"
+  ],
+  "referenceHashes": {
+    "redesign/full-library/art/ddb-cmb-core-015__art-v5.png": "0ff29e44abbc60a454ef6f7ae8e5355cc04dbe6aa39eb670c7d669a8b7e50614"
+  },
+  "editTargetSha256": "0ff29e44abbc60a454ef6f7ae8e5355cc04dbe6aa39eb670c7d669a8b7e50614",
+  "rawSha256": "e9e24dca1156edf3ab29a56095ee2c6825f1caeddf435cd487ec670246a5c36d",
+  "createdAt": "2026-12-08T00:17:30.594863+00:00",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "alphaExtrema": [
+      0,
+      253
+    ],
+    "fullyTransparentPixels": 7610,
+    "alphaBoundsAbove8": [
+      0,
+      15,
+      1472,
+      1016
+    ]
+  },
+  "status": "Generated candidate",
+  "reviewStatus": "Pending independent review",
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-cmb-core-015__art-v6-light-dark.png"
+}

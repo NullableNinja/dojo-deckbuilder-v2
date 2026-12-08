@@ -1,0 +1,1026 @@
+{
+  "reviewer": "independent selected Kata review",
+  "reviewedAt": "2026-12-08T00:36:20.442735+00:00",
+  "scope": "24 pending selected Kata raw images. No Weapon or resumed-selected-art-11 overlap.",
+  "method": "Composited the exact original RGBA pixels over #f2ede2 and #151b2a before scaling to paired 560 px images. Inspected each pair and the attached native-resolution crops for suspected anatomy or boundary details. Compared Bob and Alice against the older Margin Cutter appearance and checked cast and props against the authored Kata briefs. Rehashed all raw files against the latest selected manifest immediately before recording the review.",
+  "results": [
+    {
+      "catalogId": "DDB-KAT-CORE-002",
+      "name": "Exit Interview",
+      "file": "redesign/katas/art/exit-interview-review-v1.png",
+      "rawSha256": "df1351d64c475a225e369c49fb76e7d60c23201cc55731612111667a6813b812",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-002__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-002__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          22,
+          1438,
+          1069
+        ],
+        "bboxAtLeast16": [
+          8,
+          35,
+          1427,
+          1053
+        ],
+        "bboxAtLeast200": [
+          9,
+          36,
+          1425,
+          1047
+        ]
+      },
+      "findings": {
+        "anatomy": "The bowed pose shows continuous sleeves, prayer hand and open palm supporting the sealed envelope.",
+        "styleAndCast": "Solo Bob, with old-scene face, hair and red gi. The blank form enters the visible shredder.",
+        "framing": "The wearer and shredder are complete. The heel sits close to the left edge with a clear visible seam.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-004",
+      "name": "Capital Expenditure Hearing",
+      "file": "redesign/katas/art/ddb-kat-core-004__art-v2.png",
+      "rawSha256": "9391dd3197a4c4e987b9d8c6d9487db0481545f0bde80620d1693fe5be23ba1b",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-004__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-004__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          9,
+          13,
+          1448,
+          1062
+        ],
+        "bboxAtLeast16": [
+          16,
+          15,
+          1443,
+          1012
+        ],
+        "bboxAtLeast200": [
+          25,
+          16,
+          1439,
+          1006
+        ]
+      },
+      "findings": {
+        "anatomy": "The raised open hand has a readable thumb. The opposite forearm visibly joins the issued pad inside the packet.",
+        "styleAndCast": "Solo Bob with the red folder, official brass stamp, chairs and a slash on a blank permit.",
+        "framing": "All three chair frames and the foam pad fit. The rearmost chair has a narrow transparent right margin.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-008",
+      "name": "Syncopated Paper Jam",
+      "file": "redesign/katas/art/ddb-kat-core-008__art-v2.png",
+      "rawSha256": "dd814fb20a91d775249c08b30a0613aa7bdabd39604645a9b6d83458a88dde39",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-008__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-008__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          15,
+          3,
+          1445,
+          1086
+        ],
+        "bboxAtLeast16": [
+          28,
+          16,
+          1410,
+          1062
+        ],
+        "bboxAtLeast200": [
+          29,
+          17,
+          1391,
+          1055
+        ]
+      },
+      "findings": {
+        "anatomy": "The extended palm and compact guard attach to the sleeves. The low leg is supported by the wide stance.",
+        "styleAndCast": "Bob trains against the limbless accordion dummy with paired punched eyes. The out-tray and falling sheets communicate rhythm.",
+        "framing": "The full shoes, dummy post, base and printer fit. Short floor shadows remain attached to their objects.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-010",
+      "name": "Desktop Spring Cleaning",
+      "file": "redesign/katas/art/ddb-kat-core-010__art-v2.png",
+      "rawSha256": "22ddb4d8d9f23a8ee9f0dd2948bbdaf5c5f3438496a2236aaec6094f696a3d27",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-010__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-010__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-010__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "bboxAtLeast16": [
+          21,
+          7,
+          1428,
+          1085
+        ],
+        "bboxAtLeast200": [
+          27,
+          8,
+          1418,
+          1079
+        ]
+      },
+      "findings": {
+        "anatomy": "Native detail shows a complete cuff, connected wrist, thumb and fingers around the brush handle.",
+        "styleAndCast": "Solo Bob with red gi, two pale sheets, paper shredder and a physically represented ink bead.",
+        "framing": "Hair and loose foreground sheets have tight borders and complete tips. Both paper-brush and shredder silhouettes read at card scale.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-012",
+      "name": "Two-Item Shopping Pilgrimage",
+      "file": "redesign/katas/art/ddb-kat-core-012__art-v1.png",
+      "rawSha256": "88876974ccc0d70f194cd8362bd508c90511bf1737dda09fb20a49d47e1a32fb",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-012__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-012__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-012__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1774,
+          887
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1774,
+          887
+        ],
+        "bboxAtLeast16": [
+          9,
+          7,
+          1772,
+          882
+        ],
+        "bboxAtLeast200": [
+          10,
+          8,
+          1756,
+          873
+        ]
+      },
+      "findings": {
+        "anatomy": "Native detail shows the forward hand with a separated thumb and overlapping bent fingers. The other hand holds the two packet straps.",
+        "styleAndCast": "The stepping Bob leads the viewer past two folders and a tray. Blank receipts and cardstock folds keep the shopping joke legible.",
+        "framing": "The wider source keeps both ends and shoes intact. Loose papers remain inside the composition.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-015",
+      "name": "Upwardly Mobile Swallow",
+      "file": "redesign/katas/art/ddb-kat-core-015__art-v1.png",
+      "rawSha256": "818139552175c86b4a6eb75b309baef57d44368cdd4941474ccd168360173145",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-015__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-015__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "bboxAtLeast16": [
+          35,
+          13,
+          1413,
+          1067
+        ],
+        "bboxAtLeast200": [
+          43,
+          14,
+          1394,
+          1057
+        ]
+      },
+      "findings": {
+        "anatomy": "The low stance is supported by both shoes. His forward palm and rear hand are attached and readable.",
+        "styleAndCast": "The square limbless dummy and audience-facing swallow fold use the established material and colors.",
+        "framing": "Hair, dummy base, cue triangles and two sheet edges fit with visible margins.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-017",
+      "name": "Read the Exploded Diagram",
+      "file": "redesign/katas/art/ddb-kat-core-017__art-v1.png",
+      "rawSha256": "37d2d3245d7fc9489f57a7f922f8e5742badf2f2711c2197d217edb2a0abc4e9",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-017__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-017__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1436,
+          1086
+        ],
+        "bboxAtLeast16": [
+          129,
+          6,
+          1364,
+          1079
+        ],
+        "bboxAtLeast200": [
+          131,
+          7,
+          1363,
+          1078
+        ]
+      },
+      "findings": {
+        "anatomy": "The papers obscure rear fingers as expected. The other wrist meets the wood surface with a natural resting grip.",
+        "styleAndCast": "Bob reads two deliberately drawn line diagrams. The hanging navy glove, bench and trays are contained office props.",
+        "framing": "A tall composition with a small gap over the hair and under the shoe soles. The far bench leg is complete.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-022",
+      "name": "Form 27B: Replace the Problem",
+      "file": "redesign/katas/art/ddb-kat-core-022__art-v1.png",
+      "rawSha256": "79cda17b24de94045275d3b577babec88a329b4b04862680e5391a67ea43306a",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-022__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-022__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1408,
+          1086
+        ],
+        "bboxAtLeast16": [
+          69,
+          5,
+          1367,
+          1086
+        ],
+        "bboxAtLeast200": [
+          70,
+          7,
+          1366,
+          1085
+        ]
+      },
+      "findings": {
+        "anatomy": "The lifted folder is pinched along the top edge. The lowered hand wraps the trapdoor lever, with both arms attached.",
+        "styleAndCast": "The two stations show a stapler and a rising folded binder. Bob\u2019s approval folder remains blank.",
+        "framing": "The raised folder and base cabinet fit. One shoe sits very close to the raw lower edge with its sole visible.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-024",
+      "name": "Apology With Attachments",
+      "file": "redesign/katas/art/ddb-kat-core-024__art-v1.png",
+      "rawSha256": "2e1fee002601ae318d2cba93d6bc1deb9c67db221f487f6668dda2733ed626e2",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-024__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-024__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          10,
+          1448,
+          1086
+        ],
+        "bboxAtLeast16": [
+          51,
+          13,
+          1437,
+          1084
+        ],
+        "bboxAtLeast200": [
+          52,
+          14,
+          1413,
+          1075
+        ]
+      },
+      "findings": {
+        "anatomy": "The near hand cradles the folder across the connected palm. A loose crease sits between the fingers of the extended hand.",
+        "styleAndCast": "The bow, red gi and plain folder match Bob and the apology brief. Rectangular replacement sheets contrast with the folded attachment.",
+        "framing": "The two trays, front document and shoes remain separate with complete edges.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-027",
+      "name": "Peaceful Retirement of the Fist",
+      "file": "redesign/katas/art/ddb-kat-core-027__art-v2.png",
+      "rawSha256": "1e905f550c57e63ee5f97613f0383a49202e8610216521f599e34a7f8c1859fb",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-027__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-027__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-027__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          33,
+          0,
+          1432,
+          1086
+        ],
+        "bboxAtLeast16": [
+          38,
+          6,
+          1400,
+          1076
+        ],
+        "bboxAtLeast200": [
+          39,
+          7,
+          1398,
+          1075
+        ]
+      },
+      "findings": {
+        "anatomy": "Native detail shows a believable thumb-and-index pinch on the retiring folder, with curled rear fingers behind it.",
+        "styleAndCast": "Solo Bob with layered trousers, red filing cue, paper shredder, and fresh sheets in a separate tray.",
+        "framing": "Tight top clearance around the hair. Complete shredder base, paper corners and both feet.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-031",
+      "name": "Bad-Habit Buyback Scheme",
+      "file": "redesign/katas/art/ddb-kat-core-031__art-v2.png",
+      "rawSha256": "22dedb6700c0bea4bcfe5eb0635a96bb1ae8895fe8b0c6fc9fc20662a7bae101",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-031__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-031__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-031__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1422,
+          1086
+        ],
+        "bboxAtLeast16": [
+          62,
+          6,
+          1390,
+          1085
+        ],
+        "bboxAtLeast200": [
+          67,
+          8,
+          1389,
+          1083
+        ]
+      },
+      "findings": {
+        "anatomy": "Native detail shows a continuous forearm and a clean pinch gap between thumb and index finger over the crumpled ball.",
+        "styleAndCast": "The staggered sorting station reads as a teal tabletop with two trays. The worn paper and new pale sheets stay distinct.",
+        "framing": "The table feet and rear kneeling shoes fit. The opaque tabletop assembly has a narrow raw margin at its lowest foot.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-032",
+      "name": "Look Up, File Down",
+      "file": "redesign/katas/art/ddb-kat-core-032__art-v2.png",
+      "rawSha256": "598860ee821c899d24985641b3aedf274eaca4ff3b85bcb797a3f69416df8bfe",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-032__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-032__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-032__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          13,
+          1442,
+          1086
+        ],
+        "bboxAtLeast16": [
+          18,
+          15,
+          1433,
+          1078
+        ],
+        "bboxAtLeast200": [
+          21,
+          16,
+          1426,
+          1073
+        ]
+      },
+      "findings": {
+        "anatomy": "Native detail shows Alice\u2019s attached thumb on the folder and Bob\u2019s fingers folded around the shield. The torso and leg guards remain continuous.",
+        "styleAndCast": "Teal Alice and red Bob are identifiable against the Margin Cutter anchor. The high distraction and exposed low area read clearly.",
+        "framing": "All shoes, folder tabs and the small blank-paper tray fit. The separated silhouettes hold on both backgrounds.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-036",
+      "name": "Mall Demonstration Waiver",
+      "file": "redesign/katas/art/ddb-kat-core-036__art-v2.png",
+      "rawSha256": "aab7b9ea471c16499b64bd0bca01b206beb20d1b3f1018c5df11eaef1b575eb9",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-036__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-036__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1398,
+          1086
+        ],
+        "bboxAtLeast16": [
+          94,
+          8,
+          1211,
+          1071
+        ],
+        "bboxAtLeast200": [
+          95,
+          9,
+          1193,
+          1066
+        ]
+      },
+      "findings": {
+        "anatomy": "Bob\u2019s fanned prop grip and the presenting hand emerge from complete sleeves. The open hand has a distinct thumb and stacked fingers.",
+        "styleAndCast": "Only the requested Bob is present. His low stage, three cardlike props and rejected permit support the demonstration.",
+        "framing": "The stage has a complete low profile and paper-shadow contact. It remains distinct from the permit tray.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-038",
+      "name": "Mirror the Overflowing Inbox",
+      "file": "redesign/katas/art/ddb-kat-core-038__art-v2.png",
+      "rawSha256": "fc9bd1f4c6fb66814c0ac70c0062b1378fe68f66b3e50de246fcf05718808ac2",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-038__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-038__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-038__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1431,
+          1086
+        ],
+        "bboxAtLeast16": [
+          13,
+          14,
+          1428,
+          1078
+        ],
+        "bboxAtLeast200": [
+          14,
+          15,
+          1427,
+          1076
+        ]
+      },
+      "findings": {
+        "anatomy": "Native detail shows reflected wrists and fingers attached, with open gaps between thumbs and fingers. Alice holds the small tray with a readable support hand.",
+        "styleAndCast": "Alice and Bob appear in the intended split. Bob appears inside the physical mirror with an overfilled tray, and blank loose sheets bridge it.",
+        "framing": "The mirror support and Alice\u2019s shoes are tight but visibly complete. The standing mirror preserves a clean cutout.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-039",
+      "name": "Morning-Shift Waste Sorting",
+      "file": "redesign/katas/art/ddb-kat-core-039__art-v2.png",
+      "rawSha256": "39b772e02bb6aade159338694fbd39efccb0d44d4f881c0aa29a2ea740f14ffd",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-039__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-039__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "bboxAtLeast16": [
+          67,
+          5,
+          1402,
+          1080
+        ],
+        "bboxAtLeast200": [
+          68,
+          6,
+          1401,
+          1079
+        ]
+      },
+      "findings": {
+        "anatomy": "Both office-prop grips remain attached. The right fingers retain a readable pinch on the folded paper waste.",
+        "styleAndCast": "Solo Bob at a compact teal sorting table. One small black bead and a brass disk remain deliberate local props.",
+        "framing": "Furniture, shears and shoe contours are complete. The image has narrow upper and lower clearance.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-042",
+      "name": "One More Time From the Top",
+      "file": "redesign/katas/art/ddb-kat-core-042__art-v2.png",
+      "rawSha256": "97004ccb2fb0088333d291daa96889948f9cd6badd0f52258cbc1310375dc5a0",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-042__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-042__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-042__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "bboxAtLeast16": [
+          35,
+          6,
+          1444,
+          1073
+        ],
+        "bboxAtLeast200": [
+          36,
+          7,
+          1443,
+          1071
+        ]
+      },
+      "findings": {
+        "anatomy": "The lifted cue has a closed grip. The lowered hand rests palm-down on the visible folder without disappearing into the table.",
+        "styleAndCast": "Bob, podium and stacked paper keep the rehearsal motif in ordinary office materials. No written notation appears.",
+        "framing": "Native right-edge detail confirms a complete tabletop corner and leg with a narrow clearance.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-046",
+      "name": "Provisional Equipment Seminar",
+      "file": "redesign/katas/art/ddb-kat-core-046__art-v2.png",
+      "rawSha256": "8d37ccbc1bc2d1002559069bd4a72aaaf79b6a166daa3e6627d9c3c3e929fe02",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-046__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-046__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-046__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          25,
+          0,
+          1420,
+          1086
+        ],
+        "bboxAtLeast16": [
+          333,
+          3,
+          1093,
+          1086
+        ],
+        "bboxAtLeast200": [
+          335,
+          5,
+          1092,
+          1085
+        ]
+      },
+      "findings": {
+        "anatomy": "Native detail shows both connected wrists, opposing thumbs and foreshortened curled fingers in the two open palms.",
+        "styleAndCast": "Solo Bob wearing the small teal head device, with two free-floating physical sheets separated from both hands.",
+        "framing": "The gadget and both soles remain visible, though the raw upper and lower borders are particularly tight.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-047",
+      "name": "Recovery Stance: Desk Duty",
+      "file": "redesign/katas/art/ddb-kat-core-047__art-v2.png",
+      "rawSha256": "cf911481384612180013ae1b7cb7f4d9121096946c0c94db5a56c13b99c9ab20",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-047__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-047__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1445,
+          1086
+        ],
+        "bboxAtLeast16": [
+          210,
+          7,
+          1290,
+          1079
+        ],
+        "bboxAtLeast200": [
+          211,
+          9,
+          1284,
+          1078
+        ]
+      },
+      "findings": {
+        "anatomy": "Both resting wrists, knees and shoe tips are identifiable. The separate red mitt has a readable cuff and thumb silhouette.",
+        "styleAndCast": "Bob remains the sole actor. The teal chair and small stool with one sheet carry the desk-duty scene.",
+        "framing": "Chair casters, stool and mounted peg stay inside the cutout. Dark ground contact stays local to the separate props.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-049",
+      "name": "Saifa: Unpick the Binder",
+      "file": "redesign/katas/art/ddb-kat-core-049__art-v2.png",
+      "rawSha256": "72ecc3a457b898a54297ed8006cb78a39e006a7040758364ed83db85f023d750",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-049__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-049__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-049__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          20,
+          1412,
+          1071
+        ],
+        "bboxAtLeast16": [
+          91,
+          23,
+          1349,
+          1064
+        ],
+        "bboxAtLeast200": [
+          92,
+          24,
+          1348,
+          1063
+        ]
+      },
+      "findings": {
+        "anatomy": "Native detail confirms the index-and-thumb contact on the brass ring and a clear negative-space hole. The other hand grips the folder.",
+        "styleAndCast": "Only Bob and the limbless square dummy appear. The opened chest sheet stays attached to one ring while the accordion plates remain distinct.",
+        "framing": "The folder, released panel, tray and complete dummy base have clear visual separation.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-052",
+      "name": "Second-Cup Centering",
+      "file": "redesign/katas/art/ddb-kat-core-052__art-v2.png",
+      "rawSha256": "158ff31f87525502cd85f9bf86ef27826f387965da03826f07dde3907cabf1f7",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-052__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-052__light-dark.png",
+        "nativeDetail": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-052__native-detail.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "bboxAtLeast16": [
+          146,
+          5,
+          1382,
+          1054
+        ],
+        "bboxAtLeast200": [
+          148,
+          7,
+          1370,
+          1048
+        ]
+      },
+      "findings": {
+        "anatomy": "Native detail confirms connected wrist, thumb and folded fingers around the mug handle. The drip stays under the cup.",
+        "styleAndCast": "Solo Bob handles two distinct cream mugs. The curling cardstock and tinted coffee drop are crisp physical effects.",
+        "framing": "Feet, target legs and both sheets fit. The ascending curl runs near the top but has a complete tip.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-054",
+      "name": "Seisan: Count the Bruises",
+      "file": "redesign/katas/art/ddb-kat-core-054__art-v2.png",
+      "rawSha256": "0bd97a471800c6a6ba4c318b4cbd5fd8eb717731e27fca377d20aad7146a16d3",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-054__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-054__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1428,
+          1086
+        ],
+        "bboxAtLeast16": [
+          288,
+          5,
+          1107,
+          1084
+        ],
+        "bboxAtLeast200": [
+          290,
+          7,
+          1106,
+          1083
+        ]
+      },
+      "findings": {
+        "anatomy": "One connected hand points at a dented pad. The other pinches the abacus with the thumb and index separate.",
+        "styleAndCast": "Bob\u2019s auburn hair, brows and gi match the reference. Folded felt pads and brass beads communicate the count.",
+        "framing": "Narrow top and bottom whitespace. The outlined shoes, pads and plain loose sheets remain intact.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-059",
+      "name": "Three-Receipt Rhythm",
+      "file": "redesign/katas/art/ddb-kat-core-059__art-v2.png",
+      "rawSha256": "a6f0b84f597f8e028590b91bcb7a88a1f8efd6cb4a952512003d11e310db284e",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-059__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-059__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1434,
+          1086
+        ],
+        "bboxAtLeast16": [
+          94,
+          6,
+          1334,
+          1079
+        ],
+        "bboxAtLeast200": [
+          95,
+          8,
+          1332,
+          1078
+        ]
+      },
+      "findings": {
+        "anatomy": "The bare hand wraps the rolled page. The other arm joins the worn red pad at the wrist.",
+        "styleAndCast": "Solo Bob works the printer with distinct padded mitt, rolled paper and clipped blank wrapper. The three paper strips remain separate.",
+        "framing": "Both feet and every hinged stand leg are contained. Each pale receipt remains legible on navy.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-061",
+      "name": "Weapon Familiarization: Appendix B",
+      "file": "redesign/katas/art/ddb-kat-core-061__art-v2.png",
+      "rawSha256": "8f8215d480b51d2f338447287d2b7aa1fb584cfaaac0129ca4bae4cbc89d50de",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-061__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-core-061__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          0,
+          1448,
+          1086
+        ],
+        "bboxAtLeast16": [
+          245,
+          6,
+          1223,
+          1079
+        ],
+        "bboxAtLeast200": [
+          246,
+          7,
+          1222,
+          1077
+        ]
+      },
+      "findings": {
+        "anatomy": "The tool has a distinct three-finger wrap with the thumb at its side. The other hand holds the folded paper with a clear wrist.",
+        "styleAndCast": "Bob\u2019s folding manual, padded navy handle and pocket organizer remain in the approved construction.",
+        "framing": "The raised paper, ruler-shaped tool, folder holder and shoes are contained, with quiet negative space around their edges.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-003",
+      "name": "Carpet Shuffle",
+      "file": "redesign/katas/art/ddb-kat-ppr-003__art-v2.png",
+      "rawSha256": "7eba5e0a4bc068c8cb73f41d1846e0f64f40f87c29750e94b4d45c0defbec6de",
+      "status": "pass",
+      "visuallyInspected": true,
+      "proof": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-ppr-003__light-dark.png",
+      "proofs": {
+        "pair": "redesign/art-production/reviews/resumed-selected-art-kata/proofs/ddb-kat-ppr-003__light-dark.png"
+      },
+      "nativeAlphaEvidence": {
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "bboxAnyAlpha": [
+          0,
+          9,
+          1447,
+          1086
+        ],
+        "bboxAtLeast16": [
+          9,
+          22,
+          1395,
+          1084
+        ],
+        "bboxAtLeast200": [
+          16,
+          24,
+          1384,
+          1075
+        ]
+      },
+      "findings": {
+        "anatomy": "Both hands read as connected extended and guarding palms. The shown socked feet land on the carpet cleanly.",
+        "styleAndCast": "Bob and the limb-free training target are the only actors. The pad, puddle and folded attack papers are separate physical objects.",
+        "framing": "The shoes, carpet edge, trays and dummy base stay entirely within the cutout.",
+        "alpha": "Actual light and dark composites show local contact shadows and clear transparent spaces around the separated artwork."
+      }
+    }
+  ]
+}

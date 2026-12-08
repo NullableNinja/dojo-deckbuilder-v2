@@ -8,6 +8,9 @@
   "prompt": "Use case: precise-object-edit. Narrow reference-preserving correction of the supplied approved existing Paper-Fu artwork. Remove ONLY the broad teal felt display floor beneath the stationery. Preserve the exact blank form pad and manila backing, brass handle, navy/brass stamp, little separate dark tray with curling gray page, all positions/scales/materials and local contact shadows. No new faces, limbs, objects, text or labels. Preserve genuine transparency. Keep entire scene and all props inside a landscape4:3 canvas with clear margins. No added frame, UI, text, glossy plastic or style reinterpretation. Keep original intact cut-paper/felt construction.",
   "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a2231f-6920-7243-aadd-628abe4ade44\\exec-098d6b16-4cc5-45e3-8e41-30b365b4a27f.png",
   "generator": "Included image_gen; approved cast/material references",
-  "inspection": "Pending independent visual review",
-  "scope": "Card art only. No mechanics, costs, wording or engine changes."
+  "inspection": "Pass: Independent visual review. Broad teal display floor removed; blank form pad/manila backing, brass handle, navy/brass stamp and separate tray/curling gray sheet preserved. No actor, hand, face or unrelated prop introduced. Exact original stationery construction, restrained grain and muted material palette remain. Clean exterior on both themes; small shadows belong to the pad/stamp/tray rather than a false stage. Complete backing, paper corners, stamp and tray, including upper handle.",
+  "scope": "Card art only. No mechanics, costs, wording or engine changes.",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-02/proofs-final-parent-rechecks/ddb-con-ppr-003__art-v2-pair.png",
+  "independentReview": "redesign/art-production/reviews/recovery-card-art-09/carry-forward-results.json#DDB-CON-PPR-003",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
 }

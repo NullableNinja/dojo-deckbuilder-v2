@@ -5,7 +5,7 @@
   "file": "ddb-rit-core-009__art-v3.png",
   "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a25228-5466-79b0-a14c-926fd0f8ede4\\exec-2c631232-ae50-4757-8a9f-858fd94d8632.png",
   "generator": "Included image_gen",
-  "inspection": "Pending independent review",
+  "inspection": "Pass: Independent visual review. Corrected prop-only assembly has coherent lectern hinge, funnel/ramp and receiving tray; no humanoid anatomy remains. Unwanted full Form from held v2 is replaced by one blue guard sheet/panel with an integral folded corner. Layered teal/ivory/rust/navy paper construction retained; no face or limbs. Clear actual air outside lectern, ramp and tray on both themes; shadows remain within physical construction, no figure-shaped residue. Entire open lectern, blue sheet in transit, ramp edges and lower tray complete with margins. Single physical guard sheet restores requested prop-only scene; muted paper palette/relief readable on light and dark without text or UI.",
   "prompt": "Use case: precise-object-edit. Edit ONLY the supplied RIT009v2 raw target. Remove the ENTIRE faceless humanoid Form (head, body, arms, hands, legs and feet) and its actor-specific shadows. Replace it with exactly ONE plain blue/slate-gray rectangular guard FORM: a thin blank cut-paper SHEET/PANEL in transit down the SAME existing angled funnel toward the SAME bottom tray. A single small folded corner is permitted to show it is one paper sheet; absolutely no face, eyes, limbs, body, mannequin, person, doll, character or human-shaped silhouette. Keep ONE sheet, do not duplicate it at lectern and tray. Restore the original empty physical ramp surface where the figure was. PRESERVE the target's lectern, open hinged top, banner/front, brass hinges, funnel angle and pose, tray, framing, muted paper/felt materials, layered folds, LOCAL contact shadows and existing clean transparent alpha. Change only the reference-contaminated humanoid into the requested blue paper guard panel. No scene redesign, new props, letters, symbols, UI, background, floor, haze or glow. Genuine transparent alpha; preserve original 4:3 composition. Reviewer03 exact repair request: Remove full humanoid Form and render the single blue guard form as a paper sheet/panel in transit, preserving lectern, funnel, tray, material and alpha.",
   "references": [
     "redesign/full-library/art/ddb-rit-core-009__art-v2.png"
@@ -25,5 +25,8 @@
   "rawMaster": true,
   "alphaPolicy": "Generated with transparent_background:true; copied raw bytes and alpha preserved. No normalization.",
   "scope": "Versioned raw repair candidate only; no source/sidecar overwrite, registry selection, mechanics or Git operation.",
-  "sha256": "10EE617CC5A193D7A602680AF96D6570E7E88AFDAFC544EE5B985F3D6951675B"
+  "sha256": "10EE617CC5A193D7A602680AF96D6570E7E88AFDAFC544EE5B985F3D6951675B",
+  "inspectionProof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-009__art-v3--10ee617cc5a1-pair.png",
+  "independentReview": "redesign/art-production/reviews/new-cards-03/results.json#DDB-RIT-CORE-009",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
 }
