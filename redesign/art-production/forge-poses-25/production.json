@@ -1,9 +1,9 @@
 {
-  "status": "28/100 planned pose IDs have saved candidates; 29 raw versions retained",
+  "status": "Stopped for handoff. 28/100 pose IDs have saved candidates and 15 have an independent pass.",
   "generated": 28,
   "target": 100,
   "pilotTarget": 12,
-  "reviewStatus": "Independent review proceeds alongside generation",
+  "reviewStatus": "15 pose IDs independently passed at their recorded hashes. 1 held raw version(s).",
   "entries": [
     {
       "id": "ILL-ALICE--palm-heel-high",
@@ -17,7 +17,7 @@
         1448,
         1086
       ],
-      "reviewStatus": "Pending independent review",
+      "reviewStatus": "Independent pass",
       "proofs": {
         "light": "redesign/art-production/forge-poses-25/proofs/alice--palm-heel-high-v1--042b38a1f475-light.png",
         "dark": "redesign/art-production/forge-poses-25/proofs/alice--palm-heel-high-v1--042b38a1f475-dark.png",
@@ -39,7 +39,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/alice--palm-heel-high-v1--042b38a1f475-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/alice--palm-heel-high-v1--042b38a1f475-pair.png"
           },
-          "reviewStatus": "Pending independent review"
+          "reviewStatus": "Independent pass",
+          "independentReview": {
+            "result": "pass",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": null
+          }
         }
       ]
     },
@@ -55,7 +61,7 @@
         1448,
         1086
       ],
-      "reviewStatus": "Pending independent review",
+      "reviewStatus": "Independent pass",
       "proofs": {
         "light": "redesign/art-production/forge-poses-25/proofs/alice--elbow-horizontal-v1--0f8d54712e57-light.png",
         "dark": "redesign/art-production/forge-poses-25/proofs/alice--elbow-horizontal-v1--0f8d54712e57-dark.png",
@@ -77,7 +83,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/alice--elbow-horizontal-v1--0f8d54712e57-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/alice--elbow-horizontal-v1--0f8d54712e57-pair.png"
           },
-          "reviewStatus": "Pending independent review"
+          "reviewStatus": "Independent pass",
+          "independentReview": {
+            "result": "pass",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": null
+          }
         }
       ]
     },
@@ -93,7 +105,7 @@
         1448,
         1086
       ],
-      "reviewStatus": "Pending independent review",
+      "reviewStatus": "Independent pass",
       "proofs": {
         "light": "redesign/art-production/forge-poses-25/proofs/alice--knee-strike-v1--3fe467175f4b-light.png",
         "dark": "redesign/art-production/forge-poses-25/proofs/alice--knee-strike-v1--3fe467175f4b-dark.png",
@@ -115,7 +127,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/alice--knee-strike-v1--3fe467175f4b-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/alice--knee-strike-v1--3fe467175f4b-pair.png"
           },
-          "reviewStatus": "Pending independent review"
+          "reviewStatus": "Independent pass",
+          "independentReview": {
+            "result": "pass",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": null
+          }
         }
       ]
     },
@@ -137,7 +155,7 @@
         "dark": "redesign/art-production/forge-poses-25/proofs/alice--hammerfist-down-v1--6ac2a6024668-dark.png",
         "pair": "redesign/art-production/forge-poses-25/proofs/alice--hammerfist-down-v1--6ac2a6024668-pair.png"
       },
-      "reviewStatus": "Pending independent review",
+      "reviewStatus": "Independent pass",
       "candidates": [
         {
           "version": 1,
@@ -153,7 +171,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/alice--hammerfist-down-v1--6ac2a6024668-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/alice--hammerfist-down-v1--6ac2a6024668-pair.png"
           },
-          "reviewStatus": "Pending independent review",
+          "reviewStatus": "Independent pass",
+          "independentReview": {
+            "result": "pass",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/additional-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": null
+          },
           "proposedRegistration": {
             "exportCanvas": [
               1536,
@@ -429,153 +453,170 @@
       "actor": "alice",
       "pose": "elbow-rising",
       "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-rising-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--elbow-rear",
       "actor": "alice",
       "pose": "elbow-rear",
       "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-rear-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--roundhouse-mid",
       "actor": "alice",
       "pose": "roundhouse-mid",
       "file": "redesign/art-production/forge-poses-25/raw/alice--roundhouse-mid-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--back-kick",
       "actor": "alice",
       "pose": "back-kick",
       "file": "redesign/art-production/forge-poses-25/raw/alice--back-kick-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--shin-check",
       "actor": "alice",
       "pose": "shin-check",
       "file": "redesign/art-production/forge-poses-25/raw/alice--shin-check-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--heel-drop",
       "actor": "alice",
       "pose": "heel-drop",
       "file": "redesign/art-production/forge-poses-25/raw/alice--heel-drop-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--side-kick-chamber",
       "actor": "alice",
       "pose": "side-kick-chamber",
       "file": "redesign/art-production/forge-poses-25/raw/alice--side-kick-chamber-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--parry-outside",
       "actor": "alice",
       "pose": "parry-outside",
       "file": "redesign/art-production/forge-poses-25/raw/alice--parry-outside-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--parry-inside",
       "actor": "alice",
       "pose": "parry-inside",
       "file": "redesign/art-production/forge-poses-25/raw/alice--parry-inside-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--duck-weave",
       "actor": "alice",
       "pose": "duck-weave",
       "file": "redesign/art-production/forge-poses-25/raw/alice--duck-weave-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--sidestep-guard",
       "actor": "alice",
       "pose": "sidestep-guard",
       "file": "redesign/art-production/forge-poses-25/raw/alice--sidestep-guard-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--pivot-rear-guard",
       "actor": "alice",
       "pose": "pivot-rear-guard",
       "file": "redesign/art-production/forge-poses-25/raw/alice--pivot-rear-guard-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--shoulder-check",
       "actor": "alice",
       "pose": "shoulder-check",
       "file": "redesign/art-production/forge-poses-25/raw/alice--shoulder-check-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--roll-tuck",
       "actor": "alice",
       "pose": "roll-tuck",
       "file": "redesign/art-production/forge-poses-25/raw/alice--roll-tuck-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--seated-guard",
       "actor": "alice",
       "pose": "seated-guard",
       "file": "redesign/art-production/forge-poses-25/raw/alice--seated-guard-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--standing-salute",
       "actor": "alice",
       "pose": "standing-salute",
       "file": "redesign/art-production/forge-poses-25/raw/alice--standing-salute-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-ALICE--hands-on-hips",
       "actor": "alice",
       "pose": "hands-on-hips",
       "file": "redesign/art-production/forge-poses-25/raw/alice--hands-on-hips-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--palm-heel-high",
@@ -589,7 +630,7 @@
         1448,
         1086
       ],
-      "reviewStatus": "Pending independent review",
+      "reviewStatus": "Independent pass",
       "proofs": {
         "light": "redesign/art-production/forge-poses-25/proofs/bob--palm-heel-high-v1--1d72f705434e-light.png",
         "dark": "redesign/art-production/forge-poses-25/proofs/bob--palm-heel-high-v1--1d72f705434e-dark.png",
@@ -611,7 +652,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/bob--palm-heel-high-v1--1d72f705434e-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/bob--palm-heel-high-v1--1d72f705434e-pair.png"
           },
-          "reviewStatus": "Pending independent review"
+          "reviewStatus": "Independent pass",
+          "independentReview": {
+            "result": "pass",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": null
+          }
         }
       ]
     },
@@ -649,7 +696,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/bob--elbow-horizontal-v1--29890cfab340-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/bob--elbow-horizontal-v1--29890cfab340-pair.png"
           },
-          "reviewStatus": "Pending independent review"
+          "reviewStatus": "Independent hold",
+          "independentReview": {
+            "result": "hold",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": "Reference-preserving anatomy-only edit of bob--elbow-horizontal-v1.png. Keep the exact old-Bob angular face, swept hair, adult broad build, costume, outward elbow strike, stance, palette, folds, lighting, alpha and margins. Correct ONLY the lower open guard hand resting over the abdomen: show four naturally proportioned long fingers plus the existing correctly placed thumb, with a credible small-finger contour and neutral wrist. Do not enlarge the hand, add a second hand, change the striking fist, add Alice, alter the pose or restyle Bob. Use old002 and confirmed007 as dominant Bob identity references and Bob-only old Forge punch-high as supporting comparison. Save a higher version and request fresh exact-hash independent light/dark review."
+          }
         },
         {
           "version": 2,
@@ -704,7 +757,7 @@
         1448,
         1086
       ],
-      "reviewStatus": "Pending independent review",
+      "reviewStatus": "Independent pass",
       "proofs": {
         "light": "redesign/art-production/forge-poses-25/proofs/bob--knee-strike-v1--95569fd74073-light.png",
         "dark": "redesign/art-production/forge-poses-25/proofs/bob--knee-strike-v1--95569fd74073-dark.png",
@@ -726,7 +779,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/bob--knee-strike-v1--95569fd74073-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/bob--knee-strike-v1--95569fd74073-pair.png"
           },
-          "reviewStatus": "Pending independent review"
+          "reviewStatus": "Independent pass",
+          "independentReview": {
+            "result": "pass",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": null
+          }
         }
       ]
     },
@@ -748,7 +807,7 @@
         "dark": "redesign/art-production/forge-poses-25/proofs/bob--hammerfist-down-v1--528e69db79f4-dark.png",
         "pair": "redesign/art-production/forge-poses-25/proofs/bob--hammerfist-down-v1--528e69db79f4-pair.png"
       },
-      "reviewStatus": "Pending independent review",
+      "reviewStatus": "Independent pass",
       "candidates": [
         {
           "version": 1,
@@ -764,7 +823,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/bob--hammerfist-down-v1--528e69db79f4-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/bob--hammerfist-down-v1--528e69db79f4-pair.png"
           },
-          "reviewStatus": "Pending independent review",
+          "reviewStatus": "Independent pass",
+          "independentReview": {
+            "result": "pass",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/additional-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": null
+          },
           "proposedRegistration": {
             "exportCanvas": [
               1536,
@@ -979,18 +1044,20 @@
       "actor": "bob",
       "pose": "double-palm-push",
       "file": "redesign/art-production/forge-poses-25/raw/bob--double-palm-push-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--elbow-rising",
       "actor": "bob",
       "pose": "elbow-rising",
       "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-rising-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--elbow-rear",
@@ -1058,135 +1125,150 @@
       "actor": "bob",
       "pose": "roundhouse-mid",
       "file": "redesign/art-production/forge-poses-25/raw/bob--roundhouse-mid-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--back-kick",
       "actor": "bob",
       "pose": "back-kick",
       "file": "redesign/art-production/forge-poses-25/raw/bob--back-kick-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--shin-check",
       "actor": "bob",
       "pose": "shin-check",
       "file": "redesign/art-production/forge-poses-25/raw/bob--shin-check-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--heel-drop",
       "actor": "bob",
       "pose": "heel-drop",
       "file": "redesign/art-production/forge-poses-25/raw/bob--heel-drop-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--side-kick-chamber",
       "actor": "bob",
       "pose": "side-kick-chamber",
       "file": "redesign/art-production/forge-poses-25/raw/bob--side-kick-chamber-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--parry-outside",
       "actor": "bob",
       "pose": "parry-outside",
       "file": "redesign/art-production/forge-poses-25/raw/bob--parry-outside-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--parry-inside",
       "actor": "bob",
       "pose": "parry-inside",
       "file": "redesign/art-production/forge-poses-25/raw/bob--parry-inside-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--duck-weave",
       "actor": "bob",
       "pose": "duck-weave",
       "file": "redesign/art-production/forge-poses-25/raw/bob--duck-weave-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--sidestep-guard",
       "actor": "bob",
       "pose": "sidestep-guard",
       "file": "redesign/art-production/forge-poses-25/raw/bob--sidestep-guard-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--pivot-rear-guard",
       "actor": "bob",
       "pose": "pivot-rear-guard",
       "file": "redesign/art-production/forge-poses-25/raw/bob--pivot-rear-guard-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--shoulder-check",
       "actor": "bob",
       "pose": "shoulder-check",
       "file": "redesign/art-production/forge-poses-25/raw/bob--shoulder-check-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--roll-tuck",
       "actor": "bob",
       "pose": "roll-tuck",
       "file": "redesign/art-production/forge-poses-25/raw/bob--roll-tuck-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--seated-guard",
       "actor": "bob",
       "pose": "seated-guard",
       "file": "redesign/art-production/forge-poses-25/raw/bob--seated-guard-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--standing-salute",
       "actor": "bob",
       "pose": "standing-salute",
       "file": "redesign/art-production/forge-poses-25/raw/bob--standing-salute-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-BOB--hands-on-hips",
       "actor": "bob",
       "pose": "hands-on-hips",
       "file": "redesign/art-production/forge-poses-25/raw/bob--hands-on-hips-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--palm-heel-high",
@@ -1200,7 +1282,7 @@
         1448,
         1086
       ],
-      "reviewStatus": "Pending independent review",
+      "reviewStatus": "Independent pass",
       "proofs": {
         "light": "redesign/art-production/forge-poses-25/proofs/form--palm-heel-high-v1--53fb0088ec8d-light.png",
         "dark": "redesign/art-production/forge-poses-25/proofs/form--palm-heel-high-v1--53fb0088ec8d-dark.png",
@@ -1222,7 +1304,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/form--palm-heel-high-v1--53fb0088ec8d-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/form--palm-heel-high-v1--53fb0088ec8d-pair.png"
           },
-          "reviewStatus": "Pending independent review"
+          "reviewStatus": "Independent pass",
+          "independentReview": {
+            "result": "pass",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": null
+          }
         }
       ]
     },
@@ -1238,7 +1326,7 @@
         1448,
         1086
       ],
-      "reviewStatus": "Pending independent review",
+      "reviewStatus": "Independent pass",
       "proofs": {
         "light": "redesign/art-production/forge-poses-25/proofs/form--elbow-horizontal-v1--c10de594bf41-light.png",
         "dark": "redesign/art-production/forge-poses-25/proofs/form--elbow-horizontal-v1--c10de594bf41-dark.png",
@@ -1260,7 +1348,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/form--elbow-horizontal-v1--c10de594bf41-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/form--elbow-horizontal-v1--c10de594bf41-pair.png"
           },
-          "reviewStatus": "Pending independent review"
+          "reviewStatus": "Independent pass",
+          "independentReview": {
+            "result": "pass",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": null
+          }
         }
       ]
     },
@@ -1276,7 +1370,7 @@
         1448,
         1086
       ],
-      "reviewStatus": "Pending independent review",
+      "reviewStatus": "Independent pass",
       "proofs": {
         "light": "redesign/art-production/forge-poses-25/proofs/form--knee-strike-v1--2231757227f5-light.png",
         "dark": "redesign/art-production/forge-poses-25/proofs/form--knee-strike-v1--2231757227f5-dark.png",
@@ -1298,7 +1392,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/form--knee-strike-v1--2231757227f5-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/form--knee-strike-v1--2231757227f5-pair.png"
           },
-          "reviewStatus": "Pending independent review"
+          "reviewStatus": "Independent pass",
+          "independentReview": {
+            "result": "pass",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": null
+          }
         }
       ]
     },
@@ -1320,7 +1420,7 @@
         "dark": "redesign/art-production/forge-poses-25/proofs/form--hammerfist-down-v1--fa1da19d1388-dark.png",
         "pair": "redesign/art-production/forge-poses-25/proofs/form--hammerfist-down-v1--fa1da19d1388-pair.png"
       },
-      "reviewStatus": "Pending independent review",
+      "reviewStatus": "Independent pass",
       "candidates": [
         {
           "version": 1,
@@ -1336,7 +1436,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/form--hammerfist-down-v1--fa1da19d1388-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/form--hammerfist-down-v1--fa1da19d1388-pair.png"
           },
-          "reviewStatus": "Pending independent review",
+          "reviewStatus": "Independent pass",
+          "independentReview": {
+            "result": "pass",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/additional-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": null
+          },
           "proposedRegistration": {
             "exportCanvas": [
               1536,
@@ -1368,189 +1474,210 @@
       "actor": "form",
       "pose": "backfist-outward",
       "file": "redesign/art-production/forge-poses-25/raw/form--backfist-outward-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--hook-body",
       "actor": "form",
       "pose": "hook-body",
       "file": "redesign/art-production/forge-poses-25/raw/form--hook-body-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--knifehand-out",
       "actor": "form",
       "pose": "knifehand-out",
       "file": "redesign/art-production/forge-poses-25/raw/form--knifehand-out-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--double-palm-push",
       "actor": "form",
       "pose": "double-palm-push",
       "file": "redesign/art-production/forge-poses-25/raw/form--double-palm-push-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--elbow-rising",
       "actor": "form",
       "pose": "elbow-rising",
       "file": "redesign/art-production/forge-poses-25/raw/form--elbow-rising-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--elbow-rear",
       "actor": "form",
       "pose": "elbow-rear",
       "file": "redesign/art-production/forge-poses-25/raw/form--elbow-rear-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--roundhouse-mid",
       "actor": "form",
       "pose": "roundhouse-mid",
       "file": "redesign/art-production/forge-poses-25/raw/form--roundhouse-mid-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--back-kick",
       "actor": "form",
       "pose": "back-kick",
       "file": "redesign/art-production/forge-poses-25/raw/form--back-kick-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--shin-check",
       "actor": "form",
       "pose": "shin-check",
       "file": "redesign/art-production/forge-poses-25/raw/form--shin-check-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--heel-drop",
       "actor": "form",
       "pose": "heel-drop",
       "file": "redesign/art-production/forge-poses-25/raw/form--heel-drop-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--side-kick-chamber",
       "actor": "form",
       "pose": "side-kick-chamber",
       "file": "redesign/art-production/forge-poses-25/raw/form--side-kick-chamber-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--parry-outside",
       "actor": "form",
       "pose": "parry-outside",
       "file": "redesign/art-production/forge-poses-25/raw/form--parry-outside-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--parry-inside",
       "actor": "form",
       "pose": "parry-inside",
       "file": "redesign/art-production/forge-poses-25/raw/form--parry-inside-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--duck-weave",
       "actor": "form",
       "pose": "duck-weave",
       "file": "redesign/art-production/forge-poses-25/raw/form--duck-weave-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--sidestep-guard",
       "actor": "form",
       "pose": "sidestep-guard",
       "file": "redesign/art-production/forge-poses-25/raw/form--sidestep-guard-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--pivot-rear-guard",
       "actor": "form",
       "pose": "pivot-rear-guard",
       "file": "redesign/art-production/forge-poses-25/raw/form--pivot-rear-guard-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--shoulder-check",
       "actor": "form",
       "pose": "shoulder-check",
       "file": "redesign/art-production/forge-poses-25/raw/form--shoulder-check-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--roll-tuck",
       "actor": "form",
       "pose": "roll-tuck",
       "file": "redesign/art-production/forge-poses-25/raw/form--roll-tuck-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--seated-guard",
       "actor": "form",
       "pose": "seated-guard",
       "file": "redesign/art-production/forge-poses-25/raw/form--seated-guard-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--standing-salute",
       "actor": "form",
       "pose": "standing-salute",
       "file": "redesign/art-production/forge-poses-25/raw/form--standing-salute-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-FORM--hands-on-hips",
       "actor": "form",
       "pose": "hands-on-hips",
       "file": "redesign/art-production/forge-poses-25/raw/form--hands-on-hips-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--torsion-quarter",
@@ -1564,7 +1691,7 @@
         1448,
         1086
       ],
-      "reviewStatus": "Pending independent review",
+      "reviewStatus": "Independent pass",
       "proofs": {
         "light": "redesign/art-production/forge-poses-25/proofs/dummy--torsion-quarter-v1--dd7bde1b3995-light.png",
         "dark": "redesign/art-production/forge-poses-25/proofs/dummy--torsion-quarter-v1--dd7bde1b3995-dark.png",
@@ -1586,7 +1713,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/dummy--torsion-quarter-v1--dd7bde1b3995-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/dummy--torsion-quarter-v1--dd7bde1b3995-pair.png"
           },
-          "reviewStatus": "Pending independent review"
+          "reviewStatus": "Independent pass",
+          "independentReview": {
+            "result": "pass",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": null
+          }
         }
       ]
     },
@@ -1602,7 +1735,7 @@
         1448,
         1086
       ],
-      "reviewStatus": "Pending independent review",
+      "reviewStatus": "Independent pass",
       "proofs": {
         "light": "redesign/art-production/forge-poses-25/proofs/dummy--accordion-extended-v1--8fb741bd02d5-light.png",
         "dark": "redesign/art-production/forge-poses-25/proofs/dummy--accordion-extended-v1--8fb741bd02d5-dark.png",
@@ -1624,7 +1757,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/dummy--accordion-extended-v1--8fb741bd02d5-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/dummy--accordion-extended-v1--8fb741bd02d5-pair.png"
           },
-          "reviewStatus": "Pending independent review"
+          "reviewStatus": "Independent pass",
+          "independentReview": {
+            "result": "pass",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": null
+          }
         }
       ]
     },
@@ -1640,7 +1779,7 @@
         1448,
         1086
       ],
-      "reviewStatus": "Pending independent review",
+      "reviewStatus": "Independent pass",
       "proofs": {
         "light": "redesign/art-production/forge-poses-25/proofs/dummy--lateral-shear-v1--ec23a876226b-light.png",
         "dark": "redesign/art-production/forge-poses-25/proofs/dummy--lateral-shear-v1--ec23a876226b-dark.png",
@@ -1662,7 +1801,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/dummy--lateral-shear-v1--ec23a876226b-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/dummy--lateral-shear-v1--ec23a876226b-pair.png"
           },
-          "reviewStatus": "Pending independent review"
+          "reviewStatus": "Independent pass",
+          "independentReview": {
+            "result": "pass",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": null
+          }
         }
       ]
     },
@@ -1684,7 +1829,7 @@
         "dark": "redesign/art-production/forge-poses-25/proofs/dummy--uniform-squash-v1--87e72cf2ac8f-dark.png",
         "pair": "redesign/art-production/forge-poses-25/proofs/dummy--uniform-squash-v1--87e72cf2ac8f-pair.png"
       },
-      "reviewStatus": "Pending independent review",
+      "reviewStatus": "Independent pass",
       "candidates": [
         {
           "version": 1,
@@ -1700,7 +1845,13 @@
             "dark": "redesign/art-production/forge-poses-25/proofs/dummy--uniform-squash-v1--87e72cf2ac8f-dark.png",
             "pair": "redesign/art-production/forge-poses-25/proofs/dummy--uniform-squash-v1--87e72cf2ac8f-pair.png"
           },
-          "reviewStatus": "Pending independent review",
+          "reviewStatus": "Independent pass",
+          "independentReview": {
+            "result": "pass",
+            "evidence": "redesign/art-production/reviews/forge-extra-08/additional-verdicts.json",
+            "reviewer": "independent reviewer03",
+            "correctionGuidance": null
+          },
           "proposedRegistration": {
             "exportCanvas": [
               1536,
@@ -1915,18 +2066,20 @@
       "actor": "dummy",
       "pose": "head-roll-tilt",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--head-roll-tilt-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--head-corner-buckle",
       "actor": "dummy",
       "pose": "head-corner-buckle",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--head-corner-buckle-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--head-sheets-fan",
@@ -1994,139 +2147,154 @@
       "actor": "dummy",
       "pose": "torso-corkscrew",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--torso-corkscrew-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--torso-v-fold",
       "actor": "dummy",
       "pose": "torso-v-fold",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--torso-v-fold-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--base-corner-rock",
       "actor": "dummy",
       "pose": "base-corner-rock",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--base-corner-rock-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--rebound-overshoot",
       "actor": "dummy",
       "pose": "rebound-overshoot",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--rebound-overshoot-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--fallen-face-up",
       "actor": "dummy",
       "pose": "fallen-face-up",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--fallen-face-up-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--fallen-face-down-quarter",
       "actor": "dummy",
       "pose": "fallen-face-down-quarter",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--fallen-face-down-quarter-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--diagonal-tip",
       "actor": "dummy",
       "pose": "diagonal-tip",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--diagonal-tip-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--fold-over-base",
       "actor": "dummy",
       "pose": "fold-over-base",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--fold-over-base-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--hourglass-pleats",
       "actor": "dummy",
       "pose": "hourglass-pleats",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--hourglass-pleats-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--lower-pleat-fan",
       "actor": "dummy",
       "pose": "lower-pleat-fan",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--lower-pleat-fan-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--upper-pleat-slump",
       "actor": "dummy",
       "pose": "upper-pleat-slump",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--upper-pleat-slump-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--folded-flat-sprawl",
       "actor": "dummy",
       "pose": "folded-flat-sprawl",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--folded-flat-sprawl-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--recovery-accordion-push",
       "actor": "dummy",
       "pose": "recovery-accordion-push",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--recovery-accordion-push-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--split-compression",
       "actor": "dummy",
       "pose": "split-compression",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--split-compression-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     },
     {
       "id": "ILL-DUMMY--edge-on-recoil",
       "actor": "dummy",
       "pose": "edge-on-recoil",
       "file": "redesign/art-production/forge-poses-25/raw/dummy--edge-on-recoil-v1.png",
-      "status": "Queued for generation",
+      "status": "No saved candidate",
       "pilot": false,
-      "reviewStatus": "Awaiting candidate"
+      "reviewStatus": "Awaiting candidate",
+      "candidates": []
     }
   ],
   "pilotGenerated": 12,
-  "updatedAt": "2026-12-08T00:00:53.217854+00:00",
+  "updatedAt": "2026-12-08T00:03:11+00:00",
   "producerSelection": "None",
   "preservationAudit": {
     "existing72PngWebpAndGlobalManifestJobsExporterUnchanged": true,
@@ -2134,12 +2302,234 @@
   },
   "reviewIndex": "redesign/art-production/forge-poses-25/pilot-review-index.json",
   "remainingNotGenerated": 72,
-  "reviewGateStatus": "Generation proceeds against established references. Independent review is recorded against each exact raw hash.",
+  "reviewGateStatus": "Paused at user-requested handoff.",
   "candidateVersionCount": 29,
   "generatedByActor": {
     "alice": 8,
     "bob": 8,
     "dummy": 8,
     "form": 4
+  },
+  "handoff": {
+    "capturedAt": "2026-12-08T00:03:11+00:00",
+    "worktree": "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7",
+    "reason": "User requested stop and handoff",
+    "countsByActor": {
+      "alice": {
+        "candidateIds": 8,
+        "candidateVersions": 8,
+        "passedIds": 4,
+        "latestPendingIds": 4,
+        "latestHeldIds": 0,
+        "remaining": 17
+      },
+      "bob": {
+        "candidateIds": 8,
+        "candidateVersions": 9,
+        "passedIds": 3,
+        "latestPendingIds": 5,
+        "latestHeldIds": 0,
+        "remaining": 17
+      },
+      "dummy": {
+        "candidateIds": 8,
+        "candidateVersions": 8,
+        "passedIds": 4,
+        "latestPendingIds": 4,
+        "latestHeldIds": 0,
+        "remaining": 17
+      },
+      "form": {
+        "candidateIds": 4,
+        "candidateVersions": 4,
+        "passedIds": 4,
+        "latestPendingIds": 0,
+        "latestHeldIds": 0,
+        "remaining": 21
+      }
+    },
+    "totals": {
+      "candidateIds": 28,
+      "candidateVersions": 29,
+      "passedIds": 15,
+      "latestPendingIds": 13,
+      "latestHeldIds": 0,
+      "remaining": 72
+    },
+    "exactHashVerdictsByRawVersion": {
+      "pending": 13,
+      "pass": 15,
+      "hold": 1
+    },
+    "missingPoseIdsByActor": {
+      "alice": [
+        "elbow-rising",
+        "elbow-rear",
+        "roundhouse-mid",
+        "back-kick",
+        "shin-check",
+        "heel-drop",
+        "side-kick-chamber",
+        "parry-outside",
+        "parry-inside",
+        "duck-weave",
+        "sidestep-guard",
+        "pivot-rear-guard",
+        "shoulder-check",
+        "roll-tuck",
+        "seated-guard",
+        "standing-salute",
+        "hands-on-hips"
+      ],
+      "bob": [
+        "double-palm-push",
+        "elbow-rising",
+        "roundhouse-mid",
+        "back-kick",
+        "shin-check",
+        "heel-drop",
+        "side-kick-chamber",
+        "parry-outside",
+        "parry-inside",
+        "duck-weave",
+        "sidestep-guard",
+        "pivot-rear-guard",
+        "shoulder-check",
+        "roll-tuck",
+        "seated-guard",
+        "standing-salute",
+        "hands-on-hips"
+      ],
+      "dummy": [
+        "head-roll-tilt",
+        "head-corner-buckle",
+        "torso-corkscrew",
+        "torso-v-fold",
+        "base-corner-rock",
+        "rebound-overshoot",
+        "fallen-face-up",
+        "fallen-face-down-quarter",
+        "diagonal-tip",
+        "fold-over-base",
+        "hourglass-pleats",
+        "lower-pleat-fan",
+        "upper-pleat-slump",
+        "folded-flat-sprawl",
+        "recovery-accordion-push",
+        "split-compression",
+        "edge-on-recoil"
+      ],
+      "form": [
+        "backfist-outward",
+        "hook-body",
+        "knifehand-out",
+        "double-palm-push",
+        "elbow-rising",
+        "elbow-rear",
+        "roundhouse-mid",
+        "back-kick",
+        "shin-check",
+        "heel-drop",
+        "side-kick-chamber",
+        "parry-outside",
+        "parry-inside",
+        "duck-weave",
+        "sidestep-guard",
+        "pivot-rear-guard",
+        "shoulder-check",
+        "roll-tuck",
+        "seated-guard",
+        "standing-salute",
+        "hands-on-hips"
+      ]
+    },
+    "latestVersionsAwaitingIndependentReview": {
+      "alice": [
+        "backfist-outward v1",
+        "hook-body v1",
+        "knifehand-out v1",
+        "double-palm-push v1"
+      ],
+      "bob": [
+        "elbow-horizontal v2",
+        "backfist-outward v1",
+        "hook-body v1",
+        "knifehand-out v1",
+        "elbow-rear v1"
+      ],
+      "dummy": [
+        "upper-zigzag v1",
+        "lower-zigzag v1",
+        "head-nod v1",
+        "head-sheets-fan v1"
+      ],
+      "form": []
+    },
+    "heldVersions": [
+      {
+        "id": "ILL-BOB--elbow-horizontal",
+        "actor": "bob",
+        "pose": "elbow-horizontal",
+        "version": 1,
+        "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.png",
+        "rawSha256": "29890cfab3400a4115f0ab44fb93f9cf923ce8bdcc4a271d19ca046f8ce468f2",
+        "review": {
+          "result": "hold",
+          "evidence": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+          "reviewer": "independent reviewer03",
+          "correctionGuidance": "Reference-preserving anatomy-only edit of bob--elbow-horizontal-v1.png. Keep the exact old-Bob angular face, swept hair, adult broad build, costume, outward elbow strike, stance, palette, folds, lighting, alpha and margins. Correct ONLY the lower open guard hand resting over the abdomen: show four naturally proportioned long fingers plus the existing correctly placed thumb, with a credible small-finger contour and neutral wrist. Do not enlarge the hand, add a second hand, change the striking fist, add Alice, alter the pose or restyle Bob. Use old002 and confirmed007 as dominant Bob identity references and Bob-only old Forge punch-high as supporting comparison. Save a higher version and request fresh exact-hash independent light/dark review."
+        },
+        "newerCandidate": {
+          "version": 2,
+          "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v2.png",
+          "provenance": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v2.json",
+          "rawSha256": "3d578dff1b081c63d4c533c6677b3100bcaecb5a0a08da5363eaf31acb9f161c",
+          "nativeSize": [
+            1448,
+            1086
+          ],
+          "proofs": {
+            "light": "redesign/art-production/forge-poses-25/proofs/bob--elbow-horizontal-v2--3d578dff1b08-light.png",
+            "dark": "redesign/art-production/forge-poses-25/proofs/bob--elbow-horizontal-v2--3d578dff1b08-dark.png",
+            "pair": "redesign/art-production/forge-poses-25/proofs/bob--elbow-horizontal-v2--3d578dff1b08-pair.png"
+          },
+          "reviewStatus": "Pending independent review",
+          "proposedRegistration": {
+            "exportCanvas": [
+              1536,
+              1152
+            ],
+            "fullSourceContainScale": 1,
+            "centerOffset": [
+              44,
+              33
+            ],
+            "expectedVisibleAlphaBounds": [
+              393,
+              50,
+              1126,
+              1110
+            ],
+            "visibleAlphaThreshold": 16,
+            "bottomCenterAnchor": {
+              "x": 0.494466,
+              "y": 0.963542
+            },
+            "exportPending": true
+          }
+        }
+      }
+    ],
+    "independentReviewSources": [
+      "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+      "redesign/art-production/reviews/forge-extra-08/additional-verdicts.json"
+    ],
+    "provenanceOrProofIssues": [],
+    "baseline": {
+      "originalPoseCount": 72,
+      "originalPngAndWebpChecked": 144,
+      "globalForgeFilesChecked": 3,
+      "mismatches": []
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T00:00:08.754827+00:00",
+  "capturedAt": "2026-12-08T00:03:02.875510+00:00",
   "method": "Exact source path and SHA-256. Native RGB proofs use actual white/navy RGBA composites. Previous verdicts retain their earlier evidence and attribution. A draft disagreement remains open until inspected.",
   "activeMissingSlots": {
     "total": 51,
@@ -20,9 +20,9 @@
     "total": 550,
     "exportManifestEntries": 505,
     "verdicts": {
-      "hold": 12,
-      "pass": 398,
-      "pending-independent-review": 99,
+      "hold": 28,
+      "pass": 411,
+      "pending-independent-review": 70,
       "retained-original-portrait": 41
     }
   },
@@ -33,15 +33,15 @@
     "retained-original-portrait": 41
   },
   "initialPendingSelectedSources": {
-    "hold": 4,
-    "needs-detail": 5,
-    "pass": 8,
-    "pending": 94
+    "hold": 20,
+    "needs-detail": 6,
+    "pass": 21,
+    "pending": 64
   },
   "newIndependentVerdicts": {
-    "hold": 7,
-    "needs-detail": 5,
-    "pass": 8
+    "hold": 23,
+    "needs-detail": 6,
+    "pass": 21
   },
   "scopedImageVersions": {
     "total": 228,
@@ -54,10 +54,10 @@
         "pass": 92
       },
       "pending-existing": {
-        "hold": 4,
-        "needs-detail": 5,
-        "pass": 8,
-        "pending": 94
+        "hold": 20,
+        "needs-detail": 6,
+        "pass": 21,
+        "pending": 64
       },
       "selected-source": {
         "hold": 8,
@@ -65,10 +65,10 @@
       }
     },
     "verdicts": {
-      "hold": 16,
-      "needs-detail": 5,
-      "pass": 113,
-      "pending": 94
+      "hold": 32,
+      "needs-detail": 6,
+      "pass": 126,
+      "pending": 64
     }
   },
   "openConflicts": [
@@ -76,7 +76,8 @@
     "DDB-ATK-PPR-002--63b439e139de",
     "DDB-ATK-PPR-004--0df0e6742c7e",
     "DDB-ATK-PPR-010--24f74802648a",
-    "DDB-DEF-CORE-007--27c6372c917d"
+    "DDB-DEF-CORE-007--27c6372c917d",
+    "DDB-DEF-CORE-034--0b6c6e7a5d08"
   ],
   "heldActiveMissing": [
     {
@@ -6898,7 +6899,23 @@
       "jobSource": "redesign/defenses/art/001-art-v1.png",
       "indexedFile": "redesign/defenses/art/001-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-001--80c013255740",
-      "result": "pending"
+      "result": "hold",
+      "finding": "The bottom edge cuts through both fighters’ legs, and the left edge cuts into Alice’s trousers. The central action reads clearly. Alice’s padded glove buckles the front form while Bob grips the stack at the top and lower right. Two staggered reserve sheets remain visible behind it, with matte paper edges and soft layer shadows. The visible cutout edges are clean on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-001--80c013255740-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-01",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-001--80c013255740-light.png",
+          "sha256": "efb80d4ab776ee4e7b350c396d1306305118d97a1646ed9b2d7f5f3b242c2394"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-001--80c013255740-dark.png",
+          "sha256": "230c64e327da41556f5a0038acf6ee4de137989876104dd8b0e6d5194ead299f"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-002",
@@ -6910,7 +6927,23 @@
       "jobSource": "redesign/defenses/art/002-art-v1.png",
       "indexedFile": "redesign/defenses/art/002-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-002--d6a7c5653bc0",
-      "result": "pending"
+      "result": "hold",
+      "finding": "The bottom edge cuts through both fighters’ legs. Alice’s upper hand grips the envelope corner and her lower hand supports its base. Bob’s padded glove sits inside the folded flap, and the single crisp red paper arrow turns back toward his raised shoulder. The faces, matte envelope folds, and clean exterior read on both backgrounds.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-002--d6a7c5653bc0-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-01",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-002--d6a7c5653bc0-light.png",
+          "sha256": "d138a9ed60f977a0a07afbf090876d09dfd3447a36ae10c803690d6188a5e575"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-002--d6a7c5653bc0-dark.png",
+          "sha256": "65203c807bbf1d59dc19b8129f56246c3f62311c7b6c6b346b9c9ffb60aa5c3f"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-003",
@@ -6922,7 +6955,23 @@
       "jobSource": "redesign/defenses/art/003-art-v1.png",
       "indexedFile": "redesign/defenses/art/003-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-003--b635a7905526",
-      "result": "pending"
+      "result": "pass",
+      "finding": "Alice’s low kick meets Bob’s forward thigh as he braces behind the clipboard. The tilted, strapped folder and hip-mounted stapler read as separate props. The abacus shows one bead separated to the right on each of its two rods. Bob’s broad stance and swept paper hair and Alice’s curled bun and teal sleeves match the reference cast. Both figures fit inside the frame with crisp paper impact accents and localized shoe shadows on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-003--b635a7905526-light.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-01",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-003--b635a7905526-light.png",
+          "sha256": "959c5a9a7a224bb62f25f66cf1c1e408d8e22eec09c42c70591594bde9c65521"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-003--b635a7905526-dark.png",
+          "sha256": "23acc36c4b117813a114809da3bcf8096718add932f80d55556124242fecfbc4"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-004",
@@ -6934,7 +6983,24 @@
       "jobSource": "redesign/defenses/art/004-art-v1.png",
       "indexedFile": "redesign/defenses/art/004-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-004--7a01946a593d",
-      "result": "pending"
+      "result": "hold",
+      "finding": "Alice’s extended fist is bare, so the authored practice padding is missing at the focal strike. The fist clears Bob’s hair, his crouch reads as one intact pose, and the two cord loops layer around him down to the phone at lower right. Both fighters and the phone fit the frame. Matte costume folds and low contact shadows read cleanly on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-004--7a01946a593d-light.png",
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-004--7a01946a593d-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-01",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-004--7a01946a593d-light.png",
+          "sha256": "d8e345c52c94c2aa964fc4fa956a06db69590730d075d97be18437b2c4095857"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-004--7a01946a593d-dark.png",
+          "sha256": "0403947ceaeff6119b4daf958093823d7fb0db1347b18d9a841287cff4b74128"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-005",
@@ -6946,7 +7012,24 @@
       "jobSource": "redesign/defenses/art/ddb-def-core-005__art-v2.png",
       "indexedFile": "redesign/defenses/art/ddb-def-core-005__art-v2.png",
       "reviewKey": "DDB-DEF-CORE-005--940649ef89d5",
-      "result": "pending"
+      "result": "hold",
+      "finding": "At the contact point, Bob’s glove covers the raised end of Alice’s wing and the teal sleeve reads as a straight diagonal. The elbow bend and the glove’s change of direction are indistinct. Alice’s lower hand visibly feeds a blue-gray sheet into the tray, and the layered carbon-paper wing reads in both themes. The exterior shows localized tray and shoe shadows. The supplied brief does not specify the printed status, so its visual cue could not be verified.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-005--940649ef89d5-light.png",
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-005--940649ef89d5-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-01",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-005--940649ef89d5-light.png",
+          "sha256": "ae7e7d6e78400a303f8a624e480ee8e4bba5ab88be6f455944c2b4929d3299ac"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-005--940649ef89d5-dark.png",
+          "sha256": "5288a63acfc25299ea9bbc814c4779724fddb43cab5393703ee8d41192ab6f6e"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-006",
@@ -6958,7 +7041,24 @@
       "jobSource": "redesign/defenses/art/006-art-v1.png",
       "indexedFile": "redesign/defenses/art/006-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-006--5f6d04846668",
-      "result": "pending"
+      "result": "hold",
+      "finding": "The bus shelter dominates the center. Its wide roof rises above both fighters and the front post masks much of Bob’s bent leg, weakening the compact sidestep the shelter is meant to support. Alice’s low kick, Bob’s single blank ticket, and the crisp paper motion marks remain legible. The folded roof and costume panels are matte, and the silhouettes fit inside the frame with ground shadows on both backgrounds.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-006--5f6d04846668-light.png",
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-006--5f6d04846668-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-01",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-006--5f6d04846668-light.png",
+          "sha256": "3c045ed5770487578ea2900720d8f3912b7f909abc7ac3c8603e509e175e6dbf"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-006--5f6d04846668-dark.png",
+          "sha256": "9e5bd3227c2338122ea93480e61afcd1eca4db2fef56fd63a330da92811b0742"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-007",
@@ -7139,7 +7239,24 @@
       "jobSource": "redesign/defenses/art/ddb-def-core-013__art-v2.png",
       "indexedFile": "redesign/defenses/art/ddb-def-core-013__art-v2.png",
       "reviewKey": "DDB-DEF-CORE-013--307fac4a986a",
-      "result": "pending"
+      "result": "hold",
+      "finding": "Alice intercepts Bob’s low kick while sweeping a crumpled form toward the teal tray. The upright replacement sheet and crisp paper motion marks read on white and navy, and both characters retain their matte, layered costumes. The left frame edge cuts straight through the desktop and its front panel, leaving the desk visibly cropped beside the tray.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-013--307fac4a986a-light.png",
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-013--307fac4a986a-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-03",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-013--307fac4a986a-light.png",
+          "sha256": "7a9a3c2e9c1e840c32d5709d5954b53207d0841edba9320e6c05039e63362a82"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-013--307fac4a986a-dark.png",
+          "sha256": "ed5faa23a5309f54c80beee82fe211384f6a4e5870cdb4a5619e4e0ba78fa0fc"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-014",
@@ -7151,7 +7268,24 @@
       "jobSource": "redesign/defenses/art/014-art-v1.png",
       "indexedFile": "redesign/defenses/art/014-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-014--ef5d04c7e69a",
-      "result": "pending"
+      "result": "hold",
+      "finding": "Alice’s padded glove lands cleanly on the left panel, and worried Bob grips the front rim beside two visible forms. The matte cardstock edges and local shadows read on both backgrounds. Beyond the two hinged front panels, a cream-rimmed teal return is visible behind the forms at upper left and another behind Bob’s shoulder at upper right. The shelter reads as a wraparound enclosure with more than the two specified panels.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-014--ef5d04c7e69a-light.png",
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-014--ef5d04c7e69a-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-03",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-014--ef5d04c7e69a-light.png",
+          "sha256": "894b7711ca46a75318ea5432318a268f8c1c3c87258ea4f0623c872168431ec4"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-014--ef5d04c7e69a-dark.png",
+          "sha256": "1755d3174c80906b3e469284947e0be7894eef0fcac7318de847d46288abb332"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-015",
@@ -7163,7 +7297,23 @@
       "jobSource": "redesign/defenses/art/ddb-def-core-015__art-v2.png",
       "indexedFile": "redesign/defenses/art/ddb-def-core-015__art-v2.png",
       "reviewKey": "DDB-DEF-CORE-015--4e27832d9088",
-      "result": "pending"
+      "result": "pass",
+      "finding": "Alice pivots on one planted foot with the other lifted, bracing a hand on the wheeled table as Bob’s padded glove clears her shoulder. Two blank arrow tabs and the rust exchange arrows around the small envelope make the tabletop action legible. Matte folded costumes and layered props read on both backgrounds. The bun, shoes, and pivot marks clear the frame, and the table shadow stays beneath the casters.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-015--4e27832d9088-light.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-03",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-015--4e27832d9088-light.png",
+          "sha256": "aafb77489c29430c93bc84bf2e3afd345332fc63a3b7c1c8f95d3a8f33acf395"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-015--4e27832d9088-dark.png",
+          "sha256": "833608e9da92c444eca217f9f257b973394dc881b3cf46379dadcbbec83d1631"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-016",
@@ -7175,7 +7325,23 @@
       "jobSource": "redesign/defenses/art/016-art-v1.png",
       "indexedFile": "redesign/defenses/art/016-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-016--ddca2d392415",
-      "result": "pending"
+      "result": "pass",
+      "finding": "Bob tucks both knees into a compact shell and grips the manila folder at its right edge while Alice’s padded glove stops against the front. His determined eyes, the two loose blank sheets, and the empty tray are distinct. Matte paper folds and layered folder edges stay legible on white and navy, with full silhouettes and shadows localized under the figures and props.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-016--ddca2d392415-light.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-03",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-016--ddca2d392415-light.png",
+          "sha256": "d526a09823a7156932df67e2ac9e9ec489a1b4dd82615fe36b76013e9a0c321e"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-016--ddca2d392415-dark.png",
+          "sha256": "fcb758ed17eed71290e0f101235a5dcbd84c8bf22627bbf0a86f6574973e1a26"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-017",
@@ -7187,7 +7353,24 @@
       "jobSource": "redesign/defenses/art/ddb-def-core-017__art-v2.png",
       "indexedFile": "redesign/defenses/art/ddb-def-core-017__art-v2.png",
       "reviewKey": "DDB-DEF-CORE-017--91ed8fa7f857",
-      "result": "pending"
+      "result": "pass",
+      "finding": "Alice hooks one hand over the two-panel screen and pinches the yellow folder with the other, lifting its corner back toward herself. Bob’s padded glove meets the opposite panel amid crisp folded impact slips. The pale blue line follows the glove and loops at its cuff. Both figures and the screen fit inside the frame, with matte paper edges and small contact shadows legible on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-017--91ed8fa7f857-light.png",
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-017--91ed8fa7f857-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-03",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-017--91ed8fa7f857-light.png",
+          "sha256": "c0803bce83326a1f2b7b11461d0f61b3dbdef7a13e8ab38fd633a2dbd349376e"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-017--91ed8fa7f857-dark.png",
+          "sha256": "05337053789282531137588101f8023c5a0da91a3dfcb48d1bbb7bff03ea7ee3"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-018",
@@ -7199,7 +7382,23 @@
       "jobSource": "redesign/defenses/art/018-art-v1.png",
       "indexedFile": "redesign/defenses/art/018-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-018--2e258c8cd36a",
-      "result": "pending"
+      "result": "hold",
+      "finding": "Bob’s wide stance and planted forearms read as a rigid frame on the heavy two-drawer desk, with the unused envelope clearly visible. Both figures and the desk stay within the frame, and the matte layered paper and floor shadows read on white and navy. At the desktop contact point, Alice’s extended palm shows bare skin from wrist to fingertips and lacks the specified padding.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-018--2e258c8cd36a-light.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-03",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-018--2e258c8cd36a-light.png",
+          "sha256": "f4986a6923e976b927e8efb899d70de4431957efe7faa5dac21baa40b3542dc7"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-018--2e258c8cd36a-dark.png",
+          "sha256": "23fa3b09c93de3425a5428252646f8ca66067f8d357fcd9453dfe7f2ad73a302"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-019",
@@ -7211,7 +7410,23 @@
       "jobSource": "redesign/defenses/art/ddb-def-core-019__art-v2.png",
       "indexedFile": "redesign/defenses/art/ddb-def-core-019__art-v2.png",
       "reviewKey": "DDB-DEF-CORE-019--9f938a9b1a8a",
-      "result": "pending"
+      "result": "pass",
+      "finding": "Alice catches Bob’s padded high glove with one narrow receipt and grips exactly three distinct blank receipts in her other hand. A folded blue-gray form sweeps forward from the fan, and a small dark status emblem is visible on Bob’s striking cuff. Bob’s swept brown hair and broad build and Alice’s curly bun and layered ivory, teal, and rust costume match the references. The full silhouettes and matte paper folds read on white and navy, with compact shoe shadows.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-019--9f938a9b1a8a-light.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-04",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-019--9f938a9b1a8a-light.png",
+          "sha256": "f8b039c957ab9872c4803eaabcc35c44e7daf33fa8ae612e708fc2fb1db31878"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-019--9f938a9b1a8a-dark.png",
+          "sha256": "7aeb2ebbe01fa46ebcd437836cd98c326fcad0e8ff9442687be41bf2b589b5a2"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-020",
@@ -7223,7 +7438,23 @@
       "jobSource": "redesign/defenses/art/020-art-v1.png",
       "indexedFile": "redesign/defenses/art/020-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-020--4b3da701b9e4",
-      "result": "pending"
+      "result": "pass",
+      "finding": "Alice’s planted palm, low hips, and two bent legs form a readable hip escape beneath the desk. Her raised shoe presses into Bob’s padded ankle, and both feet remain distinct at the overlap. A single closed blank envelope sits partly inside the shallow drawer, with crisp paper accents marking its movement. The desk and both fighters fit inside the frame, and the matte folds and localized shadows read on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-020--4b3da701b9e4-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-04",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-020--4b3da701b9e4-light.png",
+          "sha256": "535ee929b0aa76dd8e3cd5b9baa67102aa2a069bd671658a942be7ac442e756a"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-020--4b3da701b9e4-dark.png",
+          "sha256": "e6b81d66dc6a4bf1469ab02d1e5573de1de270c6e8ba396265b96c6483de27f9"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-021",
@@ -7235,7 +7466,23 @@
       "jobSource": "redesign/defenses/art/021-art-v1.png",
       "indexedFile": "redesign/defenses/art/021-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-021--f1cc49a635b0",
-      "result": "pending"
+      "result": "hold",
+      "finding": "Bob’s raised forearm clearly intercepts Alice’s extended arm, and the matte paper cart, two blank forms, and two trays read cleanly on both backgrounds. The exchange breaks at the cart. Bob grips the red outgoing form on the left, while Alice grips the blue-gray guard form over the incoming tray on the right. The pose reads as each fighter handling a separate form. Bob receiving the guard form is missing.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-021--f1cc49a635b0-light.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-04",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-021--f1cc49a635b0-light.png",
+          "sha256": "ec52814c817e87609011f44519a95fa7439bdfae3589955771b341eb81aface1"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-021--f1cc49a635b0-dark.png",
+          "sha256": "0f4e74651d0c75bb9187e1225fc8f0eaafa1808d6ebe3746d9619819d301c87f"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-022",
@@ -7247,7 +7494,23 @@
       "jobSource": "redesign/defenses/art/022-art-v1.png",
       "indexedFile": "redesign/defenses/art/022-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-022--5a7a534d4c3a",
-      "result": "pending"
+      "result": "hold",
+      "finding": "Alice’s head tilt, marked protractor, blank inspection card, and lifted top sheet at her hip are all distinct. Both fighters are fully framed with crisp matte folds on white and navy. At the top of the scene, Bob’s strike is a bare open palm with exposed fingers and wrist. The padded High strike specified in the brief is missing.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-022--5a7a534d4c3a-light.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-04",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-022--5a7a534d4c3a-light.png",
+          "sha256": "b238674e29e3cdf73036e7241f56b0ce88401c03b5a8cd496d4792c889c47b17"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-022--5a7a534d4c3a-dark.png",
+          "sha256": "e7fc7824b40ea13bda62ae78ecef7ac6f2cae1c17ee454fb47ebdaec171271a9"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-023",
@@ -7259,7 +7522,23 @@
       "jobSource": "redesign/defenses/art/023-art-v1.png",
       "indexedFile": "redesign/defenses/art/023-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-023--04feea86efeb",
-      "result": "pending"
+      "result": "hold",
+      "finding": "The matte folded costumes and full silhouettes read on both backgrounds. The wedge and single notched blank ticket are distinct beside Bob’s braced shoe. At the ankle contact, Bob’s curled fingers hook over Alice’s ankle and his forearm ends above it. The pose reads as a hand catch, so the authored low forearm jam is missing.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-023--04feea86efeb-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-04",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-023--04feea86efeb-light.png",
+          "sha256": "c680dd0d3469dcc0dadc6fb4c96f94dd4c0b26c37147f37a7409107e1e46e60a"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-023--04feea86efeb-dark.png",
+          "sha256": "e413ac2b0c8d70df2699ef0c3d9f2d6d5a1fecddd2ef24e5a98d9e72885738f5"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-024",
@@ -7271,7 +7550,23 @@
       "jobSource": "redesign/defenses/art/024-art-v1.png",
       "indexedFile": "redesign/defenses/art/024-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-024--1be056d9144c",
-      "result": "pending"
+      "result": "pass",
+      "finding": "Alice kneels close to the hinged screen, grips its top rail, and holds the small flap down over a shallow tray with exactly two blank forms. Her shin shows beside the left panel as Bob’s low kick meets the right panel at a cluster of crisp paper accents. The screen feet and both fighters stay within the frame. Matte paper layers and localized grounding shadows read on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-024--1be056d9144c-light.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-04",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-024--1be056d9144c-light.png",
+          "sha256": "f9afc509e4bfccb892e7315db74b7f320c2398a0aa877b2c917e8bba87912c6e"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-024--1be056d9144c-dark.png",
+          "sha256": "10f57683addef8ea415d4e4f35e691f47d9013863f31707ffea498bb780a0a23"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-025",
@@ -7283,7 +7578,23 @@
       "jobSource": "redesign/defenses/art/ddb-def-core-025__art-v2.png",
       "indexedFile": "redesign/defenses/art/ddb-def-core-025__art-v2.png",
       "reviewKey": "DDB-DEF-CORE-025--54e8704c1392",
-      "result": "pending"
+      "result": "hold",
+      "finding": "The rounded letter opener meets Alice’s bare palm at center, leaving the padded Mid glove and its deflection absent. Bob’s other hand lifts a crumpled blank form above three clearly separated sheets, with a curved paper accent marking the lift. The cast and desk fit within the frame, and the matte folds and contact shadows read on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-025--54e8704c1392-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-05",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-025--54e8704c1392-light.png",
+          "sha256": "8d762be035c685ab7b87e888cd13a26bf4b6ac444f4484c833502e0474367d6f"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-025--54e8704c1392-dark.png",
+          "sha256": "1ed506d88250a9e7bcfe6c7d465bd6c55ea642e4cfe381efe6e12203d2829d51"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-026",
@@ -7295,7 +7606,23 @@
       "jobSource": "redesign/defenses/art/026-art-v1.png",
       "indexedFile": "redesign/defenses/art/026-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-026--14ba46db0387",
-      "result": "pending"
+      "result": "hold",
+      "finding": "Alice grips a marked ruler across her chest and braces its raised end against Bob’s padded glove. At her hip, a second rigid strip with its own hanging hole enters the manila sleeve at a steep angle. The two pieces meet at her near grip, so the single ruler sliding into its sleeve does not read. Both figures fit within the frame, with clean silhouettes and matte layered folds on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-026--14ba46db0387-light.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-05",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-026--14ba46db0387-light.png",
+          "sha256": "ec37c08b86f17afa2007a0fefb0e321112ea5f0ea329f2ff42e02215301f0508"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-026--14ba46db0387-dark.png",
+          "sha256": "05a849b702b274e381f50985c8d0aad2e5077113542500aea4bac47df650c09a"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-027",
@@ -7307,7 +7634,23 @@
       "jobSource": "redesign/defenses/art/027-art-v1.png",
       "indexedFile": "redesign/defenses/art/027-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-027--df95377702a8",
-      "result": "pending"
+      "result": "pass",
+      "finding": "Bob supports the compartment tray from below and grips the oversized lid by its knob as Alice’s high kick meets the rim. The small closed cup stays upright behind the lid and is clearly visible above the tray. The matte paper layers, local shadows and three crisp impact wedges read on both backgrounds, with both figures and all props inside the frame.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-027--df95377702a8-light.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-05",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-027--df95377702a8-light.png",
+          "sha256": "f58ee2db45b14b133493477d22c1f4ab172e38d1c9e1c26ef000772727252c14"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-027--df95377702a8-dark.png",
+          "sha256": "c0bdc2662f4b4f5b92e7b75d3082619e2242420ae65fcabb93ab3548d2bcb9ae"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-028",
@@ -7319,7 +7662,23 @@
       "jobSource": "redesign/defenses/art/028-art-v1.png",
       "indexedFile": "redesign/defenses/art/028-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-028--8ab3d7021a7c",
-      "result": "pending"
+      "result": "pass",
+      "finding": "Alice raises a flat palm beside her offended face and holds one unfilled incident form against her chest. Bob’s padded glove stops short of her nose, with a small crumpled paper star beside the gap. The mitten panels and garment folds have matte layered edges. Bob’s rightmost shoe clears the tight frame, and both silhouettes read cleanly on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-028--8ab3d7021a7c-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-05",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-028--8ab3d7021a7c-light.png",
+          "sha256": "93271d4ade6b390c57bd5cb5b128b67b81789cc9cd526659d8d1824f23a10fe4"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-028--8ab3d7021a7c-dark.png",
+          "sha256": "f81293e2e118dd38eb6d646548fea7e4a807770ed7de1a832d506dc2bb570cd0"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-029",
@@ -7331,7 +7690,23 @@
       "jobSource": "redesign/defenses/art/029-art-v1.png",
       "indexedFile": "redesign/defenses/art/029-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-029--1676961e239e",
-      "result": "pending"
+      "result": "pass",
+      "finding": "Bob leans away from Alice’s extended practice pad while guiding a single tabbed folder into the floor tray. His two shoes are distinct from the casters, and a short curved paper sweep by his left shoe shows the chair’s path. The overlapping chair, legs and tray remain readable on white and navy, with matte folded layers and shadows beneath the objects.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-029--1676961e239e-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-05",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-029--1676961e239e-light.png",
+          "sha256": "3c36717a8ffd5c00682e3c1bf0a8ea9a1d618169d58567af59be0e238f330550"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-029--1676961e239e-dark.png",
+          "sha256": "c80333750d32912066b83ea66243f6f0015d8a3b8844c8d8818985bca1e47abd"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-030",
@@ -7343,7 +7718,23 @@
       "jobSource": "redesign/defenses/art/030-art-v1.png",
       "indexedFile": "redesign/defenses/art/030-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-030--fd497cb8ae9d",
-      "result": "pending"
+      "result": "pass",
+      "finding": "Alice braces Bob’s high red glove with her upright hand and forearm while her other hand pinches one small red envelope at the slot opening. The envelope visibly emerges from beneath the brass flap. The slot and both fighters clear the tight frame, and the matte paper layers and local shadows read on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-030--fd497cb8ae9d-light.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-05",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-030--fd497cb8ae9d-light.png",
+          "sha256": "5d833b01a794964b7a39f1499075c8518a613ca319d767d3f81a8fd40f1b8395"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-030--fd497cb8ae9d-dark.png",
+          "sha256": "b5b068366cd7680012f3f488055e3e5b77d3e05cb931dd8ebccedb655ab06878"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-031",
@@ -7355,7 +7746,23 @@
       "jobSource": "redesign/defenses/art/031-art-v1.png",
       "indexedFile": "redesign/defenses/art/031-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-031--deac93a0e1eb",
-      "result": "pending"
+      "result": "pass",
+      "finding": "Bob’s upright palm meets the side of Alice’s extended padded glove, and his free hand stays poised at chest height. The binder clip visibly attaches the short blank receipt to her cuff. Both fighters retain their reference features and matte folded layers. The full figures and receipt clear the frame on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-031--deac93a0e1eb-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-06",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-031--deac93a0e1eb-light.png",
+          "sha256": "8c9328d2533f67d27b96683a66b68b51cf0657cca032e8c4704a7c689ec4bc08"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-031--deac93a0e1eb-dark.png",
+          "sha256": "6dc6fcece95c9f20dc1d4dcf83fe11c7e0124a635917d359ad2c6cba042f3b76"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-032",
@@ -7367,7 +7774,23 @@
       "jobSource": "redesign/defenses/art/032-art-v1.png",
       "indexedFile": "redesign/defenses/art/032-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-032--e8841de30417",
-      "result": "pending"
+      "result": "hold",
+      "finding": "Bob’s padded glove meets the edge of the same curved shield Alice stamps. Her upper palm lies flat on that shield, and the only visible stamp is in her lower hand at the blue middle square. The separate stiff blank form with its mounted parry stamp is missing. The grips, matte folds, and full silhouettes read clearly on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-032--e8841de30417-light.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-06",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-032--e8841de30417-light.png",
+          "sha256": "cebf5bd874c65c45fde62ebcc72c1f7d44452234b2c75898de0e27aab657c22c"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-032--e8841de30417-dark.png",
+          "sha256": "b4efdf92517e79935006f43023787f725a6fe2a3b00bb54b3cd43e06112ae448"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-033",
@@ -7379,7 +7802,23 @@
       "jobSource": "redesign/defenses/art/033-art-v1.png",
       "indexedFile": "redesign/defenses/art/033-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-033--7b0a29dfa051",
-      "result": "pending"
+      "result": "hold",
+      "finding": "Alice’s mid-height kick visibly dents the thick folded permit folder, and Bob braces it with both hands and a weary frown. The perforated blank stub, coin, and form are clear. At impact, Alice’s foot shows a plain slip-on matching her standing shoe, with no distinct practice padding visible. The matte folds and complete silhouettes read on both backgrounds.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-033--7b0a29dfa051-light.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-06",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-033--7b0a29dfa051-light.png",
+          "sha256": "2cc97487d6ad7b591eb67e6d9cd5c5ed79bbc7d4672977f619e2580ae5873c85"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-033--7b0a29dfa051-dark.png",
+          "sha256": "84725b2265b0f15c04dca59c4496d6083280a111fb9ee0fec560e90e6e34068a"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-034",
@@ -7391,7 +7830,23 @@
       "jobSource": "redesign/defenses/art/ddb-def-core-034__art-v2.png",
       "indexedFile": "redesign/defenses/art/ddb-def-core-034__art-v2.png",
       "reviewKey": "DDB-DEF-CORE-034--0b6c6e7a5d08",
-      "result": "pending"
+      "result": "needs-detail",
+      "finding": "Alice’s two grips and matching red-sealed slips read clearly beside Bob’s incoming padded glove, with the shallow filing tray at her feet. The native proof shows a small dark burst on Bob’s glove cuff. The supplied brief leaves the printed status interaction unspecified, so the cuff mark’s meaning and its relationship to the receipt match remain ambiguous. The matte paper folds and exterior edges read cleanly on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-034--0b6c6e7a5d08-light.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-06",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-034--0b6c6e7a5d08-light.png",
+          "sha256": "ebbe1c3d1b5e8a14c603dfb2779d86936f6dcef1c2b6fdf74b42707ee2015034"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-034--0b6c6e7a5d08-dark.png",
+          "sha256": "16b538e6d1d4b7cb6f1a4f3612cc25b3277015d3389ff8b7ea23e6481a40afdb"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-035",
@@ -7403,7 +7858,23 @@
       "jobSource": "redesign/defenses/art/035-art-v1.png",
       "indexedFile": "redesign/defenses/art/035-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-035--f697584758f6",
-      "result": "pending"
+      "result": "hold",
+      "finding": "Bob’s raised striking hand beside Alice’s forearm is visibly bare, leaving the authored padded High strike cue missing. Alice’s other hand grips the low folder, and the cut-paper arrow leads diagonally to the single overhead shelf. The matte layered costumes, shelf, and tray stay inside the frame on both backgrounds.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-035--f697584758f6-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-06",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-035--f697584758f6-light.png",
+          "sha256": "3d11dcc8bcd3810609c7a9148061a7b7c394bddd428379f4a1e1e29a5d2c6029"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-035--f697584758f6-dark.png",
+          "sha256": "a93fd8e854f61c8f6c0ff190859b293d71c8e2d40cb84b0f794136a61b687c8f"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-036",
@@ -7415,7 +7886,23 @@
       "jobSource": "redesign/defenses/art/036-art-v1.png",
       "indexedFile": "redesign/defenses/art/036-art-v1.png",
       "reviewKey": "DDB-DEF-CORE-036--0c8f840c8198",
-      "result": "pending"
+      "result": "pass",
+      "finding": "Bob leans back under Alice’s strapped practice mitt, gripping the appointment envelope with both hands while the folded blue-gray form protrudes. The visible casters connect to the chair base, and one paper arrow curves into the empty tray. The glove and wheel accents are crisp, the matte layers remain readable on white and navy, and the cast and props clear the frame.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-036--0c8f840c8198-dark.png"
+      ],
+      "reviewer": "Independent visual reviewer for existing-def-06",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-036--0c8f840c8198-light.png",
+          "sha256": "90c79ad0b2e58a28d156372293da23764183fa02133334ffaa886d6c6a603f33"
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-036--0c8f840c8198-dark.png",
+          "sha256": "7e374f27977418433af932218a2be9bfbc141bce70cb762e5317bab1a3791b6b"
+        }
+      }
     },
     {
       "catalogId": "DDB-DEF-CORE-037",
