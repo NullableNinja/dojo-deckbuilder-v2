@@ -1,0 +1,49 @@
+{
+  "fighter": "sir-kixalot",
+  "catalogId": "DDB-CHR-CORE-032",
+  "poseNumber": 23,
+  "poseKey": "signature-attack",
+  "version": 1,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Create one full-length sprite of the same Sir Kixalot from the attached canonical Paper-Fu character art. Stylized compact human knight with warm ochre skin and stocky agile build, black bead eyes, expressive russet-red eyebrows, red button nose, bold curled red handlebar moustache and small neat matched red chin patch, grin when appropriate. Keep the exact armored martial uniform: rounded warm ivory/light sand matte segmented helmet with slim dark visor slits above his exposed face, short pale cheek-plates joined to a circular hinge rivet, one large swept attached scarlet feather crest emerging from helmet crown. Rounded ivory overlapping pauldrons, two articulated ivory forearm bracers with shallow rounded seam and narrow wrist, exposed same ochre human skin hands. Deep royal cobalt blue crossed karate gi and matching pants, narrow golden-yellow tied belt with one knot and two flat tails, exactly three small original tournament medal plaques tied on three short crimson ribbons at the front-left of the belt: A tan crest, a brushed ivory-sand plate, and a golden crest. They lie across blue under the knot and stay attached, naturally overlap if pose demands. Short deep red cape around neck and physically joined across back behind both shoulders, hangs behind body with one wide hem, no disconnected red pieces. Two original armored ivory boots with layered shin plate, greave and articulated toe panels, warm layered ivory tone, round knee hinges as appropriate. Show exactly two anatomically connected arms/wrists and real five-digit warm gold human hands (4 digits and thumb, plausible folded overlap), two connected legs with thigh/knee/calf continuity and exactly two full matching boots with toe and heel whole. Belt sash and cape distinct from limbs. All proportions and pose anchor scale same as reference. Prioritize flat layered cardstock, pale armor against rich blue and red, matte embossed texture, simple cut forms, softly shaded overlaps inside silhouette only. Uncluttered paper-art style; no metallic chrome, full face plate or weapon. No shield, sword, background, floor line, ground shadow, glow, visual action trail, halo, flash, poster or text. Real alpha outside all edges, full single portrait 1147\u00d71372 contour with generous safe margins around full plume, cape, and feet. Strong three-quarter turned toward screen-right when feasible. Return one finished transparent cutout only.\nThe approved exact Ready anchor in attachment establishes the same adult armored fighter and his original proportions, bright navy-cobalt crossover gi and ochre skin, pale matte helmet/pauldrons and attached bracers, feather/cape red, one yellow tied sash, and exactly the same three tied visible front-left medallions over his gi. Only adapt pose and expression. Exactly two bare connected hands and exactly two whole separately traceable full ivory armored boots. Preserve their connection under continuous trousers and greaves, with no apparent third foot. Keep all two legs, plume, and attached cape entirely clear of the frame, 40-plus px true alpha margin where feasible. No weapons or props beyond the attached pieces.\nPose 23 (signature-attack). His iconic chivalric boot kick exactly as implied by the original roster portrait history: show one high rightward extended armored boot at full length with the textured ridged ivory sole tilted toward the viewer and roughly eye/forehead height, attached to ONE unmistakable raised blue thigh-knee-shin path. He balances on ONE distinctly planted whole lower-left boot, planted leg bent subtly. Precisely two legs and two complete boots and no third leg or heel. Body slightly tilted to hold the high boot, two sure empty fists at ribs, attached red plume, cape trailing behind lower body and three original anchored medals and belt fully readable. The sole is dynamically foreshortened as in canon but full toe and heel fall far inside clear alpha; heroic, asymmetric, and wide. To stand apart from other kicks, the heel comes up to the same line as his eyes, the underside faces viewer and shows appropriate shallow parallel engraved horizontal paper treads all the way across the ivory sole, with no black sole added to this foreground view. Add enough genuine alpha border to both side edges and around the plume.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/01-ready-stance-v1.png",
+      "sha256": "32b4aba7f715d6fcbfe6f7c489f90addcd28216492a779c7d884973793252abf",
+      "role": "independently approved exact Ready master; identity, uniform, equipment, accessory placement and scale"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/01-ready-stance-v1.png": "32b4aba7f715d6fcbfe6f7c489f90addcd28216492a779c7d884973793252abf"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-d0468c09-7534-4551-a299-9ffeb11ac186.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/23-signature-attack-v1.png",
+  "rawSha256": "251ddbaad0c88f9434e2a253c97040f17255a003baeb4f89ca62325a5425ef0b",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1083,
+    1452
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    41,
+    39,
+    1057,
+    1398
+  ],
+  "rawEdgeAlphaMaxima": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "savedAt": "2026-12-08T17:34:21.428103+00:00"
+}

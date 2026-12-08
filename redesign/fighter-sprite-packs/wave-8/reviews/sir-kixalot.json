@@ -1,0 +1,864 @@
+{
+  "fighter": "sir-kixalot",
+  "reviewer": "Independent production review",
+  "results": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/01-ready-stance-v1.png",
+      "rawSha256": "32b4aba7f715d6fcbfe6f7c489f90addcd28216492a779c7d884973793252abf",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-01-ready-stance-v1--32b4aba7f715-pair.png",
+      "sourceAlphaBounds": [
+        114,
+        34,
+        1013,
+        1390
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The ivory helmet, red crest and beard, royal blue gi, yellow tie and attached red cape remain faithful. Both boots and fists have complete limb connections. Three attached ribbon medals remain individually readable.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/02-strike-high-v1.png",
+      "rawSha256": "886bc5fe1848fcd9ce9977debfbf9ddb37e8d0ca4e19c92353561d05f553e8dc",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-02-strike-high-v1--886bc5fe1848-pair.png",
+      "sourceAlphaBounds": [
+        35,
+        26,
+        1054,
+        1399
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A high kick rises toward the opponentâ€™s head with a connected hip, plated knee and complete boot. Crest, cape, medals and support boot stay intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/03-strike-mid-v1.png",
+      "rawSha256": "271d49298a9597b5d326aa88a0fb4d952b001380afb960d452909fbfd714838a",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-03-strike-mid-v1--271d49298a95-pair.png",
+      "sourceAlphaBounds": [
+        24,
+        46,
+        1050,
+        1378
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The extended boot reads level at waist height with an intact knee and hip connection. The opposite boot and all three medals stay readable.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/04-strike-low-v1.png",
+      "rawSha256": "ba37439bd2d4d818a19f19ad902ab9eb8d6f450dc01b700910862ea671b6dfd8",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-04-strike-low-v1--ba37439bd2d4-pair.png",
+      "sourceAlphaBounds": [
+        62,
+        21,
+        1249,
+        1166
+      ],
+      "nativeSize": [
+        1327,
+        1185
+      ],
+      "status": "pass",
+      "findings": "The low extended boot clears the ground while the opposite leg keeps the stance. Plume, cape, plates and both toes fit comfortably in the wider source.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/05-guard-high-v1.png",
+      "rawSha256": "b4d105b43c67abc2f0fc918a8b432c4d94837432ee1a238bf33a7507bfcc63da",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-05-guard-high-v1--b4d105b43c67-pair.png",
+      "sourceAlphaBounds": [
+        137,
+        28,
+        972,
+        1390
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Two independently attached forearms lift close to the helmet in high guard. Complete armored boots and the same blue, red and ivory palette carry through.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/06-guard-mid-v1.png",
+      "rawSha256": "30044e73d4c69503e565c6a4f975637f7f75b8c90ceb3fd54fbf4cc6adcbd91a",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-06-guard-mid-v1--30044e73d4c6-pair.png",
+      "sourceAlphaBounds": [
+        114,
+        29,
+        976,
+        1392
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The two plated forearms cross over the chest with visible cuffs and fists. Both boots, attached cape and three medals retain the Ready design.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/07-guard-low-v1.png",
+      "rawSha256": "7a29d2aef4a091c923d474753f60611b363e1db8602db8f1da5ff96508f93985",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-07-guard-low-v1--7a29d2aef4a0-pair.png",
+      "sourceAlphaBounds": [
+        40,
+        62,
+        1043,
+        1399
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A broad crouch with the forward gauntlet dropped near the knee reads as low guard. Feet, two arms and crest remain complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/08-block-impact-v1.png",
+      "rawSha256": "701f26b69b22bb8e633b17a7400c74b07f20c121369475172edf2b9a7c09d0e9",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-08-block-impact-v1--701f26b69b22-pair.png",
+      "sourceAlphaBounds": [
+        80,
+        41,
+        1030,
+        1393
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "An off-center cross-brace and shifted stance clearly show impact. The two hands connect to separate bracers and the cape stays pinned behind the shoulders.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/09-hit-reel-v1.png",
+      "rawSha256": "8390095bb6ffd9ebd6eb8eec1f3d5cd34c88336b27cbf5be39bdbc62419a5294",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-09-hit-reel-v1--8390095bb6ff-pair.png",
+      "sourceAlphaBounds": [
+        62,
+        48,
+        1045,
+        1399
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The tilted head, backward chest and lifted lead boot clearly show recoil. The lower hand shows fingertips and thumb on the close crop, and both legs retain their plates.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/10-dodge-v1.png",
+      "rawSha256": "b42cd059037cd2667e5b5abb75286e3f16ca3ef4a976c27b1e42124f89a9f0f8",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-10-dodge-v1--b42cd059037c-pair.png",
+      "sourceAlphaBounds": [
+        163,
+        32,
+        1298,
+        1054
+      ],
+      "nativeSize": [
+        1448,
+        1086
+      ],
+      "status": "pass",
+      "findings": "The rear hip and shoulders sink sharply over a bent leg while the forward boot extends along the ground. The connected cape sweeps behind two intact arms.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/11-attack-windup-v1.png",
+      "rawSha256": "75ef97021da2a760312734a3d4e06053f505c416b4e03357420422f078f58e70",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-11-attack-windup-v1--75ef97021da2-pair.png",
+      "sourceAlphaBounds": [
+        58,
+        32,
+        890,
+        1384
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One boot remains planted while the forward knee and its complete boot chamber high. The distinct helm, two attached fists and three medals remain readable.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/12-attack-recovery-v1.png",
+      "rawSha256": "a310a05e71507c71c38cea802d9b077eeb5c5e1763e210e9c1af320597ff6cd2",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-12-attack-recovery-v1--a310a05e7150-pair.png",
+      "sourceAlphaBounds": [
+        103,
+        34,
+        1016,
+        1366
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The attack settles into a returning step with the right boot tilted onto its toe. Both bracers, the complete plume and belt ribbons stay consistent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/13-advance-lunge-v1.png",
+      "rawSha256": "7bc2432c8f95dd7d8679824c571381bcef116df62134f885f88efe637c35dda1",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-13-advance-lunge-v1--7bc2432c8f95-pair.png",
+      "sourceAlphaBounds": [
+        21,
+        13,
+        1280,
+        1166
+      ],
+      "nativeSize": [
+        1327,
+        1185
+      ],
+      "status": "pass",
+      "findings": "The helmet, lead guarded fist and shoulder are far forward over the bent front leg. The rear leg extends intact and the cape follows from the shoulder.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/14-retreat-v1.png",
+      "rawSha256": "bf6b61852fd751c6967496cb42fa93d73eb3c1c2d6d925394b17325d25e2ec20",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-14-retreat-v1--bf6b61852fd7-pair.png",
+      "sourceAlphaBounds": [
+        37,
+        37,
+        950,
+        1364
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The forward sole lifts as weight moves to the rear boot. Both hands stay attached and the relaxed open front hand is readable in a close crop.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/15-counterattack-v1.png",
+      "rawSha256": "47c8e9c46d248794dece9cbb59e6caca8af052b009c838481f6f81a9d9b121c0",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-15-counterattack-v1--47c8e9c46d24-pair.png",
+      "sourceAlphaBounds": [
+        48,
+        34,
+        1041,
+        1400
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A compact snap from guard shows a bent kicking knee and the sole turning toward the viewer. The other foot stays planted and the two fists remain distinct.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/16-knockdown-v1.png",
+      "rawSha256": "c5cc397a9567ec2f63ea0b82cf48306cc5eeb424a26a5a46d9eefcceb2fd6af3",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-16-knockdown-v1--c5cc397a9567-pair.png",
+      "sourceAlphaBounds": [
+        50,
+        55,
+        1276,
+        1146
+      ],
+      "nativeSize": [
+        1327,
+        1185
+      ],
+      "status": "pass",
+      "findings": "The seated knockdown keeps both boots connected through bent legs. The bracing hand shows a thumb and four fingers at native scale, with the cape attached behind it.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/17-get-up-v1.png",
+      "rawSha256": "8e2e8d3e5cfb9643af91d962b62dbda08ce8b8e071fd31dbdbf0f751de8a44c5",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-17-get-up-v1--8e2e8d3e5cfb-pair.png",
+      "sourceAlphaBounds": [
+        22,
+        50,
+        1009,
+        1350
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One knee is planted and the forward boot takes weight beneath a hand resting on that thigh. The other arm stays separate and the belt ribbons hang correctly.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/18-critical-strike-v1.png",
+      "rawSha256": "eb0c0eedc7d753aca748a75218f2bd0a68b44ff11c2c290bd509ce59c2390f00",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-18-critical-strike-v1--eb0c0eedc7d7-pair.png",
+      "sourceAlphaBounds": [
+        14,
+        15,
+        1313,
+        1172
+      ],
+      "nativeSize": [
+        1327,
+        1185
+      ],
+      "status": "pass",
+      "findings": "The extended kicking boot, forward torso and swept attached cape give the finisher a long diagonal silhouette. Both gauntlets, plume and the grounded rear boot fit inside the wide source.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/19-critical-impact-v1.png",
+      "rawSha256": "9f1a675ed9644a580f229e7597aa7cb8950af2c1630927e5925ff7fd09fcb1d6",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-19-critical-impact-v1--9f1a675ed964-pair.png",
+      "sourceAlphaBounds": [
+        26,
+        94,
+        1008,
+        1392
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The torso and plume recoil as the nearer knee lifts sharply. Both fists, both complete boots and the cape remain connected through their seams.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/20-focus-v1.png",
+      "rawSha256": "b8a1fe0cb275784319c63b9652b4400194b4b7d562ec741e63757a4aba7e3680",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-20-focus-v1--b8a1fe0cb275-pair.png",
+      "sourceAlphaBounds": [
+        143,
+        25,
+        938,
+        1381
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Stacked hands sit between the two plated sleeves in a quiet, bowed stance. The front-facing form keeps both legs, the crest and all three medals distinct.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/21-kata-v1.png",
+      "rawSha256": "12e3ad87bbfffb70fa35ccff04ff835eacefd47c2b17e40042f8ee13af88384d",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-21-kata-v1--12e3ad87bbff-pair.png",
+      "sourceAlphaBounds": [
+        82,
+        43,
+        1012,
+        1402
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The forward palm and rear fist separate the kata from guard. Its native crop shows four fingers and an opposed thumb, and both boots stay planted.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/22-use-item-v1.png",
+      "rawSha256": "837b3128d51a88f02d1b68c67c5fba98634ba0a1fae2d047f4c3415fc5308edf",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-22-use-item-v1--837b3128d51a-pair.png",
+      "sourceAlphaBounds": [
+        115,
+        22,
+        998,
+        1413
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "Three medals still hang below the belt and a fourth appears in the raised hand. The item must be one of the three existing medals, with two hanging down and the held ribbon still attached.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/23-signature-attack-v1.png",
+      "rawSha256": "251ddbaad0c88f9434e2a253c97040f17255a003baeb4f89ca62325a5425ef0b",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-23-signature-attack-v1--251ddbaad0c8-pair.png",
+      "sourceAlphaBounds": [
+        41,
+        39,
+        1057,
+        1398
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The lifted ribbed sole points toward the opponent in strong foreshortening, with a continuous leg back to the hip and a complete support boot. Both hands and armor are visible.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/24-power-up-v1.png",
+      "rawSha256": "c961ee9c53a4266fcabb93b2e5b400f209d2b47bce964e058e5570d5e3c525a2",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-24-power-up-v1--c961ee9c53a4-pair.png",
+      "sourceAlphaBounds": [
+        45,
+        26,
+        1027,
+        1401
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The two connected clenched hands open outward symmetrically over a broad stance. Both boots, the complete plume and all three attached medals are visible.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/25-recover-heal-v1.png",
+      "rawSha256": "6df8e10c9c5410caa65ecddd69c6af7b536c95234d120e88aa2c76ce02a6cb4b",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-25-recover-heal-v1--6df8e10c9c54-pair.png",
+      "sourceAlphaBounds": [
+        153,
+        29,
+        931,
+        1387
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Closed eyes and a hand laid over the chest give the tall recovery pose a distinct silhouette. Both forearms, the cape and planted boots remain attached.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/22-use-item-v2.png",
+      "rawSha256": "4caf18008d274a7f99ebf0d34f8992acec0c56891e3ad2c4c0ca7d10bf28f48e",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-22-use-item-v2--4caf18008d27-pair.png",
+      "sourceAlphaBounds": [
+        111,
+        18,
+        1002,
+        1415
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Exactly two medals hang below the knot. The separately held third medal has a continuous red ribbon visibly returning to the belt in the close crop, with the same original figure and boots.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/26-thinking-v1.png",
+      "rawSha256": "017162a9973a3d65d6771ed3451b45a924f3983ce61a64d7232d09cf7a25acda",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-26-thinking-v1--017162a9973a-pair.png",
+      "sourceAlphaBounds": [
+        154,
+        30,
+        964,
+        1397
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One hand meets the chin while the opposite arm crosses the chest to support it. The half-turned face, complete cape and stable two-boot stance stay in style.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/27-status-affliction-v1.png",
+      "rawSha256": "a3660e670acf4acafed9b95153ca31ad2e6ed491e9d2bc085eff0de504bec5d3",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-27-status-affliction-v1--a3660e670acf-pair.png",
+      "sourceAlphaBounds": [
+        106,
+        28,
+        975,
+        1407
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A wince and one fist beside the temple sell affliction, with the other guarding the midriff. The helmet, two arms and both plating sets remain intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/28-weakened-v1.png",
+      "rawSha256": "54cb6ee4bdabf5bce65abdf0214d08ceb8a910a56d87ed36b1cdbc5e25e4640d",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-28-weakened-v1--54cb6ee4bdab-pair.png",
+      "sourceAlphaBounds": [
+        77,
+        69,
+        915,
+        1391
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The drooping shoulders and bent knees distinguish weakness from the previous pose. The near hand braces the knee with an intact four-finger-and-thumb grip at native scale.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/29-entrance-v1.png",
+      "rawSha256": "546efb5b307463f567434ec585d29f503c812b19332d7c850da91a0a8e6c2c17",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-29-entrance-v1--546efb5b3074-pair.png",
+      "sourceAlphaBounds": [
+        21,
+        33,
+        999,
+        1378
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The broad forward marching step and lifted sole establish an entrance. The cape trails from the shoulders and the complete rear boot and two closed hands remain visible.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/30-taunt-v1.png",
+      "rawSha256": "fa272ab95d85cac29835851273dbdd82eac9f1b2fa59583cd0109a683f6fdf54",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-30-taunt-v1--fa272ab95d85-pair.png",
+      "sourceAlphaBounds": [
+        129,
+        23,
+        974,
+        1405
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The lifted index finger and opposite hand at the waist make a clear taunt. The curled fingers, armor seams, three medals and both planted boots remain coherent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/31-victory-v1.png",
+      "rawSha256": "b919ff7538050fea4ffbbf02e7750ca3dc195502bb5b30d8718b4ebb647f2772",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-31-victory-v1--b919ff753805-pair.png",
+      "sourceAlphaBounds": [
+        107,
+        25,
+        1010,
+        1393
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The raised fist clears the helmet and distinct plume, with the other hand anchored at the waist. The foot placement and wide attached cape hold the celebratory silhouette.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/32-defeat-v1.png",
+      "rawSha256": "f3c2ea9117254170c828d97def49f2f1cb388869f26b2a29f5681266fad1dba1",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/sir-kixalot-32-defeat-v1--f3c2ea911725-pair.png",
+      "sourceAlphaBounds": [
+        46,
+        467,
+        1034,
+        1416
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The character sits low with one plated boot tucked and one grounded on the raised knee. Both gauntlets remain visibly attached, with the drooping face and cape carrying the defeat pose.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    }
+  ]
+}

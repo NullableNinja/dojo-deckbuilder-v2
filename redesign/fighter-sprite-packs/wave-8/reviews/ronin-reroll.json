@@ -1,0 +1,864 @@
+{
+  "fighter": "ronin-reroll",
+  "reviewer": "Independent production review",
+  "results": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/01-ready-stance-v1.png",
+      "rawSha256": "6f95237da4b8d5be73a553a541944f2d1c3b46c860eb38db827775640df33a5e",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-01-ready-stance-v1--6f95237da4b8-pair.png",
+      "sourceAlphaBounds": [
+        144,
+        8,
+        905,
+        1431
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The straw hat tip is intact, and the torn navy and rust layers, tied belt dice and side-mounted wooden cylinder read as the original design. The two complete sandals, cup and single held die attach naturally.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/02-strike-high-v1.png",
+      "rawSha256": "d430de0c86388f99007ad4cf612eb451e47a8babcc72042963365d41fa09d1ce",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-02-strike-high-v1--d430de0c8638-pair.png",
+      "sourceAlphaBounds": [
+        93,
+        12,
+        983,
+        1432
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The raised striking arm is visibly connected, with intact straw hat, waist dice and tabi-free sandal feet. The pose reads high.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/03-strike-mid-v1.png",
+      "rawSha256": "e6914d38a5fc048f39571b1ac7d8d9df68d3fd828b6520a7e41b762cbd0bdbf3",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-03-strike-mid-v1--e6914d38a5fc-pair.png",
+      "sourceAlphaBounds": [
+        64,
+        13,
+        1045,
+        1428
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The shoulder-level arm and opposing guard make a readable middle hit. Both sandals and the attached dice retain the Ready design.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/04-strike-low-v1.png",
+      "rawSha256": "5a0063dbfed968d3c8aa5159cf042700c0b141d2b710475183f251409cf6d324",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-04-strike-low-v1--5a0063dbfed9-pair.png",
+      "sourceAlphaBounds": [
+        88,
+        175,
+        1023,
+        1423
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The lowered attack and compressed stance separate cleanly from the high and middle hits. Hat, patched sleeves and planted sandals are intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/05-guard-high-v1.png",
+      "rawSha256": "e392aec34f685decfbc695df2d7d5e31a0cdcad768fa8236ee3954c3f6a80517",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-05-guard-high-v1--e392aec34f68-pair.png",
+      "sourceAlphaBounds": [
+        117,
+        9,
+        957,
+        1422
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The raised guard frames the complete straw hat and stays connected through the shoulders. The sash and blue sandal stance match Ready.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/06-guard-mid-v1.png",
+      "rawSha256": "362755affe487bae0d485f4e8557a128e108ec9f66700488b4e2081afc6f8e05",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-06-guard-mid-v1--362755affe48-pair.png",
+      "sourceAlphaBounds": [
+        134,
+        5,
+        952,
+        1429
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The hat rises to a visible complete apex. Both forearms connect through the sleeves and hold a chest-height guard above two grounded sandals.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/07-guard-low-v1.png",
+      "rawSha256": "7556b31acfa8f6c28d33595fbed4c0515eee9bc74fbee1d50c23dcfd3020f8fa",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-07-guard-low-v1--7556b31acfa8-pair.png",
+      "sourceAlphaBounds": [
+        19,
+        59,
+        1038,
+        1429
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The lowered forward fist, rear chamber and deep split stance read as a low guard. The patched costume and waist dice remain intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/08-block-impact-v1.png",
+      "rawSha256": "e5f3afbfae7d783f1b0ecb480f31f7d14082176f6b371956666204f640127df9",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-08-block-impact-v1--e5f3afbfae7d-pair.png",
+      "sourceAlphaBounds": [
+        62,
+        18,
+        1003,
+        1422
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The shoulders recoil behind two connected bracing forearms. Bent knees, entire sandals and tied dice preserve the character.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/09-hit-reel-v1.png",
+      "rawSha256": "f6824ad0f05aee6871c9b7f84694d8a8a8af1e932a7390e3f1d4f0190f1b87fb",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-09-hit-reel-v1--f6824ad0f05a-pair.png",
+      "sourceAlphaBounds": [
+        79,
+        69,
+        999,
+        1405
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The head, ribcage and open stance recoil distinctly. The requested olive cup is held by connected fingers, and both blue sandals remain grounded.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/10-dodge-v1.png",
+      "rawSha256": "fd1598bc192fe20373bc74c1eeb0d9f0d61bf346271466941b8897e1596feea1",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-10-dodge-v1--fd1598bc192f-pair.png",
+      "sourceAlphaBounds": [
+        67,
+        32,
+        1011,
+        1433
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "The character and two attached legs are intact, but the head and chest remain almost upright between the feet. A distinctly lowered slip with the head over the rear foot will read as a dodge at gameplay size.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/11-attack-windup-v1.png",
+      "rawSha256": "90a00a9cbdb27367314cdf06d51d74ed6b665bdce39350feae6e45e284391db5",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-11-attack-windup-v1--90a00a9cbdb2-pair.png",
+      "sourceAlphaBounds": [
+        43,
+        17,
+        1018,
+        1436
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The coiled torso and clearly cocked fist read as windup, with the other hand held separately at waist height. Sandals and hat stay complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/12-attack-recovery-v1.png",
+      "rawSha256": "c7357bc8ca11ed31a1985cb4c0d5c575e409bf8b9394bc746082f9dc7658428f",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-12-attack-recovery-v1--c7357bc8ca11-pair.png",
+      "sourceAlphaBounds": [
+        185,
+        6,
+        854,
+        1414
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Hands settle near the belt and stance draws back in for recovery. The full pointed hat and both feet are visible despite tight native headroom.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/13-advance-lunge-v1.png",
+      "rawSha256": "f3b16d1e7d06411e231bf3d83a9c48f848f5e52384b94ca1d4e98d3e9bbc359a",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-13-advance-lunge-v1--f3b16d1e7d06-pair.png",
+      "sourceAlphaBounds": [
+        46,
+        84,
+        1033,
+        1403
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Torso and fist move over the forward leg while the trailing sandal pivots onto its toe. Both arms remain attached and the costume stays consistent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/14-retreat-v1.png",
+      "rawSha256": "dc2da51abcb0eb839322c1b45c972fbc3648983650d0f887e1d34ed6393f30eb",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-14-retreat-v1--dc2da51abcb0-pair.png",
+      "sourceAlphaBounds": [
+        127,
+        9,
+        822,
+        1417
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The front foot draws up and inward while the rear sandal bears weight. Fingers naturally hold the requested upright olive cup, and the hat apex is complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/16-knockdown-v1.png",
+      "rawSha256": "672ae587ddba26910ffc1ff94144cc231ea2e2464c9980945c4f0a946e9c2346",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-16-knockdown-v1--672ae587ddba-pair.png",
+      "sourceAlphaBounds": [
+        31,
+        92,
+        1177,
+        1270
+      ],
+      "nativeSize": [
+        1225,
+        1284
+      ],
+      "status": "pass",
+      "findings": "The figure sits low on the trailing arm with both bent legs and feet visible. The grounded fist and raised opposite fist stay attached, with the correct layered kit.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/10-dodge-v2.png",
+      "rawSha256": "c35e51a4b56d393f770fdfb69bd22defcac86cad3d05976aba010ef4a65bf297",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-10-dodge-v2--c35e51a4b56d-pair.png",
+      "sourceAlphaBounds": [
+        7,
+        545,
+        1058,
+        1432
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The head and chest drop visibly over the bent rear leg while a long lead leg keeps its sandal grounded. Both closed hands, the pointed brim and all four tied dice remain intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/15-counterattack-v1.png",
+      "rawSha256": "9b07302fa5b66aa17da05037d23ff634f3114893228a335b7adea40e90df9d94",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-15-counterattack-v1--9b07302fa5b6-pair.png",
+      "sourceAlphaBounds": [
+        71,
+        17,
+        979,
+        1429
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The returning fist crosses cleanly in front of the chest with a visible elbow and trailing guard. Toes and heel pivots remain attached and distinct.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/17-get-up-v1.png",
+      "rawSha256": "a1495125ef04a6e8bdeb131d133ee68016dd7a785baf8e9f9ae1de6a55c70f70",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-17-get-up-v1--a1495125ef04-pair.png",
+      "sourceAlphaBounds": [
+        46,
+        92,
+        1043,
+        1361
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The planted fist, kneeling rear leg and raised lead knee depict a coherent rise. Both sandal soles and the closed attached scabbard remain visible.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/18-critical-strike-v1.png",
+      "rawSha256": "3ba70ab5d227f0bd1cebad96ea9a386142544505f3a310300d288118383780ca",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-18-critical-strike-v1--3ba70ab5d227-pair.png",
+      "sourceAlphaBounds": [
+        50,
+        50,
+        1014,
+        1424
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The deep forward load and rising bent forearm show an upward finishing strike with front heel planted. No independent effects or extra props obscure the paper anatomy.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/19-critical-impact-v1.png",
+      "rawSha256": "adb58bcf9709a23c554f170efa7d2db84ef147d260a020a1113c918779e52f79",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-19-critical-impact-v1--adb58bcf9709-pair.png",
+      "sourceAlphaBounds": [
+        73,
+        47,
+        1035,
+        1420
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The more pronounced backward arch and lifted knee read as a heavy impact. The lower support sandal, raised sole, intact brim and both connected fists are clearly visible.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/20-focus-v1.png",
+      "rawSha256": "e96cd52a03eef8358eae827a171d0c81fbec9d83490fc7a8efb9283e9cb71298",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-20-focus-v1--e96cd52a03ee-pair.png",
+      "sourceAlphaBounds": [
+        215,
+        9,
+        826,
+        1428
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Closed eyes, lowered empty hands and still grounded feet make a quiet focus pose. The complete straw hat, costume patches and tied waist dice remain visible.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/21-kata-v1.png",
+      "rawSha256": "7c1ad85a48873c43a263460ed7c0e2b4aae52c646a2a0755ba586c4c6ae3c4bb",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-21-kata-v1--7c1ad85a4887-pair.png",
+      "sourceAlphaBounds": [
+        219,
+        15,
+        883,
+        1417
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The narrower ceremonial stance and crossed connected forearms distinguish the form from the wider guard. The hat, patched robe and complete sandals remain consistent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/22-use-item-v1.png",
+      "rawSha256": "4ec10265ff2b9f605ae8c41537a8d4713c447fc0d0ad7f870f6785727fb1a832",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-22-use-item-v1--4ec10265ff2b-pair.png",
+      "sourceAlphaBounds": [
+        156,
+        7,
+        892,
+        1434
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One hand pinches the original white die over the olive cup while the opposite fingertips visibly wrap the vessel. The attached waist dice are separate and the hat apex is complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/23-signature-attack-v1.png",
+      "rawSha256": "440baf0c23422209dabdbdd447afaa72ab31fbb59b1a52879de40c75137a7c84",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-23-signature-attack-v1--440baf0c2342-pair.png",
+      "sourceAlphaBounds": [
+        50,
+        86,
+        1019,
+        1402
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The raised die and outward olive cup have visibly separate connected grips. The low open stance and complete four-die waist cluster differentiate the signature pose from item use.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/24-power-up-v1.png",
+      "rawSha256": "7768b9595e1696e0d792e5fccdb4e636fbdb44d8a0ad3fa5f2bb004496442ee9",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-24-power-up-v1--7768b9595e16-pair.png",
+      "sourceAlphaBounds": [
+        33,
+        21,
+        1051,
+        1441
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The chest opens between symmetric raised fists while both sandal soles remain visible. Body proportions, hat and attached costume pieces match the anchor.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/25-recover-heal-v1.png",
+      "rawSha256": "131bd4a8299771b95b10713ecb28c344ff99a9414abaebb35c50131e5c99b962",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-25-recover-heal-v1--131bd4a82997-pair.png",
+      "sourceAlphaBounds": [
+        65,
+        52,
+        1007,
+        1381
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One hand rests on the raised knee and the other settles at the chest in a steady kneeling recovery. The rear ankle and toes stay connected and the two shoulders read clearly.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/26-thinking-v1.png",
+      "rawSha256": "62994d2f18bbe1f326b6614d8f90440f9c23ffbfffa3301dc8debbdf1f76074b",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-26-thinking-v1--62994d2f18bb-pair.png",
+      "sourceAlphaBounds": [
+        163,
+        5,
+        880,
+        1430
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The chin rests near one closed hand while the other sits at the hip. Thoughtful eye direction, the complete hat apex and the tied costume pieces are consistent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/27-status-affliction-v1.png",
+      "rawSha256": "b1ffeb1012bbae9d934dd0cadf963c661494face46c6a7f4174f8ae50c78d060",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-27-status-affliction-v1--b1ffeb1012bb-pair.png",
+      "sourceAlphaBounds": [
+        126,
+        31,
+        895,
+        1431
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The hand against the hat and temple, pained expression and weight shift read as affliction. The braced arm, lifted heel and complete attached props stay in character.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/28-weakened-v1.png",
+      "rawSha256": "8b9e33e22adacd344828e0b33d1ec444434239abc5d3c9f8a2ce291b0e10d988",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-28-weakened-v1--8b9e33e22ada-pair.png",
+      "sourceAlphaBounds": [
+        70,
+        32,
+        1011,
+        1433
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The lowered head, hanging fist and bent knees create a fatigued silhouette. The opposite hand braces the thigh and both wrapped ankles and sandals are intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/30-taunt-v1.png",
+      "rawSha256": "833060201bb207fc9c5c19ac0e286e877417cae09e2f90ef4a16d86a7e25519e",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-30-taunt-v1--833060201bb2-pair.png",
+      "sourceAlphaBounds": [
+        113,
+        7,
+        922,
+        1420
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A turned palm-up gesture, teasing smile and lightly lifted front sandal read as a taunt. Both hands attach to the layered cuffs and the original complete brim and belt kit remain visible.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/29-entrance-v1.png",
+      "rawSha256": "063f81a1097549cb2f633ae5031e36fd0acee6e5cdc2ecdb319e82dec6af126b",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-29-entrance-v1--063f81a10975-pair.png",
+      "sourceAlphaBounds": [
+        91,
+        12,
+        923,
+        1407
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The clear forward walk, lifted trailing heel and open shoulder distinguish the entrance. The olive cup is held in a connected hand and the entire hat and both sandals remain visible.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/31-victory-v1.png",
+      "rawSha256": "7298022c0ca7840e856171dd9ffff7a12d9e7cad6b81d762c1992101e28d4430",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-31-victory-v1--7298022c0ca7-pair.png",
+      "sourceAlphaBounds": [
+        99,
+        10,
+        908,
+        1432
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A raised hand holds one small pipped die above a steady open stance. The fingers attach visibly at the cuff and the separate tied dice and full brim retain the character.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/32-defeat-v1.png",
+      "rawSha256": "4a5cd09758e8d4f500c9a5e43ec2d466b147810c813bd39445a52bba9a222cbc",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-32-defeat-v1--4a5cd09758e8-pair.png",
+      "sourceAlphaBounds": [
+        44,
+        45,
+        1159,
+        1249
+      ],
+      "nativeSize": [
+        1226,
+        1283
+      ],
+      "status": "pass",
+      "findings": "The seated, bowed pose has one hand on the floor and one hanging from the raised knee. Both bent legs connect to complete sandals, and the hat and sash keep the intended paper silhouette.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    }
+  ]
+}
