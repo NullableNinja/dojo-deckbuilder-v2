@@ -10974,7 +10974,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Against 2 Barrier choose to remove both; otherwise choose Wet Floor (Speed −2, Character DEF −1) before the strike.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "ddb-atk-core-067__art-v2.png",
+      "artFile": "ddb-atk-core-067__art-v3.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -11014,7 +11014,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
       ],
@@ -11064,9 +11064,9 @@
       },
       "mechanicsReviewPending": false,
       "artReused": false,
-      "artAcceptance": "Compared with approved source: exact Bob face, adult scale, outfit, side-kick and dummy composition retained. One small clear curled laminate corner added to the single rotated torso page; no second armor panel or decorative backdrop. Matches the current Laminate/armor-page choice.",
-      "artSource": "included image_gen reference edit",
-      "artVersion": "ddb-atk-core-067__art-v2.png",
+      "artAcceptance": "Pass: Independent visual review. One ivory corner turns under Bob’s shoe, the other panel remains fixed and a clearly separate curled translucent seal reads against both themes. Both feet, the hands, the full dummy and its weighted stand are intact and isolated.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-atk-core-067__art-v3.png",
       "fullRail": [
         {
           "label": "Power",
@@ -11497,7 +11497,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Opponent holding Rush Order: remove it as you declare, cancelling its Speed and any pending Initiate draw.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "070-art-v1.png",
+      "artFile": "ddb-atk-core-070__art-v2.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -11528,7 +11528,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
       ],
@@ -11621,7 +11621,11 @@
         "printedAcquisitionCost": 4
       },
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Alice has two connected arms: the upper elbow and partly hidden forearm behind the curved paper cue, and the clearly attached lower hand filing one ballot. The extra arm is gone. Bob's guard and token grip connect, and the full prop composition and the exterior alpha pass.",
+      "artSource": "Included built-in image_gen.imagegen",
+      "artVersion": "ddb-atk-core-070__art-v2.png"
     },
     {
       "id": "PF-A071",
@@ -11963,7 +11967,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Hit a fighter on a Wet Floor to draw 1; after the kick resolves give Laminate.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "ddb-atk-ppr-002__art-v2.png",
+      "artFile": "ddb-atk-ppr-002__art-v4.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -12013,7 +12017,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
       ],
@@ -12063,9 +12067,9 @@
       },
       "mechanicsReviewPending": false,
       "artReused": false,
-      "artAcceptance": "Compared to the approved source: Bob's adult face, kick, transparent wrapping, cabinet and dummy unchanged. A single blank folded receipt touches the existing small blue spill, communicating the optional Wet Floor cleanup. No extra character, stage or limb; source paper/felt style retained.",
-      "artSource": "included image_gen reference edit",
-      "artVersion": "ddb-atk-ppr-002__art-v2.png",
+      "artAcceptance": "Pass: Independent visual review. The clearly defined post collar remains. The receipt carries one localized blue wet patch along its edge. Both themes show clear negative space at the planted shoe, cabinet and base, and the cooler edge is complete.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-atk-ppr-002__art-v4.png",
       "fullRail": [
         {
           "label": "Power",
@@ -12331,7 +12335,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After this resolves, even if Blocked, give Denied and prepare +2 first-strike Power for your next Attack this turn.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "ddb-atk-ppr-004__retained-art-v1.png",
+      "artFile": "ddb-atk-ppr-004__art-v3.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -12359,7 +12363,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
       ],
@@ -12408,9 +12412,9 @@
       },
       "mechanicsReviewPending": false,
       "artReused": true,
-      "artAcceptance": "Viewed against completed rules and approved cast: Bob submits one blank envelope while Alice holds the defensive folder; stamp and prior rejected paper communicate Denied and the previous-Block condition. Faces, adult proportions, folds, strong soft shadows and clean alpha preserved. No extra play or obsolete status is depicted.",
-      "artSource": "reviewed existing illustration retained; no generation",
-      "artVersion": "ddb-atk-ppr-004__retained-art-v1.png",
+      "artAcceptance": "Pass: Independent visual review. Both previously joined floor streaks are gone on actual ivory and navy. Two distinct tray contents remain, one crumpled blocked sheet and one blank rejection slip, with the attached hands and press on the front envelope still visible.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-atk-ppr-004__art-v3.png",
       "fullRail": [
         {
           "label": "Power",
@@ -13393,7 +13397,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Against 1 Crumpled declare at Power 3 (and the Hit adds the Crumpled damage); afterward give 1 Paper Cut.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "ddb-atk-ppr-010__art-v2.png",
+      "artFile": "ddb-atk-ppr-010__art-v3.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -13438,7 +13442,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
       ],
@@ -13488,9 +13492,9 @@
       },
       "mechanicsReviewPending": false,
       "artReused": false,
-      "artAcceptance": "Compared with approved original: Bob's adult face, exact punch pose, absurd glove, costume and shredded dummy preserved. Only the wastebasket becomes a compact office shredder with two creased sheets and paper offcuts. Tactile folded geometry, heavy contact shadows and alpha retained.",
-      "artSource": "included image_gen reference edit",
-      "artVersion": "ddb-atk-ppr-010__art-v2.png",
+      "artAcceptance": "Pass: Independent visual review. Two separate creased sheets enter the shredder and a single sharp visible offcut points toward the target. Remaining paper straps are attached at the impact or contained within the shredder. Bob’s arm, pad, attached legs and the complete dummy and prop are clear on both themes.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-atk-ppr-010__art-v3.png",
       "fullRail": [
         {
           "label": "Power",
@@ -13795,7 +13799,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After combat you may destroy one Junk from your discard; it will never be reshuffled again.",
       "reminder": "Printed Focus is not awarded again by effectProgram. Practice resolves no effects. Status caps, consumption and expiry follow combat v3.",
-      "artFile": "ddb-atk-ppr-012__art-v2.png",
+      "artFile": "ddb-atk-ppr-012__art-v3.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Attack",
       "effectProgram": [
@@ -13820,7 +13824,7 @@
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "identityFooter": "COMBAT V3 PLAYTEST",
       "parentReviewPending": false,
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "runtimeNotes": [
         "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
       ],
@@ -13868,9 +13872,9 @@
       },
       "mechanicsReviewPending": false,
       "artReused": false,
-      "artAcceptance": "Compared with approved original: Bob's adult face, body, exact recycle-kick pose, existing bin, paper stacks and crumpled paper retained. A small blue guard sheet at his forward sleeve supplies the Defense/cleanse cue; no extra hand or figure. Main discard-recycling action and clean alpha remain.",
-      "artSource": "included image_gen reference edit",
-      "artVersion": "ddb-atk-ppr-012__art-v2.png",
+      "artAcceptance": "Pass: Independent visual review. The raised ink-guard palm now has a separate thumb and four legible finger folds at native size. Bob keeps one grounded leg and one connected kick, the blue sheet contacts his cuff, and the crumpled form arcs into the green recycle tray. The object shadows are separated and the cutout reads on ivory and navy.",
+      "artSource": "Included built-in image_gen.imagegen",
+      "artVersion": "ddb-atk-ppr-012__art-v3.png",
       "fullRail": [
         {
           "label": "Power",
@@ -38110,7 +38114,7 @@
       ],
       "artMode": "scene",
       "artBrief": "Bob fans three carbon-copy forms against a padded practice strike from Alice. The first sheet meets the strike and the other two are clearly held in reserve. Preserve Bob’s broad silhouette and Alice’s lean outline and slate-teal sleeves. Three separated paper planes and heavy soft layer shadows communicate the three-use joke; no playable fighter or labels.",
-      "artFile": "001-art-v1.png",
+      "artFile": "ddb-def-core-001__art-v2.png",
       "example": "Defend a High Attack, then gain 2 Barrier whether or not it Blocked; the next 2 strike damage is absorbed.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "exampleCheck": {
@@ -38205,9 +38209,13 @@
         "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
         "printedAcquisitionCost": 4
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. The actual ivory and navy pairs retain clean cutout spaces and local shadowing. Both figures now have complete lower legs and four shoes with a clear native border. Alice’s trousers retain their outside fold silhouette. Alice’s connected padded arm buckles the front receipt. Both of Bob’s hands remain attached and stabilize the stack. The two reserve sheets remain staggered behind the front form. Its graphics are wordless ruled marks.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-core-001__art-v2.png"
     },
     {
       "id": "PF-P05",
@@ -38240,7 +38248,7 @@
       ],
       "artMode": "scene",
       "artBrief": "Alice catches Bob’s padded practice glove with the stiff flap of an oversized return envelope, twisting it back toward him. Alice’s calm expression contrasts with Bob’s startled raised eyebrow. A single curved paper arrow can clarify direction. Use the recurring human masters, ivory/manila layers and brick-red accents, strong soft shadows, no text or playable fighter.",
-      "artFile": "002-art-v1.png",
+      "artFile": "ddb-def-core-002__art-v2.png",
       "example": "Block a Mid strike to make the attacker lose 2 HP directly.",
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "exampleCheck": {
@@ -38332,9 +38340,13 @@
         "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
         "printedAcquisitionCost": 4
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. The actual ivory and navy pairs retain clean cutout spaces and local shadowing. Both sets of legs extend all the way to complete shoes and quiet individual shadows. The native whitespaces between shoes are open. Alice’s upper and lower hands grip opposite envelope edges. The padded fist sits cleanly within the envelope fold and connects to Bob’s cuff. The single red paper arrow curls toward Bob’s reaction. The two cast silhouettes are unambiguous.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-core-002__art-v2.png"
     },
     {
       "id": "PF-D003",
@@ -38533,7 +38545,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block a High strike to gain Rush Order: +2 Speed and one extra draw at your next Initiate.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "004-art-v1.png",
+      "artFile": "ddb-def-core-004__art-v3.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -38621,9 +38633,13 @@
         "arithmetic": "0 base + 2 stat + 0 zone + 1.2 effects + 0.5 cross-family = 3.7 -> 4",
         "printedAcquisitionCost": 4
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. The actual transparent gap under and around Alice’s glove stays uniformly clean on both backgrounds. The earlier floor strip is gone. Discrete contact shadows remain below each shoe and the phone. Alice’s navy padded glove is attached by a complete forearm and cuff. Bob retains two connected guard hands, each with a distinct thumb and readable layered fingers. The two original adult paper figures, layered attire, looped paper cord and separate telephone remain legible. Nothing is added around the original action. Both figures, all four shoes, the loops and handset are contained with readable negative space.",
+      "artSource": "Included built-in image_gen.imagegen",
+      "artVersion": "ddb-def-core-004__art-v3.png"
     },
     {
       "id": "PF-D005",
@@ -38658,10 +38674,10 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Carrying 2 Ink Blot, Block to drop to 1 and give the attacker 1 Ink Blot.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "ddb-def-core-005__art-v2.png",
+      "artFile": "ddb-def-core-005__art-v3.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "mechanicsReviewPending": false,
       "effectProgram": [
@@ -38693,9 +38709,9 @@
       "artStatus": "Illustration visually inspected and accepted for this design.",
       "artReused": false,
       "approvedPrototype": false,
-      "artAcceptance": "Viewed against original: Alice's wing-arm block, Bob's glove, adult faces, two-hand anatomy and filing-tray action preserved. One tiny peel-back patch at the carbon-paper wing carries ink away from her sleeve, supporting self cleanse. Style and transparent surroundings retained.",
-      "artSource": "included image_gen reference edit",
-      "artVersion": "ddb-def-core-005__art-v2.png",
+      "artAcceptance": "Pass: Independent visual review. The folded blue-gray carbon wing visibly meets the padded glove, with the spare sheet and low tray remaining separate from the raised block. Both fighters and the previously tight right shoe are complete. The right shoe itself has meaningful clearance, and only its short, faint grounding approaches the edge.",
+      "artSource": "Included built-in image_gen.imagegen",
+      "artVersion": "ddb-def-core-005__art-v3.png",
       "rail": [
         {
           "label": "Guard",
@@ -38793,7 +38809,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Choose Guard 3 against the Low kick, or keep Guard 1 and gain Rush Order for your next turn.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "006-art-v1.png",
+      "artFile": "ddb-def-core-006__art-v4.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -38911,9 +38927,13 @@
         "arithmetic": "0 base + 1 stat + 0 zone + 2.5 effects + 0.5 cross-family = 4 -> 4",
         "printedAcquisitionCost": 4
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. The navy segmented instep guard and ivory ankle strap are distinct from Alice’s standing gray shoe. The native crop shows a continuous leg and clear separation from the bus stop and the retreat. Bob’s whole compact sidestep and both leg contours remain visible to the right of the low bus shelter. His single blank notched ticket and the physical paper movement marks fit inside the artwork. Ivory and navy composites show clean negative space under the bench, around the pad and between both figures.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-core-006__art-v4.png"
     },
     {
       "id": "PF-D007",
@@ -39485,7 +39505,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block a Mid strike to give Stapled recording Low.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "011-art-v1.png",
+      "artFile": "ddb-def-core-011__art-v2.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -39570,9 +39590,13 @@
         "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
         "printedAcquisitionCost": 3
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. The actual ivory and navy pairs retain clean cutout spaces and local shadowing. The raised folding sign and both fighters remain framed with a complete low opening and stable sign feet. The native crop shows Alice’s connected fingerless navy pad and straps centered on the red panel. Her uncovered fingertips are an intentional part of the open-pad construction. The empty upper slot is bounded by the horizontal bar and red panel and remains open on both backgrounds. The red panel angles toward that upper opening.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-core-011__art-v2.png"
     },
     {
       "id": "PF-D012",
@@ -39604,7 +39628,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Against an attacker on a Wet Floor, defend Mid at Guard 4.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "012-art-v1.png",
+      "artFile": "ddb-def-core-012__art-v2.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -39701,9 +39725,13 @@
         "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
         "printedAcquisitionCost": 4
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Both full fighters and belt papers remain framed. Two distinct blue-gray folders remain on the defender, one per horizontal forearm. The new marked Mid contact is one attached padded glove on Alice’s forward forearm. The dark cushion and cuff are resolved at native scale, replacing the old kick. Both actual RGBA composites show clean separation around the figures and localized contact shadows.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-core-012__art-v2.png"
     },
     {
       "id": "PF-D013",
@@ -39738,10 +39766,10 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block a Low strike to give Wet Floor (Speed −2, Character DEF −1) to the attacker.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "ddb-def-core-013__art-v2.png",
+      "artFile": "ddb-def-core-013__art-v4.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "mechanicsReviewPending": false,
       "effectProgram": [
@@ -39767,9 +39795,9 @@
       "artStatus": "Illustration visually inspected and accepted for this design.",
       "artReused": false,
       "approvedPrototype": false,
-      "artAcceptance": "Compared to original: exact adult cast, downward block, low kick and desk paper exchange preserved. One small tipped cup and blue spill added under the attacker's planted foot for Wet Floor. Two hands per performer, no broad new scene or background.",
-      "artSource": "included image_gen reference edit",
-      "artVersion": "ddb-def-core-013__art-v2.png",
+      "artAcceptance": "Pass: Independent visual review. Bob’s actively kicking foot now wears a segmented navy pad with an ivory retention band. Alice’s continuous forearm checks it downward and her palm remains separate from the padded layers. The compact low desktop, left edge and both legs remain framed. The outgoing tray, crumpled slip and upright replacement sheet remain separate. The contact and full pair stay clear outside the figures and props on ivory and navy.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-core-013__art-v4.png",
       "rail": [
         {
           "label": "Guard",
@@ -39859,7 +39887,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "At 12 of 25 HP, defend any zone at Guard 5; at 13 HP, at Guard 2.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "014-art-v1.png",
+      "artFile": "ddb-def-core-014__art-v2.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -39952,9 +39980,13 @@
         "arithmetic": "0 base + 2 stat + 1 zone + 1.8 effects = 4.8 -> 5",
         "printedAcquisitionCost": 5
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Exactly two hinged teal panels now form the shelter. The return wings are gone, and the two wordless personnel forms remain behind the divider. Alice’s padded glove joins her extending forearm. Bob’s two hands grip the complete panel edge beside his clearly visible face. Both actual RGBA composites show clean separation around the figures and localized contact shadows.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-core-014__art-v2.png"
     },
     {
       "id": "PF-D015",
@@ -40400,7 +40432,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block a Mid strike at Guard 4 to give Stapled recording Mid.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "018-art-v1.png",
+      "artFile": "ddb-def-core-018__art-v2.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -40485,9 +40517,13 @@
         "arithmetic": "0 base + 4 stat + 0 zone + 0.8 effects = 4.8 -> 5",
         "printedAcquisitionCost": 5
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. The far-right crop shows only a faint local contact shadow under Alice’s shoe. The last raw pixel column reaches alpha 17/255 at most. The toe has a visible border and neither background shows a detectable spill through the frame. The native crop confirms an ivory padded mitt joins Alice’s continuous teal forearm at the desk. Bob’s two planted legs and both attached forearms form the brace. Both established figures, the sturdy two-drawer desk and loose envelope are intact. The new padded palm replaces the exposed bare strike at contact. The desktop corners, unused envelope, feet and full cuff fit. Alice’s supported rear foot is close to the edge with the sole readable.",
+      "artSource": "Included built-in image_gen.imagegen",
+      "artVersion": "ddb-def-core-018__art-v2.png"
     },
     {
       "id": "PF-D019",
@@ -40759,7 +40795,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After the strike, discard a spare Attack and return a discarded Defense to your hand.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "021-art-v1.png",
+      "artFile": "ddb-def-core-021__art-v4.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -40872,9 +40908,13 @@
         },
         "publishedFormulaComplete": false
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Alice’s connected teal-sleeved strike ends in a visible navy segmented glove with a clear cuff. The padded knuckles meet Bob’s raised forearm. His other connected hand pinches the blue-gray incoming sheet. The separate curled red practice slip remains in the outgoing red tray. The distinct blue-gray sheet and receiving tray stay legible on the one small cart. The native composites retain clean space between both trays, arms and isolated cardstock accents.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-core-021__art-v4.png"
     },
     {
       "id": "PF-D022",
@@ -40908,7 +40948,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "After the High strike resolves, Blocked or not, give the attacker Wet Floor.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "022-art-v1.png",
+      "artFile": "ddb-def-core-022__art-v2.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -40989,9 +41029,13 @@
         "arithmetic": "0 base + 1 stat + 0 zone + 1 effects = 2 -> 2",
         "printedAcquisitionCost": 2
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. The added padded High glove is visibly secured with a single connected wrist and cuff. The padding and layered paper style read clearly, and Alice retains two independently attached hands, angle gauge, blank card, and draw cue. The cast, props, and edges remain complete on both backgrounds.",
+      "artSource": "Included built-in image_gen.imagegen",
+      "artVersion": "ddb-def-core-022__art-v2.png"
     },
     {
       "id": "PF-D023",
@@ -41025,7 +41069,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block a Low kick at Guard 3 to give the attacker 2 Crumpled; your next Hit gains +2 damage.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "023-art-v1.png",
+      "artFile": "ddb-def-core-023__art-v4.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -41106,9 +41150,13 @@
         "arithmetic": "0 base + 3 stat + 0 zone + 1.6 effects = 4.6 -> 5",
         "printedAcquisitionCost": 5
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Alice’s active foot now has a visibly segmented navy pad with a pale rim. Bob’s wrist and closed fist remain separate from her ankle. His low forearm crosses her cuff at the contact, preserving the forearm jam. The rear planted heel, the full sloped wedge and one unlettered notched transfer slip fit below the contact. Both upper guard hands and shoes are complete. The native crossing and floor region remain clear on both backgrounds, with shadows local to the shoes, wedge and paper.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-core-023__art-v4.png"
     },
     {
       "id": "PF-D024",
@@ -41295,10 +41343,10 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block a Mid strike to give 2 Paper Cut; their next two Attack plays cost 2 HP, then 1 HP.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "ddb-def-core-025__art-v2.png",
+      "artFile": "ddb-def-core-025__art-v3.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
       "mechanicsReviewPending": false,
       "effectProgram": [
@@ -41324,9 +41372,9 @@
       "artStatus": "Illustration visually inspected and accepted for this design.",
       "artReused": false,
       "approvedPrototype": false,
-      "artAcceptance": "Viewed against original: Bob's safe flat letter opener, crumpled Junk, three desk sheets, exact adult cast and hands retained. A tiny nicked ivory tag on Alice's raised sleeve adds the Paper Cut cue without skin injury or a changed pose.",
-      "artSource": "included image_gen reference edit",
-      "artVersion": "ddb-def-core-025__art-v2.png",
+      "artAcceptance": "Pass: Independent visual review. Both backgrounds remain clear around the glove, letter opener, hands and paper accents. Darkened output below shoes and table legs stays within their contact shadows. The native crop shows padded glove segments and cuff joined to Alice’s forearm. Bob’s near thumb and curled fingers grip the rounded opener. His other connected hand lifts the crumpled paper. The repaired contact now lands on the padded teal glove. The two expected paper figures, quiet wood cardstock and three flat filing sheets remain legible. Both figures, the rounded opener, desk legs and page edges are completely inside the selected raw.",
+      "artSource": "Included built-in image_gen.imagegen",
+      "artVersion": "ddb-def-core-025__art-v3.png",
       "rail": [
         {
           "label": "Guard",
@@ -41416,7 +41464,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "With a ruler equipped as a Weapon, defend Mid at Guard 4.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "026-art-v1.png",
+      "artFile": "ddb-def-core-026__art-v3.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -41511,9 +41559,13 @@
         "arithmetic": "0 base + 2 stat + 0 zone + 1.6 effects = 3.6 -> 4",
         "printedAcquisitionCost": 4
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. One straight marked ruler now continues through Alice's near hand into the axially aligned manila sleeve. Both padded mitts, the extended grip, and every shoe are physically separate and intact. The source passes native and card-scale checks on ivory and navy.",
+      "artSource": "Included built-in image_gen.imagegen",
+      "artVersion": "ddb-def-core-026__art-v3.png"
     },
     {
       "id": "PF-D027",
@@ -42164,7 +42216,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block in any zone to give Denied.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "032-art-v1.png",
+      "artFile": "ddb-def-core-032__art-v2.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -42245,9 +42297,13 @@
         "arithmetic": "0 base + 1 stat + 1 zone + 0.8 effects = 2.8 -> 3",
         "printedAcquisitionCost": 3
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Alice parries the padded glove with the separate form-mounted stamp while her other hand stamps the middle of three boxes on the shield. The selected outline is cleanly blue with no writing, and all arms, gloves, shoes and props remain intact on both composites.",
+      "artSource": "Included built-in image_gen.imagegen",
+      "artVersion": "ddb-def-core-032__art-v2.png"
     },
     {
       "id": "PF-D033",
@@ -42281,7 +42337,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block in any zone at Guard 4; the attacker loses 1 HP directly.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "033-art-v1.png",
+      "artFile": "ddb-def-core-033__art-v2.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -42361,9 +42417,13 @@
         "arithmetic": "0 base + 4 stat + 1 zone + 1 effects = 6 -> 6",
         "printedAcquisitionCost": 6
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. The actual ivory and navy pairs retain clean cutout spaces and local shadowing. Both performers and rigid permit packet are complete. The blank perforated stub has all four corners. A segmented navy padded foot guard with a distinct strap replaces the old slip-on at contact. It presses into the packet’s fold while Bob’s two visible hands brace it. The bill, coin and packet are separate physical props. Paper deformation is clearly in the office packet.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-core-033__art-v2.png"
     },
     {
       "id": "PF-D034",
@@ -42520,7 +42580,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Defend a High strike, then return a discarded Kata to your hand.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "035-art-v1.png",
+      "artFile": "ddb-def-core-035__art-v2.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -42618,9 +42678,13 @@
         },
         "publishedFormulaComplete": false
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. The actual ivory and navy pairs retain clean cutout spaces and local shadowing. Both full figures, floor tray and overhead shelf remain contained. The angled paper cue is distinct from the silhouettes. Native detail shows Bob’s entire raised palm covered by a visibly padded navy glove with a connected cuff. Alice’s blocking fist stays visually separate. The single upper folder shelf and lower file tray retain the intended large-to-small height cue. Ground shadows are limited to the shoes and tray.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-core-035__art-v2.png"
     },
     {
       "id": "PF-D036",
@@ -43656,7 +43720,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Carrying 1 Crumpled, defend any zone at Guard 3 and remove it, so a Hit gains no Crumpled damage.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "044-art-v1.png",
+      "artFile": "ddb-def-core-044__art-v2.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -43737,9 +43801,13 @@
         "arithmetic": "0 base + 3 stat + 1 zone + 0.6 effects = 4.6 -> 5",
         "printedAcquisitionCost": 5
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. The revised alpha removes the continuous gray floor strip. Short independent shadows remain beneath the feet and cart wheels. Alice's backward step, intact padded glove, crumpled sheet and page exchange at the rolling tray read on both themes.",
+      "artSource": "Included built-in image_gen.imagegen",
+      "artVersion": "ddb-def-core-044__art-v2.png"
     },
     {
       "id": "PF-D045",
@@ -44188,7 +44256,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block in any zone: the attacker loses 1 HP and gains Denied.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "048-art-v1.png",
+      "artFile": "ddb-def-core-048__art-v2.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -44280,9 +44348,13 @@
         "arithmetic": "0 base + 2 stat + 1 zone + 1.8 effects = 4.8 -> 5",
         "printedAcquisitionCost": 5
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. The native paired detail shows the detached light patches above the routing form and around the cuff and accents are gone. Full figures, sign and paper pieces remain inside the frame. Dark background gaps close to the routing form, Alice’s cuff and nearby accents stay clean. Alice’s brace and pulling hand join their sleeves. Bob’s pointing hand and single padded fist remain connected. The sign still has its stamped paper texture and singular returned impact emblem. The detached pale alpha spots seen in v1 are absent on both native composites.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-core-048__art-v2.png"
     },
     {
       "id": "PF-D049",
@@ -44314,7 +44386,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block a Low strike at 18 HP to recover to 20.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "049-art-v1.png",
+      "artFile": "ddb-def-core-049__art-v2.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -44399,9 +44471,13 @@
         "arithmetic": "0 base + 2 stat + 0 zone + 0.8 effects = 2.8 -> 3",
         "printedAcquisitionCost": 3
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Actual native composites show ivory and navy between Alice’s two shoes, with the diagonal gray bridge removed. Each rail post and sole has its own small contact shadow. The right rail base is complete in the native edge crop, with five solid-pixel margin. The four post bases, two rails, two gripping hands and unlettered ruler ticks remain legible. Bob remains in a compact tuck with an attached hand wrapping each rail. Alice’s worn padded High glove remains on the outside line.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-core-049__art-v2.png"
     },
     {
       "id": "PF-D050",
@@ -44436,7 +44512,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block a Mid strike at Guard 3 to give Laminate; their next Attack declaration loses 2 first-strike Power.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "050-art-v1.png",
+      "artFile": "ddb-def-core-050__art-v3.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -44517,9 +44593,13 @@
         "arithmetic": "0 base + 3 stat + 0 zone + 1.6 effects = 4.6 -> 5",
         "printedAcquisitionCost": 5
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Bob’s raised kicking foot now has visibly layered navy instep padding and an ivory retention strap. The pad wraps the connected foot and reaches the impact point on the tall cardstock folder, while the standing shoe remains unpadded. Alice holds the edge with a connected wrist and distinct fingers. The tall cover compresses at the kick. One blank-faced witness remains safely behind the separate low privacy panel, with no extra figures or writing. The tall cover, small witness screen, adult figures and visible soles are completely inside the image. Actual card-scale ivory/navy composites and native floor details show clear separation at the feet and along both shield bases. The removed floor strip did not return, and no visible halo surrounds the new pad.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-core-050__art-v3.png"
     },
     {
       "id": "PF-DP001",
@@ -44553,7 +44633,7 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Block a High strike to give Stapled recording High.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "p001-art-v1.png",
+      "artFile": "ddb-def-ppr-001__art-v2.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -44638,9 +44718,13 @@
         "arithmetic": "0 base + 2 stat + 1 zone + 0.8 effects = 3.8 -> 4",
         "printedAcquisitionCost": 4
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artStatus": "Illustration visually inspected and accepted for this design.",
+      "artAcceptance": "Pass: Independent visual review. Native ivory and navy floor details show separate contacts at the four shoes and desk feet. The broad connected floor haze is absent. Bob’s near-facing open guard now has one distinct thumb and four visible fingers with a connected wrist. Alice’s forearm leads to her stapler grip, and the staple is visibly in paper over the attached padded cuff. The continuous unlettered practice sheet, two full fighters and all desk feet stay contained.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-ppr-001__art-v2.png"
     },
     {
       "id": "PF-DP002",
@@ -44674,14 +44758,14 @@
       "ruling": "Printed wording is generated from the shared abilities. All statuses use the existing definitions and caps. Printed limits are shared across copies; abilities without a printed limit work for every copy. A repeated strike is not a new card play. Defense Practice gives only printed Focus. Direct damage is not a combat Hit and gives no Momentum. ",
       "example": "Choose Guard 3 now, or keep Guard 1 and gain 2 Barrier that also absorbs this strike.",
       "reminder": "One Defense card per strike; normal combat, Tempo and once-per-round Reversal rules apply. Off-turn plays generate no printed Focus. Defense Practice resolves no rules text. See the shared status reference and card-specific ruling.",
-      "artFile": "p002-art-v2.png",
+      "artFile": "ddb-def-ppr-002__art-v3.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "plannedArtBrief": "Bob presents exactly three blank protective forms against Alice's padded practice strike. One thick original is held toward the incoming glove, while two thinner translucent blue-gray copies are reserved together in a rear filing pocket. Clear choice between one front shield and two future layers.",
       "plannedArtCastIds": [
         "ILL-BOB",
         "ILL-ALICE"
       ],
-      "artStatus": "Fresh illustration generated and selected",
+      "artStatus": "Illustration visually inspected and accepted for this design.",
       "illustrationRevision": 2,
       "sourceCategory": "Defense",
       "mechanicsContract": "paper-fu-combat-v3-playtest-01",
@@ -44792,9 +44876,12 @@
         "arithmetic": "0 base + 1 stat + 1 zone + 2.5 effects = 4.5 -> 5",
         "printedAcquisitionCost": 5
       },
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "detailsPending": false,
-      "runtimeImplemented": false
+      "runtimeImplemented": false,
+      "artAcceptance": "Pass: Independent visual review. Native ivory and navy remain clear along the pocket. Light edges align with the two material rims without a pale matte outside either layer. The pocket contains exactly two traceable staggered blue-gray sheets: one rear sheet held by Bob, one tabbed front sheet. A separate single solid ivory shield takes Alice’s strike. Bob’s attached near hand holds the rear pocket layer and his other hand grips the solid shield. Alice’s padded glove and cuff remain attached.",
+      "artSource": "built-in image_gen reference edit",
+      "artVersion": "ddb-def-ppr-002__art-v3.png"
     },
     {
       "id": "PF-DP003",
@@ -60674,7 +60761,7 @@
       ],
       "triggerLabel": "ON PLAY",
       "limitLabel": "ONCE / TURN",
-      "artFile": "ddb-kat-core-004__art-v2.png",
+      "artFile": "ddb-kat-core-004__art-v3.png",
       "artBrief": "Keep Bob and the budget-hearing props; show a deferred red Attack folder and a single blank rejected permit alongside the purchasing packet.",
       "artCastIds": [
         "ILL-BOB"
@@ -60715,7 +60802,7 @@
         "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": false,
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -60724,9 +60811,9 @@
       "artStatus": "Illustration visually inspected and accepted for this design.",
       "artReused": false,
       "approvedPrototype": false,
-      "artAcceptance": "Viewed against the original: Bob's face, adult proportions, open hand, padded glove in purchasing envelope, brass stamp and three chairs remain intact. The deferred rust folder and one ivory rejected permit with a red bar are clearly added. Matching layered paper/felt style and clean transparent surround; no extra limbs, words, haze or display stage.",
-      "artSource": "included image_gen reference edit",
-      "artVersion": "ddb-kat-core-004__art-v2.png",
+      "artAcceptance": "Pass: Independent visual review. The former continuous floor band is gone at native size and card scale. Isolated contact shadows stay beneath Bob's visible shoe, the envelope, seal, marked slip and each chair foot. The padded glove, large envelope, rust inserts and three folded chairs keep their original silhouettes and arrangement on ivory and navy.",
+      "artSource": "Included built-in image_gen.imagegen",
+      "artVersion": "ddb-kat-core-004__art-v3.png",
       "zone": "—",
       "rail": [
         {
@@ -65740,7 +65827,7 @@
       ],
       "triggerLabel": "ON PLAY",
       "limitLabel": "NO LIMIT",
-      "artFile": "ddb-kat-core-039__art-v2.png",
+      "artFile": "ddb-kat-core-039__art-v3.png",
       "artBrief": "Bob sorts a crumpled ink-stained blank form away from two clean sheets. A small dark ink bead falls toward an opposing paper target while one brass salvage disk sits in an alternate tray. Red, navy, ivory and tactile felt; no electricity or text.",
       "artCastIds": [
         "ILL-BOB"
@@ -65781,7 +65868,7 @@
         "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
       ],
       "artMode": "scene",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artReview": "Existing artFile is a reference only; revised brief requires parent artwork review. No new artwork generated.",
       "parentReviewPending": false,
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
@@ -65790,9 +65877,9 @@
       "artStatus": "Illustration visually inspected and accepted for this design.",
       "artReused": false,
       "approvedPrototype": false,
-      "artAcceptance": "Viewed: adult Bob's face/eyes, costume and complete anatomy match the master. Two fresh sheets remain in one hand; one ink-stained Junk form is discarded, one ink bead reaches a plain paper target stack and one brass alternative reward waits. No shredder/destruction, electricity, text, extra figure or limbs.",
-      "artSource": "included image_gen reference edit",
-      "artVersion": "ddb-kat-core-039__art-v2.png",
+      "artAcceptance": "Pass: Independent visual review. The ink bead overlaps and visibly contacts the separate upright paper target, with a small contact shadow on the page and a discrete ink path. Both held sheets and the stack are clean, the crumpled damaged page remains distinct, and the tray contains exactly one brass salvage disk. Both theme composites remain readable.",
+      "artSource": "Included built-in image_gen.imagegen",
+      "artVersion": "ddb-kat-core-039__art-v3.png",
       "zone": "—",
       "rail": [
         {
@@ -68998,7 +69085,7 @@
     },
     {
       "id": "PF-K061",
-      "artFile": "ddb-kat-core-061__art-v2.png",
+      "artFile": "ddb-kat-core-061__art-v3.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCatalogId": "DDB-KAT-CORE-061",
       "name": "Weapon Familiarization: Appendix B",
@@ -69103,13 +69190,13 @@
       "runtimeNotes": [
         "Every compiled operation is accepted by the existing interpreter. Behavioral integration and seeded match balance are separate checks."
       ],
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Illustration visually inspected and accepted for this design.",
       "artReused": false,
       "approvedPrototype": false,
-      "artAcceptance": "Pass: established adult Bob identity, two connected hands holding manual and intact padded office tool, three-pocket cue holder, complete feet and props.",
-      "artSource": "included image_gen reference edit",
-      "artVersion": "ddb-kat-core-061__art-v2.png",
+      "artAcceptance": "Pass: Independent visual review. The middle rust tab now carries an unmistakable raised ivory folded-paper fist, between two teal cues and without any words. Bob's held work sheet, office tool, both grips and complete silhouette read on ivory and navy. The upper physical hair edge has 4 native pixels of clearance and can be contained with padding.",
+      "artSource": "Included built-in image_gen.imagegen",
+      "artVersion": "ddb-kat-core-061__art-v3.png",
       "zone": "—",
       "fullRail": [
         {
@@ -82938,7 +83025,7 @@
     },
     {
       "id": "PF-S006",
-      "artFile": "ddb-sta-core-006__art-v3.png",
+      "artFile": "ddb-sta-core-006__art-v4.png",
       "reviewStatus": "Second Printing shared-effects rewrite; generated text and primitive validation complete; match balance unverified",
       "sourceCatalogId": "DDB-STA-CORE-006",
       "sourceCategory": "Starter",
@@ -83075,9 +83162,9 @@
       "artStatus": "Illustration visually inspected and accepted for this design.",
       "artReused": false,
       "approvedPrototype": false,
-      "artAcceptance": "Approved after actual light and dark raw inspection: Two adult actors; natural palm-to-folder contact; unintended target removed. Approved cast proportions, tactile paper style and transparent margins retained.",
-      "artSource": "Included image_gen; reference-based targeted correction",
-      "artVersion": "ddb-sta-core-006__art-v3.png"
+      "artAcceptance": "Pass: Independent visual review. The navy padded palm is visibly secured to Bob's connected wrist and meets Alice's manila centerline form. One rear panel remains tucked behind the front guard. Both adult poses, props and hands stay intact, and the native and card-scale RGBA composites remain clean on light ivory and dark navy.",
+      "artSource": "Included built-in image_gen.imagegen",
+      "artVersion": "ddb-sta-core-006__art-v4.png"
     },
     {
       "id": "PF-S007",
@@ -97395,11 +97482,11 @@
       ],
       "triggerLabel": "WHILE EQUIPPED / ON HIT",
       "limitLabel": "NO LIMIT",
-      "artFile": "ddb-wpn-core-064__art-v2.png",
+      "artFile": "ddb-wpn-core-064__art-v3.png",
       "artBrief": "A two-grip retractable lanyard whip reels a blocked red form into a closed waiting envelope while a different red sheet falls into a discard tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
       "artCastIds": [],
       "artMode": "object",
-      "artNeedsRevision": true,
+      "artNeedsRevision": false,
       "artStatus": "Illustration visually inspected and accepted for this design.",
       "decision": "Your transfer is cancelled or paid in paperwork: every Hit denies their next printed Focus.",
       "weakness": "It occupies both Hands; Denied is capped at one.",
@@ -97491,9 +97578,9 @@
       "mechanicsReviewPending": false,
       "artReused": false,
       "approvedPrototype": false,
-      "artAcceptance": "Pass: two connected paper hands operate two-grip retractable reel; one blocked rust form enters waiting envelope, separate rust Attack pays into discard, intact blue Guard.",
-      "artSource": "included image_gen reference-based illustration",
-      "artVersion": "ddb-wpn-core-064__art-v2.png",
+      "artAcceptance": "Pass: Independent visual review. The complete circular lanyard housing has two separate facing grips and one ivory ribbon clipped to the rust form in the envelope. The second red form remains in the separate navy tray. The previous arm loop and stray blue sheet are gone, and the isolated object edges read on both themes.",
+      "artSource": "Included built-in image_gen.imagegen",
+      "artVersion": "ddb-wpn-core-064__art-v3.png",
       "zone": "—",
       "costByHouseRule": {
         "durability": 4
