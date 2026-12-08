@@ -1,0 +1,56 @@
+{
+  "fighter": "late-bell-lee",
+  "catalogId": "DDB-CHR-CORE-020",
+  "poseNumber": 15,
+  "poseKey": "counterattack",
+  "version": 2,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Make one targeted pose correction to the exact attached full figure Late Bell Lee. Keep the approved character identity in reference 2 and retain the exact mature cut-paper shapes from reference 1, including original saturated cobalt gi, raspberry sash with single original tucked cream note, spiked black hair, warm face, original attached blue temple mark, and hand/ankle wraps with two charcoal strap flats. Rework the silhouette of the screen-right free striking arm which is currently nearly straight: create a clear bent cross-body counterattack pose for a fictional paper figure. Show the prominent free elbow directed toward screen-right, visibly in front of the line of his rib cage. The upper arm extends to that elbow, then the bent wrapped forearm folds back inward toward the center of his chest, with one closed human fist near the centerline. The forearm and upper arm should meet in one strong bend and stay visually differentiated along the sleeve; keep free wrist attached and hand folded normally. Twist hips slightly in the same direction as the shoulder action, with a short grounding step and two natural whole separate legs and boots, to make it unmistakably different from the reference's straight raised extension. On the opposite side keep the other arm closer to Lee, with his single classroom handbell held by its dark brown handle at the lower ribs on screen-left and golden flared cup fully visible. Keep two arms total and ensure this opposite bell stays well away from the bent free wrist. Maintain clear face/hair/mark and aside from posed shoulders and hips retain all original color, stance scale, layers and soft shadows within paper. Complete lone sprite on a tall genuine transparent canvas with safe full alpha margins. No floor, target, effects, glow, lettering or extra limb or prop.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/15-counterattack-v1.png",
+      "sha256": "85f5aa405a9d93ca0a3a1513a1b6b455b45a6673f9bcc3d5c33be1fdb09e83ad",
+      "role": "exact prior 15 master for identity, surface and pose correction"
+    },
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/01-ready-stance-v1.png",
+      "sha256": "155e42a87070d271547c3b99fff6f0add38296b3439131bce98f21bab14ef9ac",
+      "role": "approved original Lee anchor, canonical bell, uniform, wrists and hands"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/15-counterattack-v1.png",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/15-counterattack-v1.png": "85f5aa405a9d93ca0a3a1513a1b6b455b45a6673f9bcc3d5c33be1fdb09e83ad",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/01-ready-stance-v1.png": "155e42a87070d271547c3b99fff6f0add38296b3439131bce98f21bab14ef9ac"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-9dba166c-febf-4d86-ba16-dd8b4c5473a1.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/15-counterattack-v2.png",
+  "rawSha256": "3108cb7e727f2957baaafa625e2abd0556aa59f9038c6a84a3390290bba73929",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1083,
+    1452
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    114,
+    76,
+    961,
+    1403
+  ],
+  "rawEdgeAlphaMaxima": [
+    0,
+    0,
+    1,
+    0
+  ],
+  "savedAt": "2026-12-08T05:08:40.171241+00:00"
+}

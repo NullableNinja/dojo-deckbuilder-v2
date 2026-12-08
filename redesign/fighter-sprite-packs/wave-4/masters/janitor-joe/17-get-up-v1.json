@@ -1,0 +1,49 @@
+{
+  "fighter": "janitor-joe",
+  "catalogId": "DDB-CHR-CORE-017",
+  "poseNumber": 17,
+  "poseKey": "get-up",
+  "version": 1,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Create one full-body game standee of Janitor Joe, the exact authored Paper-Fu character shown in the attached reference. Keep his gruff practical adult identity: short stocky broad build, warm tan paper face, prominent rounded nose, thick sharply sloped walnut-brown brows over small cream eye apertures with dark oval pupils, and a broad dark-brown two-winged moustache with slightly ragged ends. His short, tousled medium walnut-brown hair is composed of overlapping short angular locks, with moderate darker paper seams; keep the characteristic crown shape, scale and age. No beard, eyewear, colored hair, cap or alternate face. A dusty slate-blue button-front collared work shirt with original rolled short sleeves, two chest pockets and tiny white oval red-edged name patch marked JOE on the original chest pocket. Plain off-white undertop may show only as a small sliver at the neckline. Same dusty blue sturdy rolled-cuff work trousers, brown utility belt with square dull-silver buckle, connected metal ring with one plain gray key and one dull brass key at the original hip, one short folded red cleaning rag tucked securely at the same hip, and two dark-brown lace-up boots with thick light tan tread. Both human arms and both legs trace from their shoulders and hips to each connected natural human hand and complete original boot. Every exposed palm shows coherent thumb and four organic digits, with appropriate overlaps on grips, no extra or detached parts. For indicated mop poses use exactly Joe's sole authentic janitor string mop: one warm brown matte wood shaft with a blunt lower handle tip, one muted medium-blue binding collar and a heavy broad hanging fan of gently folded cream cotton-paper strips tapering individually toward their ends. Use that one long connected wood shaft from its blunt cap to the blue binding. The cream strips are cloth, never straight broom bristles or plastic. Preserve layered matte cut cardstock, subtle warm near-internal fold shadows, consistent paper textures and his scale. Face mostly screen-right in three-quarter view with canon recognizable moustache and brow. Portrait 1147\u00d71372 final proportions. Include full figure, complete boots, all locks and, when held, both ends of the entire one mop and its cloth strips. Give generous bare full-alpha margins around outermost forms. Standing soles rest just above the low common baseline; crouching or sitting naturally lowers the body leaving empty space above at the same physical scale. Keep the whole subject isolated with genuine transparent background and crisp shadow-free exterior. A foreground mop and badge are the only job-specific visual details here. No detached floor sign, puddle, bucket, scenery, surface horizon, effects, overlay text, props besides the one pose calls for, light halo, blur, stray bits, exterior bands, extra actor, floor shadow, plants or other tools. For the oval patch use only the short canonical lettering JOE. Do not transfer background artifacts from the source portrait.\nThe attached approved exact full-body Ready is the only generation reference. Preserve Joe's short rustic proportions, stern moustache and hair, specific slate-blue sleeves and folded trousers, brown lace-up boots, key ring and tucked rag. Whenever this brief calls for a mop, use only the attached long wooden mop with blue collar and broad folded creamy cloth fan; retain the same physical size with an unbroken full shaft and no extra segment. Keep the body scale of the Ready sprite. Place both shoulders, wrists and boots coherently and all art inside roomy transparent margins.\nPose 17 (get-up). His stocky half-rise reads as one knee down and the other full boot planted, shoulders up, eyes screen-right. One separate palm reaches low for balance, the other wraps around his upright original mop as support with both ends clear. Preserve both entire human boot soles where visible, usual blue trousers cuffs, small blue collar above and cream folds; no detached equipment or floor shadow.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-4/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/01-ready-stance-v1.png",
+      "sha256": "5f1c2edfa429f808ec825dc251eb8e7ab486db37ce72c02a37a8363692e75459",
+      "role": "independently approved exact Ready master; identity, uniform, equipment, accessory placement and scale"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-4/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-4/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/01-ready-stance-v1.png": "5f1c2edfa429f808ec825dc251eb8e7ab486db37ce72c02a37a8363692e75459"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-38f13548-e838-47ea-88d0-908a503f0768.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-4/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/17-get-up-v1.png",
+  "rawSha256": "d2f6fd822ae00c22cbbb1d6db3ddd85dd6be8ac49d021cd4066eeebd5f211be0",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1083,
+    1452
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    13,
+    32,
+    1055,
+    1408
+  ],
+  "rawEdgeAlphaMaxima": [
+    0,
+    0,
+    1,
+    0
+  ],
+  "savedAt": "2026-12-08T04:09:43.526958+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "fighter": "margo-two-forms",
+  "name": "Taunt",
+  "key": "taunt",
+  "number": 30,
+  "version": 1,
+  "raw": "redesign/fighter-sprite-packs/wave-6/masters/margo-two-forms/30-taunt-v1.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Image 1 is the independently approved Margo Two-Forms Ready standee. Use it to preserve her exact one adult human identity, asymmetrical dark hair, and two-color uniform with stable anatomical sides. Keep the same thin paper-layer finish and draw the exact different named stance. New individual pose 30 Taunt. Playfully turn the corner of a smile and give one slight wink. One loose compact upward fist by cheek at mild angle and the other resting on her hip, leaning a little right; keep both connected arms and sleeves individually discernible. No taunt text or icons. Preserve the exact original Margo Two-Forms: one athletic adult human woman with a golden-yellow paper face, small black eyes and confident angled dark eyebrows, restrained closed smile, short dark brown undercut on the source screen-left temple and the same longer dark-brown swept side fringe curving down along the source screen-right side of her face. Her original split outfit belongs to the two anatomical sides of one person. The half on source screen left is warm cream paper cloth and muted coral-red trim: cream sleeve with coral cuff, cream trouser leg with coral ankle trim, coral flat slip-on with dark sole, coral V neckline on its side and coral belt strand. Source screen right is pale mint paper cloth with deep blue teal trim: pale mint sleeve with teal cuff, pale mint trouser leg with teal ankle trim, deep teal flat slip-on with dark sole, deep teal crossover lapel and teal belt strand. One belt ties in the center as two joined color halves and two hanging ends, coral on cream side and teal on mint side. No separate sash or extra colors. Keep those colors assigned to their original anatomical sides when joints overlap or cross and do not mirror the head or uniform. Preserve the angular fitted gi panels, cropped trousers and exposed golden wrists and ankles. No changes to age, hairstyle, proportions, eyebrows, costume, or material. Exactly one actor; the two forms are different stances and not two identities. Both original human hands are empty; there is no held prop. Make one original Dojo Deckbuilder 2D cut-paper fighter sprite. Keep a full character facing screen right on a portrait canvas around 1147×1372, mostly slight three-quarter orientation so the exact asymmetrical hair and color halves read. Keep full hair, both realistic human arms, two hands, both legs and both shoes fully inside generous true transparent alpha margins. Four fingers and one thumb per hand, all natural and small; fingertips may be occluded only where their shape communicates a closed fist or overlapped real hand. Hands joined to their own matching rolled cuffs, color-coded shoes joined to their own matching exact trouser halves. Preserve lean adult proportions and matte tactile flat cut-paper layers with shallow shadows only between real layovers. Keep low poses naturally low at the same head and body scale. Bottom contact close to the base with a little clear margin. No floor, scenery, artifacts, horizontal stripes, detached graphic marks, gradient effects, extra stickers, status symbols, logos, type, blur, motion lines or second character. No held item unless the instructions explicitly name one.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-2a371bd1-b377-4fcd-8255-d72dfad06b7d.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1083,
+    1452
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    0,
+    32,
+    1055,
+    1428
+  ],
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-6/masters/margo-two-forms/01-ready-stance-v1.png",
+      "sha256": "7258e276efe12e205c87dae5ee8fad61ae14f4618c7dbebcc138d5f7a24aeb94"
+    }
+  ],
+  "sourceSha256": "e8201d965de915edc98e1119a8535b1b5d909532688493c4b6dee918ef025045",
+  "rawSha256": "e8201d965de915edc98e1119a8535b1b5d909532688493c4b6dee918ef025045",
+  "createdAt": "2026-12-08T05:52:46.965591+00:00",
+  "status": "Pending independent visual review"
+}

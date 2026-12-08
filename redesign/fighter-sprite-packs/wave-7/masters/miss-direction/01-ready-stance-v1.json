@@ -1,0 +1,40 @@
+{
+  "fighter": "miss-direction",
+  "catalogId": "DDB-CHR-CORE-025",
+  "number": 1,
+  "key": "ready-stance",
+  "version": 1,
+  "file": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/01-ready-stance-v1.png",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252fa-bd6a-7aa0-8c26-f8e8a33f68f6/exec-5bc77678-7611-4ff4-afd7-3020771ad8c7.png",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "prompt": "Use case: stylized-concept. One individual full-body transparent game sprite of Miss Direction for Paper-Fu. The canonical portrait sets the original identity, costume and flat matte cut-paper material. Keep the exact agile compact adult woman with golden tan paper skin, large dark warm eyes, expressive dark brows, charcoal cloth mask covering nose and mouth and short coordinated mask ribbons, layered red-rust bangs and one expressive deep red-orange high ponytail with black tie. Preserve her cream ivory wrap gi and cropped trousers, charcoal crossover collar and belt with two integrated dark fabric tails, charcoal forearm and shin wraps, brown belt pouch, and two open black-strapped sandals with complete warm tan soles. Keep the original body proportions, large simple face, subtle matte paper texture and shallow internal contact shadows. Keep exactly two naturally connected arms, two hands, two complete legs and two sandals, and only one ponytail. For clear hands use four articulated fingers and one natural opposed thumb, or a believable closed fist or real perspective overlap. The small four-point gray cardstock star emblem from the character kit may appear only as specified for individual poses, blunt decorative paper, never around the background; no loose symbols or real equipment. The pose faces screen right in a clear three-quarter view, isolated in approximately 5:6 portrait framing for 1147×1372 export. Preserve hair, fingertips, fabric ribbons, pouch and both soles well inside generous transparent margins. Keep a consistent standing body scale and let low poses use less canvas rather than growing head or hair. Use true RGBA with visibly clear negative spaces. Omit the original composition’s extraction stripes, floor, wall imagery, solid or gray halo, streaks, clouds, busy paper arcs, additional people, duplicate bodies, logos, writing, objects beyond the named original kit, or cut-off edges.\n\nPose 01 Ready Stance. Face and body turn screen right, weighted onto two planted sandals in a nimble bent-knee ready posture. Face a playful single-eye wink echoing the source. Keep the scarf securely tied behind her head, and exactly one large segmented rust-red ponytail rising behind the head, distinct from other clothing. Near wrapped hand is empty and gently closed at chest height. The other hand holds one tiny flat gray decorative paper star close beside her shoulder with a natural simple set of fingers and thumb, at rest like showing a small token. The small brown pouch remains securely at her own hip. No other held item or loose cardstock star. Draw exactly two individually traceable legs and attached open-toe footwear. Main silhouette fills the portrait frame enough to set future game scale but no hair, prop, ribbon or footwear approaches the edge.",
+  "references": [
+    "app/assets/fighters/miss-direction/portrait.webp"
+  ],
+  "referenceSha256": {
+    "app/assets/fighters/miss-direction/portrait.webp": "faf9f82d41c8587c4f0d46d424334db97c427423538f06fd27343841f1e0cfd2"
+  },
+  "rawSha256": "3ecca715d81132c11bafc18260cd242f72e3d9f4b0b3b3d2681e96b2d11fc614",
+  "rawMode": "RGBA",
+  "nativeSize": [
+    1083,
+    1452
+  ],
+  "nativeVisibleAlphaBounds": [
+    69,
+    37,
+    935,
+    1413
+  ],
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "targetCanvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "savedAt": "2026-12-08T12:50:22.389026+00:00",
+  "status": "pending-independent-review"
+}

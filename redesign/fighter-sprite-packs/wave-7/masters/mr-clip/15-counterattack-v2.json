@@ -1,0 +1,56 @@
+{
+  "fighter": "mr-clip",
+  "catalogId": "DDB-CHR-CORE-026",
+  "poseNumber": 15,
+  "poseKey": "counterattack",
+  "version": 2,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Edit Mr. Clip first attached COUNTERATTACK pose to depict a clearly active decisive cross-body hook, never just a raised guard. The second image is only exact identity/material. First image still has him standing behind a high fist. Rotate body and hips strongly toward screen-right, transferring weight to bent leading right-side leg and giving the heroic sideways silhouette a compact forward drive. One striking arm in an ivory sleeve comes from screen-left shoulder, leads across the center of chest with upper arm diagonal in front of the lapel, has a clearly bent elbow sticking forward at chest height beyond the front clip rail line, and the visible silver forearm then folds in just enough that fist ends ahead to the right. Fist is distinctly forward near chest or lower face area, its center over space outside the outer edge of his body on screen-right. The elbow must read bent, with clear geometry. Do not obscure the eye discs or bridge the genuine transparent void between the rails. The other fist visibly chambers low to the screen-left hip as a separate attached arm, no paper. Keep head as his intact tall silver inverted U with actual transparent center, same two cream eyes seated on original rails, dark brows, small frown, lower silver return strip, warm ivory paper-cut gi and dark belt, two broad full silver feet. Keep margins and art style; don't add marks, streaks, effects, scenery or floor. One corrected transparent full-body PNG only.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/mr-clip/15-counterattack-v1.png",
+      "sha256": "5db9198376379cd02614da82e0b3349657f8562fc195b774c509b83aabcbf0dc",
+      "role": "exact prior artwork and primary localized edit target"
+    },
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/mr-clip/01-ready-stance-v1.png",
+      "sha256": "65f906430e1aeb9d14fd869e61d1a8c2829e5956a1614942eb43f2b1cf6b5235",
+      "role": "approved Ready anchor for identity and authentic cut-paper anatomy"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/mr-clip/15-counterattack-v1.png",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/mr-clip/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/mr-clip/15-counterattack-v1.png": "5db9198376379cd02614da82e0b3349657f8562fc195b774c509b83aabcbf0dc",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/mr-clip/01-ready-stance-v1.png": "65f906430e1aeb9d14fd869e61d1a8c2829e5956a1614942eb43f2b1cf6b5235"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-fdd0a47c-4175-4600-9cf8-e3cff29117ce.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/mr-clip/15-counterattack-v2.png",
+  "rawSha256": "04fa5d023124d76d528c42a3879f7dfc845b72653365df97e9b9dae7754f71ff",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1083,
+    1452
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    41,
+    12,
+    1023,
+    1429
+  ],
+  "rawEdgeAlphaMaxima": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "savedAt": "2026-12-08T13:08:16.273804+00:00"
+}

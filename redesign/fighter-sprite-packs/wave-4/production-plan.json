@@ -1,0 +1,29 @@
+{
+  "poseSetVersion": 32,
+  "fighters": [
+    {
+      "catalogId": "DDB-CHR-CORE-014",
+      "name": "Gramma Uppercut",
+      "slug": "gramma-uppercut",
+      "portrait": "app/assets/fighters/gramma-uppercut/portrait.webp",
+      "runtimeFormat": "webp",
+      "existing": []
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-016",
+      "name": "Ink Fist",
+      "slug": "ink-fist",
+      "portrait": "app/assets/fighters/ink-fist/portrait.webp",
+      "runtimeFormat": "webp",
+      "existing": []
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-017",
+      "name": "Janitor Joe",
+      "slug": "janitor-joe",
+      "portrait": "app/assets/fighters/janitor-joe/portrait.webp",
+      "runtimeFormat": "webp",
+      "existing": []
+    }
+  ]
+}

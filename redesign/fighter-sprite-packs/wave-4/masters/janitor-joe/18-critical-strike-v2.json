@@ -1,0 +1,56 @@
+{
+  "fighter": "janitor-joe",
+  "catalogId": "DDB-CHR-CORE-017",
+  "poseNumber": 18,
+  "poseKey": "critical-strike",
+  "version": 2,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Create a targeted full-frame anatomically corrected version of the attached 18-critical-strike full-body layered matte Paper-Fu Janitor Joe game sprite. Preserve this exact dark-brown hair and moustache, stoic eyes, tan skin, dusty-blue rolled uniform and white red-rimmed JOE patch, brown belt with dull square silver buckle, two connected keys and tucked short red rag. Keep the strong forward three-quarter diagonal action toward the right, body and original one cream string mop with muted blue collar and one wooden shaft. Make a clear dramatic DIAGONAL from the shaft's cap beside his rear shoulder high left, through two natural aligned hands and their linked arms, toward the forward mop head around waist-to-knee height on the right. Keep the cloth head clearly farther screen-right than his front knee and well above floor contact to distinguish this pose from low sweep. Correct his lower anatomy: there must be ONLY two human legs and ONLY TWO brown lace-up boots total. Keep exactly one complete boot at each end of the clear body stance, broad back boot at far left, single forward boot clearly connected to the front bent right lower leg. Entirely REMOVE the incorrectly duplicated boot and redundant blue trouser cuff that appear in the center just LEFT of the blue mop collar in the reference. That area between boots and just left of the blue collar must have unobstructed empty background, with no new anatomy, fragment or substitute shape. Both complete brown boot silhouettes must be individually visible head-to-toe with brown laces and thick tan sole, and neither boot must overlap the mop or other boot. Use negative space between both legs to keep them fully traceable to the hips. Draw exactly two natural attached hands with correct closed grip and readable finger folds. Full prop and person in transparent portrait with at least 55px negative margin all sides. No stray colors, floor text, stripes, haze, other person, visual effects, texture outside the single cutout or cast shadow. Return only the full corrected game sprite.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-4/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/18-critical-strike-v1.png",
+      "sha256": "56ce29ec04b0d7773b58023f05127addfaa8fe7e73df1549eb59b6a2f47436ef",
+      "role": "exact prior pose 18 targeted for boot anatomy and angle correction"
+    },
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-4/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/01-ready-stance-v1.png",
+      "sha256": "5f1c2edfa429f808ec825dc251eb8e7ab486db37ce72c02a37a8363692e75459",
+      "role": "independently approved identity and original two-leg two-boot anatomy, pose-neutral design reference"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-4/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/18-critical-strike-v1.png",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-4/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-4/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/18-critical-strike-v1.png": "56ce29ec04b0d7773b58023f05127addfaa8fe7e73df1549eb59b6a2f47436ef",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-4/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/01-ready-stance-v1.png": "5f1c2edfa429f808ec825dc251eb8e7ab486db37ce72c02a37a8363692e75459"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-25985583-c96f-41a6-b691-23a32509d735.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-4/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/18-critical-strike-v2.png",
+  "rawSha256": "081012e26aa75665ce14683f18648ca330fb37cbe446ce7dec5385352b196031",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1175,
+    1338
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    19,
+    75,
+    1148,
+    1279
+  ],
+  "rawEdgeAlphaMaxima": [
+    0,
+    0,
+    1,
+    0
+  ],
+  "savedAt": "2026-12-08T04:13:11.899335+00:00"
+}
