@@ -1,0 +1,1322 @@
+{
+  "reviewer": "A",
+  "batch": "06",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "reviewedAt": "2026-12-07T23:57:05.734Z",
+  "methodology": "methodology.json",
+  "counts": {
+    "retain": 47,
+    "clarify": 2,
+    "remake": 1
+  },
+  "reviewed": 50,
+  "costCurve": {
+    "2": 1,
+    "3": 9,
+    "4": 22,
+    "5": 16,
+    "6": 2
+  },
+  "newSharedVocabularyProposed": [],
+  "abilityCounts": {
+    "0": 1,
+    "1": 49
+  },
+  "effectsPerCard": {
+    "0": 1,
+    "1": 43,
+    "2": 6
+  },
+  "effectCountingMethod": "Count authored do instructions, with chooseOne counted as one instruction.",
+  "proposedChangeIds": [
+    "DDB-DEF-CORE-010",
+    "DDB-DEF-CORE-020",
+    "DDB-DEF-CORE-038"
+  ],
+  "balanceWatchIds": [
+    "DDB-DEF-CORE-019",
+    "DDB-DEF-CORE-039",
+    "DDB-DEF-PPR-002"
+  ],
+  "validation": "Source hashes, unique IDs and model/edition/program parity checked. No gameplay or balance trial performed.",
+  "results": [
+    {
+      "catalogId": "DDB-DEF-CORE-008",
+      "name": "Catch-and-File Sweep",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "269af34dc3cd89c42897055d51b839bb65fdd0dcf2ddd854ecc40c8ac5edba83",
+      "currentRules": "After the Attack resolves: return 1 Attack from your discard to your hand, if able. Once per turn.",
+      "currentCost": 5,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-008",
+        "name": "Catch-and-File Sweep",
+        "file": "redesign/defenses/art/008-art-v1.png",
+        "rawSha256": "34dd64bff27d6e602ac922b1fb3887dd55fe3f6cd338f99f50f4158c338d5c83",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The Low sweep turns the completed exchange into a bounded Attack recovery. An eligible discard gives it a useful role on either strike result.",
+      "playChoicesAndCounterplay": "Spend the Low Defense on a strike when a useful Attack is in the discard. The attacker can choose another zone or make Guard 2 an expensive way to recover it.",
+      "funAssessment": "Picking next turn’s answer makes the file-retrieval joke land. Automatic selection would flatten the payoff.",
+      "verificationNeeded": "Confirm one shared post-strike discard selector that pauses advancement, gives selection to the defender, handles an empty eligible pool, and enforces the player-plus-catalog turn limit.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/core.mjs",
+          "engine/effect-program.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-009",
+      "name": "Clipboard Cover",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "6385acf2be2e78f10a97876f80a3154c0f934e3d4557d709cbc3e2ce0adcf4e3",
+      "currentRules": "As you play this: if the opponent has an equipped Weapon, this strike gets +2 Guard.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-009",
+        "name": "Clipboard Cover",
+        "file": "redesign/defenses/art/009-art-v1.png",
+        "rawSha256": "7949c61037c2aa537b94e44bf46b4d22c8456822865271902a6232b53993699a",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Documenting an equipped Weapon into compliance fits the clipboard. The declaration program checks the attacker’s Weapon and grants exactly +2 Guard for the strike.",
+      "playChoicesAndCounterplay": "Draft it into an armed field. A Weapon user can attack another zone, while an opponent without a Weapon faces Guard 2.",
+      "funAssessment": "A visible matchup read with a clear floor and payoff.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-010",
+      "name": "Crossed-Out X-Block",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "51ade6f6870544a590708c2becde17844e11169f52c480fa81ccfbe074e7ff50",
+      "currentRules": "As you play this: discard 1 card if able; then this strike gets +2 Guard.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-010",
+        "name": "Crossed-Out X-Block",
+        "file": "redesign/defenses/art/010-art-v1.png",
+        "rawSha256": "774342f81a864d783ff9ecd551427f8fedd92e88eec7bdc611d9ec1996db5eaf",
+        "status": "pending-independent-review"
+      },
+      "verdict": "clarify",
+      "reason": "The program discards if able and then grants +2 Guard independently. The decision copy presents discard as the price of the boost. The two crossed forearms read cleanly as a dependable Guard 4.",
+      "playChoicesAndCounterplay": "Choose which remaining card to discard. Holding this as your last card avoids the hand loss, and the attacker can switch zones or exceed Guard 4 plus other protection.",
+      "funAssessment": "The hand squeeze is satisfying when the last-card payoff is explicit.",
+      "proposedReplacement": {
+        "rules": "As you play this: discard 1 card from your hand if able. This strike gets +2 Guard even if you cannot discard.",
+        "decision": "Cross out the High lane at Guard 4. Choose a card to discard if you have one left in hand.",
+        "weakness": "The discard is mandatory when you have another card in hand and gives no Bad Habit Focus."
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-011",
+      "name": "Do-Not-Enter Stance",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7b6d48f01907961c3a440d53c4eee9c15425544188d39d72a630c39e7280f0af",
+      "currentRules": "On Block: give the opponent 1 Stapled, recording Low.",
+      "currentCost": 3,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-011",
+        "name": "Do-Not-Enter Stance",
+        "file": "redesign/defenses/art/011-art-v1.png",
+        "rawSha256": "eaa688d4a12d3a4b605f21f383206b60d717e00ff25a5dad10fa50cacd0ec18e",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Closing the Mid entrance and routing the attacker to Low fits the office-sign gag. Both representations record Low on the attacker after a Block.",
+      "playChoicesAndCounterplay": "Block Mid to steer the next declaration. The attacker can use a legal Low Attack, discard to clear Stapled, or leave the token unused through its expiry.",
+      "funAssessment": "A readable routing puzzle with an immediate way out.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-012",
+      "name": "Two-Forearm Filing",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "166fa7554e0cc284c4213810d11db88cea9da96b1f7ffd5c0b86b10fbeaeca4a",
+      "currentRules": "As you play this: if the opponent has 1 or more Wet Floor, this strike gets +2 Guard.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-012",
+        "name": "Two-Forearm Filing",
+        "file": "redesign/defenses/art/012-art-v1.png",
+        "rawSha256": "3745441bb49874c391338fc299c4027e8ce985742f8bd457c90e01a32c00af82",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The two-forearm brace capitalizes on a visibly slipping attacker. The program checks the opponent’s Wet Floor at declaration and adds +2 Guard independently of the status’s own DEF penalty.",
+      "playChoicesAndCounterplay": "Use spill setup to turn this into Guard 4 against Mid. The attacker can clear the token, wait out its expiry, or choose another zone.",
+      "funAssessment": "A straightforward payoff that rewards planning across turns.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-013",
+      "name": "Desk-Sweep Down Block",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3244a99e83989aa1d046e505f63a1769bd0d433decbb5bc9cfe58bbe4732f90c",
+      "currentRules": "On Block: give the opponent 1 Wet Floor.",
+      "currentCost": 3,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-013",
+        "name": "Desk-Sweep Down Block",
+        "file": "redesign/defenses/art/ddb-def-core-013__art-v2.png",
+        "rawSha256": "307fac4a986a93981419a3a0d08c3a29b5157de367ecb088aff3dd615a9c72dd",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Sweeping the backlog underfoot makes the Low Block’s one Wet Floor token legible. The program applies it only on a Block.",
+      "playChoicesAndCounterplay": "Use a blockable Low strike to set up pressure against weakened Character DEF. The attacker can go elsewhere or make the Low strike strong enough to Hit.",
+      "funAssessment": "Turns a small defensive success into an attack plan.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-014",
+      "name": "Emergency Cubicle",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7120d9a60e57f1a45029bd7106ebaee4d6b9b54559d5326b0b3c8e61e590ac32",
+      "currentRules": "As you play this: if you have half your maximum HP or less, this strike gets +3 Guard.",
+      "currentCost": 5,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-014",
+        "name": "Emergency Cubicle",
+        "file": "redesign/defenses/art/014-art-v1.png",
+        "rawSha256": "ef5d04c7e69a913a9059af275829ae9bd3f809d01938718f225f517aa76dff65",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "An emergency cubicle becoming sturdier in a crisis fits the gag and Any-zone coverage. The program’s doubled-HP comparison represents half maximum HP or less exactly.",
+      "playChoicesAndCounterplay": "Save Guard 5 for a decisive strike after crossing the threshold. The attacker can pressure before that point, bait out the Defense, or use direct damage.",
+      "funAssessment": "A visible comeback threshold gives both sides a meaningful timing decision.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-015",
+      "name": "Pivot-Table Evade",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c4d56aee0da55fb5ecc167e2b0a4694040fe5eb9f90260245b169509250fa7d4",
+      "currentRules": "On Block: if the opponent has 1 or more Rush Order, remove 1 Rush Order from the opponent; then gain 1 Rush Order. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-015",
+        "name": "Pivot-Table Evade",
+        "file": "redesign/defenses/art/ddb-def-core-015__art-v2.png",
+        "rawSha256": "4e27832d90887a819fb4256e7744830724bc74eea5995ca3c6de2d91be0a6793",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Pivoting the attacker’s queue toward yourself fits the spreadsheet. Both data forms remove their Rush Order and apply your own once per turn, using separate token operations.",
+      "playChoicesAndCounterplay": "Choose a blockable Mid strike with an active Rush Order to take away. The attacker can attack another zone, force a Hit, or use their queued draw first if timing allows.",
+      "funAssessment": "A satisfying tempo swing against the right deck. Existing self Rush Order can make the gain less valuable.",
+      "verificationNeeded": "Check that removal cancels the attacker’s pending draw and application to an already-active self token respects the consumed-draw latch.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-016",
+      "name": "Final-Notice Shell",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4f889bbe0e6a1eaa09bb0ec774c5bb417d0dc7909bee49817548424632490908",
+      "currentRules": "As you play this: if you have 1 or more Crumpled, this strike gets +2 Guard.",
+      "currentCost": 3,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-016",
+        "name": "Final-Notice Shell",
+        "file": "redesign/defenses/art/016-art-v1.png",
+        "rawSha256": "ddca2d392415fb20b63d3f231cee909489080bfaa80fb1066923b5b88c40e8a3",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Curling around existing creases fits the final appeal. The program checks self Crumpled before adding +2 Guard and leaves the status in place.",
+      "playChoicesAndCounterplay": "Use the extra Guard to seek a full Mid Block. The attacker can change zones or push positive pre-Barrier damage through to exploit Crumpled.",
+      "funAssessment": "The gap between fully holding and taking the amplified Hit gives a cheap Defense tension.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-017",
+      "name": "Folding-Screen Guard",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "121b6150356c3fac662c360619964faa14f1a0c374d4f87eb4452a89fbf9c614",
+      "currentRules": "On Block: give the opponent 1 Laminate.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-017",
+        "name": "Folding-Screen Guard",
+        "file": "redesign/defenses/art/ddb-def-core-017__art-v2.png",
+        "rawSha256": "91ed8fa7f857344a9185cedd251b86f77ffb190b66667067df18692f03cb5ff1",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "A retractable screen wrapping the attacker makes Laminate intuitive. The program applies one token after a High Block, consistent with the print and declaration timing.",
+      "playChoicesAndCounterplay": "Choose between leaving the attacker’s next declaration weakened and trying to tear the token with a Hit. They can avoid High, break the Block, or spend the modifier on a lower-value Attack.",
+      "funAssessment": "The two possible uses of Laminate give the little screen a tactical payoff.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-018",
+      "name": "Desktop Forearm Frame",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a4cd655ef8927d2741dfce03b817f5135f4b92711c31cf98e12df6d4709d335e",
+      "currentRules": "On Block: give the opponent 1 Stapled, recording Mid.",
+      "currentCost": 5,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-018",
+        "name": "Desktop Forearm Frame",
+        "file": "redesign/defenses/art/018-art-v1.png",
+        "rawSha256": "2e258c8cd36a53f5a42f4268f510d5c4fb2ea36b04c3abebdad3a4eefdd04a48",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "A heavy desk frame physically holds Mid. Guard 4 and a fixed Mid Stapled record distinguish it from the lighter Low-routing stance.",
+      "playChoicesAndCounterplay": "Catch a strong Mid strike and make the next legal Mid Attack predictable. The attacker can discard to reopen their other legal zones or continue in Mid.",
+      "funAssessment": "The costly purchase delivers a clear moment of control with an escape valve.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-019",
+      "name": "Duplicate-Receipt Parry",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "9388fd0eb8c4b7613555094d420617b979e4289607bad3ca6b1933cc1dc49427",
+      "currentRules": "On Block: give the opponent 2 Ink Blot.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-019",
+        "name": "Duplicate-Receipt Parry",
+        "file": "redesign/defenses/art/ddb-def-core-019__art-v2.png",
+        "rawSha256": "9f938a9b1a8a48ea8900988647a655c258abdc2c35de6816d7687856ba8f6142",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Two Ink Blot stacks make the duplicate-receipt joke mechanical. The program applies exactly two stacks to the attacker on Block.",
+      "playChoicesAndCounterplay": "Use Guard 2 when it can complete a High Block. The attacker can change zones, exceed available mitigation, or cleanse before Honor.",
+      "funAssessment": "A clean parry writes a meaningful delayed consequence.",
+      "balanceHypothesis": "Two fresh stacks can total 3 HP across Honors if left alone. Compare the realized damage and draft rate with the more flexible Receipt-Check Guard.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-020",
+      "name": "Shrimp Under the Desk",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "eb74a315844972fc668b043ee809aae06a65e3afa07693afe5ebd45862e35267",
+      "currentRules": "After the Attack resolves: remove 1 Crumpled from yourself.",
+      "currentCost": 4,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-020",
+        "name": "Shrimp Under the Desk",
+        "file": "redesign/defenses/art/020-art-v1.png",
+        "rawSha256": "4b3da701b9e4ab6555c56327922a52ed475d742eb03292d208ac8da9af27f87c",
+        "status": "pending-independent-review"
+      },
+      "verdict": "remake",
+      "reason": "The program matches the printed post-strike timing, but a Hit already consumes existing Crumpled. Moving the same cleanse to declaration lets ducking under the desk soften the incoming Low strike.",
+      "playChoicesAndCounterplay": "Save it for a Low strike while Crumpled. The attacker can change zones, keep a second stack relevant, or push through Guard 3.",
+      "funAssessment": "Smoothing a crease before impact gives the escape an immediate payoff.",
+      "proposedReplacement": {
+        "rules": "As you play this: remove 1 Crumpled from yourself.",
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "removeStatus",
+                "amount": 1,
+                "target": "self",
+                "status": "Crumpled"
+              }
+            ]
+          }
+        ],
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onDefenseDeclared",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "removeStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Crumpled"
+              }
+            ]
+          }
+        ],
+        "decision": "Duck under the desk at Guard 3 and smooth one crease before the Low strike lands.",
+        "weakness": "It removes only one Crumpled and covers only Low.",
+        "triggerLabel": "ON PLAY",
+        "cost": 4,
+        "costCheck": {
+          "base": 0,
+          "stat": 3,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 0.6,
+              "conditionFactor": 1,
+              "total": 0.6
+            }
+          ],
+          "total": 3.6,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 3 stat + 0 zone + 0.6 effects = 3.6 -> 4",
+          "printedAcquisitionCost": 4
+        }
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-021",
+      "name": "Internal-Mail Block",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "1dbf8935b087843397c4404db5e8d9ade26535f149d0bfe858546ee055890c6d",
+      "currentRules": "After the Attack resolves: discard 1 card if able; then return 1 Defense from your discard to your hand, if able. Once per turn.",
+      "currentCost": 5,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-021",
+        "name": "Internal-Mail Block",
+        "file": "redesign/defenses/art/021-art-v1.png",
+        "rawSha256": "f1cc49a635b0655700cf27c97ecef24404945d6e4f4f298b2e1d4b2c1e6e88b5",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Discard and then recover makes the forwarding joke literal. The optional target pool can include the Defense just discarded, which is a clear sequencing choice.",
+      "playChoicesAndCounterplay": "Use it when the recovered Defense is worth the hand trade, or with an empty hand and an eligible discard. The attacker can avoid Mid or make Guard 2 costly to spend.",
+      "funAssessment": "A narrow exchange with an unpleasant fail case if the interface hides the eligible pool.",
+      "verificationNeeded": "Confirm a shared post-strike sequence for mandatory hand selection followed by typed recovery, including the newly discarded Defense, exact source-instance exclusion, and continuation when either pool is empty.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/core.mjs",
+          "engine/effect-program.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-022",
+      "name": "Inspection-Grade Tilt",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "717c7f2e2d5439ef746d78ee2a9d7de8064f92cc9c83cf84bcde802295230a5b",
+      "currentRules": "After the Attack resolves: give the opponent 1 Wet Floor.",
+      "currentCost": 2,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-022",
+        "name": "Inspection-Grade Tilt",
+        "file": "redesign/defenses/art/022-art-v1.png",
+        "rawSha256": "5a7a534d4c3a9f7d998922dc8d6c19368fc98354194980172184f2c0bfce52dc",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The budget desk’s angle explains redirecting the strike into a spill. The program gives Wet Floor after either outcome, matching the point of Guard 1 at cost 2.",
+      "playChoicesAndCounterplay": "Accept some High damage to set up a spill when the follow-up is worth it. The attacker can use another zone, cleanse, or make the initial trade too costly.",
+      "funAssessment": "A cheap setup card with a genuine HP-versus-position decision.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-023",
+      "name": "Kick-Jam Doorstop",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "e1f7d91c3caefd35627bd9065f77a92e851ffba93fcc1245f9a1c9b843e4a595",
+      "currentRules": "On Block: give the opponent 2 Crumpled.",
+      "currentCost": 5,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-023",
+        "name": "Kick-Jam Doorstop",
+        "file": "redesign/defenses/art/023-art-v1.png",
+        "rawSha256": "04feea86efebc54aba78ad1ded565879da83e298771ef6cf246c80cbe04f4f29",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Jamming a foot in the door fits Guard 3 and two creases. The program keys off a Low Block and works against any legal Low strike, as printed.",
+      "playChoicesAndCounterplay": "Protect Low and line up a later Hit before expiry. The attacker can change lanes, force a Hit now, or plan enough mitigation to deny the follow-up Hit.",
+      "funAssessment": "The two-stack setup makes the chunky Block feel consequential.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-024",
+      "name": "Knee-High Privacy Screen",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "ac143b959f6ade63b3cda437948d9b43a41c47b7b0b31641597282aca859b603",
+      "currentRules": "As you play this: choose one: this strike gets +1 Guard; or draw 1 card. Once per turn.",
+      "currentCost": 5,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-024",
+        "name": "Knee-High Privacy Screen",
+        "file": "redesign/defenses/art/024-art-v1.png",
+        "rawSha256": "1be056d9144cb07f87875ba43d4e2abba8c89ad08927e051ac7fcc73b98d998f",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Bracing the privacy screen or peeking over it makes the declaration choice readable. Both modes and the shared renewable limit match the program.",
+      "playChoicesAndCounterplay": "Take Guard 4 when the extra point matters and draw when Guard 3 is enough. The attacker can choose another zone or make the extra Guard hard to pass up.",
+      "funAssessment": "A tight decision between immediate safety and a future card.",
+      "verificationNeeded": "Check that the shared Defense declaration choice commits the chosen mode before damage and shares its limit across copies.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-025",
+      "name": "Letter-Opener Block",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "48120b2e18da8fda54421c401bf629e97c338980dc96ca7b8e383f6f2f78e1ed",
+      "currentRules": "On Block: give the opponent 2 Paper Cut.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-025",
+        "name": "Letter-Opener Block",
+        "file": "redesign/defenses/art/ddb-def-core-025__art-v2.png",
+        "rawSha256": "54e8704c139294d4818ff9144f6d33b7d8bd09993050e85bb4e411586c8da9a5",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The letter opener leaving two cuts fits a successful parry. Program and print both put the attacker at the Paper Cut cap on a fresh application.",
+      "playChoicesAndCounterplay": "Block early in an attack sequence to tax follow-ups. The attacker can switch zones before the Block, end the sequence afterward, or cleanse before playing again.",
+      "funAssessment": "A sharp deterrent that leaves the attacker in control of whether to take the immediate sting.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-026",
+      "name": "Long-Reach Desk Guard",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "db20f2061718454a70556dc5ad0da8a5ac91d01b6db0e2451fd3d83151133d41",
+      "currentRules": "As you play this: if you have an equipped Weapon, this strike gets +2 Guard.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-026",
+        "name": "Long-Reach Desk Guard",
+        "file": "redesign/defenses/art/026-art-v1.png",
+        "rawSha256": "14ba46db038711407c5125c5be9424b0ad377360e87f4595c669988adad5c876",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Extra reach from your own equipped Weapon fits the desk guard. The rider checks equipment presence and adds Guard for this strike through the normal declaration program.",
+      "playChoicesAndCounterplay": "Draft it for a deck that reliably equips a Weapon. The attacker can choose High or Low, or pressure Mid before the Weapon is in place.",
+      "funAssessment": "An easy-to-read reward for a loadout choice.",
+      "verificationNeeded": "Check that merely satisfying the equipped-Weapon predicate does not incur Weapon wear with Durability enabled.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-027",
+      "name": "Lunch-Tray Lid",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "d3c0300fe9257f9ab41e80d854a60292c66b00cb0330bf7f25a07b42e5e770ab",
+      "currentRules": "After the Attack resolves: give the opponent 1 Scorch.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-027",
+        "name": "Lunch-Tray Lid",
+        "file": "redesign/defenses/art/027-art-v1.png",
+        "rawSha256": "df95377702a847b8fc54070cedfe84eb106c2644acb0093284507841242a9862",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Hot soup explains Scorch even when the tray lid fails to stop the strike. The after-resolution program applies one stack and leaves timer refresh and Laminate removal to the status rules.",
+      "playChoicesAndCounterplay": "Use it for a reliable High Scorch application, or wait to refresh existing stacks when the timing is better. The attacker can choose another zone or cleanse before Honor.",
+      "funAssessment": "A strong flavor match for a reactive effect that still pays off through damage.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-028",
+      "name": "Not the Face!",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "858eaf8111fb77a50a00c583d6085b1f3ca142921d599b9f1d6727e40cecf377",
+      "currentRules": "As you play this: if you have half your maximum HP or less, this strike gets +3 Guard.",
+      "currentCost": 3,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-028",
+        "name": "Not the Face!",
+        "file": "redesign/defenses/art/028-art-v1.png",
+        "rawSha256": "8ab3d7021a7c84248e4fd995db871284ee2e575d370b8a2908829efd70a5b5dc",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "A desperate High cover fits the outburst and cheap comeback niche. The shared half-HP check adds +3 Guard at declaration, as printed.",
+      "playChoicesAndCounterplay": "Hold it for Guard 4 near defeat or spend it earlier at Guard 1. An informed attacker can switch lanes once the threshold is active.",
+      "funAssessment": "The jump in protection makes the panic button memorable.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-029",
+      "name": "Office-Chair Rollaway",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "cca967985f8116d2c84ff7d1c9e706fca8384ba6afbd1bc1a13236645a029a2a",
+      "currentRules": "On Block: discard 1 card if able; then gain 1 Rush Order. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-029",
+        "name": "Office-Chair Rollaway",
+        "file": "redesign/defenses/art/029-art-v1.png",
+        "rawSha256": "1676961e239ee6410637368a19a4ff9f51eafa5e2c641188c38aa5f178181a5b",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "A successful Block trades a chosen hand card for Rush Order when possible. The Rush payout remains independently helpful with an empty hand.",
+      "playChoicesAndCounterplay": "Use it when a card is expendable or the hand is already empty. The attacker can avoid Low or force damage through the Block.",
+      "funAssessment": "A fair exchange when a fresh Rush Order draw is useful. Forced discard feels poor when an active token has already drawn.",
+      "verificationNeeded": "Confirm a shared post-Block hand selector that waits for the defender, skips the discard with an empty hand, then applies Rush Order while preserving the consumed-draw latch.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/core.mjs",
+          "engine/effect-program.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-030",
+      "name": "Outgoing-Mail Block",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3918891f863179860c3de7170b04889e94806dd088033c19a588502fde12f85c",
+      "currentRules": "On Block: give the opponent 1 Paper Cut.",
+      "currentCost": 3,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-030",
+        "name": "Outgoing-Mail Block",
+        "file": "redesign/defenses/art/030-art-v1.png",
+        "rawSha256": "fd497cb8ae9d6feab46b3cbc6a4d1af7668fd52513e4f5709543e89cbd7d119b",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "A sharply worded outbound reply fits one Paper Cut. The High Block program delivers exactly that simple deterrent.",
+      "playChoicesAndCounterplay": "Catch a cheaper High opener before the opponent plays another Attack. They can lead in another zone or stop committing Attack cards after the Block.",
+      "funAssessment": "A small, easy-to-understand consequence that suits a common.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-031",
+      "name": "Palm-Receipt Parry",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7e696d609a50a5d0ea19fa859e61eed43adf6331063c892108c266d3af1ced45",
+      "currentRules": "On Block: give the opponent 1 Crumpled.",
+      "currentCost": 3,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-031",
+        "name": "Palm-Receipt Parry",
+        "file": "redesign/defenses/art/031-art-v1.png",
+        "rawSha256": "deac93a0e1eb7e1b6bffbb2e145d74ec356076e0480308f5fe54a19c4a3890cd",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The receipt leaves one crease in the attacker’s argument. The program awards one Crumpled for any successful High Block, matching the print’s lack of a physical-tag gate.",
+      "playChoicesAndCounterplay": "Block High when you have a realistic follow-up Hit. The attacker can avoid the zone or fully mitigate your later strike to deny the payoff.",
+      "funAssessment": "An approachable introduction to turning defense into setup.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-032",
+      "name": "Rubber-Stamp Parry",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "e256f3b23829f1ce82a80d08e5aacca4671f669a8e8b605aff27624801b0d5af",
+      "currentRules": "On Block: give the opponent 1 Denied.",
+      "currentCost": 3,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-032",
+        "name": "Rubber-Stamp Parry",
+        "file": "redesign/defenses/art/032-art-v1.png",
+        "rawSha256": "e8841de3041760b8c7b1716c11a31fc62a8ec7797406d84b1e261a67f28bfd95",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "A rejection stamp fits Denied. Any-zone Guard 1 makes it flexible, while the program correctly requires a Block and applies a single token.",
+      "playChoicesAndCounterplay": "Find a weak strike your other mitigation can fully stop. The attacker can force a Hit, spend a lower-priority gain to consume Denied, or rely on bonus Focus.",
+      "funAssessment": "A small paperwork penalty with enough flexibility to find a target.",
+      "verificationNeeded": "Check that Denied does not retroactively alter the triggering Attack’s printed Focus if that gain has already resolved.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-033",
+      "name": "Permit-Pending Posture",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "f8ffb1a9bb92b55cd67407d074829aa2afe9cc9c7ded2ce6b3eca5b9f195c678",
+      "currentRules": "On Block: deal 1 direct damage to the opponent.",
+      "currentCost": 6,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-033",
+        "name": "Permit-Pending Posture",
+        "file": "redesign/defenses/art/033-art-v1.png",
+        "rawSha256": "7b0a29dfa051d1c04904bd57ddfab7fc8e5a15cfbbc8d99786264e295dd8d403",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The violent refund maps cleanly to one direct HP loss. The program pays it only on Block, and the rare hook is reliable Any-zone Guard 4.",
+      "playChoicesAndCounterplay": "Hold it for a strike worth fully stopping, especially when the refund threatens a KO. The attacker can bait it, exceed available protection, or use direct damage.",
+      "funAssessment": "A premium defensive moment with a modest, legible counter.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-034",
+      "name": "Receipt-Check Guard",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "eb8bbcccff28d3b298e2be62262df164cc22a9e78f3cdd95683e250d92c4c2be",
+      "currentRules": "On Block: give the opponent 1 Ink Blot.",
+      "currentCost": 4,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-034",
+        "name": "Receipt-Check Guard",
+        "file": "redesign/defenses/art/ddb-def-core-034__art-v2.png",
+        "rawSha256": "0b6c6e7a5d083609456468986a544b668c60a22138c2e214f13f9d51ecf0f154",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The receipt stamp explains one Ink Blot on a Block. The program and print agree, and Any-zone coverage trades stack count for reliability versus Duplicate-Receipt Parry.",
+      "playChoicesAndCounterplay": "Use it where Guard 2 plus other mitigation reaches a Block. The attacker can commit more Power or clear the Ink Blot before Honor.",
+      "funAssessment": "A flexible poison-defense option with a clear draft tradeoff.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-035",
+      "name": "Top-Shelf Rising Block",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "08dcf81aefdb8941986a730267c8a960dca23e2e52db47fa6d85541fa59ccda0",
+      "currentRules": "After the Attack resolves: return 1 Kata from your discard to your hand, if able. Once per turn.",
+      "currentCost": 5,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-035",
+        "name": "Top-Shelf Rising Block",
+        "file": "redesign/defenses/art/035-art-v1.png",
+        "rawSha256": "f697584758f6588205369b0530f8dbbc401c15ff4eb126d73c05209cf44c918a",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Recovering a discarded Kata after a High exchange gives training cards a patient second life. The conditional pool makes this a deliberate buy.",
+      "playChoicesAndCounterplay": "Use it to bring back the Kata that sets up your next turn. The opponent can avoid High or attack before a valuable Kata reaches the discard.",
+      "funAssessment": "Recalling the right setup piece feels clever. A default pick can miss the intended line.",
+      "verificationNeeded": "Confirm the shared post-strike discard selector filters for Kata, gives the defender the choice, and handles an empty pool without stalling or spending any additional play.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/core.mjs",
+          "engine/effect-program.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-036",
+      "name": "Rolling-Chair Retreat",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "d423bb01ba7899cd1d9d0f5c5833f732b6ea77b74bcf541f60d92da462cc1c04",
+      "currentRules": "On Block: heal 1 HP. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-036",
+        "name": "Rolling-Chair Retreat",
+        "file": "redesign/defenses/art/036-art-v1.png",
+        "rawSha256": "0c8f840c8198e461d6ac40b1c24f7703892287657d2f7e53f786cfbe9993e484",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Rolling the appointment forward fits a small reprieve. The program heals 1 on Block with the printed shared turn limit.",
+      "playChoicesAndCounterplay": "Use its broad coverage on a blockable strike when missing HP. The attacker can push through the mitigation or pressure with direct damage.",
+      "funAssessment": "Quiet recovery earns its place through flexible coverage and low rules overhead.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-037",
+      "name": "Quick-Release Guard",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0edb6bd127b0af2a60991747316e9ee39fcb4aa2d58c6f797fd8d0125225011c",
+      "currentRules": "As you play this: if you have 1 or more Wet Floor, remove 1 Wet Floor from yourself; then this strike gets +2 Guard.",
+      "currentCost": 4,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-037",
+        "name": "Quick-Release Guard",
+        "file": "redesign/defenses/art/037-art-v1.png",
+        "rawSha256": "93b228323cc95dc138a21be8ce919af26c44b43a806b55fc8894beb28d21b1c4",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Releasing the safety strap gets you off the spill and into a brace. The program samples your Wet Floor once, removes it, then adds +2 Guard for the same strike.",
+      "playChoicesAndCounterplay": "Save it for a Low strike while affected. The attacker can hit another zone or make the Low strike strong enough to exceed the restored protection.",
+      "funAssessment": "A satisfying answer to a visible setup, with a weak dry baseline.",
+      "verificationNeeded": "Confirm removal precedes the current strike’s Character DEF calculation and leaves initiative and Tempo unchanged.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-038",
+      "name": "Hands-Up Roll Call",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "5445935e48679c89e1a8346b7f799638c06cd8085f443016d454a399d6046267",
+      "currentRules": "As you play this: if you have no cards in hand, this strike gets +3 Guard.",
+      "currentCost": 3,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-038",
+        "name": "Hands-Up Roll Call",
+        "file": "redesign/defenses/art/038-art-v1.png",
+        "rawSha256": "bcccc6454bb927f82bae5bd35d52e27051ce1fe78c6ac82240034c6afffc95db",
+        "status": "pending-independent-review"
+      },
+      "verdict": "clarify",
+      "reason": "The roll-call joke and decision describe a last card. The print should say when the declaration predicate counts the hand, since counting the Defense itself would make the intended payoff fail.",
+      "playChoicesAndCounterplay": "Manage your hand so this is the final card when you need Mid Guard 4. The attacker can use another zone or press while you still hold other cards.",
+      "funAssessment": "A good payoff for being out of options when the hand-count check is transparent.",
+      "proposedReplacement": {
+        "rules": "As you play this: if you have no cards left in hand after playing this card, this strike gets +3 Guard."
+      },
+      "verificationNeeded": "The supplied program names handSizeAtDeclaration. Confirm that snapshot is taken after this Defense leaves the hand and before declaration effects change hand size.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-039",
+      "name": "In-Tray Shell Guard",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "29824fe0a50b29edd11acd72d71812a212791e613b340f5d93683be46b85176e",
+      "currentRules": "As you play this: if you have an equipped Armor, this strike gets +2 Guard.",
+      "currentCost": 5,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-039",
+        "name": "In-Tray Shell Guard",
+        "file": "redesign/defenses/art/ddb-def-core-039__art-v2.png",
+        "rawSha256": "97aac8ff7bf8c40db04b02ae315ddc6e2812a4cd1e372f14f29cb2908d4244f3",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The structural binder joke fits layering a strong brace over equipped Armor. The predicate checks Armor presence, so any equipped Armor qualifies even when its own coverage excludes Mid.",
+      "playChoicesAndCounterplay": "Draft into an Armor plan for Mid Guard 5. Opponents can change lanes, pressure before Equip, or use direct damage.",
+      "funAssessment": "Good reinforcement for a loadout investment. Stacked Mid mitigation is the part worth watching.",
+      "balanceHypothesis": "Compare stacked Mid Armor DEF and Guard 5 against off-zone pressure in both Durability settings.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-040",
+      "name": "Shin-Splint Check",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "47c4e68496337c8060e9d7ddd1c5b77b19ed4ea8d56432c5ad9d71ae1c08e253",
+      "currentRules": "On Block: give the opponent 1 Paper Cut.",
+      "currentCost": 4,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-040",
+        "name": "Shin-Splint Check",
+        "file": "redesign/defenses/art/040-art-v1.png",
+        "rawSha256": "69cda9507cf918628dd8c76c696397b504d9dcac9381a8098bcd24b4c419b0fc",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Expense-report-sharpened shin protection explains one Paper Cut. Program and print trigger on any Low Block, with no Kick-tag requirement.",
+      "playChoicesAndCounterplay": "Use Guard 3 to stop a Low opener and discourage the next card play. The attacker can go higher, exceed the protection, or stop attacking after the cut.",
+      "funAssessment": "A sturdy Low option with an immediate consequence the opponent can choose to respect.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-041",
+      "name": "Liability Shoulder Roll",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "e7b766687611c416f7a2f6051628747a25a38cc02eb3ed2bd60db4f3fa5f19ed",
+      "currentRules": "After the Attack resolves: deal 1 direct damage to the opponent.",
+      "currentCost": 4,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-041",
+        "name": "Liability Shoulder Roll",
+        "file": "redesign/defenses/art/041-art-v1.png",
+        "rawSha256": "a44076bf7610bbff7cc5197fb5446bf2b578e93b045f1cc9df261173dc771a3f",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Distributing the bruise as liability fits one point back on either strike outcome. The program uses direct HP loss, which agrees with the print and avoids combat Hit rewards.",
+      "playChoicesAndCounterplay": "Spend it for reliable chip or a possible return KO while shaving damage. The attacker can wait, force an unfavorable HP trade, or deal damage outside an Attack.",
+      "funAssessment": "The bruise-sharing joke gives reliable chip a distinct defensive identity.",
+      "verificationNeeded": "Verify the engine’s KO order when the incoming strike is lethal and the after-resolution counter would also be lethal.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-042",
+      "name": "Out-of-Office Slip",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "78c5f9e4d451d61e0b994f6b2c47bbc6b2ad2d0206ad88e4052f37b968e7319c",
+      "currentRules": "After the Attack resolves: remove 3 Ink Blot from yourself.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-042",
+        "name": "Out-of-Office Slip",
+        "file": "redesign/defenses/art/042-art-v1.png",
+        "rawSha256": "5099e804699448dfe17207537b49006c104a0bf3c4cfd3f17ee0c212f015c883",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "An out-of-office slip erasing ink correspondence fits a full Ink Blot cleanse. Removing three after resolution matches the status cap and can catch Ink Blot applied by the incoming strike if it resolves first.",
+      "playChoicesAndCounterplay": "Hold for an Ink Blot matchup and a legal High defense window before Honor. The opponent can choose another zone or pressure with a different status.",
+      "funAssessment": "A satisfying reset when the ink is heavy, with a deliberate matchup cost.",
+      "verificationNeeded": "Check the shared order between the attacker’s on-Hit status application and the defender’s after-resolution cleanse.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-043",
+      "name": "Sprawl on the Backlog",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "1e5d1463bfc7146d5677652de8b181fe3983b68f48e1d3988f1f3536faec3e67",
+      "currentRules": "As you play this: you may destroy up to 1 Junk from your hand.",
+      "currentCost": 5,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-043",
+        "name": "Sprawl on the Backlog",
+        "file": "redesign/defenses/art/ddb-def-core-043__art-v2.png",
+        "rawSha256": "f76eea33032ba66a208fa07d45cd8a0dd3cbdd2c4764630627ad4f4b35d1218b",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Landing on the backlog permanently removes a piece of it. The approved destroyJunk verb and sidecar agree on optional removal of up to one Junk from hand at declaration.",
+      "playChoicesAndCounterplay": "Spend the Low Defense while you hold disposable Junk. An attacker can avoid Low or offer a strike that makes using this Guard unattractive.",
+      "funAssessment": "Physical comedy and deck thinning reinforce each other. The provisional price makes a missed window matter.",
+      "verificationNeeded": "Check that the shared declaration action lets the defender pass or select one eligible Junk, destroys it from hand, and awards no Bad Habit Focus.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-044",
+      "name": "Step-Back Revision",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "15d112acb5bc542e24371f561fe3b1181441d9022f5f25c50f54af4c425412a8",
+      "currentRules": "As you play this: remove 1 Crumpled from yourself.",
+      "currentCost": 5,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-044",
+        "name": "Step-Back Revision",
+        "file": "redesign/defenses/art/044-art-v1.png",
+        "rawSha256": "162839174ed4bf1574c5fa3d7fc9253bbac17b95e451129d37bf90ed6fb64d36",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Stepping away before impact fits a pre-strike cleanse. The program removes exactly one Crumpled at declaration and Any-zone Guard 3 fits the premium coverage.",
+      "playChoicesAndCounterplay": "Use it when removing a crease changes an imminent damage threshold. The attacker can force hard expenditure earlier or apply two stacks so one remains.",
+      "funAssessment": "A legible premium answer to a threatening setup.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-045",
+      "name": "Expense-Account Wing",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "cfbe9c40faf4b371757198f6207de500a7b89b19993de2f9c683b1893517f0a3",
+      "currentRules": "On Block: gain 2 Focus. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-045",
+        "name": "Expense-Account Wing",
+        "file": "redesign/defenses/art/045-art-v1.png",
+        "rawSha256": "9640fd2365ead31bdac9052100025253f2cbd91c9635af7d7e2315323a529080",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The expense-account refund maps to two bonus Focus on a High Block. Program and print use the same amount and shared once-per-turn limit.",
+      "playChoicesAndCounterplay": "Spend the High Defense when you can close out the Block and use the economy payoff. The attacker can change zones or force positive damage through.",
+      "funAssessment": "A neat delayed reward for an exact Block calculation.",
+      "verificationNeeded": "Verify that Focus gained on the opponent’s turn is available at the next intended spending window, as the decision copy promises.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-046",
+      "name": "Palm-Up Paperwork",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c270fee59299b2a51cfc55bbc0106b91123210c05e2ff17bd770769175bf75a6",
+      "currentRules": "On Block: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Kata from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-046",
+        "name": "Palm-Up Paperwork",
+        "file": "redesign/defenses/art/046-art-v1.png",
+        "rawSha256": "549b694a284f0df22b5a7408de1c9ff03b47fc68efea1f17c21b456c8eaa9122",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "A successful Block opens a bounded, private Kata search with a revealed pick and chosen bottom order. The payoff is useful without treating inspection as draw.",
+      "playChoicesAndCounterplay": "Block Mid when finding a specific Kata is worth the Defense. The attacker can avoid Mid or force a Hit. A sparse Kata deck can miss even on a successful Block.",
+      "funAssessment": "Finding the right form has a payoff. Ordering the leftovers can slow a reaction for a small benefit.",
+      "verificationNeeded": "Confirm one shared post-Block inspection flow with private information, optional typed selection, public reveal of the chosen Kata, ordering of all leftovers, and safe continuation with fewer than three cards.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/core.mjs",
+          "engine/effect-program.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-047",
+      "name": "Stand-Up Reassessment",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "92e2e9c01f0742f1c0c9e6df20ee2de0f5e3d7aa6f3cd72194038385c754a688",
+      "currentRules": "On Block: choose one: remove 2 Ink Blot from yourself; or remove 2 Scorch from yourself.",
+      "currentCost": 5,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-047",
+        "name": "Stand-Up Reassessment",
+        "file": "redesign/defenses/art/047-art-v1.png",
+        "rawSha256": "4b050ad09331eccdfb6a41d791be7bf4dfe88c2d51d4125e969785142b2539af",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Choosing which two damaging stacks to clear after a Block is a clean specialist payoff. The existing program passes shared inspection, and the Block gate supplies a useful pricing constraint.",
+      "playChoicesAndCounterplay": "Choose the stack type whose next ticks threaten more HP. Opponents can use another lane, apply conditions after declaration, or maintain pressure with both statuses.",
+      "funAssessment": "The cleanse choice stays meaningful without interrupting the outcome of the strike.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/core.mjs",
+          "engine/effect-program.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-048",
+      "name": "Department of No, You",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "acb48564464f2d3b5f40a460ed0c72b1e1f5fd87ff5a86139bb9e277a73c3b48",
+      "currentRules": "On Block: deal 1 direct damage to the opponent; then give the opponent 1 Denied.",
+      "currentCost": 5,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-048",
+        "name": "Department of No, You",
+        "file": "redesign/defenses/art/048-art-v1.png",
+        "rawSha256": "ae25ce2d2a41b8f06002f429b3860def00869dda4b9e36ea01e253de79d26eae",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Returning the argument and stamping it Denied fits the two ordered effects. The program matches print and prices the direct point at the full on-Block counter rate.",
+      "playChoicesAndCounterplay": "Look for a strike you can fully stop while the opponent still has their own-turn Focus plays ahead. They can force a Hit, change sequencing, or use bonus Focus.",
+      "funAssessment": "The rejection gag lands as a compact two-part reward.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-049",
+      "name": "Two-Handrail Tuck",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "30fc0bf13ae30d7551105cdb3445e960b5e68695f2150dd5366a822ed1e8ceb5",
+      "currentRules": "On Block: heal 2 HP. Once per turn.",
+      "currentCost": 3,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-049",
+        "name": "Two-Handrail Tuck",
+        "file": "redesign/defenses/art/049-art-v1.png",
+        "rawSha256": "d2f9c3d6ef6ba6b85fbc9301cff628f8f3cd17f75d0bdce534cb8139734f018d",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The safety tuck makes a small heal on Block believable. The rules and program consistently offer Guard 2 and a two-point heal with no free-Hands gate. The handrail line is flavor.",
+      "playChoicesAndCounterplay": "Save it for a Low Block when missing at least 2 HP. The attacker can switch lanes, overwhelm the guard, or pressure outside combat.",
+      "funAssessment": "Simple, satisfying recovery for a well-timed Low answer.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-050",
+      "name": "Witness-Protection Posture",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "eb57255926668f4244aa2f7f11e8e048f8548a3914e75ebecbf54664afae3b82",
+      "currentRules": "On Block: give the opponent 1 Laminate.",
+      "currentCost": 5,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-050",
+        "name": "Witness-Protection Posture",
+        "file": "redesign/defenses/art/050-art-v1.png",
+        "rawSha256": "81bd57a08d5ed65a1fdea2e9b867ee0fcf7349c3b349759605d1ef0141f8a8ba",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Sealing away the witness fits Laminate. The program correctly waits for a Block, and Guard 3 makes the Mid application more reliable than the cheaper High screen.",
+      "playChoicesAndCounterplay": "Block Mid to stifle a follow-up declaration or prepare a tear. The attacker can switch zones, spend the penalty on a low-value Attack, or clear the token with Scorch.",
+      "funAssessment": "A sturdy control Defense with a good setup payoff even when the attacker stops chaining.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-001",
+      "name": "Pinning Stance",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "bce4cf87583cf5d91a6479f129a0d6056328651fb35295136277c7d74a87a531",
+      "currentRules": "On Block: give the opponent 1 Stapled, recording this strike's zone.",
+      "currentCost": 4,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-PPR-001",
+        "name": "Pinning Stance",
+        "file": "redesign/defenses/art/p001-art-v1.png",
+        "rawSha256": "d3be8d9c20c4bf44064acf77f93d7009f3d52be5eeb1164b0622b9d6c3407c99",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Pinning the attacker where they stood fits the name precisely. The ability and program both record the resolved strike’s zone instead of the Defense’s printed Any.",
+      "playChoicesAndCounterplay": "Block in the lane you want to make predictable. The attacker can use a legal Attack in the recorded zone, discard to switch, or let Stapled expire.",
+      "funAssessment": "The same-zone rematch makes the status teach itself.",
+      "verificationNeeded": "Confirm the shared eventStrikeZone option stores the actual resolved zone, including a legal zone change, and never writes Any into Stapled.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-002",
+      "name": "File in Triplicate",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "cc723736fed9f1dac1f8ea296cd65ee62df4a745dc4dd9d7d243e9e96643e4ae",
+      "currentRules": "As you play this: choose one: this strike gets +2 Guard; or gain 2 Barrier.",
+      "currentCost": 5,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-PPR-002",
+        "name": "File in Triplicate",
+        "file": "redesign/defenses/art/p002-art-v2.png",
+        "rawSha256": "7d9e56a406bd9e1fc2d2d18b1e5b8e6006b32e47b59f2b93e61800dd8b75daed",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Filing a brief against the current strike or stockpiling protection fits the paperwork. The two declaration modes match print. Barrier is available to absorb this strike, and any unused stacks can cover a later one.",
+      "playChoicesAndCounterplay": "Use Guard when it can zero out pre-Barrier damage, avoid triggering Crumpled’s bonus, or preserve existing Barrier. Choose Barrier when spare stacks are likely to matter later. The attacker can split pressure or use direct damage.",
+      "funAssessment": "The choice has texture when caps, Crumpled or follow-up strikes matter. In isolated ordinary strikes the modes may feel close.",
+      "balanceHypothesis": "Measure mode picks in ordinary matches to see whether Guard is chosen often enough to justify the modal prompt.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-003",
+      "name": "Carbon Copy",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a3f6d8366c81f7a1d73d19b22f91caf31ca4561fdd9ffbc4e12e21b4da60aec2",
+      "currentRules": "After the Attack resolves: return 1 Defense from your discard to your hand, if able. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-PPR-003",
+        "name": "Carbon Copy",
+        "file": "redesign/defenses/art/p003-art-v2.png",
+        "rawSha256": "25b61e02600a73fa4d75b114ff77e46dac538eebb55072bd775d4e88c3e09803",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Recovering a separate physical Defense instance fits the carbon-copy joke and avoids returning the source being resolved.",
+      "playChoicesAndCounterplay": "Use a light Mid block to recover a different Defense worth saving. The attacker can use another zone or force a painful hit while you spend Guard 1.",
+      "funAssessment": "Recovering a different answer is clever. Accidental self-recovery would make it repetitive.",
+      "verificationNeeded": "Confirm the shared post-strike selector uses source-instance exclusion, allows another copy of Carbon Copy, and specify whether the played Defense enters discard before or after selection.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/core.mjs",
+          "engine/effect-program.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-001",
+      "name": "Personnel File Fortress",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "60f57eb9800b207e499be17987e3743505c2d224fa84dd186f1ed16f11218a1c",
+      "currentRules": "Chest. Mid Armor DEF 3 while equipped.",
+      "currentCost": 5,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-001",
+        "name": "Personnel File Fortress",
+        "file": "redesign/armor/art/ddb-deq-core-001__art-v2.png",
+        "rawSha256": "672494d4d6985efbfc737b0b1cb48e3cd70a3073205f596079848a35415b636e",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob has two attached top-edge card grips; hidden thumbs can sit behind cards. Alice has a connected pointing index hand and closed guard fist.",
+            "styleAndCast": "Both master faces, skin, hair and iris-white eyes persist. Angular rust/ivory/teal gi and manila accordion armor remain tactile.",
+            "alpha": "Actual light/dark spaces between cards, arms and armor remain clear; no cloudy backdrop.",
+            "framing": "Intentional lower-body crop; heads, hands, cards and armor are complete."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/02-DDB-DEQ-CORE-001.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A thick personnel file fits a passive Mid fortress. The empty ability list is consistent with the separate Armor contribution entry for Chest and Mid DEF 3.",
+      "playChoicesAndCounterplay": "Commit your Chest slot to controlling Mid. Opponents can attack High or Low, use direct damage, or force qualifying Mid uses with Durability enabled.",
+      "funAssessment": "A strong specialist creates a clear lane contest with very little rules overhead.",
+      "verificationNeeded": "Check that the live shared Armor contribution counts matching DEF while exhausted and applies at most one wear roll per qualifying item-instance action with Durability enabled.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-002",
+      "name": "Breakroom Apron Plating",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0de69643471d1697db159c6295d6923bd178bb1b2619f488088688922f1e6384",
+      "currentRules": "Chest. Mid Armor DEF 1 while equipped. At your Hide: heal 1 HP. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-002",
+        "name": "Breakroom Apron Plating",
+        "file": "redesign/armor/art/ddb-deq-core-002__art-v2.png",
+        "rawSha256": "0f80573eea366aee566271f1924f17c55432987ddc7c1677e99cba623ae552f0",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob has credible connected cup-handle and card-edge grips; wrist alignment is natural and other digits are plausibly hidden by props.",
+            "styleAndCast": "Adult Bob identity, ivory belt, rust gi and navy trousers match master. Apron and attached tray use angular paper layers.",
+            "alpha": "Clean light/dark exterior, cup opening and tray recess; no haze or broad stage.",
+            "framing": "Full hair, shoes, cup, blue card and side tray fit the frame."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/03-DDB-DEQ-CORE-002.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A pocket of leftovers fits repeat healing on your Hide. Mid Armor DEF 1 and the limited healing program support the printed persistent Armor. The Consumable tag warrants an integration check.",
+      "playChoicesAndCounterplay": "Buy it early to get repeated snacks while holding the Chest slot. The opponent can attack outside Mid and concentrate enough pressure to outrun one HP per Hide.",
+      "funAssessment": "A flavorful sustain engine. Its repeated low-pressure payoff could stretch slower matches.",
+      "verificationNeeded": "Check that the Consumable tag does not route the Armor through one-shot disposal and that Hide healing alone does not trigger a wear roll.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-003",
+      "name": "Bubble Wrap Gi",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "98bffe5d7fecabcad9c5cbab9ca3f17c783ba5a3009149ed8de4909059c296e6",
+      "currentRules": "Chest. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is Mid, gain 1 Barrier.",
+      "currentCost": 5,
+      "currentZone": "High / Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-003",
+        "name": "Bubble Wrap Gi",
+        "file": "redesign/armor/art/ddb-deq-core-003__art-v2.png",
+        "rawSha256": "0ee70f155832d25890e8f627896affe79900ad68f5fbef03103749a5b2cdd0f2",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice has two continuous arm/hand chains. Forward flat hand is foreshortened with plausible tucked thumb; guard hand has distinct digits.",
+            "styleAndCast": "Alice identity and adult scale persist. Bubble surfaces are restrained, faceted paper padding rather than rounded toy anatomy.",
+            "alpha": "Torn chest opening and spaces between flaps reveal both backgrounds; local shoe/tray shadows do not form a filled floor.",
+            "framing": "Complete hair, hands, feet, sash and three-dimensional bubble flaps."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/04-DDB-DEQ-CORE-003.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A bubble popping into a point of cushioning fits the Mid Block payoff. The sidecar separates passive High and Mid DEF from the defender-side Mid rider.",
+      "playChoicesAndCounterplay": "Pair it with Mid Defenses to bank protection. Opponents can favor Low, push through the initial Mid protection, or bait out the Barrier before a larger strike.",
+      "funAssessment": "A small combo that turns an audible flavor cue into a visible resource.",
+      "verificationNeeded": "Check that the Block rider requires a Defense card and a Mid strike. With Durability enabled, verify the rider still resolves on a Block during the Gi’s breaking use.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-004",
+      "name": "Buckler",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "48a841777faf95738a2ed8e301fc7508a310ffffeca98630fd0da223f1e26649",
+      "currentRules": "1 Hand. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Paper Cut.",
+      "currentCost": 6,
+      "currentZone": "High / Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-004",
+        "name": "Buckler",
+        "file": "redesign/armor/art/ddb-deq-core-004__art-v3.png",
+        "rawSha256": "b850799ba0d1247d82303bae57fbfd53823803d9087bca5794bc2bb56085398d",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Native grip detail shows opposed thumb across strap and four curled fingers with partial overlap; wrist continues neutrally from cuff.",
+            "styleAndCast": "Round buckler uses layered ivory/navy card, brass boss and restrained paper/felt; stylized detached sleeve is an intentional equipment vignette.",
+            "alpha": "Exterior and strap gaps reveal real light/dark backgrounds; only local hand/strap/shield shadows.",
+            "framing": "Full round shield, folded reply form, hand and sleeve remain contained."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/07-DDB-DEQ-CORE-004.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A small buckler leaves a hand free and a pointed reply. The program gives passive High and Mid DEF 1 and Paper Cut when your Defense card Blocks. The rider has no zone gate, so a Low Defense can earn it without receiving Buckler DEF.",
+      "playChoicesAndCounterplay": "Decide whether the Hand slot is worth passive coverage and repeated attack deterrence. An opponent can exploit Low’s missing DEF, force a Hit, or stop chaining after a cut.",
+      "funAssessment": "The hand commitment and riposte make a plain buckler feel like a distinct loadout choice.",
+      "verificationNeeded": "Verify that the wearer must play a Defense card to earn the rider, that a Low Block can apply it, and that the Low rider alone does not trigger Armor wear.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    }
+  ]
+}

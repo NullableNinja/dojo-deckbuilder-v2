@@ -1,0 +1,30 @@
+{
+  "status": "Stopped immediately on user-directed handoff",
+  "completedVerdicts": {
+    "pilotReport": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+    "additionalReport": "redesign/art-production/reviews/forge-extra-08/additional-verdicts.json",
+    "reviewedVersions": 16,
+    "pass": 15,
+    "hold": 1
+  },
+  "hold": {
+    "id": "ILL-BOB--elbow-horizontal",
+    "version": 1,
+    "rawSha256": "29890cfab3400a4115f0ab44fb93f9cf923ce8bdcc4a271d19ca046f8ce468f2",
+    "finding": "Unobscured lower open guard hand has three long fingers plus thumb; missing fourth long finger. Native proof and prompt-ready narrow correction in pilot report."
+  },
+  "proofOnlyNotCompletedVerdicts": [
+    "redesign/art-production/forge-poses-25/raw/alice--backfist-outward-v1.png",
+    "redesign/art-production/forge-poses-25/raw/bob--backfist-outward-v1.png",
+    "redesign/art-production/forge-poses-25/raw/dummy--upper-zigzag-v1.png"
+  ],
+  "proofOnlyEvidence": "redesign/art-production/reviews/forge-extra-08/additional-evidence.json",
+  "pendingPolicy": "No pass or export clearance for unfinished reviews. No further review launched after stop instruction.",
+  "generation": "This independent reviewer had no generation running or queued; none launched.",
+  "returnedUnsavedImagePaths": [],
+  "original72": "Unchanged by hash at completed verification",
+  "sourceEdits": false,
+  "productionManifestEdits": false,
+  "exportsExecuted": false,
+  "gitUsed": false
+}

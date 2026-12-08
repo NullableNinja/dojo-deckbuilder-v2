@@ -1,0 +1,59 @@
+{
+  "reviews": [
+    {
+      "reviewKey": "DDB-DEF-CORE-007--27c6372c917d",
+      "result": "needs-detail",
+      "finding": "Alice leans just clear of Bob’s padded glove, with a crisp paper star touching her shoulder. Her compass grip and blank sheet read clearly. Both figures are fully framed, with matte layered folds and small shoe shadows on white and navy. The native proof resolves a black sunburst on Bob’s glove cuff. The brief leaves the printed status and its interaction unspecified, so it remains unclear whether that mark conveys the required cue.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-007--27c6372c917d-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-008--34dd64bff27d",
+      "result": "pass",
+      "finding": "Alice crouches with one foot braced and grips the two manila covers separately. The upper cover crosses Bob’s extended ankle and the lower cover supports his shoe, making one clear catch. Bob balances on his other foot with raised hands and a small offended expression. Matte folds and contact shadows clarify the overlap, and both figures and the folder fit within clean white and navy exteriors.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-008--34dd64bff27d-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-009--7949c61037c2",
+      "result": "pass",
+      "finding": "Alice has a coherent grip on one padded ruler, with a blank inspection tag looped around it. Bob grips both sides of the rigid clipboard above his head and looks sternly up toward the board. The rounded ruler tip overlaps the board face, making the High block clear. The clip and feet fit inside the frame. Matte paper layers remain distinct on white and navy, with soft ground shadows beneath the stances.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-009--7949c61037c2-light.png",
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-009--7949c61037c2-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-010--774342f81a86",
+      "result": "pass",
+      "finding": "Alice’s two hands and forearms trace back to their sleeves through the crossed blank forms. Bob’s stitched pad meets one arm of the X, with three crisp paper accents above the contact. One red sheet drops into the basket along a small curved paper mark. Matte layers and local shadows keep the props distinct, and the basket, hair and shoes are fully framed on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-010--774342f81a86-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-011--eaa688d4a12d",
+      "result": "hold",
+      "finding": "Bob holds a readable Mid guard behind the narrow folding barricade, whose raised panel leaves space low. The matte layers, hinges and local shadows read cleanly, and the cast and prop are fully framed in both themes. At the center of the red panel, Alice makes contact with a visibly bare palm. Above the panel, Bob’s hands read as a guard and the space reads as general clearance, leaving the small upper opening and the panel’s orientation toward it unclear.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-011--eaa688d4a12d-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-012--3745441bb498",
+      "result": "hold",
+      "finding": "Bob’s two horizontal forearms carry one blue-gray folder apiece, with extra forms tucked at his belt and a suitably officious expression. At the center of the block, Alice’s extended trouser leg and exposed ankle lead into the contacting shoe. Her fists stay back, so the strike reads clearly as a kick and the authored incoming glove is missing. The matte paper silhouettes are fully framed on white and navy, with shadows confined to the feet.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-012--3745441bb498-light.png"
+      ]
+    }
+  ]
+}

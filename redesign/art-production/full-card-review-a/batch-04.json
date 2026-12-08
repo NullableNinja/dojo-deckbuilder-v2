@@ -1,0 +1,1778 @@
+{
+  "reviewer": "A",
+  "batch": "04",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "reviewedAt": "2026-12-07T23:57:05.022Z",
+  "methodology": "methodology.json",
+  "counts": {
+    "retain": 26,
+    "scope-flag": 21,
+    "clarify": 3
+  },
+  "reviewed": 50,
+  "costCurve": {
+    "3": 1,
+    "4": 9,
+    "5": 17,
+    "6": 4,
+    "null": 19
+  },
+  "newSharedVocabularyProposed": [],
+  "abilityCounts": {
+    "0": 50
+  },
+  "effectsPerCard": {
+    "0": 50
+  },
+  "effectCountingMethod": "Count authored do instructions, with chooseOne counted as one instruction.",
+  "proposedChangeIds": [
+    "DDB-CMB-CORE-014",
+    "DDB-CMB-CORE-025",
+    "DDB-CMB-CORE-031"
+  ],
+  "balanceWatchIds": [
+    "DDB-CMB-CORE-007",
+    "DDB-CMB-CORE-009",
+    "DDB-CMB-CORE-023",
+    "DDB-CMB-CORE-026"
+  ],
+  "validation": "Source hashes, unique IDs and model/edition/program parity checked. No gameplay or balance trial performed.",
+  "results": [
+    {
+      "catalogId": "DDB-CHR-CORE-023",
+      "name": "Master Bento Blitz",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "6503c277be840f0622eb5d52e3e2745897f025945fa9ffff3e520cb802cd3c4a",
+      "currentRules": "At Initiate, if you have a Consumable in hand, you may reveal it to draw 1 card, then discard 1 card.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-023",
+        "name": "Master Bento Blitz",
+        "file": "redesign/fighters/art/ddb-chr-core-023__portrait.png",
+        "rawSha256": "456308330d7fefc4b09fcc0fa54477fd077d58213fe35c6cf13fd48285816c74",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "retain",
+      "reason": "The lunch-utensil master gets a hand filter for carrying supplies. The locked print requires an optional reveal, a draw and then a discard. The snapshot exposes no fighter ability data for comparison.",
+      "playChoicesAndCounterplay": "Keep a Consumable through cleanup to enable the next Initiate, then decide whether the filter is worth showing an opponent what you have.",
+      "funAssessment": "A small recurring reward for packing lunch, with information as a real cost.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-024",
+      "name": "Master Mimen",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b78908cdacd1d4b45acd0406a8c8799552988c66cf03eeddc1f6436e8da48cc2",
+      "currentRules": "White — Invisible Equipment: At Initiate, if you have no Weapon equipped, choose one: your first Attack this turn gets +1 Attack Power; or your first Defense this round gets +1 Guard. Green — Silent Demonstration: The first time each round the chosen card Hits or Blocks, draw 1 card, then discard 1 card.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-024",
+        "name": "Master Mimen",
+        "file": "redesign/fighters/art/ddb-chr-core-024__portrait.png",
+        "rawSha256": "9557ae431e297338952100e805c06a8b7353d73ee546e7c4acf4441e417c451f",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "retain",
+      "reason": "Invisible equipment gives a mime a distinct one-round Attack or Defense choice. Green gives an incentive to use the same boosted card successfully.",
+      "playChoicesAndCounterplay": "Choose pressure or cover based on the hand and turn order. An opponent can save Guard for the opening Attack or bait the boosted Defense with a small strike.",
+      "funAssessment": "The two stances create a good read. It will feel arbitrary if the loot follows a later card.",
+      "verificationNeeded": "Resolve a Defense played before Mimen's Initiate in the same round and verify whether the defensive choice is still legal. Confirm that a later unboosted Hit or Block cannot trigger Green.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-025",
+      "name": "Miss Direction",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "ac9934131ab73ac7e0723ce4c647917fb0620d9ac09853e94019a465ee90eee0",
+      "currentRules": "White — Look Over There: Once per round, after you declare an Attack, you may discard 1 card to change its zone before a Defense is played. Green — Misdirection Surcharge: If the changed Attack Hits, gain 1 Focus.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-025",
+        "name": "Miss Direction",
+        "file": "redesign/fighters/art/ddb-chr-core-025__portrait.png",
+        "rawSha256": "d941641b6caea2dffdcabfb1675f93308b26c6c2fcd8385df617e2d491bd28d3",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "scope-flag",
+      "reason": "Paying a card to misfile a strike suits Miss Direction. The extract does not establish a post-declaration zone-change window that resolves before Defense and remains subject to the zone locked by Stapled.",
+      "playChoicesAndCounterplay": "Spend a spare card to attack a weaker zone or keep it for defense. Any-zone Defense and Barrier remain answers after the final zone is known.",
+      "funAssessment": "A clean feint when the defender sees only one final prompt. Reopening choices or paying two declaration costs would make it fiddly.",
+      "verificationNeeded": "Define when the final zone locks relative to Stapled and how Green tracks actual Hit from that changed Attack alone.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-026",
+      "name": "Mr. Clip",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "096d0f12c38df88317ea314599fe9c5ec379597a8f33ea651bc0261a9c676e6e",
+      "currentRules": "Once per round, after you Equip a permanent Item from your hand, your next Defense this round gets +1 Guard. If that Defense Blocks, draw 1 card, then discard 1 card.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-026",
+        "name": "Mr. Clip",
+        "file": "redesign/fighters/art/ddb-chr-core-026__portrait.png",
+        "rawSha256": "04e408a140bab5fbad457332fc08fa5665c206e4b8a70bad2e72f05699d45a51",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "retain",
+      "reason": "Clipping a permanent Item onto the build to improve the next Defense matches the quartermaster joke. The locked print ties the loot to that same Defense. The extract supplies no handler.",
+      "playChoicesAndCounterplay": "Equip when you can protect the next attack window. The opponent can draw out the bonus with a small strike or push enough Power to deny the loot.",
+      "funAssessment": "A compact gear-to-defense payoff with a plausible baiting game.",
+      "verificationNeeded": "Verify that temporary equipment entering from discard cannot prime the hand-Equip trigger and that unused Guard expires at round end.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-027",
+      "name": "Paper Crane",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4189d2a4c085f7f63742f7e9ea136752bc9f8c50aef9b9f5f4cbf6381af5d47d",
+      "currentRules": "White — Folded Footwork: The first time each turn you play a Kata, gain +1 Speed until end of round. Green — One Thousand Forms: Once per round, after you play your second Kata in a turn, draw 1 card, then discard 1 card and gain 1 Focus.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-027",
+        "name": "Paper Crane",
+        "file": "redesign/fighters/art/ddb-chr-core-027__portrait.png",
+        "rawSha256": "1fbfc9cfed9bc976e68961f747a63c235c979c4b2fa88ef611f225942725df58",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "retain",
+      "reason": "Disciplined form practice translates into speed on the first Kata and a Green payoff on the second. The locked print has clear turn and round gates. No fighter program is supplied.",
+      "playChoicesAndCounterplay": "Sequence a useful pair of Katas to filter and gain Focus, or stop after one and preserve a combat card. Opponents can pressure a build spending deck and hand slots on setup.",
+      "funAssessment": "The second form feels like completing a routine. The reward gives little reason to force a third Kata.",
+      "verificationNeeded": "Check that the Speed bonus neither reorders a committed initiative order nor refreshes spent Tempo.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-028",
+      "name": "Punchline Pete",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b31419c2a00a47729ddeb5e4044648acca6edd57542a8386c6c0a39df91dd62e",
+      "currentRules": "White — Setup: Your first Attack each turn gets +1 Attack Power if you played a Kata earlier that turn. Green — Payoff: The first time each turn that Attack Hits, choose one: draw 1 card, then discard 1 card; or gain 1 Focus.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-028",
+        "name": "Punchline Pete",
+        "file": "redesign/fighters/art/ddb-chr-core-028__portrait.png",
+        "rawSha256": "bc839f4882281622c706e9e317230327485db691e2d7a9f8e73544a542816ce8",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "retain",
+      "reason": "A Kata sets up the punchline and the first Attack delivers it. Green rewards that Attack's Hit. The extract contains no fighter program that confirms the linkage.",
+      "playChoicesAndCounterplay": "Lead with a Kata and put real pressure on the opener, then choose hand quality or buying power. The defender can spend Guard or Barrier on that opener to cut off Green.",
+      "funAssessment": "The setup is legible on both sides and the payoff choice stays relevant when your hand or shopping plans change.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-029",
+      "name": "Ronin Reroll",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a0347dc23d26cc55f1d061fcc045b5bcb918236cce5ee3f852466c7e104d1408",
+      "currentRules": "Once per game, after a Market card or Location is revealed, discard it and reveal a replacement from the same deck.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-029",
+        "name": "Ronin Reroll",
+        "file": "redesign/fighters/art/ddb-chr-core-029__portrait.png",
+        "rawSha256": "3fd3a3fa0551003527322fdd26055bf5f981f59773e558b460f5db4f44d65a00",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "scope-flag",
+      "reason": "A single reroll earns the dice joke. The extract supplies no handler for choosing a just-revealed offer or Location before it becomes available or its scene effects resolve.",
+      "playChoicesAndCounterplay": "Use the reroll to deny a strong offer, rescue a weak Market or replace an unfavorable venue. The same deck can deal something worse.",
+      "funAssessment": "One memorable gamble per game. Shared setup could stall if several reveal prompts compete for attention.",
+      "verificationNeeded": "Define which opening and refill reveals qualify, what happens when the same deck has no replacement, and whether replacing a Location yields one Scene Change or two.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-030",
+      "name": "Sensei Ducktape",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "9dc4a41cf99db68e31879c1a03e9eb3101f776cf2e66b4008a27a62d4b63523b",
+      "currentRules": "Once per round during Initiate, you may equip one permanent Item or Gear card from your discard pile. Discard it at end of turn.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-030",
+        "name": "Sensei Ducktape",
+        "file": "redesign/fighters/art/ddb-chr-core-030__portrait.png",
+        "rawSha256": "4314c440e674383650c62bd96db60c64c994bd9df9fc2ed1d52a6b5daca8b116",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "scope-flag",
+      "reason": "Salvaging a tool for one shift fits Ducktape. No fighter handler is shown for a temporary discard-to-Equip move that preserves the item instance and its hidden condition.",
+      "playChoicesAndCounterplay": "Borrow a Weapon for offense or use a Gear's Equip effect if legal. Opponents can plan around the borrowed item leaving at Hide.",
+      "funAssessment": "Creative reuse is the appeal. Repeated Equip payouts could overshadow using the equipment in combat.",
+      "verificationNeeded": "Resolve slot conflicts, repeatable onEquip rewards and Hide cleanup when the borrowed item was moved or broke before Hide. Cleanup must never retrieve it from Scrap.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-031",
+      "name": "Sentry Bobby",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b8fabf2c25dc0eeabaeb280d3993123bede9d4cf754c572f92a061d3a9388845",
+      "currentRules": "White — Built to Take Notes: The first time each round you are Hit, reduce that damage by 1. Green — Return-to-Sender Spring: After that Hit resolves, your next Attack against that attacker this round gets +1 Attack Power.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-031",
+        "name": "Sentry Bobby",
+        "file": "redesign/fighters/art/ddb-chr-core-031__portrait.png",
+        "rawSha256": "3e66b6d0ee01b56fe4f2727b437e8254efe77b6a1b307c0c1b84ac44bca12983",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "scope-flag",
+      "reason": "A spring-loaded training dummy should soften the first contact and answer the sender. The locked print calls the event a Hit before reducing damage, while combat classifies Hit by final positive HP loss.",
+      "playChoicesAndCounterplay": "An opponent can lead with a small strike to try to spend the mitigation. Bobby can aim the return bonus at the recorded attacker while that fighter is available.",
+      "funAssessment": "The return address gives the retaliation personality. A disputed one-point Hit would make the card hard to trust.",
+      "verificationNeeded": "Set the reduction's order relative to the strike cap and Barrier. If one remaining damage becomes zero, decide whether the round use is spent and whether Green is armed.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-032",
+      "name": "Sir Kixalot",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0b054ed8c582a5427e2cb7da5cb9c33a44faa4640bdb6695baa27242bc2826b5",
+      "currentRules": "Once per turn, after you play your second Kick, your next Kick gains Flow.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-032",
+        "name": "Sir Kixalot",
+        "file": "redesign/fighters/art/ddb-chr-core-032__portrait.png",
+        "rawSha256": "d855e5b8bb84482250921412fc51668812078c6c33dfe5608ca4c05c6fc7f854",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "retain",
+      "reason": "A Kick chain culminating in Flow fits the knight of kneecaps. The locked print keys off played Kicks. No fighter handler is exposed.",
+      "playChoicesAndCounterplay": "Build enough Kick density to reach a third play and consider saving the normal Flow draw. Restrictive zones, hand pressure and normal Blocks can blunt the sequence.",
+      "funAssessment": "The third Kick feels earned. A Kick-heavy deck still needs multiple zones to avoid repetitive turns.",
+      "verificationNeeded": "Confirm that physical Kick plays advance the count, repeated strikes do not, and the Flow grant expires with the turn.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-033",
+      "name": "Some guy named Steve",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "f20c86239389cc57ccb650ad917b23868cffd2706a38e836f3d9cf1274cc1ca7",
+      "currentRules": "If you dealt no combat damage on your previous turn, draw 1 card then discard 1 card at your next Initiate.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-033",
+        "name": "Some guy named Steve",
+        "file": "redesign/fighters/art/ddb-chr-core-033__portrait.png",
+        "rawSha256": "067f5f0cfcc9c6e92d6fbdca113ef53a25653bf10aa9af6db776fe33bbf3f653",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "retain",
+      "reason": "The accidental entrant gets a modest consolation filter after a turn without combat damage. Prior-turn combat damage is a precise state variable, although the extract contains no fighter handler for it.",
+      "playChoicesAndCounterplay": "Take a setup turn when attacks are poor. A defender can still Block and leave Steve with a filter instead of lost HP.",
+      "funAssessment": "The joke lands as resilience without making a failed turn feel like a win.",
+      "verificationNeeded": "Check first Initiate with no previous turn. Direct or status damage alone should leave the filter eligible.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-034",
+      "name": "The Belt Collector",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "17029e92d18352fd9c89619f7060e917c4fbbd95f50f4fdb451c7c4f53dbe900",
+      "currentRules": "White — Credential Wall: The first time each round you complete a requirement of your active Belt Exam, gain +1 Speed until end of round. Green — Continuing Education: When you promote, draw 2 cards, then discard 1 card.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-034",
+        "name": "The Belt Collector",
+        "file": "redesign/fighters/art/ddb-chr-core-034__portrait.png",
+        "rawSha256": "38e677fe44fcd1fe1dc26ea6da7e52b6708edb6bc780a861dbc51b91881a04fd",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "retain",
+      "reason": "Linking one initiative bump to a completed exam requirement makes the badge collector a live training specialist. The Green promotion filter gives the player a small prize for completing the ladder.",
+      "playChoicesAndCounterplay": "Choose lines that advance a useful exam while maintaining tempo. An opponent can deny contested milestones by Blocking when the active exam rewards Hits.",
+      "funAssessment": "The certification rewards give a deck direction. Recounting completed boxes or combining promotion with a surprise loot prompt would add friction.",
+      "verificationNeeded": "Confirm distinct requirement-completion events, one White grant per round and whether a promotion into Green already earns the draw-and-discard.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-035",
+      "name": "The Nerfhammer",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "13cda8e08b6d0f1c27a150f5e3361c3f995e533f42f332a862a58a0b3e4839f8",
+      "currentRules": "White — Corrective Adjustment: Once per round, when an opponent's card gets +2 or more Attack Power from modifiers, reduce that bonus by 1. Green — Patch Notes Applied: After reducing a bonus this way, your next Attack against that fighter this round gets +1 Attack Power.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-035",
+        "name": "The Nerfhammer",
+        "file": "redesign/fighters/art/ddb-chr-core-035__portrait.png",
+        "rawSha256": "ebb20cdd9c0ca88713c37d3c1895e62e4428395282b95424fa73b8d4a710f652",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "scope-flag",
+      "reason": "A portable balance patch is a strong fit. The extract contains no definition of the modifier total used for the +2 threshold or how it is attributed to one strike on a multi-strike Attack.",
+      "playChoicesAndCounterplay": "Spread Power bonuses across smaller attacks or use a cheaper qualifying strike to draw the adjustment. Nerfhammer can plan a follow-up against that fighter.",
+      "funAssessment": "Punishing a visible stack is satisfying. Invisible arithmetic about which bonuses count would undermine it.",
+      "verificationNeeded": "Define whether Weapon contribution, Fighter bonuses and negative modifiers count, whether separate +1 sources combine, and when the once-per-round use and Green attacker binding lock.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-036",
+      "name": "The Rebooter",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c14c883e13fabb46593bfb2d800a4ea4972e299d795f2fe767d24462930e3256",
+      "currentRules": "White — Turn It Off and On: Once per round during your turn, you may exhaust one Equipment you control, then immediately ready it. Its printed effect cannot be used again this turn. Green — Clean Restart: After using Turn It Off and On, draw 1 card, then discard 1 card.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-036",
+        "name": "The Rebooter",
+        "file": "redesign/fighters/art/ddb-chr-core-036__portrait.png",
+        "rawSha256": "5d82199db75e62a45f3d8f636624f5e38eb6d13aa5efe5f9bbbd283ae72a3887",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "scope-flag",
+      "reason": "The IT reboot joke fits, but the extract gives no handler for temporary exhaust-and-ready with a separate printed-effect lock. On a ready item with no relevant exhaust interaction, White's standalone benefit is unclear.",
+      "playChoicesAndCounterplay": "At Green, pick equipment whose printed effect you can spare in exchange for filtering. A tool that matters this turn is a poor restart target.",
+      "funAssessment": "A plausible maintenance joke whose White action could feel like two clicks for no result.",
+      "verificationNeeded": "Resolve eligibility for already-exhausted items and define whether the lock suppresses passive stats, triggered riders or only activated use. Preserve condition and existing use limits.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-037",
+      "name": "Three Squirrels in One Gi",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "394904f9092680133a4fff0b05df1830ea47d4a602176468b11a9f1ff6ec5bc7",
+      "currentRules": "Once per turn, after you play or equip your third different card type that turn, draw 1 card, then discard 1 card.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-037",
+        "name": "Three Squirrels in One Gi",
+        "file": "redesign/fighters/art/ddb-chr-core-037__portrait.png",
+        "rawSha256": "4ec5785724451fbfb4d49adaf5bf5f8c4650a0bece0116efd58a049619db1a17",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "retain",
+      "reason": "The committee of squirrels earns its filter for mixing three card types. Turn-local type counting fits the locked print. The extract provides no fighter program.",
+      "playChoicesAndCounterplay": "Build mixed turns such as Attack, Kata and Gear. The opponent can press a deck that spends too many slots on variety.",
+      "funAssessment": "A rewarding small puzzle when ordinary plays count toward it and the third type is obvious.",
+      "verificationNeeded": "Check Starter classification by playable type and count Equip once. Acquisitions and repeated strikes should not add types.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-038",
+      "name": "Tia Three Gates",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "702f6bf21873574d7f03d368ca553088d73d9903ae80f7dfdeb573fd84393822",
+      "currentRules": "Once per turn, after you play an Attack, your next Attack that turn may be declared as a different zone instead of its printed zone.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-038",
+        "name": "Tia Three Gates",
+        "file": "redesign/fighters/art/ddb-chr-core-038__portrait.png",
+        "rawSha256": "56bf885be1a69999fb9d1471427d76c905b3197082b3d6ceb4bee09b06cf67e3",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "scope-flag",
+      "reason": "A second entrance fits the three-gates fighter. The extract supplies no zone-choice handler showing how the next Attack's printed zone is compared with legal declared zones when that Attack prints Any.",
+      "playChoicesAndCounterplay": "Open with a credible probe, then select a different legal zone for the follow-up. Any-zone Defense and clearing Stapled before a key declaration matter.",
+      "funAssessment": "The second-attack feint is easy to anticipate and interesting to defend if the legal zones are explicit.",
+      "verificationNeeded": "Define the option set for printed Any and verify whether declining the optional change consumes the grant on that next Attack.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-039",
+      "name": "Venue Val",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "5b2a657921ccae66ec47a54e2595403d3abafb78c27c0372d5ce9fb8b31c8ae3",
+      "currentRules": "Once per round after a Scene Change, draw 1 card, then discard 1 card.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-039",
+        "name": "Venue Val",
+        "file": "redesign/fighters/art/ddb-chr-core-039__portrait.png",
+        "rawSha256": "ed7698583b9d8763fa1c9bef98200ee518dea47b554ce2db5fe45cdad2f3e5a1",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "retain",
+      "reason": "Reading a new venue earns the field guide a modest hand filter. The locked print names Scene Change as its sole trigger. No fighter program is shown.",
+      "playChoicesAndCounterplay": "Use the filter to adapt to the new venue. An opponent with a choice of when to change scenes can avoid improving Val's hand before a key exchange.",
+      "funAssessment": "Brief and flavorful when scenes change regularly. It may disappear in slower venue modes.",
+      "verificationNeeded": "Check whether opening Location setup counts as a Scene Change and whether each supported mode supplies enough actual changes to make the ability relevant.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-040",
+      "name": "Wavey Davey",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "89b1590aa25558b5ba021500c6abb57786fdd92728c4e394dea5e5a5336a903d",
+      "currentRules": "If you were Hit by an Attack since your last turn, your first Attack this turn gets +1 Attack Power.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-040",
+        "name": "Wavey Davey",
+        "file": "redesign/fighters/art/ddb-chr-core-040__portrait.png",
+        "rawSha256": "c1cef4ccc0d7c64c0a9d8bdf0541423ea124e7ccde2a7d7afaea1d594127e896",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "retain",
+      "reason": "Wobbling into a stronger first Attack matches Davey's flavor. The locked print uses a binary Attack Hit and one payoff. No fighter handler is shown.",
+      "playChoicesAndCounterplay": "Davey can absorb a manageable Hit and save a credible opener. Opponents can accept the trade, avoid feeding it, or hold a Defense for that opener.",
+      "funAssessment": "A small retaliation makes taking a Hit less dispiriting without making it profitable by itself.",
+      "verificationNeeded": "Verify the reset boundary around Davey's own turn, including incoming Reversals. Blocks and direct or status damage should not arm it.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CHR-CORE-041",
+      "name": "Whirlwind Wynn",
+      "type": "Fighter",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c9ba8f7d0c69498e631e58bf840585403a4f55cf659ae2df47e903abaf11896a",
+      "currentRules": "Your first Spin Attack each round may be declared as Any zone.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CHR-CORE-041",
+        "name": "Whirlwind Wynn",
+        "file": "redesign/fighters/art/ddb-chr-core-041__portrait.png",
+        "rawSha256": "89c2012c7c8f28a932115a2534225ec1aa440c1e9948a25de61e0142861b2844",
+        "status": "retained-original-portrait"
+      },
+      "verdict": "retain",
+      "reason": "A Spin landing at any legal height fits the whirlwind. The locked print limits flexibility to the first Spin Attack each round. No fighter program is shown.",
+      "playChoicesAndCounterplay": "Save the first Spin for an exposed zone or use it early to pressure a narrow Defense. Stapled and zone prohibitions still constrain declaration.",
+      "funAssessment": "A fast, visible choice that keeps a Spin deck from announcing every attack lane in advance.",
+      "verificationNeeded": "Verify that the first eligible physical Spin expends the opportunity even if Wynn keeps its printed zone, and that the round allowance survives tag changes.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-001",
+      "name": "Per My Last Elbow",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "31fc56f5ab53c4ccaf3a70ae0dbc4a162437a4a4b205d871711d41808912579a",
+      "currentRules": "Choose an Attack in your play area that you played earlier this Yell. Replay it against the same fighter in its original zone, if legal, with +2 Attack Power on its first strike. This replay grants no printed Focus or Momentum.",
+      "currentCost": 6,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-001",
+        "name": "Per My Last Elbow",
+        "file": "redesign/combos/art/per-my-last-elbow-review-v1.png",
+        "rawSha256": "f28b9161c2c9934feb0b5d3ac88fe8ce5d965087687598ded8d49575d05851e7",
+        "status": "hold",
+        "review": {
+          "status": "hold",
+          "report": "redesign/art-production/reviews/priority-results-04.json",
+          "findings": {
+            "anatomy": "Three anonymous-form poses have continuous arms/legs; foreground elbow and tucked mitten hand have plausible paper joint overlap.",
+            "styleAndCast": "Faceted gi, blank oval heads and layered accordion targets keep the paper language. Mouth strips are more arched but remain closed cut-paper strips with round punched eyes.",
+            "alpha": "HOLD: native dark composite shows a broad pale smoky halo around both small figures, targets and connecting ribbon, visibly entering their negative-space gaps.",
+            "framing": "All three sequence poses and targets fit; no crop."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/06-DDB-CMB-CORE-001.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "Resubmitting the actual elbow is a strong office joke. The effect program is empty. The ruling requires a replay of a completed physical Attack with recorded target and zone, fresh play legality and descendant reward suppression.",
+      "playChoicesAndCounterplay": "Reuse a strong resolved Attack only while its source and target remain available. The defender knows the lane and can hold a matching answer.",
+      "funAssessment": "A satisfying callback with a high cost in bookkeeping if replay history and legal targets are difficult to see.",
+      "verificationNeeded": "Confirm shared replay support, including which Focus gains are suppressed. The print names printed Focus and Momentum, while the ruling suppresses all Focus rewards and all fighters' Momentum.",
+      "runtimeProgramFindings": [
+        "no effect program"
+      ],
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-002",
+      "name": "Appeal Denied",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "62aa773a9a4f3968a2aba31382ee877785f71857c1e6353510c260d8d65638fb",
+      "currentRules": "Commit a legal Defense with +3 Guard for this strike. If that strike is Blocked, apply Denied to its attacker. This grants no Reversal.",
+      "currentCost": 4,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-002",
+        "name": "Appeal Denied",
+        "file": "redesign/full-library/art/ddb-cmb-core-002__art-v2.png",
+        "rawSha256": "c4c9962a4017db0f59f5c12e7ab4923b466b51a750d257621f35f762c402e8cb",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Three distinct faceless figures have continuous limb chains; folder contacts and punch fist connect naturally. Dummy has no human limbs."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Blank oval heads and angular layered gray/ivory bodies retain Form identity; dummy has two round punched eyes and solid bent red strip. No unintended Alice/Bob."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Both composites have clear air between stations, paper ribbon and equipment; no diffuse backdrop."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "All three poses, stands, filing tray and seal/ribbon fit with outer margins."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Ivory, teal and navy forms remain legible on ivory and dark navy; layer shadows stay local."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-002__art-v2--c4c9962a4017-pair.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "A reinforced rejection followed by Denied fits the bureaucracy theme. The empty program cannot show the atomic Reaction commitment, strike-only Guard or nondodge Block rider described in the ruling.",
+      "playChoicesAndCounterplay": "Save the Defense and meter for a pivotal strike. The attacker can exceed the added Guard or clear Denied with a small printed payout.",
+      "funAssessment": "A clean denial beat with a bounded consequence. The Defense and Combo need to feel like one decision.",
+      "verificationNeeded": "Confirm that the same transaction commits the legal Defense and meter, and that an actual zero-HP-loss nondodge Block binds Denied to the recorded attacker.",
+      "runtimeProgramFindings": [
+        "no effect program"
+      ],
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-003",
+      "name": "Bird Law",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "1855a536f0a76cbef855b4949cfdb638a3743ff136d1ece4ceba7e6356248a11",
+      "currentRules": "Play a Jump or Kick Attack from hand. It may use any legal zone and gets +2 Power on its first strike. After that Attack resolves, gain Rush Order.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-003",
+        "name": "Bird Law",
+        "file": "redesign/full-library/art/ddb-cmb-core-003__art-v2.png",
+        "rawSha256": "8dcbf383bcf9032bb3fc4fdde13402c2576324f34f37283abf81cd8b1ee7e414",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Two separated Alice poses each have two continuous arms and legs; landing tuck and extended kick connect naturally, with credible guard palms and fists."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Compared to old001, Alice retains high curled puff, warm skin, white/iris eyes, adult scale, ivory/teal gi and rust sash. Dummy round eyes/bent strip and folded pigeon fit paper material."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clean air around plane, sash tails, pigeon, kick and stand on both backgrounds; no atmospheric field."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Hair, hands, shoes, paper airplane, courthouse and dummy stand complete with margins."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Muted paper palette, cut planes and localized shadows read clearly on both themes."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-003__art-v2--8dcbf383bcf9-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The flight-plan joke maps neatly to a Jump or Kick taking a new lane. The sidecar selects a real hand Attack, chooses a legal zone before Reactions, adds +2 to strike one and queues Rush Order after completion.",
+      "playChoicesAndCounterplay": "Choose a lane that taxes the available defenses, or hold meter if refreshing Rush Order would waste its draw. A matching Defense or Barrier can contain the strike.",
+      "funAssessment": "The flight path is the main event. Delayed Rush Order gives the action a useful floor on a Block.",
+      "verificationNeeded": "Verify that completion applies Rush Order only to the original conscious user and that selecting a zone cannot bypass Stapled.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-004",
+      "name": "Blitzed Expectations",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "9db067842611206e2d6e57a9ad74c0ae085054ca23ea1343bb3a32427c6f21a3",
+      "currentRules": "Play a bounded multi-strike Attack from hand. Its first two actual strikes each get +2 Power. This creates no strikes beyond those its printed rules legally resolve.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-004",
+        "name": "Blitzed Expectations",
+        "file": "redesign/full-library/art/ddb-cmb-core-004__art-v4.png",
+        "rawSha256": "74dabb7af878d4fe20d4548984e9ea6b2545e6ff2dfec66a525b37b24b4c9eff",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Two connected Form arms hold opposite folder edges; visible digit strips and opposing thumb are plausible for paper-form grips. Continuous legs and natural lunge."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Latest v4 has a blank Form face, no unintended Bob/Alice observers; dummy remains two round punched eyes and bent red strip without human limbs."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clear negative space around two suspended panels, physical wedges and isolated unused slip; no haze or added stage."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Complete faceless head, hands, feet, large red folder, panels, stand and loose slip; all inside frame."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Ivory/gray Form and rust folder contrast on both backgrounds; paper edges retain local relief shadows."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-004__art-v4--74dabb7af878-pair.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "A follow-up appointment makes a readable multi-strike payoff. The empty program does not establish a shared test for an eligible bounded repeat or a modifier scoped to actual strike ordinals one and two.",
+      "playChoicesAndCounterplay": "Use a multi-strike Attack with a reliable second-strike condition. The defender can answer each actual strike and can deny a Hit-gated repeat by Blocking the first.",
+      "funAssessment": "Two boosted contacts feel like an ultimate. Spending meter on an opaque or impossible repeat condition would feel like a trap.",
+      "verificationNeeded": "Confirm eligibility for conditional repeats and ensure the second modifier cannot create a repeat or attach to a nested Attack.",
+      "runtimeProgramFindings": [
+        "no effect program"
+      ],
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-005",
+      "name": "Block, Stock, and Barrel",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c4565e850b5b56eed109c8e29f575a882b69e378ab62339ce758505ea8889039",
+      "currentRules": "If you have at least 2 unbroken permanent Equipment, draw 2 cards and ready 1 of your exhausted Equipment. Readying does not repair it or reset a use limit.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-005",
+        "name": "Block, Stock, and Barrel",
+        "file": "redesign/full-library/art/ddb-cmb-core-005__art-v2.png",
+        "rawSha256": "d849ebeef33b849233efb1312b887ad23fe7201cb27acceb39b873643581d78a",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Two separate Bob poses have connected adult limbs; native front-palm crop resolves four fingers and opposing thumb against dummy. Top/side equipment grips are plausible with fingers curled over separate faces."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Direct old002/007 comparison retains swept layered brown forelock, angular cheek/chin, white/iris eyes and broad adult chest/forearms; faceted rust gi/navy trousers remain matte. Dummy round eyes/bent strip correct."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clear actual air between crate, drawer sheet, apparatus and bodies; shadows remain on/under physical objects without broad haze."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Both full figures, crate, shield/holster, sheet and flipping equipment fit with margins."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Muted rust/teal/navy/ivory relief remains readable on light and dark without material glare."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-005__art-v2--d849ebeef33b-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The stockroom rewards a developed board with draw and readying. The shared payment preflight lists readyChosenEquipment and checks the count before using the combo.",
+      "playChoicesAndCounterplay": "Use it after exhausting a tool whose future readiness matters. Pressure that costs the player an equipped item can turn off the two-piece threshold.",
+      "funAssessment": "The inventory check is satisfying when the ready matters. Free draw from an already-ready board would erase the setup.",
+      "verificationNeeded": "Confirm that the count includes only unbroken permanent Equipment and that a missing exhausted target prevents activation. Readying must preserve hidden condition and used limits.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-006",
+      "name": "Blunt Force Seminar",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "bf9a98b4a9427df7d28038272cd184298ca809bd7c7cac44d5a51acc852a1ddb",
+      "currentRules": "With a Weapon equipped, play a Mid Attack from hand with +2 first-strike Power. Before Reactions name 1 opposing Armor that covers Mid; that strike ignores only its Armor DEF.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-006",
+        "name": "Blunt Force Seminar",
+        "file": "redesign/full-library/art/ddb-cmb-core-006__art-v2.png",
+        "rawSha256": "2b66b46fe707c6c0492ce3571b2b2138d517b933af0c0223b66fbd072f9126ef",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Alice two separate poses have attached arms and credible baton wraps. Native side-on presenting palm has a separate raised thumb and layered fingers aligned with forearm; no detached hand."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Alice matches old001 curled puff, warm skin, white/iris eyes, adult limbs and angular ivory/teal costume. Both dummies use round punched eyes/bent red strips; helmet is paper planes."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "No cloudy fill through baton openings or between lectern, figures and dummies on either background."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Complete hair, hands, batons, helmet, feet, lectern and stands; clear outer margins."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Ivory poster/diagram remains distinct on both themes through restrained cut-edge shadows; blank surfaces and muted palette."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-006__art-v2--2b66b46fe707-pair.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "The weak-hinge lesson supports a precise armor answer. The empty program supplies no way to bind one Mid-covering Armor instance and omit only its DEF contribution from strike one.",
+      "playChoicesAndCounterplay": "Aim at the defender's most valuable Mid Armor while armed. Guard, other Armor and Barrier can still protect the target.",
+      "funAssessment": "Picking the hinge is more interesting than a blanket bypass, though the qualifying board state may be narrow.",
+      "verificationNeeded": "Verify selection before Reactions, treatment of Armor moved during that window and omission of qualifying wear for the bypassed Armor.",
+      "runtimeProgramFindings": [
+        "no effect program"
+      ],
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-007",
+      "name": "Body Shop Special",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3b6d9a44c6902acfec39bdd8710e347b39f2e084a0bf1404aa116f8477321781",
+      "currentRules": "Play a Mid Punch or Mid Kick from hand with +2 Power on its first strike. The first time that Attack actually Hits, recover 3 HP, capped at missing HP.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-007",
+        "name": "Body Shop Special",
+        "file": "redesign/full-library/art/ddb-cmb-core-007__art-v2.png",
+        "rawSha256": "363c80e5d724d9cc076aa7eaf3afbfa6a4cf3706feca98b3bbea75773b767ed0",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Distinct punch and front-kick poses each have two connected arms/legs. Both fists have credible curled digits; kicking leg flows through knee, ankle and shoe."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Bob old002/007 face/hair/adult broad physique persists, with sharply layered rust sleeves and matte paper skin. Dummy face remains round eyes and bent strip, no human limbs."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clear air around loose cloth, impact wedges and scissor-lift gaps; no fog/stage on light or dark."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Both figures, all shoes/hair/hands, cloth and complete lifts fit frame."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Navy trousers remain readable on dark through faceted folds; local paper relief and muted rust/teal consistent."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-007__art-v2--363c80e5d724-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The body-shop metaphor carries the heal. The program locks a legal Mid Punch or Kick, boosts strike one and heals the original conscious attacker on the first actual Hit, once per Attack action.",
+      "playChoicesAndCounterplay": "Activate while injured and choose a Mid technique you expect to land. The defender must Block every strike to deny recovery.",
+      "funAssessment": "An injured brawler gets a comeback line. Allowing a later strike to earn the heal keeps a first-strike Block from ending the tension.",
+      "balanceHypothesis": "Compare single- and multi-strike selections to see how reliably the latter earn all 3 HP.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-008",
+      "name": "Breathe In, Violence Out",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4a446a0eade5d06c2169bd139ef796484353a0cf4c52569abdaa898f606c318e",
+      "currentRules": "Bottom-deck 1 Kata from your play area and return 1 Attack from your personal discard to hand. Your next Attack this Yell gains Flow. This does not play either card.",
+      "currentCost": 4,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Filing a breathing exercise to recover an Attack is a useful exchange. The exact engine has the shared nextActualAttackFlow composition for the next real Attack.",
+      "playChoicesAndCounterplay": "File a spent Kata and recover the Attack that fits your present hand. The opponent can hold an answer for the recovered Attack, and a spent Flow draw lowers the payoff.",
+      "funAssessment": "Useful recycling with a strong turn-planning hook. Losing the Kata because the second selection was impossible would feel punitive.",
+      "verificationNeeded": "Verify both physical selections before committing either cost or meter. Confirm that deferred Flow follows the next actual Attack, carries Combo provenance and obeys the normal Flow draw cap.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-009",
+      "name": "Budget, Breathe, Bonk",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "1d80ec82956b8e84a1f081a2bb05ef592c9f1eef01e671727bad280cae708beb",
+      "currentRules": "Discard 1 Kata from hand, draw 4 cards, then put 1 card from hand on the bottom of your deck. No Focus is gained or spent by this action.",
+      "currentCost": 3,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-009",
+        "name": "Budget, Breathe, Bonk",
+        "file": "redesign/full-library/art/ddb-cmb-core-009__art-v2.png",
+        "rawSha256": "4fa877393672907821491f57986dd2ada5b19365e862b77fc269217bf87e9340",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Three separate Alice poses retain connected adult limbs; fan pinch, padded-spine two-hand grip and coin pinches align naturally with wrists."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Alice retains old001 face/hair, white/iris eyes and angular ivory/teal gi. Native dummy face confirms two round punched eyes and a solid bent strip, not an open mouth."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clear negative air around discs, paper arrows, physical breath strips and sorter on both actual backgrounds; only local edge/contact softness."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "All poses, hair, hands, feet, discs, sorter and stand inside frame."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Ivory pages and brass discs separate on both themes; shadows stay within physical folds/trays."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-009__art-v2--4fa877393672-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Trading a breathing lesson for inventory fits the budget gag. The program orders mandatory hand-Kata discard, draw four and one controller-chosen hand card to the bottom. It has no Focus action.",
+      "playChoicesAndCounterplay": "Give up the least valuable Kata for a chance to find a better attack line, then decide which card to delay. Hand pressure and a thin supply of drawable cards lower the return.",
+      "funAssessment": "An accessible hand rebuild with two meaningful choices. Drawing four makes it a conspicuous exception worth testing at 3 buy Focus.",
+      "balanceHypothesis": "Compare conversion into long attack turns and track how often normal reshuffle immediately returns the Kata just paid.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-010",
+      "name": "Catch and Release Program",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b154b135c1b099cd4436e2ab0747bcfd85c07a0087f74823ef2ad02530d6bc56",
+      "currentRules": "Against a Kick, commit a legal Defense with +3 Guard. If this strike is Blocked, return 1 of that attacker's equipped Gear to its owner's hand. Do not return Armor or Weapons.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-010",
+        "name": "Catch and Release Program",
+        "file": "redesign/full-library/art/ddb-cmb-core-010__art-v2.png",
+        "rawSha256": "33edd8283c9bdb08d4ec7183224993ac46624b3e338e22e8c945a946f432685d",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Two separate Alice/Bob pairs have continuous limbs; caught leg remains anatomically attached, both Alice folder grips believable. Native Bob lanyard grip shows four curled fingers with correctly placed thumb; separate opposing Alice grip."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Bob compared to old002/007 keeps angular cheek/chin, swept forelock beneath helmet, broad adult body and faceted rust gi. Alice old001 puff/eyes/skin/costume retained; both use paper material."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "No diffuse field between actors, lanyard loops, helmet cutouts or arrows; both backgrounds clear."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Complete paired actors, helmets, hands, weapons, lanyard and feet; no clipping."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Rust/teal/navy/ivory surfaces and local shadows retain readable separation on both backgrounds."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-010__art-v2--33edd8283c9b-pair.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "Returning an accessory after catching a Kick sells the joke. The empty program supplies no atomic Kick-gated Defense commitment or binding for the Gear that returns after the nondodge Block.",
+      "playChoicesAndCounterplay": "Hold for a Kick from someone with valuable Gear. Opponents can lead with a non-Kick, force damage through or later re-equip the returned Gear.",
+      "funAssessment": "A good situational reversal of fortune. At 5 buy Focus it may sit idle against too many decks.",
+      "verificationNeeded": "Confirm whether the Reaction is unavailable without eligible Gear and preserve the recorded item's condition, readiness and use limits on return.",
+      "runtimeProgramFindings": [
+        "no effect program"
+      ],
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-011",
+      "name": "Catch These Hands",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0ae6e2b11dbb79aa57121b6b98b91d15a637a7d1272f54e2f301b92515e84f7f",
+      "currentRules": "Your legal normal Punch Reversal gets +2 first-strike Power per free Hand, maximum +4. You must have no Weapon equipped. This does not grant or refresh a Reversal.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-011",
+        "name": "Catch These Hands",
+        "file": "redesign/full-library/art/ddb-cmb-core-011__art-v2.png",
+        "rawSha256": "d11b11bbbf38d8260990076ed3a720d906e9334054b6895a736bdd4e0b673a68",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Three separate faceless forms have connected limbs; center figure shows two distinct empty five-digit hands, no extra arms. Practice glove is a held prop rather than a human dummy limb."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Form faces remain blank and bodies angular gray/ivory; dummy face uses round punched eyes/bent strip. No unintended human observers."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Coat-rack prongs, glove outlines and gaps between figures/dummies are clear on both composites."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "All figures, shoes, glove props, rack and dummy stands complete with margins."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Muted paper palette and local layer shadows legible on both backgrounds; no text or atmosphere."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-011__art-v2--d11b11bbbf38-pair.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "The empty-handed return policy makes Hand slots meaningful. The empty program does not show a normal Reversal commitment or free-Hand snapshot that counts shields while prohibiting Weapons.",
+      "playChoicesAndCounterplay": "Leave Hands open for the full counter or take a shield and accept a smaller boost. Opponents can avoid giving a clean Reversal opportunity and defend the incoming Punch normally.",
+      "funAssessment": "A big counter that rewards the unarmed build. A visible preview of the Hand count would make it easy to evaluate.",
+      "verificationNeeded": "Resolve whether zero free Hands forbids activation. The print only forbids Weapons, while the ruling snapshots one or two free Hands.",
+      "runtimeProgramFindings": [
+        "no effect program"
+      ],
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-012",
+      "name": "Clock In, Block Out",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "14d6a9e18c698d1eb8d0cb7df65ed7b1add5f73b2708c8a9820351056fed9116",
+      "currentRules": "Spend your legal unused Tempo on a Defense and give it +2 Guard for this strike. After the strike resolves, gain Rush Order. This never refreshes Tempo.",
+      "currentCost": 4,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-012",
+        "name": "Clock In, Block Out",
+        "file": "redesign/full-library/art/ddb-cmb-core-012__art-v2.png",
+        "rawSha256": "ac597dd26cc450c95c6b5b0f94d77e2e5e65cd29816abf15e6126de3fe2ca7a8",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Three separate Bob poses have continuous adult joints. Timecard release, two folder-edge grips and final straight fist connect naturally; no fused repeated limbs."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Compared to old002/007, angular cheek/jaw, swept layered forelock, restrained eyes/smile and broad adult chest/arms remain. Rust gi folds are faceted; dummy has round eyes/bent strip."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clear actual air through clock slot, arrows and vignette gaps on both themes; no cloudy background."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Full figures, feet, hair, cards, clock and both dummy stands complete."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Rust clock/gi, navy pants and ivory folders retain local shadow separation on both backgrounds."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-012__art-v2--ac597dd26cc4-pair.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "Working a defensive shift for tomorrow's delivery fits the timecard joke. The effect program is empty, and the ruling requires a legal unused Tempo spend committed atomically with a Defense and meter.",
+      "playChoicesAndCounterplay": "Keep Tempo for a key reaction or spend it earlier on something more certain. Opponents can bait the commitment and still push through the extra Guard.",
+      "funAssessment": "Guard now and a scheduled draw later feels fair if the interface makes clear which Tempo spend enables it.",
+      "verificationNeeded": "Identify the normal defensive Tempo action that this augments. Verify a single commitment and Rush Order after a Hit or Block only if the original fighter remains conscious.",
+      "runtimeProgramFindings": [
+        "no effect program"
+      ],
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-013",
+      "name": "Comment Period Closed",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4455bca318dc94c5c0af7b62c9fbf724c8160950305e5d1ca8060da9f01b06e9",
+      "currentRules": "Play a Mid Attack from hand with +2 first-strike Power. On that strike's actual Hit, apply Denied and 1 Paper Cut to the target.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-013",
+        "name": "Comment Period Closed",
+        "file": "redesign/full-library/art/ddb-cmb-core-013__art-v2.png",
+        "rawSha256": "9e5730f43db2cc7f956b3b51ffafd8240294cd95571b1238c795dc1907218544",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Alice guard palm and near-chest hand are naturally connected; second pose's closed fist and top-lid grip attach through continuous elbows/wrists. No extra limbs."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Alice old001 puff, warm face, white/iris eyes, adult body and ivory/teal folds retained; round-eyed dummy and bent strip remain paper components."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "No broad pale or dark residue around hands, lectern edges or protruding sheet on actual composites."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Both full Alice poses, blue folder, lecterns, red box and loose sheet fit with margins."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Muted ivory/teal/rust/navy paper planes read on both themes; diagram surfaces remain unlettered."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-013__art-v2--9e5730f43db2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A file slammed into the torso makes a fitting public-comment closer. The sidecar fixes Mid and requires an actual Hit on strike one before applying one Denied and one Paper Cut.",
+      "playChoicesAndCounterplay": "Pick a Mid opener that can force damage through. The defender can spend Barrier or Defense on strike one, then manage any applied statuses with a small payout or fewer Attack plays.",
+      "funAssessment": "The opening clash matters and the two penalties create different decisions without canceling a play.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-014",
+      "name": "Curriculum Vitae",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "248ae07c3845a8738c591ebfd46df0815f692254f08e3c82b511acbc8290db42",
+      "currentRules": "Inspect up to 6 cards atop your deck without reshuffling. Put up to 3 cards with different actual card types into hand. Bottom the rest in any order.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-014",
+        "name": "Curriculum Vitae",
+        "file": "redesign/full-library/art/ddb-cmb-core-014__art-v2.png",
+        "rawSha256": "60f6a42287a0c8e70357fb200413e1284f68b6b3580e87170e9505cd67c9ba48",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Four separated adult Form figures have continuous arms/legs. Cap adjustment, fan fold, straight punch and cup pinch show plausible connected grips; no many-limbed merge."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "All four faces remain blank ovals and bodies retain angular gray/ivory Form construction. Dummy round eyes/bent strip, paper cap and cup fit locked materials."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clear spaces through long physical ribbon loops and between stations; local overlap shadows only."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Complete caps, hands, cup, portfolio sheets, feet and stand with clear margins."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Gray/ivory relief stays distinct on ivory and navy via folded planes and local shadows; no atmosphere/text."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-014__art-v2--60f6a42287a0-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "A mixed portfolio rewards deck variety. The inspect program matches the six-card snapshot, three distinct types and bottom order. It also publicly reveals selections, which the print omits.",
+      "playChoicesAndCounterplay": "Choose complementary types, leave irrelevant cards behind and order what returns later. The opponent can plan around the revealed additions.",
+      "funAssessment": "A mixed hand can feel like a complete game plan. Ordering up to six bottom cards is the main slowdown.",
+      "proposedReplacement": {
+        "rules": "Inspect up to 6 cards from the top of your deck without reshuffling. Reveal up to 3 of them, each of a different card type, and put them into your hand. Put the rest on the bottom of your deck in any order."
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-015",
+      "name": "Empty Hands, Full Problems",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "6628d7bac8120beeccc2f91e4b0bc489d70a4b0548f6a0fe277076b57d028e8f",
+      "currentRules": "With no Weapon equipped, bottom-deck 1 Defense from hand, then play a Hand Attack from hand with +4 Power on its first strike.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Filing away your last line of defense to hit harder fits the name. The program checks for no Weapon, charges a hand Defense and grants +4 to the first strike of a real Hand Attack.",
+      "playChoicesAndCounterplay": "Sacrifice a Defense that is unlikely to match the opponent's threats or hold it and skip the burst. The opponent can save enough Guard or Barrier for the one boosted strike.",
+      "funAssessment": "A clean all-in choice with a consequence the opponent can exploit on the return turn.",
+      "verificationNeeded": "Verify transaction-wide preflight before bottoming the Defense, including any further hand payment required for the Attack.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-016",
+      "name": "Flexible Schedule",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "ec1f417e3d060b14ca502f97fb90706da3481f0f4069bd3f7657d55a7f7789fb",
+      "currentRules": "Exhaust 1 ready equipped Weapon. Apply Wet Floor and Stapled to a chosen opponent, recording High, Mid or Low for Stapled. Neither status changes initiative.",
+      "currentCost": 4,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-016",
+        "name": "Flexible Schedule",
+        "file": "redesign/full-library/art/ddb-cmb-core-016__art-v2.png",
+        "rawSha256": "b958cbc16dbda0dbf8fd6b9a0e9e494d373d90e89da609182a0ad7765c91f539",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Three separate Alice figures have naturally connected shoulders/elbows/wrists and believable two-hand calendar-strip grips. Each stance has continuous knees/ankles."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Alice old001 curled puff, adult limbs, white/iris eyes, ivory/teal gi and rust sash preserved. Three dummy heads have round punched eyes and bent solid red strips."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Negative spaces through flexible calendar arcs and pendulum remain clear; local material edge shadows, no cloudy field."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "All three actors, strips, clocks/pendulum, wedges and dummy stands fit frame."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Muted paper relief reads on light and dark; blank calendar panels carry no dates/text."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-016__art-v2--b958cbc16dbd-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Rescheduling the opponent’s lane trades Weapon readiness for zone pressure. The program passes inspection for exhausting an eligible Weapon and binding a chosen zone to Stapled.",
+      "playChoicesAndCounterplay": "Choose a zone the opponent is unlikely to want. They can discard a card, declare there legally or wait out the token. Wet Floor lowers Character DEF while it lasts.",
+      "funAssessment": "Naming a lane creates a small mind game. The cost may feel nominal on a passive Weapon with no valuable exhaust use.",
+      "verificationNeeded": "Verify atomic Weapon exhaustion without natural wear, exact target and zone binding, and what happens to the recorded zone when Stapled is already present.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-017",
+      "name": "Guarded Optimism",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "06f2e45b72a52a0937f6445debb624f0d9f63821aa839d2747431774e6f9b1ce",
+      "currentRules": "Gain 3 Barrier. At your next Initiate beginning after this activation, draw 2 cards. Only 1 such delivery from this Combo may be pending.",
+      "currentCost": 4,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-017",
+        "name": "Guarded Optimism",
+        "file": "redesign/full-library/art/ddb-cmb-core-017__art-v2.png",
+        "rawSha256": "df63c5a72a531de66bc7e49f0818c868c0e69cb064adc7898f2058ddda87a219",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Alice's high folder grip and low arrow/envelope pinch are attached to natural wrists; crouched legs/feet continuous. Dummy strike is a clipped folded prop, no human limb."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Alice old001 face, high puff, eye whites/irises, adult scale and faceted gi remain; dummy round eyes/bent strip correct. Plant is a small physical paper prop."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Native idea-sheet crop confirms tight material edge, clear adjacent dark air and no broad bloom; rest of both composites clear."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Full Alice, hair, hands, feet, folder, envelope, planter, idea sheet and dummy stand complete."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Ivory sheet remains visible on light with cut-edge shadow and on navy without halo; small green leaves read as plant material, not a background wash."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-017__art-v2--df63c5a72a53-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A Barrier now and one card at next Initiate distinguish the time-shifted filing idea. The shared program supports a finite nextOwnInitiate delivery and pending cap.",
+      "playChoicesAndCounterplay": "Use it ahead of a threatening enemy turn and ideally with little existing Barrier. Opponents can use direct damage, spend small strikes stripping Barrier or pressure before the cards arrive.",
+      "funAssessment": "The delayed payoff gives a defensive ultimate a forward plan. It needs a visible delivery reminder.",
+      "verificationNeeded": "Define the pending key across tags and the treatment of an attempted reactivation while a delivery is pending. Verify that only the draw follows the controller across replacement.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-018",
+      "name": "Hands, Feet, Repeat",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3ec17d02a5f50261c17d39da13cd317ef1058609aa8de48d528647275a165652",
+      "currentRules": "Return 1 Hand Attack and 1 different Kick from your personal discard to hand. Your next Attack this Yell gains Flow; it yields no Focus or Momentum.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-018",
+        "name": "Hands, Feet, Repeat",
+        "file": "redesign/full-library/art/ddb-cmb-core-018__art-v2.png",
+        "rawSha256": "aa80af8d792daf93d064c95823e44adc9a0a168e7e06b9de3ad1ad790291417f",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Three separate Form poses have continuous adult limbs; raised palm, kick and backfist attach naturally without merged arms. Dummies have folded torsos/posts only, no human limbs."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Blank Form faces and angular gray/ivory construction match master. All three dummy faces retain round punched eyes and bent red strips."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clear air through filing-loop arches and around detached envelope; no broad glow/floor on either background."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "All figures, feet, red loop, stamp tabs, envelope and dummy posts complete with margins."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Long red loop and ivory relief stay legible on both themes; restrained material grain and local shadows."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-018__art-v2--aa80af8d792d-pair.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "Rehearsing different limbs fits the return-engagement joke. The program grants deferred Flow yet contains no Focus or Momentum suppression for the enhanced Attack. Its two independent selectors also do not show a cross-selection exclusion for one dual-tagged instance.",
+      "playChoicesAndCounterplay": "Recover a Hand Attack and a Kick for complementary lanes. The defender can save answers for the known cards, while an already-spent Flow draw reduces the reward.",
+      "funAssessment": "A good toolbox turn if the interface shows which Attack carries Flow and what that play will pay out.",
+      "verificationNeeded": "Resolve whether the no-reward clause applies to the activation or to the next Attack. Verify joint preflight and distinct physical instances before either return.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-019",
+      "name": "Head, Shoulders, Knees & Regret",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "15cb6fbddd29eabde56385564d44ea984549eeac0428a32a9230f2e8f3c33890",
+      "currentRules": "Play an Attack from hand in any legal zone with +2 first-strike Power. If that strike Hits, the defender discards 1 of their equipped Armor covering that zone, of their choice.",
+      "currentCost": 6,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-019",
+        "name": "Head, Shoulders, Knees & Regret",
+        "file": "redesign/full-library/art/ddb-cmb-core-019__art-v2.png",
+        "rawSha256": "514b6d64266e67a3075c837c7201c7b521b44706a94f773cfb1e271bcfc66b6b",
+        "status": "pending-independent-review"
+      },
+      "verdict": "scope-flag",
+      "reason": "A fitting appointment that ends in losing Armor suits the name. The program is empty, and the ruling needs a defender-owned post-Hit choice inside strike resolution, which the writing guide identifies as unsupported.",
+      "playChoicesAndCounterplay": "Choose a legal zone that threatens worthwhile Armor. The defender can Block strike one or give up the less important eligible piece.",
+      "funAssessment": "The defender's choice softens the disarm. A mid-strike selection would interrupt a finish for a choice the engine may have to guess.",
+      "verificationNeeded": "Resolve when the defender can legally choose among currently equipped Armor, including one-piece, Boss and KO cases, before implementing the rider.",
+      "runtimeProgramFindings": [
+        "no effect program"
+      ],
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-020",
+      "name": "High-Low Budget Cut",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "5388c2cbcc470b6c3ddb86f9e8bbf1068b494ab9562cf487af2e4d2edbd56061",
+      "currentRules": "Remove up to 1 Barrier from a chosen opponent, then play a Low Attack from hand against them. Its first strike gains Piercing 3. Guard and Character DEF still apply.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-020",
+        "name": "High-Low Budget Cut",
+        "file": "redesign/full-library/art/ddb-cmb-core-020__art-v2.png",
+        "rawSha256": "7342a161e8368f29b71196b182a170a91ffc728ee4e7ba70a62665aafc8fdbd7",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Form's high sheet pinch and low ruler grip have continuous forearms, natural joint alignment and plausible folded finger wraps; adult lunge/feet coherent."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Blank oval face and angular gray/ivory Form match master. Round dummy eyes and bent solid strip, layered accordion torso and clipped folder retain materials."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Both actual composites have clear air around raised sheet, ruler and falling disc; no opaque filled background or broad stage."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Complete raised sheet, arms, long ruler, disc, both feet and dummy post."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Ivory paper and brass disc remain distinct against both themes; ruler marks are physical ticks, not rendered UI/text."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-020__art-v2--7342a161e836-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Cutting protection from the lower edge fits the budget joke. The program removes up to one Barrier before a Low Attack and grants Piercing 3 against matching Armor on strike one, consistent with print.",
+      "playChoicesAndCounterplay": "Wait for Low Armor or a key Barrier stack to get the most from the cut. Character DEF, Guard and any remaining or newly applied Barrier still answer the strike.",
+      "funAssessment": "An understandable breach of two distinct layers, with little payoff when neither layer is present.",
+      "verificationNeeded": "Verify that Low Attack legality is established before removing Barrier. The weakness mentions no Focus rebate on Hit, but the program does not suppress the selected Attack's own rewards.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-021",
+      "name": "I Meant To Do That",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3c549b225c4a823b6d0bde0cede30f6ad4da78d409437e2bf80aa147830c0589",
+      "currentRules": "Choose an Attack you played earlier this Yell that is still in your play area and whose every strike was Blocked. Replay that same card against the same fighter in a different legal zone with +3 Power on its first strike. You may choose any zone for this replay. It grants no Focus or Momentum.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-021",
+        "name": "I Meant To Do That",
+        "file": "redesign/full-library/art/ddb-cmb-core-021__art-v2.png",
+        "rawSha256": "669e256954a92736e6a733205d2675a042ba072a8dc4adbaac48c7e14a3e86e6",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Alice's guard hand and envelope edge grip connect naturally through shoulders/elbows/wrists; grip digits are plausible above/behind sheet. Stance continuous."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Old001 Alice face/puff, white/iris eyes, adult scale and faceted ivory/teal/rust costume retained; dummy round eyes/bent strip correct."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clear actual gaps around envelope, divider feet and dummy folds on light/dark; no diffuse atmosphere."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "All hair, hands, shoes, one envelope, divider and dummy stand complete."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Layered paper planes and restrained local shadows remain clear on both themes."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-021__art-v2--669e256954a9-pair.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "A certified retry after a complete Block is funny and distinct. The sidecar selects an all-Blocked completed action and specifies a new zone, but it has no explicit no-Focus or no-Momentum control.",
+      "playChoicesAndCounterplay": "Salvage a committed technique when the same target is still reachable in a different legal lane. A partial Hit makes the card ineligible, and zone constraints or a second Defense can stop the retry.",
+      "funAssessment": "A memorable recovery from embarrassment. The alternate-zone requirement gives it a decision the first attempt lacked.",
+      "verificationNeeded": "Confirm shared replay access to the completed physical card and every strike outcome, and establish whether replay mode enforces the printed reward suppression.",
+      "runtimeProgramFindings": [
+        "choice operation select from playArea",
+        "playPhysicalAttack shape",
+        "playPhysicalAttack target undefined",
+        "playPhysicalAttack without a chosen target"
+      ],
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-022",
+      "name": "Improvised Curriculum",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "504afa187e6d8abeababc3f2d8f51063724e92eb0c9317b189593b8ecc1268da",
+      "currentRules": "Discard 1 of your equipped Weapons, then play an Improvised Attack from hand with +3 first-strike Power. After that entire Attack resolves, draw 1 card. This is not the Weapon's printed activation.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Turning a teaching aid into recycling fits the armed-to-improvised transition. The program discards the Weapon with condition preserved, gives a real Improvised Attack +3 on strike one and draws once after full resolution.",
+      "playChoicesAndCounterplay": "Pitch a Weapon whose future contribution you can spare. The opponent can Block the boosted strike, though the completed Attack still draws.",
+      "funAssessment": "The tool-to-technique swap feels decisive, and the replacement card softens the sacrifice without refunding it.",
+      "verificationNeeded": "Check joint preflight against the board after the Weapon leaves. It must contribute neither ATK nor qualifying wear to the Improvised Attack.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-023",
+      "name": "Inner Peace Was a Mistake",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "241df5dd9b72e82f5ec93354b8e09e3058de3ae69d47a52f4e3a6adcb74b26a2",
+      "currentRules": "Destroy 1 Kata from your hand or ordinary play area. Recover 4 HP, capped at Max HP, then draw 2 cards. Ongoing Katas are ineligible.",
+      "currentCost": 4,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Shredding serenity for relief lands the joke. The sidecar excludes Ongoing Katas, moves a selected Kata to destroyed, heals up to 4 and draws 2.",
+      "playChoicesAndCounterplay": "Destroy an expendable used lesson or give up an important one when survival demands it. Opponents can capitalize on the lost Kata if the game continues.",
+      "funAssessment": "A permanent sacrifice gives the recovery weight. It feels especially good when an obsolete Kata becomes useful one last time.",
+      "balanceHypothesis": "Because a weak starter Kata makes destruction beneficial, compare the healing and draw against the practical cost of sacrificing the usual target.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-024",
+      "name": "Kata-lytic Converter",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b1d6aa6f0be1cf8f31c9adc33171b65222a8f6f36813271cd63156973f1be618",
+      "currentRules": "Bottom-deck 1 non-Ongoing Kata from your hand or ordinary play area, then play an Attack from hand. Its first strike gains Piercing 3. After the entire Attack, draw 1 card.",
+      "currentCost": 4,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Feeding a lesson into a casing punch is a clear converter gag. The program mirrors print with a non-Ongoing Kata payment, first-strike Piercing 3 and one draw after the full selected Attack.",
+      "playChoicesAndCounterplay": "Convert a spent Kata or sacrifice one from hand when matching Armor matters. The defender can lean on Guard, Character DEF or Barrier.",
+      "funAssessment": "Using a completed lesson is a satisfying hand trick. Without Armor to pierce, the same turn can feel like spending an ultimate to cycle one card.",
+      "verificationNeeded": "Verify atomic payment with a legal Attack and that a repeated strike neither inherits Piercing nor draws an extra card.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-025",
+      "name": "Low-Hanging Fruit",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "8b21bb71dcc2c79a0d46141e46c568e42802d6eacd5a7ab17895f6500548d715",
+      "currentRules": "Inspect up to 6 cards atop your deck without reshuffling. Reveal and put up to 2 Attacks with a printed Low option into hand; bottom the other inspected cards in any order.",
+      "currentCost": 4,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "clarify",
+      "reason": "A low-technique harvest rewards commitment to a recognizable lane. The program explicitly excludes printed Any, which players could otherwise read as including Low.",
+      "playChoicesAndCounterplay": "Activate with enough cards left and enough printed Low Attacks to find two. Opponents see the picks and can hold Low coverage.",
+      "funAssessment": "A satisfying specialist search when the reward comes quickly. Revealing two Low Attacks gives the defender useful warning.",
+      "proposedReplacement": {
+        "rules": "Inspect up to 6 cards from the top of your deck without reshuffling. Reveal up to 2 Attacks that explicitly list Low in their printed zone and put them into your hand. A printed zone of Any is ineligible. Put the rest on the bottom of your deck in any order."
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-026",
+      "name": "Lowered Expectations",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "d1f8cc41729a304602de945b5647a18173b5177c5d000a9a834e291ad17caf7f",
+      "currentRules": "Remove up to 2 Barrier from one opponent, then play a High Attack from hand against them. Its first strike gets +2 Power plus +1 for each Barrier actually removed.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "The overhead swing after stripping protective sleeves fits the inversion joke. The sidecar requires bindActualRemoved and an amountFormula to pass the actual Barrier removal count into the selected Attack's first strike.",
+      "playChoicesAndCounterplay": "Wait for two stacks to maximize the swing, or take the reliable +2 now. The defender can hold Guard or apply fresh Barrier after the removal.",
+      "funAssessment": "The bonus is easy to understand as the sleeves come off. Removing 2 protection and adding 4 Power on that strike may make Barrier feel like a liability.",
+      "verificationNeeded": "Confirm shared removal-result binding, atomic High Attack preflight and first-strike-only evaluation for zero, one and two removed stacks.",
+      "balanceHypothesis": "At 5 buy Focus, test the full Barrier punish against comparable first-strike ultimates and measure how often it reaches the strike cap.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-027",
+      "name": "Maximum Overdojo",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4e177c76675f4a73c0696ea168a551accc2adeb6da4ceb0f41bd2abf4c3f9e44",
+      "currentRules": "Exhaust 1 to 3 ready permanent Equipment attached to your fighter, then play an Attack from hand in any legal zone. Its first strike gets +1 Power per item exhausted this way, maximum +3. Exhausting keeps passive stats.",
+      "currentCost": 6,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Putting equipped facilities to work makes the waiver a credible burst trade. The program passes inspection for equipment payment and a strike-scoped Power payoff.",
+      "playChoicesAndCounterplay": "Commit one item to solve the zone problem or several for a larger strike. The opponent can cover the final lane and pressure while useful exhaust abilities are unavailable.",
+      "funAssessment": "Variable commitment is a good showpiece. It loses bite when the best items have no reason to stay ready.",
+      "verificationNeeded": "Verify that an illegal Attack spends no readiness or meter, that the bonus reflects successful exhaustions, and that passive contribution and qualifying wear still resolve normally.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-028",
+      "name": "No, YOU Come Here",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "47681662afc0065adbd08b74be7f8e1784b4bdb644b97756cf3aaacca2e5da86",
+      "currentRules": "Before your legal normal Reversal following a Parry Defense, return 1 of the attacker's equipped Weapons to its owner's hand. Play your Reversal normally, but your Weapons add no ATK bonus to any of its strikes. This grants no Reversal.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Putting an implement on the returns counter is a good parry payoff. The program couples a pre-Reversal Weapon move to a normal Reversal and asks a suppressOwnWeaponAttackBonus operation to cover all its strikes.",
+      "playChoicesAndCounterplay": "Parry an armed attacker and pick a Weapon worth returning. The opponent can deny the normal Reversal window, defend the counter or re-equip on a later turn.",
+      "funAssessment": "Turning the aggressor's equipment into a tempo cost is memorable. It depends on three pieces lining up and can be a dead slot against unarmed decks.",
+      "verificationNeeded": "Verify complete preflight before the return, linkage to the actual Parry that enabled Reversal, and suppression of own Weapon ATK and associated contribution wear on every strike.",
+      "runtimeProgramFindings": [
+        "choice operation select from equipped",
+        "moveCards shape",
+        "playPhysicalAttack rider activate choice"
+      ],
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-029",
+      "name": "Not Today, Gravity",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "d1d4e8b0b8699a31a06c4b97fff7d933a4f634a09b640696ed742075884ac23e",
+      "currentRules": "Bottom-deck 1 card from hand, then make your legal normal Kick Reversal following a Dodge Defense. Its first strike gains Piercing 2 and the Attack gains Flow. This grants no Reversal or extra Flow draw allowance.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Dropping a ballast page before a Dodge counter fits the gravity gag. The program reflects Piercing 2 and Flow but selects and moves ballast before selecting the Kick, while requiring that ballast to differ from the selected Attack.",
+      "playChoicesAndCounterplay": "Use the upgrade when the opponent's matching Armor and your available Flow allowance justify the hand cost. The opponent can deny the qualifying Dodge or defend the counter with Guard.",
+      "funAssessment": "A nimble counter when the setup comes together. Paying a card for Piercing alone can feel small for the meter.",
+      "verificationNeeded": "Verify joint selection of distinct hand cards, actual Dodge-enabled Reversal legality before payment, and Flow draw budget ownership on the opponent's turn.",
+      "runtimeProgramFindings": [
+        "choice operation select from hand",
+        "playPhysicalAttack rider onAttackDeclared grantFlow"
+      ],
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-030",
+      "name": "One-Two-Oh-No",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "946b0be5cd52bb8b29ae285d7cd993fabb3c1d37f50ae04a5a73e46c7a6e36f3",
+      "currentRules": "Play a single-strike Punch from hand. Repeat its strike exactly once against the same fighter in the same zone; only the second strike gets +2 Power. This is one Attack-card play, not two, and cannot copy a repeat or play another Attack.",
+      "currentCost": 6,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "The unlisted second Punch fits the agenda joke, but the runtime rejects the printed-strike-count filter and repeat rider. The shared repeat needs to preserve one card play, an explicit strike cap and a stop on KO.",
+      "playChoicesAndCounterplay": "Choose a strong single-strike Punch whose strike riders are worth another chance. The defender can budget separate answers and may save the better one for the +2 follow-up.",
+      "funAssessment": "A readable two-beat showpiece. Showing the follow-up before the first Defense makes both combat choices matter.",
+      "verificationNeeded": "Confirm a supported shared bounded repeat with the single-strike Punch filter before changing the face text.",
+      "runtimeProgramFindings": [
+        "playPhysicalAttack filter printedStrikeCount, printedRepeat, nestedAttackPermission",
+        "playPhysicalAttack rider onAttackDeclared modifyAttackPower",
+        "playPhysicalAttack rider onAttackDeclared repeatStrike"
+      ],
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-031",
+      "name": "Panic Into Purpose",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b1429a12b9b59fcf918ae1583a4c479bac80dae1ce87b32f8d7a3ad73acb1010",
+      "currentRules": "Destroy 1 or 2 Junk from hand. Draw one more card than the number destroyed, then gain that many Barrier, maximum 2 from this effect.",
+      "currentCost": 4,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-031",
+        "name": "Panic Into Purpose",
+        "file": "redesign/full-library/art/ddb-cmb-core-031__art-v2.png",
+        "rawSha256": "07a61108b0d5cc441e087e73744bc661ad59bd663c1b63a18400354e2a183da8",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/non-bob-queue-results.json",
+          "findings": [
+            "Alice retains her approved adult face, brown skin, curled hair silhouette, white-and-iris eyes and ivory/slate/rust folded gi. Two attached forearms end in credible crumpled-note grips; native light/dark hand details show continuous wrists and plausible partially occluded digits.",
+            "Locked tiny shredder, two worry notes, fresh blank pages, short protective paper wall and dummy are readable, with no brass currency. Actual light/dark composites show complete framing, crisp tactile paper/felt layers and clear isolation without ghost cloud, checkerboard or unrelated reference furniture."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-031-v2-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "Turning worry clutter into a small filing wall fits the setting. The program draws one more than the Junk count and gains Barrier equal to the Junk count. Printed 'that many' can point to the cards drawn instead.",
+      "playChoicesAndCounterplay": "Purge one Junk as soon as it matters or hold out for two if the hand can afford it. Opponents can strip Barrier with small strikes or bypass it with direct damage.",
+      "funAssessment": "A satisfying rescue for a clogged hand, with a genuine wait-or-spend choice.",
+      "proposedReplacement": {
+        "rules": "Destroy 1 or 2 Junk cards from your hand. If you destroyed 1, draw 2 cards and gain 1 Barrier. If you destroyed 2, draw 3 cards and gain 2 Barrier."
+      },
+      "verificationNeeded": "The sidecar snapshots selected instances before destruction. Verify that the payment commits atomically or that rewards use the number actually destroyed if a partial payment can occur.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    }
+  ]
+}

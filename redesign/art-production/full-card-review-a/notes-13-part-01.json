@@ -1,0 +1,81 @@
+[
+  {
+    "catalogId": "DDB-CON-CORE-012",
+    "verdict": "clarify",
+    "reason": "The raffle is a cheap bounded Attack finder, but the low-hand gate should count other cards, as the runtime does.",
+    "playChoicesAndCounterplay": "Hold until at most two other cards remain. A miss or a short deck still lets the buyer choose the order of leftovers.",
+    "funAssessment": "A small draw-pile gamble fits the raffle.",
+    "proposedReplacement": {
+      "rules": "When you use this: if you have 2 or fewer other cards in hand, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order."
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-013",
+    "verdict": "retain",
+    "reason": "Scorch removal and one banked Power give the popsicle a clear emergency-use role. The Power is independent of removed stacks.",
+    "playChoicesAndCounterplay": "Use before Honor to save burn damage, or before an important strike if no heat needs clearing. Guard answers that strike.",
+    "funAssessment": "Cooling off and getting back in the exchange is a natural two-part payoff."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-014",
+    "verdict": "retain",
+    "reason": "A four-HP burst is readable and substantial for a single-purpose recovery item.",
+    "playChoicesAndCounterplay": "Use after taking enough damage to realize the cap. Opponents can make it a timing trade by threatening another hit or pressure elsewhere.",
+    "funAssessment": "A modest, reliable emergency meal fits a deck with more complex food items."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-015",
+    "verdict": "retain",
+    "reason": "Self Wet Floor unlocks a one-Focus Rush Order without clearing the existing spill.",
+    "playChoicesAndCounterplay": "Buy as a response to likely spill setup. Pair the effects wisely, since offsetting the Speed penalty leaves the DEF penalty in place.",
+    "funAssessment": "A delayed bus rescuing somebody already in a mess is a compact comeback."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-017",
+    "verdict": "retain",
+    "reason": "One Barrier is a clean low-cost entry to protection. As a Consumable it must be prepared when legally usable.",
+    "playChoicesAndCounterplay": "Use before a likely narrow exchange or save it to avoid hitting the cap. Direct status damage still gets through.",
+    "funAssessment": "A single emergency shoelace makes a small, welcome save."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-018",
+    "verdict": "clarify",
+    "reason": "The gel pays both draw and Ink Blot under a low-hand gate. The shared program excludes the gel itself from the count.",
+    "playChoicesAndCounterplay": "Save until the other cards fall to two or fewer. The opponent can cleanse the Ink and pressure through the refreshed hand.",
+    "funAssessment": "A mess that supplies both gas and a stain fits the card.",
+    "proposedReplacement": {
+      "rules": "When you use this: if you have 2 or fewer other cards in hand, draw 2 cards; then give the opponent 1 Ink Blot."
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-019",
+    "verdict": "retain",
+    "reason": "Scorch and a real next-strike spike make a strong straightforward two-part burst.",
+    "playChoicesAndCounterplay": "Queue before an eligible Attack and decide whether a burn refresh is worth spending now. Matching Guard and later cleanse answer different halves.",
+    "funAssessment": "The dubious shake adds immediate and lingering consequences."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-021",
+    "verdict": "retain",
+    "reason": "Paper Cut plus prepared Power combines counterattack friction with an offensive push. The statuses and strike rider stay separate.",
+    "playChoicesAndCounterplay": "Mark a likely active attacker and then declare a legal strike. The opponent can delay attacking or cleanse the Cut.",
+    "funAssessment": "A foam finger encouraging a hit and leaving a paper seam is a good physical gag."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-022",
+    "verdict": "clarify",
+    "reason": "This small conditional redraw gives a bottomed-out hand one more option. Print should use the shared other-card count.",
+    "playChoicesAndCounterplay": "Keep it until only one other card is left. The draw buys flexibility and may still produce no usable action.",
+    "funAssessment": "An unreliable prophecy is an apt one-card chance.",
+    "proposedReplacement": {
+      "rules": "When you use this: if you have 1 or fewer other cards in hand, draw 1 card."
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-023",
+    "verdict": "retain",
+    "reason": "Healing three and setting Wet Floor give the fruit both recovery and a distinct spill payoff.",
+    "playChoicesAndCounterplay": "Buy for combined recovery and tempo. An opponent can cleanse the spill or cover reduced Character DEF with Guard and Armor.",
+    "funAssessment": "Poorly contained fruit creates a readable board effect."
+  }
+]

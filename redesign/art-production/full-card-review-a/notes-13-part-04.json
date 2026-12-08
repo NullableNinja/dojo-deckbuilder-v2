@@ -1,0 +1,155 @@
+[
+  {
+    "catalogId": "DDB-CON-CORE-044",
+    "verdict": "retain",
+    "reason": "Three bonus Focus is useful alone. Removing Denied beforehand protects a later printed gain in the same turn.",
+    "playChoicesAndCounterplay": "Time it before a productive printed play or use it simply to finish a planned buy. Opponents can use a different economy blocker next.",
+    "funAssessment": "A warm supply of determination defeating a withheld approval fits the flavor."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-046",
+    "verdict": "retain",
+    "reason": "The order matters. The draw checks existing Stapled before this card queues a Mid token.",
+    "playChoicesAndCounterplay": "Play into an already Stapled target to get the draw, or open the constraint with no draw and plan the next pressure.",
+    "funAssessment": "A legally binding squeak gives the sequencing joke a visible consequence."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-047",
+    "verdict": "retain",
+    "reason": "The economy payoff shares the Paper Cut gate, so the wrap is a narrow response that can protect a key Attack sequence.",
+    "playChoicesAndCounterplay": "Use before attacking to avoid a stack of HP loss and convert the saved turn into a purchase. Without Cut, hold it or seek a different item.",
+    "funAssessment": "A profitable way to stop bleeding paperwork is memorable."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-048",
+    "verdict": "retain",
+    "reason": "Destroying up to one Junk from hand and gaining two bonus Focus are independent useful actions.",
+    "playChoicesAndCounterplay": "Hold for an actual Junk to realize the stronger return, or take the economy when a purchase matters sooner.",
+    "funAssessment": "Leaving a repeated filing error behind is a small permanent gain."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-049",
+    "verdict": "clarify",
+    "reason": "The two Barrier are independent of the mandatory discard when able. Print can make the legal empty-hand case and lack of a paid cost clearer.",
+    "playChoicesAndCounterplay": "Use late with an empty hand for efficient cover, or intentionally feed discard synergies. It competes poorly with pure protection when the chosen discard has high value.",
+    "funAssessment": "The smoke creating a temporary opening makes a good resource trade.",
+    "proposedReplacement": {
+      "rules": "When you use this, discard 1 card from your hand if able. Gain 2 Barrier even if you could not discard."
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-051",
+    "verdict": "clarify",
+    "reason": "The practice dummy is the premium Attack finder, with an independent prepared bonus inside the same low-hand gate. Make the other-card count clear.",
+    "playChoicesAndCounterplay": "Set up the thin hand, then choose one real Attack or conserve information when you miss. Even a miss prepares the next legal strike.",
+    "funAssessment": "An opening lesson doubling as the next strike’s setup gives it a real training identity.",
+    "proposedReplacement": {
+      "rules": "When you use this: if you have 2 or fewer other cards in hand, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +2 Power on its first strike."
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-052",
+    "verdict": "remake",
+    "reason": "At identical cost and Focus, Expired Protein Shake gives the same Scorch with +2 next-strike Power where this gives +1. Healing creates a choice between staying power and burst.",
+    "playChoicesAndCounterplay": "Buy spinach when damaged and burn matters. The opponent can cleanse the Scorch and pressure the repaired HP separately.",
+    "funAssessment": "A hot, restorative meal gives the spinach its own payoff.",
+    "proposedReplacement": {
+      "rules": "When you use this, heal 2 HP, then give the opponent 1 Scorch.",
+      "abilities": [
+        {
+          "when": "onPlay",
+          "do": [
+            {
+              "verb": "heal",
+              "amount": 2,
+              "target": "self"
+            },
+            {
+              "verb": "applyStatus",
+              "status": "Scorch",
+              "amount": 1,
+              "target": "opponent"
+            }
+          ]
+        }
+      ],
+      "archetypes": [
+        "Recovery",
+        "Scorch"
+      ],
+      "decision": "Take recovery and a future Scorch tick when the immediate Power from a shake is less valuable.",
+      "weakness": "The heal is capped at Max HP. The opponent may remove Scorch before Honor.",
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onPlay",
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "heal",
+              "target": "self",
+              "amount": 2
+            },
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Scorch"
+            }
+          ]
+        }
+      ],
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.875
+          }
+        ],
+        "total": 1.875,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.875 effects = 1.875 -> 2",
+        "printedAcquisitionCost": 2
+      }
+    },
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "redesign/shared-effects/standard.mjs",
+        "engine/effect-program.mjs"
+      ],
+      "validation": "Compiled from the authored abilities. Native program inspection accepts the result and compiler pricing reproduces the printed cost."
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-053",
+    "verdict": "retain",
+    "reason": "Sports Drink has an interesting Rush Order payoff that is eclipsed by Water Bottle's unconditional +2 at the same price. Keeping the gate makes sense once the bottle gets a different role.",
+    "playChoicesAndCounterplay": "Choose this for the early Power floor and better return in a Rush deck. Guard the first strike and remove Rush before use when possible.",
+    "funAssessment": "Professional hydration is fun when the setup grants a visibly better result."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-054",
+    "verdict": "retain",
+    "reason": "A Stapled cleanse and a two-card refill let a control-targeted fighter regain both lane and options.",
+    "playChoicesAndCounterplay": "Use before paying the normal Stapled discard or declaring its forced zone. The best answer is hard to justify against a field with no Stapled.",
+    "funAssessment": "One badly scheduled lesson coming off with the sweat fits the play."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-055",
+    "verdict": "clarify",
+    "reason": "The opponent receives Paper Cut even if the low-hand draw is unavailable. Make the draw gate's other-card count explicit.",
+    "playChoicesAndCounterplay": "Spend late when the draw might extend play, or seed deterrence before the defender's next real Attack.",
+    "funAssessment": "A seam rubbing the wrong way is a simple setup with optional upside.",
+    "proposedReplacement": {
+      "rules": "When you use this: give the opponent 1 Paper Cut. When you use this: if you have 1 or fewer other cards in hand, draw 1 card."
+    }
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "catalogId": "DDB-CHR-CORE-013",
+    "verdict": "retain",
+    "reason": "The first High Attack can move to Mid, with a Green filtering payoff that requires the changed strike to connect.",
+    "playChoicesAndCounterplay": "Draft enough High sources to give the opponent two plausible lanes. Save normal High when Mid defense is stronger.",
+    "funAssessment": "Leaving glitter evidence on a successful deviation is a clean one-card reward."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-014",
+    "verdict": "retain",
+    "reason": "A once-per-game response to temporary bonuses gives ATK 4 and low Speed a memorable defensive resource.",
+    "playChoicesAndCounterplay": "Save it for a heavily amplified strike. Opponents can sequence a moderate threat first or use permanent strength.",
+    "funAssessment": "The apparent softness of the scarf joke sets up an abrupt reversal."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-015",
+    "verdict": "retain",
+    "reason": "The once-per-round Junk destroy rewards discard routing, with Green filtering tied to using it successfully.",
+    "playChoicesAndCounterplay": "Hold Junk and use the timing when it actually improves deck quality. Opponents can avoid feeding a favorable discard choice.",
+    "funAssessment": "Found garbage turning into immediate value strongly fits the scavenger."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-016",
+    "verdict": "scope-flag",
+    "reason": "The absence of numeric text gives a distinctive minimalist deckbuilding hook but leaves classification vulnerable to wording and templating.",
+    "playChoicesAndCounterplay": "Choose qualifying cards before the attack. Agree how numeral-free amounts and reminders count before adjudicating the trigger.",
+    "funAssessment": "Minimalist annotation leading to a memorable strike works when eligible cards are discoverable.",
+    "verificationNeeded": "Locked fighter. Confirm eligibility for written-out numbers, stat rails, parentheses and reminder text under “printed numeric effect,” including digital card text revisions."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-017",
+    "verdict": "retain",
+    "reason": "Putting Junk from discard on deck bottom buys immediate filtering and a Green Low follow-up, at the cost of seeing the Junk again later.",
+    "playChoicesAndCounterplay": "Mop only if the hand improvement or Low plan is worth losing discard access to the Junk. Low Guard checks the follow-up itself.",
+    "funAssessment": "Leaving a liability trail captures the cost of merely moving the mess."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-018",
+    "verdict": "retain",
+    "reason": "The first Kick rewards changing zones from the previous Attack, and a Green Hit turns it into initiative pressure.",
+    "playChoicesAndCounterplay": "Buy Kicks across lanes and sequence a preceding attack deliberately. Block the chosen zone to deny the Speed reward.",
+    "funAssessment": "The powerful dinosaur is surprisingly nimble when the sequencing puzzle pays."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-019",
+    "verdict": "retain",
+    "reason": "No Weapon equipment is a real build constraint and the first unarmed Attack reward is direct.",
+    "playChoicesAndCounterplay": "Favor unarmed, Hand, or other independent support, within its legal categories, and choose the strongest opening lane. Rivals can defend the expected burst.",
+    "funAssessment": "The brawler's refusal keeps the identity sharp and easy to play."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-020",
+    "verdict": "retain",
+    "reason": "Any Speed change can open once-per-round filtering, making an otherwise ordinary stat shift matter.",
+    "playChoicesAndCounterplay": "Sequence a reliable Speed change when the hand needs cycling. An opponent's penalty can offer the same recovery opportunity.",
+    "funAssessment": "The late-bell joke reads through an initiative change that improves the next choice."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-021",
+    "verdict": "retain",
+    "reason": "The extra Ascend reveal improves selection while retaining one learning attempt and the ordinary learning gates.",
+    "playChoicesAndCounterplay": "Choose the combo your hand and deck can support. Cycling an unwanted option can change later deck access.",
+    "funAssessment": "Quiet archive work pays off in a better-chosen finisher."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-022",
+    "verdict": "retain",
+    "reason": "A Kata buys an additional defense zone on the next Defense through a precise Initiate deadline.",
+    "playChoicesAndCounterplay": "Pick the weak lane suggested by public threats, then decide which Defense to reserve. Opponents can attack elsewhere or draw out the one use.",
+    "funAssessment": "Learning a second form visibly expands a defensive option."
+  }
+]

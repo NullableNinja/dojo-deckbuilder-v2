@@ -1,0 +1,141 @@
+{
+  "id": "ILL-BOB--hammerfist-down",
+  "actorId": "ILL-BOB",
+  "actor": "bob",
+  "poseId": "hammerfist-down",
+  "name": "Descending hammerfist",
+  "pilot": false,
+  "file": "redesign/art-production/forge-poses-25/raw/bob--hammerfist-down-v1.png",
+  "filename": "bob--hammerfist-down-v1.png",
+  "version": 1,
+  "rawSha256": "528e69db79f4f8b2e31888eabf45cead8cf88c8f182fa4b295f3df56f3ac0680",
+  "sidecar": "redesign/art-production/forge-poses-25/raw/bob--hammerfist-down-v1.json",
+  "sidecarSha256": "066215d0f27bfa3fa8d7f7bbf7aa7551288e3ee980d6e8ab398dc4b9623242f7",
+  "proofs": {
+    "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1--528e69db79f4-canvas-light.png",
+    "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1--528e69db79f4-canvas-dark.png",
+    "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1--528e69db79f4-canvas-pair.png"
+  },
+  "detailProofs": [
+    {
+      "sourceCrop": [
+        295,
+        17,
+        1118,
+        654
+      ],
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1-upper--528e69db79f4-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1-upper--528e69db79f4-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1-upper--528e69db79f4-detail-pair.png"
+    },
+    {
+      "sourceCrop": [
+        295,
+        434,
+        1118,
+        1071
+      ],
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1-lower--528e69db79f4-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1-lower--528e69db79f4-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1-lower--528e69db79f4-detail-pair.png"
+    }
+  ],
+  "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1--528e69db79f4-comparison.png",
+  "existingComparisons": [
+    {
+      "file": "app/assets/forge/actors/bob/uppercut.png",
+      "rawSha256": "a7b44671c82edb0a96f5a5ecb138c77b6db3e850f58099431de3372691bedc58"
+    },
+    {
+      "file": "app/assets/forge/actors/bob/ready.png",
+      "rawSha256": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c"
+    },
+    {
+      "file": "app/assets/forge/actors/bob/block-high.png",
+      "rawSha256": "dd99eb3ca910c36102edba5b3469d109aa1823e548eb8d57b4a290014aa9a6af"
+    },
+    {
+      "file": "redesign/art-production/forge-poses-25/raw/bob--palm-heel-high-v1.png",
+      "rawSha256": "1d72f705434e1ab2dbfb7490c28bff1a055c6dae09eeba5cecefa8a5b63d784a"
+    }
+  ],
+  "identityReferences": [
+    {
+      "actor": "bob",
+      "file": "app/assets/forge/actors/bob/ready.png",
+      "rawSha256": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+      "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+    },
+    {
+      "file": "redesign/attacks/art/002-art-v1.png",
+      "rawSha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-pair.png"
+      }
+    },
+    {
+      "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "rawSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-pair.png"
+      }
+    }
+  ],
+  "technicalEvidence": {
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBounds": [
+      41,
+      19,
+      1416,
+      1057
+    ],
+    "visibleAlphaBounds": [
+      311,
+      33,
+      1102,
+      1055
+    ],
+    "zeroAlphaPixels": 1112647,
+    "partialAlphaPixels": 458920,
+    "edgeMaxAlpha": {
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0
+    }
+  },
+  "registration": {
+    "canvas": [
+      1536,
+      1152
+    ],
+    "scale": 1,
+    "offset": [
+      44,
+      33
+    ],
+    "visibleAlphaBounds": [
+      355,
+      66,
+      1146,
+      1088
+    ],
+    "bottomCenterAnchor": {
+      "x": 0.488607,
+      "y": 0.944444
+    },
+    "productionExport": false
+  }
+}

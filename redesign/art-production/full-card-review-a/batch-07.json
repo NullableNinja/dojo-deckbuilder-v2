@@ -1,0 +1,1955 @@
+{
+  "reviewer": "A",
+  "batch": "07",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "reviewedAt": "2026-12-07T23:57:06.087Z",
+  "methodology": "methodology.json",
+  "counts": {
+    "retain": 17,
+    "clarify": 33
+  },
+  "reviewed": 50,
+  "costCurve": {
+    "2": 1,
+    "3": 4,
+    "4": 14,
+    "5": 12,
+    "6": 15,
+    "7": 3,
+    "8": 1
+  },
+  "newSharedVocabularyProposed": [],
+  "abilityCounts": {
+    "0": 9,
+    "1": 39,
+    "2": 2
+  },
+  "effectsPerCard": {
+    "0": 9,
+    "1": 36,
+    "2": 3,
+    "3": 2
+  },
+  "effectCountingMethod": "Count authored do instructions, with chooseOne counted as one instruction.",
+  "proposedChangeIds": [
+    "DDB-DEQ-CORE-011",
+    "DDB-DEQ-CORE-017",
+    "DDB-DEQ-CORE-018",
+    "DDB-DEQ-CORE-019",
+    "DDB-DEQ-CORE-020",
+    "DDB-DEQ-CORE-021",
+    "DDB-DEQ-CORE-022",
+    "DDB-DEQ-CORE-023",
+    "DDB-DEQ-CORE-024",
+    "DDB-DEQ-CORE-025",
+    "DDB-DEQ-CORE-026",
+    "DDB-DEQ-CORE-027",
+    "DDB-DEQ-CORE-028",
+    "DDB-DEQ-CORE-029",
+    "DDB-DEQ-CORE-030",
+    "DDB-DEQ-CORE-032",
+    "DDB-DEQ-CORE-033",
+    "DDB-DEQ-CORE-034",
+    "DDB-DEQ-CORE-035",
+    "DDB-DEQ-CORE-036",
+    "DDB-DEQ-CORE-037",
+    "DDB-DEQ-CORE-038",
+    "DDB-DEQ-CORE-039",
+    "DDB-DEQ-CORE-040",
+    "DDB-DEQ-CORE-041",
+    "DDB-DEQ-CORE-042",
+    "DDB-DEQ-CORE-043",
+    "DDB-DEQ-CORE-044",
+    "DDB-DEQ-CORE-045",
+    "DDB-DEQ-CORE-046",
+    "DDB-DEQ-PPR-001",
+    "DDB-DEQ-PPR-002",
+    "DDB-GEA-CORE-004"
+  ],
+  "balanceWatchIds": [
+    "DDB-DEQ-CORE-011",
+    "DDB-DEQ-CORE-013",
+    "DDB-DEQ-CORE-019",
+    "DDB-GEA-CORE-003"
+  ],
+  "validation": "Source hashes, unique IDs and model/edition/program parity checked. No gameplay or balance trial performed.",
+  "results": [
+    {
+      "catalogId": "DDB-DEQ-CORE-005",
+      "name": "Budget Bike Helmet",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "6a86605c4196c31d204c3034da787cbef63a36a87c76bb24e18d00d2d0be6cd9",
+      "currentRules": "Head. High Armor DEF 1 while equipped.",
+      "currentCost": 3,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-005",
+        "name": "Budget Bike Helmet",
+        "file": "redesign/armor/art/ddb-deq-core-005__art-v2.png",
+        "rawSha256": "aab1992aca22a5f80b69df8acdd3c5a4ee77e6967e0132ac4167bc208187f25a",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Props only; no human anatomy.",
+            "styleAndCast": "Faceted corrugated helmet shell, muted navy straps and physical crumpled paper match approved materials.",
+            "alpha": "Clean exterior and clear strap openings on both composites; no floor/cloud.",
+            "framing": "Helmet shell, complete chin buckle, stack and crumpled strip fit with narrow but clear lower margin."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/08-DDB-DEQ-CORE-005.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The bike helmet is credible improvised safety gear. Its passive program matches the printed High Armor DEF 1.",
+      "playChoicesAndCounterplay": "Buy inexpensive High coverage or save the Head slot for a stronger helmet. Attack Mid or Low to bypass it.",
+      "funAssessment": "A low-friction starter purchase with a good joke and a clear weakness.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-006",
+      "name": "Cardboard Chestplate",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "82b6909c6fb1557f93ae24d0a79d2a5fb5498537e77021a84eedcdb3ac8b99b3",
+      "currentRules": "Chest. Mid Armor DEF 2 while equipped.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-006",
+        "name": "Cardboard Chestplate",
+        "file": "redesign/armor/art/ddb-deq-core-006__art-v2.png",
+        "rawSha256": "608b6bc5d6edad60cfe4db794ba34bac75f4314f24f86a4193a1f0773219aa2b",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Props only; unattached padded glove is equipment, not a severed human hand.",
+            "styleAndCast": "Angular chest card, thick folded side flaps, navy straps and rust glove match material anchor.",
+            "alpha": "Background is transparent around straps and glove; shadows remain at folds/overlaps.",
+            "framing": "Complete chestplate, straps, buckles and glove are visible."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/09-DDB-DEQ-CORE-006.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The two-ply joke fits Mid Armor DEF 2 and Flimsy quality. The passive program supplies exactly that Mid defense.",
+      "playChoicesAndCounterplay": "Commit the Chest slot to Mid defense. High and Low attacks bypass it. With Durability on, repeated Mid attacks can wear it out.",
+      "funAssessment": "The cheap Wear price makes disposable protection an interesting buy. In standard play it is a straightforward defensive baseline.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-007",
+      "name": "Cardboard Cutout of Yourself",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "6b69b18f0d87cd2cd34a00da88dee237e53496636bf2bac831cde1685ca9d8d4",
+      "currentRules": "Accessory. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is High, draw 1 card. Once per turn.",
+      "currentCost": 5,
+      "currentZone": "High / Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-007",
+        "name": "Cardboard Cutout of Yourself",
+        "file": "redesign/armor/art/ddb-deq-core-007__art-v3.png",
+        "rawSha256": "26879edc0063e444874e317668c185e6543e8aa639563117bf45fa968db31593",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob pinches one real blue rectangular card with an attached wrist. Other human hand is naturally hidden behind cutout; cardboard hands are intentional prop silhouettes.",
+            "styleAndCast": "Adult Bob face, hair, eyes and folded costume match master. Corrugated cutout and glove retain tactile material.",
+            "alpha": "Clean actual light/dark gaps through torn cutout; no gray cloud or floor plane.",
+            "framing": "Bob, cutout feet, raised cardboard palm and external glove are intact."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/05-DDB-DEQ-CORE-007.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The flat decoy covers High and Mid, and the program rewards only a defender-side High Block with one draw, shared once per turn.",
+      "playChoicesAndCounterplay": "Save a High-capable Defense to earn the draw. Mid avoids the reward but meets Armor DEF. Low bypasses both.",
+      "funAssessment": "The witness joke lands when a successful feint replaces the card spent defending.",
+      "verificationNeeded": "Confirm the equipped rider requires a played Defense card even when Armor DEF or Barrier alone reduces a High strike to zero.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-008",
+      "name": "Chest Protector",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "1115509e893e774fb15425556e73c0d565875d2d2190d4b078cfadb20a446fa4",
+      "currentRules": "Chest. Mid Armor DEF 2 while equipped. When equipped: gain 1 Rush Order.",
+      "currentCost": 5,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-008",
+        "name": "Chest Protector",
+        "file": "redesign/armor/art/ddb-deq-core-008__art-v2.png",
+        "rawSha256": "8829b8daa79e77dbb494c831b4935e189dc93b1a01291a2b1bf6a09858e27590",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice has two connected arms, one five-digit guard and one flat chest contact. Hidden thumb against protector is plausible.",
+            "styleAndCast": "Alice master hair/eyes, adult proportions and restrained smile persist. Navy padding and ivory rim use angular cut layers.",
+            "alpha": "Actual light/dark air around flying sheets, tray and stance is clear; shadows stay local to props/shoes.",
+            "framing": "Complete actor, protector, sheets, curl and two trays."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/06-DDB-DEQ-CORE-008.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The target-marked protector gives the printed Mid Armor DEF 2 and applies one Rush Order on Equip.",
+      "playChoicesAndCounterplay": "Equip before a useful upcoming draw and avoid wasting the application on an active token whose draw was already consumed. Opponents can attack outside Mid or remove Rush Order while its draw is pending.",
+      "funAssessment": "The immediate reward makes protective equipment feel like preparation for the next exchange.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-009",
+      "name": "Cookie Sheet Bracer",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c853cab85f9338adacaba2c48adbd36b19ebbe20e310a594f3c1659a5dcf0cf6",
+      "currentRules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is High, give the opponent 1 Scorch.",
+      "currentCost": 6,
+      "currentZone": "High / Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-009",
+        "name": "Cookie Sheet Bracer",
+        "file": "redesign/armor/art/ddb-deq-core-009__art-v2.png",
+        "rawSha256": "7e7fd0142b4c0613b96c922ac59138f6b18f0ff3b1ec7245f935f27a9ad2e1d1",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob fists and braced forearm connect naturally. Native close-up shows Alice mallet grip wraps handle with curled digits and opposed underside thumb; wrist stays aligned.",
+            "styleAndCast": "Both adult master identities and iris-white eyes persist; bracer, folded sleeves and restrained felt mallets match tactile style.",
+            "alpha": "Both composites remain clear around actors and spare mallet; no atmospheric residue.",
+            "framing": "Intentional waist-up scene; all fists, mallet ends and bracer edges remain whole."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/07-DDB-DEQ-CORE-009.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The hot cookware joke matches a High Defense-card Block applying one Scorch. The program separately covers High and Mid with Armor DEF 1.",
+      "playChoicesAndCounterplay": "Keep a High Defense ready to punish a committed strike. Attack Mid or Low to avoid the Scorch rider, or cleanse it before an Honor tick.",
+      "funAssessment": "A memorable delayed counter with a visible lane the attacker can avoid.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-010",
+      "name": "Dojo Door",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "06d5c6aaf2e868d29a70dab988a11a445094128014f1a6ae6eb838f7fd8c0304",
+      "currentRules": "2 Hands. High / Low Armor DEF 1 while equipped.",
+      "currentCost": 4,
+      "currentZone": "High / Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-010",
+        "name": "Dojo Door",
+        "file": "redesign/armor/art/ddb-deq-core-010__art-v2.png",
+        "rawSha256": "de80feae93dbd067a10b5b924fb59191ed644849cf1aa7804af5bcdc2fc17086",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob has two plausible handle grips. Near wrist is continuous; far forearm is reasonably occluded behind door.",
+            "styleAndCast": "Bob adult face, white/iris eyes, hair and rust/navy costume match master. Door padding has angular paper seams.",
+            "alpha": "Lower door aperture reveals both backgrounds cleanly; no haze or floor plane.",
+            "framing": "Entire door, both shoes and visible hands remain inside frame."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/08-DDB-DEQ-CORE-010.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "High and Low Armor DEF 1 matches the passive program and makes the missing middle the door joke. The two-Hand requirement is printed in the slot field.",
+      "playChoicesAndCounterplay": "Trade both Hands for coverage of the outer lanes. Mid attacks bypass the door, and a player who relies on a held Weapon pays a substantial opportunity cost.",
+      "funAssessment": "The unusual defensive footprint is easy to remember and invites deliberate lane changes.",
+      "verificationNeeded": "Confirm the shared equipment-slot checks reserve both Hands for this Armor when equipping Weapons and one-Hand Armor.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-011",
+      "name": "Emergency Clipboard",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "fcec09c57defc80ea45f2059f5f7cb6ef60f79a73f2abc5a024951f859a1123a",
+      "currentRules": "1 Hand. High Armor DEF 1 while equipped. When your Defense card Blocks: gain 1 Focus; then draw 1 card. Once per turn.",
+      "currentCost": 5,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-011",
+        "name": "Emergency Clipboard",
+        "file": "redesign/armor/art/ddb-deq-core-011__art-v2.png",
+        "rawSha256": "902dcf7f17c6837f43784546fc27d35ada95c2db34cd1cdbf11165217d72013f",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Native hand crop resolves four overlapping long fingers plus opposed thumb, with a continuous neutral cuff/wrist connection.",
+            "styleAndCast": "Physical cut-paper sleeve/hand, brass clip and rust tray retain restrained texture and hard-edged layering.",
+            "alpha": "Actual composites show clear space around reaching hand and airborne form; no haze.",
+            "framing": "Entire hand, complete airborne form and tray/clipboard fit inside frame."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/10-DDB-DEQ-CORE-011.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The emergency paperwork payout fits, but the decision and weakness imply a High-only reward. Only Armor DEF is High-only. Both the print and program grant Focus and a draw on a Defense-card Block in any zone.",
+      "playChoicesAndCounterplay": "Equip for High padding and broad Block economy. An attacker can go Mid or Low to bypass the padding, but must land a Hit to prevent the reward when a Defense card is played.",
+      "funAssessment": "The hand refill makes one well-timed Block satisfying. The hand slot gives the passive income a meaningful cost.",
+      "proposedReplacement": {
+        "rules": "1 Hand. High Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, gain 1 Focus, then draw 1 card. Once per turn.",
+        "decision": "Use the clipboard for High Armor DEF and hold a Defense card to turn a Block in any zone into 1 Focus and 1 card.",
+        "weakness": "Armor DEF covers only High. The reward requires a Defense card to Block and is limited to once per turn."
+      },
+      "balanceHypothesis": "Compare the hand-slot cost with the repeatable income when an Any-zone Defense is available.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-012",
+      "name": "Emergency Exit Sign",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "fbdea74b52818f2e0629a797c16a93b476138d6d089c12623a3de0bdd9944508",
+      "currentRules": "Accessory. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: if you have half your maximum HP or less, gain 1 Barrier.",
+      "currentCost": 5,
+      "currentZone": "High / Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-012",
+        "name": "Emergency Exit Sign",
+        "file": "redesign/armor/art/ddb-deq-core-012__art-v2.png",
+        "rawSha256": "b52148e39524be87c5ba443ddf46936ea7835447353951c93a5c171d1ca3f346",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice top grip connects behind sign edge. Lower hand rests naturally on armor insert; both legs and forearms are continuous.",
+            "styleAndCast": "Alice master identity and adult scale remain. Torn green safety prop, ivory border and rust spring glove retain cut-paper depth.",
+            "alpha": "Torn sign gaps and surrounding air composite cleanly on light/dark; no cloud.",
+            "framing": "Complete Alice, sign, tray and insert. Incoming anonymous cuff is intentionally cropped at scene boundary."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/09-DDB-DEQ-CORE-012.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The emergency sign makes its escape plan relevant at half HP or below. The program uses the exact half-HP comparison and grants one Barrier on a defender-side Block.",
+      "playChoicesAndCounterplay": "Save a Defense to earn Barrier while at low HP. Low bypasses the passive Armor DEF, though a Low Defense-card Block can still earn Barrier. Direct damage bypasses both layers.",
+      "funAssessment": "A readable comeback reward that still asks the threatened player to defend successfully.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-013",
+      "name": "Emotional Support Pillow",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "42f3e940118589ca80918b349b3c0ecfbf12c8083ccb494edc28ba24e3fcad69",
+      "currentRules": "Accessory. Any Armor DEF 1 while equipped. At your Hide: heal 1 HP. Once per turn.",
+      "currentCost": 7,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-013",
+        "name": "Emotional Support Pillow",
+        "file": "redesign/armor/art/ddb-deq-core-013__art-v2.png",
+        "rawSha256": "a23335c27469042ff73e32370af76c5c6f5927b3b7df224f4af6f24448edc2e7",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Ivory cushion has restrained felt softness, navy folded corners and an angular teal pocket/tray with a blue card.",
+            "alpha": "Real light/dark composites are clean around all corners; soft shading remains inside cushion and pocket.",
+            "framing": "Entire cushion and corner caps are contained."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/11-DDB-DEQ-CORE-013.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "All-zone Armor DEF 1 and 1 HP at Hide fit the comfort item. The sidecar matches the timing and shared limit, and Focus Value 0 makes equipping it a real investment.",
+      "playChoicesAndCounterplay": "Buy it early enough to collect multiple heals. Opponents can build a decisive damage turn or use direct or status damage to bypass Armor DEF.",
+      "funAssessment": "An intuitive sustain build whose passive recovery can drag out close games.",
+      "balanceHypothesis": "Measure time to KO with the Pillow in standard play, where it cannot wear out.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-014",
+      "name": "Fire-Code Padded Vest",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b5a6f76b65787f7d02b091c24d10aa1417f0421a6376f62a780ea3e3d5514799",
+      "currentRules": "Chest. Mid / Low Armor DEF 1 while equipped. At the start of your Yell: remove 1 Scorch from yourself.",
+      "currentCost": 6,
+      "currentZone": "Mid / Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-014",
+        "name": "Fire-Code Padded Vest",
+        "file": "redesign/armor/art/ddb-deq-core-014__art-v2.png",
+        "rawSha256": "45b90922454afd0a1a2b7b88690aa5fb84847787d91e78532959563fedac10a5",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob has two connected flat chest hands with credible finger lengths; thumbs can be tucked against vest.",
+            "styleAndCast": "Master Bob identity, adult scale and white/iris eyes preserved. Ivory quilted vest and navy edging retain angular paper depth.",
+            "alpha": "Actual light/dark air between legs and paper stack is clean; shadows remain adjacent to physical objects.",
+            "framing": "Full figure, vest, tray and lifted sheets remain complete."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/10-DDB-DEQ-CORE-014.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A fire-code vest removing one Scorch fits, and the Mid/Low passive matches. The shared compiler maps this rider to onInitiate and the engine dispatches it on equipped cards as Initiate passes to Yell.",
+      "playChoicesAndCounterplay": "Buy it against recurring Scorch. High bypasses its padding, and fresh or multiple Scorch stacks can still threaten a later Honor.",
+      "funAssessment": "A useful specialist answer if the wearer can predict when a stack will come off.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "redesign/shared-effects/standard.mjs",
+          "engine/core.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-015",
+      "name": "Foot Guards",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "9df03bbb5af14487386b1b4c1714e63a0424e5a046d99067fb6d4b9edf5b886e",
+      "currentRules": "Feet. Low Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Wet Floor.",
+      "currentCost": 4,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-015",
+        "name": "Foot Guards",
+        "file": "redesign/armor/art/ddb-deq-core-015__art-v2.png",
+        "rawSha256": "883ba61f2a5b988ca94e0e2c53a81e131dfe1f435a014e1ef6cef9e0fce4a511",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Anonymous form's kick, supporting leg, fists and elbow hinges are connected; strapped foot guards wrap feet coherently.",
+            "styleAndCast": "Blank oval head, angular gi and round punched-eye dummy match masters; breath cues are bounded physical paper strips.",
+            "alpha": "Clear space surrounds breath strips, kick and stand; localized shoe/base shadows only.",
+            "framing": "Complete form, guard straps, ribbon and target have outer margins."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/12-DDB-DEQ-CORE-015.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The sole-level paperwork fits Low protection and a footing penalty. Print and program apply Wet Floor on a Defense-card Block in any zone.",
+      "playChoicesAndCounterplay": "Use a Defense to expose the attacker for a later strike. Attack outside Low to bypass the padding and aim to land a Hit to deny the status.",
+      "funAssessment": "An active setup payoff on inexpensive safety gear. Its value comes from reduced Character DEF and Speed, without an initiative reset.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-016",
+      "name": "Forearm Guards",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0eb6f76671c32155aca432f4858c30b9463a0b35d335b20ddb1ab42421a35ad7",
+      "currentRules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Denied.",
+      "currentCost": 6,
+      "currentZone": "High / Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-016",
+        "name": "Forearm Guards",
+        "file": "redesign/armor/art/ddb-deq-core-016__art-v2.png",
+        "rawSha256": "5b911938cf7b360c93d30842d12c1822b80088b87b9cecee1f444e9b11669d10",
+        "status": "hold",
+        "review": {
+          "status": "hold",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Native crop shows four curled fingers on each grip; thumbs are plausibly hidden behind held blue forms. Both hands connect naturally to neutral cuffs.",
+            "styleAndCast": "Paired navy/brass guards, folded sleeves and rust practice arrow match angular cardstock materials.",
+            "alpha": "Open exterior and arrow gaps remain clean on both real composites.",
+            "framing": "HOLD: both lower guard openings meet the native bottom boundary and their lower rims are clipped; right sleeve also reaches side boundary."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/13-DDB-DEQ-CORE-016.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The braced paperwork theme fits a Block that imposes Denied. The program separates High/Mid protection from an any-zone Defense-card Block rider.",
+      "playChoicesAndCounterplay": "Use Blocks against a printed-Focus plan. Opponents can attack Low to avoid Armor DEF or sequence a smaller positive printed Focus gain before a larger one.",
+      "funAssessment": "Economy pressure asks for sequencing without cancelling a play. The single-token cap limits frustration.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-017",
+      "name": "Groin Guard",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "5f08eaa201e1aa13bd8de95fa4ec8755ef25e2b3b3b175907d58f522404f04f1",
+      "currentRules": "Accessory. Low Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Crumpled.",
+      "currentCost": 4,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-017",
+        "name": "Groin Guard",
+        "file": "redesign/armor/art/ddb-deq-core-017__art-v2.png",
+        "rawSha256": "4c394096a673c521e7f95becd0f63f833aa314bdace85e2871e6c8a50f20f055",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob near hand wraps guard rim with connected forearm. Far hand credibly grasps crumpled rust sheet; hidden thumb is plausible behind paper.",
+            "styleAndCast": "Bob adult features and stern closed expression match master. Ivory/navy guard and crumpled cardstock remain tactile.",
+            "alpha": "Both composites are clear through guard opening and around body; no diffuse haze.",
+            "framing": "Whole guard, paper wad, head and shoes fit inside margins."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/11-DDB-DEQ-CORE-017.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The complaint joke fits a counter that leaves the attacker Crumpled. The timing field says incoming Low Hit, while print and program require your Defense card to Block in any zone.",
+      "playChoicesAndCounterplay": "Use Low protection to help secure a Block, then exploit Crumpled on a later Hit. Attacking High or Mid bypasses the padding. Adequate defense or Barrier can deny the follow-up Hit.",
+      "funAssessment": "A funny defensive purchase with an offensive follow-up. The stale timing obscures both sides of that exchange.",
+      "proposedReplacement": {
+        "rules": "Accessory. Low Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, give the opponent 1 Crumpled.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-018",
+      "name": "Helmet Made of Smaller Helmets",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "d59407de40fcddd95e2f31f33a9d79aa29e2ad832138929bb88c22ff561f02cf",
+      "currentRules": "Head. High Armor DEF 3 while equipped. When your Defense card Blocks: if the Attack is High, gain 1 Barrier.",
+      "currentCost": 6,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-018",
+        "name": "Helmet Made of Smaller Helmets",
+        "file": "redesign/armor/art/ddb-deq-core-018__art-v2.png",
+        "rawSha256": "7cc67e14df346684c88c727141b8f59519361d16ea41506126f719cb217c6bcb",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Nested faceted helmets have corrugated paper edges, layered straps and muted ivory/navy/teal; no plastic-like rendering.",
+            "alpha": "Background shows correctly through lower strap openings; exterior is clear with no stage/haze.",
+            "framing": "Whole helmet cluster, inset small helmet and bottom chin buckle are contained."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/14-DDB-DEQ-CORE-018.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "Stacking helmets into Barrier is a strong visual joke. The timing field points to Initiate, but the sidecar and print grant Barrier on a High Defense-card Block.",
+      "playChoicesAndCounterplay": "Build hard into High defense to carry a Barrier into a later strike. Attack Mid or Low before a High Block can build that protection.",
+      "funAssessment": "A readable Rare with a strong payoff when the opponent keeps testing the same lane.",
+      "proposedReplacement": {
+        "rules": "Head. High Armor DEF 3 while equipped. When your Defense card Blocks a High Attack, gain 1 Barrier.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a High Attack"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-019",
+      "name": "Inflatable Sumo Suit",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "fcb4b633e6677d3b939e338e024e3d2209e6e61e6491cb90e77933c8779f7ee8",
+      "currentRules": "Chest. Mid / Low Armor DEF 2 while equipped. When your Defense card Blocks: gain 1 Barrier.",
+      "currentCost": 8,
+      "currentZone": "Mid / Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-019",
+        "name": "Inflatable Sumo Suit",
+        "file": "redesign/armor/art/ddb-deq-core-019__art-v2.png",
+        "rawSha256": "db994e118102049c78f7f4bcda71c6b03a40186b414750ff1b160d1660b2d461",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Bob has two naturally connected master-style open palms. Inflated torso is explicitly costume volume; adult face and leg construction remain intact.",
+            "styleAndCast": "Bob identity persists in layered ivory inflatable suit. Faceted folds, teal valve and restrained navy pump avoid plastic-toy finish.",
+            "alpha": "Both backgrounds remain clean between hose, pump and loose sleeve; no cloudy field.",
+            "framing": "Full suit, both palms, shoes, valve lid and connected hose/pump are visible."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/12-DDB-DEQ-CORE-019.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The inflatable suit is a fitting defensive showpiece. Its timing field promises an Initiate mode choice absent from print, abilities and program. The Barrier rider can trigger in any zone.",
+      "playChoicesAndCounterplay": "Spend heavily on durable Mid and Low coverage in standard play or buy a cheaper, short-lived suit under Durability. High bypasses the Armor DEF, but a High Defense-card Block can still grant Barrier.",
+      "funAssessment": "A funny fortress build. Replenishing Barrier may make a series of small attacks feel futile.",
+      "proposedReplacement": {
+        "rules": "Chest. Mid / Low Armor DEF 2 while equipped. When your Defense card Blocks an Attack in any zone, gain 1 Barrier.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone",
+        "weakness": "High strikes bypass the Armor DEF. The Barrier requires a Defense card to Block. With Durability, Flimsy wears quickly."
+      },
+      "balanceHypothesis": "Test whether Barrier-assisted Blocks against successive weak strikes replenish enough Barrier to stall offense at the permanent price.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-020",
+      "name": "Inspection-Grade Headgear",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4a7c618b4d5085e1f388f3a245e78dc513dd096e1e4881e3eb373bdf2e731335",
+      "currentRules": "Head. High Armor DEF 1 while equipped. When your Defense card Blocks: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+      "currentCost": 5,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-020",
+        "name": "Inspection-Grade Headgear",
+        "file": "redesign/armor/art/ddb-deq-core-020__art-v2.png",
+        "rawSha256": "7774fd11dae2d8500b17752b3ac2c19c57bdd386a58a558da62104e4706a0153",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Faceted helmet, paper shield visor, small card tray and brass pivots share approved layered tactile materials.",
+            "alpha": "Actual backgrounds remain clean around helmet, stack and straps; visor shading is confined to physical frame.",
+            "framing": "All helmet curves, buckle, visor and tray fit with visible outer margins."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/15-DDB-DEQ-CORE-020.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The inspector reward opens a bounded Defense search after a played Defense Blocks. The timing field instead places the rider in Initiate.",
+      "playChoicesAndCounterplay": "Build enough Defenses to make the top-three look reliable. An attacker can bypass High padding via Mid or Low, but must prevent a Defense-card Block to deny the search.",
+      "funAssessment": "Finding the next answer feels earned. Private inspection and bottom ordering can interrupt an opponent's attack sequence.",
+      "verificationNeeded": "Confirm a shared post-Block continuation can privately show up to three cards without reshuffling, accept zero or one Defense, reveal the pick, collect the remaining order, and resume queued resolution with the limit spent once.",
+      "proposedReplacement": {
+        "timing": "Initiate · Equip; when your Defense card Blocks"
+      },
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/core.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-021",
+      "name": "Kendo Do",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b5b30d0116e6e148d06c07c8919dbb3cb87cec4660e035b0ceef5b363b4878a6",
+      "currentRules": "Chest. Mid Armor DEF 2 while equipped. When your Defense card Blocks: if the Attack is Mid, gain 1 Barrier.",
+      "currentCost": 5,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-021",
+        "name": "Kendo Do",
+        "file": "redesign/armor/art/ddb-deq-core-021__art-v2.png",
+        "rawSha256": "98a7513d04e21d40d50ba8e0a7c24870cec7f2fb9c9891d919b5cedb27350a52",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Form's two arms and both legs connect naturally; fists are intentional master-style mittens.",
+            "styleAndCast": "Blank oval face, faceted gray gi and navy/brass chest armor retain anonymous-form identity.",
+            "alpha": "Light/dark silhouette is clear; only small local foot/armor overlap shadows.",
+            "framing": "Complete head, feet and armor edge fit inside frame."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/16-DDB-DEQ-CORE-021.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The centerline flavor fits Mid Armor DEF 2 and Barrier on a Mid Defense-card Block. The timing field mentions passive round history, which neither the ability nor the program uses.",
+      "playChoicesAndCounterplay": "Hold a Mid Defense to convert the centerline protection into Barrier. Strike High or Low first to avoid feeding that setup.",
+      "funAssessment": "A legible positional reward with one clear lane to defend or avoid.",
+      "proposedReplacement": {
+        "rules": "Chest. Mid Armor DEF 2 while equipped. When your Defense card Blocks a Mid Attack, gain 1 Barrier.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a Mid Attack"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-022",
+      "name": "Kendo Men",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "e2c282c329b88b22d15d2bdb6bc281327f19ece856ee52360b6fd7f104bcc585",
+      "currentRules": "Head. High Armor DEF 2 while equipped. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 5,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-022",
+        "name": "Kendo Men",
+        "file": "redesign/armor/art/ddb-deq-core-022__art-v2.png",
+        "rawSha256": "5bf2cb8bab6b1ee9e555aae07d2eb6492c95749b11268a88cffbdfad0a6ab4a0",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Props only; suspended rust fist is a physical padded fist icon with four knuckle forms and opposed thumb.",
+            "styleAndCast": "Layered helmet shell, corrugated flaps, brass grille and folded ivory ribbon keep approved tactile geometry.",
+            "alpha": "Grille is truly open to each background; exterior/ribbon gaps are clean.",
+            "framing": "Entire helmet flaps, hanging ribbon and fist cue are contained."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/17-DDB-DEQ-CORE-022.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The grille grants a passive High defense and arms its opening strike automatically at Yell entry. The timing field describes a manual activation.",
+      "playChoicesAndCounterplay": "Lead with an Attack where +1 Power changes the result. Opponents can attack Mid or Low and save a suitable Defense for the boosted opener.",
+      "funAssessment": "An easy offensive plan on a defensive item, provided the bonus appears predictably and goes to the expected strike.",
+      "proposedReplacement": {
+        "timing": "Initiate · Equip; at the start of your Yell"
+      },
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "redesign/shared-effects/standard.mjs",
+          "engine/core.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-023",
+      "name": "Knee Pads",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "d7595140e1403558102dee6ae6a1439912be48f3e199959f7f17013cd3e7d6b0",
+      "currentRules": "Legs. Low Armor DEF 1 while equipped.",
+      "currentCost": 3,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-023",
+        "name": "Knee Pads",
+        "file": "redesign/armor/art/ddb-deq-core-023__art-v2.png",
+        "rawSha256": "817a388a41d53bbd90051ce055986cbc7cadad7f782633d76ab810190fef2680",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice kneeling and raised kicking legs connect through natural knees/hips. Both guard hands remain attached and have plausible thumbs/digits.",
+            "styleAndCast": "Adult Alice and round-eye/bent-strip dummy match masters. Knee pad and folded teal trousers retain tactile angular depth.",
+            "alpha": "Actual light/dark gaps around flying card and curl remain clear; shadows are near knee, shoes, cards and dummy stand.",
+            "framing": "Whole kneeling shoe, knee pad, kicking foot, dummy and paper stack."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/13-DDB-DEQ-CORE-023.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The landing joke fits passive Low Armor DEF 1. The timing field implies a rider after the wearer's blocked Low Kick, but the card has no such ability or program step.",
+      "playChoicesAndCounterplay": "Fill the Legs slot cheaply when Low attacks matter. The opponent can switch lanes, and the wearer can later upgrade to stronger Low protection.",
+      "funAssessment": "Plain in a useful way. A phantom Kick trigger makes it harder to learn than it should be.",
+      "proposedReplacement": {
+        "rules": "Legs. Low Armor DEF 1 while equipped.",
+        "timing": "Initiate · Equip; passive while equipped"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-024",
+      "name": "Kote",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "f23fa71809dc0add880625485b2e9a74ce9bf26f5769e87d187adbf9b7929f92",
+      "currentRules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Stapled, recording this strike's zone.",
+      "currentCost": 6,
+      "currentZone": "High / Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-024",
+        "name": "Kote",
+        "file": "redesign/armor/art/ddb-deq-core-024__art-v2.png",
+        "rawSha256": "d1a629d0644aafd3e21404536125cfecc5cc3b5c24e625dfd981b4d340c1abb7",
+        "status": "hold",
+        "review": {
+          "status": "hold",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "HOLD: native detail of exposed releasing hand resolves into three long finger strips with unclear thumb/fourth-finger construction and a sharply downward-flexed wrist. Other grips are connected.",
+            "styleAndCast": "Both characters retain adult master faces, iris-white eyes and folded costumes. Navy/ivory kote material itself matches style.",
+            "alpha": "Actual light/dark background is clean around ruler, pad and falling card; no haze.",
+            "framing": "Intentional waist-up crop; problematic hand is fully exposed rather than hidden by prop."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/14-DDB-DEQ-CORE-024.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "Binding paperwork fits Stapled. Both effect representations record the blocked strike's zone on any Defense-card Block. The timing field incorrectly limits the rider to an incoming Weapon strike.",
+      "playChoicesAndCounterplay": "Block to push the attacker toward the same legal lane. They can spend a discard to change lanes or use a legal attack in the recorded zone.",
+      "funAssessment": "A readable restriction with an immediate, concrete escape cost.",
+      "proposedReplacement": {
+        "rules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, give the opponent 1 Stapled and record that strike's zone.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-025",
+      "name": "Layers of Hoodies",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "dec829fc40dfb373e33bcfa5c2cccc3185ae66a1b93e0a7785adbd3afc002b7a",
+      "currentRules": "Chest. Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is Mid, gain 1 Barrier.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-025",
+        "name": "Layers of Hoodies",
+        "file": "redesign/full-library/art/ddb-deq-core-025__art-v2.png",
+        "rawSha256": "87e07c0fecee4858ff8e9b30cc44ed73cb3cde9e6057e9af59fa34754571d9be",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Bob has two connected arms. Raised palm has four fingers and a correctly sided thumb; other hand credibly grips loose cuff. Adult face, hair and white/iris eyes retain Bob identity.",
+            "style": "Rust folded gi, navy loose cuff, ivory hoodie and restrained frown fit Bob master and ATK007v3 paper depth.",
+            "alpha": "Light/dark backgrounds remain clean between legs, sleeve and body; shadows stay at folds and overlaps.",
+            "framing": "Hair, raised fingertips, loose cuff and both shoes are complete; compact full-body framing."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/07-DDB-DEQ-CORE-025.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The spare-layer joke fits +1 Mid Armor DEF and Barrier after a successful Mid Block. The timing field places the rider in the Reaction Window, before its required Block exists.",
+      "playChoicesAndCounterplay": "Use a Mid Defense to turn a modest Chest investment into protection for a later strike. High and Low avoid both the Armor DEF and the trigger.",
+      "funAssessment": "A modest payoff that makes an ordinary Block feel like another sleeve held.",
+      "proposedReplacement": {
+        "rules": "Chest. Mid Armor DEF 1 while equipped. When your Defense card Blocks a Mid Attack, gain 1 Barrier.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a Mid Attack"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-026",
+      "name": "Leather Bracers",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "f91c0e3a90ebe1c82daf7eb039b8f109edfb9f5e9965db63271c24cfde4bb0f4",
+      "currentRules": "Arms. Mid / Low Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Crumpled.",
+      "currentCost": 6,
+      "currentZone": "Mid / Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-026",
+        "name": "Leather Bracers",
+        "file": "redesign/full-library/art/ddb-deq-core-026__art-v2.png",
+        "rawSha256": "7386d5ed06dae91d9188a1e9fde657c2153cfcc01b7232d55e0046313b0dfa01",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Two intentionally anonymous paper forearms cross and end in card-holding hands. Angular finger groups and thumbs form credible opposing grips; no flesh or disconnected wrist.",
+            "style": "Rust bracers, ivory paper hands and gold buckles use layered cut geometry consistent with anonymous-form material.",
+            "alpha": "Clean light/dark gaps around crossed cuffs and floating rust strips; no cloudy field.",
+            "framing": "Card, both cuffs and all bracer edges fit in frame; arm ends are deliberate illustration crops."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/08-DDB-DEQ-CORE-026.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The firm-strap joke suits a Block that leaves a crease. The program applies Crumpled when your Defense card Blocks in any zone. The Reaction Window timing field suggests an earlier activation.",
+      "playChoicesAndCounterplay": "Use Mid/Low padding to support a Block, then plan a follow-up Hit. The opponent can attack High to bypass the padding and use sufficient protection to deny a later Hit.",
+      "funAssessment": "A defensive commitment that sets up offense without interrupting the strike with another choice.",
+      "proposedReplacement": {
+        "rules": "Arms. Mid / Low Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, give the opponent 1 Crumpled.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-027",
+      "name": "Mom's Tupperware Lid",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7c0832ad8c493fcb5079851868c91280c252dcdc73c0b5da1a99582b3e9d4801",
+      "currentRules": "1 Hand. High / Mid Armor DEF 1 while equipped.",
+      "currentCost": 4,
+      "currentZone": "High / Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-027",
+        "name": "Mom's Tupperware Lid",
+        "file": "redesign/full-library/art/ddb-deq-core-027__art-v3.png",
+        "rawSha256": "658f60c7ac4caba44f19dcd3c957e4d1724aa8a17713aa34819445f3587a85f4",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Bob retains adult master identity and iris-white eyes. Upper hand pinches lid edge; lower palm braces sleeve. Both forearms meet hands naturally; occluded digits remain plausible.",
+            "style": "Angular rust gi and navy trousers retain local paper shadows; teal lid and manila sleeve share established tactile rendering.",
+            "alpha": "Light/dark composites are clear around Bob and separate tray; no haze or false floor.",
+            "framing": "Complete Bob, lid and tray; tray holds three rectangular cards rather than literal hands."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/09-DDB-DEQ-CORE-027.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The lid is a strong everyday-object joke, and its program matches passive High/Mid Armor DEF 1. The Hide timing field implies a cleanup rider without an ability.",
+      "playChoicesAndCounterplay": "Use a Hand for broad, modest protection or keep it for a Weapon. Low attacks bypass the lid.",
+      "funAssessment": "The object supplies the personality while lane coverage supplies the decision.",
+      "proposedReplacement": {
+        "rules": "1 Hand. High / Mid Armor DEF 1 while equipped.",
+        "timing": "Initiate · Equip; passive while equipped"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-028",
+      "name": "Mouthguard",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4891419d4828838e283607342e0a65dd77e329fb960a5eb0102b21a420d1974e",
+      "currentRules": "Accessory. High Armor DEF 2 while equipped.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-028",
+        "name": "Mouthguard",
+        "file": "redesign/full-library/art/ddb-deq-core-028__art-v2.png",
+        "rawSha256": "187f36209fa227a071333ea6706a224fb21dca33e04097013a83f721ab26e432",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Alice retains adult face, skin, hair and iris-white eyes. Zoomed card pinch has thumb/index opposition and three curled fingers. Other wrist connects smoothly to a palm resting on mouthguard; hidden thumb is plausible.",
+            "style": "Layered ivory/slate-teal gi and felt hair match Alice master; restrained smile and deep cuff shadows avoid toy drift.",
+            "alpha": "Light/dark gaps under sleeves and around mouthguard are clean; no halo or broad background.",
+            "framing": "Deliberate waist-up crop; hair, both hands, card, mouthguard and deck are intact."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/10-DDB-DEQ-CORE-028.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "Protecting the teeth fits High Armor DEF 2. The timing field implies a forced-discard replacement, but the passive program has no hand interaction.",
+      "playChoicesAndCounterplay": "Use the Accessory slot to protect High without occupying Head. Opponents can aim elsewhere, while the wearer weighs it against a utility accessory.",
+      "funAssessment": "A simple purchase with an intuitive payoff. The misleading discard entry gives it false complexity.",
+      "proposedReplacement": {
+        "rules": "Accessory. High Armor DEF 2 while equipped.",
+        "timing": "Initiate · Equip; passive while equipped"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-029",
+      "name": "Museum Rope Barrier",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "791b29e1f982d8e1da106e83891254d4b8cc8389348f01c525fd9e06013d2b7c",
+      "currentRules": "Accessory. Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is Mid, give the opponent 1 Stapled, recording this strike's zone.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-029",
+        "name": "Museum Rope Barrier",
+        "file": "redesign/full-library/art/ddb-deq-core-029__art-v2.png",
+        "rawSha256": "1070371531d5d85f20d3f0f2d16f6771c30f544b87e8567745c417ad958d66ed",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Single intentional anonymous paper presentation forearm ends in a connected angular pinch. No flesh hand or impossible human connection is implied.",
+            "style": "Three ivory/teal entry frames, brass rope posts and paper card use muted cardstock geometry and local recess shadows.",
+            "alpha": "Open tall/small arch apertures visibly reveal both backgrounds. Central teal panel is physical material, not haze.",
+            "framing": "All three entry frames, rope, posts and presentation cuff are complete."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/11-DDB-DEQ-CORE-029.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "Roping the attacker into Mid suits museum crowd control. The program has a fixed Mid condition and records that zone. The timing field invents an equipment-time zone choice and Reaction Window.",
+      "playChoicesAndCounterplay": "Hold a Mid Defense to set the rope. The opponent can attack High or Low initially, then discard to change lanes if Stapled.",
+      "funAssessment": "The fixed lane makes the trap fair and lets both players plan around it.",
+      "proposedReplacement": {
+        "rules": "Accessory. Mid Armor DEF 1 while equipped. When your Defense card Blocks a Mid Attack, give the opponent 1 Stapled and record Mid.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a Mid Attack"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-030",
+      "name": "No Soliciting Sign",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "ecedfbbdb6b2b86886927d0b54b6429c37b6b075e7a85b0968471ce4ecd2d56c",
+      "currentRules": "1 Hand. Mid / Low Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Denied.",
+      "currentCost": 6,
+      "currentZone": "Mid / Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-030",
+        "name": "No Soliciting Sign",
+        "file": "redesign/full-library/art/ddb-deq-core-030__art-v3.png",
+        "rawSha256": "205873a84dc459afa0eba0e04674d054f5ab992a8eae104fbc7edb8a1ea4170d",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/priority-results-01.json",
+          "findings": {
+            "anatomy": "Bob retains master hair, face, rust gi, adult head/body scale and white/iris eyes. Foreground forearm meets a neutral wrist and closed handle grip: four curled fingers with thumb across top. Upper supporting hand can connect behind sign; hidden wrist is acceptable.",
+            "style": "Angular gi/cardstock folds and local contact shadows match approved Bob and ATK007v3.",
+            "alpha": "Light/dark composites have no visible cloud or floor.",
+            "framing": "Sign, hands and shoes are intact; close full-body framing has complete silhouettes."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/01-DDB-DEQ-CORE-030.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The rejected subscription is a good Denied joke. Print and program award Denied on a Defense-card Block in any zone, while the timing field points to the earlier Reaction Window.",
+      "playChoicesAndCounterplay": "Spend a Hand to pressure printed Focus while padding Mid and Low. Attack High to miss the padding or sequence a low positive printed Focus gain to consume Denied.",
+      "funAssessment": "The sign's passive pressure is readable once the timing distinguishes defending from successfully Blocking.",
+      "proposedReplacement": {
+        "rules": "1 Hand. Mid / Low Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, give the opponent 1 Denied.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone",
+        "weakness": "High strikes bypass the Armor DEF. Denied requires a Defense card to Block and caps at 1."
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-031",
+      "name": "Padded Gi",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4e5cb141cb6ef05c755b46bbf9ea0f9a2931e071ff23d91cbfdc877d30ae52b6",
+      "currentRules": "Chest. Any Armor DEF 1 while equipped. At the start of your Yell: if you have 2 or more free Hands, remove 1 Ink Blot from yourself.",
+      "currentCost": 7,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-031",
+        "name": "Padded Gi",
+        "file": "redesign/full-library/art/ddb-deq-core-031__art-v2.png",
+        "rawSha256": "538327eaf6437247742d0b3781567f6f8efa1d347e51c26881ca1df7c2cf72df",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Anonymous master retains blank oval head, two connected arms/legs and deliberate paper mitten hands; adult-length limbs remain intact.",
+            "style": "Quilted angular ivory pads and slate-teal trim extend approved form rather than introducing a human/doll face.",
+            "alpha": "Clear light/dark silhouette, including inside open cuff and between legs; no backdrop.",
+            "framing": "Complete head, raised mitten, feet and small ink tray within margins."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/12-DDB-DEQ-CORE-031.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The hands-on lesson fits the free-Hand cleanse, and the passive program matches all-zone Armor DEF 1. The shared compiler maps this rider to onInitiate and the engine dispatches it on equipped cards as Initiate passes to Yell.",
+      "playChoicesAndCounterplay": "Leave both Hands free to remove Ink Blot or equip held items and rely on the padding. An opponent can apply more Ink Blot than the cleanse removes, or pressure with a different status.",
+      "funAssessment": "There is a real unarmed build choice if equipment changes have predictable consequences for the cleanse.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "redesign/shared-effects/standard.mjs",
+          "engine/core.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-032",
+      "name": "Participation Trophy Shield",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "5fd882a3cd8b070e700a091a52a9e0f458223cd10867ba5f7e6bad0e34209416",
+      "currentRules": "1 Hand. Any Armor DEF 1 while equipped. At your Hide: if you have half your maximum HP or less, heal 1 HP. Once per turn.",
+      "currentCost": 7,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-032",
+        "name": "Participation Trophy Shield",
+        "file": "redesign/full-library/art/ddb-deq-core-032__art-v2.png",
+        "rawSha256": "318500ec77c566a29843ccad8587d70fc5373da758901bbe89339abdbd3f14fa",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Bob retains adult scale and master features. Zoomed palm-up gesture shows foreshortened fingers and thumb attached to one continuous forearm; shield grip has four curled digits, with remaining grip hidden behind shield.",
+            "style": "Folded rust gi, muted navy shield and manila folded sheet retain tactile angular depth and restrained expression.",
+            "alpha": "Clean actual light/dark composites around palm, trophy and legs; no cloud or stage.",
+            "framing": "Trophy, open hand, full shield and shoes are entirely visible."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/13-DDB-DEQ-CORE-032.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "Attendance-as-survival fits the all-zone shield and its half-HP heal. The XP-on-Hit timing field conflicts with the printed Hide trigger and the sidecar's exact half-HP gate.",
+      "playChoicesAndCounterplay": "Invest a Hand in protection when a match is expected to run long. An opponent can finish the wearer before Hide or pressure with damage that bypasses Armor DEF.",
+      "funAssessment": "The comeback beat is clear and thematic. Its passive sustain is most interesting when the Hand slot is contested.",
+      "proposedReplacement": {
+        "rules": "1 Hand. Any Armor DEF 1 while equipped. At your Hide, if you have half your maximum HP or less, heal 1 HP. Once per turn.",
+        "timing": "Initiate · Equip; at your Hide"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-033",
+      "name": "Phone Book Chest Guard",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3d6b3d53514150ea0563e488ce81524e741eae5f31486f03cec18ccc95f2d7cc",
+      "currentRules": "Chest. Mid Armor DEF 2 while equipped. When your Defense card Blocks: if the Attack is Mid, give the opponent 1 Crumpled.",
+      "currentCost": 5,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-033",
+        "name": "Phone Book Chest Guard",
+        "file": "redesign/full-library/art/ddb-deq-core-033__art-v3.png",
+        "rawSha256": "ebd8a95752984201429ca02ceb4c26ba971865e5c498760b3f652a3381ddf9e0",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Alice identity and adult proportions preserved. Close view confirms right-side card pinch has opposed thumb/index and connected aligned wrist. Other hand lifts flap from attached forearm; no stray digit.",
+            "style": "Book cover, worn paper edges, restrained brass fittings and folded gi share approved material; telephone and kick pictograms are object details, not new face construction.",
+            "alpha": "Corrected v3 has no visible black backdrop remnants on actual ivory/dark composites; negative spaces remain clear.",
+            "framing": "Portrait raw is intentionally contained in landscape proof; hair, book, fingertips, card stack and feet are complete."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/14-DDB-DEQ-CORE-033.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "A dense book catching an elbow fits the Mid protection and the resulting crease. The sidecar applies Crumpled on a Mid Defense-card Block. The timing field promises Yell activation.",
+      "playChoicesAndCounterplay": "Catch a Mid strike to prepare a later Hit. Attack High or Low to avoid both the padding and the Crumpled rider.",
+      "funAssessment": "The book gives a defensive deck a reason to turn the corner and attack.",
+      "proposedReplacement": {
+        "rules": "Chest. Mid Armor DEF 2 while equipped. When your Defense card Blocks a Mid Attack, give the opponent 1 Crumpled.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a Mid Attack"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-034",
+      "name": "Pool Noodle Shield",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0b3db0f67e0d95f582e9d728726b760b4a51a929e73d1ca1f9134627c0cca0fe",
+      "currentRules": "1 Hand. Any Armor DEF 1 while equipped.",
+      "currentCost": 6,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-034",
+        "name": "Pool Noodle Shield",
+        "file": "redesign/full-library/art/ddb-deq-core-034__art-v3.png",
+        "rawSha256": "d784b92741b2608298371a2c6423ec8c547072203ac2db555bd08be3b280264d",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Anonymous form has two connected arms and plausible paper handle grip. Free hand remains master-style mitten. Dummy retains round punched eyes and bent rust mouth strip.",
+            "style": "Teal restrained-felt noodle, ivory ribbon, angular form and manila accordion dummy use established paper depth.",
+            "alpha": "Corrected v3 composites have clear air between ribbon, noodle and dummy; no dark cloudy backdrop or false floor.",
+            "framing": "Whole ribbon curve, noodle ends, form feet and functional dummy stand fit canvas."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/15-DDB-DEQ-CORE-034.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The flexible foam explains all-zone coverage. The sidecar is passive, while the timing field implies a Yell activation.",
+      "playChoicesAndCounterplay": "Use one Hand to shave strike damage across all lanes. An opponent can use heavier strikes or direct damage, or press the shield until it breaks with Durability enabled.",
+      "funAssessment": "The floppy shield is funny and easy to read. Much of the purchase decision turns on which cost the table uses.",
+      "proposedReplacement": {
+        "rules": "1 Hand. Any Armor DEF 1 while equipped.",
+        "timing": "Initiate · Equip; passive while equipped",
+        "decision": "Use one Hand for Armor DEF 1 in every zone. With Durability enabled, the lower price buys a Flimsy shield."
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-035",
+      "name": "Reflective Safety Vest",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a18780948e15d00c4f06991b9701d7140898acd7fad9e75ab2cd7e115fee6463",
+      "currentRules": "Chest. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the opponent has 1 or more Rush Order, remove 1 Rush Order from the opponent.",
+      "currentCost": 5,
+      "currentZone": "High / Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-035",
+        "name": "Reflective Safety Vest",
+        "file": "redesign/full-library/art/ddb-deq-core-035__art-v4.png",
+        "rawSha256": "ba3d5f6919713774b0120b4fb7930fdef29ceb794c33664f6bb35f3461cb2c10",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Alice and Bob retain master skin, hair, adult scale and white/iris eyes. Alice has two connected guard hands; Bob has two credible edge grips around form.",
+            "style": "Teal reflective paper vest, rust/ivory gi layers and single physical plane preserve muted material language.",
+            "alpha": "Corrected v4 shows clean light/dark spaces around both bodies and curled plane trail; no gray background.",
+            "framing": "One paper airplane, both complete actors and form; no duplicate second plane."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/16-DDB-DEQ-CORE-035.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "High visibility fits spotting a rush. The program removes Rush Order after a Defense-card Block when the attacker has the token. The timing field wrongly suggests a Tempo-spend requirement and a Reaction Window.",
+      "playChoicesAndCounterplay": "Time a Defense to cancel the token while its draw is pending. The attacker can seek a Hit or wait until the draw is spent before risking a Block.",
+      "funAssessment": "A narrow answer with a useful timing decision if players can distinguish Rush Order from Tempo spending.",
+      "proposedReplacement": {
+        "rules": "Chest. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks, if the attacker has Rush Order, remove 1 Rush Order from them.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an attacker with Rush Order",
+        "weakness": "Low strikes bypass the Armor DEF. The rider requires the attacker to have Rush Order and cannot undo a draw already taken."
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-036",
+      "name": "Rush-Hour Shin Guards",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "604515f2af6081fc810cb0840ac5816643bf7dfff1e93cbd63a543eadb95efe9",
+      "currentRules": "Legs. Low Armor DEF 1 while equipped. When equipped: gain 1 Rush Order.",
+      "currentCost": 4,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-036",
+        "name": "Rush-Hour Shin Guards",
+        "file": "redesign/full-library/art/ddb-deq-core-036__art-v2.png",
+        "rawSha256": "4f680eb15389e1709eb64afa06f4575fa4619ec2da7502d4e1be1df228ced098",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Anonymous lower-body study has two continuous knee/shin/ankle chains. Bent and planted feet read naturally; no human hands are involved.",
+            "style": "Faceted teal/ivory guards, folded legs and rust motion strip retain cut-cardstock construction.",
+            "alpha": "Clean actual light/dark gaps around straps, feet and motion strip; no floor.",
+            "framing": "Intentional upper-thigh crop for equipment close-up; guards, boots and loose fastening tab are whole."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/17-DDB-DEQ-CORE-036.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The bumper joke ties Low protection to a burst of speed. The ability and program grant Rush Order when equipped. The timing field incorrectly ties it to an Attack Tempo spend.",
+      "playChoicesAndCounterplay": "Equip when the next Initiate draw matters and when the existing token will not waste it. The opponent can use High or Mid attacks or remove the token before its draw.",
+      "funAssessment": "An approachable tempo purchase that competes cleanly with stronger passive shin protection.",
+      "proposedReplacement": {
+        "rules": "Legs. Low Armor DEF 1 while equipped. When equipped, gain 1 Rush Order.",
+        "timing": "Initiate · Equip; gain Rush Order when equipped"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-037",
+      "name": "Sensei's Disapproving Stare",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a903c3050f1eeabe66f633428c6b92cbb6be85677ed96a6c6de59b5ef3879fe9",
+      "currentRules": "Accessory. High Armor DEF 1 while equipped. When your Defense card Blocks: remove 2 Crumpled from yourself.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-037",
+        "name": "Sensei's Disapproving Stare",
+        "file": "redesign/full-library/art/ddb-deq-core-037__art-v2.png",
+        "rawSha256": "8cf19c697465e97860fdbb10271010dfe98a53e6e28a47550b3cb1fc21cf5cc6",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Bowed anonymous form retains blank face and two connected forearms ending in master-style mittens on tray; no new cartoon eyes on form.",
+            "style": "Angular folded figure, physical tray and ink portrait in navy/brass frame fit tactile paper style.",
+            "alpha": "Background under tray and around frame is clear on both themes; local frame/tray shading stays on objects.",
+            "framing": "Whole figure, tray legs, portrait and easel support remain within native canvas."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/18-DDB-DEQ-CORE-037.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "Disapproval straightening a crease is a good fit. The program uses the defender's Defense-card Block in any zone, while the timing field describes the wearer's own Attack being Blocked.",
+      "playChoicesAndCounterplay": "Save a Defense capable of fully Blocking when Crumpled. An opponent can make the strike strong enough to land a Hit before the cleanse triggers.",
+      "funAssessment": "A narrow but real answer. Needing a successful Block while Crumpled gives the exchange some tension.",
+      "proposedReplacement": {
+        "rules": "Accessory. High Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, remove up to 2 Crumpled from yourself.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone",
+        "weakness": "High Armor DEF only. The cleanse requires a Defense card to Block and removes only your own Crumpled. Focus Value 0."
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-038",
+      "name": "Shin Guards",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "046cc2d61eb5ca5502b411291a3d7e49c6a5d78fc343496668c4ff0223e551b5",
+      "currentRules": "Legs. Low Armor DEF 2 while equipped.",
+      "currentCost": 4,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-038",
+        "name": "Shin Guards",
+        "file": "redesign/full-library/art/ddb-deq-core-038__art-v2.png",
+        "rawSha256": "6f9b3f214a075c5670bb8079c5258669b2f67f33d35952d6ee2e472f00d3d069",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Props only; two empty shin guards contain no flesh or disembodied legs.",
+            "style": "Layered ivory plates, teal polygon rims, navy straps and small tray match accepted prop material.",
+            "alpha": "Both backgrounds show clean surrounding air. Small dark shading stays immediately beside guards/tray as local contact shadows, not a broad floor or cloud.",
+            "framing": "Both guards, blue card, tray and folded-corner sheet have complete edges."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/19-DDB-DEQ-CORE-038.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The training-flavored guards provide the printed Low Armor DEF 2. The timing field implies a Block rider absent from both structured representations.",
+      "playChoicesAndCounterplay": "Choose stronger Low coverage over the cheaper Knee Pads or the Rush Order from Rush-Hour Shin Guards. Opponents can attack High or Mid.",
+      "funAssessment": "A clean Legs-slot benchmark with a meaningful upgrade decision.",
+      "proposedReplacement": {
+        "rules": "Legs. Low Armor DEF 2 while equipped.",
+        "timing": "Initiate · Equip; passive while equipped"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-039",
+      "name": "Sparring Headgear",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "82bda5d4c0842b6e61c4c3df4c7190d866fdfd0f31d16fc90c7bf45d27de338b",
+      "currentRules": "Head. High Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is High, give the opponent 1 Denied.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-039",
+        "name": "Sparring Headgear",
+        "file": "redesign/full-library/art/ddb-deq-core-039__art-v3.png",
+        "rawSha256": "29ac08a291afca285055c43d184827549527c7f48390123396a76dd74f899080",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Two empty headguards; no human head or accidental face inside apertures.",
+            "style": "Rust and slate-teal layered pads with ivory trim remain tactile rather than shiny toy/plastic.",
+            "alpha": "Face apertures and space under connecting strip reveal both backgrounds cleanly; no haze.",
+            "framing": "Corrected v3 preserves complete outer curves, tabs and chin straps with substantial clear margins."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/20-DDB-DEQ-CORE-039.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "Padding enforcing sparring etiquette fits Denied after a High Block. The timing field introduces an Initiate partner choice absent from the print, ability and program.",
+      "playChoicesAndCounterplay": "Save a High Defense to tax the attacker's next positive own-turn printed Focus gain. Opponents can attack Mid or Low, or spend the token on a small positive printed gain.",
+      "funAssessment": "A legible defensive warning that invites a lane or economy adjustment.",
+      "proposedReplacement": {
+        "rules": "Head. High Armor DEF 1 while equipped. When your Defense card Blocks a High Attack, give the opponent 1 Denied.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a High Attack"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-040",
+      "name": "Stunt Double",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "ed1d4e2fbb852123d53901781bffbe561378e8600db3bb6ca5f3bccd699b5b66",
+      "currentRules": "Accessory. High Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is High, gain 2 Barrier.",
+      "currentCost": 5,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-040",
+        "name": "Stunt Double",
+        "file": "redesign/full-library/art/ddb-deq-core-040__art-v3.png",
+        "rawSha256": "78aff3c5d0255eee5cbc53349368313fb9842cee27f5f22c66277fdb54fd15c4",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Anonymous form has two attached arms, one mitten holding card, and two connected legs. Mechanical spring glove is equipment. Dummy round eyes and bent red strip match master.",
+            "style": "Ivory angular form and manila accordion dummy retain established paper depth and muted palette.",
+            "alpha": "Clear light/dark air through spring and around figures. Dummy and spring supports are functional objects, not a decorative platform.",
+            "framing": "Complete dummy sheets, glove, spring, form feet and disposal sleeve."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/21-DDB-DEQ-CORE-040.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The stand-in gag supports a two-Barrier reward. The sidecar grants it after a High Defense-card Block, while the timing field suggests a Reaction Window play.",
+      "playChoicesAndCounterplay": "Block High to bank protection for the next strike. Opponents can lead in Mid or Low to avoid creating Barrier, or use direct damage against existing Barrier.",
+      "funAssessment": "The two-stack payoff is memorable and makes attack order matter.",
+      "proposedReplacement": {
+        "rules": "Accessory. High Armor DEF 1 while equipped. When your Defense card Blocks a High Attack, gain 2 Barrier.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a High Attack"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-041",
+      "name": "Taekwondo Hogu",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "43bb9a952347d64f620326763ce7f64a2efcd80408fde64611fb41829405641a",
+      "currentRules": "Chest. Mid Armor DEF 2 while equipped. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 5,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-041",
+        "name": "Taekwondo Hogu",
+        "file": "redesign/full-library/art/ddb-deq-core-041__art-v2.png",
+        "rawSha256": "2771cdcf587a5cad2a2ec135b392ad2f54e65e05e8b4a26be767e67bca7711e3",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Empty hogu only; no implied human limbs requiring anatomy repair.",
+            "style": "Faceted ivory borders, teal paper padding and tied rust straps fit restrained material geometry.",
+            "alpha": "Open strap loops reveal both backgrounds; dark inner edges belong to physical rear lining, not a cloudy backdrop.",
+            "framing": "Complete shoulder loops, side ties and bottom hem; no cut equipment edge."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/22-DDB-DEQ-CORE-041.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The mouthguard supplies Mid protection and automatically prepares the next Attack when Yell opens. The timing field describes a Mid Kick Hit absent from its rules.",
+      "playChoicesAndCounterplay": "Choose an opener that benefits from the first-strike Power. Opponents can cover the opener with a Defense and attack High or Low against the body protector.",
+      "funAssessment": "Opening with a Kick fits the theme, though the actual bonus accepts any Attack. The contradictory timing hides that flexibility.",
+      "proposedReplacement": {
+        "timing": "Initiate · Equip; at the start of your Yell"
+      },
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "redesign/shared-effects/standard.mjs",
+          "engine/core.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-042",
+      "name": "Three-Ring Binder Cuirass",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "488af44fd9e7ef7d77274d3c2e38e5e14f153c13e8aa2b6cf8ece4a34041ee6e",
+      "currentRules": "Chest. Mid Armor DEF 1 while equipped. When your Defense card Blocks: choose one: look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; or look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+      "currentCost": 6,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-042",
+        "name": "Three-Ring Binder Cuirass",
+        "file": "redesign/full-library/art/ddb-deq-core-042__art-v2.png",
+        "rawSha256": "a64e664c55ff2f2c779e927ff4e3082dd08a0e2942a565bc1cedd3e3e0e7981a",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Empty binder cuirass; no flesh, floating hand or accidental face.",
+            "style": "Navy angular covers, three brass rings, rust straps and ivory sheets match tactile cardstock/local overlap shadows.",
+            "alpha": "Clean silhouette and strap-loop openings on actual light/dark composites; no floor.",
+            "framing": "All three rings, strap curves, tabs, protruding sheets and bottom cover corners are intact."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/23-DDB-DEQ-CORE-042.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The binder rewards a played Defense Block with a choice between Attack and Defense searches. The timing field points to a different sequence.",
+      "playChoicesAndCounterplay": "Choose the missing card type before seeing the three cards. An attacker can bypass Mid padding in another lane, but any Defense-card Block still enables the search.",
+      "funAssessment": "The choice expresses a playstyle, but three decisions on one Block can slow the opponent's turn for little payoff.",
+      "verificationNeeded": "Establish a shared continuation for the type choice before private inspection, optional reveal, chosen bottom ordering and strike resumption. One shared limit must cover the full sequence.",
+      "proposedReplacement": {
+        "timing": "Initiate · Equip; when your Defense card Blocks"
+      },
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/core.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-043",
+      "name": "Traffic Cone Helmet",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "6d8c4a047b0769687b2c60c2661e0147de9e04b83d9c86ed8d5fe46bb01bc885",
+      "currentRules": "Head. High Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is High, give the opponent 1 Wet Floor.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-043",
+        "name": "Traffic Cone Helmet",
+        "file": "redesign/full-library/art/ddb-deq-core-043__art-v2.png",
+        "rawSha256": "ef7b9d2b98ceec3453cd199d085ae8ca58337f0916cd982e9fabb1a473c6358f",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Bob master identity, adult proportions and iris-white eyes persist. Two continuous forearms end in credible inward-facing handle grips; flying spring glove is a mechanical prop.",
+            "style": "Rust cone/gi, folded navy trousers and ivory board preserve angular paper depth and controlled expression.",
+            "alpha": "Light/dark spaces around cone, glove, arrow and legs stay clean; no haze.",
+            "framing": "Full cone tip, glove, curved paper arrow and both shoes fit frame."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/24-DDB-DEQ-CORE-043.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The traffic-control gag fits a High Block giving Wet Floor. The program requires the Block result, while the timing field points to the earlier Reaction Window.",
+      "playChoicesAndCounterplay": "Threaten a follow-up against reduced Character DEF after blocking High. An opponent can heed the cone and use Mid or Low.",
+      "funAssessment": "The lane-redirection joke works in play, with a reward that can matter on the next exchange.",
+      "proposedReplacement": {
+        "rules": "Head. High Armor DEF 1 while equipped. When your Defense card Blocks a High Attack, give the opponent 1 Wet Floor.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a High Attack"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-044",
+      "name": "Trash Can Lid",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "81b00980ea630de1849517ee0ff033e9be4e21fd2ced185992c60b20aac73649",
+      "currentRules": "1 Hand. High / Mid Armor DEF 2 while equipped.",
+      "currentCost": 6,
+      "currentZone": "High / Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-044",
+        "name": "Trash Can Lid",
+        "file": "redesign/full-library/art/ddb-deq-core-044__art-v2.png",
+        "rawSha256": "a898ec1d6a0ff484c30907b0cd4a295446b88150dccbb462ba9feaf5f8383e3d",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Alice retains adult master identity and eyes. Visible hand credibly crumples paper; shield-bearing wrist/hand is mostly hidden behind lid and can remain hidden.",
+            "style": "Gray layered lid ridges and folded ivory/teal gi match muted tactile materials; expression remains restrained.",
+            "alpha": "Clean actual light/dark background around hair, shield and stance; no halo or floor.",
+            "framing": "Full lid, paper wad, hair and both shoes remain intact."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/25-DDB-DEQ-CORE-044.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "A salvaged lid makes a convincing shield. The sidecar supplies passive High/Mid Armor DEF 2. The timing field implies a Yell activation with no supporting ability.",
+      "playChoicesAndCounterplay": "Trade a Hand and a higher buy price for stronger upper-body coverage. Opponents can aim Low or use direct damage.",
+      "funAssessment": "A sturdy defensive upgrade whose simplicity suits the prop.",
+      "proposedReplacement": {
+        "rules": "1 Hand. High / Mid Armor DEF 2 while equipped.",
+        "timing": "Initiate · Equip; passive while equipped"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-045",
+      "name": "Two-Way Mirror Bracer",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4c832ab7a086adc209ba3cdbef95bb963d578cede2417f54a4affc0727fcd3b7",
+      "currentRules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: if the Attack is High, deal 1 direct damage to the opponent.",
+      "currentCost": 6,
+      "currentZone": "High / Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-045",
+        "name": "Two-Way Mirror Bracer",
+        "file": "redesign/full-library/art/ddb-deq-core-045__art-v2.png",
+        "rawSha256": "fa212af1c96aa82051a05813bea01f3e7f61bcd72b28b0d3ac59a3283559fa59",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Alice keeps adult scale and white/iris eyes. Close view shows attached top-edge card pinch and a naturally aligned closed fist emerging from bracer. Hidden pinch thumb is plausible behind card; no reversed thumb or fused extra digit is visible.",
+            "style": "Folded gi, physical glove emblems and silver paper-laminate bracer retain approved paper depth and identity.",
+            "alpha": "Clean light/dark gaps at elbow/cuff and around displayed card; no broad halo.",
+            "framing": "Whole card, bracer, head and shoes; raised wrist is mildly flexed for grip without a dislocated angle."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/26-DDB-DEQ-CORE-045.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The numerical reflection is precisely one direct damage on a High Defense-card Block. The sidecar represents it as HP loss and the timing field misplaces it in the Reaction Window.",
+      "playChoicesAndCounterplay": "Hold a High Defense to punish a predictable attacker. Mid avoids the counter but meets Armor DEF, while Low bypasses both.",
+      "funAssessment": "A satisfying small reversal with a clear lane answer and no need to compute reflected strike damage.",
+      "proposedReplacement": {
+        "rules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks a High Attack, deal 1 direct damage to the opponent.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a High Attack"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-046",
+      "name": "Yoga Mat Cape",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "12ba926f4daef176cc0286c02eacbe490f86923b7d145c64adccdcd7e0cc1cff",
+      "currentRules": "Accessory. High / Low Armor DEF 1 while equipped. When your Defense card Blocks: draw 1 card; then discard 1 card if able. Once per turn.",
+      "currentCost": 6,
+      "currentZone": "High / Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-CORE-046",
+        "name": "Yoga Mat Cape",
+        "file": "redesign/full-library/art/ddb-deq-core-046__art-v2.png",
+        "rawSha256": "677d791da49b839da727f26bcce7ced03f237ca025853b255a681cfb7bc9e40a",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Bob retains adult master identity. Zoom confirms upper card pinch attaches continuously to forearm; lower palm supports tray with visible thumb at near edge and other digits reasonably occluded.",
+            "style": "Rolled teal yoga-mat cape, rust gi and paper trays retain angular tactile materials and localized shadows.",
+            "alpha": "Light/dark air is clean between cape, legs and tray; no haze or floor.",
+            "framing": "Cape roll, rust arrow, transferred rectangular card, both trays and shoes are complete."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/27-DDB-DEQ-CORE-046.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The foam cape lets you draw and then filter your updated hand after the played Defense Blocks. The timing field describes a passive Block.",
+      "playChoicesAndCounterplay": "Block with a Defense card to trade a weak hand card for a better fit. Mid bypasses the Armor DEF, but any Defense-card Block can enable filtering.",
+      "funAssessment": "Discarding after the draw makes the filter meaningful if the opponent's turn can resume cleanly.",
+      "verificationNeeded": "Confirm a shared post-Block continuation can draw, offer the updated hand for a required player-selected discard when possible, and resume the strike queue with the limit spent once.",
+      "proposedReplacement": {
+        "timing": "Initiate · Equip; when your Defense card Blocks"
+      },
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/core.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-001",
+      "name": "Bureaucratic Wall",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3561bff3499056918b8d6a98284795afb89eca7c210257392984361a649c7633",
+      "currentRules": "1 Hand. Mid / Low Armor DEF 1 while equipped. When your Defense card Blocks: give the opponent 1 Stapled, recording this strike's zone.",
+      "currentCost": 6,
+      "currentZone": "Mid / Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-PPR-001",
+        "name": "Bureaucratic Wall",
+        "file": "redesign/full-library/art/ddb-deq-ppr-001__art-v2.png",
+        "rawSha256": "31626f6c4c3eccec27330596ca1084dfc0bfa6d3faf5d56f7ccc712244998110",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Anonymous form preserves blank face and connected limbs. One shield arm is naturally occluded; visible mitten rests on hip with intact wrist.",
+            "style": "Manila clipboard shield, navy border, brass clip and folded ivory form match approved geometry.",
+            "alpha": "Clean actual light/dark air around figure and shield; local slot shadow stays on shield.",
+            "framing": "Entire form, shield clip, small card pocket and projecting paper return are intact."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/28-DDB-DEQ-PPR-001.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The receipt gag fits making an attacker commit to a documented lane. The program records the zone on a Defense-card Block. The timing field incorrectly ties that to a paid Market purchase.",
+      "playChoicesAndCounterplay": "Hold the wall to help block Mid or Low and constrain the next Attack. High bypasses the padding, but a High Defense-card Block can still Staple. Discarding answers the zone restriction.",
+      "funAssessment": "Turning a successful Block into paperwork gives the wall more personality than its Armor DEF alone.",
+      "proposedReplacement": {
+        "rules": "1 Hand. Mid / Low Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, give the opponent 1 Stapled and record that strike's zone.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-002",
+      "name": "Accordion Folder",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b6a79429a13c8a42320028490dc638f9e05dd70e64d6374f0efc847f78f7df26",
+      "currentRules": "1 Hand. Mid Armor DEF 1 while equipped. At the start of your Yell: gain 1 Barrier.",
+      "currentCost": 6,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-PPR-002",
+        "name": "Accordion Folder",
+        "file": "redesign/full-library/art/ddb-deq-ppr-002__art-v2.png",
+        "rawSha256": "d03dd4e1b8f3c4979c1fe5de1a5cdffb7dc1268aac93ec05609a810cace98b32",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Prop only; no hand-like paper accident or face.",
+            "style": "Accordion ivory dividers, rust tabs, navy strap and teal shell preserve angular cardstock folds and local layer shadows.",
+            "alpha": "Clear actual light/dark silhouette; dark divider interiors are material recesses, not background haze.",
+            "framing": "All divider tabs, crumpled side strip and open front pocket are complete."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/29-DDB-DEQ-PPR-002.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The expanding folder makes a fresh Barrier at Yell entry. The timing field wrongly presents that automatic grant as an activation.",
+      "playChoicesAndCounterplay": "Give up a Hand to stage a fresh layer of protection. Attack High or Low to bypass the Armor DEF, or use direct damage to bypass both forms of protection.",
+      "funAssessment": "The physical joke is clear. Its defensive value depends on having the Barrier during the expected combat window.",
+      "proposedReplacement": {
+        "timing": "Initiate · Equip; at the start of your Yell"
+      },
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "redesign/shared-effects/standard.mjs",
+          "engine/core.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-003",
+      "name": "Expense Report Buckler",
+      "type": "Armor",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c693026225c20f00f153de44a611d03cf5f3b5f28f1a7e5e329653f3405cd07f",
+      "currentRules": "1 Hand. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks: heal 1 HP; then gain 1 Focus. Once per turn.",
+      "currentCost": 6,
+      "currentZone": "High / Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEQ-PPR-003",
+        "name": "Expense Report Buckler",
+        "file": "redesign/full-library/art/ddb-deq-ppr-003__art-v2.png",
+        "rawSha256": "3ca5cca341540d110d1bcc8b90fcf130ff95f1cc18b5e98796e42753c07e3caa",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Bob retains adult face/eyes and scale. Visible hand pinches inserted card from attached forearm; supporting shield hand is plausibly hidden, with forearm still visible.",
+            "style": "Rust gi and navy/ivory buckler with physical checklist bands remain tactile and muted.",
+            "alpha": "Clean actual light/dark air through hanging curls and around stance; no cloud or floor.",
+            "framing": "Complete buckler, card, two paper curls, head and shoes."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/30-DDB-DEQ-PPR-003.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A filed Block paying 1 HP and 1 Focus fits the expense-report joke. The program resolves those effects in print order and shares the limit across copies. Only the Armor DEF is limited to High and Mid.",
+      "playChoicesAndCounterplay": "Commit a Hand and use a Defense card when a Block can pay for itself. Low bypasses the padding, and landing a Hit prevents the reimbursement.",
+      "funAssessment": "A satisfying receipt for a successful Defense. A player at full HP still has a reason to file for Focus.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-001",
+      "name": "Carbon Copy Clip",
+      "type": "Gear",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "87e8acddf4b35e3e4cd8e1e1d0556f40e33f40695d0763fc6a91c8a6764d86eb",
+      "currentRules": "Accessory. When equipped: gain 2 Focus; then your next Attack this turn gets +1 Power on its first strike. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 4,
+      "currentZone": "—",
+      "currentArtwork": {
+        "catalogId": "DDB-GEA-CORE-001",
+        "name": "Carbon Copy Clip",
+        "file": "redesign/full-library/art/ddb-gea-core-001__art-v3.png",
+        "rawSha256": "5db2e1f96f3d2cfdd4f14cef0ee9c342c8003d2af49c30d148bd46f11eaf79fe",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Props only; no human anatomy or accidental face.",
+            "style": "Navy angular binder clip, brass handles, carbon sheet and two matching blank ivory sheets retain tactile paper thickness.",
+            "alpha": "Handle apertures and exterior composite cleanly on both themes; local shadows remain between sheets.",
+            "framing": "Complete handles and all sheet corners; current v3 has matching blanks."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/31-DDB-GEA-CORE-001.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Copying a boost on the equip turn fits the clip's identity. The shared compiler maps this rider to onInitiate and the engine dispatches it on equipped cards as Initiate passes to Yell.",
+      "playChoicesAndCounterplay": "Equip before an opener that can exploit both boosts. The opponent can save a compatible Defense for that strike or apply Laminate to cut its first-strike Power.",
+      "funAssessment": "Two copies landing on the same opening strike can sell the joke if players can see the bonus before committing.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "redesign/shared-effects/standard.mjs",
+          "engine/core.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-002",
+      "name": "Belt-Exam Punch Card",
+      "type": "Gear",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "e82bf5896c4a9f6e054f9656f280759603974a2182cbd13819e57cf12f34ba00",
+      "currentRules": "Legs. When your Attack Hits: if this is your first Attack this turn, your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 2,
+      "currentZone": "—",
+      "currentArtwork": {
+        "catalogId": "DDB-GEA-CORE-002",
+        "name": "Belt-Exam Punch Card",
+        "file": "redesign/full-library/art/ddb-gea-core-002__art-v2.png",
+        "rawSha256": "f38f59e713129749410ab703d06ef5f11b01e228b7d5bdcdbdd8c781c989b2c2",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Props only; punch is mechanical, with no fist or face.",
+            "style": "Rust belt, ivory clipped-corner card and brass punch preserve paper/felt texture and geometric edges.",
+            "alpha": "Open belt center, hanging hole and punch holes show clean light/dark background or physical punch recess; no cloud.",
+            "framing": "Entire belt knot, tag, punch, disk and curled scrap remain inside frame."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/32-DDB-GEA-CORE-002.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Punching a hole to earn the next step fits the card. The sidecar checks the first Attack on Hit and places the printed first-strike bonus on the next Attack this turn.",
+      "playChoicesAndCounterplay": "Open in a lane likely to Hit and keep a second Attack to use the bonus. The opponent can Block the opener or force the boosted follow-up into a defended lane.",
+      "funAssessment": "A cheap, interactive combo enabler. The first Attack has to earn the setup.",
+      "verificationNeeded": "For a repeated strike of the first Attack, check whether each Hit queues a boost and whether queued boosts combine. A repeated strike must leave the Attack count unchanged.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-003",
+      "name": "Blue Belt Equipment Trolley",
+      "type": "Gear",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "be2aa275504aa13ae83934057b69d6115b73433cb6ee571527acc93f8d2573eb",
+      "currentRules": "Accessory. When equipped: draw 2 cards; then gain 1 Focus. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 5,
+      "currentZone": "—",
+      "currentArtwork": {
+        "catalogId": "DDB-GEA-CORE-003",
+        "name": "Blue Belt Equipment Trolley",
+        "file": "redesign/full-library/art/ddb-gea-core-003__art-v2.png",
+        "rawSha256": "47ec8ccb716322455b12ab0609f8f8ff47d25296bcb5474d0e7d021f0dfc29fe",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Empty trolley with equipment; no human anatomy.",
+            "style": "Teal/navy layered trays, brass tool and rust handle are tactile and angular. Blue belt is a deliberate equipment accent, with matte fabric texture.",
+            "alpha": "Open trolley frame reveals both backgrounds; no broad platform, haze or false floor.",
+            "framing": "Handle, belt ends, visible wheels and separate folder stack are complete."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/33-DDB-GEA-CORE-003.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The rolling supply cart fits two cards and one Focus on Equip. The shared compiler maps this rider to onInitiate and the engine dispatches it on equipped cards as Initiate passes to Yell.",
+      "playChoicesAndCounterplay": "Choose whether the immediate refill justifies the Accessory slot and purchase. Opponents can defend the expected boosted opener, although the Equip payout is immediate.",
+      "funAssessment": "The cart makes a strong entrance. The automatic continuing benefit may leave few reasons to choose another Accessory at the same price.",
+      "balanceHypothesis": "Compare purchase priority against other Accessories when the equip payout and first-strike bonus arrive in the same turn.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "redesign/shared-effects/standard.mjs",
+          "engine/core.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-004",
+      "name": "Caution-Tape Spool",
+      "type": "Gear",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7802e7437a5ab7e7e2dfd89d21bbf394eb22efa9e68fd6f7b7cd15382e5c0e04",
+      "currentRules": "Feet. When your Defense card Blocks: if the Attack is Low, give the opponent 1 Stapled, recording this strike's zone.",
+      "currentCost": 3,
+      "currentZone": "—",
+      "currentArtwork": {
+        "catalogId": "DDB-GEA-CORE-004",
+        "name": "Caution-Tape Spool",
+        "file": "redesign/full-library/art/ddb-gea-core-004__art-v2.png",
+        "rawSha256": "a736976071f890109dc212b77e9688318b965404742d213875e6c3699f5d3995",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Prop-only empty boot, spool and post; boot contains no limb.",
+            "style": "Ivory/teal boot and navy post use faceted paper edges; yellow paper tape has simple physical curve and restrained shadows.",
+            "alpha": "Clear light/dark air above/below tape and through boot opening; no haze or stage.",
+            "framing": "Complete spool stand, uninterrupted tape, post and boot; margins are adequate."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/34-DDB-GEA-CORE-004.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "Ground-level tape suits trapping an attacker in Low. Both structured representations require a Low Defense-card Block; the timing field incorrectly says Yell activation.",
+      "playChoicesAndCounterplay": "Use the Feet slot and hold a Low Defense to threaten the restriction. Attack High or Mid, or discard if a later Attack needs another legal zone.",
+      "funAssessment": "A compact lane trap that gives up passive Armor DEF in exchange for the restriction.",
+      "proposedReplacement": {
+        "rules": "Feet. When your Defense card Blocks a Low Attack, give the opponent 1 Stapled and record Low.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a Low Attack"
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-005",
+      "name": "Clip-On Tempo Meter",
+      "type": "Gear",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "841ee39745c44f8bb592c90ef1899c56949600cf59defc36f432968794c90d66",
+      "currentRules": "Chest. At the start of your Yell: your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 3,
+      "currentZone": "—",
+      "currentArtwork": {
+        "catalogId": "DDB-GEA-CORE-005",
+        "name": "Clip-On Tempo Meter",
+        "file": "redesign/full-library/art/ddb-gea-core-005__art-v2.png",
+        "rawSha256": "e09e3d1783919ed062c62ca44591e4511f8b9ae417b6620bc5070864b8510cc7",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-01.json",
+          "findings": {
+            "anatomy": "Empty belt and mechanical meter; no wearer, hand or face.",
+            "style": "Teal trapezoid housing, rust face, brass pointer and ivory paper belt retain geometric cardstock language.",
+            "alpha": "Clean actual light/dark spaces around belt and outgoing sheet; shadows stay in meter/slot recesses.",
+            "framing": "Full belt knot, pointer and two distinct paper slots/sheets; no clipped side attachment."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/35-DDB-GEA-CORE-005.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The meter's punchline fits measuring an opener's follow-through. The shared compiler maps this rider to onInitiate and the engine dispatches it on equipped cards as Initiate passes to Yell.",
+      "playChoicesAndCounterplay": "Use the Chest slot to improve the opener instead of padding a lane. An opponent can save a Defense for that opener or pressure the fighter's reduced armor coverage.",
+      "funAssessment": "A readable offensive investment if the player can tell which Attack will spend the bonus.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "redesign/shared-effects/standard.mjs",
+          "engine/core.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    }
+  ]
+}

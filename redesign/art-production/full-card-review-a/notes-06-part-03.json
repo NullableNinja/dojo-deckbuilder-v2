@@ -1,0 +1,90 @@
+[
+  {
+    "catalogId": "DDB-DEF-CORE-028",
+    "verdict": "retain",
+    "reason": "A desperate High cover fits the outburst and cheap comeback niche. The shared half-HP check adds +3 Guard at declaration, as printed.",
+    "playChoicesAndCounterplay": "Hold it for Guard 4 near defeat or spend it earlier at Guard 1. An informed attacker can switch lanes once the threshold is active.",
+    "funAssessment": "The jump in protection makes the panic button memorable."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-029",
+    "verdict": "retain",
+    "reason": "A successful Block trades a chosen hand card for Rush Order when possible. The Rush payout remains independently helpful with an empty hand.",
+    "playChoicesAndCounterplay": "Use it when a card is expendable or the hand is already empty. The attacker can avoid Low or force damage through the Block.",
+    "funAssessment": "A fair exchange when a fresh Rush Order draw is useful. Forced discard feels poor when an active token has already drawn.",
+    "verificationNeeded": "Confirm a shared post-Block hand selector that waits for the defender, skips the discard with an empty hand, then applies Rush Order while preserving the consumed-draw latch.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/core.mjs",
+        "engine/effect-program.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-030",
+    "verdict": "retain",
+    "reason": "A sharply worded outbound reply fits one Paper Cut. The High Block program delivers exactly that simple deterrent.",
+    "playChoicesAndCounterplay": "Catch a cheaper High opener before the opponent plays another Attack. They can lead in another zone or stop committing Attack cards after the Block.",
+    "funAssessment": "A small, easy-to-understand consequence that suits a common."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-031",
+    "verdict": "retain",
+    "reason": "The receipt leaves one crease in the attacker’s argument. The program awards one Crumpled for any successful High Block, matching the print’s lack of a physical-tag gate.",
+    "playChoicesAndCounterplay": "Block High when you have a realistic follow-up Hit. The attacker can avoid the zone or fully mitigate your later strike to deny the payoff.",
+    "funAssessment": "An approachable introduction to turning defense into setup."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-032",
+    "verdict": "retain",
+    "reason": "A rejection stamp fits Denied. Any-zone Guard 1 makes it flexible, while the program correctly requires a Block and applies a single token.",
+    "playChoicesAndCounterplay": "Find a weak strike your other mitigation can fully stop. The attacker can force a Hit, spend a lower-priority gain to consume Denied, or rely on bonus Focus.",
+    "funAssessment": "A small paperwork penalty with enough flexibility to find a target.",
+    "verificationNeeded": "Check that Denied does not retroactively alter the triggering Attack’s printed Focus if that gain has already resolved."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-033",
+    "verdict": "retain",
+    "reason": "The violent refund maps cleanly to one direct HP loss. The program pays it only on Block, and the rare hook is reliable Any-zone Guard 4.",
+    "playChoicesAndCounterplay": "Hold it for a strike worth fully stopping, especially when the refund threatens a KO. The attacker can bait it, exceed available protection, or use direct damage.",
+    "funAssessment": "A premium defensive moment with a modest, legible counter."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-034",
+    "verdict": "retain",
+    "reason": "The receipt stamp explains one Ink Blot on a Block. The program and print agree, and Any-zone coverage trades stack count for reliability versus Duplicate-Receipt Parry.",
+    "playChoicesAndCounterplay": "Use it where Guard 2 plus other mitigation reaches a Block. The attacker can commit more Power or clear the Ink Blot before Honor.",
+    "funAssessment": "A flexible poison-defense option with a clear draft tradeoff."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-035",
+    "verdict": "retain",
+    "reason": "Recovering a discarded Kata after a High exchange gives training cards a patient second life. The conditional pool makes this a deliberate buy.",
+    "playChoicesAndCounterplay": "Use it to bring back the Kata that sets up your next turn. The opponent can avoid High or attack before a valuable Kata reaches the discard.",
+    "funAssessment": "Recalling the right setup piece feels clever. A default pick can miss the intended line.",
+    "verificationNeeded": "Confirm the shared post-strike discard selector filters for Kata, gives the defender the choice, and handles an empty pool without stalling or spending any additional play.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/core.mjs",
+        "engine/effect-program.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-036",
+    "verdict": "retain",
+    "reason": "Rolling the appointment forward fits a small reprieve. The program heals 1 on Block with the printed shared turn limit.",
+    "playChoicesAndCounterplay": "Use its broad coverage on a blockable strike when missing HP. The attacker can push through the mitigation or pressure with direct damage.",
+    "funAssessment": "Quiet recovery earns its place through flexible coverage and low rules overhead."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-037",
+    "verdict": "retain",
+    "reason": "Releasing the safety strap gets you off the spill and into a brace. The program samples your Wet Floor once, removes it, then adds +2 Guard for the same strike.",
+    "playChoicesAndCounterplay": "Save it for a Low strike while affected. The attacker can hit another zone or make the Low strike strong enough to exceed the restored protection.",
+    "funAssessment": "A satisfying answer to a visible setup, with a weak dry baseline.",
+    "verificationNeeded": "Confirm removal precedes the current strike’s Character DEF calculation and leaves initiative and Tempo unchanged."
+  }
+]

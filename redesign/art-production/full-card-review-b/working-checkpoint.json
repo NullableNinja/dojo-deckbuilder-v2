@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-07T23:10:10.465366+00:00",
-  "status": "Priority 15 art rechecks complete; continue semantic review from saved individual notes",
+  "updatedAt": "2026-12-08T00:01:38.115638+00:00",
+  "status": "Stopped at user request after saving all individual assessments. New replacement validation remains pending.",
   "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
-  "completedSemanticAssessments": 350,
+  "completedSemanticAssessments": 646,
   "completedBatches": [
     1,
     2,
@@ -10,12 +10,18 @@
     4,
     5,
     6,
-    7
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
   ],
   "coverage": "coverage.json",
-  "firstUnfinishedBatch": 8,
-  "nextOrdinal": 351,
-  "nextCatalogId": "DDB-GEA-CORE-006",
+  "firstUnfinishedBatch": null,
+  "nextOrdinal": null,
+  "nextCatalogId": null,
   "previousReportsPreserved": true,
   "reviewerAFindingsRead": false,
   "priorityImageReport": "../reviews/new-cards-02/qa-priority-15-current-results.json",
@@ -25,5 +31,249 @@
     "pass": 15,
     "hold": 0,
     "pending": 0
-  }
+  },
+  "worktree": "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7",
+  "remainingSemanticAssessments": 0,
+  "originalReportSha256": {
+    "batch-01-results.json": "00f13420a9bccf9812f883fa6732444d3866b8485c96211547822fa18b0607fd",
+    "batch-02-results.json": "e3d35fdcbdda6ad1cd5019c3256690ffe9d0884c241eb58840897be48e9af0f7",
+    "batch-03-results.json": "43ffd04514903a4073170fcb64de9d5c92c5e137b74a25968b78067f0839ac8e",
+    "batch-04-results.json": "077ae62a21c43c96663e073b2bb392527911aa3fc4f744dbfa4978c542d509a1",
+    "batch-05-results.json": "ec8079564c9922f6ef33f380e10288ce410a219683e6495748366b9aa2758aa4",
+    "batch-06-results.json": "315dde04ed4130f53410334bfa1cf5f6d994ed7ea434d5b0e5f4bc4c14d96ae5",
+    "batch-07-results.json": "7093919f69fe7aa09ef3178a65fb8f0abb650890f1c3d027b0acb7f76857bf1b"
+  },
+  "originalProposalCountsByBatch": {
+    "batch-01": 2,
+    "batch-02": 4,
+    "batch-03": 1,
+    "batch-04": 6,
+    "batch-05": 1,
+    "batch-06": 3,
+    "batch-07": 1
+  },
+  "newBatches": [
+    {
+      "batch": 8,
+      "results": "batch-08-results.json",
+      "scope": {
+        "firstOrdinal": 351,
+        "lastOrdinal": 400,
+        "count": 50
+      },
+      "designVerdicts": {
+        "keep": 44,
+        "retune": 2,
+        "remake": 1,
+        "clarify": 3
+      },
+      "candidateFiles": [
+        "batch-08-proposal-specs.json"
+      ],
+      "candidateCountsByKind": {
+        "mechanical": 1,
+        "text-clarification": 3
+      },
+      "candidateIds": [
+        "B08-011",
+        "B08-013",
+        "B08-020",
+        "B08-022"
+      ],
+      "newValidationPasses": 0
+    },
+    {
+      "batch": 9,
+      "results": "batch-09-results.json",
+      "scope": {
+        "firstOrdinal": 401,
+        "lastOrdinal": 450,
+        "count": 50
+      },
+      "designVerdicts": {
+        "keep": 25,
+        "clarify": 10,
+        "unresolved": 13,
+        "retune": 2
+      },
+      "candidateFiles": [
+        "batch-09-proposal-specs-part2.json",
+        "batch-09-proposal-specs.json"
+      ],
+      "candidateCountsByKind": {
+        "text-clarification": 10,
+        "mechanical": 2
+      },
+      "candidateIds": [
+        "B09-CORE-056",
+        "B09-PPR-002",
+        "B09-PPR-004",
+        "B09-PPR-006",
+        "B09-031",
+        "B09-035",
+        "B09-039",
+        "B09-045",
+        "B09-046",
+        "B09-049",
+        "B09-050",
+        "B09-052"
+      ],
+      "newValidationPasses": 0
+    },
+    {
+      "batch": 10,
+      "results": "batch-10-results.json",
+      "scope": {
+        "firstOrdinal": 451,
+        "lastOrdinal": 500,
+        "count": 50
+      },
+      "designVerdicts": {
+        "clarify": 7,
+        "keep": 13,
+        "unresolved": 30
+      },
+      "candidateFiles": [
+        "batch-10-proposal-specs-part2.json",
+        "batch-10-proposal-specs.json"
+      ],
+      "candidateCountsByKind": {
+        "text-clarification": 7
+      },
+      "candidateIds": [
+        "B10-CORE-046",
+        "B10-CORE-053",
+        "B10-PPR-002",
+        "B10-012",
+        "B10-013",
+        "B10-017",
+        "B10-019"
+      ],
+      "newValidationPasses": 0
+    },
+    {
+      "batch": 11,
+      "results": "batch-11-results.json",
+      "scope": {
+        "firstOrdinal": 501,
+        "lastOrdinal": 550,
+        "count": 50
+      },
+      "designVerdicts": {
+        "keep": 36,
+        "clarify": 5,
+        "unresolved": 7,
+        "retune": 2
+      },
+      "candidateFiles": [
+        "batch-11-proposal-specs-part2.json",
+        "batch-11-proposal-specs.json"
+      ],
+      "candidateCountsByKind": {
+        "text-clarification": 5
+      },
+      "candidateIds": [
+        "B11-022",
+        "B11-024",
+        "B11-007",
+        "B11-003",
+        "B11-002"
+      ],
+      "newValidationPasses": 0
+    },
+    {
+      "batch": 12,
+      "results": "batch-12-results.json",
+      "scope": {
+        "firstOrdinal": 551,
+        "lastOrdinal": 600,
+        "count": 50
+      },
+      "designVerdicts": {
+        "retune": 5,
+        "keep": 33,
+        "unresolved": 7,
+        "clarify": 5
+      },
+      "candidateFiles": [
+        "batch-12-proposal-specs-part2.json",
+        "batch-12-proposal-specs.json"
+      ],
+      "candidateCountsByKind": {
+        "mechanical": 4,
+        "text-clarification": 5
+      },
+      "candidateIds": [
+        "B12-CORE-055",
+        "B12-PPR-003",
+        "B12-CORE-004",
+        "B12-CORE-005",
+        "B12-CORE-010",
+        "B12-CORE-011",
+        "B12-030",
+        "B12-046",
+        "B12-050"
+      ],
+      "newValidationPasses": 0
+    },
+    {
+      "batch": 13,
+      "results": "batch-13-results.json",
+      "scope": {
+        "firstOrdinal": 601,
+        "lastOrdinal": 646,
+        "count": 46
+      },
+      "designVerdicts": {
+        "keep": 33,
+        "retune": 4,
+        "unresolved": 5,
+        "clarify": 4
+      },
+      "candidateFiles": [
+        "batch-13-proposal-specs-part2.json",
+        "batch-13-proposal-specs.json"
+      ],
+      "candidateCountsByKind": {
+        "mechanical": 3,
+        "text-clarification": 4
+      },
+      "candidateIds": [
+        "B13-052",
+        "B13-053",
+        "B13-059",
+        "B13-061",
+        "B13-019",
+        "B13-031",
+        "B13-033"
+      ],
+      "newValidationPasses": 0
+    }
+  ],
+  "newDesignVerdicts": {
+    "keep": 184,
+    "retune": 15,
+    "remake": 1,
+    "clarify": 34,
+    "unresolved": 62
+  },
+  "newReplacementCandidates": 44,
+  "newCandidateCountsByKind": {
+    "mechanical": 10,
+    "text-clarification": 34
+  },
+  "newReplacementValidationPasses": 0,
+  "newReplacementValidationFailures": 0,
+  "newReplacementValidationPending": 44,
+  "newVisualReviewsThisTurn": 0,
+  "validationState": "Attempted read-only validation against the b8 publication checkout. HEAD matched, but its working tree lacks redesign/shared-effects/standard.mjs, so Node could not import the compiler and the proposed program checks did not execute. No candidate was counted as a pass or failure.",
+  "remainingWork": [
+    "Verify new candidate wording against the pinned engine. Materialize warranted exact replacement model, Edition card and effect program files in review B. Keep drafts distinguished from passes.",
+    "Use the b8a7de7 Git objects for the engine and compiler when the sparse publication checkout lacks files. Do not substitute the art branch or alter either checkout.",
+    "Verify handSizeAtDeclaration semantics. The pinned engine condition currently counts host.cards(actorId, hand) while excluding run.sourceId. It does not itself read a saved snapshot. Recheck B11-022 and the declaration wording in B09 and B11 before accepting it.",
+    "Resolve strict duplicates by keeping at least one existing baseline. Tripod Staff and Coat-Hook Swords have candidates for the same overlap, as do Expired Protein Shake and Sizzling Spinach. Check price, art premise and cross-card consequences before keeping both drafts.",
+    "Check if-able discard with 0, 1, 2 and extra cards, optional and required choices, multi-player target selection, effect order, and the open Location runtime questions recorded in the individual assessments. Behavioral, fun and balance tests for the new proposals are outstanding."
+  ],
+  "committed": false,
+  "deployed": false
 }

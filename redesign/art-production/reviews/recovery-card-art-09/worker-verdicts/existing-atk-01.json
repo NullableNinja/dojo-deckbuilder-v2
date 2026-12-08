@@ -1,0 +1,59 @@
+{
+  "reviews": [
+    {
+      "reviewKey": "DDB-ATK-CORE-067--9fdb0b18e067",
+      "result": "hold",
+      "finding": "Bob’s side kick lifts one cream armor page on the paper dummy, and the panel behind it stays seated. The navy proof shows a small translucent curl tucked under the dummy’s neck clip. It reads as a corner of the lifted page, so the clear sealing sheet called for above the dummy is missing as a distinct cue. The folded layers, crisp impact wedges, and local shadows read on both backgrounds, with both silhouettes fully in frame.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-ATK-CORE-067--9fdb0b18e067-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-ATK-CORE-069--c5ce0c2ca05b",
+      "result": "pass",
+      "finding": "Bob’s raised fist closes around the staple lifter, and two crisp paper arcs lead from its open jaws toward the single airborne staple. The cuff and gripping fingers read clearly, and the clip-mounted paper dummy stays fully in frame. Matte cloth folds, stacked head sheets, and localized shoe and base shadows hold up on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-ATK-CORE-069--c5ce0c2ca05b-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-ATK-CORE-070--5a4ee675f64f",
+      "result": "hold",
+      "finding": "Alice has three visible arms. One rises into the teal padded elbow, a second bends into a fist at her chest, and a third emerges from the ivory flap at her waist to feed the blank slip into the box. Bob’s open guard and token pinch read clearly against the curved paper barrier. Both cast designs and the matte paper folds match the references, and both backgrounds preserve the full silhouettes with localized ground shadows.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-ATK-CORE-070--5a4ee675f64f-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-ATK-PPR-002--63b439e139de",
+      "result": "hold",
+      "finding": "Bob’s fingers visibly pinch the clear rim, but the clear piece reads as a wide pouch around the dummy’s lower accordion torso and binder clip. Most of the post remains exposed below it, so the authored leg sleeve does not read. Bob’s extended shoe, the curled blue spill, the folded receipt, and the open freezer are distinct. The matte folded cast and props stay fully in frame on both backgrounds.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-ATK-PPR-002--63b439e139de-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-ATK-PPR-004--0df0e6742c7e",
+      "result": "hold",
+      "finding": "Bob’s open palm presses a blank envelope flat against the folder Alice braces with both hands. The tray at their feet contains a crumpled sheet and a stamp, with no blank rejection slip entering it or lying beside the earlier form. Both cast designs and the matte paper layers read clearly, and the overlapping hands, folder, and tray remain distinct on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-ATK-PPR-004--0df0e6742c7e-light.png",
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-ATK-PPR-004--0df0e6742c7e-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-ATK-PPR-006--b7b19675fc50",
+      "result": "pass",
+      "finding": "Bob plants one foot and sweeps the other along the blue paper spill beside the dummy’s base. The raised hand wraps over the tilted sign’s handle, and its warning pictogram is legible. Crisp paper sweep arcs separate the moving shoe from the spill, while the layered clothing and accordion dummy retain their matte texture and local shadows on both backgrounds. The cast, sign, and motion accents fit within the frame.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-ATK-PPR-006--b7b19675fc50-light.png"
+      ]
+    }
+  ]
+}

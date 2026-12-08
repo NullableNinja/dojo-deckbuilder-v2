@@ -20,8 +20,8 @@
       "mechanical compatibility and shared primitives"
     ]
   },
-  "status": "review-in-progress",
-  "semanticReviewsCompleted": 350,
+  "status": "first-pass-individual-review-complete",
+  "semanticReviewsCompleted": 646,
   "verifiedSnapshot": {
     "manifest": "redesign/art-production/review-inputs/manifest.json",
     "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",

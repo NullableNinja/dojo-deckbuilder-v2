@@ -1,0 +1,103 @@
+{
+  "id": "ILL-DUMMY--head-nod",
+  "actor": "dummy",
+  "pose": "head-nod",
+  "name": "Head-stack nod",
+  "index": 18,
+  "file": "dummy--head-nod-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/dummy--head-nod-v1.png",
+  "sourceReference": "app/assets/forge/actors/dummy/ready.png",
+  "references": [
+    "app/assets/forge/actors/dummy/ready.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE independent reusable Paper-Fu Card Forge transparent static pose, NOT a scene, card, sprite sheet or animation strip. Change only pose from supplied approved actor PNG; retain EXACT adult head/body scale, face/costume identity and faceted layered cardstock/felt material. Crisp angular Material geometry, restrained grain, muted ivory/slate-teal/rust/navy, heavy LOCAL fold/contact shadows. No chibi, toy/plastic, rounded doll redesign. Match slight three-quarter right-facing camera unless pose says otherwise. EXACTLY ONE actor only, complete connected silhouette. Genuine alpha-zero background, no atmospheric bloom, checker patterns, stage, ground or floor shadow, scenery, text/UI, labels, watermark, impact symbols, speed marks or duplicate limbs/figures. No weapons or separate props. Frame: landscape 4:3, requested1536x1152 canvas; keep natural body units of current Forge PNG. Upright height about1000px, standing soles near y1080; crouched/seated/fallen poses stay naturally shorter at SAME body scale, never enlarge heads. Center horizontally with generous clear margins, all hair/hands/feet or dummy base inside. Parent standard exporter preserves/contains full raw without cropping/upscaling on1536x1152 and derives alpha-bound bottom-center anchor. DUMMY LOCK: inanimate target ONLY, never attacking. Square cream sheet-stack head with EXACTLY TWO ROUND punched dark eyes and ONE BENT RED PAPER STRIP mouth, original brass clips, manila accordion torso, charcoal post/red collar and original square base. No human arms/legs/hands/feet, fists, weapons, costume/belt or new supports. All original parts attached; no flying debris, detached sheets, attackers or impact graphics. Change only specified passive reaction/deformation. Identity: Blank cream form-stack head with punched-paper eyes and a folded mouth, manila accordion torso, brass binder clips, charcoal post and square base; no arms, legs, costume or belt. NEW POSE: Square paper-stack head tips forward at its binder-clip connection as a localized hinge reaction; torso/post remain upright. Keep both punched eyes and red bent strip visible in three-quarter view. Keep this pose visually distinct from existing bent-forward. Head-only hinge instead of whole dummy bow. Leave real transparent clearance even above hair and beneath soles or base, about 2–4 percent of canvas. Match the unchanged paper face features and original clips, collar, post and base geometry. Make the specified deformation unmistakable at thumbnail size.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "bent-forward"
+  ],
+  "dedupDifference": "Head-only hinge instead of whole dummy bow.",
+  "version": 1,
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252e2-204e-73a0-b11d-f64ad838df51\\exec-3b4c46ae-168b-4262-89fe-5e5254f7977f.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/dummy/ready.png"
+    ]
+  },
+  "generator": "included built-in image_gen, one independent call per pose",
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None",
+  "createdAt": "2026-12-08T00:00:41.299714+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaCornerValues": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rawSha256": "5037fd1beecb9e97d36732d899357f2d009f34b2f3104e1c4614f4a0550a6ba3",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "nativeVisibleAlphaBounds": [
+      458,
+      24,
+      902,
+      1076
+    ],
+    "nativeMargins": {
+      "left": 458,
+      "top": 24,
+      "right": 546,
+      "bottom": 10
+    },
+    "sourceEdgeAttention": false,
+    "technicalFlags": []
+  },
+  "reviewProofs": {
+    "light": "redesign/art-production/forge-poses-25/proofs/dummy--head-nod-v1--5037fd1beecb-light.png",
+    "dark": "redesign/art-production/forge-poses-25/proofs/dummy--head-nod-v1--5037fd1beecb-dark.png",
+    "pair": "redesign/art-production/forge-poses-25/proofs/dummy--head-nod-v1--5037fd1beecb-pair.png"
+  },
+  "proposedRegistration": {
+    "exportCanvas": [
+      1536,
+      1152
+    ],
+    "fullSourceContainScale": 1,
+    "centerOffset": [
+      44,
+      33
+    ],
+    "expectedVisibleAlphaBounds": [
+      502,
+      57,
+      946,
+      1109
+    ],
+    "visibleAlphaThreshold": 16,
+    "bottomCenterAnchor": {
+      "x": 0.471354,
+      "y": 0.962674
+    },
+    "exportPending": true
+  }
+}

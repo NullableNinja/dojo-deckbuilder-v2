@@ -1,0 +1,87 @@
+[
+  {
+    "catalogId": "DDB-KAT-CORE-020",
+    "verdict": "clarify",
+    "reason": "The folded manual both slows the opponent and finds a Defense. Print and program agree. R26 requires the existing Laminate Katas to tell players that a later Hit can tear Laminate before it weakens an incoming Attack.",
+    "playChoicesAndCounterplay": "Play after your last Attack to preserve the defensive tax, or before an Attack if the tear bonus is more valuable. The opponent can spend Laminate on a low-priority legal Attack.",
+    "funAssessment": "An interesting choice between safety and damage once players can see the timing tradeoff.",
+    "proposedReplacement": {
+      "rules": "As you play this, give the opponent 1 Laminate. Then look at up to 3 top cards of your deck without reshuffling. You may reveal 1 Defense from them and put it in your hand. Put the rest on the bottom in your choice of order. Once per turn.",
+      "ruling": "Play after your last Attack to leave Laminate in place for the opponent's next Attack. An actual Hit can tear it first. The reapplication lock and normal expiry still apply."
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-021",
+    "verdict": "retain",
+    "reason": "Expedited paperwork translates to a queued card and a stronger swing. Both effects match the program and share the turn limit required for Rush Order.",
+    "playChoicesAndCounterplay": "Time it when a Rush Order can queue and there is a worthwhile Attack left to play. The opponent can defend that strike and strip Rush Order if they have a cleanser.",
+    "funAssessment": "A direct tempo choice that trades the extra utility of other Rush Order Katas for +2 Power."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-022",
+    "verdict": "clarify",
+    "reason": "Removing a card to crease the opponent fits the filing joke. The sidecar applies Crumpled independently of the ifAble discard, which the printed sequence can make sound like a cost.",
+    "playChoicesAndCounterplay": "Choose which card to discard or play it as your last card to avoid losing one. The opponent can try to prevent all pre-Barrier damage or absorb the strike fully to avoid an actual Hit.",
+    "funAssessment": "A small timing puzzle with a visible payoff. The empty-hand line is clearer when stated outright.",
+    "proposedReplacement": {
+      "rules": "As you play this, discard 1 card of your choice from your hand if able. Then give the opponent 1 Crumpled, even if you could not discard.",
+      "pricingException": "The mandatory discard is provisionally priced at 0 Focus. It gives no discount to the independent Crumpled application."
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-023",
+    "verdict": "retain",
+    "reason": "Three scheduled Attacks earning a budget escalation makes the agenda joke work. The program counts actual Attack-card plays rather than strikes and applies the shared limit to draw and Focus together.",
+    "playChoicesAndCounterplay": "Build for long chains and decide whether to commit three Attacks before refilling. Blocks can blunt damage and resource gains from Hits, but a blocked Attack still counts if it was legally played.",
+    "funAssessment": "A satisfying combo milestone with real dead-hand risk.",
+    "verificationNeeded": "In seeded trials, verify that three separate Attack cards unlock it, repeated strikes do not increment the counter, and Yell still allows the Kata after the third Attack."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-024",
+    "verdict": "retain",
+    "reason": "Enclosing the threatened punch as paperwork fits the crease and prepared Power. The program applies Crumpled before combat and loads +1 onto the next Attack.",
+    "playChoicesAndCounterplay": "Play before a strike likely to deal some damage after Guard. The opponent can fully stop damage or use enough Barrier to prevent an actual Hit and preserve Crumpled.",
+    "funAssessment": "A brisk telegraph-and-payoff common. It earns both riders most clearly when followed by a well-chosen strike."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-025",
+    "verdict": "clarify",
+    "reason": "Opening the drawer for one useful Attack suits a nearly empty hand. The search and Power match the program. The supplied weakness counts other cards, while print leaves whether this Kata counts ambiguous.",
+    "playChoicesAndCounterplay": "Play down to the threshold while preserving a backup Attack if possible. A revealed Attack gives the opponent information for their Defense.",
+    "funAssessment": "A good late-hand recovery tool. The search can miss and the independent +1 can still help a held Attack.",
+    "proposedReplacement": {
+      "rules": "As you play this, if you have 2 or fewer other cards in hand, look at up to 3 top cards of your deck without reshuffling. You may reveal 1 Attack from them and put it in your hand. Put the rest on the bottom in your choice of order. Then your next Attack this turn gets +1 Power on its first strike. Once per turn."
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-026",
+    "verdict": "retain",
+    "reason": "A zoning permit that picks High or Low is a clear use of Stapled. The program chooses the recorded zone on play and uses the shared status's existing declaration restriction.",
+    "playChoicesAndCounterplay": "Name the lane least useful to the opponent. They can discard a card, use a legal Attack in the recorded lane or wait out the token.",
+    "funAssessment": "A small prediction game with an affordable escape. The fixed pair gives the card a recognizable identity."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-027",
+    "verdict": "retain",
+    "reason": "Retirement from fighting as a chance to patch up fits the theme. Both data forms clear up to the Paper Cut cap and heal 2 HP under a single turn limit.",
+    "playChoicesAndCounterplay": "Use before declaring Attacks when cuts would exact the largest toll, ideally while missing at least 2 HP. The opponent can reapply cuts after the cleanse or pressure through other statuses.",
+    "funAssessment": "A satisfying answer to a full stack of cuts. Paying 4 in acquisition for a modest heal alone keeps it specialized."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-028",
+    "verdict": "clarify",
+    "reason": "An almost empty in-tray fits the delayed delivery and last push. The program gates both benefits together. The supplied weakness makes explicit that the threshold counts other cards.",
+    "playChoicesAndCounterplay": "Spend down to two other cards while retaining an Attack that can use +1. The opponent can defend the follow-up or cancel the queued draw by removing Rush Order.",
+    "funAssessment": "It rewards waiting without asking you to empty your hand completely. It remains the low-hand Power option alongside the proposed Focus-paying Last Customer Meditation.",
+    "proposedReplacement": {
+      "rules": "As you play this, if you have 2 or fewer other cards in hand, gain 1 Rush Order, then your next Attack this turn gets +1 Power on its first strike. Once per turn."
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-029",
+    "verdict": "retain",
+    "reason": "Filing most of the sky downstairs suits looking through a few cards and bottoming the remainder. The program independently applies Wet Floor after the optional Defense search under a shared turn limit.",
+    "playChoicesAndCounterplay": "Find a Defense for a likely incoming lane or leave it and exploit the Character DEF penalty now. The opponent sees the selected Defense and can choose another lane, cleanse Wet Floor or rely on Armor and Guard.",
+    "funAssessment": "The reveal makes the defensive preparation interactive. Wet Floor preserves a useful board effect when the search misses."
+  }
+]

@@ -1,0 +1,278 @@
+{
+  "checkpointAt": "2026-12-08T00:01:19.466Z",
+  "requestedState": "Stopped for user handoff. Preserve every existing output and all source files.",
+  "worktree": "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7",
+  "reviewer": "A",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "inputManifest": "../review-inputs/manifest.json",
+  "independentOfReviewB": true,
+  "scope": 646,
+  "finalized": {
+    "batches": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08"
+    ],
+    "count": 400,
+    "firstCatalogId": "DDB-ATK-CORE-001",
+    "lastCatalogId": "DDB-KAT-CORE-029",
+    "counts": {
+      "retain": 302,
+      "remake": 3,
+      "clarify": 63,
+      "scope-flag": 32
+    },
+    "replacementCandidates": 66,
+    "ledger": "reviewed-id-ledger.json",
+    "batch01FileSha256": "4bfd28264c691f5e4b12ade3934e06695e580a3a0283435b40630d953bd354ad",
+    "originalLedgerEntriesPreserved": 50
+  },
+  "pending": {
+    "count": 246,
+    "firstCatalogId": "DDB-KAT-CORE-030",
+    "lastCatalogId": "DDB-CON-CORE-062",
+    "counts": {
+      "retain": 131,
+      "clarify": 43,
+      "scope-flag": 65,
+      "remake": 7
+    },
+    "candidateProposalsBeforeReconciliation": 50,
+    "queueFile": "remaining-queue.json",
+    "withoutIndividualNotes": 0,
+    "batches": [
+      {
+        "batch": "09",
+        "files": [
+          "returned-review-notes-09.json"
+        ],
+        "count": 50,
+        "firstCatalogId": "DDB-KAT-CORE-030",
+        "lastCatalogId": "DDB-LOC-CORE-011",
+        "counts": {
+          "retain": 21,
+          "clarify": 18,
+          "scope-flag": 11
+        },
+        "state": "Returned and saved. Runtime and proposal reconciliation pending."
+      },
+      {
+        "batch": "10",
+        "files": [
+          "returned-review-notes-10.json"
+        ],
+        "count": 50,
+        "firstCatalogId": "DDB-LOC-CORE-012",
+        "lastCatalogId": "DDB-RIT-CORE-005",
+        "counts": {
+          "scope-flag": 45,
+          "retain": 2,
+          "clarify": 3
+        },
+        "state": "Returned and saved. Runtime and proposal reconciliation pending."
+      },
+      {
+        "batch": "11",
+        "files": [
+          "returned-review-notes-11.json"
+        ],
+        "count": 50,
+        "firstCatalogId": "DDB-RIT-CORE-006",
+        "lastCatalogId": "DDB-WPN-CORE-029",
+        "counts": {
+          "clarify": 7,
+          "retain": 36,
+          "scope-flag": 6,
+          "remake": 1
+        },
+        "state": "Returned and saved. Runtime and proposal reconciliation pending."
+      },
+      {
+        "batch": "12",
+        "files": [
+          "returned-review-notes-12.json"
+        ],
+        "count": 50,
+        "firstCatalogId": "DDB-WPN-CORE-030",
+        "lastCatalogId": "DDB-CON-CORE-011",
+        "counts": {
+          "retain": 39,
+          "scope-flag": 3,
+          "remake": 3,
+          "clarify": 5
+        },
+        "state": "Returned and saved. Runtime and proposal reconciliation pending."
+      },
+      {
+        "batch": "13",
+        "files": [
+          "selection-snapshot-13.json",
+          "notes-13-part-01.json",
+          "notes-13-part-02.json",
+          "notes-13-part-03.json",
+          "notes-13-part-04.json",
+          "notes-13-part-05.json"
+        ],
+        "count": 46,
+        "firstCatalogId": "DDB-CON-CORE-012",
+        "lastCatalogId": "DDB-CON-CORE-062",
+        "counts": {
+          "clarify": 10,
+          "retain": 33,
+          "remake": 3
+        },
+        "state": "Individual notes complete. Three replacement programs compiled and priced. Final report and ledger entry pending in source order."
+      }
+    ]
+  },
+  "runtimeInspectionAlreadyCompleted": {
+    "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+    "source": "engine/effect-program.mjs",
+    "shapeFindings": {
+      "DDB-LOC-CORE-003": [
+        "piercing option component, scope, firstOpportunity, window, requireCurrentLocation"
+      ],
+      "DDB-LOC-CORE-005": [
+        "condition attackHadFlowAtPlay",
+        "condition attackHasFlowAtPlay",
+        "modifyAttackPower option firstOpportunity, requireCurrentLocation"
+      ],
+      "DDB-LOC-CORE-011": [
+        "condition attackZoneEqualsBinding",
+        "piercing option component, scope, firstOpportunity, requireCurrentLocation",
+        "resolver location.v3.collectSceneValues",
+        "resolver location.v3.simultaneousZoneChoices"
+      ],
+      "DDB-LOC-CORE-017": [
+        "condition consumableLegallyPreflighted",
+        "condition locationEvent consumableUseCommit",
+        "heal option chooseFrom",
+        "resolver location.v3.afterBoundAction",
+        "resolver location.v3.countIfSourceEntryCurrent",
+        "resolver location.v3.payCosts"
+      ],
+      "DDB-LOC-CORE-024": [
+        "resolver location.v3.replaceDefenseDiscard"
+      ],
+      "DDB-LOC-CORE-025": [
+        "condition firstStrikeBlocked",
+        "condition legalLearnedComboFinishingAttackAnnounced",
+        "resolver location.v3.optionalEffects"
+      ],
+      "DDB-LOC-CORE-030": [
+        "resolver location.v3.costedPurchaseDiscount"
+      ],
+      "DDB-LOC-CORE-034": [
+        "condition boundCoverageCount",
+        "resolver location.v3.limitMatchingArmorContributors"
+      ],
+      "DDB-LOC-CORE-036": [
+        "condition declaredZoneDiffersFromPreviousAgainstSameFighter",
+        "condition priorAttackExistsAgainstSameFighterThisYell",
+        "resolver location.v3.chooseAttackZone"
+      ],
+      "DDB-LOC-CORE-037": [
+        "condition actualCardsDrawn",
+        "condition cardType",
+        "condition locationEvent coreFlowDraw",
+        "condition locationEvent focusGeneration",
+        "resolver location.v3.replacePrintedFocusForFlow"
+      ],
+      "DDB-LOC-CORE-039": [
+        "condition comboDeckHasAvailableTopCard",
+        "condition normalComboAttemptUsedThisTurn",
+        "inspect from ownDeckTop",
+        "inspect from sharedComboDeckTop",
+        "inspect option optional, returnAll",
+        "inspect option privateToActor, returnAll",
+        "resolver location.v3.payCosts"
+      ],
+      "DDB-LOC-CORE-040": [
+        "condition defenderHasStatusAtResult",
+        "condition eventTargetStillConscious",
+        "condition firstActualHitOfThisAttack",
+        "resolver location.v3.payCosts",
+        "resolver location.v3.setSceneState"
+      ],
+      "DDB-LOC-CORE-041": [
+        "condition eventDefenderIsPlayerControlled",
+        "condition eventTargetStillConscious",
+        "condition firstActualHitOfThisAttack",
+        "resolver location.v3.offerDefenderPayment"
+      ],
+      "DDB-LOC-CORE-042": [
+        "condition locationEvent tempoSpent",
+        "condition tempoSpendWasLegal",
+        "loseHP option koCredit",
+        "resolver location.v3.replaceTempoAttackBonus",
+        "resolver location.v3.resolveEffects"
+      ],
+      "DDB-LOC-CORE-043": [
+        "condition firstActualBlockByPlayedDefenseCard",
+        "resolver location.v3.revealDistinctHighAndLowDefenses"
+      ],
+      "DDB-LOC-CORE-044": [
+        "condition locationEvent beforeKataEffect",
+        "resolver location.v3.offerSkipKataForBonusFocus"
+      ],
+      "DDB-LOC-CORE-046": [
+        "condition eventCardIsOwnMarkedBet",
+        "resolver location.v3.markRevealedHandAttackBet",
+        "resolver location.v3.settleExactCardBet"
+      ],
+      "DDB-LOC-CORE-047": [
+        "condition ignoredArmorAtLeast",
+        "condition paidArmorInspection",
+        "resolver location.v3.ignoreMatchingArmorForStrike",
+        "resolver location.v3.payCosts"
+      ],
+      "DDB-LOC-CORE-048": [
+        "condition locationEvent kataResolved",
+        "resolver location.v3.prepareNextPlayedDefenseGuard"
+      ],
+      "DDB-LOC-CORE-050": [
+        "condition firstStrikeBlocked",
+        "condition targetIsPlayerControlled",
+        "loseHP option koCredit",
+        "resolver location.v3.taxOverequippedBlockedTarget"
+      ],
+      "DDB-LOC-CORE-052": [
+        "resolver location.v3.payCosts",
+        "resolver location.v3.returnReservedAfterHide"
+      ],
+      "DDB-LOC-PPR-003": [
+        "condition actualJunkDestroyed",
+        "inspect chooseTop shape",
+        "inspect from ownDeckTop",
+        "resolver location.v3.optionalCycle"
+      ]
+    },
+    "notes": [
+      "Native loader excludes cards with nonempty programReasons. Shape checks do not exercise gameplay.",
+      "The shared compiler maps startOfYell to onInitiate and the core emits it on equipped cards when passing to Yell. Defender onBlock dispatch requires a played Defense. Program effects run in queue order.",
+      "The exact engine aliases consumableResolved to consumableResolve. afterAttack and attackResolved are separate published scene windows. Confirm eligibility with event context before keeping Location scope flags.",
+      "Weapon proposals CORE-014 and 055 passed native inspection, matched the compiler, and price at 7 without Wear and 5 with Wear. This is compatibility evidence, not an endorsement of the CORE-014 draft change.",
+      "Batch 13 proposed replacements CORE-052, CORE-059 and CORE-060 compiled, passed native inspection and reproduced printed costs."
+    ]
+  },
+  "carryForward": [
+    "Reconcile returned batches 09–12 before appending ledger entries. A worker scope flag based solely on a missing source extract is not an established engine gap. Use the saved exact shape findings and verify event dispatch where relevant.",
+    "Revisit the draft for WPN-CORE-014. Its Wet Floor application precedes the draw gate under the verified ordered interpreter, leaving an existing non-Low Wet Floor payoff. A timing clarification can preserve that role.",
+    "Revisit the draft for CON-CORE-009. Its Denied check precedes its own Ink Blot application in the verified program. The draft changes the intended Ink gate to Paper Cut without a demonstrated runtime fault.",
+    "Revisit the draft for CON-CORE-011. It correctly identifies a duplicate of Carbonated Confidence, but its proposed +3 Focus and +1 Power duplicates Last-Call Electrolytes (CON-CORE-032). A distinct proposal is still needed.",
+    "Finalize the already saved 46 batch-13 notes after batches 09–12, then verify 646 unique source IDs and an empty queue."
+  ],
+  "visualArt": {
+    "newCandidates": 0,
+    "visualPassesRecorded": 0
+  },
+  "publication": {
+    "commitsMade": 0,
+    "deploymentsMade": 0
+  }
+}

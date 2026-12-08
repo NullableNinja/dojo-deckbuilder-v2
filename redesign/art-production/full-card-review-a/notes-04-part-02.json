@@ -1,0 +1,92 @@
+[
+  {
+    "catalogId": "DDB-CHR-CORE-033",
+    "verdict": "retain",
+    "reason": "The accidental entrant gets a modest consolation filter after a turn without combat damage. Prior-turn combat damage is a precise state variable, although the extract contains no fighter handler for it.",
+    "playChoicesAndCounterplay": "Take a setup turn when attacks are poor. A defender can still Block and leave Steve with a filter instead of lost HP.",
+    "funAssessment": "The joke lands as resilience without making a failed turn feel like a win.",
+    "verificationNeeded": "Check first Initiate with no previous turn. Direct or status damage alone should leave the filter eligible."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-034",
+    "verdict": "retain",
+    "reason": "Linking one initiative bump to a completed exam requirement makes the badge collector a live training specialist. The Green promotion filter gives the player a small prize for completing the ladder.",
+    "playChoicesAndCounterplay": "Choose lines that advance a useful exam while maintaining tempo. An opponent can deny contested milestones by Blocking when the active exam rewards Hits.",
+    "funAssessment": "The certification rewards give a deck direction. Recounting completed boxes or combining promotion with a surprise loot prompt would add friction.",
+    "verificationNeeded": "Confirm distinct requirement-completion events, one White grant per round and whether a promotion into Green already earns the draw-and-discard."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-035",
+    "verdict": "scope-flag",
+    "reason": "A portable balance patch is a strong fit. The extract contains no definition of the modifier total used for the +2 threshold or how it is attributed to one strike on a multi-strike Attack.",
+    "playChoicesAndCounterplay": "Spread Power bonuses across smaller attacks or use a cheaper qualifying strike to draw the adjustment. Nerfhammer can plan a follow-up against that fighter.",
+    "funAssessment": "Punishing a visible stack is satisfying. Invisible arithmetic about which bonuses count would undermine it.",
+    "verificationNeeded": "Define whether Weapon contribution, Fighter bonuses and negative modifiers count, whether separate +1 sources combine, and when the once-per-round use and Green attacker binding lock."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-036",
+    "verdict": "scope-flag",
+    "reason": "The IT reboot joke fits, but the extract gives no handler for temporary exhaust-and-ready with a separate printed-effect lock. On a ready item with no relevant exhaust interaction, White's standalone benefit is unclear.",
+    "playChoicesAndCounterplay": "At Green, pick equipment whose printed effect you can spare in exchange for filtering. A tool that matters this turn is a poor restart target.",
+    "funAssessment": "A plausible maintenance joke whose White action could feel like two clicks for no result.",
+    "verificationNeeded": "Resolve eligibility for already-exhausted items and define whether the lock suppresses passive stats, triggered riders or only activated use. Preserve condition and existing use limits."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-037",
+    "verdict": "retain",
+    "reason": "The committee of squirrels earns its filter for mixing three card types. Turn-local type counting fits the locked print. The extract provides no fighter program.",
+    "playChoicesAndCounterplay": "Build mixed turns such as Attack, Kata and Gear. The opponent can press a deck that spends too many slots on variety.",
+    "funAssessment": "A rewarding small puzzle when ordinary plays count toward it and the third type is obvious.",
+    "verificationNeeded": "Check Starter classification by playable type and count Equip once. Acquisitions and repeated strikes should not add types."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-038",
+    "verdict": "scope-flag",
+    "reason": "A second entrance fits the three-gates fighter. The extract supplies no zone-choice handler showing how the next Attack's printed zone is compared with legal declared zones when that Attack prints Any.",
+    "playChoicesAndCounterplay": "Open with a credible probe, then select a different legal zone for the follow-up. Any-zone Defense and clearing Stapled before a key declaration matter.",
+    "funAssessment": "The second-attack feint is easy to anticipate and interesting to defend if the legal zones are explicit.",
+    "verificationNeeded": "Define the option set for printed Any and verify whether declining the optional change consumes the grant on that next Attack."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-039",
+    "verdict": "retain",
+    "reason": "Reading a new venue earns the field guide a modest hand filter. The locked print names Scene Change as its sole trigger. No fighter program is shown.",
+    "playChoicesAndCounterplay": "Use the filter to adapt to the new venue. An opponent with a choice of when to change scenes can avoid improving Val's hand before a key exchange.",
+    "funAssessment": "Brief and flavorful when scenes change regularly. It may disappear in slower venue modes.",
+    "verificationNeeded": "Check whether opening Location setup counts as a Scene Change and whether each supported mode supplies enough actual changes to make the ability relevant."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-040",
+    "verdict": "retain",
+    "reason": "Wobbling into a stronger first Attack matches Davey's flavor. The locked print uses a binary Attack Hit and one payoff. No fighter handler is shown.",
+    "playChoicesAndCounterplay": "Davey can absorb a manageable Hit and save a credible opener. Opponents can accept the trade, avoid feeding it, or hold a Defense for that opener.",
+    "funAssessment": "A small retaliation makes taking a Hit less dispiriting without making it profitable by itself.",
+    "verificationNeeded": "Verify the reset boundary around Davey's own turn, including incoming Reversals. Blocks and direct or status damage should not arm it."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-041",
+    "verdict": "retain",
+    "reason": "A Spin landing at any legal height fits the whirlwind. The locked print limits flexibility to the first Spin Attack each round. No fighter program is shown.",
+    "playChoicesAndCounterplay": "Save the first Spin for an exposed zone or use it early to pressure a narrow Defense. Stapled and zone prohibitions still constrain declaration.",
+    "funAssessment": "A fast, visible choice that keeps a Spin deck from announcing every attack lane in advance.",
+    "verificationNeeded": "Verify that the first eligible physical Spin expends the opportunity even if Wynn keeps its printed zone, and that the round allowance survives tag changes."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-001",
+    "verdict": "scope-flag",
+    "reason": "Resubmitting the actual elbow is a strong office joke. The effect program is empty. The ruling requires a replay of a completed physical Attack with recorded target and zone, fresh play legality and descendant reward suppression.",
+    "playChoicesAndCounterplay": "Reuse a strong resolved Attack only while its source and target remain available. The defender knows the lane and can hold a matching answer.",
+    "funAssessment": "A satisfying callback with a high cost in bookkeeping if replay history and legal targets are difficult to see.",
+    "verificationNeeded": "Confirm shared replay support, including which Focus gains are suppressed. The print names printed Focus and Momentum, while the ruling suppresses all Focus rewards and all fighters' Momentum.",
+    "runtimeProgramFindings": [
+      "no effect program"
+    ],
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs"
+      ]
+    }
+  }
+]

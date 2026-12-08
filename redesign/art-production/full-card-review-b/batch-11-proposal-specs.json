@@ -1,0 +1,41 @@
+[
+  {
+    "n": 502,
+    "proposalId": "B11-007",
+    "kind": "text-clarification",
+    "reason": "The printed hand-size condition leaves the sampling moment implicit, while the supplied program uses the declaration snapshot.",
+    "proposedDecision": "Name declaration in the rules and retain draw followed by Barrier.",
+    "fields": {
+      "rules": "In the Reaction window: if you have 2 or fewer cards in hand when you declare this Reaction, draw 1 card; then gain 1 Barrier."
+    },
+    "costArithmetic": "Unchanged. 0.5 + (1 draw + 1 Barrier) * 0.6 * 0.75 = 1.4, rounded up to 2.",
+    "runtimeEvidence": "DDB-RIT-CORE-007 compiles its Reaction to onPlay with handSizeAtDeclaration <= 2, followed by draw 1 targeting self and applyStatus Barrier 1 targeting self. Existing abilities and effectProgram stay intact.",
+    "remainingQuestions": "Confirm whether the declared Reaction itself counts in the hand snapshot and verify that the Reaction resolves early enough for newly gained Barrier to affect current strike damage."
+  },
+  {
+    "n": 510,
+    "proposalId": "B11-003",
+    "kind": "text-clarification",
+    "reason": "The hand-size condition shares the declaration predicate used by DDB-RIT-CORE-007, and both cards benefit from the same visible timing cue.",
+    "proposedDecision": "Name declaration in the rules and retain bonus Focus followed by strike Guard.",
+    "fields": {
+      "rules": "In the Reaction window: if you have 2 or fewer cards in hand when you declare this Reaction, gain 2 Focus; then this strike gets +1 Guard."
+    },
+    "costArithmetic": "Unchanged. 0.5 + (2 * 0.5 Focus + 1 Guard) * 0.6 * 0.75 = 1.4, rounded up to 2.",
+    "runtimeEvidence": "DDB-RIT-PPR-003 compiles its Reaction to onPlay with handSizeAtDeclaration <= 2, followed by self gainFocus 2 and self modifyGuard 1 for thisStrike. Existing abilities and effectProgram stay intact.",
+    "remainingQuestions": "Confirm whether the declared Reaction itself counts in the hand snapshot and identify the next opportunity to spend Focus gained during an opposing turn."
+  },
+  {
+    "n": 523,
+    "proposalId": "B11-002",
+    "kind": "text-clarification",
+    "reason": "The art brief's blocked sheet and counterattack can suggest a defensive trigger. The program rewards the wielder's High Hit and places its Power rider on the next Attack that turn.",
+    "proposedDecision": "Add an offensive sequence example using a High Hit and a Mid follow-up. Keep the existing rules and program.",
+    "fields": {
+      "example": "With this Weapon equipped, your High Attack Hits. Give that opponent 1 Denied. If you make a Mid Attack next this turn, its first strike gets +1 Power from the High Hit, in addition to this Weapon's +1 Power while equipped."
+    },
+    "costArithmetic": "Unchanged. Permanent: 0.5 + 3.25 + (1 Denied + 0.5 next-Attack Power) * 0.6 * 2.25 = 5.775, rounded up to 6. Durability: 0.5 + 2 + (1 + 0.5) * 0.6 * 1.5 = 3.85, rounded up to 4.",
+    "runtimeEvidence": "DDB-WPN-CORE-002 uses the shared passive WeaponATK contribution and an onHit wrapper with attackZone = High. Its actions apply Denied 1 to opponent and modifyAttackPower 1 to self with duration nextAttackThisTurnFirstStrike. Existing abilities and effectProgram stay intact.",
+    "remainingQuestions": "Verify the passive contribution and earned first-strike bonus combine on the follow-up in live combat and check the same sequence if Durability changes the equipment state between Attacks."
+  }
+]

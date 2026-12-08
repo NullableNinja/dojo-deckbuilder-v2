@@ -1,0 +1,78 @@
+[
+  {
+    "n": 607,
+    "proposalId": "B13-019",
+    "kind": "mechanical",
+    "reason": "DDB-CON-CORE-052 and the current shake supply the same Scorch at the same price, while the shake's unconditional strike buff is one point stronger. The supplied status rules give their reversed action order no compensating value.",
+    "proposedDecision": "Keep the 2-cost shake as a reliable source of 1 Scorch, with +2 first-strike Power when the user is already Scorched. This makes its extra burst a matchup and sequencing choice.",
+    "fields": {
+      "abilities": [
+        {
+          "when": "onPlay",
+          "if": [
+            {
+              "is": "selfHasStatus",
+              "status": "Scorch",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "verb": "modifyAttackPower",
+              "amount": 2,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
+            }
+          ]
+        },
+        {
+          "when": "onPlay",
+          "do": [
+            {
+              "verb": "applyStatus",
+              "amount": 1,
+              "target": "opponent",
+              "status": "Scorch"
+            }
+          ]
+        }
+      ]
+    },
+    "costArithmetic": "0 base + 0 stat + 0 zone + (2 x 0.5 x 0.8 x 0.75) + (1 x 1.5 x 0.75) = 0.6 + 1.125 = 1.725, rounded up to 2. Printed Focus Value stays 0.",
+    "runtimeEvidence": "DDB-CON-CORE-038 supplies the exact onPlay selfHasStatus Scorch predicate, which compiles to hasStatus on self with amount 1 and operator >=. The current DDB-CON-CORE-019 supplies both exact action records, including nextAttackThisTurnFirstStrike and opposing Scorch. The unconditional application changes opposing Scorch, while the conditional action reads self Scorch, so the two branches have no ordering dependency in the supplied rules. No new resolver is proposed.",
+    "remainingQuestions": "Verify the compiled pair in a normal use at zero and one self Scorch, including that the Scorch-only branch still fires at zero. Compare how often the bonus can actually be used and whether DDB-CON-CORE-052 earns a distinct purchase case in seeded play."
+  },
+  {
+    "n": 618,
+    "proposalId": "B13-031",
+    "kind": "text-clarification",
+    "reason": "The status is correctly applied, but the use window is easy to misread because a subsequent Hit can tear the same token that would otherwise weaken the opponent's next Attack.",
+    "proposedDecision": "Show how to time the existing Laminate application for attack suppression or tear damage.",
+    "fields": {
+      "rules": "When you use this: give the opponent 1 Laminate.",
+      "weakness": "An actual Hit on the laminated fighter can tear Laminate before it weakens their next Attack.",
+      "example": "Use this after your last Attack to leave Laminate on the opponent. If it is still there when they next declare a legal Attack, that Attack has -2 Power on its first strike and consumes the token.",
+      "ruling": "Laminate reduces current Speed by 2, to a minimum of 0. An actual Hit tears it for +1 pre-cap damage. Explicit removal and Scorch removal give no tear bonus. Laminate expires at the affected fighter's next-turn Hide and can be reapplied only after the next Honor following removal."
+    },
+    "costArithmetic": "Existing program and price retained. 0 base + 0 stat + 0 zone + (2 x 0.75) = 1.5, rounded up to 2.",
+    "runtimeEvidence": "The existing onPlay program applies 1 Laminate to the opponent. The added text follows the supplied shared Laminate definition and leaves the program intact.",
+    "remainingQuestions": "Check that the combat log distinguishes legal declaration consumption, actual Hit tearing, and removal without a tear bonus."
+  },
+  {
+    "n": 620,
+    "proposalId": "B13-033",
+    "kind": "text-clarification",
+    "reason": "The printed phrase 'recording Low' is accurate but terse. The shield in the illustration can obscure that the recorded zone constrains an Attack and that Paper Cut applies separately.",
+    "proposedDecision": "Name Low as the recorded zone and show the opponent's legal choice and the remaining HP cost.",
+    "fields": {
+      "rules": "When you use this: give the opponent 1 Stapled with Low as its recorded zone. Then give that opponent 1 Paper Cut.",
+      "weakness": "The opponent can remove Stapled by discarding 1 card before their next Attack declaration or consume it by using a legal Low Attack.",
+      "example": "If the opponent has a legal Low Attack and plays it while carrying the dumpling's two tokens, the Low declaration consumes Stapled. With exactly 1 Paper Cut, that Attack-card play also costs them 1 HP and removes the Paper Cut.",
+      "ruling": "Stapled grants no new zone permission. A normal Reversal is an Attack-card play for Paper Cut. A repeated strike is not a second Attack-card play."
+    },
+    "costArithmetic": "Existing program and price retained. 0 base + 0 stat + 0 zone + ((1 + 1) x 0.75) = 1.5, rounded up to 2.",
+    "runtimeEvidence": "The existing onPlay program applies 1 Stapled with options.zone set to Low, followed by 1 Paper Cut, both targeting the opponent. The text follows the supplied status definitions and leaves the program intact.",
+    "remainingQuestions": "Verify whether applying Low Stapled to a fighter already Stapled in a different zone changes the recorded zone, and check opponent binding in multiplayer. The replacement text makes no claim about reapplication."
+  }
+]

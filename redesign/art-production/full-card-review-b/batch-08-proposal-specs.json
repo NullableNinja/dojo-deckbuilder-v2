@@ -1,0 +1,85 @@
+[
+  {
+    "n": 382,
+    "proposalId": "B08-011",
+    "kind": "mechanical",
+    "reason": "DDB-KAT-CORE-028 duplicates both benefits at cost 3 with a strictly easier hand-size gate. A true closing-time card should offer a useful payout with no Attack queued.",
+    "proposedDecision": "With at most one other card, draw now to extend this Yell or queue Rush Order for the next Initiate when closing out the turn. Existing Rush Order favors taking immediate draw.",
+    "fields": {
+      "abilities": [
+        {
+          "when": "onPlay",
+          "if": [
+            {
+              "is": "handSizeAtMost",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "verb": "chooseOne",
+              "target": "self",
+              "options": [
+                {
+                  "verb": "draw",
+                  "target": "self",
+                  "amount": 1
+                },
+                {
+                  "verb": "applyStatus",
+                  "target": "self",
+                  "amount": 1,
+                  "status": "Rush Order"
+                }
+              ]
+            }
+          ],
+          "limit": "oncePerTurn"
+        }
+      ],
+      "example": "If this is your last card and you already have Rush Order, draw now. If you are ending your turn and have no Rush Order, queue the next Initiate draw instead."
+    },
+    "costArithmetic": "1 Kata base + 0.8 × (max(1 draw, 1.5 Rush Order) + 0.5 choose-one) = 2.6 → 3, equal to the current price.",
+    "runtimeEvidence": "The published effect uses handSizeAtDeclaration <=1. OnPlay choice and a shared per-turn limit already appear in DDB-KAT-CORE-005. The branches use native draw and applyStatus Rush Order.",
+    "remainingQuestions": "Verify remaining-hand threshold, Rush Order refresh behavior and availability after the first draw. Compare seeded purchase rates with DDB-KAT-CORE-028."
+  },
+  {
+    "n": 384,
+    "proposalId": "B08-013",
+    "kind": "text-clarification",
+    "reason": "Read the discard as an if-able consequence rather than a payment prerequisite. The engine takes min(2, eligible hand cards).",
+    "proposedDecision": "Play early to convert spare cards or late to collect Focus with little or no remaining hand to discard.",
+    "fields": {
+      "rules": "As you play this: discard 2 cards, or as many as you can if you have fewer. Then gain 2 Focus even if you discarded none. Once per turn."
+    },
+    "costArithmetic": "Unchanged, 1 Kata base + 1 bonus Focus value = 2.",
+    "runtimeEvidence": "b8 engine/effect-program.mjs computes min(amount, candidates.length) for the shared discard. The following gainFocus is a sibling in the same conditional then array.",
+    "remainingQuestions": "Spot-check 0, 1 and 2 eligible cards and complete the hand choice when prompted."
+  },
+  {
+    "n": 391,
+    "proposalId": "B08-020",
+    "kind": "text-clarification",
+    "reason": "The safety flavor can make players assume the sleeve protects them. The effect puts Laminate on the opponent and presents a real timing tradeoff.",
+    "proposedDecision": "Read the Defense search and decide whether to tear their Laminate or leave it to weaken their next legal Attack.",
+    "fields": {
+      "example": "You find a Defense and Laminate the opponent. End your attacks now to leave Laminate for their next legal Attack, or try to Hit them first for the tear bonus."
+    },
+    "costArithmetic": "Unchanged, published 4.5 → 5 with the existing bounded-search provisional price.",
+    "runtimeEvidence": "The existing opponent applyStatus and self inspect sequence is preserved. The verified contract applies the next legal Attack penalty or tear bonus from a Hit.",
+    "remainingQuestions": "Check the suggestion still fits when the target is immune to reapplication or reaches Hide first."
+  },
+  {
+    "n": 393,
+    "proposalId": "B08-022",
+    "kind": "text-clarification",
+    "reason": "A discard is an if-able sequential effect. Crumpled still resolves with no eligible hand card.",
+    "proposedDecision": "Use late to spare the rest of the hand or play earlier when the card you discard is worth setting up Crumpled.",
+    "fields": {
+      "rules": "As you play this: discard 1 card if able. Whether or not you discarded a card, give the opponent 1 Crumpled."
+    },
+    "costArithmetic": "Unchanged, 1 Kata base + 1 Crumpled = 2.",
+    "runtimeEvidence": "The existing optional-on-empty generic discard and opposing applyStatus are siblings in the same onPlay array.",
+    "remainingQuestions": "Check no-hand and one-card cases using the same onPlay host."
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "catalogId": "DDB-LOC-CORE-024",
+  "version": 3,
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252e2-1b66-7480-803b-a49d355fea68\\exec-181019c6-df53-4836-9e56-b38199682518.png",
+  "editTarget": "redesign/full-library/art/ddb-loc-core-024__art-v2.png",
+  "reviewerRequestSource": "redesign/art-production/reviews/producer02-other-loc-02/results.json",
+  "references": [
+    "redesign/full-library/art/ddb-loc-core-024__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Edit this single approved-style Paper-Fu game card illustration on its existing transparent canvas. Image 1 is the edit target, Uniform Laundry Room. Remove the TWO flat gold curved rotation-arrow overlays from inside the washer porthole: the one along its upper-left rim and the one near the lower-right rim. Reconstruct the tiny perforated dark inner drum and existing curved highlights naturally beneath those two shapes. Keep all household machine controls and circular brass buttons. Keep exactly the current folder pile inside the drum, geometric teal washer and press, ivory structured felt steam cutouts, towels, simple room walls and floor, rust pins and single top-hung pressed folder, and separate outgoing bin. Preserve the old tactile cut cardstock and felt, palette, geometry, perspective and close shadows. Leave some real transparent margin above and below the complete bounded diorama. Output one landscape art-only transparent PNG with clear empty alpha surrounding the complete diorama. No outlined arrows, glyphs, writing, extra props, people, frame, ambient background color, haze, or checkerboard.",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "fullyTransparentPixels": 305703,
+    "alphaBoundsAbove8": [
+      48,
+      2,
+      1400,
+      1085
+    ],
+    "alphaBoundsAbove32": [
+      48,
+      4,
+      1400,
+      1083
+    ]
+  },
+  "file": "ddb-loc-core-024__art-v3.png",
+  "name": "Uniform Laundry Room",
+  "artBrief": "Cutaway paper office diorama of an in-house uniform laundry room: a rotating washer drum holds folded guard-shaped sheets, while one freshly pressed folder hangs at the very top of a drying rack above an outgoing bin. Ivory paper cloth, teal machines, rust clothespins and felt steam. No text, people, UI or frame.",
+  "artCastIds": [],
+  "rawSha256": "d9fff47be224ea1e469a580208f8217c39ccbdeefcfd6d2a1590131bdb199821",
+  "createdAt": "2026-12-07T23:50:58.133952+00:00",
+  "referenceHashes": {
+    "redesign/full-library/art/ddb-loc-core-024__art-v2.png": "c69ec543c7131027e4e3edaeb59e5006070a5f904ca90f73201d3736293f26e4"
+  },
+  "editTargetSha256": "c69ec543c7131027e4e3edaeb59e5006070a5f904ca90f73201d3736293f26e4",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "status": "Generated candidate",
+  "reviewStatus": "Pending independent review",
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-loc-core-024__art-v3-light-dark.png",
+  "proofMethod": "Composite unchanged native PNG RGBA over ivory and navy before scaling the diagnostic."
+}

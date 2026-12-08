@@ -1,0 +1,108 @@
+{
+  "id": "ILL-BOB--elbow-horizontal",
+  "actor": "bob",
+  "pose": "elbow-horizontal",
+  "name": "Horizontal elbow strike",
+  "index": 21,
+  "file": "bob--elbow-horizontal-v2.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v2.png",
+  "sourceReference": "app/assets/forge/actors/bob/punch-high.png",
+  "references": [
+    "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.png",
+    "app/assets/forge/actors/bob/punch-high.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Asset: the same transparent Paper-Fu Forge full-body Bob sprite. Image 1 is the original sprite and the only edit target. Image 2 is an approved Bob-only Forge identity/material reference. Preserve the canvas, framing, alpha, silhouette outside the lower hand, face, swept layered chestnut hair, shoulders, angular rust gi, ivory sash, navy pants, both shoes, stance, and raised elbow and fist from image 1. In image 1 the lower guard hand lies open diagonally across the abdomen just above the sash. Correct ONLY that hand: keep it at the exact same location and scale with the same thumb, and make four natural long fingers clearly readable (index, middle, ring and slightly shorter little finger on the proper outside edge), plus the existing opposing thumb. Keep fingers together, wrist continuous and neutral, flattened cardstock grain and the local shadow against the gi. Exactly one Bob, same outward horizontal elbow strike, same 4:3 composition and genuine clear alpha background. Preserve all other detail in image 1.",
+  "mode": "edit",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": true,
+  "nearestExistingPoseIds": [
+    "punch-mid",
+    "block-mid"
+  ],
+  "dedupDifference": "Elbow is contact point, arms are not crossed and no fist extends outward.",
+  "version": 2,
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252e2-204e-73a0-b11d-f64ad838df51\\exec-88982d9d-297d-4685-b5a1-8a596e6b38ae.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.png",
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/bob/punch-high.png"
+    ]
+  },
+  "generator": "included built-in image_gen, one independent call per pose",
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None",
+  "createdAt": "2026-12-08T00:00:24.463523+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaCornerValues": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rawSha256": "3d578dff1b081c63d4c533c6677b3100bcaecb5a0a08da5363eaf31acb9f161c",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "nativeVisibleAlphaBounds": [
+      349,
+      17,
+      1082,
+      1077
+    ],
+    "nativeMargins": {
+      "left": 349,
+      "top": 17,
+      "right": 366,
+      "bottom": 9
+    },
+    "sourceEdgeAttention": false,
+    "technicalFlags": []
+  },
+  "reviewProofs": {
+    "light": "redesign/art-production/forge-poses-25/proofs/bob--elbow-horizontal-v2--3d578dff1b08-light.png",
+    "dark": "redesign/art-production/forge-poses-25/proofs/bob--elbow-horizontal-v2--3d578dff1b08-dark.png",
+    "pair": "redesign/art-production/forge-poses-25/proofs/bob--elbow-horizontal-v2--3d578dff1b08-pair.png"
+  },
+  "proposedRegistration": {
+    "exportCanvas": [
+      1536,
+      1152
+    ],
+    "fullSourceContainScale": 1,
+    "centerOffset": [
+      44,
+      33
+    ],
+    "expectedVisibleAlphaBounds": [
+      393,
+      50,
+      1126,
+      1110
+    ],
+    "visibleAlphaThreshold": 16,
+    "bottomCenterAnchor": {
+      "x": 0.494466,
+      "y": 0.963542
+    },
+    "exportPending": true
+  },
+  "editOf": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.png#sha256=29890cfab3400a4115f0ab44fb93f9cf923ce8bdcc4a271d19ca046f8ce468f2",
+  "reviewGuidance": "Reference-preserving anatomy-only edit of bob--elbow-horizontal-v1.png. Keep the exact old-Bob angular face, swept hair, adult broad build, costume, outward elbow strike, stance, palette, folds, lighting, alpha and margins. Correct ONLY the lower open guard hand resting over the abdomen: show four naturally proportioned long fingers plus the existing correctly placed thumb, with a credible small-finger contour and neutral wrist. Do not enlarge the hand, add a second hand, change the striking fist, add Alice, alter the pose or restyle Bob. Use old002 and confirmed007 as dominant Bob identity references and Bob-only old Forge punch-high as supporting comparison. Save a higher version and request fresh exact-hash independent light/dark review."
+}

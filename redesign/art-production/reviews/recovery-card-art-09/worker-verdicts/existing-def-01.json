@@ -1,0 +1,61 @@
+{
+  "reviews": [
+    {
+      "reviewKey": "DDB-DEF-CORE-001--80c013255740",
+      "result": "hold",
+      "finding": "The bottom edge cuts through both fighters’ legs, and the left edge cuts into Alice’s trousers. The central action reads clearly. Alice’s padded glove buckles the front form while Bob grips the stack at the top and lower right. Two staggered reserve sheets remain visible behind it, with matte paper edges and soft layer shadows. The visible cutout edges are clean on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-001--80c013255740-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-002--d6a7c5653bc0",
+      "result": "hold",
+      "finding": "The bottom edge cuts through both fighters’ legs. Alice’s upper hand grips the envelope corner and her lower hand supports its base. Bob’s padded glove sits inside the folded flap, and the single crisp red paper arrow turns back toward his raised shoulder. The faces, matte envelope folds, and clean exterior read on both backgrounds.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-002--d6a7c5653bc0-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-003--b635a7905526",
+      "result": "pass",
+      "finding": "Alice’s low kick meets Bob’s forward thigh as he braces behind the clipboard. The tilted, strapped folder and hip-mounted stapler read as separate props. The abacus shows one bead separated to the right on each of its two rods. Bob’s broad stance and swept paper hair and Alice’s curled bun and teal sleeves match the reference cast. Both figures fit inside the frame with crisp paper impact accents and localized shoe shadows on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-003--b635a7905526-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-004--7a01946a593d",
+      "result": "hold",
+      "finding": "Alice’s extended fist is bare, so the authored practice padding is missing at the focal strike. The fist clears Bob’s hair, his crouch reads as one intact pose, and the two cord loops layer around him down to the phone at lower right. Both fighters and the phone fit the frame. Matte costume folds and low contact shadows read cleanly on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-004--7a01946a593d-light.png",
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-004--7a01946a593d-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-005--940649ef89d5",
+      "result": "hold",
+      "finding": "At the contact point, Bob’s glove covers the raised end of Alice’s wing and the teal sleeve reads as a straight diagonal. The elbow bend and the glove’s change of direction are indistinct. Alice’s lower hand visibly feeds a blue-gray sheet into the tray, and the layered carbon-paper wing reads in both themes. The exterior shows localized tray and shoe shadows. The supplied brief does not specify the printed status, so its visual cue could not be verified.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-005--940649ef89d5-light.png",
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-005--940649ef89d5-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-006--5f6d04846668",
+      "result": "hold",
+      "finding": "The bus shelter dominates the center. Its wide roof rises above both fighters and the front post masks much of Bob’s bent leg, weakening the compact sidestep the shelter is meant to support. Alice’s low kick, Bob’s single blank ticket, and the crisp paper motion marks remain legible. The folded roof and costume panels are matte, and the silhouettes fit inside the frame with ground shadows on both backgrounds.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-006--5f6d04846668-light.png",
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-006--5f6d04846668-dark.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "catalogId": "DDB-CMB-CORE-032",
+    "verdict": "retain",
+    "reason": "Expedited training makes buying a Kata and using it in one Ascend a satisfying plan. The shared host exposes the physical card’s boughtThisAscend record to selection.",
+    "playChoicesAndCounterplay": "Buy a Kata worth having in the next hand, or save Momentum if the available Kata is weak or another effect already moved it. An opponent can contest the Market offer and bypass the resulting Barrier with direct damage.",
+    "funAssessment": "A satisfying shortcut for a Kata deck, with a narrow window that could make the learned slot sit idle.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-033",
+    "verdict": "retain",
+    "reason": "A strike and heal support the close-range boundary joke. The supported nested Attack gives up further attacks after the action, so it has a natural finisher role.",
+    "playChoicesAndCounterplay": "Sequence other Attacks first or commit early when 3 HP matters. The defender can spend Guard or Barrier on strike 1 to deny healing, even if a later strike Hits.",
+    "funAssessment": "A clear finisher decision. The distinction between a first-strike Block and a later Hit needs visible feedback.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-034",
+    "verdict": "scope-flag",
+    "reason": "Saving a snack and using the napkin fits. The program requires a positive-stack ailment and selects it after moving the snack. It needs shared preflight for both selections before payment, including a ruling on heal-only activation and the existing Laminate removal lock.",
+    "playChoicesAndCounterplay": "Choose between clearing immediate attack friction and clearing damage due at Honor. Applying a second ailment limits what the cleanse can solve, and saving the Consumable delays its own benefit.",
+    "funAssessment": "Good triage with several ailments in play. A missing ailment must never strand a paid snack."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-035",
+    "verdict": "scope-flag",
+    "reason": "Picking a fastening makes the precision strike tangible. The program needs a shared strike-1 exclusion for one bound Armor instance and a post-Hit discard of that same instance if still equipped. Preflight must cover the Weapon, Mid Attack, target and Armor together.",
+    "playChoicesAndCounterplay": "Choose which Armor panel matters most and whether to spend the ready Weapon. Guard, Character DEF, other Armor and Barrier can still stop the Hit. If the chosen Armor moves before resolution, there is no substitute target.",
+    "funAssessment": "Surgical equipment removal is memorable, though the four prerequisites make this a specialized buy.",
+    "runtimeProgramFindings": [
+      "choice operation discardChosenArmorOnFirstHit",
+      "choice operation select from equipped",
+      "playPhysicalAttack rider onAttackDeclared choice"
+    ],
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-036",
+    "verdict": "scope-flag",
+    "reason": "The replacement order fits the setting. The procurement-swap resolver needs a shared, atomic Equip transaction from discard. It must verify the exact paid purchase, check slots after the old Weapon leaves, preserve condition, and suppress printed Equip Focus while running other legal Equip hooks.",
+    "playChoicesAndCounterplay": "Trade an expendable Weapon for a purchase worth equipping immediately. Constrained Hands and Equip prohibitions can close the window, and the ordinary Market limits the replacements on offer.",
+    "funAssessment": "A strong payoff for equipment planning. Losing the old Weapon to a failed swap would turn the decision into a trap.",
+    "runtimeProgramFindings": [
+      "choice operation procurementSwap"
+    ],
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-037",
+    "verdict": "scope-flag",
+    "reason": "The Spin and the follow-up filing fit the joke. The sidecar offers all three zones while the print says any legal zone. A shared declaration rule must establish whether this overrides the Spin's printed zone, validate the chosen zone before Reactions, and open the bounded inspection after the whole Attack.",
+    "playChoicesAndCounterplay": "Choose an angle against the available defenses, then decide whether to take a revealed Attack and how to order the rest. A Block still leaves the inspection, and a shallow deck limits the search.",
+    "funAssessment": "Angle choice and finding the next Attack are both rewarding. An unclear zone override would obscure the main reason to learn it."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-038",
+    "verdict": "retain",
+    "reason": "Spending a combo to clear Stapled and permit an actual Kick is a useful escape from a locked lane. The compiled composition recognizes the status-removal and Kick path.",
+    "playChoicesAndCounterplay": "Use the cleanse to open a key Kick or spend the Combo on a strong first strike. A first-strike Block prevents Denied. The opponent can choose which positive printed Focus gain absorbs the reduction.",
+    "funAssessment": "An agency-restoring answer with a recognizable payoff. A failed declaration must leave the fighter's Stapled state intact.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-039",
+    "verdict": "retain",
+    "reason": "Recycling an unproductive delivery rewards changing a line after all its strikes were Blocked. Keep the exact completed Attack instance central to the eligibility test.",
+    "playChoicesAndCounterplay": "Retry a valuable stopped Attack if enough Focus remains, or take the refill and Barrier into the next exchange. A single Hit invalidates that action, and direct damage bypasses the Barrier.",
+    "funAssessment": "Makes a failed Attack useful again. Paying twice to replay it keeps the comeback decision meaningful.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-040",
+    "verdict": "retain",
+    "reason": "Destroying the Defense that enabled the Reversal makes the office sacrifice consequential. The engine declares a shared destroyRecordedBlockingDefense cost and can inspect it.",
+    "playChoicesAndCounterplay": "Keep a proven Defense or trade it for a high-impact reply. The attacker can choose another zone to limit the enabling Block or defend against the boosted first strike.",
+    "funAssessment": "Permanent deck loss makes the counter dramatic. A vanished or protected Defense should make eligibility obvious before selection.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-041",
+    "verdict": "scope-flag",
+    "reason": "Sheltering defensive assets fits the shell-company joke. The named resolver needs a shared reserve zone excluded from reshuffles, release after the controller's next Hide draw, and a disposition for reserved cards on KO. Its minimum of one also makes the lower bound of 'up to 2' material.",
+    "playChoicesAndCounterplay": "Reserve one reliable Defense or keep two zone options pending the next hand. The opponent can deny the enabling Block or pressure the current exchange before the cards return.",
+    "funAssessment": "Planning around the next hand is interesting, although moving a second card just to discard it may feel slow for 100 Momentum."
+  }
+]

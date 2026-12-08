@@ -1,0 +1,79 @@
+[
+  {
+    "catalogId": "DDB-CON-CORE-024",
+    "verdict": "clarify",
+    "reason": "Optional hand-Junk thinning before a refill has a real sequencing purpose. The sidecar excludes the gi itself from the printed hand threshold.",
+    "playChoicesAndCounterplay": "Line up at most two other cards, ideally including Junk. The draw remains useful even when nothing can be destroyed.",
+    "funAssessment": "Burning an excuse and starting fresh sells the clean-uniform joke.",
+    "proposedReplacement": {
+      "rules": "When you use this: if you have 2 or fewer other cards in hand, you may destroy up to 1 Junk from your hand; then draw 2 cards."
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-025",
+    "verdict": "retain",
+    "reason": "Rush Order turns tea into two draws and one prepared strike Power. The requirement is visible and both rewards share it.",
+    "playChoicesAndCounterplay": "Seed Rush Order before use and save room to follow up. A missed setup makes the item idle.",
+    "funAssessment": "A pre-arranged afternoon becomes deck velocity."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-026",
+    "verdict": "retain",
+    "reason": "An already Ink-marked opponent unlocks one more stack and a chosen Kata recovery. The existing status gate gives the recursion a real pricing and deck requirement.",
+    "playChoicesAndCounterplay": "Keep an eligible Kata in discard and use before the Ink clears. A full Ink cap can still leave the recovery worthwhile.",
+    "funAssessment": "Reusing yesterday’s paperwork turns tea into a coherent support tool."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-027",
+    "verdict": "retain",
+    "reason": "The ice pack prioritizes clearing two Ink Blot and offsets a little previous damage.",
+    "playChoicesAndCounterplay": "Use before Honor, especially when keeping a stack would cost several future HP. Choose a bigger heal when there is little Ink.",
+    "funAssessment": "Physical cooling a toner problem is a clear and useful absurdity."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-028",
+    "verdict": "clarify",
+    "reason": "Healing can fire alone, while the two-card refill requires an empty remainder hand. The hand count should explicitly exclude the noodles.",
+    "playChoicesAndCounterplay": "Keep for the last playable position if the refill can extend the turn, or take the two HP earlier in an emergency.",
+    "funAssessment": "The least effort meal having value after other options run out lands well.",
+    "proposedReplacement": {
+      "rules": "When you use this: heal 2 HP. When you use this: if you have no other cards in hand, draw 2 cards."
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-029",
+    "verdict": "retain",
+    "reason": "Optional discard-pile thinning and a large Ink cleanse suit a committed control or recovery deck.",
+    "playChoicesAndCounterplay": "Buy when both Junk and poison are plausible. Time the use after Junk enters discard and before Honor.",
+    "funAssessment": "Fermentation processing old paperwork makes the narrow tool memorable."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-030",
+    "verdict": "retain",
+    "reason": "Bonus Focus and Denied push the two players’ economic plans at once without changing the ordinary print-value rule.",
+    "playChoicesAndCounterplay": "Use when two Focus advances a purchase and the opponent has printed Focus coming. The target can feed Denied a smaller printed gain.",
+    "funAssessment": "A lunch redemption lodging a grievance is a good two-sided economy beat."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-031",
+    "verdict": "retain",
+    "reason": "Laminate alone is a meaningful control status because it slows and weakens the target unless a Hit tears it first.",
+    "playChoicesAndCounterplay": "Use late if preserving the attack penalty matters, or deliberately tear it via a Hit. Scorch or removal can change that plan.",
+    "funAssessment": "Keeping a pep-talk recipient perfectly flat is readable office control."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-032",
+    "verdict": "retain",
+    "reason": "The two-Focus acquisition spends a later slot to give three bonus Focus plus prepared Power. Both halves are useful in the same turn.",
+    "playChoicesAndCounterplay": "Spend before the next Attack and buy while the Focus is current. It can pressure even with no status in play.",
+    "funAssessment": "The last supplies turning into a small comeback make a clean burst.",
+    "balanceHypothesis": "Compare the tempo benefit of buying this at 2 and cycling it for 3 bonus Focus plus Power against cheap ordinary Market filler."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-033",
+    "verdict": "retain",
+    "reason": "Recording Low under Stapled and adding Paper Cut forces decisions about both zone and HP.",
+    "playChoicesAndCounterplay": "Opponents can pay the Stapled discard, choose a legal Low Attack, delay, or cleanse. An actual Attack can still cost HP.",
+    "funAssessment": "An already documented fortune turning the reply Low is a strong physical joke."
+  }
+]

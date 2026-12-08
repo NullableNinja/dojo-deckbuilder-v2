@@ -1,0 +1,72 @@
+[
+  {
+    "catalogId": "DDB-BST-CORE-002",
+    "verdict": "retain",
+    "reason": "The middle stage increases HP and attack bonus and grants five XP in place of the normal KO award.",
+    "playChoicesAndCounterplay": "Weigh resources spent closing quickly against what can be carried onward. Co-op can plan around a stable cadence.",
+    "funAssessment": "The deputy antagonist feels consequential with a short, readable stage card."
+  },
+  {
+    "catalogId": "DDB-BST-CORE-003",
+    "verdict": "retain",
+    "reason": "Lower HP and a flat attack bonus let the paired Rival profile establish the pattern before later escalation.",
+    "playChoicesAndCounterplay": "Adapt defenses to the profile and judge when the five-XP finish is worth committing remaining resources.",
+    "funAssessment": "A disputed practice-room appointment is a clean entry fight."
+  },
+  {
+    "catalogId": "DDB-BTQ-CORE-001",
+    "verdict": "retain",
+    "reason": "Reveal-time solo Enrage chooses the size of a nonstacking next-attack bonus this Boss Turn.",
+    "playChoicesAndCounterplay": "If close to the HP threshold, prepare Guard for the amplified first strike. Later strikes do not carry this bell's bonus.",
+    "funAssessment": "The last bell sounding louder under pressure is clear telegraphing."
+  },
+  {
+    "catalogId": "DDB-BTQ-CORE-002",
+    "verdict": "retain",
+    "reason": "Repair Break converts face-up Guard into a capped extra point of healing.",
+    "playChoicesAndCounterplay": "Consume the Guard before reveal to deny the extra HP, or attack the newly open zone after repair.",
+    "funAssessment": "Turning a shield into a patch is an intuitive exchange."
+  },
+  {
+    "catalogId": "DDB-BTQ-CORE-003",
+    "verdict": "retain",
+    "reason": "The mark checks printed Power and is spent by the first Attack against the Boss even if it is light.",
+    "playChoicesAndCounterplay": "Lead with a cheaper probe before a Power-three finisher, or wait for Honor. Each player manages their own mark.",
+    "funAssessment": "A required rehearsal creates a modest sequencing puzzle."
+  },
+  {
+    "catalogId": "DDB-BTQ-CORE-004",
+    "verdict": "retain",
+    "reason": "Each active fighter can lose one Barrier, while the bench is outside the effect.",
+    "playChoicesAndCounterplay": "Avoid relying on a single Barrier layer going into reveal. Active fighters with backup Guard retain an answer.",
+    "funAssessment": "The air horn briefly takes one layer of optimism from the whole front line."
+  },
+  {
+    "catalogId": "DDB-BTQ-CORE-005",
+    "verdict": "retain",
+    "reason": "The screen grants DEF and weakens outgoing attacks until Honor. Duplicate copies cannot compound either side.",
+    "playChoicesAndCounterplay": "Consider delaying marginal damage and use the lower incoming Power to save resources.",
+    "funAssessment": "The screen blocking both sides makes one coherent temporary exchange."
+  },
+  {
+    "catalogId": "DDB-BTQ-CORE-006",
+    "verdict": "retain",
+    "reason": "The drill trades face-up Guard for a round attack boost and bottom-decks it. It has an explicit no-Guard case.",
+    "playChoicesAndCounterplay": "Spend the Guard through its matching lane before reveal, or punish the open lane after conversion.",
+    "funAssessment": "The outgoing tray visibly turns protection into pressure."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-001",
+    "verdict": "retain",
+    "reason": "DEF 4 and a same-attacker Reversal rider give Auntie Parry a legible counter-fighter identity.",
+    "playChoicesAndCounterplay": "Save both a played Defense and an eligible Reversal for the original attacker. Opponents can refuse an easy Block.",
+    "funAssessment": "Patience becoming retaliation delivers the gentle-but-ready personality."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-002",
+    "verdict": "retain",
+    "reason": "A Speed change opens one choice of attack zone, with a Green Focus payout on a successful altered strike. Speed 4 makes initiative support natural.",
+    "playChoicesAndCounterplay": "Hold the zone change until you can exploit a weaker lane. The resulting attack remains defendable, and the payout needs a Hit.",
+    "funAssessment": "A formal exception to gravity feels like mobility the player chose."
+  }
+]

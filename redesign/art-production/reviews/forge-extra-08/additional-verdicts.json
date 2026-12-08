@@ -1,0 +1,671 @@
+{
+  "reviewer": "independent reviewer03",
+  "reviewedAt": "2026-12-07T23:59:57.897748+00:00",
+  "scope": "Actual saved candidates beyond first twelve pilots, independently viewed individually",
+  "counts": {
+    "reviewedVersions": 4,
+    "uniquePoseIds": 4,
+    "pass": 4,
+    "hold": 0
+  },
+  "method": "Pillow source RGBA alpha-composited on #f4f0e6 and #16232d. Full-source contain/center simulation on 1536x1152 without cropping or upscaling. Native RGB composites saved losslessly; labeled pair downsampled only for inspection. No source edits or production export. Actual native upper-body crops viewed for all six human pilots; tight elbow guard crops inspected, including nearest-neighbor enlargement. Existing cast/contact and Bob-only old Forge references compared directly. No creative edits.",
+  "references": [
+    {
+      "file": "redesign/attacks/art/002-art-v1.png",
+      "sha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+      "role": "Primary old Bob card scene"
+    },
+    {
+      "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+      "sha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+      "role": "Primary old Bob card scene"
+    },
+    {
+      "file": "redesign/attacks/art/001-art-v1.png",
+      "sha256": "f83a5637e820ef2e8a03dc11d618fd01830d3734697b930ce1ee5f78f18ed08e",
+      "role": "Observed cast/old-pose comparison"
+    },
+    {
+      "file": "redesign/prototype/art/cast/anonymous-form-master-v1.png",
+      "sha256": "fd3412bb516cb06f2cfb69d1e304b6aa25c21d63edc804cadcf1777852c538f7",
+      "role": "Observed cast/old-pose comparison"
+    },
+    {
+      "file": "redesign/prototype/art/cast/paper-dummy-master-v1.png",
+      "sha256": "c844ab8775e8306a3f7e32b0119005daefcf7a0e67cb3534e8738618ae950b95",
+      "role": "Observed cast/old-pose comparison"
+    },
+    {
+      "file": "app/assets/forge/actors/bob/punch-high.png",
+      "sha256": "4433853fc628df792c1c8cb044320e054b8776b32cc8df02200ffabdd337b288",
+      "role": "Observed cast/old-pose comparison"
+    },
+    {
+      "file": "app/assets/forge/actors/dummy/ready.png",
+      "sha256": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+      "role": "Observed cast/old-pose comparison"
+    },
+    {
+      "file": "redesign/card-forge-actors/contacts/alice-light.png",
+      "sha256": "4420ae6c7e58778f0f0e23f1588065417634354a10a81b7ac2aa873c1183d39a",
+      "role": "Observed cast/old-pose comparison"
+    },
+    {
+      "file": "redesign/card-forge-actors/contacts/bob-light.png",
+      "sha256": "ae5d8a8cd3eaaf227816fb26306f44184d6a914cfe4c492fa6d1eba32f069029",
+      "role": "Observed cast/old-pose comparison"
+    },
+    {
+      "file": "redesign/card-forge-actors/contacts/form-light.png",
+      "sha256": "67689d2f1f5d400cb6cf71da37324375ed54661544a391c75178410e90c0b76f",
+      "role": "Observed cast/old-pose comparison"
+    },
+    {
+      "file": "redesign/card-forge-actors/contacts/dummy-light.png",
+      "sha256": "be8fca1e9681962fd0aa52915c00c32d69d994831bed49f9c21e537312a0a251",
+      "role": "Observed cast/old-pose comparison"
+    }
+  ],
+  "rows": [
+    {
+      "file": "redesign/art-production/forge-poses-25/raw/alice--hammerfist-down-v1.png",
+      "rawSha256": "6ac2a602466831652e80d4483b3d6b737e2f936586f0cace1f63d9fd15f8e9dc",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          61,
+          0,
+          1386,
+          1086
+        ],
+        "visibleAlphaBounds": [
+          380,
+          6,
+          1058,
+          1080
+        ],
+        "zeroAlphaPixels": 1263690,
+        "partialAlphaPixels": 308058,
+        "edgeMaxAlpha": {
+          "top": 2,
+          "bottom": 3,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1--6ac2a6024668-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1--6ac2a6024668-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1--6ac2a6024668-canvas-pair.png"
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          424,
+          39,
+          1102,
+          1113
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.496745,
+          "y": 0.966146
+        },
+        "productionExport": false
+      },
+      "crop": null,
+      "renderedAt": "2026-12-07T23:51:30.809216+00:00",
+      "id": "ILL-ALICE--hammerfist-down",
+      "actor": "alice",
+      "poseId": "hammerfist-down",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--hammerfist-down-v1.json",
+      "nearestExistingPoseIds": [
+        "uppercut"
+      ],
+      "producerNoveltyClaim": "Downward strike beside hip, opposite path and silhouette to rising uppercut.",
+      "actorId": "ILL-ALICE",
+      "version": 1,
+      "reviewer": "independent reviewer03",
+      "reviewedAt": "2026-12-07T23:59:57.897748+00:00",
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "cast": {
+          "result": "pass",
+          "finding": "Matches old approved Alice001 and old Alice Forge poses: dark curled high puff, medium-brown skin, white-and-iris eyes, restrained expression, ivory/slate-teal gi, rust sash and charcoal shoes. One Alice only."
+        },
+        "style": {
+          "result": "pass",
+          "finding": "Angular layered gi panels and slate-teal trouser folds retain local paper-depth shadows and restrained grain; skin and hair do not become glossy plastic."
+        },
+        "adultProportions": {
+          "result": "pass",
+          "finding": "Lean adult torso, shoulders, leg length and head/body balance match the existing Forge actor; hands remain naturally scaled."
+        },
+        "lightDarkReadability": {
+          "result": "pass",
+          "finding": "Body planes, costume/face or paper target construction and silhouette remain legible on both ivory and dark navy backgrounds, without text/UI or extra cast."
+        },
+        "anatomy": {
+          "result": "pass",
+          "finding": "Native hands crop shows a credible curled downward fist beside the hip and compact opposite cheek guard; thumbs, wrists, elbows and sleeves connect coherently. Planted bent legs and natural hand scale retained."
+        },
+        "meaningfulAdditionalPose": {
+          "result": "pass",
+          "finding": "Compared with old uppercut, punch-mid and new elbow-horizontal: striking forearm descends to hip-level hammerfist while opposite fist guards the cheek. The direction and contact silhouette differ from rising uppercut, extended body punch and folded elbow strike."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual saved source alpha composited separately on light ivory and dark navy and individually viewed. Clear exterior, no visible checker residue, broad haze, floor/stage or extra scene. Alpha-zero pixels confirmed; subvisual low-alpha perimeter is distinguished from physical clipping."
+        },
+        "framingCanvas": {
+          "result": "pass",
+          "finding": "QA contain/center canvas is 1536x1152, scale 1 and offset [44,33]; meaningful visible bounds [424, 39, 1102, 1113]. Entire physical actor/target retained with clear margins and usable registration. No cropping, stretching, upscale or production export."
+        }
+      },
+      "nativeDetails": [
+        {
+          "file": "redesign/art-production/forge-poses-25/raw/alice--hammerfist-down-v1.png",
+          "rawSha256": "6ac2a602466831652e80d4483b3d6b737e2f936586f0cace1f63d9fd15f8e9dc",
+          "technical": {
+            "size": [
+              1448,
+              1086
+            ],
+            "mode": "RGBA",
+            "alphaExtrema": [
+              0,
+              255
+            ],
+            "alphaBounds": [
+              61,
+              0,
+              1386,
+              1086
+            ],
+            "visibleAlphaBounds": [
+              380,
+              6,
+              1058,
+              1080
+            ],
+            "zeroAlphaPixels": 1263690,
+            "partialAlphaPixels": 308058,
+            "edgeMaxAlpha": {
+              "top": 2,
+              "bottom": 3,
+              "left": 0,
+              "right": 0
+            }
+          },
+          "proofs": {
+            "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-hands--6ac2a6024668-detail-light.png",
+            "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-hands--6ac2a6024668-detail-dark.png",
+            "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-hands--6ac2a6024668-detail-pair.png"
+          },
+          "registration": null,
+          "crop": [
+            390,
+            200,
+            880,
+            660
+          ],
+          "renderedAt": "2026-12-07T23:52:33.053595+00:00"
+        }
+      ],
+      "nativeProofPixelsExact": {
+        "light": true,
+        "dark": true
+      },
+      "rawUnchanged": true,
+      "eligibleForExportForThisExactRawHash": true,
+      "selectionOrPublicationAcceptanceWritten": false,
+      "correctionGuidance": null
+    },
+    {
+      "file": "redesign/art-production/forge-poses-25/raw/bob--hammerfist-down-v1.png",
+      "rawSha256": "528e69db79f4f8b2e31888eabf45cead8cf88c8f182fa4b295f3df56f3ac0680",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          41,
+          19,
+          1416,
+          1057
+        ],
+        "visibleAlphaBounds": [
+          311,
+          33,
+          1102,
+          1055
+        ],
+        "zeroAlphaPixels": 1112647,
+        "partialAlphaPixels": 458920,
+        "edgeMaxAlpha": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1--528e69db79f4-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1--528e69db79f4-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1--528e69db79f4-canvas-pair.png"
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          355,
+          66,
+          1146,
+          1088
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.488607,
+          "y": 0.944444
+        },
+        "productionExport": false
+      },
+      "crop": null,
+      "renderedAt": "2026-12-07T23:54:22.746895+00:00",
+      "id": "ILL-BOB--hammerfist-down",
+      "actor": "bob",
+      "poseId": "hammerfist-down",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--hammerfist-down-v1.json",
+      "nearestExistingPoseIds": [
+        "uppercut"
+      ],
+      "producerNoveltyClaim": "Downward strike beside hip, opposite path and silhouette to rising uppercut.",
+      "actorId": "ILL-BOB",
+      "version": 1,
+      "reviewer": "independent reviewer03",
+      "reviewedAt": "2026-12-07T23:59:57.897748+00:00",
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "cast": {
+          "result": "pass",
+          "finding": "Direct comparison with BOTH old002 and confirmed007, plus Bob-only old Forge punch-high and the old Bob contact sheet: angular broad cheek/jaw, swept layered hair silhouette, white-and-iris eyes, restrained smile, rust gi, ivory belt and navy trousers retained. No Alice cameo."
+        },
+        "style": {
+          "result": "pass",
+          "finding": "Broad faceted rust gi folds, angular navy trouser planes, layered hair and restrained skin/paper grain remain consistent with old scenes. Master was not used as primary authority."
+        },
+        "adultProportions": {
+          "result": "pass",
+          "finding": "Adult broad chest/shoulders and substantial legs retain old Bob head/body scale and natural hand scale; no rounded toy or chibi shift."
+        },
+        "lightDarkReadability": {
+          "result": "pass",
+          "finding": "Body planes, costume/face or paper target construction and silhouette remain legible on both ivory and dark navy backgrounds, without text/UI or extra cast."
+        },
+        "anatomy": {
+          "result": "pass",
+          "finding": "Viewed native paired hands crop: downward hammerfist shows curled finger/knuckle contour and thumb on plausible side; opposite cheek guard is a closed fist with normal wrist. Two connected arms and grounded bent legs; no missing open-hand digit issue."
+        },
+        "meaningfulAdditionalPose": {
+          "result": "pass",
+          "finding": "Compared with Bob-only old uppercut, punch-mid and new elbow-horizontal: forearm drops toward hip-level hammerfist while opposite fist guards cheek. Downward contact path is distinct from the rising uppercut and straight body punch."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual saved source alpha composited separately on light ivory and dark navy and individually viewed. Clear exterior, no visible checker residue, broad haze, floor/stage or extra scene. Alpha-zero pixels confirmed; subvisual low-alpha perimeter is distinguished from physical clipping."
+        },
+        "framingCanvas": {
+          "result": "pass",
+          "finding": "QA contain/center canvas is 1536x1152, scale 1 and offset [44,33]; meaningful visible bounds [355, 66, 1146, 1088]. Entire physical actor/target retained with clear margins and usable registration. No cropping, stretching, upscale or production export."
+        }
+      },
+      "nativeDetails": [
+        {
+          "file": "redesign/art-production/forge-poses-25/raw/bob--hammerfist-down-v1.png",
+          "rawSha256": "528e69db79f4f8b2e31888eabf45cead8cf88c8f182fa4b295f3df56f3ac0680",
+          "technical": {
+            "size": [
+              1448,
+              1086
+            ],
+            "mode": "RGBA",
+            "alphaExtrema": [
+              0,
+              255
+            ],
+            "alphaBounds": [
+              41,
+              19,
+              1416,
+              1057
+            ],
+            "visibleAlphaBounds": [
+              311,
+              33,
+              1102,
+              1055
+            ],
+            "zeroAlphaPixels": 1112647,
+            "partialAlphaPixels": 458920,
+            "edgeMaxAlpha": {
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0
+            }
+          },
+          "proofs": {
+            "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-hands--528e69db79f4-detail-light.png",
+            "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-hands--528e69db79f4-detail-dark.png",
+            "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-hands--528e69db79f4-detail-pair.png"
+          },
+          "registration": null,
+          "crop": [
+            290,
+            180,
+            900,
+            730
+          ],
+          "renderedAt": "2026-12-07T23:58:17.255855+00:00"
+        }
+      ],
+      "nativeProofPixelsExact": {
+        "light": true,
+        "dark": true
+      },
+      "rawUnchanged": true,
+      "eligibleForExportForThisExactRawHash": true,
+      "selectionOrPublicationAcceptanceWritten": false,
+      "correctionGuidance": null
+    },
+    {
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--uniform-squash-v1.png",
+      "rawSha256": "87e72cf2ac8f9dc7ddf9c82583c3fd6edcc35d0ae9677de6e7f726dad58fc652",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          43,
+          166,
+          992,
+          1086
+        ],
+        "visibleAlphaBounds": [
+          493,
+          268,
+          912,
+          1077
+        ],
+        "zeroAlphaPixels": 1373676,
+        "partialAlphaPixels": 198499,
+        "edgeMaxAlpha": {
+          "top": 0,
+          "bottom": 1,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1--87e72cf2ac8f-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1--87e72cf2ac8f-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1--87e72cf2ac8f-canvas-pair.png"
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          537,
+          301,
+          956,
+          1110
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.486003,
+          "y": 0.963542
+        },
+        "productionExport": false
+      },
+      "crop": null,
+      "renderedAt": "2026-12-07T23:54:25.670704+00:00",
+      "id": "ILL-DUMMY--uniform-squash",
+      "actor": "dummy",
+      "poseId": "uniform-squash",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--uniform-squash-v1.json",
+      "nearestExistingPoseIds": [
+        "crumpled",
+        "block-mid"
+      ],
+      "producerNoveltyClaim": "Uniform vertical compression, not uneven crumpling or one flat guard panel.",
+      "actorId": "ILL-DUMMY",
+      "version": 1,
+      "reviewer": "independent reviewer03",
+      "reviewedAt": "2026-12-07T23:59:57.897748+00:00",
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "cast": {
+          "result": "pass",
+          "finding": "Stacked ivory paper head retains TWO round dark punched eyes and bent red strip mouth; brass binder clips, ochre accordion body, single charcoal post, rust socket and slate base retained. NO arms, legs, hands or feet."
+        },
+        "style": {
+          "result": "pass",
+          "finding": "Layered paper edges, angular accordion panels and small local fold/clip shadows remain consistent with Dummy master and old Forge dummy poses."
+        },
+        "adultProportions": {
+          "result": "pass",
+          "finding": "Not a humanoid; proportions preserve the mounted paper training target rather than turning it into a doll or creature."
+        },
+        "lightDarkReadability": {
+          "result": "pass",
+          "finding": "Body planes, costume/face or paper target construction and silhouette remain legible on both ivory and dark navy backgrounds, without text/UI or extra cast."
+        },
+        "anatomy": {
+          "result": "pass",
+          "finding": "Evenly compressed accordion layers connect through the two brass clips to unchanged stacked head and straight post/base. TWO round dark eyes and bent red strip retained. NO human arms, legs, hands or feet."
+        },
+        "meaningfulAdditionalPose": {
+          "result": "pass",
+          "finding": "Compared with old hit-low, crumpled and block-mid: accordion collapses uniformly into a thin horizontal stack while post remains straight and base planted. It differs from uneven crushed folds, flattened single guard panel and tilted low-hit reaction."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual saved source alpha composited separately on light ivory and dark navy and individually viewed. Clear exterior, no visible checker residue, broad haze, floor/stage or extra scene. Alpha-zero pixels confirmed; subvisual low-alpha perimeter is distinguished from physical clipping."
+        },
+        "framingCanvas": {
+          "result": "pass",
+          "finding": "QA contain/center canvas is 1536x1152, scale 1 and offset [44,33]; meaningful visible bounds [537, 301, 956, 1110]. Entire physical actor/target retained with clear margins and usable registration. No cropping, stretching, upscale or production export."
+        }
+      },
+      "nativeDetails": [],
+      "nativeProofPixelsExact": {
+        "light": true,
+        "dark": true
+      },
+      "rawUnchanged": true,
+      "eligibleForExportForThisExactRawHash": true,
+      "selectionOrPublicationAcceptanceWritten": false,
+      "correctionGuidance": null
+    },
+    {
+      "file": "redesign/art-production/forge-poses-25/raw/form--hammerfist-down-v1.png",
+      "rawSha256": "fa1da19d1388ba5f72be098f9ee7049a17e38d16e17f51322ce36fe8fdb936a8",
+      "technical": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          33,
+          37,
+          1420,
+          1064
+        ],
+        "visibleAlphaBounds": [
+          349,
+          49,
+          1030,
+          1056
+        ],
+        "zeroAlphaPixels": 1280838,
+        "partialAlphaPixels": 291128,
+        "edgeMaxAlpha": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1--fa1da19d1388-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1--fa1da19d1388-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1--fa1da19d1388-canvas-pair.png"
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          393,
+          82,
+          1074,
+          1089
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.477539,
+          "y": 0.945312
+        },
+        "productionExport": false
+      },
+      "crop": null,
+      "renderedAt": "2026-12-07T23:54:32.897455+00:00",
+      "id": "ILL-FORM--hammerfist-down",
+      "actor": "form",
+      "poseId": "hammerfist-down",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/form--hammerfist-down-v1.json",
+      "nearestExistingPoseIds": [
+        "uppercut"
+      ],
+      "producerNoveltyClaim": "Downward strike beside hip, opposite path and silhouette to rising uppercut.",
+      "actorId": "ILL-FORM",
+      "version": 1,
+      "reviewer": "independent reviewer03",
+      "reviewedAt": "2026-12-07T23:59:57.897748+00:00",
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "cast": {
+          "result": "pass",
+          "finding": "Blank ivory oval head has no eyes, nose or mouth; original simple flat paper hands, gray layered gi, rust joint inserts and cream paper feet retained. One Form only."
+        },
+        "style": {
+          "result": "pass",
+          "finding": "Crisp gray cardstock planes and local fold shadows match Form master and old Forge set; no skin fingers, glove redesign or plastic body."
+        },
+        "adultProportions": {
+          "result": "pass",
+          "finding": "Adult elongated torso and limbs, small blank head and connected paper joint geometry match the original Form actor."
+        },
+        "lightDarkReadability": {
+          "result": "pass",
+          "finding": "Body planes, costume/face or paper target construction and silhouette remain legible on both ivory and dark navy backgrounds, without text/UI or extra cast."
+        },
+        "anatomy": {
+          "result": "pass",
+          "finding": "Blank oval head, two original flat cream paper hands, connected angular forearms/elbows and rust joint inserts retained. Downward hand and raised guard remain simple paper forms; no human fingers or facial features introduced."
+        },
+        "meaningfulAdditionalPose": {
+          "result": "pass",
+          "finding": "Compared with old uppercut and punch-mid: one paper fist descends alongside hip while the other guards blank face. Downward arm path and asymmetrical guard differ from raised uppercut and extended straight body punch."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual saved source alpha composited separately on light ivory and dark navy and individually viewed. Clear exterior, no visible checker residue, broad haze, floor/stage or extra scene. Alpha-zero pixels confirmed; subvisual low-alpha perimeter is distinguished from physical clipping."
+        },
+        "framingCanvas": {
+          "result": "pass",
+          "finding": "QA contain/center canvas is 1536x1152, scale 1 and offset [44,33]; meaningful visible bounds [393, 82, 1074, 1089]. Entire physical actor/target retained with clear margins and usable registration. No cropping, stretching, upscale or production export."
+        }
+      },
+      "nativeDetails": [],
+      "nativeProofPixelsExact": {
+        "light": true,
+        "dark": true
+      },
+      "rawUnchanged": true,
+      "eligibleForExportForThisExactRawHash": true,
+      "selectionOrPublicationAcceptanceWritten": false,
+      "correctionGuidance": null
+    }
+  ],
+  "byIdAndRawSha256": {
+    "ILL-ALICE--hammerfist-down": {
+      "6ac2a602466831652e80d4483b3d6b737e2f936586f0cace1f63d9fd15f8e9dc": "pass"
+    },
+    "ILL-BOB--hammerfist-down": {
+      "528e69db79f4f8b2e31888eabf45cead8cf88c8f182fa4b295f3df56f3ac0680": "pass"
+    },
+    "ILL-DUMMY--uniform-squash": {
+      "87e72cf2ac8f9dc7ddf9c82583c3fd6edcc35d0ae9677de6e7f726dad58fc652": "pass"
+    },
+    "ILL-FORM--hammerfist-down": {
+      "fa1da19d1388ba5f72be098f9ee7049a17e38d16e17f51322ce36fe8fdb936a8": "pass"
+    }
+  },
+  "exportRule": "Individual exact PNG hash pass is required before export. Higher siblings require fresh independent review. This file is a visual verdict, not a production selection or publication acceptance.",
+  "sidecarProvenancePolicy": "Legitimate post-review inspection/publicationGate metadata updates do not alter a PNG visual verdict. No sidecar hash freeze.",
+  "productionGenerationGate": "None imposed. Unreviewed or held raw hashes do not have individual export clearance."
+}

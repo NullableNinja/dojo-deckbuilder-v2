@@ -1,0 +1,80 @@
+[
+  {
+    "catalogId": "DDB-CHR-CORE-023",
+    "verdict": "retain",
+    "reason": "The lunch-utensil master gets a hand filter for carrying supplies. The locked print requires an optional reveal, a draw and then a discard. The snapshot exposes no fighter ability data for comparison.",
+    "playChoicesAndCounterplay": "Keep a Consumable through cleanup to enable the next Initiate, then decide whether the filter is worth showing an opponent what you have.",
+    "funAssessment": "A small recurring reward for packing lunch, with information as a real cost."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-024",
+    "verdict": "retain",
+    "reason": "Invisible equipment gives a mime a distinct one-round Attack or Defense choice. Green gives an incentive to use the same boosted card successfully.",
+    "playChoicesAndCounterplay": "Choose pressure or cover based on the hand and turn order. An opponent can save Guard for the opening Attack or bait the boosted Defense with a small strike.",
+    "funAssessment": "The two stances create a good read. It will feel arbitrary if the loot follows a later card.",
+    "verificationNeeded": "Resolve a Defense played before Mimen's Initiate in the same round and verify whether the defensive choice is still legal. Confirm that a later unboosted Hit or Block cannot trigger Green."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-025",
+    "verdict": "scope-flag",
+    "reason": "Paying a card to misfile a strike suits Miss Direction. The extract does not establish a post-declaration zone-change window that resolves before Defense and remains subject to the zone locked by Stapled.",
+    "playChoicesAndCounterplay": "Spend a spare card to attack a weaker zone or keep it for defense. Any-zone Defense and Barrier remain answers after the final zone is known.",
+    "funAssessment": "A clean feint when the defender sees only one final prompt. Reopening choices or paying two declaration costs would make it fiddly.",
+    "verificationNeeded": "Define when the final zone locks relative to Stapled and how Green tracks actual Hit from that changed Attack alone."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-026",
+    "verdict": "retain",
+    "reason": "Clipping a permanent Item onto the build to improve the next Defense matches the quartermaster joke. The locked print ties the loot to that same Defense. The extract supplies no handler.",
+    "playChoicesAndCounterplay": "Equip when you can protect the next attack window. The opponent can draw out the bonus with a small strike or push enough Power to deny the loot.",
+    "funAssessment": "A compact gear-to-defense payoff with a plausible baiting game.",
+    "verificationNeeded": "Verify that temporary equipment entering from discard cannot prime the hand-Equip trigger and that unused Guard expires at round end."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-027",
+    "verdict": "retain",
+    "reason": "Disciplined form practice translates into speed on the first Kata and a Green payoff on the second. The locked print has clear turn and round gates. No fighter program is supplied.",
+    "playChoicesAndCounterplay": "Sequence a useful pair of Katas to filter and gain Focus, or stop after one and preserve a combat card. Opponents can pressure a build spending deck and hand slots on setup.",
+    "funAssessment": "The second form feels like completing a routine. The reward gives little reason to force a third Kata.",
+    "verificationNeeded": "Check that the Speed bonus neither reorders a committed initiative order nor refreshes spent Tempo."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-028",
+    "verdict": "retain",
+    "reason": "A Kata sets up the punchline and the first Attack delivers it. Green rewards that Attack's Hit. The extract contains no fighter program that confirms the linkage.",
+    "playChoicesAndCounterplay": "Lead with a Kata and put real pressure on the opener, then choose hand quality or buying power. The defender can spend Guard or Barrier on that opener to cut off Green.",
+    "funAssessment": "The setup is legible on both sides and the payoff choice stays relevant when your hand or shopping plans change."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-029",
+    "verdict": "scope-flag",
+    "reason": "A single reroll earns the dice joke. The extract supplies no handler for choosing a just-revealed offer or Location before it becomes available or its scene effects resolve.",
+    "playChoicesAndCounterplay": "Use the reroll to deny a strong offer, rescue a weak Market or replace an unfavorable venue. The same deck can deal something worse.",
+    "funAssessment": "One memorable gamble per game. Shared setup could stall if several reveal prompts compete for attention.",
+    "verificationNeeded": "Define which opening and refill reveals qualify, what happens when the same deck has no replacement, and whether replacing a Location yields one Scene Change or two."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-030",
+    "verdict": "scope-flag",
+    "reason": "Salvaging a tool for one shift fits Ducktape. No fighter handler is shown for a temporary discard-to-Equip move that preserves the item instance and its hidden condition.",
+    "playChoicesAndCounterplay": "Borrow a Weapon for offense or use a Gear's Equip effect if legal. Opponents can plan around the borrowed item leaving at Hide.",
+    "funAssessment": "Creative reuse is the appeal. Repeated Equip payouts could overshadow using the equipment in combat.",
+    "verificationNeeded": "Resolve slot conflicts, repeatable onEquip rewards and Hide cleanup when the borrowed item was moved or broke before Hide. Cleanup must never retrieve it from Scrap."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-031",
+    "verdict": "scope-flag",
+    "reason": "A spring-loaded training dummy should soften the first contact and answer the sender. The locked print calls the event a Hit before reducing damage, while combat classifies Hit by final positive HP loss.",
+    "playChoicesAndCounterplay": "An opponent can lead with a small strike to try to spend the mitigation. Bobby can aim the return bonus at the recorded attacker while that fighter is available.",
+    "funAssessment": "The return address gives the retaliation personality. A disputed one-point Hit would make the card hard to trust.",
+    "verificationNeeded": "Set the reduction's order relative to the strike cap and Barrier. If one remaining damage becomes zero, decide whether the round use is spent and whether Green is armed."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-032",
+    "verdict": "retain",
+    "reason": "A Kick chain culminating in Flow fits the knight of kneecaps. The locked print keys off played Kicks. No fighter handler is exposed.",
+    "playChoicesAndCounterplay": "Build enough Kick density to reach a third play and consider saving the normal Flow draw. Restrictive zones, hand pressure and normal Blocks can blunt the sequence.",
+    "funAssessment": "The third Kick feels earned. A Kick-heavy deck still needs multiple zones to avoid repetitive turns.",
+    "verificationNeeded": "Confirm that physical Kick plays advance the count, repeated strikes do not, and the Flow grant expires with the turn."
+  }
+]

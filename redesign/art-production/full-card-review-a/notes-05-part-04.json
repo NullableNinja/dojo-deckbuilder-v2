@@ -1,0 +1,93 @@
+[
+  {
+    "catalogId": "DDB-CON-CORE-020",
+    "verdict": "retain",
+    "reason": "The fortune-cookie appeal fits Denied. Both representations remove Denied and independently set up +1 Power on the next Attack's first strike this turn.",
+    "playChoicesAndCounterplay": "Crack it before your next positive printed Focus gain or save it for a better Attack turn. The opponent can still Block the boosted strike or apply Denied again later.",
+    "funAssessment": "A cheap answer stays playable when Denied never appears, and the +1 keeps the fallback modest."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-045",
+    "verdict": "clarify",
+    "reason": "The neglected maintenance receipt fits the equipment matchup. The ability and sidecar gate both effects on equipped Equipment. Put both effects in one conditional sentence and identify the Equipment as equipped, including at tables using Wear.",
+    "playChoicesAndCounterplay": "Use it when a geared opponent presents an opening for the +3 strike. The defender can absorb that strike and clear Paper Cut before committing to multiple Attack plays.",
+    "funAssessment": "A punchy answer to equipped opponents with a meaningful risk of sitting dead against an unequipped fighter.",
+    "proposedReplacement": {
+      "rules": "When you use this, if the opponent has at least 1 Equipment card equipped, give your next Attack this turn +3 Power on its first strike and give that opponent 1 Paper Cut."
+    },
+    "verificationNeeded": "Check that equipmentCount excludes used Consumables and unequipped inventory and still counts equipped items with the Durability house rule on."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-050",
+    "verdict": "clarify",
+    "reason": "An improvised wrap naturally heals and protects. The two-effect payload matches the print, but the model permits both Yell and a targeted-strike Reaction, which the face should state.",
+    "playChoicesAndCounterplay": "Use it in Yell when healing matters or hold it to absorb a point at a crucial threshold. An opponent can exhaust the Barrier with a smaller strike or bypass it with direct damage.",
+    "funAssessment": "A small, flexible save whose timing matters more than its numbers.",
+    "proposedReplacement": {
+      "rules": "Use during your Yell or as a Reaction to a strike targeting your fighter. Heal 2 HP, then gain 1 Barrier."
+    },
+    "verificationNeeded": "Confirm that Reaction use grants Barrier before absorption for the current strike."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-058",
+    "verdict": "clarify",
+    "reason": "The warranty gag fits an emergency recovery tool. Both structured effects sit under the same half-HP check, while the semicolon can make the draw look unconditional.",
+    "playChoicesAndCounterplay": "Hold it until you reach half HP and can convert the extra card into a useful turn. The opponent can pressure for a KO before you reach a Yell where it can be used.",
+    "funAssessment": "A meaningful comeback with a visible breakpoint. At 25 Max HP the first qualifying whole-HP value is 12.",
+    "proposedReplacement": {
+      "rules": "When you use this, if you have half your Max HP or less, heal 4 HP and draw 1 card."
+    }
+  },
+  {
+    "catalogId": "DDB-CON-PPR-001",
+    "verdict": "retain",
+    "reason": "Airborne toner is an intuitive Ink Blot source. Print, ability and program agree on applying 2 Ink Blot to the opponent, with subsequent damage governed by the shared Honor ticks.",
+    "playChoicesAndCounterplay": "Apply it while both stacks can fit or use it to start poison pressure against a guarded fighter. The target can cleanse before Honor.",
+    "funAssessment": "A readable one-shot poison source. Two fresh stacks threaten 3 total HP across the next two Honors if left alone."
+  },
+  {
+    "catalogId": "DDB-CON-PPR-002",
+    "verdict": "clarify",
+    "reason": "White-out is a natural answer to ink. The payload independently cleanses and heals, but the face omits the model's Reaction window and does not say that fewer than three stacks can be removed.",
+    "playChoicesAndCounterplay": "Use at high Ink Blot stacks for maximum value or take the heal earlier to survive. An opposing poison deck can apply Ink Blot again or spread pressure across statuses.",
+    "funAssessment": "A satisfying specialist answer that retains emergency value when the opponent brings no Ink Blot.",
+    "proposedReplacement": {
+      "rules": "Use during your Yell or as a Reaction to a strike targeting your fighter. Remove up to 3 Ink Blot from yourself, then heal 3 HP."
+    }
+  },
+  {
+    "catalogId": "DDB-CON-PPR-003",
+    "verdict": "retain",
+    "reason": "Two compulsory copies neatly explain Denied and a Low staple. Both representations apply Denied and record Low on Stapled, so the card uses the existing declaration and printed-Focus rules.",
+    "playChoicesAndCounterplay": "Target a fighter who relies on non-Low Attacks or exposed printed Focus gains. They can declare a legal Low Attack, discard to clear Stapled, and choose which printed gain takes the Denied reduction.",
+    "funAssessment": "An apt bureaucratic nuisance with several exits. The recorded zone should be visible at declaration."
+  },
+  {
+    "catalogId": "DDB-CON-PPR-004",
+    "verdict": "clarify",
+    "reason": "First-aid tape is an intuitive Paper Cut answer. The program requires at least one stack before resolving either cleanse or draw, and the model gives both Yell and targeted-strike Reaction windows.",
+    "playChoicesAndCounterplay": "Clear the tax before a string of Attacks or use the Reaction window to prepare a legal Reversal. An opponent can apply Paper Cut later or attack after your hand has committed elsewhere.",
+    "funAssessment": "The replacement draw makes playing the answer feel better than simply paying to get back to neutral.",
+    "proposedReplacement": {
+      "rules": "Use during your Yell or as a Reaction to a strike targeting your fighter. If you have any Paper Cut, remove up to 2 Paper Cut from yourself and draw 1 card."
+    }
+  },
+  {
+    "catalogId": "DDB-CON-PPR-005",
+    "verdict": "retain",
+    "reason": "The lost label makes the spill-or-mop choice funny and clear. The ability and program offer the same two on-play modes, including Barrier removal before the follow-up strike.",
+    "playChoicesAndCounterplay": "Spill for a DEF penalty or strip Barrier when that opens more damage. The opponent can spread protection across Guard and Armor or wait out Wet Floor.",
+    "funAssessment": "A useful utility choice because the better mode changes with the defender's current protection."
+  },
+  {
+    "catalogId": "DDB-CON-PPR-006",
+    "verdict": "clarify",
+    "reason": "The delivery joke fits a delayed draw. The condition and Rush Order agree across both structured forms. Put Ascend and the documented other-card threshold on the face.",
+    "playChoicesAndCounterplay": "Spend down the hand before Ascend or keep your options and skip the courier. The opponent can remove Rush Order before the next Initiate, and an already spent token cannot queue another draw by refreshing.",
+    "funAssessment": "A pleasant small reward for spending the hand, with a delayed payoff that should be easy to track.",
+    "proposedReplacement": {
+      "rules": "Use during your Ascend. If you have 1 or fewer other cards in hand, gain 1 Rush Order."
+    },
+    "verificationNeeded": "Confirm that handSizeAtDeclaration excludes the Courier and that the Ascend timing admits this onPlay Consumable."
+  }
+]

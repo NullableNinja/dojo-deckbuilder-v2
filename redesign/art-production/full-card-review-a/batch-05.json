@@ -1,0 +1,1518 @@
+{
+  "reviewer": "A",
+  "batch": "05",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "reviewedAt": "2026-12-07T23:57:05.490Z",
+  "methodology": "methodology.json",
+  "counts": {
+    "retain": 27,
+    "scope-flag": 9,
+    "clarify": 14
+  },
+  "reviewed": 50,
+  "costCurve": {
+    "1": 4,
+    "2": 10,
+    "3": 1,
+    "4": 10,
+    "5": 22,
+    "6": 3
+  },
+  "newSharedVocabularyProposed": [],
+  "abilityCounts": {
+    "0": 28,
+    "1": 21,
+    "2": 1
+  },
+  "effectsPerCard": {
+    "0": 28,
+    "1": 8,
+    "2": 14
+  },
+  "effectCountingMethod": "Count authored do instructions, with chooseOne counted as one instruction.",
+  "proposedChangeIds": [
+    "DDB-CON-CORE-001",
+    "DDB-CON-CORE-016",
+    "DDB-CON-CORE-045",
+    "DDB-CON-CORE-050",
+    "DDB-CON-CORE-058",
+    "DDB-CON-PPR-002",
+    "DDB-CON-PPR-004",
+    "DDB-CON-PPR-006",
+    "DDB-CON-PPR-007",
+    "DDB-CON-PPR-008",
+    "DDB-DEF-CORE-001",
+    "DDB-DEF-CORE-003",
+    "DDB-DEF-CORE-005",
+    "DDB-DEF-CORE-007"
+  ],
+  "balanceWatchIds": [
+    "DDB-CMB-CORE-049"
+  ],
+  "validation": "Source hashes, unique IDs and model/edition/program parity checked. No gameplay or balance trial performed.",
+  "results": [
+    {
+      "catalogId": "DDB-CMB-CORE-032",
+      "name": "Paperwork and Pain",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "e16a067a96480bc44ae03f371acd00e41652dd551985a8964d4efe4274dec826",
+      "currentRules": "Choose 1 Kata you bought from the ordinary Market this Ascend that is still in your discard. Put it into hand and gain 2 Barrier. This grants no additional purchase or learning attempt.",
+      "currentCost": 4,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-032",
+        "name": "Paperwork and Pain",
+        "file": "redesign/full-library/art/ddb-cmb-core-032__art-v3.png",
+        "rawSha256": "778dbec326e110a834ee89c154e61407bc6255e472a7ada85510ddbbd6278f64",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/bob-pilot-v3-results.json",
+          "findings": {
+            "faceEyes": {
+              "result": "pass",
+              "finding": "Compared directly to old 002 and 007: v3 restores a narrower angular cheek/chin plane from the broad flatter v2 face. Bob nose, restrained half-smile and brow identity remain; visible whites and irises are preserved, not solid oval eyes."
+            },
+            "hair": {
+              "result": "pass",
+              "finding": "Swept layered brown forelock and cut pointed side/back layers now have the old card-scene silhouette and overlap depth; v2 had a rounder piled edge."
+            },
+            "headBodyAdultPhysique": {
+              "result": "pass",
+              "finding": "Full-scene comparison retains broad adult shoulders/chest, substantial forearms and adult head/body relationship. Target crouched stance remains intact; no chibi head or toy-body conversion. Normalized feature crops were not used to measure proportions."
+            },
+            "giFolds": {
+              "result": "pass",
+              "finding": "Rust gi now has sharper layered collar/shoulder/cuff planes, lifted cut edges and deeper local fold shadows comparable to old 002/007; ivory belt and faceted navy trousers remain coherent."
+            },
+            "material": {
+              "result": "pass",
+              "finding": "Warm matte paper skin, tactile rust/navy grain and restrained felt/cut-layer rendering align with the old scenes; no glossy plastic or broadly rounded doll shading."
+            },
+            "hands": {
+              "result": "pass",
+              "finding": "Native v2/v3 hand crops show a less puffed folder grip with separately readable digits, correctly placed thumb and connected wrist. Extended hand has a plausible booklet pinch with thumb on near face and other digits reasonably occluded; natural forearm/hand scale and neutral wrist."
+            },
+            "alphaFramingAndScene": {
+              "result": "pass",
+              "finding": "Both actual light/dark composites have clean isolation and complete framing. Two folders, booklet retrieval, dummy, paper trays and payments retain target placement; no chair/knee-pad/folder-strike props copied from old references."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-bob-pilot-v3/DDB-CMB-CORE-032-v3-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Expedited training makes buying a Kata and using it in one Ascend a satisfying plan. The shared host exposes the physical card’s boughtThisAscend record to selection.",
+      "playChoicesAndCounterplay": "Buy a Kata worth having in the next hand, or save Momentum if the available Kata is weak or another effect already moved it. An opponent can contest the Market offer and bypass the resulting Barrier with direct damage.",
+      "funAssessment": "A satisfying shortcut for a Kata deck, with a narrow window that could make the learned slot sit idle.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-033",
+      "name": "Personal Space Violation",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "bf25df79b8f1bc59abbd289489641a2192bf7d3db7b08213236f5c908eca3dc4",
+      "currentRules": "Play a Knee or Elbow Attack from hand with +2 first-strike Power. If its first strike Hits, recover 3 HP, capped at Max HP. After the whole Attack resolves, you cannot play more Attacks this Yell.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-033",
+        "name": "Personal Space Violation",
+        "file": "redesign/full-library/art/ddb-cmb-core-033__art-v3.png",
+        "rawSha256": "3078756fb67fe4fee980d28f86e1a5c994d7e3f241a02857b569905613637600",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-bob033-034-036-v3-results.json",
+          "findings": [
+            "Direct old002/old007/v2/v3 comparison shows restored angular cheek/chin and pointed swept hair layers, with white/iris eye construction, broad adult physique and sharper layered rust gi. The preserved wink/gritted reaction is appropriate to the existing recoil scene, not a new generic expression.",
+            "Native comparisons show two credible attached guard hands with correctly opposed thumbs and natural wrist/forearm scale. Alice, her elbow pose, rug, costumes and prop framing remain stable. Both actual composites are clear and fully framed; no copied reference props or new actor."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-033-v3-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A strike and heal support the close-range boundary joke. The supported nested Attack gives up further attacks after the action, so it has a natural finisher role.",
+      "playChoicesAndCounterplay": "Sequence other Attacks first or commit early when 3 HP matters. The defender can spend Guard or Barrier on strike 1 to deny healing, even if a later strike Hits.",
+      "funAssessment": "A clear finisher decision. The distinction between a first-strike Block and a later Hit needs visible feedback.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-034",
+      "name": "Pocket Snack Tactics",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "47bc015462de5f0966a06940b80f97fc545a72287da43ee7dbdce5bb34cbbc6e",
+      "currentRules": "Bottom-deck 1 Consumable from hand. Remove all stacks of 1 chosen negative v3 status from your fighter, then recover 4 HP, capped at Max HP. The Consumable is saved, not played.",
+      "currentCost": 4,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-034",
+        "name": "Pocket Snack Tactics",
+        "file": "redesign/full-library/art/ddb-cmb-core-034__art-v3.png",
+        "rawSha256": "1010af4f6a3143cedf2c31fe231ab3400f26811e9b51197360821adc602bfea6",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-bob033-034-036-v3-results.json",
+          "findings": [
+            "Direct old002/old007/v2/v3 comparison shows a narrower faceted lower face, swept pointed hair silhouette, adult body/head relationship and sharper rust gi/forearm planes; white/iris eyes and restrained expression remain.",
+            "Native comparisons show less puffed napkin pinch and a credible snack pinch with natural thumb opposition and connected wrists. Napkin, sleeve ailment, intact snack wrapper, dummy and crouched scene layout remain. Both actual composites are clean and completely framed, with restrained matte paper/felt depth."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-034-v3-pair.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "Saving a snack and using the napkin fits. The program requires a positive-stack ailment and selects it after moving the snack. It needs shared preflight for both selections before payment, including a ruling on heal-only activation and the existing Laminate removal lock.",
+      "playChoicesAndCounterplay": "Choose between clearing immediate attack friction and clearing damage due at Honor. Applying a second ailment limits what the cleanse can solve, and saving the Consumable delays its own benefit.",
+      "funAssessment": "Good triage with several ailments in play. A missing ailment must never strand a paid snack.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-035",
+      "name": "Pointy End Forward",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0a057904c86336723bbf3f8439deaa831b4af9b1f8e4ab527452158edc99ace7",
+      "currentRules": "Exhaust 1 ready equipped Weapon. Choose 1 of the target's Armor protecting Mid, then play a Mid Attack from hand. Strike 1 ignores that Armor's DEF; if that strike Hits, discard that same Armor if still equipped.",
+      "currentCost": 6,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-035",
+        "name": "Pointy End Forward",
+        "file": "redesign/full-library/art/ddb-cmb-core-035__art-v2.png",
+        "rawSha256": "ffc7f1fa06cd5d64fcdf5232b9cbe3875e3e9cdac567f18a7c1989e5b8258049",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/non-bob-queue-results.json",
+          "findings": [
+            "Alice retains adult scale, identity, white/iris eyes, restrained expression and angular gi/trouser construction. Native hand details show one credible neutral-wrist letter-opener grip and a continuous supporting palm against the paper target; no disconnected or reversed hand.",
+            "One intact folded manila panel falls while adjacent target panels remain; dummy round punched eyes and bent red strip mouth remain intact. Both actual composites have complete prop/actor framing, muted tactile material and clean isolation without haze, checkerboard, writing or injury imagery."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CMB-CORE-035-v2-pair.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "Picking a fastening makes the precision strike tangible. The program needs a shared strike-1 exclusion for one bound Armor instance and a post-Hit discard of that same instance if still equipped. Preflight must cover the Weapon, Mid Attack, target and Armor together.",
+      "playChoicesAndCounterplay": "Choose which Armor panel matters most and whether to spend the ready Weapon. Guard, Character DEF, other Armor and Barrier can still stop the Hit. If the chosen Armor moves before resolution, there is no substitute target.",
+      "funAssessment": "Surgical equipment removal is memorable, though the four prerequisites make this a specialized buy.",
+      "runtimeProgramFindings": [
+        "choice operation discardChosenArmorOnFirstHit",
+        "choice operation select from equipped",
+        "playPhysicalAttack rider onAttackDeclared choice"
+      ],
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-036",
+      "name": "Purchase Order of Pain",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "80acaa6cb79f0b567b5fead9099fc6cd59349d6648461819c9d035b135c580b0",
+      "currentRules": "Choose a Weapon you bought from the ordinary Market this Ascend that is still in your discard. Discard 1 Weapon equipped to your fighter, then Equip the bought Weapon from discard, obeying all costs and slots. It enters ready and grants no printed Equip Focus.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-036",
+        "name": "Purchase Order of Pain",
+        "file": "redesign/full-library/art/ddb-cmb-core-036__art-v3.png",
+        "rawSha256": "2b74c38c7e5768b9505ba56082c5bcb349794cd855604830a855d764c7779221",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-bob033-034-036-v3-results.json",
+          "findings": [
+            "Direct old002/old007/v2/v3 comparison restores angular lower-face planes and swept paper hair, adult broad physique and lifted layered gi/cuff shadows while retaining Bob eyes, target stance and token presentation.",
+            "Native comparisons show credible baton wrap grip and token pinch with natural hand scale, clear thumb opposition and continuous forearms. Hatch, dummy, longer equipped baton and separate discarded old baton retain scene placement. Both actual composites are clear and fully framed with no reference prop contamination."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-036-v3-pair.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "The replacement order fits the setting. The procurement-swap resolver needs a shared, atomic Equip transaction from discard. It must verify the exact paid purchase, check slots after the old Weapon leaves, preserve condition, and suppress printed Equip Focus while running other legal Equip hooks.",
+      "playChoicesAndCounterplay": "Trade an expendable Weapon for a purchase worth equipping immediately. Constrained Hands and Equip prohibitions can close the window, and the ordinary Market limits the replacements on offer.",
+      "funAssessment": "A strong payoff for equipment planning. Losing the old Weapon to a failed swap would turn the decision into a trap.",
+      "runtimeProgramFindings": [
+        "choice operation procurementSwap"
+      ],
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-037",
+      "name": "Questionable Geometry",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "65537b6cf97f777b9f39f4f8c855c44398c005d8f8e669cacc817d9266907949",
+      "currentRules": "Play a Spin Attack from hand in any legal zone. After the entire Attack resolves, inspect up to 3 cards atop your deck without reshuffling; put up to 1 Attack into hand and bottom the rest in any order.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-037",
+        "name": "Questionable Geometry",
+        "file": "redesign/full-library/art/ddb-cmb-core-037__art-v2.png",
+        "rawSha256": "abe610cfd36d80b1d4426fcc2b42f4f19cf01cd5ae21e4094d34df68bda181e7",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+          "findings": [
+            "Faceless anonymous form retains blank oval head, angular ivory/gray paper body, simple mitten hands and connected two-arm/two-leg construction matching its opened master. Crooked unmarked protractor and one lifted attack-shaped sheet read as physical paper props beside the correctly faced dummy.",
+            "Both actual composites show fully framed figure/protractor/sheet/dummy, crisp matte paper layers and clean outer transparency, without new human eyes, cloud/checkerboard, writing or unrelated props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-037-v2-pair.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "The Spin and the follow-up filing fit the joke. The sidecar offers all three zones while the print says any legal zone. A shared declaration rule must establish whether this overrides the Spin's printed zone, validate the chosen zone before Reactions, and open the bounded inspection after the whole Attack.",
+      "playChoicesAndCounterplay": "Choose an angle against the available defenses, then decide whether to take a revealed Attack and how to order the rest. A Block still leaves the inspection, and a shallow deck limits the search.",
+      "funAssessment": "Angle choice and finding the next Attack are both rewarding. An unclear zone override would obscure the main reason to learn it.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-038",
+      "name": "Permit and Roundhouse",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a2fef90b7ef3aff0783b78ff7fa41c3a520da4eafdc879a2f8ef5b724e984515",
+      "currentRules": "Remove your Stapled, if present, then play a Kick from hand with +2 first-strike Power. If its first strike Hits, apply Denied to the target. This changes no Belt Exam or purchase rules.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-038",
+        "name": "Permit and Roundhouse",
+        "file": "redesign/full-library/art/ddb-cmb-core-038__art-v2.png",
+        "rawSha256": "c66a8661c88e8440c4290c64c89c0b8add832e7970211bcc2c8dddc0969e7f26",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+          "findings": [
+            "Alice retains adult identity, white/iris eyes, brown skin, curly updo and folded ivory/slate/rust costume. Exactly two connected legs form the roundhouse, with two plausible permit/clip grips; the lower forearm is reasonably occluded behind the held paper.",
+            "Stamp-shaped strike cue, blank permit and dummy are physical papercraft. Both actual composites show complete framing, restrained material and clear outer alpha, with no duplicate anatomy, stray reference props, cloud/checkerboard or writing."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-038-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Spending a combo to clear Stapled and permit an actual Kick is a useful escape from a locked lane. The compiled composition recognizes the status-removal and Kick path.",
+      "playChoicesAndCounterplay": "Use the cleanse to open a key Kick or spend the Combo on a strong first strike. A first-strike Block prevents Denied. The opponent can choose which positive printed Focus gain absorbs the reduction.",
+      "funAssessment": "An agency-restoring answer with a recognizable payoff. A failed declaration must leave the fighter's Stapled state intact.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-039",
+      "name": "Return Receipt",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "fc4cd455664b3cd86e77cb01e3b6fbf75369021a00c2e981be36a0947b2c8795",
+      "currentRules": "Choose one Attack you played earlier this Yell that is still in your play area and whose every strike was Blocked. Put it on top of your deck, draw 2 cards, then gain 2 Barrier.",
+      "currentCost": 4,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-039",
+        "name": "Return Receipt",
+        "file": "redesign/full-library/art/ddb-cmb-core-039__art-v2.png",
+        "rawSha256": "48afab1365d67860df45c01cd7a6cb5481a1b3ff26be764811587ef150185593",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+          "findings": [
+            "Two protective paper folders, blank envelope, fresh page/deck layers and one compact mail chute form a coherent office-paper still life. Paper grain, crisp cut edges and slate/rust/ivory depth match the approved material reference.",
+            "Both actual composites show complete prop framing and clear isolation, with no human cast, currency, writing, ghost cloud/checkerboard or broad display stage."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-039-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Recycling an unproductive delivery rewards changing a line after all its strikes were Blocked. Keep the exact completed Attack instance central to the eligibility test.",
+      "playChoicesAndCounterplay": "Retry a valuable stopped Attack if enough Focus remains, or take the refill and Barrier into the next exchange. A single Hit invalidates that action, and direct damage bypasses the Barrier.",
+      "funAssessment": "Makes a failed Attack useful again. Paying twice to replay it keeps the comeback decision meaningful.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-040",
+      "name": "Rope-a-Dope-a-Dojo",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "46609939924b5ea7b95ed0661ff0f33c27eb5ecfb214f44525415392b14efa68",
+      "currentRules": "Destroy the actual Defense that just enabled your legal normal Punch Reversal, from your discard. That Punch gets +4 Power on its first strike. This grants no Reversal.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-040",
+        "name": "Rope-a-Dope-a-Dojo",
+        "file": "redesign/full-library/art/ddb-cmb-core-040__art-v2.png",
+        "rawSha256": "5755f75d20b00e765625d462b6e0298d3e8c839496df7d74de2401d541b733d9",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+          "findings": [
+            "Direct old002/old007 full-scene and normalized feature comparisons preserve Bob angular cheek/chin, swept cut-paper brown hair, white/iris eyes and restrained expression. Broad adult chest/shoulders and normal head/body relationship remain; no rounded toy/chibi conversion.",
+            "Rust gi has sharply layered collar/shoulder/cuff planes, substantial local overlap depth, ivory belt and faceted navy trousers; warm matte paper skin and felt grain align with the old scenes.",
+            "Native light/dark hand details show a connected relaxed folder-feed wrist with plausible fingers/thumb occlusion behind the folder; padded punch glove joins naturally to the extended forearm with a credible glove-thumb form and adult scale. Exactly two arms and two crossed/leaning legs remain coherent.",
+            "Soft physical ring ropes, one used folder, tiny corner shredder and dummy match the intended scene. Both actual composites are clear, fully framed and free of ghost cloud/checkerboard/unrelated reference props. This is a pass for this exact new scene, not blanket Bob approval."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-040-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Destroying the Defense that enabled the Reversal makes the office sacrifice consequential. The engine declares a shared destroyRecordedBlockingDefense cost and can inspect it.",
+      "playChoicesAndCounterplay": "Keep a proven Defense or trade it for a high-impact reply. The attacker can choose another zone to limit the enabling Block or defend against the boosted first strike.",
+      "funAssessment": "Permanent deck loss makes the counter dramatic. A vanished or protected Defense should make eligibility obvious before selection.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-041",
+      "name": "Shell Company",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "6ad542168f6720fd864b4cec9a9d52a307359a7bfd219a3eff62cd260207c50c",
+      "currentRules": "After your played Defense Blocks, reserve up to 2 Defense cards from your discard. After your next Hide draw, return 1 to hand and discard the other.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-041",
+        "name": "Shell Company",
+        "file": "redesign/full-library/art/ddb-cmb-core-041__art-v2.png",
+        "rawSha256": "932681cd22471874122f961bb430ad7a29a99cf368e8fea58e6ddbfdd079c3ce",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+          "findings": [
+            "Two blue folder office facades occupy the holding-company box and separate discard tray; one unfolds toward the explicitly requested empty hand-shaped desk stand. The stand is rigid rust paper equipment, not a detached flesh hand.",
+            "Both actual composites preserve fully framed architectural/folder/stand shapes, muted layered paper/felt material and clear outer space, with no added human cast, haze/checkerboard, logos or writing."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-041-v2-pair.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "Sheltering defensive assets fits the shell-company joke. The named resolver needs a shared reserve zone excluded from reshuffles, release after the controller's next Hide draw, and a disposition for reserved cards on KO. Its minimum of one also makes the lower bound of 'up to 2' material.",
+      "playChoicesAndCounterplay": "Reserve one reliable Defense or keep two zone options pending the next hand. The opponent can deny the enabling Block or pressure the current exchange before the cards return.",
+      "funAssessment": "Planning around the next hand is interesting, although moving a second card just to discard it may feel slow for 100 Momentum.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-042",
+      "name": "Shin Happens",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "febcf062d0331d3e0cd2c66d8ac9f16d4f1d41a9c4f2be9720f90248d8877f59",
+      "currentRules": "After your Defense Blocks a Low Attack, use your available normal Reversal with a Low Attack from hand. Its first strike gains +2 Power; if it Hits, apply Wet Floor to that attacker.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "A Low Block leads into a legitimate Reversal with an opening spill. The exact combo compiler has the normalLowReversal composition.",
+      "playChoicesAndCounterplay": "Hold a legal Low Attack and the round's Reversal for a credible Low threat. The opponent can attack another zone, break the Block, or stop the Reversal's first strike with Guard or Barrier.",
+      "funAssessment": "A readable punish that rewards preparation. Its narrow trigger gives the opponent a practical way to play around it.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-043",
+      "name": "Stick Around",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "03bfc756c3976d27027e59b7c42f3a24a6724015b5a792f4640093646949151e",
+      "currentRules": "Exhaust 1 ready equipped two-Hand Weapon. Gain 3 Barrier. Your next played Defense before your next Hide gains +2 Guard.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Bracing with a staff fits. The resolver needs an explicit qualifying Weapon use with one wear roll under the house rule and a shared pending Guard modifier for the next played Defense. The next Hide can be the same turn's Hide after Yell, so the Guard may only be available for a Defense played before that Hide.",
+      "playChoicesAndCounterplay": "Use the brace for immediate Barrier or time it when an own-turn Defense is plausible. Direct damage bypasses Barrier, and an opponent who offers no legal Defense window before Hide denies the Guard rider.",
+      "funAssessment": "The brace is easy to picture. The Guard rider risks feeling like a reward that disappears before the player can use it.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-044",
+      "name": "Swan Song",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "bd5423d1c2d6c01cd056314b3147c0984438ba1e8dd46ba42501660f33021f5b",
+      "currentRules": "Play 1 High Kick from hand. Its first strike gains +4 Power and Piercing 2. After it resolves, you cannot play more Attacks this Yell.",
+      "currentCost": 6,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-044",
+        "name": "Swan Song",
+        "file": "redesign/full-library/art/ddb-cmb-core-044__art-v2.png",
+        "rawSha256": "0ccf06f18c4878ccee27c8c268a47271dc93347a01deebbcf44b8144c2933245",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+          "findings": [
+            "Alice retains adult face/hair/white-iris eyes and ivory/slate/rust costume, exactly two connected arms/legs and natural guard wrists. Her high kick is linked by a bounded swan-shaped physical paper arc; no duplicated limb is drawn.",
+            "Desk, little blue-paper pond, folded swan, closed envelope box and dummy are coherent requested scene props. Both actual composites are fully framed with tactile angular folds and clean alpha, without ghost cloud/checkerboard or unrelated reference props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-044-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The boosted High Kick and the Yell lock make a readable last move. The shared playHandAttack composition accepts an eligible Kick and preserves strike-one scope.",
+      "playChoicesAndCounterplay": "Save it for the last Attack or take the shot early when the finish is worth committing to. High Defense, Character DEF and Barrier still matter against Piercing.",
+      "funAssessment": "A readable finishing attempt with a satisfying ceiling. The attack lock is less costly when optimal sequencing already puts it last.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-045",
+      "name": "Sweep Dreams",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a7b692480eb99a88242c0187986fb7c1c667c4e58701f7fc9192dce3a6c6e4ba",
+      "currentRules": "Play 1 Low Sweep or Low Kick from hand with +2 first-strike Power. On its first Hit, apply Stapled recording High and 1 Crumpled to that fighter.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Pinning a reply High after a connected Low strike creates visible cross-zone pressure. Its first actual Hit hook makes multi-strike sequencing matter.",
+      "playChoicesAndCounterplay": "Choose a Low Sweep or Kick and decide whether remaining strikes can capitalize on Crumpled. The defender can Block every strike, discard to clear Stapled, or use a legally available High Attack.",
+      "funAssessment": "The forced-angle setup is memorable. Showing the recorded High zone matters more than adding explanatory flavor text.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-046",
+      "name": "The Full Tax Audit",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "03ab6339ef796d3c6c4268314cb0baf296efc216158d40a68cf3d08e56d69545",
+      "currentRules": "Your next Market purchase this Ascend costs 3 less Focus, minimum 1. You may put that bought physical card on top of your deck instead of in discard.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-046",
+        "name": "The Full Tax Audit",
+        "file": "redesign/full-library/art/ddb-cmb-core-046__art-v2.png",
+        "rawSha256": "e407228f4247a569e175d06f276796699a0f3454903eecb421bcba7945676754",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+          "findings": [
+            "Three receipt spindles at distinct heights, two sharply folded receipts, one brass disc in a cashier tray and one booklet beneath the deck are readable on the small navy audit desk. Muted tactile cardstock/felt geometry remains consistent.",
+            "Both actual composites show complete spindle/desk/paper framing and clear isolation. Blank lower-shelf filing layers are minor audit-desk staging, not a separate contaminating organizer; no writing, human cast, haze/checkerboard or decorative stage."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-046-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The advance audit converts combo investment into a targeted Market tempo reward, with a real floor and an optional deck-top route.",
+      "playChoicesAndCounterplay": "Choose between spending the discount on a valuable offer and preserving Momentum for combat. Contested offers and insufficient Focus can leave the audit unused.",
+      "funAssessment": "The discount and accelerated draw make the same buy feel deliberate. Clear offer pricing would spare players from trial purchases.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-047",
+      "name": "Three Breaths, One Regret",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "75fb2160ab353263d496c57738e2756fe98c5b180d365d6d29ec93267c85a8ec",
+      "currentRules": "Draw 2 cards, then bottom-deck 1 hand card. Your next Attack this Yell gains +2 first-strike Power and Flow. Lose 1 HP directly after preparing it.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-047",
+        "name": "Three Breaths, One Regret",
+        "file": "redesign/full-library/art/ddb-cmb-core-047__art-v2.png",
+        "rawSha256": "523fe6719264abfbfc1cfe07e901e4ce1031321afffb9e9cb7688f25863bebd6",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+          "findings": [
+            "Faceless form retains blank oval head, simple paper mitts and connected angular limbs. Fan, crossed blocked envelope, red attack sheet, sealed pending envelope and the long physical ivory ribbon make the three stations readable beside the correct dummy.",
+            "Both actual composites preserve full framing and matte cut-paper/felt identity. Ribbon/breath strips have physical bounded edges; no added human face, disconnected limb, diffuse haze/checkerboard, text or unrelated props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-047-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The self-HP payment buys a bounded Flow and Power preparation. The Yell deadline makes it a commitment to another Attack this turn.",
+      "playChoicesAndCounterplay": "Filter the hand, choose the prepared Attack, and weigh the HP payment against likely damage. The opponent can Block the enhanced strike. At 1 HP, activating risks losing the fighter before any Attack.",
+      "funAssessment": "Hand selection creates a real setup turn. Losing the fighter to the final breath would feel fair only if the HP cost is prominent before activation.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-048",
+      "name": "Three Forms, No Refunds",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0e19d169309eaf212c4852b31c1d6d510f867bcabd83d491883f321af83c78bf",
+      "currentRules": "Choose up to 3 Attacks from your discard. Reserve 1 to add after this Hide draw; bottom the others in any order. Then draw 1 card.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-048",
+        "name": "Three Forms, No Refunds",
+        "file": "redesign/full-library/art/ddb-cmb-core-048__art-v2.png",
+        "rawSha256": "414a99e74cf113a5ca8a3dda4ac846619385e530118eaf7ddddcd746e0404590",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+          "findings": [
+            "Compact stepped filing cabinet contains blank upper/lower curled sheets under deck layers and a sealed middle envelope. Muted rust/navy/teal/ivory cardstock planes and material depth match the reference.",
+            "Both actual composites show complete cabinet/feet/folder edges, although vertical margins are close; no actual physical crop is visible. Drawer staging is not a style defect. Clear outer transparency, no cloud/checkerboard, cast, writing or significant unintended props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-048-v2-pair.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "Routing forms between tomorrow's hand and the bottom drawer fits. The named resolver needs a reserve operation excluded from reshuffles, a release after this Hide draw, and ordered bottom placement before the immediate draw. Its minimum is one Attack despite the printed 'up to 3'.",
+      "playChoicesAndCounterplay": "Guarantee a valuable Attack for the next hand and choose whether to bottom weaker or useful later cards. The opponent can press the current board before the reserved card arrives.",
+      "funAssessment": "The guaranteed next-hand card feels good. Sorting as many as three cards is worthwhile chiefly when the remaining deck is small enough for order to matter.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-049",
+      "name": "Three-Piece & Hydration",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "dc3fcf8364b7ccc0143cce749005ea83b4dc70a4798825ccee4f4129ea676d1e",
+      "currentRules": "Discard 1 Attack and 1 Consumable from hand. Recover 4 HP, up to Max HP, then draw 3 cards.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "A hand Attack and supply buy space to recover, a coherent hydration trade. The program packages both mandatory hand costs in the shared atomicHandCosts composition.",
+      "playChoicesAndCounterplay": "Spend a weak Attack and an expendable Consumable when 4 HP matters, or preserve the supplies for their own plays. Pressure makes the recovery valuable while forcing a choice about which offensive card to give up.",
+      "funAssessment": "Two distinct costs make the recovery feel earned. Drawing three is a large refresh, even though it nets only one hand card.",
+      "balanceHypothesis": "In Consumable-heavy builds, test whether gaining 4 HP while replacing both costs and adding a third card makes combat ultimates unattractive.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-050",
+      "name": "Three-Piece, No Biscuit",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b7abb836ea9ecb9cfd15c7833a6a67e460972bf8fa8c375ac7d86d8151882c0e",
+      "currentRules": "Reveal and reserve 2 other Hand Attacks in hand. Play 1 Kick from hand; its first strike may use their summed numeric printed Power, capped at 6, instead of its own. Release the revealed cards after the Attack.",
+      "currentCost": 6,
+      "currentZone": null,
+      "currentArtwork": {
+        "catalogId": "DDB-CMB-CORE-050",
+        "name": "Three-Piece, No Biscuit",
+        "file": "redesign/full-library/art/ddb-cmb-core-050__art-v2.png",
+        "rawSha256": "60278d8a3cef7c81d4aa9d756d185c26391ccc0c6faa521d5e2a7ad1e79e4bfd",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-cmb037-050-v2-results.json",
+          "findings": [
+            "Three explicitly linked anonymous-form poses retain blank heads, simple mitten hands and coherent two-arm/two-leg constructions per pose; the final folded boot sleeve contacts the correctly faced dummy. Tray compartments, two hand-strike envelopes and combined sleeve remain physical paper props.",
+            "Both actual composites and native left/right edge crops confirm complete outer elbow/mitten and dummy sheet/base contours, with narrow horizontal margins but no actual crop. Muted angular material and clear alpha remain; no extra human eyes, cloud/checkerboard, writing or unrelated stage."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CMB-CORE-050-v2-pair.png"
+        }
+      },
+      "verdict": "scope-flag",
+      "reason": "Building the kick out of two courses fits the flavor, but the named resolver needs shared reservation of two distinct physical Hand Attacks and an optional strike-1 printed-Power replacement capped at 6. The replacement must be decided before Reactions, preserve ordinary modifiers, and release both cards on every exit.",
+      "playChoicesAndCounterplay": "Choose which Hand cards to reveal and whether their total improves the Kick. Revealing them gives the defender information about later threats, and Guard and Barrier still answer the enhanced strike.",
+      "funAssessment": "The assembly is memorable. Counting printed values and setting two cards aside can feel laborious for a bonus that may be small.",
+      "runtimeProgramFindings": [
+        "resolver ultimate.v3.revealHandsPowerReplacementKick"
+      ],
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-051",
+      "name": "Two Sticks, No Plan",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "d59de887d1ea43130f771b662cbda316b900be2c3e160b7539684979ae295f3d",
+      "currentRules": "Exhaust 2 ready equipped one-Hand Weapons. Return up to 2 Defenses from your discard to hand. Your next played Defense before your next Hide gains +1 Guard.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Crossing the sticks into a guard fits. The resolver must commit two distinct ready one-Hand Weapons atomically, apply qualifying wear once each under the house rule, and store a first-Defense Guard modifier with an explicit Hide cutoff. The program requires at least one recoverable Defense.",
+      "playChoicesAndCounterplay": "Recover Defenses for the zones you expect to face and judge whether exhausting both Weapons is worth it. The opponent can vary zones, and the Guard boost may expire at Hide before those cards get ordinary opponent-turn use.",
+      "funAssessment": "Dual-wield recovery has a distinct identity. The two-item setup and brief Guard window could leave the +1 feeling incidental.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-052",
+      "name": "Weaponized Serenity",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "f6bef3a8a491a580c4d72062476649b1f73085098366e3117fec7e91eb024220",
+      "currentRules": "Exhaust 1 ready equipped Weapon. Recover 3 HP and gain 2 Barrier. You cannot play more Attacks this Yell.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Resting a Weapon buys defense at a real cost in readiness and output. The shared action passes inspection for one qualifying use with a Yell attack lock.",
+      "playChoicesAndCounterplay": "Use it after the last planned Attack or take the recovery sooner when survival matters. Direct damage and Honor ticks bypass Barrier, and healing is capped by missing HP.",
+      "funAssessment": "The recovery is clean and legible once the active Weapon use exists. The attack restriction has little bite when the Combo is routinely played last.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-053",
+      "name": "Wing It",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a6a5e611fefe1afd708928785a9ea8d1b405900473663441e0500e24dc4d87e7",
+      "currentRules": "After your played Defense Blocks, inspect up to 5 top deck cards without reshuffling. Put up to 2 Hand Attacks into hand; bottom the rest in any order.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "A played Defense Block opening a search for Hand Attacks makes Wing It a readable improvisation tool. The inspection also filters the next draw order.",
+      "playChoicesAndCounterplay": "Build enough Hand density to make the top five worth inspecting and choose whether to take zero, one or two. Opponents can vary their Attack zones or overpower the Defense to deny the window.",
+      "funAssessment": "Finding an improvised follow-up is rewarding. Ordering up to five cards can slow an opponent-turn exchange.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-054",
+      "name": "Wrong Door, Right Elbow",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "2bf38b85d8819f52296f1d1c723c8f6751731ba549d6bcea19e6d32b1c42f830",
+      "currentRules": "Play 1 Mid Attack from hand with +2 first-strike Power. If it Hits, return 1 different Attack with numeric printed Power at most 2 from your discard to hand.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Recovering a modest Attack while delivering a follow-up fits the misdelivery joke. Restricting recovery to a different physical card and Power 2 or less curbs recursion.",
+      "playChoicesAndCounterplay": "Choose a Mid Attack and a small follow-up worth recycling. Mid protection denies the immediate payoff if every strike Blocks, and the discard contents constrain the choice.",
+      "funAssessment": "The follow-up is easy to value. Unclear timing on a repeated strike would make players guess when they have earned it.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-055",
+      "name": "You Missed, Congratulations",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "48e19378438c8ec9f74aa02e684d62eee04614ef8dfd06c061e297eb52a14e48",
+      "currentRules": "After your played Dodge Defense Blocks, draw 2 cards, then bottom-deck 1 card. Return that exact Dodge from your discard to hand if it is still there.",
+      "currentCost": 4,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "A Dodge Block turns into exact-card recovery and hand filtering, with the reshuffle creating a real sequence risk to check.",
+      "playChoicesAndCounterplay": "Use it when another Dodge and a cleaner hand justify the Momentum. The attacker can break the Block, and the controller can account for a low deck before risking the reshuffle.",
+      "funAssessment": "Getting back the exact Dodge is satisfying. The reshuffle interaction needs a clear explanation when the expected refund disappears.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-PPR-001",
+      "name": "Slip and Seal",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0a2762672de7fcc5c82ddeba25ffa18ad940cebaa13d4bb0d9cdb51f526426bd",
+      "currentRules": "Choose a Wet Floor opposing active fighter eligible for Laminate. Remove their Wet Floor, apply Laminate to them and gain 2 Barrier. Draw 1 card, then discard 1 card.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Trading one opponent status for Laminate and a defensive tempo reward gives the spill a distinct conversion role. Existing Laminate and the reapply lock matter.",
+      "playChoicesAndCounterplay": "Keep Wet Floor's DEF penalty or convert it for weaker enemy offense or a tear bonus. The opponent can clear Wet Floor before activation, then answer Laminate by declaring a legal Attack or removing it.",
+      "funAssessment": "Switching debuffs creates an actual tactical choice. An invisible Laminate lock would make a failed activation hard to understand.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-PPR-002",
+      "name": "Inkfire",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "8cfe973d96e2a27b6b1eb47b70f6fb63430a46986394ff5e02a4df2d7fdf681e",
+      "currentRules": "Choose an opposing active fighter with both Ink Blot and Scorch. Remove 1 of their Scorch, deal 3 direct HP loss to them, then apply 1 Ink Blot, up to 3.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Cashing in Scorch for immediate HP loss and a surviving target’s Ink Blot is a distinct timing trade inside the existing status economy.",
+      "playChoicesAndCounterplay": "Trade delayed Scorch damage for a possible immediate KO, or wait when Honor ticks are enough. Cleansing either prerequisite before activation denies the conversion. Guard and Barrier cannot stop the direct loss.",
+      "funAssessment": "A sharp timing decision for a dedicated status deck. The dual setup gives the opponent visible advance warning.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-PPR-003",
+      "name": "Carbon-Copy Bonfire",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "45b5ea328bc09731950a7cd3a644c593d6b6be48a68ef77f6af41f207ab76f8b",
+      "currentRules": "Choose an opposing active fighter with Crumpled. Remove 1 or 2 of their Crumpled stacks and apply that many Scorch, up to 3. If you removed 2, draw 2 cards, then discard 1 card.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Converting creases into Scorch trades near-term strike pressure for timed damage. Choosing one or two stacks gives the conversion a clear decision.",
+      "playChoicesAndCounterplay": "Leave a crease for your next Hit, or trade both for longer pressure and a hand reward. The opponent can cleanse Crumpled before conversion or Scorch before Honor.",
+      "funAssessment": "The one-versus-two decision has teeth. At the Scorch cap, the interface needs to show how much burn is gained and what the payment still earns.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CMB-PPR-004",
+      "name": "Paper Trail",
+      "type": "Learned Combo",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "d9b6f7e254195136986f2a6476671545ab187e8587ba9f613b68b4dbc8bdac1f",
+      "currentRules": "Apply 2 Paper Cut to one opposing active fighter, up to 2. You may bottom-deck 1 Attack from your play area to draw 1 card. If that Attack Hit this fighter this Yell, also gain Rush Order.",
+      "currentCost": 5,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Filing a spent Attack rewards making a real Hit on the same target. The play-area instance and the current Yell restrict the discount to its actual source.",
+      "playChoicesAndCounterplay": "Choose a target whose next offensive turn matters and decide whether to cycle a spent Attack. Blocking earlier strikes denies Rush Order, while cleansing or delaying Attack plays until expiry avoids Paper Cut damage.",
+      "funAssessment": "A hit record becomes a useful choice in multiplayer. The reward will feel arbitrary if the interface cannot identify which Attack hit which fighter.",
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "engine/effect-program.mjs",
+          "engine/combo-compositions.mjs",
+          "engine/second-printing-game.mjs"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-001",
+      "name": "Emergency Coffee",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c9046f58fd4c94a0e16ce358eb3424401db7a3f2321e814e266d0b514a876539",
+      "currentRules": "When you use this: if you have 1 or fewer cards in hand, draw 2 cards; then gain 1 Focus.",
+      "currentCost": 2,
+      "currentZone": "—",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-001",
+        "name": "Emergency Coffee",
+        "file": "redesign/consumables/art/emergency-coffee-review-v1.png",
+        "rawSha256": "ff2da4083cd24e2b27e573d79c3d823877168f0029c484000895bfaae2261401",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-02.json",
+          "findings": {
+            "anatomy": "Alice has two naturally connected hands: four-finger guard and thumb/index cup pinch with three curled fingers. Seated inset retains connected legs and hands.",
+            "styleAndCast": "Ivory/teal gi, rust sash, felt hair and white/iris eyes retain Alice identity. Coffee excitement is more animated than the restrained master; adult body scale remains.",
+            "alpha": "Both backgrounds remain clear around coffee splash and actors; shadows stay near shoes, seated inset and cup.",
+            "framing": "Complete standing figure, cup, splash and seated inset; this legacy visual pass is not current-mechanics acceptance."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-02/01-DDB-CON-CORE-001.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "Deadline coffee works as a depleted-hand refill. Both ability representations put the draw and Focus inside the same condition and carry no limit. The current sentence can read as unconditional Focus, and the weakness incorrectly says once per turn.",
+      "playChoicesAndCounterplay": "Spend down the hand to enable the refill or keep a needed card and wait. Opponents can pressure the player into spending the turn's Focus before the refill becomes useful.",
+      "funAssessment": "Two cards feel like a genuine deadline rescue, with hand sequencing as the price of admission.",
+      "proposedReplacement": {
+        "rules": "When you use this, if you have 1 or fewer other cards in hand, draw 2 cards and gain 1 Focus.",
+        "decision": "Spend down to 1 other card or fewer to refill your hand and recover 1 Focus.",
+        "weakness": "With more than 1 other card in hand, you get neither effect."
+      },
+      "verificationNeeded": "Confirm that handSizeAtDeclaration excludes the Consumable being used. The supplied weakness describes that count.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-016",
+      "name": "Emergency Ice Pack",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4d39b16895be0d37b45b9bd1aa6fa7866d3642ff3a76285c34de4092226b3904",
+      "currentRules": "When you use this: remove 2 Crumpled from yourself.",
+      "currentCost": 1,
+      "currentZone": "—",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-016",
+        "name": "Emergency Ice Pack",
+        "file": "redesign/full-library/art/ddb-con-core-016__art-v2.png",
+        "rawSha256": "c98fad5547fbdbf03c112664cd4f3d805f8e36b19775270d107355c877e65ecc",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/results.json",
+          "findings": [
+            "Layered blue paper ice pack overlaps the cracked ivory guard-folder; compact navy supporting rest and folded gray form match the intended prop grouping.",
+            "Cut edges, restrained materials and contact depth remain legible in both composites; complete framing and clean isolation. No person, medical logo, digits, detached anatomy or broad display stage."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-016-v2-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The office ice pack is a clean Crumpled answer. The model lists a Reaction-only window, while the shared onPlay payload only describes the cleanse. Put the window on the face so players can tell when the pack is usable.",
+      "playChoicesAndCounterplay": "Spend it before a strike can exploit your creases, or keep it for a more threatening exchange. The attacker can reapply Crumpled later or use non-strike damage.",
+      "funAssessment": "A timely save feels good when Crumpled is common enough to justify the slot.",
+      "proposedReplacement": {
+        "rules": "Use only as a Reaction to a strike targeting your fighter. Remove up to 2 Crumpled from yourself."
+      },
+      "verificationNeeded": "Confirm that the timing routes through the pre-damage Reaction window. Check the R42 price classification, since the supplied 0.9 price omits the 0.5 Reaction Item premium.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-020",
+      "name": "Fine-Print Fortune Cookie",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "d648e2cded5c6575973f7517daa44f275a9580863b31f87d30f2e8058a413d13",
+      "currentRules": "When you use this: remove 1 Denied from yourself; then your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 1,
+      "currentZone": "—",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-020",
+        "name": "Fine-Print Fortune Cookie",
+        "file": "redesign/full-library/art/ddb-con-core-020__art-v3.png",
+        "rawSha256": "dfa527fadb66cfedc0acd086f962142c60ee8ef7133bf95ab38ffdeb36810186",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/non-bob-queue-results.json",
+          "findings": [
+            "Native light/dark edge details show a clean upper-left cookie silhouette and tips, with no visible diffuse pale fringe/halo beyond the cut-paper edge. Full composites also show clear space around the long slip and deck, without checkerboard residue or ghost cloud.",
+            "Angular cookie, exactly one long blank ivory slip, and one ivory deck capped by two slate cards retain the established composition and muted tactile paper material. All object boundaries remain fully inside the frame; no extra props or cast."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-020-v3-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The fortune-cookie appeal fits Denied. Both representations remove Denied and independently set up +1 Power on the next Attack's first strike this turn.",
+      "playChoicesAndCounterplay": "Crack it before your next positive printed Focus gain or save it for a better Attack turn. The opponent can still Block the boosted strike or apply Denied again later.",
+      "funAssessment": "A cheap answer stays playable when Denied never appears, and the +1 keeps the fallback modest.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-045",
+      "name": "Receipt-Printer Ribbon",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "efa3374474c1aa7af57544afdbb08772893b412d8a757a67c10e615be0801163",
+      "currentRules": "When you use this: if the opponent has permanent Equipment, your next Attack this turn gets +3 Power on its first strike; then give the opponent 1 Paper Cut.",
+      "currentCost": 2,
+      "currentZone": "—",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-045",
+        "name": "Receipt-Printer Ribbon",
+        "file": "redesign/full-library/art/ddb-con-core-045__art-v2.png",
+        "rawSha256": "699e0e1ef800406872eab41d04d2a08d083fba724846e21ee3d845ca00a01056",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "One narrow charcoal ribbon visibly loops around a single battered blank folder-shield and into the tiny navy printer, which releases one long blank ivory receipt. Exactly one deliberate edge notch is visible on the shield.",
+            "Printer/ribbon/receipt relationships remain continuous, with restrained tactile material. Both composites preserve complete receipt curl, ribbon and shield framing and clear isolation; no printed text, glyph controls, unrelated furniture or cast."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-045-v2-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The neglected maintenance receipt fits the equipment matchup. The ability and sidecar gate both effects on equipped Equipment. Put both effects in one conditional sentence and identify the Equipment as equipped, including at tables using Wear.",
+      "playChoicesAndCounterplay": "Use it when a geared opponent presents an opening for the +3 strike. The defender can absorb that strike and clear Paper Cut before committing to multiple Attack plays.",
+      "funAssessment": "A punchy answer to equipped opponents with a meaningful risk of sitting dead against an unequipped fighter.",
+      "proposedReplacement": {
+        "rules": "When you use this, if the opponent has at least 1 Equipment card equipped, give your next Attack this turn +3 Power on its first strike and give that opponent 1 Paper Cut."
+      },
+      "verificationNeeded": "Check that equipmentCount excludes used Consumables and unequipped inventory and still counts equipped items with the Durability house rule on.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-050",
+      "name": "Spare Wrap",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "233bcab409da01432c00c74c5f544b925d6e7b4240b950c9bddda0b34aedfca7",
+      "currentRules": "When you use this: heal 2 HP; then gain 1 Barrier.",
+      "currentCost": 2,
+      "currentZone": "—",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-050",
+        "name": "Spare Wrap",
+        "file": "redesign/full-library/art/ddb-con-core-050__art-v2.png",
+        "rawSha256": "b0eda0b058a9b833bd79812f3314b92c8eb0712b9ba3b5d69612ffa4db2fea51",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con050-053-results.json",
+          "findings": [
+            "One continuous old wooden-paper cutter handle has a visible crack bridged by four overlapping ivory wrap turns. A gray rectangular form props it above a compact navy repair pad; no duplicate handle or full filing/cutter assembly appears.",
+            "The repaired item retains dry paper grain, worn edges and physical overlap/contact shadows. Both actual composites show full handle/pad/form boundaries, clean outer transparency and no haze, checkerboard, unrelated reference props or human anatomy."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-050-v2-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "An improvised wrap naturally heals and protects. The two-effect payload matches the print, but the model permits both Yell and a targeted-strike Reaction, which the face should state.",
+      "playChoicesAndCounterplay": "Use it in Yell when healing matters or hold it to absorb a point at a crucial threshold. An opponent can exhaust the Barrier with a smaller strike or bypass it with direct damage.",
+      "funAssessment": "A small, flexible save whose timing matters more than its numbers.",
+      "proposedReplacement": {
+        "rules": "Use during your Yell or as a Reaction to a strike targeting your fighter. Heal 2 HP, then gain 1 Barrier."
+      },
+      "verificationNeeded": "Confirm that Reaction use grants Barrier before absorption for the current strike.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-058",
+      "name": "Warranty-Approved Ice Pop",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "31c038fa2845bb787c24c6c99d602cab7d4e0ba589e5250ea299449219e10494",
+      "currentRules": "When you use this: if you have half your maximum HP or less, heal 4 HP; then draw 1 card.",
+      "currentCost": 2,
+      "currentZone": "—",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-058",
+        "name": "Warranty-Approved Ice Pop",
+        "file": "redesign/full-library/art/ddb-con-core-058__art-v3.png",
+        "rawSha256": "471dde131d06dcb2a05c1fd391919f475a222fda9fea3c93bdc1dd370df190c2",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-con054-058-v3-results.json",
+          "findings": [
+            "Added eyes/brows/mouths are absent from both the ice pop and binder clip. Ivory ice pop, open manila wrapper, bent clip hinge, small paper puddle and functional felt repair mat retain the prior physical composition.",
+            "Both actual composites preserve complete object boundaries and tactile restrained paper/felt rendering, with clean outer transparency and no ghost cloud/checkerboard, new character or unrelated prop. Previous invented-face blocker is resolved."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-058-v3-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The warranty gag fits an emergency recovery tool. Both structured effects sit under the same half-HP check, while the semicolon can make the draw look unconditional.",
+      "playChoicesAndCounterplay": "Hold it until you reach half HP and can convert the extra card into a useful turn. The opponent can pressure for a KO before you reach a Yell where it can be used.",
+      "funAssessment": "A meaningful comeback with a visible breakpoint. At 25 Max HP the first qualifying whole-HP value is 12.",
+      "proposedReplacement": {
+        "rules": "When you use this, if you have half your Max HP or less, heal 4 HP and draw 1 card."
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-001",
+      "name": "Toner Cloud",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "616fdeed0390050be96f8b3fa83d7e0673226a30392ae26f7097d05781489c58",
+      "currentRules": "When you use this: give the opponent 2 Ink Blot.",
+      "currentCost": 2,
+      "currentZone": "—",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-PPR-001",
+        "name": "Toner Cloud",
+        "file": "redesign/consumables/art/ddb-con-ppr-001__art-v1.png",
+        "rawSha256": "0fc1ac37adfbd004f1b56802696f34976986dc050e2cdc99509af64cd9369104",
+        "status": "hold",
+        "review": {
+          "status": "hold",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Props only; no human anatomy or accidental face.",
+            "styleAndCast": "Toner is cut-paper cloud shapes with marks on target, but broad teal rectangular felt stage conflicts with transparent-cutout style lock.",
+            "alpha": "Actual light/dark exterior is transparent, yet a large opaque teal floor/display mat remains beneath all props.",
+            "framing": "Complete cannon and target, but composition rests on unapproved broad stage."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/42-DDB-CON-PPR-001.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Airborne toner is an intuitive Ink Blot source. Print, ability and program agree on applying 2 Ink Blot to the opponent, with subsequent damage governed by the shared Honor ticks.",
+      "playChoicesAndCounterplay": "Apply it while both stacks can fit or use it to start poison pressure against a guarded fighter. The target can cleanse before Honor.",
+      "funAssessment": "A readable one-shot poison source. Two fresh stacks threaten 3 total HP across the next two Honors if left alone.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-002",
+      "name": "Correction Fluid",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "e7e242d4a8fe43583a957373963ac02f11ce6f6186c3ac10e47336f7f380c8aa",
+      "currentRules": "When you use this: remove 3 Ink Blot from yourself; then heal 3 HP.",
+      "currentCost": 3,
+      "currentZone": "—",
+      "currentArtwork": null,
+      "verdict": "clarify",
+      "reason": "White-out is a natural answer to ink. The payload independently cleanses and heals, but the face omits the model's Reaction window and does not say that fewer than three stacks can be removed.",
+      "playChoicesAndCounterplay": "Use at high Ink Blot stacks for maximum value or take the heal earlier to survive. An opposing poison deck can apply Ink Blot again or spread pressure across statuses.",
+      "funAssessment": "A satisfying specialist answer that retains emergency value when the opponent brings no Ink Blot.",
+      "proposedReplacement": {
+        "rules": "Use during your Yell or as a Reaction to a strike targeting your fighter. Remove up to 3 Ink Blot from yourself, then heal 3 HP."
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-003",
+      "name": "Form 27-B",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "6191a57bb0afd31c3d98f6c4d951a5142d961fd99dc753cb74be99c568b475a8",
+      "currentRules": "When you use this: give the opponent 1 Denied; then give the opponent 1 Stapled, recording Low.",
+      "currentCost": 2,
+      "currentZone": "—",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-PPR-003",
+        "name": "Form 27-B",
+        "file": "redesign/consumables/art/ddb-con-ppr-003__art-v1.png",
+        "rawSha256": "6cecd459ee10f8d1b601df3567e94d473c99064f3e4fa8f268d04ecdfc194125",
+        "status": "hold",
+        "review": {
+          "status": "hold",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Prop-only form pad, stamp and tray; no human anatomy.",
+            "styleAndCast": "Ivory/manila/navy objects are tactile, but broad teal felt base introduces rejected display-stage treatment.",
+            "alpha": "Actual composites reveal genuine transparency outside objects/base; the opaque teal floor itself remains visible.",
+            "framing": "Complete props but on a broad unapproved stage."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/43-DDB-CON-PPR-003.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Two compulsory copies neatly explain Denied and a Low staple. Both representations apply Denied and record Low on Stapled, so the card uses the existing declaration and printed-Focus rules.",
+      "playChoicesAndCounterplay": "Target a fighter who relies on non-Low Attacks or exposed printed Focus gains. They can declare a legal Low Attack, discard to clear Stapled, and choose which printed gain takes the Denied reduction.",
+      "funAssessment": "An apt bureaucratic nuisance with several exits. The recorded zone should be visible at declaration.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-004",
+      "name": "First-Aid Tape",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "96a05359fe3ba0b0dda37874f26ee3e46fd7fb18379818be64c3c72b50dad6db",
+      "currentRules": "When you use this: if you have 1 or more Paper Cut, remove 2 Paper Cut from yourself; then draw 1 card.",
+      "currentCost": 2,
+      "currentZone": "—",
+      "currentArtwork": null,
+      "verdict": "clarify",
+      "reason": "First-aid tape is an intuitive Paper Cut answer. The program requires at least one stack before resolving either cleanse or draw, and the model gives both Yell and targeted-strike Reaction windows.",
+      "playChoicesAndCounterplay": "Clear the tax before a string of Attacks or use the Reaction window to prepare a legal Reversal. An opponent can apply Paper Cut later or attack after your hand has committed elsewhere.",
+      "funAssessment": "The replacement draw makes playing the answer feel better than simply paying to get back to neutral.",
+      "proposedReplacement": {
+        "rules": "Use during your Yell or as a Reaction to a strike targeting your fighter. If you have any Paper Cut, remove up to 2 Paper Cut from yourself and draw 1 card."
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-005",
+      "name": "Mop Bucket",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "aa06d9a5aa6aad9e5adf04a58904cde8fc4ad38c3614b0eb12ab59cf8454827f",
+      "currentRules": "When you use this: choose one: give the opponent 1 Wet Floor; or remove 2 Barrier from the opponent.",
+      "currentCost": 2,
+      "currentZone": "—",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The lost label makes the spill-or-mop choice funny and clear. The ability and program offer the same two on-play modes, including Barrier removal before the follow-up strike.",
+      "playChoicesAndCounterplay": "Spill for a DEF penalty or strip Barrier when that opens more damage. The opponent can spread protection across Guard and Armor or wait out Wet Floor.",
+      "funAssessment": "A useful utility choice because the better mode changes with the defender's current protection.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-006",
+      "name": "Express Courier",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "2264190ec70e0bed17fb01e69fc57c8b549f0c177754b549a6221ea7f11b0508",
+      "currentRules": "When you use this: if you have 1 or fewer cards in hand, gain 1 Rush Order.",
+      "currentCost": 1,
+      "currentZone": "—",
+      "currentArtwork": null,
+      "verdict": "clarify",
+      "reason": "The delivery joke fits a delayed draw. The condition and Rush Order agree across both structured forms. Put Ascend and the documented other-card threshold on the face.",
+      "playChoicesAndCounterplay": "Spend down the hand before Ascend or keep your options and skip the courier. The opponent can remove Rush Order before the next Initiate, and an already spent token cannot queue another draw by refreshing.",
+      "funAssessment": "A pleasant small reward for spending the hand, with a delayed payoff that should be easy to track.",
+      "proposedReplacement": {
+        "rules": "Use during your Ascend. If you have 1 or fewer other cards in hand, gain 1 Rush Order."
+      },
+      "verificationNeeded": "Confirm that handSizeAtDeclaration excludes the Courier and that the Ascend timing admits this onPlay Consumable.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-007",
+      "name": "Margin Notes",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "39198650bc7ad76db9eb5659ba6191ce9827a2fef9323b8c6eca3f50570b3fa6",
+      "currentRules": "When you use this: if you have 2 or fewer cards in hand, you may destroy up to 1 Junk from your hand; then draw 1 card.",
+      "currentCost": 2,
+      "currentZone": "—",
+      "currentArtwork": null,
+      "verdict": "clarify",
+      "reason": "Salvaging a useful note while shredding Junk fits. The sidecar marks the Junk destruction optional and places the draw after it within the low-hand condition. The face should establish that skipping destruction still gives the draw.",
+      "playChoicesAndCounterplay": "Keep a Junk in hand long enough to destroy it or just cycle once the hand is small. The opponent has little immediate interaction with the thinning, so the real cost is hand timing and a market slot.",
+      "funAssessment": "Drawing after clearing a Bad Habit is satisfying, and optional destruction keeps a missed Junk draw from making the card inert.",
+      "proposedReplacement": {
+        "rules": "When you use this, if you have 2 or fewer other cards in hand, you may destroy 1 Junk from your hand. Then draw 1 card whether you destroyed a Junk or skipped that choice."
+      },
+      "verificationNeeded": "Check that the shared destroyJunk ability exports an optional choice and that the declaration count excludes Margin Notes.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-008",
+      "name": "Staple Remover",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "f5bf554a1290247731261ae9d8b04b323bf5220c7b53efbe2b1864dea8fa99fd",
+      "currentRules": "When you use this: remove 1 Stapled from yourself; then remove 1 Laminate from yourself.",
+      "currentCost": 1,
+      "currentZone": "—",
+      "currentArtwork": null,
+      "verdict": "clarify",
+      "reason": "The tiny jaws give both cleanses a clear physical action. The payload removes either token independently. Print the model's Reaction window so players can see that explicit Laminate removal can happen before an incoming tear.",
+      "playChoicesAndCounterplay": "Use in Yell to open your Attack options or hold for an incoming strike that would exploit Laminate. The opponent can apply Stapled again or wait for Laminate's shared reapplication lock to clear.",
+      "funAssessment": "A welcome release from two control statuses. At one affected token it is still useful, and at two it feels earned.",
+      "proposedReplacement": {
+        "rules": "Use during your Yell or as a Reaction to a strike targeting your fighter. Remove up to 1 Stapled and up to 1 Laminate from yourself."
+      },
+      "verificationNeeded": "Confirm the Reaction runs before strike damage and uses explicit Laminate removal. Check whether hybrid Reaction use incurs the R42 premium, which would raise the supplied 0.9 price to 1.4 before rounding.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-009",
+      "name": "Clean Counter",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0bf9a65bfdeb9e94c98cbba452c8d5f8c8cd20b232ed8f83954a0a2d3825123d",
+      "currentRules": "When you use this: you may destroy up to 1 Junk from your discard; then gain 1 Focus.",
+      "currentCost": 2,
+      "currentZone": "—",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Clearing a Bad Habit from the discard fits the clean-desk joke. The sidecar makes destruction optional and awards the card's separate 1 Focus either way, with 0 printed Focus Value.",
+      "playChoicesAndCounterplay": "Wait for Junk to reach discard or use the Focus now to fund a stronger play. The opponent has little immediate leverage over the cleanup, so sequencing and the lost one-shot carry the decision.",
+      "funAssessment": "A crisp deck-thinning reward with a modest fallback that keeps it from being stranded in hand.",
+      "verificationNeeded": "Confirm that destroying the selected Junk awards no additional Focus through a generic discard or destruction hook.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-001",
+      "name": "Triplicate Parry",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "79a743c3326318b1ddebc5616cdf714a2a4459e537d0e572a50cbfca4599245e",
+      "currentRules": "After the Attack resolves: gain 2 Barrier.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-001",
+        "name": "Triplicate Parry",
+        "file": "redesign/defenses/art/001-art-v1.png",
+        "rawSha256": "80c013255740f615bc0e81e585e3952c2043175c2aa998214fce7a0e1fdd065d",
+        "status": "pending-independent-review"
+      },
+      "verdict": "clarify",
+      "reason": "One parry and two Barrier copies sell the incident-report joke. The ability specifies afterStrike, mapped to afterResolve in the sidecar. 'After the Attack resolves' suggests waiting until the entire multi-strike action ends.",
+      "playChoicesAndCounterplay": "Take the modest High Guard now to build protection for later strikes even if the current strike Hits. The attacker can lead in another zone, use direct damage, or sequence follow-ups around the Barrier.",
+      "funAssessment": "Strong sequencing value for a simple Defense. The moment the copies arrive is central to how the card feels.",
+      "proposedReplacement": {
+        "rules": "After the strike you defend against resolves, gain 2 Barrier."
+      },
+      "verificationNeeded": "Confirm afterResolve dispatches to the played Defense once for its defended strike and grants Barrier before a later repeated strike.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-002",
+      "name": "Return to Sender",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3cc74382832b6dd55f769facaa380f1fd08b6a32d9db626f87dfa90dc46ff6fe",
+      "currentRules": "On Block: deal 2 direct damage to the opponent.",
+      "currentCost": 4,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-002",
+        "name": "Return to Sender",
+        "file": "redesign/defenses/art/002-art-v1.png",
+        "rawSha256": "d6a7c5653bc081daa2e88b9f699a700e8d79e79ff120fa43bde24ae2b51ac6a4",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Returning a delivery as damage is a clean office counter. The ability and program agree that a Block by the played Mid Defense deals 2 direct damage to the attacking opponent, and the pricing uses R11.",
+      "playChoicesAndCounterplay": "Save it for a Mid strike you can fully Block or combine it with available protection. The attacker can choose another zone or drive actual HP loss through the defense.",
+      "funAssessment": "A satisfying immediate punish that is simple for both sides to evaluate.",
+      "verificationNeeded": "Verify that a played Defense receives this Block trigger when Barrier absorbs the final point, and that the counter targets the recorded attacker in multiplayer.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-003",
+      "name": "Asset-Register Brace",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "cb472d9ed64a93f4a27129063e56c5b6f9ff405931ba4a9fba3377a7dac734d3",
+      "currentRules": "As you play this: if you have permanent Equipment, this strike gets +1 Guard. On Block: gain 1 Barrier.",
+      "currentCost": 4,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-003",
+        "name": "Asset-Register Brace",
+        "file": "redesign/defenses/art/003-art-v1.png",
+        "rawSha256": "b635a790552692418697773ff53083880a32f0907ec12e0b7672645e034da166",
+        "status": "pending-independent-review"
+      },
+      "verdict": "clarify",
+      "reason": "The asset register gives equipped fighters a fitting brace. The declaration program gives Guard to the defender, while the face says the strike gets Guard. The Barrier rider is a separate Block reward.",
+      "playChoicesAndCounterplay": "Draft it in a deck that equips reliably and save it for a Low strike you can stop. The attacker can switch zones, push through the Guard, or follow with direct damage.",
+      "funAssessment": "A useful two-step payoff for assembling equipment without asking the player to track another resource.",
+      "proposedReplacement": {
+        "rules": "As you play this, if you have an Equipment card equipped, gain +1 Guard for this strike. On Block, gain 1 Barrier."
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-004",
+      "name": "Bob and Weave",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "1f6b9402a440c841fda8db576b4ac63ac6f317a2336f0529af55d2f238db51d7",
+      "currentRules": "On Block: gain 1 Rush Order. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-004",
+        "name": "Bob and Weave",
+        "file": "redesign/defenses/art/004-art-v1.png",
+        "rawSha256": "7a01946a593db6ae60c353627ea46f723af5943d965d66e76c432535c65d29f3",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Dodging an extension cord fits the dojo-office setting. Print, ability and program agree on a High Block earning Rush Order once per turn across copies.",
+      "playChoicesAndCounterplay": "Use it when the High Block is realistic and the next Initiate draw is valuable. The attacker can switch zones, push through the Block, or clear Rush Order before its draw.",
+      "funAssessment": "The delayed draw gives a successful dodge a satisfying follow-up. A refreshed token still supplies only its original queued draw.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-005",
+      "name": "Carbon-Wing Bong Sao",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "66a055694e70121e4f0880ab76bb78df499a10a8322129ac6825c71ff2a39447",
+      "currentRules": "On Block: remove 1 Ink Blot from yourself; then give the opponent 1 Ink Blot.",
+      "currentCost": 4,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-005",
+        "name": "Carbon-Wing Bong Sao",
+        "file": "redesign/defenses/art/ddb-def-core-005__art-v2.png",
+        "rawSha256": "940649ef89d57e1a2f76d3c48a837722e38de74b95b0b356227fa45566aa3176",
+        "status": "pending-independent-review"
+      },
+      "verdict": "clarify",
+      "reason": "The carbon-copy parry works even when no ink is removed. Both structured forms apply Ink Blot to the attacker independently, while the decision and weakness describe a transfer that suggests you must already have a stack.",
+      "playChoicesAndCounterplay": "Use it for poison pressure when clean or for a bigger swing when you also carry Ink Blot. The attacker can avoid High or prevent the Block, then cleanse any Ink Blot that lands.",
+      "funAssessment": "The clean-hand fallback makes this easier to draft than a pure transfer, and the best case still rewards timing.",
+      "proposedReplacement": {
+        "rules": "On Block, remove up to 1 Ink Blot from yourself, then give the attacker 1 Ink Blot. Give the attacker Ink Blot even if you started with zero stacks.",
+        "decision": "Block to file an Ink Blot on the attacker, with an extra payoff if you also have ink to remove.",
+        "weakness": "Requires a High Block. The attacker can cleanse the Ink Blot before Honor."
+      },
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-006",
+      "name": "Last-Bus Sidestep",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "d79c172a501299291ceac8ee0aee571595ddf6eddc293cd3a805c81bfbacf388",
+      "currentRules": "As you play this: choose one: this strike gets +2 Guard; or gain 1 Rush Order. Once per turn.",
+      "currentCost": 4,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-006",
+        "name": "Last-Bus Sidestep",
+        "file": "redesign/defenses/art/006-art-v1.png",
+        "rawSha256": "5f6d04846668020e5647ffab12b7d357685307a91fc7233031cbf896d6734c6d",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The bus-or-shin joke captures taking Guard now or booking Rush Order. The choice happens at declaration, and the shared limit correctly applies to the whole ability, including the Guard branch.",
+      "playChoicesAndCounterplay": "Take Guard 3 total to cover the incoming Low strike or accept Guard 1 and bank future tempo. A second copy that turn has only its printed Guard, which the opponent can pressure with another Low strike.",
+      "funAssessment": "A genuine defensive tradeoff with the incoming strike visible before choosing.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-007",
+      "name": "Calculated Flinch",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "cff2a14526896a2debc043f6fee1c6e5e562d69b612adeca7dad27e6b53043ed",
+      "currentRules": "After the Attack resolves: draw 1 card; then discard 1 card if able. Once per turn.",
+      "currentCost": 5,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-DEF-CORE-007",
+        "name": "Calculated Flinch",
+        "file": "redesign/defenses/art/ddb-def-core-007__art-v2.png",
+        "rawSha256": "27c6372c917dce0a399e84edfb57d2291590000ae51e74dff629d121326355de",
+        "status": "pending-independent-review"
+      },
+      "verdict": "clarify",
+      "reason": "The acceptable bruise fits a Defense that filters on either outcome. The ability says afterStrike and the sidecar maps it to afterResolve. The current print can delay the choice until after all strikes.",
+      "playChoicesAndCounterplay": "Guard any zone while improving a weak hand, or save the Defense for a strike where Guard 2 changes the outcome. An opponent can follow with another strike after the shared filtering limit has been spent.",
+      "funAssessment": "Getting a better hand after taking a hit is forgiving. The draw-then-discard choice is small enough to justify a prompt.",
+      "proposedReplacement": {
+        "rules": "Once per turn, after the strike you defend against resolves, draw 1 card, then discard 1 card from your hand if able."
+      },
+      "verificationNeeded": "Confirm that afterResolve opens one discard choice for the defended strike and does not fire again on later repeated strikes or another copy that turn.",
+      "evidenceStatus": "Independent design judgment from verified rules and data. Gameplay and balance were not playtested."
+    }
+  ]
+}

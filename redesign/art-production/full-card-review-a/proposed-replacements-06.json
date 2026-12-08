@@ -1,0 +1,115 @@
+{
+  "batch": "06",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "catalogId": "DDB-DEF-CORE-010",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "51ade6f6870544a590708c2becde17844e11169f52c480fa81ccfbe074e7ff50",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: discard 1 card from your hand if able. This strike gets +2 Guard even if you cannot discard.",
+        "decision": "Cross out the High lane at Guard 4. Choose a card to discard if you have one left in hand.",
+        "weakness": "The discard is mandatory when you have another card in hand and gives no Bad Habit Focus."
+      },
+      "reason": "The program discards if able and then grants +2 Guard independently. The decision copy presents discard as the price of the boost. The two crossed forearms read cleanly as a dependable Guard 4.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-020",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "eb74a315844972fc668b043ee809aae06a65e3afa07693afe5ebd45862e35267",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: remove 1 Crumpled from yourself.",
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "removeStatus",
+                "amount": 1,
+                "target": "self",
+                "status": "Crumpled"
+              }
+            ]
+          }
+        ],
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onDefenseDeclared",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "removeStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Crumpled"
+              }
+            ]
+          }
+        ],
+        "decision": "Duck under the desk at Guard 3 and smooth one crease before the Low strike lands.",
+        "weakness": "It removes only one Crumpled and covers only Low.",
+        "triggerLabel": "ON PLAY",
+        "cost": 4,
+        "costCheck": {
+          "base": 0,
+          "stat": 3,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 0.6,
+              "conditionFactor": 1,
+              "total": 0.6
+            }
+          ],
+          "total": 3.6,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 3 stat + 0 zone + 0.6 effects = 3.6 -> 4",
+          "printedAcquisitionCost": 4
+        }
+      },
+      "reason": "The program matches the printed post-strike timing, but a Hit already consumes existing Crumpled. Moving the same cleanse to declaration lets ducking under the desk soften the incoming Low strike.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-038",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "5445935e48679c89e1a8346b7f799638c06cd8085f443016d454a399d6046267",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: if you have no cards left in hand after playing this card, this strike gets +3 Guard."
+      },
+      "reason": "The roll-call joke and decision describe a last card. The print should say when the declaration predicate counts the hand, since counting the Defense itself would make the intended payoff fail.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    }
+  ]
+}

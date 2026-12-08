@@ -1,0 +1,89 @@
+[
+  {
+    "catalogId": "DDB-DEQ-CORE-005",
+    "verdict": "retain",
+    "reason": "The bike helmet is credible improvised safety gear. Its passive program matches the printed High Armor DEF 1.",
+    "playChoicesAndCounterplay": "Buy inexpensive High coverage or save the Head slot for a stronger helmet. Attack Mid or Low to bypass it.",
+    "funAssessment": "A low-friction starter purchase with a good joke and a clear weakness."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-006",
+    "verdict": "retain",
+    "reason": "The two-ply joke fits Mid Armor DEF 2 and Flimsy quality. The passive program supplies exactly that Mid defense.",
+    "playChoicesAndCounterplay": "Commit the Chest slot to Mid defense. High and Low attacks bypass it. With Durability on, repeated Mid attacks can wear it out.",
+    "funAssessment": "The cheap Wear price makes disposable protection an interesting buy. In standard play it is a straightforward defensive baseline."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-007",
+    "verdict": "retain",
+    "reason": "The flat decoy covers High and Mid, and the program rewards only a defender-side High Block with one draw, shared once per turn.",
+    "playChoicesAndCounterplay": "Save a High-capable Defense to earn the draw. Mid avoids the reward but meets Armor DEF. Low bypasses both.",
+    "funAssessment": "The witness joke lands when a successful feint replaces the card spent defending.",
+    "verificationNeeded": "Confirm the equipped rider requires a played Defense card even when Armor DEF or Barrier alone reduces a High strike to zero."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-008",
+    "verdict": "retain",
+    "reason": "The target-marked protector gives the printed Mid Armor DEF 2 and applies one Rush Order on Equip.",
+    "playChoicesAndCounterplay": "Equip before a useful upcoming draw and avoid wasting the application on an active token whose draw was already consumed. Opponents can attack outside Mid or remove Rush Order while its draw is pending.",
+    "funAssessment": "The immediate reward makes protective equipment feel like preparation for the next exchange."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-009",
+    "verdict": "retain",
+    "reason": "The hot cookware joke matches a High Defense-card Block applying one Scorch. The program separately covers High and Mid with Armor DEF 1.",
+    "playChoicesAndCounterplay": "Keep a High Defense ready to punish a committed strike. Attack Mid or Low to avoid the Scorch rider, or cleanse it before an Honor tick.",
+    "funAssessment": "A memorable delayed counter with a visible lane the attacker can avoid."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-010",
+    "verdict": "retain",
+    "reason": "High and Low Armor DEF 1 matches the passive program and makes the missing middle the door joke. The two-Hand requirement is printed in the slot field.",
+    "playChoicesAndCounterplay": "Trade both Hands for coverage of the outer lanes. Mid attacks bypass the door, and a player who relies on a held Weapon pays a substantial opportunity cost.",
+    "funAssessment": "The unusual defensive footprint is easy to remember and invites deliberate lane changes.",
+    "verificationNeeded": "Confirm the shared equipment-slot checks reserve both Hands for this Armor when equipping Weapons and one-Hand Armor."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-011",
+    "verdict": "clarify",
+    "reason": "The emergency paperwork payout fits, but the decision and weakness imply a High-only reward. Only Armor DEF is High-only. Both the print and program grant Focus and a draw on a Defense-card Block in any zone.",
+    "playChoicesAndCounterplay": "Equip for High padding and broad Block economy. An attacker can go Mid or Low to bypass the padding, but must land a Hit to prevent the reward when a Defense card is played.",
+    "funAssessment": "The hand refill makes one well-timed Block satisfying. The hand slot gives the passive income a meaningful cost.",
+    "proposedReplacement": {
+      "rules": "1 Hand. High Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, gain 1 Focus, then draw 1 card. Once per turn.",
+      "decision": "Use the clipboard for High Armor DEF and hold a Defense card to turn a Block in any zone into 1 Focus and 1 card.",
+      "weakness": "Armor DEF covers only High. The reward requires a Defense card to Block and is limited to once per turn."
+    },
+    "balanceHypothesis": "Compare the hand-slot cost with the repeatable income when an Any-zone Defense is available."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-012",
+    "verdict": "retain",
+    "reason": "The emergency sign makes its escape plan relevant at half HP or below. The program uses the exact half-HP comparison and grants one Barrier on a defender-side Block.",
+    "playChoicesAndCounterplay": "Save a Defense to earn Barrier while at low HP. Low bypasses the passive Armor DEF, though a Low Defense-card Block can still earn Barrier. Direct damage bypasses both layers.",
+    "funAssessment": "A readable comeback reward that still asks the threatened player to defend successfully."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-013",
+    "verdict": "retain",
+    "reason": "All-zone Armor DEF 1 and 1 HP at Hide fit the comfort item. The sidecar matches the timing and shared limit, and Focus Value 0 makes equipping it a real investment.",
+    "playChoicesAndCounterplay": "Buy it early enough to collect multiple heals. Opponents can build a decisive damage turn or use direct or status damage to bypass Armor DEF.",
+    "funAssessment": "An intuitive sustain build whose passive recovery can drag out close games.",
+    "balanceHypothesis": "Measure time to KO with the Pillow in standard play, where it cannot wear out."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-014",
+    "verdict": "retain",
+    "reason": "A fire-code vest removing one Scorch fits, and the Mid/Low passive matches. The shared compiler maps this rider to onInitiate and the engine dispatches it on equipped cards as Initiate passes to Yell.",
+    "playChoicesAndCounterplay": "Buy it against recurring Scorch. High bypasses its padding, and fresh or multiple Scorch stacks can still threaten a later Honor.",
+    "funAssessment": "A useful specialist answer if the wearer can predict when a stack will come off.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "redesign/shared-effects/standard.mjs",
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  }
+]

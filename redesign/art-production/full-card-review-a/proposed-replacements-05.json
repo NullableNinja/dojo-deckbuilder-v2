@@ -1,0 +1,276 @@
+{
+  "batch": "05",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "catalogId": "DDB-CON-CORE-001",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "c9046f58fd4c94a0e16ce358eb3424401db7a3f2321e814e266d0b514a876539",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this, if you have 1 or fewer other cards in hand, draw 2 cards and gain 1 Focus.",
+        "decision": "Spend down to 1 other card or fewer to refill your hand and recover 1 Focus.",
+        "weakness": "With more than 1 other card in hand, you get neither effect."
+      },
+      "reason": "Deadline coffee works as a depleted-hand refill. Both ability representations put the draw and Focus inside the same condition and carry no limit. The current sentence can read as unconditional Focus, and the weakness incorrectly says once per turn.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-016",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "4d39b16895be0d37b45b9bd1aa6fa7866d3642ff3a76285c34de4092226b3904",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Use only as a Reaction to a strike targeting your fighter. Remove up to 2 Crumpled from yourself."
+      },
+      "reason": "The office ice pack is a clean Crumpled answer. The model lists a Reaction-only window, while the shared onPlay payload only describes the cleanse. Put the window on the face so players can tell when the pack is usable.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-045",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "efa3374474c1aa7af57544afdbb08772893b412d8a757a67c10e615be0801163",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this, if the opponent has at least 1 Equipment card equipped, give your next Attack this turn +3 Power on its first strike and give that opponent 1 Paper Cut."
+      },
+      "reason": "The neglected maintenance receipt fits the equipment matchup. The ability and sidecar gate both effects on equipped Equipment. Put both effects in one conditional sentence and identify the Equipment as equipped, including at tables using Wear.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-050",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "233bcab409da01432c00c74c5f544b925d6e7b4240b950c9bddda0b34aedfca7",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Use during your Yell or as a Reaction to a strike targeting your fighter. Heal 2 HP, then gain 1 Barrier."
+      },
+      "reason": "An improvised wrap naturally heals and protects. The two-effect payload matches the print, but the model permits both Yell and a targeted-strike Reaction, which the face should state.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-058",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "31c038fa2845bb787c24c6c99d602cab7d4e0ba589e5250ea299449219e10494",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this, if you have half your Max HP or less, heal 4 HP and draw 1 card."
+      },
+      "reason": "The warranty gag fits an emergency recovery tool. Both structured effects sit under the same half-HP check, while the semicolon can make the draw look unconditional.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-002",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "e7e242d4a8fe43583a957373963ac02f11ce6f6186c3ac10e47336f7f380c8aa",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Use during your Yell or as a Reaction to a strike targeting your fighter. Remove up to 3 Ink Blot from yourself, then heal 3 HP."
+      },
+      "reason": "White-out is a natural answer to ink. The payload independently cleanses and heals, but the face omits the model's Reaction window and does not say that fewer than three stacks can be removed.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-004",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "96a05359fe3ba0b0dda37874f26ee3e46fd7fb18379818be64c3c72b50dad6db",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Use during your Yell or as a Reaction to a strike targeting your fighter. If you have any Paper Cut, remove up to 2 Paper Cut from yourself and draw 1 card."
+      },
+      "reason": "First-aid tape is an intuitive Paper Cut answer. The program requires at least one stack before resolving either cleanse or draw, and the model gives both Yell and targeted-strike Reaction windows.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-006",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "2264190ec70e0bed17fb01e69fc57c8b549f0c177754b549a6221ea7f11b0508",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Use during your Ascend. If you have 1 or fewer other cards in hand, gain 1 Rush Order."
+      },
+      "reason": "The delivery joke fits a delayed draw. The condition and Rush Order agree across both structured forms. Put Ascend and the documented other-card threshold on the face.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-007",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "39198650bc7ad76db9eb5659ba6191ce9827a2fef9323b8c6eca3f50570b3fa6",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this, if you have 2 or fewer other cards in hand, you may destroy 1 Junk from your hand. Then draw 1 card whether you destroyed a Junk or skipped that choice."
+      },
+      "reason": "Salvaging a useful note while shredding Junk fits. The sidecar marks the Junk destruction optional and places the draw after it within the low-hand condition. The face should establish that skipping destruction still gives the draw.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-CON-PPR-008",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "f5bf554a1290247731261ae9d8b04b323bf5220c7b53efbe2b1864dea8fa99fd",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Use during your Yell or as a Reaction to a strike targeting your fighter. Remove up to 1 Stapled and up to 1 Laminate from yourself."
+      },
+      "reason": "The tiny jaws give both cleanses a clear physical action. The payload removes either token independently. Print the model's Reaction window so players can see that explicit Laminate removal can happen before an incoming tear.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-001",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "79a743c3326318b1ddebc5616cdf714a2a4459e537d0e572a50cbfca4599245e",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "After the strike you defend against resolves, gain 2 Barrier."
+      },
+      "reason": "One parry and two Barrier copies sell the incident-report joke. The ability specifies afterStrike, mapped to afterResolve in the sidecar. 'After the Attack resolves' suggests waiting until the entire multi-strike action ends.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-003",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "cb472d9ed64a93f4a27129063e56c5b6f9ff405931ba4a9fba3377a7dac734d3",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this, if you have an Equipment card equipped, gain +1 Guard for this strike. On Block, gain 1 Barrier."
+      },
+      "reason": "The asset register gives equipped fighters a fitting brace. The declaration program gives Guard to the defender, while the face says the strike gets Guard. The Barrier rider is a separate Block reward.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-005",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "66a055694e70121e4f0880ab76bb78df499a10a8322129ac6825c71ff2a39447",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "On Block, remove up to 1 Ink Blot from yourself, then give the attacker 1 Ink Blot. Give the attacker Ink Blot even if you started with zero stacks.",
+        "decision": "Block to file an Ink Blot on the attacker, with an extra payoff if you also have ink to remove.",
+        "weakness": "Requires a High Block. The attacker can cleanse the Ink Blot before Honor."
+      },
+      "reason": "The carbon-copy parry works even when no ink is removed. Both structured forms apply Ink Blot to the attacker independently, while the decision and weakness describe a transfer that suggests you must already have a stack.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-007",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "cff2a14526896a2debc043f6fee1c6e5e562d69b612adeca7dad27e6b53043ed",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Once per turn, after the strike you defend against resolves, draw 1 card, then discard 1 card from your hand if able."
+      },
+      "reason": "The acceptable bruise fits a Defense that filters on either outcome. The ability says afterStrike and the sidecar maps it to afterResolve. The current print can delay the choice until after all strikes.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    }
+  ]
+}

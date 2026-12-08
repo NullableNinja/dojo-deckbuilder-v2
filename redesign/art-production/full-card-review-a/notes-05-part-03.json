@@ -1,0 +1,146 @@
+[
+  {
+    "catalogId": "DDB-CMB-CORE-052",
+    "verdict": "retain",
+    "reason": "Resting a Weapon buys defense at a real cost in readiness and output. The shared action passes inspection for one qualifying use with a Yell attack lock.",
+    "playChoicesAndCounterplay": "Use it after the last planned Attack or take the recovery sooner when survival matters. Direct damage and Honor ticks bypass Barrier, and healing is capped by missing HP.",
+    "funAssessment": "The recovery is clean and legible once the active Weapon use exists. The attack restriction has little bite when the Combo is routinely played last.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-053",
+    "verdict": "retain",
+    "reason": "A played Defense Block opening a search for Hand Attacks makes Wing It a readable improvisation tool. The inspection also filters the next draw order.",
+    "playChoicesAndCounterplay": "Build enough Hand density to make the top five worth inspecting and choose whether to take zero, one or two. Opponents can vary their Attack zones or overpower the Defense to deny the window.",
+    "funAssessment": "Finding an improvised follow-up is rewarding. Ordering up to five cards can slow an opponent-turn exchange.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-054",
+    "verdict": "retain",
+    "reason": "Recovering a modest Attack while delivering a follow-up fits the misdelivery joke. Restricting recovery to a different physical card and Power 2 or less curbs recursion.",
+    "playChoicesAndCounterplay": "Choose a Mid Attack and a small follow-up worth recycling. Mid protection denies the immediate payoff if every strike Blocks, and the discard contents constrain the choice.",
+    "funAssessment": "The follow-up is easy to value. Unclear timing on a repeated strike would make players guess when they have earned it.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-055",
+    "verdict": "retain",
+    "reason": "A Dodge Block turns into exact-card recovery and hand filtering, with the reshuffle creating a real sequence risk to check.",
+    "playChoicesAndCounterplay": "Use it when another Dodge and a cleaner hand justify the Momentum. The attacker can break the Block, and the controller can account for a low deck before risking the reshuffle.",
+    "funAssessment": "Getting back the exact Dodge is satisfying. The reshuffle interaction needs a clear explanation when the expected refund disappears.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-PPR-001",
+    "verdict": "retain",
+    "reason": "Trading one opponent status for Laminate and a defensive tempo reward gives the spill a distinct conversion role. Existing Laminate and the reapply lock matter.",
+    "playChoicesAndCounterplay": "Keep Wet Floor's DEF penalty or convert it for weaker enemy offense or a tear bonus. The opponent can clear Wet Floor before activation, then answer Laminate by declaring a legal Attack or removing it.",
+    "funAssessment": "Switching debuffs creates an actual tactical choice. An invisible Laminate lock would make a failed activation hard to understand.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-PPR-002",
+    "verdict": "retain",
+    "reason": "Cashing in Scorch for immediate HP loss and a surviving target’s Ink Blot is a distinct timing trade inside the existing status economy.",
+    "playChoicesAndCounterplay": "Trade delayed Scorch damage for a possible immediate KO, or wait when Honor ticks are enough. Cleansing either prerequisite before activation denies the conversion. Guard and Barrier cannot stop the direct loss.",
+    "funAssessment": "A sharp timing decision for a dedicated status deck. The dual setup gives the opponent visible advance warning.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-PPR-003",
+    "verdict": "retain",
+    "reason": "Converting creases into Scorch trades near-term strike pressure for timed damage. Choosing one or two stacks gives the conversion a clear decision.",
+    "playChoicesAndCounterplay": "Leave a crease for your next Hit, or trade both for longer pressure and a hand reward. The opponent can cleanse Crumpled before conversion or Scorch before Honor.",
+    "funAssessment": "The one-versus-two decision has teeth. At the Scorch cap, the interface needs to show how much burn is gained and what the payment still earns.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-PPR-004",
+    "verdict": "retain",
+    "reason": "Filing a spent Attack rewards making a real Hit on the same target. The play-area instance and the current Yell restrict the discount to its actual source.",
+    "playChoicesAndCounterplay": "Choose a target whose next offensive turn matters and decide whether to cycle a spent Attack. Blocking earlier strikes denies Rush Order, while cleansing or delaying Attack plays until expiry avoids Paper Cut damage.",
+    "funAssessment": "A hit record becomes a useful choice in multiplayer. The reward will feel arbitrary if the interface cannot identify which Attack hit which fighter.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-001",
+    "verdict": "clarify",
+    "reason": "Deadline coffee works as a depleted-hand refill. Both ability representations put the draw and Focus inside the same condition and carry no limit. The current sentence can read as unconditional Focus, and the weakness incorrectly says once per turn.",
+    "playChoicesAndCounterplay": "Spend down the hand to enable the refill or keep a needed card and wait. Opponents can pressure the player into spending the turn's Focus before the refill becomes useful.",
+    "funAssessment": "Two cards feel like a genuine deadline rescue, with hand sequencing as the price of admission.",
+    "proposedReplacement": {
+      "rules": "When you use this, if you have 1 or fewer other cards in hand, draw 2 cards and gain 1 Focus.",
+      "decision": "Spend down to 1 other card or fewer to refill your hand and recover 1 Focus.",
+      "weakness": "With more than 1 other card in hand, you get neither effect."
+    },
+    "verificationNeeded": "Confirm that handSizeAtDeclaration excludes the Consumable being used. The supplied weakness describes that count."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-016",
+    "verdict": "clarify",
+    "reason": "The office ice pack is a clean Crumpled answer. The model lists a Reaction-only window, while the shared onPlay payload only describes the cleanse. Put the window on the face so players can tell when the pack is usable.",
+    "playChoicesAndCounterplay": "Spend it before a strike can exploit your creases, or keep it for a more threatening exchange. The attacker can reapply Crumpled later or use non-strike damage.",
+    "funAssessment": "A timely save feels good when Crumpled is common enough to justify the slot.",
+    "proposedReplacement": {
+      "rules": "Use only as a Reaction to a strike targeting your fighter. Remove up to 2 Crumpled from yourself."
+    },
+    "verificationNeeded": "Confirm that the timing routes through the pre-damage Reaction window. Check the R42 price classification, since the supplied 0.9 price omits the 0.5 Reaction Item premium."
+  }
+]

@@ -1,0 +1,118 @@
+[
+  {
+    "catalogId": "DDB-DEQ-CORE-025",
+    "verdict": "clarify",
+    "reason": "The spare-layer joke fits +1 Mid Armor DEF and Barrier after a successful Mid Block. The timing field places the rider in the Reaction Window, before its required Block exists.",
+    "playChoicesAndCounterplay": "Use a Mid Defense to turn a modest Chest investment into protection for a later strike. High and Low avoid both the Armor DEF and the trigger.",
+    "funAssessment": "A modest payoff that makes an ordinary Block feel like another sleeve held.",
+    "proposedReplacement": {
+      "rules": "Chest. Mid Armor DEF 1 while equipped. When your Defense card Blocks a Mid Attack, gain 1 Barrier.",
+      "timing": "Initiate · Equip; when your Defense card Blocks a Mid Attack"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-026",
+    "verdict": "clarify",
+    "reason": "The firm-strap joke suits a Block that leaves a crease. The program applies Crumpled when your Defense card Blocks in any zone. The Reaction Window timing field suggests an earlier activation.",
+    "playChoicesAndCounterplay": "Use Mid/Low padding to support a Block, then plan a follow-up Hit. The opponent can attack High to bypass the padding and use sufficient protection to deny a later Hit.",
+    "funAssessment": "A defensive commitment that sets up offense without interrupting the strike with another choice.",
+    "proposedReplacement": {
+      "rules": "Arms. Mid / Low Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, give the opponent 1 Crumpled.",
+      "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-027",
+    "verdict": "clarify",
+    "reason": "The lid is a strong everyday-object joke, and its program matches passive High/Mid Armor DEF 1. The Hide timing field implies a cleanup rider without an ability.",
+    "playChoicesAndCounterplay": "Use a Hand for broad, modest protection or keep it for a Weapon. Low attacks bypass the lid.",
+    "funAssessment": "The object supplies the personality while lane coverage supplies the decision.",
+    "proposedReplacement": {
+      "rules": "1 Hand. High / Mid Armor DEF 1 while equipped.",
+      "timing": "Initiate · Equip; passive while equipped"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-028",
+    "verdict": "clarify",
+    "reason": "Protecting the teeth fits High Armor DEF 2. The timing field implies a forced-discard replacement, but the passive program has no hand interaction.",
+    "playChoicesAndCounterplay": "Use the Accessory slot to protect High without occupying Head. Opponents can aim elsewhere, while the wearer weighs it against a utility accessory.",
+    "funAssessment": "A simple purchase with an intuitive payoff. The misleading discard entry gives it false complexity.",
+    "proposedReplacement": {
+      "rules": "Accessory. High Armor DEF 2 while equipped.",
+      "timing": "Initiate · Equip; passive while equipped"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-029",
+    "verdict": "clarify",
+    "reason": "Roping the attacker into Mid suits museum crowd control. The program has a fixed Mid condition and records that zone. The timing field invents an equipment-time zone choice and Reaction Window.",
+    "playChoicesAndCounterplay": "Hold a Mid Defense to set the rope. The opponent can attack High or Low initially, then discard to change lanes if Stapled.",
+    "funAssessment": "The fixed lane makes the trap fair and lets both players plan around it.",
+    "proposedReplacement": {
+      "rules": "Accessory. Mid Armor DEF 1 while equipped. When your Defense card Blocks a Mid Attack, give the opponent 1 Stapled and record Mid.",
+      "timing": "Initiate · Equip; when your Defense card Blocks a Mid Attack"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-030",
+    "verdict": "clarify",
+    "reason": "The rejected subscription is a good Denied joke. Print and program award Denied on a Defense-card Block in any zone, while the timing field points to the earlier Reaction Window.",
+    "playChoicesAndCounterplay": "Spend a Hand to pressure printed Focus while padding Mid and Low. Attack High to miss the padding or sequence a low positive printed Focus gain to consume Denied.",
+    "funAssessment": "The sign's passive pressure is readable once the timing distinguishes defending from successfully Blocking.",
+    "proposedReplacement": {
+      "rules": "1 Hand. Mid / Low Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, give the opponent 1 Denied.",
+      "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone",
+      "weakness": "High strikes bypass the Armor DEF. Denied requires a Defense card to Block and caps at 1."
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-031",
+    "verdict": "retain",
+    "reason": "The hands-on lesson fits the free-Hand cleanse, and the passive program matches all-zone Armor DEF 1. The shared compiler maps this rider to onInitiate and the engine dispatches it on equipped cards as Initiate passes to Yell.",
+    "playChoicesAndCounterplay": "Leave both Hands free to remove Ink Blot or equip held items and rely on the padding. An opponent can apply more Ink Blot than the cleanse removes, or pressure with a different status.",
+    "funAssessment": "There is a real unarmed build choice if equipment changes have predictable consequences for the cleanse.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "redesign/shared-effects/standard.mjs",
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-032",
+    "verdict": "clarify",
+    "reason": "Attendance-as-survival fits the all-zone shield and its half-HP heal. The XP-on-Hit timing field conflicts with the printed Hide trigger and the sidecar's exact half-HP gate.",
+    "playChoicesAndCounterplay": "Invest a Hand in protection when a match is expected to run long. An opponent can finish the wearer before Hide or pressure with damage that bypasses Armor DEF.",
+    "funAssessment": "The comeback beat is clear and thematic. Its passive sustain is most interesting when the Hand slot is contested.",
+    "proposedReplacement": {
+      "rules": "1 Hand. Any Armor DEF 1 while equipped. At your Hide, if you have half your maximum HP or less, heal 1 HP. Once per turn.",
+      "timing": "Initiate · Equip; at your Hide"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-033",
+    "verdict": "clarify",
+    "reason": "A dense book catching an elbow fits the Mid protection and the resulting crease. The sidecar applies Crumpled on a Mid Defense-card Block. The timing field promises Yell activation.",
+    "playChoicesAndCounterplay": "Catch a Mid strike to prepare a later Hit. Attack High or Low to avoid both the padding and the Crumpled rider.",
+    "funAssessment": "The book gives a defensive deck a reason to turn the corner and attack.",
+    "proposedReplacement": {
+      "rules": "Chest. Mid Armor DEF 2 while equipped. When your Defense card Blocks a Mid Attack, give the opponent 1 Crumpled.",
+      "timing": "Initiate · Equip; when your Defense card Blocks a Mid Attack"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-034",
+    "verdict": "clarify",
+    "reason": "The flexible foam explains all-zone coverage. The sidecar is passive, while the timing field implies a Yell activation.",
+    "playChoicesAndCounterplay": "Use one Hand to shave strike damage across all lanes. An opponent can use heavier strikes or direct damage, or press the shield until it breaks with Durability enabled.",
+    "funAssessment": "The floppy shield is funny and easy to read. Much of the purchase decision turns on which cost the table uses.",
+    "proposedReplacement": {
+      "rules": "1 Hand. Any Armor DEF 1 while equipped.",
+      "timing": "Initiate · Equip; passive while equipped",
+      "decision": "Use one Hand for Armor DEF 1 in every zone. With Durability enabled, the lower price buys a Flimsy shield."
+    }
+  }
+]

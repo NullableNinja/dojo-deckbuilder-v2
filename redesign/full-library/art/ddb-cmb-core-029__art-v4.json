@@ -1,0 +1,57 @@
+{
+  "catalogId": "DDB-CMB-CORE-029",
+  "version": 4,
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252e2-1b66-7480-803b-a49d355fea68\\exec-c62729e2-accb-4af9-b923-0739389e5662.png",
+  "editTarget": "redesign/full-library/art/ddb-cmb-core-029__art-v3.png",
+  "reviewerRequestSource": "redesign/art-production/reviews/new-cards-03/late-sibling-rechecks.json",
+  "references": [
+    "redesign/full-library/art/ddb-cmb-core-029__art-v3.png"
+  ],
+  "prompt": "Use case: background-extraction. Image 1 is the ONLY target. Alpha matte cleanup of an existing standalone cut-cardstock game illustration. Keep every physical cutout precisely as shown with its original shapes, pose, authentic paper grain, lighting and colors: airborne adult Bob with layered swept chestnut hair, angular paper face, rust gi and navy trousers, full square paper dummy on its blue base, one moving envelope with its discrete paper swishes, paper kick wedges, the tiny office scale and the exactly positioned paper stack with the one page tucked under it on the scale. Preserve position, framing, all facial and hand anatomy, and tight shadows where paper layers touch. Correct only the faint diffuse gray/mottled film lying in the exterior empty space, especially above and to the left of Bob's hair and shoulder. All exterior empty space must be real alpha zero through the border, distant field and gaps between cutouts, while retaining crisp natural antialiased edge pixels. No generated checkerboard, texture in empty space, faint dark/white ghost background, cast-wide shadow, pedestal, added props, frame or type. Return a single transparent PNG in the same landscape composition.",
+  "editBasis": "Used v3's corrected page/deck placement. Compared Bob against old002 and old007. Used only v3 as an image input for the requested alpha cleanup.",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 898936,
+    "alphaBoundsAbove8": [
+      108,
+      12,
+      1407,
+      1015
+    ],
+    "alphaBoundsAbove32": [
+      109,
+      12,
+      1406,
+      1015
+    ]
+  },
+  "file": "ddb-cmb-core-029__art-v4.png",
+  "name": "Not Today, Gravity",
+  "artBrief": "Bob drops one blank ballast page beneath a deck and springs into a kick over a tiny office scale. One incoming training envelope is safely dodged; brick-red/navy/ivory, no digits or writing.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "rawSha256": "1287e46c86e06d1d356fb065b597116b43816ed1888f5e097ec7ce5b112e7442",
+  "createdAt": "2026-12-08T00:02:15.622339+00:00",
+  "referenceHashes": {
+    "redesign/full-library/art/ddb-cmb-core-029__art-v3.png": "84be76ec8e01691791df3c764b102d996637a174743679cb1708640f556f200d"
+  },
+  "editTargetSha256": "84be76ec8e01691791df3c764b102d996637a174743679cb1708640f556f200d",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "status": "Generated candidate",
+  "reviewStatus": "Pending independent review",
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-cmb-core-029__art-v4-light-dark.png",
+  "proofMethod": "Composite unchanged native PNG RGBA over ivory and navy before scaling the diagnostic."
+}

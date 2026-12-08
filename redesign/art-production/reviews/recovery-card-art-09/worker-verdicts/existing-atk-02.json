@@ -1,0 +1,41 @@
+{
+  "reviews": [
+    {
+      "reviewKey": "DDB-ATK-PPR-008--4286f5e0cff1",
+      "result": "pass",
+      "finding": "Bob’s swept brown paper hair and broad build match the references. His bent rear leg and extended kicking leg read clearly, with the sole meeting the dummy’s upper accordion fold. His other hand wraps around the sealed parcel, and the wrist ribbon curls toward exactly two blank forms. The matte folds and layered dummy edges stay legible on white and navy, with clear margins and a soft shadow under the stand.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-ATK-PPR-008--4286f5e0cff1-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-ATK-PPR-010--24f74802648a",
+      "result": "hold",
+      "finding": "Bob’s padded punch reads against the folded dummy, and two separate creased blank sheets enter the compact shredder’s slot. The strips around the glove and below the pad hang down toward the shredder. The strike area lacks a distinct sharp offcut pointing toward the dummy. Matte paper and felt layers read on both backgrounds, and the cast, dummy stand, and shredder fit inside the frame.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-ATK-PPR-010--24f74802648a-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-ATK-PPR-011--7ab9cb48e34f",
+      "result": "pass",
+      "finding": "Alice’s dark curly bun and ivory, teal, and rust costume match the reference. She pinches one blank sheet above the draw tray and feints with her free hand toward Bob’s raised guard. The small ink spot is visible on the outside edge of Bob’s red cuff, placing the cue on the specified Alice and Bob cast. Both stances read clearly, the matte paper layers retain depth, and the silhouettes and crisp motion accents have clear space on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-ATK-PPR-011--7ab9cb48e34f-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-ATK-PPR-012--ac9153733141",
+      "result": "hold",
+      "finding": "Bob’s side kick and the curved paper accents carry the crumpled form toward the open recycling tray. The blue guard sheet is visible at his raised cuff, but the exposed sleeve and sheet show no ink spot or visible trace of a wipe at native size on either background. The matte folded layers stay readable, and the full composition fits with cast shadows tied to the foot, tray, and paper stack.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-ATK-PPR-012--ac9153733141-light.png",
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-ATK-PPR-012--ac9153733141-dark.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "catalogId": "DDB-ATK-CORE-048",
+  "name": "Refundable Elbow",
+  "artBrief": "Alice drives a padded elbow toward Bob's thick practice folder while holding one small brass deposit token over a return tray. The token visibly has a return route to her open hand if the pad stops the elbow.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "version": 2,
+  "editTarget": "redesign/attacks/art/048-art-v1.png",
+  "reviewerRequestSource": "redesign/art-production/reviews/priority-results-06.json",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252e2-1b66-7480-803b-a49d355fea68\\exec-8592a07f-56da-451f-9c6c-fb8821861e02.png",
+  "references": [
+    "redesign/attacks/art/048-art-v1.png",
+    "redesign/attacks/art/002-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Edit image 1, the existing Paper-Fu Refundable Elbow illustration. Images 2 and 3 are old approved card scenes for Alice and Bob's face, adult scale, natural connected arms, and cut-cardstock style only. Keep image 1's two actors, composition, exact face/curls/hair, wardrobe and body poses, Bob's two grips on the thick navy practice pad, the return tray and authentic blank alpha. Fix only Alice's hands and the brass-token route. Her pad-side teal-covered elbow is bent toward the pad, with its own forearm folded back up from the elbow and naturally occluded behind the large sleeve; show no separate hand on that pressing arm. At left of her chest, redraw the single elbow-bent near arm emerging visibly from its existing teal sleeve into one connected forearm, neutral wrist and open upward-facing receiving palm. One SMALL brass deposit token sits in this palm near her thumb. There is exactly one visible Alice hand. Remove the detached hand shape previously floating above her sash. The existing thin dotted cardstock return-route cue from the tray may still lead toward the corrected attached palm; avoid stray arrows touching skin. Keep the tray visibly a tray. Preserve adult anatomy and soft folded paper finger edges, old angular paper cheeks, sweeps of hair and iris-white eyes, material textures, earthen palette and compact local shadows. Leave fully transparent air around the scene and obvious margin around both feet and heads. One isolated landscape illustration, no wording, UI, added characters, extra limbs, backdrop haze or checkerboard.",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "fullyTransparentPixels": 632560,
+    "alphaBoundsAbove8": [
+      13,
+      9,
+      1434,
+      1078
+    ],
+    "alphaBoundsAbove32": [
+      13,
+      9,
+      1434,
+      1078
+    ]
+  },
+  "file": "ddb-atk-core-048__art-v2.png",
+  "rawSha256": "d09ca9d6ad06f69b98ef8f34a1d39474804ec25862435d7678a337d00efd18fc",
+  "createdAt": "2026-12-07T23:57:08.162828+00:00",
+  "referenceHashes": {
+    "redesign/attacks/art/048-art-v1.png": "d1960c10647cc3a514ee6cd2dff8d7df8fcbabe2100807ce1a0e1aba9d3fbe4f",
+    "redesign/attacks/art/002-art-v1.png": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849"
+  },
+  "editTargetSha256": "d1960c10647cc3a514ee6cd2dff8d7df8fcbabe2100807ce1a0e1aba9d3fbe4f",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "status": "Generated candidate",
+  "reviewStatus": "Pending independent review",
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-atk-core-048__art-v2-light-dark.png",
+  "proofMethod": "Composite unchanged native PNG RGBA over ivory and navy before scaling the diagnostic."
+}

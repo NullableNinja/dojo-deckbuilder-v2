@@ -1,0 +1,61 @@
+{
+  "catalogId": "DDB-CMB-CORE-015",
+  "version": 4,
+  "editTarget": "redesign/full-library/art/ddb-cmb-core-015__art-v2.png",
+  "reviewerRequestSource": "redesign/art-production/reviews/new-cards-03/repair-rechecks.json",
+  "heldCandidate": "redesign/full-library/art/ddb-cmb-core-015__art-v3.png",
+  "heldCandidateSha256": "c31a1d0cb040bc9ad30e1447d6e3d77978a34e33d6726784633b82d935692af2",
+  "editBasis": "Used clean v2 as edit target to keep the original exterior rather than reintroduce v3's colored alpha blocks. Both foreground hands were targeted. Compared old002 and old007, using old007 as the Bob-only generation reference.",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252e2-1b66-7480-803b-a49d355fea68\\exec-64efee25-66dd-405b-ab9e-25065335a615.png",
+  "references": [
+    "redesign/full-library/art/ddb-cmb-core-015__art-v2.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Image 1 is the clean-edged scene and exact composition target, Empty Hands, Full Problems. Image 2 is old approved card art for Bob's established facial anatomy and adult hand scale only. The two Bob poses are successive beats of the same figure. Preserve them, the dummy with round punched eyes and bent red strip mouth, empty hook, blue folder underneath the ivory paper stack, silhouettes, all clothes and tactile cut cardstock. Make one local anatomical correction to the foreground lunging Bob's two exposed reaching hands. Each should look like an adult open relaxed grappling palm, with four softly curved fingers (long middle finger, shorter index and ring, clearly short little finger) and one opposed thumb from the correct side of the palm. Their tips should read as distinct paper contours even at thumbnail size. Rotate each palm just enough for the ends of all four fingers to be readable, keeping shoulder and elbow positions, the old relaxed wrist line and existing reach angle. Keep the background standing Bob's gesture and both his hands untouched. Preserve Bob's chestnut swept layered hair, angular jaw, roughly adult head/body ratio, natural brown irises in white eyes and exact rust folded gi, ivory belt and navy trousers. Preserve the genuinely transparent gaps and clean silhouette from image 1, with only tight contact shadows below feet/objects. The incomplete hand areas are the only areas to repaint. One standalone landscape transparent PNG with complete margins. No background film, colored halo, checker pattern, atmospheric bleed, new actors or objects, extra digits, UI, title or frame.",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 810573,
+    "alphaBoundsAbove8": [
+      17,
+      40,
+      1456,
+      992
+    ],
+    "alphaBoundsAbove32": [
+      18,
+      40,
+      1456,
+      992
+    ]
+  },
+  "file": "ddb-cmb-core-015__art-v4.png",
+  "name": "Empty Hands, Full Problems",
+  "artBrief": "Bob sets a blue guard folder underneath a paper stack, opens his empty palms in an overconfident shrug, then lunges bare-handed toward the square dummy. An empty weapon hook on the wall and the visibly inaccessible folder sell the commitment. Stocky chestnut-haired illustration Bob, brick-red/navy felt, no text or roster likeness.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "rawSha256": "6234c61278373abcb0ed7bb47f5523f3256b50b16203aaa1047d1a8b28c0d11e",
+  "createdAt": "2026-12-07T23:57:09.233936+00:00",
+  "referenceHashes": {
+    "redesign/full-library/art/ddb-cmb-core-015__art-v2.png": "f5ead57d543ca1499ce9e67bae0d73659253e21628c62b454206937413e36ee1",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849"
+  },
+  "editTargetSha256": "f5ead57d543ca1499ce9e67bae0d73659253e21628c62b454206937413e36ee1",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "status": "Generated candidate",
+  "reviewStatus": "Pending independent review",
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-cmb-core-015__art-v4-light-dark.png",
+  "proofMethod": "Composite unchanged native PNG RGBA over ivory and navy before scaling the diagnostic."
+}

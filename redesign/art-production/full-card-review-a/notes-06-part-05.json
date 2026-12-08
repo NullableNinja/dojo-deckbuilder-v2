@@ -1,0 +1,86 @@
+[
+  {
+    "catalogId": "DDB-DEF-CORE-048",
+    "verdict": "retain",
+    "reason": "Returning the argument and stamping it Denied fits the two ordered effects. The program matches print and prices the direct point at the full on-Block counter rate.",
+    "playChoicesAndCounterplay": "Look for a strike you can fully stop while the opponent still has their own-turn Focus plays ahead. They can force a Hit, change sequencing, or use bonus Focus.",
+    "funAssessment": "The rejection gag lands as a compact two-part reward."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-049",
+    "verdict": "retain",
+    "reason": "The safety tuck makes a small heal on Block believable. The rules and program consistently offer Guard 2 and a two-point heal with no free-Hands gate. The handrail line is flavor.",
+    "playChoicesAndCounterplay": "Save it for a Low Block when missing at least 2 HP. The attacker can switch lanes, overwhelm the guard, or pressure outside combat.",
+    "funAssessment": "Simple, satisfying recovery for a well-timed Low answer."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-050",
+    "verdict": "retain",
+    "reason": "Sealing away the witness fits Laminate. The program correctly waits for a Block, and Guard 3 makes the Mid application more reliable than the cheaper High screen.",
+    "playChoicesAndCounterplay": "Block Mid to stifle a follow-up declaration or prepare a tear. The attacker can switch zones, spend the penalty on a low-value Attack, or clear the token with Scorch.",
+    "funAssessment": "A sturdy control Defense with a good setup payoff even when the attacker stops chaining."
+  },
+  {
+    "catalogId": "DDB-DEF-PPR-001",
+    "verdict": "retain",
+    "reason": "Pinning the attacker where they stood fits the name precisely. The ability and program both record the resolved strike’s zone instead of the Defense’s printed Any.",
+    "playChoicesAndCounterplay": "Block in the lane you want to make predictable. The attacker can use a legal Attack in the recorded zone, discard to switch, or let Stapled expire.",
+    "funAssessment": "The same-zone rematch makes the status teach itself.",
+    "verificationNeeded": "Confirm the shared eventStrikeZone option stores the actual resolved zone, including a legal zone change, and never writes Any into Stapled."
+  },
+  {
+    "catalogId": "DDB-DEF-PPR-002",
+    "verdict": "retain",
+    "reason": "Filing a brief against the current strike or stockpiling protection fits the paperwork. The two declaration modes match print. Barrier is available to absorb this strike, and any unused stacks can cover a later one.",
+    "playChoicesAndCounterplay": "Use Guard when it can zero out pre-Barrier damage, avoid triggering Crumpled’s bonus, or preserve existing Barrier. Choose Barrier when spare stacks are likely to matter later. The attacker can split pressure or use direct damage.",
+    "funAssessment": "The choice has texture when caps, Crumpled or follow-up strikes matter. In isolated ordinary strikes the modes may feel close.",
+    "balanceHypothesis": "Measure mode picks in ordinary matches to see whether Guard is chosen often enough to justify the modal prompt."
+  },
+  {
+    "catalogId": "DDB-DEF-PPR-003",
+    "verdict": "retain",
+    "reason": "Recovering a separate physical Defense instance fits the carbon-copy joke and avoids returning the source being resolved.",
+    "playChoicesAndCounterplay": "Use a light Mid block to recover a different Defense worth saving. The attacker can use another zone or force a painful hit while you spend Guard 1.",
+    "funAssessment": "Recovering a different answer is clever. Accidental self-recovery would make it repetitive.",
+    "verificationNeeded": "Confirm the shared post-strike selector uses source-instance exclusion, allows another copy of Carbon Copy, and specify whether the played Defense enters discard before or after selection.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/core.mjs",
+        "engine/effect-program.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-001",
+    "verdict": "retain",
+    "reason": "A thick personnel file fits a passive Mid fortress. The empty ability list is consistent with the separate Armor contribution entry for Chest and Mid DEF 3.",
+    "playChoicesAndCounterplay": "Commit your Chest slot to controlling Mid. Opponents can attack High or Low, use direct damage, or force qualifying Mid uses with Durability enabled.",
+    "funAssessment": "A strong specialist creates a clear lane contest with very little rules overhead.",
+    "verificationNeeded": "Check that the live shared Armor contribution counts matching DEF while exhausted and applies at most one wear roll per qualifying item-instance action with Durability enabled."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-002",
+    "verdict": "retain",
+    "reason": "A pocket of leftovers fits repeat healing on your Hide. Mid Armor DEF 1 and the limited healing program support the printed persistent Armor. The Consumable tag warrants an integration check.",
+    "playChoicesAndCounterplay": "Buy it early to get repeated snacks while holding the Chest slot. The opponent can attack outside Mid and concentrate enough pressure to outrun one HP per Hide.",
+    "funAssessment": "A flavorful sustain engine. Its repeated low-pressure payoff could stretch slower matches.",
+    "verificationNeeded": "Check that the Consumable tag does not route the Armor through one-shot disposal and that Hide healing alone does not trigger a wear roll."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-003",
+    "verdict": "retain",
+    "reason": "A bubble popping into a point of cushioning fits the Mid Block payoff. The sidecar separates passive High and Mid DEF from the defender-side Mid rider.",
+    "playChoicesAndCounterplay": "Pair it with Mid Defenses to bank protection. Opponents can favor Low, push through the initial Mid protection, or bait out the Barrier before a larger strike.",
+    "funAssessment": "A small combo that turns an audible flavor cue into a visible resource.",
+    "verificationNeeded": "Check that the Block rider requires a Defense card and a Mid strike. With Durability enabled, verify the rider still resolves on a Block during the Gi’s breaking use."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-004",
+    "verdict": "retain",
+    "reason": "A small buckler leaves a hand free and a pointed reply. The program gives passive High and Mid DEF 1 and Paper Cut when your Defense card Blocks. The rider has no zone gate, so a Low Defense can earn it without receiving Buckler DEF.",
+    "playChoicesAndCounterplay": "Decide whether the Hand slot is worth passive coverage and repeated attack deterrence. An opponent can exploit Low’s missing DEF, force a Hit, or stop chaining after a cut.",
+    "funAssessment": "The hand commitment and riposte make a plain buckler feel like a distinct loadout choice.",
+    "verificationNeeded": "Verify that the wearer must play a Defense card to earn the rider, that a Low Block can apply it, and that the Low rider alone does not trigger Armor wear."
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "id": "ILL-ALICE--hammerfist-down",
+  "actorId": "ILL-ALICE",
+  "actor": "alice",
+  "poseId": "hammerfist-down",
+  "name": "Descending hammerfist",
+  "pilot": false,
+  "file": "redesign/art-production/forge-poses-25/raw/alice--hammerfist-down-v1.png",
+  "filename": "alice--hammerfist-down-v1.png",
+  "version": 1,
+  "rawSha256": "6ac2a602466831652e80d4483b3d6b737e2f936586f0cace1f63d9fd15f8e9dc",
+  "sidecar": "redesign/art-production/forge-poses-25/raw/alice--hammerfist-down-v1.json",
+  "sidecarSha256": "2056a31bbb5671b0001f01fa48654bb7979996a2fef0fbd0dac9dfa49dc7c1a9",
+  "proofs": {
+    "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1--6ac2a6024668-canvas-light.png",
+    "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1--6ac2a6024668-canvas-dark.png",
+    "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1--6ac2a6024668-canvas-pair.png"
+  },
+  "detailProofs": [
+    {
+      "sourceCrop": [
+        364,
+        0,
+        1074,
+        653
+      ],
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1-upper--6ac2a6024668-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1-upper--6ac2a6024668-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1-upper--6ac2a6024668-detail-pair.png"
+    },
+    {
+      "sourceCrop": [
+        364,
+        433,
+        1074,
+        1086
+      ],
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1-lower--6ac2a6024668-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1-lower--6ac2a6024668-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1-lower--6ac2a6024668-detail-pair.png"
+    }
+  ],
+  "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1--6ac2a6024668-comparison.png",
+  "existingComparisons": [
+    {
+      "file": "app/assets/forge/actors/alice/uppercut.png",
+      "rawSha256": "a4a84085a5013b2c58e390b2d7665cc13b90bf6001205dfd8838061f9336e7fa"
+    },
+    {
+      "file": "app/assets/forge/actors/alice/ready.png",
+      "rawSha256": "6a00246299cf90d49810da0fb3a88c3cf126452ac9e549c182cfa228135e69b3"
+    },
+    {
+      "file": "app/assets/forge/actors/alice/block-mid.png",
+      "rawSha256": "63f58ecb37fd90b69c76b446c91d9e38e85326f0c5a9c4cdd0d1f94d8dd41023"
+    },
+    {
+      "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-horizontal-v1.png",
+      "rawSha256": "0f8d54712e5701175755664bddba13177df8d335231cdf8812870971d5e0f753"
+    }
+  ],
+  "identityReferences": [
+    {
+      "actor": "alice",
+      "file": "app/assets/forge/actors/alice/ready.png",
+      "rawSha256": "6a00246299cf90d49810da0fb3a88c3cf126452ac9e549c182cfa228135e69b3",
+      "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+    }
+  ],
+  "technicalEvidence": {
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBounds": [
+      61,
+      0,
+      1386,
+      1086
+    ],
+    "visibleAlphaBounds": [
+      380,
+      6,
+      1058,
+      1080
+    ],
+    "zeroAlphaPixels": 1263690,
+    "partialAlphaPixels": 308058,
+    "edgeMaxAlpha": {
+      "top": 2,
+      "bottom": 3,
+      "left": 0,
+      "right": 0
+    }
+  },
+  "registration": {
+    "canvas": [
+      1536,
+      1152
+    ],
+    "scale": 1,
+    "offset": [
+      44,
+      33
+    ],
+    "visibleAlphaBounds": [
+      424,
+      39,
+      1102,
+      1113
+    ],
+    "bottomCenterAnchor": {
+      "x": 0.496745,
+      "y": 0.966146
+    },
+    "productionExport": false
+  }
+}

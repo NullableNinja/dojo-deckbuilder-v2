@@ -1,0 +1,93 @@
+[
+  {
+    "n": 551,
+    "proposalId": "B12-030",
+    "kind": "mechanical",
+    "reason": "Break the exact rules and permanent-price duplication with DDB-WPN-CORE-055 while retaining Crumpled and the paired hooks' identity.",
+    "proposedDecision": "A Hit with the first Attack this turn marks the opponent with Crumpled and prepares the first strike of the next Attack this turn. Lead with a reliable opener when a follow-up is available.",
+    "fields": {
+      "abilities": [
+        {
+          "when": "onHit",
+          "if": [
+            {
+              "is": "firstAttackThisTurn"
+            }
+          ],
+          "do": [
+            {
+              "verb": "applyStatus",
+              "amount": 1,
+              "target": "opponent",
+              "status": "Crumpled"
+            },
+            {
+              "verb": "modifyAttackPower",
+              "amount": 1,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
+            }
+          ]
+        }
+      ]
+    },
+    "costArithmetic": "Permanent estimate: 0.5 two-Hand base + 3.25 lasting Power + (1 Crumpled + 0.5 next-Attack Power) x 0.6 onHit with firstAttack gate x 2.25 lifetime = 5.775, rounds up to 6. Durability estimate: 0.5 + 2 Office Grade Power + 1.5 x 0.6 x 1.5 = 3.85, rounds up to 4. Focus Value 1 and zone add 0.",
+    "runtimeEvidence": "Reuse the globally shared paperfu.weaponContribution passive exactly as supplied, including +1 WeaponATK while equipped, positive contribution qualifying for Wear, and contribution while exhausted. DDB-WPN-CORE-036 and DDB-WPN-CORE-044 compile the exact next-Attack source form to nextAttackThisTurnFirstStrike. DDB-WPN-CORE-043 and DDB-WPN-CORE-045 establish the firstAttackThisTurn condition. DDB-WPN-CORE-036 establishes the ordered Crumpled plus self Power payload.",
+    "remainingQuestions": "Run a first-Attack Block and Hit, then a first Attack with multiple resolved strikes, to verify the gate and repeated trigger behavior. Measure how often the next strike collects both bonuses and whether that damage remains within the batch's turn budget."
+  },
+  {
+    "n": 567,
+    "proposalId": "B12-046",
+    "kind": "mechanical",
+    "reason": "DDB-WPN-CORE-061 offers the same one-Hand lasting Power and Scorch amount for the same permanent cost with wider Hit coverage. A Low-only payoff should buy an additional decision.",
+    "proposedDecision": "Keep the Low Hit's 1 Scorch and add +1 Power to the first strike of the next Attack this turn, letting the holder commit a follow-up for immediate pressure.",
+    "fields": {
+      "abilities": [
+        {
+          "when": "onHit",
+          "if": [
+            {
+              "is": "attackZone",
+              "zone": "Low"
+            }
+          ],
+          "do": [
+            {
+              "verb": "applyStatus",
+              "amount": 1,
+              "target": "opponent",
+              "status": "Scorch"
+            },
+            {
+              "verb": "modifyAttackPower",
+              "amount": 1,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
+            }
+          ]
+        }
+      ]
+    },
+    "costArithmetic": "Permanent estimate: 1 one-Hand base + 3.25 lasting Power + (1.5 Scorch + 0.5 next-Attack Power) x 0.6 Low onHit x 2.25 lifetime = 6.95, rounds up to 7. Durability estimate: 1 + 2 Office Grade Power + 2 x 0.6 x 1.5 = 4.8, rounds up to 5. Focus Value 1 and zone add 0.",
+    "runtimeEvidence": "Reuse the globally shared paperfu.weaponContribution passive exactly as supplied, including +1 WeaponATK while equipped, positive contribution qualifying for Wear, and contribution while exhausted. The existing Puncher compiles the exact Low gate and Scorch application. DDB-WPN-CORE-044 establishes a Low onHit status application followed by a self Power modifier compiling to nextAttackThisTurnFirstStrike.",
+    "remainingQuestions": "Verify the modifier expires without a follow-up and check aggregate burst and Scorch refresh when paired with another Weapon or a repeated Hit. Compare the value of Low plus follow-up with the broader Scorch coverage on DDB-WPN-CORE-061."
+  },
+  {
+    "n": 571,
+    "proposalId": "B12-050",
+    "kind": "text-clarification",
+    "reason": "The rules say 'recording Mid' without making the recorded zone's relevance clear to the player facing the token.",
+    "proposedDecision": "Tell the defender exactly what Mid recorded means for their next Attack declaration and keep the same Hit and status behavior.",
+    "fields": {
+      "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Mid Attack Hits, give the opponent 1 Stapled with Mid as its recorded zone.",
+      "weakness": "The opponent can discard 1 card to remove Stapled before their next Attack declaration. They can also consume it by declaring a legal Mid Attack.",
+      "example": "Your Mid Attack Hits and gives the opponent Stapled with Mid recorded. If they want to declare a legal Low Attack next, they can discard 1 card to remove Stapled before declaring it.",
+      "ruling": "Stapled grants no new permission to attack in its recorded zone. If the token remains, it expires at the affected fighter's next-turn Hide."
+    },
+    "costArithmetic": "Unchanged. Permanent: 1 + 3.25 + 1 x 0.6 x 2.25 = 5.6, rounds up to 6. Durability: 1 + 1 Flimsy Power + 1 x 0.6 x 1.5 = 2.9, rounds up to 3.",
+    "runtimeEvidence": "Keep both existing program entries intact. The onHit conditional checks attackZone Mid and applies 1 Stapled to the opponent with options.zone Mid. The supplied Stapled status defines the discard, legal declaration, and expiry described in the replacement text.",
+    "remainingQuestions": "Confirm the display exposes the recorded Mid value before the affected player is asked to declare an Attack."
+  }
+]

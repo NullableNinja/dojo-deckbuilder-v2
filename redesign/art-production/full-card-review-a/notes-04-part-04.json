@@ -1,0 +1,132 @@
+[
+  {
+    "catalogId": "DDB-CMB-CORE-012",
+    "verdict": "scope-flag",
+    "reason": "Working a defensive shift for tomorrow's delivery fits the timecard joke. The effect program is empty, and the ruling requires a legal unused Tempo spend committed atomically with a Defense and meter.",
+    "playChoicesAndCounterplay": "Keep Tempo for a key reaction or spend it earlier on something more certain. Opponents can bait the commitment and still push through the extra Guard.",
+    "funAssessment": "Guard now and a scheduled draw later feels fair if the interface makes clear which Tempo spend enables it.",
+    "verificationNeeded": "Identify the normal defensive Tempo action that this augments. Verify a single commitment and Rush Order after a Hit or Block only if the original fighter remains conscious.",
+    "runtimeProgramFindings": [
+      "no effect program"
+    ],
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-013",
+    "verdict": "retain",
+    "reason": "A file slammed into the torso makes a fitting public-comment closer. The sidecar fixes Mid and requires an actual Hit on strike one before applying one Denied and one Paper Cut.",
+    "playChoicesAndCounterplay": "Pick a Mid opener that can force damage through. The defender can spend Barrier or Defense on strike one, then manage any applied statuses with a small payout or fewer Attack plays.",
+    "funAssessment": "The opening clash matters and the two penalties create different decisions without canceling a play."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-014",
+    "verdict": "clarify",
+    "reason": "A mixed portfolio rewards deck variety. The inspect program matches the six-card snapshot, three distinct types and bottom order. It also publicly reveals selections, which the print omits.",
+    "playChoicesAndCounterplay": "Choose complementary types, leave irrelevant cards behind and order what returns later. The opponent can plan around the revealed additions.",
+    "funAssessment": "A mixed hand can feel like a complete game plan. Ordering up to six bottom cards is the main slowdown.",
+    "proposedReplacement": {
+      "rules": "Inspect up to 6 cards from the top of your deck without reshuffling. Reveal up to 3 of them, each of a different card type, and put them into your hand. Put the rest on the bottom of your deck in any order."
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-015",
+    "verdict": "retain",
+    "reason": "Filing away your last line of defense to hit harder fits the name. The program checks for no Weapon, charges a hand Defense and grants +4 to the first strike of a real Hand Attack.",
+    "playChoicesAndCounterplay": "Sacrifice a Defense that is unlikely to match the opponent's threats or hold it and skip the burst. The opponent can save enough Guard or Barrier for the one boosted strike.",
+    "funAssessment": "A clean all-in choice with a consequence the opponent can exploit on the return turn.",
+    "verificationNeeded": "Verify transaction-wide preflight before bottoming the Defense, including any further hand payment required for the Attack."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-016",
+    "verdict": "retain",
+    "reason": "Rescheduling the opponent’s lane trades Weapon readiness for zone pressure. The program passes inspection for exhausting an eligible Weapon and binding a chosen zone to Stapled.",
+    "playChoicesAndCounterplay": "Choose a zone the opponent is unlikely to want. They can discard a card, declare there legally or wait out the token. Wet Floor lowers Character DEF while it lasts.",
+    "funAssessment": "Naming a lane creates a small mind game. The cost may feel nominal on a passive Weapon with no valuable exhaust use.",
+    "verificationNeeded": "Verify atomic Weapon exhaustion without natural wear, exact target and zone binding, and what happens to the recorded zone when Stapled is already present.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-017",
+    "verdict": "retain",
+    "reason": "A Barrier now and one card at next Initiate distinguish the time-shifted filing idea. The shared program supports a finite nextOwnInitiate delivery and pending cap.",
+    "playChoicesAndCounterplay": "Use it ahead of a threatening enemy turn and ideally with little existing Barrier. Opponents can use direct damage, spend small strikes stripping Barrier or pressure before the cards arrive.",
+    "funAssessment": "The delayed payoff gives a defensive ultimate a forward plan. It needs a visible delivery reminder.",
+    "verificationNeeded": "Define the pending key across tags and the treatment of an attempted reactivation while a delivery is pending. Verify that only the draw follows the controller across replacement.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-018",
+    "verdict": "scope-flag",
+    "reason": "Rehearsing different limbs fits the return-engagement joke. The program grants deferred Flow yet contains no Focus or Momentum suppression for the enhanced Attack. Its two independent selectors also do not show a cross-selection exclusion for one dual-tagged instance.",
+    "playChoicesAndCounterplay": "Recover a Hand Attack and a Kick for complementary lanes. The defender can save answers for the known cards, while an already-spent Flow draw reduces the reward.",
+    "funAssessment": "A good toolbox turn if the interface shows which Attack carries Flow and what that play will pay out.",
+    "verificationNeeded": "Resolve whether the no-reward clause applies to the activation or to the next Attack. Verify joint preflight and distinct physical instances before either return."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-019",
+    "verdict": "scope-flag",
+    "reason": "A fitting appointment that ends in losing Armor suits the name. The program is empty, and the ruling needs a defender-owned post-Hit choice inside strike resolution, which the writing guide identifies as unsupported.",
+    "playChoicesAndCounterplay": "Choose a legal zone that threatens worthwhile Armor. The defender can Block strike one or give up the less important eligible piece.",
+    "funAssessment": "The defender's choice softens the disarm. A mid-strike selection would interrupt a finish for a choice the engine may have to guess.",
+    "verificationNeeded": "Resolve when the defender can legally choose among currently equipped Armor, including one-piece, Boss and KO cases, before implementing the rider.",
+    "runtimeProgramFindings": [
+      "no effect program"
+    ],
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-020",
+    "verdict": "retain",
+    "reason": "Cutting protection from the lower edge fits the budget joke. The program removes up to one Barrier before a Low Attack and grants Piercing 3 against matching Armor on strike one, consistent with print.",
+    "playChoicesAndCounterplay": "Wait for Low Armor or a key Barrier stack to get the most from the cut. Character DEF, Guard and any remaining or newly applied Barrier still answer the strike.",
+    "funAssessment": "An understandable breach of two distinct layers, with little payoff when neither layer is present.",
+    "verificationNeeded": "Verify that Low Attack legality is established before removing Barrier. The weakness mentions no Focus rebate on Hit, but the program does not suppress the selected Attack's own rewards."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-021",
+    "verdict": "scope-flag",
+    "reason": "A certified retry after a complete Block is funny and distinct. The sidecar selects an all-Blocked completed action and specifies a new zone, but it has no explicit no-Focus or no-Momentum control.",
+    "playChoicesAndCounterplay": "Salvage a committed technique when the same target is still reachable in a different legal lane. A partial Hit makes the card ineligible, and zone constraints or a second Defense can stop the retry.",
+    "funAssessment": "A memorable recovery from embarrassment. The alternate-zone requirement gives it a decision the first attempt lacked.",
+    "verificationNeeded": "Confirm shared replay access to the completed physical card and every strike outcome, and establish whether replay mode enforces the printed reward suppression.",
+    "runtimeProgramFindings": [
+      "choice operation select from playArea",
+      "playPhysicalAttack shape",
+      "playPhysicalAttack target undefined",
+      "playPhysicalAttack without a chosen target"
+    ],
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs"
+      ]
+    }
+  }
+]

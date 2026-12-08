@@ -1,0 +1,41 @@
+[
+  {
+    "n": 485,
+    "proposalId": "B10-CORE-046",
+    "kind": "text-clarification",
+    "reason": "The current exit wording can imply that only draw-two successes count. The program places the settlement counter after the exact-card bet branch, which specifies both success and failure.",
+    "proposedDecision": "State the actual HP-loss threshold and explicitly count both bet outcomes.",
+    "fields": {
+      "rules": "On Reveal: Each player may reveal and mark 1 Attack in hand as a bet. Ongoing: After you play that exact card here and it resolves, draw 2 cards if its first strike caused its target to lose at least 3 HP. Otherwise, lose 1 HP directly. Settle each bet only once. Scene Change: After the second bet settles, whether it succeeds or fails."
+    },
+    "costArithmetic": "No listed Location purchase cost and no mechanical change.",
+    "runtimeEvidence": "The passive attackResolved branch requires eventCardIsOwnMarkedBet. settleExactCardBet uses thresholdActualFirstStrikeLoss 3, a self draw of 2 on success, and direct self HP loss of 1 on failure. Its then branch counts settledBets toward threshold 2.",
+    "remainingQuestions": "Verify both outcomes increment the scene counter, repeated plays of the marked physical instance cannot settle twice, and a KO cannot cause duplicate scene changes."
+  },
+  {
+    "n": 492,
+    "proposalId": "B10-CORE-053",
+    "kind": "text-clarification",
+    "reason": "The printed reveal target is broader than the explicit conscious-player iteration and Boss exclusion. The manual action can heal even if the fighter has no Paper Cut.",
+    "proposedDecision": "Name the eligible reveal targets and state the Yell effects in their listed order.",
+    "fields": {
+      "rules": "On Reveal: Remove Stapled from each player's conscious active fighter. Ongoing: Once during your Yell, you may discard 1 Kata from hand. If you do, remove all Paper Cut from your active fighter, then that fighter recovers 1 HP, up to Max HP."
+    },
+    "costArithmetic": "No listed Location purchase cost. The Yell action still costs one Kata from hand and heals at most 1 HP.",
+    "runtimeEvidence": "On sceneReveal, forEachPlayer rebinds self to the current player and active fighter with consciousActiveOnly and excludeBoss. The Yell payCosts branch discards a Kata, then removes all Paper Cut and heals 1 with capAtMaxHP and cannotRevive. No Paper Cut predicate gates the heal.",
+    "remainingQuestions": "Verify the reveal excludes the Boss, and confirm heal-only and cleanse-only uses complete when one of the two effects cannot change state."
+  },
+  {
+    "n": 494,
+    "proposalId": "B10-PPR-002",
+    "kind": "text-clarification",
+    "reason": "The reveal program explicitly excludes Bosses, and naming the active fighter in the Yell action makes the target clearer than \"yourself.\"",
+    "proposedDecision": "Align both cleanup targets with the program and keep the draw tied to actual token removal.",
+    "fields": {
+      "rules": "On Reveal: Remove 1 Scorch from each player's conscious active fighter. Ongoing: Once during your Yell, you may discard 1 card from hand to remove Wet Floor or all Ink Blot from your active fighter. Draw 1 card only if this action removes at least 1 token."
+    },
+    "costArithmetic": "No listed Location purchase cost. The Yell action still costs one hand card and draws at most one replacement card.",
+    "runtimeEvidence": "The sceneReveal branch uses consciousActiveOnly and excludeBoss, then removes 1 Scorch from self. The manualSceneAction branch requires own Yell, pays a hand discard, and invokes chooseSinkCleanse with Wet Floor and Ink Blot, removeAll, and drawOnlyOnActualRemoval 1. Wet Floor has a cap of 1.",
+    "remainingQuestions": "Verify whether the selector preflights status availability before commitment and whether a discard can legally resolve when neither status is present."
+  }
+]

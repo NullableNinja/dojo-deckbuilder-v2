@@ -1,0 +1,660 @@
+{
+  "backgrounds": {
+    "light": "#ffffff",
+    "dark": "#0e1e2f"
+  },
+  "records": [
+    {
+      "catalogId": "DDB-KAT-CORE-013",
+      "name": "Industrial Coupon Origami",
+      "file": "redesign/full-library/art/ddb-kat-core-013__art-v2.png",
+      "rawSha256": "b63f43ce9289c4614d14b9e3314d6eaf826044a43d316714af7be943dcea069c",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/batch-04.json",
+        "findings": {
+          "anatomy": "Props only; chair contains no human.",
+          "styleAndCast": "Origami crane has crisp load-bearing folds and rust sling; chair uses restrained navy/teal felt accents.",
+          "alpha": "Actual negative space around crane and suspended chair is clear; small dark chair shadow is localized below it.",
+          "framing": "Boom tip, counterweight tray, chair casters and folded crane feet remain complete."
+        },
+        "proof": "redesign/art-production/reviews/proofs-batch-04/27-DDB-KAT-CORE-013.png"
+      },
+      "artBrief": "An enormous blank coupon is folded into a tiny architectural crane lifting a comically heavy office chair. A single discarded sheet acts as its counterweight. Ivory and slate-teal paper with rust seals, tactile creases and felt contact shadows, no letters or frame.",
+      "artCastIds": [],
+      "jobSource": "redesign/katas/art/ddb-kat-core-013__art-v1.png",
+      "indexedFile": "redesign/katas/art/ddb-kat-core-013__art-v1.png",
+      "indexedSha256": "adb2f2ce8ae101de904def4e2f2ce0d823bf3a3d9da910630b91872ff35c2a09",
+      "latestCandidate": "redesign/full-library/art/ddb-kat-core-013__art-v2.png",
+      "priorHolds": [],
+      "priorExactVerdicts": [],
+      "version": 2,
+      "queue": "latest-repair",
+      "priorDisposition": null,
+      "draft": null,
+      "supplementReason": "Unselected background-extraction alternative. Sidecar says its v1 remained selected after browser alpha review. A sidecar is producer context, so v2 receives its own visual verdict.",
+      "reviewKey": "DDB-KAT-CORE-013--b63f43ce9289",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-013--b63f43ce9289-light.png",
+          "sha256": "fe2d8549efd8b1d3a871303f6da09d4cb4f5cc9ddc267ce744aa3d111db10456",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-013--b63f43ce9289-dark.png",
+          "sha256": "7e6bfa332277ae0440fb7f34616c4668850ce6d9c67a7a89a5880071192780bf",
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      },
+      "pair": "redesign/art-production/reviews/recovery-card-art-09/review-sheets/DDB-KAT-CORE-013--b63f43ce9289-supplement.png"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-013",
+      "name": "Industrial Coupon Origami",
+      "file": "redesign/katas/art/ddb-kat-core-013__art-v1.png",
+      "rawSha256": "adb2f2ce8ae101de904def4e2f2ce0d823bf3a3d9da910630b91872ff35c2a09",
+      "status": "pass",
+      "review": {
+        "status": "pass",
+        "report": "redesign/art-production/reviews/batch-04.json",
+        "findings": {
+          "anatomy": "Props only; chair contains no human.",
+          "styleAndCast": "Origami crane has crisp load-bearing folds and rust sling; chair uses restrained navy/teal felt accents.",
+          "alpha": "Actual negative space around crane and suspended chair is clear; small dark chair shadow is localized below it.",
+          "framing": "Boom tip, counterweight tray, chair casters and folded crane feet remain complete."
+        },
+        "proof": "redesign/art-production/reviews/proofs-batch-04/27-DDB-KAT-CORE-013.png"
+      },
+      "artBrief": "An enormous blank coupon is folded into a tiny architectural crane lifting a comically heavy office chair. A single discarded sheet acts as its counterweight. Ivory and slate-teal paper with rust seals, tactile creases and felt contact shadows, no letters or frame.",
+      "artCastIds": [],
+      "jobSource": "redesign/katas/art/ddb-kat-core-013__art-v1.png",
+      "indexedFile": "redesign/katas/art/ddb-kat-core-013__art-v1.png",
+      "indexedSha256": "adb2f2ce8ae101de904def4e2f2ce0d823bf3a3d9da910630b91872ff35c2a09",
+      "latestCandidate": "redesign/full-library/art/ddb-kat-core-013__art-v2.png",
+      "priorHolds": [],
+      "priorExactVerdicts": [],
+      "supplementReason": "Comparison of current selected v1 and alternate v2. The v1 disposition follows the main queue result.",
+      "reviewKey": "DDB-KAT-CORE-013--adb2f2ce8ae1",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-013--adb2f2ce8ae1-light.png",
+          "sha256": "d94a08c6fd608ebe728866a46f7a21c8efbcb15bd8b476dc6ea2523f7f18487f",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-013--adb2f2ce8ae1-dark.png",
+          "sha256": "c349c80e7c88a5ab5f19e161628d5d459fc7f695affb187c5239521d3bb3cf32",
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      },
+      "pair": "redesign/art-production/reviews/recovery-card-art-09/review-sheets/DDB-KAT-CORE-013--adb2f2ce8ae1-supplement.png"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-015",
+      "file": "redesign/full-library/art/ddb-cmb-core-015__art-v3.png",
+      "rawSha256": "c31a1d0cb040bc9ad30e1447d6e3d77978a34e33d6726784633b82d935692af2",
+      "version": 3,
+      "name": "Empty Hands, Full Problems",
+      "queue": "missing-candidate",
+      "artBrief": "Bob sets a blue guard folder underneath a paper stack, opens his empty palms in an overconfident shrug, then lunges bare-handed toward the square dummy. An empty weapon hook on the wall and the visibly inaccessible folder sell the commitment. Stocky chestnut-haired illustration Bob, brick-red/navy felt, no text or roster likeness.",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "jobSource": null,
+      "indexedFile": null,
+      "indexedSha256": null,
+      "latestCandidate": "redesign/full-library/art/ddb-cmb-core-015__art-v3.png",
+      "priorHolds": [
+        {
+          "file": "redesign/full-library/art/ddb-cmb-core-015__art-v3.png",
+          "rawSha256": "c31a1d0cb040bc9ad30e1447d6e3d77978a34e33d6726784633b82d935692af2",
+          "result": "hold",
+          "report": "redesign/art-production/reviews/new-cards-03/repair-rechecks.json",
+          "finding": {
+            "anatomy": {
+              "result": "hold",
+              "finding": "HOLD: far reaching hand now resolves four fingers plus thumb, but the native near reaching hand still resolves three long finger forms plus thumb without a clearly constructed/occluded little finger. Its exposed claw remains ambiguous."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Compared directly to old002/007, Bob retains angular cheek/chin, swept layered forelock, white/iris eyes, broad adult body and faceted rust/navy gi. Dummy round eyes/bent strip unchanged."
+            },
+            "alpha": {
+              "result": "hold",
+              "finding": "HOLD: actual light and dark composites show a broad pixelated brown/rust/gray backdrop around heads, bodies, hands, dummy and props, with square block edges extending through empty air. Native exterior crop confirms visible nonzero-alpha residue, not hidden RGB at alpha zero."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Physical actors, hands, feet, empty hook, deck/folder and dummy stand fit the frame; added residue reaches outer space and is an alpha defect."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Physical paper palette remains coherent, but large colored exterior blocks obscure clean isolation on both themes."
+            }
+          },
+          "priorProofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-pair.png"
+          },
+          "definitive": true
+        },
+        {
+          "file": "redesign/full-library/art/ddb-cmb-core-015__art-v2.png",
+          "rawSha256": "f5ead57d543ca1499ce9e67bae0d73659253e21628c62b454206937413e36ee1",
+          "result": "hold",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "finding": {
+            "anatomy": {
+              "result": "hold",
+              "finding": "HOLD: native near reaching hand reads as three long prongs with no distinct opposed thumb/fourth-finger construction. Far open claw shows a thumb plus only three clearly constructed fingers. These exposed reaching hands do not make missing digits plausibly tucked or occluded."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Bob face/hair, broad adult physique and faceted rust/navy gi compare consistently to old002/007; round-eyed dummy/bent strip correct."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Both composites clear around empty hook, palms, folder/deck and dummy; no diffuse backdrop."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Standing and lunging figures, feet, hook and all props complete."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Paper material and muted palette remain readable on both backgrounds."
+            }
+          },
+          "priorProofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v2--f5ead57d543c-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v2--f5ead57d543c-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v2--f5ead57d543c-pair.png"
+          },
+          "definitive": true
+        }
+      ],
+      "priorExactVerdicts": [
+        {
+          "file": "redesign/full-library/art/ddb-cmb-core-015__art-v3.png",
+          "rawSha256": "c31a1d0cb040bc9ad30e1447d6e3d77978a34e33d6726784633b82d935692af2",
+          "result": "hold",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "finding": {
+            "anatomy": {
+              "result": "hold",
+              "finding": "HOLD: far reaching hand now resolves four fingers plus thumb, but the native near reaching hand still resolves three long finger forms plus thumb without a clearly constructed/occluded little finger. Its exposed claw remains ambiguous."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Compared directly to old002/007, Bob retains angular cheek/chin, swept layered forelock, white/iris eyes, broad adult body and faceted rust/navy gi. Dummy round eyes/bent strip unchanged."
+            },
+            "alpha": {
+              "result": "hold",
+              "finding": "HOLD: actual light and dark composites show a broad pixelated brown/rust/gray backdrop around heads, bodies, hands, dummy and props, with square block edges extending through empty air. Native exterior crop confirms visible nonzero-alpha residue, not hidden RGB at alpha zero."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Physical actors, hands, feet, empty hook, deck/folder and dummy stand fit the frame; added residue reaches outer space and is an alpha defect."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Physical paper palette remains coherent, but large colored exterior blocks obscure clean isolation on both themes."
+            }
+          },
+          "priorProofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-pair.png"
+          },
+          "definitive": true
+        },
+        {
+          "file": "redesign/full-library/art/ddb-cmb-core-015__art-v3.png",
+          "rawSha256": "c31a1d0cb040bc9ad30e1447d6e3d77978a34e33d6726784633b82d935692af2",
+          "result": "hold",
+          "report": "redesign/art-production/reviews/new-cards-03/repair-rechecks.json",
+          "finding": {
+            "anatomy": {
+              "result": "hold",
+              "finding": "HOLD: far reaching hand now resolves four fingers plus thumb, but the native near reaching hand still resolves three long finger forms plus thumb without a clearly constructed/occluded little finger. Its exposed claw remains ambiguous."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Compared directly to old002/007, Bob retains angular cheek/chin, swept layered forelock, white/iris eyes, broad adult body and faceted rust/navy gi. Dummy round eyes/bent strip unchanged."
+            },
+            "alpha": {
+              "result": "hold",
+              "finding": "HOLD: actual light and dark composites show a broad pixelated brown/rust/gray backdrop around heads, bodies, hands, dummy and props, with square block edges extending through empty air. Native exterior crop confirms visible nonzero-alpha residue, not hidden RGB at alpha zero."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Physical actors, hands, feet, empty hook, deck/folder and dummy stand fit the frame; added residue reaches outer space and is an alpha defect."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Physical paper palette remains coherent, but large colored exterior blocks obscure clean isolation on both themes."
+            }
+          },
+          "priorProofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-pair.png"
+          },
+          "definitive": true
+        },
+        {
+          "file": "redesign/full-library/art/ddb-cmb-core-015__art-v3.png",
+          "rawSha256": "c31a1d0cb040bc9ad30e1447d6e3d77978a34e33d6726784633b82d935692af2",
+          "result": "hold",
+          "report": "redesign/art-production/reviews/new-cards-03/holds.json",
+          "finding": {
+            "anatomy": {
+              "result": "hold",
+              "finding": "HOLD: far reaching hand now resolves four fingers plus thumb, but the native near reaching hand still resolves three long finger forms plus thumb without a clearly constructed/occluded little finger. Its exposed claw remains ambiguous."
+            },
+            "alpha": {
+              "result": "hold",
+              "finding": "HOLD: actual light and dark composites show a broad pixelated brown/rust/gray backdrop around heads, bodies, hands, dummy and props, with square block edges extending through empty air. Native exterior crop confirms visible nonzero-alpha residue, not hidden RGB at alpha zero."
+            }
+          },
+          "priorProofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-015__art-v3--c31a1d0cb040-pair.png"
+          },
+          "definitive": true
+        }
+      ],
+      "priorDisposition": "hold",
+      "priorConflict": false,
+      "draft": null,
+      "reviewKey": "DDB-CMB-CORE-015--c31a1d0cb040",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-CMB-CORE-015--c31a1d0cb040-light.png",
+          "sha256": "f029c5859a33f2d9265244b4f25293f2016ba99946e468f3dcb6494639925f94",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-CMB-CORE-015--c31a1d0cb040-dark.png",
+          "sha256": "52615ea4c484e2cf80370b6353b3eba411bd2e976863862387727b45628f40ed",
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      },
+      "pair": "redesign/art-production/reviews/recovery-card-art-09/review-sheets/DDB-CMB-CORE-015--c31a1d0cb040-supplement.png"
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-029",
+      "file": "redesign/full-library/art/ddb-cmb-core-029__art-v3.png",
+      "rawSha256": "84be76ec8e01691791df3c764b102d996637a174743679cb1708640f556f200d",
+      "version": 3,
+      "name": "Not Today, Gravity",
+      "queue": "missing-candidate",
+      "artBrief": "Bob drops one blank ballast page beneath a deck and springs into a kick over a tiny office scale. One incoming training envelope is safely dodged; brick-red/navy/ivory, no digits or writing.",
+      "artCastIds": [
+        "ILL-BOB",
+        "ILL-DUMMY"
+      ],
+      "jobSource": null,
+      "indexedFile": null,
+      "indexedSha256": null,
+      "latestCandidate": "redesign/full-library/art/ddb-cmb-core-029__art-v3.png",
+      "priorHolds": [
+        {
+          "file": "redesign/full-library/art/ddb-cmb-core-029__art-v3.png",
+          "rawSha256": "84be76ec8e01691791df3c764b102d996637a174743679cb1708640f556f200d",
+          "result": "hold",
+          "report": "redesign/art-production/reviews/new-cards-03/late-sibling-rechecks.json",
+          "finding": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Airborne Bob's two legs remain continuous through knees/ankles/shoes; both open guard hands have plausible attached adult digit folds/wrists."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Direct old002/007 comparison retains angular cheek/jaw, swept layered hair, white/iris eyes, adult broad physique and faceted rust/navy costume. Dummy round eyes/bent strip intact."
+            },
+            "alpha": {
+              "result": "hold",
+              "finding": "HOLD: v3 actual light composite contains a diffuse mottled gray field in negative space, including far above/left of Bob's hair and shoulder. Native upper-negative-space crop confirms visible residue distant from physical edges, not local contact shadow or invisible alpha-zero RGB."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Physical full actor, envelope/motion strips, lowered page/deck, scale and dummy post complete; exterior mottling is an alpha failure."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Muted physical paper relief remains coherent, but exterior gray mottling is visible against the light theme; dark preview alone would miss it."
+            }
+          },
+          "priorProofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-029__art-v3--84be76ec8e01-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-029__art-v3--84be76ec8e01-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-029__art-v3--84be76ec8e01-pair.png"
+          },
+          "definitive": true
+        }
+      ],
+      "priorExactVerdicts": [
+        {
+          "file": "redesign/full-library/art/ddb-cmb-core-029__art-v3.png",
+          "rawSha256": "84be76ec8e01691791df3c764b102d996637a174743679cb1708640f556f200d",
+          "result": "hold",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "finding": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Airborne Bob's two legs remain continuous through knees/ankles/shoes; both open guard hands have plausible attached adult digit folds/wrists."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Direct old002/007 comparison retains angular cheek/jaw, swept layered hair, white/iris eyes, adult broad physique and faceted rust/navy costume. Dummy round eyes/bent strip intact."
+            },
+            "alpha": {
+              "result": "hold",
+              "finding": "HOLD: v3 actual light composite contains a diffuse mottled gray field in negative space, including far above/left of Bob's hair and shoulder. Native upper-negative-space crop confirms visible residue distant from physical edges, not local contact shadow or invisible alpha-zero RGB."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Physical full actor, envelope/motion strips, lowered page/deck, scale and dummy post complete; exterior mottling is an alpha failure."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Muted physical paper relief remains coherent, but exterior gray mottling is visible against the light theme; dark preview alone would miss it."
+            }
+          },
+          "priorProofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-029__art-v3--84be76ec8e01-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-029__art-v3--84be76ec8e01-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-029__art-v3--84be76ec8e01-pair.png"
+          },
+          "definitive": true
+        },
+        {
+          "file": "redesign/full-library/art/ddb-cmb-core-029__art-v3.png",
+          "rawSha256": "84be76ec8e01691791df3c764b102d996637a174743679cb1708640f556f200d",
+          "result": "hold",
+          "report": "redesign/art-production/reviews/new-cards-03/late-sibling-rechecks.json",
+          "finding": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Airborne Bob's two legs remain continuous through knees/ankles/shoes; both open guard hands have plausible attached adult digit folds/wrists."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Direct old002/007 comparison retains angular cheek/jaw, swept layered hair, white/iris eyes, adult broad physique and faceted rust/navy costume. Dummy round eyes/bent strip intact."
+            },
+            "alpha": {
+              "result": "hold",
+              "finding": "HOLD: v3 actual light composite contains a diffuse mottled gray field in negative space, including far above/left of Bob's hair and shoulder. Native upper-negative-space crop confirms visible residue distant from physical edges, not local contact shadow or invisible alpha-zero RGB."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Physical full actor, envelope/motion strips, lowered page/deck, scale and dummy post complete; exterior mottling is an alpha failure."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Muted physical paper relief remains coherent, but exterior gray mottling is visible against the light theme; dark preview alone would miss it."
+            }
+          },
+          "priorProofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-029__art-v3--84be76ec8e01-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-029__art-v3--84be76ec8e01-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-029__art-v3--84be76ec8e01-pair.png"
+          },
+          "definitive": true
+        },
+        {
+          "file": "redesign/full-library/art/ddb-cmb-core-029__art-v3.png",
+          "rawSha256": "84be76ec8e01691791df3c764b102d996637a174743679cb1708640f556f200d",
+          "result": "hold",
+          "report": "redesign/art-production/reviews/new-cards-03/holds.json",
+          "finding": {
+            "alpha": {
+              "result": "hold",
+              "finding": "HOLD: v3 actual light composite contains a diffuse mottled gray field in negative space, including far above/left of Bob's hair and shoulder. Native upper-negative-space crop confirms visible residue distant from physical edges, not local contact shadow or invisible alpha-zero RGB."
+            }
+          },
+          "priorProofs": {
+            "light": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-029__art-v3--84be76ec8e01-light.png",
+            "dark": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-029__art-v3--84be76ec8e01-dark.png",
+            "pair": "redesign/art-production/reviews/new-cards-03/proofs/ddb-cmb-core-029__art-v3--84be76ec8e01-pair.png"
+          },
+          "definitive": true
+        }
+      ],
+      "priorDisposition": "hold",
+      "priorConflict": false,
+      "draft": null,
+      "reviewKey": "DDB-CMB-CORE-029--84be76ec8e01",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-CMB-CORE-029--84be76ec8e01-light.png",
+          "sha256": "73d9b0215f24c8398f493494088e6dddae6e949b5ade66aeb11727d6820618fd",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-CMB-CORE-029--84be76ec8e01-dark.png",
+          "sha256": "d08b6ce8688a893e0a1375cea243831cc4d5c29c6a42f905d2256261f326ef8e",
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      },
+      "pair": "redesign/art-production/reviews/recovery-card-art-09/review-sheets/DDB-CMB-CORE-029--84be76ec8e01-supplement.png"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-024",
+      "file": "redesign/full-library/art/ddb-loc-core-024__art-v2.png",
+      "rawSha256": "c69ec543c7131027e4e3edaeb59e5006070a5f904ca90f73201d3736293f26e4",
+      "version": 2,
+      "name": "Uniform Laundry Room",
+      "queue": "missing-candidate",
+      "artBrief": "Cutaway paper office diorama of an in-house uniform laundry room: a rotating washer drum holds folded guard-shaped sheets, while one freshly pressed folder hangs at the very top of a drying rack above an outgoing bin. Ivory paper cloth, teal machines, rust clothespins and felt steam. No text, people, UI or frame.",
+      "artCastIds": [],
+      "jobSource": null,
+      "indexedFile": null,
+      "indexedSha256": null,
+      "latestCandidate": "redesign/full-library/art/ddb-loc-core-024__art-v2.png",
+      "priorHolds": [
+        {
+          "file": "redesign/full-library/art/ddb-loc-core-024__art-v2.png",
+          "rawSha256": "c69ec543c7131027e4e3edaeb59e5006070a5f904ca90f73201d3736293f26e4",
+          "result": "hold",
+          "report": "redesign/art-production/reviews/producer02-other-loc-02/results.json",
+          "finding": [
+            "Material, framing and actual light/dark alpha pass: washer/press, one top-hung fresh folder and separate outgoing bin are coherent. HOLD content: two prominent gold rotation-arrow graphics are overlaid around washer drum, although current brief requests no UI. Narrow higher-version repair should remove only the added arrows, preserve all room/prop geometry, top folder, felt steam and source alpha. Frozen v2 unchanged."
+          ],
+          "priorProofs": {
+            "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-024-v2-c69ec543c713-light.png",
+            "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-024-v2-c69ec543c713-dark.png",
+            "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-024-v2-c69ec543c713-pair.png"
+          },
+          "definitive": true
+        }
+      ],
+      "priorExactVerdicts": [
+        {
+          "file": "redesign/full-library/art/ddb-loc-core-024__art-v2.png",
+          "rawSha256": "c69ec543c7131027e4e3edaeb59e5006070a5f904ca90f73201d3736293f26e4",
+          "result": "hold",
+          "report": "redesign/art-production/reviews/producer02-other-loc-02/results.json",
+          "finding": [
+            "Material, framing and actual light/dark alpha pass: washer/press, one top-hung fresh folder and separate outgoing bin are coherent. HOLD content: two prominent gold rotation-arrow graphics are overlaid around washer drum, although current brief requests no UI. Narrow higher-version repair should remove only the added arrows, preserve all room/prop geometry, top folder, felt steam and source alpha. Frozen v2 unchanged."
+          ],
+          "priorProofs": {
+            "light": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-024-v2-c69ec543c713-light.png",
+            "dark": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-024-v2-c69ec543c713-dark.png",
+            "pair": "redesign/art-production/reviews/producer02-other-loc-02/proofs/DDB-LOC-CORE-024-v2-c69ec543c713-pair.png"
+          },
+          "definitive": true
+        }
+      ],
+      "priorDisposition": "hold",
+      "priorConflict": false,
+      "draft": null,
+      "reviewKey": "DDB-LOC-CORE-024--c69ec543c713",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-LOC-CORE-024--c69ec543c713-light.png",
+          "sha256": "3e0393fbf43073fafa9b22778c958509157cc92cf05dc7979a0adbd45cdf95ec",
+          "size": [
+            1448,
+            1086
+          ]
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-LOC-CORE-024--c69ec543c713-dark.png",
+          "sha256": "2690834888d19934f3e6c36a0ffe9bf7fc9f27c4c764274d984e43971e243878",
+          "size": [
+            1448,
+            1086
+          ]
+        }
+      },
+      "pair": "redesign/art-production/reviews/recovery-card-art-09/review-sheets/DDB-LOC-CORE-024--c69ec543c713-supplement.png"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-039",
+      "file": "redesign/full-library/art/ddb-loc-core-039__art-v2.png",
+      "rawSha256": "03954c547d59a8bdf5ee988be0c7036395f86d8b90816db441885710caa4cd98",
+      "version": 2,
+      "name": "Policy Reference Library",
+      "queue": "missing-candidate",
+      "artBrief": "Cutaway paper office diorama of a policy reference library: a two-volume index cradle faces a three-shelf personal sorting desk, with a tiny brass-colored consultation slot between them. Deep ivory book stacks form a quiet U-shaped enclosure; teal felt runners, rust ladders and heavy shelf shadows. Every spine is blank; no text, people, UI or frame.",
+      "artCastIds": [],
+      "jobSource": null,
+      "indexedFile": null,
+      "indexedSha256": null,
+      "latestCandidate": "redesign/full-library/art/ddb-loc-core-039__art-v2.png",
+      "priorHolds": [
+        {
+          "file": "redesign/full-library/art/ddb-loc-core-039__art-v2.png",
+          "rawSha256": "03954c547d59a8bdf5ee988be0c7036395f86d8b90816db441885710caa4cd98",
+          "result": "hold",
+          "report": "redesign/art-production/reviews/producer01-other-loc-01/results.json",
+          "finding": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "No actors, faces or body parts."
+            },
+            "castAndMaterial": {
+              "result": "pass",
+              "finding": "Layered ivory book stacks, angular teal desk/cradle and rust ladders retain approved tactile paper construction."
+            },
+            "scene": {
+              "result": "hold",
+              "finding": "HOLD: native-scale index cradle shows one open book (two page halves sharing a single spine/cover), not two distinct index volumes. Three sorting compartments, brass consultation slot and U-shaped blank book stacks otherwise match."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clean outer alpha isolation on both light/dark composites; no unintended exterior haze or floor."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Cradle, sorter, slot and both ladders remain complete with margins."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+            }
+          },
+          "priorProofs": {
+            "light": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-039__art-v2--03954c547d59-light.png",
+            "dark": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-039__art-v2--03954c547d59-dark.png",
+            "pair": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-039__art-v2--03954c547d59-pair.png"
+          },
+          "definitive": true
+        }
+      ],
+      "priorExactVerdicts": [
+        {
+          "file": "redesign/full-library/art/ddb-loc-core-039__art-v2.png",
+          "rawSha256": "03954c547d59a8bdf5ee988be0c7036395f86d8b90816db441885710caa4cd98",
+          "result": "hold",
+          "report": "redesign/art-production/reviews/producer01-other-loc-01/results.json",
+          "finding": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "No actors, faces or body parts."
+            },
+            "castAndMaterial": {
+              "result": "pass",
+              "finding": "Layered ivory book stacks, angular teal desk/cradle and rust ladders retain approved tactile paper construction."
+            },
+            "scene": {
+              "result": "hold",
+              "finding": "HOLD: native-scale index cradle shows one open book (two page halves sharing a single spine/cover), not two distinct index volumes. Three sorting compartments, brass consultation slot and U-shaped blank book stacks otherwise match."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clean outer alpha isolation on both light/dark composites; no unintended exterior haze or floor."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Cradle, sorter, slot and both ladders remain complete with margins."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Reviewed actual light/dark composites; paper relief and blank surfaces remain readable on both."
+            }
+          },
+          "priorProofs": {
+            "light": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-039__art-v2--03954c547d59-light.png",
+            "dark": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-039__art-v2--03954c547d59-dark.png",
+            "pair": "redesign/art-production/reviews/producer01-other-loc-01/proofs/ddb-loc-core-039__art-v2--03954c547d59-pair.png"
+          },
+          "definitive": true
+        }
+      ],
+      "priorDisposition": "hold",
+      "priorConflict": false,
+      "draft": null,
+      "reviewKey": "DDB-LOC-CORE-039--03954c547d59",
+      "proofs": {
+        "light": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-LOC-CORE-039--03954c547d59-light.png",
+          "sha256": "ded6feddae843c2053767088be024000fa6a669261aff4c9e3dbaf6b664df93f",
+          "size": [
+            1448,
+            1086
+          ]
+        },
+        "dark": {
+          "file": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-LOC-CORE-039--03954c547d59-dark.png",
+          "sha256": "0c4765e5a9d9cebb3a0ea533acf478de4112fc0d285d5df5dd21b093e8029f68",
+          "size": [
+            1448,
+            1086
+          ]
+        }
+      },
+      "pair": "redesign/art-production/reviews/recovery-card-art-09/review-sheets/DDB-LOC-CORE-039--03954c547d59-supplement.png"
+    }
+  ]
+}

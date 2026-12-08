@@ -1,0 +1,98 @@
+[
+  {
+    "catalogId": "DDB-CON-PPR-007",
+    "verdict": "clarify",
+    "reason": "Salvaging a useful note while shredding Junk fits. The sidecar marks the Junk destruction optional and places the draw after it within the low-hand condition. The face should establish that skipping destruction still gives the draw.",
+    "playChoicesAndCounterplay": "Keep a Junk in hand long enough to destroy it or just cycle once the hand is small. The opponent has little immediate interaction with the thinning, so the real cost is hand timing and a market slot.",
+    "funAssessment": "Drawing after clearing a Bad Habit is satisfying, and optional destruction keeps a missed Junk draw from making the card inert.",
+    "proposedReplacement": {
+      "rules": "When you use this, if you have 2 or fewer other cards in hand, you may destroy 1 Junk from your hand. Then draw 1 card whether you destroyed a Junk or skipped that choice."
+    },
+    "verificationNeeded": "Check that the shared destroyJunk ability exports an optional choice and that the declaration count excludes Margin Notes."
+  },
+  {
+    "catalogId": "DDB-CON-PPR-008",
+    "verdict": "clarify",
+    "reason": "The tiny jaws give both cleanses a clear physical action. The payload removes either token independently. Print the model's Reaction window so players can see that explicit Laminate removal can happen before an incoming tear.",
+    "playChoicesAndCounterplay": "Use in Yell to open your Attack options or hold for an incoming strike that would exploit Laminate. The opponent can apply Stapled again or wait for Laminate's shared reapplication lock to clear.",
+    "funAssessment": "A welcome release from two control statuses. At one affected token it is still useful, and at two it feels earned.",
+    "proposedReplacement": {
+      "rules": "Use during your Yell or as a Reaction to a strike targeting your fighter. Remove up to 1 Stapled and up to 1 Laminate from yourself."
+    },
+    "verificationNeeded": "Confirm the Reaction runs before strike damage and uses explicit Laminate removal. Check whether hybrid Reaction use incurs the R42 premium, which would raise the supplied 0.9 price to 1.4 before rounding."
+  },
+  {
+    "catalogId": "DDB-CON-PPR-009",
+    "verdict": "retain",
+    "reason": "Clearing a Bad Habit from the discard fits the clean-desk joke. The sidecar makes destruction optional and awards the card's separate 1 Focus either way, with 0 printed Focus Value.",
+    "playChoicesAndCounterplay": "Wait for Junk to reach discard or use the Focus now to fund a stronger play. The opponent has little immediate leverage over the cleanup, so sequencing and the lost one-shot carry the decision.",
+    "funAssessment": "A crisp deck-thinning reward with a modest fallback that keeps it from being stranded in hand.",
+    "verificationNeeded": "Confirm that destroying the selected Junk awards no additional Focus through a generic discard or destruction hook."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-001",
+    "verdict": "clarify",
+    "reason": "One parry and two Barrier copies sell the incident-report joke. The ability specifies afterStrike, mapped to afterResolve in the sidecar. 'After the Attack resolves' suggests waiting until the entire multi-strike action ends.",
+    "playChoicesAndCounterplay": "Take the modest High Guard now to build protection for later strikes even if the current strike Hits. The attacker can lead in another zone, use direct damage, or sequence follow-ups around the Barrier.",
+    "funAssessment": "Strong sequencing value for a simple Defense. The moment the copies arrive is central to how the card feels.",
+    "proposedReplacement": {
+      "rules": "After the strike you defend against resolves, gain 2 Barrier."
+    },
+    "verificationNeeded": "Confirm afterResolve dispatches to the played Defense once for its defended strike and grants Barrier before a later repeated strike."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-002",
+    "verdict": "retain",
+    "reason": "Returning a delivery as damage is a clean office counter. The ability and program agree that a Block by the played Mid Defense deals 2 direct damage to the attacking opponent, and the pricing uses R11.",
+    "playChoicesAndCounterplay": "Save it for a Mid strike you can fully Block or combine it with available protection. The attacker can choose another zone or drive actual HP loss through the defense.",
+    "funAssessment": "A satisfying immediate punish that is simple for both sides to evaluate.",
+    "verificationNeeded": "Verify that a played Defense receives this Block trigger when Barrier absorbs the final point, and that the counter targets the recorded attacker in multiplayer."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-003",
+    "verdict": "clarify",
+    "reason": "The asset register gives equipped fighters a fitting brace. The declaration program gives Guard to the defender, while the face says the strike gets Guard. The Barrier rider is a separate Block reward.",
+    "playChoicesAndCounterplay": "Draft it in a deck that equips reliably and save it for a Low strike you can stop. The attacker can switch zones, push through the Guard, or follow with direct damage.",
+    "funAssessment": "A useful two-step payoff for assembling equipment without asking the player to track another resource.",
+    "proposedReplacement": {
+      "rules": "As you play this, if you have an Equipment card equipped, gain +1 Guard for this strike. On Block, gain 1 Barrier."
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-004",
+    "verdict": "retain",
+    "reason": "Dodging an extension cord fits the dojo-office setting. Print, ability and program agree on a High Block earning Rush Order once per turn across copies.",
+    "playChoicesAndCounterplay": "Use it when the High Block is realistic and the next Initiate draw is valuable. The attacker can switch zones, push through the Block, or clear Rush Order before its draw.",
+    "funAssessment": "The delayed draw gives a successful dodge a satisfying follow-up. A refreshed token still supplies only its original queued draw."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-005",
+    "verdict": "clarify",
+    "reason": "The carbon-copy parry works even when no ink is removed. Both structured forms apply Ink Blot to the attacker independently, while the decision and weakness describe a transfer that suggests you must already have a stack.",
+    "playChoicesAndCounterplay": "Use it for poison pressure when clean or for a bigger swing when you also carry Ink Blot. The attacker can avoid High or prevent the Block, then cleanse any Ink Blot that lands.",
+    "funAssessment": "The clean-hand fallback makes this easier to draft than a pure transfer, and the best case still rewards timing.",
+    "proposedReplacement": {
+      "rules": "On Block, remove up to 1 Ink Blot from yourself, then give the attacker 1 Ink Blot. Give the attacker Ink Blot even if you started with zero stacks.",
+      "decision": "Block to file an Ink Blot on the attacker, with an extra payoff if you also have ink to remove.",
+      "weakness": "Requires a High Block. The attacker can cleanse the Ink Blot before Honor."
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-006",
+    "verdict": "retain",
+    "reason": "The bus-or-shin joke captures taking Guard now or booking Rush Order. The choice happens at declaration, and the shared limit correctly applies to the whole ability, including the Guard branch.",
+    "playChoicesAndCounterplay": "Take Guard 3 total to cover the incoming Low strike or accept Guard 1 and bank future tempo. A second copy that turn has only its printed Guard, which the opponent can pressure with another Low strike.",
+    "funAssessment": "A genuine defensive tradeoff with the incoming strike visible before choosing."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-007",
+    "verdict": "clarify",
+    "reason": "The acceptable bruise fits a Defense that filters on either outcome. The ability says afterStrike and the sidecar maps it to afterResolve. The current print can delay the choice until after all strikes.",
+    "playChoicesAndCounterplay": "Guard any zone while improving a weak hand, or save the Defense for a strike where Guard 2 changes the outcome. An opponent can follow with another strike after the shared filtering limit has been spent.",
+    "funAssessment": "Getting a better hand after taking a hit is forgiving. The draw-then-discard choice is small enough to justify a prompt.",
+    "proposedReplacement": {
+      "rules": "Once per turn, after the strike you defend against resolves, draw 1 card, then discard 1 card from your hand if able."
+    },
+    "verificationNeeded": "Confirm that afterResolve opens one discard choice for the defended strike and does not fire again on later repeated strikes or another copy that turn."
+  }
+]

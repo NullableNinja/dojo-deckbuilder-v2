@@ -1,0 +1,103 @@
+[
+  {
+    "n": 637,
+    "proposalId": "B13-052",
+    "kind": "mechanical",
+    "reason": "DDB-CON-CORE-019 offers the same Scorch stack and a larger next-Attack bonus for the same price. One Focus gives Sizzling Spinach an economy use while retaining the pan's Scorch identity.",
+    "proposedDecision": "Give the opponent one Scorch, then gain one Focus. Spend the Focus on the follow-up available in the current turn, with the option to use it on something other than an Attack.",
+    "fields": {
+      "abilities": [
+        {
+          "when": "onPlay",
+          "do": [
+            {
+              "verb": "applyStatus",
+              "amount": 1,
+              "target": "opponent",
+              "status": "Scorch"
+            },
+            {
+              "verb": "gainFocus",
+              "amount": 1,
+              "target": "self"
+            }
+          ]
+        }
+      ]
+    },
+    "costArithmetic": "0 base + 0 stat + 0 zone + (1.5 for one Scorch + 0.5 for one Focus) x 0.75 = 1.5, rounded up to 2. Printed Focus value stays 0, for a total Focus return of 1 under R43.",
+    "runtimeEvidence": "Reuses this card's accepted onPlay applyStatus action for one opposing Scorch and the shared onPlay gainFocus action for self evidenced by DDB-CON-CORE-044 and DDB-CON-CORE-048. Compiles to the existing sequential conditional wrapper with no conditions, limits, catalog checks, or new resolver.",
+    "remainingQuestions": "Run the combined effect against an opponent at zero and capped Scorch, and against Laminate. Compare the effect of the extra Focus on turn damage and market choices beside DDB-CON-CORE-019 and DDB-CON-CORE-030."
+  },
+  {
+    "n": 638,
+    "proposalId": "B13-053",
+    "kind": "mechanical",
+    "reason": "Even if both current Power writes stack as intended, DDB-CON-CORE-060 gives the maximum result unconditionally at the same price. A visible, gated draw differentiates Sports Drink and fits its illustrated card.",
+    "proposedDecision": "Keep the +1 next-Attack first-strike bonus. If you have Rush Order when you use the drink, draw one card. Decide between using the boost now and waiting for a Rush Order turn when it can also refill your hand.",
+    "fields": {
+      "abilities": [
+        {
+          "when": "onPlay",
+          "do": [
+            {
+              "verb": "modifyAttackPower",
+              "amount": 1,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
+            }
+          ]
+        },
+        {
+          "when": "onPlay",
+          "if": [
+            {
+              "is": "selfHasStatus",
+              "status": "Rush Order",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "verb": "draw",
+              "amount": 1,
+              "target": "self"
+            }
+          ]
+        }
+      ]
+    },
+    "costArithmetic": "0 base + 0 stat + 0 zone + (0.5 x 0.75) + (1 x 0.8 x 0.75) = 0.975, rounded up to 1. Printed Focus value stays 0 and the card grants no Focus.",
+    "runtimeEvidence": "Reuses DDB-CON-CORE-053's accepted unconditional first-strike modifier and its accepted onPlay hasStatus check for self Rush Order >=1. Reuses the shared onPlay draw-one action targeting self evidenced by DDB-CON-CORE-040 and DDB-CON-CORE-046. DDB-CON-CORE-025 supplies the existing Rush Order draw precedent. The proposed actions do not write two modifiers to the same slot or reapply Rush Order.",
+    "remainingQuestions": "Check that draw follows visible Rush Order status with either an unused or already consumed Initiate draw. Compare how often the condition is live and how often the card replaces itself against other cost-1 consumables."
+  },
+  {
+    "n": 643,
+    "proposalId": "B13-059",
+    "kind": "text-clarification",
+    "reason": "The artwork and flavor imply extinguishing a burn. The card applies Wet Floor and can reward existing Scorch without removing it.",
+    "proposedDecision": "Use the balloon on an opponent with Scorch when you want the conditional draw, or use it for Wet Floor alone when the stat penalties matter immediately.",
+    "fields": {
+      "example": "Your opponent has 1 Scorch. Water Balloon gives them 1 Wet Floor and you draw 1 card. Their Scorch stays in place.",
+      "ruling": "Water Balloon does not remove Scorch. Giving the opponent Wet Floor does not cancel their Scorch damage at Honor."
+    },
+    "costArithmetic": "Existing program and cost 2 are intact. The supplied estimate remains 0.75 for Wet Floor + 0.6 for the conditional draw = 1.35, rounded up to 2.",
+    "runtimeEvidence": "The existing first onPlay ability applies one Wet Floor to the opponent. The second checks opponent Scorch >=1 and draws one for self. There is no removeStatus action and the supplied Wet Floor rule has no Scorch removal.",
+    "remainingQuestions": "Verify in a seeded play that the target retains Scorch after resolution and that multiplayer uses the intended opposing fighter for the check."
+  },
+  {
+    "n": 645,
+    "proposalId": "B13-061",
+    "kind": "text-clarification",
+    "reason": "The discard and the Power bonus are separate sequential actions. A player can easily mistake the discard for optional payment or assume the last Attack in hand is protected.",
+    "proposedDecision": "Use the vest when you can spare a hand card and still make an Attack. When the discard resolves with an empty hand, plan how to get a legal Attack before the turn ends.",
+    "fields": {
+      "weakness": "If the only card in your hand when the discard resolves is the Attack you planned to play, you must discard it.",
+      "ruling": "Choose and discard 1 card from your hand if you have any. If your hand is empty, skip the discard. In either case, your next Attack this turn gets +4 Power on its first strike."
+    },
+    "costArithmetic": "Existing program and cost 2 are intact. The supplied estimate remains 2 for four points of next-Attack Power x 0.75 = 1.5, rounded up to 2.",
+    "runtimeEvidence": "The onPlay wrapper first discards from self's hand with controllerChooses and ifAble, then applies +4 to self with nextAttackThisTurnFirstStrike duration. The Power action has no condition requiring a successful discard.",
+    "remainingQuestions": "Verify that a sole remaining hand card must be discarded and that a use with an empty hand still buffs a legal later Attack."
+  }
+]

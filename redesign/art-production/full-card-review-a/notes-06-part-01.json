@@ -1,0 +1,86 @@
+[
+  {
+    "catalogId": "DDB-DEF-CORE-008",
+    "verdict": "retain",
+    "reason": "The Low sweep turns the completed exchange into a bounded Attack recovery. An eligible discard gives it a useful role on either strike result.",
+    "playChoicesAndCounterplay": "Spend the Low Defense on a strike when a useful Attack is in the discard. The attacker can choose another zone or make Guard 2 an expensive way to recover it.",
+    "funAssessment": "Picking next turn’s answer makes the file-retrieval joke land. Automatic selection would flatten the payoff.",
+    "verificationNeeded": "Confirm one shared post-strike discard selector that pauses advancement, gives selection to the defender, handles an empty eligible pool, and enforces the player-plus-catalog turn limit.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/core.mjs",
+        "engine/effect-program.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-009",
+    "verdict": "retain",
+    "reason": "Documenting an equipped Weapon into compliance fits the clipboard. The declaration program checks the attacker’s Weapon and grants exactly +2 Guard for the strike.",
+    "playChoicesAndCounterplay": "Draft it into an armed field. A Weapon user can attack another zone, while an opponent without a Weapon faces Guard 2.",
+    "funAssessment": "A visible matchup read with a clear floor and payoff."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-010",
+    "verdict": "clarify",
+    "reason": "The program discards if able and then grants +2 Guard independently. The decision copy presents discard as the price of the boost. The two crossed forearms read cleanly as a dependable Guard 4.",
+    "playChoicesAndCounterplay": "Choose which remaining card to discard. Holding this as your last card avoids the hand loss, and the attacker can switch zones or exceed Guard 4 plus other protection.",
+    "funAssessment": "The hand squeeze is satisfying when the last-card payoff is explicit.",
+    "proposedReplacement": {
+      "rules": "As you play this: discard 1 card from your hand if able. This strike gets +2 Guard even if you cannot discard.",
+      "decision": "Cross out the High lane at Guard 4. Choose a card to discard if you have one left in hand.",
+      "weakness": "The discard is mandatory when you have another card in hand and gives no Bad Habit Focus."
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-011",
+    "verdict": "retain",
+    "reason": "Closing the Mid entrance and routing the attacker to Low fits the office-sign gag. Both representations record Low on the attacker after a Block.",
+    "playChoicesAndCounterplay": "Block Mid to steer the next declaration. The attacker can use a legal Low Attack, discard to clear Stapled, or leave the token unused through its expiry.",
+    "funAssessment": "A readable routing puzzle with an immediate way out."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-012",
+    "verdict": "retain",
+    "reason": "The two-forearm brace capitalizes on a visibly slipping attacker. The program checks the opponent’s Wet Floor at declaration and adds +2 Guard independently of the status’s own DEF penalty.",
+    "playChoicesAndCounterplay": "Use spill setup to turn this into Guard 4 against Mid. The attacker can clear the token, wait out its expiry, or choose another zone.",
+    "funAssessment": "A straightforward payoff that rewards planning across turns."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-013",
+    "verdict": "retain",
+    "reason": "Sweeping the backlog underfoot makes the Low Block’s one Wet Floor token legible. The program applies it only on a Block.",
+    "playChoicesAndCounterplay": "Use a blockable Low strike to set up pressure against weakened Character DEF. The attacker can go elsewhere or make the Low strike strong enough to Hit.",
+    "funAssessment": "Turns a small defensive success into an attack plan."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-014",
+    "verdict": "retain",
+    "reason": "An emergency cubicle becoming sturdier in a crisis fits the gag and Any-zone coverage. The program’s doubled-HP comparison represents half maximum HP or less exactly.",
+    "playChoicesAndCounterplay": "Save Guard 5 for a decisive strike after crossing the threshold. The attacker can pressure before that point, bait out the Defense, or use direct damage.",
+    "funAssessment": "A visible comeback threshold gives both sides a meaningful timing decision."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-015",
+    "verdict": "retain",
+    "reason": "Pivoting the attacker’s queue toward yourself fits the spreadsheet. Both data forms remove their Rush Order and apply your own once per turn, using separate token operations.",
+    "playChoicesAndCounterplay": "Choose a blockable Mid strike with an active Rush Order to take away. The attacker can attack another zone, force a Hit, or use their queued draw first if timing allows.",
+    "funAssessment": "A satisfying tempo swing against the right deck. Existing self Rush Order can make the gain less valuable.",
+    "verificationNeeded": "Check that removal cancels the attacker’s pending draw and application to an already-active self token respects the consumed-draw latch."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-016",
+    "verdict": "retain",
+    "reason": "Curling around existing creases fits the final appeal. The program checks self Crumpled before adding +2 Guard and leaves the status in place.",
+    "playChoicesAndCounterplay": "Use the extra Guard to seek a full Mid Block. The attacker can change zones or push positive pre-Barrier damage through to exploit Crumpled.",
+    "funAssessment": "The gap between fully holding and taking the amplified Hit gives a cheap Defense tension."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-017",
+    "verdict": "retain",
+    "reason": "A retractable screen wrapping the attacker makes Laminate intuitive. The program applies one token after a High Block, consistent with the print and declaration timing.",
+    "playChoicesAndCounterplay": "Choose between leaving the attacker’s next declaration weakened and trying to tear the token with a Hit. They can avoid High, break the Block, or spend the modifier on a lower-value Attack.",
+    "funAssessment": "The two possible uses of Laminate give the little screen a tactical payoff."
+  }
+]

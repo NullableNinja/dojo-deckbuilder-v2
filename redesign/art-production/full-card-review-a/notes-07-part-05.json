@@ -1,0 +1,132 @@
+[
+  {
+    "catalogId": "DDB-DEQ-CORE-045",
+    "verdict": "clarify",
+    "reason": "The numerical reflection is precisely one direct damage on a High Defense-card Block. The sidecar represents it as HP loss and the timing field misplaces it in the Reaction Window.",
+    "playChoicesAndCounterplay": "Hold a High Defense to punish a predictable attacker. Mid avoids the counter but meets Armor DEF, while Low bypasses both.",
+    "funAssessment": "A satisfying small reversal with a clear lane answer and no need to compute reflected strike damage.",
+    "proposedReplacement": {
+      "rules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks a High Attack, deal 1 direct damage to the opponent.",
+      "timing": "Initiate · Equip; when your Defense card Blocks a High Attack"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-046",
+    "verdict": "clarify",
+    "reason": "The foam cape lets you draw and then filter your updated hand after the played Defense Blocks. The timing field describes a passive Block.",
+    "playChoicesAndCounterplay": "Block with a Defense card to trade a weak hand card for a better fit. Mid bypasses the Armor DEF, but any Defense-card Block can enable filtering.",
+    "funAssessment": "Discarding after the draw makes the filter meaningful if the opponent's turn can resume cleanly.",
+    "verificationNeeded": "Confirm a shared post-Block continuation can draw, offer the updated hand for a required player-selected discard when possible, and resume the strike queue with the limit spent once.",
+    "proposedReplacement": {
+      "timing": "Initiate · Equip; when your Defense card Blocks"
+    },
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-PPR-001",
+    "verdict": "clarify",
+    "reason": "The receipt gag fits making an attacker commit to a documented lane. The program records the zone on a Defense-card Block. The timing field incorrectly ties that to a paid Market purchase.",
+    "playChoicesAndCounterplay": "Hold the wall to help block Mid or Low and constrain the next Attack. High bypasses the padding, but a High Defense-card Block can still Staple. Discarding answers the zone restriction.",
+    "funAssessment": "Turning a successful Block into paperwork gives the wall more personality than its Armor DEF alone.",
+    "proposedReplacement": {
+      "rules": "1 Hand. Mid / Low Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, give the opponent 1 Stapled and record that strike's zone.",
+      "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-PPR-002",
+    "verdict": "clarify",
+    "reason": "The expanding folder makes a fresh Barrier at Yell entry. The timing field wrongly presents that automatic grant as an activation.",
+    "playChoicesAndCounterplay": "Give up a Hand to stage a fresh layer of protection. Attack High or Low to bypass the Armor DEF, or use direct damage to bypass both forms of protection.",
+    "funAssessment": "The physical joke is clear. Its defensive value depends on having the Barrier during the expected combat window.",
+    "proposedReplacement": {
+      "timing": "Initiate · Equip; at the start of your Yell"
+    },
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "redesign/shared-effects/standard.mjs",
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-PPR-003",
+    "verdict": "retain",
+    "reason": "A filed Block paying 1 HP and 1 Focus fits the expense-report joke. The program resolves those effects in print order and shares the limit across copies. Only the Armor DEF is limited to High and Mid.",
+    "playChoicesAndCounterplay": "Commit a Hand and use a Defense card when a Block can pay for itself. Low bypasses the padding, and landing a Hit prevents the reimbursement.",
+    "funAssessment": "A satisfying receipt for a successful Defense. A player at full HP still has a reason to file for Focus."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-001",
+    "verdict": "retain",
+    "reason": "Copying a boost on the equip turn fits the clip's identity. The shared compiler maps this rider to onInitiate and the engine dispatches it on equipped cards as Initiate passes to Yell.",
+    "playChoicesAndCounterplay": "Equip before an opener that can exploit both boosts. The opponent can save a compatible Defense for that strike or apply Laminate to cut its first-strike Power.",
+    "funAssessment": "Two copies landing on the same opening strike can sell the joke if players can see the bonus before committing.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "redesign/shared-effects/standard.mjs",
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-002",
+    "verdict": "retain",
+    "reason": "Punching a hole to earn the next step fits the card. The sidecar checks the first Attack on Hit and places the printed first-strike bonus on the next Attack this turn.",
+    "playChoicesAndCounterplay": "Open in a lane likely to Hit and keep a second Attack to use the bonus. The opponent can Block the opener or force the boosted follow-up into a defended lane.",
+    "funAssessment": "A cheap, interactive combo enabler. The first Attack has to earn the setup.",
+    "verificationNeeded": "For a repeated strike of the first Attack, check whether each Hit queues a boost and whether queued boosts combine. A repeated strike must leave the Attack count unchanged."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-003",
+    "verdict": "retain",
+    "reason": "The rolling supply cart fits two cards and one Focus on Equip. The shared compiler maps this rider to onInitiate and the engine dispatches it on equipped cards as Initiate passes to Yell.",
+    "playChoicesAndCounterplay": "Choose whether the immediate refill justifies the Accessory slot and purchase. Opponents can defend the expected boosted opener, although the Equip payout is immediate.",
+    "funAssessment": "The cart makes a strong entrance. The automatic continuing benefit may leave few reasons to choose another Accessory at the same price.",
+    "balanceHypothesis": "Compare purchase priority against other Accessories when the equip payout and first-strike bonus arrive in the same turn.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "redesign/shared-effects/standard.mjs",
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-004",
+    "verdict": "clarify",
+    "reason": "Ground-level tape suits trapping an attacker in Low. Both structured representations require a Low Defense-card Block; the timing field incorrectly says Yell activation.",
+    "playChoicesAndCounterplay": "Use the Feet slot and hold a Low Defense to threaten the restriction. Attack High or Mid, or discard if a later Attack needs another legal zone.",
+    "funAssessment": "A compact lane trap that gives up passive Armor DEF in exchange for the restriction.",
+    "proposedReplacement": {
+      "rules": "Feet. When your Defense card Blocks a Low Attack, give the opponent 1 Stapled and record Low.",
+      "timing": "Initiate · Equip; when your Defense card Blocks a Low Attack"
+    }
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-005",
+    "verdict": "retain",
+    "reason": "The meter's punchline fits measuring an opener's follow-through. The shared compiler maps this rider to onInitiate and the engine dispatches it on equipped cards as Initiate passes to Yell.",
+    "playChoicesAndCounterplay": "Use the Chest slot to improve the opener instead of padding a lane. An opponent can save a Defense for that opener or pressure the fighter's reduced armor coverage.",
+    "funAssessment": "A readable offensive investment if the player can tell which Attack will spend the bonus.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "redesign/shared-effects/standard.mjs",
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  }
+]

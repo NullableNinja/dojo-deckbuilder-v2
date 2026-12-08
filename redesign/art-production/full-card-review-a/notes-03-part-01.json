@@ -1,0 +1,73 @@
+[
+  {
+    "catalogId": "DDB-BAT-CORE-018",
+    "verdict": "retain",
+    "reason": "A successful Mid hit seeds a finite Paper Cut on the surviving target. The rider pressures actual Attack-card plays within a defined window.",
+    "playChoicesAndCounterplay": "Block Mid, cleanse, or pay the Cut before committing to a pivotal strike. Check remaining HP before playing into it.",
+    "funAssessment": "Folder edges becoming wounds explains the follow-up cost."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-019",
+    "verdict": "retain",
+    "reason": "Piercing threatens close High defenses while the self-damage rider rewards a full Block.",
+    "playChoicesAndCounterplay": "Commit enough defense for the Block when the HP swing matters. A partial defense can still leave you taking damage without the counterreward.",
+    "funAssessment": "The door reversing into the Boss gives defense a visible payoff."
+  },
+  {
+    "catalogId": "DDB-BAT-CORE-020",
+    "verdict": "retain",
+    "reason": "The declaration bonus pressures small hands, while a successful hit lets the target replace a little of that lost capacity.",
+    "playChoicesAndCounterplay": "Preserve four cards when possible, or block High. Taking the blow can be defensible when the draw matters.",
+    "funAssessment": "The forced lunch has a consolation players can use on their next turn."
+  },
+  {
+    "catalogId": "DDB-BDF-CORE-001",
+    "verdict": "retain",
+    "reason": "Only a Block from the matching Guard exchange arms the penalty, so testing High can buy a weaker next Boss strike.",
+    "playChoicesAndCounterplay": "A strong High clears the Guard. A modest High strike can deliberately trade for reduced incoming Power before Honor.",
+    "funAssessment": "A lodged complaint taking force out of the next punch is a visible reward."
+  },
+  {
+    "catalogId": "DDB-BDF-CORE-002",
+    "verdict": "retain",
+    "reason": "Large Low protection lowers the Boss's outgoing Power while left face up. The tradeoff can favor attacking around it.",
+    "playChoicesAndCounterplay": "Use another zone to prolong the weakness, or spend a well-timed Low strike to clear the Guard when the open lane matters.",
+    "funAssessment": "The anchored stance feels heavy on both sides of the exchange."
+  },
+  {
+    "catalogId": "DDB-BDF-CORE-003",
+    "verdict": "retain",
+    "reason": "This modest Mid Guard gives the Boss a clear deterrent when it Blocks, with one direct HP loss to the attacker.",
+    "playChoicesAndCounterplay": "Use a different zone or enough Mid Power to get through. A marginal Mid poke risks the return damage.",
+    "funAssessment": "The self-addressed counterpunch is memorable and predictable."
+  },
+  {
+    "catalogId": "DDB-BDF-CORE-004",
+    "verdict": "retain",
+    "reason": "The Kick penalty stacks with matching Low Guard for a narrow preparation check.",
+    "playChoicesAndCounterplay": "Use a Low strike without Kick, attack another zone, or cover the Power loss. It still serves as normal Low Guard.",
+    "funAssessment": "Roots snaring an incoming kick give the barricade personality."
+  },
+  {
+    "catalogId": "DDB-BDF-CORE-005",
+    "verdict": "retain",
+    "reason": "A matching Block can remove the attacker's Barrier, tying the loss to an avoidable combat result.",
+    "playChoicesAndCounterplay": "Attack outside Mid or bring enough Power to connect. A fighter with no Barrier can more cheaply spend the Guard.",
+    "funAssessment": "A corrugated reply popping protection is clear feedback."
+  },
+  {
+    "catalogId": "DDB-BDF-CORE-006",
+    "verdict": "retain",
+    "reason": "Replacing the unused High Guard pays a small capped heal. Consuming it via a matching attack avoids that trigger.",
+    "playChoicesAndCounterplay": "Use High when the Boss is injured, or route elsewhere if denying one HP is less important than the available damage.",
+    "funAssessment": "A complimentary roof patch is a small tempo puzzle."
+  },
+  {
+    "catalogId": "DDB-BPR-CORE-001",
+    "verdict": "retain",
+    "reason": "First Kata per player per round grants capped, temporary Boss Barrier. The effect has a visible expiry.",
+    "playChoicesAndCounterplay": "Coordinate Kata and damage in co-op. A setup card can be worth giving the Boss protection if the follow-up clears it.",
+    "funAssessment": "Improving your technique literally reinforces the archive.",
+    "balanceHypothesis": "Check whether Barrier gained per participating player, even at cap 3, disproportionately taxes Kata-heavy co-op groups."
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "catalogId": "DDB-CHR-CORE-003",
+    "verdict": "retain",
+    "reason": "Voluntarily surrendering Speed for a one-attack reduction gives a DEF 4 fighter an active decision. Green rewards the resulting Block with filtering.",
+    "playChoicesAndCounterplay": "Trade initiative only when the Power reduction can materially change damage. Opponents can pressure again after the once-per-round response.",
+    "funAssessment": "The attack losing force because the target went blurry matches the joke."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-004",
+    "verdict": "retain",
+    "reason": "An out-of-Hide discard sets up the next Attack, with Green reclaiming one discarded card to deck bottom after a Hit.",
+    "playChoicesAndCounterplay": "Use real discard effects before the swing. Guard denies the Green recovery, and bottom-decking delays access.",
+    "funAssessment": "Reappearing paperwork makes a recognizable haunting without immediate recursion."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-005",
+    "verdict": "scope-flag",
+    "reason": "Opponent card modification is a specific trigger, but the next-card wording is unclear when the modified card was a non-Attack or non-Defense type.",
+    "playChoicesAndCounterplay": "Prefer to bank a filter before a relevant combat card. The opponent can pressure by normal combat without modifying the card directly.",
+    "funAssessment": "The complaint followed by a correction is on-theme. The type mapping is hard to adjudicate in a mixed card pool.",
+    "verificationNeeded": "Locked fighter. Confirm which modification events count and what Corrective Action Plan does after a modified card outside Attack or Defense. Preserve the core ability pending a ruling."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-006",
+    "verdict": "retain",
+    "reason": "Coupon Carl turns one cost-five-or-higher Market purchase into a real Ascend decision. The four-Focus floor keeps the incentive pointed at premium buys.",
+    "playChoicesAndCounterplay": "Compare the discounted high-cost card against one or more modest buys. Rivals can buy the premium Market option first.",
+    "funAssessment": "Black-belt fine print becomes a calculation the player can plan around."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-007",
+    "verdict": "retain",
+    "reason": "The damage threshold and next-Initiate Green reward make this a resilient DEF 4 fighter with one visible round payoff.",
+    "playChoicesAndCounterplay": "Reserve protection for attacks that remain large after mitigation. Opponents can use small hits or bait the round use.",
+    "funAssessment": "Surviving a measured hit for data is a clear training-dummy joke."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-008",
+    "verdict": "retain",
+    "reason": "Destroying Junk instead of discarding it gives an honest narrow deck-cleaning specialization.",
+    "playChoicesAndCounterplay": "Find a legal discard effect during your turn and hold Junk to feed it. Ordinary Hide does not supply the window.",
+    "funAssessment": "Sweeping away a genuine deck liability gives the custodian visible progress."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-009",
+    "verdict": "retain",
+    "reason": "Two distinct played zones create a sequencing goal and the Green rider converts held Tempo into a Flow opportunity.",
+    "playChoicesAndCounterplay": "Diversify zone order and save Tempo when the Flow opportunity matters. Opponents can pressure the fighter's DEF 2 or guard the follow-up.",
+    "funAssessment": "Building a rhythm across cards fits the identity through play."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-010",
+    "verdict": "retain",
+    "reason": "One pre-Defense declaration edit makes this a strong zone-flex fighter. Green puts extra weight on the edited draft.",
+    "playChoicesAndCounterplay": "Commit against the defense spread, then redraw before hand Defense. Printed passives still present a read to make.",
+    "funAssessment": "A literal first and second draft makes the once-per-round switch memorable."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-011",
+    "verdict": "retain",
+    "reason": "The matched opponent's XP lead checks a meaningful position, and the extra damage needs a successful hit.",
+    "playChoicesAndCounterplay": "Favor a relevant leader or use a cleaner attack on another opponent. Normal defense still prevents the payoff.",
+    "funAssessment": "An underdog in a chicken mask earns a simple comeback beat."
+  },
+  {
+    "catalogId": "DDB-CHR-CORE-012",
+    "verdict": "retain",
+    "reason": "Using a Consumable before the first attack pays clear build-around Power on an ATK 4, DEF 2 fighter. The Green Warm gate adds setup.",
+    "playChoicesAndCounterplay": "Plan the first Attack after the item and try to make the funded strike connect. The defender can block to deny the attack reduction.",
+    "funAssessment": "Food, fire, and a restraining order form a distinct and comic build."
+  }
+]

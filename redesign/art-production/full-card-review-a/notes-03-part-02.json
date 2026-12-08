@@ -1,0 +1,72 @@
+[
+  {
+    "catalogId": "DDB-BPR-CORE-002",
+    "verdict": "retain",
+    "reason": "The second declaration alone compares against the first zone for each player, keeping the repetition check bounded.",
+    "playChoicesAndCounterplay": "Alternate on the second Attack or postpone the repeat. A one-zone deck can budget for the penalty.",
+    "funAssessment": "Lane discipline gives this Rival a clear fight puzzle."
+  },
+  {
+    "catalogId": "DDB-BPR-CORE-003",
+    "verdict": "retain",
+    "reason": "First Guard replacement arms a one-attack burst before Honor. The first placement exception corresponds to a separate event.",
+    "playChoicesAndCounterplay": "Spend the visible Guard before replacement when possible. Budget extra Defense once that Power is armed.",
+    "funAssessment": "The seating change feeds one impact assessment."
+  },
+  {
+    "catalogId": "DDB-BPR-CORE-004",
+    "verdict": "retain",
+    "reason": "A successful Flow attack earns Wet Floor once per player each round, trading chain potential for later exposure.",
+    "playChoicesAndCounterplay": "Use Flow to finish a key sequence before accepting reduced DEF and Speed, or choose another attack. Cleanse can help.",
+    "funAssessment": "An inspector calling smooth movement an unauthorized spill is a strong joke."
+  },
+  {
+    "catalogId": "DDB-BPR-CORE-005",
+    "verdict": "retain",
+    "reason": "The third team Attack resolution places a timed Mid Staple even if the attack was Blocked. The count is a public team event.",
+    "playChoicesAndCounterplay": "Let a fighter with off-zone follow-ups or a cleanse take slot three. Coordinate the count in co-op.",
+    "funAssessment": "The third form getting attached to its filer gives the counter a payoff."
+  },
+  {
+    "catalogId": "DDB-BPR-CORE-006",
+    "verdict": "retain",
+    "reason": "Three equipped permanents add one visible Power against that fighter, checking heavily built loadouts.",
+    "playChoicesAndCounterplay": "Delay the third item until it offsets the extra danger, or retain backup hand Defense. Gear-light fighters avoid the increase.",
+    "funAssessment": "Charging every occupied slot fits a parking landlord."
+  },
+  {
+    "catalogId": "DDB-BPR-CORE-007",
+    "verdict": "retain",
+    "reason": "One paid Market invoice of at least five Focus marks the buyer until Honor. The cost actually paid governs the check.",
+    "playChoicesAndCounterplay": "Discount below five, make smaller purchases, or accept exposure for an important purchase.",
+    "funAssessment": "A costly trolley having combat repercussions fits the audit theme."
+  },
+  {
+    "catalogId": "DDB-BPR-CORE-008",
+    "verdict": "retain",
+    "reason": "Scorch requires a Block with played Defense once per player per round. A passive Block avoids the trigger.",
+    "playChoicesAndCounterplay": "Build passive protection, choose when taking a Hit costs less than burn, or keep a cleanse.",
+    "funAssessment": "The injunction punishes a recognizable habit while leaving a meaningful answer."
+  },
+  {
+    "catalogId": "DDB-BPR-CORE-009",
+    "verdict": "retain",
+    "reason": "The payoff checks three actual HP lost, rewarding focused damage through Barrier and Guard.",
+    "playChoicesAndCounterplay": "Time a big strike after clearing protections, then exploit the opened Guard lane. The bonus is limited per round.",
+    "funAssessment": "A hard shake makes the machine deliver a visible refund."
+  },
+  {
+    "catalogId": "DDB-BPR-CORE-010",
+    "verdict": "retain",
+    "reason": "The first Block arms Piercing on the next first strike before Honor. Defense retains immediate value and changes the next exchange.",
+    "playChoicesAndCounterplay": "Block early when the HP saved justifies the follow-up, or favor a late Block to shorten the armed window.",
+    "funAssessment": "The robot visibly learns from a single mistake each round."
+  },
+  {
+    "catalogId": "DDB-BST-CORE-001",
+    "verdict": "retain",
+    "reason": "The solo stage has a fixed opening and half-HP double-attack escalation. Co-op has its own two-attack cadence.",
+    "playChoicesAndCounterplay": "Prepare before crossing 30 solo HP. In co-op, spread protection and recovery around two scheduled attacks.",
+    "funAssessment": "A public last-appointment threshold makes a clean climax."
+  }
+]

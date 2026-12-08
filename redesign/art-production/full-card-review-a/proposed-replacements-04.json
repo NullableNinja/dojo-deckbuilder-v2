@@ -1,0 +1,63 @@
+{
+  "batch": "04",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "catalogId": "DDB-CMB-CORE-014",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "248ae07c3845a8738c591ebfd46df0815f692254f08e3c82b511acbc8290db42",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Inspect up to 6 cards from the top of your deck without reshuffling. Reveal up to 3 of them, each of a different card type, and put them into your hand. Put the rest on the bottom of your deck in any order."
+      },
+      "reason": "A mixed portfolio rewards deck variety. The inspect program matches the six-card snapshot, three distinct types and bottom order. It also publicly reveals selections, which the print omits.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-025",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "8b21bb71dcc2c79a0d46141e46c568e42802d6eacd5a7ab17895f6500548d715",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Inspect up to 6 cards from the top of your deck without reshuffling. Reveal up to 2 Attacks that explicitly list Low in their printed zone and put them into your hand. A printed zone of Any is ineligible. Put the rest on the bottom of your deck in any order."
+      },
+      "reason": "A low-technique harvest rewards commitment to a recognizable lane. The program explicitly excludes printed Any, which players could otherwise read as including Low.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-CMB-CORE-031",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "b1429a12b9b59fcf918ae1583a4c479bac80dae1ce87b32f8d7a3ad73acb1010",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Destroy 1 or 2 Junk cards from your hand. If you destroyed 1, draw 2 cards and gain 1 Barrier. If you destroyed 2, draw 3 cards and gain 2 Barrier."
+      },
+      "reason": "Turning worry clutter into a small filing wall fits the setting. The program draws one more than the Junk count and gains Barrier equal to the Junk count. Printed 'that many' can point to the cards drawn instead.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "reviews": [
+    {
+      "reviewKey": "DDB-DEF-CORE-019--9f938a9b1a8a",
+      "result": "pass",
+      "finding": "Alice catches Bob’s padded high glove with one narrow receipt and grips exactly three distinct blank receipts in her other hand. A folded blue-gray form sweeps forward from the fan, and a small dark status emblem is visible on Bob’s striking cuff. Bob’s swept brown hair and broad build and Alice’s curly bun and layered ivory, teal, and rust costume match the references. The full silhouettes and matte paper folds read on white and navy, with compact shoe shadows.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-019--9f938a9b1a8a-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-020--4b3da701b9e4",
+      "result": "pass",
+      "finding": "Alice’s planted palm, low hips, and two bent legs form a readable hip escape beneath the desk. Her raised shoe presses into Bob’s padded ankle, and both feet remain distinct at the overlap. A single closed blank envelope sits partly inside the shallow drawer, with crisp paper accents marking its movement. The desk and both fighters fit inside the frame, and the matte folds and localized shadows read on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-020--4b3da701b9e4-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-021--f1cc49a635b0",
+      "result": "hold",
+      "finding": "Bob’s raised forearm clearly intercepts Alice’s extended arm, and the matte paper cart, two blank forms, and two trays read cleanly on both backgrounds. The exchange breaks at the cart. Bob grips the red outgoing form on the left, while Alice grips the blue-gray guard form over the incoming tray on the right. The pose reads as each fighter handling a separate form. Bob receiving the guard form is missing.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-021--f1cc49a635b0-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-022--5a7a534d4c3a",
+      "result": "hold",
+      "finding": "Alice’s head tilt, marked protractor, blank inspection card, and lifted top sheet at her hip are all distinct. Both fighters are fully framed with crisp matte folds on white and navy. At the top of the scene, Bob’s strike is a bare open palm with exposed fingers and wrist. The padded High strike specified in the brief is missing.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-022--5a7a534d4c3a-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-023--04feea86efeb",
+      "result": "hold",
+      "finding": "The matte folded costumes and full silhouettes read on both backgrounds. The wedge and single notched blank ticket are distinct beside Bob’s braced shoe. At the ankle contact, Bob’s curled fingers hook over Alice’s ankle and his forearm ends above it. The pose reads as a hand catch, so the authored low forearm jam is missing.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-023--04feea86efeb-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-024--1be056d9144c",
+      "result": "pass",
+      "finding": "Alice kneels close to the hinged screen, grips its top rail, and holds the small flap down over a shallow tray with exactly two blank forms. Her shin shows beside the left panel as Bob’s low kick meets the right panel at a cluster of crisp paper accents. The screen feet and both fighters stay within the frame. Matte paper layers and localized grounding shadows read on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-024--1be056d9144c-light.png"
+      ]
+    }
+  ]
+}

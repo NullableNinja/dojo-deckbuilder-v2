@@ -1,0 +1,77 @@
+[
+  {
+    "catalogId": "DDB-GEA-PPR-002",
+    "verdict": "retain",
+    "reason": "Sorting the hand before clipping on a follow-up bonus fits the Binder Clip. The sidecar draws two before asking the player to discard from the full hand, then separately rewards opening Hits.",
+    "playChoicesAndCounterplay": "Equip to replace the least useful card in hand. The opponent can Block the opener to shut off the recurring +1.",
+    "funAssessment": "The discard is a quick, worthwhile choice and the rider gives the Gear a purpose after installation."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-001",
+    "verdict": "retain",
+    "reason": "Collating the top three for an Attack and loading it with Power fits the Kata. The program matches the reveal, optional take, no reshuffle, bottom order and shared limit.",
+    "playChoicesAndCounterplay": "Choose an Attack appropriate to the available lanes or decline a poor find. The reveal gives the opponent a concrete clue about the follow-up.",
+    "funAssessment": "A satisfying way to turn selection into action. On a miss, the +2 can still salvage an Attack already in hand."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-002",
+    "verdict": "retain",
+    "reason": "Permanent removal is a good exit interview. The approved destroyJunk operation is optional, restricted to the hand and carries no bonus Focus payout.",
+    "playChoicesAndCounterplay": "Buy early enough to benefit from thinner cycles, or prioritize immediate tempo. Destroying a Junk can also cost the opportunity to use its normal disposal payoff.",
+    "funAssessment": "A small, tangible improvement to later draws. Without Junk in hand it can feel like the paperwork it depicts."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-003",
+    "verdict": "retain",
+    "reason": "Finding an opening in a creased opponent fits the drill. The ability and sidecar check Crumpled on play before any strike can consume it, then give both rewards under the shared limit.",
+    "playChoicesAndCounterplay": "Play it after seeding Crumpled and before cashing the stacks in. The opponent can prevent the setup Hit where applicable, or commit enough Guard and Barrier against the boosted strike.",
+    "funAssessment": "A satisfying setup-and-payoff sequence with a real ordering decision."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-004",
+    "verdict": "retain",
+    "reason": "The hearing redirects the budget in both directions. Print and program give Denied then 2 bonus Focus, with one shared activation per turn.",
+    "playChoicesAndCounterplay": "Use the rebate to fund a purchase and time Denied for the opponent's economy turn. They can route around it with bonus Focus or spend it on a low-priority gain.",
+    "funAssessment": "A useful tempo play with visible consequences for both sides. Reapplying into an existing Denied wastes that half of the effect."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-005",
+    "verdict": "retain",
+    "reason": "The lunch break offers a fitting choice between recovery and preparation. Both branches are legal, chosen on play and share the same renewable limit.",
+    "playChoicesAndCounterplay": "Heal if survival matters more than pressure, or prepare an Attack that can force damage through. The opponent can answer the Power branch with a matching Defense.",
+    "funAssessment": "A fast choice with two credible modes across different HP and hand states."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-006",
+    "verdict": "retain",
+    "reason": "The sidestep sends you forward and leaves the spill behind. The program gives self Rush Order and opposing Wet Floor in the printed order under one turn limit.",
+    "playChoicesAndCounterplay": "Play when the Rush Order draw can queue and a follow-up can exploit lower Character DEF. The opponent can cleanse Wet Floor or lean on Armor, Guard and Barrier.",
+    "funAssessment": "The immediate setup and delayed draw make both sides of the spill matter. Speed changes leave established initiative and Tempo alone."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-007",
+    "verdict": "retain",
+    "reason": "Bellows fan Scorch and prepare a stronger blow. The two nonrenewable effects match the program, with no per-turn limit.",
+    "playChoicesAndCounterplay": "Apply Scorch before Honor and follow with a prepared Attack if available. The opponent can cleanse the burn and defend against the strike separately.",
+    "funAssessment": "A punchy common with two visible rewards.",
+    "balanceHypothesis": "Multiple copies may turn a modest burn into a large two-Honor threat through shared-counter refreshes."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-008",
+    "verdict": "retain",
+    "reason": "The printer-jam gag pays off an existing paper injury. The program checks opposing Paper Cut on play and draws two under the catalog-shared limit.",
+    "playChoicesAndCounterplay": "Pair it with reliable Paper Cut setters. The opponent can prevent Hit-based application or clear the last stack before the Kata is played.",
+    "funAssessment": "A gratifying refill in its deck and an obvious miss outside it.",
+    "balanceHypothesis": "Cheap unconditional Paper Cut elsewhere in the pool could make the nominal gate routine and turn this into a premium draw engine."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-009",
+    "verdict": "clarify",
+    "reason": "Hearing a slip is a fitting signal to act. The sidecar limits only the conditional draw, while a detached 'Once per turn' can be read as limiting both lines.",
+    "playChoicesAndCounterplay": "Prepare an Attack with any copy and time the draw for a Wet Floor window. The opponent can remove Wet Floor or defend against the boosted opener.",
+    "funAssessment": "A modest baseline keeps the specialist payoff playable. Clear limit placement helps when two copies appear together.",
+    "proposedReplacement": {
+      "rules": "As you play this, your next Attack this turn gets +1 Power on its first strike. Once per turn, as you play this, if the opponent has Wet Floor, draw 1 card."
+    }
+  }
+]

@@ -1,0 +1,386 @@
+[
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/alice--knee-strike-v1.png",
+    "rawSha256": "3fe467175f4b347a8f54b535c3d4d3d2c79e7d91b9a87e5e1e669660a93fd70f",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        33,
+        0,
+        1410,
+        1086
+      ],
+      "visibleAlphaBounds": [
+        491,
+        6,
+        953,
+        1077
+      ],
+      "zeroAlphaPixels": 1344325,
+      "partialAlphaPixels": 227666,
+      "edgeMaxAlpha": {
+        "top": 3,
+        "bottom": 1,
+        "left": 0,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--knee-strike-raised-knee-ankle--3fe467175f4b-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--knee-strike-raised-knee-ankle--3fe467175f4b-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--knee-strike-raised-knee-ankle--3fe467175f4b-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      550,
+      460,
+      975,
+      850
+    ],
+    "renderedAt": "2026-12-07T23:49:35.757082+00:00"
+  },
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/bob--knee-strike-v1.png",
+    "rawSha256": "95569fd7407399c05e4866eef05a5fdbdbc29c0b3a4d8eba871cbbab6641a627",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        57,
+        0,
+        1396,
+        1072
+      ],
+      "visibleAlphaBounds": [
+        378,
+        11,
+        1015,
+        1070
+      ],
+      "zeroAlphaPixels": 1225364,
+      "partialAlphaPixels": 346047,
+      "edgeMaxAlpha": {
+        "top": 1,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--knee-strike-raised-knee-ankle--95569fd74073-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--knee-strike-raised-knee-ankle--95569fd74073-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--knee-strike-raised-knee-ankle--95569fd74073-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      530,
+      430,
+      1035,
+      825
+    ],
+    "renderedAt": "2026-12-07T23:49:37.484066+00:00"
+  },
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/form--palm-heel-high-v1.png",
+    "rawSha256": "53fb0088ec8d271b2f6fcd4aa4c530c46b1972506ebd51aa7ac0a35d87621a52",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        33,
+        32,
+        1404,
+        1053
+      ],
+      "visibleAlphaBounds": [
+        399,
+        36,
+        1068,
+        1044
+      ],
+      "zeroAlphaPixels": 1306088,
+      "partialAlphaPixels": 265876,
+      "edgeMaxAlpha": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--palm-heel-high-wrist-elbows--53fb0088ec8d-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--palm-heel-high-wrist-elbows--53fb0088ec8d-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--palm-heel-high-wrist-elbows--53fb0088ec8d-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      405,
+      80,
+      1090,
+      565
+    ],
+    "renderedAt": "2026-12-07T23:49:39.184957+00:00"
+  },
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/form--elbow-horizontal-v1.png",
+    "rawSha256": "c10de594bf41531e0d2859f4c307ba68aaf8395dea32a1b88c6c390cded2c4ea",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        29,
+        0,
+        1420,
+        1072
+      ],
+      "visibleAlphaBounds": [
+        384,
+        11,
+        1015,
+        1060
+      ],
+      "zeroAlphaPixels": 1311326,
+      "partialAlphaPixels": 260782,
+      "edgeMaxAlpha": {
+        "top": 1,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--elbow-horizontal-elbow-and-guard--c10de594bf41-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--elbow-horizontal-elbow-and-guard--c10de594bf41-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--elbow-horizontal-elbow-and-guard--c10de594bf41-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      480,
+      195,
+      1035,
+      505
+    ],
+    "renderedAt": "2026-12-07T23:49:39.938912+00:00"
+  },
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/form--knee-strike-v1.png",
+    "rawSha256": "2231757227f53328faf6e0c3fa9c825cbef68b4e5f4a11950671e04166c68676",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        33,
+        0,
+        1225,
+        1068
+      ],
+      "visibleAlphaBounds": [
+        467,
+        4,
+        944,
+        1061
+      ],
+      "zeroAlphaPixels": 1359580,
+      "partialAlphaPixels": 211653,
+      "edgeMaxAlpha": {
+        "top": 7,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--knee-strike-guard-knee-ankle--2231757227f5-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--knee-strike-guard-knee-ankle--2231757227f5-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--knee-strike-guard-knee-ankle--2231757227f5-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      450,
+      205,
+      970,
+      825
+    ],
+    "renderedAt": "2026-12-07T23:49:41.630409+00:00"
+  },
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/dummy--torsion-quarter-v1.png",
+    "rawSha256": "dd7bde1b3995348bc3fdb0db892bbe4d8ff34319ef5d9fbb1447d16689915f9b",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        19,
+        1418,
+        1086
+      ],
+      "visibleAlphaBounds": [
+        499,
+        25,
+        902,
+        1076
+      ],
+      "zeroAlphaPixels": 1336592,
+      "partialAlphaPixels": 235424,
+      "edgeMaxAlpha": {
+        "top": 0,
+        "bottom": 1,
+        "left": 1,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--torsion-quarter-head-folds-clips--dd7bde1b3995-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--torsion-quarter-head-folds-clips--dd7bde1b3995-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--torsion-quarter-head-folds-clips--dd7bde1b3995-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      520,
+      15,
+      885,
+      760
+    ],
+    "renderedAt": "2026-12-07T23:49:43.591839+00:00"
+  },
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/dummy--accordion-extended-v1.png",
+    "rawSha256": "8fb741bd02d50e071fd4ea92d166f9c5a511d6c4850cc3430da43232d3a28133",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1394,
+        1086
+      ],
+      "visibleAlphaBounds": [
+        497,
+        10,
+        904,
+        1077
+      ],
+      "zeroAlphaPixels": 1286400,
+      "partialAlphaPixels": 285289,
+      "edgeMaxAlpha": {
+        "top": 1,
+        "bottom": 1,
+        "left": 1,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--accordion-extended-head-folds-clips--8fb741bd02d5-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--accordion-extended-head-folds-clips--8fb741bd02d5-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--accordion-extended-head-folds-clips--8fb741bd02d5-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      510,
+      5,
+      915,
+      810
+    ],
+    "renderedAt": "2026-12-07T23:49:47.984057+00:00"
+  },
+  {
+    "file": "redesign/art-production/forge-poses-25/raw/dummy--lateral-shear-v1.png",
+    "rawSha256": "ec23a876226bff737abc6a7c3e559db1c7e9d78c20783790c8e8737a212f2e1b",
+    "technical": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        21,
+        1374,
+        1086
+      ],
+      "visibleAlphaBounds": [
+        379,
+        32,
+        904,
+        1077
+      ],
+      "zeroAlphaPixels": 1278495,
+      "partialAlphaPixels": 293448,
+      "edgeMaxAlpha": {
+        "top": 0,
+        "bottom": 1,
+        "left": 1,
+        "right": 0
+      }
+    },
+    "proofs": {
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--lateral-shear-head-folds-clips--ec23a876226b-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--lateral-shear-head-folds-clips--ec23a876226b-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--lateral-shear-head-folds-clips--ec23a876226b-detail-pair.png"
+    },
+    "registration": null,
+    "crop": [
+      370,
+      20,
+      900,
+      770
+    ],
+    "renderedAt": "2026-12-07T23:49:50.619326+00:00"
+  }
+]

@@ -1,0 +1,127 @@
+{
+  "id": "ILL-FORM--hammerfist-down",
+  "actorId": "ILL-FORM",
+  "actor": "form",
+  "poseId": "hammerfist-down",
+  "name": "Descending hammerfist",
+  "pilot": false,
+  "file": "redesign/art-production/forge-poses-25/raw/form--hammerfist-down-v1.png",
+  "filename": "form--hammerfist-down-v1.png",
+  "version": 1,
+  "rawSha256": "fa1da19d1388ba5f72be098f9ee7049a17e38d16e17f51322ce36fe8fdb936a8",
+  "sidecar": "redesign/art-production/forge-poses-25/raw/form--hammerfist-down-v1.json",
+  "sidecarSha256": "02114469e9eb33a647f3c1d8acac2b99234126aa6f405b2b4170793d1f15c076",
+  "proofs": {
+    "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1--fa1da19d1388-canvas-light.png",
+    "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1--fa1da19d1388-canvas-dark.png",
+    "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1--fa1da19d1388-canvas-pair.png"
+  },
+  "detailProofs": [
+    {
+      "sourceCrop": [
+        333,
+        33,
+        1046,
+        662
+      ],
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1-upper--fa1da19d1388-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1-upper--fa1da19d1388-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1-upper--fa1da19d1388-detail-pair.png"
+    },
+    {
+      "sourceCrop": [
+        333,
+        442,
+        1046,
+        1072
+      ],
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1-lower--fa1da19d1388-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1-lower--fa1da19d1388-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1-lower--fa1da19d1388-detail-pair.png"
+    }
+  ],
+  "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1--fa1da19d1388-comparison.png",
+  "existingComparisons": [
+    {
+      "file": "app/assets/forge/actors/form/uppercut.png",
+      "rawSha256": "b66942de9de7a63a16e9af5ba497ca90efcee7a4caafd0dfab2711b7a41437a0"
+    },
+    {
+      "file": "app/assets/forge/actors/form/block-high.png",
+      "rawSha256": "9e7dfaaae254abe458697cb102908207796345d87ae499249c7a8d5ceab6006d"
+    },
+    {
+      "file": "app/assets/forge/actors/form/block-low.png",
+      "rawSha256": "bdb299582eef52e2964e2377e2e86cf24307f6df3e0a3ce714534ce5c925c12d"
+    },
+    {
+      "file": "app/assets/forge/actors/form/ready.png",
+      "rawSha256": "c91907fa63dba1fe45e50447e5ac535d2a229a19aca15db1d8ac45996e092a45"
+    },
+    {
+      "file": "redesign/art-production/forge-poses-25/raw/form--elbow-horizontal-v1.png",
+      "rawSha256": "c10de594bf41531e0d2859f4c307ba68aaf8395dea32a1b88c6c390cded2c4ea"
+    }
+  ],
+  "identityReferences": [
+    {
+      "actor": "form",
+      "file": "app/assets/forge/actors/form/ready.png",
+      "rawSha256": "c91907fa63dba1fe45e50447e5ac535d2a229a19aca15db1d8ac45996e092a45",
+      "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+    }
+  ],
+  "technicalEvidence": {
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBounds": [
+      33,
+      37,
+      1420,
+      1064
+    ],
+    "visibleAlphaBounds": [
+      349,
+      49,
+      1030,
+      1056
+    ],
+    "zeroAlphaPixels": 1280838,
+    "partialAlphaPixels": 291128,
+    "edgeMaxAlpha": {
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0
+    }
+  },
+  "registration": {
+    "canvas": [
+      1536,
+      1152
+    ],
+    "scale": 1,
+    "offset": [
+      44,
+      33
+    ],
+    "visibleAlphaBounds": [
+      393,
+      82,
+      1074,
+      1089
+    ],
+    "bottomCenterAnchor": {
+      "x": 0.477539,
+      "y": 0.945312
+    },
+    "productionExport": false
+  }
+}

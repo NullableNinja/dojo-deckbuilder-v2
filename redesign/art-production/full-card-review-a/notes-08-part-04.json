@@ -1,0 +1,187 @@
+[
+  {
+    "catalogId": "DDB-KAT-CORE-010",
+    "verdict": "retain",
+    "reason": "Shredding Junk and wiping an Ink Blot fit the desk-cleaning theme. The sidecar makes discard-zone destruction optional and follows it with the independent cleanse.",
+    "playChoicesAndCounterplay": "Use it before Honor if the Ink Blot matters, or wait until a Junk is in discard to get both benefits. An opponent can build multiple stacks or apply more after the cleanup.",
+    "funAssessment": "The two small chores combine into a satisfying cleanup when they line up. Four Focus is a substantial acquisition for a narrow answer."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-011",
+    "verdict": "remake",
+    "reason": "A nearly empty till suggests a late-turn payoff. This costs the same as The Patient In-Tray, which gives the same Rush Order plus prepared Power at a looser hand threshold. One bonus Focus gives the tighter gate a distinct economy role.",
+    "playChoicesAndCounterplay": "Sequence down to one or zero other cards before closing the till. The opponent can pressure you to spend cards on defense and can remove Rush Order before its queued draw. Denied leaves the bonus Focus intact.",
+    "funAssessment": "A clean end-of-turn decision between cashing out now and keeping cards available.",
+    "proposedReplacement": {
+      "cost": 3,
+      "tags": [
+        "Kata",
+        "Rush Order",
+        "Focus"
+      ],
+      "archetypes": [
+        "Low-Hand Combo",
+        "Economy"
+      ],
+      "rules": "As you play this, if you have 1 or fewer other cards in hand, gain 1 Rush Order, then gain 1 Focus. Once per turn.",
+      "abilities": [
+        {
+          "when": "onPlay",
+          "if": [
+            {
+              "is": "handSizeAtMost",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "verb": "applyStatus",
+              "amount": 1,
+              "target": "self",
+              "status": "Rush Order"
+            },
+            {
+              "verb": "gainFocus",
+              "amount": 1,
+              "target": "self"
+            }
+          ],
+          "limit": "oncePerTurn"
+        }
+      ],
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onPlay",
+          "conditions": [
+            {
+              "kind": "handSizeAtDeclaration",
+              "value": 1,
+              "operator": "<="
+            }
+          ],
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "self",
+              "amount": 1,
+              "status": "Rush Order"
+            },
+            {
+              "action": "gainFocus",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "costCheck": {
+        "base": 1,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 0.8,
+            "total": 1.6
+          }
+        ],
+        "total": 2.6,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+        "printedAcquisitionCost": 3
+      },
+      "decision": "Close the till with at most one other card left to book a Rush Order and collect 1 bonus Focus.",
+      "weakness": "An existing Rush Order whose draw was consumed does not queue another draw.",
+      "fullRail": [
+        {
+          "label": "Gain",
+          "value": "Rush Order",
+          "role": "utility"
+        },
+        {
+          "label": "Effect",
+          "value": "1 Focus",
+          "role": "utility"
+        }
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-012",
+    "verdict": "retain",
+    "reason": "The errand list pairs a small budget gain with the licensed elbow. Both effects match the program and share one activation per turn.",
+    "playChoicesAndCounterplay": "Time the Kata before a useful swing and a purchase threshold. The opponent can save Guard or Barrier for the prepared Attack.",
+    "funAssessment": "A low-friction economy common. Each half is small enough that getting both matters."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-013",
+    "verdict": "clarify",
+    "reason": "Folding cards into coupons fits the economy theme. The program runs gainFocus after the discard step without testing whether cards were discarded. 'Then' can read like a payment requirement.",
+    "playChoicesAndCounterplay": "Play expendable cards first or discard cards whose current value is lower than 2 Focus. The opponent can exploit a thinner hand on the following turn.",
+    "funAssessment": "The good decision is when to empty your hand or give up cards for an early purchase. The fallback must be stated so it does not feel like a loophole.",
+    "proposedReplacement": {
+      "rules": "As you play this, discard 2 cards if able. Then gain 2 Focus regardless of how many cards you discarded. Once per turn.",
+      "weakness": "Discarding is mandatory when able and grants no Bad Habit Focus. The 2 bonus Focus is granted even if you cannot discard.",
+      "pricingException": "The mandatory discard is provisionally priced at 0 Focus. It gives no discount to the independent gain of 2 Focus."
+    },
+    "verificationNeeded": "Check the shared ifAble discard with exactly one other card in hand and confirm that gainFocus resolves regardless."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-014",
+    "verdict": "retain",
+    "reason": "An oxygen circular answering fire or restoring HP suits the flavor. The choice is made on play, both branches use shared effects, and the heal makes the choice renewable under R3.",
+    "playChoicesAndCounterplay": "Compare the Scorch damage still pending with how much of the 3 HP can be recovered now. The opponent can reapply Scorch or vary their pressure.",
+    "funAssessment": "A good defensive decision because the right answer changes with both HP and remaining Honor ticks."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-015",
+    "verdict": "retain",
+    "reason": "The upward career gag fits the immediate draw, future draw and lift to the next Attack. The program matches all three effects, legal for Rare, under a single turn limit.",
+    "playChoicesAndCounterplay": "Use it before an Attack and when Rush Order can queue. The opponent can defend the boosted strike and remove Rush Order if they have an answer.",
+    "funAssessment": "A substantial, readable Rare. Some of the payoff is deferred, so it creates a follow-up turn as well as an immediate play.",
+    "balanceHypothesis": "Watch whether the immediate card plus queued draw makes this a default purchase across archetypes at 4 Focus."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-016",
+    "verdict": "retain",
+    "reason": "The unarmed expense joke matches the freeHands check and Focus saving. The program requires two free Hands and puts +3 only on the next Attack's first strike.",
+    "playChoicesAndCounterplay": "Forego occupied Hands for a large burst and time it for an Attack that can get through. The opponent can hold a matching Defense or Barrier for the expected spike.",
+    "funAssessment": "A real reason to pursue a weapon-free build. The first-strike restriction keeps repeated strikes from multiplying its headline bonus.",
+    "verificationNeeded": "Verify whether one-Hand Gear occupies Hands for the shared freeHands predicate, and make that interaction consistent with the inventory rail."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-017",
+    "verdict": "retain",
+    "reason": "An assembly diagram exposing weak points fits Equipment-enabled setup. The equipmentCount condition gates both effects and the program removes Barrier before the next strike consumes it.",
+    "playChoicesAndCounterplay": "Equip first and use it ahead of a strong Attack, ideally while Barrier is present. The opponent can defend with Guard or Armor even after Barrier is stripped.",
+    "funAssessment": "Useful setup with a situational extra reward. It remains playable with Equipment when the opponent has no Barrier.",
+    "verificationNeeded": "Confirm that equipmentCount counts equipped permanent items and excludes a one-shot item being resolved."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-018",
+    "verdict": "retain",
+    "reason": "Sharp evidence and a prepared stance fit Paper Cut plus next-strike Power. Both effects match print and neither needs a renewable limit.",
+    "playChoicesAndCounterplay": "Use it before a likely follow-up or to make a threatened Reversal cost HP. The opponent can accept that cost, choose a Defense instead or cleanse the cut.",
+    "funAssessment": "Two small, readable consequences make it a useful common without demanding a long setup."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-019",
+    "verdict": "clarify",
+    "reason": "The slow training video is a good hand-cycling joke. The supplied weakness says the gate counts other cards, and the program lets the player choose the discard from their hand after drawing.",
+    "playChoicesAndCounterplay": "Spend cards before playing it, then retain the best hand for your next exchange. Opponents can pressure you to commit useful cards before you reach the gate.",
+    "funAssessment": "A tidy catch-up play with a worthwhile discard choice. Explicit hand counting avoids awkward declaration disputes.",
+    "proposedReplacement": {
+      "rules": "As you play this, if you have 2 or fewer other cards in hand, draw 2 cards, then discard 1 card of your choice from your hand if able. Once per turn.",
+      "pricingException": "Price the two drawn cards at the current rate and assign the mandatory discard a provisional 0 Focus adjustment."
+    }
+  }
+]

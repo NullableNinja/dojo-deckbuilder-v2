@@ -1,0 +1,56 @@
+[
+  {
+    "n": 451,
+    "proposalId": "B10-012",
+    "kind": "text-clarification",
+    "reason": "Make the sequencing cost and the same-player, same-Yell exit count explicit.",
+    "proposedDecision": "Keep the existing program. Clarify which Attack can gain Flow and count Attack cards for exit.",
+    "fields": {
+      "rules": "Ongoing: During each player's Yell, their first Attack here gains Flow if they legally Equipped Equipment or used a Consumable earlier that turn. If they make that first Attack before doing either, they miss this benefit for the turn. Scene Change: After one player resolves their third Attack card here during the same Yell."
+    },
+    "costArithmetic": "Location with no printed Focus price. No price change. The operation has no Focus cost and still obeys the first Flow draw per turn.",
+    "runtimeEvidence": "The passive self grantFlow uses eventAttack, firstOpportunity with ownYell and consumption before additional eligibility checks, and the earlier setup predicate. The source afterAttack counter uses player+currentYell+sceneEntry, eventId deduplication and threshold 3.",
+    "remainingQuestions": "Verify actual declaration and afterAttack emission, repeated strikes, and the existing Flow draw limit."
+  },
+  {
+    "n": 452,
+    "proposalId": "B10-013",
+    "kind": "text-clarification",
+    "reason": "State the own-turn shipping window and separate it from the shared purchase clock.",
+    "proposedDecision": "Keep the existing program and describe the surcharge after refill, including a purchase that would end the scene.",
+    "fields": {
+      "rules": "Ongoing: After resolving their first Market purchase here on their own turn and refilling its slot, a player may pay 1 Focus to move that exact card from their discard pile to the top of their deck. Scene Change: After the second Market purchase here across all players, finish any shipping choice, then change the scene.",
+      "ruling": "A player who declines or cannot pay for shipping on their first purchase here cannot use shipping on a later purchase that turn. The purchased card must be in their discard pile to use shipping."
+    },
+    "costArithmetic": "Location with no printed Focus price. No price change. Optional shipping remains 1 Focus in addition to the purchase price.",
+    "runtimeEvidence": "The passive self handler requires ownTurn, uses afterPurchaseAndRefillBeforeExit and preflights exactInstance eventPurchasedCard in personalDiscard. The passive source purchase counter is shared across players and requests exit at 2.",
+    "remainingQuestions": "Verify shipping preflight and completion order on the second purchase, including an empty Market refill deck and purchases that do not land in discard."
+  },
+  {
+    "n": 456,
+    "proposalId": "B10-017",
+    "kind": "text-clarification",
+    "reason": "The printed recovery clock hides the explicit full-HP count and the bound heal's ability to survive scene exit.",
+    "proposedDecision": "Keep the existing program. Make the timing, cap and scene-count exception visible.",
+    "fields": {
+      "rules": "Ongoing: Once during their Yell, immediately before committing a legal Consumable use, a player may discard 1 Attack from hand. After that Consumable resolves, a conscious active or benched fighter they control recovers 2 HP, up to Max HP, even if this Location has left. Scene Change: After this effect resolves for the second time during the same visit. Count it even if the chosen fighter was already at Max HP.",
+      "ruling": "If the Consumable use does not resolve, the recovery does not occur. If its recovery resolves after the original scene entry has ended, it does not count toward a scene change."
+    },
+    "costArithmetic": "Location with no printed Focus price. No price change. The optional use still costs 1 Attack from hand and recovers up to 2 HP.",
+    "runtimeEvidence": "The passive self payment checks consumableLegallyPreflighted at consumableUseCommit. afterBoundAction binds eventConsumableUse, requires resolution and survives scene exit. The self heal chooses ownConsciousActiveOrBench and caps at Max HP. The source countIfSourceEntryCurrent uses threshold 2 and countEvenIfAlreadyAtMaxHP.",
+    "remainingQuestions": "Verify the recovery target's selection and legality when the roster changes before resolution, and test binding behavior on scene exit and return."
+  },
+  {
+    "n": 458,
+    "proposalId": "B10-019",
+    "kind": "text-clarification",
+    "reason": "Distinguish the first Defense opportunity from the first uncovered Defense and explain which Blocks advance the scene.",
+    "proposedDecision": "Keep the existing program. Add a ruling that makes the two separate checks concrete.",
+    "fields": {
+      "ruling": "If your first Defense here this round is played against a zone covered by Armor on your active fighter, it gets no bonus. A later Defense does not get the bonus that round. Every strike Blocked here advances the Scene Change count, including a Block made without playing a Defense card."
+    },
+    "costArithmetic": "Location with no printed Focus price. No price change. The first eligible played Defense still gains +2 Guard.",
+    "runtimeEvidence": "The passive self modifyGuard applies to eventPlayedDefense on a defense event, consumes firstOpportunity before testing activeHasArmorCoveringIncomingZone, and applies at afterCostsBeforeDefenseEffects. The passive source counter listens to block with no played-Defense predicate and uses threshold 3.",
+    "remainingQuestions": "Verify the coverage snapshot and Block publication for Armor, Barrier and Boss combat, including multi-strike attacks."
+  }
+]

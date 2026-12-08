@@ -1,0 +1,131 @@
+{
+  "id": "ILL-DUMMY--uniform-squash",
+  "actorId": "ILL-DUMMY",
+  "actor": "dummy",
+  "poseId": "uniform-squash",
+  "name": "Uniform accordion squash",
+  "pilot": false,
+  "file": "redesign/art-production/forge-poses-25/raw/dummy--uniform-squash-v1.png",
+  "filename": "dummy--uniform-squash-v1.png",
+  "version": 1,
+  "rawSha256": "87e72cf2ac8f9dc7ddf9c82583c3fd6edcc35d0ae9677de6e7f726dad58fc652",
+  "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--uniform-squash-v1.json",
+  "sidecarSha256": "71cf03dfd0276e225f308ba172196ac6becb86227352f5d4507d9f998fa591db",
+  "proofs": {
+    "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1--87e72cf2ac8f-canvas-light.png",
+    "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1--87e72cf2ac8f-canvas-dark.png",
+    "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1--87e72cf2ac8f-canvas-pair.png"
+  },
+  "detailProofs": [
+    {
+      "sourceCrop": [
+        477,
+        252,
+        928,
+        779
+      ],
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1-upper--87e72cf2ac8f-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1-upper--87e72cf2ac8f-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1-upper--87e72cf2ac8f-detail-pair.png"
+    },
+    {
+      "sourceCrop": [
+        477,
+        559,
+        928,
+        1086
+      ],
+      "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1-lower--87e72cf2ac8f-detail-light.png",
+      "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1-lower--87e72cf2ac8f-detail-dark.png",
+      "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1-lower--87e72cf2ac8f-detail-pair.png"
+    }
+  ],
+  "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1--87e72cf2ac8f-comparison.png",
+  "existingComparisons": [
+    {
+      "file": "app/assets/forge/actors/dummy/crumpled.png",
+      "rawSha256": "e64f8c49c8c2ebef475ed2bfd14c9223e16bb002addc1d4dda9f5abea32c6515"
+    },
+    {
+      "file": "app/assets/forge/actors/dummy/block-mid.png",
+      "rawSha256": "f914a0c998ca7463193cbe3e02ee2fd3ee925522b3121e619082d4e041a59033"
+    },
+    {
+      "file": "app/assets/forge/actors/dummy/hit-low.png",
+      "rawSha256": "58f1319676e91401a509491ad45ae931dc1fc10f3715145753d22350c464c2ca"
+    },
+    {
+      "file": "app/assets/forge/actors/dummy/block-high.png",
+      "rawSha256": "63fd6b6b4ac26cca5406e7e8e5aed104bf9b42f5499fd371e46c3f000234de83"
+    },
+    {
+      "file": "app/assets/forge/actors/dummy/ready.png",
+      "rawSha256": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5"
+    },
+    {
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--torsion-quarter-v1.png",
+      "rawSha256": "dd7bde1b3995348bc3fdb0db892bbe4d8ff34319ef5d9fbb1447d16689915f9b"
+    }
+  ],
+  "identityReferences": [
+    {
+      "actor": "dummy",
+      "file": "app/assets/forge/actors/dummy/ready.png",
+      "rawSha256": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+      "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+    }
+  ],
+  "technicalEvidence": {
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBounds": [
+      43,
+      166,
+      992,
+      1086
+    ],
+    "visibleAlphaBounds": [
+      493,
+      268,
+      912,
+      1077
+    ],
+    "zeroAlphaPixels": 1373676,
+    "partialAlphaPixels": 198499,
+    "edgeMaxAlpha": {
+      "top": 0,
+      "bottom": 1,
+      "left": 0,
+      "right": 0
+    }
+  },
+  "registration": {
+    "canvas": [
+      1536,
+      1152
+    ],
+    "scale": 1,
+    "offset": [
+      44,
+      33
+    ],
+    "visibleAlphaBounds": [
+      537,
+      301,
+      956,
+      1110
+    ],
+    "bottomCenterAnchor": {
+      "x": 0.486003,
+      "y": 0.963542
+    },
+    "productionExport": false
+  }
+}

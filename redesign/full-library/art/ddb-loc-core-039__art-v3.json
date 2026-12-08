@@ -1,0 +1,53 @@
+{
+  "catalogId": "DDB-LOC-CORE-039",
+  "version": 3,
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252e2-1b66-7480-803b-a49d355fea68\\exec-8a6c3967-7640-49cc-87cb-952c7aa1fb2b.png",
+  "editTarget": "redesign/full-library/art/ddb-loc-core-039__art-v2.png",
+  "reviewerRequestSource": "redesign/art-production/reviews/producer01-other-loc-01/results.json",
+  "references": [
+    "redesign/full-library/art/ddb-loc-core-039__art-v2.png"
+  ],
+  "prompt": "Use case: precise-object-edit. Image 1 is the edit target for the standalone Policy Reference Library card illustration. Preserve the current Paper-Fu cutaway geometry, ivory U-shaped shelving with blank spines, both rust ladders, teal rug, three-shelf sorting desk on the right and brass consultation slot centered between desk and cradle. Change only the single open book on top of the left foreground index cradle. Replace it with TWO distinct small closed blank bound index books tilted toward the viewer side by side on that same stand. Both separate objects must be countable instantly, divided by a thin dark physical gap, each with its own blank cover, real spine and visible stacked ivory page block. Make one muted teal and the other warm ivory for easy distinction, coordinated with the existing palette. Keep them on the existing angled cradle and inside its edges. Preserve complete room outline, proportions, matte angular cut cardstock/felt, crisp shadows and clean transparent exterior. Return a landscape PNG, real alpha around the diorama, no extra stage, added objects, letters, symbols, text, people, UI or frame.",
+  "technical": {
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "fullyTransparentPixels": 748260,
+    "alphaBoundsAbove8": [
+      85,
+      237,
+      1352,
+      936
+    ],
+    "alphaBoundsAbove32": [
+      87,
+      238,
+      1352,
+      936
+    ]
+  },
+  "file": "ddb-loc-core-039__art-v3.png",
+  "name": "Policy Reference Library",
+  "artBrief": "Cutaway paper office diorama of a policy reference library: a two-volume index cradle faces a three-shelf personal sorting desk, with a tiny brass-colored consultation slot between them. Deep ivory book stacks form a quiet U-shaped enclosure; teal felt runners, rust ladders and heavy shelf shadows. Every spine is blank; no text, people, UI or frame.",
+  "artCastIds": [],
+  "rawSha256": "d06081ce38e18952f13506d9af4b22a69be3470621888d52383b30d37278d2e7",
+  "createdAt": "2026-12-07T23:52:56.096783+00:00",
+  "referenceHashes": {
+    "redesign/full-library/art/ddb-loc-core-039__art-v2.png": "03954c547d59a8bdf5ee988be0c7036395f86d8b90816db441885710caa4cd98"
+  },
+  "editTargetSha256": "03954c547d59a8bdf5ee988be0c7036395f86d8b90816db441885710caa4cd98",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "status": "Generated candidate",
+  "reviewStatus": "Pending independent review",
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-loc-core-039__art-v3-light-dark.png",
+  "proofMethod": "Composite unchanged native PNG RGBA over ivory and navy before scaling the diagnostic."
+}

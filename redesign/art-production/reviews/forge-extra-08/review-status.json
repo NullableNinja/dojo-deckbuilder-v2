@@ -1,0 +1,41 @@
+{
+  "updatedAt": "2026-12-07T23:59:57.897748+00:00",
+  "reviewedVersions": 16,
+  "uniquePoseIds": 16,
+  "pass": 15,
+  "hold": 1,
+  "currentHolds": [
+    {
+      "id": "ILL-BOB--elbow-horizontal",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.png",
+      "rawSha256": "29890cfab3400a4115f0ab44fb93f9cf923ce8bdcc4a271d19ca046f8ce468f2"
+    }
+  ],
+  "pendingSavedCandidates": [
+    {
+      "file": "redesign/art-production/forge-poses-25/raw/alice--backfist-outward-v1.png",
+      "rawSha256": "1e03486645a30fceb3c04669c72e25072485f44ecdbdf3ec3cb4540079f618d2",
+      "result": "pending visual review",
+      "eligibleForExport": false
+    },
+    {
+      "file": "redesign/art-production/forge-poses-25/raw/bob--backfist-outward-v1.png",
+      "rawSha256": "a45e79765cb522b48cb34bffcdb0cdb4b2f441977c609c796bdd3f42debc5617",
+      "result": "pending visual review",
+      "eligibleForExport": false
+    },
+    {
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--upper-zigzag-v1.png",
+      "rawSha256": "a9197bd073dfc4003cf3735f59062803cf895e7b8e7968271cce7b65831fe45d",
+      "result": "pending visual review",
+      "eligibleForExport": false
+    }
+  ],
+  "existing72Count": 72,
+  "existing72Changed": [],
+  "allReviewedRawHashesUnchanged": true,
+  "pilotReport": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+  "additionalReport": "redesign/art-production/reviews/forge-extra-08/additional-verdicts.json",
+  "exportsExecuted": false,
+  "sourceSidecarsOrGlobalMetadataModified": false
+}

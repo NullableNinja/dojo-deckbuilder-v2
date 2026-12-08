@@ -1,0 +1,131 @@
+[
+  {
+    "catalogId": "DDB-CMB-CORE-022",
+    "verdict": "retain",
+    "reason": "Turning a teaching aid into recycling fits the armed-to-improvised transition. The program discards the Weapon with condition preserved, gives a real Improvised Attack +3 on strike one and draws once after full resolution.",
+    "playChoicesAndCounterplay": "Pitch a Weapon whose future contribution you can spare. The opponent can Block the boosted strike, though the completed Attack still draws.",
+    "funAssessment": "The tool-to-technique swap feels decisive, and the replacement card softens the sacrifice without refunding it.",
+    "verificationNeeded": "Check joint preflight against the board after the Weapon leaves. It must contribute neither ATK nor qualifying wear to the Improvised Attack."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-023",
+    "verdict": "retain",
+    "reason": "Shredding serenity for relief lands the joke. The sidecar excludes Ongoing Katas, moves a selected Kata to destroyed, heals up to 4 and draws 2.",
+    "playChoicesAndCounterplay": "Destroy an expendable used lesson or give up an important one when survival demands it. Opponents can capitalize on the lost Kata if the game continues.",
+    "funAssessment": "A permanent sacrifice gives the recovery weight. It feels especially good when an obsolete Kata becomes useful one last time.",
+    "balanceHypothesis": "Because a weak starter Kata makes destruction beneficial, compare the healing and draw against the practical cost of sacrificing the usual target."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-024",
+    "verdict": "retain",
+    "reason": "Feeding a lesson into a casing punch is a clear converter gag. The program mirrors print with a non-Ongoing Kata payment, first-strike Piercing 3 and one draw after the full selected Attack.",
+    "playChoicesAndCounterplay": "Convert a spent Kata or sacrifice one from hand when matching Armor matters. The defender can lean on Guard, Character DEF or Barrier.",
+    "funAssessment": "Using a completed lesson is a satisfying hand trick. Without Armor to pierce, the same turn can feel like spending an ultimate to cycle one card.",
+    "verificationNeeded": "Verify atomic payment with a legal Attack and that a repeated strike neither inherits Piercing nor draws an extra card."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-025",
+    "verdict": "clarify",
+    "reason": "A low-technique harvest rewards commitment to a recognizable lane. The program explicitly excludes printed Any, which players could otherwise read as including Low.",
+    "playChoicesAndCounterplay": "Activate with enough cards left and enough printed Low Attacks to find two. Opponents see the picks and can hold Low coverage.",
+    "funAssessment": "A satisfying specialist search when the reward comes quickly. Revealing two Low Attacks gives the defender useful warning.",
+    "proposedReplacement": {
+      "rules": "Inspect up to 6 cards from the top of your deck without reshuffling. Reveal up to 2 Attacks that explicitly list Low in their printed zone and put them into your hand. A printed zone of Any is ineligible. Put the rest on the bottom of your deck in any order."
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-026",
+    "verdict": "scope-flag",
+    "reason": "The overhead swing after stripping protective sleeves fits the inversion joke. The sidecar requires bindActualRemoved and an amountFormula to pass the actual Barrier removal count into the selected Attack's first strike.",
+    "playChoicesAndCounterplay": "Wait for two stacks to maximize the swing, or take the reliable +2 now. The defender can hold Guard or apply fresh Barrier after the removal.",
+    "funAssessment": "The bonus is easy to understand as the sleeves come off. Removing 2 protection and adding 4 Power on that strike may make Barrier feel like a liability.",
+    "verificationNeeded": "Confirm shared removal-result binding, atomic High Attack preflight and first-strike-only evaluation for zero, one and two removed stacks.",
+    "balanceHypothesis": "At 5 buy Focus, test the full Barrier punish against comparable first-strike ultimates and measure how often it reaches the strike cap."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-027",
+    "verdict": "retain",
+    "reason": "Putting equipped facilities to work makes the waiver a credible burst trade. The program passes inspection for equipment payment and a strike-scoped Power payoff.",
+    "playChoicesAndCounterplay": "Commit one item to solve the zone problem or several for a larger strike. The opponent can cover the final lane and pressure while useful exhaust abilities are unavailable.",
+    "funAssessment": "Variable commitment is a good showpiece. It loses bite when the best items have no reason to stay ready.",
+    "verificationNeeded": "Verify that an illegal Attack spends no readiness or meter, that the bonus reflects successful exhaustions, and that passive contribution and qualifying wear still resolve normally.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-028",
+    "verdict": "scope-flag",
+    "reason": "Putting an implement on the returns counter is a good parry payoff. The program couples a pre-Reversal Weapon move to a normal Reversal and asks a suppressOwnWeaponAttackBonus operation to cover all its strikes.",
+    "playChoicesAndCounterplay": "Parry an armed attacker and pick a Weapon worth returning. The opponent can deny the normal Reversal window, defend the counter or re-equip on a later turn.",
+    "funAssessment": "Turning the aggressor's equipment into a tempo cost is memorable. It depends on three pieces lining up and can be a dead slot against unarmed decks.",
+    "verificationNeeded": "Verify complete preflight before the return, linkage to the actual Parry that enabled Reversal, and suppression of own Weapon ATK and associated contribution wear on every strike.",
+    "runtimeProgramFindings": [
+      "choice operation select from equipped",
+      "moveCards shape",
+      "playPhysicalAttack rider activate choice"
+    ],
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-029",
+    "verdict": "scope-flag",
+    "reason": "Dropping a ballast page before a Dodge counter fits the gravity gag. The program reflects Piercing 2 and Flow but selects and moves ballast before selecting the Kick, while requiring that ballast to differ from the selected Attack.",
+    "playChoicesAndCounterplay": "Use the upgrade when the opponent's matching Armor and your available Flow allowance justify the hand cost. The opponent can deny the qualifying Dodge or defend the counter with Guard.",
+    "funAssessment": "A nimble counter when the setup comes together. Paying a card for Piercing alone can feel small for the meter.",
+    "verificationNeeded": "Verify joint selection of distinct hand cards, actual Dodge-enabled Reversal legality before payment, and Flow draw budget ownership on the opponent's turn.",
+    "runtimeProgramFindings": [
+      "choice operation select from hand",
+      "playPhysicalAttack rider onAttackDeclared grantFlow"
+    ],
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-030",
+    "verdict": "scope-flag",
+    "reason": "The unlisted second Punch fits the agenda joke, but the runtime rejects the printed-strike-count filter and repeat rider. The shared repeat needs to preserve one card play, an explicit strike cap and a stop on KO.",
+    "playChoicesAndCounterplay": "Choose a strong single-strike Punch whose strike riders are worth another chance. The defender can budget separate answers and may save the better one for the +2 follow-up.",
+    "funAssessment": "A readable two-beat showpiece. Showing the follow-up before the first Defense makes both combat choices matter.",
+    "verificationNeeded": "Confirm a supported shared bounded repeat with the single-strike Punch filter before changing the face text.",
+    "runtimeProgramFindings": [
+      "playPhysicalAttack filter printedStrikeCount, printedRepeat, nestedAttackPermission",
+      "playPhysicalAttack rider onAttackDeclared modifyAttackPower",
+      "playPhysicalAttack rider onAttackDeclared repeatStrike"
+    ],
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-031",
+    "verdict": "clarify",
+    "reason": "Turning worry clutter into a small filing wall fits the setting. The program draws one more than the Junk count and gains Barrier equal to the Junk count. Printed 'that many' can point to the cards drawn instead.",
+    "playChoicesAndCounterplay": "Purge one Junk as soon as it matters or hold out for two if the hand can afford it. Opponents can strip Barrier with small strikes or bypass it with direct damage.",
+    "funAssessment": "A satisfying rescue for a clogged hand, with a genuine wait-or-spend choice.",
+    "proposedReplacement": {
+      "rules": "Destroy 1 or 2 Junk cards from your hand. If you destroyed 1, draw 2 cards and gain 1 Barrier. If you destroyed 2, draw 3 cards and gain 2 Barrier."
+    },
+    "verificationNeeded": "The sidecar snapshots selected instances before destruction. Verify that the payment commits atomically or that rewards use the number actually destroyed if a partial payment can occur."
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "reviews": [
+    {
+      "reviewKey": "DDB-KAT-CORE-013--b63f43ce9289",
+      "result": "pass",
+      "finding": "The blank ivory crane reads as folded cardstock through its layered boom, triangular mast creases, and rust pivot seal. A single crumpled sheet sits in the counterweight pocket, and the rust sling loops over the boom and under the slate office chair. The crane feet, sling, and chair casters are fully framed, with clean separation from white and navy and local shadows at the folds and overlaps.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-KAT-CORE-013--b63f43ce9289-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-ATK-CORE-061--4f5f3bd237ca",
+      "result": "hold",
+      "finding": "Alice's dark curly bun and layered ivory, teal, and rust gi match the reference. Her lunge and both fists read coherently, and one punch compresses the accordion torso of the round-eyed, red-strip-mouthed Dummy. Alice, the inbox, and the Dummy are fully framed on white and navy. Both hands are closed into fists while the two blank paper stacks float along the arrow, leaving the authored in-hand envelope cue missing.",
+      "repairCheck": "The navy proof still shows a pale, soft fringe immediately below both flying stacks, extending beyond their crisp paper edges and darker interlayer shadows.",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-ATK-CORE-061--4f5f3bd237ca-light.png",
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-ATK-CORE-061--4f5f3bd237ca-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-CON-PPR-001--0fc1ac37adfb",
+      "result": "hold",
+      "finding": "Two distinct folded charcoal puffs emerge from the cartridge slot and overlap the cream target. The powder marks stay on the target face, and the complete matte paper and felt silhouette reads on white and navy. The foreground beside the cartridge contains three flat angular scraps. The round disk is mounted on the cartridge end, leaving the requested loose ivory cap missing.",
+      "repairCheck": "The teal mat still spans nearly the full frame width beneath the props and foreground scraps. Its outer edge clears on white and navy. The brief calls for a small felt mat, and this footprint remains broad.",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-CON-PPR-001--0fc1ac37adfb-light.png",
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-CON-PPR-001--0fc1ac37adfb-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-CON-PPR-003--6cecd459ee10",
+      "result": "hold",
+      "finding": "Two blank ivory forms layer beneath a brass staple against the manila divider. The round navy seal rests at lower left, and the gray form curls behind the front lip of the charcoal tray at right. The paper edges and local shadows are legible, and all props are fully framed on white and navy. A broad teal felt display slab runs beneath the entire arrangement and nearly fills the lower frame width.",
+      "repairCheck": "The earlier display-stage issue remains. Both native proofs show a clean exterior around the slab and a continuous opaque teal base beneath the divider, seal, and tray.",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-CON-PPR-003--6cecd459ee10-light.png",
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-CON-PPR-003--6cecd459ee10-dark.png"
+      ]
+    }
+  ]
+}

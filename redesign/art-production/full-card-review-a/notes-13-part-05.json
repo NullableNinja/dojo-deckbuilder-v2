@@ -1,0 +1,247 @@
+[
+  {
+    "catalogId": "DDB-CON-CORE-056",
+    "verdict": "retain",
+    "reason": "A cheap Laminate response saves Speed and avoids weakening the first strike, with modest prepared Power even on a clean fighter.",
+    "playChoicesAndCounterplay": "Use when a lost attack or a tear is imminent. Explicit removal gives no tear bonus and still respects the later reapply gate.",
+    "funAssessment": "An inexpensive little tin overcoming a pressed-flat stance is readable."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-057",
+    "verdict": "retain",
+    "reason": "Vitamins combine two HP with a substantial next-strike bonus, giving a different choice from raw heal or pure burst.",
+    "playChoicesAndCounterplay": "Spend when both health and a real Attack are available. A guarded strike wastes some offensive return while the heal remains.",
+    "funAssessment": "A prescribed mix giving two useful outcomes matches the routine."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-059",
+    "verdict": "remake",
+    "reason": "The face calls this an extinguisher while the existing Scorch rider rewards preserving the fire. Letting it extinguish one stack trades a little future burn for the existing draw.",
+    "playChoicesAndCounterplay": "Choose whether to play on a scorched target for the cooling-and-draw exchange, or on a fresher target for Wet Floor alone. The opponent can remove the spill or rely on Armor and Guard.",
+    "funAssessment": "An actual extinguishing action that leaves a slippery hazard completes the joke.",
+    "proposedReplacement": {
+      "rules": "When you use this, give the opponent 1 Wet Floor. If they have at least 1 Scorch, remove 1 Scorch from them, then draw 1 card.",
+      "abilities": [
+        {
+          "when": "onPlay",
+          "do": [
+            {
+              "verb": "applyStatus",
+              "status": "Wet Floor",
+              "amount": 1,
+              "target": "opponent"
+            }
+          ]
+        },
+        {
+          "when": "onPlay",
+          "if": [
+            {
+              "is": "targetHasStatus",
+              "status": "Scorch",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "verb": "removeStatus",
+              "status": "Scorch",
+              "amount": 1,
+              "target": "opponent"
+            },
+            {
+              "verb": "draw",
+              "amount": 1,
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "archetypes": [
+        "Spill Setup",
+        "Scorch Conversion"
+      ],
+      "decision": "Trade one opposing Scorch stack for a card while leaving Wet Floor.",
+      "weakness": "The draw requires existing Scorch and grants the opponent some relief from future burn.",
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onPlay",
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Wet Floor"
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-2",
+          "trigger": "onPlay",
+          "conditions": [
+            {
+              "kind": "hasStatus",
+              "target": "opponent",
+              "status": "Scorch",
+              "amount": 1,
+              "operator": ">="
+            }
+          ],
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "removeStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Scorch"
+            },
+            {
+              "action": "draw",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 0.75
+          },
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 1.2
+          }
+        ],
+        "total": 1.95,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.95 effects = 1.95 -> 2",
+        "printedAcquisitionCost": 2
+      }
+    },
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "redesign/shared-effects/standard.mjs",
+        "engine/effect-program.mjs"
+      ],
+      "validation": "Compiled from the authored abilities. Native program inspection accepts the result and compiler pricing reproduces the printed cost."
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-060",
+    "verdict": "remake",
+    "reason": "The unconditional +2 duplicates and outclasses Sports Drink's gated bonus at the same price. A Wet Floor cleanse and smaller prepared strike fit the bottle's cleanup line.",
+    "playChoicesAndCounterplay": "Use while wet to regain Speed and Character DEF before the attack, or take a basic +1 setup. The target still has normal defense.",
+    "funAssessment": "A clear head and a less troublesome floor become concrete benefits.",
+    "proposedReplacement": {
+      "rules": "When you use this, remove 1 Wet Floor from yourself, then your next Attack this turn gets +1 Power on its first strike.",
+      "abilities": [
+        {
+          "when": "onPlay",
+          "do": [
+            {
+              "verb": "removeStatus",
+              "status": "Wet Floor",
+              "amount": 1,
+              "target": "self"
+            },
+            {
+              "verb": "modifyAttackPower",
+              "amount": 1,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
+            }
+          ]
+        }
+      ],
+      "archetypes": [
+        "Cleanse",
+        "Setup"
+      ],
+      "decision": "Clear Wet Floor without giving up a modest next-strike setup.",
+      "weakness": "The cleanse only affects your own Wet Floor. Unused Power expires at the end of the turn.",
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onPlay",
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "removeStatus",
+              "target": "self",
+              "amount": 1,
+              "status": "Wet Floor"
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
+            }
+          ]
+        }
+      ],
+      "costCheck": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1.1,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 0.825
+          }
+        ],
+        "total": 0.825,
+        "marketEquivalent": 1,
+        "arithmetic": "0 base + 0 stat + 0 zone + 0.825 effects = 0.825 -> 1",
+        "printedAcquisitionCost": 1
+      }
+    },
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "redesign/shared-effects/standard.mjs",
+        "engine/effect-program.mjs"
+      ],
+      "validation": "Compiled from the authored abilities. Native program inspection accepts the result and compiler pricing reproduces the printed cost."
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-061",
+    "verdict": "clarify",
+    "reason": "The vest grants +4 even when the if-able discard cannot be made. Clarify that ordering and watch how often players avoid the cost yet find a later Attack.",
+    "playChoicesAndCounterplay": "Choose the hand discard if able. Expect the next Attack to be obvious pressure and choose a lane that can still get through Guard.",
+    "funAssessment": "Putting on heavy equipment to commit to one strong attack is expressive even with a simple effect.",
+    "proposedReplacement": {
+      "rules": "When you use this, discard 1 card from your hand if able. Your next Attack this turn gets +4 Power on its first strike even if you could not discard."
+    },
+    "balanceHypothesis": "Track +4 follow-up frequency after an empty-hand use, including draw or recovery that follows."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-062",
+    "verdict": "retain",
+    "reason": "Removing two Barrier and adding one Crumpled is a balanced anti-tank setup distinct from stripping a full cap without applying other pressure.",
+    "playChoicesAndCounterplay": "Use just before an attack with positive pre-Barrier damage. The target can still Block or remove Crumpled.",
+    "funAssessment": "A return string removing protection and leaving a small recurring problem is a clear two-beat trick."
+  }
+]

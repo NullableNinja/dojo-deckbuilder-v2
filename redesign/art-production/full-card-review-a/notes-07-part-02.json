@@ -1,0 +1,120 @@
+[
+  {
+    "catalogId": "DDB-DEQ-CORE-015",
+    "verdict": "retain",
+    "reason": "The sole-level paperwork fits Low protection and a footing penalty. Print and program apply Wet Floor on a Defense-card Block in any zone.",
+    "playChoicesAndCounterplay": "Use a Defense to expose the attacker for a later strike. Attack outside Low to bypass the padding and aim to land a Hit to deny the status.",
+    "funAssessment": "An active setup payoff on inexpensive safety gear. Its value comes from reduced Character DEF and Speed, without an initiative reset."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-016",
+    "verdict": "retain",
+    "reason": "The braced paperwork theme fits a Block that imposes Denied. The program separates High/Mid protection from an any-zone Defense-card Block rider.",
+    "playChoicesAndCounterplay": "Use Blocks against a printed-Focus plan. Opponents can attack Low to avoid Armor DEF or sequence a smaller positive printed Focus gain before a larger one.",
+    "funAssessment": "Economy pressure asks for sequencing without cancelling a play. The single-token cap limits frustration."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-017",
+    "verdict": "clarify",
+    "reason": "The complaint joke fits a counter that leaves the attacker Crumpled. The timing field says incoming Low Hit, while print and program require your Defense card to Block in any zone.",
+    "playChoicesAndCounterplay": "Use Low protection to help secure a Block, then exploit Crumpled on a later Hit. Attacking High or Mid bypasses the padding. Adequate defense or Barrier can deny the follow-up Hit.",
+    "funAssessment": "A funny defensive purchase with an offensive follow-up. The stale timing obscures both sides of that exchange.",
+    "proposedReplacement": {
+      "rules": "Accessory. Low Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, give the opponent 1 Crumpled.",
+      "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-018",
+    "verdict": "clarify",
+    "reason": "Stacking helmets into Barrier is a strong visual joke. The timing field points to Initiate, but the sidecar and print grant Barrier on a High Defense-card Block.",
+    "playChoicesAndCounterplay": "Build hard into High defense to carry a Barrier into a later strike. Attack Mid or Low before a High Block can build that protection.",
+    "funAssessment": "A readable Rare with a strong payoff when the opponent keeps testing the same lane.",
+    "proposedReplacement": {
+      "rules": "Head. High Armor DEF 3 while equipped. When your Defense card Blocks a High Attack, gain 1 Barrier.",
+      "timing": "Initiate · Equip; when your Defense card Blocks a High Attack"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-019",
+    "verdict": "clarify",
+    "reason": "The inflatable suit is a fitting defensive showpiece. Its timing field promises an Initiate mode choice absent from print, abilities and program. The Barrier rider can trigger in any zone.",
+    "playChoicesAndCounterplay": "Spend heavily on durable Mid and Low coverage in standard play or buy a cheaper, short-lived suit under Durability. High bypasses the Armor DEF, but a High Defense-card Block can still grant Barrier.",
+    "funAssessment": "A funny fortress build. Replenishing Barrier may make a series of small attacks feel futile.",
+    "proposedReplacement": {
+      "rules": "Chest. Mid / Low Armor DEF 2 while equipped. When your Defense card Blocks an Attack in any zone, gain 1 Barrier.",
+      "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone",
+      "weakness": "High strikes bypass the Armor DEF. The Barrier requires a Defense card to Block. With Durability, Flimsy wears quickly."
+    },
+    "balanceHypothesis": "Test whether Barrier-assisted Blocks against successive weak strikes replenish enough Barrier to stall offense at the permanent price."
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-020",
+    "verdict": "clarify",
+    "reason": "The inspector reward opens a bounded Defense search after a played Defense Blocks. The timing field instead places the rider in Initiate.",
+    "playChoicesAndCounterplay": "Build enough Defenses to make the top-three look reliable. An attacker can bypass High padding via Mid or Low, but must prevent a Defense-card Block to deny the search.",
+    "funAssessment": "Finding the next answer feels earned. Private inspection and bottom ordering can interrupt an opponent's attack sequence.",
+    "verificationNeeded": "Confirm a shared post-Block continuation can privately show up to three cards without reshuffling, accept zero or one Defense, reveal the pick, collect the remaining order, and resume queued resolution with the limit spent once.",
+    "proposedReplacement": {
+      "timing": "Initiate · Equip; when your Defense card Blocks"
+    },
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-021",
+    "verdict": "clarify",
+    "reason": "The centerline flavor fits Mid Armor DEF 2 and Barrier on a Mid Defense-card Block. The timing field mentions passive round history, which neither the ability nor the program uses.",
+    "playChoicesAndCounterplay": "Hold a Mid Defense to convert the centerline protection into Barrier. Strike High or Low first to avoid feeding that setup.",
+    "funAssessment": "A legible positional reward with one clear lane to defend or avoid.",
+    "proposedReplacement": {
+      "rules": "Chest. Mid Armor DEF 2 while equipped. When your Defense card Blocks a Mid Attack, gain 1 Barrier.",
+      "timing": "Initiate · Equip; when your Defense card Blocks a Mid Attack"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-022",
+    "verdict": "clarify",
+    "reason": "The grille grants a passive High defense and arms its opening strike automatically at Yell entry. The timing field describes a manual activation.",
+    "playChoicesAndCounterplay": "Lead with an Attack where +1 Power changes the result. Opponents can attack Mid or Low and save a suitable Defense for the boosted opener.",
+    "funAssessment": "An easy offensive plan on a defensive item, provided the bonus appears predictably and goes to the expected strike.",
+    "proposedReplacement": {
+      "timing": "Initiate · Equip; at the start of your Yell"
+    },
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "redesign/shared-effects/standard.mjs",
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-023",
+    "verdict": "clarify",
+    "reason": "The landing joke fits passive Low Armor DEF 1. The timing field implies a rider after the wearer's blocked Low Kick, but the card has no such ability or program step.",
+    "playChoicesAndCounterplay": "Fill the Legs slot cheaply when Low attacks matter. The opponent can switch lanes, and the wearer can later upgrade to stronger Low protection.",
+    "funAssessment": "Plain in a useful way. A phantom Kick trigger makes it harder to learn than it should be.",
+    "proposedReplacement": {
+      "rules": "Legs. Low Armor DEF 1 while equipped.",
+      "timing": "Initiate · Equip; passive while equipped"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-024",
+    "verdict": "clarify",
+    "reason": "Binding paperwork fits Stapled. Both effect representations record the blocked strike's zone on any Defense-card Block. The timing field incorrectly limits the rider to an incoming Weapon strike.",
+    "playChoicesAndCounterplay": "Block to push the attacker toward the same legal lane. They can spend a discard to change lanes or use a legal attack in the recorded zone.",
+    "funAssessment": "A readable restriction with an immediate, concrete escape cost.",
+    "proposedReplacement": {
+      "rules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, give the opponent 1 Stapled and record that strike's zone.",
+      "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone"
+    }
+  }
+]

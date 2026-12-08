@@ -1,0 +1,300 @@
+{
+  "batch": "08",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "catalogId": "DDB-GEA-CORE-012",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "308403133c3b1efc9b4e55aee3a75a4e139a5809f17f4ac68122a6bff221fbdf",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "weakness": "The 2 bonus Focus comes only when this is equipped."
+      },
+      "reason": "The map is a fitting shopping rebate. Print, abilities and program agree on 2 bonus Focus at Equip with no limit. The weakness incorrectly adds a once-per-turn restriction.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-014",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "2dbb0f85eb10f7bd33041fb9301f7aae5225d1b48ce3c5f62887dac64c553a78",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "timing": "Initiate · Equip; at the start of your Yell"
+      },
+      "reason": "The headband clears Paper Cut at Yell entry after equipment changes. The timing field instead places the cleanse in a Reaction window.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-009",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "1ba81441939c341ffcbc122ad44edc79a7faee05a98938a1330e66b09f678da3",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this, your next Attack this turn gets +1 Power on its first strike. Once per turn, as you play this, if the opponent has Wet Floor, draw 1 card."
+      },
+      "reason": "Hearing a slip is a fitting signal to act. The sidecar limits only the conditional draw, while a detached 'Once per turn' can be read as limiting both lines.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-011",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "4e52748edff49c546b6d6f17aac15919d28b24f9c6199601708ac4429adbad94",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "cost": 3,
+        "tags": [
+          "Kata",
+          "Rush Order",
+          "Focus"
+        ],
+        "archetypes": [
+          "Low-Hand Combo",
+          "Economy"
+        ],
+        "rules": "As you play this, if you have 1 or fewer other cards in hand, gain 1 Rush Order, then gain 1 Focus. Once per turn.",
+        "abilities": [
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "handSizeAtMost",
+                "amount": 1
+              }
+            ],
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "self",
+                "status": "Rush Order"
+              },
+              {
+                "verb": "gainFocus",
+                "amount": 1,
+                "target": "self"
+              }
+            ],
+            "limit": "oncePerTurn"
+          }
+        ],
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "conditions": [
+              {
+                "kind": "handSizeAtDeclaration",
+                "value": 1,
+                "operator": "<="
+              }
+            ],
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Rush Order"
+              },
+              {
+                "action": "gainFocus",
+                "target": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 1,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 0.8,
+              "total": 1.6
+            }
+          ],
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3
+        },
+        "decision": "Close the till with at most one other card left to book a Rush Order and collect 1 bonus Focus.",
+        "weakness": "An existing Rush Order whose draw was consumed does not queue another draw.",
+        "fullRail": [
+          {
+            "label": "Gain",
+            "value": "Rush Order",
+            "role": "utility"
+          },
+          {
+            "label": "Effect",
+            "value": "1 Focus",
+            "role": "utility"
+          }
+        ]
+      },
+      "reason": "A nearly empty till suggests a late-turn payoff. This costs the same as The Patient In-Tray, which gives the same Rush Order plus prepared Power at a looser hand threshold. One bonus Focus gives the tighter gate a distinct economy role.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-013",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "18316e89e917e9ebe319ed26186f9f92ebb60fdc79f4ca138dac0d84629a626f",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this, discard 2 cards if able. Then gain 2 Focus regardless of how many cards you discarded. Once per turn.",
+        "weakness": "Discarding is mandatory when able and grants no Bad Habit Focus. The 2 bonus Focus is granted even if you cannot discard.",
+        "pricingException": "The mandatory discard is provisionally priced at 0 Focus. It gives no discount to the independent gain of 2 Focus."
+      },
+      "reason": "Folding cards into coupons fits the economy theme. The program runs gainFocus after the discard step without testing whether cards were discarded. 'Then' can read like a payment requirement.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-019",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "1e018b762e63d8c9a2c7f239b99cc8147624e12f5e55c3532f9dc52a3dee8533",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this, if you have 2 or fewer other cards in hand, draw 2 cards, then discard 1 card of your choice from your hand if able. Once per turn.",
+        "pricingException": "Price the two drawn cards at the current rate and assign the mandatory discard a provisional 0 Focus adjustment."
+      },
+      "reason": "The slow training video is a good hand-cycling joke. The supplied weakness says the gate counts other cards, and the program lets the player choose the discard from their hand after drawing.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-020",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "a4170e761086de7f30f1bcc0ea795dd71bbbd722fe193baf561194a86c0fa9c3",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this, give the opponent 1 Laminate. Then look at up to 3 top cards of your deck without reshuffling. You may reveal 1 Defense from them and put it in your hand. Put the rest on the bottom in your choice of order. Once per turn.",
+        "ruling": "Play after your last Attack to leave Laminate in place for the opponent's next Attack. An actual Hit can tear it first. The reapplication lock and normal expiry still apply."
+      },
+      "reason": "The folded manual both slows the opponent and finds a Defense. Print and program agree. R26 requires the existing Laminate Katas to tell players that a later Hit can tear Laminate before it weakens an incoming Attack.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-022",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "2ac0b6024714dbc6f0b3866d8b2793211e47b4a575eed98657993ca329a5b7f4",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this, discard 1 card of your choice from your hand if able. Then give the opponent 1 Crumpled, even if you could not discard.",
+        "pricingException": "The mandatory discard is provisionally priced at 0 Focus. It gives no discount to the independent Crumpled application."
+      },
+      "reason": "Removing a card to crease the opponent fits the filing joke. The sidecar applies Crumpled independently of the ifAble discard, which the printed sequence can make sound like a cost.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-025",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "4b02152be0dd13e2256a1f2e93719800953adeba61f390d27d1ff22a47c5b4cc",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this, if you have 2 or fewer other cards in hand, look at up to 3 top cards of your deck without reshuffling. You may reveal 1 Attack from them and put it in your hand. Put the rest on the bottom in your choice of order. Then your next Attack this turn gets +1 Power on its first strike. Once per turn."
+      },
+      "reason": "Opening the drawer for one useful Attack suits a nearly empty hand. The search and Power match the program. The supplied weakness counts other cards, while print leaves whether this Kata counts ambiguous.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-028",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "e968901f2e00e8e09dbc735855d8e6cc74deded16a55de35e2207c6f9709bc9a",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this, if you have 2 or fewer other cards in hand, gain 1 Rush Order, then your next Attack this turn gets +1 Power on its first strike. Once per turn."
+      },
+      "reason": "An almost empty in-tray fits the delayed delivery and last push. The program gates both benefits together. The supplied weakness makes explicit that the threshold counts other cards.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    }
+  ]
+}

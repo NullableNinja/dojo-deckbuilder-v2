@@ -1,0 +1,114 @@
+[
+  {
+    "n": 391,
+    "verdict": "clarify",
+    "theme": "The sleeve around the opposing paperwork reflects Laminate, while sorting a shield-shaped page establishes a later defensive option.",
+    "identity": "DDB-KAT-CORE-029 also searches the Defense window, costs 1 less and marks Wet Floor. Fold can preserve Laminate for their attack penalty or tear it now for damage.",
+    "decision": "Decide whether to stop attacking and leave the restriction in place, or take the immediate Laminate tear bonus if a Hit is likely.",
+    "clarity": "Laminate affects the opponent. The subsequent bounded search can reveal only a Defense, and the shared limit covers both effects.",
+    "acceptability": "The opponent can still declare legally and absorb the -2 first-strike Power, and the mark may expire. The two uses compete because a Hit tears it.",
+    "funHypothesis": "The best moment is choosing short damage versus longer safety after seeing the search. The current safety flavor can steer new players toward assuming it laminates the caster.",
+    "watch": "A play example can show the tradeoff succinctly. The onPlay target and bounded search fit the native interpreter.",
+    "proposalId": "B08-020"
+  },
+  {
+    "n": 392,
+    "verdict": "keep",
+    "theme": "The express lane saves a later draw and prepares a stronger stride through this one.",
+    "identity": "DDB-KAT-CORE-015 trades a point of prepared Power for an immediate draw at the same price. Fast Lane is the pressure choice once an Attack is already in hand.",
+    "decision": "Play before a significant strike and before another Rush Order source. If neither condition holds, consider saving the card.",
+    "clarity": "onPlay sets one Rush Order and +2 on the next Attack's first strike this turn. The extra draw is at a later Initiate.",
+    "acceptability": "Both benefits belong to the player and the per-turn limit prevents the same catalog from spamming fresh buffs.",
+    "funHypothesis": "The immediate tempo and queued delivery make sense together. With no Attack or an already-used Rush Order, the card feels like paperwork.",
+    "watch": "Watch whether the relative value of one current card versus one Power consistently overshadows this at the same cost."
+  },
+  {
+    "n": 393,
+    "verdict": "clarify",
+    "theme": "The trapdoor removes paperwork before the target's copy is crumpled. The gag works even when there is no spare form to drop.",
+    "identity": "DDB-KAT-CORE-024 pays an extra Focus for +1 Power and no discard. This is the cheaper way to set Crumpled if the hand can afford it or is already empty.",
+    "decision": "Spend useful cards first when possible, then use this as a smaller setup or accept a live discard to open a damage window earlier.",
+    "clarity": "The discard is a shared ifAble action, followed by applyStatus. The program does not demand a discard in order to apply Crumpled.",
+    "acceptability": "The player selects the discarded card and the opponent can Block to preserve their Crumpled until a later hit. Misreading the discard as a cost would hide a low-hand option.",
+    "funHypothesis": "Trading an expendable card for a future hit is apt. Empty-hand play still lets the clerk close the file without a spare scrap.",
+    "watch": "Clarify sequence in the example and test the generic discard behavior with no eligible hand card.",
+    "proposalId": "B08-022"
+  },
+  {
+    "n": 394,
+    "verdict": "keep",
+    "theme": "Three physical practice cues make completing the planned agenda legible. The draw and Focus reward finishing the set.",
+    "identity": "DDB-KAT-CORE-060 has the same three-Attack gate and draw but buys Rush Order at 4. This costs 3 and refunds current spending instead.",
+    "decision": "Plan the Yell so three actual Attack cards are available before cashing the agenda. Choose whether to spend the draw on another attack or keep resources.",
+    "clarity": "onPlay checks actualAttackCardsPlayedThisTurn >=3. Repeats are individual strikes that do not add to the card tally. Once per turn.",
+    "acceptability": "The reward is gated by a substantial hand and can still be earned on Blocks, giving combo players a plan even without three Hits.",
+    "funHypothesis": "Finishing all three agenda items is a vivid hurdle. A late three-Attack hand that never draws the Kata can make the card hard to buy reliably.",
+    "watch": "Check whether the roll-forward can extend too reliably once the draw gate is met, and compare against DDB-KAT-CORE-060 under the guide's family cap."
+  },
+  {
+    "n": 395,
+    "verdict": "keep",
+    "theme": "A crumpled apology attachment pairs with a promise about the next punch, while the card actually sets up a stronger follow-up.",
+    "identity": "DDB-KAT-CORE-018 marks Paper Cut and waits for the target to play Attacks. This is an opening burst tool that spends Crumpled on a Hit.",
+    "decision": "Lead with a hittable Attack to convert both effects, or tolerate a Block and preserve Crumpled for a later real Hit.",
+    "clarity": "The two onPlay operations are unconditional. The next-Attack buff can be spent on a Block. Crumpled consumes on a Hit under its native handling.",
+    "acceptability": "The status is a known signal to the defender. Both effects together can pressure damage but need a follow-up card and legal target.",
+    "funHypothesis": "The incongruous apology followed by a deliberate strike makes a repeatable joke that still has zone and timing choices.",
+    "watch": "Measure guarded and unguarded damage, including strike cap. The two bonuses can be redundant on a naturally capped hit."
+  },
+  {
+    "n": 396,
+    "verdict": "keep",
+    "theme": "Opening the right drawer accesses a specific Attack when little else is left, and the forceful pose conveys the modest opening boost.",
+    "identity": "DDB-KAT-CORE-001 may search with any hand size and gives +2 at cost 4. This occupies the late-hand slot at cost 3.",
+    "decision": "Spend cards down to the hand threshold and decide whether a found Attack solves the current zone or should go to the bottom.",
+    "clarity": "handSizeAtDeclaration gates the entire ability. No reshuffling on the three-card look. +1 still queues if you take no Attack.",
+    "acceptability": "Choice is bounded to one reveal and the late-hand gate rewards deliberate planning over blind draw.",
+    "funHypothesis": "Finding an Attack with only a couple cards left is an earned surprise. Missing the search still leaves the visible Power consolation if an Attack is in hand.",
+    "watch": "The overlap with DDB-KAT-PPR-004 is meaningful but the Attack-only card gives Power. Verify the deck-search picker handles an empty window."
+  },
+  {
+    "n": 397,
+    "verdict": "keep",
+    "theme": "The paper form and removable staple show a deliberate choice of target band. The kneecap joke makes Low immediately legible.",
+    "identity": "DDB-GEA-PPR-001 records the zone of a defender Block. This one-shot Kata picks High or Low without needing prior contact.",
+    "decision": "Pick the area their next planned Attack least wants. They can legally use the recorded zone or spend a discard and choose an alternative.",
+    "clarity": "onPlay choice has two fixed-zone applyStatus branches. Stapled records the chosen zone and never grants zone permission.",
+    "acceptability": "The opponent has a visible escape and the Mark remains single-stack. Reapplying across many cards could still strain a low hand.",
+    "funHypothesis": "Reading the likely incoming angle and pinning it gives a clear outguessing payoff.",
+    "watch": "Check how the location or log displays the recorded zone before the opponent starts choosing their next Attack."
+  },
+  {
+    "n": 398,
+    "verdict": "keep",
+    "theme": "Retiring the practice cue and sweeping paper-edge tabs fits relief from phasing out painful Attacks.",
+    "identity": "DDB-KAT-CORE-014 chooses Scorch cleanse or a stronger heal. This one simultaneously mends HP and removes all current Paper Cut stacks.",
+    "decision": "Use before committing to Attacks while marked. If no marks are active, weigh whether a 2 HP heal justifies using it instead of saving it.",
+    "clarity": "onPlay removes up to the Paper Cut cap, then heals 2 regardless of whether a stack was present. It never destroys an Attack.",
+    "acceptability": "The player earns an answer to a known tax and the attacker can apply new marks later. Its specialized coverage is fair.",
+    "funHypothesis": "Clearing the mark and feeling free to play a sequence is a satisfying recovery, especially if HP was precarious.",
+    "watch": "Watch expensive partial activation and whether the shredder prop suggests a permanent Attack removal the rules do not provide."
+  },
+  {
+    "n": 399,
+    "verdict": "keep",
+    "theme": "The waiting in-tray and next-hand stack give a credible delayed payoff for playing out of a small hand.",
+    "identity": "At identical cost this is the easier of the two Rush Order plus +1 low-hand Katas. Preserve it as the baseline while DDB-KAT-CORE-011 gains a distinct closing decision.",
+    "decision": "Resolve spare cards first, then decide whether to use the Power with the Attack you kept or collect just the future draw.",
+    "clarity": "handSizeAtDeclaration <=2 gates both effects. Rush Order's cap and the turn limit remain separate.",
+    "acceptability": "The resources follow visible conditions and leave available responses. The weaker threshold twin is the actual catalog problem.",
+    "funHypothesis": "Taking a queue from neglected to actionable is satisfying when one Attack remains and the next hand needs help.",
+    "watch": "Check value against DDB-KAT-CORE-056, which trades the delayed draw for one now and always gives +1. Timing and baseline access distinguish them."
+  },
+  {
+    "n": 400,
+    "verdict": "keep",
+    "theme": "The skylight makes the top-three look and bottom filing physical, then leaves a hazard to exploit.",
+    "identity": "DDB-KAT-CORE-020 offers the same Defense search with Laminate at 5. This costs 4 and uses Wet Floor to make current pressure easier against Character DEF.",
+    "decision": "Search for a Defense that matches their threat. Play ahead of an Attack if the Wet Floor reduction changes the expected Block, or use it to plan a later defense.",
+    "clarity": "The Defense reveal is optional and Wet Floor still resolves after the bounded search. Wet Floor affects Character DEF and Speed within native timing.",
+    "acceptability": "The floor change does not remove Guard or Armor and an opponent can adjust their response. Search reveal is public.",
+    "funHypothesis": "Picking a future defense while opening a current attack window is an appealing dual-use setup. The floor effect can feel incidental if defenses are mostly armor.",
+    "watch": "Check the mechanical gap from DDB-KAT-CORE-020 remains visible. Laminate can punish a later declaration where Wet Floor may be better spent immediately."
+  }
+]

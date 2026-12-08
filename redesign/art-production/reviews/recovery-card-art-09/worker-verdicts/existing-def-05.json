@@ -1,0 +1,58 @@
+{
+  "reviews": [
+    {
+      "reviewKey": "DDB-DEF-CORE-025--54e8704c1392",
+      "result": "hold",
+      "finding": "The rounded letter opener meets Alice’s bare palm at center, leaving the padded Mid glove and its deflection absent. Bob’s other hand lifts a crumpled blank form above three clearly separated sheets, with a curved paper accent marking the lift. The cast and desk fit within the frame, and the matte folds and contact shadows read on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-025--54e8704c1392-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-026--14ba46db0387",
+      "result": "hold",
+      "finding": "Alice grips a marked ruler across her chest and braces its raised end against Bob’s padded glove. At her hip, a second rigid strip with its own hanging hole enters the manila sleeve at a steep angle. The two pieces meet at her near grip, so the single ruler sliding into its sleeve does not read. Both figures fit within the frame, with clean silhouettes and matte layered folds on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-026--14ba46db0387-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-027--df95377702a8",
+      "result": "pass",
+      "finding": "Bob supports the compartment tray from below and grips the oversized lid by its knob as Alice’s high kick meets the rim. The small closed cup stays upright behind the lid and is clearly visible above the tray. The matte paper layers, local shadows and three crisp impact wedges read on both backgrounds, with both figures and all props inside the frame.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-027--df95377702a8-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-028--8ab3d7021a7c",
+      "result": "pass",
+      "finding": "Alice raises a flat palm beside her offended face and holds one unfilled incident form against her chest. Bob’s padded glove stops short of her nose, with a small crumpled paper star beside the gap. The mitten panels and garment folds have matte layered edges. Bob’s rightmost shoe clears the tight frame, and both silhouettes read cleanly on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-028--8ab3d7021a7c-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-029--1676961e239e",
+      "result": "pass",
+      "finding": "Bob leans away from Alice’s extended practice pad while guiding a single tabbed folder into the floor tray. His two shoes are distinct from the casters, and a short curved paper sweep by his left shoe shows the chair’s path. The overlapping chair, legs and tray remain readable on white and navy, with matte folded layers and shadows beneath the objects.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-029--1676961e239e-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-030--fd497cb8ae9d",
+      "result": "pass",
+      "finding": "Alice braces Bob’s high red glove with her upright hand and forearm while her other hand pinches one small red envelope at the slot opening. The envelope visibly emerges from beneath the brass flap. The slot and both fighters clear the tight frame, and the matte paper layers and local shadows read on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-030--fd497cb8ae9d-light.png"
+      ]
+    }
+  ]
+}

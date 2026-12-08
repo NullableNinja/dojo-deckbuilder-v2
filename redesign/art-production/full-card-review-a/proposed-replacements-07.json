@@ -1,0 +1,666 @@
+{
+  "batch": "07",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "catalogId": "DDB-DEQ-CORE-011",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "fcec09c57defc80ea45f2059f5f7cb6ef60f79a73f2abc5a024951f859a1123a",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "1 Hand. High Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, gain 1 Focus, then draw 1 card. Once per turn.",
+        "decision": "Use the clipboard for High Armor DEF and hold a Defense card to turn a Block in any zone into 1 Focus and 1 card.",
+        "weakness": "Armor DEF covers only High. The reward requires a Defense card to Block and is limited to once per turn."
+      },
+      "reason": "The emergency paperwork payout fits, but the decision and weakness imply a High-only reward. Only Armor DEF is High-only. Both the print and program grant Focus and a draw on a Defense-card Block in any zone.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-017",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "5f08eaa201e1aa13bd8de95fa4ec8755ef25e2b3b3b175907d58f522404f04f1",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Accessory. Low Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, give the opponent 1 Crumpled.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone"
+      },
+      "reason": "The complaint joke fits a counter that leaves the attacker Crumpled. The timing field says incoming Low Hit, while print and program require your Defense card to Block in any zone.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-018",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "d59407de40fcddd95e2f31f33a9d79aa29e2ad832138929bb88c22ff561f02cf",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Head. High Armor DEF 3 while equipped. When your Defense card Blocks a High Attack, gain 1 Barrier.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a High Attack"
+      },
+      "reason": "Stacking helmets into Barrier is a strong visual joke. The timing field points to Initiate, but the sidecar and print grant Barrier on a High Defense-card Block.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-019",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "fcb4b633e6677d3b939e338e024e3d2209e6e61e6491cb90e77933c8779f7ee8",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Chest. Mid / Low Armor DEF 2 while equipped. When your Defense card Blocks an Attack in any zone, gain 1 Barrier.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone",
+        "weakness": "High strikes bypass the Armor DEF. The Barrier requires a Defense card to Block. With Durability, Flimsy wears quickly."
+      },
+      "reason": "The inflatable suit is a fitting defensive showpiece. Its timing field promises an Initiate mode choice absent from print, abilities and program. The Barrier rider can trigger in any zone.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-020",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "4a7c618b4d5085e1f388f3a245e78dc513dd096e1e4881e3eb373bdf2e731335",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "timing": "Initiate · Equip; when your Defense card Blocks"
+      },
+      "reason": "The inspector reward opens a bounded Defense search after a played Defense Blocks. The timing field instead places the rider in Initiate.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-021",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "b5b30d0116e6e148d06c07c8919dbb3cb87cec4660e035b0ceef5b363b4878a6",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Chest. Mid Armor DEF 2 while equipped. When your Defense card Blocks a Mid Attack, gain 1 Barrier.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a Mid Attack"
+      },
+      "reason": "The centerline flavor fits Mid Armor DEF 2 and Barrier on a Mid Defense-card Block. The timing field mentions passive round history, which neither the ability nor the program uses.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-022",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "e2c282c329b88b22d15d2bdb6bc281327f19ece856ee52360b6fd7f104bcc585",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "timing": "Initiate · Equip; at the start of your Yell"
+      },
+      "reason": "The grille grants a passive High defense and arms its opening strike automatically at Yell entry. The timing field describes a manual activation.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-023",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "d7595140e1403558102dee6ae6a1439912be48f3e199959f7f17013cd3e7d6b0",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Legs. Low Armor DEF 1 while equipped.",
+        "timing": "Initiate · Equip; passive while equipped"
+      },
+      "reason": "The landing joke fits passive Low Armor DEF 1. The timing field implies a rider after the wearer's blocked Low Kick, but the card has no such ability or program step.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-024",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "f23fa71809dc0add880625485b2e9a74ce9bf26f5769e87d187adbf9b7929f92",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, give the opponent 1 Stapled and record that strike's zone.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone"
+      },
+      "reason": "Binding paperwork fits Stapled. Both effect representations record the blocked strike's zone on any Defense-card Block. The timing field incorrectly limits the rider to an incoming Weapon strike.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-025",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "dec829fc40dfb373e33bcfa5c2cccc3185ae66a1b93e0a7785adbd3afc002b7a",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Chest. Mid Armor DEF 1 while equipped. When your Defense card Blocks a Mid Attack, gain 1 Barrier.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a Mid Attack"
+      },
+      "reason": "The spare-layer joke fits +1 Mid Armor DEF and Barrier after a successful Mid Block. The timing field places the rider in the Reaction Window, before its required Block exists.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-026",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "f91c0e3a90ebe1c82daf7eb039b8f109edfb9f5e9965db63271c24cfde4bb0f4",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Arms. Mid / Low Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, give the opponent 1 Crumpled.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone"
+      },
+      "reason": "The firm-strap joke suits a Block that leaves a crease. The program applies Crumpled when your Defense card Blocks in any zone. The Reaction Window timing field suggests an earlier activation.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-027",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "7c0832ad8c493fcb5079851868c91280c252dcdc73c0b5da1a99582b3e9d4801",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "1 Hand. High / Mid Armor DEF 1 while equipped.",
+        "timing": "Initiate · Equip; passive while equipped"
+      },
+      "reason": "The lid is a strong everyday-object joke, and its program matches passive High/Mid Armor DEF 1. The Hide timing field implies a cleanup rider without an ability.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-028",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "4891419d4828838e283607342e0a65dd77e329fb960a5eb0102b21a420d1974e",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Accessory. High Armor DEF 2 while equipped.",
+        "timing": "Initiate · Equip; passive while equipped"
+      },
+      "reason": "Protecting the teeth fits High Armor DEF 2. The timing field implies a forced-discard replacement, but the passive program has no hand interaction.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-029",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "791b29e1f982d8e1da106e83891254d4b8cc8389348f01c525fd9e06013d2b7c",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Accessory. Mid Armor DEF 1 while equipped. When your Defense card Blocks a Mid Attack, give the opponent 1 Stapled and record Mid.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a Mid Attack"
+      },
+      "reason": "Roping the attacker into Mid suits museum crowd control. The program has a fixed Mid condition and records that zone. The timing field invents an equipment-time zone choice and Reaction Window.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-030",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "ecedfbbdb6b2b86886927d0b54b6429c37b6b075e7a85b0968471ce4ecd2d56c",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "1 Hand. Mid / Low Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, give the opponent 1 Denied.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone",
+        "weakness": "High strikes bypass the Armor DEF. Denied requires a Defense card to Block and caps at 1."
+      },
+      "reason": "The rejected subscription is a good Denied joke. Print and program award Denied on a Defense-card Block in any zone, while the timing field points to the earlier Reaction Window.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-032",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "5fd882a3cd8b070e700a091a52a9e0f458223cd10867ba5f7e6bad0e34209416",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "1 Hand. Any Armor DEF 1 while equipped. At your Hide, if you have half your maximum HP or less, heal 1 HP. Once per turn.",
+        "timing": "Initiate · Equip; at your Hide"
+      },
+      "reason": "Attendance-as-survival fits the all-zone shield and its half-HP heal. The XP-on-Hit timing field conflicts with the printed Hide trigger and the sidecar's exact half-HP gate.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-033",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "3d6b3d53514150ea0563e488ce81524e741eae5f31486f03cec18ccc95f2d7cc",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Chest. Mid Armor DEF 2 while equipped. When your Defense card Blocks a Mid Attack, give the opponent 1 Crumpled.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a Mid Attack"
+      },
+      "reason": "A dense book catching an elbow fits the Mid protection and the resulting crease. The sidecar applies Crumpled on a Mid Defense-card Block. The timing field promises Yell activation.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-034",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "0b3db0f67e0d95f582e9d728726b760b4a51a929e73d1ca1f9134627c0cca0fe",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "1 Hand. Any Armor DEF 1 while equipped.",
+        "timing": "Initiate · Equip; passive while equipped",
+        "decision": "Use one Hand for Armor DEF 1 in every zone. With Durability enabled, the lower price buys a Flimsy shield."
+      },
+      "reason": "The flexible foam explains all-zone coverage. The sidecar is passive, while the timing field implies a Yell activation.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-035",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "a18780948e15d00c4f06991b9701d7140898acd7fad9e75ab2cd7e115fee6463",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Chest. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks, if the attacker has Rush Order, remove 1 Rush Order from them.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an attacker with Rush Order",
+        "weakness": "Low strikes bypass the Armor DEF. The rider requires the attacker to have Rush Order and cannot undo a draw already taken."
+      },
+      "reason": "High visibility fits spotting a rush. The program removes Rush Order after a Defense-card Block when the attacker has the token. The timing field wrongly suggests a Tempo-spend requirement and a Reaction Window.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-036",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "604515f2af6081fc810cb0840ac5816643bf7dfff1e93cbd63a543eadb95efe9",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Legs. Low Armor DEF 1 while equipped. When equipped, gain 1 Rush Order.",
+        "timing": "Initiate · Equip; gain Rush Order when equipped"
+      },
+      "reason": "The bumper joke ties Low protection to a burst of speed. The ability and program grant Rush Order when equipped. The timing field incorrectly ties it to an Attack Tempo spend.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-037",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "a903c3050f1eeabe66f633428c6b92cbb6be85677ed96a6c6de59b5ef3879fe9",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Accessory. High Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, remove up to 2 Crumpled from yourself.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone",
+        "weakness": "High Armor DEF only. The cleanse requires a Defense card to Block and removes only your own Crumpled. Focus Value 0."
+      },
+      "reason": "Disapproval straightening a crease is a good fit. The program uses the defender's Defense-card Block in any zone, while the timing field describes the wearer's own Attack being Blocked.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-038",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "046cc2d61eb5ca5502b411291a3d7e49c6a5d78fc343496668c4ff0223e551b5",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Legs. Low Armor DEF 2 while equipped.",
+        "timing": "Initiate · Equip; passive while equipped"
+      },
+      "reason": "The training-flavored guards provide the printed Low Armor DEF 2. The timing field implies a Block rider absent from both structured representations.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-039",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "82bda5d4c0842b6e61c4c3df4c7190d866fdfd0f31d16fc90c7bf45d27de338b",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Head. High Armor DEF 1 while equipped. When your Defense card Blocks a High Attack, give the opponent 1 Denied.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a High Attack"
+      },
+      "reason": "Padding enforcing sparring etiquette fits Denied after a High Block. The timing field introduces an Initiate partner choice absent from the print, ability and program.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-040",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "ed1d4e2fbb852123d53901781bffbe561378e8600db3bb6ca5f3bccd699b5b66",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Accessory. High Armor DEF 1 while equipped. When your Defense card Blocks a High Attack, gain 2 Barrier.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a High Attack"
+      },
+      "reason": "The stand-in gag supports a two-Barrier reward. The sidecar grants it after a High Defense-card Block, while the timing field suggests a Reaction Window play.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-041",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "43bb9a952347d64f620326763ce7f64a2efcd80408fde64611fb41829405641a",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "timing": "Initiate · Equip; at the start of your Yell"
+      },
+      "reason": "The mouthguard supplies Mid protection and automatically prepares the next Attack when Yell opens. The timing field describes a Mid Kick Hit absent from its rules.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-042",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "488af44fd9e7ef7d77274d3c2e38e5e14f153c13e8aa2b6cf8ece4a34041ee6e",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "timing": "Initiate · Equip; when your Defense card Blocks"
+      },
+      "reason": "The binder rewards a played Defense Block with a choice between Attack and Defense searches. The timing field points to a different sequence.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-043",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "6d8c4a047b0769687b2c60c2661e0147de9e04b83d9c86ed8d5fe46bb01bc885",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Head. High Armor DEF 1 while equipped. When your Defense card Blocks a High Attack, give the opponent 1 Wet Floor.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a High Attack"
+      },
+      "reason": "The traffic-control gag fits a High Block giving Wet Floor. The program requires the Block result, while the timing field points to the earlier Reaction Window.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-044",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "81b00980ea630de1849517ee0ff033e9be4e21fd2ced185992c60b20aac73649",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "1 Hand. High / Mid Armor DEF 2 while equipped.",
+        "timing": "Initiate · Equip; passive while equipped"
+      },
+      "reason": "A salvaged lid makes a convincing shield. The sidecar supplies passive High/Mid Armor DEF 2. The timing field implies a Yell activation with no supporting ability.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-045",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "4c832ab7a086adc209ba3cdbef95bb963d578cede2417f54a4affc0727fcd3b7",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Arms. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks a High Attack, deal 1 direct damage to the opponent.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a High Attack"
+      },
+      "reason": "The numerical reflection is precisely one direct damage on a High Defense-card Block. The sidecar represents it as HP loss and the timing field misplaces it in the Reaction Window.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-CORE-046",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "12ba926f4daef176cc0286c02eacbe490f86923b7d145c64adccdcd7e0cc1cff",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "timing": "Initiate · Equip; when your Defense card Blocks"
+      },
+      "reason": "The foam cape lets you draw and then filter your updated hand after the played Defense Blocks. The timing field describes a passive Block.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-001",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "3561bff3499056918b8d6a98284795afb89eca7c210257392984361a649c7633",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "1 Hand. Mid / Low Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, give the opponent 1 Stapled and record that strike's zone.",
+        "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone"
+      },
+      "reason": "The receipt gag fits making an attacker commit to a documented lane. The program records the zone on a Defense-card Block. The timing field incorrectly ties that to a paid Market purchase.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-DEQ-PPR-002",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "b6a79429a13c8a42320028490dc638f9e05dd70e64d6374f0efc847f78f7df26",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "timing": "Initiate · Equip; at the start of your Yell"
+      },
+      "reason": "The expanding folder makes a fresh Barrier at Yell entry. The timing field wrongly presents that automatic grant as an activation.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    },
+    {
+      "catalogId": "DDB-GEA-CORE-004",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "7802e7437a5ab7e7e2dfd89d21bbf394eb22efa9e68fd6f7b7cd15382e5c0e04",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Feet. When your Defense card Blocks a Low Attack, give the opponent 1 Stapled and record Low.",
+        "timing": "Initiate · Equip; when your Defense card Blocks a Low Attack"
+      },
+      "reason": "Ground-level tape suits trapping an attacker in Low. Both structured representations require a Low Defense-card Block; the timing field incorrectly says Yell activation.",
+      "integration": "Validate through the current shared compiler and engine before applying."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "reviews": [
+    {
+      "reviewKey": "DDB-DEF-CORE-013--307fac4a986a",
+      "result": "hold",
+      "finding": "Alice intercepts Bob’s low kick while sweeping a crumpled form toward the teal tray. The upright replacement sheet and crisp paper motion marks read on white and navy, and both characters retain their matte, layered costumes. The left frame edge cuts straight through the desktop and its front panel, leaving the desk visibly cropped beside the tray.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-013--307fac4a986a-light.png",
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-013--307fac4a986a-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-014--ef5d04c7e69a",
+      "result": "hold",
+      "finding": "Alice’s padded glove lands cleanly on the left panel, and worried Bob grips the front rim beside two visible forms. The matte cardstock edges and local shadows read on both backgrounds. Beyond the two hinged front panels, a cream-rimmed teal return is visible behind the forms at upper left and another behind Bob’s shoulder at upper right. The shelter reads as a wraparound enclosure with more than the two specified panels.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-014--ef5d04c7e69a-light.png",
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-014--ef5d04c7e69a-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-015--4e27832d9088",
+      "result": "pass",
+      "finding": "Alice pivots on one planted foot with the other lifted, bracing a hand on the wheeled table as Bob’s padded glove clears her shoulder. Two blank arrow tabs and the rust exchange arrows around the small envelope make the tabletop action legible. Matte folded costumes and layered props read on both backgrounds. The bun, shoes, and pivot marks clear the frame, and the table shadow stays beneath the casters.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-015--4e27832d9088-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-016--ddca2d392415",
+      "result": "pass",
+      "finding": "Bob tucks both knees into a compact shell and grips the manila folder at its right edge while Alice’s padded glove stops against the front. His determined eyes, the two loose blank sheets, and the empty tray are distinct. Matte paper folds and layered folder edges stay legible on white and navy, with full silhouettes and shadows localized under the figures and props.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-016--ddca2d392415-light.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-017--91ed8fa7f857",
+      "result": "pass",
+      "finding": "Alice hooks one hand over the two-panel screen and pinches the yellow folder with the other, lifting its corner back toward herself. Bob’s padded glove meets the opposite panel amid crisp folded impact slips. The pale blue line follows the glove and loops at its cuff. Both figures and the screen fit inside the frame, with matte paper edges and small contact shadows legible on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-017--91ed8fa7f857-light.png",
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-017--91ed8fa7f857-dark.png"
+      ]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-018--2e258c8cd36a",
+      "result": "hold",
+      "finding": "Bob’s wide stance and planted forearms read as a rigid frame on the heavy two-drawer desk, with the unused envelope clearly visible. Both figures and the desk stay within the frame, and the matte layered paper and floor shadows read on white and navy. At the desktop contact point, Alice’s extended palm shows bare skin from wrist to fingertips and lacks the specified padding.",
+      "repairCheck": "",
+      "nativeProofsOpened": [
+        "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-018--2e258c8cd36a-light.png"
+      ]
+    }
+  ]
+}

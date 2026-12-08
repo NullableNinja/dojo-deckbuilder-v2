@@ -1,0 +1,805 @@
+{
+  "capturedAt": "2026-12-08T00:01:54.465068+00:00",
+  "worktree": "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7",
+  "status": "Review stopped at user request.",
+  "results": "redesign/art-production/reviews/forge-extra-08/results.json",
+  "proofDirectory": "redesign/art-production/reviews/forge-extra-08/proofs",
+  "latestVersionCounts": {
+    "plannedPoseIds": 100,
+    "candidatePngFiles": 29,
+    "poseIdsWithCandidates": 28,
+    "reviewed": 15,
+    "pass": 15,
+    "hold": 0,
+    "remaining": 85,
+    "availableAwaitingReview": 13,
+    "availableAwaitingMatchingProvenance": 0,
+    "awaitingSource": 72,
+    "unmappedCandidateFiles": 0
+  },
+  "publishedReviewIncrements": [
+    {
+      "number": 1,
+      "kind": "pilots",
+      "publishedAt": "2026-12-07T23:52:00.262569+00:00",
+      "reviewed": 12,
+      "pass": 11,
+      "hold": 1,
+      "ids": [
+        "ILL-ALICE--palm-heel-high",
+        "ILL-ALICE--elbow-horizontal",
+        "ILL-ALICE--knee-strike",
+        "ILL-BOB--palm-heel-high",
+        "ILL-BOB--elbow-horizontal",
+        "ILL-BOB--knee-strike",
+        "ILL-FORM--palm-heel-high",
+        "ILL-FORM--elbow-horizontal",
+        "ILL-FORM--knee-strike",
+        "ILL-DUMMY--torsion-quarter",
+        "ILL-DUMMY--accordion-extended",
+        "ILL-DUMMY--lateral-shear"
+      ]
+    },
+    {
+      "number": 2,
+      "kind": "production",
+      "publishedAt": "2026-12-07T23:59:45.173629+00:00",
+      "reviewed": 4,
+      "pass": 4,
+      "hold": 0,
+      "ids": [
+        "ILL-ALICE--hammerfist-down",
+        "ILL-BOB--hammerfist-down",
+        "ILL-FORM--hammerfist-down",
+        "ILL-DUMMY--uniform-squash"
+      ]
+    }
+  ],
+  "holds": [],
+  "remaining": [
+    {
+      "id": "ILL-ALICE--backfist-outward",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--backfist-outward-v1.png",
+      "version": 1,
+      "rawSha256": "1e03486645a30fceb3c04669c72e25072485f44ecdbdf3ec3cb4540079f618d2",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--backfist-outward-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-ALICE--hook-body",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--hook-body-v1.png",
+      "version": 1,
+      "rawSha256": "773a9b6cbda47476849652a2fdf6866e91ef928e5cae08bcc4e7313d5f39660e",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--hook-body-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-ALICE--knifehand-out",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--knifehand-out-v1.png",
+      "version": 1,
+      "rawSha256": "4c90cb65802615ed3ef266563bdd69a5331efa4cf0685d3a1679d5c152f0ad67",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--knifehand-out-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-ALICE--double-palm-push",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--double-palm-push-v1.png",
+      "version": 1,
+      "rawSha256": "23738da7cb0e34eddbdd0a2628d328e7fdb0b1fc770c9e6ac82d97b73340981b",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--double-palm-push-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-ALICE--elbow-rising",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-rising-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--elbow-rear",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-rear-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--roundhouse-mid",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--roundhouse-mid-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--back-kick",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--back-kick-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--shin-check",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--shin-check-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--heel-drop",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--heel-drop-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--side-kick-chamber",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--side-kick-chamber-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--parry-outside",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--parry-outside-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--parry-inside",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--parry-inside-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--duck-weave",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--duck-weave-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--sidestep-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--sidestep-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--pivot-rear-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--pivot-rear-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--shoulder-check",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--shoulder-check-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--roll-tuck",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--roll-tuck-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--seated-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--seated-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--standing-salute",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--standing-salute-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--hands-on-hips",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--hands-on-hips-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--elbow-horizontal",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v2.png",
+      "version": 2,
+      "rawSha256": "3d578dff1b081c63d4c533c6677b3100bcaecb5a0a08da5363eaf31acb9f161c",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v2.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-BOB--backfist-outward",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--backfist-outward-v1.png",
+      "version": 1,
+      "rawSha256": "a45e79765cb522b48cb34bffcdb0cdb4b2f441977c609c796bdd3f42debc5617",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--backfist-outward-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-BOB--hook-body",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--hook-body-v1.png",
+      "version": 1,
+      "rawSha256": "bbfda617ceddd60f0be2d32f3a0b6c6c6e3699b48f8922eb1c28b8b424e8420d",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--hook-body-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-BOB--knifehand-out",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--knifehand-out-v1.png",
+      "version": 1,
+      "rawSha256": "500b5ca7df3a57da8712d7bcdb63263d1b627ecd70ef92d5295a3423f72b5ba1",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--knifehand-out-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-BOB--double-palm-push",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--double-palm-push-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--elbow-rising",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-rising-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--elbow-rear",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-rear-v1.png",
+      "version": 1,
+      "rawSha256": "0d676054899e89896ff80118ae011ac1e78cac10a320452d5432c6cf843dbd0b",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--elbow-rear-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-BOB--roundhouse-mid",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--roundhouse-mid-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--back-kick",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--back-kick-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--shin-check",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--shin-check-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--heel-drop",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--heel-drop-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--side-kick-chamber",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--side-kick-chamber-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--parry-outside",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--parry-outside-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--parry-inside",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--parry-inside-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--duck-weave",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--duck-weave-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--sidestep-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--sidestep-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--pivot-rear-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--pivot-rear-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--shoulder-check",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--shoulder-check-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--roll-tuck",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--roll-tuck-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--seated-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--seated-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--standing-salute",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--standing-salute-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--hands-on-hips",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--hands-on-hips-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--backfist-outward",
+      "file": "redesign/art-production/forge-poses-25/raw/form--backfist-outward-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--hook-body",
+      "file": "redesign/art-production/forge-poses-25/raw/form--hook-body-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--knifehand-out",
+      "file": "redesign/art-production/forge-poses-25/raw/form--knifehand-out-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--double-palm-push",
+      "file": "redesign/art-production/forge-poses-25/raw/form--double-palm-push-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--elbow-rising",
+      "file": "redesign/art-production/forge-poses-25/raw/form--elbow-rising-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--elbow-rear",
+      "file": "redesign/art-production/forge-poses-25/raw/form--elbow-rear-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--roundhouse-mid",
+      "file": "redesign/art-production/forge-poses-25/raw/form--roundhouse-mid-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--back-kick",
+      "file": "redesign/art-production/forge-poses-25/raw/form--back-kick-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--shin-check",
+      "file": "redesign/art-production/forge-poses-25/raw/form--shin-check-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--heel-drop",
+      "file": "redesign/art-production/forge-poses-25/raw/form--heel-drop-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--side-kick-chamber",
+      "file": "redesign/art-production/forge-poses-25/raw/form--side-kick-chamber-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--parry-outside",
+      "file": "redesign/art-production/forge-poses-25/raw/form--parry-outside-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--parry-inside",
+      "file": "redesign/art-production/forge-poses-25/raw/form--parry-inside-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--duck-weave",
+      "file": "redesign/art-production/forge-poses-25/raw/form--duck-weave-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--sidestep-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/form--sidestep-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--pivot-rear-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/form--pivot-rear-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--shoulder-check",
+      "file": "redesign/art-production/forge-poses-25/raw/form--shoulder-check-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--roll-tuck",
+      "file": "redesign/art-production/forge-poses-25/raw/form--roll-tuck-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--seated-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/form--seated-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--standing-salute",
+      "file": "redesign/art-production/forge-poses-25/raw/form--standing-salute-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--hands-on-hips",
+      "file": "redesign/art-production/forge-poses-25/raw/form--hands-on-hips-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--upper-zigzag",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--upper-zigzag-v1.png",
+      "version": 1,
+      "rawSha256": "a9197bd073dfc4003cf3735f59062803cf895e7b8e7968271cce7b65831fe45d",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--upper-zigzag-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-DUMMY--lower-zigzag",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--lower-zigzag-v1.png",
+      "version": 1,
+      "rawSha256": "4020d24ab2234a900d763e5b97ab6b5aeb0891e2175d0968362e6d8910aefe7c",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--lower-zigzag-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-DUMMY--head-nod",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-nod-v1.png",
+      "version": 1,
+      "rawSha256": "5037fd1beecb9e97d36732d899357f2d009f34b2f3104e1c4614f4a0550a6ba3",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--head-nod-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-DUMMY--head-roll-tilt",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-roll-tilt-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--head-corner-buckle",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-corner-buckle-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--head-sheets-fan",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-sheets-fan-v1.png",
+      "version": 1,
+      "rawSha256": "396ae0bc76569dbd2e7b51f4c9fbf4352a9ceab8ff6a9c6279cf59d1a4999635",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--head-sheets-fan-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-DUMMY--torso-corkscrew",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--torso-corkscrew-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--torso-v-fold",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--torso-v-fold-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--base-corner-rock",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--base-corner-rock-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--rebound-overshoot",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--rebound-overshoot-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--fallen-face-up",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--fallen-face-up-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--fallen-face-down-quarter",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--fallen-face-down-quarter-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--diagonal-tip",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--diagonal-tip-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--fold-over-base",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--fold-over-base-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--hourglass-pleats",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--hourglass-pleats-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--lower-pleat-fan",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--lower-pleat-fan-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--upper-pleat-slump",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--upper-pleat-slump-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--folded-flat-sprawl",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--folded-flat-sprawl-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--recovery-accordion-push",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--recovery-accordion-push-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--split-compression",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--split-compression-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--edge-on-recoil",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--edge-on-recoil-v1.png",
+      "result": "awaiting-source"
+    }
+  ],
+  "candidateSnapshot": [
+    {
+      "id": "ILL-ALICE--backfist-outward",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--backfist-outward-v1.png",
+      "version": 1,
+      "rawSha256": "1e03486645a30fceb3c04669c72e25072485f44ecdbdf3ec3cb4540079f618d2",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--backfist-outward-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-ALICE--double-palm-push",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--double-palm-push-v1.png",
+      "version": 1,
+      "rawSha256": "23738da7cb0e34eddbdd0a2628d328e7fdb0b1fc770c9e6ac82d97b73340981b",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--double-palm-push-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-ALICE--elbow-horizontal",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-horizontal-v1.png",
+      "version": 1,
+      "rawSha256": "0f8d54712e5701175755664bddba13177df8d335231cdf8812870971d5e0f753",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--elbow-horizontal-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pass"
+    },
+    {
+      "id": "ILL-ALICE--hammerfist-down",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--hammerfist-down-v1.png",
+      "version": 1,
+      "rawSha256": "6ac2a602466831652e80d4483b3d6b737e2f936586f0cace1f63d9fd15f8e9dc",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--hammerfist-down-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pass"
+    },
+    {
+      "id": "ILL-ALICE--hook-body",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--hook-body-v1.png",
+      "version": 1,
+      "rawSha256": "773a9b6cbda47476849652a2fdf6866e91ef928e5cae08bcc4e7313d5f39660e",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--hook-body-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-ALICE--knee-strike",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--knee-strike-v1.png",
+      "version": 1,
+      "rawSha256": "3fe467175f4b347a8f54b535c3d4d3d2c79e7d91b9a87e5e1e669660a93fd70f",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--knee-strike-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pass"
+    },
+    {
+      "id": "ILL-ALICE--knifehand-out",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--knifehand-out-v1.png",
+      "version": 1,
+      "rawSha256": "4c90cb65802615ed3ef266563bdd69a5331efa4cf0685d3a1679d5c152f0ad67",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--knifehand-out-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-ALICE--palm-heel-high",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--palm-heel-high-v1.png",
+      "version": 1,
+      "rawSha256": "042b38a1f475c480e39100632a24a67e94c7b92d9a204306c02494caf0e17e2a",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--palm-heel-high-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pass"
+    },
+    {
+      "id": "ILL-BOB--backfist-outward",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--backfist-outward-v1.png",
+      "version": 1,
+      "rawSha256": "a45e79765cb522b48cb34bffcdb0cdb4b2f441977c609c796bdd3f42debc5617",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--backfist-outward-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-BOB--elbow-horizontal",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.png",
+      "version": 1,
+      "rawSha256": "29890cfab3400a4115f0ab44fb93f9cf923ce8bdcc4a271d19ca046f8ce468f2",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.json",
+      "sidecarHashMatches": true,
+      "result": "hold"
+    },
+    {
+      "id": "ILL-BOB--elbow-horizontal",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v2.png",
+      "version": 2,
+      "rawSha256": "3d578dff1b081c63d4c533c6677b3100bcaecb5a0a08da5363eaf31acb9f161c",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v2.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-BOB--elbow-rear",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-rear-v1.png",
+      "version": 1,
+      "rawSha256": "0d676054899e89896ff80118ae011ac1e78cac10a320452d5432c6cf843dbd0b",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--elbow-rear-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-BOB--hammerfist-down",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--hammerfist-down-v1.png",
+      "version": 1,
+      "rawSha256": "528e69db79f4f8b2e31888eabf45cead8cf88c8f182fa4b295f3df56f3ac0680",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--hammerfist-down-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pass"
+    },
+    {
+      "id": "ILL-BOB--hook-body",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--hook-body-v1.png",
+      "version": 1,
+      "rawSha256": "bbfda617ceddd60f0be2d32f3a0b6c6c6e3699b48f8922eb1c28b8b424e8420d",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--hook-body-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-BOB--knee-strike",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--knee-strike-v1.png",
+      "version": 1,
+      "rawSha256": "95569fd7407399c05e4866eef05a5fdbdbc29c0b3a4d8eba871cbbab6641a627",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--knee-strike-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pass"
+    },
+    {
+      "id": "ILL-BOB--knifehand-out",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--knifehand-out-v1.png",
+      "version": 1,
+      "rawSha256": "500b5ca7df3a57da8712d7bcdb63263d1b627ecd70ef92d5295a3423f72b5ba1",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--knifehand-out-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-BOB--palm-heel-high",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--palm-heel-high-v1.png",
+      "version": 1,
+      "rawSha256": "1d72f705434e1ab2dbfb7490c28bff1a055c6dae09eeba5cecefa8a5b63d784a",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--palm-heel-high-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pass"
+    },
+    {
+      "id": "ILL-DUMMY--accordion-extended",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--accordion-extended-v1.png",
+      "version": 1,
+      "rawSha256": "8fb741bd02d50e071fd4ea92d166f9c5a511d6c4850cc3430da43232d3a28133",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--accordion-extended-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pass"
+    },
+    {
+      "id": "ILL-DUMMY--head-nod",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-nod-v1.png",
+      "version": 1,
+      "rawSha256": "5037fd1beecb9e97d36732d899357f2d009f34b2f3104e1c4614f4a0550a6ba3",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--head-nod-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-DUMMY--head-sheets-fan",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-sheets-fan-v1.png",
+      "version": 1,
+      "rawSha256": "396ae0bc76569dbd2e7b51f4c9fbf4352a9ceab8ff6a9c6279cf59d1a4999635",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--head-sheets-fan-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-DUMMY--lateral-shear",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--lateral-shear-v1.png",
+      "version": 1,
+      "rawSha256": "ec23a876226bff737abc6a7c3e559db1c7e9d78c20783790c8e8737a212f2e1b",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--lateral-shear-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pass"
+    },
+    {
+      "id": "ILL-DUMMY--lower-zigzag",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--lower-zigzag-v1.png",
+      "version": 1,
+      "rawSha256": "4020d24ab2234a900d763e5b97ab6b5aeb0891e2175d0968362e6d8910aefe7c",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--lower-zigzag-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-DUMMY--torsion-quarter",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--torsion-quarter-v1.png",
+      "version": 1,
+      "rawSha256": "dd7bde1b3995348bc3fdb0db892bbe4d8ff34319ef5d9fbb1447d16689915f9b",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--torsion-quarter-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pass"
+    },
+    {
+      "id": "ILL-DUMMY--uniform-squash",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--uniform-squash-v1.png",
+      "version": 1,
+      "rawSha256": "87e72cf2ac8f9dc7ddf9c82583c3fd6edcc35d0ae9677de6e7f726dad58fc652",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--uniform-squash-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pass"
+    },
+    {
+      "id": "ILL-DUMMY--upper-zigzag",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--upper-zigzag-v1.png",
+      "version": 1,
+      "rawSha256": "a9197bd073dfc4003cf3735f59062803cf895e7b8e7968271cce7b65831fe45d",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--upper-zigzag-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pending-independent-review"
+    },
+    {
+      "id": "ILL-FORM--elbow-horizontal",
+      "file": "redesign/art-production/forge-poses-25/raw/form--elbow-horizontal-v1.png",
+      "version": 1,
+      "rawSha256": "c10de594bf41531e0d2859f4c307ba68aaf8395dea32a1b88c6c390cded2c4ea",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/form--elbow-horizontal-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pass"
+    },
+    {
+      "id": "ILL-FORM--hammerfist-down",
+      "file": "redesign/art-production/forge-poses-25/raw/form--hammerfist-down-v1.png",
+      "version": 1,
+      "rawSha256": "fa1da19d1388ba5f72be098f9ee7049a17e38d16e17f51322ce36fe8fdb936a8",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/form--hammerfist-down-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pass"
+    },
+    {
+      "id": "ILL-FORM--knee-strike",
+      "file": "redesign/art-production/forge-poses-25/raw/form--knee-strike-v1.png",
+      "version": 1,
+      "rawSha256": "2231757227f53328faf6e0c3fa9c825cbef68b4e5f4a11950671e04166c68676",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/form--knee-strike-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pass"
+    },
+    {
+      "id": "ILL-FORM--palm-heel-high",
+      "file": "redesign/art-production/forge-poses-25/raw/form--palm-heel-high-v1.png",
+      "version": 1,
+      "rawSha256": "53fb0088ec8d271b2f6fcd4aa4c530c46b1972506ebd51aa7ac0a35d87621a52",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/form--palm-heel-high-v1.json",
+      "sidecarHashMatches": true,
+      "result": "pass"
+    }
+  ],
+  "existingSpriteHashCheck": {
+    "baselineCount": 72,
+    "differences": []
+  }
+}

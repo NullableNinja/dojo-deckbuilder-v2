@@ -1,0 +1,3204 @@
+{
+  "reviewer": "independent Forge pose reviewer",
+  "scope": "Independent visual review of Forge poses from the 100-asset production plan.",
+  "authority": "Independent visual recommendations for the exact source PNG versions recorded here.",
+  "reviewComplete": false,
+  "rendererMethod": "Pillow source RGBA alpha-composited on #f4f0e6 and #16232d. Full-source contain/center simulation on 1536x1152 without cropping or upscaling. Native RGB composites saved losslessly; labeled pair downsampled only for inspection. No source edits or production export.",
+  "evidence": {
+    "pilotEvidence": "redesign/art-production/reviews/forge-extra-08/pilot-evidence.json",
+    "comparisons": "redesign/art-production/reviews/forge-extra-08/comparison-evidence.json",
+    "integrityAudit": "redesign/art-production/reviews/forge-extra-08/integrity-audit.json",
+    "existing72Baseline": "redesign/art-production/reviews/forge-extra-08/existing-72-baseline.json"
+  },
+  "summary": {
+    "requested": 100,
+    "reviewed": 16,
+    "pass": 15,
+    "hold": 1,
+    "pending": 84,
+    "availablePending": 0,
+    "plannedSourcesMissing": 84,
+    "byActor": {
+      "alice": {
+        "pass": 4
+      },
+      "bob": {
+        "pass": 3,
+        "hold": 1
+      },
+      "form": {
+        "pass": 4
+      },
+      "dummy": {
+        "pass": 4
+      }
+    }
+  },
+  "increments": [
+    {
+      "number": 1,
+      "kind": "pilots",
+      "publishedAt": "2026-12-07T23:52:00.262569+00:00",
+      "reviewed": 12,
+      "pass": 11,
+      "hold": 1,
+      "ids": [
+        "ILL-ALICE--palm-heel-high",
+        "ILL-ALICE--elbow-horizontal",
+        "ILL-ALICE--knee-strike",
+        "ILL-BOB--palm-heel-high",
+        "ILL-BOB--elbow-horizontal",
+        "ILL-BOB--knee-strike",
+        "ILL-FORM--palm-heel-high",
+        "ILL-FORM--elbow-horizontal",
+        "ILL-FORM--knee-strike",
+        "ILL-DUMMY--torsion-quarter",
+        "ILL-DUMMY--accordion-extended",
+        "ILL-DUMMY--lateral-shear"
+      ]
+    },
+    {
+      "number": 2,
+      "kind": "production",
+      "publishedAt": "2026-12-07T23:59:45.173629+00:00",
+      "reviewed": 4,
+      "pass": 4,
+      "hold": 0,
+      "ids": [
+        "ILL-ALICE--hammerfist-down",
+        "ILL-BOB--hammerfist-down",
+        "ILL-FORM--hammerfist-down",
+        "ILL-DUMMY--uniform-squash"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "ILL-ALICE--palm-heel-high",
+      "actorId": "ILL-ALICE",
+      "actor": "alice",
+      "poseId": "palm-heel-high",
+      "name": "Rising palm-heel strike",
+      "pilot": true,
+      "file": "redesign/art-production/forge-poses-25/raw/alice--palm-heel-high-v1.png",
+      "filename": "alice--palm-heel-high-v1.png",
+      "version": 1,
+      "rawSha256": "042b38a1f475c480e39100632a24a67e94c7b92d9a204306c02494caf0e17e2a",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--palm-heel-high-v1.json",
+      "sidecarSha256": "d6f9cfbacdee7a3b1c51b9f8fdccd8e48f155e0d6baad575d32801d59caeceda",
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Four extended fingers and a thumb are visible on the raised palm. The chambered fist, both wrists, and both foot plants read cleanly."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "Alice retains her layered curls, warm skin, cream lapels, teal trousers and rust sash. The broad trouser folds match the Forge sprite."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "The diagonal open-palm reach and compact two-foot stance read distinctly beside the extended fist of punch-high, the lower split stance of lunge and the bent overhead arm of block-high."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual light and dark composites show clear exterior and readable contours. Peak raw boundary alpha is 1/255. The rendered edge shows no visible clipping or fringe."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "The full silhouette fits the 1536 by 1152 review canvas. Visible bounds and the simulated bottom center anchor are recorded below."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light and dark composites at full-pose scale and the linked close details."
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--palm-heel-high-v1--042b38a1f475-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--palm-heel-high-v1--042b38a1f475-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--palm-heel-high-v1--042b38a1f475-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            350,
+            75,
+            1150,
+            580
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--palm-heel-high-hands--042b38a1f475-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--palm-heel-high-hands--042b38a1f475-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--palm-heel-high-hands--042b38a1f475-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/alice-pilot-distinctness.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/alice/punch-high.png",
+          "rawSha256": "dfaad0c008c38fbc9a0b86a7862e7bfd94ffe98a3eb6dbfa3a5914a62b70aad6"
+        },
+        {
+          "file": "app/assets/forge/actors/alice/lunge.png",
+          "rawSha256": "931ae85f1d5bbb74620c981959802e01d7cd1a84cedf0e75cebc5b7988e3a7b3"
+        },
+        {
+          "file": "app/assets/forge/actors/alice/block-high.png",
+          "rawSha256": "586c7e991d0af95ce351399e0eafe980647273f0a33d5de510b4aff456c53981"
+        }
+      ],
+      "identityReferences": [
+        {
+          "file": "app/assets/forge/actors/alice/ready.png",
+          "rawSha256": "6a00246299cf90d49810da0fb3a88c3cf126452ac9e549c182cfa228135e69b3",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          65,
+          1,
+          1380,
+          1086
+        ],
+        "visibleAlphaBounds": [
+          431,
+          9,
+          1037,
+          1076
+        ],
+        "zeroAlphaPixels": 1275804,
+        "partialAlphaPixels": 295804,
+        "edgeMaxAlpha": {
+          "top": 0,
+          "bottom": 1,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          475,
+          42,
+          1081,
+          1109
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.50651,
+          "y": 0.962674
+        },
+        "productionExport": false
+      },
+      "inspectedAt": "2026-12-07T23:51:59.651059+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerPilotHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "042b38a1f475c480e39100632a24a67e94c7b92d9a204306c02494caf0e17e2a"
+        }
+      }
+    },
+    {
+      "id": "ILL-ALICE--elbow-horizontal",
+      "actorId": "ILL-ALICE",
+      "actor": "alice",
+      "poseId": "elbow-horizontal",
+      "name": "Horizontal elbow strike",
+      "pilot": true,
+      "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-horizontal-v1.png",
+      "filename": "alice--elbow-horizontal-v1.png",
+      "version": 1,
+      "rawSha256": "0f8d54712e5701175755664bddba13177df8d335231cdf8812870971d5e0f753",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--elbow-horizontal-v1.json",
+      "sidecarSha256": "b5ab2dc83cfb543661820c779f67df194fa66216e9f032c27617e91a9533d788",
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "The guard shows four finger contours, including the short upper contour, with the thumb partly covered at the lapel. The leading fist folds back toward the collar and the wrist joins the forearm."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "The curled hair silhouette, face, sleeve cuffs and angular waist panels match Alice's existing sprite."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "The forward elbow points out at shoulder height, the striking fist sits near the collar, and the other hand lies below. This reads distinctly beside punch-mid's extended fist and block-mid's crossed arms."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual light and dark composites show clear exterior and readable contours. Peak raw boundary alpha is 3/255. The rendered edge shows no visible clipping or fringe."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "The full silhouette fits the 1536 by 1152 review canvas. Visible bounds and the simulated bottom center anchor are recorded below."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light and dark composites at full-pose scale and the linked close details."
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--elbow-horizontal-v1--0f8d54712e57-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--elbow-horizontal-v1--0f8d54712e57-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--elbow-horizontal-v1--0f8d54712e57-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            350,
+            75,
+            1150,
+            580
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--elbow-horizontal-hands--0f8d54712e57-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--elbow-horizontal-hands--0f8d54712e57-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--elbow-horizontal-hands--0f8d54712e57-detail-pair.png"
+        },
+        {
+          "sourceCrop": [
+            590,
+            385,
+            740,
+            515
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice-elbow-open-hand--0f8d54712e57-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice-elbow-open-hand--0f8d54712e57-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice-elbow-open-hand--0f8d54712e57-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/alice-pilot-distinctness.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/alice/punch-mid.png",
+          "rawSha256": "53ee6a59d32d081d53a99d9faa1e17fe7d3a627f2e86aaec226a6d5518276bf1"
+        },
+        {
+          "file": "app/assets/forge/actors/alice/block-mid.png",
+          "rawSha256": "63f58ecb37fd90b69c76b446c91d9e38e85326f0c5a9c4cdd0d1f94d8dd41023"
+        },
+        {
+          "file": "app/assets/forge/actors/alice/block-high.png",
+          "rawSha256": "586c7e991d0af95ce351399e0eafe980647273f0a33d5de510b4aff456c53981"
+        }
+      ],
+      "identityReferences": [
+        {
+          "file": "app/assets/forge/actors/alice/ready.png",
+          "rawSha256": "6a00246299cf90d49810da0fb3a88c3cf126452ac9e549c182cfa228135e69b3",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          114,
+          0,
+          1354,
+          1072
+        ],
+        "visibleAlphaBounds": [
+          385,
+          5,
+          981,
+          1070
+        ],
+        "zeroAlphaPixels": 1287286,
+        "partialAlphaPixels": 284508,
+        "edgeMaxAlpha": {
+          "top": 3,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          429,
+          38,
+          1025,
+          1103
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.473307,
+          "y": 0.957465
+        },
+        "productionExport": false
+      },
+      "inspectedAt": "2026-12-07T23:51:59.670220+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerPilotHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "0f8d54712e5701175755664bddba13177df8d335231cdf8812870971d5e0f753"
+        }
+      }
+    },
+    {
+      "id": "ILL-ALICE--knee-strike",
+      "actorId": "ILL-ALICE",
+      "actor": "alice",
+      "poseId": "knee-strike",
+      "name": "Rising knee strike",
+      "pilot": true,
+      "file": "redesign/art-production/forge-poses-25/raw/alice--knee-strike-v1.png",
+      "filename": "alice--knee-strike-v1.png",
+      "version": 1,
+      "rawSha256": "3fe467175f4b347a8f54b535c3d4d3d2c79e7d91b9a87e5e1e669660a93fd70f",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--knee-strike-v1.json",
+      "sidecarSha256": "e68bebdad0f0bd3ba22422640d6cd1bdba1797c92c5db5c64ca3a2d8d9efa9f5",
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Both guard fists have folded fingers and attached thumbs. The knee bend, cuff-to-ankle connection, lifted shoe and planted shoe are legible."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "The curly silhouette, teal faceted trousers, cream lapels and rust sash retain the Forge Alice identity."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "The high bent knee leads a tight guard over a single planted foot. The shin hangs below the knee. Kick-front and jump-kick extend the leg, while hit-low sends Alice's arms outward and her balance back."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual light and dark composites show clear exterior and readable contours. Peak raw boundary alpha is 3/255. The rendered edge shows no visible clipping or fringe."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "The full silhouette fits the 1536 by 1152 review canvas. Visible bounds and the simulated bottom center anchor are recorded below."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light and dark composites at full-pose scale and the linked close details."
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--knee-strike-v1--3fe467175f4b-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--knee-strike-v1--3fe467175f4b-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--knee-strike-v1--3fe467175f4b-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            350,
+            75,
+            1150,
+            580
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--knee-strike-hands--3fe467175f4b-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--knee-strike-hands--3fe467175f4b-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--knee-strike-hands--3fe467175f4b-detail-pair.png"
+        },
+        {
+          "sourceCrop": [
+            550,
+            460,
+            975,
+            850
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--knee-strike-raised-knee-ankle--3fe467175f4b-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--knee-strike-raised-knee-ankle--3fe467175f4b-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--knee-strike-raised-knee-ankle--3fe467175f4b-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/alice-pilot-distinctness.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/alice/kick-front.png",
+          "rawSha256": "bb7a65bf3597af2565918e7808efd7516be68ea894a473208be63f8e242e0bde"
+        },
+        {
+          "file": "app/assets/forge/actors/alice/hit-low.png",
+          "rawSha256": "17b1b840344615f82c1f727da8e63a9333835fc77f1dcda49a4b13dd302826f1"
+        },
+        {
+          "file": "app/assets/forge/actors/alice/jump-kick.png",
+          "rawSha256": "c10b3ad050de5b25a70dd6e374921bd5f1cb5e7dd44907a7d19e29b6f093e0a7"
+        }
+      ],
+      "identityReferences": [
+        {
+          "file": "app/assets/forge/actors/alice/ready.png",
+          "rawSha256": "6a00246299cf90d49810da0fb3a88c3cf126452ac9e549c182cfa228135e69b3",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          33,
+          0,
+          1410,
+          1086
+        ],
+        "visibleAlphaBounds": [
+          491,
+          6,
+          953,
+          1077
+        ],
+        "zeroAlphaPixels": 1344325,
+        "partialAlphaPixels": 227666,
+        "edgeMaxAlpha": {
+          "top": 3,
+          "bottom": 1,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          535,
+          39,
+          997,
+          1110
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.498698,
+          "y": 0.963542
+        },
+        "productionExport": false
+      },
+      "inspectedAt": "2026-12-07T23:51:59.679953+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerPilotHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "3fe467175f4b347a8f54b535c3d4d3d2c79e7d91b9a87e5e1e669660a93fd70f"
+        }
+      }
+    },
+    {
+      "id": "ILL-BOB--palm-heel-high",
+      "actorId": "ILL-BOB",
+      "actor": "bob",
+      "poseId": "palm-heel-high",
+      "name": "Rising palm-heel strike",
+      "pilot": true,
+      "file": "redesign/art-production/forge-poses-25/raw/bob--palm-heel-high-v1.png",
+      "filename": "bob--palm-heel-high-v1.png",
+      "version": 1,
+      "rawSha256": "1d72f705434e1ab2dbfb7490c28bff1a055c6dae09eeba5cecefa8a5b63d784a",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--palm-heel-high-v1.json",
+      "sidecarSha256": "754144691b352a1e0d15addd56e31d983f9a34ddc32579ebaf5c538b7e391267",
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "The raised palm has four layered fingers and a connected thumb. Its foreshortened breadth fits the forearm. The rear fist has readable folds and a connected wrist."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "The early card scenes show the same broad adult frame, swept paper hair, square jaw and faceted rust gi. The forward hand has comparable scale and layering to ATK-007."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "The palm extends on a diagonal above shoulder level from a compact base. The trajectory, arm bend and leading hand read separately from punch-high, the deeper lunge and the overhead block."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual light and dark composites show clear exterior and readable contours."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "The full silhouette fits the 1536 by 1152 review canvas. Visible bounds and the simulated bottom center anchor are recorded below."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light and dark composites at full-pose scale and the linked close details."
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--palm-heel-high-v1--1d72f705434e-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--palm-heel-high-v1--1d72f705434e-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--palm-heel-high-v1--1d72f705434e-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            350,
+            75,
+            1150,
+            580
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--palm-heel-high-hands--1d72f705434e-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--palm-heel-high-hands--1d72f705434e-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--palm-heel-high-hands--1d72f705434e-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/bob-pilot-distinctness.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/bob/punch-high.png",
+          "rawSha256": "4433853fc628df792c1c8cb044320e054b8776b32cc8df02200ffabdd337b288"
+        },
+        {
+          "file": "app/assets/forge/actors/bob/lunge.png",
+          "rawSha256": "f4fb6fa8cb02b9a781c24ffa545cc213f0db0a1bc582a0aacfd20cdf2be00661"
+        },
+        {
+          "file": "app/assets/forge/actors/bob/block-high.png",
+          "rawSha256": "dd99eb3ca910c36102edba5b3469d109aa1823e548eb8d57b4a290014aa9a6af"
+        }
+      ],
+      "identityReferences": [
+        {
+          "file": "app/assets/forge/actors/bob/ready.png",
+          "rawSha256": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        },
+        {
+          "file": "redesign/attacks/art/002-art-v1.png",
+          "rawSha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+          "proofs": {
+            "light": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-light.png",
+            "dark": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-dark.png",
+            "pair": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-pair.png"
+          }
+        },
+        {
+          "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+          "rawSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+          "proofs": {
+            "light": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-light.png",
+            "dark": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-dark.png",
+            "pair": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-pair.png"
+          }
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          27,
+          36,
+          1402,
+          1060
+        ],
+        "visibleAlphaBounds": [
+          326,
+          39,
+          1133,
+          1056
+        ],
+        "zeroAlphaPixels": 1115659,
+        "partialAlphaPixels": 455629,
+        "edgeMaxAlpha": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          370,
+          72,
+          1177,
+          1089
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.503581,
+          "y": 0.945312
+        },
+        "productionExport": false
+      },
+      "inspectedAt": "2026-12-07T23:51:59.707048+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerPilotHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "1d72f705434e1ab2dbfb7490c28bff1a055c6dae09eeba5cecefa8a5b63d784a"
+        }
+      }
+    },
+    {
+      "id": "ILL-BOB--elbow-horizontal",
+      "actorId": "ILL-BOB",
+      "actor": "bob",
+      "poseId": "elbow-horizontal",
+      "name": "Horizontal elbow strike",
+      "pilot": true,
+      "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.png",
+      "filename": "bob--elbow-horizontal-v1.png",
+      "version": 1,
+      "rawSha256": "29890cfab3400a4115f0ab44fb93f9cf923ce8bdcc4a271d19ca046f8ce468f2",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.json",
+      "sidecarSha256": "5fd1b68e2f65405a3c8576813c34010cc2f25eedb9e3751591d8add669a9acda",
+      "result": "hold",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "hold",
+          "finding": "The low open guard shows three extended fingertips and a thumb. The close crop has no fourth fingertip or clear overlap to account for it. The upper fist, shoulder and stance read coherently."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "Bob's swept hair, adult proportions, square lower face, rust gi and navy folds agree with both earlier card scenes."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "The elbow projects laterally at shoulder level and the fist returns to the collar above a low open guard. Punch-mid extends the fist and block-mid crosses the forearms across the chest."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual light and dark composites show clear exterior and readable contours. Peak raw boundary alpha is 1/255. The rendered edge shows no visible clipping or fringe."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "The full silhouette fits the 1536 by 1152 review canvas. Visible bounds and the simulated bottom center anchor are recorded below."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light and dark composites at full-pose scale and the linked close details."
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--elbow-horizontal-v1--29890cfab340-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--elbow-horizontal-v1--29890cfab340-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--elbow-horizontal-v1--29890cfab340-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            350,
+            75,
+            1150,
+            580
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--elbow-horizontal-hands--29890cfab340-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--elbow-horizontal-hands--29890cfab340-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--elbow-horizontal-hands--29890cfab340-detail-pair.png"
+        },
+        {
+          "sourceCrop": [
+            590,
+            380,
+            770,
+            550
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob-elbow-open-hand--29890cfab340-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob-elbow-open-hand--29890cfab340-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob-elbow-open-hand--29890cfab340-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/bob-pilot-distinctness.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/bob/punch-mid.png",
+          "rawSha256": "f607a073a85cab5918ad0c6fcd2da76e401d01b55f4d165548746e56bf7ef175"
+        },
+        {
+          "file": "app/assets/forge/actors/bob/block-mid.png",
+          "rawSha256": "1bcc3dd57352c030246e23799a64e2f897831d83b222931b9ed704a9d895c04e"
+        },
+        {
+          "file": "app/assets/forge/actors/bob/block-high.png",
+          "rawSha256": "dd99eb3ca910c36102edba5b3469d109aa1823e548eb8d57b4a290014aa9a6af"
+        }
+      ],
+      "identityReferences": [
+        {
+          "file": "app/assets/forge/actors/bob/ready.png",
+          "rawSha256": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        },
+        {
+          "file": "redesign/attacks/art/002-art-v1.png",
+          "rawSha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+          "proofs": {
+            "light": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-light.png",
+            "dark": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-dark.png",
+            "pair": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-pair.png"
+          }
+        },
+        {
+          "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+          "rawSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+          "proofs": {
+            "light": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-light.png",
+            "dark": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-dark.png",
+            "pair": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-pair.png"
+          }
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          23,
+          17,
+          1400,
+          1086
+        ],
+        "visibleAlphaBounds": [
+          349,
+          20,
+          1082,
+          1077
+        ],
+        "zeroAlphaPixels": 1119389,
+        "partialAlphaPixels": 452105,
+        "edgeMaxAlpha": {
+          "top": 0,
+          "bottom": 1,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          393,
+          53,
+          1126,
+          1110
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.494466,
+          "y": 0.963542
+        },
+        "productionExport": false
+      },
+      "inspectedAt": "2026-12-07T23:51:59.736343+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "repairRequest": "Resolve the low open guard hand with four readable finger forms or convincing overlap of the fourth finger. Keep the current cast proportions and elbow silhouette.",
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerPilotHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "29890cfab3400a4115f0ab44fb93f9cf923ce8bdcc4a271d19ca046f8ce468f2"
+        }
+      }
+    },
+    {
+      "id": "ILL-BOB--knee-strike",
+      "actorId": "ILL-BOB",
+      "actor": "bob",
+      "poseId": "knee-strike",
+      "name": "Rising knee strike",
+      "pilot": true,
+      "file": "redesign/art-production/forge-poses-25/raw/bob--knee-strike-v1.png",
+      "filename": "bob--knee-strike-v1.png",
+      "version": 1,
+      "rawSha256": "95569fd7407399c05e4866eef05a5fdbdbc29c0b3a4d8eba871cbbab6641a627",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--knee-strike-v1.json",
+      "sidecarSha256": "0ba74da58f64489bd6590e474dae5c435e941bd2332c42dd7245ffbb29df4fa0",
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "The opposing fists show curled finger forms and distinct thumb placement. The lifted thigh, knee, cuff and shoe form a continuous leg. The standing shoe reads as planted."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "The square jaw, swept layered hair, broad torso and faceted rust and navy clothes match early Bob. Both fists fit the forearm scale."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "The bent knee drives the silhouette while both fists stay high and one shoe stays planted. The neighboring kicks lead with the extended foot, and hit-low spreads the hands in recoil."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual light and dark composites show clear exterior and readable contours. Peak raw boundary alpha is 1/255. The rendered edge shows no visible clipping or fringe."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "The full silhouette fits the 1536 by 1152 review canvas. Visible bounds and the simulated bottom center anchor are recorded below."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light and dark composites at full-pose scale and the linked close details."
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--knee-strike-v1--95569fd74073-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--knee-strike-v1--95569fd74073-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--knee-strike-v1--95569fd74073-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            350,
+            75,
+            1150,
+            580
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--knee-strike-hands--95569fd74073-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--knee-strike-hands--95569fd74073-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--knee-strike-hands--95569fd74073-detail-pair.png"
+        },
+        {
+          "sourceCrop": [
+            530,
+            430,
+            1035,
+            825
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--knee-strike-raised-knee-ankle--95569fd74073-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--knee-strike-raised-knee-ankle--95569fd74073-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--knee-strike-raised-knee-ankle--95569fd74073-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/bob-pilot-distinctness.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/bob/kick-front.png",
+          "rawSha256": "d374ec154020f392794dce154d75a8fa1ffd8c364016b8b589d50f13a572e450"
+        },
+        {
+          "file": "app/assets/forge/actors/bob/hit-low.png",
+          "rawSha256": "a8c120d29439ea2df1ed106c352b02be3f3d01252e1dc4ba8fca09c6ff6ba0fa"
+        },
+        {
+          "file": "app/assets/forge/actors/bob/jump-kick.png",
+          "rawSha256": "a7a3c3921aa789f6060ca4f88cbc0c51c1855684ba51748c3ceae018f24dc894"
+        }
+      ],
+      "identityReferences": [
+        {
+          "file": "app/assets/forge/actors/bob/ready.png",
+          "rawSha256": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        },
+        {
+          "file": "redesign/attacks/art/002-art-v1.png",
+          "rawSha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+          "proofs": {
+            "light": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-light.png",
+            "dark": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-dark.png",
+            "pair": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-pair.png"
+          }
+        },
+        {
+          "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+          "rawSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+          "proofs": {
+            "light": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-light.png",
+            "dark": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-dark.png",
+            "pair": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-pair.png"
+          }
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          57,
+          0,
+          1396,
+          1072
+        ],
+        "visibleAlphaBounds": [
+          378,
+          11,
+          1015,
+          1070
+        ],
+        "zeroAlphaPixels": 1225364,
+        "partialAlphaPixels": 346047,
+        "edgeMaxAlpha": {
+          "top": 1,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          422,
+          44,
+          1059,
+          1103
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.482096,
+          "y": 0.957465
+        },
+        "productionExport": false
+      },
+      "inspectedAt": "2026-12-07T23:51:59.749744+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerPilotHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "95569fd7407399c05e4866eef05a5fdbdbc29c0b3a4d8eba871cbbab6641a627"
+        }
+      }
+    },
+    {
+      "id": "ILL-FORM--palm-heel-high",
+      "actorId": "ILL-FORM",
+      "actor": "form",
+      "poseId": "palm-heel-high",
+      "name": "Rising palm-heel strike",
+      "pilot": true,
+      "file": "redesign/art-production/forge-poses-25/raw/form--palm-heel-high-v1.png",
+      "filename": "form--palm-heel-high-v1.png",
+      "version": 1,
+      "rawSha256": "53fb0088ec8d271b2f6fcd4aa4c530c46b1972506ebd51aa7ac0a35d87621a52",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/form--palm-heel-high-v1.json",
+      "sidecarSha256": "7ed18e5ae43a5b3e28bfd2fd7c5e24e7a991a29ba07fc7a8675f838b12befa98",
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "The raised mitten meets the broad wrist plane, both rust hinges stay attached and the rear hand has the intended paper mitten shape."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "The blank ivory face, layered gray panels, slate shins and rust joints match the approved Form design."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "The long diagonal forearm and upright open mitten create a higher silhouette than lunge and punch-high. Relative to ready, the elbow opens and the palm reaches further above and away from the body."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual light and dark composites show clear exterior and readable contours."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "The full silhouette fits the 1536 by 1152 review canvas. Visible bounds and the simulated bottom center anchor are recorded below."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light and dark composites at full-pose scale and the linked close details."
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--palm-heel-high-v1--53fb0088ec8d-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--palm-heel-high-v1--53fb0088ec8d-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--palm-heel-high-v1--53fb0088ec8d-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            405,
+            80,
+            1090,
+            565
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--palm-heel-high-wrist-elbows--53fb0088ec8d-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--palm-heel-high-wrist-elbows--53fb0088ec8d-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--palm-heel-high-wrist-elbows--53fb0088ec8d-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/form-pilot-distinctness.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/form/punch-high.png",
+          "rawSha256": "19a1b943cd287df7422e5c4510ebce45b7a02a791bf5034c74d347e38932e505"
+        },
+        {
+          "file": "app/assets/forge/actors/form/lunge.png",
+          "rawSha256": "6b4713216c280f63e62e4a9ebac030648102876f69b768d9e8fa0aefef31db97"
+        },
+        {
+          "file": "app/assets/forge/actors/form/block-high.png",
+          "rawSha256": "9e7dfaaae254abe458697cb102908207796345d87ae499249c7a8d5ceab6006d"
+        }
+      ],
+      "identityReferences": [
+        {
+          "file": "app/assets/forge/actors/form/ready.png",
+          "rawSha256": "c91907fa63dba1fe45e50447e5ac535d2a229a19aca15db1d8ac45996e092a45",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          33,
+          32,
+          1404,
+          1053
+        ],
+        "visibleAlphaBounds": [
+          399,
+          36,
+          1068,
+          1044
+        ],
+        "zeroAlphaPixels": 1306088,
+        "partialAlphaPixels": 265876,
+        "edgeMaxAlpha": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          443,
+          69,
+          1112,
+          1077
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.506185,
+          "y": 0.934896
+        },
+        "productionExport": false
+      },
+      "inspectedAt": "2026-12-07T23:51:59.767539+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerPilotHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "53fb0088ec8d271b2f6fcd4aa4c530c46b1972506ebd51aa7ac0a35d87621a52"
+        }
+      }
+    },
+    {
+      "id": "ILL-FORM--elbow-horizontal",
+      "actorId": "ILL-FORM",
+      "actor": "form",
+      "poseId": "elbow-horizontal",
+      "name": "Horizontal elbow strike",
+      "pilot": true,
+      "file": "redesign/art-production/forge-poses-25/raw/form--elbow-horizontal-v1.png",
+      "filename": "form--elbow-horizontal-v1.png",
+      "version": 1,
+      "rawSha256": "c10de594bf41531e0d2859f4c307ba68aaf8395dea32a1b88c6c390cded2c4ea",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/form--elbow-horizontal-v1.json",
+      "sidecarSha256": "e0370bfd8971f1206202d5f26ead274b40ac8bf96315770fa91cc7adac389345",
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "The close view shows a continuous leading sleeve through the red elbow joint, then a folded forearm and closed mitten at collar height. The lower guard attaches cleanly."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "The blank oval head, thin stacked gray plates and rust hinges match Form."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "The leading elbow ends the shoulder-height profile and the fist returns to the collar. The separate low guard makes this read distinctly from block-mid's crossed arms and punch-mid's extended fist."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual light and dark composites show clear exterior and readable contours. Peak raw boundary alpha is 1/255. The rendered edge shows no visible clipping or fringe."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "The full silhouette fits the 1536 by 1152 review canvas. Visible bounds and the simulated bottom center anchor are recorded below."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light and dark composites at full-pose scale and the linked close details."
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--elbow-horizontal-v1--c10de594bf41-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--elbow-horizontal-v1--c10de594bf41-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--elbow-horizontal-v1--c10de594bf41-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            480,
+            195,
+            1035,
+            505
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--elbow-horizontal-elbow-and-guard--c10de594bf41-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--elbow-horizontal-elbow-and-guard--c10de594bf41-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--elbow-horizontal-elbow-and-guard--c10de594bf41-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/form-pilot-distinctness.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/form/punch-mid.png",
+          "rawSha256": "72f7ea632bd34efd6b08c1d8eb6806c4dc8de8865083414c79424f29abddb3b4"
+        },
+        {
+          "file": "app/assets/forge/actors/form/block-mid.png",
+          "rawSha256": "f86a12cdb8ae749021b39443d561568bb4efb6deb04c556a86f70ef13ad231f9"
+        },
+        {
+          "file": "app/assets/forge/actors/form/block-high.png",
+          "rawSha256": "9e7dfaaae254abe458697cb102908207796345d87ae499249c7a8d5ceab6006d"
+        }
+      ],
+      "identityReferences": [
+        {
+          "file": "app/assets/forge/actors/form/ready.png",
+          "rawSha256": "c91907fa63dba1fe45e50447e5ac535d2a229a19aca15db1d8ac45996e092a45",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          29,
+          0,
+          1420,
+          1072
+        ],
+        "visibleAlphaBounds": [
+          384,
+          11,
+          1015,
+          1060
+        ],
+        "zeroAlphaPixels": 1311326,
+        "partialAlphaPixels": 260782,
+        "edgeMaxAlpha": {
+          "top": 1,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          428,
+          44,
+          1059,
+          1093
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.484049,
+          "y": 0.948785
+        },
+        "productionExport": false
+      },
+      "inspectedAt": "2026-12-07T23:51:59.787803+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerPilotHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "c10de594bf41531e0d2859f4c307ba68aaf8395dea32a1b88c6c390cded2c4ea"
+        }
+      }
+    },
+    {
+      "id": "ILL-FORM--knee-strike",
+      "actorId": "ILL-FORM",
+      "actor": "form",
+      "poseId": "knee-strike",
+      "name": "Rising knee strike",
+      "pilot": true,
+      "file": "redesign/art-production/forge-poses-25/raw/form--knee-strike-v1.png",
+      "filename": "form--knee-strike-v1.png",
+      "version": 1,
+      "rawSha256": "2231757227f53328faf6e0c3fa9c825cbef68b4e5f4a11950671e04166c68676",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/form--knee-strike-v1.json",
+      "sidecarSha256": "f95b369088ac6fe89ea1bb2b3362d2cc7805da01259afd0f7b519ede16868b8f",
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "The close view resolves both wrist joins, the leading rust knee hinge, the folded lower leg and the attached pointed foot. The standing leg and ankle remain continuous."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "Blank paper head, layered plates, slate shins and rust joint tabs remain consistent with the existing form."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "The raised bent knee and vertical stance with both hands tucked high differ visibly from the extended leg in kick-front and jump-kick and the splayed limbs of hit-low."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual light and dark composites show clear exterior and readable contours. Peak raw boundary alpha is 7/255. The rendered edge shows no visible clipping or fringe."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "The full silhouette fits the 1536 by 1152 review canvas. Visible bounds and the simulated bottom center anchor are recorded below."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light and dark composites at full-pose scale and the linked close details."
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--knee-strike-v1--2231757227f5-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--knee-strike-v1--2231757227f5-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--knee-strike-v1--2231757227f5-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            450,
+            205,
+            970,
+            825
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--knee-strike-guard-knee-ankle--2231757227f5-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--knee-strike-guard-knee-ankle--2231757227f5-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--knee-strike-guard-knee-ankle--2231757227f5-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/form-pilot-distinctness.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/form/kick-front.png",
+          "rawSha256": "e42b80c529afdc7f3b13ee21ef95e8b23d533d6c86250cae65a0f961ed9d5c0a"
+        },
+        {
+          "file": "app/assets/forge/actors/form/hit-low.png",
+          "rawSha256": "5d64445984c95fb10dc73fb3ecb92d2f0028715b4d24379456eb626f26c8b945"
+        },
+        {
+          "file": "app/assets/forge/actors/form/jump-kick.png",
+          "rawSha256": "82579ae399d7e5dd5af91d463267c18ad3be867e6c2ffcdc4b0d644b83fbbd6e"
+        }
+      ],
+      "identityReferences": [
+        {
+          "file": "app/assets/forge/actors/form/ready.png",
+          "rawSha256": "c91907fa63dba1fe45e50447e5ac535d2a229a19aca15db1d8ac45996e092a45",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          33,
+          0,
+          1225,
+          1068
+        ],
+        "visibleAlphaBounds": [
+          467,
+          4,
+          944,
+          1061
+        ],
+        "zeroAlphaPixels": 1359580,
+        "partialAlphaPixels": 211653,
+        "edgeMaxAlpha": {
+          "top": 7,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          511,
+          37,
+          988,
+          1094
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.487956,
+          "y": 0.949653
+        },
+        "productionExport": false
+      },
+      "inspectedAt": "2026-12-07T23:51:59.799544+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerPilotHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "2231757227f53328faf6e0c3fa9c825cbef68b4e5f4a11950671e04166c68676"
+        }
+      }
+    },
+    {
+      "id": "ILL-DUMMY--torsion-quarter",
+      "actorId": "ILL-DUMMY",
+      "actor": "dummy",
+      "poseId": "torsion-quarter",
+      "name": "Torsion recoil",
+      "pilot": true,
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--torsion-quarter-v1.png",
+      "filename": "dummy--torsion-quarter-v1.png",
+      "version": 1,
+      "rawSha256": "dd7bde1b3995348bc3fdb0db892bbe4d8ff34319ef5d9fbb1447d16689915f9b",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--torsion-quarter-v1.json",
+      "sidecarSha256": "fa1396de444da6f01ee3fe603313e61b6d9c1e7b683fa2a25ea6edefaf6fdf31",
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "The stacked head, two gold clips, connected accordion, post and base all remain coherent in the detail and full views."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "Two punched eyes, the angled rust strip, cream head, kraft folds, brass clips and dark stand match the original dummy."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "The accordion narrows and reveals a broad layered side plane while the head and platform retain the familiar orientation. The silhouette reads as a torso turn beside ready and hit-mid's frontal pinch."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual light and dark composites show clear exterior and readable contours. Peak raw boundary alpha is 1/255. The rendered edge shows no visible clipping or fringe."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "The full silhouette fits the 1536 by 1152 review canvas. Visible bounds and the simulated bottom center anchor are recorded below."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light and dark composites at full-pose scale and the linked close details."
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--torsion-quarter-v1--dd7bde1b3995-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--torsion-quarter-v1--dd7bde1b3995-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--torsion-quarter-v1--dd7bde1b3995-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            520,
+            15,
+            885,
+            760
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--torsion-quarter-head-folds-clips--dd7bde1b3995-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--torsion-quarter-head-folds-clips--dd7bde1b3995-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--torsion-quarter-head-folds-clips--dd7bde1b3995-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/dummy-pilot-distinctness.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/dummy/hit-mid.png",
+          "rawSha256": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479"
+        },
+        {
+          "file": "app/assets/forge/actors/dummy/ready.png",
+          "rawSha256": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5"
+        },
+        {
+          "file": "app/assets/forge/actors/dummy/bent-forward.png",
+          "rawSha256": "4b76a5c0b0ac54718201846eed71ec2cd299eb3bd86dcf0317ecacc2de62df57"
+        },
+        {
+          "file": "app/assets/forge/actors/dummy/bent-back.png",
+          "rawSha256": "47d5a2e0cafde4902dda96e39ead3bc4d61277faa9f506478aa2d403956e11c1"
+        }
+      ],
+      "identityReferences": [
+        {
+          "file": "app/assets/forge/actors/dummy/ready.png",
+          "rawSha256": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          0,
+          19,
+          1418,
+          1086
+        ],
+        "visibleAlphaBounds": [
+          499,
+          25,
+          902,
+          1076
+        ],
+        "zeroAlphaPixels": 1336592,
+        "partialAlphaPixels": 235424,
+        "edgeMaxAlpha": {
+          "top": 0,
+          "bottom": 1,
+          "left": 1,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          543,
+          58,
+          946,
+          1109
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.484701,
+          "y": 0.962674
+        },
+        "productionExport": false
+      },
+      "inspectedAt": "2026-12-07T23:52:00.184668+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerPilotHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "dd7bde1b3995348bc3fdb0db892bbe4d8ff34319ef5d9fbb1447d16689915f9b"
+        }
+      }
+    },
+    {
+      "id": "ILL-DUMMY--accordion-extended",
+      "actorId": "ILL-DUMMY",
+      "actor": "dummy",
+      "poseId": "accordion-extended",
+      "name": "Accordion rebound stretch",
+      "pilot": true,
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--accordion-extended-v1.png",
+      "filename": "dummy--accordion-extended-v1.png",
+      "version": 1,
+      "rawSha256": "8fb741bd02d50e071fd4ea92d166f9c5a511d6c4850cc3430da43232d3a28133",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--accordion-extended-v1.json",
+      "sidecarSha256": "be539092423eb2adae75500fad25b063add15ef9e9acae5309508408b5f362f2",
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Each long fold meets the side gusset, both clips seat on the accordion ends, and the short exposed segment of post meets the base."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "The layered head and punched face, kraft folds, brass hardware and teal platform match the existing dummy."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "At matched overall height, the open accordion occupies visibly more vertical space than ready and the exposed post is shorter. Recover has a tipped body and bowed post. The extension is subtler than shear and torsion, but the longer fold stack reads on its own."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual light and dark composites show clear exterior and readable contours. Peak raw boundary alpha is 1/255. The rendered edge shows no visible clipping or fringe."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "The full silhouette fits the 1536 by 1152 review canvas. Visible bounds and the simulated bottom center anchor are recorded below."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light and dark composites at full-pose scale and the linked close details."
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--accordion-extended-v1--8fb741bd02d5-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--accordion-extended-v1--8fb741bd02d5-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--accordion-extended-v1--8fb741bd02d5-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            510,
+            5,
+            915,
+            810
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--accordion-extended-head-folds-clips--8fb741bd02d5-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--accordion-extended-head-folds-clips--8fb741bd02d5-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--accordion-extended-head-folds-clips--8fb741bd02d5-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/dummy-pilot-distinctness.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/dummy/recover.png",
+          "rawSha256": "c78c6930510930306fb38895b72bdfc3c58ec49291442603a49d8f697026ca46"
+        },
+        {
+          "file": "app/assets/forge/actors/dummy/ready.png",
+          "rawSha256": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5"
+        },
+        {
+          "file": "app/assets/forge/actors/dummy/block-high.png",
+          "rawSha256": "63fd6b6b4ac26cca5406e7e8e5aed104bf9b42f5499fd371e46c3f000234de83"
+        }
+      ],
+      "identityReferences": [
+        {
+          "file": "app/assets/forge/actors/dummy/ready.png",
+          "rawSha256": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          0,
+          0,
+          1394,
+          1086
+        ],
+        "visibleAlphaBounds": [
+          497,
+          10,
+          904,
+          1077
+        ],
+        "zeroAlphaPixels": 1286400,
+        "partialAlphaPixels": 285289,
+        "edgeMaxAlpha": {
+          "top": 1,
+          "bottom": 1,
+          "left": 1,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          541,
+          43,
+          948,
+          1110
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.484701,
+          "y": 0.963542
+        },
+        "productionExport": false
+      },
+      "inspectedAt": "2026-12-07T23:52:00.207166+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerPilotHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "8fb741bd02d50e071fd4ea92d166f9c5a511d6c4850cc3430da43232d3a28133"
+        }
+      }
+    },
+    {
+      "id": "ILL-DUMMY--lateral-shear",
+      "actorId": "ILL-DUMMY",
+      "actor": "dummy",
+      "poseId": "lateral-shear",
+      "name": "Sideways shear reaction",
+      "pilot": true,
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--lateral-shear-v1.png",
+      "filename": "dummy--lateral-shear-v1.png",
+      "version": 1,
+      "rawSha256": "ec23a876226bff737abc6a7c3e559db1c7e9d78c20783790c8e8737a212f2e1b",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--lateral-shear-v1.json",
+      "sidecarSha256": "7e1bc177ac59e2b8792959b87d775558e1bcf9e7df0f51c3c29a7e050df0b522",
+      "result": "pass",
+      "visuallyInspected": true,
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "The upper clip tracks the shifted head, the fold stack steps laterally down to the lower clip and the vertical post stays connected to the base."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "The paper head, round eyes, red strip, brass clips and slab base retain the approved dummy construction."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "The upper fold stack steps to the left over a straight post. Bent-back and bent-forward move the whole assembly on a visibly curved post."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Actual light and dark composites show clear exterior and readable contours. Peak raw boundary alpha is 1/255. The rendered edge shows no visible clipping or fringe."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "The full silhouette fits the 1536 by 1152 review canvas. Visible bounds and the simulated bottom center anchor are recorded below."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Reviewed actual light and dark composites at full-pose scale and the linked close details."
+        }
+      },
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--lateral-shear-v1--ec23a876226b-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--lateral-shear-v1--ec23a876226b-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--lateral-shear-v1--ec23a876226b-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            370,
+            20,
+            900,
+            770
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--lateral-shear-head-folds-clips--ec23a876226b-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--lateral-shear-head-folds-clips--ec23a876226b-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--lateral-shear-head-folds-clips--ec23a876226b-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/dummy-pilot-distinctness.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/dummy/bent-back.png",
+          "rawSha256": "47d5a2e0cafde4902dda96e39ead3bc4d61277faa9f506478aa2d403956e11c1"
+        },
+        {
+          "file": "app/assets/forge/actors/dummy/ready.png",
+          "rawSha256": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5"
+        },
+        {
+          "file": "app/assets/forge/actors/dummy/bent-forward.png",
+          "rawSha256": "4b76a5c0b0ac54718201846eed71ec2cd299eb3bd86dcf0317ecacc2de62df57"
+        },
+        {
+          "file": "app/assets/forge/actors/dummy/hit-mid.png",
+          "rawSha256": "62316463997438c0c1d1668ef9e5e6de7b64243bf1d17eeef0cd7b0d78874479"
+        }
+      ],
+      "identityReferences": [
+        {
+          "file": "app/assets/forge/actors/dummy/ready.png",
+          "rawSha256": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          0,
+          21,
+          1374,
+          1086
+        ],
+        "visibleAlphaBounds": [
+          379,
+          32,
+          904,
+          1077
+        ],
+        "zeroAlphaPixels": 1278495,
+        "partialAlphaPixels": 293448,
+        "edgeMaxAlpha": {
+          "top": 0,
+          "bottom": 1,
+          "left": 1,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          423,
+          65,
+          948,
+          1110
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.446289,
+          "y": 0.963542
+        },
+        "productionExport": false
+      },
+      "inspectedAt": "2026-12-07T23:52:00.227760+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "repairRequest": null,
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerPilotHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "ec23a876226bff737abc6a7c3e559db1c7e9d78c20783790c8e8737a212f2e1b"
+        }
+      }
+    },
+    {
+      "id": "ILL-ALICE--hammerfist-down",
+      "actorId": "ILL-ALICE",
+      "actor": "alice",
+      "poseId": "hammerfist-down",
+      "name": "Descending hammerfist",
+      "pilot": false,
+      "file": "redesign/art-production/forge-poses-25/raw/alice--hammerfist-down-v1.png",
+      "filename": "alice--hammerfist-down-v1.png",
+      "version": 1,
+      "rawSha256": "6ac2a602466831652e80d4483b3d6b737e2f936586f0cace1f63d9fd15f8e9dc",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/alice--hammerfist-down-v1.json",
+      "sidecarSha256": "2056a31bbb5671b0001f01fa48654bb7979996a2fef0fbd0dac9dfa49dc7c1a9",
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1--6ac2a6024668-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1--6ac2a6024668-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1--6ac2a6024668-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            364,
+            0,
+            1074,
+            653
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1-upper--6ac2a6024668-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1-upper--6ac2a6024668-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1-upper--6ac2a6024668-detail-pair.png"
+        },
+        {
+          "sourceCrop": [
+            364,
+            433,
+            1074,
+            1086
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1-lower--6ac2a6024668-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1-lower--6ac2a6024668-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1-lower--6ac2a6024668-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/alice--hammerfist-down-v1--6ac2a6024668-comparison.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/alice/uppercut.png",
+          "rawSha256": "a4a84085a5013b2c58e390b2d7665cc13b90bf6001205dfd8838061f9336e7fa"
+        },
+        {
+          "file": "app/assets/forge/actors/alice/ready.png",
+          "rawSha256": "6a00246299cf90d49810da0fb3a88c3cf126452ac9e549c182cfa228135e69b3"
+        },
+        {
+          "file": "app/assets/forge/actors/alice/block-mid.png",
+          "rawSha256": "63f58ecb37fd90b69c76b446c91d9e38e85326f0c5a9c4cdd0d1f94d8dd41023"
+        },
+        {
+          "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-horizontal-v1.png",
+          "rawSha256": "0f8d54712e5701175755664bddba13177df8d335231cdf8812870971d5e0f753"
+        }
+      ],
+      "identityReferences": [
+        {
+          "actor": "alice",
+          "file": "app/assets/forge/actors/alice/ready.png",
+          "rawSha256": "6a00246299cf90d49810da0fb3a88c3cf126452ac9e549c182cfa228135e69b3",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          61,
+          0,
+          1386,
+          1086
+        ],
+        "visibleAlphaBounds": [
+          380,
+          6,
+          1058,
+          1080
+        ],
+        "zeroAlphaPixels": 1263690,
+        "partialAlphaPixels": 308058,
+        "edgeMaxAlpha": {
+          "top": 2,
+          "bottom": 3,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          424,
+          39,
+          1102,
+          1113
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.496745,
+          "y": 0.966146
+        },
+        "productionExport": false
+      },
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "The cheek guard and lowered fist each have a readable thumb and folded fingers. Both wrists, knees and shoes are continuous in the close crops."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "The curls, small features, cream lapels, teal clothing and rust sash match Alice's Forge reference."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "The lower fist turns down beside the thigh while the opposite fist stays by the cheek. Uppercut lifts the strike hand; ready keeps both hands open and forward."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "The light and dark exteriors are clear around the hair, sleeves and feet."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Full silhouette fits the review canvas with all extremities and the grounding point visible."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Light and dark full-pose composites and both native close crops were visually inspected."
+        }
+      },
+      "repairRequest": null,
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T23:59:44.931546+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerRawHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "6ac2a602466831652e80d4483b3d6b737e2f936586f0cace1f63d9fd15f8e9dc"
+        }
+      }
+    },
+    {
+      "id": "ILL-BOB--hammerfist-down",
+      "actorId": "ILL-BOB",
+      "actor": "bob",
+      "poseId": "hammerfist-down",
+      "name": "Descending hammerfist",
+      "pilot": false,
+      "file": "redesign/art-production/forge-poses-25/raw/bob--hammerfist-down-v1.png",
+      "filename": "bob--hammerfist-down-v1.png",
+      "version": 1,
+      "rawSha256": "528e69db79f4f8b2e31888eabf45cead8cf88c8f182fa4b295f3df56f3ac0680",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/bob--hammerfist-down-v1.json",
+      "sidecarSha256": "066215d0f27bfa3fa8d7f7bbf7aa7551288e3ee980d6e8ab398dc4b9623242f7",
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1--528e69db79f4-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1--528e69db79f4-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1--528e69db79f4-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            295,
+            17,
+            1118,
+            654
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1-upper--528e69db79f4-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1-upper--528e69db79f4-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1-upper--528e69db79f4-detail-pair.png"
+        },
+        {
+          "sourceCrop": [
+            295,
+            434,
+            1118,
+            1071
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1-lower--528e69db79f4-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1-lower--528e69db79f4-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1-lower--528e69db79f4-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/bob--hammerfist-down-v1--528e69db79f4-comparison.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/bob/uppercut.png",
+          "rawSha256": "a7b44671c82edb0a96f5a5ecb138c77b6db3e850f58099431de3372691bedc58"
+        },
+        {
+          "file": "app/assets/forge/actors/bob/ready.png",
+          "rawSha256": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c"
+        },
+        {
+          "file": "app/assets/forge/actors/bob/block-high.png",
+          "rawSha256": "dd99eb3ca910c36102edba5b3469d109aa1823e548eb8d57b4a290014aa9a6af"
+        },
+        {
+          "file": "redesign/art-production/forge-poses-25/raw/bob--palm-heel-high-v1.png",
+          "rawSha256": "1d72f705434e1ab2dbfb7490c28bff1a055c6dae09eeba5cecefa8a5b63d784a"
+        }
+      ],
+      "identityReferences": [
+        {
+          "actor": "bob",
+          "file": "app/assets/forge/actors/bob/ready.png",
+          "rawSha256": "0fd45300cc1a3d72dba825a908cfe57657ae1531931bffb071e55638e9d90c2c",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        },
+        {
+          "file": "redesign/attacks/art/002-art-v1.png",
+          "rawSha256": "30ad2e062979e3fd9e1fbc78af43f05d913edc52501c8717cc47757a823c3666",
+          "proofs": {
+            "light": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-light.png",
+            "dark": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-dark.png",
+            "pair": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk002--30ad2e062979-pair.png"
+          }
+        },
+        {
+          "file": "redesign/full-library/art/ddb-atk-core-007__art-v3.png",
+          "rawSha256": "3de8061bde28944a66f8fcf9f30197cc343bc9024dfceac4a8b3a05df57e1849",
+          "proofs": {
+            "light": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-light.png",
+            "dark": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-dark.png",
+            "pair": "redesign/art-production/reviews/forge-extra-08/proofs/earlier-bob-atk007--3de8061bde28-pair.png"
+          }
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          41,
+          19,
+          1416,
+          1057
+        ],
+        "visibleAlphaBounds": [
+          311,
+          33,
+          1102,
+          1055
+        ],
+        "zeroAlphaPixels": 1112647,
+        "partialAlphaPixels": 458920,
+        "edgeMaxAlpha": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          355,
+          66,
+          1146,
+          1088
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.488607,
+          "y": 0.944444
+        },
+        "productionExport": false
+      },
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Both closed fists have readable finger groups and thumbs. The lower wrist and ankles attach cleanly in close view."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "The broad jaw, layered sweep of hair, broad adult frame and faceted rust gi track the two earlier Bob scenes."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "A downward closed fist sits outside the thigh with an opposing cheek guard. Uppercut and high block lead up, while ready presents both hands forward."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "The open space under the arms and between the shoes is clear on both composites."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Full silhouette fits the review canvas with all extremities and the grounding point visible."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Light and dark full-pose composites and both native close crops were visually inspected."
+        }
+      },
+      "repairRequest": null,
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T23:59:45.006346+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerRawHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "528e69db79f4f8b2e31888eabf45cead8cf88c8f182fa4b295f3df56f3ac0680"
+        }
+      }
+    },
+    {
+      "id": "ILL-FORM--hammerfist-down",
+      "actorId": "ILL-FORM",
+      "actor": "form",
+      "poseId": "hammerfist-down",
+      "name": "Descending hammerfist",
+      "pilot": false,
+      "file": "redesign/art-production/forge-poses-25/raw/form--hammerfist-down-v1.png",
+      "filename": "form--hammerfist-down-v1.png",
+      "version": 1,
+      "rawSha256": "fa1da19d1388ba5f72be098f9ee7049a17e38d16e17f51322ce36fe8fdb936a8",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/form--hammerfist-down-v1.json",
+      "sidecarSha256": "02114469e9eb33a647f3c1d8acac2b99234126aa6f405b2b4170793d1f15c076",
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1--fa1da19d1388-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1--fa1da19d1388-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1--fa1da19d1388-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            333,
+            33,
+            1046,
+            662
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1-upper--fa1da19d1388-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1-upper--fa1da19d1388-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1-upper--fa1da19d1388-detail-pair.png"
+        },
+        {
+          "sourceCrop": [
+            333,
+            442,
+            1046,
+            1072
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1-lower--fa1da19d1388-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1-lower--fa1da19d1388-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1-lower--fa1da19d1388-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/form--hammerfist-down-v1--fa1da19d1388-comparison.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/form/uppercut.png",
+          "rawSha256": "b66942de9de7a63a16e9af5ba497ca90efcee7a4caafd0dfab2711b7a41437a0"
+        },
+        {
+          "file": "app/assets/forge/actors/form/block-high.png",
+          "rawSha256": "9e7dfaaae254abe458697cb102908207796345d87ae499249c7a8d5ceab6006d"
+        },
+        {
+          "file": "app/assets/forge/actors/form/block-low.png",
+          "rawSha256": "bdb299582eef52e2964e2377e2e86cf24307f6df3e0a3ce714534ce5c925c12d"
+        },
+        {
+          "file": "app/assets/forge/actors/form/ready.png",
+          "rawSha256": "c91907fa63dba1fe45e50447e5ac535d2a229a19aca15db1d8ac45996e092a45"
+        },
+        {
+          "file": "redesign/art-production/forge-poses-25/raw/form--elbow-horizontal-v1.png",
+          "rawSha256": "c10de594bf41531e0d2859f4c307ba68aaf8395dea32a1b88c6c390cded2c4ea"
+        }
+      ],
+      "identityReferences": [
+        {
+          "actor": "form",
+          "file": "app/assets/forge/actors/form/ready.png",
+          "rawSha256": "c91907fa63dba1fe45e50447e5ac535d2a229a19aca15db1d8ac45996e092a45",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          33,
+          37,
+          1420,
+          1064
+        ],
+        "visibleAlphaBounds": [
+          349,
+          49,
+          1030,
+          1056
+        ],
+        "zeroAlphaPixels": 1280838,
+        "partialAlphaPixels": 291128,
+        "edgeMaxAlpha": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          393,
+          82,
+          1074,
+          1089
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.477539,
+          "y": 0.945312
+        },
+        "productionExport": false
+      },
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "Both paper mitts seat at their wrists. Both elbow and knee hinges align with the panels and both feet plant."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "The blank ivory head, layered gray plates, slate shins and rust joint parts match Form's existing assets."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "The downturned, closed mitt stays next to the hip on its own side. Block-low reaches across toward the opposite thigh with an open mitten, and uppercut raises the strike."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "The gaps between sleeve, body and legs are clear on both composites."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Full silhouette fits the review canvas with all extremities and the grounding point visible."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Light and dark full-pose composites and both native close crops were visually inspected."
+        }
+      },
+      "repairRequest": null,
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T23:59:45.086068+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerRawHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "fa1da19d1388ba5f72be098f9ee7049a17e38d16e17f51322ce36fe8fdb936a8"
+        }
+      }
+    },
+    {
+      "id": "ILL-DUMMY--uniform-squash",
+      "actorId": "ILL-DUMMY",
+      "actor": "dummy",
+      "poseId": "uniform-squash",
+      "name": "Uniform accordion squash",
+      "pilot": false,
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--uniform-squash-v1.png",
+      "filename": "dummy--uniform-squash-v1.png",
+      "version": 1,
+      "rawSha256": "87e72cf2ac8f9dc7ddf9c82583c3fd6edcc35d0ae9677de6e7f726dad58fc652",
+      "sidecar": "redesign/art-production/forge-poses-25/raw/dummy--uniform-squash-v1.json",
+      "sidecarSha256": "71cf03dfd0276e225f308ba172196ac6becb86227352f5d4507d9f998fa591db",
+      "proofs": {
+        "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1--87e72cf2ac8f-canvas-light.png",
+        "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1--87e72cf2ac8f-canvas-dark.png",
+        "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1--87e72cf2ac8f-canvas-pair.png"
+      },
+      "detailProofs": [
+        {
+          "sourceCrop": [
+            477,
+            252,
+            928,
+            779
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1-upper--87e72cf2ac8f-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1-upper--87e72cf2ac8f-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1-upper--87e72cf2ac8f-detail-pair.png"
+        },
+        {
+          "sourceCrop": [
+            477,
+            559,
+            928,
+            1086
+          ],
+          "light": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1-lower--87e72cf2ac8f-detail-light.png",
+          "dark": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1-lower--87e72cf2ac8f-detail-dark.png",
+          "pair": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1-lower--87e72cf2ac8f-detail-pair.png"
+        }
+      ],
+      "comparisonProof": "redesign/art-production/reviews/forge-extra-08/proofs/dummy--uniform-squash-v1--87e72cf2ac8f-comparison.png",
+      "existingComparisons": [
+        {
+          "file": "app/assets/forge/actors/dummy/crumpled.png",
+          "rawSha256": "e64f8c49c8c2ebef475ed2bfd14c9223e16bb002addc1d4dda9f5abea32c6515"
+        },
+        {
+          "file": "app/assets/forge/actors/dummy/block-mid.png",
+          "rawSha256": "f914a0c998ca7463193cbe3e02ee2fd3ee925522b3121e619082d4e041a59033"
+        },
+        {
+          "file": "app/assets/forge/actors/dummy/hit-low.png",
+          "rawSha256": "58f1319676e91401a509491ad45ae931dc1fc10f3715145753d22350c464c2ca"
+        },
+        {
+          "file": "app/assets/forge/actors/dummy/block-high.png",
+          "rawSha256": "63fd6b6b4ac26cca5406e7e8e5aed104bf9b42f5499fd371e46c3f000234de83"
+        },
+        {
+          "file": "app/assets/forge/actors/dummy/ready.png",
+          "rawSha256": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5"
+        },
+        {
+          "file": "redesign/art-production/forge-poses-25/raw/dummy--torsion-quarter-v1.png",
+          "rawSha256": "dd7bde1b3995348bc3fdb0db892bbe4d8ff34319ef5d9fbb1447d16689915f9b"
+        }
+      ],
+      "identityReferences": [
+        {
+          "actor": "dummy",
+          "file": "app/assets/forge/actors/dummy/ready.png",
+          "rawSha256": "3fd866f2997cddca8afc7a842671ffc545a4890f57348154ef663572c9cff2b5",
+          "proof": "redesign/art-production/reviews/forge-extra-08/proofs/existing-ready-theme-pairs.png"
+        }
+      ],
+      "technicalEvidence": {
+        "size": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          43,
+          166,
+          992,
+          1086
+        ],
+        "visibleAlphaBounds": [
+          493,
+          268,
+          912,
+          1077
+        ],
+        "zeroAlphaPixels": 1373676,
+        "partialAlphaPixels": 198499,
+        "edgeMaxAlpha": {
+          "top": 0,
+          "bottom": 1,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "registration": {
+        "canvas": [
+          1536,
+          1152
+        ],
+        "scale": 1,
+        "offset": [
+          44,
+          33
+        ],
+        "visibleAlphaBounds": [
+          537,
+          301,
+          956,
+          1110
+        ],
+        "bottomCenterAnchor": {
+          "x": 0.486003,
+          "y": 0.963542
+        },
+        "productionExport": false
+      },
+      "criteria": {
+        "anatomy": {
+          "result": "pass",
+          "finding": "The head stack, clips, compressed folds, vertically attached post and square base read coherently in the close crops."
+        },
+        "castAndMaterial": {
+          "result": "pass",
+          "finding": "The bent rust strip, punched round eyes, kraft accordion, brass clips and dark base retain the existing dummy construction."
+        },
+        "distinctness": {
+          "result": "pass",
+          "finding": "The accordion is compressed evenly into tight horizontal folds over a straight centered post. Hit-low leans on an angled post, crumpled collapses unevenly, and block-mid presents a flat panel."
+        },
+        "alpha": {
+          "result": "pass",
+          "finding": "Both backgrounds preserve the stepped fold edges, detail inside the bail handles and the sharp outline of the base."
+        },
+        "framing": {
+          "result": "pass",
+          "finding": "Full silhouette fits the review canvas with all extremities and the grounding point visible."
+        },
+        "theme": {
+          "result": "pass",
+          "finding": "Light and dark full-pose composites and both native close crops were visually inspected."
+        }
+      },
+      "repairRequest": null,
+      "result": "pass",
+      "visuallyInspected": true,
+      "inspectedAt": "2026-12-07T23:59:45.173380+00:00",
+      "reviewer": "independent Forge pose reviewer",
+      "provenanceCheck": {
+        "rawPNGHashVerified": true,
+        "producerRawHashMatches": true,
+        "reviewBindsTo": {
+          "version": 1,
+          "rawSha256": "87e72cf2ac8f9dc7ddf9c82583c3fd6edcc35d0ae9677de6e7f726dad58fc652"
+        }
+      }
+    }
+  ],
+  "pending": [
+    {
+      "id": "ILL-ALICE--backfist-outward",
+      "actor": "alice",
+      "poseId": "backfist-outward",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--backfist-outward-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--hook-body",
+      "actor": "alice",
+      "poseId": "hook-body",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--hook-body-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--knifehand-out",
+      "actor": "alice",
+      "poseId": "knifehand-out",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--knifehand-out-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--double-palm-push",
+      "actor": "alice",
+      "poseId": "double-palm-push",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--double-palm-push-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--elbow-rising",
+      "actor": "alice",
+      "poseId": "elbow-rising",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-rising-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--elbow-rear",
+      "actor": "alice",
+      "poseId": "elbow-rear",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-rear-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--roundhouse-mid",
+      "actor": "alice",
+      "poseId": "roundhouse-mid",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--roundhouse-mid-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--back-kick",
+      "actor": "alice",
+      "poseId": "back-kick",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--back-kick-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--shin-check",
+      "actor": "alice",
+      "poseId": "shin-check",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--shin-check-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--heel-drop",
+      "actor": "alice",
+      "poseId": "heel-drop",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--heel-drop-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--side-kick-chamber",
+      "actor": "alice",
+      "poseId": "side-kick-chamber",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--side-kick-chamber-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--parry-outside",
+      "actor": "alice",
+      "poseId": "parry-outside",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--parry-outside-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--parry-inside",
+      "actor": "alice",
+      "poseId": "parry-inside",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--parry-inside-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--duck-weave",
+      "actor": "alice",
+      "poseId": "duck-weave",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--duck-weave-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--sidestep-guard",
+      "actor": "alice",
+      "poseId": "sidestep-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--sidestep-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--pivot-rear-guard",
+      "actor": "alice",
+      "poseId": "pivot-rear-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--pivot-rear-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--shoulder-check",
+      "actor": "alice",
+      "poseId": "shoulder-check",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--shoulder-check-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--roll-tuck",
+      "actor": "alice",
+      "poseId": "roll-tuck",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--roll-tuck-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--seated-guard",
+      "actor": "alice",
+      "poseId": "seated-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--seated-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--standing-salute",
+      "actor": "alice",
+      "poseId": "standing-salute",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--standing-salute-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-ALICE--hands-on-hips",
+      "actor": "alice",
+      "poseId": "hands-on-hips",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--hands-on-hips-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--backfist-outward",
+      "actor": "bob",
+      "poseId": "backfist-outward",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--backfist-outward-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--hook-body",
+      "actor": "bob",
+      "poseId": "hook-body",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--hook-body-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--knifehand-out",
+      "actor": "bob",
+      "poseId": "knifehand-out",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--knifehand-out-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--double-palm-push",
+      "actor": "bob",
+      "poseId": "double-palm-push",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--double-palm-push-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--elbow-rising",
+      "actor": "bob",
+      "poseId": "elbow-rising",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-rising-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--elbow-rear",
+      "actor": "bob",
+      "poseId": "elbow-rear",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-rear-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--roundhouse-mid",
+      "actor": "bob",
+      "poseId": "roundhouse-mid",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--roundhouse-mid-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--back-kick",
+      "actor": "bob",
+      "poseId": "back-kick",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--back-kick-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--shin-check",
+      "actor": "bob",
+      "poseId": "shin-check",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--shin-check-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--heel-drop",
+      "actor": "bob",
+      "poseId": "heel-drop",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--heel-drop-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--side-kick-chamber",
+      "actor": "bob",
+      "poseId": "side-kick-chamber",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--side-kick-chamber-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--parry-outside",
+      "actor": "bob",
+      "poseId": "parry-outside",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--parry-outside-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--parry-inside",
+      "actor": "bob",
+      "poseId": "parry-inside",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--parry-inside-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--duck-weave",
+      "actor": "bob",
+      "poseId": "duck-weave",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--duck-weave-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--sidestep-guard",
+      "actor": "bob",
+      "poseId": "sidestep-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--sidestep-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--pivot-rear-guard",
+      "actor": "bob",
+      "poseId": "pivot-rear-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--pivot-rear-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--shoulder-check",
+      "actor": "bob",
+      "poseId": "shoulder-check",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--shoulder-check-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--roll-tuck",
+      "actor": "bob",
+      "poseId": "roll-tuck",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--roll-tuck-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--seated-guard",
+      "actor": "bob",
+      "poseId": "seated-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--seated-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--standing-salute",
+      "actor": "bob",
+      "poseId": "standing-salute",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--standing-salute-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-BOB--hands-on-hips",
+      "actor": "bob",
+      "poseId": "hands-on-hips",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--hands-on-hips-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--backfist-outward",
+      "actor": "form",
+      "poseId": "backfist-outward",
+      "file": "redesign/art-production/forge-poses-25/raw/form--backfist-outward-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--hook-body",
+      "actor": "form",
+      "poseId": "hook-body",
+      "file": "redesign/art-production/forge-poses-25/raw/form--hook-body-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--knifehand-out",
+      "actor": "form",
+      "poseId": "knifehand-out",
+      "file": "redesign/art-production/forge-poses-25/raw/form--knifehand-out-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--double-palm-push",
+      "actor": "form",
+      "poseId": "double-palm-push",
+      "file": "redesign/art-production/forge-poses-25/raw/form--double-palm-push-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--elbow-rising",
+      "actor": "form",
+      "poseId": "elbow-rising",
+      "file": "redesign/art-production/forge-poses-25/raw/form--elbow-rising-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--elbow-rear",
+      "actor": "form",
+      "poseId": "elbow-rear",
+      "file": "redesign/art-production/forge-poses-25/raw/form--elbow-rear-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--roundhouse-mid",
+      "actor": "form",
+      "poseId": "roundhouse-mid",
+      "file": "redesign/art-production/forge-poses-25/raw/form--roundhouse-mid-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--back-kick",
+      "actor": "form",
+      "poseId": "back-kick",
+      "file": "redesign/art-production/forge-poses-25/raw/form--back-kick-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--shin-check",
+      "actor": "form",
+      "poseId": "shin-check",
+      "file": "redesign/art-production/forge-poses-25/raw/form--shin-check-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--heel-drop",
+      "actor": "form",
+      "poseId": "heel-drop",
+      "file": "redesign/art-production/forge-poses-25/raw/form--heel-drop-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--side-kick-chamber",
+      "actor": "form",
+      "poseId": "side-kick-chamber",
+      "file": "redesign/art-production/forge-poses-25/raw/form--side-kick-chamber-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--parry-outside",
+      "actor": "form",
+      "poseId": "parry-outside",
+      "file": "redesign/art-production/forge-poses-25/raw/form--parry-outside-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--parry-inside",
+      "actor": "form",
+      "poseId": "parry-inside",
+      "file": "redesign/art-production/forge-poses-25/raw/form--parry-inside-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--duck-weave",
+      "actor": "form",
+      "poseId": "duck-weave",
+      "file": "redesign/art-production/forge-poses-25/raw/form--duck-weave-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--sidestep-guard",
+      "actor": "form",
+      "poseId": "sidestep-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/form--sidestep-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--pivot-rear-guard",
+      "actor": "form",
+      "poseId": "pivot-rear-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/form--pivot-rear-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--shoulder-check",
+      "actor": "form",
+      "poseId": "shoulder-check",
+      "file": "redesign/art-production/forge-poses-25/raw/form--shoulder-check-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--roll-tuck",
+      "actor": "form",
+      "poseId": "roll-tuck",
+      "file": "redesign/art-production/forge-poses-25/raw/form--roll-tuck-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--seated-guard",
+      "actor": "form",
+      "poseId": "seated-guard",
+      "file": "redesign/art-production/forge-poses-25/raw/form--seated-guard-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--standing-salute",
+      "actor": "form",
+      "poseId": "standing-salute",
+      "file": "redesign/art-production/forge-poses-25/raw/form--standing-salute-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-FORM--hands-on-hips",
+      "actor": "form",
+      "poseId": "hands-on-hips",
+      "file": "redesign/art-production/forge-poses-25/raw/form--hands-on-hips-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--upper-zigzag",
+      "actor": "dummy",
+      "poseId": "upper-zigzag",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--upper-zigzag-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--lower-zigzag",
+      "actor": "dummy",
+      "poseId": "lower-zigzag",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--lower-zigzag-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--head-nod",
+      "actor": "dummy",
+      "poseId": "head-nod",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-nod-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--head-roll-tilt",
+      "actor": "dummy",
+      "poseId": "head-roll-tilt",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-roll-tilt-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--head-corner-buckle",
+      "actor": "dummy",
+      "poseId": "head-corner-buckle",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-corner-buckle-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--head-sheets-fan",
+      "actor": "dummy",
+      "poseId": "head-sheets-fan",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--head-sheets-fan-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--torso-corkscrew",
+      "actor": "dummy",
+      "poseId": "torso-corkscrew",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--torso-corkscrew-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--torso-v-fold",
+      "actor": "dummy",
+      "poseId": "torso-v-fold",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--torso-v-fold-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--base-corner-rock",
+      "actor": "dummy",
+      "poseId": "base-corner-rock",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--base-corner-rock-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--rebound-overshoot",
+      "actor": "dummy",
+      "poseId": "rebound-overshoot",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--rebound-overshoot-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--fallen-face-up",
+      "actor": "dummy",
+      "poseId": "fallen-face-up",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--fallen-face-up-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--fallen-face-down-quarter",
+      "actor": "dummy",
+      "poseId": "fallen-face-down-quarter",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--fallen-face-down-quarter-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--diagonal-tip",
+      "actor": "dummy",
+      "poseId": "diagonal-tip",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--diagonal-tip-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--fold-over-base",
+      "actor": "dummy",
+      "poseId": "fold-over-base",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--fold-over-base-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--hourglass-pleats",
+      "actor": "dummy",
+      "poseId": "hourglass-pleats",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--hourglass-pleats-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--lower-pleat-fan",
+      "actor": "dummy",
+      "poseId": "lower-pleat-fan",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--lower-pleat-fan-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--upper-pleat-slump",
+      "actor": "dummy",
+      "poseId": "upper-pleat-slump",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--upper-pleat-slump-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--folded-flat-sprawl",
+      "actor": "dummy",
+      "poseId": "folded-flat-sprawl",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--folded-flat-sprawl-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--recovery-accordion-push",
+      "actor": "dummy",
+      "poseId": "recovery-accordion-push",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--recovery-accordion-push-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--split-compression",
+      "actor": "dummy",
+      "poseId": "split-compression",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--split-compression-v1.png",
+      "result": "awaiting-source"
+    },
+    {
+      "id": "ILL-DUMMY--edge-on-recoil",
+      "actor": "dummy",
+      "poseId": "edge-on-recoil",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--edge-on-recoil-v1.png",
+      "result": "awaiting-source"
+    }
+  ],
+  "availableUnreviewedFiles": []
+}

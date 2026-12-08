@@ -1,0 +1,98 @@
+[
+  {
+    "catalogId": "DDB-GEA-CORE-016",
+    "verdict": "retain",
+    "reason": "The abacus tallying cuts is a tight fit for the flavor. The ability and program apply one Paper Cut on each actual Hit, with no extra card-play condition.",
+    "playChoicesAndCounterplay": "Use reliable or repeated strikes to build cuts. The opponent can Block, cleanse, or delay Attack plays until the status expires.",
+    "funAssessment": "Readable and rewarding for aggression. Opponents still choose when an Attack is worth paying HP for.",
+    "balanceHypothesis": "Repeated-Hit decks may reach the cap often enough for this permanent Accessory to outperform the other Paper Cut Gear."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-017",
+    "verdict": "retain",
+    "reason": "The bell marks a successful opening and calls for a follow-up. The program checks whether the Hit belongs to the first Attack and stores +2 for the next Attack's first strike.",
+    "playChoicesAndCounterplay": "Lead with the Attack most likely to Hit and keep a strong second Attack. The opponent can Block the opener or force a poor attack order.",
+    "funAssessment": "A compact two-step combo with a clear point of interaction.",
+    "verificationNeeded": "Check whether two Hits from a repeated first Attack queue two bonuses or one. The supplied firstAttack check is not itself a first-Hit check."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-018",
+    "verdict": "retain",
+    "reason": "A sharp suggestion suits Paper Cut. The program implements the one-time 3 HP heal and limits the recurring application to Hits made by the first Attack.",
+    "playChoicesAndCounterplay": "Install after taking damage and prioritize a reliable opener. Blocking that Attack can shut off the recurring rider for the turn.",
+    "funAssessment": "A credible recovery option for a pressure deck. It offers a distinct reason to choose it over the Abacus."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-019",
+    "verdict": "retain",
+    "reason": "A loyalty card paying out once fits the flavor. The program grants 3 bonus Focus at Equip. Its printed Focus Value of zero puts the total return exactly at the R43 cap.",
+    "playChoicesAndCounterplay": "Equip to cross a purchase threshold and give up a more durable use of the Chest slot. Denied does not touch the bonus Focus.",
+    "funAssessment": "A small economic spike that feels like cashing in a punch card. Its interest comes from what the rebate buys."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-020",
+    "verdict": "retain",
+    "reason": "Recovering an Attack prepares visible follow-up pressure. The separate Low reward uses the shared defender Block event, which requires a played Defense card.",
+    "playChoicesAndCounterplay": "Equip after a valuable Attack reaches discard and threaten Low with a matching Defense. The opponent can switch lanes or hit through the response.",
+    "funAssessment": "An appealing recovery-and-counter package. A passive Low Block earning Crumpled would change what the opponent has to play around.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-021",
+    "verdict": "retain",
+    "reason": "The first Attack opens the scene and its Hit leaves a crease. The ability and program agree on that gate and on applying Crumpled after the Hit.",
+    "playChoicesAndCounterplay": "Commit a Hand to setup and use a reliable opener. The opponent can Block that first Attack or save Barrier for the follow-up.",
+    "funAssessment": "Good cinematic punctuation with a useful follow-up. Its value depends on getting further strikes.",
+    "verificationNeeded": "Confirm that the printed 1 Hand Gear slot competes with Weapon Hands through the shared inventory rule."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-022",
+    "verdict": "retain",
+    "reason": "The hole punch makes existing damage worse. The sidecar requires at least one Paper Cut on the opponent and can add only the missing second stack under the cap.",
+    "playChoicesAndCounterplay": "Seed Paper Cut elsewhere and time the Hit before the target spends its last stack. They can cleanse, Block or take the one-stack charge on an earlier Attack.",
+    "funAssessment": "A narrow payoff with productive sequencing. At two stacks the proc has no marginal value, which keeps the pressure readable."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-023",
+    "verdict": "retain",
+    "reason": "The lockbox turns banked momentum into Focus, Rush Order and prepared Power. The shared compiler maps this rider to onInitiate and the engine dispatches it on equipped cards as Initiate passes to Yell.",
+    "playChoicesAndCounterplay": "Equip when the bonus Focus can fund a purchase and Rush Order can queue. The opponent can save a Defense for the first Attack each turn.",
+    "funAssessment": "Useful on arrival and easy to plan around once installed. The equip sequence should visibly distinguish the payout now from the draw later.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "redesign/shared-effects/standard.mjs",
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-024",
+    "verdict": "retain",
+    "reason": "The middle-manager joke maps directly to the Mid gate. Both data forms apply Crumpled after Mid Hits, giving it a lane commitment instead of Clapperboard's opening-Attack commitment.",
+    "playChoicesAndCounterplay": "Build enough Mid pressure to threaten the rider, then decide when to switch lanes. A matching Defense can deny both the Hit and the crease.",
+    "funAssessment": "A readable lane-based guessing game. It rewards Mid density while giving the opponent a useful tell.",
+    "verificationNeeded": "Confirm that a printed Any Attack declared Mid qualifies and that one-Hand Gear occupies a Hand."
+  },
+  {
+    "catalogId": "DDB-GEA-PPR-001",
+    "verdict": "retain",
+    "reason": "Stapling an attacker to the lane you stopped is a clean tactical reward. The shared defender Block dispatch supplies both the played Defense and resolved strike zone.",
+    "playChoicesAndCounterplay": "Block a lane the opponent will find awkward to reuse. They can discard one card, play an Attack legally in that lane or defer their next Attack.",
+    "funAssessment": "Strong positional feedback with an escape valve. Missing zone data or a passive Block proc would make the restriction feel arbitrary.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  }
+]

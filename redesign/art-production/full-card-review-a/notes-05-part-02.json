@@ -1,0 +1,131 @@
+[
+  {
+    "catalogId": "DDB-CMB-CORE-042",
+    "verdict": "retain",
+    "reason": "A Low Block leads into a legitimate Reversal with an opening spill. The exact combo compiler has the normalLowReversal composition.",
+    "playChoicesAndCounterplay": "Hold a legal Low Attack and the round's Reversal for a credible Low threat. The opponent can attack another zone, break the Block, or stop the Reversal's first strike with Guard or Barrier.",
+    "funAssessment": "A readable punish that rewards preparation. Its narrow trigger gives the opponent a practical way to play around it.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-043",
+    "verdict": "scope-flag",
+    "reason": "Bracing with a staff fits. The resolver needs an explicit qualifying Weapon use with one wear roll under the house rule and a shared pending Guard modifier for the next played Defense. The next Hide can be the same turn's Hide after Yell, so the Guard may only be available for a Defense played before that Hide.",
+    "playChoicesAndCounterplay": "Use the brace for immediate Barrier or time it when an own-turn Defense is plausible. Direct damage bypasses Barrier, and an opponent who offers no legal Defense window before Hide denies the Guard rider.",
+    "funAssessment": "The brace is easy to picture. The Guard rider risks feeling like a reward that disappears before the player can use it."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-044",
+    "verdict": "retain",
+    "reason": "The boosted High Kick and the Yell lock make a readable last move. The shared playHandAttack composition accepts an eligible Kick and preserves strike-one scope.",
+    "playChoicesAndCounterplay": "Save it for the last Attack or take the shot early when the finish is worth committing to. High Defense, Character DEF and Barrier still matter against Piercing.",
+    "funAssessment": "A readable finishing attempt with a satisfying ceiling. The attack lock is less costly when optimal sequencing already puts it last.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-045",
+    "verdict": "retain",
+    "reason": "Pinning a reply High after a connected Low strike creates visible cross-zone pressure. Its first actual Hit hook makes multi-strike sequencing matter.",
+    "playChoicesAndCounterplay": "Choose a Low Sweep or Kick and decide whether remaining strikes can capitalize on Crumpled. The defender can Block every strike, discard to clear Stapled, or use a legally available High Attack.",
+    "funAssessment": "The forced-angle setup is memorable. Showing the recorded High zone matters more than adding explanatory flavor text.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-046",
+    "verdict": "retain",
+    "reason": "The advance audit converts combo investment into a targeted Market tempo reward, with a real floor and an optional deck-top route.",
+    "playChoicesAndCounterplay": "Choose between spending the discount on a valuable offer and preserving Momentum for combat. Contested offers and insufficient Focus can leave the audit unused.",
+    "funAssessment": "The discount and accelerated draw make the same buy feel deliberate. Clear offer pricing would spare players from trial purchases.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-047",
+    "verdict": "retain",
+    "reason": "The self-HP payment buys a bounded Flow and Power preparation. The Yell deadline makes it a commitment to another Attack this turn.",
+    "playChoicesAndCounterplay": "Filter the hand, choose the prepared Attack, and weigh the HP payment against likely damage. The opponent can Block the enhanced strike. At 1 HP, activating risks losing the fighter before any Attack.",
+    "funAssessment": "Hand selection creates a real setup turn. Losing the fighter to the final breath would feel fair only if the HP cost is prominent before activation.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-048",
+    "verdict": "scope-flag",
+    "reason": "Routing forms between tomorrow's hand and the bottom drawer fits. The named resolver needs a reserve operation excluded from reshuffles, a release after this Hide draw, and ordered bottom placement before the immediate draw. Its minimum is one Attack despite the printed 'up to 3'.",
+    "playChoicesAndCounterplay": "Guarantee a valuable Attack for the next hand and choose whether to bottom weaker or useful later cards. The opponent can press the current board before the reserved card arrives.",
+    "funAssessment": "The guaranteed next-hand card feels good. Sorting as many as three cards is worthwhile chiefly when the remaining deck is small enough for order to matter."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-049",
+    "verdict": "retain",
+    "reason": "A hand Attack and supply buy space to recover, a coherent hydration trade. The program packages both mandatory hand costs in the shared atomicHandCosts composition.",
+    "playChoicesAndCounterplay": "Spend a weak Attack and an expendable Consumable when 4 HP matters, or preserve the supplies for their own plays. Pressure makes the recovery valuable while forcing a choice about which offensive card to give up.",
+    "funAssessment": "Two distinct costs make the recovery feel earned. Drawing three is a large refresh, even though it nets only one hand card.",
+    "balanceHypothesis": "In Consumable-heavy builds, test whether gaining 4 HP while replacing both costs and adding a third card makes combat ultimates unattractive.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-050",
+    "verdict": "scope-flag",
+    "reason": "Building the kick out of two courses fits the flavor, but the named resolver needs shared reservation of two distinct physical Hand Attacks and an optional strike-1 printed-Power replacement capped at 6. The replacement must be decided before Reactions, preserve ordinary modifiers, and release both cards on every exit.",
+    "playChoicesAndCounterplay": "Choose which Hand cards to reveal and whether their total improves the Kick. Revealing them gives the defender information about later threats, and Guard and Barrier still answer the enhanced strike.",
+    "funAssessment": "The assembly is memorable. Counting printed values and setting two cards aside can feel laborious for a bonus that may be small.",
+    "runtimeProgramFindings": [
+      "resolver ultimate.v3.revealHandsPowerReplacementKick"
+    ],
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-051",
+    "verdict": "scope-flag",
+    "reason": "Crossing the sticks into a guard fits. The resolver must commit two distinct ready one-Hand Weapons atomically, apply qualifying wear once each under the house rule, and store a first-Defense Guard modifier with an explicit Hide cutoff. The program requires at least one recoverable Defense.",
+    "playChoicesAndCounterplay": "Recover Defenses for the zones you expect to face and judge whether exhausting both Weapons is worth it. The opponent can vary zones, and the Guard boost may expire at Hide before those cards get ordinary opponent-turn use.",
+    "funAssessment": "Dual-wield recovery has a distinct identity. The two-item setup and brief Guard window could leave the +1 feeling incidental."
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "scannedAt": "2026-12-07T23:50:40.703043+00:00",
+  "root": "D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\forge-poses-25\\raw",
+  "pilotPngCount": 12,
+  "additionalSavedPngCount": 1,
+  "candidates": [
+    {
+      "id": null,
+      "actor": null,
+      "poseId": null,
+      "file": "redesign/art-production/forge-poses-25/raw/alice--hammerfist-down-v1.png",
+      "rawSha256": "6ac2a602466831652e80d4483b3d6b737e2f936586f0cace1f63d9fd15f8e9dc",
+      "sidecarSaved": false
+    }
+  ]
+}

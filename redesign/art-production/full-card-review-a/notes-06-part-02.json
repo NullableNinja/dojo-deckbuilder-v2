@@ -1,0 +1,136 @@
+[
+  {
+    "catalogId": "DDB-DEF-CORE-018",
+    "verdict": "retain",
+    "reason": "A heavy desk frame physically holds Mid. Guard 4 and a fixed Mid Stapled record distinguish it from the lighter Low-routing stance.",
+    "playChoicesAndCounterplay": "Catch a strong Mid strike and make the next legal Mid Attack predictable. The attacker can discard to reopen their other legal zones or continue in Mid.",
+    "funAssessment": "The costly purchase delivers a clear moment of control with an escape valve."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-019",
+    "verdict": "retain",
+    "reason": "Two Ink Blot stacks make the duplicate-receipt joke mechanical. The program applies exactly two stacks to the attacker on Block.",
+    "playChoicesAndCounterplay": "Use Guard 2 when it can complete a High Block. The attacker can change zones, exceed available mitigation, or cleanse before Honor.",
+    "funAssessment": "A clean parry writes a meaningful delayed consequence.",
+    "balanceHypothesis": "Two fresh stacks can total 3 HP across Honors if left alone. Compare the realized damage and draft rate with the more flexible Receipt-Check Guard."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-020",
+    "verdict": "remake",
+    "reason": "The program matches the printed post-strike timing, but a Hit already consumes existing Crumpled. Moving the same cleanse to declaration lets ducking under the desk soften the incoming Low strike.",
+    "playChoicesAndCounterplay": "Save it for a Low strike while Crumpled. The attacker can change zones, keep a second stack relevant, or push through Guard 3.",
+    "funAssessment": "Smoothing a crease before impact gives the escape an immediate payoff.",
+    "proposedReplacement": {
+      "rules": "As you play this: remove 1 Crumpled from yourself.",
+      "abilities": [
+        {
+          "when": "onPlay",
+          "do": [
+            {
+              "verb": "removeStatus",
+              "amount": 1,
+              "target": "self",
+              "status": "Crumpled"
+            }
+          ]
+        }
+      ],
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onDefenseDeclared",
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "removeStatus",
+              "target": "self",
+              "amount": 1,
+              "status": "Crumpled"
+            }
+          ]
+        }
+      ],
+      "decision": "Duck under the desk at Guard 3 and smooth one crease before the Low strike lands.",
+      "weakness": "It removes only one Crumpled and covers only Low.",
+      "triggerLabel": "ON PLAY",
+      "cost": 4,
+      "costCheck": {
+        "base": 0,
+        "stat": 3,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 0.6,
+            "conditionFactor": 1,
+            "total": 0.6
+          }
+        ],
+        "total": 3.6,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 3 stat + 0 zone + 0.6 effects = 3.6 -> 4",
+        "printedAcquisitionCost": 4
+      }
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-021",
+    "verdict": "retain",
+    "reason": "Discard and then recover makes the forwarding joke literal. The optional target pool can include the Defense just discarded, which is a clear sequencing choice.",
+    "playChoicesAndCounterplay": "Use it when the recovered Defense is worth the hand trade, or with an empty hand and an eligible discard. The attacker can avoid Mid or make Guard 2 costly to spend.",
+    "funAssessment": "A narrow exchange with an unpleasant fail case if the interface hides the eligible pool.",
+    "verificationNeeded": "Confirm a shared post-strike sequence for mandatory hand selection followed by typed recovery, including the newly discarded Defense, exact source-instance exclusion, and continuation when either pool is empty.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/core.mjs",
+        "engine/effect-program.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-022",
+    "verdict": "retain",
+    "reason": "The budget desk’s angle explains redirecting the strike into a spill. The program gives Wet Floor after either outcome, matching the point of Guard 1 at cost 2.",
+    "playChoicesAndCounterplay": "Accept some High damage to set up a spill when the follow-up is worth it. The attacker can use another zone, cleanse, or make the initial trade too costly.",
+    "funAssessment": "A cheap setup card with a genuine HP-versus-position decision."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-023",
+    "verdict": "retain",
+    "reason": "Jamming a foot in the door fits Guard 3 and two creases. The program keys off a Low Block and works against any legal Low strike, as printed.",
+    "playChoicesAndCounterplay": "Protect Low and line up a later Hit before expiry. The attacker can change lanes, force a Hit now, or plan enough mitigation to deny the follow-up Hit.",
+    "funAssessment": "The two-stack setup makes the chunky Block feel consequential."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-024",
+    "verdict": "retain",
+    "reason": "Bracing the privacy screen or peeking over it makes the declaration choice readable. Both modes and the shared renewable limit match the program.",
+    "playChoicesAndCounterplay": "Take Guard 4 when the extra point matters and draw when Guard 3 is enough. The attacker can choose another zone or make the extra Guard hard to pass up.",
+    "funAssessment": "A tight decision between immediate safety and a future card.",
+    "verificationNeeded": "Check that the shared Defense declaration choice commits the chosen mode before damage and shares its limit across copies."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-025",
+    "verdict": "retain",
+    "reason": "The letter opener leaving two cuts fits a successful parry. Program and print both put the attacker at the Paper Cut cap on a fresh application.",
+    "playChoicesAndCounterplay": "Block early in an attack sequence to tax follow-ups. The attacker can switch zones before the Block, end the sequence afterward, or cleanse before playing again.",
+    "funAssessment": "A sharp deterrent that leaves the attacker in control of whether to take the immediate sting."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-026",
+    "verdict": "retain",
+    "reason": "Extra reach from your own equipped Weapon fits the desk guard. The rider checks equipment presence and adds Guard for this strike through the normal declaration program.",
+    "playChoicesAndCounterplay": "Draft it for a deck that reliably equips a Weapon. The attacker can choose High or Low, or pressure Mid before the Weapon is in place.",
+    "funAssessment": "An easy-to-read reward for a loadout choice.",
+    "verificationNeeded": "Check that merely satisfying the equipped-Weapon predicate does not incur Weapon wear with Durability enabled."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-027",
+    "verdict": "retain",
+    "reason": "Hot soup explains Scorch even when the tray lid fails to stop the strike. The after-resolution program applies one stack and leaves timer refresh and Laminate removal to the status rules.",
+    "playChoicesAndCounterplay": "Use it for a reliable High Scorch application, or wait to refresh existing stacks when the timing is better. The attacker can choose another zone or cleanse before Honor.",
+    "funAssessment": "A strong flavor match for a reactive effect that still pays off through damage."
+  }
+]

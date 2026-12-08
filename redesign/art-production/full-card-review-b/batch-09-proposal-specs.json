@@ -1,0 +1,157 @@
+[
+  {
+    "n": 402,
+    "proposalId": "B09-031",
+    "kind": "text-clarification",
+    "reason": "The optional removal and the independent Focus reward are easy to mistake for a trade that requires Junk.",
+    "proposedDecision": "Let the player decide whether to thin the hand while being able to predict the Focus reward either way.",
+    "fields": {
+      "rules": "As you play this: you may destroy 1 Junk from your hand. Gain 1 Focus whether or not you destroyed a Junk. Once per turn."
+    },
+    "costArithmetic": "Unchanged: 1 Kata base + 2 provisional Junk removal + 0.5 for 1 Focus = 3.5, rounds up to 4.",
+    "runtimeEvidence": "The existing onPlay conditional sequence has optional destroyJunk from self's hand followed by gainFocus 1 to self, sharing a playerAndCatalog turn limit. Leave the program intact.",
+    "remainingQuestions": "Verify that declining an available Junk and having no Junk both continue to the Focus action. The Junk removal premium remains provisional."
+  },
+  {
+    "n": 406,
+    "proposalId": "B09-035",
+    "kind": "text-clarification",
+    "reason": "The printed recovery omits the compiled source exclusion and can suggest the boost requires successful recovery.",
+    "proposedDecision": "Choose an eligible discarded Kata other than the resolving card and plan the next Attack even when recovery has no eligible target.",
+    "fields": {
+      "rules": "As you play this: return 1 Kata other than this card from your discard to your hand, if able. Your next Attack this turn gets +1 Power on its first strike whether or not you returned a Kata. Once per turn."
+    },
+    "costArithmetic": "Unchanged: 1 Kata base + 2 provisional discard recovery + 0.5 for +1 Power = 3.5, rounds up to 4.",
+    "runtimeEvidence": "The existing onPlay choice uses returnDiscardToHand with cardType Kata, otherThanSource true and optional false. The following self modifier has duration nextAttackThisTurnFirstStrike. Leave the program intact.",
+    "remainingQuestions": "Verify empty-pool continuation and source-instance exclusion with another copy of the same catalog in discard. The recovery premium remains provisional."
+  },
+  {
+    "n": 410,
+    "proposalId": "B09-039",
+    "kind": "text-clarification",
+    "reason": "Explicitly state the hand zone, controller choice, and when the status still applies.",
+    "proposedDecision": "Choose one hand card to discard if possible, or sequence this last to apply Ink Blot without giving up another card.",
+    "fields": {
+      "rules": "As you play this: choose and discard 1 card from your hand if able. Give the opponent 1 Ink Blot whether or not you discarded a card."
+    },
+    "costArithmetic": "Unchanged from the snapshot: 1 Kata base + 1 Ink Blot effect package = 2.",
+    "runtimeEvidence": "The onPlay discard targets self, with from hand, controllerChooses true and ifAble true, followed by applyStatus Ink Blot 1 to opponent. Leave the program intact.",
+    "remainingQuestions": "Verify that a final-card play presents no discard choice and still applies Ink Blot."
+  },
+  {
+    "n": 416,
+    "proposalId": "B09-045",
+    "kind": "mechanical",
+    "reason": "DDB-KAT-CORE-012 provides the current card's two rewards unconditionally at the same acquisition cost. A low-HP gate and a stronger first strike create an independent combat role.",
+    "proposedDecision": "Choose this over the dependable DDB-KAT-CORE-012 when the deck can turn a low-HP window into a stronger strike. Play it before healing above half maximum HP, with an Attack ready to follow.",
+    "fields": {
+      "abilities": [
+        {
+          "when": "onPlay",
+          "if": [
+            {
+              "is": "hpAtMostHalf"
+            }
+          ],
+          "do": [
+            {
+              "verb": "gainFocus",
+              "amount": 1,
+              "target": "self"
+            },
+            {
+              "verb": "modifyAttackPower",
+              "amount": 2,
+              "target": "self",
+              "duration": "thisTurn",
+              "appliesTo": "nextAttack"
+            }
+          ],
+          "limit": "oncePerTurn"
+        }
+      ]
+    },
+    "costArithmetic": "1 Kata base + 0 stat + 0 zone + (0.5 for 1 Focus + 1 for +2 next-Attack Power) x 0.6 for the hard HP gate = 1.9, rounds up to the printed 2.",
+    "runtimeEvidence": "Composes the existing globally shared onPlay hpAtMostHalf predicate used by DDB-KAT-CORE-051, the self gainFocus operation on the current DDB-KAT-CORE-045, and the +2 first-strike modifier used by DDB-KAT-CORE-032. It keeps the existing playerAndCatalog turn limit. No complete other-card program or card-specific resolver is imported.",
+    "remainingQuestions": "Compile and verify the combined ability at the HP boundary and across copies. Trial whether the low-HP window arises often enough to compete with DDB-KAT-CORE-012 and the unconditional +2 of DDB-KAT-CORE-032."
+  },
+  {
+    "n": 417,
+    "proposalId": "B09-046",
+    "kind": "text-clarification",
+    "reason": "Make the single free-Hand gate cover both effects visibly, and explain the defined condition in terms of Weapon occupancy.",
+    "proposedDecision": "Know before equipping whether leaving one Hand free will enable both the first-strike boost and opposing Crumpled.",
+    "fields": {
+      "rules": "As you play this: if you have at least 1 free Hand, do both in order. Your next Attack this turn gets +2 Power on its first strike. Then give the opponent 1 Crumpled.",
+      "ruling": "A free Hand is a Hand unused by equipped Weapons. This ability checks your free Hands as you play it."
+    },
+    "costArithmetic": "Unchanged: 1 Kata base + (1 for +2 Power + 1 Crumpled) x 0.8 = 2.6, rounds up to 3.",
+    "runtimeEvidence": "The existing onPlay freeHands check targets self with value 1 and operator >= and gates an ordered modifier to self and status application to opponent. The Weapon occupancy definition comes from R17. Leave the program intact.",
+    "remainingQuestions": "Verify exactly one free Hand triggers both effects and zero free Hands triggers neither, including a setup with equipped Head Gear."
+  },
+  {
+    "n": 420,
+    "proposalId": "B09-049",
+    "kind": "text-clarification",
+    "reason": "The pictured open Chest panel can imply disabling a specific Armor piece. State the full reward and distinguish the role of the Armor check.",
+    "proposedDecision": "Use opposing equipped Armor to unlock a draw and a strike boost, then choose an Attack that can still overcome the defender's protection.",
+    "fields": {
+      "rules": "As you play this: if the opponent has equipped Armor, do both in order. Your next Attack this turn gets +2 Power on its first strike. Then draw 1 card. Once per turn.",
+      "ruling": "Equipped Armor in any slot satisfies the condition. The opponent's Armor provides its normal protection against the follow-up Attack."
+    },
+    "costArithmetic": "Unchanged: 1 Kata base + (1 for +2 Power + 1 draw) x 0.8 = 2.6, rounds up to 3.",
+    "runtimeEvidence": "The onPlay hasEquipment condition checks opponent and value Armor, without a slot field. Both effects target self. The program has no Armor selection, damage, exhaustion or removal action. Leave it intact.",
+    "remainingQuestions": "Verify the condition with non-Chest Armor and with multiple legal opponents outside combat under DDB-RUL-101."
+  },
+  {
+    "n": 421,
+    "proposalId": "B09-050",
+    "kind": "text-clarification",
+    "reason": "The discard is mandatory if a hand card is available, and the Barrier gain is independent. The three pictured folds make an explicit stack count especially valuable.",
+    "proposedDecision": "Choose a card worth giving up for two stacks or play this as the final card in hand.",
+    "fields": {
+      "rules": "As you play this: choose and discard 1 card from your hand if able. Gain 2 Barrier whether or not you discarded a card."
+    },
+    "costArithmetic": "Unchanged from the snapshot: 1 Kata base + 2 Barrier + 0.5 cross-family premium = 3.5, rounds up to 4.",
+    "runtimeEvidence": "The onPlay discard targets self with from hand, controllerChooses true and ifAble true. The following action applies Barrier 2 to self. Leave the existing program intact.",
+    "remainingQuestions": "Verify empty-hand continuation and the cap across multiple copies. Check whether the illustrated third fold still creates a mismatch during play."
+  },
+  {
+    "n": 423,
+    "proposalId": "B09-052",
+    "kind": "mechanical",
+    "reason": "The current same-price unconditional pair repeats DDB-KAT-CORE-016's entire two-free-Hand reward. The two mugs support choosing one of two distinct payouts.",
+    "proposedDecision": "Choose immediate +3 first-strike Power when a viable Attack is ready, or take 2 Focus when a purchase is more valuable than the extra pressure.",
+    "fields": {
+      "abilities": [
+        {
+          "when": "onPlay",
+          "do": [
+            {
+              "verb": "chooseOne",
+              "target": "self",
+              "options": [
+                {
+                  "verb": "modifyAttackPower",
+                  "amount": 3,
+                  "target": "self",
+                  "duration": "thisTurn",
+                  "appliesTo": "nextAttack"
+                },
+                {
+                  "verb": "gainFocus",
+                  "amount": 2,
+                  "target": "self"
+                }
+              ]
+            }
+          ],
+          "limit": "oncePerTurn"
+        }
+      ]
+    },
+    "costArithmetic": "1 Kata base + 0 stat + 0 zone + max(1.5 for +3 next-Attack Power, 1 for 2 Focus) + 0.5 R4 choice premium = 3, matching the printed cost.",
+    "runtimeEvidence": "Uses the globally shared onPlay chooseOne source grammar shown by DDB-KAT-CORE-042, with the existing +3 self first-strike modifier from DDB-KAT-CORE-052 and the gainFocus 2 primitive from DDB-KAT-CORE-041. DDB-KAT-CORE-005 supplies a peer-text precedent for a modal first-strike boost. R3 calls for one shared limit because a branch gains Focus. No complete other-card program or card-specific resolver is imported.",
+    "remainingQuestions": "Verify that each branch resolves only its selected effect, both share the same player-and-catalog limit, and the boost expires when unused. Compare branch selection and purchase rates with DDB-KAT-CORE-016, DDB-KAT-CORE-041, and DDB-KAT-CORE-055."
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "properties": {
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "reviewKey": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "hold",
+              "needs-detail"
+            ]
+          },
+          "finding": {
+            "type": "string"
+          },
+          "repairCheck": {
+            "type": "string"
+          },
+          "nativeProofsOpened": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "reviewKey",
+          "result",
+          "finding",
+          "repairCheck",
+          "nativeProofsOpened"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "reviews"
+  ],
+  "additionalProperties": false
+}

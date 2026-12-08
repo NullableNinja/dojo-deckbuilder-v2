@@ -1,0 +1,11 @@
+{
+  "report": "redesign/art-production/reviews/forge-extra-08/pilot-verdicts.json",
+  "counts": {"reviewed": 12, "pass": 11, "hold": 1},
+  "delivery": [
+    {"recipient": "parent", "threadId": "01a252e2-204e-73a0-b11d-f64ad838df51", "method": "send_message_to_thread", "toolConfirmed": true},
+    {"recipient": "Plato", "threadId": "01a25243-22f9-7f72-be6a-2cc03bb24986", "method": "send_message_to_thread", "toolConfirmed": true}
+  ],
+  "heldId": "ILL-BOB--elbow-horizontal",
+  "heldRawSha256": "29890cfab3400a4115f0ab44fb93f9cf923ce8bdcc4a271d19ca046f8ce468f2",
+  "note": "Prompt-ready narrow hand correction and native light/dark evidence are in pilot-verdicts.json. No production generation gate; per-image independent pass still required before export."
+}

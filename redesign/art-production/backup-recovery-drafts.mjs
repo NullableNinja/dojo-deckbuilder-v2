@@ -51,5 +51,5 @@ writeFileSync(record, JSON.stringify({
 }, null, 2) + '\n');
 selected.add(record);
 const list = [...selected].sort();
-for (let i = 0; i < list.length; i += 50) git(['add', '--', ...list.slice(i, i + 50)], {stdio: 'ignore'});
+git(['add', '--pathspec-from-file=-', '--pathspec-file-nul'], {input: list.join('\0') + '\0', stdio: ['pipe', 'ignore', 'ignore']});
 console.log(JSON.stringify({staged: list.length, sourceCounts}));

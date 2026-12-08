@@ -1,0 +1,128 @@
+[
+  {
+    "catalogId": "DDB-DEQ-CORE-035",
+    "verdict": "clarify",
+    "reason": "High visibility fits spotting a rush. The program removes Rush Order after a Defense-card Block when the attacker has the token. The timing field wrongly suggests a Tempo-spend requirement and a Reaction Window.",
+    "playChoicesAndCounterplay": "Time a Defense to cancel the token while its draw is pending. The attacker can seek a Hit or wait until the draw is spent before risking a Block.",
+    "funAssessment": "A narrow answer with a useful timing decision if players can distinguish Rush Order from Tempo spending.",
+    "proposedReplacement": {
+      "rules": "Chest. High / Mid Armor DEF 1 while equipped. When your Defense card Blocks, if the attacker has Rush Order, remove 1 Rush Order from them.",
+      "timing": "Initiate · Equip; when your Defense card Blocks an attacker with Rush Order",
+      "weakness": "Low strikes bypass the Armor DEF. The rider requires the attacker to have Rush Order and cannot undo a draw already taken."
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-036",
+    "verdict": "clarify",
+    "reason": "The bumper joke ties Low protection to a burst of speed. The ability and program grant Rush Order when equipped. The timing field incorrectly ties it to an Attack Tempo spend.",
+    "playChoicesAndCounterplay": "Equip when the next Initiate draw matters and when the existing token will not waste it. The opponent can use High or Mid attacks or remove the token before its draw.",
+    "funAssessment": "An approachable tempo purchase that competes cleanly with stronger passive shin protection.",
+    "proposedReplacement": {
+      "rules": "Legs. Low Armor DEF 1 while equipped. When equipped, gain 1 Rush Order.",
+      "timing": "Initiate · Equip; gain Rush Order when equipped"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-037",
+    "verdict": "clarify",
+    "reason": "Disapproval straightening a crease is a good fit. The program uses the defender's Defense-card Block in any zone, while the timing field describes the wearer's own Attack being Blocked.",
+    "playChoicesAndCounterplay": "Save a Defense capable of fully Blocking when Crumpled. An opponent can make the strike strong enough to land a Hit before the cleanse triggers.",
+    "funAssessment": "A narrow but real answer. Needing a successful Block while Crumpled gives the exchange some tension.",
+    "proposedReplacement": {
+      "rules": "Accessory. High Armor DEF 1 while equipped. When your Defense card Blocks an Attack in any zone, remove up to 2 Crumpled from yourself.",
+      "timing": "Initiate · Equip; when your Defense card Blocks an Attack in any zone",
+      "weakness": "High Armor DEF only. The cleanse requires a Defense card to Block and removes only your own Crumpled. Focus Value 0."
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-038",
+    "verdict": "clarify",
+    "reason": "The training-flavored guards provide the printed Low Armor DEF 2. The timing field implies a Block rider absent from both structured representations.",
+    "playChoicesAndCounterplay": "Choose stronger Low coverage over the cheaper Knee Pads or the Rush Order from Rush-Hour Shin Guards. Opponents can attack High or Mid.",
+    "funAssessment": "A clean Legs-slot benchmark with a meaningful upgrade decision.",
+    "proposedReplacement": {
+      "rules": "Legs. Low Armor DEF 2 while equipped.",
+      "timing": "Initiate · Equip; passive while equipped"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-039",
+    "verdict": "clarify",
+    "reason": "Padding enforcing sparring etiquette fits Denied after a High Block. The timing field introduces an Initiate partner choice absent from the print, ability and program.",
+    "playChoicesAndCounterplay": "Save a High Defense to tax the attacker's next positive own-turn printed Focus gain. Opponents can attack Mid or Low, or spend the token on a small positive printed gain.",
+    "funAssessment": "A legible defensive warning that invites a lane or economy adjustment.",
+    "proposedReplacement": {
+      "rules": "Head. High Armor DEF 1 while equipped. When your Defense card Blocks a High Attack, give the opponent 1 Denied.",
+      "timing": "Initiate · Equip; when your Defense card Blocks a High Attack"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-040",
+    "verdict": "clarify",
+    "reason": "The stand-in gag supports a two-Barrier reward. The sidecar grants it after a High Defense-card Block, while the timing field suggests a Reaction Window play.",
+    "playChoicesAndCounterplay": "Block High to bank protection for the next strike. Opponents can lead in Mid or Low to avoid creating Barrier, or use direct damage against existing Barrier.",
+    "funAssessment": "The two-stack payoff is memorable and makes attack order matter.",
+    "proposedReplacement": {
+      "rules": "Accessory. High Armor DEF 1 while equipped. When your Defense card Blocks a High Attack, gain 2 Barrier.",
+      "timing": "Initiate · Equip; when your Defense card Blocks a High Attack"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-041",
+    "verdict": "clarify",
+    "reason": "The mouthguard supplies Mid protection and automatically prepares the next Attack when Yell opens. The timing field describes a Mid Kick Hit absent from its rules.",
+    "playChoicesAndCounterplay": "Choose an opener that benefits from the first-strike Power. Opponents can cover the opener with a Defense and attack High or Low against the body protector.",
+    "funAssessment": "Opening with a Kick fits the theme, though the actual bonus accepts any Attack. The contradictory timing hides that flexibility.",
+    "proposedReplacement": {
+      "timing": "Initiate · Equip; at the start of your Yell"
+    },
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "redesign/shared-effects/standard.mjs",
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-042",
+    "verdict": "clarify",
+    "reason": "The binder rewards a played Defense Block with a choice between Attack and Defense searches. The timing field points to a different sequence.",
+    "playChoicesAndCounterplay": "Choose the missing card type before seeing the three cards. An attacker can bypass Mid padding in another lane, but any Defense-card Block still enables the search.",
+    "funAssessment": "The choice expresses a playstyle, but three decisions on one Block can slow the opponent's turn for little payoff.",
+    "verificationNeeded": "Establish a shared continuation for the type choice before private inspection, optional reveal, chosen bottom ordering and strike resumption. One shared limit must cover the full sequence.",
+    "proposedReplacement": {
+      "timing": "Initiate · Equip; when your Defense card Blocks"
+    },
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-043",
+    "verdict": "clarify",
+    "reason": "The traffic-control gag fits a High Block giving Wet Floor. The program requires the Block result, while the timing field points to the earlier Reaction Window.",
+    "playChoicesAndCounterplay": "Threaten a follow-up against reduced Character DEF after blocking High. An opponent can heed the cone and use Mid or Low.",
+    "funAssessment": "The lane-redirection joke works in play, with a reward that can matter on the next exchange.",
+    "proposedReplacement": {
+      "rules": "Head. High Armor DEF 1 while equipped. When your Defense card Blocks a High Attack, give the opponent 1 Wet Floor.",
+      "timing": "Initiate · Equip; when your Defense card Blocks a High Attack"
+    }
+  },
+  {
+    "catalogId": "DDB-DEQ-CORE-044",
+    "verdict": "clarify",
+    "reason": "A salvaged lid makes a convincing shield. The sidecar supplies passive High/Mid Armor DEF 2. The timing field implies a Yell activation with no supporting ability.",
+    "playChoicesAndCounterplay": "Trade a Hand and a higher buy price for stronger upper-body coverage. Opponents can aim Low or use direct damage.",
+    "funAssessment": "A sturdy defensive upgrade whose simplicity suits the prop.",
+    "proposedReplacement": {
+      "rules": "1 Hand. High / Mid Armor DEF 2 while equipped.",
+      "timing": "Initiate · Equip; passive while equipped"
+    }
+  }
+]

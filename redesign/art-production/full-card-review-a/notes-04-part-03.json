@@ -1,0 +1,148 @@
+[
+  {
+    "catalogId": "DDB-CMB-CORE-002",
+    "verdict": "scope-flag",
+    "reason": "A reinforced rejection followed by Denied fits the bureaucracy theme. The empty program cannot show the atomic Reaction commitment, strike-only Guard or nondodge Block rider described in the ruling.",
+    "playChoicesAndCounterplay": "Save the Defense and meter for a pivotal strike. The attacker can exceed the added Guard or clear Denied with a small printed payout.",
+    "funAssessment": "A clean denial beat with a bounded consequence. The Defense and Combo need to feel like one decision.",
+    "verificationNeeded": "Confirm that the same transaction commits the legal Defense and meter, and that an actual zero-HP-loss nondodge Block binds Denied to the recorded attacker.",
+    "runtimeProgramFindings": [
+      "no effect program"
+    ],
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-003",
+    "verdict": "retain",
+    "reason": "The flight-plan joke maps neatly to a Jump or Kick taking a new lane. The sidecar selects a real hand Attack, chooses a legal zone before Reactions, adds +2 to strike one and queues Rush Order after completion.",
+    "playChoicesAndCounterplay": "Choose a lane that taxes the available defenses, or hold meter if refreshing Rush Order would waste its draw. A matching Defense or Barrier can contain the strike.",
+    "funAssessment": "The flight path is the main event. Delayed Rush Order gives the action a useful floor on a Block.",
+    "verificationNeeded": "Verify that completion applies Rush Order only to the original conscious user and that selecting a zone cannot bypass Stapled."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-004",
+    "verdict": "scope-flag",
+    "reason": "A follow-up appointment makes a readable multi-strike payoff. The empty program does not establish a shared test for an eligible bounded repeat or a modifier scoped to actual strike ordinals one and two.",
+    "playChoicesAndCounterplay": "Use a multi-strike Attack with a reliable second-strike condition. The defender can answer each actual strike and can deny a Hit-gated repeat by Blocking the first.",
+    "funAssessment": "Two boosted contacts feel like an ultimate. Spending meter on an opaque or impossible repeat condition would feel like a trap.",
+    "verificationNeeded": "Confirm eligibility for conditional repeats and ensure the second modifier cannot create a repeat or attach to a nested Attack.",
+    "runtimeProgramFindings": [
+      "no effect program"
+    ],
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-005",
+    "verdict": "retain",
+    "reason": "The stockroom rewards a developed board with draw and readying. The shared payment preflight lists readyChosenEquipment and checks the count before using the combo.",
+    "playChoicesAndCounterplay": "Use it after exhausting a tool whose future readiness matters. Pressure that costs the player an equipped item can turn off the two-piece threshold.",
+    "funAssessment": "The inventory check is satisfying when the ready matters. Free draw from an already-ready board would erase the setup.",
+    "verificationNeeded": "Confirm that the count includes only unbroken permanent Equipment and that a missing exhausted target prevents activation. Readying must preserve hidden condition and used limits.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-006",
+    "verdict": "scope-flag",
+    "reason": "The weak-hinge lesson supports a precise armor answer. The empty program supplies no way to bind one Mid-covering Armor instance and omit only its DEF contribution from strike one.",
+    "playChoicesAndCounterplay": "Aim at the defender's most valuable Mid Armor while armed. Guard, other Armor and Barrier can still protect the target.",
+    "funAssessment": "Picking the hinge is more interesting than a blanket bypass, though the qualifying board state may be narrow.",
+    "verificationNeeded": "Verify selection before Reactions, treatment of Armor moved during that window and omission of qualifying wear for the bypassed Armor.",
+    "runtimeProgramFindings": [
+      "no effect program"
+    ],
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-007",
+    "verdict": "retain",
+    "reason": "The body-shop metaphor carries the heal. The program locks a legal Mid Punch or Kick, boosts strike one and heals the original conscious attacker on the first actual Hit, once per Attack action.",
+    "playChoicesAndCounterplay": "Activate while injured and choose a Mid technique you expect to land. The defender must Block every strike to deny recovery.",
+    "funAssessment": "An injured brawler gets a comeback line. Allowing a later strike to earn the heal keeps a first-strike Block from ending the tension.",
+    "balanceHypothesis": "Compare single- and multi-strike selections to see how reliably the latter earn all 3 HP."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-008",
+    "verdict": "retain",
+    "reason": "Filing a breathing exercise to recover an Attack is a useful exchange. The exact engine has the shared nextActualAttackFlow composition for the next real Attack.",
+    "playChoicesAndCounterplay": "File a spent Kata and recover the Attack that fits your present hand. The opponent can hold an answer for the recovered Attack, and a spent Flow draw lowers the payoff.",
+    "funAssessment": "Useful recycling with a strong turn-planning hook. Losing the Kata because the second selection was impossible would feel punitive.",
+    "verificationNeeded": "Verify both physical selections before committing either cost or meter. Confirm that deferred Flow follows the next actual Attack, carries Combo provenance and obeys the normal Flow draw cap.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-009",
+    "verdict": "retain",
+    "reason": "Trading a breathing lesson for inventory fits the budget gag. The program orders mandatory hand-Kata discard, draw four and one controller-chosen hand card to the bottom. It has no Focus action.",
+    "playChoicesAndCounterplay": "Give up the least valuable Kata for a chance to find a better attack line, then decide which card to delay. Hand pressure and a thin supply of drawable cards lower the return.",
+    "funAssessment": "An accessible hand rebuild with two meaningful choices. Drawing four makes it a conspicuous exception worth testing at 3 buy Focus.",
+    "balanceHypothesis": "Compare conversion into long attack turns and track how often normal reshuffle immediately returns the Kata just paid."
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-010",
+    "verdict": "scope-flag",
+    "reason": "Returning an accessory after catching a Kick sells the joke. The empty program supplies no atomic Kick-gated Defense commitment or binding for the Gear that returns after the nondodge Block.",
+    "playChoicesAndCounterplay": "Hold for a Kick from someone with valuable Gear. Opponents can lead with a non-Kick, force damage through or later re-equip the returned Gear.",
+    "funAssessment": "A good situational reversal of fortune. At 5 buy Focus it may sit idle against too many decks.",
+    "verificationNeeded": "Confirm whether the Reaction is unavailable without eligible Gear and preserve the recorded item's condition, readiness and use limits on return.",
+    "runtimeProgramFindings": [
+      "no effect program"
+    ],
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-CMB-CORE-011",
+    "verdict": "scope-flag",
+    "reason": "The empty-handed return policy makes Hand slots meaningful. The empty program does not show a normal Reversal commitment or free-Hand snapshot that counts shields while prohibiting Weapons.",
+    "playChoicesAndCounterplay": "Leave Hands open for the full counter or take a shield and accept a smaller boost. Opponents can avoid giving a clean Reversal opportunity and defend the incoming Punch normally.",
+    "funAssessment": "A big counter that rewards the unarmed build. A visible preview of the Hand count would make it easy to evaluate.",
+    "verificationNeeded": "Resolve whether zero free Hands forbids activation. The print only forbids Weapons, while the ruling snapshots one or two free Hands.",
+    "runtimeProgramFindings": [
+      "no effect program"
+    ],
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/effect-program.mjs",
+        "engine/combo-compositions.mjs"
+      ]
+    }
+  }
+]

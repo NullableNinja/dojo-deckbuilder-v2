@@ -1,0 +1,76 @@
+[
+  {
+    "catalogId": "DDB-CON-CORE-034",
+    "verdict": "retain",
+    "reason": "Denied plus one Barrier exchanges aggressive burst for economic pressure and a little protected HP.",
+    "playChoicesAndCounterplay": "Use shortly before relevant Market turns and a likely incoming strike. Direct damage bypasses the Barrier and bonus Focus avoids Denied.",
+    "funAssessment": "Approved food side by side with rejected reimbursement is a clean two-sided gag."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-035",
+    "verdict": "retain",
+    "reason": "Removing up to three Barrier at once has a narrow but excellent tank-breaking role.",
+    "playChoicesAndCounterplay": "Buy against repeated Barrier and use before a finisher. It is a dead pickup when the table offers no Barrier.",
+    "funAssessment": "Solvent dissolving precisely one defense layer keeps its purpose clear."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-036",
+    "verdict": "retain",
+    "reason": "Two Barrier and one HP split prevention and recovery without making another timed choice.",
+    "playChoicesAndCounterplay": "Use with missing HP and room under the Barrier cap. Opponents can wait out the tokens or use direct damage.",
+    "funAssessment": "The small pause before the next punch is a low-friction recovery beat."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-037",
+    "verdict": "retain",
+    "reason": "Two Ink Blot create meaningful Honor pressure and Paper Cut taxes a retaliatory play before it fades.",
+    "playChoicesAndCounterplay": "Use when likely to reach the next Honor or when a Reversal is imminent. Two statuses give cleanse prioritization a real cost.",
+    "funAssessment": "The mystery jerky leaving both a stain and a cut suits its wrapper."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-038",
+    "verdict": "retain",
+    "reason": "One Scorch always applies, and starting with Scorch yourself turns the second clause into a genuine conversion.",
+    "playChoicesAndCounterplay": "Time use before Honor to save a tick on yourself and refresh the target’s timer. A capped target limits the extra benefit.",
+    "funAssessment": "An old shift's leftover heat becomes useful offense."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-039",
+    "verdict": "retain",
+    "reason": "Three actual Attack plays set a high gate for drawing into a possible fourth. Repeats do not accelerate it.",
+    "playChoicesAndCounterplay": "Use real chain density to reach the threshold without emptying every playable card. A defense plan that disrupts the chain can strand it.",
+    "funAssessment": "An overbooked schedule rewarding overcommitment fits, with a spectacular ceiling.",
+    "balanceHypothesis": "Watch activation rate in decks that can reliably play three distinct Attack cards in a turn. A second draw-and-Power extension may be very polarized."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-040",
+    "verdict": "clarify",
+    "reason": "One draw now and a real Rush Order later keep espresso distinct from pure cycling. Clarify the gate's other-card count.",
+    "playChoicesAndCounterplay": "Save until at most one other card remains. Opponents can strip Rush Order before the upcoming draw.",
+    "funAssessment": "The immediate jolt and scheduled follow-up sell overtime fatigue.",
+    "proposedReplacement": {
+      "rules": "When you use this: if you have 1 or fewer other cards in hand, gain 1 Rush Order; then draw 1 card."
+    }
+  },
+  {
+    "catalogId": "DDB-CON-CORE-041",
+    "verdict": "retain",
+    "reason": "The antiviral angle is simple recovery plus a small poison reduction. Its heal-to-cleanse ratio differs usefully from Ice Pack.",
+    "playChoicesAndCounterplay": "Pick this when HP is urgent and the Ink stack is modest. Consider stronger cleansing if Honor loss will dominate.",
+    "funAssessment": "Making the problem slightly less persuasive fits the mixed relief."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-042",
+    "verdict": "retain",
+    "reason": "Crumpled and prepared Power make a coherent damage setup. A positive pre-Barrier result is still necessary for the vulnerability bonus.",
+    "playChoicesAndCounterplay": "Follow with enough Power to cross base defenses. The target can Block or strip Crumpled before it is consumed.",
+    "funAssessment": "A rich finish and a softened target create a visible payoff."
+  },
+  {
+    "catalogId": "DDB-CON-CORE-043",
+    "verdict": "retain",
+    "reason": "Toner can start heavy poison or deny an unused Rush Order draw. The offered modes fit different public boards.",
+    "playChoicesAndCounterplay": "Take Rush removal when the immediate tempo benefit matters, or hit the long clock with Ink. An already consumed draw cannot be undone.",
+    "funAssessment": "The pocket-sand reveal has a clear choice between interference and lasting mess."
+  }
+]

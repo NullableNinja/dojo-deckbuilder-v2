@@ -1,0 +1,103 @@
+{
+  "id": "ILL-ALICE--hammerfist-down",
+  "actor": "alice",
+  "pose": "hammerfist-down",
+  "name": "Descending hammerfist",
+  "index": 23,
+  "file": "alice--hammerfist-down-v1.png",
+  "proposedSource": "redesign/art-production/forge-poses-25/raw/alice--hammerfist-down-v1.png",
+  "sourceReference": "app/assets/forge/actors/alice/ready.png",
+  "references": [
+    "app/assets/forge/actors/alice/ready.png"
+  ],
+  "prompt": "Use case: identity-preserve. Asset: ONE independent reusable Paper-Fu Card Forge transparent static pose, NOT a scene, card, sprite sheet or animation strip. Change only pose from supplied approved actor PNG; retain EXACT adult head/body scale, face/costume identity and faceted layered cardstock/felt material. Crisp angular Material geometry, restrained grain, muted ivory/slate-teal/rust/navy, heavy LOCAL fold/contact shadows. No chibi, toy/plastic, rounded doll redesign. Match slight three-quarter right-facing camera unless pose says otherwise. EXACTLY ONE actor only, complete connected silhouette. Genuine alpha-zero background, no atmospheric bloom, checker patterns, stage, ground or floor shadow, scenery, text/UI, labels, watermark, impact symbols, speed marks or duplicate limbs/figures. No weapons or separate props. Frame: landscape 4:3, requested1536x1152 canvas; keep natural body units of current Forge PNG. Upright height about1000px, standing soles near y1080; crouched/seated/fallen poses stay naturally shorter at SAME body scale, never enlarge heads. Center horizontally with generous clear margins, all hair/hands/feet or dummy base inside. Parent standard exporter preserves/contains full raw without cropping/upscaling on1536x1152 and derives alpha-bound bottom-center anchor. ALICE LOCK: preserve warm medium-brown skin, high curly dark puff, white-and-brown-iris eyes, ivory/slate-teal gi with rust sash and charcoal shoes; restrained closed expression. ANATOMY: exactly two connected arms/two legs. Natural shoulders/elbows, neutral wrists, four fingers plus opposed thumb per human hand, correct thumb sides and plausible joints. Closed fists are acceptable where specified; no three-prong exposed hands. Identity: Lean adult woman, warm medium-brown skin, dark curled high puff, ivory gi with slate-teal sleeves and trousers, plain rust-red sash, charcoal training shoes. NEW POSE: One bent arm swings a closed fist downward in front of hip with little-finger edge leading; other hand guards cheek, knees flexed in compact stance. Keep this pose visually distinct from existing uppercut. Downward strike beside hip, opposite path and silhouette to rising uppercut. Leave real transparent clearance even above hair and beneath soles or base, about 2–4 percent of canvas. Keep compact off-hand guards as comfortably closed fists where the pose permits. On each exposed open hand, render four anatomically ordered fingers plus one opposing thumb; keep wrists continuous with the forearm.",
+  "mode": "generate",
+  "inspection": "Pending independent review",
+  "status": "Candidate raw saved",
+  "pilot": false,
+  "nearestExistingPoseIds": [
+    "uppercut"
+  ],
+  "dedupDifference": "Downward strike beside hip, opposite path and silhouette to rising uppercut.",
+  "version": 1,
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252e2-204e-73a0-b11d-f64ad838df51\\exec-c35c0d32-eded-4d31-9302-53693598deb6.png",
+  "request": {
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/forge/actors/alice/ready.png"
+    ]
+  },
+  "generator": "included built-in image_gen, one independent call per pose",
+  "reviewStatus": "Pending independent review",
+  "producerSelection": "None",
+  "createdAt": "2026-12-07T23:50:41.256638+00:00",
+  "targetExportCanvas": {
+    "width": 1536,
+    "height": 1152,
+    "colorMode": "RGBA",
+    "background": "transparent"
+  },
+  "exportPending": true,
+  "technical": {
+    "nativeSize": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaCornerValues": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rawSha256": "6ac2a602466831652e80d4483b3d6b737e2f936586f0cace1f63d9fd15f8e9dc",
+    "unchangedGeneratorCopy": true,
+    "matchesNoExistingPngHash": true,
+    "nativeVisibleAlphaBounds": [
+      380,
+      6,
+      1058,
+      1080
+    ],
+    "nativeMargins": {
+      "left": 380,
+      "top": 6,
+      "right": 390,
+      "bottom": 6
+    },
+    "sourceEdgeAttention": true,
+    "technicalFlags": []
+  },
+  "reviewProofs": {
+    "light": "redesign/art-production/forge-poses-25/proofs/alice--hammerfist-down-v1--6ac2a6024668-light.png",
+    "dark": "redesign/art-production/forge-poses-25/proofs/alice--hammerfist-down-v1--6ac2a6024668-dark.png",
+    "pair": "redesign/art-production/forge-poses-25/proofs/alice--hammerfist-down-v1--6ac2a6024668-pair.png"
+  },
+  "proposedRegistration": {
+    "exportCanvas": [
+      1536,
+      1152
+    ],
+    "fullSourceContainScale": 1,
+    "centerOffset": [
+      44,
+      33
+    ],
+    "expectedVisibleAlphaBounds": [
+      424,
+      39,
+      1102,
+      1113
+    ],
+    "visibleAlphaThreshold": 16,
+    "bottomCenterAnchor": {
+      "x": 0.496745,
+      "y": 0.966146
+    },
+    "exportPending": true
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "n": 543,
+    "proposalId": "B11-022",
+    "kind": "text-clarification",
+    "reason": "The live-sounding hand-size wording can award or deny Focus incorrectly when hand size changes between declaration and Hit.",
+    "proposedDecision": "Make the declaration snapshot explicit in the rules field. Preserve the existing abilities, effect program, identity, stats, art, flavor, and prices.",
+    "fields": {
+      "rules": "1 Hand. Your Attacks get +1 Power while this Weapon is equipped. When your Attack Hits, gain 2 Focus if you had 2 or fewer cards in hand at that Attack's declaration. Once per turn."
+    },
+    "costArithmetic": "Unchanged permanent price: 1 + 3.25 + (1 x 0.6 x 2.25) = 5.60, rounded up to 6. Unchanged Durability price: 1 + 2 + (1 x 0.6 x 1.5) = 3.90, rounded up to 4.",
+    "runtimeEvidence": "The accepted sidecar compiles handSizeAtMost to handSizeAtDeclaration <= 2 on onHit. On success it gains 2 Focus for self under a player-and-catalog once-per-turn limit. No program edit is required.",
+    "remainingQuestions": "Verify the snapshot's relationship to moving the Attack card out of hand and whether the interface exposes the sampled count."
+  },
+  {
+    "n": 545,
+    "proposalId": "B11-024",
+    "kind": "text-clarification",
+    "reason": "This status is applied outside combat, so DDB-RUL-101 calls for the acting player to choose one legal opposing active fighter. The current wording can be ambiguous in multiplayer.",
+    "proposedDecision": "State the existing outside-combat targeting rule in the rules field. Preserve the existing abilities, effect program, identity, stats, art, flavor, and prices.",
+    "fields": {
+      "rules": "2 Hands. Your Attacks get +1 Power while this Weapon is equipped. At the start of your Yell, choose one legal opposing active fighter and give them 1 Wet Floor."
+    },
+    "costArithmetic": "Unchanged permanent price: 0.5 + 3.25 + (1 x 3) = 6.75, rounded up to 7. Unchanged Durability price: 0.5 + 2 + (1 x 3) = 5.50, rounded up to 6.",
+    "runtimeEvidence": "The existing startOfYell source compiles to onInitiate with a single applyStatus action for 1 Wet Floor targeting opponent. DDB-RUL-101 defines that target outside combat as one legal opposing active fighter chosen by the acting player. The sidecar's acceptance does not demonstrate the multiplayer choice interface.",
+    "remainingQuestions": "Verify onInitiate dispatch at start of Yell and off-combat opponent selection with multiple legal targets. Keep the program intact and treat any resolver mismatch as a shared integration issue."
+  }
+]

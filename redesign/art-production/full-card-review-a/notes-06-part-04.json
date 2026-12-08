@@ -1,0 +1,96 @@
+[
+  {
+    "catalogId": "DDB-DEF-CORE-038",
+    "verdict": "clarify",
+    "reason": "The roll-call joke and decision describe a last card. The print should say when the declaration predicate counts the hand, since counting the Defense itself would make the intended payoff fail.",
+    "playChoicesAndCounterplay": "Manage your hand so this is the final card when you need Mid Guard 4. The attacker can use another zone or press while you still hold other cards.",
+    "funAssessment": "A good payoff for being out of options when the hand-count check is transparent.",
+    "proposedReplacement": {
+      "rules": "As you play this: if you have no cards left in hand after playing this card, this strike gets +3 Guard."
+    },
+    "verificationNeeded": "The supplied program names handSizeAtDeclaration. Confirm that snapshot is taken after this Defense leaves the hand and before declaration effects change hand size."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-039",
+    "verdict": "retain",
+    "reason": "The structural binder joke fits layering a strong brace over equipped Armor. The predicate checks Armor presence, so any equipped Armor qualifies even when its own coverage excludes Mid.",
+    "playChoicesAndCounterplay": "Draft into an Armor plan for Mid Guard 5. Opponents can change lanes, pressure before Equip, or use direct damage.",
+    "funAssessment": "Good reinforcement for a loadout investment. Stacked Mid mitigation is the part worth watching.",
+    "balanceHypothesis": "Compare stacked Mid Armor DEF and Guard 5 against off-zone pressure in both Durability settings."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-040",
+    "verdict": "retain",
+    "reason": "Expense-report-sharpened shin protection explains one Paper Cut. Program and print trigger on any Low Block, with no Kick-tag requirement.",
+    "playChoicesAndCounterplay": "Use Guard 3 to stop a Low opener and discourage the next card play. The attacker can go higher, exceed the protection, or stop attacking after the cut.",
+    "funAssessment": "A sturdy Low option with an immediate consequence the opponent can choose to respect."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-041",
+    "verdict": "retain",
+    "reason": "Distributing the bruise as liability fits one point back on either strike outcome. The program uses direct HP loss, which agrees with the print and avoids combat Hit rewards.",
+    "playChoicesAndCounterplay": "Spend it for reliable chip or a possible return KO while shaving damage. The attacker can wait, force an unfavorable HP trade, or deal damage outside an Attack.",
+    "funAssessment": "The bruise-sharing joke gives reliable chip a distinct defensive identity.",
+    "verificationNeeded": "Verify the engine’s KO order when the incoming strike is lethal and the after-resolution counter would also be lethal."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-042",
+    "verdict": "retain",
+    "reason": "An out-of-office slip erasing ink correspondence fits a full Ink Blot cleanse. Removing three after resolution matches the status cap and can catch Ink Blot applied by the incoming strike if it resolves first.",
+    "playChoicesAndCounterplay": "Hold for an Ink Blot matchup and a legal High defense window before Honor. The opponent can choose another zone or pressure with a different status.",
+    "funAssessment": "A satisfying reset when the ink is heavy, with a deliberate matchup cost.",
+    "verificationNeeded": "Check the shared order between the attacker’s on-Hit status application and the defender’s after-resolution cleanse."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-043",
+    "verdict": "retain",
+    "reason": "Landing on the backlog permanently removes a piece of it. The approved destroyJunk verb and sidecar agree on optional removal of up to one Junk from hand at declaration.",
+    "playChoicesAndCounterplay": "Spend the Low Defense while you hold disposable Junk. An attacker can avoid Low or offer a strike that makes using this Guard unattractive.",
+    "funAssessment": "Physical comedy and deck thinning reinforce each other. The provisional price makes a missed window matter.",
+    "verificationNeeded": "Check that the shared declaration action lets the defender pass or select one eligible Junk, destroys it from hand, and awards no Bad Habit Focus."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-044",
+    "verdict": "retain",
+    "reason": "Stepping away before impact fits a pre-strike cleanse. The program removes exactly one Crumpled at declaration and Any-zone Guard 3 fits the premium coverage.",
+    "playChoicesAndCounterplay": "Use it when removing a crease changes an imminent damage threshold. The attacker can force hard expenditure earlier or apply two stacks so one remains.",
+    "funAssessment": "A legible premium answer to a threatening setup."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-045",
+    "verdict": "retain",
+    "reason": "The expense-account refund maps to two bonus Focus on a High Block. Program and print use the same amount and shared once-per-turn limit.",
+    "playChoicesAndCounterplay": "Spend the High Defense when you can close out the Block and use the economy payoff. The attacker can change zones or force positive damage through.",
+    "funAssessment": "A neat delayed reward for an exact Block calculation.",
+    "verificationNeeded": "Verify that Focus gained on the opponent’s turn is available at the next intended spending window, as the decision copy promises."
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-046",
+    "verdict": "retain",
+    "reason": "A successful Block opens a bounded, private Kata search with a revealed pick and chosen bottom order. The payoff is useful without treating inspection as draw.",
+    "playChoicesAndCounterplay": "Block Mid when finding a specific Kata is worth the Defense. The attacker can avoid Mid or force a Hit. A sparse Kata deck can miss even on a successful Block.",
+    "funAssessment": "Finding the right form has a payoff. Ordering the leftovers can slow a reaction for a small benefit.",
+    "verificationNeeded": "Confirm one shared post-Block inspection flow with private information, optional typed selection, public reveal of the chosen Kata, ordering of all leftovers, and safe continuation with fewer than three cards.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/core.mjs",
+        "engine/effect-program.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-047",
+    "verdict": "retain",
+    "reason": "Choosing which two damaging stacks to clear after a Block is a clean specialist payoff. The existing program passes shared inspection, and the Block gate supplies a useful pricing constraint.",
+    "playChoicesAndCounterplay": "Choose the stack type whose next ticks threaten more HP. Opponents can use another lane, apply conditions after declaration, or maintain pressure with both statuses.",
+    "funAssessment": "The cleanse choice stays meaningful without interrupting the outcome of the strike.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/core.mjs",
+        "engine/effect-program.mjs"
+      ]
+    }
+  }
+]

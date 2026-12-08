@@ -1,0 +1,119 @@
+[
+  {
+    "catalogId": "DDB-GEA-CORE-006",
+    "verdict": "retain",
+    "reason": "The stopwatch fits a timed opening burst. The shared compiler maps this rider to onInitiate and the engine dispatches it on equipped cards as Initiate passes to Yell.",
+    "playChoicesAndCounterplay": "Choose which Attack takes the +2. The opponent can save a matching Defense or Barrier for that opener.",
+    "funAssessment": "A clear payoff with meaningful opener selection. Missing the bonus on the turn you equip it would feel arbitrary.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "redesign/shared-effects/standard.mjs",
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-007",
+    "verdict": "retain",
+    "reason": "The suggestion slot turns office feedback into finding a Kata and building a combo. The program encodes the optional top-three reveal, chosen bottom order, equip bonus and opening-Hit rider.",
+    "playChoicesAndCounterplay": "Equip when the Kata density and hand support a chain. The opponent sees the selected Kata and can Block the opener to deny the recurring bonus.",
+    "funAssessment": "A useful deckbuilding hook with a real reveal cost. A search miss still leaves the equip bonus.",
+    "balanceHypothesis": "The provisional search price may be low in Kata-heavy decks that can routinely convert both Power bonuses in the equip turn."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-008",
+    "verdict": "retain",
+    "reason": "The whistle makes a played Defense Block somebody else’s paperwork. The core only dispatches this defender Block trigger with a played Defense card.",
+    "playChoicesAndCounterplay": "Hold a Defense for a strike you can fully Block. The attacker can vary zones, commit enough Power to Hit or use non-Attack plays while cut.",
+    "funAssessment": "An earned deterrent when it follows a card-backed Block. Passive procs would make the trigger harder to read.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-009",
+    "verdict": "retain",
+    "reason": "A countersignature taxes the attacker after a played Defense Block. The shared event already enforces the Defense-card prerequisite.",
+    "playChoicesAndCounterplay": "Block before an opponent's economy turn. They can prevent the Block, consume Denied on a less important printed Focus gain or rely on bonus Focus.",
+    "funAssessment": "A small, legible consequence for a good Block. Free procs from passive protection would erase the defensive decision.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-010",
+    "verdict": "retain",
+    "reason": "Finding the load-bearing ankle is a good anti-Armor hook. The ability and program both require a Hit on an opponent with equipped Armor, then prepare +2 for the next Attack's first strike.",
+    "playChoicesAndCounterplay": "Open in an uncovered zone if possible and save a follow-up. The opponent can defend that opener or decline to equip Armor.",
+    "funAssessment": "Rewarding in the right matchup, with a real risk of occupying the Head slot for no return.",
+    "verificationNeeded": "With Durability on, check the equipment predicate when the opening strike breaks the opponent's last Armor."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-011",
+    "verdict": "retain",
+    "reason": "An automatic fee at closing time is exactly the wrist counter's joke. The ability and program both give the opponent one Denied at your Hide.",
+    "playChoicesAndCounterplay": "Choose it over Arms Gear that needs combat success. The opponent can sequence a low-value printed gain first or use bonus Focus.",
+    "funAssessment": "Easy to read and mildly irritating in character. The owner has little to decide about the effect after Equip.",
+    "balanceHypothesis": "Permanent charging every Hide may crowd out Green Counter-Signature at the same cost in tables where early printed Focus matters more than mid-turn disruption."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-012",
+    "verdict": "clarify",
+    "reason": "The map is a fitting shopping rebate. Print, abilities and program agree on 2 bonus Focus at Equip with no limit. The weakness incorrectly adds a once-per-turn restriction.",
+    "playChoicesAndCounterplay": "Equip before a purchase and weigh the immediate rebate against a lasting Legs effect. Denied can affect printed Focus while leaving the 2 bonus Focus intact.",
+    "funAssessment": "Quick and useful when it enables a purchase that would otherwise be out of reach.",
+    "proposedReplacement": {
+      "weakness": "The 2 bonus Focus comes only when this is equipped."
+    }
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-013",
+    "verdict": "retain",
+    "reason": "The badge grants immediate access, expedited service, then a recurring opening-Hit rider. The program follows that sequence and confines both renewable effects to Equip.",
+    "playChoicesAndCounterplay": "Equip when the Rush Order draw can queue and keep a second Attack ready. The opponent can deny the combat rider by Blocking your opener.",
+    "funAssessment": "A satisfying install with a reason to keep using it. Equipping while a consumed Rush Order token is still present gives a smaller payoff."
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-014",
+    "verdict": "clarify",
+    "reason": "The headband clears Paper Cut at Yell entry after equipment changes. The timing field instead places the cleanse in a Reaction window.",
+    "playChoicesAndCounterplay": "Equip against recurring Paper Cut. Opponents can apply two stacks or apply a new cut after the start-of-Yell window.",
+    "funAssessment": "Quietly satisfying when it clears the way to attack. It is a narrow equipment slot commitment.",
+    "proposedReplacement": {
+      "timing": "Initiate · Equip; at the start of your Yell"
+    },
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "redesign/shared-effects/standard.mjs",
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-GEA-CORE-015",
+    "verdict": "retain",
+    "reason": "The medals provide a plausible morale bump. The shared compiler maps this rider to onInitiate and the engine dispatches it on equipped cards as Initiate passes to Yell.",
+    "playChoicesAndCounterplay": "Equip when the heal and rebate both matter, then lead with an Attack that converts +1. The opponent can plan a matching Block for the boosted opener.",
+    "funAssessment": "The immediate payout takes the sting out of a long-term investment. A missed Equip-turn bonus would blunt that payoff.",
+    "technicalEvidence": {
+      "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "source": [
+        "redesign/shared-effects/standard.mjs",
+        "engine/core.mjs",
+        "engine/second-printing-game.mjs"
+      ]
+    }
+  }
+]

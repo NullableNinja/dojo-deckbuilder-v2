@@ -1,0 +1,46 @@
+{
+  "reviews": [
+    {
+      "reviewKey": "DDB-DEF-CORE-031--deac93a0e1eb",
+      "result": "pass",
+      "finding": "Bob’s upright palm meets the side of Alice’s extended padded glove, and his free hand stays poised at chest height. The binder clip visibly attaches the short blank receipt to her cuff. Both fighters retain their reference features and matte folded layers. The full figures and receipt clear the frame on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": ["D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-031--deac93a0e1eb-dark.png"]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-032--e8841de30417",
+      "result": "hold",
+      "finding": "Bob’s padded glove meets the edge of the same curved shield Alice stamps. Her upper palm lies flat on that shield, and the only visible stamp is in her lower hand at the blue middle square. The separate stiff blank form with its mounted parry stamp is missing. The grips, matte folds, and full silhouettes read clearly on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": ["D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-032--e8841de30417-light.png"]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-033--7b0a29dfa051",
+      "result": "hold",
+      "finding": "Alice’s mid-height kick visibly dents the thick folded permit folder, and Bob braces it with both hands and a weary frown. The perforated blank stub, coin, and form are clear. At impact, Alice’s foot shows a plain slip-on matching her standing shoe, with no distinct practice padding visible. The matte folds and complete silhouettes read on both backgrounds.",
+      "repairCheck": "",
+      "nativeProofsOpened": ["D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-033--7b0a29dfa051-light.png"]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-034--0b6c6e7a5d08",
+      "result": "needs-detail",
+      "finding": "Alice’s two grips and matching red-sealed slips read clearly beside Bob’s incoming padded glove, with the shallow filing tray at her feet. The native proof shows a small dark burst on Bob’s glove cuff. The supplied brief leaves the printed status interaction unspecified, so the cuff mark’s meaning and its relationship to the receipt match remain ambiguous. The matte paper folds and exterior edges read cleanly on white and navy.",
+      "repairCheck": "",
+      "nativeProofsOpened": ["D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-034--0b6c6e7a5d08-light.png"]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-035--f697584758f6",
+      "result": "hold",
+      "finding": "Bob’s raised striking hand beside Alice’s forearm is visibly bare, leaving the authored padded High strike cue missing. Alice’s other hand grips the low folder, and the cut-paper arrow leads diagonally to the single overhead shelf. The matte layered costumes, shelf, and tray stay inside the frame on both backgrounds.",
+      "repairCheck": "",
+      "nativeProofsOpened": ["D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-035--f697584758f6-dark.png"]
+    },
+    {
+      "reviewKey": "DDB-DEF-CORE-036--0c8f840c8198",
+      "result": "pass",
+      "finding": "Bob leans back under Alice’s strapped practice mitt, gripping the appointment envelope with both hands while the folded blue-gray form protrudes. The visible casters connect to the chair base, and one paper arrow curves into the empty tray. The glove and wheel accents are crisp, the matte layers remain readable on white and navy, and the cast and props clear the frame.",
+      "repairCheck": "",
+      "nativeProofsOpened": ["D:\\Web Development\\Dojo Deckbuilder V2\\.claude\\worktrees\\paper-fu-card-rebuild-v1.7\\redesign\\art-production\\reviews\\recovery-card-art-09\\proofs\\DDB-DEF-CORE-036--0c8f840c8198-dark.png"]
+    }
+  ]
+}

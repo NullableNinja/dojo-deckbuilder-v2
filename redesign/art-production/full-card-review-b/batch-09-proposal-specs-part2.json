@@ -1,0 +1,54 @@
+[
+  {
+    "n": 427,
+    "proposalId": "B09-CORE-056",
+    "kind": "text-clarification",
+    "reason": "The standalone limit can attach to the whole card even though the compiled once-per-turn limit belongs only to the draw.",
+    "proposedDecision": "State the draw's separate limit and declaration-time hand check in its own ability sentence.",
+    "fields": {
+      "rules": "As you play this: your next Attack this turn gets +1 Power on its first strike. Once per turn, as you play this: if you have 2 or fewer cards in hand when you declare this Kata, draw 1 card."
+    },
+    "costArithmetic": "Unchanged: 1 base + 0.5 Power + (1 draw x 0.8) = 2.3, rounded up to 3. Printed Focus stays 1.",
+    "runtimeEvidence": "The first onPlay has only nextAttackThisTurnFirstStrike. The second uses handSizeAtDeclaration <= 2 and shared-ability-2 with a playerAndCatalog turn limit. Preserve the existing abilities and effect program.",
+    "remainingQuestions": "Confirm source-card inclusion in the hand snapshot and the second-copy outcome in an integration trial."
+  },
+  {
+    "n": 435,
+    "proposalId": "B09-PPR-002",
+    "kind": "text-clarification",
+    "reason": "R26 calls for timing guidance on the existing Laminate Katas, and the status has distinct play-before and play-after uses.",
+    "proposedDecision": "Add a timing example for leaving the penalty in place.",
+    "fields": {
+      "example": "You plan to weaken the opponent's next Attack. Make your last Attack first, then play Laminating Press so your own Hit does not tear the Laminate."
+    },
+    "costArithmetic": "Unchanged: 1 base + 2 Laminate + 1 draw = 4. Printed Focus stays 1.",
+    "runtimeEvidence": "The existing onPlay applies Laminate to the opponent before drawing for self. The supplied status rules specify the declaration penalty, alternative tear on an actual Hit, and reapplication restriction. Preserve the existing rules, abilities, and effect program.",
+    "remainingQuestions": "Verify how the UI reports a restricted reapplication while still drawing the card."
+  },
+  {
+    "n": 437,
+    "proposalId": "B09-PPR-004",
+    "kind": "text-clarification",
+    "reason": "The duplicated search instructions hide the fact that choosing a card type comes before inspecting the deck.",
+    "proposedDecision": "State the choice first and describe the common inspection procedure once.",
+    "fields": {
+      "rules": "Once per turn, as you play this: if you have 2 or fewer cards in hand when you declare this Kata, choose Attack or Defense. Then look at up to 3 top cards of your deck without reshuffling. You may reveal 1 card of the chosen type from among them and put it in your hand. Put the rest on the bottom of your deck in any order."
+    },
+    "costArithmetic": "Unchanged: 1 base + ((1.5 provisional bounded search + 0.5 choice) x 0.8) = 2.6, rounded up to 3. Printed Focus stays 1.",
+    "runtimeEvidence": "The onPlay choice sits outside both inspect branches, checks handSizeAtDeclaration <= 2, and has a playerAndCatalog turn limit. Both inspect branches take zero or one matching card, reveal it if taken, and bottom the rest in chosen order. Preserve the existing abilities and effect program.",
+    "remainingQuestions": "Verify that the prompt reveals no inspected cards until the type is selected and that declining a card still allows bottom ordering."
+  },
+  {
+    "n": 439,
+    "proposalId": "B09-PPR-006",
+    "kind": "text-clarification",
+    "reason": "At the one-card threshold, identifying when hand size is checked affects how players sequence the turn.",
+    "proposedDecision": "Name the declaration snapshot and place the shared limit before both payoffs.",
+    "fields": {
+      "rules": "Once per turn, as you play this: if you have 1 or fewer cards in hand when you declare this Kata, gain 2 Focus, then draw 1 card."
+    },
+    "costArithmetic": "Unchanged: 1 base + ((2 Focus x 0.5 + 1 draw) x 0.8) = 2.6, rounded up to 3. Printed Focus stays 1.",
+    "runtimeEvidence": "The existing onPlay checks handSizeAtDeclaration <= 1 and carries one playerAndCatalog turn limit around gainFocus and draw. Preserve the existing abilities and effect program.",
+    "remainingQuestions": "Determine whether the source is included in the declaration snapshot before writing a concrete hand-count example."
+  }
+]

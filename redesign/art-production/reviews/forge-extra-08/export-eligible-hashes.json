@@ -1,0 +1,135 @@
+{
+  "rule": "Individual exact PNG hash pass is required before export. Higher siblings require fresh independent review. This file is a visual verdict, not a production selection or publication acceptance.",
+  "reviewedAt": "2026-12-07T23:50:08.071500+00:00",
+  "passed": [
+    {
+      "id": "ILL-ALICE--palm-heel-high",
+      "actorId": "ILL-ALICE",
+      "poseId": "palm-heel-high",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--palm-heel-high-v1.png",
+      "version": 1,
+      "rawSha256": "042b38a1f475c480e39100632a24a67e94c7b92d9a204306c02494caf0e17e2a"
+    },
+    {
+      "id": "ILL-ALICE--elbow-horizontal",
+      "actorId": "ILL-ALICE",
+      "poseId": "elbow-horizontal",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--elbow-horizontal-v1.png",
+      "version": 1,
+      "rawSha256": "0f8d54712e5701175755664bddba13177df8d335231cdf8812870971d5e0f753"
+    },
+    {
+      "id": "ILL-ALICE--knee-strike",
+      "actorId": "ILL-ALICE",
+      "poseId": "knee-strike",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--knee-strike-v1.png",
+      "version": 1,
+      "rawSha256": "3fe467175f4b347a8f54b535c3d4d3d2c79e7d91b9a87e5e1e669660a93fd70f"
+    },
+    {
+      "id": "ILL-BOB--palm-heel-high",
+      "actorId": "ILL-BOB",
+      "poseId": "palm-heel-high",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--palm-heel-high-v1.png",
+      "version": 1,
+      "rawSha256": "1d72f705434e1ab2dbfb7490c28bff1a055c6dae09eeba5cecefa8a5b63d784a"
+    },
+    {
+      "id": "ILL-BOB--knee-strike",
+      "actorId": "ILL-BOB",
+      "poseId": "knee-strike",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--knee-strike-v1.png",
+      "version": 1,
+      "rawSha256": "95569fd7407399c05e4866eef05a5fdbdbc29c0b3a4d8eba871cbbab6641a627"
+    },
+    {
+      "id": "ILL-FORM--palm-heel-high",
+      "actorId": "ILL-FORM",
+      "poseId": "palm-heel-high",
+      "file": "redesign/art-production/forge-poses-25/raw/form--palm-heel-high-v1.png",
+      "version": 1,
+      "rawSha256": "53fb0088ec8d271b2f6fcd4aa4c530c46b1972506ebd51aa7ac0a35d87621a52"
+    },
+    {
+      "id": "ILL-FORM--elbow-horizontal",
+      "actorId": "ILL-FORM",
+      "poseId": "elbow-horizontal",
+      "file": "redesign/art-production/forge-poses-25/raw/form--elbow-horizontal-v1.png",
+      "version": 1,
+      "rawSha256": "c10de594bf41531e0d2859f4c307ba68aaf8395dea32a1b88c6c390cded2c4ea"
+    },
+    {
+      "id": "ILL-FORM--knee-strike",
+      "actorId": "ILL-FORM",
+      "poseId": "knee-strike",
+      "file": "redesign/art-production/forge-poses-25/raw/form--knee-strike-v1.png",
+      "version": 1,
+      "rawSha256": "2231757227f53328faf6e0c3fa9c825cbef68b4e5f4a11950671e04166c68676"
+    },
+    {
+      "id": "ILL-DUMMY--torsion-quarter",
+      "actorId": "ILL-DUMMY",
+      "poseId": "torsion-quarter",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--torsion-quarter-v1.png",
+      "version": 1,
+      "rawSha256": "dd7bde1b3995348bc3fdb0db892bbe4d8ff34319ef5d9fbb1447d16689915f9b"
+    },
+    {
+      "id": "ILL-DUMMY--accordion-extended",
+      "actorId": "ILL-DUMMY",
+      "poseId": "accordion-extended",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--accordion-extended-v1.png",
+      "version": 1,
+      "rawSha256": "8fb741bd02d50e071fd4ea92d166f9c5a511d6c4850cc3430da43232d3a28133"
+    },
+    {
+      "id": "ILL-DUMMY--lateral-shear",
+      "actorId": "ILL-DUMMY",
+      "poseId": "lateral-shear",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--lateral-shear-v1.png",
+      "version": 1,
+      "rawSha256": "ec23a876226bff737abc6a7c3e559db1c7e9d78c20783790c8e8737a212f2e1b"
+    },
+    {
+      "id": "ILL-ALICE--hammerfist-down",
+      "actorId": "ILL-ALICE",
+      "poseId": "hammerfist-down",
+      "file": "redesign/art-production/forge-poses-25/raw/alice--hammerfist-down-v1.png",
+      "version": 1,
+      "rawSha256": "6ac2a602466831652e80d4483b3d6b737e2f936586f0cace1f63d9fd15f8e9dc"
+    },
+    {
+      "id": "ILL-BOB--hammerfist-down",
+      "actorId": "ILL-BOB",
+      "poseId": "hammerfist-down",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--hammerfist-down-v1.png",
+      "version": 1,
+      "rawSha256": "528e69db79f4f8b2e31888eabf45cead8cf88c8f182fa4b295f3df56f3ac0680"
+    },
+    {
+      "id": "ILL-DUMMY--uniform-squash",
+      "actorId": "ILL-DUMMY",
+      "poseId": "uniform-squash",
+      "file": "redesign/art-production/forge-poses-25/raw/dummy--uniform-squash-v1.png",
+      "version": 1,
+      "rawSha256": "87e72cf2ac8f9dc7ddf9c82583c3fd6edcc35d0ae9677de6e7f726dad58fc652"
+    },
+    {
+      "id": "ILL-FORM--hammerfist-down",
+      "actorId": "ILL-FORM",
+      "poseId": "hammerfist-down",
+      "file": "redesign/art-production/forge-poses-25/raw/form--hammerfist-down-v1.png",
+      "version": 1,
+      "rawSha256": "fa1da19d1388ba5f72be098f9ee7049a17e38d16e17f51322ce36fe8fdb936a8"
+    }
+  ],
+  "held": [
+    {
+      "id": "ILL-BOB--elbow-horizontal",
+      "file": "redesign/art-production/forge-poses-25/raw/bob--elbow-horizontal-v1.png",
+      "rawSha256": "29890cfab3400a4115f0ab44fb93f9cf923ce8bdcc4a271d19ca046f8ce468f2",
+      "finding": "HOLD: native open guard hand over the abdomen shows ONLY THREE long finger tips plus a separate thumb. Its unobscured broad palm does not provide credible occlusion for the fourth long finger. Striking fist/forearm, elbow and legs otherwise connect coherently."
+    }
+  ],
+  "updatedAt": "2026-12-07T23:59:57.897748+00:00"
+}

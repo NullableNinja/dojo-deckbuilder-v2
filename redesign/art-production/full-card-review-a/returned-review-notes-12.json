@@ -1,0 +1,671 @@
+{
+  "reviewer": "A",
+  "batch": "12",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "status": "Returned individual draft notes. Reconciliation and final ledger entry are pending.",
+  "count": 50,
+  "firstCatalogId": "DDB-WPN-CORE-030",
+  "lastCatalogId": "DDB-CON-CORE-011",
+  "counts": {
+    "retain": 39,
+    "scope-flag": 3,
+    "remake": 3,
+    "clarify": 5
+  },
+  "results": [
+    {
+      "catalogId": "DDB-WPN-CORE-030",
+      "verdict": "retain",
+      "reason": "Coat hooks sell the crease. The passive +1 and unconditional on-Hit 1 Crumpled match print. Crumpled boosts a later strike with positive pre-Barrier damage.",
+      "playChoicesAndCounterplay": "Commit both Hands to a chain of Hits. The defender can stop the first application with a Block or use Guard to leave a follow-up with zero pre-Barrier damage.",
+      "funAssessment": "An easy-to-read build-around that rewards planning two strikes ahead."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-031",
+      "verdict": "retain",
+      "reason": "The foil's sharp reply fits two Paper Cut. The ability and sidecar both require a High Hit and apply the full two-stack cap.",
+      "playChoicesAndCounterplay": "Build for High pressure or draw out the High answer first. Once cut, the opponent can cleanse, delay Attacks, or spend the stacks on Attacks worth the HP.",
+      "funAssessment": "A recognizable threat with a meaningful decision for the affected player."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-032",
+      "verdict": "retain",
+      "reason": "An improvised marker staff naturally leaves ink. Every Hit applies one Ink Blot in both data layers. The Kata tag adds no Kata trigger to the supplied program.",
+      "playChoicesAndCounterplay": "Give up both Hands to build stacks ahead of Honor. Early Blocks, fewer openings for follow-ups, and Ink Blot removal limit the buildup.",
+      "funAssessment": "The ink marks give repeated Hits a visible payoff.",
+      "balanceHypothesis": "Several Hits before Honor may make a fast opening disproportionately valuable. Compare multi-Attack and single-Attack decks at the same acquisition cost."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-033",
+      "verdict": "retain",
+      "reason": "Correction tape is a natural Ink Blot answer. The shared ability removes one self stack at start of Yell and the sidecar encodes it as onInitiate. The zero Focus value gives the investment a cost.",
+      "playChoicesAndCounterplay": "Buy it when ongoing ink warrants a slot. The opponent can pressure with multiple stacks between cleanses or pivot to another status.",
+      "funAssessment": "A small recurring correction can feel earned without erasing an entire poison plan.",
+      "verificationNeeded": "Check the onInitiate adapter against a pre-existing Ink Blot and an Honor tick to confirm the printed Yell timing."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-034",
+      "verdict": "retain",
+      "reason": "The hook exploits an existing staple. Both data layers check opposing Stapled on Hit, leave it in place, and queue +2 for the next Attack's first strike this turn.",
+      "playChoicesAndCounterplay": "Line up a Stapled source, an enabling Hit and a follow-up. The defender can Block the enabling strike or clear Stapled at their next legal declaration if the turn passes.",
+      "funAssessment": "A satisfying sequence with a real risk of running out of Attacks before the payoff."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-035",
+      "verdict": "retain",
+      "reason": "The heavy bench punishes lost footing. The Wet Floor condition gates both the on-Hit Crumpled application and the +1 first-strike bonus for the next Attack.",
+      "playChoicesAndCounterplay": "Bring Wet Floor and hold an Attack in reserve. Matching Guard or enough Barrier to Block the enabling strike shuts off both riders.",
+      "funAssessment": "The follow-up feels like the bench gathering momentum, and the setup keeps the payoff earned."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-036",
+      "verdict": "retain",
+      "reason": "The hook reopens an existing cut. Both data layers require Paper Cut on the opponent and add one stack on Hit, up to the cap of two.",
+      "playChoicesAndCounterplay": "Seed one stack and look for an opening before it clears. The defender can Block, cleanse, or choose when an Attack is worth spending a stack.",
+      "funAssessment": "A sharp little pressure tool. Extra Hits into an already capped target get little from the rider."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-037",
+      "verdict": "retain",
+      "reason": "The one-motion agenda fits a concentrated opener. The ability queues +2 on the next Attack's first strike this turn, represented by the onInitiate sidecar, alongside the persistent +1.",
+      "playChoicesAndCounterplay": "Choose which Attack deserves the opening bonus. The defender can reserve their strongest matching answer for the first strike.",
+      "funAssessment": "A clear opening threat that gives both players a sequencing decision.",
+      "verificationNeeded": "Confirm whether the Yell bonus is queued on the turn the Katana is equipped during Initiate."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-038",
+      "verdict": "retain",
+      "reason": "Postponing the opening fits Rush Order removal. Both representations check the opposing token on Hit and remove one. Removal cancels the draw if it is still queued.",
+      "playChoicesAndCounterplay": "Aim to land the Hit before the opponent's next Initiate. They can protect the token with a Block or time its application to shorten the interception window.",
+      "funAssessment": "A narrow tech choice with a tangible payoff when it catches the queued draw."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-039",
+      "verdict": "retain",
+      "reason": "The spare-key comeback fits the Kubotan. The ability and program require HP at or below half maximum, then heal 2 on Hit once per turn across copies.",
+      "playChoicesAndCounterplay": "Make a strong attack while injured to earn the recovery. The opponent can prioritize a full Block or push for a finish before the healing turn.",
+      "funAssessment": "The comeback is visible and earned. The half-HP gate and shared limit restrain repeated recovery."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-040",
+      "verdict": "retain",
+      "reason": "The free sample and protection joke fits a High-Hit rider. The ability and sidecar both apply one Ink Blot only on High. The link between a pushpin and ink is mostly the card's office framing.",
+      "playChoicesAndCounterplay": "Use varied High openers or bait out a High Defense. The defender can hold a matching answer or remove Ink Blot before Honor.",
+      "funAssessment": "A straightforward one-Hand alternative to committing both Hands to all-zone ink application."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-041",
+      "verdict": "retain",
+      "reason": "Swinging around the partition fits removing one Barrier. The start-of-Yell ability is encoded as onInitiate and targets the opponent's Barrier without changing Armor or Guard.",
+      "playChoicesAndCounterplay": "Buy it against Barrier already on the table at the start of your turn. The opponent can add Barrier after the sweep where timing permits or rely more on Guard.",
+      "funAssessment": "The automatic sweep gives a satisfying opening into a shield deck, with limited value against other defenses.",
+      "verificationNeeded": "Check that the sweep resolves at the printed Yell boundary and that a Barrier gained in the ensuing Reaction window survives it."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-042",
+      "verdict": "retain",
+      "reason": "The patient stick booking an appointment is a good office joke. Both data layers grant one self Rush Order on equip, with no recurring Yell trigger.",
+      "playChoicesAndCounterplay": "Equip when the queued draw is likely to matter and the existing token is absent. The opponent can remove Rush Order before the draw or apply enough pressure to shorten the investment's payoff.",
+      "funAssessment": "A delayed perk softens the opportunity cost of equipping and lets the opponent see the draw coming.",
+      "verificationNeeded": "Equip during Initiate and confirm that the draw waits for a later Initiate beginning and that refreshing a consumed token queues no extra draw."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-043",
+      "verdict": "scope-flag",
+      "reason": "The approved recycled response is a strong flavor fit. Print, ability and program agree on first-Attack Hit and once-per-turn recovery, but the returnDiscardToHand operation needs shared selected recovery from the Hit window.",
+      "playChoicesAndCounterplay": "Load a useful Attack into discard and lead with a credible Hit. A Block on the opener closes the recovery window for the turn.",
+      "funAssessment": "Recovering the right follow-up is rewarding if the selection is fast and predictable.",
+      "verificationNeeded": "Confirm a shared Hit-triggered selection flow that pauses or defers resolution, chooses one eligible Attack from discard, excludes the unresolved attacking card from eligibility, and resumes cleanly. The 2-Focus recovery rate is provisional."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-044",
+      "verdict": "retain",
+      "reason": "The improvised mop arm ties reach and a spill together. A Low Hit applies Wet Floor and queues +1 for the next Attack's first strike in both data layers.",
+      "playChoicesAndCounterplay": "Set up with Low, then follow up in another zone if it offers a better opening. A Low Block stops both riders, and Armor still contributes its full value against a follow-up.",
+      "funAssessment": "A useful two-stage combo that gives the mop a distinct reason to take both Hands."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-045",
+      "verdict": "retain",
+      "reason": "The returned call with interest fits one Denied and one draw. Both effects share the first-Attack Hit gate and catalog-wide turn limit.",
+      "playChoicesAndCounterplay": "Spend your strongest opener to get both rewards. The defender can Block it, then use a low-value positive printed Focus gain to consume Denied if it lands.",
+      "funAssessment": "The opener creates a good standoff. Repeatedly winning it may stack hand and economy advantages.",
+      "balanceHypothesis": "Test whether durable access to a draw plus Denied makes this a default buy for decks with reliable openers."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-046",
+      "verdict": "retain",
+      "reason": "The orange permit reads as controlled heat. Both representations apply one Scorch on Low Hit, with the shared refresh and Laminate removal rules.",
+      "playChoicesAndCounterplay": "Pressure Low and decide whether to refresh Scorch or save the Attack for a better opening. The defender can prioritize Low coverage and cleanse before Honor.",
+      "funAssessment": "The shared timer gives Low pressure a concrete payoff.",
+      "balanceHypothesis": "Stapler-Grip Tekko reaches every zone at the same displayed 7 and 5 prices. Compare their purchase rates to see whether the lower unrounded price gives the Puncher any practical niche."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-047",
+      "verdict": "retain",
+      "reason": "The tiny eraser sells the pencil's ink payoff. The ability and program both require a Hit on an inked opponent and draw one per turn across copies. The Wear price of 3 has a meaningful opponent-state gate.",
+      "playChoicesAndCounterplay": "Seed Ink Blot before the payoff strike. The defender can cleanse, let the last stack decay, or Block the follow-up.",
+      "funAssessment": "A small, legible engine in an ink deck. Flimsy construction under Wear adds urgency."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-048",
+      "verdict": "retain",
+      "reason": "The humble noodle needs only the printed one-Hand +1. Its passive contribution is the entire program, so the empty abilities array is appropriate.",
+      "playChoicesAndCounterplay": "Take the inexpensive Wear option to improve several small Attacks. The opponent can Block key strikes or trade conservatively while the Flimsy item wears.",
+      "funAssessment": "A good baseline with a strong joke. It may see little default-rules play beside Tactical Baguette at the same displayed price.",
+      "balanceHypothesis": "Compare Noodle and Baguette offer-to-buy rates with Wear off and on. Their displayed costs diverge only with Wear on."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-049",
+      "verdict": "retain",
+      "reason": "The high dot reads as a control cue, though the pointer's two-Hand grip is a visual stretch. Both data layers apply Laminate after a High Hit, outside the strike that landed it.",
+      "playChoicesAndCounterplay": "Apply it late to preserve the opponent's declaration penalty, or plan a follow-up Hit to tear it. The defender can Block High, cleanse, or spend it on a lower-stakes legal Attack.",
+      "funAssessment": "Choosing between control and tear damage gives an otherwise simple weapon a good decision."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-050",
+      "verdict": "retain",
+      "reason": "The receipt spindle sells pinning an opponent to a lane. The Mid gate and the recorded Mid payload both appear in the ability and sidecar.",
+      "playChoicesAndCounterplay": "Pin a player who wants to open outside Mid. They can Block the initial Mid strike, use a legal Mid Attack, discard to clear the token, or skip attacking until expiration.",
+      "funAssessment": "A small, readable positional tax with several exits."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-051",
+      "verdict": "retain",
+      "reason": "The rulebook makes Denied read as an official reprimand. The program matches the printed Low-Hit trigger for one Denied, whose effect reduces the next qualifying printed Focus gain.",
+      "playChoicesAndCounterplay": "Threaten Low when the next turn's Focus matters. The opponent can Block Low or spend Denied on an expendable positive printed gain before a more important play.",
+      "funAssessment": "Rules-lawyer humor with a manageable sequencing cost for the opponent."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-052",
+      "verdict": "retain",
+      "reason": "A cable catches the ankle, which fits both lost footing and a pinned lane. The Low-Hit program applies Wet Floor first and records Low on Stapled second, as printed.",
+      "playChoicesAndCounterplay": "Lead with Low to weaken follow-up defense and tax the defender's next Attack. A Low Block prevents both tokens, and a legal Low return or discard clears Stapled.",
+      "funAssessment": "Two distinct consequences from one readable hit. Repeated applications could make the opposing turn feel constrained.",
+      "balanceHypothesis": "Measure consecutive turns spent under both tokens in Low-heavy decks, especially when the target has few legal Low Attacks."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-053",
+      "verdict": "retain",
+      "reason": "Clipping and returning the application fits Laminate. The Mid-Hit condition and one-stack application agree across print and data, with the global reapplication lock.",
+      "playChoicesAndCounterplay": "Use Mid to set the token, then decide whether to tear it or leave it for the defender's next declaration. The defender can Block Mid or burn the penalty on an inexpensive Attack.",
+      "funAssessment": "The one-Hand profile makes the timing choice accessible to decks that also want another Weapon."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-054",
+      "verdict": "scope-flag",
+      "reason": "Reaping Junk fits the paper-budget joke. The first-Attack Hit gate and optional discard-only destruction agree in print and program. Approval of destroyJunk leaves the Hit-window choice unresolved.",
+      "playChoicesAndCounterplay": "Wait for Junk in discard and commit to a reliable opener. Blocking that opener prevents the deck thinning for the turn.",
+      "funAssessment": "The permanent cleanup feels good when it happens. Repeated empty or redundant prompts would slow a simple strike.",
+      "verificationNeeded": "Confirm a shared Hit-triggered optional choice that can select up to one eligible Junk in discard or decline, resumes strike resolution, and awards no automatic Focus. The 2-Focus destruction rate is provisional."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-055",
+      "verdict": "remake",
+      "reason": "Its current one-Crumpled rider, Hands, Quality and prices duplicate Coat-Hook Swords. Folding the tripod once at the opening fits a stronger crease with a visible gate.",
+      "playChoicesAndCounterplay": "Lead with a strike likely to Hit and save a follow-up to cash in the deeper crease. Blocking the opening Attack's strikes shuts off the rider for that turn.",
+      "funAssessment": "The remake gives the tripod a recognizable two-strike plan and makes an opening Block matter.",
+      "proposedReplacement": {
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 2 Crumpled.",
+        "cost": 7,
+        "costByHouseRule": {
+          "durability": 5
+        },
+        "abilities": [
+          {
+            "when": "onHit",
+            "if": [
+              {
+                "is": "firstAttackThisTurn"
+              }
+            ],
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 2,
+                "target": "opponent",
+                "status": "Crumpled"
+              }
+            ]
+          }
+        ],
+        "effectProgram": [
+          {
+            "id": "lasting-attack-bonus",
+            "trigger": "passive",
+            "action": "choice",
+            "target": "self",
+            "options": {
+              "handler": "paperfu.weaponContribution",
+              "amount": 1,
+              "component": "WeaponATK",
+              "scope": "whileEquipped",
+              "positiveContributionQualifiesForWear": true,
+              "remainsWhileExhausted": true
+            }
+          },
+          {
+            "id": "shared-ability-1",
+            "trigger": "onHit",
+            "conditions": [
+              {
+                "kind": "firstAttack",
+                "value": true
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 2,
+                "status": "Crumpled"
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0.5,
+          "stat": 3.25,
+          "statPerPoint": 3.25,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 2,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 2.25,
+              "total": 2.7
+            }
+          ],
+          "total": 6.45,
+          "marketEquivalent": 7,
+          "arithmetic": "0.5 base + 3.25 lasting Attack Bonus + 2.7 effects = 6.45 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 2,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.3,
+              "marketEquivalent": 5,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus + 1.8 effects = 4.3 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
+        },
+        "decision": "Fold the tripod on an opening Hit, then follow through while the opponent has 2 Crumpled.",
+        "weakness": "Requires both Hands. Later Attack plays that turn cannot apply Crumpled through this Weapon.",
+        "ruling": "First Attack counts Attack plays. A repeated strike of that Attack can qualify on an actual Hit. Crumpled caps at 2."
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-056",
+      "verdict": "retain",
+      "reason": "A utility blade suits the Low half of a small Paper Cut zone pair with Letter-Opening Foil. Both data layers grant two stacks on a Low Hit.",
+      "playChoicesAndCounterplay": "Use Low to tax an opponent who relies on many Attacks. They can protect Low, cleanse, or consolidate their turn into fewer Attack plays.",
+      "funAssessment": "Strong leverage against frantic turns and a clear tell the opponent can play around."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-057",
+      "verdict": "retain",
+      "reason": "A bulldog clip pinning the Low lane fits the improvised weapon. Both data layers encode a Low Hit and explicitly record Low on Stapled.",
+      "playChoicesAndCounterplay": "Set up a predictable next Attack lane against a player who wants to keep their hand. They can Block Low, spend a card, or take a legal Low line.",
+      "funAssessment": "The lasting clip is easy to understand, even if the thrown-item joke initially suggests a one-shot."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-058",
+      "verdict": "scope-flag",
+      "reason": "The dubious lineage in a filing tube makes searching for a Kata apt. The inspect payload matches the printed top-three, no-reshuffle, optional reveal and chosen bottom order. The shared search verb leaves the interactive Hit-window flow unverified.",
+      "playChoicesAndCounterplay": "Invest in enough Katas to make the opening search worthwhile. The defender can deny it with a Block on the opener.",
+      "funAssessment": "Finding the right Kata makes for a good reveal. Ordering every remainder can add a recurring pause.",
+      "verificationNeeded": "Confirm shared post-Hit selection for a private look at up to three cards, optional public reveal, transfer to hand without a draw event, and chosen bottom ordering before play resumes. The 1.5-Focus search rate is provisional."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-059",
+      "verdict": "clarify",
+      "reason": "The edible weapon suits a small heal. The print and program require a Hit by the first Attack played that turn. The decision note instead promises the first Hit of any Attack.",
+      "playChoicesAndCounterplay": "Choose a reliable opening Attack if you need the HP. A complete Block of that Attack denies the heal even if a later Attack Hits.",
+      "funAssessment": "An amusing, modest reward for an opener, with a higher price and short life under Wear.",
+      "proposedReplacement": {
+        "rules": "1 Hand. While equipped: your Attacks get +1 Power. Once per turn, when your first Attack played that turn Hits, heal 1 HP.",
+        "decision": "Open with an Attack likely to Hit to earn a 1-HP snack.",
+        "ruling": "The first Attack is the first Attack card played that turn. A Hit on a repeated strike of that Attack can qualify. Copies share the once-per-turn limit."
+      }
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-060",
+      "verdict": "retain",
+      "reason": "A capped letter opener peeling off a layer fits the control-escape job. The ability removes one self Laminate at start of Yell through onInitiate, ahead of declaration if the printed timing is honored.",
+      "playChoicesAndCounterplay": "Buy it against repeated Laminate pressure and take the zero Focus value as the tradeoff. The opponent can shift to other statuses or tear Laminate before the owner's turn.",
+      "funAssessment": "A useful safety valve for a narrow matchup without another choice prompt.",
+      "verificationNeeded": "Confirm the onInitiate adapter removes Laminate before the first legal Attack declaration, causes no tear bonus, and starts the shared reapplication lock."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-061",
+      "verdict": "retain",
+      "reason": "The office-supply fist fits the brawler silhouette, with friction heat supplying the Scorch hook. The printed on-Hit rider has no Punch gate, and neither data layer adds one.",
+      "playChoicesAndCounterplay": "Switch zones to keep Scorch rolling. The defender can prioritize full Blocks and save a cleanse for a high-stack timer before Honor.",
+      "funAssessment": "Dependable fire pressure. Being able to equip another one-Hand Weapon increases the payoff of a successful chain.",
+      "balanceHypothesis": "Test repeated timer refreshes in fast decks and check how often one-Hand Scorch displaces zone-gated options."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-062",
+      "verdict": "retain",
+      "reason": "The quick-pivot handle fits an opening crease. The abilities and program both key one Crumpled to a Hit by the first Attack, with no extra usage limit.",
+      "playChoicesAndCounterplay": "Use the opening Attack to establish Crumpled and retain the other Hand for a different payoff. The defender can Block the opener or prevent a positive-damage follow-up.",
+      "funAssessment": "A compact combo starter with a clear choke point for defense."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-063",
+      "verdict": "retain",
+      "reason": "The torso-lane joke explains the Mid gate. The on-Hit ability and program give one Wet Floor, with the shared Character DEF and Speed penalties.",
+      "playChoicesAndCounterplay": "Threaten Mid to soften a later strike. The opponent can fully Block Mid or lean on Armor and Guard, whose contributions Wet Floor leaves intact.",
+      "funAssessment": "A strong visual gag and a short, readable setup for a follow-up."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-064",
+      "verdict": "retain",
+      "reason": "A badge lanyard carrying bureaucratic authority fits Denied. Both data layers give one Denied on any Hit. The one-token cap keeps successive Hits from accumulating a larger penalty.",
+      "playChoicesAndCounterplay": "Trade both Hands for pressure across zones. The defender can Block, plan around losing one printed Focus, or lean on bonus Focus.",
+      "funAssessment": "Simple and thematic. Reapplying it into a full token is low drama, which suits a common Weapon."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-065",
+      "verdict": "retain",
+      "reason": "The returning complaint fits the recurring opener. The start-of-Yell ability is encoded as onInitiate and queues +1 on the next Attack's first strike, distinct from the lasting +1.",
+      "playChoicesAndCounterplay": "Pick an opener that can use both bonuses and keep the second Hand flexible. The defender can reserve a matching Defense for the expected opener.",
+      "funAssessment": "A modest and readable pressure tool with an equipment-slot decision.",
+      "verificationNeeded": "Confirm the queued +1 expires at Hide if unused and contributes only to the first strike of the next Attack."
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-001",
+      "verdict": "retain",
+      "reason": "The persistent stain is an excellent match for recurring Ink Blot. The start-of-Yell ability is encoded as onInitiate and applies one opposing stack without requiring a strike. Under Wear, qualifying Weapon use drives wear.",
+      "playChoicesAndCounterplay": "Invest early to earn several triggers. The opponent can cleanse, pressure a low-attack plan, or race before the repeated Honor damage repays the purchase.",
+      "funAssessment": "A strong slow-burn identity that can feel inevitable if the opponent lacks access to cleanse.",
+      "balanceHypothesis": "Under Wear, check whether taking few qualifying swings lets the passive poison rider outlast the lifetime assumed by the 6-Focus price.",
+      "verificationNeeded": "Check the Yell adapter, including the equip turn and multiplayer target selection before an Attack has been declared."
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-002",
+      "verdict": "retain",
+      "reason": "The edge cuts, and the envelope delivers a card. The High-Hit ability and program apply one Paper Cut before drawing one, with the turn limit enclosing both.",
+      "playChoicesAndCounterplay": "Choose it over the foil when cards matter more than a second immediate stack. The opponent can cover High, then weigh clearing a cut against taking the single-stack tax.",
+      "funAssessment": "The competing High weapons give a real choice between immediate deterrence and hand growth."
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-003",
+      "verdict": "retain",
+      "reason": "The receipts joke explains both riders. The opening Hit grants Focus once per turn. Reimburse is separately encoded with a two-HP-damage threshold, a missing-HP check and the shared player-and-keyword round limit.",
+      "playChoicesAndCounterplay": "Choose a strong opener to earn Focus and potentially file a claim. The defender can deny both with a Block or hold actual HP loss to one to deny the heal alone.",
+      "funAssessment": "Two small rewards on distinct thresholds make partial defense matter.",
+      "verificationNeeded": "Verify sourceStrikeHPDamage checks positive contribution from this Weapon and uses actual HP loss after Barrier. Test two Reimburse Weapons together and a qualifying Hit at full HP followed by one while injured."
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-004",
+      "verdict": "retain",
+      "reason": "A red correction turning a cut into a crease fits the appeal joke. Both data layers check opposing Paper Cut on Hit, then add Crumpled while leaving Paper Cut in place.",
+      "playChoicesAndCounterplay": "Seed a cut and decide whether to cash in with a multi-Attack turn. The defender can clear the cut by cleansing or through Attack plays, or Block the enabling strike.",
+      "funAssessment": "A useful bridge from attack deterrence to strike damage, distinct from the Box-Cutter Hook's extra Paper Cut."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-002",
+      "verdict": "retain",
+      "reason": "The slip joke and effect are immediate. On use, both data layers give one Wet Floor to the opponent, with no extra target or timing condition.",
+      "playChoicesAndCounterplay": "Use it ahead of an Attack that benefits from reduced Character DEF or to seed a Wet Floor payoff. The opponent can still use full Armor and Guard.",
+      "funAssessment": "A clean one-shot with a visible effect and little handling time."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-003",
+      "verdict": "clarify",
+      "reason": "Bandages cleanly remove Paper Cut and heal. The onPlay sequence matches print, but the strike Reaction option appears only in timing metadata.",
+      "playChoicesAndCounterplay": "Patch up before attacking while cut, or keep the Bandages for a timely heal when targeted. The opponent can pressure through other statuses or force an early use.",
+      "funAssessment": "A familiar emergency choice that benefits from putting both legal windows on the card.",
+      "proposedReplacement": {
+        "rules": "Use during your Yell or in the Reaction window for a strike targeting your fighter. Remove up to 2 Paper Cut from yourself, then heal 2 HP.",
+        "timing": "Yell or Reaction to a strike targeting your fighter"
+      },
+      "verificationNeeded": "Confirm native use in both windows and whether the R42 Reaction premium applies to a Consumable with both windows. Adding it to the recorded 1.65 gives 2.15, which fails R21."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-004",
+      "verdict": "retain",
+      "reason": "The crisp seams explain the Paper Cut and the gloves reward two free Hands. Both riders share that gate in the ability and sidecar. Paper Cut lands on use and the +3 waits for the next Attack's first strike.",
+      "playChoicesAndCounterplay": "Stay weapon-free and choose an Attack that can turn the burst into damage. The defender can Block the boosted strike and separately manage Paper Cut through their Attack sequence.",
+      "funAssessment": "A punchy unarmed incentive with a meaningful cost in forgone Weapon slots."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-005",
+      "verdict": "clarify",
+      "reason": "Three bubbles read naturally as three Barrier. The sidecar makes the discard mandatory when possible and grants Barrier even with an empty hand. Print obscures the timing metadata's Reaction use.",
+      "playChoicesAndCounterplay": "Use it as your last card to avoid the discard or keep it for a targeted strike and pay with a less useful card. The opponent can draw it out with a small strike or use direct damage.",
+      "funAssessment": "The discard decision is interesting once players can see the response window and the empty-hand outcome.",
+      "proposedReplacement": {
+        "rules": "Use during your Yell or in the Reaction window for a strike targeting your fighter. If you have a card in hand, choose and discard 1. Then gain 3 Barrier.",
+        "timing": "Yell or Reaction to a strike targeting your fighter",
+        "ruling": "You still gain 3 Barrier if your hand is empty when the discard resolves. Barrier caps at 3."
+      },
+      "verificationNeeded": "Confirm Reaction-window use with zero remaining cards, player-selected discard when cards remain, and any R42 adjustment to the unrounded price. The displayed cost remains 3 if the premium applies."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-006",
+      "verdict": "clarify",
+      "reason": "Chewy now and punctual later suits a delayed draw. The sidecar checks hand size at declaration, and the weakness specifies two other cards. The printed condition leaves the treatment of the Mochi itself ambiguous.",
+      "playChoicesAndCounterplay": "Play other cards first to get down to the threshold. The opponent can remove Rush Order before the queued draw, and timing the Mochi into an existing consumed token can waste the draw payoff.",
+      "funAssessment": "A neat low-hand sequencing reward once the count is explicit.",
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 2 or fewer other cards in hand as you declare it, gain 1 Rush Order.",
+        "ruling": "Count the other cards in your hand at declaration. The standard Rush Order refresh rule applies."
+      },
+      "verificationNeeded": "Test the declaration with exactly two other cards to confirm that handSizeAtDeclaration excludes the Mochi."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-007",
+      "verdict": "retain",
+      "reason": "The soda's courage pays off in immediate tempo. Both data layers grant 2 Focus and queue +2 for the next Attack's first strike. Its Focus Value of zero keeps total return within R43.",
+      "playChoicesAndCounterplay": "Use it before a credible Attack and plan how to spend the Focus. The opponent can protect against the boosted strike even after the Focus is granted.",
+      "funAssessment": "A quick, expressive swing with the risk of wasting the Power by using it too late."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-008",
+      "verdict": "retain",
+      "reason": "A modest snack suits a plain 2-HP heal. The onPlay program matches the healing text. The spill joke remains flavor.",
+      "playChoicesAndCounterplay": "Use it when at least 2 HP are missing, or earlier if one HP changes survival odds. The opponent can try to finish before the owner's next Yell.",
+      "funAssessment": "A useful low-complexity recovery card with a good office perk joke."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-009",
+      "verdict": "remake",
+      "reason": "Toner and a rejected appeal suit Ink Blot and Denied. The current two onPlay abilities can make Denied unconditional if Ink Blot resolves first and the condition is read live. A Paper Cut gate keeps the paperwork theme and makes the two abilities independent of trigger order.",
+      "playChoicesAndCounterplay": "Spend it for Ink Blot immediately or wait for an opponent already carrying Paper Cut to get both effects. The opponent can clear or spend the cut before the Cannon's turn and can route Denied through a less valuable Focus gain.",
+      "funAssessment": "The decorated rejection remains a satisfying two-status play without an ordering puzzle.",
+      "proposedReplacement": {
+        "rules": "When you use this: if the opponent has 1 or more Paper Cut, give them 1 Denied. When you use this: give the opponent 1 Ink Blot.",
+        "abilities": [
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "targetHasStatus",
+                "status": "Paper Cut",
+                "amount": 1
+              }
+            ],
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Denied"
+              }
+            ]
+          },
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 1,
+                "target": "opponent",
+                "status": "Ink Blot"
+              }
+            ]
+          }
+        ],
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "conditions": [
+              {
+                "kind": "hasStatus",
+                "target": "opponent",
+                "status": "Paper Cut",
+                "amount": 1,
+                "operator": ">="
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Denied"
+              }
+            ]
+          },
+          {
+            "id": "shared-ability-2",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Ink Blot"
+              }
+            ]
+          }
+        ],
+        "cost": 2,
+        "decision": "Give the opponent an Ink Blot and reject their appeal with Denied if they already have a Paper Cut.",
+        "weakness": "The Denied rider needs Paper Cut on the opponent.",
+        "ruling": "Both status applications use their normal caps. The Ink Blot application never supplies the Paper Cut condition."
+      }
+    },
+    {
+      "catalogId": "DDB-CON-CORE-010",
+      "verdict": "clarify",
+      "reason": "The nuts-and-bolts joke sells a perk for an equipment deck. The ability uses hasEquipment and the program counts Equipment. The word permanent can imply that Equipment eligible for Wear fails the gate.",
+      "playChoicesAndCounterplay": "Use it after equipping and when two Barrier will be useful. The opponent can spend light strikes to chip the Barrier or pursue direct damage.",
+      "funAssessment": "A small reward for investing in Equipment, with a clear moment to cash it in.",
+      "proposedReplacement": {
+        "rules": "When you use this: if you have at least 1 Equipment equipped, gain 2 Barrier, then gain 1 Focus.",
+        "weakness": "Requires a Weapon, Armor or Gear in play on your side."
+      },
+      "verificationNeeded": "Check that equipmentCount includes an equipped Wear-eligible Weapon or Armor and excludes Consumables and unequipped cards."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-011",
+      "verdict": "remake",
+      "reason": "Its current price, Focus, timing and effects duplicate Carbonated Confidence. A larger Focus rebate and smaller next-strike bonus give the discount joke its own mechanical emphasis.",
+      "playChoicesAndCounterplay": "Take the Coupon when spare Focus opens a purchase or another play. A defender can contain the smaller strike boost with a matching Defense while the Coupon user still gets the rebate.",
+      "funAssessment": "The choice between economy and immediate Power gives both one-shots a reason to be in the market.",
+      "proposedReplacement": {
+        "rules": "When you use this: gain 3 Focus, then your next Attack this turn gets +1 Power on its first strike.",
+        "cost": 2,
+        "focus": 0,
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "gainFocus",
+                "amount": 3,
+                "target": "self"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
+              }
+            ]
+          }
+        ],
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "gainFocus",
+                "target": "self",
+                "amount": 3
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 1,
+              "lifetimeFactor": 0.75,
+              "total": 1.5
+            }
+          ],
+          "total": 1.5,
+          "marketEquivalent": 2,
+          "arithmetic": "(3 × 0.5 Focus + 1 × 0.5 next-Attack Power) × 0.75 = 1.5 -> 2",
+          "printedAcquisitionCost": 2
+        },
+        "fullRail": [
+          {
+            "label": "Effect",
+            "value": "3",
+            "role": "utility"
+          },
+          {
+            "label": "Next Power",
+            "value": "+1",
+            "role": "utility"
+          }
+        ],
+        "decision": "Redeem the Coupon for 3 Focus and save the small strike bonus for a useful opener.",
+        "ruling": "Printed Focus Value is 0. Total Focus return is 3, the R43 cap for a cost-2 one-shot. The strike bonus expires at Hide."
+      }
+    }
+  ]
+}
