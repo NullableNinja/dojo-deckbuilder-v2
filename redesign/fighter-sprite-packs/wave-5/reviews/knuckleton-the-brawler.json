@@ -1,0 +1,994 @@
+{
+  "fighter": "knuckleton-the-brawler",
+  "reviewer": "Independent production review",
+  "results": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/01-ready-stance-v1.png",
+      "rawSha256": "94497c962084571af248bd3edb13eafe7bfbe387f1fc36edb1aaedc666060395",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-01-ready-stance-v1--94497c962084-pair.png",
+      "sourceAlphaBounds": [
+        59,
+        69,
+        1103,
+        1327
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Two large wrapped fists are visibly connected, with exposed mustard digits, broad shoulders and separate planted open-toe sandals. The small mohawk, square facial planes and torn red gi faithfully match the portrait on both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/02-strike-high-v1.png",
+      "rawSha256": "e405f76d9d132debd362bc7ae1c10f30be480d9300b93091ced03ee59e32c3f6",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-02-strike-high-v1--e405f76d9d13-pair.png",
+      "sourceAlphaBounds": [
+        47,
+        12,
+        1069,
+        1441
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Lifted fist fully clears the head and connects through a clean shoulder and elbow line. Cream wraps, exposed mustard digits, sandals and torn-red shape match his approved anchor.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/03-strike-mid-v1.png",
+      "rawSha256": "df99b7d192992c5892833d414057431906d3b3d98b1d37e4d86469f189ad8bf4",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-03-strike-mid-v1--df99b7d19299-pair.png",
+      "sourceAlphaBounds": [
+        30,
+        70,
+        1126,
+        1327
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Straight shoulder-level fist extension clearly differs from the raised strike. The second fist remains chambered and the sandal straps and dark belt stay legible in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/04-strike-low-v1.png",
+      "rawSha256": "28df8235ada9db3b407441eb7aa7012b0bef16f6037d720205945b84d1a481ae",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-04-strike-low-v1--28df8235ada9-pair.png",
+      "sourceAlphaBounds": [
+        49,
+        211,
+        1114,
+        1275
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Deep low base carries a distinct low forward punch with separate linked shoulders and full sandal soles. The narrow mohawk and chunky paper-cut proportions remain on-model.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/05-guard-high-v1.png",
+      "rawSha256": "b9c1670bd80c4650a0b1fe985ce8b374c66dd47dcee8b8bd03005f806b74e62d",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-05-guard-high-v1--b9c1670bd80c-pair.png",
+      "sourceAlphaBounds": [
+        44,
+        75,
+        1042,
+        1419
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Two linked wrapped fists cover the brow and leave a clear opening for the original face. Broad red shoulders and both grounded sandals remain consistent in light and dark.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/06-guard-mid-v1.png",
+      "rawSha256": "a6b8a256dba135bdc2416154357bf597c93d7816bf057d156d4dbb364a76833b",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-06-guard-mid-v1--a6b8a256dba1-pair.png",
+      "sourceAlphaBounds": [
+        60,
+        66,
+        997,
+        1326
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Two separate wrist connections hold the wraps in front of the ribs, below the high guard. His angular face, short mohawk, belt and complete sandal soles stay on-model.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/07-guard-low-v1.png",
+      "rawSha256": "9e3a4313625a74c1deabf9636a07ef8a556beb72caa238c576cbc4efedb33ab8",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-07-guard-low-v1--9e3a4313625a-pair.png",
+      "sourceAlphaBounds": [
+        35,
+        115,
+        1103,
+        1330
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Deeper knee flex and large wrapped fists placed toward the thighs clearly form the low guard. Both leg-to-sandal connections and the torn red costume stay intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/08-block-impact-v1.png",
+      "rawSha256": "4924c00fe8fd36d2b4e4e8aa88c896b5f123069202afec194e104a1b063365af",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-08-block-impact-v1--4924c00fe8fd-pair.png",
+      "sourceAlphaBounds": [
+        55,
+        55,
+        1026,
+        1421
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Bent arms brace inward with two separately defined wrapped fists and a clenched reaction. The broad offset stance, open-toe soles and angular face stay clear.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/09-hit-reel-v1.png",
+      "rawSha256": "a0285f92005abbecd393ff45ee6c9a0ffde6fd9bf47c85ec2e7ffe9377d886c3",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-09-hit-reel-v1--a0285f92005a-pair.png",
+      "sourceAlphaBounds": [
+        46,
+        80,
+        1036,
+        1403
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "Native inspection shows both exposed palm-side hands each have a thumb and only three fingers with no partial fourth at the edges. Preserve the distinctive backward recoil and either restore the missing fingers or use naturally closed or side-on fists.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/10-dodge-v1.png",
+      "rawSha256": "31dabba2cb07a630dc97d9487ec7f0de319ea11b5a63dddb39973fe0627fb1fa",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-10-dodge-v1--31dabba2cb07-pair.png",
+      "sourceAlphaBounds": [
+        11,
+        165,
+        1116,
+        1263
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "A strong lateral head-and-hip shift differentiates the dodge from the low guard. Two linked arms and complete sandals remain inside the narrow source margin with clear red costume edges.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/11-attack-windup-v1.png",
+      "rawSha256": "f327fbd786373d59bb779c905398662a8156306a5b854d43a3088c0b049fbb05",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-11-attack-windup-v1--f327fbd78637-pair.png",
+      "sourceAlphaBounds": [
+        20,
+        81,
+        1062,
+        1400
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One wrapped fist loads behind the shoulder with a linked elbow while the other balances forward. The twist and two complete sandals define a readable windup with the anchor outfit intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/12-attack-recovery-v1.png",
+      "rawSha256": "e2f968e4fb00794906273805c2f33b810bee2f3ef1a6d37152c281e0352c0e77",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-12-attack-recovery-v1--e2f968e4fb00-pair.png",
+      "sourceAlphaBounds": [
+        50,
+        40,
+        1030,
+        1422
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The leading fist retracts and the trailing arm drops nearer the thigh as he recovers. Both chamfered fists, the angular head and sandal shapes remain connected and clear.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/13-advance-lunge-v1.png",
+      "rawSha256": "6e3fbc043ea1ca4192fc6f5479e57f9d007fd5427aea5582ac79e81f129ed98d",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-13-advance-lunge-v1--6e3fbc043ea1-pair.png",
+      "sourceAlphaBounds": [
+        21,
+        181,
+        1065,
+        1289
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Low forward drive and extended trailing leg make a clear advance lunge. The front knee and both sandal soles connect naturally, with two wrapped fists still separated.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/09-hit-reel-v2.png",
+      "rawSha256": "0b13a6273e6e496a25d69be01981a8deb6a3f9cdd715355634fb8c885121fe2f",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-09-hit-reel-v2--0b13a6273e6e-pair.png",
+      "sourceAlphaBounds": [
+        47,
+        77,
+        993,
+        1404
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The corrected closed wrapped fists end both connected arms naturally. The backward lean and raised shoulders show recoil, with both full sandals planted and costume identity intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/14-retreat-v1.png",
+      "rawSha256": "80da81bfdf84551f2761cbe28d881c1adf2c59b7710a8588ab82bab58567e3f7",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-14-retreat-v1--80da81bfdf84-pair.png",
+      "sourceAlphaBounds": [
+        75,
+        67,
+        951,
+        1336
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "One complete leading sandal lifts while weight remains on the rear foot and both fists guard. The angled hips and grounded anchor proportions preserve his blocky silhouette.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/15-counterattack-v1.png",
+      "rawSha256": "b8adb02d1777ed5d19fc5163597d8431e3f01e21a6aa904e54a393ee01a5575e",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-15-counterattack-v1--b8adb02d1777-pair.png",
+      "sourceAlphaBounds": [
+        78,
+        65,
+        1009,
+        1335
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "hold",
+      "findings": "The fists remain by the ribs and hip with no clear striking motion, giving this a recovery or guard silhouette. Extend a compact bent-arm cross-body hook into open space and show weight transfer while preserving the opposite guarding hand.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/16-knockdown-v1.png",
+      "rawSha256": "ce851fdb428d3e2403708ef66f65c8876f393d9b86241665efbc94e72d652ab0",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-16-knockdown-v1--ce851fdb428d-pair.png",
+      "sourceAlphaBounds": [
+        12,
+        164,
+        1133,
+        1272
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "The floor-side wrapped fist and seated weight shift support anatomically believable knockdown. Both foreshortened sandals and the guarded second fist stay complete inside the narrow source margins.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/18-critical-strike-v1.png",
+      "rawSha256": "9bd4a49d9c70181c08fc8cc070dc02f2ad9ba3fc2116d7a6816fae5264fe9c40",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-18-critical-strike-v1--9bd4a49d9c70-pair.png",
+      "sourceAlphaBounds": [
+        15,
+        132,
+        1068,
+        1394
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A large overhand arc and lowered head make the critical strike distinctly heavier than the straight high strike. Closed wrapped fists and both complete sandals connect naturally.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/19-critical-impact-v1.png",
+      "rawSha256": "9728b2f52c05a2e55b57a7eb763f1d6d156e1ccadfe519093b3ef79eb429b912",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-19-critical-impact-v1--9728b2f52c05-pair.png",
+      "sourceAlphaBounds": [
+        27,
+        72,
+        1056,
+        1411
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Backward trunk, raised front sandal and widely separated closed fists sell the heavy impact distinctly from ordinary recoil. A small rolled edge remains connected to the top wrap, and the figure and straps stay complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/17-get-up-v1.png",
+      "rawSha256": "c82f3a170b040085b62c82250df634b510e5ddc7acd1f1d488442ca2e6e37d19",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-17-get-up-v1--c82f3a170b04-pair.png",
+      "sourceAlphaBounds": [
+        29,
+        139,
+        1109,
+        1286
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "A grounded front sole, folded rear ankle and huge planted wrapped hand all have clear attachment. The forward gaze and elbow support make the rise distinct from seated Knockdown.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/15-counterattack-v2.png",
+      "rawSha256": "238d97fc4b399aca30ad3b9f8db671f42a14a7cb2f543a97954e16872f53064d",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-15-counterattack-v2--238d97fc4b39-pair.png",
+      "sourceAlphaBounds": [
+        77,
+        63,
+        1001,
+        1306
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "The revision throws a compact bent-arm hook across the front line from a visibly turned shoulder and trailing-foot pivot. The opposite wrapped fist barriers separately and the complete sandals stay connected.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/20-focus-v1.png",
+      "rawSha256": "9a2e660e7dbb1d34bba9f2e25c2e3ebb78b0c9ac513f40beb09992bc46c3d42a",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-20-focus-v1--9a2e660e7dbb-pair.png",
+      "sourceAlphaBounds": [
+        59,
+        71,
+        1013,
+        1415
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "A rice-ball-shaped object appears in the right hand even though Focus calls for a quiet unarmed pose. Remove it and bring both wrapped fists into a deliberate, relaxed breathing posture.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/21-kata-v1.png",
+      "rawSha256": "3a62cb5c518436a18067f737689779a1ae3b63b6a9c4524bb924dbc796831b2c",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-21-kata-v1--3a62cb5c5184-pair.png",
+      "sourceAlphaBounds": [
+        58,
+        49,
+        1008,
+        1413
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "The raised fist and low chamber are too close to the Ready silhouette. Use a clearly formal kata posture, for example an upright front stance with two connected wrapped forearms making a clear crossed shape, and keep it distinct from any brace under impact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/22-use-item-v1.png",
+      "rawSha256": "18f4ba77d1d80e6fc19c3b378c1194a16491e1dad484941a03d07aae0e750a2e",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-22-use-item-v1--18f4ba77d1d8-pair.png",
+      "sourceAlphaBounds": [
+        36,
+        59,
+        1051,
+        1409
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One wrapped grip presents a single small cream folded slip he can look at. Both arms and full sandal soles are linked, with the exact blocky costume and face retained.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/23-signature-attack-v1.png",
+      "rawSha256": "bfafd6b5ed81353c2e2567e222ed4d26a5fdb88773cf6215f2a950e7f5521191",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-23-signature-attack-v1--bfafd6b5ed81-pair.png",
+      "sourceAlphaBounds": [
+        27,
+        107,
+        1135,
+        1306
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Strong foreshortening of one attached wrapped fist and a wide driven stance give the signature its own silhouette. The high supporting fist and both sandal soles remain intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/24-power-up-v1.png",
+      "rawSha256": "e1c2f66a26ac68e9d7a730253ecdcf58cdd68eb5c078120a94acb9b4214131e3",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-24-power-up-v1--e1c2f66a26ac-pair.png",
+      "sourceAlphaBounds": [
+        10,
+        71,
+        1065,
+        1414
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Wide flexed elbows open the chest and raise both connected fists, clearly distinguishing power-up from protective high guard. The costume colors and body scale match in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/25-recover-heal-v1.png",
+      "rawSha256": "3823e20adc8c39924fc8bb219aba15c860b23cf02e6e045b564391af1997d115",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-25-recover-heal-v1--3823e20adc8c-pair.png",
+      "sourceAlphaBounds": [
+        99,
+        142,
+        1041,
+        1325
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "hold",
+      "findings": "A separate paper-wrapped bundle appears between the chest and the raised fist even though this recovery is unarmed. Repeat the intact kneeling posture and exact costume with the wrapped hand resting directly on his chest.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/20-focus-v2.png",
+      "rawSha256": "a735c2da819e34b0e7c30d50aed32a74a975c22b90933570b440c44a3e2d0e13",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-20-focus-v2--a735c2da819e-pair.png",
+      "sourceAlphaBounds": [
+        56,
+        58,
+        989,
+        1416
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The revision removes the unrelated prop and leaves both wrapped fists relaxed at his sides. His lowered gaze and stable stance read as calm focus with intact costume and foot anatomy.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/21-kata-v2.png",
+      "rawSha256": "cf3d89a8140a65502220713130bb18789b444cf3f30bd0cf87e2cd961ebf7350",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-21-kata-v2--cf3d89a8140a-pair.png",
+      "sourceAlphaBounds": [
+        207,
+        22,
+        873,
+        1347
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "New crossed connected forearms form a strong formal posture with grounded feet, distinct from Ready and the staggered Block Impact. Wrap coverage stays visible, with the jaw and red gi on-model.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/26-thinking-v1.png",
+      "rawSha256": "0da06c6e018a2b10e9193f28afb4c81a10a2e4ea1a7a9a2906b3e422ee3c3cab",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-26-thinking-v1--0da06c6e018a-pair.png",
+      "sourceAlphaBounds": [
+        65,
+        45,
+        940,
+        1421
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One substantial wrapped fist rests below the chin while the other hangs from a natural shoulder. His proportions, short mohawk and complete sandals remain consistent with the anchor.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/27-status-affliction-v1.png",
+      "rawSha256": "2a4a0fbcf6caf5bf8f323f9792faa6a997aa5bf84c53f22987f0b2fb7454bb32",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-27-status-affliction-v1--2a4a0fbcf6ca-pair.png",
+      "sourceAlphaBounds": [
+        40,
+        72,
+        1034,
+        1412
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A fist at the brow and asymmetrically lifted knee make the affliction distinct from the chin-rest Thinking. Both wrists, wrap layers and sandal edges remain connected and readable.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/28-weakened-v1.png",
+      "rawSha256": "0b0b0799ae66dcf548c91b12c04795406692d065010247e9be74bf9816d5a4f2",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-28-weakened-v1--0b0b0799ae66-pair.png",
+      "sourceAlphaBounds": [
+        89,
+        109,
+        1007,
+        1338
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Bent torso and two low draping fists support the weary expression. Shoulders, the wrap anatomy and both planted sandals are fully traceable in either theme.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/29-entrance-v1.png",
+      "rawSha256": "0fd7f40e5485d488b613e80671a3ad01f35062850315de06b89d130efd4e886a",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-29-entrance-v1--0fd7f40e5485-pair.png",
+      "sourceAlphaBounds": [
+        69,
+        66,
+        1014,
+        1399
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Two legs articulate a purposeful walking stride with a raised trailing sandal. Both wrapped fists and the original blocky jaw and tunic stay consistent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/30-taunt-v1.png",
+      "rawSha256": "7a250784712e6184d0fcaff5613518660c3b65eaf673244b38beb1d564c8b732",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-30-taunt-v1--7a250784712e-pair.png",
+      "sourceAlphaBounds": [
+        32,
+        75,
+        1045,
+        1392
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "The forward palm introduces an unrelated white-and-black rice ball. Recast the taunt as an empty wrapped gesture, for example one deliberately curled index with the other fingers loosely inside the wraps, or an empty cocky forward fist below shoulder height.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/25-recover-heal-v2.png",
+      "rawSha256": "492dc9718cab3470f3ae08b41110bb04f390b30c19ec3cf5a4cf6d2103d8409d",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-25-recover-heal-v2--492dc9718cab-pair.png",
+      "sourceAlphaBounds": [
+        96,
+        100,
+        1044,
+        1295
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "The revision rests one wrapped fist directly on the chest with no separate object. A grounded knee and the other hand on the thigh convey recovery, with both sandal shapes complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/31-victory-v1.png",
+      "rawSha256": "1655742df09b61b24f4b1d994028a13d58d59317a3506e37c458c3ac47054ff7",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-31-victory-v1--1655742df09b-pair.png",
+      "sourceAlphaBounds": [
+        37,
+        19,
+        1044,
+        1424
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "An overhead celebration fist, inward guard and his subtle smile give the win its own silhouette. Both wrists and feet are clearly attached, with the original blocky proportions and red gi.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/32-defeat-v1.png",
+      "rawSha256": "4e33dca2f95e85fd9413f5732473652af8293cd6deda821d57a0b74c4742838c",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-32-defeat-v1--4e33dca2f95e-pair.png",
+      "sourceAlphaBounds": [
+        10,
+        136,
+        1122,
+        1271
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Dropped head and settled low posture distinguish defeat from the more upright Knockdown. One propped fist, a second on the knee and both connected sandal shapes remain legible in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/30-taunt-v2.png",
+      "rawSha256": "08e4b48cc496bed40bd1962e2c9d74d04f66357894cca906ab46575d56fd382e",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/knuckleton-the-brawler-30-taunt-v2--08e4b48cc496-pair.png",
+      "sourceAlphaBounds": [
+        32,
+        74,
+        1039,
+        1394
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The revised forward wrap forms one clean attached fist with no held object. A side grin and cocky weight shift distinguish the mid-height taunt from the overhead Victory pose.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    }
+  ]
+}

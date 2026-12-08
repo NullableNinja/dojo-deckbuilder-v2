@@ -1,0 +1,37 @@
+{
+  "fighter": "karatesaurus",
+  "name": "Use Item",
+  "key": "use-item",
+  "number": 22,
+  "version": 1,
+  "raw": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/22-use-item-v1.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Image 1 is the approved Karatesaurus Ready standee and is your exact reference for the human face and proportions, green dino hood, costume palette, bare human feet and single tail. Keep those exact character features and render a visibly different full, isolated body pose. New individual pose 22 Use Item. Hold exactly one small plain cream folded-paper practice card printed only with one simplified dark green dinosaur footprint symbol. Show the little card between two connected human hands while he looks down at it with a curious smile. Card small, poker-card-sized relative to hand, upright and clearly supported by his grip, one normal thumb edge visible and rest of fingers naturally folded behind. No additional items, words, letters or numbers. Both feet planted and tail complete. Karatesaurus is the established cheerful youthful human with round warm peach face, short layered blond fringed bangs, natural ochre eyebrows and original little dark oval eyes; he is wearing one unchanged green dinosaur costume as a karate gi. The loose green hood with soft rounded dinosaur snout sits over the head like a fabric hat and frames his actual human face below the snout. Lock the same one visible decorative dark oval dinosaur eye on the side of that hood, two dark-green nostril marks near the rounded tip, exactly three small ivory triangular sewn felt teeth along the hood's upper inner edge over the forehead, and one row of dark forest-green short soft triangular ridge plates along the back of the hood. These are flat sewn costume elements, not a second face or living dinosaur. Preserve the loose matching leaf-green crossover gi with broad paper folds and rolled open sleeves and ankle cuffs, cream vertically paneled big rounded belly and subtle segmented seams, black tied karate belt and two tidy black ends, exposed human wrists and two peach bare human feet with no shoes or claws. One and only one long plush tapered leaf-green costume tail projects as a single connected curve from behind his rear waist. It has the original dark green dorsal spikes and cream segmented underside, narrower toward the pointed tip. Keep the entire tail clearly attached and readable as a costume tail, with clear room around it and no resemblance to an extra leg. Maintain the original age, proportions, hues, simple hands, facial geometry and bright playful personality across expressions.  Artwork for the original Dojo Deckbuilder. One complete full-body fighter on a true transparent 5:6 portrait sprite, target export 1147×1372. He faces SCREEN RIGHT in slight three-quarter view, with a full hood snout, all dorsal points, the one attached tail through its tip, two hands and two feet comfortably inside clear margins. Keep naturally low crouching positions at the same head and body scale and leave transparent headroom above. Ground contact close to the lower standard baseline with ample bottom margin. The entire jointed body contains exactly two human arms, two believable human hands, two human legs and two human feet exactly, and one costume tail, no duplicated limbs. Count four fingers and one thumb per hand (naturally tucked or foreshortened when needed), and exactly five natural rounded toes on any feet that plainly show them. Fine smooth layered matte cut-paper edge shape and controlled shallow shadows from physically adjacent paper layers only. Create no dashed or horizontal backdrop stripes, green leaks, separate outline, marks at the outer edge, artifacts, cast floor or ground shadow, additional people or animal, effects, text/UI, logos or props except where one approved item is explicitly described.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-62ed6ddf-97d7-44aa-b9f0-881597568467.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1086,
+    1448
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    0,
+    10,
+    1080,
+    1448
+  ],
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/01-ready-stance-v1.png",
+      "sha256": "dd6c28e4b4d53a612d7348b6d5a1d579f64bf8ad53e119f9c9c8fdf057c00072"
+    }
+  ],
+  "sourceSha256": "4680fc73c522c33718211add0b45dd600759a6f15b17a1cd0f3620d84b54d99f",
+  "rawSha256": "4680fc73c522c33718211add0b45dd600759a6f15b17a1cd0f3620d84b54d99f",
+  "createdAt": "2026-12-08T05:08:44.856387+00:00",
+  "status": "Pending independent visual review"
+}

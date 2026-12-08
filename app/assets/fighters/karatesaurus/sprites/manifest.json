@@ -1,0 +1,2447 @@
+{
+  "fighter": "karatesaurus",
+  "poseSetVersion": 32,
+  "canvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "groundAnchorY": 1360,
+  "planned": 32,
+  "completed": 32,
+  "status": "complete",
+  "remaining": [],
+  "poses": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "01-ready-stance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/01-ready-stance-v1.png",
+      "masterSha256": "dd6c28e4b4d53a612d7348b6d5a1d579f64bf8ad53e119f9c9c8fdf057c00072",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-01-ready-stance-v1--dd6c28e4b4d5-pair.png",
+      "pngSha256": "d5afec8c9f6a92c9f5827620a7da09a4aaaf19ea67634f814040098b0ce325ad",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/01-ready-stance.webp",
+      "webpSha256": "9723f32709fc2f7acdab756d4e0144b08a613e98fd59902ff105f821f8589647",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          31,
+          34,
+          1025,
+          1339
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          63,
+          89,
+          1030,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 16,
+          "registeredShiftY": 34,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/01-ready-stance.png"
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "02-strike-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/02-strike-high-v1.png",
+      "masterSha256": "5b17810be4a7e18146cfd067a48103e6139e721968c482ccac81699019650b02",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-02-strike-high-v1--5b17810be4a7-pair.png",
+      "pngSha256": "e24f1df31beae553ce6a37534d3d4028a580a6566184bd2b7afbd857722c5e8f",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/02-strike-high.webp",
+      "webpSha256": "116fe02438f889457715347fc487fff5cc2a3f89762ad2d9bb9d6a2c1d5c9d1d",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          27,
+          118,
+          1059,
+          1355
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          96,
+          215,
+          1051,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 71,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            71,
+            16,
+            1073,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 90,
+          "discardedOneAlphaPixels": 2,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/02-strike-high.png"
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "03-strike-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/03-strike-mid-v1.png",
+      "masterSha256": "f461acf36a1fd4779d24028e55274b8107838cea503ba0a01ec90891fda2a277",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-03-strike-mid-v1--f461acf36a1f-pair.png",
+      "pngSha256": "c72cac50f4278583a47aeef39097457a82c4125dd6f388929699c236309e7662",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/03-strike-mid.webp",
+      "webpSha256": "1375f48d4e09b5e1fff5fd39a6aec0049abbd168eeb852d4a5bda833139deea5",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          27,
+          162,
+          1058,
+          1376
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          97,
+          237,
+          1051,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 72,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            72,
+            16,
+            1074,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 71,
+          "discardedOneAlphaPixels": 73,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/03-strike-mid.png"
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "04-strike-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/04-strike-low-v1.png",
+      "masterSha256": "2e74f4f06e8d508fbea589df95fdde575894ee057464e4e5536ae3ceb5df7217",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-04-strike-low-v1--2e74f4f06e8d-pair.png",
+      "pngSha256": "638b6788689652b0e679c78ecc20c7620b5c80bf4443cdcdc2bb82cef19d9835",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/04-strike-low.webp",
+      "webpSha256": "206322e7ee01e7aca666e97c1f55cdda7da6e4cdf9fc41212c850d46e4a23752",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          33,
+          268,
+          1042,
+          1304
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          106,
+          401,
+          1040,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 76,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            76,
+            16,
+            1078,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 137,
+          "discardedOneAlphaPixels": 559,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/04-strike-low.png"
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "05-guard-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/05-guard-high-v1.png",
+      "masterSha256": "ff35e4439bb010f27525a6f9b35c5c6d1c1e8e86b0fcea28cccffaf49e0b4735",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-05-guard-high-v1--ff35e4439bb0-pair.png",
+      "pngSha256": "e983230bbbb9006eee67d3800ed3109f6761c927d8d26b5f39527702913291b0",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/05-guard-high.webp",
+      "webpSha256": "59939c53944c1eac0498c44887e2648584bf1bce51dcdd7f457c5bfba3c1f025",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          24,
+          50,
+          1040,
+          1402
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          104,
+          109,
+          1044,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 82,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            82,
+            16,
+            1084,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 47,
+          "discardedOneAlphaPixels": 89,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/05-guard-high.png"
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "06-guard-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/06-guard-mid-v1.png",
+      "masterSha256": "667ad16e3d251e9edbe547c58e93ab427d707b8f2786f6893c6d599fba2ad972",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-06-guard-mid-v1--667ad16e3d25-pair.png",
+      "pngSha256": "8ca1c478a7da1eadd5b366465c656276ee04e93c01c379f80402ffe773f47bad",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/06-guard-mid.webp",
+      "webpSha256": "3a474a78c31ba6b2e2b471813fcf4f3ffa976a433129d2942c70350a68a75b4e",
+      "placement": {
+        "sourceSize": [
+          1085,
+          1450
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          36,
+          50,
+          999,
+          1411
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          127,
+          98,
+          1019,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 94,
+          "y": 16,
+          "width": 1005,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1085,
+            1450
+          ],
+          "destinationRectangle": [
+            94,
+            16,
+            1099,
+            1360
+          ],
+          "scale": 0.926896551724138,
+          "scaleX": 0.9262672811059908,
+          "scaleY": 0.926896551724138,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 36,
+          "discardedOneAlphaPixels": 9,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/06-guard-mid.png"
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "07-guard-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/07-guard-low-v1.png",
+      "masterSha256": "3de63b7ad95206b3dd0a658276056443d8567e588dd3eb110aa1e2b5fcd8cf8e",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-07-guard-low-v1--3de63b7ad952-pair.png",
+      "pngSha256": "efa6409879e633d4a28c423db981711b1c0058dab418a41d6f9ff95c6584b924",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/07-guard-low.webp",
+      "webpSha256": "1a72051280abe7ee776460312058eccb8600a021698f72e4ddd93b5fd145c2c9",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          40,
+          61,
+          1035,
+          1421
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          113,
+          100,
+          1034,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 76,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            76,
+            16,
+            1078,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 28,
+          "discardedOneAlphaPixels": 122,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/07-guard-low.png"
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "08-block-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/08-block-impact-v1.png",
+      "masterSha256": "eafb83f3a1c83d3cbbd531c8a3396cd593a6574853f5a2fb5e1461b5d65076f7",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-08-block-impact-v1--eafb83f3a1c8-pair.png",
+      "pngSha256": "f2650c89dc250839e2a3227e8cccd0a6d26b87b3acf427ba455f180afa87d374",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/08-block-impact.webp",
+      "webpSha256": "9f8966943ff7e916feaa2e446c5dac0047f59d42ce1d5cbfab816680d1118813",
+      "placement": {
+        "sourceSize": [
+          1086,
+          1448
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          32,
+          103,
+          1027,
+          1410
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          111,
+          147,
+          1036,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 82,
+          "y": 16,
+          "width": 1008,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "destinationRectangle": [
+            82,
+            16,
+            1090,
+            1360
+          ],
+          "scale": 0.9281767955801105,
+          "scaleX": 0.9281767955801105,
+          "scaleY": 0.9281767955801105,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 35,
+          "discardedOneAlphaPixels": 10,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/08-block-impact.png"
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "09-hit-reel.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/09-hit-reel-v1.png",
+      "masterSha256": "18838281859e72ea5d341bf407aa1ac59b6a74d62aff888fa8ebd3604b02bc61",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-09-hit-reel-v1--18838281859e-pair.png",
+      "pngSha256": "8b5763b8aeb0675f8cf3d5c504dcfb3e7b3b0f3c7c7b35932b34e313df297d75",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/09-hit-reel.webp",
+      "webpSha256": "67372ff5588cf8e6df9d7b0ebb080c80dce310fc7555c47663324cc7ceac4457",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          47,
+          79,
+          985,
+          1410
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          139,
+          128,
+          1008,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 96,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            96,
+            16,
+            1098,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 39,
+          "discardedOneAlphaPixels": 7,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/09-hit-reel.png"
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "10-dodge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/10-dodge-v1.png",
+      "masterSha256": "1629a641032d0153cacb26715c3d1d6577c4dde42796caa1ddb6a14e968657ea",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-10-dodge-v1--1629a641032d-pair.png",
+      "pngSha256": "818db2879deca60996a69be940e7e72e329caec5d08e43819a56f71e6fa276e3",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/10-dodge.webp",
+      "webpSha256": "20911bc5df0d54344db26dcb3dd5a9ec0eab29eb2449187455436bd674b4c641",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          53,
+          254,
+          1122,
+          1307
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          53,
+          335,
+          1095,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -14,
+          "registeredShiftY": 65,
+          "discardedOneAlphaPixels": 601,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/10-dodge.png"
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "11-attack-windup.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/11-attack-windup-v1.png",
+      "masterSha256": "2a1cd2a11dcca39c4948db46ade1adc933db088ffdf87c7bb5c07afa3412dc41",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-11-attack-windup-v1--2a1cd2a11dcc-pair.png",
+      "pngSha256": "c48da36b9a6468e2139282c32694be68eea77ec4bb25a259e1f6615f7eacfd23",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/11-attack-windup.webp",
+      "webpSha256": "7b005fce82fd3fc7b61a3115c1dd89e0b505caec222e16a2f55a323c7d00a76b",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          65,
+          53,
+          1072,
+          1323
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          83,
+          124,
+          1064,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 4,
+          "registeredShiftY": 50,
+          "discardedOneAlphaPixels": 555,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/11-attack-windup.png"
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "12-attack-recovery.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/12-attack-recovery-v1.png",
+      "masterSha256": "86b6cebb267d20c25e3db69484c200304064eda10b143fc018666d7cbb580ffb",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-12-attack-recovery-v1--86b6cebb267d-pair.png",
+      "pngSha256": "a4fe38e414c2b5fe847d0a79f9169a2c76970904dabdaf90e6bfdffbaebab062",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/12-attack-recovery.webp",
+      "webpSha256": "edaa7249b83b28fb52a77c1d5f0fef5e0715d9b74b8d57646a7e9ac6c1ee92c6",
+      "placement": {
+        "sourceSize": [
+          1088,
+          1445
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          38,
+          129,
+          1016,
+          1386
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          120,
+          191,
+          1028,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 84,
+          "y": 16,
+          "width": 1011,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1088,
+            1445
+          ],
+          "destinationRectangle": [
+            84,
+            16,
+            1095,
+            1360
+          ],
+          "scale": 0.9301038062283737,
+          "scaleX": 0.9292279411764706,
+          "scaleY": 0.9301038062283737,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 55,
+          "discardedOneAlphaPixels": 81,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/12-attack-recovery.png"
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "13-advance-lunge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/13-advance-lunge-v1.png",
+      "masterSha256": "7269ec788e83029467b1d9fa1dfaa1dacb3c6661e6e69ecebbe1ea6ec0aa7923",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-13-advance-lunge-v1--7269ec788e83-pair.png",
+      "pngSha256": "62fc7244100d777a584bf1fdea1a1a81c7cbf553d0f0c48fde34f629613bef95",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/13-advance-lunge.webp",
+      "webpSha256": "e141fd43f661dd875bd41f0ddefdf28aa67aee80a873ccb4cef5f1156d190093",
+      "placement": {
+        "sourceSize": [
+          1086,
+          1448
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          22,
+          193,
+          1076,
+          1306
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          84,
+          327,
+          1063,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 64,
+          "y": 16,
+          "width": 1008,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "destinationRectangle": [
+            64,
+            16,
+            1072,
+            1360
+          ],
+          "scale": 0.9281767955801105,
+          "scaleX": 0.9281767955801105,
+          "scaleY": 0.9281767955801105,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 132,
+          "discardedOneAlphaPixels": 145,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/13-advance-lunge.png"
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "14-retreat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/14-retreat-v1.png",
+      "masterSha256": "d91e5dfd9e731d44fb0fdc087512313cff6fe31e80a5e7c05c18dfb9b8fec7c6",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-14-retreat-v1--d91e5dfd9e73-pair.png",
+      "pngSha256": "fe6b14ab15a5e10c9657e7bef1e69830a587542e8882f10b6a568d6cb77f603c",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/14-retreat.webp",
+      "webpSha256": "59555f898f6d3089acae4cbbd297481f6af452498b85c2c94dda438edfa58d62",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          36,
+          57,
+          990,
+          1393
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          132,
+          124,
+          1015,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 99,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            99,
+            16,
+            1101,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 55,
+          "discardedOneAlphaPixels": 22,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/14-retreat.png"
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "15-counterattack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/15-counterattack-v1.png",
+      "masterSha256": "61c90ddb17547a903a42a6a568593ee7053f7032b058ebb43980758c90b4bf95",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-15-counterattack-v1--61c90ddb1754-pair.png",
+      "pngSha256": "2bb90dfb624b21a6e972cbd190247d42f05b61808c9620445e3e47bff0c94887",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/15-counterattack.webp",
+      "webpSha256": "d960de1fad7f59d5d02b3cfd1056abf4a5044fce7e2b8207788805e0ed1bed32",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          56,
+          82,
+          995,
+          1409
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          139,
+          131,
+          1008,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 87,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            87,
+            16,
+            1089,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 39,
+          "discardedOneAlphaPixels": 31,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/15-counterattack.png"
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "16-knockdown.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/16-knockdown-v2.png",
+      "masterSha256": "72ae73c3dfb6bc4f889c5c4eb510d37f69ffd15bc6ee505fdaa1d59242a9bd01",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-16-knockdown-v2--72ae73c3dfb6-pair.png",
+      "pngSha256": "9282af34e878f706de26af525be4d238888c530e5be36446677e9a1950c0b3a9",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/16-knockdown.webp",
+      "webpSha256": "9fa75428da69c0b4cc9f25a11e9ff9ff826f49debb66069c6ae5a4711d7e1a51",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          27,
+          280,
+          1120,
+          1232
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          41,
+          434,
+          1106,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -1,
+          "registeredShiftY": 139,
+          "discardedOneAlphaPixels": 9,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/16-knockdown.png"
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "17-get-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/17-get-up-v1.png",
+      "masterSha256": "2959451918335800613746288347a6da90d8f7a656dc98227757c5b603ad2396",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-17-get-up-v1--295945191833-pair.png",
+      "pngSha256": "db3c285aaf247de2ec412df0a6c1e6f4aa8c48303812c95e0974b7b2863bec39",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/17-get-up.webp",
+      "webpSha256": "9c79c4e29b5ae831813948af48fcc8268af5c9b7aecb05efc6a2cee8fd849aa5",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          38,
+          113,
+          1026,
+          1360
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          117,
+          205,
+          1031,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 82,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            82,
+            16,
+            1084,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 85,
+          "discardedOneAlphaPixels": 145,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/17-get-up.png"
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "18-critical-strike.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/18-critical-strike-v1.png",
+      "masterSha256": "3f5ee450d5c07115c55fc46697b1722d82ddc9332f69826b2414999db885eb50",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-18-critical-strike-v1--3f5ee450d5c0-pair.png",
+      "pngSha256": "365c6c59e66c63e715a2345e439e1f1e29830f38e9ce20833266f5af1c3eae31",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/18-critical-strike.webp",
+      "webpSha256": "3bdad345c9425d1248d49e15f71239371426b5799a5859487b4827ef4afe6a0d",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          35,
+          117,
+          1123,
+          1328
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          44,
+          180,
+          1104,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -6,
+          "registeredShiftY": 44,
+          "discardedOneAlphaPixels": 18,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/18-critical-strike.png"
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "19-critical-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/19-critical-impact-v1.png",
+      "masterSha256": "86e5e30aa7be3fb8c29d34705843ca2f1462d66825f8a37011017caa9a7c82cb",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-19-critical-impact-v1--86e5e30aa7be-pair.png",
+      "pngSha256": "b65fc82784633f55de288c16ed09748e5f8370b5913aa6506a371106a01585e1",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/19-critical-impact.webp",
+      "webpSha256": "cc673966aa6f6806cbfdfc81a54894c59b6915f9ddcf70a26da108c839d1f472",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          29,
+          177,
+          1043,
+          1421
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          105,
+          208,
+          1043,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 78,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            78,
+            16,
+            1080,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 28,
+          "discardedOneAlphaPixels": 43,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/19-critical-impact.png"
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "20-focus.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/20-focus-v1.png",
+      "masterSha256": "f633a7833ac7bc080efd7222da9f85c295e316feef93da54cd11e2632d4ecfcf",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-20-focus-v1--f633a7833ac7-pair.png",
+      "pngSha256": "d0c14f2391f5b0f533fdc6487c3f22b5bc536ef63e1e9ba2cc1c7d548ca2cded",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/20-focus.webp",
+      "webpSha256": "323411e94894e671e4111685c0f11787f89ecdb8e69433491e268cdc1e813bc1",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          87,
+          43,
+          1002,
+          1423
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          150,
+          82,
+          998,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 70,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            70,
+            16,
+            1072,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 27,
+          "discardedOneAlphaPixels": 53,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/20-focus.png"
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "21-kata.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/21-kata-v1.png",
+      "masterSha256": "c47fc39abdbeaed9572ef5980768cf47f20adf5b17a6669796574a661a89891e",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-21-kata-v1--c47fc39abdbe-pair.png",
+      "pngSha256": "9c32081672124cd798cd564d5a279eb90597e4faebc12c16320cd6460d4b02c5",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/21-kata.webp",
+      "webpSha256": "db74c065a6ca86d079ccd8c6904aa630aaccab0561432ae79ee62914f104eacd",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          38,
+          32,
+          1048,
+          1425
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          106,
+          71,
+          1041,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 71,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            71,
+            16,
+            1073,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 25,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/21-kata.png"
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "22-use-item.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/22-use-item-v1.png",
+      "masterSha256": "4680fc73c522c33718211add0b45dd600759a6f15b17a1cd0f3620d84b54d99f",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-22-use-item-v1--4680fc73c522-pair.png",
+      "pngSha256": "3cdf1c60373f6f4b4780967ab30f13b6d2a13423999558db608dda6bb2b7f646",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/22-use-item.webp",
+      "webpSha256": "f8974a829395a575241187c4f2d294e25c5f9f8885c929ec75a2730bbf6af9b2",
+      "placement": {
+        "sourceSize": [
+          1086,
+          1448
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          26,
+          33,
+          1027,
+          1412
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          109,
+          80,
+          1037,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 84,
+          "y": 16,
+          "width": 1008,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "destinationRectangle": [
+            84,
+            16,
+            1092,
+            1360
+          ],
+          "scale": 0.9281767955801105,
+          "scaleX": 0.9281767955801105,
+          "scaleY": 0.9281767955801105,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 33,
+          "discardedOneAlphaPixels": 10,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/22-use-item.png"
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "23-signature-attack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/23-signature-attack-v1.png",
+      "masterSha256": "ffe8e0959bb6746f43540f9eb8808b13d8fde7fdc4ff52609c890f9adfb643f6",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-23-signature-attack-v1--ffe8e0959bb6-pair.png",
+      "pngSha256": "b77f531be4bdc2a7c251fb934223ad4e9938e11ce13ae5958febd31f7051c6a2",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/23-signature-attack.webp",
+      "webpSha256": "01dca9a9fb9ece7a93d21bbe0e6bebc11acc05dc09b45c6bbf9066f9cbe29073",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          29,
+          29,
+          1127,
+          1353
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          39,
+          71,
+          1107,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -6,
+          "registeredShiftY": 21,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/23-signature-attack.png"
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "24-power-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/24-power-up-v1.png",
+      "masterSha256": "7c828b5fd7a8c6ca3e6261096c4f83c2d1400a498756ea6d24daf5471b95528c",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-24-power-up-v1--7c828b5fd7a8-pair.png",
+      "pngSha256": "593cb5c4f823f10521ebf34a2423ada6d4623ada984e20d8e620495f6ca597c9",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/24-power-up.webp",
+      "webpSha256": "29efa02f1bac959da48525fdc0a02c22795a41cc550249c015a132749834142a",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          29,
+          95,
+          1007,
+          1396
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          121,
+          156,
+          1026,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 94,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            94,
+            16,
+            1096,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 52,
+          "discardedOneAlphaPixels": 13,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/24-power-up.png"
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "25-recover-heal.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/25-recover-heal-v1.png",
+      "masterSha256": "0df850caae206c97026eed36ece27e343c44e63d22803abae106005b790c0d5b",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-25-recover-heal-v1--0df850caae20-pair.png",
+      "pngSha256": "98c0e0e53bed1cf7320e5c9e2608b54a7e10c4deca07e8ccbea8dc2b73a04c24",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/25-recover-heal.webp",
+      "webpSha256": "93e8537d90aa83b0e52459b41ecbfb6e536d88e052266206d00e63494b2be178",
+      "placement": {
+        "sourceSize": [
+          1087,
+          1446
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          84,
+          31,
+          959,
+          1429
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          167,
+          61,
+          980,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 89,
+          "y": 16,
+          "width": 1010,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1087,
+            1446
+          ],
+          "destinationRectangle": [
+            89,
+            16,
+            1099,
+            1360
+          ],
+          "scale": 0.9294605809128631,
+          "scaleX": 0.9291628334866605,
+          "scaleY": 0.9294605809128631,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 16,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/25-recover-heal.png"
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "26-thinking.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/26-thinking-v2.png",
+      "masterSha256": "22ec92a59dc179dbdc53e63cf3578626a51de59256e3c052da65171f7adef1aa",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-26-thinking-v2--22ec92a59dc1-pair.png",
+      "pngSha256": "4d297bb20c86a423e150270a1b2dc4f7fe77bee8bc77375bd2a5974da51def67",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/26-thinking.webp",
+      "webpSha256": "fcee1c92458a69fb771708d3519a65b4ec046954045589981485295e3da8246e",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          57,
+          27,
+          992,
+          1425
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          141,
+          66,
+          1006,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 89,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            89,
+            16,
+            1091,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 25,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/26-thinking.png"
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "27-status-affliction.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/27-status-affliction-v2.png",
+      "masterSha256": "89ca9a49d10dd5c8092b29345fd5a61faec1e954673df9a9bb06cacb5527402a",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-27-status-affliction-v2--89ca9a49d10d-pair.png",
+      "pngSha256": "e597af45f008299d90035c9fdafd91bb42c72c9b431bc14cd7de0f0d296c1397",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/27-status-affliction.webp",
+      "webpSha256": "147b577a5342d93475a4eccff8711df0c5a817326b8fe1dd2a3037de71457686",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          50,
+          116,
+          1043,
+          1405
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          114,
+          166,
+          1033,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 68,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            68,
+            16,
+            1070,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 43,
+          "discardedOneAlphaPixels": 6,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/27-status-affliction.png"
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "28-weakened.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/28-weakened-v1.png",
+      "masterSha256": "893c71536370f2706d90f4ddd6a1d0d6855625267d2b95ef8103a6fce2ed4d34",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-28-weakened-v1--893c71536370-pair.png",
+      "pngSha256": "a63fd1eab652ba4c28a77b0699dbaca0dfd12252490bcbd4475b726aa2deb4a5",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/28-weakened.webp",
+      "webpSha256": "e2ec448ad359c5081afb67b97e1cb8ea53427d87c8643cf17732a1cf28d49bf5",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          27,
+          124,
+          1108,
+          1327
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          47,
+          189,
+          1099,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 4,
+          "registeredShiftY": 46,
+          "discardedOneAlphaPixels": 920,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/28-weakened.png"
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "29-entrance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/29-entrance-v1.png",
+      "masterSha256": "ab3afad480e20e4180569c14cdccbb0c5b2a5674be8376ea35d74922fa51ebc2",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-29-entrance-v1--ab3afad480e2-pair.png",
+      "pngSha256": "0f35f6848cb567ecec5922155d1c521ea97dcef6584910533dbec609b6a60b6e",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/29-entrance.webp",
+      "webpSha256": "311af5a17f75bcdce0117f3be736f75b0ef4061435a71e3700fe311a84743846",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          40,
+          40,
+          967,
+          1415
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          145,
+          87,
+          1003,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 108,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            108,
+            16,
+            1110,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 34,
+          "discardedOneAlphaPixels": 1,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/29-entrance.png"
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "30-taunt.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/30-taunt-v1.png",
+      "masterSha256": "819586d953a370e9efd63c0e8b5dbb2cc2a40df2783aa3c4069ad78e0a9e00ab",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-30-taunt-v1--819586d953a3-pair.png",
+      "pngSha256": "7372c90b0077549e994e91003d960031be34289e302f7ecf3deae778d3f4472d",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/30-taunt.webp",
+      "webpSha256": "9edc7f903ef8c5da489e058505f2e92555968f7ce2de39bb786195e590d9f402",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          59,
+          71,
+          1005,
+          1409
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          136,
+          121,
+          1011,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 81,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            81,
+            16,
+            1083,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 40,
+          "discardedOneAlphaPixels": 41,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/30-taunt.png"
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "31-victory.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/31-victory-v1.png",
+      "masterSha256": "775fc99e9d7b0731943a892eb0cf7696da23385517a2421b678f1a39a7d5e1b3",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-31-victory-v1--775fc99e9d7b-pair.png",
+      "pngSha256": "ecf71c2ccbbcba00dd7c13b0819b34d64bf9733c2704bbfeb01ae2fb0c88404f",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/31-victory.webp",
+      "webpSha256": "c516e8349ef1699757f0683b8180dfb4ad3ed6aa2d50fc4686c38af1abbe4eb7",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          57,
+          38,
+          1042,
+          1425
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          118,
+          76,
+          1029,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 65,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            65,
+            16,
+            1067,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 25,
+          "discardedOneAlphaPixels": 4,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/31-victory.png"
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "32-defeat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/32-defeat-v1.png",
+      "masterSha256": "46ee453f0a07590ee72068ff1316b7f29f7459c258bbf048bc157799272bb30b",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-32-defeat-v1--46ee453f0a07-pair.png",
+      "pngSha256": "98be60edb51c2ac1ed7c160ca91b1f56940b4b74045ecc38269eb1b6ab173c31",
+      "archiveWebp": "app/assets/fighters/karatesaurus/sprites/32-defeat.webp",
+      "webpSha256": "3c4d0918cd69e56a5c5b59b8a8050c3bcc58cd7759abc01030994f06c93938e4",
+      "placement": {
+        "sourceSize": [
+          1086,
+          1448
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          17,
+          174,
+          1045,
+          1329
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          96,
+          288,
+          1051,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 81,
+          "y": 16,
+          "width": 1008,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "destinationRectangle": [
+            81,
+            16,
+            1089,
+            1360
+          ],
+          "scale": 0.9281767955801105,
+          "scaleX": 0.9281767955801105,
+          "scaleY": 0.9281767955801105,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 111,
+          "discardedOneAlphaPixels": 244,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-5/png/karatesaurus/32-defeat.png"
+    }
+  ]
+}

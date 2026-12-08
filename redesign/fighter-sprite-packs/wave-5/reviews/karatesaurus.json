@@ -1,0 +1,916 @@
+{
+  "fighter": "karatesaurus",
+  "reviewer": "Independent production review",
+  "results": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/01-ready-stance-v1.png",
+      "rawSha256": "dd6c28e4b4d53a612d7348b6d5a1d579f64bf8ad53e119f9c9c8fdf057c00072",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-01-ready-stance-v1--dd6c28e4b4d5-pair.png",
+      "sourceAlphaBounds": [
+        31,
+        34,
+        1025,
+        1339
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Two human fists and two bare feet connect clearly under the consistent green costume. A single plated tail continues visibly from the rear hip, and hood teeth, blond fringe and black belt keep the original character readable in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/02-strike-high-v1.png",
+      "rawSha256": "5b17810be4a7e18146cfd067a48103e6139e721968c482ccac81699019650b02",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-02-strike-high-v1--5b17810be4a7-pair.png",
+      "sourceAlphaBounds": [
+        27,
+        118,
+        1059,
+        1355
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Raised punch ends near face level while the other human hand stays chambered. Both bare feet plant and one continuous tail remains attached, with the hood features matching the anchor.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/03-strike-mid-v1.png",
+      "rawSha256": "f461acf36a1fd4779d24028e55274b8107838cea503ba0a01ec90891fda2a277",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-03-strike-mid-v1--f461acf36a1f-pair.png",
+      "sourceAlphaBounds": [
+        27,
+        162,
+        1058,
+        1376
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The forward hand extends horizontally lower at chest level, distinct from the raised punch. Both human shoulders and feet are complete and the blond fringe, belt and single tail stay on-model.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/04-strike-low-v1.png",
+      "rawSha256": "2e74f4f06e8d508fbea589df95fdde575894ee057464e4e5536ae3ceb5df7217",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-04-strike-low-v1--2e74f4f06e8d-pair.png",
+      "sourceAlphaBounds": [
+        33,
+        268,
+        1042,
+        1304
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A low extended bare foot connects to the cream-lined green costume and a fully bent support leg. Both fists, the costume hood and one attached tail remain individually readable.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/05-guard-high-v1.png",
+      "rawSha256": "ff35e4439bb010f27525a6f9b35c5c6d1c1e8e86b0fcea28cccffaf49e0b4735",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-05-guard-high-v1--ff35e4439bb0-pair.png",
+      "sourceAlphaBounds": [
+        24,
+        50,
+        1040,
+        1402
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One connected forearm braces just above the eyes and the second hand sits lower near the body. Both feet and the single attached tail are intact, with clean light and dark silhouettes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/06-guard-mid-v1.png",
+      "rawSha256": "667ad16e3d251e9edbe547c58e93ab427d707b8f2786f6893c6d599fba2ad972",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-06-guard-mid-v1--667ad16e3d25-pair.png",
+      "sourceAlphaBounds": [
+        36,
+        50,
+        999,
+        1411
+      ],
+      "nativeSize": [
+        1085,
+        1450
+      ],
+      "status": "pass",
+      "findings": "Two sleeves visibly cross at chest height with separate fists. The relaxed knee bend, human head inside the hood and one attached tail remain anatomically clear.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/07-guard-low-v1.png",
+      "rawSha256": "3de63b7ad95206b3dd0a658276056443d8567e588dd3eb110aa1e2b5fcd8cf8e",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-07-guard-low-v1--3de63b7ad952-pair.png",
+      "sourceAlphaBounds": [
+        40,
+        61,
+        1035,
+        1421
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Hands drop near knee level and the lowered bent-leg base distinguishes the low guard. Both bare feet and full tail remain inside the crop with no extra shapes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/08-block-impact-v1.png",
+      "rawSha256": "eafb83f3a1c83d3cbbd531c8a3396cd593a6574853f5a2fb5e1461b5d65076f7",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-08-block-impact-v1--eafb83f3a1c8-pair.png",
+      "sourceAlphaBounds": [
+        32,
+        103,
+        1027,
+        1410
+      ],
+      "nativeSize": [
+        1086,
+        1448
+      ],
+      "status": "pass",
+      "findings": "Two separately connected forearms brace forward while the body turns. The shoulder, hands, linked tail and hood features read clearly on both background colors.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/09-hit-reel-v1.png",
+      "rawSha256": "18838281859e72ea5d341bf407aa1ac59b6a74d62aff888fa8ebd3604b02bc61",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-09-hit-reel-v1--18838281859e-pair.png",
+      "sourceAlphaBounds": [
+        47,
+        79,
+        985,
+        1410
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The wince and compact draw of both elbows give a distinct hit reaction after the forward block. Both arm and foot connections stay coherent below the hood and attached tail.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/10-dodge-v1.png",
+      "rawSha256": "1629a641032d0153cacb26715c3d1d6577c4dde42796caa1ddb6a14e968657ea",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-10-dodge-v1--1629a641032d-pair.png",
+      "sourceAlphaBounds": [
+        53,
+        254,
+        1122,
+        1307
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Dropping the head and hips on an off-center line separates the dodge from a static crouch. The trailing arm, both connected feet and one attached tail stay clear.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/11-attack-windup-v1.png",
+      "rawSha256": "2a1cd2a11dcca39c4948db46ade1adc933db088ffdf87c7bb5c07afa3412dc41",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-11-attack-windup-v1--2a1cd2a11dcc-pair.png",
+      "sourceAlphaBounds": [
+        65,
+        53,
+        1072,
+        1323
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "A rear loaded fist and opposite inward guard clearly prepare a strike. The soft cast-paper hood and open space around both arms and the single tail remain faithful.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/12-attack-recovery-v1.png",
+      "rawSha256": "86b6cebb267d20c25e3db69484c200304064eda10b143fc018666d7cbb580ffb",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-12-attack-recovery-v1--86b6cebb267d-pair.png",
+      "sourceAlphaBounds": [
+        38,
+        129,
+        1016,
+        1386
+      ],
+      "nativeSize": [
+        1088,
+        1445
+      ],
+      "status": "pass",
+      "findings": "The trailing arm relaxes and the torso recenters after the action, with a calmer expression than Ready. Both human feet and wrists stay linked and the tail remains attached.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/13-advance-lunge-v1.png",
+      "rawSha256": "7269ec788e83029467b1d9fa1dfaa1dacb3c6661e6e69ecebbe1ea6ec0aa7923",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-13-advance-lunge-v1--7269ec788e83-pair.png",
+      "sourceAlphaBounds": [
+        22,
+        193,
+        1076,
+        1306
+      ],
+      "nativeSize": [
+        1086,
+        1448
+      ],
+      "status": "pass",
+      "findings": "Long trailing leg, lifted heel and forward fist create a strong advancing silhouette. Close inspection shows the trailing foot continues naturally from the ankle, and the tail remains separate from the feet.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/14-retreat-v1.png",
+      "rawSha256": "d91e5dfd9e731d44fb0fdc087512313cff6fe31e80a5e7c05c18dfb9b8fec7c6",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-14-retreat-v1--d91e5dfd9e73-pair.png",
+      "sourceAlphaBounds": [
+        36,
+        57,
+        990,
+        1393
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The retreat shifts weight onto the rear foot while the complete front foot lifts. Two intact fists and the single waist-attached tail retain clean separation in light and dark.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/15-counterattack-v1.png",
+      "rawSha256": "61c90ddb17547a903a42a6a568593ee7053f7032b058ebb43980758c90b4bf95",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-15-counterattack-v1--61c90ddb1754-pair.png",
+      "sourceAlphaBounds": [
+        56,
+        82,
+        995,
+        1409
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A compact bent-arm strike, turned torso and opposite chamber distinguish the counter from the straight mid strike. Complete hands, bare feet and one clean tail stay linked.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/16-knockdown-v1.png",
+      "rawSha256": "2cf64c1d4057ab3f28445fce0bf3f1ac4c81a747a8ceb0f7b8acf61bc468d613",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-16-knockdown-v1--2cf64c1d4057-pair.png",
+      "sourceAlphaBounds": [
+        29,
+        283,
+        1119,
+        1231
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "hold",
+      "findings": "Three detached yellow graphic marks sit off the hood. Remove those marks with an ImageGen revision while keeping the otherwise coherent two-foot seated fall and one attached tail.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/17-get-up-v1.png",
+      "rawSha256": "2959451918335800613746288347a6da90d8f7a656dc98227757c5b603ad2396",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-17-get-up-v1--295945191833-pair.png",
+      "sourceAlphaBounds": [
+        38,
+        113,
+        1026,
+        1360
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One knee folds under the center of mass and the forward foot plants during the rise. A braced fist and a separate raised hand remain connected and the costume tail stays off the legs.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/16-knockdown-v2.png",
+      "rawSha256": "72ae73c3dfb6bc4f889c5c4eb510d37f69ffd15bc6ee505fdaa1d59242a9bd01",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-16-knockdown-v2--72ae73c3dfb6-pair.png",
+      "sourceAlphaBounds": [
+        27,
+        280,
+        1120,
+        1232
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "The revision removes all detached marks. The seated reaction retains two connected bent legs, two distinct bare feet, an intact hand brace and one continuous costume tail.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/18-critical-strike-v1.png",
+      "rawSha256": "3f5ee450d5c07115c55fc46697b1722d82ddc9332f69826b2414999db885eb50",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-18-critical-strike-v1--3f5ee450d5c0-pair.png",
+      "sourceAlphaBounds": [
+        35,
+        117,
+        1123,
+        1328
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Long high diagonal and very wide forward lunge exaggerate the ordinary strike into a clear critical. Both human arms, limbs, full hood and tail stay coherent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/19-critical-impact-v1.png",
+      "rawSha256": "86e5e30aa7be3fb8c29d34705843ca2f1462d66825f8a37011017caa9a7c82cb",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-19-critical-impact-v1--86e5e30aa7be-pair.png",
+      "sourceAlphaBounds": [
+        29,
+        177,
+        1043,
+        1421
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Visible large sole, raised knee and steep body lean show a stronger reaction than Hit Reel. Both separate arms and the sole connect naturally, with a recognizable single tail.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/20-focus-v1.png",
+      "rawSha256": "f633a7833ac7bc080efd7222da9f85c295e316feef93da54cd11e2632d4ecfcf",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-20-focus-v1--f633a7833ac7-pair.png",
+      "sourceAlphaBounds": [
+        87,
+        43,
+        1002,
+        1423
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Eyes closed and palms together over two bent knees make a distinct quiet focus. A tucked foot and the one connected costume tail are naturally aligned, with the original green and cream kept intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/21-kata-v1.png",
+      "rawSha256": "c47fc39abdbeaed9572ef5980768cf47f20adf5b17a6669796574a661a89891e",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-21-kata-v1--c47fc39abdbe-pair.png",
+      "sourceAlphaBounds": [
+        38,
+        32,
+        1048,
+        1425
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The single-leg kata has a separate raised knee and a clean arm extension, with foot arches and the one continuous tail visibly separated. The hood and black belt match the Ready anchor.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/22-use-item-v1.png",
+      "rawSha256": "4680fc73c522c33718211add0b45dd600759a6f15b17a1cd0f3620d84b54d99f",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-22-use-item-v1--4680fc73c522-pair.png",
+      "sourceAlphaBounds": [
+        26,
+        33,
+        1027,
+        1412
+      ],
+      "nativeSize": [
+        1086,
+        1448
+      ],
+      "status": "pass",
+      "findings": "He examines one small held card with both hands distinctly attached. Full feet, one tail and the original dinosaur hood stay true to the character in either theme.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/23-signature-attack-v1.png",
+      "rawSha256": "ffe8e0959bb6746f43540f9eb8808b13d8fde7fdc4ff52609c890f9adfb643f6",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-23-signature-attack-v1--ffe8e0959bb6-pair.png",
+      "sourceAlphaBounds": [
+        29,
+        29,
+        1127,
+        1353
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "The high five-toed kick reproduces the character's signature body line while both fists and the attached tail stay independent from the raised foot. This is distinct from the low sweep and lunge.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/24-power-up-v1.png",
+      "rawSha256": "7c828b5fd7a8c6ca3e6261096c4f83c2d1400a498756ea6d24daf5471b95528c",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-24-power-up-v1--7c828b5fd7a8-pair.png",
+      "sourceAlphaBounds": [
+        29,
+        95,
+        1007,
+        1396
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A broad planted squat and fists at the hips make the confident power pose unambiguous. Both legs and the single tail remain clearly connected with consistent green paper texture.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/25-recover-heal-v1.png",
+      "rawSha256": "0df850caae206c97026eed36ece27e343c44e63d22803abae106005b790c0d5b",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-25-recover-heal-v1--0df850caae20-pair.png",
+      "sourceAlphaBounds": [
+        84,
+        31,
+        959,
+        1429
+      ],
+      "nativeSize": [
+        1087,
+        1446
+      ],
+      "status": "pass",
+      "findings": "Relaxed breathing, closed eyes and one hand laid over the chest make a clean recovery distinct from kneeling Focus. The full costume and single tail remain unchanged in form.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/26-thinking-v1.png",
+      "rawSha256": "51df6aca2bf558f91dfc58f21da8394648529acb60ada2d68640c48d947a5dec",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-26-thinking-v1--51df6aca2bf5-pair.png",
+      "sourceAlphaBounds": [
+        59,
+        30,
+        990,
+        1421
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "At native scale the visible crossing forearm attaches to a hand behind the opposite elbow, while three additional exposed fingertips emerge above the sleeve on the wrong side. Give the supporting arm one visibly connected palm or small closed hand beneath the chin-side elbow and remove the separate fragments.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/27-status-affliction-v1.png",
+      "rawSha256": "46ce9d08125659be8cf915eeb1052ffcb60d5f419012abfa55f23efb4421f1cd",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-27-status-affliction-v1--46ce9d081256-pair.png",
+      "sourceAlphaBounds": [
+        50,
+        116,
+        1043,
+        1404
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "The native hand crop shows a separate thumb and only three fingertips with no convincing overlap. Replace the reaching hand with a natural five-digit gesture or a slightly curled protective hand while retaining the uneasy stance and tail.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/28-weakened-v1.png",
+      "rawSha256": "893c71536370f2706d90f4ddd6a1d0d6855625267d2b95ef8103a6fce2ed4d34",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-28-weakened-v1--893c71536370-pair.png",
+      "sourceAlphaBounds": [
+        27,
+        124,
+        1108,
+        1327
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Lowered head, hand near the belly and supported knee give a distinct exhausted shape. Native-visible curled hand joins the forearm naturally and the drooping coat tail remains connected.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/29-entrance-v1.png",
+      "rawSha256": "ab3afad480e20e4180569c14cdccbb0c5b2a5674be8376ea35d74922fa51ebc2",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-29-entrance-v1--ab3afad480e2-pair.png",
+      "sourceAlphaBounds": [
+        40,
+        40,
+        967,
+        1415
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Opposing arm and leg swing create a compact walking entrance. Both bare feet and the one waist-attached tail remain separately defined, with the same dinosaur hood.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/30-taunt-v1.png",
+      "rawSha256": "819586d953a370e9efd63c0e8b5dbb2cc2a40df2783aa3c4069ad78e0a9e00ab",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-30-taunt-v1--819586d953a3-pair.png",
+      "sourceAlphaBounds": [
+        59,
+        71,
+        1005,
+        1409
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A clear wink, held-up fist and coiled tail produce a playful taunt at gameplay scale. Both legs and the supporting hand remain coherent and connected.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/31-victory-v1.png",
+      "rawSha256": "775fc99e9d7b0731943a892eb0cf7696da23385517a2421b678f1a39a7d5e1b3",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-31-victory-v1--775fc99e9d7b-pair.png",
+      "sourceAlphaBounds": [
+        57,
+        38,
+        1042,
+        1425
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One raised celebration fist and open smile paired with an upright squat distinguish victory. Both feet, all hood edges and the one curled costume tail remain complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/32-defeat-v1.png",
+      "rawSha256": "46ee453f0a07590ee72068ff1316b7f29f7459c258bbf048bc157799272bb30b",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-32-defeat-v1--46ee453f0a07-pair.png",
+      "sourceAlphaBounds": [
+        17,
+        174,
+        1045,
+        1329
+      ],
+      "nativeSize": [
+        1086,
+        1448
+      ],
+      "status": "pass",
+      "findings": "His lowered gaze, folded knees and naturally draped hands give a quiet seated defeat. The two feet and separate attached tail remain readable on both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/26-thinking-v2.png",
+      "rawSha256": "22ec92a59dc179dbdc53e63cf3578626a51de59256e3c052da65171f7adef1aa",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-26-thinking-v2--22ec92a59dc1-pair.png",
+      "sourceAlphaBounds": [
+        57,
+        27,
+        992,
+        1425
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The replacement removes the disconnected fingertip shapes and shows one connected chin hand and a second connected supporting fist. Lower-body stance, tail and costume remain faithful.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/27-status-affliction-v2.png",
+      "rawSha256": "89ca9a49d10dd5c8092b29345fd5a61faec1e954673df9a9bb06cacb5527402a",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/karatesaurus-27-status-affliction-v2--89ca9a49d10d-pair.png",
+      "sourceAlphaBounds": [
+        50,
+        116,
+        1043,
+        1405
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The repaired reaching hand is now a clearly curled attached fist, with no extra or missing exposed digits. Uneven feet and wary expression preserve the afflicted reaction on both backgrounds.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    }
+  ]
+}

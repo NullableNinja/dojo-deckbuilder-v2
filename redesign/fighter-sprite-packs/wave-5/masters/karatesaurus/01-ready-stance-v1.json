@@ -1,0 +1,37 @@
+{
+  "fighter": "karatesaurus",
+  "name": "Ready Stance",
+  "key": "ready-stance",
+  "number": 1,
+  "version": 1,
+  "raw": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/01-ready-stance-v1.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Image 1 is the authoritative portrait of the user's original Karatesaurus. Rebuild only the one human character in his complete original green dinosaur hood and gi. The source portrait shows a high-kick; make a new grounded Ready gesture using the original character identity. Let the three original hood teeth and one continuous attached costume tail remain recognizable. Remove the original source's harmless horizontal color streaks and transparent-edge debris; all negative areas are completely transparent. New individual pose 01 Ready Stance. Reconstruct the approved portrait character as a new clean identity reference in a balanced Ready stance. Both entire human feet are planted, one slightly ahead to the right. Knees both lightly bent. His two natural small loosely closed fists are raised apart in a gentle chest-height guard, with the near one a little farther forward and one close to his chest. He smiles eagerly and looks toward the right with head upright. Tail starts clearly behind the lower belt line, sweeps behind him toward screen left in a narrow raised arc, independently outlined away from both feet, with gentle taper, dark plates and original cream underside. Pose stays relaxed and still, not a kick. Provide space around the large hood and tail. Karatesaurus is the established cheerful youthful human with round warm peach face, short layered blond fringed bangs, natural ochre eyebrows and original little dark oval eyes; he is wearing one unchanged green dinosaur costume as a karate gi. The loose green hood with soft rounded dinosaur snout sits over the head like a fabric hat and frames his actual human face below the snout. Lock the same one visible decorative dark oval dinosaur eye on the side of that hood, two dark-green nostril marks near the rounded tip, exactly three small ivory triangular sewn felt teeth along the hood's upper inner edge over the forehead, and one row of dark forest-green short soft triangular ridge plates along the back of the hood. These are flat sewn costume elements, not a second face or living dinosaur. Preserve the loose matching leaf-green crossover gi with broad paper folds and rolled open sleeves and ankle cuffs, cream vertically paneled big rounded belly and subtle segmented seams, black tied karate belt and two tidy black ends, exposed human wrists and two peach bare human feet with no shoes or claws. One and only one long plush tapered leaf-green costume tail projects as a single connected curve from behind his rear waist. It has the original dark green dorsal spikes and cream segmented underside, narrower toward the pointed tip. Keep the entire tail clearly attached and readable as a costume tail, with clear room around it and no resemblance to an extra leg. Maintain the original age, proportions, hues, simple hands, facial geometry and bright playful personality across expressions. Both original human hands are empty; there is no held item. Artwork for the original Dojo Deckbuilder. One complete full-body fighter on a true transparent 5:6 portrait sprite, target export 1147×1372. He faces SCREEN RIGHT in slight three-quarter view, with a full hood snout, all dorsal points, the one attached tail through its tip, two hands and two feet comfortably inside clear margins. Keep naturally low crouching positions at the same head and body scale and leave transparent headroom above. Ground contact close to the lower standard baseline with ample bottom margin. The entire jointed body contains exactly two human arms, two believable human hands, two human legs and two human feet exactly, and one costume tail, no duplicated limbs. Count four fingers and one thumb per hand (naturally tucked or foreshortened when needed), and exactly five natural rounded toes on any feet that plainly show them. Fine smooth layered matte cut-paper edge shape and controlled shallow shadows from physically adjacent paper layers only. Create no dashed or horizontal backdrop stripes, green leaks, separate outline, marks at the outer edge, artifacts, cast floor or ground shadow, additional people or animal, effects, text/UI, logos or props except where one approved item is explicitly described.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-75ac763f-d205-49a9-b8bf-090d3729e2b1.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1145,
+    1374
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    0,
+    0,
+    1145,
+    1344
+  ],
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/app/assets/fighters/karatesaurus/portrait.webp",
+      "sha256": "72597c186a3924680c27bc3fcd68de7af9835165e78c5c329555820719eefeca"
+    }
+  ],
+  "sourceSha256": "dd6c28e4b4d53a612d7348b6d5a1d579f64bf8ad53e119f9c9c8fdf057c00072",
+  "rawSha256": "dd6c28e4b4d53a612d7348b6d5a1d579f64bf8ad53e119f9c9c8fdf057c00072",
+  "createdAt": "2026-12-08T04:45:20.804362+00:00",
+  "status": "Pending independent visual review"
+}
