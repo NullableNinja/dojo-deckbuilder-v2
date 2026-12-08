@@ -1,0 +1,37 @@
+{
+  "fighter": "custodian-kwon",
+  "name": "Knockdown",
+  "key": "knockdown",
+  "number": 16,
+  "version": 2,
+  "raw": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/16-knockdown-v2.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Precisely edit this one isolated Custodian Kwon standee on its existing transparent portrait canvas. Make one localized correction to the hand on his upper chest, where only four total tips currently show: replace only that hand shape with a naturally loosely closed fist facing the chest, protecting his collarbone. Make the back of his hand show in the same position centered over his left lapel. Four fingers curl into the palm and are visible through the four rounded knuckles and a few thin cut-paper seams, with one short thumb tucking gently across the near edge/side of the fist. Keep that fist roughly the same scale, integrated with the same tan wrist at the end of the same right-side teal sleeve. Keep the other open hand planted behind him exactly as supplied. Preserve his exact current startled face, glasses, colored angular paper-cut costume, full seated almost-fallen lean, both bent legs and entire teal slippers, paper texture, scale, sharp edges, complete framing, clear transparent margins, and true transparent alpha background. Exactly one fully visible fighter with two arms and two legs. Keep all the remaining illustration as close to the supplied design and framing as possible. Add no props, floor, symbols, effects, scenery, or other characters.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-d301250f-6f77-4320-bc58-2824cc25e21c.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1148,
+    1371
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    0,
+    86,
+    1122,
+    1339
+  ],
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-playable-fighter-poses/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/16-knockdown-v1.png",
+      "sha256": "8dc81aba53edec3b8fca0c6b4cd2af82e0863184ab5320a7bf6aa2b1a2d6b71b"
+    }
+  ],
+  "sourceSha256": "401c5a44528da48b1340f04839e601829aab733192691b2795202079658f1b5d",
+  "rawSha256": "401c5a44528da48b1340f04839e601829aab733192691b2795202079658f1b5d",
+  "createdAt": "2026-12-08T01:58:31.962222+00:00",
+  "status": "Pending independent visual review"
+}

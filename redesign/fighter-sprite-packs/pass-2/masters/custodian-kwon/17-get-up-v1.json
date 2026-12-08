@@ -1,0 +1,37 @@
+{
+  "fighter": "custodian-kwon",
+  "name": "Get Up",
+  "key": "get-up",
+  "number": 17,
+  "version": 1,
+  "raw": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/17-get-up-v1.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Image 1 is the authoritative already-approved standing sprite for Custodian Kwon, including all exact identity, face proportions, outfit and materials. If supplied, Image 2 is only his earlier less intense hit-reel and verifies his right-facing expression range. Make ONE new separate static Dojo Deckbuilder game sprite. Pose 17, Get Up. Kwon recovers from the ground, one knee down, opposite teal-slippered foot firmly planted ahead, one open hand physically braced on an invisible surface directly below his shoulder, opposite fist held high at his sternum. Upper body driving upward, stern controlled forward gaze to screen-right. No broom and no cards; both hands have their job. Preserve normal adult scale in the lower center with some transparent headroom. His posture and torso read as upward effort, not a kneeling meditation. Retain the exact original established adult human proportions and golden-yellow paper skin shade throughout, stern black eyebrows and very thin frown, squared black-rim glasses (both eyes remain visible wherever perspective permits), swept charcoal hair with two silver-gray temple bands, broad teal fold-cut gi, mustard golden tied sash, the same small charcoal pouch on his near hip with a brass ring, dark charcoal pants, and flat teal slippers with dark soles. Preserve relatively flat tactile layers of angular cut paper, thin edge seams and shallow local papercraft shadows, the tidy colors and exact existing right-facing family. Complete full figure on a portrait 5:6 canvas (target export 1147×1372), 6% clear alpha lateral margins or more, the bottommost ground contact near the foot baseline with safe transparent margin. A low or fallen body must stay naturally short at the same figure scale. True alpha transparency in all negative areas. No implied drawn floor, ground shadows, stage, blur, halo, unrelated characters, new emblems, motion indices, text, debris or overlay. Exactly two human arms and two human legs, hands naturally joined to the wrists with correct digit construction. No visible cleaning supplies except his one established wood-handled yellow-straw teal-collared broom where the pose calls for it. Exactly one version of this character.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-b71f6259-c595-47ec-abb7-5915c96363a3.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1148,
+    1371
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    33,
+    23,
+    1145,
+    1315
+  ],
+  "references": [
+    {
+      "path": "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png",
+      "sha256": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd"
+    }
+  ],
+  "sourceSha256": "5aa67547b8b0576aa840a5436ad3f29e573a83a2aa1dad8ea748294312e63f3f",
+  "rawSha256": "5aa67547b8b0576aa840a5436ad3f29e573a83a2aa1dad8ea748294312e63f3f",
+  "createdAt": "2026-12-08T01:50:57.786993+00:00",
+  "status": "Pending independent visual review"
+}

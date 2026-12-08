@@ -1,0 +1,32 @@
+{
+  "fighter": "custodian-kwon",
+  "catalogId": "DDB-CHR-CORE-008",
+  "number": 11,
+  "key": "attack-windup",
+  "version": 2,
+  "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/11-attack-windup-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-30975493-7f40-4859-abe2-a13ba1f2d241.png",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "prompt": "Edit Image 1, using Image 2 only for the original Custodian Kwon face, flat layered cardstock and broom. Keep the crouched rear-weighted attack windup, exact face and glasses, body posture, teal gi, gold belt, trousers, shoes, pouch and transparency. Repair only the broken prop construction. Have BOTH hands visibly grip the SAME unbroken simple straight brown shaft on ONE diagonal across his chest, with a blunt rounded top cap visible up-left beyond the rear raised hand and a single teal ferrule and yellow straw head attached down-right directly beyond the lower hand. The centerline through both hands and both ends is one straight line, without any V junction. Completely remove the extra wood segment and straw head at lower left. The whole new bristle head remains inside the right margin, clear of crop. Keep both proper hands connected to their own wrists. One portrait canvas, all content inside the transparent border, face and fighting direction screen-right, no other edits.",
+  "references": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-playable-fighter-poses/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/11-attack-windup-v1.png",
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-playable-fighter-poses/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/11-attack-windup-v1.png": "7c5bff672707eb8ceb26d1cadecf9b84444bb8888ea2f223f448d0d586c09748",
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd"
+  },
+  "rawSha256": "c73900cb6704025e2f2ddfbcbba505fbcfe2dae2c39b57f60826cd2b6b909cff",
+  "nativeSize": [
+    1145,
+    1374
+  ],
+  "nativeVisibleAlphaBounds": [
+    74,
+    139,
+    1066,
+    1281
+  ],
+  "createdAt": "2026-12-08T01:55:45+00:00"
+}
