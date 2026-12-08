@@ -1,0 +1,37 @@
+{
+  "fighter": "coach-karen",
+  "name": "Dodge",
+  "key": "dodge",
+  "number": 10,
+  "version": 2,
+  "raw": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/10-dodge-v2.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Surgical edit of this one existing Coach Karen transparent full-body fighter standee. Keep the very low forward duck, backward extended balancing arm, right chest guard, face, hair, both shoes and exact style completely unchanged. Replace ONLY the bare trailing hand at the far left edge of the figure with a naturally relaxed small closed fist, tilted downward in line with its attached unchanged wrist. In silhouette it is one tidy rounded group with four neatly curled fingers and one thumb crossing their edge, no separate extended or splayed fingertips. Retain the entire existing forearm and its connection to that single fist. Keep exactly two total hands. Overall identity, original outfit, pose, scale and framing intact. Completely clear alpha background and margins, with no props, stripes, floor or design effects.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-98fc9ace-0057-4f8f-b16b-ad967f3f461a.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1144,
+    1375
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    25,
+    35,
+    1090,
+    1335
+  ],
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-2/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-2/masters/coach-karen/10-dodge-v1.png",
+      "sha256": "c43064c8152b12b2747febd4d7d13bb301df838ff1baedcdef6b698924676b86"
+    }
+  ],
+  "sourceSha256": "9a0d08b716278ec8905edbdc8e76be544121dedf43412b86a833399d31a8c725",
+  "rawSha256": "9a0d08b716278ec8905edbdc8e76be544121dedf43412b86a833399d31a8c725",
+  "createdAt": "2026-12-08T02:29:50.206810+00:00",
+  "status": "Pending independent visual review"
+}

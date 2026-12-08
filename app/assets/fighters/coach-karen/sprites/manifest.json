@@ -1,0 +1,2447 @@
+{
+  "fighter": "coach-karen",
+  "poseSetVersion": 32,
+  "canvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "groundAnchorY": 1360,
+  "planned": 32,
+  "completed": 32,
+  "status": "complete",
+  "remaining": [],
+  "poses": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "01-ready-stance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/01-ready-stance-v1.png",
+      "masterSha256": "8ceaf2da5bfedb5c8719ab652e2f8c3b1cc15e8ad40693b42105021a6f9dc999",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-01-ready-stance-v1--8ceaf2da5bfe-pair.png",
+      "pngSha256": "7be8d0cb7453bbedf9cdde215264afced135743c7a6f3b871bc1d571977d7c05",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/01-ready-stance.webp",
+      "webpSha256": "3e2072f676c7d5d8ca944419885cfbd00f2b8309e5148770541352e9edc97b90",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          227,
+          15,
+          866,
+          1359
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          262,
+          50,
+          885,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 25,
+          "registeredShiftY": 15,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/01-ready-stance.png"
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "02-strike-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/02-strike-high-v1.png",
+      "masterSha256": "afc8658bd24500661fdd2f2ad5e4ed6d01bf4e0a1f174bd5a1975f13971040a4",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-02-strike-high-v1--afc8658bd245-pair.png",
+      "pngSha256": "2f6be1e23bd8a0422225130a14c26d266459c5380500585a15404deb770de183",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/02-strike-high.webp",
+      "webpSha256": "a7e96ffbabe2f63da45cc5fb8f4cc6a9f9e575b807e6cb58f02a53e1927187c7",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          106,
+          22,
+          1050,
+          1346
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          114,
+          70,
+          1033,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -5,
+          "registeredShiftY": 27,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/02-strike-high.png"
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "03-strike-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/03-strike-mid-v1.png",
+      "masterSha256": "da02d344651e42d27ad2344ccf67e801569941975fdeec9a7a526c2574956985",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-03-strike-mid-v1--da02d344651e-pair.png",
+      "pngSha256": "c245e9f5d7f19aeabb1e5942b629d2eb5c38b8e13462a5e795fe3f2875bc40ac",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/03-strike-mid.webp",
+      "webpSha256": "84c603495a37c122b0aab033b7dfb0f7270425cc567ddeea6743e99318e1f14d",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          96,
+          94,
+          1067,
+          1336
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          101,
+          150,
+          1047,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -8,
+          "registeredShiftY": 37,
+          "discardedOneAlphaPixels": 103,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/03-strike-mid.png"
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "04-strike-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/04-strike-low-v1.png",
+      "masterSha256": "0f0bdee1bcb934f3bd737e513a6c438aa826c678d9e91730a508d3ec517f3d14",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-04-strike-low-v1--0f0bdee1bcb9-pair.png",
+      "pngSha256": "62e484792ecb0483d0e750e1d4bee01e9311d20bc28f58b6a36a14bd5d16bf59",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/04-strike-low.webp",
+      "webpSha256": "4303542c3a76acad88945197fd98e50b395a0755adb6cd7aac95b5b7d2415147",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          53,
+          123,
+          1096,
+          1279
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          65,
+          234,
+          1081,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -2,
+          "registeredShiftY": 92,
+          "discardedOneAlphaPixels": 39,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/04-strike-low.png"
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "05-guard-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/05-guard-high-v1.png",
+      "masterSha256": "0525cdf250e90454cfd4146b6ef41f21dee5d67f37a3048fcaf3e98faf654ec0",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-05-guard-high-v1--0525cdf250e9-pair.png",
+      "pngSha256": "c2d8043defc84d7e5f59b030e6e694c528baf5ddbdc62ff0f785971d34dc2774",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/05-guard-high.webp",
+      "webpSha256": "d90ea7818ac22c020da5cba8f3495c47fab2456684a05cfd5dd8b2bc09ffbe7e",
+      "placement": {
+        "sourceSize": [
+          1146,
+          1372
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          214,
+          14,
+          885,
+          1360
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          247,
+          52,
+          899,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 26,
+          "width": 1115,
+          "height": 1334,
+          "sourceRectangle": [
+            0,
+            0,
+            1146,
+            1372
+          ],
+          "destinationRectangle": [
+            16,
+            26,
+            1131,
+            1360
+          ],
+          "scale": 0.9729493891797557,
+          "scaleX": 0.9729493891797557,
+          "scaleY": 0.9723032069970845,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 22,
+          "registeredShiftY": 12,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/05-guard-high.png"
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "06-guard-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/06-guard-mid-v1.png",
+      "masterSha256": "359ffb96fad502ccbb6bef700289fc2654784627b68794ba5644a83b0e0790c8",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-06-guard-mid-v1--359ffb96fad5-pair.png",
+      "pngSha256": "04cfea495fade6d0933e2ce2a66119605bab72e9e4619eb9899c51efda1d1bf7",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/06-guard-mid.webp",
+      "webpSha256": "f8790855356abbc24b34f590327ef3bdff7dc52bf0718b02eefb7dcb3154784c",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          228,
+          14,
+          877,
+          1361
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          258,
+          47,
+          890,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 20,
+          "registeredShiftY": 13,
+          "discardedOneAlphaPixels": 10,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/06-guard-mid.png"
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "07-guard-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/07-guard-low-v1.png",
+      "masterSha256": "7a3678a416bcafac8cfaa51da296fab16c2ac7603ca81564d2a851d71ef6aea8",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-07-guard-low-v1--7a3678a416bc-pair.png",
+      "pngSha256": "44f0dbd1e914cb77271f5f67d4b02c41f42a9ef73a089dfec1570b4b4c67f330",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/07-guard-low.webp",
+      "webpSha256": "4a8c16dbb00d1019690c1f6d4645815eb96df400856a5099b8d51009cb72451d",
+      "placement": {
+        "sourceSize": [
+          1086,
+          1448
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          217,
+          23,
+          809,
+          1423
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          299,
+          60,
+          849,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 98,
+          "y": 16,
+          "width": 1008,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "destinationRectangle": [
+            98,
+            16,
+            1106,
+            1360
+          ],
+          "scale": 0.9281767955801105,
+          "scaleX": 0.9281767955801105,
+          "scaleY": 0.9281767955801105,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 23,
+          "discardedOneAlphaPixels": 18,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/07-guard-low.png"
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "08-block-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/08-block-impact-v1.png",
+      "masterSha256": "70f509e50c040582b8508b9575c46a08b322253b3f909e6d0d51f73d63ea292a",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-08-block-impact-v1--70f509e50c04-pair.png",
+      "pngSha256": "52f5b9bdf1f551ebab3c68af77bd265479c1a858cfede8a2ee477319e957dd81",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/08-block-impact.webp",
+      "webpSha256": "de70e41314e6ff8a70aad1e57c1134bf4cf5365e5e410561bb7ec4e6f5702fd9",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          151,
+          49,
+          858,
+          1418
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          246,
+          93,
+          900,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 106,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            106,
+            16,
+            1108,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 31,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/08-block-impact.png"
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "09-hit-reel.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/09-hit-reel-v1.png",
+      "masterSha256": "f993d85712a5110204830b9e5d48e5649c69810db4470bb1076060abc6beab85",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-09-hit-reel-v1--f993d85712a5-pair.png",
+      "pngSha256": "0faeb207262bee2cc876feeb54b9e14308e5990fb4a3f8f33660adb38a6e1850",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/09-hit-reel.webp",
+      "webpSha256": "b5add8c0081814b6f95d84845778f489af4eeb023337e91ecc336e3b989e3a13",
+      "placement": {
+        "sourceSize": [
+          1146,
+          1372
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          234,
+          21,
+          862,
+          1352
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          268,
+          65,
+          879,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 26,
+          "width": 1115,
+          "height": 1334,
+          "sourceRectangle": [
+            0,
+            0,
+            1146,
+            1372
+          ],
+          "destinationRectangle": [
+            16,
+            26,
+            1131,
+            1360
+          ],
+          "scale": 0.9729493891797557,
+          "scaleX": 0.9729493891797557,
+          "scaleY": 0.9723032069970845,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 25,
+          "registeredShiftY": 19,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/09-hit-reel.png"
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "10-dodge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/10-dodge-v2.png",
+      "masterSha256": "9a0d08b716278ec8905edbdc8e76be544121dedf43412b86a833399d31a8c725",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-10-dodge-v2--9a0d08b71627-pair.png",
+      "pngSha256": "f291e742de72f6329d53e696e229b0d3f2e14c12760976263e757c183fede249",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/10-dodge.webp",
+      "webpSha256": "64a18e0ed313f5183af15c70320ae3d35974ecfa47d33347530b740241a27105",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          128,
+          206,
+          1079,
+          1306
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          110,
+          288,
+          1037,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -31,
+          "registeredShiftY": 67,
+          "discardedOneAlphaPixels": 2,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/10-dodge.png"
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "11-attack-windup.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/11-attack-windup-v1.png",
+      "masterSha256": "cba6542452a1dbcc52fa771471f7f57ddd7cf28a27cafe27a54f89bca7785992",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-11-attack-windup-v1--cba6542452a1-pair.png",
+      "pngSha256": "3241090890f0ffb75d432e69326fffb9734e6e5f2da2e8bd18679e4516c7ffe2",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/11-attack-windup.webp",
+      "webpSha256": "ece0d348dc1c65a630636e29eb2b33c63a6bc4ebeaa86c1da6510488e0b7a7c9",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          95,
+          41,
+          969,
+          1419
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          170,
+          84,
+          978,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 82,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            82,
+            16,
+            1084,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 30,
+          "discardedOneAlphaPixels": 1,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/11-attack-windup.png"
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "12-attack-recovery.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/12-attack-recovery-v1.png",
+      "masterSha256": "99e2d244dcf8b1cc6f07ab4003db4a83525c5753800125f5fd233de1489dcdb5",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-12-attack-recovery-v1--99e2d244dcf8-pair.png",
+      "pngSha256": "d10e7eba01bf7702065bf2e5a0e3941f9304746e6b19b41d81d6d31d0228363c",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/12-attack-recovery.webp",
+      "webpSha256": "075ecbc725b76b8cb78c903f892253e12509f985a3f2e4aac90f97594e422f44",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          167,
+          42,
+          856,
+          1415
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          255,
+          89,
+          892,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 100,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            100,
+            16,
+            1102,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 34,
+          "discardedOneAlphaPixels": 2,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/12-attack-recovery.png"
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "13-advance-lunge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/13-advance-lunge-v1.png",
+      "masterSha256": "5cb0c295946d87c1a97b664dc48e86e11c06c6d292b5deeffee313272a92a537",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-13-advance-lunge-v1--5cb0c295946d-pair.png",
+      "pngSha256": "6a14773050717fb373f82d9db49d4f9ba238a4cacc8b38c7c0a0a18b9cbbd186",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/13-advance-lunge.webp",
+      "webpSha256": "f99634d83873af435592c6b7209a43a4be466eda54332bf59d2b3a91e3b104b2",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          35,
+          90,
+          1060,
+          1376
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          99,
+          169,
+          1048,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 67,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            67,
+            16,
+            1069,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 70,
+          "discardedOneAlphaPixels": 11,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/13-advance-lunge.png"
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "14-retreat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/14-retreat-v1.png",
+      "masterSha256": "9734d4f0f67c9a96272dc5104df7b41f000ac82caddaa55e0f4d56aab138a100",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-14-retreat-v1--9734d4f0f67c-pair.png",
+      "pngSha256": "dafe093a1fc15a143431fdfb5a921fba7f09f96d2e60743f1fce37eda6515171",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/14-retreat.webp",
+      "webpSha256": "f5ffa9e4f35133f97ecd9b73818c1b08f9c06544a4d6de12e3ac3279d4384393",
+      "placement": {
+        "sourceSize": [
+          1086,
+          1448
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          189,
+          51,
+          884,
+          1409
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          251,
+          99,
+          896,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 76,
+          "y": 16,
+          "width": 1008,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "destinationRectangle": [
+            76,
+            16,
+            1084,
+            1360
+          ],
+          "scale": 0.9281767955801105,
+          "scaleX": 0.9281767955801105,
+          "scaleY": 0.9281767955801105,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 36,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/14-retreat.png"
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "15-counterattack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/15-counterattack-v1.png",
+      "masterSha256": "1c040ae37e66925303c793e9fc1d0c54229020b4fa786b1f31bb19f8f10579df",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-15-counterattack-v1--1c040ae37e66-pair.png",
+      "pngSha256": "0397d9000d7320c49b947b44fb483e30edf49a0116612c881c7162ee3487bd25",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/15-counterattack.webp",
+      "webpSha256": "6583b4a93548963dd243a6198deaae7c7b766571183b509d7a8e32a0f2a2448c",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          66,
+          25,
+          1014,
+          1410
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          135,
+          78,
+          1012,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 74,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            74,
+            16,
+            1076,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 39,
+          "discardedOneAlphaPixels": 1,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/15-counterattack.png"
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "16-knockdown.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/16-knockdown-v1.png",
+      "masterSha256": "d32d380b8e2a2dcee320f2a742cd55a86b3d0f7cecffdc5bd9197ec0ddc87466",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-16-knockdown-v1--d32d380b8e2a-pair.png",
+      "pngSha256": "90e62b90de7ddf4ae7ca3002a832a92c447f42c9d5f8ade3aa224380e8832abe",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/16-knockdown.webp",
+      "webpSha256": "36906365efe658d3ca76304396eb0b565519fb9ceaea8a86c0e0f03fbe8b624c",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          88,
+          445,
+          1056,
+          1313
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          102,
+          514,
+          1044,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 59,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/16-knockdown.png"
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "17-get-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/17-get-up-v1.png",
+      "masterSha256": "a2a584fc4df6c9c44447c6ca6b46209e360fcd862e8979f006f6108a0c8e4225",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-17-get-up-v1--a2a584fc4df6-pair.png",
+      "pngSha256": "64dca69632fe962d81fa4efc83f87cfd17d53f3737f6a8c9593bc6fa82cfe048",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/17-get-up.webp",
+      "webpSha256": "0e562211dd1757c62e6bd1012c91dfa89fa6e1d539a7eef244a1e0b40dcd4ff2",
+      "placement": {
+        "sourceSize": [
+          1086,
+          1448
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          42,
+          48,
+          996,
+          1364
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          131,
+          138,
+          1016,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 92,
+          "y": 16,
+          "width": 1008,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "destinationRectangle": [
+            92,
+            16,
+            1100,
+            1360
+          ],
+          "scale": 0.9281767955801105,
+          "scaleX": 0.9281767955801105,
+          "scaleY": 0.9281767955801105,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 78,
+          "discardedOneAlphaPixels": 5,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/17-get-up.png"
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "18-critical-strike.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/18-critical-strike-v1.png",
+      "masterSha256": "a3952902cc6611e9de2e2a123c645a0ec3fca7b27516482d557235c71f93c296",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-18-critical-strike-v1--a3952902cc66-pair.png",
+      "pngSha256": "7ff3aa904d3ea458d96161fb140c0a9e497ca241c4506949062a0cc7360f9275",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/18-critical-strike.webp",
+      "webpSha256": "a31c04a238bd4bb93c329a3e7f0954f54605221624841e15f6ea3a85be8e4023",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          88,
+          49,
+          1068,
+          1346
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          96,
+          98,
+          1050,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -6,
+          "registeredShiftY": 28,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/18-critical-strike.png"
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "19-critical-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/19-critical-impact-v1.png",
+      "masterSha256": "36b8eb0cf504827af8bf35fc261835541cb94a62c81d1e7ad6723ab8a0b2a442",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-19-critical-impact-v1--36b8eb0cf504-pair.png",
+      "pngSha256": "f28016939de8b535dbdd2af8c1c81d5b92d0dfd85ee1a9823ae539ec0a3a1166",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/19-critical-impact.webp",
+      "webpSha256": "9cd92f7ae4eab93b77f2eb1558f669a8adbc32cab8023d75ccd7c20a977e9fd2",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          102,
+          19,
+          1065,
+          1355
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          105,
+          58,
+          1042,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -11,
+          "registeredShiftY": 18,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/19-critical-impact.png"
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "20-focus.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/20-focus-v1.png",
+      "masterSha256": "047a49e7a4f9b07ac9224107a53053b00ea9fde546c598f0ce9a3701ff6a2d4c",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-20-focus-v1--047a49e7a4f9-pair.png",
+      "pngSha256": "6165f647ee2c6d864505aef949e639d99373c240b6e46513bad308ddf4918904",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/20-focus.webp",
+      "webpSha256": "7ba893f84a06ecb79065607eae510bc2d48d9d7be108c94b25ef27744a791711",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          218,
+          27,
+          883,
+          1335
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          250,
+          86,
+          898,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 22,
+          "registeredShiftY": 38,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/20-focus.png"
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "21-kata.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/21-kata-v1.png",
+      "masterSha256": "399846acc8d0dfeb5e0685f49def24d98cf3f456698983b2827591aafb731b04",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-21-kata-v1--399846acc8d0-pair.png",
+      "pngSha256": "e84a284a31577df9ab8f930cb13ac05d66d42d74e75645c48d899122f06999ec",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/21-kata.webp",
+      "webpSha256": "29217884de081de019258bb31c56a65c37294ff6bbddd3b7da3ff556e20d46a0",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          204,
+          16,
+          1002,
+          1424
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          204,
+          57,
+          943,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            16,
+            16,
+            1018,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 26,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/21-kata.png"
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "22-use-item.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/22-use-item-v1.png",
+      "masterSha256": "124c4f2d740b76db00f81363e4ed4e456fb102376f06db3618ca4c577eccfc6d",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-22-use-item-v1--124c4f2d740b-pair.png",
+      "pngSha256": "90fbec129f1ebe389f0e7177059b6663eed1d98c3de1138cf94af9f18e903271",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/22-use-item.webp",
+      "webpSha256": "1f1a4e6f8cdb01d030cfb5e0cb042d33c4ccfaff42fc208b3963b544f59fd10c",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          244,
+          21,
+          805,
+          1427
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          313,
+          59,
+          833,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 88,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            88,
+            16,
+            1090,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 24,
+          "discardedOneAlphaPixels": 1,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/22-use-item.png"
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "23-signature-attack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/23-signature-attack-v1.png",
+      "masterSha256": "6e3eab55a15125d5f98f437df9f17de08eb4a13aa719fcd9cbca9ba97f430a31",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-23-signature-attack-v1--6e3eab55a151-pair.png",
+      "pngSha256": "0053a41fd6436cef043bb65b10e811796e32ca0a98605ed93c2f96a528753174",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/23-signature-attack.webp",
+      "webpSha256": "a185feadafd53b2fb6efacbc994d733536713e93bcaac1adb8a5e751d75dae10",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          74,
+          35,
+          1026,
+          1339
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          110,
+          89,
+          1038,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 22,
+          "registeredShiftY": 35,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/23-signature-attack.png"
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "24-power-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/24-power-up-v1.png",
+      "masterSha256": "3afb91088ba4fcee2632edd65e01825871fd1e69101f4dc21ebf952d6907d41c",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-24-power-up-v1--3afb91088ba4-pair.png",
+      "pngSha256": "2eb8a7ad6c0612b81af583a420edcc8dfbffe7529d1d46c83c98f71596f90181",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/24-power-up.webp",
+      "webpSha256": "8088bbcf7acae33a29cd30caf1f2edb4bdb91784bf66e3bc3466e261324f7d80",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          174,
+          15,
+          968,
+          1350
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          187,
+          59,
+          961,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 2,
+          "registeredShiftY": 23,
+          "discardedOneAlphaPixels": 16,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/24-power-up.png"
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "25-recover-heal.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/25-recover-heal-v2.png",
+      "masterSha256": "43d5759dca835a21d52e47f62290be4254e7b1abc574b6c69fb2013bb74f4e23",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-25-recover-heal-v2--43d5759dca83-pair.png",
+      "pngSha256": "7b847747a6c9ecf96e0e46f6fbc1c045a34c4ef2ff2f5686685a5df4e1521026",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/25-recover-heal.webp",
+      "webpSha256": "47f55ebdb5faaa9303c720e511eb290103c38d31d22af2d3bda1162afe1a13ed",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          289,
+          14,
+          827,
+          1357
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          311,
+          53,
+          836,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 14,
+          "registeredShiftY": 17,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/25-recover-heal.png"
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "26-thinking.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/26-thinking-v1.png",
+      "masterSha256": "03714877312088a068e563d7f916b47cb850815413b8c101c2f4651589a6d848",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-26-thinking-v1--037148773120-pair.png",
+      "pngSha256": "6b49617a36141231ff3d7345590201a6ead7a1f6d0c4562df4e47daef7d6b0cd",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/26-thinking.webp",
+      "webpSha256": "78f0e5aed939a39fb5273329b13ef68a5b2a3adaf55643e54ca9a0af594afb00",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          256,
+          16,
+          868,
+          1359
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          275,
+          51,
+          872,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 10,
+          "registeredShiftY": 14,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/26-thinking.png"
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "27-status-affliction.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/27-status-affliction-v1.png",
+      "masterSha256": "f0e639a57dc7a1e070a6bcf8ff9da245b21b3c12192d37ddeed01c3308b5f441",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-27-status-affliction-v1--f0e639a57dc7-pair.png",
+      "pngSha256": "146febca610e4cfd11e5e498b6dad95ecfc3b01992c75025d767c9606914a06b",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/27-status-affliction.webp",
+      "webpSha256": "0f042180f116357116a06aaefa71dda99abc2f9853eb5dcc0be8a6b04418d4ce",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          151,
+          70,
+          913,
+          1419
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          221,
+          111,
+          926,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 81,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            81,
+            16,
+            1083,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 30,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/27-status-affliction.png"
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "28-weakened.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/28-weakened-v1.png",
+      "masterSha256": "9681a3d165284126eddd284a566cdcfafa77c7b3f0ca6d4bfde8fd96e18616c7",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-28-weakened-v1--9681a3d16528-pair.png",
+      "pngSha256": "884c6285f64f316b3b59a0db62b8adccdac6c4293e5847c8089a29dc2518a62c",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/28-weakened.webp",
+      "webpSha256": "d2130dcaa53f0b815a1f90d7bbcc54cb5ff4b4aff0c929e3802c11c7a37c5e34",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          154,
+          128,
+          995,
+          1320
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          164,
+          199,
+          983,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -2,
+          "registeredShiftY": 53,
+          "discardedOneAlphaPixels": 1237,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/28-weakened.png"
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "29-entrance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/29-entrance-v2.png",
+      "masterSha256": "20822711eff77ac03a980234373973d13025f9357b34d7317c91d0b2231090cb",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-29-entrance-v2--20822711eff7-pair.png",
+      "pngSha256": "a70bf66573cc9c84ef13164fd9cdc0cf4c0b78b30b83f3b365dae47d5032d516",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/29-entrance.webp",
+      "webpSha256": "5f0276d0a6d6419fd716d5ad41744548a4abce5c4e7094dc74fd7fb144f1278f",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          157,
+          14,
+          964,
+          1355
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          180,
+          53,
+          967,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 11,
+          "registeredShiftY": 20,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/29-entrance.png"
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "30-taunt.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/30-taunt-v1.png",
+      "masterSha256": "40f624d43f1d75fae38073d894a7de5cbfc4543aea6d79caa0f3a9922db427c7",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-30-taunt-v1--40f624d43f1d-pair.png",
+      "pngSha256": "62a174505d1ea9d082df132390822f525533858d8b7b9127024405c3c0d68452",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/30-taunt.webp",
+      "webpSha256": "1fc6582231b045a6b0f20e4978d96a357a27a25643f30f227fb049877944c634",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          176,
+          20,
+          864,
+          1438
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          255,
+          47,
+          891,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 92,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            92,
+            16,
+            1094,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 13,
+          "discardedOneAlphaPixels": 2,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/30-taunt.png"
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "31-victory.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/31-victory-v1.png",
+      "masterSha256": "f0f7ed85ead8604d3100a48dad413542f3a17cbe946610af44124b6c4bebd52d",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-31-victory-v1--f0f7ed85ead8-pair.png",
+      "pngSha256": "3a06d75fa31ec74d5b0f0b2c5ff83b52f18fea053e87b02e259f7b151c38b99c",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/31-victory.webp",
+      "webpSha256": "0b2ac8d01d2fbd4f2f98adcbb79ca8113d586358f6e922c2a0583a7fc659231e",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          262,
+          40,
+          888,
+          1356
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          269,
+          79,
+          879,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -2,
+          "registeredShiftY": 18,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/31-victory.png"
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "32-defeat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/32-defeat-v1.png",
+      "masterSha256": "8c5d73924e02a67c103e03c888e13d203dc9b13640441d0d1480d0b60135f699",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/coach-karen-32-defeat-v1--8c5d73924e02-pair.png",
+      "pngSha256": "43c6a4748fd6bba3eb604508389ebe0c8f9549c9b3aa58f454ff974a4cf5e60d",
+      "archiveWebp": "app/assets/fighters/coach-karen/sprites/32-defeat.webp",
+      "webpSha256": "faebb59665b77e0f16c7801fc349bdfaf0004df61861281272e708071e79a25f",
+      "placement": {
+        "sourceSize": [
+          1086,
+          1448
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          158,
+          423,
+          908,
+          1418
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          225,
+          437,
+          921,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 78,
+          "y": 16,
+          "width": 1008,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "destinationRectangle": [
+            78,
+            16,
+            1086,
+            1360
+          ],
+          "scale": 0.9281767955801105,
+          "scaleX": 0.9281767955801105,
+          "scaleY": 0.9281767955801105,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 28,
+          "discardedOneAlphaPixels": 12,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/coach-karen/32-defeat.png"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "fighter": "coach-karen",
+  "name": "Attack Recovery",
+  "key": "attack-recovery",
+  "number": 12,
+  "version": 1,
+  "raw": "redesign/fighter-sprite-packs/wave-2/masters/coach-karen/12-attack-recovery-v1.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Image 1 is the approved clean Coach Karen identity anchor. Use it to match her exact face shapes, haircut, clothes, body proportions, cut-paper style, and color, then draw a different standalone full-body silhouette in the specified stance. New individual pose 12 Attack Recovery. Settle backward into guarded balance after a forward punch; retract the active fist to sash height with elbow bent behind ribs, keep the other fist loose at midheight in front. Let the relaxed knees and settling shoulder line convey the final part of the motion. Lock exact identity of Coach Karen from the provided character art: a mature adult human woman with warm peach skin, the same rounded broad adult face and small creases beside the nose and mouth, stern warm-brown eyebrows, dark olive eyes, one markedly drooping upper lash visible in the reference, a small swept-up outward nose, and a swept sculpted golden-blond side fringe over her brow, with combed side hair and short loose tucked-back ends. Keep her dusty coral short-sleeved collared polo and unchanged front placket, dark olive martial-arts waist sash with centered knot and two short ends, high-waisted cropped flat tan trousers, exposed ankles and rounded tan flat slip-on shoes with darker tan layered soles. No glasses, makeup changes, headband, hair ornament, gloves, hoodie, other jewelry, or lettering. Retain the face's adult proportions, source visual weight and paper construction without de-aging, exaggerating, or remaking the costume. Her two hands are empty. Omit the clipboard and all props in this pose. Make a single frame from the Dojo Deckbuilder 2D cut-paper standee fighter library. Really transparent RGBA in open areas, with no stripes, any repeated row-colored streaks, visible blank scraps, sticker rim, broad drop shadow, floor marks, graphic effects, environmental objects, extra actor, typography, or cell-grid line. Fine close crisp anti-aliased edges, flat richly colored matte layered cut paper, restrained tiny local shadows only where paper overlaps. Keep the entire standee and any required held prop fully visible in slight right-facing three-quarter view, on a portrait 5:6 canvas for 1147×1372, with roughly 7% clear side breathing room and 4% at top and bottom. Don't expand or flatten the figure to fill unused space during low poses. Match standing scale and keep her lowest ground-contact point close to the lower standard baseline. Precisely two arms, two hands, two legs, and two shoes, structurally connected and confidently posed; hands simplified into four fingertips and one thumb each, with concealed digits only where natural overlap supports it.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-0d4717c8-177c-4f2b-8193-f63698064d83.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1083,
+    1452
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    0,
+    17,
+    1065,
+    1452
+  ],
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-2/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-2/masters/coach-karen/01-ready-stance-v1.png",
+      "sha256": "8ceaf2da5bfedb5c8719ab652e2f8c3b1cc15e8ad40693b42105021a6f9dc999"
+    }
+  ],
+  "sourceSha256": "99e2d244dcf8b1cc6f07ab4003db4a83525c5753800125f5fd233de1489dcdb5",
+  "rawSha256": "99e2d244dcf8b1cc6f07ab4003db4a83525c5753800125f5fd233de1489dcdb5",
+  "createdAt": "2026-12-08T02:25:29.373578+00:00",
+  "status": "Pending independent visual review"
+}

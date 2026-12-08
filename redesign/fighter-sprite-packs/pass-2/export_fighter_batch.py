@@ -157,46 +157,53 @@ def register_master(raw):
     return registered, details, source_sha
 
 
-def export_fighter(definition, slots):
+def export_fighter(definition, slots, package_receipt):
     slug = definition["slug"]
     runtime = FIGHTERS / slug / "sprites"
     web = PASS / "webp" / slug
     existing = preserve_existing(definition, slots)
-    ready = renderer.rgba(repo_path(definition["ready"]))
-    # Continue this fighter's existing canvas and ready-stance registration.
-    renderer.CANVAS = ready.size
-    renderer.GROUND_Y = renderer.alpha_bbox(ready)[3]
+    if definition.get("ready"):
+        ready = renderer.rgba(repo_path(definition["ready"]))
+        renderer.CANVAS = ready.size
+        renderer.GROUND_Y = renderer.alpha_bbox(ready)[3]
+    else:
+        renderer.CANVAS = (1147, 1372)
+        renderer.GROUND_Y = 1360
+    use_runtime_webp = definition.get("runtimeFormat") == "webp"
     approvals = selected_reviews(slug, slots)
     rows = dict(existing)
     for number, (_, raw, proof, reviewed_sha) in sorted(approvals.items()):
         if number in existing:
             raise ValueError(f"An approval at slot {number} would overwrite an original")
         key = slots[number]
-        png = runtime / f"{number:02d}-{key}.png"
-        webp = web / f"{number:02d}-{key}.webp"
+        stem = f"{number:02d}-{key}"
+        png = (PASS / "png" / slug if use_runtime_webp else runtime) / (stem + ".png")
+        webp = (runtime if use_runtime_webp else web) / (stem + ".webp")
         canvas, placement, source_sha = register_master(raw)
         if source_sha != reviewed_sha:
             raise ValueError(f"Master changed during export: {raw}")
         save_image(png, canvas, compress_level=4)
         web_copy(png, webp, canvas)
-        rows[number] = {"number": number, "key": key, "file": png.name, "source": "generated",
-                        "master": relative(raw), "masterSha256": source_sha, "proof": relative(proof),
-                        "pngSha256": renderer.sha(png), "archiveWebp": relative(webp),
+        rows[number] = {"number": number, "key": key, "file": (webp if use_runtime_webp else png).name,
+                        "source": "generated", "master": relative(raw), "masterSha256": source_sha,
+                        "proof": relative(proof), "pngSha256": renderer.sha(png), "archiveWebp": relative(webp),
                         "webpSha256": renderer.sha(webp), "placement": placement}
+        if use_runtime_webp:
+            rows[number]["archivePng"] = relative(png)
     preserve_existing(definition, slots)
     manifest = {"fighter": slug, "poseSetVersion": len(slots),
-                "canvas": {"width": ready.width, "height": ready.height},
+                "canvas": {"width": renderer.CANVAS[0], "height": renderer.CANVAS[1]},
                 "groundAnchorY": renderer.GROUND_Y, "planned": len(slots), "completed": len(rows),
                 "status": "complete" if len(rows) == len(slots) else "partial",
                 "remaining": [key for number, key in slots.items() if number not in rows],
                 "poses": [rows[number] for number in sorted(rows)]}
     renderer.write_json(runtime / "manifest.json", manifest)
     if manifest["status"] == "complete":
-        package_fighter(runtime, web, manifest)
+        package_fighter(runtime, web, manifest, package_receipt)
     return manifest
 
 
-def package_fighter(runtime, web, manifest):
+def package_fighter(runtime, web, manifest, package_receipt):
     packs = PASS / "packs"
     packs.mkdir(exist_ok=True)
     pack = packs / (manifest["fighter"] + "-sprite-pack-v1.zip")
@@ -205,8 +212,9 @@ def package_fighter(runtime, web, manifest):
     try:
         with zipfile.ZipFile(building, "w", compression=zipfile.ZIP_STORED) as archive:
             for pose in manifest["poses"]:
-                png = runtime / pose["file"]
-                webp = web / png.with_suffix(".webp").name
+                stem = Path(pose["file"]).stem
+                png = repo_path(pose["archivePng"]) if "archivePng" in pose else runtime / (stem + ".png")
+                webp = repo_path(pose["archiveWebp"]) if "archiveWebp" in pose else web / (stem + ".webp")
                 if pose["source"] == "reused":
                     with Image.open(png) as opened:
                         web_copy(png, webp, opened.copy())
@@ -216,7 +224,8 @@ def package_fighter(runtime, web, manifest):
                     members[member] = renderer.sha(path)
             portable = {**manifest, "poses": [{
                 "number": pose["number"], "key": pose["key"], "source": pose["source"],
-                "file": "png/" + pose["file"], "webp": "webp/" + Path(pose["file"]).with_suffix(".webp").name,
+                "file": "png/" + Path(pose["file"]).with_suffix(".png").name,
+                "webp": "webp/" + Path(pose["file"]).with_suffix(".webp").name,
             } for pose in manifest["poses"]]}
             archive.writestr("manifest.json", renderer.json_bytes(portable))
         if building.stat().st_size >= MAX_PACKAGE_BYTES:
@@ -227,7 +236,7 @@ def package_fighter(runtime, web, manifest):
             if any(renderer.digest(archive.read(member)) != sha for member, sha in members.items()):
                 raise ValueError("Fighter archive member hashes differ from the checked files")
         building.replace(pack)
-        renderer.write_json(PASS / "package-checks.json", {
+        renderer.write_json(package_receipt, {
             "passed": True, "pack": relative(pack), "bytes": pack.stat().st_size,
             "sha256": renderer.sha(pack), "pngs": 32, "webps": 32, "memberSha256": members})
     finally:
@@ -238,8 +247,12 @@ def main():
     slots = canonical_slots()
     if "--inventory-only" not in sys.argv[1:]:
         plan = renderer.read_json(PASS / "production-plan.json")
-        for fighter in plan["fighters"]:
-            manifest = export_fighter(fighter, slots)
+        fighters = plan["fighters"]
+        for fighter in fighters:
+            receipt = PASS / "package-checks.json"
+            if len(fighters) > 1:
+                receipt = PASS / "package-checks" / (fighter["slug"] + ".json")
+            manifest = export_fighter(fighter, slots, receipt)
             print(f"{fighter['name']}: {manifest['completed']}/{len(slots)} poses")
     inventory = roster_inventory(slots)
     renderer.write_json(PASS / "roster-status.json", inventory)
