@@ -107,10 +107,10 @@ export function PhoneMat(props: PhoneMatProps) {
     {props.crowd.on && <div className="pm-ring"><OpponentRing game={game} me={me.id} target={them.id} attacker={props.crowd.attacker} onTarget={props.crowd.target} /></div>}
     {props.telegraph}
     <PhoneHud game={game} seat={them} side="ai" name={props.names.them} kicker={props.names.themKicker} onLoadout={() => props.open.loadout(them.id)} />
-    <PhoneArena {...props.arena} game={game} me={me} them={them} phase={phase} selected={selected} selectedPreview={selected ? hand.preview(selected) : null} still={still} onInspect={props.open.inspect} />
+    <PhoneArena {...props.arena} game={game} me={me} them={them} selected={selected} selectedPreview={selected ? hand.preview(selected) : null} still={still} onInspect={props.open.inspect} />
     <PhoneHud game={game} seat={me} side="player" name={props.names.me} kicker={props.names.meKicker} onLoadout={() => props.open.loadout(me.id)} onCombos={() => props.open.desk("combo")} />
     {!over && <PhoneHandFan hand={hand} still={still} deck={me.deck.length} discard={me.discard.length} onInspect={props.open.inspect} />}
-    {!over && <PhoneDock {...props.dock} phase={phase} />}
+    {!over && <PhoneDock {...props.dock} phase={phase} coach={selected || phase === "ai-ready" ? null : props.arena.coach} />}
     <PhoneMenu open={menuOpen} onClose={() => setMenuOpen(false)} {...props.open} sound={props.sound} wear={wearOn} assist={carePackageOn(game.definition)} meId={me.id} themId={them.id} canDesk={phase === "player-ascend"} />
   </div>;
 }
@@ -123,16 +123,17 @@ function PhoneTopBar({ round, phase, over, wear, assist, onMenu, onLog }: { roun
   const yourTurn = STEPS.some((step) => step.phase === phase);
   const reacting = phase === "defense-window" || phase === "reversal-window";
   return <header className="pm-top">
-    <button type="button" className="pm-icon pm-menu-button" onClick={onMenu} aria-haspopup="dialog" aria-label="Mat menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span aria-hidden="true">Menu</span></button>
+    <div className="pm-brand"><img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="30" height="30" /><b>Dojo <span>Deckbuilder</span></b></div>
+    <button type="button" className="pm-icon pm-menu-button" onClick={onMenu} aria-haspopup="dialog" aria-label="Mat menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
     <div className="pm-turn" aria-live="polite">
-      <b className="pm-round" aria-label={`Round ${round}`}><small>RD</small>{round}</b>
+      <b className="pm-round" aria-label={`Round ${round}`}><small>Round</small>{round}</b>
       {wear && <span className="pm-wear" role="note" aria-label="House rule: Durability is on" title="House rule: Durability is on"><WearGlyph /><small aria-hidden="true">Wear</small></span>}
       {assist && <span className="pm-assist" role="note" aria-label="Assist: Care Package used" title="Assist: Care Package used"><small aria-hidden="true">Care</small></span>}
       {over ? <span className="pm-turn-word">Match over</span>
         : yourTurn ? <ol className="pm-steps" aria-label="Your turn">{STEPS.map((step) => <li key={step.phase} aria-current={step.phase === phase ? "step" : undefined}>{step.label}</li>)}</ol>
         : <span className={`pm-turn-word${reacting ? " is-window" : ""}`}>{reacting ? `Your ${PHASE_WORD[phase].toLowerCase()}` : "Opponent's turn"}</span>}
     </div>
-    <button type="button" className="pm-icon" onClick={onLog} aria-label="Fight log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z M9 8h6M9 12h6M9 16h3" /></svg></button>
+    <button type="button" className="pm-icon pm-log-button" onClick={onLog} aria-label="Fight log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z M9 8h6M9 12h6M9 16h3" /></svg></button>
   </header>;
 }
 
@@ -147,18 +148,20 @@ function PhoneHud({ game, seat, side, name, kicker, onLoadout, onCombos }: { gam
   const { trail, healed, hurt } = useHpTrail(percent);
   const portrait = fighterIllustrationUrl(fighter) ?? artistUrl(fighter) ?? cardPlaceholderUrl;
   const who = side === "player" ? "You" : seat.isBoss ? "Boss" : "Opponent";
+  const title = seat.isBoss ? bossTitle(game) : fighter.name;
+  const seatLabel = name === title ? kicker : name;
   return <section className={`pm-hud pm-hud--${side} hp-tier-${healthTier(seat.hp, seat.maxHp)}${seat.isBoss ? " is-boss" : ""}`} aria-label={`${who}: ${fighter.name}, ${seat.hp} of ${seat.maxHp} HP, ${seat.focus} Focus, ${belt.name} Belt`}>
     <button type="button" className={`pm-hud-portrait${hurt ? " is-hurt" : ""}`} key={hurt} onClick={onLoadout} aria-haspopup="dialog" aria-label={`${fighter.name}: loadout and every stat source`}>
       <img src={portrait} alt="" decoding="async" {...facingProps(portrait)} />
       <b className="pm-belt" data-belt={presentationSlug(belt.name)}>{belt.name}</b>
     </button>
     <div className="pm-hud-main">
-      <p className="pm-hud-name"><b>{name}</b><small>{seat.isBoss ? bossTitle(game) : kicker ? `${kicker} · ${fighter.name}` : fighter.name}</small></p>
+      <p className="pm-hud-name" title={title}><b>{title}</b>{seatLabel && <small>{seatLabel}</small>}</p>
       <div className="pm-hp" role="progressbar" aria-label={`${fighter.name} health`} aria-valuemin={0} aria-valuemax={seat.maxHp} aria-valuenow={seat.hp}>
         <i className="pm-hp-trail" style={{ width: `${trail}%` }} />
         <i className="pm-hp-fill" style={{ width: `${percent}%` }} />
         {healed > 0 && <i key={healed} className="pm-hp-heal" />}
-        <strong>{seat.hp}<small>/{seat.maxHp}</small></strong>
+        <strong>{seat.hp}<small>/{seat.maxHp} HP</small></strong>
       </div>
       <div className="pm-hud-row">
         {([["ATK", stats.atk], ["DEF", stats.def], ["SPD", stats.speed]] as const).map(([stat, value]) => <span className="pm-stat" key={stat} title={stat}><StatGlyph stat={stat} /><b>{value}</b><small className="sr-only">{stat}</small></span>)}
@@ -181,25 +184,38 @@ function PhoneHud({ game, seat, side, name, kicker, onLoadout, onCombos }: { gam
 
 const ZONES = ["High", "Mid", "Low"] as const;
 
-type ArenaProps = PhoneMatProps["arena"] & { game: EngineGame; me: EngineSeat; them: EngineSeat; phase: MatPhase; selected: EngineCard | null; selectedPreview: PreviewLine | null; still: boolean; onInspect: (card: MatCard) => void };
+type ArenaProps = PhoneMatProps["arena"] & { game: EngineGame; me: EngineSeat; them: EngineSeat; selected: EngineCard | null; selectedPreview: PreviewLine | null; still: boolean; onInspect: (card: MatCard) => void };
 
-function PhoneArena({ game, me, them, phase, incoming, exchange, latest, coach, takeTheHit, thinking, vfx, location, selected, selectedPreview, still, onInspect }: ArenaProps) {
+function PhoneArena({ game, me, them, incoming, exchange, latest, takeTheHit, thinking, vfx, location, selected, selectedPreview, still, onInspect }: ArenaProps) {
   const hotZone = game.pendingChoice?.zone ?? (selected ? selected.zone : incoming?.zone ?? exchange?.zone ?? exchange?.attackCard?.zone) ?? null;
-  const scene = location ? locationBackdropUrl(location) : undefined;
+  const scene = locationBackdropUrl(location);
   const backdrop = hasLocationBackdrop(location);
   const line = (selected && selectedPreview) || (incoming ? takeTheHit : null);
-  return <section className={`pm-arena${hotZone ? " has-zone" : ""}`} aria-label="The mat">
-    <div className={`pm-scene${backdrop ? " has-backdrop" : ""}`} aria-hidden="true">{scene && <img key={location?.catalogId} src={scene} alt="" decoding="async" />}<span className="pm-floor" /></div>
-    {location && <button type="button" className="pm-location" onClick={() => onInspect(location)} aria-label={`Scene: ${location.name}. Read its rule`}><span>Scene</span><b>{location.name}</b></button>}
+  return <section className={`pm-arena${hotZone ? " has-zone" : ""}${incoming ? " has-incoming" : ""}`} aria-label="The mat">
+    <div className={`pm-scene${backdrop ? " has-backdrop" : ""}`} aria-hidden="true">
+      {scene && <img key={scene} src={scene} alt="" decoding="async" />}
+      {!backdrop && <span className="pm-floor" />}
+    </div>
+    <div className="pm-arena-rail">
+      {location && <button type="button" className="pm-location" onClick={() => onInspect(location)} aria-label={`Scene: ${location.name}. Read its rule`}><span>Scene</span><b>{location.name}</b></button>}
+      {incoming && <IncomingStrike card={incoming} zone={game.pendingChoice?.zone ?? incoming.zone} attackTotal={takeTheHit?.attackTotal} onInspect={onInspect} />}
+      {thinking && <span className="pm-thinking"><i /><i /><i /> {thinking}</span>}
+    </div>
     <div className="pm-zones" aria-hidden="true">{ZONES.map((zone) => <span key={zone} className={hotZone?.includes(zone) || hotZone === "Any" ? "is-hot" : ""}><b>{zone}</b></span>)}</div>
     <PhoneFighter game={game} seat={me} side="player" vfx={vfx} still={still} onInspect={onInspect} />
     <PhoneFighter game={game} seat={them} side="ai" vfx={vfx} still={still} onInspect={onInspect} />
-    <PhoneClash incoming={incoming} zone={game.pendingChoice?.zone ?? incoming?.zone ?? null} exchange={exchange} latest={latest} me={me.id} onInspect={onInspect} />
-    {thinking && <span className="pm-thinking"><i /><i /><i /> {thinking}</span>}
-    {coach && phase !== "ai-ready" && <p className="pm-coach"><span>Coach</span>{coach}</p>}
+    {!incoming && <PhoneClash exchange={exchange} latest={latest} me={me.id} onInspect={onInspect} />}
     {/* Always mounted, so screen readers hear each new preview. */}
     <p className="sr-only" role="status" aria-live="polite">{line ? `${selected ? selected.name : "Taking the hit"}. ${previewSentence(line)}` : ""}</p>
   </section>;
+}
+
+function IncomingStrike({ card, zone, attackTotal, onInspect }: { card: EngineCard; zone?: string | null; attackTotal?: number; onInspect: (card: MatCard) => void }) {
+  const label = `Incoming · ${zone && zone !== "—" ? zone : "Any"}`;
+  return <button type="button" className="pm-incoming" onClick={() => onInspect(card as MatCard)} aria-label={`${label}: ${card.name}${attackTotal === undefined ? "" : `, ${attackTotal} ATK`}. Inspect`}>
+    <span>{label}</span>
+    <strong>{attackTotal === undefined ? card.name : <>{attackTotal} <small>ATK</small></>}</strong>
+  </button>;
 }
 
 /** How much of the fighter's box a standing fighter fills, top to toe. */
@@ -224,11 +240,8 @@ function PhoneFighter({ game, seat, side, vfx, still, onInspect }: { game: Engin
   </figure>;
 }
 
-/** The middle of the arena: the strike coming at you (at the zone it was declared to), the last exchange, or the latest filing. */
-function PhoneClash({ incoming, zone, exchange, latest, me, onInspect }: { incoming: EngineCard | null; zone: string | null; exchange: Exchange | null; latest: string | null; me: number; onInspect: (card: MatCard) => void }) {
-  if (incoming) return <div className="pm-clash is-incoming">
-    <ClashCard card={incoming} ribbon={`Incoming · ${zone ?? "Any"}`} onInspect={onInspect} />
-  </div>;
+/** The middle of the arena shows the last exchange or the latest filing. */
+function PhoneClash({ exchange, latest, me, onInspect }: { exchange: Exchange | null; latest: string | null; me: number; onInspect: (card: MatCard) => void }) {
   if (exchange) {
     const hit = exchange.damage > 0;
     const yours = exchange.attacker === me;
@@ -413,7 +426,7 @@ function StandingCard({ card, playable, action, preview, answering, still, onPla
 
 // ---------- Dock ----------
 
-function PhoneDock({ status, buttons, extras, tags, tag, phase }: PhoneMatProps["dock"] & { phase: MatPhase }) {
+function PhoneDock({ status, buttons, extras, tags, tag, phase, coach }: PhoneMatProps["dock"] & { phase: MatPhase; coach: string | null }) {
   const chips = [...extras.answers, ...extras.exhausts];
   const shown = buttons.filter((button) => button.tone !== "cancel");
   return <footer className="pm-dock" aria-label="Next legal action">
@@ -424,6 +437,7 @@ function PhoneDock({ status, buttons, extras, tags, tag, phase }: PhoneMatProps[
       {tags.map(({ action, name }) => <button type="button" key={`tag-${action.fighterIndex}`} className="is-tag" onClick={() => tag(action)}><span>Tag in</span><b>{name}</b></button>)}
     </div>}
     <p className="pm-dock-status"><span>{PHASE_WORD[phase]}</span>{status}</p>
+    {coach && <p className="pm-coach">{coach}</p>}
     {shown.length > 0 ? <div className={`pm-dock-buttons count-${shown.length}`}>{shown.map((button) => <DockButton key={button.id} button={button} prefix="pm-dock" />)}</div>
       : <div className="pm-dock-buttons is-waiting"><span className="pm-thinking"><i /><i /><i /></span></div>}
   </footer>;

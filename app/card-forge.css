@@ -199,9 +199,7 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
 [data-fresh] :is(.pf-face-rules p, .forge-dock-copy > span) { color: var(--pf-action-text); transition: none; }
 
 @media (max-width: 860px) {
-  /* The first screen is the editor: Name, Type, Zone, the power and the first effects sit above the dock, which takes
-     the thumb bar's place (like the live mat, the Forge owns the bottom; the header still leads everywhere). The hero is
-     one row, a small title and "How it works"; the department line is left to desktop. */
+  /* The first screen is the editor. The Forge controls sit above the thumb bar. */
   main.forge-page { margin-top: 4px; padding-top: 6px; }
   .forge-page .forge-hero { padding: 0 12px; }
   .forge-hero > div { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; }
@@ -249,11 +247,8 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
   .forge-five-slot.is-filled { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .forge-five-slot.is-filled b { grid-column: 1 / -1; }
   .forge-five-slot.is-filled .forge-five-tools { margin-top: 0; }
-  /* The dock replaces the thumb bar at the bottom; room under the pages for it and the safe area. */
-  .site-frame:has(.forge-page) .thumb-bar { display: none; }
-  .site-frame:has(.forge-page) { padding-bottom: env(safe-area-inset-bottom, 0px); }
-  .forge-page { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
-  .forge-dock { position: fixed; z-index: 55; inset: auto 0 0; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 10px; height: calc(66px + env(safe-area-inset-bottom, 0px)); padding: 5px max(10px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px)); background: var(--pf-surface-raised); border-top: 2px solid var(--pf-line-strong); box-shadow: var(--pf-shadow-lifted); }
+  .forge-page { padding-bottom: 96px; }
+  .forge-dock { position: fixed; z-index: 55; inset: auto 0 var(--pf-thumb-bar-space); display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 10px; height: 66px; padding: 5px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px)); background: var(--pf-surface-raised); border-top: 2px solid var(--pf-line-strong); box-shadow: var(--pf-shadow-lifted); }
   .forge-dock-thumb { width: 46px; min-height: 44px; padding: 0; background: none; border: 0; border-radius: 6px; cursor: zoom-in; }
   .forge-dock-thumb > .pf-face { width: 46px; }
   .forge-dock-copy { display: grid; gap: 2px; min-width: 0; }
@@ -264,11 +259,9 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
   /* Once the card is filed the dock names the Forge Five slots in place of the rules, and the next slot to earn. */
   .forge-dock-slots { color: var(--pf-brass-text); font-weight: 800; }
   .forge-dock-next { overflow: hidden; color: var(--pf-ink-soft); font-size: 11.5px; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
-  /* The dock owns the bottom: the Top button steps aside, and Forge toasts sit just above the dock. */
   body:has(.forge-page) .back-to-top { display: none; }
-  /* Focus and scrolled-to controls stop clear of the dock. */
-  html:has(.forge-page) { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
-  body:has(.forge-page) .paper-toast-stack { top: auto; right: auto; left: 14px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 28px); }
+  html:has(.forge-page) { scroll-padding-bottom: calc(96px + var(--pf-thumb-bar-space)); }
+  body:has(.forge-page) .paper-toast-stack { top: auto; right: auto; left: 14px; bottom: calc(88px + var(--pf-thumb-bar-space)); width: calc(100vw - 28px); }
 }
 @media (max-width: 379px) {
   .forge-starters .forge-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }

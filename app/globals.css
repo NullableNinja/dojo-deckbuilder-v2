@@ -1504,36 +1504,44 @@
    header/profile cascades above. */
 @layer responsive {
   .thumb-bar { display: none; }
-  @media (max-width: 860px) {
-    .thumb-bar { position: fixed; inset: auto 0 0; z-index: 60; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; border-top: 2px solid var(--pf-line-strong); padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); background: var(--pf-surface-raised); box-shadow: 0 -5px 0 var(--pf-line); }
-    .thumb-bar-item { min-height: 52px; display: grid; place-items: center; align-content: center; gap: 3px; border: 1px solid transparent; border-radius: 6px 3px 6px 4px; padding: 4px 2px; color: var(--pf-ink-soft); background: transparent; cursor: pointer; }
-    .thumb-bar-item span { font-family: var(--pf-display); font-size: 18px; line-height: 1; }
-    .thumb-bar-item b { font-family: var(--pf-label); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .thumb-bar-item.is-active { border-color: var(--pf-line-strong); color: var(--pf-ink); background: var(--pf-surface); box-shadow: inset 0 3px 0 var(--pf-action); }
-    .thumb-bar-item.is-play { color: var(--pf-on-action); background: var(--pf-action); box-shadow: 3px 4px 0 var(--pf-action-deep); transform: translateY(-6px) rotate(-1.5deg); }
-    .thumb-bar-item.is-play.is-active { border-color: var(--pf-action-deep); box-shadow: 3px 4px 0 var(--pf-action-deep), inset 0 0 0 2px #fffaf0; }
-    .thumb-bar-item:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
-    .site-frame { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
-    /* Toasts drop in under the header on phones, clear of the thumb bar and the page's main buttons (mobile audit). */
-    .paper-toast-stack { top: calc(78px + env(safe-area-inset-top, 0px)); bottom: auto; }
-    .back-to-top { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
-    /* The live mat owns the whole screen. */
+  @media (max-width: 860px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+    :root {
+      --pf-thumb-bar-height: 66px;
+      --pf-thumb-bar-space: calc(var(--pf-thumb-bar-height) + env(safe-area-inset-bottom, 0px));
+      --pf-mobile-header-space: calc(63px + env(safe-area-inset-top, 0px));
+      scroll-padding-bottom: calc(var(--pf-thumb-bar-space) + 8px);
+    }
+    .thumb-bar {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 60;
+      height: var(--pf-thumb-bar-space);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      border-top: 1px solid var(--pf-line-strong);
+      padding: 5px max(10px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+      background: var(--pf-surface);
+      box-shadow: 0 -4px 12px var(--pf-line);
+    }
+    .thumb-bar-item { min-height: 44px; display: grid; place-items: center; align-content: center; gap: 3px; border: 1px solid transparent; border-radius: 6px; padding: 4px 2px; color: var(--pf-ink); background: transparent; cursor: pointer; }
+    .thumb-bar-item svg { width: 22px; height: 22px; }
+    .thumb-bar-item b { font: 700 12px/1 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
+    .thumb-bar-item[aria-current] { border-color: var(--pf-action-deep); color: var(--pf-on-action); background: var(--pf-action); box-shadow: 2px 3px 0 var(--pf-action-deep); }
+    .thumb-bar-item:focus-visible { outline: 2px solid var(--pf-focus); outline-offset: 2px; }
+    .site-frame { padding-bottom: var(--pf-thumb-bar-space); }
+    .paper-toast-stack { top: calc(var(--pf-mobile-header-space) + 12px); bottom: auto; }
+    .back-to-top { bottom: calc(var(--pf-thumb-bar-space) + 16px); }
+    .pf-pinned-cta, .play-ready { bottom: calc(var(--pf-thumb-bar-space) + 12px); }
+    .site-frame:has(.playtest-shell--live) { padding-bottom: 0; }
     .site-frame:has(.playtest-shell--live) .thumb-bar { display: none; }
     .site-frame:has(.playtest-shell--live) .paper-toast-stack { top: auto; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
-    /* Avatar-only profile button on phones; the name lives in the menu it opens. */
-    .profile-menu-button { width: 46px; min-width: 46px; height: 46px; min-height: 46px; justify-content: center; padding: 0; }
-    .profile-menu-button > img { display: block; width: 36px; height: 36px; }
-    .profile-menu-button span, .profile-menu-button > strong { display: none; }
-    .site-header .brand { min-height: 44px; }
   }
-  /* Phone landscape (audit L7): the sticky header and the thumb bar took 136 of 390px. Short screens drop the thumb bar
-     (the header keeps Index, search and Play) and let the header scroll away; pinned actions sit on the bottom edge. */
-  @media (max-width: 860px) and (max-height: 500px) and (orientation: landscape) {
-    .thumb-bar { display: none; }
-    .site-frame { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  @media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+    :root { --pf-thumb-bar-height: 56px; }
+    .thumb-bar-item { display: flex; justify-content: center; gap: 8px; }
+    .thumb-bar-item svg { width: 20px; height: 20px; }
     .site-header { position: relative; }
-    .back-to-top { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
-    .pf-pinned-cta, .play-ready { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
   }
   /* Touch targets: inputs fill their visible boxes; filter chips and selects reach 44px. */
   @media (max-width: 860px) {
@@ -1542,7 +1550,6 @@
     .library-control select, .binder-toggle, .type-filters button, .search-dashboard-filter-heading button, .playtest-shell--setup select { min-height: 44px; }
     .search-dashboard-filter-heading button { min-width: 44px; }
   }
-  @media (prefers-reduced-motion: reduce) { .thumb-bar-item.is-play { transform: none; } }
 }
 
 @layer components {
@@ -1630,7 +1637,7 @@
   @keyframes pf-palette-in { from { opacity: 0; transform: translateY(-14px) scale(.98); } to { opacity: 1; transform: none; } }
 
   @media (max-width: 1100px) and (min-width: 861px) { .dojo-directory-floors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 860px) {
+  @media (max-width: 860px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
     .site-header .header-inner { min-height: 60px; gap: 8px; }
     .page-tab { display: none; }
     .header-play { display: none; }
@@ -1842,12 +1849,19 @@
   .index-button { min-height: 48px; padding: 0 16px 0 12px; border-width: 2px; border-radius: 8px 4px 8px 5px; }
   .index-button b { font-size: 18px; }
   .header-play + .user-menu-wrap { margin-left: 6px; }
-  @media (max-width: 860px) {
-    .site-header .header-inner { min-height: 64px; gap: 10px; padding-block: 8px 11px; }
-    .site-header .brand-mark { width: 40px; height: 40px; }
-    .site-header .brand b { font-size: 19px; }
-    .profile-menu-button { width: 46px !important; min-width: 46px !important; height: 46px !important; min-height: 46px !important; }
+  @media (max-width: 860px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+    .site-header .header-inner { min-height: calc(var(--pf-mobile-header-space) - 3px); width: auto; gap: 8px; margin-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px)); padding-block: calc(5px + env(safe-area-inset-top, 0px)) 7px; }
+    .site-header .brand { gap: 8px; }
+    .site-header .brand-mark { width: 38px; height: 38px; }
+    .site-header .brand b { font-size: 20px; }
+    .site-header .brand em { font-size: 8px; letter-spacing: .14em; }
+    .header-actions { gap: 8px; }
+    .header-play + .user-menu-wrap { margin-left: 0; }
+    .header-tool, .index-button { width: 44px; min-width: 44px; min-height: 44px; padding: 0; }
+    .index-button { border-radius: 6px; }
     .profile-menu-button > img { width: 40px !important; height: 40px !important; }
+    .user-menu-panel { top: var(--pf-mobile-header-space); max-height: calc(100dvh - var(--pf-mobile-header-space) - var(--pf-thumb-bar-space) - 8px); }
+    .dojo-index { padding-top: calc(var(--pf-mobile-header-space) + 12px); padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
   }
 }
 

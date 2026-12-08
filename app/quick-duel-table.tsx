@@ -340,6 +340,8 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     else setSelectedId(null);
   };
   const currentLocation = game.currentLocation as MatCard | null;
+  const stageBackdropUrl = phone ? undefined : locationBackdropUrl(currentLocation);
+  const illustratedStage = !phone && hasLocationBackdrop(currentLocation);
   const coach = coachLine(game, phase, legal, selected, handChoice);
   // Live damage previews: what each playable Attack would do to the opponent, or each answer to you.
   // Computed by the engine on a private copy of the game; nothing here decides a rule.
@@ -431,7 +433,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {cue && !over && <MatchCue key={cue.id} said={cue} name={game.players.find((seat) => seat.character.catalogId === cue.speakerId)?.character.name ?? ""} side={game.players[HUMAN]?.character.catalogId === cue.speakerId ? "player" : "ai"} still={reducedMotion} />}
     {facingOff && <FaceOff left={human} right={computer} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event)} still={reducedMotion} onDone={() => setFacingOff(false)} />}
     {packOpen && !facingOff && <CarePackageReveal game={game} seat={HUMAN} still={reducedMotion} onDone={() => setPackOpen(false)} />}
-    {sceneReveal && !over && !facingOff && !packOpen && <SceneReveal key={sceneReveal.key} card={sceneReveal.card} art={artistUrl(sceneReveal.card)} previousName={sceneReveal.previous} round={game.round} opening={sceneReveal.opening} targetSelector=".playtest-shell--live .combat-stage-heading > button" reducedMotion={reducedMotion} onDone={() => setSceneReveal(null)} />}
+    {sceneReveal && !over && !facingOff && !packOpen && <SceneReveal key={sceneReveal.key} card={sceneReveal.card} art={artistUrl(sceneReveal.card)} previousName={sceneReveal.previous} round={game.round} opening={sceneReveal.opening} targetSelector=".phone-shell .pm-location, .playtest-shell--live .combat-stage-heading > button" reducedMotion={reducedMotion} onDone={() => setSceneReveal(null)} />}
     {vfx && <><div className="playtest-vfx-layer" aria-hidden="true"><div className={`playtest-vfx-cue playtest-vfx-cue--combat playtest-vfx-cue--${vfx.tone}${vfx.accent ? ` arena-cue arena-cue--${vfx.accent}` : ""}`} style={{ "--cue-scale": vfx.cueScale ?? 1, "--beat-ms": `${vfx.ms ?? 1100}ms` } as CSSProperties} key={vfx.id}><strong>{vfx.cue}</strong><small>{vfx.announcement}</small></div>{vfx.promotion && <div className={`playtest-belt-promotion playtest-belt-promotion--${vfx.promotion.side === "human" ? "player" : "ai"}`} key={`promotion-${vfx.id}`}><span>{vfx.promotion.side === "human" ? "CERTIFICATION APPROVED" : "OPPONENT FILING"}</span><strong>{vfx.promotion.belt} BELT</strong><small>{vfx.promotion.previous} → {vfx.promotion.belt}</small></div>}</div><div className="playtest-vfx-announcer" role="status" aria-live="polite">{vfx.announcement}</div></>}
 
     {phone ? <PhoneMat {...phoneProps} /> : <>
@@ -450,8 +452,16 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {settled && !friendly && !resultless && !comicOpen && <PayrollDialog open={payrollOpen} onClose={() => setPayrollOpen(false)} delay={reducedMotion ? 300 : game.winner === HUMAN ? 3400 : 1900}><PayrollSlip session={session} motion={motion} startDelay={500} /></PayrollDialog>}
 
     {!phone && <>
-    <section className="playtest-arena">
-      <div className={`mat-stage${hasLocationBackdrop(currentLocation) ? " has-backdrop" : ""}`} aria-hidden="true">{currentLocation && locationBackdropUrl(currentLocation) && <img key={currentLocation.catalogId} src={locationBackdropUrl(currentLocation)} alt="" decoding="async" />}<span className="mat-stage-burst" /><span className="mat-stage-curtain mat-stage-curtain--left" /><span className="mat-stage-curtain mat-stage-curtain--right" /><span className="mat-stage-floor" /></div>
+    <section className={`playtest-arena${illustratedStage ? " playtest-arena--illustrated" : ""}`}>
+      <div className={`mat-stage${illustratedStage ? " has-backdrop" : ""}`} aria-hidden="true">
+        {stageBackdropUrl && <img key={stageBackdropUrl} src={stageBackdropUrl} alt="" decoding="async" />}
+        <span className="mat-stage-burst" />
+        {!illustratedStage && <>
+          <span className="mat-stage-curtain mat-stage-curtain--left" />
+          <span className="mat-stage-curtain mat-stage-curtain--right" />
+          <span className="mat-stage-floor" />
+        </>}
+      </div>
       <section className="playtest-table">
         <div className="fighter-column fighter-column--player">{human.roster && <EngineRosterRail seat={human} tags={legal.filter((action) => action.type === "tag")} onTag={act} />}<SeatPanel game={game} seat={human} sprites={sprites} moment={vfx ? { id: vfx.id, zone: vfx.impact?.zone ?? null, damage: vfx.impact?.damage ?? 0, reversal: vfx.impact?.reversal ?? false } : null} impact={vfx?.impact?.side === "human" ? vfx.impact : null} impactKey={vfx?.id} still={reducedMotion} onLoadout={() => setLoadoutSeat(human.id)} overlay={seatOverlay?.(human)} decor={seatDecor?.(human)} label="You" vfx={vfx?.human} vfxVariant={vfx ? vfx.id % 5 : undefined} onInspect={setInspected} onOpenCombo={() => setDeskView("combo")} /></div>
         <div className={`combat-stage-column${crowd ? " has-ffa-ring" : ""}`}>
@@ -785,7 +795,15 @@ function CombatStage({ game, phase, location, selected, incoming, exchange, log,
   // The selected card's preview; otherwise, while a strike is incoming, what taking it costs.
   const stageLine = (selected && preview) || (incoming ? takeTheHit : null);
   return <section className={`playtest-combat-desk combat-stage paper-stack state-${phase}`}>
-    <header className="combat-stage-heading"><button type="button" onClick={() => location && onInspect(location)}><span>Current Scene</span><b>{location?.name ?? "No Location"}</b><small><i>SCENE RULE</i>{location?.rulesText ?? "Locations are switched off for this table. No scene rules apply."}</small></button><div><span>ROUND</span><b>{game.round}</b><small>{PHASE_WORD[phase]}</small></div></header>
+    <header className="combat-stage-heading">
+      <button type="button" className="combat-scene-plaque" onClick={() => location && onInspect(location)} aria-haspopup={location ? "dialog" : undefined}>
+        <span>Current Scene</span>
+        <b>{location?.name ?? "No Location"}</b>
+        {location && <i className="combat-scene-plaque-rule">Read rule</i>}
+        <small><i>SCENE RULE</i>{location?.rulesText ?? "Locations are switched off for this table. No scene rules apply."}</small>
+      </button>
+      <div><span>ROUND</span><b>{game.round}</b><small>{PHASE_WORD[phase]}</small></div>
+    </header>
     <div className="clash-field" onDragOver={(event) => event.preventDefault()} onDrop={handleDrop} aria-label="Combat stage. Drag a playable card here or use its button.">
       <StageSlot card={humanCard as MatCard | null} side="player" label={incoming ? "Your response" : "Your declaration"} onInspect={onInspect} />
       <div className="clash-seal" aria-label={`${hotZone ?? "No"} combat zone`}><span>{settled ? (exchange.damage > 0 ? "HIT" : "BLOCK") : PHASE_WORD[phase]}</span><b>{(hotZone ?? "—").slice(0, 1)}</b><small>{hotZone ?? "Choose a card"}</small></div>
