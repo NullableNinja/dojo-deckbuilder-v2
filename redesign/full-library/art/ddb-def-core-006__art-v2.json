@@ -1,0 +1,35 @@
+{
+  "catalogId": "DDB-DEF-CORE-006",
+  "name": "Last-Bus Sidestep",
+  "version": 2,
+  "artBrief": "Bob makes a compact sideways step behind a tiny paper bus-stop shelter as Alice's low padded kick passes the edge. He holds one blank transfer ticket, visibly the final ticket. Shelter roof and legs stay secondary to the clear sidestep.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Precision edit of the supplied Paper-Fu card Last-Bus Sidestep. Image 1 is the exact scene to edit. Image 2 is only comparison for the existing Alice and Bob's adult body dimensions, faithful anatomical wrists and hands, approved costume identity, eyes and layered cut-cardstock rendering; never copy its stance or objects. Shrink and move ONLY the shelter structure so it is visibly a compact secondary set piece behind and between the fighters. Keep a narrow little folded roof about half the existing span, just below each fighter's shoulder level, slender supports and small bench. Position the closest post BEHIND Bob's original bent leg and costume, never over it, so both of his legs and shoes are completely visible and his small step to the side is unmistakable. Alice's low padded kick still just passes the shelter edge. Keep Bob’s one blank ticket held exactly like original. Keep the original expressions, body forms, garments, gestures, and small motion marks. Preserve tiny shadow contacts directly below the prop and feet only; the broad dark ground strip between items must become clear alpha. Keep the original tactile cut-and-fold cardstock and lightly grained felt surfaces, muted palette, exact established character face and costume style. Complete scene inside clean true transparent margins in a 4:3 RGBA composition. No scenery, text, graphic label, added decorative ground plane, emission or blur around silhouettes.",
+  "editTarget": "redesign/defenses/art/006-art-v1.png",
+  "references": [
+    "redesign/defenses/art/006-art-v1.png",
+    "redesign/attacks/art/002-art-v1.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-0f6b318b-4fcc-4100-97f8-f27be20c6212.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    23,
+    1431,
+    1086
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-006__art-v2.png",
+  "rawSha256": "6fb1d2bd3d5d2929c167f30374edbdfba9d2b50334c617d765239af242011e2c",
+  "editTargetSha256": "5f6d04846668020e5647ffab12b7d357685307a91fc7233031cbf896d6734c6d",
+  "createdAt": "2026-12-08T00:53:04.513014+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pending independent visual review"
+}

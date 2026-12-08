@@ -1,0 +1,39 @@
+{
+  "catalogId": "DDB-DEF-CORE-050",
+  "name": "Witness-Protection Posture",
+  "version": 3,
+  "artBrief": "Alice stands in a narrow protective posture behind a stiff blank privacy folder as Bob's padded High strike meets the cover. One small anonymous folded-paper figure is safely hidden behind a second low panel. The witness has no face, no fighter identity and no extra human features.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB",
+    "ILL-FORM"
+  ],
+  "prompt": "Make exactly one localized change to Image 1, the witness protection Paper-Fu scene. Image 2 is only a visual reference for segmented quilted practice shoe padding. On Bob, the red-gi fighter at screen-right, the RAISED kicking shoe is contacting the tall ivory folder in the upper left-middle. Add distinct attached practice padding to that one raised shoe only: three or four raised navy paper-and-felt pad segments wrap over the instep and toe, and a clearly visible short cream ankle strap hugs behind them. The raised shoe and ankle should retain their precise angle, exact place against the folder and continuous leg anatomy. Bob's planted right-side charcoal slip-on remains ordinary. Preserve Image 1’s exact layout, adult faces and expressions, poses and hand grips, costume construction, low cream panel and quiet faceless cardstock witness, physical objects and clear alpha between all of them. Preserve the cleaned bottom area as genuine transparent alpha between soles and panel bases, with at most tiny local contact shadows. No other figural, object, or framing edits, no type, no background or floor band. Landscape standalone 4:3 transparent RGBA illustration.",
+  "editTarget": "redesign/full-library/art/ddb-def-core-050__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-def-core-050__art-v2.png",
+    "redesign/full-library/art/ddb-def-core-033__art-v2.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-8fb94708-63f3-4c7a-9af5-d1b41ac77085.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    0,
+    1434,
+    1086
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-050__art-v3.png",
+  "rawSha256": "3076f7cfceb1f2434e3283c53deabfd7bb2e43729439ae1e649cc06f15653736",
+  "editTargetSha256": "c80ec6742d3d7d23239a5a265bd00eb3962fa3d4da8e855083bbfdb0363cd40c",
+  "createdAt": "2026-12-08T01:06:38.661510+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. Bob’s raised kicking foot now has visibly layered navy instep padding and an ivory retention strap. The pad wraps the connected foot and reaches the impact point on the tall cardstock folder, while the standing shoe remains unpadded. Alice holds the edge with a connected wrist and distinct fingers. The tall cover compresses at the kick. One blank-faced witness remains safely behind the separate low privacy panel, with no extra figures or writing. The tall cover, small witness screen, adult figures and visible soles are completely inside the image. Actual card-scale ivory/navy composites and native floor details show clear separation at the feet and along both shield bases. The removed floor strip did not return, and no visible halo surrounds the new pad.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-050-v3__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-050",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

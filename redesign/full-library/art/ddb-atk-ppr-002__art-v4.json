@@ -1,0 +1,37 @@
+{
+  "catalogId": "DDB-ATK-PPR-002",
+  "name": "Cold Storage Kick",
+  "version": 4,
+  "artBrief": "A cold-storage kick slides a single clear sleeve over the dummy leg while a small spill is wiped into a folded receipt.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "prompt": "Precision correction for Cold Storage Kick. Image 1 is the exact transparent reference to edit. Edit only the spill and shadows at floor level. DELETE the very LONG blue curling sheet under Bob's extended shoe, the two floating blue droplet shards beside the lamp post, and the entire dark horizontal floor shadow between Bob’s planted shoe and receipt. Keep exactly ONE small residual blue wet fold, just a tiny pale-blue paper wash touching the bottom edge of the EXISTING folded ivory receipt, footprint no wider than receipt. The blue wet residue should visibly stop at the edge of the receipt; no pooling diagram, trail, ribbon, tall splashes, cloud, or other blue forms. Keep a short dark contact shadow exactly under Bob's planted heel, no connection across empty space. Keep the cleared narrow transparent collar snug around just the dark post above the red foot and the existing pose, Dummy, old cabinet, paper accordion, hands and whole body. Slightly open the outer margin keeping all cabinets and shoes whole. Keep the same textured cut-and-fold cardstock scene and genuine RGBA transparency on a generous 4:3 outer canvas. Open empty space must be clean alpha above, below and between items. No extra objects or visual effects.",
+  "editTarget": "redesign/full-library/art/ddb-atk-ppr-002__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-atk-ppr-002__art-v3.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-89b31590-61af-4ef1-a3c2-c7c9b4420bab.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    25,
+    1448,
+    1062
+  ],
+  "mode": "RGBA",
+  "file": "ddb-atk-ppr-002__art-v4.png",
+  "rawSha256": "e3587f8998de7e648d6f41227ec3acfb71f3983fae103aaf0eae4e3cdfceb91c",
+  "editTargetSha256": "b6ffcf9843ef0b7c0936e8e0286ec5b22966662039335d72ff87c55b020708d4",
+  "createdAt": "2026-12-08T00:50:55.251819+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. The clearly defined post collar remains. The receipt carries one localized blue wet patch along its edge. Both themes show clear negative space at the planted shoe, cabinet and base, and the cooler edge is complete.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-002-v4-pair.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-attack-13/results.json#DDB-ATK-PPR-002",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

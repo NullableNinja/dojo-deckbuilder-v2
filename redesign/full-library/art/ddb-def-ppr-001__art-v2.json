@@ -1,0 +1,37 @@
+{
+  "catalogId": "DDB-DEF-PPR-001",
+  "name": "Pinning Stance",
+  "version": 2,
+  "artBrief": "Alice pins a long blank practice form attached to Bob's padded glove cuff onto a tiny desk with one absurdly solid office stapler, while keeping a firm defensive stance. Bob is unharmed and merely inconvenienced. No stapling of skin, clothing damage or extra figures.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "prompt": "Precise localized correction for the Paper-Fu card Pinning Stance. Image 1 is the exact scene to edit. Two small precise changes. Remove the long visible charcoal-gray floor strip spreading and connecting between shoes and hollow beneath desk, including stretches behind Alice's front foot and right of the desk toward Bob's planted shoe. Make each gap truly transparent. Keep only short local shadows immediately at actual shoe or desk leg contact. Bob's one bare guard hand beside the right side of his chest on screen-right has a tucked little finger. Make one short little finger clearly visible at the outside pinky edge anatomically connected to that same hand, with four ordinary fingers total plus the opposed thumb. Keep the existing small tabletop, giant single office stapler and long blank form attached to padded glove cuff and stapled at the paper only, Alice's grip and exact character identities and poses. Preserve the existing scene’s tactile papers, stripes and muted color tones, believable anatomy, exact adult character identity, face and costumes, full 4:3 framing with clean outer margins, true clear alpha around and between physical illustrated objects. No lettering, added figure, effects, stage or scenery.",
+  "editTarget": "redesign/defenses/art/p001-art-v1.png",
+  "references": [
+    "redesign/defenses/art/p001-art-v1.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-4c430f52-9f99-4c6d-881b-942944c386a0.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    0,
+    1431,
+    1086
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-ppr-001__art-v2.png",
+  "rawSha256": "05c012e0f6b088981f03efefe0e2166245f4cf98f4acdc7e3ed13da28fc4a8c0",
+  "editTargetSha256": "d3be8d9c20c4bf44064acf77f93d7009f3d52be5eeb1164b0622b9d6c3407c99",
+  "createdAt": "2026-12-08T01:03:37.193546+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. Native ivory and navy floor details show separate contacts at the four shoes and desk feet. The broad connected floor haze is absent. Bob’s near-facing open guard now has one distinct thumb and four visible fingers with a connected wrist. Alice’s forearm leads to her stapler grip, and the staple is visibly in paper over the attached padded cuff. The continuous unlettered practice sheet, two full fighters and all desk feet stay contained.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-ppr-001-v2__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-PPR-001",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

@@ -1,0 +1,38 @@
+{
+  "catalogId": "DDB-DEF-CORE-014",
+  "name": "Emergency Cubicle",
+  "version": 2,
+  "artBrief": "Bob crouches behind exactly two folding cardstock cubicle panels as Alice's padded glove thumps the outside. Two blank personal forms are tucked visibly behind the panels as temporary walls. Bob's worried face peeks above the low divider. Wide compact shelter.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Precision edit of the supplied Paper-Fu card Emergency Cubicle. Image 1 is the exact scene to edit. Image 2 is only comparison for the existing Alice and Bob's adult body dimensions, faithful anatomical wrists and hands, approved costume identity, eyes and layered cut-cardstock rendering; never copy its stance or objects. Remove both teal REAR returns with ivory top edge behind the two forms and behind Bob’s shoulder. Those narrow sloping returns become fully transparent and must not be reconstructed. Exactly TWO existing slate-teal FRONT panels stay, joined at the one visible hinge line, making a single open V with no rear wall, side returns or closed enclosure. Leave Bob crouched behind the panel with same head and grip above front, the two ivory personal forms rising intact behind the left panel, same paired hinges, sole/feet and Alice’s red padded glove striking front. Preserve poses and composition. Keep the original tactile cut-and-fold cardstock and lightly grained felt surfaces, muted palette, exact established character face and costume style. Complete scene inside clean true transparent margins in a 4:3 RGBA composition. No scenery, text, graphic label, added decorative ground plane, emission or blur around silhouettes.",
+  "editTarget": "redesign/defenses/art/014-art-v1.png",
+  "references": [
+    "redesign/defenses/art/014-art-v1.png",
+    "redesign/attacks/art/002-art-v1.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-d5d3dc6d-5272-4839-a0f0-ea74ca8ad504.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    41,
+    1412,
+    1068
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-014__art-v2.png",
+  "rawSha256": "6e0990246083abe8aa5217759d60ae421f7c7ecb3377dbda6618393b939ff1fd",
+  "editTargetSha256": "ef5d04c7e69a913a9059af275829ae9bd3f809d01938718f225f517aa76dff65",
+  "createdAt": "2026-12-08T00:55:09.324980+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. Exactly two hinged teal panels now form the shelter. The return wings are gone, and the two wordless personnel forms remain behind the divider. Alice’s padded glove joins her extending forearm. Bob’s two hands grip the complete panel edge beside his clearly visible face. Both actual RGBA composites show clean separation around the figures and localized contact shadows.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-014-v2__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-014",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

@@ -1,6 +1,6 @@
 {
   "reviewer": "Independent artwork reviewer",
-  "reviewedAt": "2026-12-08T00:10:36.242Z",
+  "reviewedAt": "2026-12-08T01:09:36.440994+00:00",
   "method": "Compared approved cast anchors where applicable. Viewed paired ivory and navy composites at card scale and independently rendered source RGBA over both solid backgrounds at native scale. Verified each raw SHA-256 and provenance card identifier.",
   "results": [
     {
@@ -381,6 +381,226 @@
       },
       "findings": [
         "The added padded High glove is visibly secured with a single connected wrist and cuff. The padding and layered paper style read clearly, and Alice retains two independently attached hands, angle gauge, blank card, and draw cue. The cast, props, and edges remain complete on both backgrounds."
+      ]
+    },
+    {
+      "catalogId": "DDB-STA-CORE-006",
+      "file": "redesign/full-library/art/ddb-sta-core-006__art-v4.png",
+      "version": 4,
+      "rawSha256": "349c2dcd37093c083b860e07d7eac66981d370ca4c9fe094301bc5b4a9f3a3af",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-sta-core-006__art-v4-light-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The navy padded palm is visibly secured to Bob's connected wrist and meets Alice's manila centerline form. One rear panel remains tucked behind the front guard. Both adult poses, props and hands stay intact, and the native and card-scale RGBA composites remain clean on light ivory and dark navy."
+        }
+      },
+      "findings": [
+        "The navy padded palm is visibly secured to Bob's connected wrist and meets Alice's manila centerline form. One rear panel remains tucked behind the front guard. Both adult poses, props and hands stay intact, and the native and card-scale RGBA composites remain clean on light ivory and dark navy."
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-012",
+      "file": "redesign/full-library/art/ddb-atk-ppr-012__art-v3.png",
+      "version": 3,
+      "rawSha256": "afd2ff8178cf4528d8e19ab9d0ab4c9bcaf90eed1fbe679bd0a5b2ee4885a8d9",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-atk-ppr-012__art-v3-light-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The raised ink-guard palm now has a separate thumb and four legible finger folds at native size. Bob keeps one grounded leg and one connected kick, the blue sheet contacts his cuff, and the crumpled form arcs into the green recycle tray. The object shadows are separated and the cutout reads on ivory and navy."
+        }
+      },
+      "findings": [
+        "The raised ink-guard palm now has a separate thumb and four legible finger folds at native size. Bob keeps one grounded leg and one connected kick, the blue sheet contacts his cuff, and the crumpled form arcs into the green recycle tray. The object shadows are separated and the cutout reads on ivory and navy."
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-005",
+      "file": "redesign/full-library/art/ddb-def-core-005__art-v3.png",
+      "version": 3,
+      "rawSha256": "59c1109715e06a46596b5150e9a620b0140a66badd42429c371e3789e0d37740",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-005__art-v3-light-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The folded blue-gray carbon wing visibly meets the padded glove, with the spare sheet and low tray remaining separate from the raised block. Both fighters and the previously tight right shoe are complete. The right shoe itself has meaningful clearance, and only its short, faint grounding approaches the edge."
+        }
+      },
+      "findings": [
+        "The folded blue-gray carbon wing visibly meets the padded glove, with the spare sheet and low tray remaining separate from the raised block. Both fighters and the previously tight right shoe are complete. The right shoe itself has meaningful clearance, and only its short, faint grounding approaches the edge."
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-026",
+      "file": "redesign/full-library/art/ddb-def-core-026__art-v2.png",
+      "version": 2,
+      "rawSha256": "d19a8f33444b05595e3a584dbb6753fa43c1b6fa595de0b2299d9b8bf51d05bf",
+      "result": "hold",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-026__art-v2-light-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "The ruler has an obvious change of direction at Alice's near hand. The upper span and downward tail into the carrying sleeve read as two joined or hinged pieces. Keep the padded gloves and both actors, and use one straight rigid ruler along a consistent axis through the grip."
+        }
+      },
+      "findings": [
+        "The ruler has an obvious change of direction at Alice's near hand. The upper span and downward tail into the carrying sleeve read as two joined or hinged pieces. Keep the padded gloves and both actors, and use one straight rigid ruler along a consistent axis through the grip."
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-032",
+      "file": "redesign/full-library/art/ddb-def-core-032__art-v2.png",
+      "version": 2,
+      "rawSha256": "1e5d3fd894a5b815d24f7aa1f344d149f15d21a461e1b55bcd21c216037e3e47",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-032__art-v2-light-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "Alice parries the padded glove with the separate form-mounted stamp while her other hand stamps the middle of three boxes on the shield. The selected outline is cleanly blue with no writing, and all arms, gloves, shoes and props remain intact on both composites."
+        }
+      },
+      "findings": [
+        "Alice parries the padded glove with the separate form-mounted stamp while her other hand stamps the middle of three boxes on the shield. The selected outline is cleanly blue with no writing, and all arms, gloves, shoes and props remain intact on both composites."
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-044",
+      "file": "redesign/full-library/art/ddb-def-core-044__art-v2.png",
+      "version": 2,
+      "rawSha256": "ee7a9c628ab4d9ef32e596e351fcff68af22b32a1f4745e08608111f7588267a",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-044__art-v2-light-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The revised alpha removes the continuous gray floor strip. Short independent shadows remain beneath the feet and cart wheels. Alice's backward step, intact padded glove, crumpled sheet and page exchange at the rolling tray read on both themes."
+        }
+      },
+      "findings": [
+        "The revised alpha removes the continuous gray floor strip. Short independent shadows remain beneath the feet and cart wheels. Alice's backward step, intact padded glove, crumpled sheet and page exchange at the rolling tray read on both themes."
+      ]
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-064",
+      "file": "redesign/full-library/art/ddb-wpn-core-064__art-v3.png",
+      "version": 3,
+      "rawSha256": "468fc788139003f9e52ab199945c41dc9733efc8b4f612d18925398f9a17c9da",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-wpn-core-064__art-v3-light-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The complete circular lanyard housing has two separate facing grips and one ivory ribbon clipped to the rust form in the envelope. The second red form remains in the separate navy tray. The previous arm loop and stray blue sheet are gone, and the isolated object edges read on both themes."
+        }
+      },
+      "findings": [
+        "The complete circular lanyard housing has two separate facing grips and one ivory ribbon clipped to the rust form in the envelope. The second red form remains in the separate navy tray. The previous arm loop and stray blue sheet are gone, and the isolated object edges read on both themes."
+      ]
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-026",
+      "file": "redesign/full-library/art/ddb-def-core-026__art-v3.png",
+      "version": 3,
+      "rawSha256": "9b0e0d5629c195c2afd72c2dd9ee2ad5b7c4a3af137bc2813fd4da131f58539d",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-026__art-v3-light-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "One straight marked ruler now continues through Alice's near hand into the axially aligned manila sleeve. Both padded mitts, the extended grip, and every shoe are physically separate and intact. The source passes native and card-scale checks on ivory and navy."
+        }
+      },
+      "findings": [
+        "One straight marked ruler now continues through Alice's near hand into the axially aligned manila sleeve. Both padded mitts, the extended grip, and every shoe are physically separate and intact. The source passes native and card-scale checks on ivory and navy."
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-004",
+      "file": "redesign/full-library/art/ddb-kat-core-004__art-v3.png",
+      "version": 3,
+      "rawSha256": "3e4eb5912cdc3e2fe37a938e1e720c87357319e86b0703569d5623607ae30288",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-kat-core-004__art-v3-light-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The former continuous floor band is gone at native size and card scale. Isolated contact shadows stay beneath Bob's visible shoe, the envelope, seal, marked slip and each chair foot. The padded glove, large envelope, rust inserts and three folded chairs keep their original silhouettes and arrangement on ivory and navy."
+        }
+      },
+      "findings": [
+        "The former continuous floor band is gone at native size and card scale. Isolated contact shadows stay beneath Bob's visible shoe, the envelope, seal, marked slip and each chair foot. The padded glove, large envelope, rust inserts and three folded chairs keep their original silhouettes and arrangement on ivory and navy."
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-039",
+      "file": "redesign/full-library/art/ddb-kat-core-039__art-v3.png",
+      "version": 3,
+      "rawSha256": "8ecc14745512b33b2e39dfa6a157868daa9e68b3b23bf5eac744b0f1b68e2386",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-kat-core-039__art-v3-light-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The ink bead overlaps and visibly contacts the separate upright paper target, with a small contact shadow on the page and a discrete ink path. Both held sheets and the stack are clean, the crumpled damaged page remains distinct, and the tray contains exactly one brass salvage disk. Both theme composites remain readable."
+        }
+      },
+      "findings": [
+        "The ink bead overlaps and visibly contacts the separate upright paper target, with a small contact shadow on the page and a discrete ink path. Both held sheets and the stack are clean, the crumpled damaged page remains distinct, and the tray contains exactly one brass salvage disk. Both theme composites remain readable."
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-061",
+      "file": "redesign/full-library/art/ddb-kat-core-061__art-v3.png",
+      "version": 3,
+      "rawSha256": "2b7f640e00e76e26f5afc0a58c39f589f4d2df0450e3383271f358125c87b90f",
+      "result": "pass",
+      "visuallyInspected": true,
+      "proofs": {
+        "pair": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-kat-core-061__art-v3-light-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The middle rust tab now carries an unmistakable raised ivory folded-paper fist, between two teal cues and without any words. Bob's held work sheet, office tool, both grips and complete silhouette read on ivory and navy. The upper physical hair edge has 4 native pixels of clearance and can be contained with padding."
+        }
+      },
+      "findings": [
+        "The middle rust tab now carries an unmistakable raised ivory folded-paper fist, between two teal cues and without any words. Bob's held work sheet, office tool, both grips and complete silhouette read on ivory and navy. The upper physical hair edge has 4 native pixels of clearance and can be contained with padding."
       ]
     }
   ]

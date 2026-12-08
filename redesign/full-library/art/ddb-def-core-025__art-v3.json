@@ -1,0 +1,50 @@
+{
+  "catalogId": "DDB-DEF-CORE-025",
+  "name": "Letter-Opener Block",
+  "artBrief": "Bob turns Alice's padded Mid glove aside with the flat safe edge of a blunt paper letter opener. His free hand trims one crumpled blank form away from a packet of three cleanly separated sheets on a small desk. Comic surgical paperwork, no sharp bodily contact. Revised illustration must also express this card’s new printed status interaction; keep the approved generic cast and papercraft style.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "version": 3,
+  "file": "ddb-def-core-025__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-d4b474c4-bc17-4533-8703-4dd9e5d1059c.png",
+  "editTarget": "redesign/full-library/art/ddb-def-core-025__art-v2.png",
+  "editTargetSha256": "54e8704c139294d4818ff9144f6d33b7d8bd09993050e85bb4e411586c8da9a5",
+  "references": [
+    "redesign/full-library/art/ddb-def-core-025__art-v2.png"
+  ],
+  "referenceHashes": {
+    "redesign/full-library/art/ddb-def-core-025__art-v2.png": "54e8704c139294d4818ff9144f6d33b7d8bd09993050e85bb4e411586c8da9a5"
+  },
+  "rawSha256": "e703c45b0a486120a1dde1d4264c6739aaac7deabf0d12535001627abda80e2b",
+  "createdAt": "2026-12-08T00:43:32.753582+00:00",
+  "prompt": "Precise edit of the supplied original Paper-Fu card scene. Replace only Alice's raised bare palm on the right with a clearly padded folded slate-teal mitten style practice glove. The glove's padded sloped outer edge catches the rounded ivory paper opener and turns it slightly away from Alice. Keep her wrist and arm connected, the safe rounded prop in Bob's same hand, his other hand holding the wrinkled sheet and the three flat sheets below. Keep each foot and table leg complete. Clear away the broad flat ground shadow between them; retain only small shadows directly under feet. Preserve all original materials, face identities and angular paper folds, muted rust, ivory, navy and teal. Maintain actual transparent alpha throughout the complete exterior; no fog, halo, tabletop backdrop, words or additional items.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBoundsAbove8": [
+      27,
+      6,
+      1420,
+      1076
+    ]
+  },
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-025__art-v3-light-dark.png",
+  "proofMethod": "Composite unchanged raw RGBA over ivory and navy before thumbnailing.",
+  "reviewStatus": "Pending independent review",
+  "inspection": "Pass: Independent visual review. Both backgrounds remain clear around the glove, letter opener, hands and paper accents. Darkened output below shoes and table legs stays within their contact shadows. The native crop shows padded glove segments and cuff joined to Alice’s forearm. Bob’s near thumb and curled fingers grip the rounded opener. His other connected hand lifts the crumpled paper. The repaired contact now lands on the padded teal glove. The two expected paper figures, quiet wood cardstock and three flat filing sheets remain legible. Both figures, the rounded opener, desk legs and page edges are completely inside the selected raw.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-025-v3__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-025",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

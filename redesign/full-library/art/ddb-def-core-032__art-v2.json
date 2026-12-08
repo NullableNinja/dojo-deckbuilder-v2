@@ -1,0 +1,50 @@
+{
+  "catalogId": "DDB-DEF-CORE-032",
+  "name": "Rubber-Stamp Parry",
+  "artBrief": "Alice parries Bob's padded glove with a small rubber stamp mounted on a stiff blank form. Her other hand stamps one of three empty stacked boxes on a separate paper shield. The selected box is a simple blue square without words or symbols.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "version": 2,
+  "file": "ddb-def-core-032__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-820ffb9f-d18f-4a0b-afb0-246c302c091c.png",
+  "editTarget": "redesign/defenses/art/032-art-v1.png",
+  "editTargetSha256": "e8841de3041760b8c7b1716c11a31fc62a8ec7797406d84b1e261a67f28bfd95",
+  "references": [
+    "redesign/defenses/art/032-art-v1.png"
+  ],
+  "referenceHashes": {
+    "redesign/defenses/art/032-art-v1.png": "e8841de3041760b8c7b1716c11a31fc62a8ec7797406d84b1e261a67f28bfd95"
+  },
+  "rawSha256": "1e5d3fd894a5b815d24f7aa1f344d149f15d21a461e1b55bcd21c216037e3e47",
+  "createdAt": "2026-12-08T00:57:30.806353+00:00",
+  "prompt": "Surgical reference-preserving edit to the existing original Paper-Fu card artwork. Authored brief: Alice parries Bob's padded glove with a small rubber stamp mounted on a stiff blank form. Her other hand stamps one of three empty stacked boxes on a separate paper shield. The selected box is a simple blue square without words or symbols. Correction: Make two paper shields visibly distinct without changing the poses. Under Aliceâ€™s upper hand add one small unmarked stiff ivory form held flat above and slightly apart from the existing large curved shield. Its outer edge visibly carries a small darker rubber stamp mounted on it, and that stamp touches Bobâ€™s padded glove. The original lower hand keeps stamping the single blue middle square on the large curved shield with three stacked blank boxes. Keep both connected arms, glove and full existing character rendering. Preserve tactile faceted matte cardstock, muted coloring and approved character identity where present. One fully framed landscape RGBA illustration with true transparent exterior, no hazy or colored wash in empty air, no text, UI or added set.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBoundsAbove8": [
+      36,
+      31,
+      1435,
+      1064
+    ]
+  },
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-032__art-v2-light-dark.png",
+  "proofMethod": "Composite unchanged raw RGBA over ivory and navy before thumbnailing.",
+  "reviewStatus": "Pending independent review",
+  "inspection": "Pass: Independent visual review. Alice parries the padded glove with the separate form-mounted stamp while her other hand stamps the middle of three boxes on the shield. The selected outline is cleanly blue with no writing, and all arms, gloves, shoes and props remain intact on both composites.",
+  "inspectionProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-032__art-v2-light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-DEF-CORE-032",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

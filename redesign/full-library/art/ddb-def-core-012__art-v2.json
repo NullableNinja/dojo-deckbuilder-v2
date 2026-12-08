@@ -1,0 +1,38 @@
+{
+  "catalogId": "DDB-DEF-CORE-012",
+  "name": "Two-Forearm Filing",
+  "version": 2,
+  "artBrief": "Bob braces both forearms horizontally against Alice's padded Mid strike. Exactly two blue-gray folders reinforce the forearms, one per arm; extra forms are tucked neatly at his belt. His expression is excessively official. Two forearms, two folders, one incoming glove.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Precision edit of the supplied Paper-Fu card Two-Forearm Filing. Image 1 is the exact scene to edit. Image 2 is only comparison for the existing Alice and Bob's adult body dimensions, faithful anatomical wrists and hands, approved costume identity, eyes and layered cut-cardstock rendering; never copy its stance or objects. Change Alice's existing strike ONLY: lower the extended kicking leg into a natural supported stance with both feet on the ground. Her near arm reaches directly to the previous point of contact at Bob's middle with one charcoal paper/felt padded training glove connected to her correct bare forearm and slate-teal sleeve. Rounded padded glove actually meets front face of Bob’s stacked bracers. Her other hand remains a close bare fist guard. Bob's exact posture, two horizontal forearms and TWO separate slate blue-gray folded folders, one bracer per forearm, same belt forms and exaggerated official expression remain. No third folder at the block and no extra limb. Preserve each full head and all four shoes and allow open alpha around them. Keep the original tactile cut-and-fold cardstock and lightly grained felt surfaces, muted palette, exact established character face and costume style. Complete scene inside clean true transparent margins in a 4:3 RGBA composition. No scenery, text, graphic label, added decorative ground plane, emission or blur around silhouettes.",
+  "editTarget": "redesign/defenses/art/012-art-v1.png",
+  "references": [
+    "redesign/defenses/art/012-art-v1.png",
+    "redesign/attacks/art/002-art-v1.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-95f6eb24-fdc4-4ea1-bdf5-67c8ed74dcf9.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    21,
+    12,
+    1437,
+    1086
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-012__art-v2.png",
+  "rawSha256": "8188b0befeae6326e49201c8d46f2e9862250b18ee98883598d1bc2d652c68e0",
+  "editTargetSha256": "3745441bb49874c391338fc299c4027e8ce985742f8bd457c90e01a32c00af82",
+  "createdAt": "2026-12-08T00:54:05.552087+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. Both full fighters and belt papers remain framed. Two distinct blue-gray folders remain on the defender, one per horizontal forearm. The new marked Mid contact is one attached padded glove on Alice’s forward forearm. The dark cushion and cuff are resolved at native scale, replacing the old kick. Both actual RGBA composites show clean separation around the figures and localized contact shadows.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-012-v2__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-012",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

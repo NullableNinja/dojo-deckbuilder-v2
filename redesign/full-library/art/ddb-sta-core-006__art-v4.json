@@ -1,0 +1,50 @@
+{
+  "catalogId": "DDB-STA-CORE-006",
+  "name": "Center Guard",
+  "artBrief": "Alice holds a compact three-fold blank manila centerline form in her Mid guard while stopping Bob's controlled padded Mid palm. Exactly one spare folded panel remains tucked behind the front guard as a finite extra protective layer. Two connected arms each, full bodies, no duplicate shields, Attack cards or returned punching hand.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "version": 4,
+  "file": "ddb-sta-core-006__art-v4.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-1df44d07-b49f-48ec-91e3-2c29ea92947f.png",
+  "editTarget": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
+  "editTargetSha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
+  "references": [
+    "redesign/starters/art/ddb-sta-core-006__art-v3.png"
+  ],
+  "referenceHashes": {
+    "redesign/starters/art/ddb-sta-core-006__art-v3.png": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399"
+  },
+  "rawSha256": "349c2dcd37093c083b860e07d7eac66981d370ca4c9fe094301bc5b4a9f3a3af",
+  "createdAt": "2026-12-08T00:49:05.477501+00:00",
+  "prompt": "Edit the existing Paper-Fu Center Guard card. Replace only Bob's bare outstretched Mid palm touching the manila fold at front center with a thin visible padded navy cardstock practice palm mitt. Keep its existing palm angle, wrist connection, and contact point. Alice keeps the same connected hand gripping exactly one compact layered guard with its tucked spare form. Preserve Bob's other bare guard hand, adult faces, all four shoes, short clear margins and muted tactile cut-cardstock rendering. Keep the clean alpha of the existing image and genuine transparent landscape background. No haze, text, stage, additional effects or props.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBoundsAbove8": [
+      24,
+      26,
+      1378,
+      1077
+    ]
+  },
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-sta-core-006__art-v4-light-dark.png",
+  "proofMethod": "Composite unchanged raw RGBA over ivory and navy before thumbnailing.",
+  "reviewStatus": "Pending independent review",
+  "inspection": "Pass: Independent visual review. The navy padded palm is visibly secured to Bob's connected wrist and meets Alice's manila centerline form. One rear panel remains tucked behind the front guard. Both adult poses, props and hands stay intact, and the native and card-scale RGBA composites remain clean on light ivory and dark navy.",
+  "inspectionProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-sta-core-006__art-v4-light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-STA-CORE-006",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

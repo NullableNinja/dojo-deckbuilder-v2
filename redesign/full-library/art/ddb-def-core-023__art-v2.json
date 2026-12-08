@@ -1,0 +1,35 @@
+{
+  "catalogId": "DDB-DEF-CORE-023",
+  "name": "Kick-Jam Doorstop",
+  "version": 2,
+  "artBrief": "Bob plants an ordinary wedge doorstop behind his braced heel and jams Alice's padded low kick at the ankle with a low forearm. A single blank transfer ticket catches beneath the wedge. The doorstop blocks a foot, not a body; no crushing or injury.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Precision edit of the supplied Paper-Fu card Kick-Jam Doorstop. Image 1 is the exact scene to edit. Image 2 is only comparison for the existing Alice and Bob's adult body dimensions, faithful anatomical wrists and hands, approved costume identity, eyes and layered cut-cardstock rendering; never copy its stance or objects. Only correct Bob's one LOW arm by the extended ankle. Make the long broad surface of the bare FOREARM clearly block Alice's ankle at lower shin level. The forearm continues visibly PAST the contact and ends in a relaxed fist clear and to the left of the ankle. No fingers touching or wrapped around the shoe or ankle. Bob's low red sleeve, wrist and hand follow one continuous shape. Keep one plain wedge doorstop flush beside Bob’s heel and one blank notched transfer ticket under the wedge, exact existing guarded upper arms, faces, ordinary training feet and costumes. Remove the wide dark horizontal shading strip connecting the feet. Isolated local contact shadows directly under each shoe or doorstop only; genuine clear alpha space separates all contacts. Keep both full silhouettes. Keep the original tactile cut-and-fold cardstock and lightly grained felt surfaces, muted palette, exact established character face and costume style. Complete scene inside clean true transparent margins in a 4:3 RGBA composition. No scenery, text, graphic label, added decorative ground plane, emission or blur around silhouettes.",
+  "editTarget": "redesign/defenses/art/023-art-v1.png",
+  "references": [
+    "redesign/defenses/art/023-art-v1.png",
+    "redesign/attacks/art/002-art-v1.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-a47c881d-50c2-4217-b35c-ca4124e87b78.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    1,
+    1428,
+    1066
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-023__art-v2.png",
+  "rawSha256": "ff3e9967875df3c800f1d5624a3ec9e6a6460920945b0d64c035950f6aa861e1",
+  "editTargetSha256": "04feea86efebc54aba78ad1ded565879da83e298771ef6cf246c80cbe04f4f29",
+  "createdAt": "2026-12-08T00:54:36.429731+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pending independent visual review"
+}

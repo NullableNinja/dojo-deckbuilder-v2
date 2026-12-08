@@ -1,0 +1,50 @@
+{
+  "catalogId": "DDB-DEF-CORE-044",
+  "name": "Step-Back Revision",
+  "artBrief": "Alice takes one measured backward step outside Bob's padded practice punch while replacing a crumpled blank revision sheet with two clean sheets from a tiny rolling document tray. One clean sheet is already sliding into the bottom slot. Clear backward foot placement.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "version": 2,
+  "file": "ddb-def-core-044__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-b85fc2aa-eea2-4302-a23d-8aa17e25da50.png",
+  "editTarget": "redesign/defenses/art/044-art-v1.png",
+  "editTargetSha256": "162839174ed4bf1574c5fa3d7fc9253bbac17b95e451129d37bf90ed6fb64d36",
+  "references": [
+    "redesign/defenses/art/044-art-v1.png"
+  ],
+  "referenceHashes": {
+    "redesign/defenses/art/044-art-v1.png": "162839174ed4bf1574c5fa3d7fc9253bbac17b95e451129d37bf90ed6fb64d36"
+  },
+  "rawSha256": "ee7a9c628ab4d9ef32e596e351fcff68af22b32a1f4745e08608111f7588267a",
+  "createdAt": "2026-12-08T00:57:31.348628+00:00",
+  "prompt": "Surgical reference-preserving edit to the existing original Paper-Fu card artwork. Authored brief: Alice takes one measured backward step outside Bob's padded practice punch while replacing a crumpled blank revision sheet with two clean sheets from a tiny rolling document tray. One clean sheet is already sliding into the bottom slot. Clear backward foot placement. Correction: Alpha cleanup only: remove the wide dark floor streak under both figures and behind the rolling tray, and the pale haze around small cut-paper movement accents. Preserve the cut-paper accents themselves with crisp edges. Retain small localized contact shadows immediately below each planted shoe or wheel, with entirely transparent air and gaps everywhere else. Do not move the actors, the two new sheets, the lower-slot sheet or the crumpled form. Preserve tactile faceted matte cardstock, muted coloring and approved character identity where present. One fully framed landscape RGBA illustration with true transparent exterior, no hazy or colored wash in empty air, no text, UI or added set.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBoundsAbove8": [
+      40,
+      45,
+      1427,
+      1046
+    ]
+  },
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-044__art-v2-light-dark.png",
+  "proofMethod": "Composite unchanged raw RGBA over ivory and navy before thumbnailing.",
+  "reviewStatus": "Pending independent review",
+  "inspection": "Pass: Independent visual review. The revised alpha removes the continuous gray floor strip. Short independent shadows remain beneath the feet and cart wheels. Alice's backward step, intact padded glove, crumpled sheet and page exchange at the rolling tray read on both themes.",
+  "inspectionProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-044__art-v2-light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-DEF-CORE-044",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

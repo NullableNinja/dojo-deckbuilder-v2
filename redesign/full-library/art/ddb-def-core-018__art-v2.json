@@ -1,0 +1,50 @@
+{
+  "catalogId": "DDB-DEF-CORE-018",
+  "name": "Desktop Forearm Frame",
+  "artBrief": "Bob plants his forearms against the edge of a small heavy office desk, making a rigid frame while Alice tests it with a padded Mid palm. His stance is braced and immovable; a small unused return envelope rests on the desk as the declined counter.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "version": 2,
+  "file": "ddb-def-core-018__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-72976579-dc72-4e72-8d6b-2f1a0b22d7f0.png",
+  "editTarget": "redesign/defenses/art/018-art-v1.png",
+  "editTargetSha256": "2e258c8cd36a53f5a42f4268f510d5c4fb2ea36b04c3abebdad3a4eefdd04a48",
+  "references": [
+    "redesign/defenses/art/018-art-v1.png"
+  ],
+  "referenceHashes": {
+    "redesign/defenses/art/018-art-v1.png": "2e258c8cd36a53f5a42f4268f510d5c4fb2ea36b04c3abebdad3a4eefdd04a48"
+  },
+  "rawSha256": "7a9997c9e8b142350c7b97a0bef15c93421bc24b73bf5daa6e0d105f825da920",
+  "createdAt": "2026-12-08T00:43:33.554809+00:00",
+  "prompt": "Precise edit of the supplied original Paper-Fu card scene. Change only Alice's extended bare palm at the desk contact into a soft padded cream cardstock palm mitt, with a subtle teal cuff neatly wrapping her original wrist. The mitt meets the desk top beside Bob's braced forearms. Keep two arms per adult, exact stances, the two-drawer desk and single unused blank envelope. Preserve the full extent of both feet and leave small transparent margins. Limit any gray contact shading to the soles and four corners of the desk. Preserve all original materials, face identities and angular paper folds, muted rust, ivory, navy and teal. Maintain actual transparent alpha throughout the complete exterior; no fog, halo, tabletop backdrop, words or additional items.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBoundsAbove8": [
+      8,
+      94,
+      1448,
+      1023
+    ]
+  },
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-018__art-v2-light-dark.png",
+  "proofMethod": "Composite unchanged raw RGBA over ivory and navy before thumbnailing.",
+  "reviewStatus": "Pending independent review",
+  "inspection": "Pass: Independent visual review. The far-right crop shows only a faint local contact shadow under Alice’s shoe. The last raw pixel column reaches alpha 17/255 at most. The toe has a visible border and neither background shows a detectable spill through the frame. The native crop confirms an ivory padded mitt joins Alice’s continuous teal forearm at the desk. Bob’s two planted legs and both attached forearms form the brace. Both established figures, the sturdy two-drawer desk and loose envelope are intact. The new padded palm replaces the exposed bare strike at contact. The desktop corners, unused envelope, feet and full cuff fit. Alice’s supported rear foot is close to the edge with the sole readable.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-018-v2__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-018",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

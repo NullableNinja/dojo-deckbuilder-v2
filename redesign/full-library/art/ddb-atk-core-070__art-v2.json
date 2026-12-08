@@ -1,0 +1,50 @@
+{
+  "catalogId": "DDB-ATK-CORE-070",
+  "name": "Raised-Exception Elbow",
+  "artBrief": "Alice raises a precise padded elbow toward Bob's high guard while discarding one bright blank exception slip into a tiny appeals box. Bob holds a little speed-pass token that the raised paper barrier politely blocks; no writing.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "version": 2,
+  "file": "ddb-atk-core-070__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-a332b275-e80a-4f00-a5c1-4b036bffbf8d.png",
+  "editTarget": "redesign/attacks/art/070-art-v1.png",
+  "editTargetSha256": "5a4ee675f64f808a1d35738a6ef245dc6b9ec1d286c68632b6913a19bf1be355",
+  "references": [
+    "redesign/attacks/art/070-art-v1.png"
+  ],
+  "referenceHashes": {
+    "redesign/attacks/art/070-art-v1.png": "5a4ee675f64f808a1d35738a6ef245dc6b9ec1d286c68632b6913a19bf1be355"
+  },
+  "rawSha256": "cb06d3779532011424bf3d25e8eda73cd4f26091a54fa00518a48953e770325e",
+  "createdAt": "2026-12-08T00:28:20.116917+00:00",
+  "prompt": "Precise object and anatomy edit to an existing Paper-Fu card illustration. Alice at left currently has a third arm. Eliminate the raised small fist at her chest and its forearm. Use that same left shoulder and sleeve for the only non-striking arm, bending naturally downward, showing one uninterrupted teal sleeve, exposed forearm and wrist ending at her already visible fingers feeding the blank slip into the box. Her right arm beside Bob remains folded as the existing padded elbow and naturally hides its own hand behind its upper arm. Keep exactly two arms for Alice. Preserve the already correct paper barrier, Bob's guard and his round token. Preserve the existing adult cast identities, poses and whole-scene composition wherever the localized adjustment allows. Retain original angular layered cardstock, restrained grain, paper forms, brass and contact shadows. Show the full existing scene with clear margins on four sides, using authentic transparent RGBA for all exterior negative space. No white or gray halo, added set, text, border, new characters or extra limbs.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBoundsAbove8": [
+      14,
+      19,
+      1437,
+      1073
+    ]
+  },
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-atk-core-070__art-v2-light-dark.png",
+  "proofMethod": "Composite unchanged raw RGBA over ivory and navy before thumbnailing.",
+  "reviewStatus": "Pending independent review",
+  "inspection": "Pass: Independent visual review. Alice has two connected arms: the upper elbow and partly hidden forearm behind the curved paper cue, and the clearly attached lower hand filing one ballot. The extra arm is gone. Bob's guard and token grip connect, and the full prop composition and the exterior alpha pass.",
+  "inspectionProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-atk-core-070__art-v2-light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-ATK-CORE-070",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

@@ -1,0 +1,38 @@
+{
+  "catalogId": "DDB-DEF-CORE-035",
+  "name": "Top-Shelf Rising Block",
+  "version": 2,
+  "artBrief": "Alice raises a firm forearm block against Bob's padded High strike while lifting one blank folder from a low discard tray onto a tiny overhead shelf. The rising block and upward file movement share one clean diagonal. No words or extra shelves.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Reference-preserving Paper-Fu illustration edit for Top-Shelf Rising Block. Image 1 is the exact scene to edit. Image 2 is only comparison for Alice and Bob's approved adult anatomy, accurate costumes, hands and face identity; never copy its stance, objects or composition. Cover Bob's ONE extended raised bare palm, at upper left of the red fighter above Alice's eyes, with a clearly visibly stuffed slate-navy fabric practice glove with layered crease lines and a padded cuff. Keep the high strike and Alice's already raised bare forearm meeting that glove. Bob’s other hand near chest remains a bare closed guard. Keep the original folder, low discard tray, ONLY one overhead shelf, and curved upward file movement. Preserve the tactile cut-cardstock layered construction, subtle felt textures, colors, existing local contact shadows at shoes/objects and hard material corners, approved face scale, iris and white eyes and silhouettes from Image 1. Single standalone full 4:3 composition with absolutely clean genuine alpha in open space. Keep all remaining scene content precisely like the target. No extra characters, floor background, scenery, outline, card frame, lettering, or generated glow.",
+  "editTarget": "redesign/defenses/art/035-art-v1.png",
+  "references": [
+    "redesign/defenses/art/035-art-v1.png",
+    "redesign/attacks/art/002-art-v1.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-f2bba143-e7b7-449f-a339-5579777f4070.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    16,
+    1442,
+    1086
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-035__art-v2.png",
+  "rawSha256": "d7b9e1f8071a612e97496e626b39dd981bd95f92699c33c31837077a9496e658",
+  "editTargetSha256": "f697584758f6588205369b0530f8dbbc401c15ff4eb126d73c05209cf44c918a",
+  "createdAt": "2026-12-08T00:49:06.393973+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. The actual ivory and navy pairs retain clean cutout spaces and local shadowing. Both full figures, floor tray and overhead shelf remain contained. The angled paper cue is distinct from the silhouettes. Native detail shows Bob’s entire raised palm covered by a visibly padded navy glove with a connected cuff. Alice’s blocking fist stays visually separate. The single upper folder shelf and lower file tray retain the intended large-to-small height cue. Ground shadows are limited to the shoes and tray.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-035-v2__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-035",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

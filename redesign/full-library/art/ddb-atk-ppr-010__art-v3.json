@@ -1,0 +1,38 @@
+{
+  "catalogId": "DDB-ATK-PPR-010",
+  "name": "Paper Shredder",
+  "version": 3,
+  "artBrief": "A paper-shredder strike feeds two visibly creased blank sheets into a compact office shredder; a single sharp offcut points toward the dummy.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "prompt": "Precise localized illustration edit for the Paper-Fu card Paper Shredder. Image 1 is the exact artwork to edit. Image 2 is solely comparison for Bob’s approved face and adult proportions and the tactile faceted card-stock style, not a composition or object source. Retain exactly TWO distinct visibly creased rectangular blank sheets partly inserted into the compact shredder's top opening, as pictured. Interior shredded fibres visible through the shredder window are fine. Remove the floating or dangling loose dangling paper-strip clusters around the glove and above the shredder. In their place keep only ONE clearly separate thin sharp pointed ivory paper offcut in the gap immediately above the feed, with the tip aimed diagonally up toward the Dummy's body. Preserve the existing glove and Dummy armor construction. No arrows, extra floating paper scraps or ribbons. Apart from this localized prop treatment, preserve Image 1's figures, identities, natural connected hands, exact poses and outfits, palette, arrangement, lighting, muted cut-cardstock/felt layers, angular material geometry, and local dark contact shadows. No scenery, framing, type, labels, UI, extra figures, or copied props from Image 2. Keep the landscape 4:3 format and clean genuine transparent outer alpha, all subjects and prop edges fully inside with clear outer margins.",
+  "editTarget": "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+  "references": [
+    "redesign/attacks/art/ddb-atk-ppr-010__art-v2.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-4951710b-61af-495c-af32-d0cb1d69ca2e.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    20,
+    4,
+    1426,
+    1068
+  ],
+  "mode": "RGBA",
+  "file": "ddb-atk-ppr-010__art-v3.png",
+  "rawSha256": "cbdbcc80a360c175a0a6f194fb3ab6ac102818e84708afb61c6dde75ab8b2727",
+  "editTargetSha256": "24f74802648a58ee8fe71eb7f36bc0b8caa6bc16de956781b354bf84a9036029",
+  "createdAt": "2026-12-08T00:43:07.417082+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. Two separate creased sheets enter the shredder and a single sharp visible offcut points toward the target. Remaining paper straps are attached at the impact or contained within the shredder. Bob’s arm, pad, attached legs and the complete dummy and prop are clear on both themes.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-010-pair.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-attack-13/results.json#DDB-ATK-PPR-010",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

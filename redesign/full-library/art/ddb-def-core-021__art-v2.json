@@ -1,0 +1,35 @@
+{
+  "catalogId": "DDB-DEF-CORE-021",
+  "name": "Internal-Mail Block",
+  "version": 2,
+  "artBrief": "Bob turns Alice's padded Mid strike inward with a compact forearm block while exchanging a red blank practice form in an outgoing mail tray for a blue-gray guard form in an incoming tray. One small internal-mail cart, two trays, no text.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Precision edit of the supplied Paper-Fu card Internal-Mail Block. Image 1 is the exact scene to edit. Image 2 is only comparison for the existing Alice and Bob's adult body dimensions, faithful anatomical wrists and hands, approved costume identity, eyes and layered cut-cardstock rendering; never copy its stance or objects. Keep the exact forearm block and both actors’ upper silhouettes. At the existing two-tray cart, put one thin blank BRICK RED sheet fully seated and unattended inside the LEFT RED outgoing tray. Bob, on the left wearing the red sleeve, reaches his EXISTING other connected hand across and visibly grips ONE upright blank BLUE-GRAY guard sheet by its left upper edge, lifting it directly out of right TEAL incoming tray. Alice's non-striking hand withdraws into a natural bare guard separate from the sheet so only Bob receives the blue form. Preserve their strike-arm geometry and the checkered style of tapered card folds, all four limbs per actor, existing cart/trays, office props and compact cast silhouettes. No hand gripping the red sheet and no new hands. Shorten broad ground strips into separated very local shoe/wheel contact shadows; actually transparent space between them. Keep the original tactile cut-and-fold cardstock and lightly grained felt surfaces, muted palette, exact established character face and costume style. Complete scene inside clean true transparent margins in a 4:3 RGBA composition. No scenery, text, graphic label, added decorative ground plane, emission or blur around silhouettes.",
+  "editTarget": "redesign/defenses/art/021-art-v1.png",
+  "references": [
+    "redesign/defenses/art/021-art-v1.png",
+    "redesign/attacks/art/002-art-v1.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-fb1d353c-edc8-41dd-a4ce-f7c3ac8b2742.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    0,
+    1438,
+    1086
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-021__art-v2.png",
+  "rawSha256": "74f60738a04bff303a34ebea609ac98d825e2d5fb74e07dc2d8e815200c32d62",
+  "editTargetSha256": "f1cc49a635b0655700cf27c97ecef24404945d6e4f4f298b2e1d4b2c1e6e88b5",
+  "createdAt": "2026-12-08T00:55:42.830637+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pending independent visual review"
+}

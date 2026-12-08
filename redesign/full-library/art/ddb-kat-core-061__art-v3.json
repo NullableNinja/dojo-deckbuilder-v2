@@ -1,0 +1,49 @@
+{
+  "catalogId": "DDB-KAT-CORE-061",
+  "name": "Weapon Familiarization: Appendix B",
+  "artBrief": "Bob studies a tiny blank foldout appendix while cautiously attaching a padded desk-tool handle to his grip. A three-pocket manual holder offers one punch-shaped cue among mismatched folders. Red gi, navy tool, ivory paper, felt depth, soft shadows, no writing.",
+  "artCastIds": [
+    "ILL-BOB"
+  ],
+  "version": 3,
+  "file": "ddb-kat-core-061__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-1457e39d-71b2-46cd-9c84-3a1d86b1c0cf.png",
+  "editTarget": "redesign/katas/art/ddb-kat-core-061__art-v2.png",
+  "editTargetSha256": "8f8215d480b51d2f338447287d2b7aa1fb584cfaaac0129ca4bae4cbc89d50de",
+  "references": [
+    "redesign/katas/art/ddb-kat-core-061__art-v2.png"
+  ],
+  "referenceHashes": {
+    "redesign/katas/art/ddb-kat-core-061__art-v2.png": "8f8215d480b51d2f338447287d2b7aa1fb584cfaaac0129ca4bae4cbc89d50de"
+  },
+  "rawSha256": "2b7f640e00e76e26f5afc0a58c39f589f4d2df0450e3383271f358125c87b90f",
+  "createdAt": "2026-12-08T01:08:42.108209+00:00",
+  "prompt": "Targeted edit of the provided exact original Paper-Fu artwork. Edit only the rust-colored middle pocket cue. Replace its round punched hole with one small legible stylized side-view folded-cardstock fist/punch emblem in ivory relief or negative cut, clear at card size, with no words, letters, arrows or extra badge. Keep the pocket count exactly three with the other two teal folders untouched. Keep Bob's original blank folded appendix, his same padded handle grip and face, proportions, clothes and feet. Keep clean transparency and clear margins. Keep established adult paper cast, angular muted tactile cardstock with layered paper folds and shape contact, no change in style, no words or backdrop. One self-contained landscape transparent RGBA. Empty exterior and paper-separation gaps are truly clear, with no haze, checker or scenic floor.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBoundsAbove8": [
+      244,
+      2,
+      1225,
+      1080
+    ]
+  },
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-kat-core-061__art-v3-light-dark.png",
+  "proofMethod": "Composite unchanged raw RGBA over ivory and navy before thumbnailing.",
+  "reviewStatus": "Pending independent review",
+  "inspection": "Pass: Independent visual review. The middle rust tab now carries an unmistakable raised ivory folded-paper fist, between two teal cues and without any words. Bob's held work sheet, office tool, both grips and complete silhouette read on ivory and navy. The upper physical hair edge has 4 native pixels of clearance and can be contained with padding.",
+  "inspectionProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-kat-core-061__art-v3-light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-KAT-CORE-061",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

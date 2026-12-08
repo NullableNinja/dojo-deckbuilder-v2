@@ -1,6 +1,6 @@
 {
   "reviewer": "Independent artwork reviewer",
-  "reviewedAt": "2026-12-08T00:39:14.853387+00:00",
+  "reviewedAt": "2026-12-08T00:58:47.192448+00:00",
   "scope": "Selected artwork entries pending at the recovery handoff. This report applies only to the exact PNG hashes below.",
   "method": "Compared the authored card briefs, checked exact SHA-256 for raw and saved proofs, then reviewed light and dark actual-RGBA composites at card scale and native details.",
   "results": [
@@ -648,7 +648,7 @@
       "criteria": {
         "visual": {
           "result": "pass",
-          "finding": "She ducks left below the padded High glove and guides two distinct outlined blank forms into the bottom slot framed by two upright folders. The folded dialog geometry and both figures are complete at card scale."
+          "finding": "She ducks left below the padded High glove and guides two distinct outlined blank forms into the bottom slot framed by two upright folders. The paper folds and both figures are complete at card scale."
         }
       }
     },
@@ -709,6 +709,766 @@
         "visual": {
           "result": "pass",
           "finding": "A folded paper wing clearly meets one High padded glove, while Bob holds a single separate purchase slip with a physical stapler coupon. Both hands and the wing shape read at card scale and remain complete."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-002",
+      "name": "Exit Interview",
+      "file": "redesign/katas/art/exit-interview-review-v1.png",
+      "version": 1,
+      "rawSha256": "df1351d64c475a225e369c49fb76e7d60c23201cc55731612111667a6813b812",
+      "jobSource": "redesign/katas/art/exit-interview-review-v1.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-002--df1351d64c47-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-002--df1351d64c47-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "Bob bows formally with a severance envelope and discrete Focus disks in his attached palm. The worn blank form enters a bounded shredder with no other character or frame."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-004",
+      "name": "Capital Expenditure Hearing",
+      "file": "redesign/katas/art/ddb-kat-core-004__art-v2.png",
+      "version": 2,
+      "rawSha256": "9391dd3197a4c4e987b9d8c6d9487db0481545f0bde80620d1693fe5be23ba1b",
+      "jobSource": "redesign/katas/art/ddb-kat-core-004__art-v2.png",
+      "visuallyInspected": true,
+      "result": "hold",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-004--9391dd3197a4-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-004--9391dd3197a4-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "Deferred red Attack folder and one rejected permit are clear. The long connected floor shadow runs from Bob's left shoe to the envelope and continues beneath the opposing chairs; confine it to true contact shadows."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-008",
+      "name": "Syncopated Paper Jam",
+      "file": "redesign/katas/art/ddb-kat-core-008__art-v2.png",
+      "version": 2,
+      "rawSha256": "dd814fb20a91d775249c08b30a0613aa7bdabd39604645a9b6d83458a88dde39",
+      "jobSource": "redesign/katas/art/ddb-kat-core-008__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-008--dd814fb20a91-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-008--dd814fb20a91-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "Bob's high and low contacts clearly land on the same dummy at distinct levels. Three fresh sheets emerge from the printer and one worn sheet rests in the separate out-tray."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-010",
+      "name": "Desktop Spring Cleaning",
+      "file": "redesign/katas/art/ddb-kat-core-010__art-v2.png",
+      "version": 2,
+      "rawSha256": "22ddb4d8d9f23a8ee9f0dd2948bbdaf5c5f3438496a2236aaec6094f696a3d27",
+      "jobSource": "redesign/katas/art/ddb-kat-core-010__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-010--22ddb4d8d9f2-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-010--22ddb4d8d9f2-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The brush moves one crumpled Junk sheet toward the shredder. Two ivory sheets and the separate dark ink bead on the moving swatch remain cleanly distinguished."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-012",
+      "name": "Two-Item Shopping Pilgrimage",
+      "file": "redesign/katas/art/ddb-kat-core-012__art-v1.png",
+      "version": 1,
+      "rawSha256": "88876974ccc0d70f194cd8362bd508c90511bf1737dda09fb20a49d47e1a32fb",
+      "jobSource": "redesign/katas/art/ddb-kat-core-012__art-v1.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-012--88876974ccc0-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-012--88876974ccc0-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The two different displayed folders and two carried packets lead visually to the two upright ivory cards in their tray. Route slip fragments remain clearly separate from those cards."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-015",
+      "name": "Upwardly Mobile Swallow",
+      "file": "redesign/katas/art/ddb-kat-core-015__art-v1.png",
+      "version": 1,
+      "rawSha256": "818139552175c86b4a6eb75b309baef57d44368cdd4941474ccd168360173145",
+      "jobSource": "redesign/katas/art/ddb-kat-core-015__art-v1.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-015--818139552175-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-015--818139552175-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The upper dummy contact, folded swallow poised over the steps and two fresh sheets in the lower tray all remain explicit. The cast retains its consistent fit and materials."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-017",
+      "name": "Read the Exploded Diagram",
+      "file": "redesign/katas/art/ddb-kat-core-017__art-v1.png",
+      "version": 1,
+      "rawSha256": "37d2d3245d7fc9489f57a7f922f8e5742badf2f2711c2197d217edb2a0abc4e9",
+      "jobSource": "redesign/katas/art/ddb-kat-core-017__art-v1.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-017--37d2d3245d7f-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-017--37d2d3245d7f-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "Two diagram pages show only construction illustrations. The intact hanging dark padded tool and separate unbroken measuring tool in the tray remain individually visible, along with natural grips."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-022",
+      "name": "Form 27B: Replace the Problem",
+      "file": "redesign/katas/art/ddb-kat-core-022__art-v1.png",
+      "version": 1,
+      "rawSha256": "79cda17b24de94045275d3b577babec88a329b4b04862680e5391a67ea43306a",
+      "jobSource": "redesign/katas/art/ddb-kat-core-022__art-v1.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-022--79cda17b24de-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-022--79cda17b24de-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The original rust stapler sits in one open trap chamber while a different teal folder rises on the folded spring. The separate approval folder and mechanical lever are readable."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-024",
+      "name": "Apology With Attachments",
+      "file": "redesign/katas/art/ddb-kat-core-024__art-v1.png",
+      "version": 1,
+      "rawSha256": "2e1fee002601ae318d2cba93d6bc1deb9c67db221f487f6668dda2733ed626e2",
+      "jobSource": "redesign/katas/art/ddb-kat-core-024__art-v1.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-024--2e1fee002601-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-024--2e1fee002601-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "One visibly crumpled attachment pinched in a connected hand sits apart from the clean replacements, red folder tray and held apology packet."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-027",
+      "name": "Peaceful Retirement of the Fist",
+      "file": "redesign/katas/art/ddb-kat-core-027__art-v2.png",
+      "version": 2,
+      "rawSha256": "1e905f550c57e63ee5f97613f0383a49202e8610216521f599e34a7f8c1859fb",
+      "jobSource": "redesign/katas/art/ddb-kat-core-027__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-027--1e905f550c57-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-027--1e905f550c57-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "One rust Attack card enters the shredder; three fresh lesson sheets stand together in their tray, and two curled paper-edge tabs clear into their own small bin."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-031",
+      "name": "Bad-Habit Buyback Scheme",
+      "file": "redesign/katas/art/ddb-kat-core-031__art-v2.png",
+      "version": 2,
+      "rawSha256": "22dedb6700c0bea4bcfe5eb0635a96bb1ae8895fe8b0c6fc9fc20662a7bae101",
+      "jobSource": "redesign/katas/art/ddb-kat-core-031__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-031--22dedb6700c0-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-031--22dedb6700c0-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "A single crumpled form goes to the shredder while one current page goes under the middle stack and two clean sheets occupy their own output tray. The tabletop is part of the authored props."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-032",
+      "name": "Look Up, File Down",
+      "file": "redesign/katas/art/ddb-kat-core-032__art-v2.png",
+      "version": 2,
+      "rawSha256": "598860ee821c899d24985641b3aedf274eaca4ff3b85bcb797a3f69416df8bfe",
+      "jobSource": "redesign/katas/art/ddb-kat-core-032__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-032--598860ee821c-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-032--598860ee821c-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "Alice lifts one folder and Bob visibly follows with one raised shield, revealing the low seam on his shin armor. Two clean sheets remain visible in a separate tray."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-036",
+      "name": "Mall Demonstration Waiver",
+      "file": "redesign/katas/art/ddb-kat-core-036__art-v2.png",
+      "version": 2,
+      "rawSha256": "aab7b9ea471c16499b64bd0bca01b206beb20d1b3f1018c5df11eaef1b575eb9",
+      "jobSource": "redesign/katas/art/ddb-kat-core-036__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-036--aab7b9ea471c-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-036--aab7b9ea471c-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The three distinct illustrated props are a mitt sheet, shield sheet and rolled lesson. Two new clean pages separate from the one diagonally marked rejected permit."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-038",
+      "name": "Mirror the Overflowing Inbox",
+      "file": "redesign/katas/art/ddb-kat-core-038__art-v2.png",
+      "version": 2,
+      "rawSha256": "fc9bd1f4c6fb66814c0ac70c0062b1378fe68f66b3e50de246fcf05718808ac2",
+      "jobSource": "redesign/katas/art/ddb-kat-core-038__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-038--fc9bd1f4c6fb-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-038--fc9bd1f4c6fb-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The framed mirror shows Bob and a crowded tray, set against Alice's lower-filled tray. Three loose sheets of visibly different outline bridge the gap."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-039",
+      "name": "Morning-Shift Waste Sorting",
+      "file": "redesign/katas/art/ddb-kat-core-039__art-v2.png",
+      "version": 2,
+      "rawSha256": "39b772e02bb6aade159338694fbd39efccb0d44d4f881c0aa29a2ea740f14ffd",
+      "jobSource": "redesign/katas/art/ddb-kat-core-039__art-v2.png",
+      "visuallyInspected": true,
+      "result": "hold",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-039--39b772e02bb6-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-039--39b772e02bb6-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "The one brass disk and two clean sheets are clear. The dark bead sits on the shared sorting tray beside the clean stack, with no distinct opposing paper target. Direct the ink bead away from the clean sheets toward a separate visible target so the alternate Ink Blot plays correctly."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-042",
+      "name": "One More Time From the Top",
+      "file": "redesign/katas/art/ddb-kat-core-042__art-v2.png",
+      "version": 2,
+      "rawSha256": "97004ccb2fb0088333d291daa96889948f9cd6badd0f52258cbc1310375dc5a0",
+      "jobSource": "redesign/katas/art/ddb-kat-core-042__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-042--97004ccb2fb0-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-042--97004ccb2fb0-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The upright pad and rehearsal music stand give distinct visual meaning to the conductor pose. The larger tool folder slides visibly below the tall stack and the out-tray remains separate."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-046",
+      "name": "Provisional Equipment Seminar",
+      "file": "redesign/katas/art/ddb-kat-core-046__art-v2.png",
+      "version": 2,
+      "rawSha256": "8d37ccbc1bc2d1002559069bd4a72aaaf79b6a166daa3e6627d9c3c3e929fe02",
+      "jobSource": "redesign/katas/art/ddb-kat-core-046__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-046--8d37ccbc1bc2-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-046--8d37ccbc1bc2-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "One attached box sits visibly on the paper headband and two clean sheets float independently above Bob's open palms. The silhouette is clear and contains no extra seminar cast or props."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-047",
+      "name": "Recovery Stance: Desk Duty",
+      "file": "redesign/katas/art/ddb-kat-core-047__art-v2.png",
+      "version": 2,
+      "rawSha256": "cf911481384612180013ae1b7cb7f4d9121096946c0c94db5a56c13b99c9ab20",
+      "jobSource": "redesign/katas/art/ddb-kat-core-047__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-047--cf9114813846-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-047--cf9114813846-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "Bob rests in the complete rolling chair with the single blank sheet on a nearby cushion and the out-of-reach dark red padded glove hanging separately."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-049",
+      "name": "Saifa: Unpick the Binder",
+      "file": "redesign/katas/art/ddb-kat-core-049__art-v2.png",
+      "version": 2,
+      "rawSha256": "72ecc3a457b898a54297ed8006cb78a39e006a7040758364ed83db85f023d750",
+      "jobSource": "redesign/katas/art/ddb-kat-core-049__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-049--72ecc3a457b8-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-049--72ecc3a457b8-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The opened brass ring in Bob's pinched hand unfastens one hanging chest panel. The other folds, lower clip, tray, paper cue and limbless dummy remain distinct."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-052",
+      "name": "Second-Cup Centering",
+      "file": "redesign/katas/art/ddb-kat-core-052__art-v2.png",
+      "version": 2,
+      "rawSha256": "158ff31f87525502cd85f9bf86ef27826f387965da03826f07dde3907cabf1f7",
+      "jobSource": "redesign/katas/art/ddb-kat-core-052__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-052--158ff31f8752-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-052--158ff31f8752-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "Two clean paper curls from the first mug and a separate discard sheet intercepting one warm spill are easy to distinguish. Both mugs have believable handle grips and the separate target remains empty."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-054",
+      "name": "Seisan: Count the Bruises",
+      "file": "redesign/katas/art/ddb-kat-core-054__art-v2.png",
+      "version": 2,
+      "rawSha256": "0bd97a471800c6a6ba4c318b4cbd5fd8eb717731e27fca377d20aad7146a16d3",
+      "jobSource": "redesign/katas/art/ddb-kat-core-054__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-054--0bd97a471800-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-054--0bd97a471800-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The paper action is counting dents on protective felt pads with a tiny abacus. Two distinct lesson sheets curl out of the sleeve, and there is no bodily injury."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-059",
+      "name": "Three-Receipt Rhythm",
+      "file": "redesign/katas/art/ddb-kat-core-059__art-v2.png",
+      "version": 2,
+      "rawSha256": "a6f0b84f597f8e028590b91bcb7a88a1f8efd6cb4a952512003d11e310db284e",
+      "jobSource": "redesign/katas/art/ddb-kat-core-059__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-059--a6f0b84f597f-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-059--a6f0b84f597f-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The supported printer has exactly three blank strips at separate lengths. Rolled drill, padded fist and clipped crumpled wrapper remain distinct and use the established layered style."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-061",
+      "name": "Weapon Familiarization: Appendix B",
+      "file": "redesign/katas/art/ddb-kat-core-061__art-v2.png",
+      "version": 2,
+      "rawSha256": "8f8215d480b51d2f338447287d2b7aa1fb584cfaaac0129ca4bae4cbc89d50de",
+      "jobSource": "redesign/katas/art/ddb-kat-core-061__art-v2.png",
+      "visuallyInspected": true,
+      "result": "hold",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-061--8f8215d480b5-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-CORE-061--8f8215d480b5-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "The foldout pages and gripped tool are consistent. The center rust cue is a plain punched-hole tag; it lacks the distinct punch/Attack mark required among the three pocketed forms. Keep the tool and papers and make only the chosen cue legible."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-003",
+      "name": "Carpet Shuffle",
+      "file": "redesign/katas/art/ddb-kat-ppr-003__art-v2.png",
+      "version": 2,
+      "rawSha256": "7eba5e0a4bc068c8cb73f41d1846e0f64f40f87c29750e94b4d45c0defbec6de",
+      "jobSource": "redesign/katas/art/ddb-kat-ppr-003__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-PPR-003--7eba5e0a4bc0-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-KAT-PPR-003--7eba5e0a4bc0-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "Socked footwork, the dry raised pad and separate glossy puddle read clearly. Two new sheets and one filed sheet stay in distinct trays, with the authored narrow felt carpet kept as its own physical object."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-002",
+      "name": "Basic Body Kick",
+      "file": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
+      "version": 2,
+      "rawSha256": "23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
+      "jobSource": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-STA-CORE-002--23052cafcdd4-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-STA-CORE-002--23052cafcdd4-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "Bob's connected Mid kick strikes the framed folder pad held at Alice's waist. Her other hand opens at upper level so the silhouette and authored follow-up opening stay clear."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-006",
+      "name": "Center Guard",
+      "file": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
+      "version": 3,
+      "rawSha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
+      "jobSource": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
+      "visuallyInspected": true,
+      "result": "hold",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-STA-CORE-006--16936bc163ea-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-STA-CORE-006--16936bc163ea-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "The folded rear reserve panel is visible and both figures' arms are connected. Bob presses a bare palm into the centerline guard, so the specifically authored padded palm is missing. A later corrected version can resolve this without changing the guard."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-007",
+      "name": "Cover Up",
+      "file": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
+      "version": 2,
+      "rawSha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
+      "jobSource": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-STA-CORE-007--510786ecb2ab-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-STA-CORE-007--510786ecb2ab-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "One ordinary connected hand lifts the flap while the other legitimately supports the cover. A single blank card is visible behind the fold and the hidden lower body is naturally occluded by the tote."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-008",
+      "name": "Footwork Drill",
+      "file": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
+      "version": 3,
+      "rawSha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
+      "jobSource": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-STA-CORE-008--ae26fb774d42-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-STA-CORE-008--ae26fb774d42-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "One foot is set on a clearly bounded raised tile and a single blank folded dispatch form flutters beside her sash. The other figure stands separately in his ready guard."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-009",
+      "name": "High Guard",
+      "file": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
+      "version": 3,
+      "rawSha256": "da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
+      "jobSource": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-STA-CORE-009--da7c09a77c7d-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-STA-CORE-009--da7c09a77c7d-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The blue-gray folder held over Bob's head meets Alice's secured padded forearm directly. The catching corner, distinct folds and both figures stay complete on the clear exterior."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-STA-CORE-010",
+      "name": "Low Guard",
+      "file": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
+      "version": 3,
+      "rawSha256": "b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
+      "jobSource": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-STA-CORE-010--b34477fd543a-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-STA-CORE-010--b34477fd543a-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "Bob's shin-level pad has a visibly attached grip and intercepts a controlled low kick. Exactly one crumpled paper and one fresh blank card stay separately staged in the red and teal trays."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-046",
+      "name": "Palm-Up Paperwork",
+      "file": "redesign/defenses/art/046-art-v1.png",
+      "version": 1,
+      "rawSha256": "549b694a284f0df22b5a7408de1c9ff03b47fc68efea1f17c21b456c8eaa9122",
+      "jobSource": "redesign/defenses/art/046-art-v1.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-046--549b694a284f-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-046--549b694a284f-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The connected palm-up interception, green folded form and separate sealed reservation envelope are clear. Bob's padded Mid mitt and both silhouettes are intact on ivory and navy. The darker grounding remains concentrated at the shoes and envelope."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-047",
+      "name": "Stand-Up Reassessment",
+      "file": "redesign/defenses/art/047-art-v1.png",
+      "version": 1,
+      "rawSha256": "4b050ad09331eccdfb6a41d791be7bf4dfe88c2d51d4125e969785142b2539af",
+      "jobSource": "redesign/defenses/art/047-art-v1.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-047--4b050ad09331-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-047--4b050ad09331-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "One hand braces the stand-up on the stool and one leg shields against the padded training shoe. The continuous sleeve form and the separate falling sheet into the bin remain distinguishable. The two fighters, contact shadows and props stay readable on both themes."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-048",
+      "name": "Department of No, You",
+      "file": "redesign/defenses/art/048-art-v1.png",
+      "version": 1,
+      "rawSha256": "ae25ce2d2a41b8f06002f429b3860def00869dda4b9e36ea01e253de79d26eae",
+      "jobSource": "redesign/defenses/art/048-art-v1.png",
+      "visuallyInspected": true,
+      "result": "hold",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-048--ae25ce2d2a41-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-048--ae25ce2d2a41-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "Irregular white matte flecks visibly glow on navy immediately above the routing form's upper-right corner, above Alice's wrist/cuff and near the paper action accents. The grip, routing form and returned red emblem are clear. A superseding exact-hash v2 is reviewed separately."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-049",
+      "name": "Two-Handrail Tuck",
+      "file": "redesign/defenses/art/049-art-v1.png",
+      "version": 1,
+      "rawSha256": "d2f9c3d6ef6ba6b85fbc9301cff628f8f3cd17f75d0bdce534cb8139734f018d",
+      "jobSource": "redesign/defenses/art/049-art-v1.png",
+      "visuallyInspected": true,
+      "result": "hold",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-049--d2f9c3d6ef6b-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-049--d2f9c3d6ef6b-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "At card scale and native size, a diagonal smoky ground stripe visibly bridges Alice's shoes across transparent space on ivory. Keep short independent contact shadows. Both rail grips, both fixtures, ruler and padded glove are distinct. The outer rail base has only 3 native pixels above the meaningful-alpha margin and will also benefit from containment."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-050",
+      "name": "Witness-Protection Posture",
+      "file": "redesign/defenses/art/050-art-v1.png",
+      "version": 1,
+      "rawSha256": "81bd57a08d5ed65a1fdea2e9b867ee0fcf7349c3b349759605d1ef0141f8a8ba",
+      "jobSource": "redesign/defenses/art/050-art-v1.png",
+      "visuallyInspected": true,
+      "result": "hold",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-050--81bd57a08d5e-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-CORE-050--81bd57a08d5e-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "Visible horizontal ground bands link Alice's shoe, the tall privacy folder, low witness panel and Bob's standing shoe across open gaps. Keep grounding short and separated. The folder impact and single faceless witness read clearly."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-001",
+      "name": "Pinning Stance",
+      "file": "redesign/defenses/art/p001-art-v1.png",
+      "version": 1,
+      "rawSha256": "d3be8d9c20c4bf44064acf77f93d7009f3d52be5eeb1164b0622b9d6c3407c99",
+      "jobSource": "redesign/defenses/art/p001-art-v1.png",
+      "visuallyInspected": true,
+      "result": "hold",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-PPR-001--d3be8d9c20c4-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-PPR-001--d3be8d9c20c4-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "A connected gray floor strip spans the desk and both actors. Bob's near-frontal open guard shows a thumb and three full fingers with no fourth finger visible at the unobstructed outside edge. The stapled paper cuff and blank strip are clearly distinct from the skin."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-002",
+      "name": "File in Triplicate",
+      "file": "redesign/defenses/art/p002-art-v2.png",
+      "version": 2,
+      "rawSha256": "7d9e56a406bd9e1fc2d2d18b1e5b8e6006b32e47b59f2b93e61800dd8b75daed",
+      "jobSource": "redesign/defenses/art/p002-art-v2.png",
+      "visuallyInspected": true,
+      "result": "hold",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-PPR-002--7d9e56a406bd-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-PPR-002--7d9e56a406bd-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "hold",
+          "finding": "The blue-gray reserve pocket contains three distinct outlined translucent sheets at native size: a held elevated copy, a separate left-swept middle sheet, and the front tabbed sheet. The brief requires two reserve copies alongside the one solid ivory blocker. Preserve the pale paper count cue and the glove."
+        }
+      }
+    },
+    {
+      "catalogId": "DDB-DEF-PPR-003",
+      "name": "Carbon Copy",
+      "file": "redesign/defenses/art/p003-art-v2.png",
+      "version": 2,
+      "rawSha256": "25b61e02600a73fa4d75b114ff77e46dac538eebb55072bd775d4e88c3e09803",
+      "jobSource": "redesign/defenses/art/p003-art-v2.png",
+      "visuallyInspected": true,
+      "result": "pass",
+      "proofs": {
+        "light": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-PPR-003--25b61e02600a-light.png",
+        "dark": "redesign/art-production/reviews/recovery-card-art-09/proofs/DDB-DEF-PPR-003--25b61e02600a-dark.png"
+      },
+      "criteria": {
+        "visual": {
+          "result": "pass",
+          "finding": "The carbon sheet receives the padded Mid mitt while Alice holds one green dog-eared copy and a second visibly matching copy enters the lower slot. All hands, furniture and soles have readable silhouettes and restrained contact grounding on both themes."
         }
       }
     }

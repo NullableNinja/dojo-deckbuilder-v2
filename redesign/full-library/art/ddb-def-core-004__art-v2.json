@@ -1,0 +1,46 @@
+{
+  "catalogId": "DDB-DEF-CORE-004",
+  "name": "Bob and Weave",
+  "artBrief": "Bob ducks deeply beneath Alice's padded straight punch while weaving his shoulders between two loops of ordinary office telephone cord. Bob stays one intact person; a tiny desk telephone rests safely on the floor. The overhead punch misses cleanly.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "version": 2,
+  "file": "ddb-def-core-004__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-8b137e15-0672-4fd6-8523-7ef440ad1e1d.png",
+  "editTarget": "redesign/defenses/art/004-art-v1.png",
+  "editTargetSha256": "7a01946a593db6ae60c353627ea46f723af5943d965d66e76c432535c65d29f3",
+  "references": [
+    "redesign/defenses/art/004-art-v1.png"
+  ],
+  "referenceHashes": {
+    "redesign/defenses/art/004-art-v1.png": "7a01946a593db6ae60c353627ea46f723af5943d965d66e76c432535c65d29f3"
+  },
+  "rawSha256": "0c5577ac2983c07749a1241dc0d0d4d5b44d7238b8c5dd0f24b4bdf83240b02d",
+  "createdAt": "2026-12-08T00:28:21.690370+00:00",
+  "prompt": "Precise object and anatomy edit to an existing Paper-Fu card illustration. Replace just Alice's bare extended fist (above Bob's hair) with one clearly padded slate-blue oval cardstock practice glove. Leave her same wrist, forearm and sleeve connected and keep her other hand, Bob's expression and crouch, both original coils and the small desk phone intact. Make the matte glove visibly padded, with a simple folded-paper seam; the glove must not obscure either face. Preserve the existing adult cast identities, poses and whole-scene composition wherever the localized adjustment allows. Retain original angular layered cardstock, restrained grain, paper forms, brass and contact shadows. Show the full existing scene with clear margins on four sides, using authentic transparent RGBA for all exterior negative space. No white or gray halo, added set, text, border, new characters or extra limbs.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBoundsAbove8": [
+      9,
+      8,
+      1435,
+      1072
+    ]
+  },
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-004__art-v2-light-dark.png",
+  "proofMethod": "Composite unchanged raw RGBA over ivory and navy before thumbnailing.",
+  "reviewStatus": "Pending independent review"
+}

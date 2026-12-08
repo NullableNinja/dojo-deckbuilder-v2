@@ -1,0 +1,95 @@
+{
+  "method": "Independent native and card-scale inspection of exact RGBA over ivory and navy. The producer and reviewer were separate.",
+  "results": [
+    {
+      "catalogId": "DDB-ATK-CORE-067",
+      "file": "redesign/full-library/art/ddb-atk-core-067__art-v3.png",
+      "rawSha256": "a8966dcafc9b51066ac1b8adf7cef014681a55bddbf7f32a5b23a75ee130890f",
+      "proofs": {
+        "light": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-CORE-067-light.png",
+        "dark": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-CORE-067-dark.png",
+        "pair": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-CORE-067-pair.png"
+      },
+      "visuallyInspected": true,
+      "result": "pass",
+      "findings": [
+        "One ivory corner turns under Bob’s shoe, the other panel remains fixed and a clearly separate curled translucent seal reads against both themes. Both feet, the hands, the full dummy and its weighted stand are intact and isolated."
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-002",
+      "file": "redesign/full-library/art/ddb-atk-ppr-002__art-v3.png",
+      "rawSha256": "b6ffcf9843ef0b7c0936e8e0286ec5b22966662039335d72ff87c55b020708d4",
+      "proofs": {
+        "light": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-002-light.png",
+        "dark": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-002-dark.png",
+        "pair": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-002-pair.png"
+      },
+      "visuallyInspected": true,
+      "result": "hold",
+      "findings": [
+        "The clear collar is now recognizable around the support above the base. The blue spill still extends over a large area between Bob’s foot and the post. A separate dark ground strip visibly bridges his planted foot to the receipt on ivory and navy. Shrink the remaining spill at the receipt and separate the small physical contact shadows."
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-004",
+      "file": "redesign/full-library/art/ddb-atk-ppr-004__art-v2.png",
+      "rawSha256": "be6aa8dc3b0750589f541b51678766960f81ae694c42e74309324c9d1fadebd3",
+      "proofs": {
+        "light": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-004-light.png",
+        "dark": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-004-dark.png",
+        "pair": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-004-pair.png"
+      },
+      "visuallyInspected": true,
+      "result": "hold",
+      "findings": [
+        "One flat blank slip and one crumpled blocked form now read as distinct contents in the tray. The old source left a broadly connected dark floor shadow under Bob and into the tray, and another diffuse stretch under Alice. Clear the negative space between these contact points while preserving the paper cues."
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-010",
+      "file": "redesign/full-library/art/ddb-atk-ppr-010__art-v3.png",
+      "rawSha256": "cbdbcc80a360c175a0a6f194fb3ab6ac102818e84708afb61c6dde75ab8b2727",
+      "proofs": {
+        "light": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-010-light.png",
+        "dark": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-010-dark.png",
+        "pair": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-010-pair.png"
+      },
+      "visuallyInspected": true,
+      "result": "pass",
+      "findings": [
+        "Two separate creased sheets enter the shredder and a single sharp visible offcut points toward the target. Remaining paper straps are attached at the impact or contained within the shredder. Bob’s arm, pad, attached legs and the complete dummy and prop are clear on both themes."
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-002",
+      "file": "redesign/full-library/art/ddb-atk-ppr-002__art-v4.png",
+      "rawSha256": "e3587f8998de7e648d6f41227ec3acfb71f3983fae103aaf0eae4e3cdfceb91c",
+      "proofs": {
+        "light": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-002-v4-light.png",
+        "dark": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-002-v4-dark.png",
+        "pair": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-002-v4-pair.png"
+      },
+      "result": "pass",
+      "visuallyInspected": true,
+      "findings": [
+        "The clearly defined post collar remains. The receipt carries one localized blue wet patch along its edge. Both themes show clear negative space at the planted shoe, cabinet and base, and the cooler edge is complete."
+      ]
+    },
+    {
+      "catalogId": "DDB-ATK-PPR-004",
+      "file": "redesign/full-library/art/ddb-atk-ppr-004__art-v3.png",
+      "rawSha256": "a6e625186f6fed4ab0a4bbb122f9d7bd882567697893838c35b6f43774904c17",
+      "proofs": {
+        "light": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-004-v3-light.png",
+        "dark": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-004-v3-dark.png",
+        "pair": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-004-v3-pair.png"
+      },
+      "result": "pass",
+      "visuallyInspected": true,
+      "findings": [
+        "Both previously joined floor streaks are gone on actual ivory and navy. Two distinct tray contents remain, one crumpled blocked sheet and one blank rejection slip, with the attached hands and press on the front envelope still visible."
+      ]
+    }
+  ]
+}

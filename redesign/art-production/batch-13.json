@@ -1,0 +1,282 @@
+[
+  {
+    "catalogId": "DDB-ATK-CORE-067",
+    "file": "ddb-atk-core-067__art-v3.png",
+    "rawSha256AtReview": "a8966dcafc9b51066ac1b8adf7cef014681a55bddbf7f32a5b23a75ee130890f",
+    "inspection": "Pass: Independent visual review. One ivory corner turns under Bob’s shoe, the other panel remains fixed and a clearly separate curled translucent seal reads against both themes. Both feet, the hands, the full dummy and its weighted stand are intact and isolated.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-CORE-067-pair.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-attack-13/results.json#DDB-ATK-CORE-067"
+  },
+  {
+    "catalogId": "DDB-ATK-CORE-070",
+    "file": "ddb-atk-core-070__art-v2.png",
+    "rawSha256AtReview": "cb06d3779532011424bf3d25e8eda73cd4f26091a54fa00518a48953e770325e",
+    "inspection": "Pass: Independent visual review. Alice has two connected arms: the upper elbow and partly hidden forearm behind the curved paper cue, and the clearly attached lower hand filing one ballot. The extra arm is gone. Bob's guard and token grip connect, and the full prop composition and the exterior alpha pass.",
+    "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-atk-core-070__art-v2-light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-ATK-CORE-070"
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-002",
+    "file": "ddb-atk-ppr-002__art-v4.png",
+    "rawSha256AtReview": "e3587f8998de7e648d6f41227ec3acfb71f3983fae103aaf0eae4e3cdfceb91c",
+    "inspection": "Pass: Independent visual review. The clearly defined post collar remains. The receipt carries one localized blue wet patch along its edge. Both themes show clear negative space at the planted shoe, cabinet and base, and the cooler edge is complete.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-002-v4-pair.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-attack-13/results.json#DDB-ATK-PPR-002"
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-004",
+    "file": "ddb-atk-ppr-004__art-v3.png",
+    "rawSha256AtReview": "a6e625186f6fed4ab0a4bbb122f9d7bd882567697893838c35b6f43774904c17",
+    "inspection": "Pass: Independent visual review. Both previously joined floor streaks are gone on actual ivory and navy. Two distinct tray contents remain, one crumpled blocked sheet and one blank rejection slip, with the attached hands and press on the front envelope still visible.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-004-v3-pair.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-attack-13/results.json#DDB-ATK-PPR-004"
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-010",
+    "file": "ddb-atk-ppr-010__art-v3.png",
+    "rawSha256AtReview": "cbdbcc80a360c175a0a6f194fb3ab6ac102818e84708afb61c6dde75ab8b2727",
+    "inspection": "Pass: Independent visual review. Two separate creased sheets enter the shredder and a single sharp visible offcut points toward the target. Remaining paper straps are attached at the impact or contained within the shredder. Bob’s arm, pad, attached legs and the complete dummy and prop are clear on both themes.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-010-pair.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-attack-13/results.json#DDB-ATK-PPR-010"
+  },
+  {
+    "catalogId": "DDB-ATK-PPR-012",
+    "file": "ddb-atk-ppr-012__art-v3.png",
+    "rawSha256AtReview": "afd2ff8178cf4528d8e19ab9d0ab4c9bcaf90eed1fbe679bd0a5b2ee4885a8d9",
+    "inspection": "Pass: Independent visual review. The raised ink-guard palm now has a separate thumb and four legible finger folds at native size. Bob keeps one grounded leg and one connected kick, the blue sheet contacts his cuff, and the crumpled form arcs into the green recycle tray. The object shadows are separated and the cutout reads on ivory and navy.",
+    "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-atk-ppr-012__art-v3-light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-ATK-PPR-012"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-001",
+    "file": "ddb-def-core-001__art-v2.png",
+    "rawSha256AtReview": "ac0c888c49c076ac16d6dfb333779f142636216458453c8de0e1ac29cac3fb35",
+    "inspection": "Pass: Independent visual review. The actual ivory and navy pairs retain clean cutout spaces and local shadowing. Both figures now have complete lower legs and four shoes with a clear native border. Alice’s trousers retain their outside fold silhouette. Alice’s connected padded arm buckles the front receipt. Both of Bob’s hands remain attached and stabilize the stack. The two reserve sheets remain staggered behind the front form. Its graphics are wordless ruled marks.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-001-v2__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-001"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-002",
+    "file": "ddb-def-core-002__art-v2.png",
+    "rawSha256AtReview": "6053f46d00826ca2c254448a835c00ba247dd199100683a297c4bb06d8ca397f",
+    "inspection": "Pass: Independent visual review. The actual ivory and navy pairs retain clean cutout spaces and local shadowing. Both sets of legs extend all the way to complete shoes and quiet individual shadows. The native whitespaces between shoes are open. Alice’s upper and lower hands grip opposite envelope edges. The padded fist sits cleanly within the envelope fold and connects to Bob’s cuff. The single red paper arrow curls toward Bob’s reaction. The two cast silhouettes are unambiguous.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-002-v2__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-002"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-004",
+    "file": "ddb-def-core-004__art-v3.png",
+    "rawSha256AtReview": "86fddd5ffda08b73ed08cdf0395d105d4ab6e56d5d9c676697241eb0745bf8b9",
+    "inspection": "Pass: Independent visual review. The actual transparent gap under and around Alice’s glove stays uniformly clean on both backgrounds. The earlier floor strip is gone. Discrete contact shadows remain below each shoe and the phone. Alice’s navy padded glove is attached by a complete forearm and cuff. Bob retains two connected guard hands, each with a distinct thumb and readable layered fingers. The two original adult paper figures, layered attire, looped paper cord and separate telephone remain legible. Nothing is added around the original action. Both figures, all four shoes, the loops and handset are contained with readable negative space.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-004-v3__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-004"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-005",
+    "file": "ddb-def-core-005__art-v3.png",
+    "rawSha256AtReview": "59c1109715e06a46596b5150e9a620b0140a66badd42429c371e3789e0d37740",
+    "inspection": "Pass: Independent visual review. The folded blue-gray carbon wing visibly meets the padded glove, with the spare sheet and low tray remaining separate from the raised block. Both fighters and the previously tight right shoe are complete. The right shoe itself has meaningful clearance, and only its short, faint grounding approaches the edge.",
+    "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-005__art-v3-light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-DEF-CORE-005"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-006",
+    "file": "ddb-def-core-006__art-v4.png",
+    "rawSha256AtReview": "fd0ee1f22c18c8b08f61088aeace2cdce9d127e06085e8eb3982d7cef261ef9d",
+    "inspection": "Pass: Independent visual review. The navy segmented instep guard and ivory ankle strap are distinct from Alice’s standing gray shoe. The native crop shows a continuous leg and clear separation from the bus stop and the retreat. Bob’s whole compact sidestep and both leg contours remain visible to the right of the low bus shelter. His single blank notched ticket and the physical paper movement marks fit inside the artwork. Ivory and navy composites show clean negative space under the bench, around the pad and between both figures.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-006-v4__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-006"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-011",
+    "file": "ddb-def-core-011__art-v2.png",
+    "rawSha256AtReview": "e274b0133fff107967ad04dd77bfc8d0fd0f14c2cfad95a8fc659a5c76a158ae",
+    "inspection": "Pass: Independent visual review. The actual ivory and navy pairs retain clean cutout spaces and local shadowing. The raised folding sign and both fighters remain framed with a complete low opening and stable sign feet. The native crop shows Alice’s connected fingerless navy pad and straps centered on the red panel. Her uncovered fingertips are an intentional part of the open-pad construction. The empty upper slot is bounded by the horizontal bar and red panel and remains open on both backgrounds. The red panel angles toward that upper opening.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-011-v2__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-011"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-012",
+    "file": "ddb-def-core-012__art-v2.png",
+    "rawSha256AtReview": "8188b0befeae6326e49201c8d46f2e9862250b18ee98883598d1bc2d652c68e0",
+    "inspection": "Pass: Independent visual review. Both full fighters and belt papers remain framed. Two distinct blue-gray folders remain on the defender, one per horizontal forearm. The new marked Mid contact is one attached padded glove on Alice’s forward forearm. The dark cushion and cuff are resolved at native scale, replacing the old kick. Both actual RGBA composites show clean separation around the figures and localized contact shadows.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-012-v2__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-012"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-013",
+    "file": "ddb-def-core-013__art-v4.png",
+    "rawSha256AtReview": "d311dd10d4c6d09f53c67a9e30072abdb440a596f3395fe7fc4773a630cacd90",
+    "inspection": "Pass: Independent visual review. Bob’s actively kicking foot now wears a segmented navy pad with an ivory retention band. Alice’s continuous forearm checks it downward and her palm remains separate from the padded layers. The compact low desktop, left edge and both legs remain framed. The outgoing tray, crumpled slip and upright replacement sheet remain separate. The contact and full pair stay clear outside the figures and props on ivory and navy.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-013-v4__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-013"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-014",
+    "file": "ddb-def-core-014__art-v2.png",
+    "rawSha256AtReview": "6e0990246083abe8aa5217759d60ae421f7c7ecb3377dbda6618393b939ff1fd",
+    "inspection": "Pass: Independent visual review. Exactly two hinged teal panels now form the shelter. The return wings are gone, and the two wordless personnel forms remain behind the divider. Alice’s padded glove joins her extending forearm. Bob’s two hands grip the complete panel edge beside his clearly visible face. Both actual RGBA composites show clean separation around the figures and localized contact shadows.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-014-v2__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-014"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-018",
+    "file": "ddb-def-core-018__art-v2.png",
+    "rawSha256AtReview": "7a9997c9e8b142350c7b97a0bef15c93421bc24b73bf5daa6e0d105f825da920",
+    "inspection": "Pass: Independent visual review. The far-right crop shows only a faint local contact shadow under Alice’s shoe. The last raw pixel column reaches alpha 17/255 at most. The toe has a visible border and neither background shows a detectable spill through the frame. The native crop confirms an ivory padded mitt joins Alice’s continuous teal forearm at the desk. Bob’s two planted legs and both attached forearms form the brace. Both established figures, the sturdy two-drawer desk and loose envelope are intact. The new padded palm replaces the exposed bare strike at contact. The desktop corners, unused envelope, feet and full cuff fit. Alice’s supported rear foot is close to the edge with the sole readable.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-018-v2__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-018"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-021",
+    "file": "ddb-def-core-021__art-v4.png",
+    "rawSha256AtReview": "df22fe731a37c5ce1e3cc5076792bb8accc77bb7795021ffe49685a4c5bedcff",
+    "inspection": "Pass: Independent visual review. Alice’s connected teal-sleeved strike ends in a visible navy segmented glove with a clear cuff. The padded knuckles meet Bob’s raised forearm. His other connected hand pinches the blue-gray incoming sheet. The separate curled red practice slip remains in the outgoing red tray. The distinct blue-gray sheet and receiving tray stay legible on the one small cart. The native composites retain clean space between both trays, arms and isolated cardstock accents.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-021-v4__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-021"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-022",
+    "file": "ddb-def-core-022__art-v2.png",
+    "rawSha256AtReview": "5fe3305c5802b882e740f984615c572096bae1e70f5974ef93c4e3cae296fdeb",
+    "inspection": "Pass: Independent visual review. The added padded High glove is visibly secured with a single connected wrist and cuff. The padding and layered paper style read clearly, and Alice retains two independently attached hands, angle gauge, blank card, and draw cue. The cast, props, and edges remain complete on both backgrounds.",
+    "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-022__art-v2-light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-DEF-CORE-022"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-023",
+    "file": "ddb-def-core-023__art-v4.png",
+    "rawSha256AtReview": "7f4f51efa1f61cd445f73e50053a3f7207666b9a198edafcb3bf7448285d55b6",
+    "inspection": "Pass: Independent visual review. Alice’s active foot now has a visibly segmented navy pad with a pale rim. Bob’s wrist and closed fist remain separate from her ankle. His low forearm crosses her cuff at the contact, preserving the forearm jam. The rear planted heel, the full sloped wedge and one unlettered notched transfer slip fit below the contact. Both upper guard hands and shoes are complete. The native crossing and floor region remain clear on both backgrounds, with shadows local to the shoes, wedge and paper.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-023-v4__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-023"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-025",
+    "file": "ddb-def-core-025__art-v3.png",
+    "rawSha256AtReview": "e703c45b0a486120a1dde1d4264c6739aaac7deabf0d12535001627abda80e2b",
+    "inspection": "Pass: Independent visual review. Both backgrounds remain clear around the glove, letter opener, hands and paper accents. Darkened output below shoes and table legs stays within their contact shadows. The native crop shows padded glove segments and cuff joined to Alice’s forearm. Bob’s near thumb and curled fingers grip the rounded opener. His other connected hand lifts the crumpled paper. The repaired contact now lands on the padded teal glove. The two expected paper figures, quiet wood cardstock and three flat filing sheets remain legible. Both figures, the rounded opener, desk legs and page edges are completely inside the selected raw.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-025-v3__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-025"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-026",
+    "file": "ddb-def-core-026__art-v3.png",
+    "rawSha256AtReview": "9b0e0d5629c195c2afd72c2dd9ee2ad5b7c4a3af137bc2813fd4da131f58539d",
+    "inspection": "Pass: Independent visual review. One straight marked ruler now continues through Alice's near hand into the axially aligned manila sleeve. Both padded mitts, the extended grip, and every shoe are physically separate and intact. The source passes native and card-scale checks on ivory and navy.",
+    "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-026__art-v3-light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-DEF-CORE-026"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-032",
+    "file": "ddb-def-core-032__art-v2.png",
+    "rawSha256AtReview": "1e5d3fd894a5b815d24f7aa1f344d149f15d21a461e1b55bcd21c216037e3e47",
+    "inspection": "Pass: Independent visual review. Alice parries the padded glove with the separate form-mounted stamp while her other hand stamps the middle of three boxes on the shield. The selected outline is cleanly blue with no writing, and all arms, gloves, shoes and props remain intact on both composites.",
+    "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-032__art-v2-light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-DEF-CORE-032"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-033",
+    "file": "ddb-def-core-033__art-v2.png",
+    "rawSha256AtReview": "42f42810f9bdf48896c6cce201e43a04483c185aa5ce1fbc4c153b54c6fecaf3",
+    "inspection": "Pass: Independent visual review. The actual ivory and navy pairs retain clean cutout spaces and local shadowing. Both performers and rigid permit packet are complete. The blank perforated stub has all four corners. A segmented navy padded foot guard with a distinct strap replaces the old slip-on at contact. It presses into the packet’s fold while Bob’s two visible hands brace it. The bill, coin and packet are separate physical props. Paper deformation is clearly in the office packet.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-033-v2__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-033"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-035",
+    "file": "ddb-def-core-035__art-v2.png",
+    "rawSha256AtReview": "d7b9e1f8071a612e97496e626b39dd981bd95f92699c33c31837077a9496e658",
+    "inspection": "Pass: Independent visual review. The actual ivory and navy pairs retain clean cutout spaces and local shadowing. Both full figures, floor tray and overhead shelf remain contained. The angled paper cue is distinct from the silhouettes. Native detail shows Bob’s entire raised palm covered by a visibly padded navy glove with a connected cuff. Alice’s blocking fist stays visually separate. The single upper folder shelf and lower file tray retain the intended large-to-small height cue. Ground shadows are limited to the shoes and tray.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-035-v2__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-035"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-044",
+    "file": "ddb-def-core-044__art-v2.png",
+    "rawSha256AtReview": "ee7a9c628ab4d9ef32e596e351fcff68af22b32a1f4745e08608111f7588267a",
+    "inspection": "Pass: Independent visual review. The revised alpha removes the continuous gray floor strip. Short independent shadows remain beneath the feet and cart wheels. Alice's backward step, intact padded glove, crumpled sheet and page exchange at the rolling tray read on both themes.",
+    "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-044__art-v2-light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-DEF-CORE-044"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-048",
+    "file": "ddb-def-core-048__art-v2.png",
+    "rawSha256AtReview": "b26aeaf40cc89760469c39431810d09acbc0e13aa3fd5ecfc813ba84e514b99e",
+    "inspection": "Pass: Independent visual review. The native paired detail shows the detached light patches above the routing form and around the cuff and accents are gone. Full figures, sign and paper pieces remain inside the frame. Dark background gaps close to the routing form, Alice’s cuff and nearby accents stay clean. Alice’s brace and pulling hand join their sleeves. Bob’s pointing hand and single padded fist remain connected. The sign still has its stamped paper texture and singular returned impact emblem. The detached pale alpha spots seen in v1 are absent on both native composites.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-048-v2__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-048"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-049",
+    "file": "ddb-def-core-049__art-v2.png",
+    "rawSha256AtReview": "f883484ce4e7d2200af3c4cecb9056be37727af1f97b09f64570682f45776e4b",
+    "inspection": "Pass: Independent visual review. Actual native composites show ivory and navy between Alice’s two shoes, with the diagonal gray bridge removed. Each rail post and sole has its own small contact shadow. The right rail base is complete in the native edge crop, with five solid-pixel margin. The four post bases, two rails, two gripping hands and unlettered ruler ticks remain legible. Bob remains in a compact tuck with an attached hand wrapping each rail. Alice’s worn padded High glove remains on the outside line.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-049-v2__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-049"
+  },
+  {
+    "catalogId": "DDB-DEF-CORE-050",
+    "file": "ddb-def-core-050__art-v3.png",
+    "rawSha256AtReview": "3076f7cfceb1f2434e3283c53deabfd7bb2e43729439ae1e649cc06f15653736",
+    "inspection": "Pass: Independent visual review. Bob’s raised kicking foot now has visibly layered navy instep padding and an ivory retention strap. The pad wraps the connected foot and reaches the impact point on the tall cardstock folder, while the standing shoe remains unpadded. Alice holds the edge with a connected wrist and distinct fingers. The tall cover compresses at the kick. One blank-faced witness remains safely behind the separate low privacy panel, with no extra figures or writing. The tall cover, small witness screen, adult figures and visible soles are completely inside the image. Actual card-scale ivory/navy composites and native floor details show clear separation at the feet and along both shield bases. The removed floor strip did not return, and no visible halo surrounds the new pad.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-050-v3__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-050"
+  },
+  {
+    "catalogId": "DDB-DEF-PPR-001",
+    "file": "ddb-def-ppr-001__art-v2.png",
+    "rawSha256AtReview": "05c012e0f6b088981f03efefe0e2166245f4cf98f4acdc7e3ed13da28fc4a8c0",
+    "inspection": "Pass: Independent visual review. Native ivory and navy floor details show separate contacts at the four shoes and desk feet. The broad connected floor haze is absent. Bob’s near-facing open guard now has one distinct thumb and four visible fingers with a connected wrist. Alice’s forearm leads to her stapler grip, and the staple is visibly in paper over the attached padded cuff. The continuous unlettered practice sheet, two full fighters and all desk feet stay contained.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-ppr-001-v2__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-PPR-001"
+  },
+  {
+    "catalogId": "DDB-DEF-PPR-002",
+    "file": "ddb-def-ppr-002__art-v3.png",
+    "rawSha256AtReview": "75edb943c046c07caf14b6c788d50fccb371cc588fe9d81390b4a8eedb1e42dc",
+    "inspection": "Pass: Independent visual review. Native ivory and navy remain clear along the pocket. Light edges align with the two material rims without a pale matte outside either layer. The pocket contains exactly two traceable staggered blue-gray sheets: one rear sheet held by Bob, one tabbed front sheet. A separate single solid ivory shield takes Alice’s strike. Bob’s attached near hand holds the rear pocket layer and his other hand grips the solid shield. Alice’s padded glove and cuff remain attached.",
+    "proof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-ppr-002-v3__light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-PPR-002"
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-004",
+    "file": "ddb-kat-core-004__art-v3.png",
+    "rawSha256AtReview": "3e4eb5912cdc3e2fe37a938e1e720c87357319e86b0703569d5623607ae30288",
+    "inspection": "Pass: Independent visual review. The former continuous floor band is gone at native size and card scale. Isolated contact shadows stay beneath Bob's visible shoe, the envelope, seal, marked slip and each chair foot. The padded glove, large envelope, rust inserts and three folded chairs keep their original silhouettes and arrangement on ivory and navy.",
+    "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-kat-core-004__art-v3-light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-KAT-CORE-004"
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-039",
+    "file": "ddb-kat-core-039__art-v3.png",
+    "rawSha256AtReview": "8ecc14745512b33b2e39dfa6a157868daa9e68b3b23bf5eac744b0f1b68e2386",
+    "inspection": "Pass: Independent visual review. The ink bead overlaps and visibly contacts the separate upright paper target, with a small contact shadow on the page and a discrete ink path. Both held sheets and the stack are clean, the crumpled damaged page remains distinct, and the tray contains exactly one brass salvage disk. Both theme composites remain readable.",
+    "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-kat-core-039__art-v3-light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-KAT-CORE-039"
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-061",
+    "file": "ddb-kat-core-061__art-v3.png",
+    "rawSha256AtReview": "2b7f640e00e76e26f5afc0a58c39f589f4d2df0450e3383271f358125c87b90f",
+    "inspection": "Pass: Independent visual review. The middle rust tab now carries an unmistakable raised ivory folded-paper fist, between two teal cues and without any words. Bob's held work sheet, office tool, both grips and complete silhouette read on ivory and navy. The upper physical hair edge has 4 native pixels of clearance and can be contained with padding.",
+    "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-kat-core-061__art-v3-light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-KAT-CORE-061"
+  },
+  {
+    "catalogId": "DDB-STA-CORE-006",
+    "file": "ddb-sta-core-006__art-v4.png",
+    "rawSha256AtReview": "349c2dcd37093c083b860e07d7eac66981d370ca4c9fe094301bc5b4a9f3a3af",
+    "inspection": "Pass: Independent visual review. The navy padded palm is visibly secured to Bob's connected wrist and meets Alice's manila centerline form. One rear panel remains tucked behind the front guard. Both adult poses, props and hands stay intact, and the native and card-scale RGBA composites remain clean on light ivory and dark navy.",
+    "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-sta-core-006__art-v4-light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-STA-CORE-006"
+  },
+  {
+    "catalogId": "DDB-WPN-CORE-064",
+    "file": "ddb-wpn-core-064__art-v3.png",
+    "rawSha256AtReview": "468fc788139003f9e52ab199945c41dc9733efc8b4f612d18925398f9a17c9da",
+    "inspection": "Pass: Independent visual review. The complete circular lanyard housing has two separate facing grips and one ivory ribbon clipped to the rust form in the envelope. The second red form remains in the separate navy tray. The previous arm loop and stray blue sheet are gone, and the isolated object edges read on both themes.",
+    "proof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-wpn-core-064__art-v3-light-dark.png",
+    "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-WPN-CORE-064"
+  }
+]

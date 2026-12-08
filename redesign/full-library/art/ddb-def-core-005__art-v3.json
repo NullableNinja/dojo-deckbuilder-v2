@@ -1,0 +1,50 @@
+{
+  "catalogId": "DDB-DEF-CORE-005",
+  "name": "Carbon-Wing Bong Sao",
+  "artBrief": "Alice makes a precise raised-elbow wing-arm block against Bob's padded glove. A folded carbon-paper wing sits along her forearm; her other hand slips a spare blue-gray form into a low filing tray. Clear elbow deflection and two hands only. Revised illustration must also express this card’s new printed status interaction; keep the approved generic cast and papercraft style.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "version": 3,
+  "file": "ddb-def-core-005__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-e4aff986-a61d-4fe8-b766-9a1c9dffdc0a.png",
+  "editTarget": "redesign/defenses/art/ddb-def-core-005__art-v2.png",
+  "editTargetSha256": "940649ef89d57e1a2f76d3c48a837722e38de74b95b0b356227fa45566aa3176",
+  "references": [
+    "redesign/defenses/art/ddb-def-core-005__art-v2.png"
+  ],
+  "referenceHashes": {
+    "redesign/defenses/art/ddb-def-core-005__art-v2.png": "940649ef89d57e1a2f76d3c48a837722e38de74b95b0b356227fa45566aa3176"
+  },
+  "rawSha256": "59c1109715e06a46596b5150e9a620b0140a66badd42429c371e3789e0d37740",
+  "createdAt": "2026-12-08T00:57:29.912179+00:00",
+  "prompt": "Surgical reference-preserving edit to the existing original Paper-Fu card artwork. Authored brief: Alice makes a precise raised-elbow wing-arm block against Bob's padded glove. A folded carbon-paper wing sits along her forearm; her other hand slips a spare blue-gray form into a low filing tray. Clear elbow deflection and two hands only. Revised illustration must also express this cardï¿½s new printed status interaction; keep the approved generic cast and papercraft style. Correction: Clarify only the specific physical action. Alice's wing-arm elbow is visibly bent near shoulder height into a compact V, and an angled attached folded blue-gray carbon-paper wing along her forearm turns the already padded navy glove upward so it does not obscure the elbow. Put one discreet dark Ink Blot mark partly wiped off the outside of Alice's cuff with a matching small smudge on the wing edge, implying the wing cleared it. Her other hand still places a single spare blue-gray form into the low tray. Exactly two naturally connected arms for Alice, same wrist and tray. Frame all shoes completely. Preserve tactile faceted matte cardstock, muted coloring and approved character identity where present. One fully framed landscape RGBA illustration with true transparent exterior, no hazy or colored wash in empty air, no text, UI or added set.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBoundsAbove8": [
+      11,
+      18,
+      1448,
+      1065
+    ]
+  },
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-005__art-v3-light-dark.png",
+  "proofMethod": "Composite unchanged raw RGBA over ivory and navy before thumbnailing.",
+  "reviewStatus": "Pending independent review",
+  "inspection": "Pass: Independent visual review. The folded blue-gray carbon wing visibly meets the padded glove, with the spare sheet and low tray remaining separate from the raised block. Both fighters and the previously tight right shoe are complete. The right shoe itself has meaningful clearance, and only its short, faint grounding approaches the edge.",
+  "inspectionProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-005__art-v3-light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-DEF-CORE-005",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

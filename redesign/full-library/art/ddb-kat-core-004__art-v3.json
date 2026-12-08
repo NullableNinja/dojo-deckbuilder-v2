@@ -1,0 +1,49 @@
+{
+  "catalogId": "DDB-KAT-CORE-004",
+  "name": "Capital Expenditure Hearing",
+  "artBrief": "Keep Bob and the budget-hearing props; show a deferred red Attack folder and a single blank rejected permit alongside the purchasing packet.",
+  "artCastIds": [
+    "ILL-BOB"
+  ],
+  "version": 3,
+  "file": "ddb-kat-core-004__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-7bc8cb49-aef2-464a-8c20-1cc0d2ecacdf.png",
+  "editTarget": "redesign/katas/art/ddb-kat-core-004__art-v2.png",
+  "editTargetSha256": "9391dd3197a4c4e987b9d8c6d9487db0481545f0bde80620d1693fe5be23ba1b",
+  "references": [
+    "redesign/katas/art/ddb-kat-core-004__art-v2.png"
+  ],
+  "referenceHashes": {
+    "redesign/katas/art/ddb-kat-core-004__art-v2.png": "9391dd3197a4c4e987b9d8c6d9487db0481545f0bde80620d1693fe5be23ba1b"
+  },
+  "rawSha256": "3e4eb5912cdc3e2fe37a938e1e720c87357319e86b0703569d5623607ae30288",
+  "createdAt": "2026-12-08T01:08:41.622302+00:00",
+  "prompt": "Targeted edit of the provided exact original Paper-Fu artwork. Alpha cleanup only. Remove the connected long dark floor band running from Bob's left shoe past the envelope and below the row of chairs. Leave only small separate tightly localized contact shadows directly underneath the actual soles, prop bottom edges and chair feet. The space between those contacts must be clear alpha. Preserve the whole approved Bob pose, padded glove, purchasing envelope and single red Attack folder, stamp, rejected permit and all three folding chairs and feet. Keep every physical edge wholly in the frame. Keep established adult paper cast, angular muted tactile cardstock with layered paper folds and shape contact, no change in style, no words or backdrop. One self-contained landscape transparent RGBA. Empty exterior and paper-separation gaps are truly clear, with no haze, checker or scenic floor.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBoundsAbove8": [
+      22,
+      12,
+      1442,
+      1008
+    ]
+  },
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-kat-core-004__art-v3-light-dark.png",
+  "proofMethod": "Composite unchanged raw RGBA over ivory and navy before thumbnailing.",
+  "reviewStatus": "Pending independent review",
+  "inspection": "Pass: Independent visual review. The former continuous floor band is gone at native size and card scale. Isolated contact shadows stay beneath Bob's visible shoe, the envelope, seal, marked slip and each chair foot. The padded glove, large envelope, rust inserts and three folded chairs keep their original silhouettes and arrangement on ivory and navy.",
+  "inspectionProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-kat-core-004__art-v3-light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-KAT-CORE-004",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

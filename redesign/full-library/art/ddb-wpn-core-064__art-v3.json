@@ -1,0 +1,47 @@
+{
+  "catalogId": "DDB-WPN-CORE-064",
+  "name": "Retractable Lanyard Whip",
+  "artBrief": "A two-grip retractable lanyard whip reels a blocked red form into a closed waiting envelope while a different red sheet falls into a discard tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore. Parent artwork review required; no image has been generated or revised by this module.",
+  "artCastIds": [],
+  "version": 3,
+  "file": "ddb-wpn-core-064__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-08bdc65e-1a64-4ca7-84a3-58bea57264af.png",
+  "editTarget": "redesign/weapons/art/ddb-wpn-core-064__art-v2.png",
+  "editTargetSha256": "7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439",
+  "references": [
+    "redesign/weapons/art/ddb-wpn-core-064__art-v2.png"
+  ],
+  "referenceHashes": {
+    "redesign/weapons/art/ddb-wpn-core-064__art-v2.png": "7e8d2f43ed8c5399121252a3296e9f090ccb4074f4ce6051e77f48cd396c5439"
+  },
+  "rawSha256": "468fc788139003f9e52ab199945c41dc9733efc8b4f612d18925398f9a17c9da",
+  "createdAt": "2026-12-08T00:57:31.735227+00:00",
+  "prompt": "Surgical reference-preserving edit to the existing original Paper-Fu card artwork. Authored brief: A two-grip retractable lanyard whip reels a blocked red form into a closed waiting envelope while a different red sheet falls into a discard tray. Use the existing approved cast identities, frame and tint. Tactile folded-paper office comedy, warm manila, navy, teal and rust, clear silhouettes and soft contact shadows; no text, logos or gore.  Correction: Preserve the centered standalone navy and brass circular cardstock lanyard reel with its two distinct small navy side grips attached to the hardware. Remove both floating hands, both sleeves and the broad material band that falsely connects the two wrists above the reel, so just the physical two-grip prop remains. Remove the extraneous blue page. Keep exactly two distinct rust-red paper forms: the clipped one following the paper ribbon into a small partly closed manila envelope through its folded top opening and the separate one descending into the dark navy tray. Keep all complete with clear alpha and margin. Preserve tactile faceted matte cardstock, muted coloring and approved character identity where present. One fully framed landscape RGBA illustration with true transparent exterior, no hazy or colored wash in empty air, no text, UI or added set.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBoundsAbove8": [
+      170,
+      84,
+      1116,
+      1071
+    ]
+  },
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-wpn-core-064__art-v3-light-dark.png",
+  "proofMethod": "Composite unchanged raw RGBA over ivory and navy before thumbnailing.",
+  "reviewStatus": "Pending independent review",
+  "inspection": "Pass: Independent visual review. The complete circular lanyard housing has two separate facing grips and one ivory ribbon clipped to the rust form in the envelope. The second red form remains in the separate navy tray. The previous arm loop and stray blue sheet are gone, and the isolated object edges read on both themes.",
+  "inspectionProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-wpn-core-064__art-v3-light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-WPN-CORE-064",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

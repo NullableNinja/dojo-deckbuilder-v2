@@ -1,0 +1,34 @@
+{
+  "catalogId": "DDB-DEF-CORE-006",
+  "name": "Last-Bus Sidestep",
+  "version": 3,
+  "artBrief": "Bob makes a compact sideways step behind a tiny paper bus-stop shelter as Alice's low padded kick passes the edge. He holds one blank transfer ticket, visibly the final ticket. Shelter roof and legs stay secondary to the clear sidestep.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Precision local edit for Last-Bus Sidestep. Image 1 is the exact reference artwork. Remove only the spare short disconnected slate post and cream block foot currently showing between Alice's extended shoe and Bob's bent trouser leg, just beyond the lower right of the little compact shelter. Carefully remove that artifact on the transparent gap, do not touch the attached posts and folded roof, bench and foot already visible on the small shelter itself. Keep the original paper sweep strokes, both fighters and the complete negative space exposing Bob's moving left knee and shoe, and the one blank transfer ticket. No other changes. Retain established Paper-Fu cut cardstock surfaces with tactile folds, adult face and costume identity and all other gestures, colors and existing items. Keep a full transparent 4:3 landscape drawing with true clear RGBA between shapes, no checkerboard or stray floor, margins around full artwork.",
+  "editTarget": "redesign/full-library/art/ddb-def-core-006__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-def-core-006__art-v2.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-554b8124-e3d3-41b6-b688-39c100e6908c.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    31,
+    25,
+    1425,
+    1037
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-006__art-v3.png",
+  "rawSha256": "af3d4e925650ad4091e0709ea8c9cb3dac882408b7a85a729bb341ca3b2ccdef",
+  "editTargetSha256": "6fb1d2bd3d5d2929c167f30374edbdfba9d2b50334c617d765239af242011e2c",
+  "createdAt": "2026-12-08T00:57:01.726523+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pending independent visual review"
+}

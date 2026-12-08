@@ -1,0 +1,50 @@
+{
+  "catalogId": "DDB-DEF-CORE-026",
+  "name": "Long-Reach Desk Guard",
+  "artBrief": "Alice holds a long wooden office ruler horizontally in an extended guard, diverting Bob's padded High glove. The far end of the ruler is already sliding toward an open manila carrying sleeve at her side. Full long-arm posture and one clearly held ruler.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "version": 3,
+  "file": "ddb-def-core-026__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-3d3859d4-589c-4b3c-9e6c-6ae6f0289bf7.png",
+  "editTarget": "redesign/full-library/art/ddb-def-core-026__art-v2.png",
+  "editTargetSha256": "d19a8f33444b05595e3a584dbb6753fa43c1b6fa595de0b2299d9b8bf51d05bf",
+  "references": [
+    "redesign/full-library/art/ddb-def-core-026__art-v2.png"
+  ],
+  "referenceHashes": {
+    "redesign/full-library/art/ddb-def-core-026__art-v2.png": "d19a8f33444b05595e3a584dbb6753fa43c1b6fa595de0b2299d9b8bf51d05bf"
+  },
+  "rawSha256": "9b0e0d5629c195c2afd72c2dd9ee2ad5b7c4a3af137bc2813fd4da131f58539d",
+  "createdAt": "2026-12-08T01:00:57.075131+00:00",
+  "prompt": "Correct the single ruler geometry in the supplied Paper-Fu art. Draw exactly ONE perfectly straight, rigid wooden ruler. Its long upper-right segment to Bob's glove and its shorter lower-left end from Alice's near hand must be exactly collinear along one straight diagonal like a slash, with no hinge, elbow, extra stick or change of slope. Delete the old steep stick and the old dangling nearly vertical case. Move the small manila carrying sleeve leftward and rotate it almost horizontal to align exactly with that one straight ruler: the sleeve opening hugs the section immediately left of Alice's near hand, as the ruler continues straight left through that opening. The same hand naturally holds the one ruler and far arm still braces it near Bob's padded glove. Preserve faces, both full stances, clothing and visual materials, with all hands and shoes intact. The sleeve can overlap only empty space at Alice's outer hip. True clear transparent RGBA exterior, margins all around, no labels or extra props.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBoundsAbove8": [
+      14,
+      60,
+      1430,
+      1074
+    ]
+  },
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-026__art-v3-light-dark.png",
+  "proofMethod": "Composite unchanged raw RGBA over ivory and navy before thumbnailing.",
+  "reviewStatus": "Pending independent review",
+  "inspection": "Pass: Independent visual review. One straight marked ruler now continues through Alice's near hand into the axially aligned manila sleeve. Both padded mitts, the extended grip, and every shoe are physically separate and intact. The source passes native and card-scale checks on ivory and navy.",
+  "inspectionProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-026__art-v3-light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-DEF-CORE-026",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

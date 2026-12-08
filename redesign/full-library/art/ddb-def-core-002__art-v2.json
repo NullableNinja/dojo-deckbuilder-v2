@@ -1,0 +1,38 @@
+{
+  "catalogId": "DDB-DEF-CORE-002",
+  "name": "Return to Sender",
+  "version": 2,
+  "artBrief": "Alice catches Bob’s padded practice glove with the stiff flap of an oversized return envelope, twisting it back toward him. Alice’s calm expression contrasts with Bob’s startled raised eyebrow. A single curved paper arrow can clarify direction.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Reference-preserving Paper-Fu illustration edit for Return to Sender. Image 1 is the exact scene to edit. Image 2 is only comparison for Alice and Bob's approved adult anatomy, accurate costumes, hands and face identity; never copy its stance, objects or composition. Pull the camera back from the cropped close-up to show BOTH full adult figures. Reconstruct only the off-canvas lower legs and shoes as tapered folded teal trouser shapes for Alice and folded dark navy trousers for Bob, plus plain charcoal slip-ons. Complete the clipped outer lines of Alice's outer shoulder and package, right side of Bob, and any formerly clipped hair. Preserve the original upper body dynamic, calm Alice and startled Bob, oversized return envelope stiff flap, actual finger handling, Bob's padded right glove redirected by the stiff flap, and ONE curving red paper arrow. Show all four shoes fully visible. Leave at least 6% genuine transparent padding all around. Preserve the tactile cut-cardstock layered construction, subtle felt textures, colors, existing local contact shadows at shoes/objects and hard material corners, approved face scale, iris and white eyes and silhouettes from Image 1. Single standalone full 4:3 composition with absolutely clean genuine alpha in open space. Keep all remaining scene content precisely like the target. No extra characters, floor background, scenery, outline, card frame, lettering, or generated glow.",
+  "editTarget": "redesign/defenses/art/002-art-v1.png",
+  "references": [
+    "redesign/defenses/art/002-art-v1.png",
+    "redesign/attacks/art/002-art-v1.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-6f0f9898-6f56-414b-b28b-369ffa2c0f8c.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    19,
+    1430,
+    1066
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-002__art-v2.png",
+  "rawSha256": "6053f46d00826ca2c254448a835c00ba247dd199100683a297c4bb06d8ca397f",
+  "editTargetSha256": "d6a7c5653bc081daa2e88b9f699a700e8d79e79ff120fa43bde24ae2b51ac6a4",
+  "createdAt": "2026-12-08T00:46:36.526105+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. The actual ivory and navy pairs retain clean cutout spaces and local shadowing. Both sets of legs extend all the way to complete shoes and quiet individual shadows. The native whitespaces between shoes are open. Alice’s upper and lower hands grip opposite envelope edges. The padded fist sits cleanly within the envelope fold and connects to Bob’s cuff. The single red paper arrow curls toward Bob’s reaction. The two cast silhouettes are unambiguous.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-002-v2__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-002",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

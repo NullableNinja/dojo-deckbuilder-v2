@@ -1,0 +1,50 @@
+{
+  "catalogId": "DDB-DEF-CORE-004",
+  "name": "Bob and Weave",
+  "artBrief": "Bob ducks deeply beneath Alice's padded straight punch while weaving his shoulders between two loops of ordinary office telephone cord. Bob stays one intact person; a tiny desk telephone rests safely on the floor. The overhead punch misses cleanly.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "version": 3,
+  "file": "ddb-def-core-004__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-e1428da5-2291-4531-b0ef-5c916f23e309.png",
+  "editTarget": "redesign/full-library/art/ddb-def-core-004__art-v2.png",
+  "editTargetSha256": "0c5577ac2983c07749a1241dc0d0d4d5b44d7238b8c5dd0f24b4bdf83240b02d",
+  "references": [
+    "redesign/full-library/art/ddb-def-core-004__art-v2.png"
+  ],
+  "referenceHashes": {
+    "redesign/full-library/art/ddb-def-core-004__art-v2.png": "0c5577ac2983c07749a1241dc0d0d4d5b44d7238b8c5dd0f24b4bdf83240b02d"
+  },
+  "rawSha256": "86fddd5ffda08b73ed08cdf0395d105d4ab6e56d5d9c676697241eb0745bf8b9",
+  "createdAt": "2026-12-08T00:40:27.589120+00:00",
+  "prompt": "Edit the exact existing Paper-Fu illustration. Clean only exterior alpha. Keep the navy padded glove and clean hard paper edge, but remove the broad light gray diffuse border outside it and in the air around the cuff. Remove the long dark strip through the gap between both actors and the telephone; replace it with small separate contact shadows directly underneath each shoe or telephone foot. Empty space between the shoes and phone must be clear alpha zero. Preserve all physical parts and composition. Keep original geometry, glove patch, characters and face identities, continuous connected arms, cord loops and desk telephone as depicted, palette, and layered paper texture. Full silhouette and all objects must remain within existing composition. Actual transparent landscape RGBA isolated work. No drawn background, atmosphere, text or checkerboard.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBoundsAbove8": [
+      12,
+      5,
+      1420,
+      1071
+    ]
+  },
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-004__art-v3-light-dark.png",
+  "proofMethod": "Composite unchanged raw RGBA over ivory and navy before thumbnailing.",
+  "reviewStatus": "Pending independent review",
+  "inspection": "Pass: Independent visual review. The actual transparent gap under and around Alice’s glove stays uniformly clean on both backgrounds. The earlier floor strip is gone. Discrete contact shadows remain below each shoe and the phone. Alice’s navy padded glove is attached by a complete forearm and cuff. Bob retains two connected guard hands, each with a distinct thumb and readable layered fingers. The two original adult paper figures, layered attire, looped paper cord and separate telephone remain legible. Nothing is added around the original action. Both figures, all four shoes, the loops and handset are contained with readable negative space.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-004-v3__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-004",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

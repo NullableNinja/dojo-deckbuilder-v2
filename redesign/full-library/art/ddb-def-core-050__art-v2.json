@@ -1,0 +1,35 @@
+{
+  "catalogId": "DDB-DEF-CORE-050",
+  "name": "Witness-Protection Posture",
+  "version": 2,
+  "artBrief": "Alice stands in a narrow protective posture behind a stiff blank privacy folder as Bob's padded High strike meets the cover. One small anonymous folded-paper figure is safely hidden behind a second low panel. The witness has no face, no fighter identity and no extra human features.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB",
+    "ILL-FORM"
+  ],
+  "prompt": "Precise localized correction for the Paper-Fu card Witness-Protection Posture. Image 1 is the exact scene to edit. Edit only alpha close to the soles/panel bottoms and heel, not figures. Fully clear the long navy-gray false floor bands bridging Alice's shoe to the high upright folder, between the two papers and from the bottom of the low cream privacy panel to Bob's right planted shoe. Retain separated tiny carton/stationary contact shadows flush under each actual shoe, support or panel edge. Restore full clear outside alpha in the gaps. Preserve all actual paper objects, exact hand grips and faces, existing active foot angle, anonymous witness's plain featureless head and existing front privacy panel. Preserve the existing scene’s tactile papers, stripes and muted color tones, believable anatomy, exact adult character identity, face and costumes, full 4:3 framing with clean outer margins, true clear alpha around and between physical illustrated objects. No lettering, added figure, effects, stage or scenery.",
+  "editTarget": "redesign/defenses/art/050-art-v1.png",
+  "references": [
+    "redesign/defenses/art/050-art-v1.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-6896594e-5b5e-405a-b4ba-39f7702d8c26.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    17,
+    1444,
+    1086
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-050__art-v2.png",
+  "rawSha256": "c80ec6742d3d7d23239a5a265bd00eb3962fa3d4da8e855083bbfdb0363cd40c",
+  "editTargetSha256": "81bd57a08d5ed65a1fdea2e9b867ee0fcf7349c3b349759605d1ef0141f8a8ba",
+  "createdAt": "2026-12-08T01:02:44.973112+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pending independent visual review"
+}

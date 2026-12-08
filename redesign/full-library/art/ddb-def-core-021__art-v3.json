@@ -1,0 +1,34 @@
+{
+  "catalogId": "DDB-DEF-CORE-021",
+  "name": "Internal-Mail Block",
+  "version": 3,
+  "artBrief": "Bob turns Alice's padded Mid strike inward with a compact forearm block while exchanging a red blank practice form in an outgoing mail tray for a blue-gray guard form in an incoming tray. One small internal-mail cart, two trays, no text.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Precision local edit for Internal-Mail Block. Image 1 is the exact reference artwork. Lift the LEADING edge of the one existing bright brick-red blank sheet in the left red outgoing tray by adding ONE thin crisp up-curled upper corner of plain RED PAPER. Show distinct lighter cherry/slightly salmon paper plane tipped about twenty degrees against dark rust red tray, transparent open separation along the outline and small true contact shadow. It should remain loosely at rest inside the outgoing tray, invisible hands never touch it. A crisp exposed red paper corner makes the red outgoing form immediately legible and separate from the blue-gray form still held only by Bob. Leave Bob's connected reaching hand and blue sheet, Alice's neutral guard, strike and body position, cart and trays exactly as in Image 1. Retain established Paper-Fu cut cardstock surfaces with tactile folds, adult face and costume identity and all other gestures, colors and existing items. Keep a full transparent 4:3 landscape drawing with true clear RGBA between shapes, no checkerboard or stray floor, margins around full artwork.",
+  "editTarget": "redesign/full-library/art/ddb-def-core-021__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-def-core-021__art-v2.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-83ce9b2c-f3ec-4e9c-9a5d-744ffa390a6a.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    0,
+    1436,
+    1086
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-021__art-v3.png",
+  "rawSha256": "baa9b71902a3fd34444dc56239fa4bf08af848c671c0aa1da59c7de6c6a7db06",
+  "editTargetSha256": "74f60738a04bff303a34ebea609ac98d825e2d5fb74e07dc2d8e815200c32d62",
+  "createdAt": "2026-12-08T00:57:31.636503+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pending independent visual review"
+}

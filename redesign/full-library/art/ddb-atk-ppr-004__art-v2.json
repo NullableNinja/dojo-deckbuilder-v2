@@ -1,0 +1,35 @@
+{
+  "catalogId": "DDB-ATK-PPR-004",
+  "name": "Appeal Rejected",
+  "version": 2,
+  "artBrief": "An appeal-rejected palm places one blank rejection slip into the dummy tray, beside a single previously blocked form.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "prompt": "Precise localized illustration edit for the Paper-Fu card Appeal Rejected. Image 1 is the exact artwork to edit. Image 2 is solely comparison for Bob’s approved face and adult proportions and the tactile faceted card-stock style, not a composition or object source. At the foreground wooden tray, add exactly one flat fresh rectangular ivory rejection slip with an unobscured fully blank face, beside exactly one existing crumpled blocked form. Use a clear side-by-side arrangement within the tray so the crisp flat slip and crumpled older form read as two different pieces even at card scale. The stamp can stand toward the back of the same tray, but do not cover either form. Retain Bob’s palm contacting the single existing blank envelope against the folder in Alice’s connected hands. No marks or words on any paper. Apart from this localized prop treatment, preserve Image 1's figures, identities, natural connected hands, exact poses and outfits, palette, arrangement, lighting, muted cut-cardstock/felt layers, angular material geometry, and local dark contact shadows. No scenery, framing, type, labels, UI, extra figures, or copied props from Image 2. Keep the landscape 4:3 format and clean genuine transparent outer alpha, all subjects and prop edges fully inside with clear outer margins.",
+  "editTarget": "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+  "references": [
+    "redesign/attacks/art/ddb-atk-ppr-004__retained-art-v1.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-ae17ed1d-cc51-44e9-b989-e20632bb0c93.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    0,
+    1441,
+    1086
+  ],
+  "mode": "RGBA",
+  "file": "ddb-atk-ppr-004__art-v2.png",
+  "rawSha256": "be6aa8dc3b0750589f541b51678766960f81ae694c42e74309324c9d1fadebd3",
+  "editTargetSha256": "0df0e6742c7e01841dc309b121260ef99013ef2427e3727e791e571c639f705a",
+  "createdAt": "2026-12-08T00:42:31.767524+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pending independent visual review"
+}

@@ -1,0 +1,38 @@
+{
+  "catalogId": "DDB-DEF-CORE-033",
+  "name": "Permit-Pending Posture",
+  "version": 2,
+  "artBrief": "Bob stands behind a thick folded permit folder against Alice's padded Mid strike. A blank detachable refund stub hangs from the folder on a neat perforation, with one small paper coin and one fresh form visible behind it. Patient, miserable official posture.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Reference-preserving Paper-Fu illustration edit for Permit-Pending Posture. Image 1 is the exact scene to edit. Image 2 is only comparison for Alice and Bob's approved adult anatomy, accurate costumes, hands and face identity; never copy its stance, objects or composition. Add one visibly distinct padded practice shoe guard made from quilted folded slate-blue CARDSTOCK over only Alice's extended kicking shoe, covering the instep and toe in fitted short layers with SMALL separated pads and a paper strap. This is the shoe at mid-height against the tan folder. Her other planted charcoal shoe stays plain, retain the same angle, placement and joined kicking leg. Preserve the folder, short neat row of holes on its single blank refund stub, exactly one round paper coin, fresh form, Bob's tired expression and both grips. Preserve the tactile cut-cardstock layered construction, subtle felt textures, colors, existing local contact shadows at shoes/objects and hard material corners, approved face scale, iris and white eyes and silhouettes from Image 1. Single standalone full 4:3 composition with absolutely clean genuine alpha in open space. Keep all remaining scene content precisely like the target. No extra characters, floor background, scenery, outline, card frame, lettering, or generated glow.",
+  "editTarget": "redesign/defenses/art/033-art-v1.png",
+  "references": [
+    "redesign/defenses/art/033-art-v1.png",
+    "redesign/attacks/art/002-art-v1.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-68bcecea-11a0-4c5d-80ee-0c712075c2c6.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    27,
+    17,
+    1426,
+    1086
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-033__art-v2.png",
+  "rawSha256": "42f42810f9bdf48896c6cce201e43a04483c185aa5ce1fbc4c153b54c6fecaf3",
+  "editTargetSha256": "7b0a29dfa051d1c04904bd57ddfab7fc8e5a15cfbbc8d99786264e295dd8d403",
+  "createdAt": "2026-12-08T00:47:41.724077+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. The actual ivory and navy pairs retain clean cutout spaces and local shadowing. Both performers and rigid permit packet are complete. The blank perforated stub has all four corners. A segmented navy padded foot guard with a distinct strap replaces the old slip-on at contact. It presses into the packet’s fold while Bob’s two visible hands brace it. The bill, coin and packet are separate physical props. Paper deformation is clearly in the office packet.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-033-v2__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-033",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

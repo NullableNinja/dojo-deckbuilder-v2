@@ -1,0 +1,37 @@
+{
+  "catalogId": "DDB-DEF-CORE-049",
+  "name": "Two-Handrail Tuck",
+  "version": 2,
+  "artBrief": "Bob tucks tightly between two waist-high office stair handrails, gripping one with each empty hand as Alice's padded practice glove passes outside his compact guard. An unused ruler rests on the floor. Two railings and exactly two human hands visibly gripping them.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Precise localized correction for the Paper-Fu card Two-Handrail Tuck. Image 1 is the exact scene to edit. Edit only the floor-like shadow in the lower portion. Completely erase the dark diagonal gray horizontal streak between Alice’s two far-apart shoes, and any floor connection across to the rails. Replace it with genuine clear outside transparency. Small separate contact shadows can sit flush below each existing rail foot, shoe and the ruler. Keep the exact two solid rails, each shoe, unused ruler, Alice's already padded red glove, Bob with each empty human hand actually gripping its rail, their same expressions and figural scale. No repainting of physical prop or pose. Preserve the existing scene’s tactile papers, stripes and muted color tones, believable anatomy, exact adult character identity, face and costumes, full 4:3 framing with clean outer margins, true clear alpha around and between physical illustrated objects. No lettering, added figure, effects, stage or scenery.",
+  "editTarget": "redesign/defenses/art/049-art-v1.png",
+  "references": [
+    "redesign/defenses/art/049-art-v1.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-8cc19da7-71b6-4e51-a27e-110d5bd85bcf.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    0,
+    1448,
+    1077
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-049__art-v2.png",
+  "rawSha256": "f883484ce4e7d2200af3c4cecb9056be37727af1f97b09f64570682f45776e4b",
+  "editTargetSha256": "d2f9c3d6ef6ba6b85fbc9301cff628f8f3cd17f75d0bdce534cb8139734f018d",
+  "createdAt": "2026-12-08T01:03:10.224012+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. Actual native composites show ivory and navy between Alice’s two shoes, with the diagonal gray bridge removed. Each rail post and sole has its own small contact shadow. The right rail base is complete in the native edge crop, with five solid-pixel margin. The four post bases, two rails, two gripping hands and unlettered ruler ticks remain legible. Bob remains in a compact tuck with an attached hand wrapping each rail. Alice’s worn padded High glove remains on the outside line.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-049-v2__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-049",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

@@ -1,0 +1,35 @@
+{
+  "catalogId": "DDB-DEF-CORE-013",
+  "name": "Desk-Sweep Down Block",
+  "version": 3,
+  "artBrief": "Alice executes a crisp low downward forearm block against Bob's padded low kick while sweeping a crumpled blank form from the corner of a low office desk into a small outgoing tray. A single tidy replacement sheet rises from the tray. No text. Revised illustration must also express this card’s new printed status interaction; keep the approved generic cast and papercraft style.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Precision edit of the supplied Paper-Fu card Desk-Sweep Down Block. Image 1 is the exact scene to edit. Image 2 is only comparison for the existing Alice and Bob's adult body dimensions, faithful anatomical wrists and hands, approved costume identity, eyes and layered cut-cardstock rendering; never copy its stance or objects. Reframe slightly wider, and extend ONLY the existing cropped corner of the desk to the left. The desk silhouette begins inside the left margin, with a visible finished horizontal tabletop edge, clean perpendicular angled left corner and its finished corresponding slate front panel and left leg. Desk remains compact, not expanded to a big floor. Keep the same existing right table leg, tray position and exactly the same desk contents, replacement sheet and crumpled form. Keep Alice's two actions, Bob’s kick and the existing cup and spill at his planted foot. Keep shoe/leg shadows small and local. Keep the original tactile cut-and-fold cardstock and lightly grained felt surfaces, muted palette, exact established character face and costume style. Complete scene inside clean true transparent margins in a 4:3 RGBA composition. No scenery, text, graphic label, added decorative ground plane, emission or blur around silhouettes.",
+  "editTarget": "redesign/defenses/art/ddb-def-core-013__art-v2.png",
+  "references": [
+    "redesign/defenses/art/ddb-def-core-013__art-v2.png",
+    "redesign/attacks/art/002-art-v1.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-29f39f1e-e9b9-475e-be07-3f310adc5928.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    29,
+    1434,
+    1086
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-013__art-v3.png",
+  "rawSha256": "cd277fce6f4a7d747e36a65fdc3d3f5d85f6c8c0be589af354920748e5208534",
+  "editTargetSha256": "307fac4a986a93981419a3a0d08c3a29b5157de367ecb088aff3dd615a9c72dd",
+  "createdAt": "2026-12-08T00:53:35.895823+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pending independent visual review"
+}

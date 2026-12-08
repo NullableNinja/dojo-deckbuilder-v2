@@ -1,0 +1,37 @@
+{
+  "catalogId": "DDB-ATK-PPR-004",
+  "name": "Appeal Rejected",
+  "version": 3,
+  "artBrief": "An appeal-rejected palm places one blank rejection slip into the dummy tray, beside a single previously blocked form.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "prompt": "Precision correction for Appeal Rejected. Image 1 is the exact transparent reference to edit. Edit only alpha and dark marks at the very bottom. REMOVE the three broad blurry black strips or streaks of ground shadow near shoes and tray, including the strip bridging Bob's left planted shoe to the tray, the strip extending right of the inner shoe, and the broad strip leading to Alice's right shoe. All intervals must be fully transparent, immediately and seamlessly alpha-zero like the empty gap between the figures above. At most a short dark tiny contact patch flush under each actual touch point of sole or tray foot. Preserve all solid pixels and scene geometry: Bob’s single palm, Alice holding her folder and original envelope, brown tray, one flat blank sheet to the right of exactly one crumpled former block, and one stamp in back. Preserve costumes, compositions, hands, poses and cast. Do not repaint, add light fringes, crop or add any backdrop. Keep the same textured cut-and-fold cardstock scene and genuine RGBA transparency on a generous 4:3 outer canvas. Open empty space must be clean alpha above, below and between items. No extra objects or visual effects.",
+  "editTarget": "redesign/full-library/art/ddb-atk-ppr-004__art-v2.png",
+  "references": [
+    "redesign/full-library/art/ddb-atk-ppr-004__art-v2.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-e65b41a7-0be0-4bca-b68b-990e39dbf580.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    18,
+    6,
+    1432,
+    1086
+  ],
+  "mode": "RGBA",
+  "file": "ddb-atk-ppr-004__art-v3.png",
+  "rawSha256": "a6e625186f6fed4ab0a4bbb122f9d7bd882567697893838c35b6f43774904c17",
+  "editTargetSha256": "be6aa8dc3b0750589f541b51678766960f81ae694c42e74309324c9d1fadebd3",
+  "createdAt": "2026-12-08T00:51:14.182408+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. Both previously joined floor streaks are gone on actual ivory and navy. Two distinct tray contents remain, one crumpled blocked sheet and one blank rejection slip, with the attached hands and press on the front envelope still visible.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-PPR-004-v3-pair.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-attack-13/results.json#DDB-ATK-PPR-004",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

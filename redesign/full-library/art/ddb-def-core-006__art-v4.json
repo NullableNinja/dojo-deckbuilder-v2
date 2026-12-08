@@ -1,0 +1,37 @@
+{
+  "catalogId": "DDB-DEF-CORE-006",
+  "name": "Last-Bus Sidestep",
+  "version": 4,
+  "artBrief": "Bob makes a compact sideways step behind a tiny paper bus-stop shelter as Alice's low padded kick passes the edge. He holds one blank transfer ticket, visibly the final ticket. Shelter roof and legs stay secondary to the clear sidestep.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Make one precise footwear correction to Last-Bus Sidestep. Image 1 is the actual scene. Put one small, visibly fitted padded training foot cover over ONLY Alice's active extended shoe in the lower middle, just beneath the compact shelter. Use a deep navy three-ribbed padded paper/felt toe cap and a narrow pale cream wrap strap, both contrasting clearly with teal trousers and plain charcoal planted shoe. The active foot remains in precisely the same pose and direction, with anatomically continuous ankle and shoe. Preserve the existing very small shelter with two attached supports, Bob’s fully visible complete legs, single blank ticket and poses. No clothing or object edits elsewhere. Keep the existing matte Paper-Fu paper layer folds, approved cast and acting, natural adult anatomy in poses, brushless textures, colors and case-specific props. Retain clean genuine transparency, a full 4:3 landscape with all figure/prop edges entirely clear of frame, no shadow bridges or new objects or effects.",
+  "editTarget": "redesign/full-library/art/ddb-def-core-006__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-def-core-006__art-v3.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-8f5a3132-abc3-4bd8-b1ec-69a8b0822da7.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    33,
+    58,
+    1432,
+    1086
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-006__art-v4.png",
+  "rawSha256": "fd0ee1f22c18c8b08f61088aeace2cdce9d127e06085e8eb3982d7cef261ef9d",
+  "editTargetSha256": "af3d4e925650ad4091e0709ea8c9cb3dac882408b7a85a729bb341ca3b2ccdef",
+  "createdAt": "2026-12-08T00:59:07.605374+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. The navy segmented instep guard and ivory ankle strap are distinct from Alice’s standing gray shoe. The native crop shows a continuous leg and clear separation from the bus stop and the retreat. Bob’s whole compact sidestep and both leg contours remain visible to the right of the low bus shelter. His single blank notched ticket and the physical paper movement marks fit inside the artwork. Ivory and navy composites show clean negative space under the bench, around the pad and between both figures.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-006-v4__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-006",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

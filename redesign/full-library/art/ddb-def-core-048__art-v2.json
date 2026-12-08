@@ -1,0 +1,38 @@
+{
+  "catalogId": "DDB-DEF-CORE-048",
+  "name": "Department of No, You",
+  "version": 2,
+  "artBrief": "Alice blocks Bob's padded glove with a stiff blank departmental routing form and calmly turns a detachable red paper impact emblem back toward him. Bob points at himself in baffled protest with his free hand. One incoming glove and one returned paper emblem, no text.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Reference-preserving Paper-Fu illustration edit for Department of No, You. Image 1 is the exact scene to edit. Image 2 is only comparison for Alice and Bob's approved adult anatomy, accurate costumes, hands and face identity; never copy its stance, objects or composition. Do only a precise alpha cleanup. Erase all cloudy pale semi-opaque backlighting on the OUTSIDE of shapes near the upper rim of the ivory routing form, the pale clouds behind Alice’s cuff, and any isolated gray wisps around the form and red returned emblem. All these gaps become clear alpha. Preserve hard silhouette boundaries, all tactile surfaces, Alice and Bob's exact faces, poses, original proportions, connected hands and costumes, the actual ivory routed form, one incoming charcoal glove, one red returned emblem and the original edge triangles. Do not change design or add anything; the only edit is genuinely transparent alpha wherever there was cloud or halo. Preserve the tactile cut-cardstock layered construction, subtle felt textures, colors, existing local contact shadows at shoes/objects and hard material corners, approved face scale, iris and white eyes and silhouettes from Image 1. Single standalone full 4:3 composition with absolutely clean genuine alpha in open space. Keep all remaining scene content precisely like the target. No extra characters, floor background, scenery, outline, card frame, lettering, or generated glow.",
+  "editTarget": "redesign/defenses/art/048-art-v1.png",
+  "references": [
+    "redesign/defenses/art/048-art-v1.png",
+    "redesign/attacks/art/002-art-v1.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-732011c4-f5dc-4546-971f-83bfc8c2d4cc.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    0,
+    1448,
+    1086
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-048__art-v2.png",
+  "rawSha256": "b26aeaf40cc89760469c39431810d09acbc0e13aa3fd5ecfc813ba84e514b99e",
+  "editTargetSha256": "ae25ce2d2a41b8f06002f429b3860def00869dda4b9e36ea01e253de79d26eae",
+  "createdAt": "2026-12-08T00:48:13.333319+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. The native paired detail shows the detached light patches above the routing form and around the cuff and accents are gone. Full figures, sign and paper pieces remain inside the frame. Dark background gaps close to the routing form, Alice’s cuff and nearby accents stay clean. Alice’s brace and pulling hand join their sleeves. Bob’s pointing hand and single padded fist remain connected. The sign still has its stamped paper texture and singular returned impact emblem. The detached pale alpha spots seen in v1 are absent on both native composites.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-048-v2__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-048",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

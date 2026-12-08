@@ -1,0 +1,38 @@
+{
+  "catalogId": "DDB-ATK-CORE-067",
+  "name": "Turn-the-Page Side Kick",
+  "version": 3,
+  "artBrief": "A turn-the-page side kick rotates one binder armor page while an alternative clear sealing sheet curls above the dummy; exactly one panel moves.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "prompt": "Precise localized illustration edit for the Paper-Fu card Turn-the-Page Side Kick. Image 1 is the exact artwork to edit. Image 2 is solely comparison for Bob’s approved face and adult proportions and the tactile faceted card-stock style, not a composition or object source. Add ONE small separate curl of thin translucent pale blue laminate in the negative space immediately to the upper LEFT of the Dummy’s square head, clearly above its shoulders. It should read as an independent loose, partly see-through paper curl with two gentle edge highlights and a rolled corner, distinct from the intact armor pages and gold impact triangles. Keep the one existing opaque cream armor page turning under the shoe exactly as shown. No extra turning pages or large props. Do not blend the new curl into armor or make it an opaque sheet. Apart from this localized prop treatment, preserve Image 1's figures, identities, natural connected hands, exact poses and outfits, palette, arrangement, lighting, muted cut-cardstock/felt layers, angular material geometry, and local dark contact shadows. No scenery, framing, type, labels, UI, extra figures, or copied props from Image 2. Keep the landscape 4:3 format and clean genuine transparent outer alpha, all subjects and prop edges fully inside with clear outer margins.",
+  "editTarget": "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+  "references": [
+    "redesign/attacks/art/ddb-atk-core-067__art-v2.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-c5904792-65c6-4bc4-ba1e-9a5f705b9459.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    17,
+    7,
+    1416,
+    1058
+  ],
+  "mode": "RGBA",
+  "file": "ddb-atk-core-067__art-v3.png",
+  "rawSha256": "a8966dcafc9b51066ac1b8adf7cef014681a55bddbf7f32a5b23a75ee130890f",
+  "editTargetSha256": "9fdb0b18e067e92f64be4a45a554163148da5ad0a0e4214faf9e82eae1051757",
+  "createdAt": "2026-12-08T00:41:58.353744+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. One ivory corner turns under Bob’s shoe, the other panel remains fixed and a clearly separate curled translucent seal reads against both themes. Both feet, the hands, the full dummy and its weighted stand are intact and isolated.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-attack-13/proofs/DDB-ATK-CORE-067-pair.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-attack-13/results.json#DDB-ATK-CORE-067",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

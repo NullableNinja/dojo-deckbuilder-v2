@@ -1,0 +1,49 @@
+{
+  "catalogId": "DDB-KAT-CORE-039",
+  "name": "Morning-Shift Waste Sorting",
+  "artBrief": "Bob sorts a crumpled ink-stained blank form away from two clean sheets. A small dark ink bead falls toward an opposing paper target while one brass salvage disk sits in an alternate tray. Red, navy, ivory and tactile felt; no electricity or text.",
+  "artCastIds": [
+    "ILL-BOB"
+  ],
+  "version": 3,
+  "file": "ddb-kat-core-039__art-v3.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-0dddd976-bef6-4df5-a0a5-fd8ba87dfae3.png",
+  "editTarget": "redesign/katas/art/ddb-kat-core-039__art-v2.png",
+  "editTargetSha256": "39b772e02bb6aade159338694fbd39efccb0d44d4f881c0aa29a2ea740f14ffd",
+  "references": [
+    "redesign/katas/art/ddb-kat-core-039__art-v2.png"
+  ],
+  "referenceHashes": {
+    "redesign/katas/art/ddb-kat-core-039__art-v2.png": "39b772e02bb6aade159338694fbd39efccb0d44d4f881c0aa29a2ea740f14ffd"
+  },
+  "rawSha256": "8ecc14745512b33b2e39dfa6a157868daa9e68b3b23bf5eac744b0f1b68e2386",
+  "createdAt": "2026-12-08T01:08:41.877268+00:00",
+  "prompt": "Targeted edit of the provided exact original Paper-Fu artwork. Make the ink and salvage choices legible. Preserve Bob holding exactly two clean blank sheets in one hand, the crumpled stained blank in his other, and exactly one brass salvage disk in a separate small tray. Remove the dark ink line and bead on the common sorting tray beside the clean sheets. Put one small airborne dark ink bead outside the sorting tray, moving toward a visibly separate upright blank paper practice target to the right of the sorting station. It can be a modest small upright folded ivory target in a standalone navy paper foot. The clean sheets and salvage tray stay clean. Give all subjects and props clear margins and truthful transparent gaps. Keep established adult paper cast, angular muted tactile cardstock with layered paper folds and shape contact, no change in style, no words or backdrop. One self-contained landscape transparent RGBA. Empty exterior and paper-separation gaps are truly clear, with no haze, checker or scenic floor.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1536,
+      1024
+    ],
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "alphaBoundsAbove8": [
+      41,
+      12,
+      1516,
+      975
+    ]
+  },
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-kat-core-039__art-v3-light-dark.png",
+  "proofMethod": "Composite unchanged raw RGBA over ivory and navy before thumbnailing.",
+  "reviewStatus": "Pending independent review",
+  "inspection": "Pass: Independent visual review. The ink bead overlaps and visibly contacts the separate upright paper target, with a small contact shadow on the page and a discrete ink path. Both held sheets and the stack are clean, the crumpled damaged page remains distinct, and the tray contains exactly one brass salvage disk. Both theme composites remain readable.",
+  "inspectionProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-kat-core-039__art-v3-light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-targeted-corrections-10/results.json#DDB-KAT-CORE-039",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

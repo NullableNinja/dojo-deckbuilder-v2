@@ -1,0 +1,37 @@
+{
+  "catalogId": "DDB-DEF-CORE-013",
+  "name": "Desk-Sweep Down Block",
+  "version": 4,
+  "artBrief": "Alice executes a crisp low downward forearm block against Bob's padded low kick while sweeping a crumpled blank form from the corner of a low office desk into a small outgoing tray. A single tidy replacement sheet rises from the tray. No text. Revised illustration must also express this card’s new printed status interaction; keep the approved generic cast and papercraft style.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Precise localized correction for the Paper-Fu card Desk-Sweep Down Block. Image 1 is the exact scene to edit. On the right, cover ONLY Bob's lifted forward striking shoe where Alice intercepts it low. Add a very visible separate padded protective practice toe cover of buff/cream strap and three thick horizontal navy pad ribs layered over the original dark shoe silhouette, preserving the exact existing shoe angle, anatomical ankle, contact under Alice's forearm, Bob's plain planted shoe, separate desk location and all current items. No other subjects, effects or changes. Preserve the existing scene’s tactile papers, stripes and muted color tones, believable anatomy, exact adult character identity, face and costumes, full 4:3 framing with clean outer margins, true clear alpha around and between physical illustrated objects. No lettering, added figure, effects, stage or scenery.",
+  "editTarget": "redesign/full-library/art/ddb-def-core-013__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-def-core-013__art-v3.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-63799f3f-dc65-40f4-8185-f71f02e70e33.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    24,
+    60,
+    1434,
+    1037
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-013__art-v4.png",
+  "rawSha256": "d311dd10d4c6d09f53c67a9e30072abdb440a596f3395fe7fc4773a630cacd90",
+  "editTargetSha256": "cd277fce6f4a7d747e36a65fdc3d3f5d85f6c8c0be589af354920748e5208534",
+  "createdAt": "2026-12-08T01:01:12.361856+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. Bob’s actively kicking foot now wears a segmented navy pad with an ivory retention band. Alice’s continuous forearm checks it downward and her palm remains separate from the padded layers. The compact low desktop, left edge and both legs remain framed. The outgoing tray, crumpled slip and upright replacement sheet remain separate. The contact and full pair stay clear outside the figures and props on ivory and navy.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-013-v4__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-013",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

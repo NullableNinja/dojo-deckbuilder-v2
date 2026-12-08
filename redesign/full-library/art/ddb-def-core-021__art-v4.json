@@ -1,0 +1,37 @@
+{
+  "catalogId": "DDB-DEF-CORE-021",
+  "name": "Internal-Mail Block",
+  "version": 4,
+  "artBrief": "Bob turns Alice's padded Mid strike inward with a compact forearm block while exchanging a red blank practice form in an outgoing mail tray for a blue-gray guard form in an incoming tray. One small internal-mail cart, two trays, no text.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Precise localized correction for the Paper-Fu card Internal-Mail Block. Image 1 is the exact scene to edit. Where Alice's extended slate sleeve and visible skin connect behind Bob's upright blocking forearm, add a clearly discernible one padded practice glove and thick muted cream/navy cuff to her existing active wrist. Make a small dark navy padded edge visible on the left side of Bob's raised forearm, part of one real continuous glove on Alice's one blocking arm, no extra hand. Her right-hand bare guard stays. Keep the clearly separated curled red outgoing blank sheet already inside the red left tray and Bob’s actual free hand already lifting one blue-gray guard form from the teal right tray. The corrected tray forms must remain discernible. Preserve the existing scene’s tactile papers, stripes and muted color tones, believable anatomy, exact adult character identity, face and costumes, full 4:3 framing with clean outer margins, true clear alpha around and between physical illustrated objects. No lettering, added figure, effects, stage or scenery.",
+  "editTarget": "redesign/full-library/art/ddb-def-core-021__art-v3.png",
+  "references": [
+    "redesign/full-library/art/ddb-def-core-021__art-v3.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-7041d27c-287e-4c31-8da3-0ff114758890.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    0,
+    1437,
+    1086
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-core-021__art-v4.png",
+  "rawSha256": "df22fe731a37c5ce1e3cc5076792bb8accc77bb7795021ffe49685a4c5bedcff",
+  "editTargetSha256": "baa9b71902a3fd34444dc56239fa4bf08af848c671c0aa1da59c7de6c6a7db06",
+  "createdAt": "2026-12-08T01:02:14.133504+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. Alice’s connected teal-sleeved strike ends in a visible navy segmented glove with a clear cuff. The padded knuckles meet Bob’s raised forearm. His other connected hand pinches the blue-gray incoming sheet. The separate curled red practice slip remains in the outgoing red tray. The distinct blue-gray sheet and receiving tray stay legible on the one small cart. The native composites retain clean space between both trays, arms and isolated cardstock accents.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-core-021-v4__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-CORE-021",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

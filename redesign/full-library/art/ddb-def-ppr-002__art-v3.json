@@ -1,0 +1,37 @@
+{
+  "catalogId": "DDB-DEF-PPR-002",
+  "name": "File in Triplicate",
+  "version": 3,
+  "artBrief": "Bob presents exactly three blank protective forms against Alice's padded practice strike. One thick original is held toward the incoming glove, while two thinner translucent blue-gray copies are reserved together in a rear filing pocket. Clear choice between one front shield and two future layers.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-ALICE"
+  ],
+  "prompt": "Precise localized correction for the Paper-Fu card File in Triplicate. Image 1 is the exact scene to edit. Only edit the existing brick-red filing pocket on Bob's LEFT hip, in the lower left. Remove its third, narrow swept LEFT translucent BLUE-GRAY sheet entirely. Retain strictly TWO distinct thin smoky-blue translucent forms in the SAME pocket: one taller rear copy under Bob's connected grasp and one lower clearly tabbed front copy, exactly two distinct top-edge contours. The hidden portion behind them where the third was becomes ordinary red gi or pocket and clean outer alpha as appropriate. The thick cream original in Bob's other hand is the SINGLE main front shield and must be preserved. Exactly one opaque cream shield and two translucent blue reserve forms, total three forms. Preserve Alice's glove, paper impact marks, costume and full figures. Preserve the existing scene’s tactile papers, stripes and muted color tones, believable anatomy, exact adult character identity, face and costumes, full 4:3 framing with clean outer margins, true clear alpha around and between physical illustrated objects. No lettering, added figure, effects, stage or scenery.",
+  "editTarget": "redesign/defenses/art/p002-art-v2.png",
+  "references": [
+    "redesign/defenses/art/p002-art-v2.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-10ae5b48-3d5d-4807-bd41-f8ca79769f8b.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    33,
+    17,
+    1416,
+    1068
+  ],
+  "mode": "RGBA",
+  "file": "ddb-def-ppr-002__art-v3.png",
+  "rawSha256": "75edb943c046c07caf14b6c788d50fccb371cc588fe9d81390b4a8eedb1e42dc",
+  "editTargetSha256": "7d9e56a406bd9e1fc2d2d18b1e5b8e6006b32e47b59f2b93e61800dd8b75daed",
+  "createdAt": "2026-12-08T01:01:39.053893+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pass: Independent visual review. Native ivory and navy remain clear along the pocket. Light edges align with the two material rims without a pale matte outside either layer. The pocket contains exactly two traceable staggered blue-gray sheets: one rear sheet held by Bob, one tabbed front sheet. A separate single solid ivory shield takes Alice’s strike. Bob’s attached near hand holds the rear pocket layer and his other hand grips the solid shield. Alice’s padded glove and cuff remain attached.",
+  "inspectionProof": "redesign/art-production/reviews/resumed-repaired-defense-13/proofs/ddb-def-ppr-002-v3__light-dark.png",
+  "independentReview": "redesign/art-production/reviews/resumed-repaired-defense-13/results.json#DDB-DEF-PPR-002",
+  "publicationGate": "Raw anatomy/material inspection and actual light/dark alpha composites passed; independent artwork only. Rendering method is recorded in the referenced review."
+}

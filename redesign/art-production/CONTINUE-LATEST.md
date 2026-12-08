@@ -1,3 +1,11 @@
+## Batch 13 checkpoint
+
+All 601 non-Boss Second Printing illustrations are complete. The selected source review records 560 exact-version passes and 41 retained fighter portraits. Batch 13 replaced all 35 held versions with independently approved revisions. The official normalizer and hash verification passed for all 601 1536 × 1152 RGBA PNG masters. The 45 Boss cards remain deferred. The source manifest, versioned raw files, provenance and paired visual proofs are backed up together.
+
+Card Forge now has 172 poses. The 100 approved additions include 25 each for Alice, Bob, Formless and the paper dummy. All 72 original PNG and WebP pairs passed byte-for-byte verification. See the actor-pack manifest and the four extension downloads in the Forge gallery.
+
+Both independent design audits cover all 646 cards. The crosswalk and individual audit submissions are in the artwork branch. Four tested remakes are in [pull request 2](https://github.com/NullableNinja/dojo-deckbuilder-v2/pull/2). The art-only web release is in [pull request 3](https://github.com/NullableNinja/dojo-deckbuilder-v2/pull/3).
+
 ## Batch 12 checkpoint
 
 Batch 12 filled all 51 previously unselected non-Boss slots and selected eight independently approved replacements. The official export verified all 601 non-Boss masters and all 59 changed PNGs at 1536 × 1152 RGBA. This workstream has selected 265 original or revised illustrations, 109 since the 156-art checkpoint. Forty-five Boss cards remain deferred.

@@ -1,0 +1,46 @@
+{
+  "catalogId": "DDB-DEF-CORE-026",
+  "name": "Long-Reach Desk Guard",
+  "artBrief": "Alice holds a long wooden office ruler horizontally in an extended guard, diverting Bob's padded High glove. The far end of the ruler is already sliding toward an open manila carrying sleeve at her side. Full long-arm posture and one clearly held ruler.",
+  "artCastIds": [
+    "ILL-ALICE",
+    "ILL-BOB"
+  ],
+  "version": 2,
+  "file": "ddb-def-core-026__art-v2.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-0fe46eba-11f6-4fea-a8c8-6894eb1dedeb.png",
+  "editTarget": "redesign/defenses/art/026-art-v1.png",
+  "editTargetSha256": "14ba46db038711407c5125c5be9424b0ad377360e87f4595c669988adad5c876",
+  "references": [
+    "redesign/defenses/art/026-art-v1.png"
+  ],
+  "referenceHashes": {
+    "redesign/defenses/art/026-art-v1.png": "14ba46db038711407c5125c5be9424b0ad377360e87f4595c669988adad5c876"
+  },
+  "rawSha256": "d19a8f33444b05595e3a584dbb6753fa43c1b6fa595de0b2299d9b8bf51d05bf",
+  "createdAt": "2026-12-08T00:57:30.333451+00:00",
+  "prompt": "Surgical reference-preserving edit to the existing original Paper-Fu card artwork. Authored brief: Alice holds a long wooden office ruler horizontally in an extended guard, diverting Bob's padded High glove. The far end of the ruler is already sliding toward an open manila carrying sleeve at her side. Full long-arm posture and one clearly held ruler. Correction: The illustration currently splits the ruler into two sticks at the near grip. Remove the short separate vertical stick entirely. Align the carrying sleeve about the same shallow diagonal as the long ruler and place its open mouth at the rear end of that exact long marked ruler near Alice's hip. The same continuous straight ruler should pass through her near grip and its rear tip should already slip into the sleeve. Keep far grip and the ruler's other end in contact with Bob's padded glove. Keep both figures and dress unchanged. Preserve tactile faceted matte cardstock, muted coloring and approved character identity where present. One fully framed landscape RGBA illustration with true transparent exterior, no hazy or colored wash in empty air, no text, UI or added set.",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "rawMaster": true,
+  "technical": {
+    "mode": "RGBA",
+    "size": [
+      1448,
+      1086
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBoundsAbove8": [
+      40,
+      62,
+      1430,
+      1072
+    ]
+  },
+  "producerProof": "redesign/art-production/inspections/resumed-targeted-corrections/ddb-def-core-026__art-v2-light-dark.png",
+  "proofMethod": "Composite unchanged raw RGBA over ivory and navy before thumbnailing.",
+  "reviewStatus": "Pending independent review"
+}

@@ -1,0 +1,35 @@
+{
+  "catalogId": "DDB-ATK-PPR-002",
+  "name": "Cold Storage Kick",
+  "version": 3,
+  "artBrief": "A cold-storage kick slides a single clear sleeve over the dummy leg while a small spill is wiped into a folded receipt.",
+  "artCastIds": [
+    "ILL-BOB",
+    "ILL-DUMMY"
+  ],
+  "prompt": "Precise localized illustration edit for the Paper-Fu card Cold Storage Kick. Image 1 is the exact artwork to edit. Image 2 is solely comparison for Bob’s approved face and adult proportions and the tactile faceted card-stock style, not a composition or object source. Remove the oversized transparent BUCKET covering the accordion torso. Put one clear fitted narrow stiff laminate sleeve around the lower square upright post immediately above its small red socket foot. Thin translucency and a soft icy-blue raised edge define a short tubular clear band barely wider than the dark upright shaft. Keep the accordion torso and binder clip unobstructed. At floor level retain one small blue spill visibly soaking into exactly one folded blank ivory receipt, the strike and the cold cabinet. Adjust the last finger grip only if the post band requires it; all other anatomy is preserved. Apart from this localized prop treatment, preserve Image 1's figures, identities, natural connected hands, exact poses and outfits, palette, arrangement, lighting, muted cut-cardstock/felt layers, angular material geometry, and local dark contact shadows. No scenery, framing, type, labels, UI, extra figures, or copied props from Image 2. Keep the landscape 4:3 format and clean genuine transparent outer alpha, all subjects and prop edges fully inside with clear outer margins.",
+  "editTarget": "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+  "references": [
+    "redesign/attacks/art/ddb-atk-ppr-002__art-v2.png",
+    "redesign/full-library/art/ddb-atk-core-007__art-v3.png"
+  ],
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-1f23a6f0-6fab-4348-829b-3028afc9caad.png",
+  "nativeSize": [
+    1448,
+    1086
+  ],
+  "nativeAlphaBounds": [
+    0,
+    0,
+    1448,
+    1060
+  ],
+  "mode": "RGBA",
+  "file": "ddb-atk-ppr-002__art-v3.png",
+  "rawSha256": "b6ffcf9843ef0b7c0936e8e0286ec5b22966662039335d72ff87c55b020708d4",
+  "editTargetSha256": "63b439e139de73a27318f1fe6c50b2611808b3439d0533be3a8b00c24dba2a04",
+  "createdAt": "2026-12-08T00:41:27.620736+00:00",
+  "generator": "built-in image_gen reference edit",
+  "transparent_background": true,
+  "inspection": "Pending independent visual review"
+}
