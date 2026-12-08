@@ -2,9 +2,9 @@
 
 The 100 new poses passed exact-file independent visual review and shipped as individual transparent 1536 × 1152 PNG and lossless WebP pairs. Alice, Bob and Formless now have 45 poses each. The paper dummy has 37 limbless reactions and poses. All 72 original PNG and WebP pairs passed a byte-hash comparison.
 
-The actor manifest lists the combined 768 × 576 tile atlases and the separately downloadable extension ZIPs. All extension archives passed CRC and size checks. The preview exercised a new pose and a second actor at 390 and 1440 pixels in both themes. The underlying 115 versioned raw candidates, including revised versions, retain their individual prompts and hashes in \`raw/\`.
+The actor manifest lists the combined 768 × 576 tile atlases and the separately downloadable extension ZIPs. All extension archives passed CRC and size checks. The preview exercised a new pose and a second actor at 390 and 1440 pixels in both themes. The underlying 115 versioned raw candidates, including revised versions, retain their individual prompts and hashes in `raw/`.
 
-See \`production.json\` for exact candidate lineage and \`../reviews/forge-extra-08/results.json\` for each independent decision.
+See `production.json` for exact candidate lineage and `../reviews/forge-extra-08/results.json` for each independent decision.
 
 Previous checkpoint follows.
 

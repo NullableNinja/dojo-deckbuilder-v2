@@ -1,0 +1,165 @@
+{
+  "batch": "11",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "catalogId": "DDB-RIT-CORE-006",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "2adafb9200db6ef6a21205a40ce04dd2f7e8ae731291d3e146d991dc2bec88f3",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "In the Reaction window against an incoming strike: if the attacker has Rush Order, remove 1 Rush Order from them and gain +2 Guard for this strike.",
+        "timing": "Reaction \u00b7 incoming strike before damage"
+      },
+      "reason": "Calling time on a rush fits the card. Both ability records check for Rush Order and then grant Guard. Neither checks for the ultimate-enhanced strike listed in the timing field.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-007",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "60648aefc41cdb605f3d9abf73be9952fdbeb3f1f90755e33ef3dc32f45a6d75",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "In the Reaction window against an incoming strike: if you have 2 or fewer other cards in hand as you play this, draw 1 card and gain 1 Barrier.",
+        "timing": "Reaction \u00b7 incoming strike before damage"
+      },
+      "reason": "A validation stub as a low-hand safety net fits the audit joke. The ability and program grant a card and Barrier in the strike window. They contain no incoming-discard check.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-009",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "be5646108abbba3d7db50c16b09f385b7ce9f654018db029f8618f27b2280de7",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "In the Reaction window against a Kick: gain +2 Guard for this strike, then draw 1 card.",
+        "timing": "Reaction \u00b7 incoming Kick before damage"
+      },
+      "reason": "Guard and a card read as protection and seminar notes. Both effect records check the Kick tag. The timing field additionally requires a Defense declaration that the effect records never test.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-011",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "1cbdee768f2a350b0f3c3b1564e321faf79a9ec3189d75ac129b5620a6121776",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "In the Reaction window against an incoming strike: gain +1 Guard for this strike, then give the attacker 1 Denied.",
+        "timing": "Reaction \u00b7 incoming strike before damage"
+      },
+      "reason": "The crayon objection lands as a small brace and a Focus nuisance. The unconditional ability and program contain neither a second-Attack gate nor priority over other Reactions.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-012",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "009f75d408eb1b1379a0a9a55c5ce0e2c4d13af2be386440dace66f1f710aa0e",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "In the Reaction window against an incoming strike: if the attacker has an equipped Weapon, gain +3 Guard for this strike.",
+        "timing": "Reaction \u00b7 incoming strike before damage"
+      },
+      "reason": "The X-ray gag supports a strong answer to armed attackers. Both effect records check for any equipped Weapon, while the timing field implies that the Weapon must contribute to the strike.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-003",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "f7d158087092429b7eec68999f96de40866f80b84d949c2fa97210c8172f0c48",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "In the Reaction window against an incoming strike: if you have 2 or fewer other cards in hand as you play this, gain 2 Focus and gain +1 Guard for this strike.",
+        "timing": "Reaction \u00b7 incoming strike before damage"
+      },
+      "reason": "The late appeal fits a low-hand recovery card. Both effect records check hand size and grant Focus plus strike Guard. Neither requires a forced discard.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-014",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "0bca6f8dc9923f44a70b7beaed75a382797521fbc3f8135d1b3cebb1d0e3e59c",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits, first give the opponent 1 Wet Floor if the Attack is Low. Then, once per turn, draw 1 card if the opponent has Wet Floor."
+      },
+      "reason": "Dojo Mop checks Wet Floor after its Low-Hit application. It already pays for a Low Hit on a dry target, and it pays for a non-Low Hit against a previously wet target. Printing the ordered payoff directly preserves the two supported play patterns.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-022",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "5adf22ec88f150a90bb0027c7e2c13e385e3320aba95d6ca638c4ee0d489f788",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if your hand had 2 or fewer cards when you declared that Attack, gain 2 Focus. Once per turn.",
+        "weakness": "It needs a Hit from an Attack declared with a hand size of 2 or fewer. The bonus Focus is limited to once per turn."
+      },
+      "reason": "The payroll fan pays as the hand empties. The program uses a declaration hand-size snapshot, but print and weakness can read as a live check when the Attack Hits.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    }
+  ]
+}

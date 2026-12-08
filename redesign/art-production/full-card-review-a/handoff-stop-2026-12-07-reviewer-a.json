@@ -1,0 +1,147 @@
+{
+  "status": "STOPPED at parent/user close-chat instruction. No new reviews, generation, global writes or Git actions launched.",
+  "savedAtUtc": "2026-12-08T00:05:19.419074+00:00",
+  "workspace": "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7",
+  "completedSemanticBatches": [
+    "batch-01.json",
+    "batch-02.json",
+    "batch-03.json",
+    "batch-04.json",
+    "batch-05.json",
+    "batch-06.json",
+    "batch-07.json",
+    "batch-08.json"
+  ],
+  "finalizedSemanticVerdicts": 400,
+  "semanticLedgerCount": 400,
+  "semanticRemainingCount": 246,
+  "additionalAlreadyWrittenManualVerdictsPreserved": 46,
+  "additionalPartialFile": "redesign/art-production/full-card-review-a/completed-notes-partial-stop-2026-12-07.json",
+  "visualLedgerUniqueRawHashes": 265,
+  "visualScope": "Image batch01-05 plus actual completed15 from batch06. Remaining visual audit delegated to Gibbs/Descartes; no current reviewer-A image reservation. Prepared uninspected proofs are not approvals.",
+  "generation": "No image generation was launched or active in this reviewer chat; no returned-unsaved generation paths or queued generation to cancel.",
+  "returnedUnsavedPaths": [],
+  "preservation": "Existing D: files already present; original C: workspace is absent after move. Existing files left unchanged. Only this stop handoff and any consolidation of already-written completed notes were written. No production.json, raw/sidecar/global/engine/Git changes.",
+  "savedArtifacts": [
+    {
+      "file": "redesign/art-production/full-card-review-a/batch-01.json",
+      "sha256": "4bfd28264c691f5e4b12ade3934e06695e580a3a0283435b40630d953bd354ad"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/batch-02.json",
+      "sha256": "7a77aa4a9467032945aff49f337ea4b27a847cdc196e0bc23bd147da1ecf96eb"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/batch-03.json",
+      "sha256": "0aa1f0569a9e7a7317da15baa81095eb6da204fb7b7acebe1a08e4f7c7edd8e7"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/batch-04.json",
+      "sha256": "7cd64beb256d5b6c76af86d58ef53aa50715f9268a6a8c53eed95698cff8ff99"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/batch-05.json",
+      "sha256": "7f8c8bfa399869a23832948d8096221a7f3dd976fea5cd2069f5f78c06482f41"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/batch-06.json",
+      "sha256": "b74817255d4bceaad5f75e8b53617754e1dc28ce139a250d00a81d62d9266d07"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/batch-07.json",
+      "sha256": "f60ccfaf87bec024b20ac36642a90515db9b81e8a5708fa5592f1492a3da0fb8"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/batch-08.json",
+      "sha256": "fa96d442ef826bfa421be4e845c5a83736bb189cff55b81c57e304d74eb02ff8"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/proposed-replacements-01.json",
+      "sha256": "5e9f5d3b40565b5da53d8b4294c0261d0d7eb203af70a26a0f788e6bcc076c55"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/proposed-replacements-02.json",
+      "sha256": "5ea5bc707a777f9ef8307875a4a6ed0250e8323e927896ff041361f902fd6aa5"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/proposed-replacements-03.json",
+      "sha256": "126cf2f4ded79c4ba6af9e280154ab2a5b3c11057b90e3ab421b29b2573a9fbb"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/proposed-replacements-04.json",
+      "sha256": "2c7f6943d4208f1531f7ea01cecd6b102066fc87f3ef9ff359f5126e8250e627"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/proposed-replacements-05.json",
+      "sha256": "94462fb2cbd6ced6e3f771333cb0016854e84346c0f19848bbc60ac570198fe2"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/proposed-replacements-06.json",
+      "sha256": "15133fe0295995cac08379ca1d09b0ed7ff4d1622f7edd0a13da0307a3084f8b"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/proposed-replacements-07.json",
+      "sha256": "ebb857d321b67464fd4a04cd2e8373f27ea1058a536c846276a70a0513e9343b"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/proposed-replacements-08.json",
+      "sha256": "0fa3fca14db6ae7cb39b3523e04fab52bd88c75dd1aa990a68d2189fa5cd2cb0"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/reviewed-id-ledger.json",
+      "sha256": "18033876e274d6dfcfe6faf8a3781978c1d13ffc15a73f8da9df135c577ff05f"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/remaining-queue.json",
+      "sha256": "0d5e935ca9251366152036c88e5ef4bb3d403be985fb99433ed67d15b5d6ac3d"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/source-verification.json",
+      "sha256": "911af2916dec7b6bf2215b19a8493b9aa7f56a667b5ce29ec5325abdc942051b"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/methodology.json",
+      "sha256": "dae4808b22f71d540589c245656cb8d4dbd8803024c1e219285bb39070558b55"
+    },
+    {
+      "file": "redesign/art-production/full-card-review-a/completed-notes-partial-stop-2026-12-07.json",
+      "sha256": "2ae685a682761a73f1238a4435d3b9a79144bc390ae9d888e56ec5496397e890"
+    },
+    {
+      "file": "redesign/art-production/reviews/batch-01.json",
+      "sha256": "1eb80e60f29a10acf255893811a4f35e1033eeac9cfd5e97e383de07847f5768"
+    },
+    {
+      "file": "redesign/art-production/reviews/batch-02.json",
+      "sha256": "90721d5d7c08d29829666f24e81da4ee27abfa38ecc43abc8557639cec1c94c8"
+    },
+    {
+      "file": "redesign/art-production/reviews/batch-03.json",
+      "sha256": "49977edb798c2a9f156fffd6d3574eba7320d74d944ecad8b8d303dbe5180cfc"
+    },
+    {
+      "file": "redesign/art-production/reviews/batch-04.json",
+      "sha256": "ee27d25b66bff7fb6a878a702947d02e86a0bd85bd29093efcc02853fdd03daf"
+    },
+    {
+      "file": "redesign/art-production/reviews/batch-05.json",
+      "sha256": "e708e906d3c7e3c5c299c0f95dde10e1e96005d17b689fabb0fd9d039d748cc0"
+    },
+    {
+      "file": "redesign/art-production/reviews/batch-06-partial-before-delegation.json",
+      "sha256": "ef055de5fe516a198c6eb89b06f2fef0abb5cb1d05b2c8ddad06c25756142aad"
+    },
+    {
+      "file": "redesign/art-production/reviews/reviewed-id-ledger.json",
+      "sha256": "21f5f2c9bd070ea75a9149f07e6e8f43aff7ea1c0f86a9651bdcc2160a3af7a5"
+    },
+    {
+      "file": "redesign/art-production/reviews/image-audit-handoff-after-batch-05.json",
+      "sha256": "42c08b10fac74d6ebf20b691bfc3dcb0fe2f4667a7df45533be489067e6e18f1"
+    },
+    {
+      "file": "redesign/art-production/reviews/active-image-batch.json",
+      "sha256": "3c2ead0b4f747753b743d8d3707030f5d871821921a4ae61befe090aed513c0a"
+    }
+  ]
+}

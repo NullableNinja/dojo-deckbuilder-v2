@@ -1,0 +1,370 @@
+{
+  "batch": "09",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "catalogId": "DDB-KAT-CORE-031",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "6abddcd0790fd447b8bbe3cefa62a31c0812d211ec7c16c7f4fb3b74991070f2",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: you may destroy 1 Junk from your hand. Gain 1 Focus whether or not you destroyed a card. Once per turn."
+      },
+      "reason": "The buyback joke works, but the optional Junk destruction and subsequent Focus are separate program steps. The printed sequence can sound like a refund contingent on shredding.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-035",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "f6f96abeffe6404d460186f0f4911242526c5a5996647f3d1f410481f3d05019",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: if able, return 1 Kata card other than this resolving card from your discard pile to your hand. Your next Attack this turn gets +1 Power on its first strike whether or not you returned a card. Once per turn."
+      },
+      "reason": "The exchange fits Kata recovery. The recovery selector excludes the resolving instance and the +1 Power is a separate step in the same limited ability.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-038",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "c37d31eee3f325400db14c39adbb0e6e8289ebd887ef9e1f931535e331542e70",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: if you have 1 or fewer other cards in hand, draw 2 cards. Once per turn."
+      },
+      "reason": "The inbox refill works, but the declaration snapshot and weakness refer to the cards left after accounting for this Kata. The printed hand count leaves that boundary unstated.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-039",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "6b321a70077366a278e121e80dd1456b9272ca0cff137768f6878044d289b2e9",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: if you have a card in hand, choose and discard 1. Give the opponent 1 Ink Blot whether or not you discarded."
+      },
+      "reason": "Waste sorting fits a mandatory discard followed by Ink Blot. The program still applies the stack with an empty hand, which the printed sequence leaves easy to misread.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-042",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "2515c9a97f0b705ee9c67c799817118b55c78d9a3c239c2d400716612455c389",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: if you have 2 or fewer other cards in hand, choose one \u2014 return 1 Attack from your discard pile to your hand, if able, or return 1 Defense from your discard pile to your hand, if able. Once per turn."
+      },
+      "reason": "The outer choice selects Attack or Defense, and the inner choice selects a matching discard card. The hand gate should explicitly exclude the Kata being played.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-045",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "227cec4a68a651aa224db1e7d871197fdd83f83e9e8334431c15dd012b78edc4",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: if you have 2 or fewer other cards in hand, gain 1 Focus. If that condition was met, your next Attack this turn also gets +1 Power on its first strike. Once per turn."
+      },
+      "reason": "The pocket change and +1 Power are both inside the low-hand check. Print should identify which cards the declaration snapshot counts.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-050",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "4b7c2a86d13f6b54cef80f02c6b82d63199b04ad956571239c67ba6389873213",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: if you have a card in hand, choose and discard 1. Gain 2 Barrier whether or not you discarded."
+      },
+      "reason": "Bracing behind the desk fits Barrier. The discard comes first when possible, while the Barrier is independent of it.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-053",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "6050c3130f454fd09afffd9ea1224612642ffa178f07499a871577d0651e2166",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: look at the top 3 cards of your deck, or all remaining cards if fewer, without reshuffling. You may reveal 1 Kata among them and put it into your hand. Put the rest on the bottom of your deck in any order. Whether or not you took a Kata, your next Attack this turn gets +2 Power on its first strike. Once per turn."
+      },
+      "reason": "Browsing the syllabus fits a bounded Kata search. The program inspects the top three available cards, makes taking a Kata optional, and still prepares Power on a miss.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-055",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "96e76ccc7c7c3e1aaba0c305dd75b8e84aaaca427f870efac48c5ee93111f8a6",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: if you have a card in hand, choose and discard 1. Whether or not you discarded, your next Attack this turn gets +3 Power on its first strike."
+      },
+      "reason": "Filing away a card for a stronger strike fits the backlog. The discard is mandatory when possible and the Power is still granted if your hand is empty.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-056",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "ffcde4177d9a3c8f84bf3b54d7caca482ce81061caabd43e2296c47c516d47c5",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: your next Attack this turn gets +1 Power on its first strike. Once per turn, when you play this with 2 or fewer other cards in hand, draw 1 card."
+      },
+      "reason": "The two programs make the dance step unconditional and limit only the low-hand draw. The text should put the count and limit directly on the draw.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-058",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "7578fb2dd4ac2887b4fcad15aa929f328b5693892bf73ce54696d58fc1bf6bc9",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: discard 2 cards from your hand if able. Give the opponent 2 Crumpled whether or not you discarded."
+      },
+      "reason": "Rotating the trays fits a hand discard followed by two creases. The sidecar applies both Crumpled independently. The current text can imply the status depends on paying the full discard.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-059",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "50998909a8bbebe6268c3f66794619dfa11e1d68d2f8d5bd8cf832d0484ac802",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: if you have played at least 2 Attack cards this turn, gain 2 Focus. If that condition was met, your next Attack this turn also gets +2 Power on its first strike. Once per turn.",
+        "timing": "Yell"
+      },
+      "reason": "The three receipts work as two prior Attack cards and a prepared follow-up. The timing field incorrectly requires an Attack and a Consumable, although print, abilities and program all use the two-Attack gate.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-060",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "0102534f8e30f307bad9ca953c4e5a04ad5febfa9ef9c96d23918829a23518e2",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: if you have played at least 3 Attack cards this turn, draw 2 cards. If that condition was met, gain 1 Rush Order. Once per turn.",
+        "weakness": "Requires three Attack cards this turn. Refreshing an existing Rush Order does not queue another draw."
+      },
+      "reason": "Attendance at every height is flavor. The shared condition counts three Attack-card plays in any zones. The weakness also misstates Rush Order refresh behavior.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-061",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "62551da004f350cd3814cd14b0cee17c18902a60ebc8545c75c343d51a89a0ad",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this, if you have an equipped Weapon: look at the top 3 cards of your deck, or all remaining cards if fewer, without reshuffling. You may reveal 1 Attack among them and put it into your hand. Put the rest on the bottom of your deck in any order. Whether or not you took an Attack, your next Attack this turn gets +3 Power on its first strike. Once per turn."
+      },
+      "reason": "The appendix trains an equipped Weapon user. The program gates both effects on equipped Weapon and makes taking an Attack optional without gating the +3 Power on search success.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-001",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "1588e9484fa0b132899dc4a19ab87d810615e12312e645dabe431ec7711a2322",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: if you have a card in hand, choose and discard 1. Give the opponent 2 Scorch whether or not you discarded."
+      },
+      "reason": "Hot coffee is a strong fit for 2 Scorch. The program treats the discard as mandatory when possible and applies Scorch even if no card can be discarded.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-002",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "8fdf69f519c3ffe3c1ed43f3643dcb0b0e4e7bfb8078cfc49a9c5b35765ce10f",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Once per turn, as you play this: give the opponent 1 Laminate, then draw 1 card. (Play this after your last Attack if you want Laminate to remain for their Attack.)",
+        "weakness": "Your actual Hit can tear the Laminate. Its reapplication lock can stop another application. The once-per-turn limit covers both effects."
+      },
+      "reason": "The press is a natural Laminate applier and the existing Kata is covered by the R26 exception. Print should give the sequencing reminder and make clear that the once-per-turn limit covers both effects.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-004",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "87b49c366f9e01ff0b6ce04ddb3927095ae5db76eaaad0c35da31ab923a91bb2",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this, if you have 2 or fewer other cards in hand: choose Attack or Defense. Look at the top 3 cards of your deck, or all remaining cards if fewer, without reshuffling. You may reveal 1 card of the chosen type among them and put it into your hand. Put the rest on the bottom of your deck in any order. Once per turn."
+      },
+      "reason": "The program chooses the card type before inspecting the top of the deck and uses the remaining-hand snapshot. Print can express that order once without duplicating the whole search.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-006",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "3dfb2596211fb744839b9c1622f8b3838f11263ca0fa7dcf0a65e4d36608b93c",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "As you play this: if you have 1 or fewer other cards in hand, gain 2 Focus. If that condition was met, draw 1 card. Once per turn."
+      },
+      "reason": "An emptying hand makes the ledger payoff intuitive. Both 2 Focus and the draw depend on the same remaining-hand check, which print should identify explicitly.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-002",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "73be62b73bf2e5c874c9608a0fecccd5c89f3b48924f5051f434fd87ec0930a4",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "On Reveal: Each player may inspect the top card of their deck and leave it there or put it on the bottom. Ongoing: After each player's first completed slotted Learned Combo here each round, they may return 1 Attack from their discard pile to hand. Scene Change: After the second slotted Learned Combo completes here."
+      },
+      "reason": "Replaying a demonstration fits Attack recovery. Print keys both rewards and exit to slotted ultimate resolution, while both sidecar hooks check generic comboComplete. The extract supplies no slotted-only discriminator or evidence that the event is exclusive to slotted ultimates. Projection/Employee Recreation: scene listeners run after the payoff of an activated slotted Learned Combo.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    }
+  ]
+}

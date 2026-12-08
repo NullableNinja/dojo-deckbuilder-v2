@@ -1,0 +1,124 @@
+{
+  "batch": "10",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "catalogId": "DDB-LOC-CORE-016",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "84f1cd302338f4a68cb605d1a638a006f9356ddb19f39b1f817746d2d879fec4",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Ongoing: Once per turn after completing a slotted Learned Combo here, a player may discard 1 hand card to draw 2 cards. Scene Change: After the second slotted Learned Combo completes here."
+      },
+      "reason": "The prize ticket suits a completed technique. Print awards the exchange for completing a learned Combo and exits on the second slotted ultimate resolution. The sidecar uses comboComplete for both. The runtime needs either an established equivalence between those events or a distinct slotted-ultimate completion signal. Projection/Employee Recreation: the optional exchange and shared exit wait for the slotted Combo payoff.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-029",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "4cdc704ef1be783a13049cf9ba6f864060027a0a81e67b4839a029573485a112",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Ongoing: Each player's first Attack here against an unarmored zone each Yell gets +1 Attack Power on its first strike if the same fighter Blocked a different physical Attack card they played earlier that Yell. Scene Change: After the second first strike boosted by this effect Hits here."
+      },
+      "reason": "Finding gaps in the partition fits the anti-Armor theme. The program needs same-Yell Block history keyed to the exact defender, an equipped-coverage snapshot at declaration, and a marker carried into the boosted first strike. The meaning of different Attack card also needs a ruling for a replayed instance. Bamboo-Partition Design Studio: the prior Block binds the target fighter; the same physical instance is excluded by the host, while another copy has a distinct instance ID.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-038",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "8bfb6fc43a064c5fd0704c0e57565f270e805140cba49e3ea85274b983116d3d",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "On Reveal: Each player may reveal 1 Kata from hand. Their active fighter at reveal gains +1 Speed while this Location is current. Ongoing: Each player's first High Attack here each turn gains Flow if its attacker is faster than its target. Scene Change: After the second High Attack granted Flow this way resolves here."
+      },
+      "reason": "Showing a calm routine to expedite a High attack fits the permit joke. The program binds Speed to the fighter present at reveal and independently checks any player's first High for strictly greater Speed. The printed phrase 'that fighter' leaves it unclear whether High Flow also requires the reveal beneficiary. Permit Office Rooftop Garden: the reveal bonus changes initiative before it is locked. The independent High Flow condition compares the actual attacker and target at declaration.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-002",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "a0848577dc85f76c07aedaa4099af52541d3cbb3dae0afa3965f517bfa471f47",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "In the Reaction window of an Attack targeting you: gain +2 Guard for this strike.",
+        "timing": "Reaction \u00b7 incoming strike targeting you"
+      },
+      "reason": "The disposable pad suits a small emergency defense. Print, ability and effect program grant +2 Guard without a zone condition. The timing metadata alone restricts it to High or Mid.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-003",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "efeaa9859b7d85f07e05601bb396396950a58c2797cb1511bfbd3ed9871b7d65",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "In the Reaction window of a Low Attack targeting you: gain +2 Guard for this strike, then gain 1 Barrier.",
+        "timing": "Reaction \u00b7 incoming Low strike targeting you",
+        "decision": "Brace against a Low strike. Barrier can absorb any damage that gets through your Guard."
+      },
+      "reason": "A folding mat is a natural Low answer. Rules, ability and program all gate both benefits on Low. The timing metadata incorrectly includes Mid, and the decision copy suggests the Barrier is guaranteed to stay after the strike.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-004",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "130fc2238f64e6d332464037309fa9618d1aceccbbb387efa3daf9cae7d5dba3",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "In the Reaction window of an Attack targeting you: give the attacker 1 Denied, then gain 1 bonus Focus.",
+        "timing": "Reaction \u00b7 incoming strike targeting you"
+      },
+      "reason": "The coupon's Denied and Focus effects suit the joke. Print, reaction ability and onPlay program agree on their order. The timing field invents an own-Ascend Market-payment window that the reaction ability never describes.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    }
+  ]
+}

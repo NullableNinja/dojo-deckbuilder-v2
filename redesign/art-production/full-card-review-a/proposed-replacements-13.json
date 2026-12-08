@@ -1,0 +1,493 @@
+{
+  "batch": "13",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "catalogId": "DDB-CON-CORE-012",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "643c5bbc47795c4bfbf0fbb9341206070e9bc607048c7208d73f6551676fe0cf",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 2 or fewer other cards in hand, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order."
+      },
+      "reason": "The raffle is a cheap bounded Attack finder, but the low-hand gate should count other cards, as the runtime does.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-018",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "063c0e438ebb14053be02eb8971dad421f3144cc2f303f7fd3b239962cdf392c",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 2 or fewer other cards in hand, draw 2 cards; then give the opponent 1 Ink Blot."
+      },
+      "reason": "The gel pays both draw and Ink Blot under a low-hand gate. The shared program excludes the gel itself from the count.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-022",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "1829e8936267c1c12a46bb29df121cf9bcb3167a1ad12590d966431cd97e53e3",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 1 or fewer other cards in hand, draw 1 card."
+      },
+      "reason": "This small conditional redraw gives a bottomed-out hand one more option. Print should use the shared other-card count.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-024",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "773663cb77d7eba67286c8f544addb736415d50ef1ef0fa706b38586911edb76",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 2 or fewer other cards in hand, you may destroy up to 1 Junk from your hand; then draw 2 cards."
+      },
+      "reason": "Optional hand-Junk thinning before a refill has a real sequencing purpose. The sidecar excludes the gi itself from the printed hand threshold.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-028",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "eeea73273e29c64372c574f4567713cfb11a63a837f06da5585a7639e2215a33",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this: heal 2 HP. When you use this: if you have no other cards in hand, draw 2 cards."
+      },
+      "reason": "Healing can fire alone, while the two-card refill requires an empty remainder hand. The hand count should explicitly exclude the noodles.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-040",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "fc198786fa592ae26e2c6f28a3ca1ef768466754d1b75a937e79e782a9a54534",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 1 or fewer other cards in hand, gain 1 Rush Order; then draw 1 card."
+      },
+      "reason": "One draw now and a real Rush Order later keep espresso distinct from pure cycling. Clarify the gate's other-card count.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-049",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "64acfb67197ab9620cec550f004e1f7ecb43c9bd74efaa4bdad2ec41308e11e1",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this, discard 1 card from your hand if able. Gain 2 Barrier even if you could not discard."
+      },
+      "reason": "The two Barrier are independent of the mandatory discard when able. Print can make the legal empty-hand case and lack of a paid cost clearer.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-051",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "fe73dcebf19be7b8c5470af7017e3423d0516215f2d3ccbf288adc9e79fffc81",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 2 or fewer other cards in hand, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +2 Power on its first strike."
+      },
+      "reason": "The practice dummy is the premium Attack finder, with an independent prepared bonus inside the same low-hand gate. Make the other-card count clear.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-052",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "51ad28503d6c1243853e6834231c7b4a3b5c2194762479d049684dddcd8fb92a",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this, heal 2 HP, then give the opponent 1 Scorch.",
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "heal",
+                "amount": 2,
+                "target": "self"
+              },
+              {
+                "verb": "applyStatus",
+                "status": "Scorch",
+                "amount": 1,
+                "target": "opponent"
+              }
+            ]
+          }
+        ],
+        "archetypes": [
+          "Recovery",
+          "Scorch"
+        ],
+        "decision": "Take recovery and a future Scorch tick when the immediate Power from a shake is less valuable.",
+        "weakness": "The heal is capped at Max HP. The opponent may remove Scorch before Honor.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "heal",
+                "target": "self",
+                "amount": 2
+              },
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Scorch"
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2.5,
+              "conditionFactor": 1,
+              "lifetimeFactor": 0.75,
+              "total": 1.875
+            }
+          ],
+          "total": 1.875,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.875 effects = 1.875 -> 2",
+          "printedAcquisitionCost": 2
+        }
+      },
+      "reason": "At identical cost and Focus, Expired Protein Shake gives the same Scorch with +2 next-strike Power where this gives +1. Healing creates a choice between staying power and burst.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-055",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "dbf28eceb4190a94eee5dfff969b594c76ee9fec434f5786c1b2756b314c5912",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this: give the opponent 1 Paper Cut. When you use this: if you have 1 or fewer other cards in hand, draw 1 card."
+      },
+      "reason": "The opponent receives Paper Cut even if the low-hand draw is unavailable. Make the draw gate's other-card count explicit.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-059",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "cd819f2edf10ea006ba627ffc512a563d75b5dbd70265452c5f0d6e9ec285a36",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this, give the opponent 1 Wet Floor. If they have at least 1 Scorch, remove 1 Scorch from them, then draw 1 card.",
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "status": "Wet Floor",
+                "amount": 1,
+                "target": "opponent"
+              }
+            ]
+          },
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "targetHasStatus",
+                "status": "Scorch",
+                "amount": 1
+              }
+            ],
+            "do": [
+              {
+                "verb": "removeStatus",
+                "status": "Scorch",
+                "amount": 1,
+                "target": "opponent"
+              },
+              {
+                "verb": "draw",
+                "amount": 1,
+                "target": "self"
+              }
+            ]
+          }
+        ],
+        "archetypes": [
+          "Spill Setup",
+          "Scorch Conversion"
+        ],
+        "decision": "Trade one opposing Scorch stack for a card while leaving Wet Floor.",
+        "weakness": "The draw requires existing Scorch and grants the opponent some relief from future burn.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Wet Floor"
+              }
+            ]
+          },
+          {
+            "id": "shared-ability-2",
+            "trigger": "onPlay",
+            "conditions": [
+              {
+                "kind": "hasStatus",
+                "target": "opponent",
+                "status": "Scorch",
+                "amount": 1,
+                "operator": ">="
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "removeStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Scorch"
+              },
+              {
+                "action": "draw",
+                "target": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1,
+              "conditionFactor": 1,
+              "lifetimeFactor": 0.75,
+              "total": 0.75
+            },
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 0.75,
+              "total": 1.2
+            }
+          ],
+          "total": 1.95,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.95 effects = 1.95 -> 2",
+          "printedAcquisitionCost": 2
+        }
+      },
+      "reason": "The face calls this an extinguisher while the existing Scorch rider rewards preserving the fire. Letting it extinguish one stack trades a little future burn for the existing draw.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-060",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "62f30f90d61ff1178b59439ecff8e971ec4c7a4ccbb7a4d1f0440ea555cf1c30",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this, remove 1 Wet Floor from yourself, then your next Attack this turn gets +1 Power on its first strike.",
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "removeStatus",
+                "status": "Wet Floor",
+                "amount": 1,
+                "target": "self"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
+              }
+            ]
+          }
+        ],
+        "archetypes": [
+          "Cleanse",
+          "Setup"
+        ],
+        "decision": "Clear Wet Floor without giving up a modest next-strike setup.",
+        "weakness": "The cleanse only affects your own Wet Floor. Unused Power expires at the end of the turn.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "removeStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Wet Floor"
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1.1,
+              "conditionFactor": 1,
+              "lifetimeFactor": 0.75,
+              "total": 0.825
+            }
+          ],
+          "total": 0.825,
+          "marketEquivalent": 1,
+          "arithmetic": "0 base + 0 stat + 0 zone + 0.825 effects = 0.825 -> 1",
+          "printedAcquisitionCost": 1
+        }
+      },
+      "reason": "The unconditional +2 duplicates and outclasses Sports Drink's gated bonus at the same price. A Wet Floor cleanse and smaller prepared strike fit the bottle's cleanup line.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-061",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "76bcf3c24c8c334f53d0c04dccbc32f8f1f1d36ef6856cc4745560aed5bfa363",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this, discard 1 card from your hand if able. Your next Attack this turn gets +4 Power on its first strike even if you could not discard."
+      },
+      "reason": "The vest grants +4 even when the if-able discard cannot be made. Clarify that ordering and watch how often players avoid the cost yet find a later Attack.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "status": "Preserved already-written completed manual verdicts only; no new review performed; not added to finalized ledger.",
+  "results": [
+    {
+      "catalogId": "DDB-CON-CORE-012",
+      "verdict": "clarify",
+      "reason": "The raffle is a cheap bounded Attack finder, but the low-hand gate should count other cards, as the runtime does.",
+      "playChoicesAndCounterplay": "Hold until at most two other cards remain. A miss or a short deck still lets the buyer choose the order of leftovers.",
+      "funAssessment": "A small draw-pile gamble fits the raffle.",
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 2 or fewer other cards in hand, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order."
+      },
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-013",
+      "verdict": "retain",
+      "reason": "Scorch removal and one banked Power give the popsicle a clear emergency-use role. The Power is independent of removed stacks.",
+      "playChoicesAndCounterplay": "Use before Honor to save burn damage, or before an important strike if no heat needs clearing. Guard answers that strike.",
+      "funAssessment": "Cooling off and getting back in the exchange is a natural two-part payoff.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-014",
+      "verdict": "retain",
+      "reason": "A four-HP burst is readable and substantial for a single-purpose recovery item.",
+      "playChoicesAndCounterplay": "Use after taking enough damage to realize the cap. Opponents can make it a timing trade by threatening another hit or pressure elsewhere.",
+      "funAssessment": "A modest, reliable emergency meal fits a deck with more complex food items.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-015",
+      "verdict": "retain",
+      "reason": "Self Wet Floor unlocks a one-Focus Rush Order without clearing the existing spill.",
+      "playChoicesAndCounterplay": "Buy as a response to likely spill setup. Pair the effects wisely, since offsetting the Speed penalty leaves the DEF penalty in place.",
+      "funAssessment": "A delayed bus rescuing somebody already in a mess is a compact comeback.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-017",
+      "verdict": "retain",
+      "reason": "One Barrier is a clean low-cost entry to protection. As a Consumable it must be prepared when legally usable.",
+      "playChoicesAndCounterplay": "Use before a likely narrow exchange or save it to avoid hitting the cap. Direct status damage still gets through.",
+      "funAssessment": "A single emergency shoelace makes a small, welcome save.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-018",
+      "verdict": "clarify",
+      "reason": "The gel pays both draw and Ink Blot under a low-hand gate. The shared program excludes the gel itself from the count.",
+      "playChoicesAndCounterplay": "Save until the other cards fall to two or fewer. The opponent can cleanse the Ink and pressure through the refreshed hand.",
+      "funAssessment": "A mess that supplies both gas and a stain fits the card.",
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 2 or fewer other cards in hand, draw 2 cards; then give the opponent 1 Ink Blot."
+      },
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-019",
+      "verdict": "retain",
+      "reason": "Scorch and a real next-strike spike make a strong straightforward two-part burst.",
+      "playChoicesAndCounterplay": "Queue before an eligible Attack and decide whether a burn refresh is worth spending now. Matching Guard and later cleanse answer different halves.",
+      "funAssessment": "The dubious shake adds immediate and lingering consequences.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-021",
+      "verdict": "retain",
+      "reason": "Paper Cut plus prepared Power combines counterattack friction with an offensive push. The statuses and strike rider stay separate.",
+      "playChoicesAndCounterplay": "Mark a likely active attacker and then declare a legal strike. The opponent can delay attacking or cleanse the Cut.",
+      "funAssessment": "A foam finger encouraging a hit and leaving a paper seam is a good physical gag.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-022",
+      "verdict": "clarify",
+      "reason": "This small conditional redraw gives a bottomed-out hand one more option. Print should use the shared other-card count.",
+      "playChoicesAndCounterplay": "Keep it until only one other card is left. The draw buys flexibility and may still produce no usable action.",
+      "funAssessment": "An unreliable prophecy is an apt one-card chance.",
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 1 or fewer other cards in hand, draw 1 card."
+      },
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-023",
+      "verdict": "retain",
+      "reason": "Healing three and setting Wet Floor give the fruit both recovery and a distinct spill payoff.",
+      "playChoicesAndCounterplay": "Buy for combined recovery and tempo. An opponent can cleanse the spill or cover reduced Character DEF with Guard and Armor.",
+      "funAssessment": "Poorly contained fruit creates a readable board effect.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-01.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-024",
+      "verdict": "clarify",
+      "reason": "Optional hand-Junk thinning before a refill has a real sequencing purpose. The sidecar excludes the gi itself from the printed hand threshold.",
+      "playChoicesAndCounterplay": "Line up at most two other cards, ideally including Junk. The draw remains useful even when nothing can be destroyed.",
+      "funAssessment": "Burning an excuse and starting fresh sells the clean-uniform joke.",
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 2 or fewer other cards in hand, you may destroy up to 1 Junk from your hand; then draw 2 cards."
+      },
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-02.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-025",
+      "verdict": "retain",
+      "reason": "Rush Order turns tea into two draws and one prepared strike Power. The requirement is visible and both rewards share it.",
+      "playChoicesAndCounterplay": "Seed Rush Order before use and save room to follow up. A missed setup makes the item idle.",
+      "funAssessment": "A pre-arranged afternoon becomes deck velocity.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-02.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-026",
+      "verdict": "retain",
+      "reason": "An already Ink-marked opponent unlocks one more stack and a chosen Kata recovery. The existing status gate gives the recursion a real pricing and deck requirement.",
+      "playChoicesAndCounterplay": "Keep an eligible Kata in discard and use before the Ink clears. A full Ink cap can still leave the recovery worthwhile.",
+      "funAssessment": "Reusing yesterday\u2019s paperwork turns tea into a coherent support tool.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-02.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-027",
+      "verdict": "retain",
+      "reason": "The ice pack prioritizes clearing two Ink Blot and offsets a little previous damage.",
+      "playChoicesAndCounterplay": "Use before Honor, especially when keeping a stack would cost several future HP. Choose a bigger heal when there is little Ink.",
+      "funAssessment": "Physical cooling a toner problem is a clear and useful absurdity.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-02.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-028",
+      "verdict": "clarify",
+      "reason": "Healing can fire alone, while the two-card refill requires an empty remainder hand. The hand count should explicitly exclude the noodles.",
+      "playChoicesAndCounterplay": "Keep for the last playable position if the refill can extend the turn, or take the two HP earlier in an emergency.",
+      "funAssessment": "The least effort meal having value after other options run out lands well.",
+      "proposedReplacement": {
+        "rules": "When you use this: heal 2 HP. When you use this: if you have no other cards in hand, draw 2 cards."
+      },
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-02.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-029",
+      "verdict": "retain",
+      "reason": "Optional discard-pile thinning and a large Ink cleanse suit a committed control or recovery deck.",
+      "playChoicesAndCounterplay": "Buy when both Junk and poison are plausible. Time the use after Junk enters discard and before Honor.",
+      "funAssessment": "Fermentation processing old paperwork makes the narrow tool memorable.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-02.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-030",
+      "verdict": "retain",
+      "reason": "Bonus Focus and Denied push the two players\u2019 economic plans at once without changing the ordinary print-value rule.",
+      "playChoicesAndCounterplay": "Use when two Focus advances a purchase and the opponent has printed Focus coming. The target can feed Denied a smaller printed gain.",
+      "funAssessment": "A lunch redemption lodging a grievance is a good two-sided economy beat.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-02.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-031",
+      "verdict": "retain",
+      "reason": "Laminate alone is a meaningful control status because it slows and weakens the target unless a Hit tears it first.",
+      "playChoicesAndCounterplay": "Use late if preserving the attack penalty matters, or deliberately tear it via a Hit. Scorch or removal can change that plan.",
+      "funAssessment": "Keeping a pep-talk recipient perfectly flat is readable office control.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-02.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-032",
+      "verdict": "retain",
+      "reason": "The two-Focus acquisition spends a later slot to give three bonus Focus plus prepared Power. Both halves are useful in the same turn.",
+      "playChoicesAndCounterplay": "Spend before the next Attack and buy while the Focus is current. It can pressure even with no status in play.",
+      "funAssessment": "The last supplies turning into a small comeback make a clean burst.",
+      "balanceHypothesis": "Compare the tempo benefit of buying this at 2 and cycling it for 3 bonus Focus plus Power against cheap ordinary Market filler.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-02.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-033",
+      "verdict": "retain",
+      "reason": "Recording Low under Stapled and adding Paper Cut forces decisions about both zone and HP.",
+      "playChoicesAndCounterplay": "Opponents can pay the Stapled discard, choose a legal Low Attack, delay, or cleanse. An actual Attack can still cost HP.",
+      "funAssessment": "An already documented fortune turning the reply Low is a strong physical joke.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-02.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-034",
+      "verdict": "retain",
+      "reason": "Denied plus one Barrier exchanges aggressive burst for economic pressure and a little protected HP.",
+      "playChoicesAndCounterplay": "Use shortly before relevant Market turns and a likely incoming strike. Direct damage bypasses the Barrier and bonus Focus avoids Denied.",
+      "funAssessment": "Approved food side by side with rejected reimbursement is a clean two-sided gag.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-03.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-035",
+      "verdict": "retain",
+      "reason": "Removing up to three Barrier at once has a narrow but excellent tank-breaking role.",
+      "playChoicesAndCounterplay": "Buy against repeated Barrier and use before a finisher. It is a dead pickup when the table offers no Barrier.",
+      "funAssessment": "Solvent dissolving precisely one defense layer keeps its purpose clear.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-03.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-036",
+      "verdict": "retain",
+      "reason": "Two Barrier and one HP split prevention and recovery without making another timed choice.",
+      "playChoicesAndCounterplay": "Use with missing HP and room under the Barrier cap. Opponents can wait out the tokens or use direct damage.",
+      "funAssessment": "The small pause before the next punch is a low-friction recovery beat.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-03.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-037",
+      "verdict": "retain",
+      "reason": "Two Ink Blot create meaningful Honor pressure and Paper Cut taxes a retaliatory play before it fades.",
+      "playChoicesAndCounterplay": "Use when likely to reach the next Honor or when a Reversal is imminent. Two statuses give cleanse prioritization a real cost.",
+      "funAssessment": "The mystery jerky leaving both a stain and a cut suits its wrapper.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-03.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-038",
+      "verdict": "retain",
+      "reason": "One Scorch always applies, and starting with Scorch yourself turns the second clause into a genuine conversion.",
+      "playChoicesAndCounterplay": "Time use before Honor to save a tick on yourself and refresh the target\u2019s timer. A capped target limits the extra benefit.",
+      "funAssessment": "An old shift's leftover heat becomes useful offense.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-03.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-039",
+      "verdict": "retain",
+      "reason": "Three actual Attack plays set a high gate for drawing into a possible fourth. Repeats do not accelerate it.",
+      "playChoicesAndCounterplay": "Use real chain density to reach the threshold without emptying every playable card. A defense plan that disrupts the chain can strand it.",
+      "funAssessment": "An overbooked schedule rewarding overcommitment fits, with a spectacular ceiling.",
+      "balanceHypothesis": "Watch activation rate in decks that can reliably play three distinct Attack cards in a turn. A second draw-and-Power extension may be very polarized.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-03.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-040",
+      "verdict": "clarify",
+      "reason": "One draw now and a real Rush Order later keep espresso distinct from pure cycling. Clarify the gate's other-card count.",
+      "playChoicesAndCounterplay": "Save until at most one other card remains. Opponents can strip Rush Order before the upcoming draw.",
+      "funAssessment": "The immediate jolt and scheduled follow-up sell overtime fatigue.",
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 1 or fewer other cards in hand, gain 1 Rush Order; then draw 1 card."
+      },
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-03.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-041",
+      "verdict": "retain",
+      "reason": "The antiviral angle is simple recovery plus a small poison reduction. Its heal-to-cleanse ratio differs usefully from Ice Pack.",
+      "playChoicesAndCounterplay": "Pick this when HP is urgent and the Ink stack is modest. Consider stronger cleansing if Honor loss will dominate.",
+      "funAssessment": "Making the problem slightly less persuasive fits the mixed relief.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-03.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-042",
+      "verdict": "retain",
+      "reason": "Crumpled and prepared Power make a coherent damage setup. A positive pre-Barrier result is still necessary for the vulnerability bonus.",
+      "playChoicesAndCounterplay": "Follow with enough Power to cross base defenses. The target can Block or strip Crumpled before it is consumed.",
+      "funAssessment": "A rich finish and a softened target create a visible payoff.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-03.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-043",
+      "verdict": "retain",
+      "reason": "Toner can start heavy poison or deny an unused Rush Order draw. The offered modes fit different public boards.",
+      "playChoicesAndCounterplay": "Take Rush removal when the immediate tempo benefit matters, or hit the long clock with Ink. An already consumed draw cannot be undone.",
+      "funAssessment": "The pocket-sand reveal has a clear choice between interference and lasting mess.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-03.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-044",
+      "verdict": "retain",
+      "reason": "Three bonus Focus is useful alone. Removing Denied beforehand protects a later printed gain in the same turn.",
+      "playChoicesAndCounterplay": "Time it before a productive printed play or use it simply to finish a planned buy. Opponents can use a different economy blocker next.",
+      "funAssessment": "A warm supply of determination defeating a withheld approval fits the flavor.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-04.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-046",
+      "verdict": "retain",
+      "reason": "The order matters. The draw checks existing Stapled before this card queues a Mid token.",
+      "playChoicesAndCounterplay": "Play into an already Stapled target to get the draw, or open the constraint with no draw and plan the next pressure.",
+      "funAssessment": "A legally binding squeak gives the sequencing joke a visible consequence.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-04.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-047",
+      "verdict": "retain",
+      "reason": "The economy payoff shares the Paper Cut gate, so the wrap is a narrow response that can protect a key Attack sequence.",
+      "playChoicesAndCounterplay": "Use before attacking to avoid a stack of HP loss and convert the saved turn into a purchase. Without Cut, hold it or seek a different item.",
+      "funAssessment": "A profitable way to stop bleeding paperwork is memorable.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-04.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-048",
+      "verdict": "retain",
+      "reason": "Destroying up to one Junk from hand and gaining two bonus Focus are independent useful actions.",
+      "playChoicesAndCounterplay": "Hold for an actual Junk to realize the stronger return, or take the economy when a purchase matters sooner.",
+      "funAssessment": "Leaving a repeated filing error behind is a small permanent gain.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-04.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-049",
+      "verdict": "clarify",
+      "reason": "The two Barrier are independent of the mandatory discard when able. Print can make the legal empty-hand case and lack of a paid cost clearer.",
+      "playChoicesAndCounterplay": "Use late with an empty hand for efficient cover, or intentionally feed discard synergies. It competes poorly with pure protection when the chosen discard has high value.",
+      "funAssessment": "The smoke creating a temporary opening makes a good resource trade.",
+      "proposedReplacement": {
+        "rules": "When you use this, discard 1 card from your hand if able. Gain 2 Barrier even if you could not discard."
+      },
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-04.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-051",
+      "verdict": "clarify",
+      "reason": "The practice dummy is the premium Attack finder, with an independent prepared bonus inside the same low-hand gate. Make the other-card count clear.",
+      "playChoicesAndCounterplay": "Set up the thin hand, then choose one real Attack or conserve information when you miss. Even a miss prepares the next legal strike.",
+      "funAssessment": "An opening lesson doubling as the next strike\u2019s setup gives it a real training identity.",
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 2 or fewer other cards in hand, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +2 Power on its first strike."
+      },
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-04.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-052",
+      "verdict": "remake",
+      "reason": "At identical cost and Focus, Expired Protein Shake gives the same Scorch with +2 next-strike Power where this gives +1. Healing creates a choice between staying power and burst.",
+      "playChoicesAndCounterplay": "Buy spinach when damaged and burn matters. The opponent can cleanse the Scorch and pressure the repaired HP separately.",
+      "funAssessment": "A hot, restorative meal gives the spinach its own payoff.",
+      "proposedReplacement": {
+        "rules": "When you use this, heal 2 HP, then give the opponent 1 Scorch.",
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "heal",
+                "amount": 2,
+                "target": "self"
+              },
+              {
+                "verb": "applyStatus",
+                "status": "Scorch",
+                "amount": 1,
+                "target": "opponent"
+              }
+            ]
+          }
+        ],
+        "archetypes": [
+          "Recovery",
+          "Scorch"
+        ],
+        "decision": "Take recovery and a future Scorch tick when the immediate Power from a shake is less valuable.",
+        "weakness": "The heal is capped at Max HP. The opponent may remove Scorch before Honor.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "heal",
+                "target": "self",
+                "amount": 2
+              },
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Scorch"
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2.5,
+              "conditionFactor": 1,
+              "lifetimeFactor": 0.75,
+              "total": 1.875
+            }
+          ],
+          "total": 1.875,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.875 effects = 1.875 -> 2",
+          "printedAcquisitionCost": 2
+        }
+      },
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "redesign/shared-effects/standard.mjs",
+          "engine/effect-program.mjs"
+        ],
+        "validation": "Compiled from the authored abilities. Native program inspection accepts the result and compiler pricing reproduces the printed cost."
+      },
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-04.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-053",
+      "verdict": "retain",
+      "reason": "Sports Drink has an interesting Rush Order payoff that is eclipsed by Water Bottle's unconditional +2 at the same price. Keeping the gate makes sense once the bottle gets a different role.",
+      "playChoicesAndCounterplay": "Choose this for the early Power floor and better return in a Rush deck. Guard the first strike and remove Rush before use when possible.",
+      "funAssessment": "Professional hydration is fun when the setup grants a visibly better result.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-04.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-054",
+      "verdict": "retain",
+      "reason": "A Stapled cleanse and a two-card refill let a control-targeted fighter regain both lane and options.",
+      "playChoicesAndCounterplay": "Use before paying the normal Stapled discard or declaring its forced zone. The best answer is hard to justify against a field with no Stapled.",
+      "funAssessment": "One badly scheduled lesson coming off with the sweat fits the play.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-04.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-055",
+      "verdict": "clarify",
+      "reason": "The opponent receives Paper Cut even if the low-hand draw is unavailable. Make the draw gate's other-card count explicit.",
+      "playChoicesAndCounterplay": "Spend late when the draw might extend play, or seed deterrence before the defender's next real Attack.",
+      "funAssessment": "A seam rubbing the wrong way is a simple setup with optional upside.",
+      "proposedReplacement": {
+        "rules": "When you use this: give the opponent 1 Paper Cut. When you use this: if you have 1 or fewer other cards in hand, draw 1 card."
+      },
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-04.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-056",
+      "verdict": "retain",
+      "reason": "A cheap Laminate response saves Speed and avoids weakening the first strike, with modest prepared Power even on a clean fighter.",
+      "playChoicesAndCounterplay": "Use when a lost attack or a tear is imminent. Explicit removal gives no tear bonus and still respects the later reapply gate.",
+      "funAssessment": "An inexpensive little tin overcoming a pressed-flat stance is readable.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-05.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-057",
+      "verdict": "retain",
+      "reason": "Vitamins combine two HP with a substantial next-strike bonus, giving a different choice from raw heal or pure burst.",
+      "playChoicesAndCounterplay": "Spend when both health and a real Attack are available. A guarded strike wastes some offensive return while the heal remains.",
+      "funAssessment": "A prescribed mix giving two useful outcomes matches the routine.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-05.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-059",
+      "verdict": "remake",
+      "reason": "The face calls this an extinguisher while the existing Scorch rider rewards preserving the fire. Letting it extinguish one stack trades a little future burn for the existing draw.",
+      "playChoicesAndCounterplay": "Choose whether to play on a scorched target for the cooling-and-draw exchange, or on a fresher target for Wet Floor alone. The opponent can remove the spill or rely on Armor and Guard.",
+      "funAssessment": "An actual extinguishing action that leaves a slippery hazard completes the joke.",
+      "proposedReplacement": {
+        "rules": "When you use this, give the opponent 1 Wet Floor. If they have at least 1 Scorch, remove 1 Scorch from them, then draw 1 card.",
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "status": "Wet Floor",
+                "amount": 1,
+                "target": "opponent"
+              }
+            ]
+          },
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "targetHasStatus",
+                "status": "Scorch",
+                "amount": 1
+              }
+            ],
+            "do": [
+              {
+                "verb": "removeStatus",
+                "status": "Scorch",
+                "amount": 1,
+                "target": "opponent"
+              },
+              {
+                "verb": "draw",
+                "amount": 1,
+                "target": "self"
+              }
+            ]
+          }
+        ],
+        "archetypes": [
+          "Spill Setup",
+          "Scorch Conversion"
+        ],
+        "decision": "Trade one opposing Scorch stack for a card while leaving Wet Floor.",
+        "weakness": "The draw requires existing Scorch and grants the opponent some relief from future burn.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Wet Floor"
+              }
+            ]
+          },
+          {
+            "id": "shared-ability-2",
+            "trigger": "onPlay",
+            "conditions": [
+              {
+                "kind": "hasStatus",
+                "target": "opponent",
+                "status": "Scorch",
+                "amount": 1,
+                "operator": ">="
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "removeStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Scorch"
+              },
+              {
+                "action": "draw",
+                "target": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1,
+              "conditionFactor": 1,
+              "lifetimeFactor": 0.75,
+              "total": 0.75
+            },
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 0.75,
+              "total": 1.2
+            }
+          ],
+          "total": 1.95,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.95 effects = 1.95 -> 2",
+          "printedAcquisitionCost": 2
+        }
+      },
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "redesign/shared-effects/standard.mjs",
+          "engine/effect-program.mjs"
+        ],
+        "validation": "Compiled from the authored abilities. Native program inspection accepts the result and compiler pricing reproduces the printed cost."
+      },
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-05.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-060",
+      "verdict": "remake",
+      "reason": "The unconditional +2 duplicates and outclasses Sports Drink's gated bonus at the same price. A Wet Floor cleanse and smaller prepared strike fit the bottle's cleanup line.",
+      "playChoicesAndCounterplay": "Use while wet to regain Speed and Character DEF before the attack, or take a basic +1 setup. The target still has normal defense.",
+      "funAssessment": "A clear head and a less troublesome floor become concrete benefits.",
+      "proposedReplacement": {
+        "rules": "When you use this, remove 1 Wet Floor from yourself, then your next Attack this turn gets +1 Power on its first strike.",
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "removeStatus",
+                "status": "Wet Floor",
+                "amount": 1,
+                "target": "self"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
+              }
+            ]
+          }
+        ],
+        "archetypes": [
+          "Cleanse",
+          "Setup"
+        ],
+        "decision": "Clear Wet Floor without giving up a modest next-strike setup.",
+        "weakness": "The cleanse only affects your own Wet Floor. Unused Power expires at the end of the turn.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "removeStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Wet Floor"
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1.1,
+              "conditionFactor": 1,
+              "lifetimeFactor": 0.75,
+              "total": 0.825
+            }
+          ],
+          "total": 0.825,
+          "marketEquivalent": 1,
+          "arithmetic": "0 base + 0 stat + 0 zone + 0.825 effects = 0.825 -> 1",
+          "printedAcquisitionCost": 1
+        }
+      },
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "redesign/shared-effects/standard.mjs",
+          "engine/effect-program.mjs"
+        ],
+        "validation": "Compiled from the authored abilities. Native program inspection accepts the result and compiler pricing reproduces the printed cost."
+      },
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-05.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-061",
+      "verdict": "clarify",
+      "reason": "The vest grants +4 even when the if-able discard cannot be made. Clarify that ordering and watch how often players avoid the cost yet find a later Attack.",
+      "playChoicesAndCounterplay": "Choose the hand discard if able. Expect the next Attack to be obvious pressure and choose a lane that can still get through Guard.",
+      "funAssessment": "Putting on heavy equipment to commit to one strong attack is expressive even with a simple effect.",
+      "proposedReplacement": {
+        "rules": "When you use this, discard 1 card from your hand if able. Your next Attack this turn gets +4 Power on its first strike even if you could not discard."
+      },
+      "balanceHypothesis": "Track +4 follow-up frequency after an empty-hand use, including draw or recovery that follows.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-05.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-062",
+      "verdict": "retain",
+      "reason": "Removing two Barrier and adding one Crumpled is a balanced anti-tank setup distinct from stripping a full cap without applying other pressure.",
+      "playChoicesAndCounterplay": "Use just before an attack with positive pre-Barrier damage. The target can still Block or remove Crumpled.",
+      "funAssessment": "A return string removing protection and leaving a small recurring problem is a clear two-beat trick.",
+      "savedSourceNotes": "redesign/art-production/full-card-review-a/notes-13-part-05.json"
+    }
+  ]
+}

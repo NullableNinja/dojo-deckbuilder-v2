@@ -1,0 +1,1135 @@
+{
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "remoteMain": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "files": [
+    "engine/second-printing-game.mjs",
+    "engine/effect-program.mjs",
+    "engine/location-compositions.mjs",
+    "redesign/shared-effects/standard.mjs"
+  ],
+  "evidence": "Native inspection rejects an unsupported program from the deck. A program that loads still needs behavioral and print review. Proposed abilities are compiled and priced using the actual main-revision shared authoring source.",
+  "locations": {
+    "DDB-LOC-CORE-001": [],
+    "DDB-LOC-CORE-002": [],
+    "DDB-LOC-CORE-003": [
+      "piercing option component, scope, firstOpportunity, window, requireCurrentLocation"
+    ],
+    "DDB-LOC-CORE-004": [],
+    "DDB-LOC-CORE-005": [
+      "condition attackHadFlowAtPlay",
+      "condition attackHasFlowAtPlay",
+      "modifyAttackPower option firstOpportunity, requireCurrentLocation"
+    ],
+    "DDB-LOC-CORE-006": [],
+    "DDB-LOC-CORE-007": [],
+    "DDB-LOC-CORE-008": [],
+    "DDB-LOC-CORE-009": [],
+    "DDB-LOC-CORE-010": [],
+    "DDB-LOC-CORE-011": [
+      "condition attackZoneEqualsBinding",
+      "piercing option component, scope, firstOpportunity, requireCurrentLocation",
+      "resolver location.v3.collectSceneValues",
+      "resolver location.v3.simultaneousZoneChoices"
+    ],
+    "DDB-LOC-CORE-012": [],
+    "DDB-LOC-CORE-013": [],
+    "DDB-LOC-CORE-014": [],
+    "DDB-LOC-CORE-015": [],
+    "DDB-LOC-CORE-016": [],
+    "DDB-LOC-CORE-017": [
+      "condition consumableLegallyPreflighted",
+      "condition locationEvent consumableUseCommit",
+      "heal option chooseFrom",
+      "resolver location.v3.afterBoundAction",
+      "resolver location.v3.countIfSourceEntryCurrent",
+      "resolver location.v3.payCosts"
+    ],
+    "DDB-LOC-CORE-018": [],
+    "DDB-LOC-CORE-019": [],
+    "DDB-LOC-CORE-020": [],
+    "DDB-LOC-CORE-021": [],
+    "DDB-LOC-CORE-022": [],
+    "DDB-LOC-CORE-023": [],
+    "DDB-LOC-CORE-024": [
+      "resolver location.v3.replaceDefenseDiscard"
+    ],
+    "DDB-LOC-CORE-025": [
+      "condition firstStrikeBlocked",
+      "condition legalLearnedComboFinishingAttackAnnounced",
+      "resolver location.v3.optionalEffects"
+    ],
+    "DDB-LOC-CORE-026": [],
+    "DDB-LOC-CORE-027": [],
+    "DDB-LOC-CORE-028": [],
+    "DDB-LOC-CORE-029": [],
+    "DDB-LOC-CORE-030": [
+      "resolver location.v3.costedPurchaseDiscount"
+    ],
+    "DDB-LOC-CORE-031": [],
+    "DDB-LOC-CORE-032": [],
+    "DDB-LOC-CORE-033": [],
+    "DDB-LOC-CORE-034": [
+      "condition boundCoverageCount",
+      "resolver location.v3.limitMatchingArmorContributors"
+    ],
+    "DDB-LOC-CORE-035": [],
+    "DDB-LOC-CORE-036": [
+      "condition declaredZoneDiffersFromPreviousAgainstSameFighter",
+      "condition priorAttackExistsAgainstSameFighterThisYell",
+      "resolver location.v3.chooseAttackZone"
+    ],
+    "DDB-LOC-CORE-037": [
+      "condition actualCardsDrawn",
+      "condition cardType",
+      "condition locationEvent coreFlowDraw",
+      "condition locationEvent focusGeneration",
+      "resolver location.v3.replacePrintedFocusForFlow"
+    ],
+    "DDB-LOC-CORE-038": [],
+    "DDB-LOC-CORE-039": [
+      "condition comboDeckHasAvailableTopCard",
+      "condition normalComboAttemptUsedThisTurn",
+      "inspect from ownDeckTop",
+      "inspect from sharedComboDeckTop",
+      "inspect option optional, returnAll",
+      "inspect option privateToActor, returnAll",
+      "resolver location.v3.payCosts"
+    ],
+    "DDB-LOC-CORE-040": [
+      "condition defenderHasStatusAtResult",
+      "condition eventTargetStillConscious",
+      "condition firstActualHitOfThisAttack",
+      "resolver location.v3.payCosts",
+      "resolver location.v3.setSceneState"
+    ],
+    "DDB-LOC-CORE-041": [
+      "condition eventDefenderIsPlayerControlled",
+      "condition eventTargetStillConscious",
+      "condition firstActualHitOfThisAttack",
+      "resolver location.v3.offerDefenderPayment"
+    ],
+    "DDB-LOC-CORE-042": [
+      "condition locationEvent tempoSpent",
+      "condition tempoSpendWasLegal",
+      "loseHP option koCredit",
+      "resolver location.v3.replaceTempoAttackBonus",
+      "resolver location.v3.resolveEffects"
+    ],
+    "DDB-LOC-CORE-043": [
+      "condition firstActualBlockByPlayedDefenseCard",
+      "resolver location.v3.revealDistinctHighAndLowDefenses"
+    ],
+    "DDB-LOC-CORE-044": [
+      "condition locationEvent beforeKataEffect",
+      "resolver location.v3.offerSkipKataForBonusFocus"
+    ],
+    "DDB-LOC-CORE-045": [],
+    "DDB-LOC-CORE-046": [
+      "condition eventCardIsOwnMarkedBet",
+      "resolver location.v3.markRevealedHandAttackBet",
+      "resolver location.v3.settleExactCardBet"
+    ],
+    "DDB-LOC-CORE-047": [
+      "condition ignoredArmorAtLeast",
+      "condition paidArmorInspection",
+      "resolver location.v3.ignoreMatchingArmorForStrike",
+      "resolver location.v3.payCosts"
+    ],
+    "DDB-LOC-CORE-048": [
+      "condition locationEvent kataResolved",
+      "resolver location.v3.prepareNextPlayedDefenseGuard"
+    ],
+    "DDB-LOC-CORE-049": [],
+    "DDB-LOC-CORE-050": [
+      "condition firstStrikeBlocked",
+      "condition targetIsPlayerControlled",
+      "loseHP option koCredit",
+      "resolver location.v3.taxOverequippedBlockedTarget"
+    ],
+    "DDB-LOC-CORE-051": [],
+    "DDB-LOC-CORE-052": [
+      "resolver location.v3.payCosts",
+      "resolver location.v3.returnReservedAfterHide"
+    ],
+    "DDB-LOC-CORE-053": [],
+    "DDB-LOC-PPR-001": [],
+    "DDB-LOC-PPR-002": [],
+    "DDB-LOC-PPR-003": [
+      "condition actualJunkDestroyed",
+      "inspect chooseTop shape",
+      "inspect from ownDeckTop",
+      "resolver location.v3.optionalCycle"
+    ]
+  },
+  "weapons": {
+    "DDB-WPN-CORE-007": [],
+    "DDB-WPN-CORE-008": [],
+    "DDB-WPN-CORE-013": [],
+    "DDB-WPN-CORE-017": [],
+    "DDB-WPN-CORE-024": [],
+    "DDB-WPN-CORE-027": [],
+    "DDB-WPN-CORE-043": [],
+    "DDB-WPN-CORE-054": [],
+    "DDB-WPN-CORE-058": []
+  },
+  "proposals": [
+    {
+      "catalogId": "DDB-CON-CORE-011",
+      "authoringValidation": {
+        "text": "When you use this: gain 3 Focus. When you use this: if you have 1 or fewer cards in hand, draw 1 card.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "gainFocus",
+                "target": "self",
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "id": "shared-ability-2",
+            "trigger": "onPlay",
+            "conditions": [
+              {
+                "kind": "handSizeAtDeclaration",
+                "value": 1,
+                "operator": "<="
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "draw",
+                "target": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1.5,
+              "conditionFactor": 1,
+              "lifetimeFactor": 0.75,
+              "total": 1.125
+            },
+            {
+              "when": "onPlay",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 0.75,
+              "total": 0.6
+            }
+          ],
+          "total": 1.725,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.725 effects = 1.725 -> 2",
+          "printedAcquisitionCost": 2
+        },
+        "runtime": {
+          "status": "interpreter-supported",
+          "blockers": [],
+          "behavioralTrials": "not run"
+        }
+      },
+      "nativeReasons": [],
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onPlay",
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "gainFocus",
+              "target": "self",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-2",
+          "trigger": "onPlay",
+          "conditions": [
+            {
+              "kind": "handSizeAtDeclaration",
+              "value": 1,
+              "operator": "<="
+            }
+          ],
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "draw",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "exactProposalProgramMatch": null,
+      "cost": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.125
+          },
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 0.6
+          }
+        ],
+        "total": 1.725,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.725 effects = 1.725 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "costByHouseRule": null,
+      "exactDuplicateIds": []
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-055",
+      "authoringValidation": {
+        "text": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 2 Crumpled.",
+        "effectProgram": [
+          {
+            "id": "lasting-attack-bonus",
+            "trigger": "passive",
+            "action": "choice",
+            "target": "self",
+            "options": {
+              "handler": "paperfu.weaponContribution",
+              "amount": 1,
+              "component": "WeaponATK",
+              "scope": "whileEquipped",
+              "positiveContributionQualifiesForWear": true,
+              "remainsWhileExhausted": true
+            }
+          },
+          {
+            "id": "shared-ability-1",
+            "trigger": "onHit",
+            "conditions": [
+              {
+                "kind": "firstAttack",
+                "value": true
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 2,
+                "status": "Crumpled"
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0.5,
+          "stat": 3.25,
+          "statPerPoint": 3.25,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 2,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 2.25,
+              "total": 2.7
+            }
+          ],
+          "total": 6.45,
+          "marketEquivalent": 7,
+          "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.45 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 2,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.3,
+              "marketEquivalent": 5,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
+        },
+        "runtime": {
+          "status": "interpreter-supported",
+          "blockers": [],
+          "behavioralTrials": "not run"
+        }
+      },
+      "nativeReasons": [],
+      "effectProgram": [
+        {
+          "id": "lasting-attack-bonus",
+          "trigger": "passive",
+          "action": "choice",
+          "target": "self",
+          "options": {
+            "handler": "paperfu.weaponContribution",
+            "amount": 1,
+            "component": "WeaponATK",
+            "scope": "whileEquipped",
+            "positiveContributionQualifiesForWear": true,
+            "remainsWhileExhausted": true
+          }
+        },
+        {
+          "id": "shared-ability-1",
+          "trigger": "onHit",
+          "conditions": [
+            {
+              "kind": "firstAttack",
+              "value": true
+            }
+          ],
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 2,
+              "status": "Crumpled"
+            }
+          ]
+        }
+      ],
+      "exactProposalProgramMatch": true,
+      "cost": {
+        "base": 0.5,
+        "stat": 3.25,
+        "statPerPoint": 3.25,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHit",
+            "base": 2,
+            "conditionFactor": 0.6,
+            "lifetimeFactor": 2.25,
+            "total": 2.7
+          }
+        ],
+        "total": 6.45,
+        "marketEquivalent": 7,
+        "arithmetic": "0.5 base + 3.25 lasting Attack Bonus (3.25 per point, never breaks) + 0 zone + 2.7 effects = 6.45 -> 7",
+        "printedAcquisitionCost": 7,
+        "byHouseRule": {
+          "durability": {
+            "base": 0.5,
+            "stat": 2,
+            "statPerPoint": 2,
+            "zone": 0,
+            "effects": [
+              {
+                "when": "onHit",
+                "base": 2,
+                "conditionFactor": 0.6,
+                "lifetimeFactor": 1.5,
+                "total": 1.8
+              }
+            ],
+            "total": 4.3,
+            "marketEquivalent": 5,
+            "arithmetic": "0.5 base + 2 lasting Attack Bonus (x1 Office Grade) + 0 zone + 1.8 effects = 4.3 -> 5",
+            "printedAcquisitionCost": 5,
+            "quality": "Office Grade",
+            "qualityMultiplier": 1
+          }
+        }
+      },
+      "costByHouseRule": {
+        "durability": 5
+      },
+      "exactDuplicateIds": []
+    },
+    {
+      "catalogId": "DDB-CON-CORE-052",
+      "authoringValidation": {
+        "text": "When you use this: heal 2 HP; then give the opponent 1 Scorch.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "heal",
+                "target": "self",
+                "amount": 2
+              },
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Scorch"
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2.5,
+              "conditionFactor": 1,
+              "lifetimeFactor": 0.75,
+              "total": 1.875
+            }
+          ],
+          "total": 1.875,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.875 effects = 1.875 -> 2",
+          "printedAcquisitionCost": 2
+        },
+        "runtime": {
+          "status": "interpreter-supported",
+          "blockers": [],
+          "behavioralTrials": "not run"
+        }
+      },
+      "nativeReasons": [],
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onPlay",
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "heal",
+              "target": "self",
+              "amount": 2
+            },
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Scorch"
+            }
+          ]
+        }
+      ],
+      "exactProposalProgramMatch": true,
+      "cost": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2.5,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 1.875
+          }
+        ],
+        "total": 1.875,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.875 effects = 1.875 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "costByHouseRule": null,
+      "exactDuplicateIds": []
+    },
+    {
+      "catalogId": "DDB-CON-CORE-059",
+      "authoringValidation": {
+        "text": "When you use this: give the opponent 1 Wet Floor. When you use this: if the opponent has 1 or more Scorch, remove 1 Scorch from the opponent; then draw 1 card.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Wet Floor"
+              }
+            ]
+          },
+          {
+            "id": "shared-ability-2",
+            "trigger": "onPlay",
+            "conditions": [
+              {
+                "kind": "hasStatus",
+                "target": "opponent",
+                "status": "Scorch",
+                "amount": 1,
+                "operator": ">="
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "removeStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Scorch"
+              },
+              {
+                "action": "draw",
+                "target": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1,
+              "conditionFactor": 1,
+              "lifetimeFactor": 0.75,
+              "total": 0.75
+            },
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 0.75,
+              "total": 1.2
+            }
+          ],
+          "total": 1.95,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.95 effects = 1.95 -> 2",
+          "printedAcquisitionCost": 2
+        },
+        "runtime": {
+          "status": "interpreter-supported",
+          "blockers": [],
+          "behavioralTrials": "not run"
+        }
+      },
+      "nativeReasons": [],
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onPlay",
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Wet Floor"
+            }
+          ]
+        },
+        {
+          "id": "shared-ability-2",
+          "trigger": "onPlay",
+          "conditions": [
+            {
+              "kind": "hasStatus",
+              "target": "opponent",
+              "status": "Scorch",
+              "amount": 1,
+              "operator": ">="
+            }
+          ],
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "removeStatus",
+              "target": "opponent",
+              "amount": 1,
+              "status": "Scorch"
+            },
+            {
+              "action": "draw",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "exactProposalProgramMatch": true,
+      "cost": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 0.75
+          },
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 0.8,
+            "lifetimeFactor": 0.75,
+            "total": 1.2
+          }
+        ],
+        "total": 1.95,
+        "marketEquivalent": 2,
+        "arithmetic": "0 base + 0 stat + 0 zone + 1.95 effects = 1.95 -> 2",
+        "printedAcquisitionCost": 2
+      },
+      "costByHouseRule": null,
+      "exactDuplicateIds": []
+    },
+    {
+      "catalogId": "DDB-CON-CORE-060",
+      "authoringValidation": {
+        "text": "When you use this: remove 1 Wet Floor from yourself; then your next Attack this turn gets +1 Power on its first strike.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "removeStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Wet Floor"
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1.1,
+              "conditionFactor": 1,
+              "lifetimeFactor": 0.75,
+              "total": 0.825
+            }
+          ],
+          "total": 0.825,
+          "marketEquivalent": 1,
+          "arithmetic": "0 base + 0 stat + 0 zone + 0.825 effects = 0.825 -> 1",
+          "printedAcquisitionCost": 1
+        },
+        "runtime": {
+          "status": "interpreter-supported",
+          "blockers": [],
+          "behavioralTrials": "not run"
+        }
+      },
+      "nativeReasons": [],
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onPlay",
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "removeStatus",
+              "target": "self",
+              "amount": 1,
+              "status": "Wet Floor"
+            },
+            {
+              "action": "modifyAttackPower",
+              "target": "self",
+              "amount": 1,
+              "duration": "nextAttackThisTurnFirstStrike"
+            }
+          ]
+        }
+      ],
+      "exactProposalProgramMatch": true,
+      "cost": {
+        "base": 0,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 1.1,
+            "conditionFactor": 1,
+            "lifetimeFactor": 0.75,
+            "total": 0.825
+          }
+        ],
+        "total": 0.825,
+        "marketEquivalent": 1,
+        "arithmetic": "0 base + 0 stat + 0 zone + 0.825 effects = 0.825 -> 1",
+        "printedAcquisitionCost": 1
+      },
+      "costByHouseRule": null,
+      "exactDuplicateIds": []
+    },
+    {
+      "catalogId": "DDB-ATK-CORE-013",
+      "authoringValidation": {
+        "text": "At your Hide: return 1 Defense from your discard to your hand, if able. Once per turn.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onHide",
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "choice",
+                "target": "self",
+                "options": {
+                  "operation": "returnDiscardToHand",
+                  "cardType": "Defense",
+                  "amount": 1,
+                  "optional": false,
+                  "otherThanSource": true
+                }
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 2,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHide",
+              "base": 2,
+              "conditionFactor": 1,
+              "total": 2
+            }
+          ],
+          "total": 4,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
+          "printedAcquisitionCost": 4,
+          "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included; balance remains unverified.",
+          "provisionalPrices": {
+            "returnFromDiscard": 2
+          },
+          "publishedFormulaComplete": false
+        },
+        "runtime": {
+          "status": "interpreter-supported",
+          "blockers": [],
+          "behavioralTrials": "not run"
+        }
+      },
+      "nativeReasons": [],
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onHide",
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "choice",
+              "target": "self",
+              "options": {
+                "operation": "returnDiscardToHand",
+                "cardType": "Defense",
+                "amount": 1,
+                "optional": false,
+                "otherThanSource": true
+              }
+            }
+          ]
+        }
+      ],
+      "exactProposalProgramMatch": true,
+      "cost": {
+        "base": 0,
+        "stat": 2,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onHide",
+            "base": 2,
+            "conditionFactor": 1,
+            "total": 2
+          }
+        ],
+        "total": 4,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 2 stat + 0 zone + 2 effects = 4 -> 4",
+        "printedAcquisitionCost": 4,
+        "exception": "The supplied formula does not price selected discard recovery. A provisional 2-Focus premium per recovered Technique is included; balance remains unverified.",
+        "provisionalPrices": {
+          "returnFromDiscard": 2
+        },
+        "publishedFormulaComplete": false
+      },
+      "costByHouseRule": null,
+      "exactDuplicateIds": []
+    },
+    {
+      "catalogId": "DDB-DEF-CORE-020",
+      "authoringValidation": {
+        "text": "As you play this: remove 1 Crumpled from yourself.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onDefenseDeclared",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "removeStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Crumpled"
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 3,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 0.6,
+              "conditionFactor": 1,
+              "total": 0.6
+            }
+          ],
+          "total": 3.6,
+          "marketEquivalent": 4,
+          "arithmetic": "0 base + 3 stat + 0 zone + 0.6 effects = 3.6 -> 4",
+          "printedAcquisitionCost": 4
+        },
+        "runtime": {
+          "status": "interpreter-supported",
+          "blockers": [],
+          "behavioralTrials": "not run"
+        }
+      },
+      "nativeReasons": [],
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onDefenseDeclared",
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "removeStatus",
+              "target": "self",
+              "amount": 1,
+              "status": "Crumpled"
+            }
+          ]
+        }
+      ],
+      "exactProposalProgramMatch": true,
+      "cost": {
+        "base": 0,
+        "stat": 3,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 0.6,
+            "conditionFactor": 1,
+            "total": 0.6
+          }
+        ],
+        "total": 3.6,
+        "marketEquivalent": 4,
+        "arithmetic": "0 base + 3 stat + 0 zone + 0.6 effects = 3.6 -> 4",
+        "printedAcquisitionCost": 4
+      },
+      "costByHouseRule": null,
+      "exactDuplicateIds": [
+        "DDB-DEF-CORE-044"
+      ]
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-011",
+      "authoringValidation": {
+        "text": "As you play this: if you have 1 or fewer cards in hand, gain 1 Rush Order; then gain 1 Focus. Once per turn.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "conditions": [
+              {
+                "kind": "handSizeAtDeclaration",
+                "value": 1,
+                "operator": "<="
+              }
+            ],
+            "limit": {
+              "per": "turn",
+              "count": 1,
+              "scope": "playerAndCatalog"
+            },
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Rush Order"
+              },
+              {
+                "action": "gainFocus",
+                "target": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 1,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 0.8,
+              "total": 1.6
+            }
+          ],
+          "total": 2.6,
+          "marketEquivalent": 3,
+          "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+          "printedAcquisitionCost": 3
+        },
+        "runtime": {
+          "status": "interpreter-supported",
+          "blockers": [],
+          "behavioralTrials": "not run"
+        }
+      },
+      "nativeReasons": [],
+      "effectProgram": [
+        {
+          "id": "shared-ability-1",
+          "trigger": "onPlay",
+          "conditions": [
+            {
+              "kind": "handSizeAtDeclaration",
+              "value": 1,
+              "operator": "<="
+            }
+          ],
+          "limit": {
+            "per": "turn",
+            "count": 1,
+            "scope": "playerAndCatalog"
+          },
+          "action": "conditional",
+          "target": "self",
+          "then": [
+            {
+              "action": "applyStatus",
+              "target": "self",
+              "amount": 1,
+              "status": "Rush Order"
+            },
+            {
+              "action": "gainFocus",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "exactProposalProgramMatch": true,
+      "cost": {
+        "base": 1,
+        "stat": 0,
+        "zone": 0,
+        "effects": [
+          {
+            "when": "onPlay",
+            "base": 2,
+            "conditionFactor": 0.8,
+            "total": 1.6
+          }
+        ],
+        "total": 2.6,
+        "marketEquivalent": 3,
+        "arithmetic": "1 base + 0 stat + 0 zone + 1.6 effects = 2.6 -> 3",
+        "printedAcquisitionCost": 3
+      },
+      "costByHouseRule": null,
+      "exactDuplicateIds": []
+    }
+  ]
+}

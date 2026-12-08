@@ -1,0 +1,494 @@
+[
+  {
+    "catalogId": "DDB-KAT-CORE-030",
+    "verdict": "retain",
+    "reason": "The misplaced keys pay off when Gear is already equipped. Print and program agree on 2 Focus once per turn and require neither a Consumable nor a ready Gear.",
+    "playChoicesAndCounterplay": "Build around Gear you already want to equip. The bonus is unavailable while your Gear slot is empty.",
+    "funAssessment": "A modest payoff for getting the office kit together."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-031",
+    "verdict": "clarify",
+    "reason": "The buyback joke works, but the optional Junk destruction and subsequent Focus are separate program steps. The printed sequence can sound like a refund contingent on shredding.",
+    "playChoicesAndCounterplay": "Shred a Junk you can spare, keep it for another use, or collect Focus with no Junk in hand. The opportunity cost is drawing a modest economy card when the deck is already clean.",
+    "funAssessment": "Choosing whether to keep the bad habit gives deck thinning some texture.",
+    "proposedReplacement": {
+      "rules": "As you play this: you may destroy 1 Junk from your hand. Gain 1 Focus whether or not you destroyed a card. Once per turn."
+    },
+    "verificationNeeded": "Decline destruction with eligible Junk and repeat with no eligible Junk. Confirm both grant the explicit Focus and that destroying Junk adds no core Bad Habit reward."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-032",
+    "verdict": "retain",
+    "reason": "The feint reads cleanly. The ability and sidecar prepare +2 for the next Attack's first strike this turn.",
+    "playChoicesAndCounterplay": "Play a probe first or commit the bonus immediately. A matching Defense and Barrier still answer the boosted strike.",
+    "funAssessment": "A clean setup card that makes the order of two Attacks matter."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-033",
+    "verdict": "retain",
+    "reason": "The two entries in the ledger are actual Attack-card plays. The program awards 2 Focus once per turn after that count is met.",
+    "playChoicesAndCounterplay": "Lead with two affordable Attacks if the late Focus is useful. Blocking those Attacks does not prevent the rebate.",
+    "funAssessment": "Readable bookkeeping with a tangible reward for an active turn.",
+    "verificationNeeded": "Confirm a Blocked Attack advances the count and a repeated strike does not."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-034",
+    "verdict": "retain",
+    "reason": "The waiting-screen joke fits a live Stapled check. Both structures draw 2 once per turn without spending the opponent's token.",
+    "playChoicesAndCounterplay": "Cash in before the opponent clears Stapled through a legal declaration or the token expires. The opponent can weigh the discard option against using the recorded zone.",
+    "funAssessment": "A satisfying two-card payoff with a visible setup requirement."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-035",
+    "verdict": "clarify",
+    "reason": "The exchange fits Kata recovery. The recovery selector excludes the resolving instance and the +1 Power is a separate step in the same limited ability.",
+    "playChoicesAndCounterplay": "Retrieve the Kata that suits the hand you have now, or use the smaller Power benefit alone. The opponent can still Block the follow-up.",
+    "funAssessment": "Recalling a useful form is rewarding, especially when two different Katas are available.",
+    "proposedReplacement": {
+      "rules": "As you play this: if able, return 1 Kata card other than this resolving card from your discard pile to your hand. Your next Attack this turn gets +1 Power on its first strike whether or not you returned a card. Once per turn."
+    },
+    "verificationNeeded": "Check that another copy of this Kata is a legal selection, the resolving instance is excluded, and an empty selection pool still leaves the Power bonus."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-036",
+    "verdict": "retain",
+    "reason": "A security waiver imposing a small administrative penalty fits. The program applies Denied before preparing +1 Power, as printed.",
+    "playChoicesAndCounterplay": "Use it before a follow-up Attack while the opponent can still lose printed Focus. They can lead with a small printed gain or rely on bonus Focus.",
+    "funAssessment": "The paired pressure and setup are quick to read and play."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-037",
+    "verdict": "retain",
+    "reason": "The insurance pays a straightforward 3 HP, and the once-per-turn heal and cross-family price agree with the model.",
+    "playChoicesAndCounterplay": "Wait for three missing HP or use a partial heal when survival matters. An opponent can force the earlier play by threatening lethal.",
+    "funAssessment": "A dependable pause that lets the deductible joke carry the card."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-038",
+    "verdict": "clarify",
+    "reason": "The inbox refill works, but the declaration snapshot and weakness refer to the cards left after accounting for this Kata. The printed hand count leaves that boundary unstated.",
+    "playChoicesAndCounterplay": "Spend down to one other card before refilling. Hand pressure can ease the gate while reducing the options you can preserve.",
+    "funAssessment": "A short hand-management puzzle with a worthwhile refill.",
+    "proposedReplacement": {
+      "rules": "As you play this: if you have 1 or fewer other cards in hand, draw 2 cards. Once per turn."
+    },
+    "verificationNeeded": "Compare playing from hands of two and three including this Kata. The former should qualify and the latter should fail."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-039",
+    "verdict": "clarify",
+    "reason": "Waste sorting fits a mandatory discard followed by Ink Blot. The program still applies the stack with an empty hand, which the printed sequence leaves easy to misread.",
+    "playChoicesAndCounterplay": "Play after spending expendable cards, or choose a card to discard now to start Ink Blot earlier. The opponent can cleanse before Honor.",
+    "funAssessment": "The tradeoff is clearest when there is a real choice of what goes in the bin.",
+    "proposedReplacement": {
+      "rules": "As you play this: if you have a card in hand, choose and discard 1. Give the opponent 1 Ink Blot whether or not you discarded."
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-040",
+    "verdict": "retain",
+    "reason": "The two knocks map to 1 direct damage now and +1 first-strike Power later. The sidecar's HP loss is distinct from a combat Hit.",
+    "playChoicesAndCounterplay": "Use the direct point to finish a vulnerable fighter or set up a follow-up. The opponent can defend the second knock and needs enough HP to survive the first.",
+    "funAssessment": "Two beats with different answers make the flavor land."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-041",
+    "verdict": "retain",
+    "reason": "The timetable joke suits a resource gain followed by a prepared Attack. The program limits the entire two-effect ability once per turn.",
+    "playChoicesAndCounterplay": "Collect Focus before committing an Attack and decide which Attack should receive the Power. The opponent can still block that strike.",
+    "funAssessment": "A smooth turn opener with enough sequencing to distinguish it from raw Focus."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-042",
+    "verdict": "clarify",
+    "reason": "The outer choice selects Attack or Defense, and the inner choice selects a matching discard card. The hand gate should explicitly exclude the Kata being played.",
+    "playChoicesAndCounterplay": "Recover an Attack for the current turn or a Defense for the next exchange. The visible discard tells the opponent which repeat plays are possible.",
+    "funAssessment": "The rehearsal theme makes a real offense-versus-defense choice. Two consecutive prompts add a little friction.",
+    "proposedReplacement": {
+      "rules": "As you play this: if you have 2 or fewer other cards in hand, choose one \u2014 return 1 Attack from your discard pile to your hand, if able, or return 1 Defense from your discard pile to your hand, if able. Once per turn."
+    },
+    "verificationNeeded": "Check the hand threshold and both levels of the selector, including selecting a branch with no eligible card."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-043",
+    "verdict": "retain",
+    "reason": "The spill and insurance claim map to Wet Floor and 2 HP, under one shared use. The program applies the status without issuing a separate initiative or Guard change.",
+    "playChoicesAndCounterplay": "Use it when injured and able to exploit lower Character DEF. The opponent keeps their Armor, Guard and Barrier and can use those layers.",
+    "funAssessment": "A small swing in both directions with flavor that explains why."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-044",
+    "verdict": "retain",
+    "reason": "The deposit pays 2 Focus now and Rush Order supplies the delayed benefit. Both are under one once-per-turn limit, and the acquisition cost meets the card-making floor.",
+    "playChoicesAndCounterplay": "Use it before another effect fills your Rush Order slot. Removing the token before its pending Initiate cancels the extra draw.",
+    "funAssessment": "The split between immediate and future value gives the deposit a payoff you can anticipate."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-045",
+    "verdict": "clarify",
+    "reason": "The pocket change and +1 Power are both inside the low-hand check. Print should identify which cards the declaration snapshot counts.",
+    "playChoicesAndCounterplay": "Trim the hand first while keeping an Attack to receive the bonus. A Block can still erase the extra strike damage.",
+    "funAssessment": "The small reward suits the joke, and sequencing both halves is the appeal.",
+    "proposedReplacement": {
+      "rules": "As you play this: if you have 2 or fewer other cards in hand, gain 1 Focus. If that condition was met, your next Attack this turn also gets +1 Power on its first strike. Once per turn."
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-046",
+    "verdict": "retain",
+    "reason": "Weapons sold separately is a good fit for the free-Hand test. One unused Hand enables both +2 Power and 1 Crumpled. The program adds no Unarmed tag requirement.",
+    "playChoicesAndCounterplay": "Leave a Hand available when building the deck. The opponent can deny an actual Hit with a strong Block and keep Crumpled from paying off on that strike.",
+    "funAssessment": "Gives a lightly equipped fighter a satisfying setup turn.",
+    "balanceHypothesis": "The combined Power and Crumpled may be especially efficient with a single one-Handed Weapon still contributing Attack Bonus."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-047",
+    "verdict": "retain",
+    "reason": "Recovery and sick pay fit the desk-duty gag. The program places a 3 HP heal and 1 Focus under a single shared limit.",
+    "playChoicesAndCounterplay": "Wait until hurt if you can spare the timing, or take the Focus early when it enables a better line. An opponent can pressure you into using it for a smaller heal.",
+    "funAssessment": "The small economy rider makes recovery feel like part of the turn."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-048",
+    "verdict": "retain",
+    "reason": "The rare graduation reward correctly follows three actual Attack-card plays, with two cards now and +3 first-strike Power reserved for the next Attack this turn.",
+    "playChoicesAndCounterplay": "Budget a fourth Attack and enough Fuel in hand or deck to finish the sequence. The opponent can save a matching Defense or Barrier for the visibly boosted follow-up.",
+    "funAssessment": "A memorable graduation turn when it comes together. The Power half can go unused after the draw.",
+    "balanceHypothesis": "Measure fourth-Attack conversion and total damage on successful graduation turns against the 12-damage turn guideline."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-049",
+    "verdict": "retain",
+    "reason": "Unpicking a binder reads as finding a seam. Opposing equipped Armor gates the draw and +2 Power without removing the Armor or granting Piercing.",
+    "playChoicesAndCounterplay": "Buy it when Armor is a credible target and choose a follow-up zone. Opponents who leave Armor unequipped deny the payoff, and those who equip can still defend.",
+    "funAssessment": "A situational counterpick that rewards reading an opponent's build."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-050",
+    "verdict": "clarify",
+    "reason": "Bracing behind the desk fits Barrier. The discard comes first when possible, while the Barrier is independent of it.",
+    "playChoicesAndCounterplay": "Use it late to avoid losing a card you want to hold, or discard now to establish protection. Direct and status damage bypass the Barrier.",
+    "funAssessment": "The hand sacrifice gives a defensive stance a decision, especially when every remaining card is useful.",
+    "proposedReplacement": {
+      "rules": "As you play this: if you have a card in hand, choose and discard 1. Gain 2 Barrier whether or not you discarded."
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-051",
+    "verdict": "retain",
+    "reason": "The comeback trigger checks exact half maximum HP or lower before the draw and heal. At 25 maximum HP, 12 qualifies and 13 does not.",
+    "playChoicesAndCounterplay": "Use it before another heal takes you over the threshold. The opponent can try to finish a low-HP fighter before their next turn.",
+    "funAssessment": "Two fresh cards create a comeback decision while the one-point heal stays modest."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-052",
+    "verdict": "retain",
+    "reason": "The second cup credibly delivers a substantial first-strike boost and a little Focus. The shared limit covers both effects.",
+    "playChoicesAndCounterplay": "Choose the Attack you want to carry the caffeine. A full Block or the per-strike cap can blunt the extra Power.",
+    "funAssessment": "A satisfying burst setup with visible counterplay.",
+    "balanceHypothesis": "Compare its pickup rate with Shadowboxing the Backlog. At the same cost, the Focus and lack of a discard may outweigh Shadowboxing's ability to stack copies."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-053",
+    "verdict": "clarify",
+    "reason": "Browsing the syllabus fits a bounded Kata search. The program inspects the top three available cards, makes taking a Kata optional, and still prepares Power on a miss.",
+    "playChoicesAndCounterplay": "Pick the Kata that suits the turn and decide which cards you want to see later. The opponent sees the selected Kata and can prepare for the boosted Attack.",
+    "funAssessment": "A flavorful bit of deck curation. Bottom ordering matters most near a full deck cycle.",
+    "proposedReplacement": {
+      "rules": "As you play this: look at the top 3 cards of your deck, or all remaining cards if fewer, without reshuffling. You may reveal 1 Kata among them and put it into your hand. Put the rest on the bottom of your deck in any order. Whether or not you took a Kata, your next Attack this turn gets +2 Power on its first strike. Once per turn."
+    },
+    "verificationNeeded": "Check empty and short decks, optional selection, bottom ordering, and that the selected Kata produces no draw event."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-054",
+    "verdict": "retain",
+    "reason": "Counting bruises translates well to drawing while personally Crumpled. The program checks current stacks and leaves them in place.",
+    "playChoicesAndCounterplay": "Take the draw during your opening before clearing the status. An opponent can consume Crumpled with a Hit before your turn and leave no payoff.",
+    "funAssessment": "Turns a visible liability into an opportunity and gives blocking a second purpose."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-055",
+    "verdict": "clarify",
+    "reason": "Filing away a card for a stronger strike fits the backlog. The discard is mandatory when possible and the Power is still granted if your hand is empty.",
+    "playChoicesAndCounterplay": "Discard surplus while keeping a follow-up Attack, or sequence another card that can find one. A defender can save their best answer for the enhanced strike.",
+    "funAssessment": "Choosing what to give up is the appeal. Repeated copies are the reason to consider it over Second-Cup Centering.",
+    "proposedReplacement": {
+      "rules": "As you play this: if you have a card in hand, choose and discard 1. Whether or not you discarded, your next Attack this turn gets +3 Power on its first strike."
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-056",
+    "verdict": "clarify",
+    "reason": "The two programs make the dance step unconditional and limit only the low-hand draw. The text should put the count and limit directly on the draw.",
+    "playChoicesAndCounterplay": "Play early for Power or spend down first to get the draw as well. The opponent can still Block the enhanced Attack.",
+    "funAssessment": "The optional sequencing puzzle gives an otherwise small setup card a memorable rhythm.",
+    "proposedReplacement": {
+      "rules": "As you play this: your next Attack this turn gets +1 Power on its first strike. Once per turn, when you play this with 2 or fewer other cards in hand, draw 1 card."
+    },
+    "verificationNeeded": "Play a second copy in the same turn and confirm its Power applies while its draw is suppressed."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-057",
+    "verdict": "retain",
+    "reason": "Opening the drawer retrieves any Attack and prepares +1 Power. Print and program impose no Low-zone restriction, and the Power step is separate from the recovery selection.",
+    "playChoicesAndCounterplay": "Retrieve an Attack whose zone or rider matters now. The public discard gives the opponent information about what you could bring back.",
+    "funAssessment": "Reusing a favorite Attack is satisfying, especially when the best recovery depends on the matchup.",
+    "verificationNeeded": "Confirm an empty Attack discard still grants the Power rider."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-058",
+    "verdict": "clarify",
+    "reason": "Rotating the trays fits a hand discard followed by two creases. The sidecar applies both Crumpled independently. The current text can imply the status depends on paying the full discard.",
+    "playChoicesAndCounterplay": "Spend hand cards first to preserve resources, but leave a way to land the next Hit. The opponent can use Guard or Barrier to prevent that Hit.",
+    "funAssessment": "Applying the full cap feels decisive. The experience depends on what happens with exactly one card left.",
+    "proposedReplacement": {
+      "rules": "As you play this: discard 2 cards from your hand if able. Give the opponent 2 Crumpled whether or not you discarded."
+    },
+    "verificationNeeded": "Check the shared discard's treatment of a one-card hand. The extract does not settle whether it discards that card or skips the discard entirely."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-059",
+    "verdict": "clarify",
+    "reason": "The three receipts work as two prior Attack cards and a prepared follow-up. The timing field incorrectly requires an Attack and a Consumable, although print, abilities and program all use the two-Attack gate.",
+    "playChoicesAndCounterplay": "Sequence two cheap Attacks before using the rebate and setup. The opponent can save a Defense for the follow-up because Blocks do not erase the prior Attack count.",
+    "funAssessment": "A convincing three-beat turn without an unrelated Consumable requirement.",
+    "proposedReplacement": {
+      "rules": "As you play this: if you have played at least 2 Attack cards this turn, gain 2 Focus. If that condition was met, your next Attack this turn also gets +2 Power on its first strike. Once per turn.",
+      "timing": "Yell"
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-060",
+    "verdict": "clarify",
+    "reason": "Attendance at every height is flavor. The shared condition counts three Attack-card plays in any zones. The weakness also misstates Rush Order refresh behavior.",
+    "playChoicesAndCounterplay": "Play after three Attacks for a refill now. If you already have Rush Order, decide whether the immediate draw alone is worth it. Opposing removal can cancel a pending Initiate draw.",
+    "funAssessment": "A satisfying attendance tally if three Attacks happen often enough for the slot to earn its keep.",
+    "proposedReplacement": {
+      "rules": "As you play this: if you have played at least 3 Attack cards this turn, draw 2 cards. If that condition was met, gain 1 Rush Order. Once per turn.",
+      "weakness": "Requires three Attack cards this turn. Refreshing an existing Rush Order does not queue another draw."
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-061",
+    "verdict": "clarify",
+    "reason": "The appendix trains an equipped Weapon user. The program gates both effects on equipped Weapon and makes taking an Attack optional without gating the +3 Power on search success.",
+    "playChoicesAndCounterplay": "Search for the Attack your Weapon wants or give the boost to one already in hand. The opponent sees the revealed selection and can defend its zone.",
+    "funAssessment": "The found Attack is a natural way to act on the manual immediately.",
+    "proposedReplacement": {
+      "rules": "As you play this, if you have an equipped Weapon: look at the top 3 cards of your deck, or all remaining cards if fewer, without reshuffling. You may reveal 1 Attack among them and put it into your hand. Put the rest on the bottom of your deck in any order. Whether or not you took an Attack, your next Attack this turn gets +3 Power on its first strike. Once per turn."
+    },
+    "verificationNeeded": "Confirm the Power bonus on a whiff or declined selection and that a revealed Attack put into hand produces no draw event."
+  },
+  {
+    "catalogId": "DDB-KAT-CORE-062",
+    "verdict": "retain",
+    "reason": "The rest is a brief recovery, represented by 1 HP and next-Attack Power. The equipment check requires an equipped Weapon without exhausting or readying it.",
+    "playChoicesAndCounterplay": "Use it with a Weapon in place when both the HP and follow-up matter. The opponent can Block the swing or take advantage of a turn when your Weapon slot is empty.",
+    "funAssessment": "A concise weapon stance with a helpful recovery rider."
+  },
+  {
+    "catalogId": "DDB-KAT-PPR-001",
+    "verdict": "clarify",
+    "reason": "Hot coffee is a strong fit for 2 Scorch. The program treats the discard as mandatory when possible and applies Scorch even if no card can be discarded.",
+    "playChoicesAndCounterplay": "Sequence late to preserve your hand or play early to strip Laminate without a tear bonus. The opponent can cleanse Scorch before either Honor tick.",
+    "funAssessment": "A memorable office mishap with a meaningful timing decision.",
+    "proposedReplacement": {
+      "rules": "As you play this: if you have a card in hand, choose and discard 1. Give the opponent 2 Scorch whether or not you discarded."
+    },
+    "balanceHypothesis": "Test how often late-turn play avoids the discard and delivers both Scorch ticks in decks that can refresh the shared counter."
+  },
+  {
+    "catalogId": "DDB-KAT-PPR-002",
+    "verdict": "clarify",
+    "reason": "The press is a natural Laminate applier and the existing Kata is covered by the R26 exception. Print should give the sequencing reminder and make clear that the once-per-turn limit covers both effects.",
+    "playChoicesAndCounterplay": "Play after your last Attack to preserve Laminate for the opponent's declaration, or play earlier to set up tear damage. The opponent can spend the token on a smaller first Attack or remove it.",
+    "funAssessment": "The choice between suppressing a strike and tearing the coating makes the press worth learning.",
+    "proposedReplacement": {
+      "rules": "Once per turn, as you play this: give the opponent 1 Laminate, then draw 1 card. (Play this after your last Attack if you want Laminate to remain for their Attack.)",
+      "weakness": "Your actual Hit can tear the Laminate. Its reapplication lock can stop another application. The once-per-turn limit covers both effects."
+    }
+  },
+  {
+    "catalogId": "DDB-KAT-PPR-003",
+    "verdict": "retain",
+    "reason": "The carpet shuffle reads as a footwork trick that destabilizes the opponent and loads the next strike. Print and program agree on Wet Floor and +2 first-strike Power.",
+    "playChoicesAndCounterplay": "Time it before the Attack that can exploit lower Character DEF. The opponent retains Armor, Guard and Barrier, and Wet Floor never changes the current initiative order.",
+    "funAssessment": "A compact offensive setup with a tactile office-floor gag."
+  },
+  {
+    "catalogId": "DDB-KAT-PPR-004",
+    "verdict": "clarify",
+    "reason": "The program chooses the card type before inspecting the top of the deck and uses the remaining-hand snapshot. Print can express that order once without duplicating the whole search.",
+    "playChoicesAndCounterplay": "Commit to offense or defense before seeing the cards. The opponent sees any card you take and can adjust around it.",
+    "funAssessment": "A blind choice gives the organizing joke a real decision. The search can miss even when the other type is present.",
+    "proposedReplacement": {
+      "rules": "As you play this, if you have 2 or fewer other cards in hand: choose Attack or Defense. Look at the top 3 cards of your deck, or all remaining cards if fewer, without reshuffling. You may reveal 1 card of the chosen type among them and put it into your hand. Put the rest on the bottom of your deck in any order. Once per turn."
+    },
+    "verificationNeeded": "Verify type choice precedes inspection and the player can decline a match and order all inspected cards on the bottom."
+  },
+  {
+    "catalogId": "DDB-KAT-PPR-005",
+    "verdict": "retain",
+    "reason": "Digging out a spent Defense and gaining 1 Barrier fits the archive gag. The program has a separate Barrier step after the recovery and limits the whole ability once per turn.",
+    "playChoicesAndCounterplay": "Recover a Defense that matters against the opponent's likely zone. They can switch zones, pressure Barrier with a probe, or bypass it with direct damage.",
+    "funAssessment": "The choice of Defense is the payoff. At cost 5 the card asks for a matchup where that selection matters.",
+    "verificationNeeded": "Verify that the Barrier still applies when there is no eligible Defense to return."
+  },
+  {
+    "catalogId": "DDB-KAT-PPR-006",
+    "verdict": "clarify",
+    "reason": "An emptying hand makes the ledger payoff intuitive. Both 2 Focus and the draw depend on the same remaining-hand check, which print should identify explicitly.",
+    "playChoicesAndCounterplay": "Spend down while keeping one useful card, then gain the Focus before drawing. Denied does not consume itself on the explicit bonus Focus.",
+    "funAssessment": "A good last-pocket turn extender with a smaller refill than the pure draw Kata.",
+    "proposedReplacement": {
+      "rules": "As you play this: if you have 1 or fewer other cards in hand, gain 2 Focus. If that condition was met, draw 1 card. Once per turn."
+    }
+  },
+  {
+    "catalogId": "DDB-LOC-CORE-001",
+    "verdict": "retain",
+    "reason": "The cage turns checkouts into a shared scene clock. The extract names reveal-time Gear readying and an item-by-item paid-exhaust dispatcher, but establishes no shared implementation for either or for restart-safe first-opportunity tracking. After-Hours Equipment Cage: paid exhaustion listens after the cost; players can ready Gear on reveal; the third event ends the scene.",
+    "playChoicesAndCounterplay": "Claim the stipend now or keep a Gear activation ready. A defender can accelerate the exit with a legal reaction exhaust even though it earns no stipend.",
+    "funAssessment": "The shared checkout count is easy to follow if the table can see which paid exhausts advance it.",
+    "runtimeReconciliation": {
+      "classification": "native-loader-admitted",
+      "seededRuntimeEvidence": "After-Hours Equipment Cage: paid exhaustion listens after the cost; players can ready Gear on reveal; the third event ends the scene.",
+      "testSuite": "tests/second-printing-location-events.test.mjs"
+    }
+  },
+  {
+    "catalogId": "DDB-LOC-CORE-002",
+    "verdict": "clarify",
+    "reason": "Replaying a demonstration fits Attack recovery. Print keys both rewards and exit to slotted ultimate resolution, while both sidecar hooks check generic comboComplete. The extract supplies no slotted-only discriminator or evidence that the event is exclusive to slotted ultimates. Projection/Employee Recreation: scene listeners run after the payoff of an activated slotted Learned Combo.",
+    "playChoicesAndCounterplay": "Complete the slotted sequence while the room is active, then choose a spent Attack you can use. An opponent can contest any required finisher Hit or complete the second qualifying ultimate first.",
+    "funAssessment": "The callback to an earlier Attack is satisfying if players can predict which sequences qualify.",
+    "runtimeReconciliation": {
+      "classification": "native-loader-admitted",
+      "seededRuntimeEvidence": "Projection/Employee Recreation: scene listeners run after the payoff of an activated slotted Learned Combo.",
+      "testSuite": "tests/second-printing-location-events.test.mjs"
+    },
+    "proposedReplacement": {
+      "rules": "On Reveal: Each player may inspect the top card of their deck and leave it there or put it on the bottom. Ongoing: After each player's first completed slotted Learned Combo here each round, they may return 1 Attack from their discard pile to hand. Scene Change: After the second slotted Learned Combo completes here."
+    }
+  },
+  {
+    "catalogId": "DDB-LOC-CORE-003",
+    "verdict": "scope-flag",
+    "reason": "The ankle route fits Low first-strike Armor bypass. The sidecar names atomic Armor discard-to-draw, a declared-zone first-opportunity hook, and a shared resolved-card counter. Their integration across Reversals and Boss Attacks is unestablished. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+    "playChoicesAndCounterplay": "Cycle Armor you do not plan to equip or preserve it for later. Save your first Low for meaningful Armor. The defender can hold Low Guard or hasten the shared exit with their own Low Attack.",
+    "funAssessment": "The predictable Low route gives both sides a reason to plan.",
+    "verificationNeeded": "Check that the first Low spends the turn opportunity even against zero matching Armor, bypasses neither Guard nor Boss damage reduction, and advances the exit once per resolved Attack card with repeats excluded.",
+    "runtimeReconciliation": {
+      "classification": "native-loader-rejection",
+      "programReasons": [
+        "piercing option component, scope, firstOpportunity, window, requireCurrentLocation"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-LOC-CORE-004",
+    "verdict": "retain",
+    "reason": "The temporary belt discount fits the office. The named purchase hooks must bind a same-turn promotion to a paid Market transaction, then count the committed discount after refill. The extract does not establish this transaction boundary. Accreditation Stamp Room: inspecting the quoted price does not spend the discount; the second qualifying paid purchase ends the scene.",
+    "playChoicesAndCounterplay": "Promote before buying and leave enough Focus for the card you want. Rivals can take sought-after Market stock or reach the second discounted purchase first.",
+    "funAssessment": "A neat shopping-order puzzle when the scene gives players a realistic chance to promote.",
+    "runtimeReconciliation": {
+      "classification": "native-loader-admitted",
+      "seededRuntimeEvidence": "Accreditation Stamp Room: inspecting the quoted price does not spend the discount; the second qualifying paid purchase ends the scene.",
+      "testSuite": "tests/second-printing-location-events.test.mjs"
+    }
+  },
+  {
+    "catalogId": "DDB-LOC-CORE-005",
+    "verdict": "scope-flag",
+    "reason": "The sand-room warm-up fits a Kata before Flow. The scene needs a frozen Flow-at-play flag, prior-Kata tracking in the same Yell, and a first-opportunity reservation made before checking the Kata condition. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+    "playChoicesAndCounterplay": "Warm up before the first Flow Attack or take the earlier strike and forfeit the bonus. A defender can Block the boost, and either side's qualifying Flow play advances the exit.",
+    "funAssessment": "A tidy sequencing puzzle if the first-attempt rule is visible.",
+    "verificationNeeded": "Play a Flow Attack before a Kata, then another Flow Attack after it in the same Yell. Neither should receive the bonus and both should count toward the scene exit.",
+    "runtimeReconciliation": {
+      "classification": "native-loader-rejection",
+      "programReasons": [
+        "condition attackHadFlowAtPlay",
+        "condition attackHasFlowAtPlay",
+        "modifyAttackPower option firstOpportunity, requireCurrentLocation"
+      ]
+    }
+  },
+  {
+    "catalogId": "DDB-LOC-CORE-006",
+    "verdict": "retain",
+    "reason": "Three test stations make a clear shared resource. The named resolver needs atomic claims from a legal declared zone before reactions and a deferred scene change that survives nested attacks. Belt Testing Annex: zone markers are reserved once and consumption of the last marker exits after the completed Attack.",
+    "playChoicesAndCounterplay": "Take an unused height for power or leave the last marker to keep the room active. A legal Reversal can claim a marker you were saving.",
+    "funAssessment": "Visible stations create a small, interactive race across heights.",
+    "runtimeReconciliation": {
+      "classification": "native-loader-admitted",
+      "seededRuntimeEvidence": "Belt Testing Annex: zone markers are reserved once and consumption of the last marker exits after the completed Attack.",
+      "testSuite": "tests/second-printing-locations.test.mjs"
+    }
+  },
+  {
+    "catalogId": "DDB-LOC-CORE-007",
+    "verdict": "retain",
+    "reason": "Incoming mail having right of way fits a draw-primed Attack. The location depends on a shared actual-draw event spanning the current Yell and an Attack marker linking the awarded bonus to its eventual resolution. Pneumatic Records Transfer Room: an actual Yell draw primes the later Attack; the second marked resolution exits.",
+    "playChoicesAndCounterplay": "Cycle a hand card, play a draw effect, or use an earlier Flow Attack to prime the next strike. The opponent can Block the boosted Attack even though its resolution still counts toward exit.",
+    "funAssessment": "Turning one Attack's draw into the next Attack's setup feels natural for this room.",
+    "runtimeReconciliation": {
+      "classification": "native-loader-admitted",
+      "seededRuntimeEvidence": "Pneumatic Records Transfer Room: an actual Yell draw primes the later Attack; the second marked resolution exits.",
+      "testSuite": "tests/second-printing-locations.test.mjs"
+    }
+  },
+  {
+    "catalogId": "DDB-LOC-CORE-008",
+    "verdict": "retain",
+    "reason": "The freezer squeezing players' options fits low-hand Guard. The scene requires a hand snapshot after Defense costs but before Defense effects, plus a strike-local record of whether a Defense card was played. Freezer-Storage Annex: remaining hand count gates paid Defense Guard; two Blocks without playing Defense close the scene.",
+    "playChoicesAndCounterplay": "Keep a lean hand for the first Defense or invite a passive Block to bring the exit closer. An opponent can bait an early Defense while you still hold too many cards.",
+    "funAssessment": "The room rewards a surprising defensive line, but players need to see whether their first opportunity has passed.",
+    "runtimeReconciliation": {
+      "classification": "native-loader-admitted",
+      "seededRuntimeEvidence": "Freezer-Storage Annex: remaining hand count gates paid Defense Guard; two Blocks without playing Defense close the scene.",
+      "testSuite": "tests/second-printing-locations.test.mjs"
+    }
+  },
+  {
+    "catalogId": "DDB-LOC-CORE-009",
+    "verdict": "retain",
+    "reason": "High, Mid, then Low turns the stairwell into a legible sequence. The named tracker must bind actual Attack cards to player, target fighter, Yell and scene entry, then link the third declaration specifically to its first-strike Hit. Concrete Stairwell: the third Attack is scoped to the same fighter this Yell; a Hit at its first strike closes the scene.",
+    "playChoicesAndCounterplay": "Reserve Low for the finish against the same fighter. The opponent can hold Low Guard, use Barrier, or switch target identity where a legal tag is available.",
+    "funAssessment": "The spatial sequence is memorable. A room that rarely sees three eligible Attacks may linger.",
+    "runtimeReconciliation": {
+      "classification": "native-loader-admitted",
+      "seededRuntimeEvidence": "Concrete Stairwell: the third Attack is scoped to the same fighter this Yell; a Hit at its first strike closes the scene.",
+      "testSuite": "tests/second-printing-locations.test.mjs"
+    }
+  },
+  {
+    "catalogId": "DDB-LOC-CORE-010",
+    "verdict": "retain",
+    "reason": "Turning capital equipment into one burst fits the premise. The named hooks require atomic payment with a ready equipped Weapon, a pending first-strike bonus that survives another scene change, and an exit check tied to that bonus's actual HP loss. Renovation Procurement Bay: discarding ready Equipment pays for the +3 rider; loss of three HP on the using strike closes the scene.",
+    "playChoicesAndCounterplay": "Compare +3 with the Weapon contribution you lose immediately and on later Attacks. A defender who holds Guard or Barrier can make the sacrifice miss the exit threshold.",
+    "funAssessment": "An entertaining all-in option with a visible cost. Losing a permanent Weapon may make it a rare play.",
+    "runtimeReconciliation": {
+      "classification": "native-loader-admitted",
+      "seededRuntimeEvidence": "Renovation Procurement Bay: discarding ready Equipment pays for the +3 rider; loss of three HP on the using strike closes the scene.",
+      "testSuite": "tests/second-printing-location-events.test.mjs"
+    }
+  },
+  {
+    "catalogId": "DDB-LOC-CORE-011",
+    "verdict": "scope-flag",
+    "reason": "Secret agendas suit the conference room. The named resolver requires private simultaneous commitment, joint reveal, and a zone binding for each player until exit. The sidecar also needs to collect actual Hit zones independently of the Piercing award. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+    "playChoicesAndCounterplay": "Pick a height you can attack in and anticipate opponents choosing around Armor. Once agendas are public, defenders can save the matching Defense or prevent the missing Hit zone.",
+    "funAssessment": "The reveal gives the room personality. Piercing matters most when the table has matching Armor to bypass.",
+    "verificationNeeded": "Verify each agenda stays hidden until all players commit, the first Attack in the chosen zone gets only matching-Armor Piercing, and a fully absorbed strike adds no Hit zone.",
+    "runtimeReconciliation": {
+      "classification": "native-loader-rejection",
+      "programReasons": [
+        "condition attackZoneEqualsBinding",
+        "piercing option component, scope, firstOpportunity, requireCurrentLocation",
+        "resolver location.v3.collectSceneValues",
+        "resolver location.v3.simultaneousZoneChoices"
+      ]
+    }
+  }
+]

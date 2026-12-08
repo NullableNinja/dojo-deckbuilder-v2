@@ -2799,9 +2799,1731 @@
       "batch": "08",
       "verdict": "retain",
       "report": "redesign/art-production/full-card-review-a/batch-08.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-030",
+      "sourceModelSha256": "6d4b67fa45ca7a3b8a73fa27f314101126cc064ebee13c169b8b2bee809e2239",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-031",
+      "sourceModelSha256": "6abddcd0790fd447b8bbe3cefa62a31c0812d211ec7c16c7f4fb3b74991070f2",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-032",
+      "sourceModelSha256": "8887e64ac6b78e1ac312372b91e041ef09508c7e46a58be0dfb2392ce57ac341",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-033",
+      "sourceModelSha256": "4267f8ad57d3fd01e751351b32cf31cf51419cb6825f567b746836e7f41f40e7",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-034",
+      "sourceModelSha256": "ff4fa0d83da216e662bef9a4b1e94886d1f67a2669eafa79e7446db09395b7bd",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-035",
+      "sourceModelSha256": "f6f96abeffe6404d460186f0f4911242526c5a5996647f3d1f410481f3d05019",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-036",
+      "sourceModelSha256": "c11591bceb23308d899e15b7ddeecd7c45f6af61534fb2cdd6114e904519e569",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-037",
+      "sourceModelSha256": "80e88b76df64fa428bdef4050a825706bc2e2b9c3a028f46525484eb23c230d1",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-038",
+      "sourceModelSha256": "c37d31eee3f325400db14c39adbb0e6e8289ebd887ef9e1f931535e331542e70",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-039",
+      "sourceModelSha256": "6b321a70077366a278e121e80dd1456b9272ca0cff137768f6878044d289b2e9",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-040",
+      "sourceModelSha256": "6070f4e3ef45c15b0a0c94b615910f1501ea44b848302eb7bdd500b8ab9fc097",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-041",
+      "sourceModelSha256": "c44d9f98a6734a3cc29c40ed9f0af3709f2cb315673dde876cfb59734f744787",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-042",
+      "sourceModelSha256": "2515c9a97f0b705ee9c67c799817118b55c78d9a3c239c2d400716612455c389",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-043",
+      "sourceModelSha256": "c3b5d06f76b63d93ec6a3aee4457ec6e958a6be12cde7777e378a1c4af9ba610",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-044",
+      "sourceModelSha256": "53b9e309ab5ec4e3f7866e1992ef6e982216acf7f2342182ae5a35f957c07130",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-045",
+      "sourceModelSha256": "227cec4a68a651aa224db1e7d871197fdd83f83e9e8334431c15dd012b78edc4",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-046",
+      "sourceModelSha256": "c63604783aaf2945715381129ed4be5a422b41fe7cfd49679c2bb66b453761a3",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-047",
+      "sourceModelSha256": "0d49a35e5f641dcef5316a7c2d0507f61f92cef57e72e78322cb094686a435a7",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-048",
+      "sourceModelSha256": "6396215da0f4d009b719b85c683c1806a3912e1a6dd0df81074ad14f000528dd",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-049",
+      "sourceModelSha256": "a42384bf2ad00f2c47794910d2f216f5aa746911d0a67cf65d6ec8ab19a3b606",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-050",
+      "sourceModelSha256": "4b7c2a86d13f6b54cef80f02c6b82d63199b04ad956571239c67ba6389873213",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-051",
+      "sourceModelSha256": "16fbfafd37175370eed7571f9a68ffe6513ec494aceefdffce57a514ce528c58",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-052",
+      "sourceModelSha256": "09b6c92a848e675e8a6d77a6a567880a11325e8100794c13ecd835d919e1999d",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-053",
+      "sourceModelSha256": "6050c3130f454fd09afffd9ea1224612642ffa178f07499a871577d0651e2166",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-054",
+      "sourceModelSha256": "9f5d5da9e3d5208e5561b27cfeb6b028a93aa4463ae42dedddecabada85e3299",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-055",
+      "sourceModelSha256": "96e76ccc7c7c3e1aaba0c305dd75b8e84aaaca427f870efac48c5ee93111f8a6",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-056",
+      "sourceModelSha256": "ffcde4177d9a3c8f84bf3b54d7caca482ce81061caabd43e2296c47c516d47c5",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-057",
+      "sourceModelSha256": "b3f81d51d5836d831e3a823091bed84010f2e8cde6bd3a50e426f557b10eb7ef",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-058",
+      "sourceModelSha256": "7578fb2dd4ac2887b4fcad15aa929f328b5693892bf73ce54696d58fc1bf6bc9",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-059",
+      "sourceModelSha256": "50998909a8bbebe6268c3f66794619dfa11e1d68d2f8d5bd8cf832d0484ac802",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-060",
+      "sourceModelSha256": "0102534f8e30f307bad9ca953c4e5a04ad5febfa9ef9c96d23918829a23518e2",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-061",
+      "sourceModelSha256": "62551da004f350cd3814cd14b0cee17c18902a60ebc8545c75c343d51a89a0ad",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-CORE-062",
+      "sourceModelSha256": "9984bcf10560c7437b2001ba9d3e205448fb7c223fa6bce30179dcf5e11eb351",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-001",
+      "sourceModelSha256": "1588e9484fa0b132899dc4a19ab87d810615e12312e645dabe431ec7711a2322",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-002",
+      "sourceModelSha256": "8fdf69f519c3ffe3c1ed43f3643dcb0b0e4e7bfb8078cfc49a9c5b35765ce10f",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-003",
+      "sourceModelSha256": "2ef8a2fffc2af5e90357837796601307ad18260520107aafd45df9dffcd506b5",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-004",
+      "sourceModelSha256": "87b49c366f9e01ff0b6ce04ddb3927095ae5db76eaaad0c35da31ab923a91bb2",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-005",
+      "sourceModelSha256": "fefca53fc79ff1dd06e2ae6dc4272a388f58fe369e1fd9e165c5b3b776bff8dc",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-KAT-PPR-006",
+      "sourceModelSha256": "3dfb2596211fb744839b9c1622f8b3838f11263ca0fa7dcf0a65e4d36608b93c",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-001",
+      "sourceModelSha256": "523b2b7b729a4a23ead91e70d9976b83f6a45a9cdfdf36d1d9771730230648fa",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-002",
+      "sourceModelSha256": "73be62b73bf2e5c874c9608a0fecccd5c89f3b48924f5051f434fd87ec0930a4",
+      "batch": "09",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-003",
+      "sourceModelSha256": "425724aa2f24fc7bcd26168ce40ed41aa3b81b36a85fd56eabcb818a91fc04ae",
+      "batch": "09",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-004",
+      "sourceModelSha256": "e8b246d7d0b59310319e9120c803606a75b92a499907630981dd5a84c92f7370",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-005",
+      "sourceModelSha256": "74567c99af803125a21f916ac3e56c23325e6ccfdcf5096938a8834dfa3c5538",
+      "batch": "09",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-006",
+      "sourceModelSha256": "eeb8e64e4d70beb6e8950f0ab72253bd0b5dfccafb91f6cc50b48df1b508fe04",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-007",
+      "sourceModelSha256": "4658b35705078b8f2992b057235ecc1b75a9e86f5b74ee19b877484e3ee700b0",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-008",
+      "sourceModelSha256": "6e52874f6828ee8dd5294e7999475fb4f0f09bef50b17426d948058df8529245",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-009",
+      "sourceModelSha256": "c4a50f422e7b577c9c335242adcdfd0c3c9e4567820fe63fa785e3d08babfda6",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-010",
+      "sourceModelSha256": "cb4504040f2f2fe2cc80c41fe2921eab881ec886f411cc624f7df8e009c772e2",
+      "batch": "09",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-011",
+      "sourceModelSha256": "c13a849d457b7fff8f313f2bd9f1127abf49c047d3e9e7d4199d004a02bae347",
+      "batch": "09",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-09.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-012",
+      "sourceModelSha256": "3a8bee32bf47fd47eb88413e32184781633eeadd7f7d552c80bf928f880355e0",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-013",
+      "sourceModelSha256": "633f2d6d80077449bd71a041782c33613c9b17ce82e6e8080581ed43036d293c",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-014",
+      "sourceModelSha256": "cd4c99dbc30b0815439b1002fe15f2cf7baa1769074fe6e410d22996a807f2f5",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-015",
+      "sourceModelSha256": "620556a4e36dd1782b37e0f8a85a627cc8ef204a17bb470bfacabbe4a1819ed6",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-016",
+      "sourceModelSha256": "84f1cd302338f4a68cb605d1a638a006f9356ddb19f39b1f817746d2d879fec4",
+      "batch": "10",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-017",
+      "sourceModelSha256": "881c3a89c5bd34de24e57fb7d5124fd062f09cdb672af1fe896aac247937a9ca",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-018",
+      "sourceModelSha256": "de27b4f06b4aa95d82d392e950d1521336c6c0d8ee66ed7531d014531346f644",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-019",
+      "sourceModelSha256": "6bfa70b24c52e3c8e3ca0d683bfc36f4d391ae5b2dea24f46de156fe2a998d73",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-020",
+      "sourceModelSha256": "71a8b6b1a9f7b0bf61dd9963a85a26bd72cc356fd652074adf4c64230ee9fb40",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-021",
+      "sourceModelSha256": "0cec2aab8cd30af5c58b71b557891c502e7df28e53967dfb7ea159c296370dde",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-022",
+      "sourceModelSha256": "084e62ae9a77ded6b8ba080c1cb60d068d40f36398d758ade1f9f3fb42851a8f",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-023",
+      "sourceModelSha256": "a4419fe1e2901a256499c7151ec8f1001391bd13ab3a1e90c68a29d38cde608e",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-024",
+      "sourceModelSha256": "1afaac0a3650bfabdc96297cf294ec7b361ce06f94f726058e64bea42113eb1c",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-025",
+      "sourceModelSha256": "a9d61de6e77faf0c8275a1579de3b484c7c8328a4844e825942f9ef99e5c88c3",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-026",
+      "sourceModelSha256": "7b0bc76ef2d6b401a018628f486dbc4414e8393805449313e48af7b585224520",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-027",
+      "sourceModelSha256": "321eef569dca5415b1f8c29687a7f03e1fa35511b85f57491235e4d9603133dc",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-028",
+      "sourceModelSha256": "af0ab15220c1ac58d9557c8d38df84a5e27ff3147c430372541bdf4b2e99f5f0",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-029",
+      "sourceModelSha256": "4cdc704ef1be783a13049cf9ba6f864060027a0a81e67b4839a029573485a112",
+      "batch": "10",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-030",
+      "sourceModelSha256": "3ee4b3b02f9fb72219a701348d9137ef927f5fb35c83056513e4dbcd1e921ef7",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-031",
+      "sourceModelSha256": "dc4fb58b6ec3ecdad7df72f2f74237a6ae682ca5e58fceb694361c1ac02bca4d",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-032",
+      "sourceModelSha256": "4dcbbc808f4dadc321c68eb71a09b5830af48bbc6efb7b587543ee450e19960e",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-033",
+      "sourceModelSha256": "57bfc7a6ece02e5c873dc9e7651abbb8ead2292afb381e5656374bd58fc05f17",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-034",
+      "sourceModelSha256": "cfbe9ca8fb3a412fb5503510d4d1477036557b4545d765583b5a3f3a7f2d626f",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-035",
+      "sourceModelSha256": "f72f48ad5ca421f47f1160be1dc2a646bdd26b124d1de0ddf8990c483d9ab6c6",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-036",
+      "sourceModelSha256": "4075e703062c18710a0925a330e73c2f4e9174b1998684747d66417c8146b6e1",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-037",
+      "sourceModelSha256": "9f7e547f38380f8a4abf06883fae175ef4a1d1926a2069196b95f4afeb4a55b5",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-038",
+      "sourceModelSha256": "8bfb6fc43a064c5fd0704c0e57565f270e805140cba49e3ea85274b983116d3d",
+      "batch": "10",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-039",
+      "sourceModelSha256": "71e69b57c16e0377996814c7fe16335f76bd94961747ed2bc3a3a6c7f27ee1bf",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-040",
+      "sourceModelSha256": "bfe46ccd0cdd06ca864e682390a6cdbe32a8ef34f70185c97c935e8c09930991",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-041",
+      "sourceModelSha256": "7586a5db18dfe790e09539023b5bcc04cfc9e6d4873265fdc64abd876d42b50b",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-042",
+      "sourceModelSha256": "a697faacdcd95db2ce02be756e8d9dbb0567e4fdafd8117312c934f892298fa1",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-043",
+      "sourceModelSha256": "3bd94a776f43ddfadcef7cc6af54848635dd47c93eb8ed0ffa6805120de6ffd3",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-044",
+      "sourceModelSha256": "c81690db4f18db35dea3b44cf032c598fb4e9875d51ddd96a34f5e2631713910",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-045",
+      "sourceModelSha256": "1d32cf5b25fc5e8075b3cb6dbd7d29314c7a532fc7df2b18545c41ea8d28fb54",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-046",
+      "sourceModelSha256": "e0755ecb7b71dbfde30ccbed4a2975f6a8a629aaf3f8ca721ddd7c9d744b0fd3",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-047",
+      "sourceModelSha256": "4bba0deab6a315edb342284f608f478472706182ce72ca33dcb139900e2738f3",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-048",
+      "sourceModelSha256": "7a1f6dfdcdc11e5c3b5104cd571ad0aa9b0f979f66dcea071c8534b17320f8da",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-049",
+      "sourceModelSha256": "9a434f23b3c1474580a82fc992c5b4f4b9cbef9ebc5132d83555928110c3cf6c",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-050",
+      "sourceModelSha256": "f4924ce3abbd7b9a6b0185199301904e10f401a11347cd1c0696e51b31ef0456",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-051",
+      "sourceModelSha256": "9dcf8a004dde06d7d4bee53198784e9323d6c397fd4214fe29d5e184b13a7b72",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-052",
+      "sourceModelSha256": "c1abc3dcfd7fcb370e5610a9a0aa25a5195b28a4ec177bf932dfbc300ca94e2b",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-053",
+      "sourceModelSha256": "8ec179c2cfdab511cb626caf117163c93c72588b3a4bb036f604fa5c1467bf36",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-PPR-001",
+      "sourceModelSha256": "9a96879ec5c85a4c505932a5644e528ce3206075ce077e8604bbe148bed333e7",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-PPR-002",
+      "sourceModelSha256": "1ab24442e93446d76a4c999d3e435f3ddd11b5ac462dbad49a425f6756faab12",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-LOC-PPR-003",
+      "sourceModelSha256": "21c138106e62b1991b1161a32c964180ed6127d4c9e9301325142a518eb07ae8",
+      "batch": "10",
+      "verdict": "scope-flag",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-001",
+      "sourceModelSha256": "fdfcff1c9fc7c865507391cd22c768e72037a19870a0f26bcc56789c3330d7d5",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-002",
+      "sourceModelSha256": "a0848577dc85f76c07aedaa4099af52541d3cbb3dae0afa3965f517bfa471f47",
+      "batch": "10",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-003",
+      "sourceModelSha256": "efeaa9859b7d85f07e05601bb396396950a58c2797cb1511bfbd3ed9871b7d65",
+      "batch": "10",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-004",
+      "sourceModelSha256": "130fc2238f64e6d332464037309fa9618d1aceccbbb387efa3daf9cae7d5dba3",
+      "batch": "10",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-005",
+      "sourceModelSha256": "18f4ddf3a09327c759b70a9bd452d83e0af202189f49ea1b3ee1335424a54a27",
+      "batch": "10",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-10.json"
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-006",
+      "sourceModelSha256": "2adafb9200db6ef6a21205a40ce04dd2f7e8ae731291d3e146d991dc2bec88f3",
+      "batch": "11",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-007",
+      "sourceModelSha256": "60648aefc41cdb605f3d9abf73be9952fdbeb3f1f90755e33ef3dc32f45a6d75",
+      "batch": "11",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-008",
+      "sourceModelSha256": "ffcf3998ee18317a9b30838f37e407bd3533fd20e0a5d5eb250384895e6dc922",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-009",
+      "sourceModelSha256": "be5646108abbba3d7db50c16b09f385b7ce9f654018db029f8618f27b2280de7",
+      "batch": "11",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-010",
+      "sourceModelSha256": "4d45645267f64e5f686ab0e0e2ea7fbcbab7468f78dd31648b989f2b931b7a3c",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-011",
+      "sourceModelSha256": "1cbdee768f2a350b0f3c3b1564e321faf79a9ec3189d75ac129b5620a6121776",
+      "batch": "11",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-012",
+      "sourceModelSha256": "009f75d408eb1b1379a0a9a55c5ce0e2c4d13af2be386440dace66f1f710aa0e",
+      "batch": "11",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-001",
+      "sourceModelSha256": "586e806ac330581226f647cd2e8680cfd71438ddd14d44744c6b6f3f5e74a9ec",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-002",
+      "sourceModelSha256": "0dee28f4876b97ad589173798e547d77adda3b529df103ae96b08f07b2abda3e",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-003",
+      "sourceModelSha256": "f7d158087092429b7eec68999f96de40866f80b84d949c2fa97210c8172f0c48",
+      "batch": "11",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-001",
+      "sourceModelSha256": "ab2dbe16e783f1c728816b865bbada3b93410e1ee22bf050a7d96a38a979836c",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-002",
+      "sourceModelSha256": "cb583bb562e4d0256195da2393908aea4590943c8d36161576c0290b2e977447",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-003",
+      "sourceModelSha256": "5988fb39ac92697b618388f4ec835bcb78db4f7cbf9e3d78d3b2442073adcda5",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-004",
+      "sourceModelSha256": "9c0642904d54d483cd3d31346daf08a2d43eff35c559c9d87724b79e16024f1a",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-005",
+      "sourceModelSha256": "28cada1aaafc17b80d74d2afd8804c681c0974bfb1de8768e78dea34bfc2d0cc",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-006",
+      "sourceModelSha256": "984d21d435e55b5cab4e8526f44236f49ecbb52a366e2501e69ae9eee4d635de",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-007",
+      "sourceModelSha256": "4f0696a43fe9a8a8c84a3125012990f558ed3d346e61e85a9b93247864555952",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-008",
+      "sourceModelSha256": "66196a7350232a9d7aea1f45ddf0ed4a6f48feb10a45abeaaf270ad7958a1bfb",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-009",
+      "sourceModelSha256": "7aab338b84ef19865890b08d2060af47ad750442c5bfe3ac1eaf5d9332cfd89b",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-010",
+      "sourceModelSha256": "7ba275991991759f731d39a77d444f8182036815caac83b96eb8b43d6c4cee7b",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-STA-CORE-011",
+      "sourceModelSha256": "88979b4deb905ef705e51fd0ad2a8d4ae604859e20564b4949c87a2b77bf6a92",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-001",
+      "sourceModelSha256": "f1c0c8ae0e4bbfa306dcc34ccf6a400b2403bed4c66e1fd29c6fed0918a9675e",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-002",
+      "sourceModelSha256": "881b5ad14070647662086d04b22eba26ff6584c7dfc9122aa7b15d4bf89f2d47",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-003",
+      "sourceModelSha256": "0b241b1dac26046fb590bc56a6961efbac4b2d404c2040286808e249906f25a5",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-004",
+      "sourceModelSha256": "a8149f6cea6cb89c606758902a43abf7670c816018a211e879e2a558bd898486",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-005",
+      "sourceModelSha256": "a15cec6bde54cda91e3bf0ca9b102c69cd3d9480e078db0de9afc2508a9efb4b",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-006",
+      "sourceModelSha256": "506acbad858c05f8c667eb9f1d297adefa7ecff0fc2c3a26e52df9929bfe6d9a",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-007",
+      "sourceModelSha256": "86abc02b99e2860299e554e9e59d464a1eca8c9a918a7d4da23225abab3f05c3",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-008",
+      "sourceModelSha256": "f316cdf992daeef65b3396f47f303a0e31188cade346c91b5ac4ee9091dd4165",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-009",
+      "sourceModelSha256": "667553bc7ed0bf979d2f71bd4a0b98011480f7ea2a1b90050c0e41aec097fd00",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-010",
+      "sourceModelSha256": "0dc23c2bdf31253bf3722ab371cce27dabe7702af517d21052406feff31c5921",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-011",
+      "sourceModelSha256": "a31507df9dd68b3beee8b0314cf544596c05f83406627249d5e1b3b9f06286fe",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-012",
+      "sourceModelSha256": "b0f7422937f4efd96a4b36a6e5d1c4f36226c0a88706a139f65d63222473b650",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-013",
+      "sourceModelSha256": "f50a39bb829a626e58d33782b8f145e78c3ac3fe215bd857667ade88b51c9230",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-014",
+      "sourceModelSha256": "0bca6f8dc9923f44a70b7beaed75a382797521fbc3f8135d1b3cebb1d0e3e59c",
+      "batch": "11",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-015",
+      "sourceModelSha256": "30d75b0269f8a1db104f0b7c1e62081274b20f690f994bec454aa8d86ad00849",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-016",
+      "sourceModelSha256": "42fb8625b10fb44988635a477bdc5c4a4232b2da22b62842d010f2d344a224d8",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-017",
+      "sourceModelSha256": "9cdfd1118236fdaa351e68f4addd8354f04d3cbded857671988892b63f8646b3",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-018",
+      "sourceModelSha256": "22b6eb2ecec478a805f1fbaec793ec8579ca8ce97865cbb1f867f2d76e931c51",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-019",
+      "sourceModelSha256": "6769243672daad83fca454ab3a79f1c1785fdb95f9f21f6a84139c1afc030f35",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-020",
+      "sourceModelSha256": "3dae1edc4db532bf2daa00fb43d6ebe773b09a8c5b7043c7ee06c2cf2f5839ad",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-021",
+      "sourceModelSha256": "2bd3bab6b63eab5da8a1109e13af2630689129050a6987305c210c593ff44c58",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-022",
+      "sourceModelSha256": "5adf22ec88f150a90bb0027c7e2c13e385e3320aba95d6ca638c4ee0d489f788",
+      "batch": "11",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-023",
+      "sourceModelSha256": "7bc20a6d722a510a89080eae45b164d86f67814029e55f0eeea1add6b1491434",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-024",
+      "sourceModelSha256": "1c2eb427936c9af064019099a9bc235f336bda3cb7882aa13a41b94b3840ef97",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-025",
+      "sourceModelSha256": "7af7b55e27162e940f03b49803e0c5b6185252f07bcbd0f704519ed125014598",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-026",
+      "sourceModelSha256": "7b9d2788053f4563f9f776f1a121beb460565ef274260be6d930245a7efef7c5",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-027",
+      "sourceModelSha256": "aa91f031d299d02c751019ee075c640232ea1600e307b48ce905c2686a6903f0",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-028",
+      "sourceModelSha256": "c69d47df1a98df5afcae6ec77517216b1eb0c3f06a6df15ff598e92399ad9480",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-029",
+      "sourceModelSha256": "42d358535a1846c381c063972de6547960b3bd50b5d660812f8271bbd868b232",
+      "batch": "11",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-11.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-030",
+      "sourceModelSha256": "01304936490ee9cc41b9dc9723370ec4b54427f001f721844f768cb093cecda4",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-031",
+      "sourceModelSha256": "4b54dc85502da9c6a5544e1b7dada088c66bab36ca1ad62ac167aee0201fc090",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-032",
+      "sourceModelSha256": "7afb0e8b34543ccd5293c9fb6b5f3dbfedeceea03264810cc6028e289165ce6d",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-033",
+      "sourceModelSha256": "bdf8839775316d4b990aaeb354b89a31465acb9e1b1cf3be1a09d87bcfcf7682",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-034",
+      "sourceModelSha256": "cdbd69aacd8706a52f55ba8406d9b370bbc329d4b61c888afe2868a7c3cbdd9e",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-035",
+      "sourceModelSha256": "0b8a09279df44a8b5b3e04ca2556ad91bb01754cd33308874e2184540122d5cd",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-036",
+      "sourceModelSha256": "c9b7170a1d50fb671c40cbd75ba43adbca268295cca4a0d2909eb88f7091fffd",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-037",
+      "sourceModelSha256": "c8330898259ef92d4eb058bef32866164f310b150e51523d7c7c96e74b1bddbc",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-038",
+      "sourceModelSha256": "7549f4583c4c21a7d99d45a537342e41e12aa6e233721f0b84f4a8a76b5d5858",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-039",
+      "sourceModelSha256": "3c54ebc6a337eff6b38009c2b495308997db40aa89f24cc1bf10ddff23b15855",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-040",
+      "sourceModelSha256": "87dc2dd4f9ca807a069fbe0afd4217299fc3b555268b6984449943d5bfbe3cec",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-041",
+      "sourceModelSha256": "c1c6b3e0e58710c63aa2805c6d5168dce72f206120cb92b52dd039bd3bbead10",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-042",
+      "sourceModelSha256": "13bf72d09f38c7f336c15f1091811c407a26ed72ee95bba437c7db6dd357a7c4",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-043",
+      "sourceModelSha256": "c1b8978a07d35e66b4305dc84eca94370135d8800909b3425fef0d23a2521521",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-044",
+      "sourceModelSha256": "2d92eda3d1d30b66eb32aabab02a2d78515640062bc45292355a92847f05bfd8",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-045",
+      "sourceModelSha256": "e91afd886f0cd18c40e518d13c04030b18b0d8daeb639ea9daa9134b4a312b1d",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-046",
+      "sourceModelSha256": "b4d34bd246c4c9584dd4f89d7fbc78011c3c0ed368e394e003230b6578170785",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-047",
+      "sourceModelSha256": "ea0861cef3099d7bd3f111cfb0d382eae6b96d566ed9285db9c312e618f06bad",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-048",
+      "sourceModelSha256": "501979e436bf9913fde76b6fdefaa44b3cc231287cf6f8fb7f57b914e87d5c4f",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-049",
+      "sourceModelSha256": "44f3f67e01fb5b4ac3df32ba1edeb01b5873771a2d0a084a4481021153bc9501",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-050",
+      "sourceModelSha256": "a17d4220ee796d4207b77d7ea1a48aabb38676fd58b168dd5576611bc8303f30",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-051",
+      "sourceModelSha256": "1ffa2e2de90c1e79c191054fbd2f013f841434c9524e21170de9b758933a24d5",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-052",
+      "sourceModelSha256": "e292870053bff1aeaa193f658447caf51d2943cdfb3a528ac5f9172ff27cdb8b",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-053",
+      "sourceModelSha256": "8f8c6ddc60a0d4e3835aa502a185d917da967f956f716416ec9b9e0ddfba53a9",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-054",
+      "sourceModelSha256": "86ad1d3288bbe4f1ecadbea87763dee2e897fc793aeaa1f5faa43e1ec90a163b",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-055",
+      "sourceModelSha256": "b4d972779e353131865162935b4fc3341035a248f2cf04cf51963750805ace5a",
+      "batch": "12",
+      "verdict": "remake",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-056",
+      "sourceModelSha256": "89c4827fb149049dd17bcf59dffa0bf43eec0884b56fdd7010e2ca7e6f4a4495",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-057",
+      "sourceModelSha256": "8549ee94de035cb2d6f153184e005bdbd93c37fa62f4ac141cfa64df92045628",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-058",
+      "sourceModelSha256": "f3d132b64d7612b2dd461522a408be9c66240092a2e364c082d0519ba7dd2238",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-059",
+      "sourceModelSha256": "a5adc2693c8a9c139026ce4525cb157a66c50a4aab8182990c0b31ae5219f63e",
+      "batch": "12",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-060",
+      "sourceModelSha256": "e7736a1de1be9485b75df1cc1e807880d41940beded973e2fe45e49bcb5fa704",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-061",
+      "sourceModelSha256": "b2c755114f82aeae5bb915094a323fe25ea66ae23e998db31f44597424a09b3c",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-062",
+      "sourceModelSha256": "949c044723950f77ce936b800625d8c7f77fed25cdb1d774a2a10f42cc76d8a2",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-063",
+      "sourceModelSha256": "2516edbe8d1dce3b6aa59e29b51b8b3f9352693d76662ef4c0e3339c502fa33b",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-064",
+      "sourceModelSha256": "3ee6799ee7df6da2ed223f7648d5f69227558c07f3fba1999eb8264c7ad26419",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-065",
+      "sourceModelSha256": "01c581311561b79055a09468168294ba2d311f2b2cdd247cd38bf4059e0722e8",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-001",
+      "sourceModelSha256": "2e97a50889f0fc8b367a8a74239d95096c0d3ade09308a29e60a29838921734c",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-002",
+      "sourceModelSha256": "e30ef735707b47ecf280f64e5f5d8966356e0fb527b33c5eea2fe38dbcdcaa3d",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-003",
+      "sourceModelSha256": "3a38913fa29781ad38809a4a5ae826031893234c40f42cd808b6fea4a53f7864",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-WPN-PPR-004",
+      "sourceModelSha256": "5289f82553551dc7b4af3f7d961dfb1e25c4b6b36499cb93d9ac8fe5303d7f86",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-002",
+      "sourceModelSha256": "829526c014075d9bf87a655548e38fbd1b04a7ee1bbc29ffa17e53557056c0f3",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-003",
+      "sourceModelSha256": "ecd712eff81e3ec6f361ccf95ef31842235c72ea75ad88eb15156e4177e43e21",
+      "batch": "12",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-004",
+      "sourceModelSha256": "32dd00daca2c476eef58e68ad42074cd3f6d0104e84e87c3031c8248863ccce5",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-005",
+      "sourceModelSha256": "682fcbce5e2746c0a3757e07d4e685bd60dd5fcb68fefabc5457c970667f2de2",
+      "batch": "12",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-006",
+      "sourceModelSha256": "3178ebbaaaf17602d6b8f11451c2bbdfdb96d8dc026005ba4222ff115b751d9a",
+      "batch": "12",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-007",
+      "sourceModelSha256": "cf5359f6f2705d0135db9dec5f75bc7da591c181274f51da2d2a04b919a8d997",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-008",
+      "sourceModelSha256": "f393fe5f9de160feb86e1d5f968f514f6b7809cae4490f585362c09f3d57198e",
+      "batch": "12",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-009",
+      "sourceModelSha256": "0049f0bf40c00181622f2942ce48d7d4f4aca075fcb0942477a9da4df6a34a6b",
+      "batch": "12",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-010",
+      "sourceModelSha256": "a79d11f345a508a34d36361a634576b161bae5e736a48f47c9661d16f71393a0",
+      "batch": "12",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-011",
+      "sourceModelSha256": "b7ec39795293ebc3698d0b3288518bd2917caa8d30c188c2cc359f2aa392aa35",
+      "batch": "12",
+      "verdict": "remake",
+      "report": "redesign/art-production/full-card-review-a/batch-12.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-012",
+      "sourceModelSha256": "643c5bbc47795c4bfbf0fbb9341206070e9bc607048c7208d73f6551676fe0cf",
+      "batch": "13",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-013",
+      "sourceModelSha256": "854dfce5897600fcf630f9807081b54487dea8b907caeae805cd38a21fa554dd",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-014",
+      "sourceModelSha256": "4eb7a5e6d5ea7a50e3c3a2c8542b213a563096178503cf29db487dc34a9b23a8",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-015",
+      "sourceModelSha256": "21ea5ccfc1fb5a79a708d44a63991718f0fe92a4bb1dd809c80e276dea2859d3",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-017",
+      "sourceModelSha256": "a182d859f04b2f6deba01d80c69a22e02b0792c9913630a3e8856885092e4129",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-018",
+      "sourceModelSha256": "063c0e438ebb14053be02eb8971dad421f3144cc2f303f7fd3b239962cdf392c",
+      "batch": "13",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-019",
+      "sourceModelSha256": "217228df09bed63ca95147810bbb4e439c3bb920be609f3e797daebc38b8899d",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-021",
+      "sourceModelSha256": "da5eb53332cb2b3828f01a92c9c2a8149a1baec966bea773baf86bc9ef1a244c",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-022",
+      "sourceModelSha256": "1829e8936267c1c12a46bb29df121cf9bcb3167a1ad12590d966431cd97e53e3",
+      "batch": "13",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-023",
+      "sourceModelSha256": "16884f6ff8742cedd2cdaa9541820593de4841d7d62a8e2f501ee4c733eb9d8d",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-024",
+      "sourceModelSha256": "773663cb77d7eba67286c8f544addb736415d50ef1ef0fa706b38586911edb76",
+      "batch": "13",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-025",
+      "sourceModelSha256": "ffa7f90bc35c54c68ccdbfd11e2c2c2d1256425a652a51538cd34065ed80e7c0",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-026",
+      "sourceModelSha256": "70b57716fe580c8c27341d9b43141b6e75ba2c39222546d95d13bea15f12d5dc",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-027",
+      "sourceModelSha256": "9e4b8932233abcd570101f2f588b493ab2d3ef7c3dd695643455606b3d6c49d0",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-028",
+      "sourceModelSha256": "eeea73273e29c64372c574f4567713cfb11a63a837f06da5585a7639e2215a33",
+      "batch": "13",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-029",
+      "sourceModelSha256": "3900bc3216c4643f9f1948a3ed0648c1cf3eb00a7c717c9502a0c87b49a2736c",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-030",
+      "sourceModelSha256": "6b29d9b4768687f4c57625cee8e0638633887cf042459f581d32cdec671f104e",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-031",
+      "sourceModelSha256": "d4c1e41f636e191e7af4e1e913f0f4cc48841937e6def802e3475acc7f139bb6",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-032",
+      "sourceModelSha256": "330597ee2eb53a78799774e37fcfd667209497ae631381990217d2ef78f4aa41",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-033",
+      "sourceModelSha256": "4522dc52f4788587da308df765130c6c499256ea17a1237cd089e1196e3a971f",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-034",
+      "sourceModelSha256": "7e2b37ba4c0b110fb6474204765aea3e840e3b44b11d2fb7e3fbf2b85714aa2e",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-035",
+      "sourceModelSha256": "e47f3b9dd7c02c3ac439fb69fc6bd5ce499ece225bed2c7ce282ae2a6cc33ce0",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-036",
+      "sourceModelSha256": "07be90b68a9805765d46edb185f18231f67e0c2a1d2c58fefbc8045b88e20aa3",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-037",
+      "sourceModelSha256": "4e02e06cc380914fbe210bcd572380f4688582acbdc34405c4277c48a8f307b6",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-038",
+      "sourceModelSha256": "af077dca0f007c8868b5c0218a5e0829681c01102aa836f8fd4d1b194e1e62a1",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-039",
+      "sourceModelSha256": "bda4572afb6b1cc995a6442133836c9bf3f53db514feed05e3599dac30d71512",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-040",
+      "sourceModelSha256": "fc198786fa592ae26e2c6f28a3ca1ef768466754d1b75a937e79e782a9a54534",
+      "batch": "13",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-041",
+      "sourceModelSha256": "57c2ae1906856a4b0b2fafd11aeded225483e1992e3ba83424b4ef1a67bce85a",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-042",
+      "sourceModelSha256": "8a0edf4e64c6ef423caaa93a94912bdede51f37fcc3424fe6dd1369673a97138",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-043",
+      "sourceModelSha256": "b4e7ef6b5cf393ea6dc6b6a3d8dca885d41a99bd2f05c7d51d45cadebb3bae9f",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-044",
+      "sourceModelSha256": "9a42ca5517db02b6debd7bcbd06845468e0d284869f58d81965f1aac76220484",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-046",
+      "sourceModelSha256": "7a0c16b4c4d7e196271e2fd279a79df4577be1fdf696b9683f579ed789351ed5",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-047",
+      "sourceModelSha256": "803263b947be4dc5227ca35ff947a7d5e7982d006e809239b5bfae353b81d479",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-048",
+      "sourceModelSha256": "e7023d51878f3576d2a56961c91ddc89c14d29bc943514740fed03af79cd0d07",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-049",
+      "sourceModelSha256": "64acfb67197ab9620cec550f004e1f7ecb43c9bd74efaa4bdad2ec41308e11e1",
+      "batch": "13",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-051",
+      "sourceModelSha256": "fe73dcebf19be7b8c5470af7017e3423d0516215f2d3ccbf288adc9e79fffc81",
+      "batch": "13",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-052",
+      "sourceModelSha256": "51ad28503d6c1243853e6834231c7b4a3b5c2194762479d049684dddcd8fb92a",
+      "batch": "13",
+      "verdict": "remake",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-053",
+      "sourceModelSha256": "fb4e74bb3aa6ceb159598af5c6087efc7f89d635d710785b7697e7fbe63960c6",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-054",
+      "sourceModelSha256": "2117ef78c5bd14f712292c682afee8311dc437b834c2cad11fd118ea941af58b",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-055",
+      "sourceModelSha256": "dbf28eceb4190a94eee5dfff969b594c76ee9fec434f5786c1b2756b314c5912",
+      "batch": "13",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-056",
+      "sourceModelSha256": "4e715c970be44a708f15c65191036a461b946e3a2f43384dedeaa3a9420fd6e5",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-057",
+      "sourceModelSha256": "c7d499c171540a3b09796794a34411ba03e850f48245d35290fd1966d3ea1779",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-059",
+      "sourceModelSha256": "cd819f2edf10ea006ba627ffc512a563d75b5dbd70265452c5f0d6e9ec285a36",
+      "batch": "13",
+      "verdict": "remake",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-060",
+      "sourceModelSha256": "62f30f90d61ff1178b59439ecff8e971ec4c7a4ccbb7a4d1f0440ea555cf1c30",
+      "batch": "13",
+      "verdict": "remake",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-061",
+      "sourceModelSha256": "76bcf3c24c8c334f53d0c04dccbc32f8f1f1d36ef6856cc4745560aed5bfa363",
+      "batch": "13",
+      "verdict": "clarify",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
+    },
+    {
+      "catalogId": "DDB-CON-CORE-062",
+      "sourceModelSha256": "7bf7f2315b19ce1cd9bdf657771908f9bd36a846f4374638e22460a46c7aa575",
+      "batch": "13",
+      "verdict": "retain",
+      "report": "redesign/art-production/full-card-review-a/batch-13.json"
     }
   ],
   "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
-  "updatedAt": "2026-12-07T23:57:06.797Z",
+  "updatedAt": "2026-12-08T00:13:25.672165+00:00",
   "independence": "Reviewer B reports not consulted before first pass completion."
 }

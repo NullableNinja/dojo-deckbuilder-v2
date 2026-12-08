@@ -1,0 +1,373 @@
+{
+  "batch": "12",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "proposals": [
+    {
+      "catalogId": "DDB-WPN-CORE-055",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "b4d972779e353131865162935b4fc3341035a248f2cf04cf51963750805ace5a",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 2 Crumpled.",
+        "cost": 7,
+        "costByHouseRule": {
+          "durability": 5
+        },
+        "abilities": [
+          {
+            "when": "onHit",
+            "if": [
+              {
+                "is": "firstAttackThisTurn"
+              }
+            ],
+            "do": [
+              {
+                "verb": "applyStatus",
+                "amount": 2,
+                "target": "opponent",
+                "status": "Crumpled"
+              }
+            ]
+          }
+        ],
+        "effectProgram": [
+          {
+            "id": "lasting-attack-bonus",
+            "trigger": "passive",
+            "action": "choice",
+            "target": "self",
+            "options": {
+              "handler": "paperfu.weaponContribution",
+              "amount": 1,
+              "component": "WeaponATK",
+              "scope": "whileEquipped",
+              "positiveContributionQualifiesForWear": true,
+              "remainsWhileExhausted": true
+            }
+          },
+          {
+            "id": "shared-ability-1",
+            "trigger": "onHit",
+            "conditions": [
+              {
+                "kind": "firstAttack",
+                "value": true
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 2,
+                "status": "Crumpled"
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0.5,
+          "stat": 3.25,
+          "statPerPoint": 3.25,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onHit",
+              "base": 2,
+              "conditionFactor": 0.6,
+              "lifetimeFactor": 2.25,
+              "total": 2.7
+            }
+          ],
+          "total": 6.45,
+          "marketEquivalent": 7,
+          "arithmetic": "0.5 base + 3.25 lasting Attack Bonus + 2.7 effects = 6.45 -> 7",
+          "printedAcquisitionCost": 7,
+          "byHouseRule": {
+            "durability": {
+              "base": 0.5,
+              "stat": 2,
+              "statPerPoint": 2,
+              "zone": 0,
+              "effects": [
+                {
+                  "when": "onHit",
+                  "base": 2,
+                  "conditionFactor": 0.6,
+                  "lifetimeFactor": 1.5,
+                  "total": 1.8
+                }
+              ],
+              "total": 4.3,
+              "marketEquivalent": 5,
+              "arithmetic": "0.5 base + 2 lasting Attack Bonus + 1.8 effects = 4.3 -> 5",
+              "printedAcquisitionCost": 5,
+              "quality": "Office Grade",
+              "qualityMultiplier": 1
+            }
+          }
+        },
+        "decision": "Fold the tripod on an opening Hit, then follow through while the opponent has 2 Crumpled.",
+        "weakness": "Requires both Hands. Later Attack plays that turn cannot apply Crumpled through this Weapon.",
+        "ruling": "First Attack counts Attack plays. A repeated strike of that Attack can qualify on an actual Hit. Crumpled caps at 2."
+      },
+      "reason": "Its current one-Crumpled rider, Hands, Quality and prices duplicate Coat-Hook Swords. Folding the tripod once at the opening fits a stronger crease with a visible gate.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-059",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "a5adc2693c8a9c139026ce4525cb157a66c50a4aab8182990c0b31ae5219f63e",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "1 Hand. While equipped: your Attacks get +1 Power. Once per turn, when your first Attack played that turn Hits, heal 1 HP.",
+        "decision": "Open with an Attack likely to Hit to earn a 1-HP snack.",
+        "ruling": "The first Attack is the first Attack card played that turn. A Hit on a repeated strike of that Attack can qualify. Copies share the once-per-turn limit."
+      },
+      "reason": "The edible weapon suits a small heal. The print and program require a Hit by the first Attack played that turn. The decision note instead promises the first Hit of any Attack.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-003",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "ecd712eff81e3ec6f361ccf95ef31842235c72ea75ad88eb15156e4177e43e21",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Use during your Yell or in the Reaction window for a strike targeting your fighter. Remove up to 2 Paper Cut from yourself, then heal 2 HP.",
+        "timing": "Yell or Reaction to a strike targeting your fighter"
+      },
+      "reason": "Bandages cleanly remove Paper Cut and heal. The onPlay sequence matches print, but the strike Reaction option appears only in timing metadata.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-005",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "682fcbce5e2746c0a3757e07d4e685bd60dd5fcb68fefabc5457c970667f2de2",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "Use during your Yell or in the Reaction window for a strike targeting your fighter. If you have a card in hand, choose and discard 1. Then gain 3 Barrier.",
+        "timing": "Yell or Reaction to a strike targeting your fighter",
+        "ruling": "You still gain 3 Barrier if your hand is empty when the discard resolves. Barrier caps at 3."
+      },
+      "reason": "Three bubbles read naturally as three Barrier. The sidecar makes the discard mandatory when possible and grants Barrier even with an empty hand. Print obscures the timing metadata's Reaction use.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-006",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "3178ebbaaaf17602d6b8f11451c2bbdfdb96d8dc026005ba4222ff115b751d9a",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 2 or fewer other cards in hand as you declare it, gain 1 Rush Order.",
+        "ruling": "Count the other cards in your hand at declaration. The standard Rush Order refresh rule applies."
+      },
+      "reason": "Chewy now and punctual later suits a delayed draw. The sidecar checks hand size at declaration, and the weakness specifies two other cards. The printed condition leaves the treatment of the Mochi itself ambiguous.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-009",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "0049f0bf40c00181622f2942ce48d7d4f4aca075fcb0942477a9da4df6a34a6b",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this, first give the opponent 1 Denied if they already have Ink Blot. Then give the opponent 1 Ink Blot."
+      },
+      "reason": "The live onPlay program checks for existing Ink Blot before applying the cannon\u2019s stack. The saved Paper Cut proposal moves the interaction to a different status without a runtime mismatch.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-010",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "a79d11f345a508a34d36361a634576b161bae5e736a48f47c9661d16f71393a0",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this: if you have at least 1 Equipment equipped, gain 2 Barrier, then gain 1 Focus.",
+        "weakness": "Requires a Weapon, Armor or Gear in play on your side."
+      },
+      "reason": "The nuts-and-bolts joke sells a perk for an equipment deck. The ability uses hasEquipment and the program counts Equipment. The word permanent can imply that Equipment eligible for Wear fails the gate.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-011",
+      "baseRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "baseModelSha256": "b7ec39795293ebc3698d0b3288518bd2917caa8d30c188c2cc359f2aa392aa35",
+      "preserve": [
+        "sourceCatalogId",
+        "id",
+        "name",
+        "flavor",
+        "artFile",
+        "artBrief",
+        "artCastIds"
+      ],
+      "proposedReplacement": {
+        "rules": "When you use this, gain 3 Focus. If you have 1 or fewer other cards in hand as you play this, draw 1 card.",
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "gainFocus",
+                "amount": 3,
+                "target": "self"
+              }
+            ]
+          },
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "handSizeAtMost",
+                "amount": 1
+              }
+            ],
+            "do": [
+              {
+                "verb": "draw",
+                "amount": 1,
+                "target": "self"
+              }
+            ]
+          }
+        ],
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "gainFocus",
+                "target": "self",
+                "amount": 3
+              }
+            ]
+          },
+          {
+            "id": "shared-ability-2",
+            "trigger": "onPlay",
+            "conditions": [
+              {
+                "kind": "handSizeAtDeclaration",
+                "value": 1,
+                "operator": "<="
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "draw",
+                "target": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "cost": 2,
+        "focus": 0,
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1.5,
+              "conditionFactor": 1,
+              "lifetimeFactor": 0.75,
+              "total": 1.125
+            },
+            {
+              "when": "onPlay",
+              "base": 1,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 0.75,
+              "total": 0.6
+            }
+          ],
+          "total": 1.725,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.725 effects = 1.725 -> 2",
+          "printedAcquisitionCost": 2
+        },
+        "fullRail": [
+          {
+            "label": "Gain",
+            "value": "3 Focus",
+            "role": "utility"
+          },
+          {
+            "label": "Draw",
+            "value": "1",
+            "role": "utility"
+          }
+        ],
+        "decision": "Redeem the coupon after reducing your hand to one other card to draw, or use it early for Focus alone.",
+        "weakness": "The card gives no protection. Drawing depends on the hand at declaration.",
+        "ruling": "Printed Focus Value is 0. Gain 3 bonus Focus regardless of hand size. The hand snapshot excludes the Coupon itself."
+      },
+      "reason": "Current Dojo Coupon duplicates Carbonated Confidence. The first draft duplicates Last-Call Electrolytes. A reliable 3 Focus with a single conditional draw preserves the saving-money joke and gives the card a late-Yell sequencing choice distinct from both.",
+      "integration": "Parent only; validate through current shared compiler and engine tests. No per-card resolver."
+    }
+  ]
+}

@@ -2,11 +2,11 @@
 
 Batch 12 filled all 51 previously unselected non-Boss slots and selected eight independently approved replacements. The official export verified all 601 non-Boss masters and all 59 changed PNGs at 1536 × 1152 RGBA. This workstream has selected 265 original or revised illustrations, 109 since the 156-art checkpoint. Forty-five Boss cards remain deferred.
 
-The exported source review recorded 532 exact-version passes, 28 holds, no pending first reviews, and 41 preserved fighter portraits. See \`independent-review-current.json\` for the exact held sources and each review reference. A held legacy source stays outside the new web release until a replacement passes. GitHub keeps the versioned raw artwork and its provenance alongside the PNG masters.
+The exported source review recorded 532 exact-version passes, 28 holds, no pending first reviews, and 41 preserved fighter portraits. See `independent-review-current.json` for the exact held sources and each review reference. A held legacy source stays outside the new web release until a replacement passes. GitHub keeps the versioned raw artwork and its provenance alongside the PNG masters.
 
-Card Forge has a raw candidate for all 100 planned extension poses. The exact-hash review ledger recorded 96 approved extension poses at this checkpoint. The current artwork checkout has packaged 52 new poses, with all 72 original PNG and WebP pairs verified unchanged. The next package must use the latest independently approved raw hashes. See \`forge-poses-25/production.json\` and \`reviews/forge-extra-08/results.json\`.
+Card Forge has a raw candidate for all 100 planned extension poses. The exact-hash review ledger recorded 96 approved extension poses at this checkpoint. The current artwork checkout has packaged 52 new poses, with all 72 original PNG and WebP pairs verified unchanged. The next package must use the latest independently approved raw hashes. See `forge-poses-25/production.json` and `reviews/forge-extra-08/results.json`.
 
-Both independent design audits cover all 646 cards. Their reconciliation is in \`full-card-review-a/reconciled-review-crosswalk.json\`. Four tested remakes are in [pull request 2](https://github.com/NullableNinja/dojo-deckbuilder-v2/pull/2).
+Both independent design audits cover all 646 cards. Their reconciliation is in `full-card-review-a/reconciled-review-crosswalk.json`. Four tested remakes are in [pull request 2](https://github.com/NullableNinja/dojo-deckbuilder-v2/pull/2).
 
 Older checkpoint history follows.
 

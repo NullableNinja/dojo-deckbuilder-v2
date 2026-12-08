@@ -1,0 +1,1348 @@
+{
+  "reviewer": "A",
+  "batch": "10",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "reviewedAt": "2026-12-08T00:13:24.591709+00:00",
+  "methodology": "methodology.json",
+  "counts": {
+    "retain": 20,
+    "clarify": 6,
+    "scope-flag": 24
+  },
+  "reviewed": 50,
+  "costCurve": {
+    "None": 45,
+    "3": 3,
+    "2": 2
+  },
+  "newSharedVocabularyProposed": [],
+  "abilityCounts": {
+    "0": 45,
+    "1": 5
+  },
+  "effectsPerCard": {
+    "0": 45,
+    "2": 4,
+    "1": 1
+  },
+  "effectCountingMethod": "Count authored do instructions; chooseOne counts as one choice instruction, not the sum of mutually exclusive options.",
+  "proposedChangeIds": [
+    "DDB-LOC-CORE-016",
+    "DDB-LOC-CORE-029",
+    "DDB-LOC-CORE-038",
+    "DDB-RIT-CORE-002",
+    "DDB-RIT-CORE-003",
+    "DDB-RIT-CORE-004"
+  ],
+  "balanceWatchIds": [
+    "DDB-LOC-CORE-023"
+  ],
+  "validation": "Source hashes, unique IDs and model/edition/program parity checked. No runtime simulation or balance trial performed; recommendations remain design hypotheses pending parent integration.",
+  "results": [
+    {
+      "catalogId": "DDB-LOC-CORE-012",
+      "name": "Department Lobby During a Fire Drill",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3a8bee32bf47fd47eb88413e32184781633eeadd7f7d552c80bf928f880355e0",
+      "currentRules": "Ongoing: Each player's first Attack here during their Yell gains Flow if they legally Equipped Equipment or used a Consumable earlier this turn. Scene Change: After any player's third Attack card here in one Yell resolves.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Packing an emergency kit before attacking fits the fire drill. The program matches the printed Flow grant and third-Attack exit on paper. It depends on player-turn Equip and Consumable history, plus a scene-entry counter for fully resolved Attack plays during that player's Yell. Department Lobby During a Fire Drill: the Consumable route grants Flow and the third Attack in the same Yell closes the scene. The Equip route is a separate turn fact.",
+      "playChoicesAndCounterplay": "Set up before the first Attack or give up the Flow route. A player can hurry the exit with three Attacks in their own Yell.",
+      "funAssessment": "Good sequencing for equipment decks. A count that advances only after the whole Attack resolves keeps the deadline readable.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Department Lobby During a Fire Drill: the Consumable route grants Flow and the third Attack in the same Yell closes the scene. The Equip route is a separate turn fact.",
+        "testSuite": "tests/second-printing-locations.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-013",
+      "name": "Surplus Supply Grand Reopening",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "633f2d6d80077449bd71a041782c33613c9b17ce82e6e8080581ed43036d293c",
+      "currentRules": "Ongoing: After each player's first Market purchase here each turn, they may pay 1 Focus to move that exact card from their discard pile to their deck top. Scene Change: After the second Market purchase here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The shipping surcharge fits express pickup. The program restricts the offer to the buyer's own turn and binds payment to the exact purchased instance still in personal discard. It needs that purchase instance exposed after refill and before the second-sale exit. Surplus Supply: declining still spends the first-purchase offer; paying selects the exact purchase and the second purchase exits.",
+      "playChoicesAndCounterplay": "Save 1 Focus to accelerate the first purchase or keep it for another buy. Either player can close the scene with the second purchase.",
+      "funAssessment": "The trade is immediate and easy to value. The prompt becomes frustrating if a purchase effect has already moved the card.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Surplus Supply: declining still spends the first-purchase offer; paying selects the exact purchase and the second purchase exits.",
+        "testSuite": "tests/second-printing-game.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-014",
+      "name": "Shredding Bay Behind Records",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "cd4c99dbc30b0815439b1002fe15f2cf7baa1769074fe6e410d22996a807f2f5",
+      "currentRules": "Ongoing: Once during their Yell, a player may destroy 1 Junk from hand: move the top card of their discard pile to their deck top if any, then draw 1 card. Scene Change: After the second use of this action here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Shredding Junk to recover the useful page fits the bay. The program implements the printed order as a proposed transaction: destroy Junk from hand, optionally top-deck the current discard top, draw, then count the committed use. It needs an atomic Yell scene action and the dedicated discard-top move. Shredding Bay: the discard pile top is moved onto the deck before it is drawn.",
+      "playChoicesAndCounterplay": "Sequence a discard to put a useful card on top, or shred for a blind draw. Another player can take the second use and close the scene.",
+      "funAssessment": "A satisfying payoff for visible discard planning, with little search overhead.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Shredding Bay: the discard pile top is moved onto the deck before it is drawn.",
+        "testSuite": "tests/second-printing-game.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-015",
+      "name": "Elevator of Poor Decisions",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "620556a4e36dd1782b37e0f8a85a627cc8ef204a17bb470bfacabbe4a1819ed6",
+      "currentRules": "On Reveal: Mark Mid. Ongoing: An Attack declared in the marked zone gets +1 Attack Power on its first strike. After each Attack card resolves here, advance the mark High \u2192 Mid \u2192 Low \u2192 High. Scene Change: After the sixth Attack card resolves here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The floor cycle is a strong fit. The printed bonus and exit rely on the same shared mark, but the program uses separate advance and count listeners. It needs an ordered, deduplicated Attack completion event covering normal Reversals and eligible Boss Attacks. Elevator of Poor Decisions: the shared mark advances once per Attack, then the sixth resolution requests scene change.",
+      "playChoicesAndCounterplay": "Take the bonus now or spend a different Attack to line up the next floor. A normal Reversal can change the floor before your follow-up.",
+      "funAssessment": "The visible floor creates good short-term planning. Inconsistent advancement during nested combat would make the puzzle arbitrary.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Elevator of Poor Decisions: the shared mark advances once per Attack, then the sixth resolution requests scene change.",
+        "testSuite": "tests/second-printing-locations.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-016",
+      "name": "Employee Recreation Cabinet Room",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "84f1cd302338f4a68cb605d1a638a006f9356ddb19f39b1f817746d2d879fec4",
+      "currentRules": "Ongoing: Once per turn after completing a learned Combo here, a player may discard 1 hand card to draw 2 cards. Scene Change: After the second slotted ultimate resolution here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "clarify",
+      "reason": "The prize ticket suits a completed technique. Print awards the exchange for completing a learned Combo and exits on the second slotted ultimate resolution. The sidecar uses comboComplete for both. The runtime needs either an established equivalence between those events or a distinct slotted-ultimate completion signal. Projection/Employee Recreation: the optional exchange and shared exit wait for the slotted Combo payoff.",
+      "playChoicesAndCounterplay": "Save a discard for the prize or keep that card for your next defense. Disrupting a required Combo step denies the reward.",
+      "funAssessment": "Turning a long sequence into two fresh cards feels earned. A scarce exit event could leave the cabinet open for a long stretch.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Projection/Employee Recreation: the optional exchange and shared exit wait for the slotted Combo payoff.",
+        "testSuite": "tests/second-printing-location-events.test.mjs"
+      },
+      "proposedReplacement": {
+        "rules": "Ongoing: Once per turn after completing a slotted Learned Combo here, a player may discard 1 hand card to draw 2 cards. Scene Change: After the second slotted Learned Combo completes here."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-017",
+      "name": "Wellness Produce Counter",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "881c3a89c5bd34de24e57fb7d5124fd062f09cdb672af1fe896aac247937a9ca",
+      "currentRules": "Ongoing: Once during their Yell, immediately before committing a legal Consumable use, a player may discard 1 Attack from hand: after that Consumable resolves, recover 2 HP on one conscious active or benched fighter they control. Scene Change: After the second recovery granted by this action here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Trading aggression for fruit fits the counter. The program represents the printed discard and delayed heal, but requires a paid callback bound to one legally preflighted Consumable use. It must select a conscious active or benched fighter after resolution and advance only the originating scene entry. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Give up an Attack to protect a fighter you intend to keep in rotation, or preserve pressure. A defender can make that sacrifice matter by threatening the remaining active fighter.",
+      "funAssessment": "Bench healing makes the choice interesting. Paying before a later cancellation leaves a real feel-bad and should have a clear resolution message.",
+      "verificationNeeded": "Verify that cancellation preserves the discard but skips both heal and count. A resolved heal at full HP should count under the ruling.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition consumableLegallyPreflighted",
+          "condition locationEvent consumableUseCommit",
+          "heal option chooseFrom",
+          "resolver location.v3.afterBoundAction",
+          "resolver location.v3.countIfSourceEntryCurrent",
+          "resolver location.v3.payCosts"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-018",
+      "name": "Fire Exit Between Two Training Rooms",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "de27b4f06b4aa95d82d392e950d1521336c6c0d8ee66ed7531d014531346f644",
+      "currentRules": "Ongoing: Once per round after a Defense they played Blocks here, a player may bottom-deck 1 hand card to draw 2 cards, before deciding on their normal Reversal. Scene Change: After the second normal Reversal resolves here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The two-way door is a good Reversal metaphor. The sidecar requires an interactive checkpoint after a played Defense's Block effects and before the normal Reversal choice, with the new hand available for that choice. It also needs a separate normal-Reversal completion counter. Fire Exit Between Two Training Rooms: the selected card exchange is finished before the Reversal choice.",
+      "playChoicesAndCounterplay": "Trade a card for fresh Reversal options or keep your known hand. The attacker can pick a harder-to-Block zone or wait for a weaker defense.",
+      "funAssessment": "This gives a Block a satisfying follow-up. The extra prompt earns its place only if it can change the Reversal decision.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Fire Exit Between Two Training Rooms: the selected card exchange is finished before the Reversal choice.",
+        "testSuite": "tests/second-printing-locations.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-019",
+      "name": "Ergonomics Test Lab",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "6bfa70b24c52e3c8e3ca0d683bfc36f4d391ae5b2dea24f46de156fe2a998d73",
+      "currentRules": "Ongoing: Each player's first Defense here each round gets +2 Guard if no Armor equipped to their active fighter covers the incoming zone. Scene Change: After the third strike is Blocked here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The support test fits active defense. The program needs a played-Defense hook that spends the first opportunity before checking actual Armor coverage, injects 2 Guard into the current strike, and separately counts every actual Block. Ergonomics Test Lab: uncovered Defense gains Guard through a first-event limit; actual Blocks drive the exit.",
+      "playChoicesAndCounterplay": "Decide whether to spend your first Defense in a covered zone or save it for an exposed one. An attacker can probe covered zones to draw out that first play.",
+      "funAssessment": "Good support for light loadouts. The short shared Block clock limits repeated defensive slowdowns.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Ergonomics Test Lab: uncovered Defense gains Guard through a first-event limit; actual Blocks drive the exit.",
+        "testSuite": "tests/second-printing-locations.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-020",
+      "name": "Night-Shift Reception Kiosk",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "71a8b6b1a9f7b0bf61dd9963a85a26bd72cc356fd652074adf4c64230ee9fb40",
+      "currentRules": "Ongoing: Once during their Yell, a player whose active fighter has at least 2 HP may lose 1 HP: draw 2 cards, then discard 2 hand cards, or all remaining hand cards if fewer than 2. Scene Change: After the second use of this action here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Paying health to rescue a dead hand suits the late shift. The program matches the printed exchange and needs an atomic manual action with a nonlethal HP cost, two draw attempts, and mandatory discard up to the remaining hand size. Night-Shift Reception Kiosk: the HP payment cannot be lethal; draw and mandatory discard resolve before the second-use exit.",
+      "playChoicesAndCounterplay": "Cycle when the current hand cannot execute a line. Opponents can pressure you toward 1 HP or take the last exchange themselves.",
+      "funAssessment": "A quick, legible gamble. The health cost feels consequential when the draw supply is thin.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Night-Shift Reception Kiosk: the HP payment cannot be lethal; draw and mandatory discard resolve before the second-use exit.",
+        "testSuite": "tests/second-printing-game.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-021",
+      "name": "Fastener Supply Counter",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0cec2aab8cd30af5c58b71b557891c502e7df28e53967dfb7ea159c296370dde",
+      "currentRules": "Ongoing: Once during their Yell, a player may discard 1 other hand card to legally Equip 1 Gear from hand, respecting all slots and prerequisites. Scene Change: After the third Gear Equip here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The discard is a fitting installation fee. The sidecar grants a Yell-only Equip exception for Gear and needs to preflight two distinct hand instances, honor normal loadout requirements, preserve Gear state, and count all completed Gear Equips, including those in Initiate. Fastener Supply Counter: selected Gear is a normal hand Equip with a second, distinct discard; the third Gear Equip exits.",
+      "playChoicesAndCounterplay": "Pay a card to install Gear drawn midturn or wait for the normal window. A rival can use their ordinary Gear Equips to close the counter.",
+      "funAssessment": "A practical reason to hold a spare card. The Equip preview needs to show replacements before the discard commits.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Fastener Supply Counter: selected Gear is a normal hand Equip with a second, distinct discard; the third Gear Equip exits.",
+        "testSuite": "tests/second-printing-location-events.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-022",
+      "name": "Basement Lost-Property Office",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "084e62ae9a77ded6b8ba080c1cb60d068d40f36398d758ade1f9f3fb42851a8f",
+      "currentRules": "Ongoing: Once during their Yell, a player whose active fighter has at least 2 HP may lose 1 HP and destroy 1 Junk from hand to draw 2 cards. Scene Change: After the third Junk is destroyed here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Surrendering an old habit suits lost property. The program matches the dual cost and draw but needs atomic HP and Junk payment plus a global destruction event that counts actual owned Junk instances, including those destroyed by other effects. Basement Lost-Property Office: paying 1 HP plus owned Junk works, and a different source destroying owned Junk advances the same scene count.",
+      "playChoicesAndCounterplay": "Spend 1 HP for immediate cards and long-term thinning, or save the Junk for another use. Competing destruction can close the office early.",
+      "funAssessment": "Two meaningful resources make the draw feel earned. The scene should communicate how many Junk cards a grouped destruction actually counted.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Basement Lost-Property Office: paying 1 HP plus owned Junk works, and a different source destroying owned Junk advances the same scene count.",
+        "testSuite": "tests/second-printing-game.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-023",
+      "name": "Staff Birthday Party Room",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a4419fe1e2901a256499c7151ec8f1001391bd13ab3a1e90c68a29d38cde608e",
+      "currentRules": "Ongoing: Each player's first Attack here during their Yell gets +2 Attack Power on its first strike if they already played a Kata and used a Consumable this turn. Scene Change: After the third Consumable use resolves here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The drill, snack and strike make a fitting birthday routine. The program needs both earlier-use flags at first Attack declaration and a fully resolved Consumable-use hook. Its consumableResolve event differs from CORE-051's consumableResolved spelling, so the shared event name and timing need confirmation. Staff Birthday Party Room: both turn facts are required, and the third completed Consumable use exits. The engine aliases consumableResolved to consumableResolve.",
+      "playChoicesAndCounterplay": "Commit a Kata and a snack before the opener or take the unboosted Attack. Using the third snack can close the room before a prepared opener.",
+      "funAssessment": "The self-closing setup is a good puzzle. It will feel arbitrary if the table cannot see the remaining snack count.",
+      "balanceHypothesis": "The double setup and shared deadline may make the +2 payoff too infrequent in mixed decks.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Staff Birthday Party Room: both turn facts are required, and the third completed Consumable use exits. The engine aliases consumableResolved to consumableResolve.",
+        "testSuite": "tests/second-printing-locations.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-024",
+      "name": "Uniform Laundry Room",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "1afaac0a3650bfabdc96297cf294ec7b361ce06f94f726058e64bea42113eb1c",
+      "currentRules": "On Reveal: Each player may bottom-deck 1 Defense from hand to draw 1 card. Ongoing: Each player's first Defense played here each round may go to their deck top instead of its normal post-combat discard. Scene Change: After the second Defense is top-decked by this effect here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Reusing a clean guard suits the laundry room. The reveal exchange matches print. The second ability needs an exact-instance replacement at normal post-combat discard, after reserving the first-played Defense opportunity and excluding any Defense that stays in play. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Top-deck a useful guard or preserve an unknown draw. An opponent can vary attack heights after seeing which card will return.",
+      "funAssessment": "Recycling the right guard is satisfying. A second prompt for a Defense that cannot legally move would add needless friction.",
+      "verificationNeeded": "Verify that declining or playing an Ongoing Defense spends the opportunity without incrementing the scene counter.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "resolver location.v3.replaceDefenseDiscard"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-025",
+      "name": "Compliance Recording Studio",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a9d61de6e77faf0c8275a1579de3b484c7c8328a4844e825942f9ef99e5c88c3",
+      "currentRules": "Ongoing: Once per turn after a player's legally announced learned Combo finishing Attack resolves here, if its first strike was Blocked, they may draw 2 cards then discard 1 hand card if able. Scene Change: After a legally announced learned Combo finishing Attack's first strike deals at least 3 actual HP loss here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Keeping a failed take as training material fits the studio. The program distinguishes declaration legality from later Combo success. It needs a legal finishing-attack announcement bound to the Attack plus the first strike's actual HP loss or Block outcome after protection. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Risk the finish for a consolation exchange or build enough pressure to hit for three. The defender may prefer to concede one or two HP to deny both scene outcomes.",
+      "funAssessment": "The middle outcome makes defense more interesting. Players need to know whether the finishing announcement was legal before committing.",
+      "verificationNeeded": "Verify that a blocked first strike can earn the exchange even when it fails the Combo's Hit prerequisite, and that repeats and direct damage cannot trigger the exit.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition firstStrikeBlocked",
+          "condition legalLearnedComboFinishingAttackAnnounced",
+          "resolver location.v3.optionalEffects"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-026",
+      "name": "Equipment Locker Room",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7b0bc76ef2d6b401a018628f486dbc4414e8393805449313e48af7b585224520",
+      "currentRules": "On Reveal: Each player may return 1 Armor equipped to their active fighter to hand. Ongoing: The first Armor each player legally Equips here on their own turn generates 1 extra Focus. Scene Change: After the second own-turn Armor Equip here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Returning a uniform and earning an Equip credit fit the locker room. The sidecar needs a leave-play-aware Armor return that preserves the exact instance and a completed own-turn Armor Equip event that awards first-use bonus Focus before the second Equip closes the scene. Equipment Locker Room: recovery on reveal and first own-turn Armor Equip Focus precede the second Equip exit.",
+      "playChoicesAndCounterplay": "Keep Armor on for the next Attack or take it back to reconfigure later. Opponents can exploit the gap or close the room with their own Equip.",
+      "funAssessment": "The temporary exposure makes the credit interesting. Unexpected leave-play effects could obscure the price of returning an item.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Equipment Locker Room: recovery on reveal and first own-turn Armor Equip Focus precede the second Equip exit.",
+        "testSuite": "tests/second-printing-location-events.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-027",
+      "name": "Canteen Tray-Return Conveyor",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "321eef569dca5415b1f8c29687a7f03e1fa35511b85f57491235e4d9603133dc",
+      "currentRules": "Ongoing: Once on their own turn, after a Consumable they used returns to Supply, a player may move 1 Attack from their discard pile to their deck bottom; if they do, draw 1 card. Scene Change: After the second Attack moved this way here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The tray-return metaphor fits the recycling effect. The sidecar needs the actual Supply-return event, including delayed returns, with the original user and current turn available. An exact discard-to-bottom transfer must succeed before either the draw or exit count. Canteen Tray-Return Conveyor: the scene hears actual Supply return and pays after a real discard-to-bottom transfer.",
+      "playChoicesAndCounterplay": "Choose which Attack to preserve for later access, or pass if you prefer your current draw order. A rival can close the scene with the second recycle.",
+      "funAssessment": "An unobtrusive reward for Consumables. The empty-deck case is especially satisfying if the bottomed Attack becomes the next draw.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Canteen Tray-Return Conveyor: the scene hears actual Supply return and pays after a real discard-to-bottom transfer.",
+        "testSuite": "tests/second-printing-location-events.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-028",
+      "name": "Interior Zen Atrium",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "af0ab15220c1ac58d9557c8d38df84a5e27ff3147c430372541bdf4b2e99f5f0",
+      "currentRules": "Ongoing: Once during their Yell before they have played any Attack this turn, a player may bottom-deck 1 Attack from hand to draw 2 cards. Their first Attack this Yell then has -1 Attack Power on its first strike, even if this Location leaves. Scene Change: After an Attack using this penalty resolves here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Setting aside the first impulse fits the atrium. The sidecar needs a next-Attack binding that stays on the purchasing fighter through scene changes and expires at Yell end. The options specify nextOwnAttackDeclaration but omit the fighter binding stated in the ruling. Interior Zen Atrium: the paid penalty survives scene departure. Native storage binds a rider to player ID, so the same-fighter clause still needs a forced-substitution decision.",
+      "playChoicesAndCounterplay": "Exchange an Attack for two cards, then decide whether to fight through the penalty or spend the turn setting up. An opponent can exploit the weaker opening with Guard.",
+      "funAssessment": "A good setup choice with an honest escape valve. A penalty landing on a tagged replacement would feel like a broken promise.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Interior Zen Atrium: the paid penalty survives scene departure. Native storage binds a rider to player ID, so the same-fighter clause still needs a forced-substitution decision.",
+        "testSuite": "tests/second-printing-location-events.test.mjs",
+        "remainingDecision": "An ordinary seeded game verifies scene-exit persistence. Current storage indexes the pending rider by controller, but the authored ruling forbids transferring the penalty to another fighter; exercise a forced replacement with the rider queued, then decide whether to bind the rider or amend the ruling."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-029",
+      "name": "Bamboo-Partition Design Studio",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4cdc704ef1be783a13049cf9ba6f864060027a0a81e67b4839a029573485a112",
+      "currentRules": "Ongoing: Each player's first Attack here against an unarmored zone each Yell gets +1 Attack Power on its first strike if a different Attack card they played against that same fighter was Blocked earlier that Yell. Scene Change: After the second first strike boosted by this effect Hits here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "clarify",
+      "reason": "Finding gaps in the partition fits the anti-Armor theme. The program needs same-Yell Block history keyed to the exact defender, an equipped-coverage snapshot at declaration, and a marker carried into the boosted first strike. The meaning of different Attack card also needs a ruling for a replayed instance. Bamboo-Partition Design Studio: the prior Block binds the target fighter; the same physical instance is excluded by the host, while another copy has a distinct instance ID.",
+      "playChoicesAndCounterplay": "Probe a covered zone first and save an exposed zone for the follow-up. Universal Armor or an active Defense in the exposed zone answers the route.",
+      "funAssessment": "A rewarding two-step pivot when coverage is visible. Remembering which fighter supplied the prior Block adds overhead.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Bamboo-Partition Design Studio: the prior Block binds the target fighter; the same physical instance is excluded by the host, while another copy has a distinct instance ID.",
+        "testSuite": "tests/second-printing-locations.test.mjs"
+      },
+      "proposedReplacement": {
+        "rules": "Ongoing: Each player's first Attack here against an unarmored zone each Yell gets +1 Attack Power on its first strike if the same fighter Blocked a different physical Attack card they played earlier that Yell. Scene Change: After the second first strike boosted by this effect Hits here."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-030",
+      "name": "Municipal Budget Hearing Mat",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3ee4b3b02f9fb72219a701348d9137ef927f5fb35c83056513e4dbcd1e921ef7",
+      "currentRules": "Ongoing: Once during their Ascend, a player may discard 1 Attack from hand as part of a Market purchase to reduce that purchase's price by 2 Focus, minimum 1. Scene Change: After the second purchase discounted this way here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Turning an unspent punch into an acquisition subsidy fits the hearing. The sidecar needs a Market transaction that preflights the selected Attack and final stacked price together, binds the discount to that purchase, and commits discard and payment atomically. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Hold an Attack for Ascend to afford a better buy, or use it during Yell. Rivals can buy the contested card or close the scene with their own subsidized purchase.",
+      "funAssessment": "A clean trade between immediate pressure and deck strength. A price preview should make the value apparent before commitment.",
+      "verificationNeeded": "Settle whether applying the modifier to a price already at the 1 Focus floor consumes the use and counts as a discounted purchase.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "resolver location.v3.costedPurchaseDiscount"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-031",
+      "name": "Janitorial Hydrotherapy Room",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "dc4fb58b6ec3ecdad7df72f2f74237a6ae682ca5e58fceb694361c1ac02bca4d",
+      "currentRules": "On Reveal: Each player may apply Wet Floor to their active fighter to draw 1 card. Ongoing: Each player's first Attack here against a Wet Floor target each turn gains Flow. Scene Change: After the second Attack granted Flow by this Location resolves here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Stepping into a mop spill for a card fits the room. The program needs an optional Wet Floor application or refresh on reveal, a declaration-time target status snapshot, and a Flow-grant marker that advances the exit even if no extra draw occurs. Janitorial Hydrotherapy Room: reveal Wet Floor is optional, Flow uses the target at declaration, and the tested scene counts the marked Attack.",
+      "playChoicesAndCounterplay": "Take the card and expose your fighter to weaker Character DEF and enemy Flow, or decline. Opponents can attack an already-wet target to progress the exit.",
+      "funAssessment": "The public risk is interesting. An already-wet fighter may find the draw close to free depending on the refreshed expiry.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Janitorial Hydrotherapy Room: reveal Wet Floor is optional, Flow uses the target at declaration, and the tested scene counts the marked Attack.",
+        "testSuite": "tests/second-printing-locations.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-032",
+      "name": "Under-Desk Night Exchange",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4dcbbc808f4dadc321c68eb71a09b5830af48bbc6efb7b587543ee450e19960e",
+      "currentRules": "On Reveal: In referee-marker order, each player may discard 1 face-up Market card and immediately refill its slot. Ongoing: Each player's first Consumable Market purchase here each turn costs 1 less Focus, minimum 1. Scene Change: After the third Consumable Market purchase here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The off-hours Market refresh fits procurement satire. The program needs sequential public refresh choices with an immediate refill before the next player acts, plus a discount reserved during preflight and consumed only on a completed Consumable purchase. Under-Desk Night Exchange: each offer immediately refills its slot; the paid Consumable use of a discount counts.",
+      "playChoicesAndCounterplay": "Remove an attractive buy before someone else reaches it or risk exposing a better replacement. Consider whether buying the third Consumable to close the exchange is worth it.",
+      "funAssessment": "The reveal is a lively public draft moment. Serial prompts may drag in a larger table.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Under-Desk Night Exchange: each offer immediately refills its slot; the paid Consumable use of a discount counts.",
+        "testSuite": "tests/second-printing-location-events.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-033",
+      "name": "No-Parking Loading Dock",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "57bfc7a6ece02e5c873dc9e7651abbb8ead2292afb381e5656374bd58fc05f17",
+      "currentRules": "Ongoing: Each player's first Attack here each turn gets +2 Attack Power on its first strike if their active fighter has exactly 1 equipped Weapon and exactly 1 free Hand. Scene Change: After an Equip here changes a fighter from at least 1 free Hand to none.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Leaving a loading lane open gives the loadout rule a clear theme. The program needs exact equipped Weapon and free-Hand counts at declaration, plus a before-and-after Hand snapshot for a complete Equip. The guidance defines free Hands through Weapons, while this card's weakness also assumes shields occupy a Hand. No-Parking Loading Dock: the test uses Buckler to occupy the last Hand and exit, confirming shields use their printed Hand requirement.",
+      "playChoicesAndCounterplay": "Keep the one-Weapon loadout to threaten +2 Power or fill the final Hand to remove the bonus for everyone.",
+      "funAssessment": "The visible one-lane constraint is intuitive once all Hand usage follows the same rule.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "No-Parking Loading Dock: the test uses Buckler to occupy the last Hand and exit, confirming shields use their printed Hand requirement.",
+        "testSuite": "tests/second-printing-location-events.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-034",
+      "name": "Office Cubicle Maze",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "cfbe9ca8fb3a412fb5503510d4d1477036557b4545d765583b5a3f3a7f2d626f",
+      "currentRules": "Ongoing: For each player's first Attack here each turn, only the highest-DEF matching Armor card contributes Armor DEF to its first strike. Scene Change: After that first strike Hits a fighter wearing at least 2 Armor cards that cover its zone.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "The narrow entrance fits single-piece Armor contribution. The sidecar adds ordering absent from the print: apply individual ignores, choose the highest remaining DEF, then apply Armor-wide transforms and Piercing. It also asks the defender to break ties at comparison, which needs a legal choice window when Armor wear or other item outcomes differ. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Aim the opening strike at stacked coverage. The defender can lean on one strong Armor piece, Guard or Barrier.",
+      "funAssessment": "A focused answer to Armor stacking. Pausing at comparison to select between tied pieces risks slowing combat for a small visible payoff.",
+      "verificationNeeded": "Verify contribution and wear for the retained piece, and snapshot equipped coverage separately for the Hit exit.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition boundCoverageCount",
+          "resolver location.v3.limitMatchingArmorContributors"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-035",
+      "name": "Rail Archive Mezzanine",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "f72f48ad5ca421f47f1160be1dc2a646bdd26b124d1de0ddf8990c483d9ab6c6",
+      "currentRules": "Ongoing: Once during their Yell, a player may bottom-deck 1 Defense from hand to return 1 Attack from their discard pile to hand. Scene Change: After the second Attack returned this way here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Routing incoming protection into outgoing force fits the archive rail. The program needs an atomic hand-to-bottom and discard-to-hand exchange that binds the exact revealed Attack selected at preflight. The move payload itself only specifies a type filter and count. Rail Archive: the program exchanges the selected Defense for the eligible discarded Attack.",
+      "playChoicesAndCounterplay": "Recover the Attack that completes your line at the cost of a known guard. Your opponent can exploit the thinner defensive hand or take the second exchange.",
+      "funAssessment": "A direct, interesting conversion with low overhead if the intended Attack is selected once and stays bound.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Rail Archive: the program exchanges the selected Defense for the eligible discarded Attack.",
+        "testSuite": "tests/second-printing-game.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-036",
+      "name": "Spiral Records Ramp",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4075e703062c18710a0925a330e73c2f4e9174b1998684747d66417c8146b6e1",
+      "currentRules": "Ongoing: Each player's first Spin Attack here each Yell may use High, Mid or Low, respecting all restrictions. If its declared zone differs from their preceding Attack against that same fighter this Yell, its first strike gets +1 Attack Power. Scene Change: After the second Spin strike is Blocked here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Changing attack height on the ramp fits Spin. The sidecar needs legal zone expansion before declaration commits, a prior-zone snapshot against the same fighter, and a bonus check that runs even when the player declines the extra zone permission. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Open with a flexible Spin, or follow a different-height Attack to earn +1. A defender can cover likely routes or force the exit with a second blocked Spin strike.",
+      "funAssessment": "A good spatial sequencing puzzle. Stapled and printed restrictions need to be visible in the chooser.",
+      "verificationNeeded": "Verify that a legal printed zone still earns the bonus when the optional zone choice is declined, and that canceled declarations preserve the opportunity.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition declaredZoneDiffersFromPreviousAgainstSameFighter",
+          "condition priorAttackExistsAgainstSameFighterThisYell",
+          "resolver location.v3.chooseAttackZone"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-037",
+      "name": "Visitor Parking Validation Booth",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "9f7e547f38380f8a4abf06883fae175ef4a1d1926a2069196b95f4afeb4a55b5",
+      "currentRules": "Ongoing: Each player's first Attack here during their Yell may generate 0 printed Focus to gain Flow. Choose before its printed Focus gain. Scene Change: After the third core Flow draw actually occurs here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Forgoing buying power for parking validation makes the exchange memorable. The sidecar needs a pre-gain replacement of printed Focus that preserves bonus Focus and leaves Denied intact on a zero gain, plus an event for a successful core Flow draw. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Take a card or keep the Focus for Ascend. Check whether Flow is already spent. Either player can advance the exit through ordinary Flow.",
+      "funAssessment": "A compact resource trade. Printed Flow and 0 Focus openers can make the option redundant, so the prompt needs to show both values.",
+      "verificationNeeded": "Verify when the offer appears for printed Focus Value 0 and that an empty-deck Flow attempt never advances the exit.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition actualCardsDrawn",
+          "condition cardType",
+          "condition locationEvent coreFlowDraw",
+          "condition locationEvent focusGeneration",
+          "resolver location.v3.replacePrintedFocusForFlow"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-038",
+      "name": "Permit Office Rooftop Garden",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "8bfb6fc43a064c5fd0704c0e57565f270e805140cba49e3ea85274b983116d3d",
+      "currentRules": "On Reveal: Each player may reveal 1 Kata from hand; their then-active fighter has +1 Speed while this Location is current. Ongoing: Each player's first High Attack here each turn gains Flow if that fighter is faster than its target. Scene Change: After the second High Attack granted Flow this way resolves here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "clarify",
+      "reason": "Showing a calm routine to expedite a High attack fits the permit joke. The program binds Speed to the fighter present at reveal and independently checks any player's first High for strictly greater Speed. The printed phrase 'that fighter' leaves it unclear whether High Flow also requires the reveal beneficiary. Permit Office Rooftop Garden: the reveal bonus changes initiative before it is locked. The independent High Flow condition compares the actual attacker and target at declaration.",
+      "playChoicesAndCounterplay": "Reveal a Kata to win a close Speed comparison or keep it private. An opponent can field a faster target or apply Speed pressure before declaration.",
+      "funAssessment": "Exchanging information for a narrow advantage is interesting. The reveal recipient and current Flow eligibility should be clear after a tag.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Permit Office Rooftop Garden: the reveal bonus changes initiative before it is locked. The independent High Flow condition compares the actual attacker and target at declaration.",
+        "testSuite": "tests/second-printing-locations.test.mjs"
+      },
+      "proposedReplacement": {
+        "rules": "On Reveal: Each player may reveal 1 Kata from hand. Their active fighter at reveal gains +1 Speed while this Location is current. Ongoing: Each player's first High Attack here each turn gains Flow if its attacker is faster than its target. Scene Change: After the second High Attack granted Flow this way resolves here."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-039",
+      "name": "Policy Reference Library",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "71e69b57c16e0377996814c7fe16335f76bd94961747ed2bc3a3a6c7f27ee1bf",
+      "currentRules": "On Reveal: Each player may inspect their deck's top 3 available cards and return them in any order. Ongoing: Once during their Ascend before their normal Combo attempt, a player may pay 1 Focus to inspect the Combo Deck's top 2 available cards and return them in any order. Scene Change: After the second paid consultation here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Paying for priority access to the index fits the library. The sidecar needs private, no-reshuffle inspection and durable reordering of the shared Combo Deck before the player's normal attempt, with a reliable event indicating whether that attempt was already used. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Spend 1 Focus to improve the next attempt or save it for the learning price. Passing after a consultation can leave the chosen order for another player.",
+      "funAssessment": "Choosing between two options is brisk. Paying to inspect one available Combo is thin unless the information can change the purchase decision.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition comboDeckHasAvailableTopCard",
+          "condition normalComboAttemptUsedThisTurn",
+          "inspect from ownDeckTop",
+          "inspect from sharedComboDeckTop",
+          "inspect option optional, returnAll",
+          "inspect option privateToActor, returnAll",
+          "resolver location.v3.payCosts"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-040",
+      "name": "Rain-Slick Service Corridor",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "bfe46ccd0cdd06ca864e682390a6cdbe32a8ef34f70185c97c935e8c09930991",
+      "currentRules": "On Reveal: Place 1 shared puddle counter here. Ongoing: On the first actual Hit by each player's first Low Attack here each Yell, they may spend the puddle to apply Wet Floor to that still-conscious target. Scene Change: After a fighter with Wet Floor Blocks a strike here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "A shared puddle makes the corridor recognizable. The program needs a scene-entry counter and an interactive prompt on the marked Attack's first actual Hit, including on a repeat after an initial Block. The Block exit also needs a Wet Floor snapshot at strike result. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Spend the puddle on a surviving target or leave it for later. Blocking every strike of the first Low denies that opportunity. A wet defender can close the scene with a Block.",
+      "funAssessment": "The single shared token creates tension. An optional prompt inside strike resolution is a substantial cost for one Wet Floor.",
+      "verificationNeeded": "Test Block followed by repeat Hit, declining the first Hit offer, and a KO on the first Hit. Each should resolve without an extra spend opportunity.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition defenderHasStatusAtResult",
+          "condition eventTargetStillConscious",
+          "condition firstActualHitOfThisAttack",
+          "resolver location.v3.payCosts",
+          "resolver location.v3.setSceneState"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-041",
+      "name": "Mail-Canal Sorting Dock",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7586a5db18dfe790e09539023b5bcc04cfc9e6d4873265fdc64abd876d42b50b",
+      "currentRules": "Ongoing: On the first actual Hit by each player's first Push Attack here each Yell, the struck fighter's controller may discard 1 hand card; otherwise they return 1 Gear equipped to that fighter to hand, if any. Scene Change: After Gear returns this way.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Returning Gear to sender is a strong thematic payoff. The program needs a defender-side choice at the first actual Hit on a surviving player-controlled fighter. It must force a Gear return when any exists and payment is declined, despite the move's min 0, and trigger exit only after a real return. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Push a target with valuable Gear. The defender can discard a spare card or accept the temporary removal. A target with no Gear can decline freely.",
+      "funAssessment": "The defender gets an interesting answer when Gear matters. The game should skip the payment prompt when declining is free.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition eventDefenderIsPlayerControlled",
+          "condition eventTargetStillConscious",
+          "condition firstActualHitOfThisAttack",
+          "resolver location.v3.offerDefenderPayment"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-042",
+      "name": "Skylight Pitch Terrace",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a697faacdcd95db2ce02be756e8d9dbb0567e4fdafd8117312c934f892298fa1",
+      "currentRules": "Ongoing: When a player legally uses Tempo on their first High Attack here on their own turn, Tempo gives +2 Attack Power instead of +1 to its first strike. If that first strike is Blocked, they lose 1 HP directly. Scene Change: After such a Block.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "An overambitious pitch risking backlash fits the skylight terrace. The program needs to mark the first High Attack before the normal Tempo spend is processed, substitute +2 for +1, and handle a first-strike Block's direct self-KO and scene exit in the same enclosing action. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Spend Tempo on the first High if you can beat the likely Guard and Barrier, or keep it for another play. The defender can deliberately absorb the final point to force the backlash.",
+      "funAssessment": "The opponent can turn a stronger Attack into a dramatic failure. That makes the 1 HP risk meaningful without adding a second payment decision.",
+      "verificationNeeded": "Verify declaration and Tempo event ordering, including a first High with no spend and a Block that drops the attacker from 1 HP to 0.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition locationEvent tempoSpent",
+          "condition tempoSpendWasLegal",
+          "loseHP option koCredit",
+          "resolver location.v3.replaceTempoAttackBonus",
+          "resolver location.v3.resolveEffects"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-043",
+      "name": "First-Aid Certification Classroom",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3bd94a776f43ddfadcef7cc6af54848635dd47c93eb8ed0ffa6805120de6ffd3",
+      "currentRules": "Ongoing: Once during your Yell, reveal 1 High-only Defense and 1 Low-only Defense from hand to gain 1 Barrier. Keep both in hand. Scene Change: After the third distinct played Defense card Blocks here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Demonstrating head and ankle coverage fits certification. The sidecar needs a manual reveal of two distinct hand instances filtered by exclusive printed zones, plus Block accounting that identifies the specific Defense play rather than only the strike event. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Show two specialized Defenses for one Barrier or keep their zones private. The opponent can attack Mid or apply direct HP loss.",
+      "funAssessment": "A modest payoff for revealing useful information. Counting by Block animations would make the exit hard to predict.",
+      "verificationNeeded": "Resolve whether replaying the same physical Defense in a later combat counts again. Print says 'distinct' while the ruling explicitly covers only repeated strikes under one play.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition firstActualBlockByPlayedDefenseCard",
+          "resolver location.v3.revealDistinctHighAndLowDefenses"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-044",
+      "name": "Certification Franchise Office",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c81690db4f18db35dea3b44cf032c598fb4e9875d51ddd96a34f5e2631713910",
+      "currentRules": "Ongoing: When you play your first Kata here during your Yell, you may skip its effect to gain 1 bonus Focus. Pay its mandatory costs and gain its normal printed Focus. Scene Change: After three Katas skip their effects this way.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Selling the abbreviated course fits the franchise. The program needs a choice after mandatory Kata costs commit and before any of its effects run. It must preserve the actual play and normal printed Focus while suppressing every skipped effect and delayed rider. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Lead with a low-value Kata to gain buying power, or retain an important setup effect. Opponents can take a contested Market card before your next opportunity.",
+      "funAssessment": "A good outlet for a situational Kata. Friction rises if rules differ on which side costs and play-based triggers survive the shortcut.",
+      "verificationNeeded": "Verify that skipping a multi-effect Kata preserves the original play event and Denied interaction without registering any of the skipped riders.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition locationEvent beforeKataEffect",
+          "resolver location.v3.offerSkipKataForBonusFocus"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-045",
+      "name": "Executive Skybridge Queue",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "1d32cf5b25fc5e8075b3cb6dbd7d29314c7a532fc7df2b18545c41ea8d28fb54",
+      "currentRules": "Ongoing: Your first Attack here each own turn gains +1 first-strike Power if you are slower than its target. Your first played Defense here each round gains +1 Guard if you are faster than its attacker. Scene Change: After a combat declared at tied Speed fully resolves.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Priority in both directions fits the queue. The modifiers align with print, but require one declaration-time Speed snapshot carried into the played Defense and the full combat exit. The sidecar names attackResolved for the exit where several other scenes use afterAttack. Executive Skybridge Queue: both modifiers use frozen declaration Speed, and attackResolved waits for the Reversal before changing the scene.",
+      "playChoicesAndCounterplay": "Use a slower fighter for the opening Power or a faster fighter for the first Guard bonus. Attack at tied Speed to remove the queue.",
+      "funAssessment": "The matchup incentive is readable if both Speed values are visible. The same speedy defender can benefit against a slower attacker's boosted opener, making commitment timing matter.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Executive Skybridge Queue: both modifiers use frozen declaration Speed, and attackResolved waits for the Reversal before changing the scene.",
+        "testSuite": "tests/second-printing-locations.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-046",
+      "name": "Live-Demo Boardroom",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "e0755ecb7b71dbfde30ccbed4a2975f6a8a629aaf3f8ca721ddd7c9d744b0fd3",
+      "currentRules": "On Reveal: Each player may reveal and mark 1 Attack in hand as a bet. Ongoing: When that exact card is played here, draw 2 after it resolves if its first strike dealt at least 3 HP; otherwise lose 1 HP directly. Each bet pays once. Scene Change: After the second bet pays.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "A public performance bet fits the boardroom. The program needs an exact physical card mark with scene-entry lifetime, first-strike actual HP loss carried through resolution, and one settlement before the exit counter advances. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Reveal a credible heavy Attack or decline the wager. An opponent can reserve protection for that exact card, while you can withhold it if the opening disappears.",
+      "funAssessment": "The public wager produces recognizable bluff and timing decisions. Players can rationally leave bets unpaid when neither has a good opening.",
+      "verificationNeeded": "Verify that a second copy cannot settle the bet, and that both success and failure count once, including a failure that causes a KO.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition eventCardIsOwnMarkedBet",
+          "resolver location.v3.markRevealedHandAttackBet",
+          "resolver location.v3.settleExactCardBet"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-047",
+      "name": "Armor Inspection Turntable",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4bba0deab6a315edb342284f608f478472706182ce72ca33dcb139900e2738f3",
+      "currentRules": "Ongoing: Before Reactions on your first Attack here each own turn, you may take \u22122 first-strike Power to ignore all matching Armor DEF for that strike. Scene Change: After such a strike ignores at least 3 Armor DEF and Hits.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Trading force for access fits the inspection. The sidecar needs a commitment before Reactions and a later comparison-stage tally of Armor DEF actually ignored by this effect. That tally has to exclude Armor DEF that would already be ignored, or the exit can overcount bypass. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Pay 2 first-strike Power when the matching Armor makes it worthwhile. Character DEF, Guard and Barrier can still prevent the Hit.",
+      "funAssessment": "A satisfying specialist option. It becomes a guess if the player cannot see the relevant Armor contributions before paying.",
+      "verificationNeeded": "Resolve the tally order relative to other Armor ignores and Piercing, and verify that Boss Guard contributes zero to it.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition ignoredArmorAtLeast",
+          "condition paidArmorInspection",
+          "resolver location.v3.ignoreMatchingArmorForStrike",
+          "resolver location.v3.payCosts"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-048",
+      "name": "Heritage Training Office",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7a1f6dfdcdc11e5c3b5104cd571ad0aa9b0f979f66dcea071c8534b17320f8da",
+      "currentRules": "Ongoing: After your first Kata here each Yell fully resolves, mark your active fighter. Its next played Defense gains +1 Guard, then clears the mark. Unused marks end at your next Initiate or when this scene leaves.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "A filed stance that protects your next Defense fits the heritage office. The program needs a deferred, fighter-bound Guard mark that crosses turn boundaries, modifies exactly one played Defense for one strike, and clears on next Initiate or scene exit. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Play a Kata before inviting a Reversal or save the mark for the opponent's turn. The opponent can wait it out or draw out a lower-value Defense.",
+      "funAssessment": "A modest payoff worth keeping once the mark lifecycle is shared. Showing the marked fighter and expiry should be enough to support the decision.",
+      "verificationNeeded": "Verify a Kata followed by a same-turn Defense against a Reversal, then a separate case where the marked fighter tags out or is replaced after KO.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition locationEvent kataResolved",
+          "resolver location.v3.prepareNextPlayedDefenseGuard"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-049",
+      "name": "Assembly-Chair Storage Room",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "9a434f23b3c1474580a82fc992c5b4f4b9cbef9ebc5132d83555928110c3cf6c",
+      "currentRules": "On Reveal: Each player may exhaust 1 ready Armor on their active fighter to draw 1 card. Ongoing: Once during your Yell, discard 1 hand card to ready 1 exhausted equipped item. Scene Change: After the second actual ready outside Initiate here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Folding and unfolding equipment suits the storage room. The printed exchange requires an exhausted item. The program pays the discard before an optional ready operation and lacks an explicit required ready target at preflight. The reveal also declares Armor exhaustion a qualifying wear use beyond ordinary Armor DEF contribution. Assembly-Chair Storage Room: the named ready target is offered, but the test explicitly confirms the player may decline it after the discard.",
+      "playChoicesAndCounterplay": "Exhaust Armor for a card, then spend another card to recover a worthwhile activation. Another actual ready outside Initiate can close the room.",
+      "funAssessment": "Readiness management is interesting when an activation is worth the exchange. Losing a card to a canceled or impossible ready is avoidable friction.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Assembly-Chair Storage Room: the named ready target is offered, but the test explicitly confirms the player may decline it after the discard.",
+        "testSuite": "tests/second-printing-location-events.test.mjs",
+        "remainingDecision": "The current program offers readying as an optional follow-up after paying the discard. Printed readying should either be required and part of the preflight, or the rules should disclose that it may be skipped after payment. Verify the no-exhausted-item case and the Armor reveal Wear exception before rewriting."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-050",
+      "name": "After-Hours Disciplinary Pit",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "f4924ce3abbd7b9a6b0185199301904e10f401a11347cd1c0696e51b31ef0456",
+      "currentRules": "Ongoing: After your first Attack here each own turn, if its first strike was Blocked and its surviving target has at least 3 permanent items equipped, that target loses 1 HP directly. Scene Change: After the second HP loss caused by this effect here.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Citing an excessive loadout fits the disciplinary hearing. The program needs the opener reserved before checking Block and ownership, the surviving target's permanent item count at the specified post-Attack moment, and exit accounting from actual direct HP loss. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Probe a stacked defender with the opener. The defender can trim their loadout or consider taking a small Hit instead of Blocking when that changes the result.",
+      "funAssessment": "A bounded pressure valve against stacking. Repeatedly facing it with a full loadout may make successful defenses feel penalized.",
+      "verificationNeeded": "Verify that an unqualified opener spends the opportunity, Consumables do not count as permanent items, and this direct loss generates neither Momentum nor opposing KO credit.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition firstStrikeBlocked",
+          "condition targetIsPlayerControlled",
+          "loseHP option koCredit",
+          "resolver location.v3.taxOverequippedBlockedTarget"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-051",
+      "name": "Vending-Machine Meditation Nook",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "9dcf8a004dde06d7d4bee53198784e9323d6c397fd4214fe29d5e184b13a7b72",
+      "currentRules": "Ongoing: Once during your Yell, bottom-deck 1 Consumable from hand to gain 2 bonus Focus. It is not used. Scene Change: After the third actual Consumable use here fully resolves.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Bottom-decking a snack for a refund fits the nook. The manual exchange matches print and awards bonus Focus without using the card. The exit needs a completed actual Consumable-use event, exposed consistently with CORE-023's differently spelled Consumable event. Vending-Machine Meditation Nook: paying a Consumable into the deck is not use; three actual uses drive the exit under the aliased event name.",
+      "playChoicesAndCounterplay": "Choose between using the Consumable now and funding a purchase. Opponents can close the nook by using their own Consumables.",
+      "funAssessment": "A quick choice that gives a situational snack immediate value without removing it from the deck.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Vending-Machine Meditation Nook: paying a Consumable into the deck is not use; three actual uses drive the exit under the aliased event name.",
+        "testSuite": "tests/second-printing-location-events.test.mjs"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-052",
+      "name": "Bulk Records Pallet Bay",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c1abc3dcfd7fcb370e5610a9a0aa25a5195b28a4ec177bf932dfbc300ca94e2b",
+      "currentRules": "Ongoing: Once during your Yell, exhaust 1 ready two-Hand Weapon and set aside 1 Attack from hand to draw 1 card. Return that exact Attack after this Hide\u2019s normal hand draw.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Holding back an oversize shipment fits the pallet bay. The program needs atomic reservation of an exact Attack alongside Weapon exhaustion, then return of that card after the normal Hide draw even if the scene changed. It also declares exhaustion a qualifying wear event. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Protect an Attack for the next hand or keep it live for the current Yell. The opponent can press while both the reserved card and the Weapon activation are unavailable.",
+      "funAssessment": "Useful planning for players who can afford to wait. The exact reserved card and return timing need to be visible.",
+      "verificationNeeded": "Verify survival through scene exit, no draw trigger on the return, and one wear roll with Durability enabled even if the reserved Attack later outlives the Weapon.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "resolver location.v3.payCosts",
+          "resolver location.v3.returnReservedAfterHide"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-CORE-053",
+      "name": "Wellness Stretch Office",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "8ec179c2cfdab511cb626caf117163c93c72588b3a4bb036f604fa5c1467bf36",
+      "currentRules": "On Reveal: Remove Stapled from each active fighter. Ongoing: Once during your Yell, discard 1 Kata from hand to remove all Paper Cut from your active fighter and recover 1 HP, up to Max HP.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Unfastening staples and treating cuts fits the stretch office. The Yell effect matches the Kata discard, Paper Cut cleanse and 1 HP heal. The reveal program excludes Bosses while the ruling allows legal Boss portions. The weakness also incorrectly says Ink Blot reduces healing. Wellness Stretch Office: the human-side reveal cleanse and paid action work in the seeded scenario. The reveal iterator excludes Bosses despite their legal Stapled status.",
+      "playChoicesAndCounterplay": "Give up a Kata's effect and printed Focus to clear Paper Cut before attacking, or keep it for the stronger line. Opponents can use statuses outside the office's two cleanse targets.",
+      "funAssessment": "A useful safety valve with a real cost. The small heal remains a fallback when there are no cuts.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Wellness Stretch Office: the human-side reveal cleanse and paid action work in the seeded scenario. The reveal iterator excludes Bosses despite their legal Stapled status.",
+        "testSuite": "tests/second-printing-game.test.mjs",
+        "remainingDecision": "The live reveal iterator excludes Bosses. The printed rule and ruling include eligible Boss portions and a Boss can be Stapled. Fix the Boss-filter scope or amend the print; retain the separately verified player-only Kata action. Also remove the weakness sentence fragment claiming Ink Blot reduces HP recovery."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-PPR-001",
+      "name": "Server Room",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "9a96879ec5c85a4c505932a5644e528ce3206075ce077e8604bbe148bed333e7",
+      "currentRules": "On Reveal: Each player may exhaust 1 ready equipped Gear to gain 1 Barrier. Ongoing: Before Reactions, your first Attack here each own turn removes 1 Barrier from its target if present.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Grounding the rack and stripping Barrier fit the server room. The first own-turn Attack match in rules and sidecar is broader than the 'FIRST BARRIER TARGET / TURN' rail. The reveal additionally requires a Gear exhaustion wear exception, although the shared standard gives Gear no qualifying wear path. Server Room: normal ready Gear payment is supported; Barrier is removed before Reactions on the first Attack only, even if the first target lacked Barrier. Native Wear has no Gear quality.",
+      "playChoicesAndCounterplay": "Trade a Gear activation for Barrier or keep the Gear ready. Attack a shielded target first to strip a stack. The defender can still add Barrier in Reactions.",
+      "funAssessment": "The give-and-strip pairing is coherent. A surprise Gear break or an inaccurate first-use label would undermine the choice.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Server Room: normal ready Gear payment is supported; Barrier is removed before Reactions on the first Attack only, even if the first target lacked Barrier. Native Wear has no Gear quality.",
+        "testSuite": "tests/second-printing-locations.test.mjs",
+        "remainingDecision": "A first-Attack rail that looks for the first target already carrying Barrier misstates first opportunity. The ruling also says paid Gear wears while the canonical Wear rule excludes Gear. Update both printed references after confirming intentional Gear behavior; the live pre-Reaction removal is covered."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-PPR-002",
+      "name": "Break Room Sink",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "1ab24442e93446d76a4c999d3e435f3ddd11b5ac462dbad49a425f6756faab12",
+      "currentRules": "On Reveal: Remove 1 Scorch from each active fighter. Ongoing: Once during your Yell, discard 1 card to remove Wet Floor or all Ink Blot from yourself; draw 1 card only if a token was actually removed.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Rinsing off heat, spills and ink fits the sink. The program needs a manual paid cleanse that branches by chosen status and counts actual removal before drawing. The reveal's iteration excludes Bosses despite print saying each active fighter. Break Room Sink: the seeded human reveal and actual-removal draw work. The reveal iterator excludes Bosses despite their legal Scorch status.",
+      "playChoicesAndCounterplay": "Clear Wet Floor to recover Speed and Character DEF, or clear Ink Blot to avoid future poison ticks. Opponents can reapply a status or pressure with effects outside the rinse.",
+      "funAssessment": "The choice is useful when both conditions matter. Paying to remove nothing is a poor outcome unless the UI presents it as an explicit voluntary discard.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted",
+        "seededRuntimeEvidence": "Break Room Sink: the seeded human reveal and actual-removal draw work. The reveal iterator excludes Bosses despite their legal Scorch status.",
+        "testSuite": "tests/second-printing-game.test.mjs",
+        "remainingDecision": "The live reveal iterator filters out the Boss. The Boss can receive normal statuses and the print says each active fighter. Resolve the Boss scope without changing the paid player-only wash sequence."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-LOC-PPR-003",
+      "name": "Archive Basement",
+      "type": "Location",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "21c138106e62b1991b1161a32c964180ed6127d4c9e9301325142a518eb07ae8",
+      "currentRules": "On Reveal: Each player may inspect up to 2 deck cards, return up to 1 to the top and bottom the rest. Ongoing: After your first actual Junk destruction here each round, you may draw 1 card, then discard 1 card.",
+      "currentCost": null,
+      "currentZone": null,
+      "currentArtwork": null,
+      "verdict": "scope-flag",
+      "reason": "Sorting the useful record from the old stock fits the basement. The reveal's inspect node omits the optional flag despite printed 'may'. The ongoing ability needs a shared actual-Junk-destruction event and a first-opportunity filter that survives a declined cycle. Main native inspection rejects this exact program, so the Location is omitted from the native deck.",
+      "playChoicesAndCounterplay": "Keep one promising future draw, bottom the inspected packet, or leave the deck alone. Use a real Junk destruction when the hand can benefit from a filter.",
+      "funAssessment": "Brief deck planning pairs well with light cycling. A mandatory reveal prompt would add friction, especially with a known top card.",
+      "verificationNeeded": "Verify that declining inspection preserves deck order, and that a first destruction with an empty deck and a card in hand follows the intended draw-then-discard handling.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-rejection",
+        "programReasons": [
+          "condition actualJunkDestroyed",
+          "inspect chooseTop shape",
+          "inspect from ownDeckTop",
+          "resolver location.v3.optionalCycle"
+        ]
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-001",
+      "name": "Caution: Wet Floor",
+      "type": "Reaction Item",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "fdfcff1c9fc7c865507391cd22c768e72037a19870a0f26bcc56789c3330d7d5",
+      "currentRules": "In the Reaction window: if the Attack is Low, this strike gets +2 Guard; then give the opponent 1 Wet Floor.",
+      "currentCost": 3,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-RIT-CORE-001",
+        "name": "Caution: Wet Floor",
+        "file": "redesign/full-library/art/ddb-rit-core-001__art-v3.png",
+        "rawSha256": "84b5e67f70812c59cf915c8241cd85206f438cc0251945b00e46d01c9003eda2",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Alice has two connected sign grips and a credible crouch. Native Bob guard detail resolves four finger forms plus opposed thumb, naturally aligned wrists; legs/ankles continuous."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Latest corrected v3 directly compared to old002/007 retains angular cheek/chin, swept pointed forelock, broad adult chest/forearms and faceted rust gi. Alice old001 face/puff/eyes and ivory/teal costume remain."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clear air through caution-sign handle and between bodies/sign; teal puddle is a bounded physical paper shape, not background haze."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Both full actors, hair, hands, shoes, blank sign and puddle complete."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Ivory, muted teal, rust and navy read equally on both backgrounds; no lettering or artificial stage."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-001__art-v3--84b5e67f7081-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The belated warning earns its joke. Print, reaction ability, Low timing metadata and the onPlay program agree on +2 Guard for the current strike followed by Wet Floor on the attacker.",
+      "playChoicesAndCounterplay": "Save it for a Low strike where Guard matters and the attacker is still a useful Wet Floor target. High and Mid deny the window.",
+      "funAssessment": "A quick defensive answer that creates a follow-up through lower Character DEF and Speed.",
+      "verificationNeeded": "Verify that the Reaction Item dispatcher uses the declared Low zone and rejects High and Mid plays before consuming the item.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-002",
+      "name": "Disposable Elbow Pad",
+      "type": "Reaction Item",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a0848577dc85f76c07aedaa4099af52541d3cbb3dae0afa3965f517bfa471f47",
+      "currentRules": "In the Reaction window: this strike gets +2 Guard.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-RIT-CORE-002",
+        "name": "Disposable Elbow Pad",
+        "file": "redesign/full-library/art/ddb-rit-core-002__art-v2.png",
+        "rawSha256": "dbdc0f66897530b2b98ba18dfe83961db87c620a8ead3876df1334bf466f930d",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Intentional isolated anonymous forearms are continuous through their sleeves/wrists; fastening grip and closed paper fist are plausible. Spike meets loose strap corner rather than a human limb."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Angular ivory/gray anonymous Form materials with rust/teal layered pad; no human face, skin or toy/plastic rendering introduced."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Cuff openings and spaces around strap/spike remain transparent on actual light/dark composites; shadows stay within layers."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Complete isolated sleeve shapes, hands, pad, loose warranty corner and entire spike/handle; no edge crop."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Light neutral hand/strap planes remain distinct on ivory through cut-edge shadows and on dark without pale bloom."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-002__art-v2--dbdc0f668975-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The disposable pad suits a small emergency defense. Print, ability and effect program grant +2 Guard without a zone condition. The timing metadata alone restricts it to High or Mid.",
+      "playChoicesAndCounterplay": "Use it to reach a Block threshold in any zone, or save it for a later strike where two Guard matters more.",
+      "funAssessment": "A dependable one-shot with little reading overhead.",
+      "proposedReplacement": {
+        "rules": "In the Reaction window of an Attack targeting you: gain +2 Guard for this strike.",
+        "timing": "Reaction \u00b7 incoming strike targeting you"
+      },
+      "verificationNeeded": "Check that a Low strike opens the same play window as High and Mid.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-003",
+      "name": "Dojo Folding Mat",
+      "type": "Reaction Item",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "efeaa9859b7d85f07e05601bb396396950a58c2797cb1511bfbd3ed9871b7d65",
+      "currentRules": "In the Reaction window: if the Attack is Low, this strike gets +2 Guard; then gain 1 Barrier.",
+      "currentCost": 3,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-RIT-CORE-003",
+        "name": "Dojo Folding Mat",
+        "file": "redesign/full-library/art/ddb-rit-core-003__art-v2.png",
+        "rawSha256": "55b805f76749127d364fc8ba46c02c855c1f60df8a749450273c7fb658c4789e",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Bob's sheet pinch and stabilizing mat hand have continuous forearms and neutral wrists; hidden grip digits are plausibly occluded by sheet/mat. Adult crouch joints/shoes coherent."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Compared directly to old002/007, angled cheek/chin, swept layered hair, white/iris eyes, broad adult shoulders and faceted rust/navy costume persist."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clear negative air around low mat, sheet corners and figure; mat openings reveal true background and local fold shadows."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Full hair, both hands, all shoes, low folded mat and sheets complete with margins."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Muted teal mat is a physical requested object, not a broad display stage; ivory/teal/rust/navy relief reads on both themes."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-003__art-v2--55b805f76749-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "A folding mat is a natural Low answer. Rules, ability and program all gate both benefits on Low. The timing metadata incorrectly includes Mid, and the decision copy suggests the Barrier is guaranteed to stay after the strike.",
+      "playChoicesAndCounterplay": "Use it when the Guard can stop the blow or the Barrier can absorb what remains. Mid and High bypass the item\u2019s window.",
+      "funAssessment": "The extra protection distinguishes it from the pad. The player should expect Barrier to absorb the current strike if needed.",
+      "proposedReplacement": {
+        "rules": "In the Reaction window of a Low Attack targeting you: gain +2 Guard for this strike, then gain 1 Barrier.",
+        "timing": "Reaction \u00b7 incoming Low strike targeting you",
+        "decision": "Brace against a Low strike. Barrier can absorb any damage that gets through your Guard."
+      },
+      "verificationNeeded": "Verify Barrier is available before damage absorption and the item is unavailable in the Mid window.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-004",
+      "name": "Emergency Coupon Override",
+      "type": "Reaction Item",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "130fc2238f64e6d332464037309fa9618d1aceccbbb387efa3daf9cae7d5dba3",
+      "currentRules": "In the Reaction window: give the opponent 1 Denied; then gain 1 Focus.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-RIT-CORE-004",
+        "name": "Emergency Coupon Override",
+        "file": "redesign/full-library/art/ddb-rit-core-004__art-v2.png",
+        "rawSha256": "53b4b55d50f243bb3df5364c065f0ae19fc596eea9550b42311c2a61b51aaff9",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Prop-only construction: coupon notch, arched sheet and two tray/deck stacks connect coherently; no unintended human limbs."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Angular teal/navy trays, ivory paper and rust coupon use restrained cardstock grain and local layer shadows; no cast contamination."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clear actual air beneath arched sheet and around coupon corners; dark material contact shadows stay on paper/trays, no bloom."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Complete coupon, curl, checkout tray and separate deck base with margins."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Ivory/rust/teal/navy planes and small notch remain readable on both themes, no text/UI."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-004__art-v2--53b4b55d50f2-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The coupon's Denied and Focus effects suit the joke. Print, reaction ability and onPlay program agree on their order. The timing field invents an own-Ascend Market-payment window that the reaction ability never describes.",
+      "playChoicesAndCounterplay": "Spend it when the attacker still has meaningful printed Focus to generate. The attacker can spend the Denied token on a lower-value positive gain or rely on bonus Focus.",
+      "funAssessment": "An unusual economy response that preserves the incoming threat. Its value depends on visible Focus timing.",
+      "proposedReplacement": {
+        "rules": "In the Reaction window of an Attack targeting you: give the attacker 1 Denied, then gain 1 bonus Focus.",
+        "timing": "Reaction \u00b7 incoming strike targeting you"
+      },
+      "verificationNeeded": "Verify that off-turn explicit gainFocus reaches a usable pool, and establish whether the triggering Attack's printed gain has already resolved when Denied is applied.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-005",
+      "name": "Instant Noodle Smokescreen",
+      "type": "Reaction Item",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "18f4ddf3a09327c759b70a9bd452d83e0af202189f49ea1b3ee1335424a54a27",
+      "currentRules": "In the Reaction window: this strike gets +2 Guard; then heal 1 HP.",
+      "currentCost": 3,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-RIT-CORE-005",
+        "name": "Instant Noodle Smokescreen",
+        "file": "redesign/full-library/art/ddb-rit-core-005__art-v2.png",
+        "rawSha256": "bea0383062b6ff5d9829fcaaed4decd8c877725150d1fd585a3c8d3b383a906d",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Native packet-pinch crop shows fingers curling down from a palm aligned with forearm, rather than a broken wrist; opposed thumb/other grip parts plausibly behind packet. Resting hand joins naturally at hip."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Alice old001 high puff, warm face, white/iris eyes and angular ivory/teal/rust gi retained; adult waist-up composition. Cup, noodles and sealed can rendered as matte paper."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Steam is solid folded paper ribbons with clear air between them; no translucent smoke or broad background haze on either composite."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Hair, both hands, packet, cup/steam and full can fit; lower torso is an intentional waist-up crop."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Ivory noodles/ribbons separate from light theme by edge shadows and dark by clean cutouts; subdued palette, no branding."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-005__art-v2--bea0383062b6-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Noodle steam suits bracing and taking a breath. The printed reaction, ability and program agree on +2 Guard for this strike followed by a 1 HP heal, with no zone restriction.",
+      "playChoicesAndCounterplay": "Save it for a strike where you are missing HP and the Guard changes the result. The attacker can bait it with a weaker strike before committing more pressure.",
+      "funAssessment": "A small, easy-to-read recovery swing. At full HP the pad gives the same immediate Guard for less Focus.",
+      "verificationNeeded": "Verify the heal caps at Max HP and resolves before incoming strike damage.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    }
+  ]
+}

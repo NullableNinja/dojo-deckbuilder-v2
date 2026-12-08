@@ -1,0 +1,1686 @@
+{
+  "reviewer": "A",
+  "batch": "11",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "reviewedAt": "2026-12-08T00:13:25.032820+00:00",
+  "methodology": "methodology.json",
+  "counts": {
+    "clarify": 8,
+    "retain": 42
+  },
+  "reviewed": 50,
+  "costCurve": {
+    "3": 5,
+    "2": 5,
+    "None": 11,
+    "7": 14,
+    "6": 14,
+    "5": 1
+  },
+  "newSharedVocabularyProposed": [],
+  "abilityCounts": {
+    "1": 46,
+    "0": 2,
+    "2": 2
+  },
+  "effectsPerCard": {
+    "2": 16,
+    "1": 32,
+    "0": 2
+  },
+  "effectCountingMethod": "Count authored do instructions; chooseOne counts as one choice instruction, not the sum of mutually exclusive options.",
+  "proposedChangeIds": [
+    "DDB-RIT-CORE-006",
+    "DDB-RIT-CORE-007",
+    "DDB-RIT-CORE-009",
+    "DDB-RIT-CORE-011",
+    "DDB-RIT-CORE-012",
+    "DDB-RIT-PPR-003",
+    "DDB-WPN-CORE-014",
+    "DDB-WPN-CORE-022"
+  ],
+  "balanceWatchIds": [
+    "DDB-WPN-CORE-001",
+    "DDB-WPN-CORE-005",
+    "DDB-WPN-CORE-012",
+    "DDB-WPN-CORE-015",
+    "DDB-WPN-CORE-016",
+    "DDB-WPN-CORE-018",
+    "DDB-WPN-CORE-021",
+    "DDB-WPN-CORE-025",
+    "DDB-WPN-CORE-028"
+  ],
+  "validation": "Source hashes, unique IDs and model/edition/program parity checked. No runtime simulation or balance trial performed; recommendations remain design hypotheses pending parent integration.",
+  "results": [
+    {
+      "catalogId": "DDB-RIT-CORE-006",
+      "name": "Official Time-Out Card",
+      "type": "Reaction Item",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "2adafb9200db6ef6a21205a40ce04dd2f7e8ae731291d3e146d991dc2bec88f3",
+      "currentRules": "In the Reaction window: if the opponent has 1 or more Rush Order, remove 1 Rush Order from the opponent; then this strike gets +2 Guard.",
+      "currentCost": 3,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-RIT-CORE-006",
+        "name": "Official Time-Out Card",
+        "file": "redesign/full-library/art/ddb-rit-core-006__art-v2.png",
+        "rawSha256": "513b168122099240cab408de5cd1dde2c6f43634f3da5e36dff2ad952215dd51",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Alice's padded punch continues through a credible forearm/wrist; Bob top and bottom card-edge grips naturally oppose each other. Separate human bodies each have continuous limbs."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Bob old002/007 angular jaw, swept forelock, white/iris eyes and broad adult shoulders persist; Alice old001 face/puff/eyes/costume coherent. Folded ribbon and glove remain paper props."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clear gaps between accordion ribbon folds and card/actors; no diffuse field or stage on either background."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Both full actors, all hands/hair/shoes, glove, trailing ribbon and card complete."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Faceted rust/teal/navy/ivory relief and local shadows legible on both themes."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-006__art-v2--513b16812209-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "Calling time on a rush fits the card. Both ability records check for Rush Order and then grant Guard. Neither checks for the ultimate-enhanced strike listed in the timing field.",
+      "playChoicesAndCounterplay": "Use it before the attacker gets their pending Rush Order draw if the Guard also matters. An attacker without Rush Order gives it no opening.",
+      "funAssessment": "A satisfying interruption that can shut off two benefits. Narrow enough to sit unused against slower decks.",
+      "proposedReplacement": {
+        "rules": "In the Reaction window against an incoming strike: if the attacker has Rush Order, remove 1 Rush Order from them and gain +2 Guard for this strike.",
+        "timing": "Reaction \u00b7 incoming strike before damage"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-007",
+      "name": "Parking Validation Stub",
+      "type": "Reaction Item",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "60648aefc41cdb605f3d9abf73be9952fdbeb3f1f90755e33ef3dc32f45a6d75",
+      "currentRules": "In the Reaction window: if you have 2 or fewer cards in hand, draw 1 card; then gain 1 Barrier.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-RIT-CORE-007",
+        "name": "Parking Validation Stub",
+        "file": "redesign/full-library/art/ddb-rit-core-007__art-v2.png",
+        "rawSha256": "6d4ad8298099dd837f60df8def053675df389aa97f5aa229343dd2cfdcc41b36",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Prop-only garage, perforated stub, guard panel and chute form a coherent folded-paper assembly; no anatomical issue or unwanted person."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Teal/navy/ivory/rust geometry with brass fasteners stays within layered paper material; shield mark is a physical simple cutout, no text/UI."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Both actual backgrounds show clear air around roof, stub notch and chute exit; dark interior is bounded by real walls, not background residue."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Roof, projecting ticket, guard panel, chute and falling sheet complete with margins."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Ivory stub and dark garage/chute surfaces remain readable in both themes through edge/contact shadows."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-007__art-v2--6d4ad8298099-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "A validation stub as a low-hand safety net fits the audit joke. The ability and program grant a card and Barrier in the strike window. They contain no incoming-discard check.",
+      "playChoicesAndCounterplay": "Save it for a lean hand and a strike the Barrier can soften. Direct damage bypasses the Barrier, and a heavy strike can still get through.",
+      "funAssessment": "A compact comeback play. The discard timing label currently sends players looking for the wrong window.",
+      "proposedReplacement": {
+        "rules": "In the Reaction window against an incoming strike: if you have 2 or fewer other cards in hand as you play this, draw 1 card and gain 1 Barrier.",
+        "timing": "Reaction \u00b7 incoming strike before damage"
+      },
+      "verificationNeeded": "Confirm the declaration hand-size check excludes the stub and that its Barrier can absorb damage from the incoming strike.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-008",
+      "name": "Pocket-Sand Receipt",
+      "type": "Reaction Item",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "ffcf3998ee18317a9b30838f37e407bd3533fd20e0a5d5eb250384895e6dc922",
+      "currentRules": "In the Reaction window: if the Attack is High, this strike gets +1 Guard; then you may destroy up to 1 Junk from your hand.",
+      "currentCost": 3,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-RIT-CORE-008",
+        "name": "Pocket-Sand Receipt",
+        "file": "redesign/full-library/art/ddb-rit-core-008__art-v2.png",
+        "rawSha256": "d8e9c57e59d7171042827a8195ca67a0852b2ce4a656355076c9462745ae31fb",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Native flick-hand detail resolves two extended fingers, two curled fingers and opposed thumb with continuous neutral wrist; other hand plausibly hidden behind torso. Adult stance coherent."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Direct old002/007 comparison preserves angular face/jaw, swept layered hair, white/iris eyes, broad adult physique and faceted rust gi/navy pants."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Actual air between receipt scraps, arm and tray stays clear on both backgrounds; only tight paper edge softness."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Complete full Bob, hand, shoes, airborne receipts and small two-sheet tray; no edge crop."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Muted rust/navy/ivory/teal relief reads on both themes without stage, smoke or lettering."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-008__art-v2--d8e9c57e59d7-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Throwing something away while keeping the receipt is a good deck-thinning joke. The High gate and +1 Guard agree with the program, which marks the hand Junk removal as optional.",
+      "playChoicesAndCounterplay": "Spend it to shave a point off a High strike, thin a Junk, or do both. Mid and Low bypass the window, and no Junk in hand leaves only Guard.",
+      "funAssessment": "Two small benefits make the narrow trigger worth watching. The optional choice belongs before damage.",
+      "verificationNeeded": "Check that the shared pre-strike Junk picker allows zero or one card, and that declining still grants Guard.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-009",
+      "name": "Pop-Up Safety Seminar",
+      "type": "Reaction Item",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "be5646108abbba3d7db50c16b09f385b7ce9f654018db029f8618f27b2280de7",
+      "currentRules": "In the Reaction window: if the Attack is a Kick, this strike gets +2 Guard; then draw 1 card.",
+      "currentCost": 3,
+      "currentZone": "\u2014",
+      "currentArtwork": null,
+      "verdict": "clarify",
+      "reason": "Guard and a card read as protection and seminar notes. Both effect records check the Kick tag. The timing field additionally requires a Defense declaration that the effect records never test.",
+      "playChoicesAndCounterplay": "Spend it on a Kick that +2 Guard can blunt, or use it to make a weak Kick replace the item. A non-Kick strike bypasses it.",
+      "funAssessment": "An easy matchup read with an immediate payoff. Requiring a Defense would take away much of its appeal as a one-use answer.",
+      "proposedReplacement": {
+        "rules": "In the Reaction window against a Kick: gain +2 Guard for this strike, then draw 1 card.",
+        "timing": "Reaction \u00b7 incoming Kick before damage"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-010",
+      "name": "Temporary Tattoo Pass",
+      "type": "Reaction Item",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4d45645267f64e5f686ab0e0e2ea7fbcbab7468f78dd31648b989f2b931b7a3c",
+      "currentRules": "In the Reaction window: if you have half your maximum HP or less, gain 1 Rush Order; then this strike gets +1 Guard.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-RIT-CORE-010",
+        "name": "Temporary Tattoo Pass",
+        "file": "redesign/full-library/art/ddb-rit-core-010__art-v2.png",
+        "rawSha256": "80c4db01d1be17475bbea4f02228a4aa2efd528ee913174f26c89608a09c9092",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-03/results.json",
+          "findings": {
+            "anatomy": {
+              "result": "pass",
+              "finding": "Alice's sheet-peel pinch and supporting palm attach through natural wrists; hidden fingers plausibly occluded by backing. Bob compact fist and forearm connect naturally."
+            },
+            "cast": {
+              "result": "pass",
+              "finding": "Bob retains old002/007 angular cheek/jaw, swept paper hair, adult broad shoulders/forearm and faceted rust folds. Alice old001 puff/white-iris eyes/warm skin/ivory-teal costume remains, with an alert expression."
+            },
+            "alpha": {
+              "result": "pass",
+              "finding": "Clear air around peeling pass, backing, paper strike and sleeve wedges on light/dark; no cloudy halo."
+            },
+            "framing": {
+              "result": "pass",
+              "finding": "Intentional waist-up illustration; both heads, hair, hands, pass/backing and paper strike complete with outer margins."
+            },
+            "theme": {
+              "result": "pass",
+              "finding": "Matte rust/teal/navy/ivory paper material and local overlap shadows stay readable on both themes."
+            }
+          },
+          "proof": "redesign/art-production/reviews/new-cards-03/proofs/ddb-rit-core-010__art-v2--80c4db01d1be-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Temporary confidence fits the small brace and delayed Rush Order. The half-HP ability maps to the program's exact doubled-current-HP comparison.",
+      "playChoicesAndCounterplay": "Hold it until the health gate is live and +1 Guard can help you survive. An opponent can strip Rush Order before Initiate or deal enough damage to strand the draw.",
+      "funAssessment": "The survival payoff and next-turn payoff pull in the same direction. A 25 HP fighter qualifies at 12 HP or below.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-011",
+      "name": "Witness Statement in Crayon",
+      "type": "Reaction Item",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "1cbdee768f2a350b0f3c3b1564e321faf79a9ec3189d75ac129b5620a6121776",
+      "currentRules": "In the Reaction window: this strike gets +1 Guard; then give the opponent 1 Denied.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": null,
+      "verdict": "clarify",
+      "reason": "The crayon objection lands as a small brace and a Focus nuisance. The unconditional ability and program contain neither a second-Attack gate nor priority over other Reactions.",
+      "playChoicesAndCounterplay": "Spend it where one Guard matters or where the attacker still needs printed Focus. The attacker can use a smaller printed gain to clear Denied or rely on bonus Focus.",
+      "funAssessment": "The modest defensive and economic payoffs make it worth choosing a window instead of firing at the first opportunity.",
+      "proposedReplacement": {
+        "rules": "In the Reaction window against an incoming strike: gain +1 Guard for this strike, then give the attacker 1 Denied.",
+        "timing": "Reaction \u00b7 incoming strike before damage"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-RIT-CORE-012",
+      "name": "X-Ray Paper",
+      "type": "Reaction Item",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "009f75d408eb1b1379a0a9a55c5ce0e2c4d13af2be386440dace66f1f710aa0e",
+      "currentRules": "In the Reaction window: if the opponent has an equipped Weapon, this strike gets +3 Guard.",
+      "currentCost": 3,
+      "currentZone": "\u2014",
+      "currentArtwork": null,
+      "verdict": "clarify",
+      "reason": "The X-ray gag supports a strong answer to armed attackers. Both effect records check for any equipped Weapon, while the timing field implies that the Weapon must contribute to the strike.",
+      "playChoicesAndCounterplay": "Save it for an armed attack where +3 Guard can swing the result. Attacking before equipping a Weapon bypasses the gate.",
+      "funAssessment": "A chunky one-use answer with a visible prerequisite. The opponent can see when they've enabled it.",
+      "proposedReplacement": {
+        "rules": "In the Reaction window against an incoming strike: if the attacker has an equipped Weapon, gain +3 Guard for this strike.",
+        "timing": "Reaction \u00b7 incoming strike before damage"
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-001",
+      "name": "Burn After Reading",
+      "type": "Reaction Item",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "586e806ac330581226f647cd2e8680cfd71438ddd14d44744c6b6f3f5e74a9ec",
+      "currentRules": "In the Reaction window: give the opponent 1 Scorch; then this strike gets +1 Guard.",
+      "currentCost": 3,
+      "currentZone": "\u2014",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "The hot document earns its Scorch. Both effect records apply it to the attacker before granting the defender +1 Guard.",
+      "playChoicesAndCounterplay": "Use it to save a point now, refresh a Scorch timer, or melt the attacker's Laminate. Cleansing Scorch before Honor can cut short the payoff.",
+      "funAssessment": "Good immediate feedback with a delayed sting. Removing Laminate can also help the attacker, giving the burn a real timing wrinkle.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-002",
+      "name": "Rubber Stamp of Refusal",
+      "type": "Reaction Item",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0dee28f4876b97ad589173798e547d77adda3b529df103ae96b08f07b2abda3e",
+      "currentRules": "In the Reaction window: give the opponent 1 Denied; then give the opponent 1 Paper Cut.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Denied and Paper Cut make a coherent rejection-stamp pair. The ability and program apply both to the attacker, with no Guard or direct damage in the Reaction itself.",
+      "playChoicesAndCounterplay": "Use it early enough to tax another Attack or a printed Focus gain. The attacker can stop attacking, use bonus Focus, cleanse, or let the tokens expire.",
+      "funAssessment": "Makes the attacker reconsider how far to extend the turn. It offers little emergency value against the strike already coming in.",
+      "verificationNeeded": "Check that Paper Cut applied during the reaction does not charge the Attack-card play that has already occurred.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-RIT-PPR-003",
+      "name": "Unfiled Appeal",
+      "type": "Reaction Item",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "f7d158087092429b7eec68999f96de40866f80b84d949c2fa97210c8172f0c48",
+      "currentRules": "In the Reaction window: if you have 2 or fewer cards in hand, gain 2 Focus; then this strike gets +1 Guard.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": null,
+      "verdict": "clarify",
+      "reason": "The late appeal fits a low-hand recovery card. Both effect records check hand size and grant Focus plus strike Guard. Neither requires a forced discard.",
+      "playChoicesAndCounterplay": "Keep it for a lean hand and a strike where +1 Guard matters. An opponent can attack while your hand is fuller or use damage that bypasses Guard.",
+      "funAssessment": "The economic rebate gives the small brace a purpose if the Focus is available to spend.",
+      "proposedReplacement": {
+        "rules": "In the Reaction window against an incoming strike: if you have 2 or fewer other cards in hand as you play this, gain 2 Focus and gain +1 Guard for this strike.",
+        "timing": "Reaction \u00b7 incoming strike before damage"
+      },
+      "verificationNeeded": "Confirm the hand snapshot excludes the item and trace whether out-of-turn bonus Focus is spendable before the next Focus reset.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-001",
+      "name": "Bad Habit",
+      "type": "Junk",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "ab2dbe16e783f1c728816b865bbada3b93410e1ee22bf050a7d96a38a979836c",
+      "currentRules": "No Technique effect. Printed Focus 0. Core rule: once during your Yell each turn, you may discard 1 Bad Habit from hand to gain 1 Focus.",
+      "currentCost": null,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-STA-CORE-001",
+        "name": "Bad Habit",
+        "file": "redesign/starters/art/ddb-sta-core-001__art-v2.png",
+        "rawSha256": "5121b20f6b7a2e13207d1387f2c0d4508255ab1c45565ab13dc61a6c07372325",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Crumpled paper has crisp facets, thick folded edges and restrained ochre stamps; faceted pencil and rust pocket remain tactile.",
+            "alpha": "No cloudy exterior on either composite; individual shadows follow physical paper/pencil shapes.",
+            "framing": "All crumpled sheets, pencil ends and pocket remain complete."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/47-DDB-STA-CORE-001.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The mandatory mistake works as starter Junk. Empty abilities and program match the absence of a Technique effect. The single discard for Focus is explicitly a core Yell action.",
+      "playChoicesAndCounterplay": "Convert one copy for buying power or keep it for a discard cost or permanent thinning. Extra copies still clog the hand.",
+      "funAssessment": "The deck-building tax is apparent, and the core action gives the first copy each turn a real decision.",
+      "verificationNeeded": "Verify the core Yell action enforces one conversion per turn across all copies and ordinary discards give zero Focus.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-002",
+      "name": "Basic Body Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "cb583bb562e4d0256195da2393908aea4590943c8d36161576c0290b2e977447",
+      "currentRules": "On Hit: your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+      "currentCost": null,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-STA-CORE-002",
+        "name": "Basic Body Kick",
+        "file": "redesign/starters/art/ddb-sta-core-002__art-v2.png",
+        "rawSha256": "23052cafcdd4aa9b940b0870d5ce0e5755bef2c04edfb6a4d30a81f67420cde3",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The body kick creates a straightforward opening. The program grants the next Attack's first strike +1 Power this turn and preserves the starter's shared once-per-turn limit.",
+      "playChoicesAndCounterplay": "Lead with it when another Attack is ready. A full Mid Block shuts off the setup, and a later Defense can still stop the payoff.",
+      "funAssessment": "A clean first sequencing lesson with a clear failure point.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-003",
+      "name": "Basic Jab",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "5988fb39ac92697b618388f4ec835bcb78db4f7cbf9e3d78d3b2442073adcda5",
+      "currentRules": "On Hit: draw 1 card. Once per turn.",
+      "currentCost": null,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-STA-CORE-003",
+        "name": "Basic Jab",
+        "file": "redesign/starters/art/ddb-sta-core-003__art-v2.png",
+        "rawSha256": "8e17c1765b4f36757afb29af47abc8e76db843f44bffca8a7862097659c06995",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice jab fist, guard palm and adult stance have continuous joints and credible digits.",
+            "styleAndCast": "Alice iris-white eyes/hair and correct dummy face preserved; angular gi/material remain consistent.",
+            "alpha": "Both composites clear around flying sheet and open drawer.",
+            "framing": "Whole actor, hands, sheet, arrow and dummy stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/39-DDB-STA-CORE-003.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A probing jab that finds the next option fits the flavor. Both effect records award one card on an actual Hit, once per turn across copies.",
+      "playChoicesAndCounterplay": "Probe when High looks open, or boost the jab first. A small High Guard or a Barrier that absorbs all damage denies the draw.",
+      "funAssessment": "Low damage makes the extra card feel earned and gives a defender a reason to contest a tiny strike.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-004",
+      "name": "Basic Shin Kick",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "9c0642904d54d483cd3d31346daf08a2d43eff35c559c9d87724b79e16024f1a",
+      "currentRules": "On Hit: give the opponent 1 Crumpled. Once per turn.",
+      "currentCost": null,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-STA-CORE-004",
+        "name": "Basic Shin Kick",
+        "file": "redesign/starters/art/ddb-sta-core-004__art-v2.png",
+        "rawSha256": "87795d560a2db83a3bb9c13835f1a59454436296c32250dc77dcf87c84c60c6d",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice kick and two guard hands connect naturally; anonymous form has intentionally simplified mitten hands and connected paper limbs.",
+            "styleAndCast": "Adult Alice and blank-faced anonymous form match approved identity construction.",
+            "alpha": "Actual light/dark air clear between figures and paper reaction strips.",
+            "framing": "Complete actors, shoes, mittens and physical shin padding."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/40-DDB-STA-CORE-004.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A shin kick leaving the opponent buckled fits Crumpled. The program applies one stack on Hit with the printed starter limit. The flavor's shorter stride adds no Speed effect.",
+      "playChoicesAndCounterplay": "Use it before a stronger follow-up. The opponent can Block the kick, cleanse Crumpled, or use protection to keep the follow-up from dealing HP damage.",
+      "funAssessment": "An accessible setup that teaches why a strike must deal damage to spend Crumpled.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-005",
+      "name": "Breathing Drill",
+      "type": "Kata",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "28cada1aaafc17b80d74d2afd8804c681c0974bfb1de8768e78dea34bfc2d0cc",
+      "currentRules": "As you play this: heal 1 HP; then your next Attack this turn gets +1 Power on its first strike. Once per turn.",
+      "currentCost": null,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-STA-CORE-005",
+        "name": "Breathing Drill",
+        "file": "redesign/starters/art/ddb-sta-core-005__art-v2.png",
+        "rawSha256": "50a0b0b3a2b1af19b0d5a55e2809b902dd824948a7856c6dc49ac58b69d33012",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Two connected arms grip bellows; both knees and legs form a coherent stance; mitten hands match anonymous form.",
+            "styleAndCast": "Blank oval face, angular gi, pleated bellows and small physical bandage retain cast and paper depth.",
+            "alpha": "Clear background around single breath strip and limb gaps; small foot shadow only.",
+            "framing": "Whole form, bellows, bandage and breath strip fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/48-DDB-STA-CORE-005.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A breath steadies the fighter and prepares the next strike. The program matches the heal, first-strike Power boost, and shared starter limit.",
+      "playChoicesAndCounterplay": "Get both benefits when injured with an Attack ready. At full HP, decide whether the Power alone is enough. The defender can still cover the follow-up zone.",
+      "funAssessment": "Two small effects give the drill a useful timing decision without making it hard to read.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-006",
+      "name": "Center Guard",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "984d21d435e55b5cab4e8526f44236f49ecbb52a366e2501e69ae9eee4d635de",
+      "currentRules": "On Block: gain 1 Barrier. Once per turn.",
+      "currentCost": null,
+      "currentZone": "Mid",
+      "currentArtwork": {
+        "catalogId": "DDB-STA-CORE-006",
+        "name": "Center Guard",
+        "file": "redesign/starters/art/ddb-sta-core-006__art-v3.png",
+        "rawSha256": "16936bc163ea37041a4e7b6ee6269c5e7f56b4a47fd229d01bfaeaac2e690399",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "A good center guard leaving protection in reserve fits. The program awards Barrier after a full Block and keeps the printed limit.",
+      "playChoicesAndCounterplay": "Use it where the Mid strike can be fully stopped. A different zone or enough damage to get through denies the reserve, and direct damage can bypass it afterward.",
+      "funAssessment": "The token makes a clean Block feel productive and gives a visible payoff to good defense.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-007",
+      "name": "Cover Up",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4f0696a43fe9a8a8c84a3125012990f558ed3d346e61e85a9b93247864555952",
+      "currentRules": "As you play this: choose one: this strike gets +1 Guard; or draw 1 card. Once per turn.",
+      "currentCost": null,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-STA-CORE-007",
+        "name": "Cover Up",
+        "file": "redesign/starters/art/ddb-sta-core-007__art-v2.png",
+        "rawSha256": "510786ecb2ab0b12e793d29ff4a8f7250fdc3c010082bd52e2ea0d6f91e73bfb",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The cautious cover fits a choice between extra protection and a fresh card. Both options appear at Defense declaration in the program and share the printed limit.",
+      "playChoicesAndCounterplay": "Choose +1 Guard when it changes the damage result, or take the card if base Guard is enough. The attacker can pressure the decision with a more dangerous strike.",
+      "funAssessment": "The options make an Any-zone starter flexible without making the choice automatic.",
+      "verificationNeeded": "Verify declaration presents both options and Defense Practice never opens the choice.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-008",
+      "name": "Footwork Drill",
+      "type": "Kata",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "66196a7350232a9d7aea1f45ddf0ed4a6f48feb10a45abeaaf270ad7958a1bfb",
+      "currentRules": "As you play this: gain 1 Rush Order. Once per turn.",
+      "currentCost": null,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-STA-CORE-008",
+        "name": "Footwork Drill",
+        "file": "redesign/starters/art/ddb-sta-core-008__art-v3.png",
+        "rawSha256": "ae26fb774d428bf50cc1a87e43ee575ec4e6c3a2d3505bd069c1f3b6db53bb4c",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Footwork earns a head start through the shared Rush Order token. The program and print agree on one application per turn across copies.",
+      "playChoicesAndCounterplay": "Use it when the next Initiate draw matters. Rush Order removal can cancel an unused draw, and refreshing a used token cannot buy another.",
+      "funAssessment": "A simple trainer for delayed value. The reward is easy to miss unless the pending draw is visible.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-009",
+      "name": "High Guard",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7aab338b84ef19865890b08d2060af47ad750442c5bfe3ac1eaf5d9332cfd89b",
+      "currentRules": "On Block: deal 1 direct damage to the opponent. Once per turn.",
+      "currentCost": null,
+      "currentZone": "High",
+      "currentArtwork": {
+        "catalogId": "DDB-STA-CORE-009",
+        "name": "High Guard",
+        "file": "redesign/starters/art/ddb-sta-core-009__art-v3.png",
+        "rawSha256": "da7c09a77c7d265fa9a94b89d0c7d4bc7712a4e02b0d6fff91ea49896084cf73",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "The folder-top reply reads as a quick counter. The program's direct HP loss matches the printed damage on a full High Block, with the original limit.",
+      "playChoicesAndCounterplay": "Save it for a High strike you can fully stop. An attacker can choose another zone or push through one point of HP damage to avoid the counter.",
+      "funAssessment": "A one-point retort is satisfying and easy to track. It gives the three starter guards distinct jobs.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-010",
+      "name": "Low Guard",
+      "type": "Defense",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7ba275991991759f731d39a77d444f8182036815caac83b96eb8b43d6c4cee7b",
+      "currentRules": "On Block: discard 1 card if able; then draw 1 card. Once per round.",
+      "currentCost": null,
+      "currentZone": "Low",
+      "currentArtwork": {
+        "catalogId": "DDB-STA-CORE-010",
+        "name": "Low Guard",
+        "file": "redesign/starters/art/ddb-sta-core-010__art-v3.png",
+        "rawSha256": "b34477fd543aaf012c2f6a048ebd666c3fc02b062fd276da9cb79a2406984aab",
+        "status": "pending-independent-review"
+      },
+      "verdict": "retain",
+      "reason": "Checking the next form fits cycling. The program specifies a controller-chosen discard if able, followed by the draw even with an empty hand, once per round.",
+      "playChoicesAndCounterplay": "Block Low to trade an unwanted card, or draw outright if the hand is empty. The attacker can change zones or push damage through.",
+      "funAssessment": "Discarding before seeing the draw makes the cycle a real choice.",
+      "verificationNeeded": "Exercise the frozen starter's shared post-Block discard selection with both a nonempty and an empty hand.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-STA-CORE-011",
+      "name": "Wild Swing",
+      "type": "Attack",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "88979b4deb905ef705e51fd0ad2a8d4ae604859e20564b4949c87a2b77bf6a92",
+      "currentRules": "As you play this: choose one: gain 1 Focus; or this strike gets +1 Power. Once per turn.",
+      "currentCost": null,
+      "currentZone": "Any",
+      "currentArtwork": {
+        "catalogId": "DDB-STA-CORE-011",
+        "name": "Wild Swing",
+        "file": "redesign/starters/art/ddb-sta-core-011__art-v3.png",
+        "rawSha256": "30653b837eed68c6b6f70e168b52f536024c6509b5f0ec8e58a6968a6a2b843a",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-03.json",
+          "findings": {
+            "anatomy": "Alice scroll grip and palm-up coin hand attach naturally; plausible thumb/finger lengths and adult stance.",
+            "styleAndCast": "Alice face/iris eyes, angular gi and correct dummy face retained.",
+            "alpha": "Actual light/dark air around scroll curl and palm is clean.",
+            "framing": "Whole actor, coin, scroll and dummy stand."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-03/41-DDB-STA-CORE-011.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The improvised swing earns a flexible zone and a simple trade. The declaration program presents bonus Focus or strike Power, once per turn across copies.",
+      "playChoicesAndCounterplay": "Choose a zone the defender may be weak in, then decide whether a harder strike or better buying turn matters. Matching defense or Barrier can still cover the swing.",
+      "funAssessment": "Two short decisions give a low-Power starter room for skill.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-001",
+      "name": "Desktop Guillotine",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "f1c0c8ae0e4bbfa306dcc34ccf6a400b2403bed4c66e1fd29c6fed0918a9675e",
+      "currentRules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Paper Cut. When your Attack Hits: if the Attack is High, give the opponent 1 Crumpled.",
+      "currentCost": 7,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-001",
+        "name": "Desktop Guillotine",
+        "file": "redesign/weapons/art/ddb-wpn-core-001__art-v2.png",
+        "rawSha256": "29af3f5fd00961a58f4e2a61776d2caffd9a267b3bdcbbac63afe6ccc6852e89",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Anonymous paper hands connect to cuffed forearms; blade grip and bracing hand are plausible with intentional wrapped/occluded mitten digits.",
+            "styleAndCast": "Guillotine uses faceted card planes, rust handle and teal output tray, with local overlap shadows.",
+            "alpha": "Exterior and blade gap are clear on both actual composites; no diffuse backdrop.",
+            "framing": "Full guillotine blade, feet and tray are visible; detached forearm entries are intentional equipment-vignette framing."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/49-DDB-WPN-CORE-001.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "An industrial paper cutter earns the Paper Cut and the High crease. The passive contribution and two Hit riders match print, with a distinct Durability price.",
+      "playChoicesAndCounterplay": "Use High to open a Crumpled follow-up, or take a safer zone to land Paper Cut. Full Blocks prevent both riders, and the opponent can pause attacks or cleanse Paper Cut.",
+      "funAssessment": "High Hits make the two-handed purchase feel special. Two status tokens are justified by the setup.",
+      "balanceHypothesis": "Check whether Industrial wear meaningfully limits repeated Paper Cut across seeded matches at the Durability price.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-002",
+      "name": "Telescoping Presentation Pointer",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "881b5ad14070647662086d04b22eba26ff6584c7dfc9122aa7b15d4bf89f2d47",
+      "currentRules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Denied; then your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 6,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-002",
+        "name": "Telescoping Presentation Pointer",
+        "file": "redesign/weapons/art/ddb-wpn-core-002__art-v2.png",
+        "rawSha256": "f0741080c8a208fbf14df7a30eb634d9a11fd7d043ac16d9c80e8cf58a296b61",
+        "status": "hold",
+        "review": {
+          "status": "hold",
+          "report": "redesign/art-production/reviews/batch-04.json",
+          "findings": {
+            "anatomy": "Two-handed long grip and both forearms connect to anonymous form; stance and wrists are coherent.",
+            "styleAndCast": "Blank oval form, angular gi, brass shaft and folded practice sheet preserve approved construction.",
+            "alpha": "HOLD: native actual composites show a small soft white blob protruding outside the upper cylinder edge immediately behind the blue practice sheet.",
+            "framing": "Full pointer tip, sheet, arrow, waiting red form and actor fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-04/50-DDB-WPN-CORE-002.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The pointed final slide fits High pressure. Both records place Denied and the next-Attack boost behind an actual High Hit, alongside the printed lasting Power.",
+      "playChoicesAndCounterplay": "Get a High Hit while another Attack is ready. Blocking High shuts down both riders. The defender can also clear Denied on a small printed gain.",
+      "funAssessment": "The pointer gives a recognizable High-first plan. The two-Hand cost makes committing to it consequential.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-003",
+      "name": "Thumbtack Dispenser",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0b241b1dac26046fb590bc56a6961efbac4b2d404c2040286808e249906f25a5",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is High, give the opponent 1 Stapled, recording High.",
+      "currentCost": 6,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-003",
+        "name": "Thumbtack Dispenser",
+        "file": "redesign/weapons/art/ddb-wpn-core-003__art-v2.png",
+        "rawSha256": "155671fc74b469290a3fa187cce7bfcfbdb61c36a4e79a42eb051f61b3dd294e",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Dispenser has faceted teal planes, thick paper target tabs and restrained brass tacks; trajectory is a bounded paper strip.",
+            "alpha": "Clear exterior and open lever/target gaps on both composites; shadows remain close to props.",
+            "framing": "Entire dispenser, raised lever, pinned target and open drawer fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/01-DDB-WPN-CORE-003.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Pinning the agenda at forehead height maps neatly to a High Hit recording High. The program carries the fixed zone payload as well as the lasting bonus.",
+      "playChoicesAndCounterplay": "Land High to pressure the next opposing declaration. The opponent can make a legal High Attack, discard a card for another legal zone, or defer attacking.",
+      "funAssessment": "Clear physical comedy and a zone-control answer that leaves the opponent options.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-004",
+      "name": "Proofreader's Ruler",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a8149f6cea6cb89c606758902a43abf7670c816018a211e879e2a558bd898486",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Denied.",
+      "currentCost": 6,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-004",
+        "name": "Proofreader's Ruler",
+        "file": "redesign/weapons/art/ddb-wpn-core-004__art-v2.png",
+        "rawSha256": "7d113298bf9e771bad8c0cfd93e76fdaf728256de3d340c1cf5f8edc24e62a49",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; padded glove is standalone equipment.",
+            "styleAndCast": "Tactile trays/ruler/glove directly match approved material reference; translucent ruler is bounded to the physical prop.",
+            "alpha": "Clean exterior and tray openings; no cloud or stage.",
+            "framing": "Complete ruler, both trays and glove are visible."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/02-DDB-WPN-CORE-004.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The ruler makes an error costly with a Mid Hit and Denied. The stat contribution, zone gate, status, and target agree across print and program.",
+      "playChoicesAndCounterplay": "Aim Mid when the opponent's next printed Focus matters. They can defend Mid, clear Denied with a lower-value printed gain, or lean on bonus Focus.",
+      "funAssessment": "A readable one-Hand economy disruptor. The single-stack cap keeps repeated Mid Hits from piling up the same tax.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-005",
+      "name": "Binder-Ring Knuckles",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a15cec6bde54cda91e3bf0ca9b102c69cd3d9480e078db0de9afc2508a9efb4b",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, draw 1 card. Once per turn.",
+      "currentCost": 6,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-005",
+        "name": "Binder-Ring Knuckles",
+        "file": "redesign/weapons/art/ddb-wpn-core-005__art-v2.png",
+        "rawSha256": "2f1fa6e4e21e7621250d6b2c510bc6bfd3679ca3046e9ea634809b461d03932b",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Faceted anonymous-paper fist is continuous with forearm; thumb opposes folded knuckles and ring grip remains plausible.",
+            "styleAndCast": "Ivory paper hand, brass rings and rust folder retain angular card construction; no cast face present.",
+            "alpha": "Clear ring/arm gaps and clean exterior on both backgrounds; local shadows only.",
+            "framing": "Intentional sleeve entry at left; fist, three rings, folder, tray and small stack are complete."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/03-DDB-WPN-CORE-005.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Binder-ring knuckles make the opening Hit print another copy. The program tests the first Attack, then awards one card on Hit under the printed limit. The Punch tag does not gate the rider.",
+      "playChoicesAndCounterplay": "Lead with the Attack most likely to connect. A Block on the opener switches off the draw for the rest of that turn.",
+      "funAssessment": "A sharp, visible opener decision with a fair way to stop the reward.",
+      "balanceHypothesis": "Measure opener-Hit rate with the Weapon's own +1 Power to see how often this becomes an effectively routine extra card.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-006",
+      "name": "Chipped Coffee Mug",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "506acbad858c05f8c667eb9f1d297adefa7ecff0fc2c3a26e52df9929bfe6d9a",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Scorch.",
+      "currentCost": 7,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-006",
+        "name": "Chipped Coffee Mug",
+        "file": "redesign/weapons/art/ddb-wpn-core-006__art-v2.png",
+        "rawSha256": "f14d5edced4f3ef0802a40c9d1a09951ef2782174e8d8e6a854c93533664ec3f",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Thick curled paper mug/chip and layered teal/rust padded target use restrained tactile materials.",
+            "alpha": "Mug handle opening exposes each real background; exterior remains clear.",
+            "framing": "Full mug, chip, pad feet and functional tray fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/04-DDB-WPN-CORE-006.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Hot coffee is a convincing Scorch source. The program matches the one-Hand Power bonus and applies Scorch only on a Mid Hit.",
+      "playChoicesAndCounterplay": "Push Mid to start or refresh the burn. Mid defense can deny the application, and cleansing before Honor can prevent the ticks.",
+      "funAssessment": "The delayed sting suits the joke. Repeated Mid pressure becomes predictable in a way the defender can exploit.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-007",
+      "name": "Badge-Reel Flail",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "86abc02b99e2860299e554e9e59d464a1eca8c9a918a7d4da23225abab3f05c3",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: your next Attack this turn gets +2 Power on its first strike.",
+      "currentCost": 7,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-007",
+        "name": "Badge-Reel Flail",
+        "file": "redesign/weapons/art/ddb-wpn-core-007__art-v2.png",
+        "rawSha256": "e2e6ff02acc576d2fcaed7f668cc8a98b0c0907ebe975a6d5a3b8d5f9474765a",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Badge reel, curved cord, physical translucent sleeve, envelope and trays have believable layered thickness.",
+            "alpha": "No haze outside badge or cord; transparency is confined to physical sleeve and shadows are localized.",
+            "framing": "Complete reel clip, cord, badge, envelope and both empty trays fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/05-DDB-WPN-CORE-007.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The retracting reel fits an opening +2 Power boost. Print and abilities say start of Yell while the program subscribes to onInitiate. Correctness depends on a shared phase dispatch that fires this event after Initiate equipment handling and at the Yell boundary. The compiler maps startOfYell to onInitiate. Core emits it for equipped items while passing from Initiate to Yell, before the next Attack can be declared.",
+      "playChoicesAndCounterplay": "Make the opening Attack count before the bonus expires. The opponent can save protection for that first strike.",
+      "funAssessment": "A simple opener with satisfying snap. Missing the boost on the equip turn would make the card feel unreliable.",
+      "verificationNeeded": "Trace the shared start-of-Yell dispatch on a turn when the Flail is equipped and on a turn when it was already equipped.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted; shared trigger and selection source reviewed",
+        "sourceEvidence": "The compiler maps startOfYell to onInitiate. Core emits it for equipped items while passing from Initiate to Yell, before the next Attack can be declared."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-008",
+      "name": "Folding Desk Scissors",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "f316cdf992daeef65b3396f47f303a0e31188cade346c91b5ac4ee9091dd4165",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, you may destroy up to 1 Junk from your hand.",
+      "currentCost": 7,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-008",
+        "name": "Folding Desk Scissors",
+        "file": "redesign/weapons/art/ddb-wpn-core-008__art-v2.png",
+        "rawSha256": "52454dba632af8b1e3c4d1eed868bacb0a37bd9ffc372da71f42532ae4843678",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Scissor handles/blades, crumpled gray form and rust check sheets retain cut-card thickness and restrained texture.",
+            "alpha": "Handle apertures and open blade gap expose each background; exterior is clean.",
+            "framing": "All scissor tips, handles, wastebasket and both physical forms fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/06-DDB-WPN-CORE-008.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Precision scissors earn permanent Junk trimming. The program matches the opening Hit and optional hand removal, but needs a shared post-Hit selection that can offer zero or one Junk, resolve the chosen removal, and resume combat. The native program admits the optional hand-Junk selector. Shared post-Hit choice handling yields the pending decision and resumes the queued effect.",
+      "playChoicesAndCounterplay": "Lead with a likely Hit while Junk is still in hand, or save that Junk for Focus or another cost. Blocking the opener prevents thinning.",
+      "funAssessment": "Progressively cleaning up the deck feels good. Interrupting every opening Hit with an empty or forced picker would wear out the joke.",
+      "verificationNeeded": "Verify decline and selection paths, including an empty eligible hand and a Hit on a repeated strike of the first Attack.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted; shared trigger and selection source reviewed",
+        "sourceEvidence": "The native program admits the optional hand-Junk selector. Shared post-Hit choice handling yields the pending decision and resumes the queued effect."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-009",
+      "name": "Queue-Belt Chain",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "667553bc7ed0bf979d2f71bd4a0b98011480f7ea2a1b90050c0e41aec097fd00",
+      "currentRules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Stapled, recording this strike's zone.",
+      "currentCost": 6,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-009",
+        "name": "Queue-Belt Chain",
+        "file": "redesign/weapons/art/ddb-wpn-core-009__art-v3.png",
+        "rawSha256": "650c13302b9979f87b2a90a5c5e8788ac59df2e12ec4d159272d2f6d01931ee7",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Queue ribbon follows a continuous woven-card curve around physical pads and posts; faceted muted materials.",
+            "alpha": "Clean exterior and belt gaps; localized shadows beneath posts and pads.",
+            "framing": "Native detail confirms the very close left post base retains its complete circular rim; all remaining props fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/07-DDB-WPN-CORE-009.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Queue belts controlling the next lane fit the setting. The program explicitly takes the strike zone from the event and applies Stapled on Hit, alongside the stated lasting Power.",
+      "playChoicesAndCounterplay": "Strike in a lane the opponent is less likely to use. They can declare a legal Attack there, discard a card, or wait for expiry.",
+      "funAssessment": "Turning your own zone choice into the opponent's next problem is a strong two-Hand hook.",
+      "verificationNeeded": "Check an Any-zone Attack records its resolved strike zone and establish which zone remains when Stapled is applied again at its cap.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-010",
+      "name": "Rubber Mallet of Calibration",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0dc23c2bdf31253bf3722ab371cce27dabe7702af517d21052406feff31c5921",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Mid, give the opponent 1 Crumpled.",
+      "currentCost": 6,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-010",
+        "name": "Rubber Mallet of Calibration",
+        "file": "redesign/weapons/art/ddb-wpn-core-010__art-v2.png",
+        "rawSha256": "cc940c5ff461d61571fa6da8c7914ded392c79be1131a88e7f37ebf38bb8e87d",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Paper target dents inward at mallet contact; head, wrapped grip and layered card stand preserve tactile depth.",
+            "alpha": "Clear exterior on light/dark, including under mallet; no pale haze around dent.",
+            "framing": "Full target, mallet, stand legs and small feed tray fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/08-DDB-WPN-CORE-010.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A calibration tap that leaves a crease fits Crumpled. Both effect records apply it only on a Mid Hit. The effects leave Guard and Armor intact.",
+      "playChoicesAndCounterplay": "Use Mid to prime a follow-up. An opponent can Block the setup, cleanse the crease, or stop the follow-up from dealing HP damage.",
+      "funAssessment": "A clear setup loop. The same Mid lane telegraphs how to stop repeated applications.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-011",
+      "name": "Collapsible Queue Pole",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a31507df9dd68b3beee8b0314cf544596c05f83406627249d5e1b3b9f06286fe",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Stapled, draw 1 card. Once per turn.",
+      "currentCost": 6,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-011",
+        "name": "Collapsible Queue Pole",
+        "file": "redesign/weapons/art/ddb-wpn-core-011__art-v3.png",
+        "rawSha256": "5dcae11ec26c787d176673fa8f149d50c68463c73a6afaf127a6884cb35d2344",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Selected corrected queue pole has telescoping card cylinders, bounded functional base and paper chute; no broad extra stage.",
+            "alpha": "Clear exterior/chute gaps and local shadows only.",
+            "framing": "Whole top cap, pole base, separate grip and output stack fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/09-DDB-WPN-CORE-011.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The re-forming queue gives the pole a natural Stapled payoff. The program checks the defender's current Stapled status on Hit and limits the draw as printed.",
+      "playChoicesAndCounterplay": "Pair it with an independent Stapled source and Hit before the token is cleared or expires. The opponent can Block or clear the token through a legal Attack or discard at declaration.",
+      "funAssessment": "A visible setup and payoff. The pool needs enough accessible Stapled sources for the pole to feel worth buying.",
+      "verificationNeeded": "Check whether Stapled applied by another source on the same Hit can satisfy the Pole and whether that result is consistent across equipment ordering.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-012",
+      "name": "Letter-Sorter Saber",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b0f7422937f4efd96a4b36a6e5d1c4f36226c0a88706a139f65d63222473b650",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 2 Ink Blot.",
+      "currentCost": 7,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-012",
+        "name": "Letter-Sorter Saber",
+        "file": "redesign/weapons/art/ddb-wpn-core-012__art-v2.png",
+        "rawSha256": "4e78325f099e35c63d0a52448827a0a47307ceb42d7384f8240dcbe29d97c346",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Wrapped ivory/navy saber handle, faceted brass blade and paper target/sorter match object materials.",
+            "alpha": "Open background around blade and sorter is clear; small local contact shading.",
+            "framing": "Entire saber, two upright envelopes, output envelope and target sheet remain visible."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/10-DDB-WPN-CORE-012.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The mail sorter stamping an opener with ink fits. Both effect records award two Ink Blot stacks on a Hit from the first Attack, with no renewable rider limit needed.",
+      "playChoicesAndCounterplay": "Lead with a likely Hit to start poison, or hold the opener until a cleaner route is available. The opponent can Block the opener or cleanse before Honor.",
+      "funAssessment": "The opener earns sustained pressure even if there is no follow-up Attack.",
+      "balanceHypothesis": "Test how often successive openers keep Ink Blot at three, especially when the first Attack has repeated strikes.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-013",
+      "name": "Staple-Remover Antlers",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "f50a39bb829a626e58d33782b8f145e78c3ac3fe215bd857667ade88b51c9230",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. At the start of your Yell: remove 1 Stapled from yourself.",
+      "currentCost": 6,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-013",
+        "name": "Staple-Remover Antlers",
+        "file": "redesign/weapons/art/ddb-wpn-core-013__art-v2.png",
+        "rawSha256": "c2e730a64148d5ef8b2309ce5698cd1b12ca703075dea17860c101dce0321a53",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Remover jaw, brass spring/staple and curled ivory collar read as thick layered paper with restrained felt grips.",
+            "alpha": "Jaw/collar openings show true backgrounds; no external smoke or floor.",
+            "framing": "Complete handles, jaw tips, collar and loose paper curl fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/11-DDB-WPN-CORE-013.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Staple-remover antlers clearing a lane is an exact thematic fit. Print and abilities specify start of Yell, but the program uses onInitiate. It needs shared phase dispatch that recognizes newly equipped Weapons and cleanses before the first Yell Attack declaration. The startOfYell compiler alias reaches the generic Equipment dispatch at the Initiate-to-Yell pass; a Weapon equipped during Initiate is already in the Equipment list.",
+      "playChoicesAndCounterplay": "Equip it against Stapled sources to preserve the card otherwise spent on discarding. Opponents can apply Stapled after the cleanse or pressure with another status.",
+      "funAssessment": "A gratifying answer to a narrow nuisance, with its zero Focus Value making the counterpick a commitment.",
+      "verificationNeeded": "Verify an existing Stapled token clears at the printed boundary on the equip turn and that a token applied afterward still matters.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted; shared trigger and selection source reviewed",
+        "sourceEvidence": "The startOfYell compiler alias reaches the generic Equipment dispatch at the Initiate-to-Yell pass; a Weapon equipped during Initiate is already in the Equipment list."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-014",
+      "name": "Dojo Mop",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "0bca6f8dc9923f44a70b7beaed75a382797521fbc3f8135d1b3cebb1d0e3e59c",
+      "currentRules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Wet Floor. When your Attack Hits: if the opponent has 1 or more Wet Floor, draw 1 card. Once per turn.",
+      "currentCost": 7,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-014",
+        "name": "Dojo Mop",
+        "file": "redesign/weapons/art/ddb-wpn-core-014__art-v2.png",
+        "rawSha256": "3ca75acc0d6508657f18299cf5d684b446e51199ae5d3d14e7c9a30028697784",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Continuous faceted mop shaft and curled paper strands retain tactile geometry; teal spill is a bounded physical shape.",
+            "alpha": "Clear exterior and shaft gaps; spill has crisp contained edges rather than cloudy alpha.",
+            "framing": "Full top ring/ribbons, mop strands, target and feed tray fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/12-DDB-WPN-CORE-014.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "Dojo Mop checks Wet Floor after its Low-Hit application. It already pays for a Low Hit on a dry target, and it pays for a non-Low Hit against a previously wet target. Printing the ordered payoff directly preserves the two supported play patterns.",
+      "playChoicesAndCounterplay": "Use Low to create the opening yourself, or exploit an already wet target with a different zone. A Block or cleared Wet Floor denies the draw.",
+      "funAssessment": "The mop can create an incident and bill for the cleanup on the same successful swing.",
+      "proposedReplacement": {
+        "rules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits, first give the opponent 1 Wet Floor if the Attack is Low. Then, once per turn, draw 1 card if the opponent has Wet Floor."
+      },
+      "runtimeReconciliation": {
+        "classification": "print-only",
+        "sourceEvidence": "The source program applies Wet Floor before evaluating the limited draw gate. The generic interpreter executes in program order."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-015",
+      "name": "Boardroom Dragon Gavel",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "30d75b0269f8a1db104f0b7c1e62081274b20f690f994bec454aa8d86ad00849",
+      "currentRules": "2 Hands. While equipped: your Attacks get +2 Power. When equipped: your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 7,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-015",
+        "name": "Boardroom Dragon Gavel",
+        "file": "redesign/weapons/art/ddb-wpn-core-015__art-v2.png",
+        "rawSha256": "7b827e201d1d32cea5c8b6e366ced50fb26881615e682c322735cb22fe65763d",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Two anonymous paper hands connect naturally to cuffed forearms and grip one continuous shaft; hidden thumbs are plausibly behind handle.",
+            "styleAndCast": "Angular dragon-gavel head, folded sleeves, navy shaft and tactile clock/stack match paper language.",
+            "alpha": "Clear space around raised gavel and between arms; local object shadows only.",
+            "framing": "Gavel head, shaft ends and lower props complete; forearms enter intentionally through upper edges."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/13-DDB-WPN-CORE-015.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The boardroom gavel earns both a heavy lasting blow and a bigger first swing. The passive +2 and the equip-triggered +1 to the next Attack agree with print.",
+      "playChoicesAndCounterplay": "Equip on a turn with a good opener to use the extra point. The opponent can spend protection on that swing and plan for the later +2 baseline.",
+      "funAssessment": "A decisive equip turn with little bookkeeping. Focus Value 0 gives the plain Folding Chair an economic distinction.",
+      "balanceHypothesis": "Compare the Gavel's equip-turn burst with the Chair's one printed Focus at the same acquisition prices.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-016",
+      "name": "Telescoping Desk Leg",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "42fb8625b10fb44988635a477bdc5c4a4232b2da22b62842d010f2d344a224d8",
+      "currentRules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: if the Attack is Low, give the opponent 1 Crumpled; then your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 6,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-016",
+        "name": "Telescoping Desk Leg",
+        "file": "redesign/weapons/art/ddb-wpn-core-016__art-v3.png",
+        "rawSha256": "887abd26d2e4967ad77cbe1816b31ce7feabe6a07b8f77c1d1cdc74aae3c1545",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Both paper hands connect to forearms; wrapped fingers oppose hidden thumbs plausibly around the collar.",
+            "styleAndCast": "Selected correction has faceted telescoping leg and bounded tray props without a broad display platform.",
+            "alpha": "Clear real exterior, including under weapon; no haze or extra stage.",
+            "framing": "Complete weapon tip, collar and both trays; intentional cropped sleeve entries."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/14-DDB-WPN-CORE-016.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A table leg destabilizing a Low target fits. Both records grant Crumpled and next-Attack Power on a Low Hit. The Guard tag is metadata and adds no Guard rider.",
+      "playChoicesAndCounterplay": "Connect Low, then use the boosted follow-up in a lane you expect to land. A full Low Block cuts off both riders, while later protection can absorb the follow-up.",
+      "funAssessment": "A strong one-two sequence with a visible choke point for the defender.",
+      "balanceHypothesis": "Test chains of Low Attacks for burst, since each Hit can spend and reapply Crumpled while renewing the next-Attack boost.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-017",
+      "name": "Inbox Snow-Shovel Paddle",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "9cdfd1118236fdaa351e68f4addd8354f04d3cbded857671988892b63f8646b3",
+      "currentRules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: draw 1 card; then discard 1 card if able. Once per turn.",
+      "currentCost": 6,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-017",
+        "name": "Inbox Snow-Shovel Paddle",
+        "file": "redesign/weapons/art/ddb-wpn-core-017__art-v3.png",
+        "rawSha256": "7a99eebb76989e4172063781abe3dc579d2aec65d37b66553a7d6054a1d3038d",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Continuous navy shovel shaft, rust wraps and thick blue/gray sheets retain angular tactile card depth.",
+            "alpha": "Clean exterior and open space beside shaft; local tray and card overlap shadows.",
+            "framing": "Entire long handle, shovel/tray and separate output stack remain contained."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/15-DDB-WPN-CORE-017.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Shoveling the inbox fits draw-then-discard. The program matches the order and limit, but controller-chosen discard requires the shared Hit resolver to suspend after the draw, accept a choice from the updated hand, and resume combat. Native onHit runs ordered draw and discard; the shared post-Hit selection uses the current hand, suspends and resumes.",
+      "playChoicesAndCounterplay": "Take an early favorable Hit to see a fresh card before choosing what to drop. Preventing Hits prevents cycling. If the draw leaves only one card in hand, it must go.",
+      "funAssessment": "Seeing the new card before discarding makes the cycle worthwhile. The prompt needs to resolve quickly for a recurring Weapon.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted; shared trigger and selection source reviewed",
+        "sourceEvidence": "Native onHit runs ordered draw and discard; the shared post-Hit selection uses the current hand, suspends and resumes."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-018",
+      "name": "Emotional Support Brick",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "22b6eb2ecec478a805f1fbaec793ec8579ca8ce97865cbb1f867f2d76e931c51",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: heal 1 HP. Once per turn.",
+      "currentCost": 6,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-018",
+        "name": "Emotional Support Brick",
+        "file": "redesign/weapons/art/ddb-wpn-core-018__art-v2.png",
+        "rawSha256": "584096bf8d28300a69f0c40ba70bc933c4b905119b0ad0c0896a9cc850b30d72",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Felt brick is a bounded material prop in an angular ivory wrapper/tray; rust strap and folded paper retain depth.",
+            "alpha": "Actual exterior and wrapper gaps are clear; translucency is confined to thin physical flaps.",
+            "framing": "Full wrapper wings, brick and under-sliding sheet fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/16-DDB-WPN-CORE-018.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The reassuring brick earns an uncomplicated point of recovery. Both effect records heal at your Hide once per turn, and its Power contribution is separately represented.",
+      "playChoicesAndCounterplay": "Equip early to accumulate healing while still attacking. The opponent can concentrate damage before your next Hide or pace pressure above one HP per turn.",
+      "funAssessment": "A funny passive with a clear payoff. The steady heal is modest and easy to read.",
+      "balanceHypothesis": "Compare match length after an early permanent Brick purchase with the two-HP Burrito.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-019",
+      "name": "Paired Highlighters",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "6769243672daad83fca454ab3a79f1c1785fdb95f9f21f6a84139c1afc030f35",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, give the opponent 1 Laminate.",
+      "currentCost": 7,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-019",
+        "name": "Paired Highlighters",
+        "file": "redesign/weapons/art/ddb-wpn-core-019__art-v2.png",
+        "rawSha256": "4aeb66301d422da4e8558c821d9d115a6f280420570c3e636861a21b0998bdc6",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Both anonymous paper hands have continuous neutral cuff connections; thumb opposition and partially hidden fingers support markers/ruler credibly.",
+            "styleAndCast": "Layered paper hands and muted markers match the accepted material anchor; restrained paper/felt depth.",
+            "alpha": "Clean exterior around hands and ruler; physical target sleeve remains bounded.",
+            "framing": "Complete paired markers, ruler, target and feed tray fit; forearm entries intentionally cropped."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/17-DDB-WPN-CORE-019.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The color-coded opening warning fits the Laminate fork. The program applies after the opener Hits, so the applying strike can finish before the new token is available to tear.",
+      "playChoicesAndCounterplay": "Stop after the opener to threaten a weaker opposing Attack, or chase the tear bonus with another Hit. A Block on the opener, Scorch, or explicit removal can spoil the plan.",
+      "funAssessment": "One token creates a real choice between pressure now and restraint.",
+      "verificationNeeded": "Confirm repeated strikes can tear the token after application and that a later Hit from the same Attack respects the reapplication lock.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-020",
+      "name": "Executive Foam Sword",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3dae1edc4db532bf2daa00fb43d6ebe773b09a8c5b7043c7ee06c2cf2f5839ad",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, gain 1 Focus. Once per turn.",
+      "currentCost": 5,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-020",
+        "name": "Executive Foam Sword",
+        "file": "redesign/weapons/art/ddb-wpn-core-020__art-v2.png",
+        "rawSha256": "225542c18062161498ddbd54a81aefe2114b83e673746dab81aebf33c400e67c",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Foam sword is built from layered navy/teal card planes; ivory guard and rust wrap preserve tactile geometry.",
+            "alpha": "Clear exterior and space between falling disks; bounded translucent folded prop is not haze.",
+            "framing": "Full sword, target pad, disk tray and folded side prop fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/18-DDB-WPN-CORE-020.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Symbolic executive action paying a budget point fits. The program tests the first Attack and grants bonus Focus only on its Hit, once per turn.",
+      "playChoicesAndCounterplay": "Lead with a reliable Attack when one Focus changes the buy. The opponent can Block that opener. Denied will not absorb the bonus Focus.",
+      "funAssessment": "A clean economy option for players who want a cheaper Weapon without postponing their attacks.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-021",
+      "name": "Extension-Cord Nunchaku",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "2bd3bab6b63eab5da8a1109e13af2630689129050a6987305c210c593ff44c58",
+      "currentRules": "2 Hands. While equipped: your Attacks get +1 Power. When your Attack Hits: give the opponent 1 Scorch.",
+      "currentCost": 7,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-021",
+        "name": "Extension-Cord Nunchaku",
+        "file": "redesign/weapons/art/ddb-wpn-core-021__art-v2.png",
+        "rawSha256": "825208f87dd76e3b813e8a28e9e2ec6e90bc212b4a6fb2836a3f9ff2333d6b74",
+        "status": "hold",
+        "review": {
+          "status": "hold",
+          "report": "redesign/art-production/reviews/priority-results-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Outlet blocks, folded loops and continuous rust cord preserve paper/felt construction.",
+            "alpha": "HOLD: actual dark composite and native crop show broad mottled gray smoke behind the upper outlet and extending through cord negative space.",
+            "framing": "Both outlet blocks, loops, connecting cord and central sheet are complete."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/19-DDB-WPN-CORE-021.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The electrical warranty joke reads directly as Scorch. The printed Power and any-zone Hit rider both appear in the program.",
+      "playChoicesAndCounterplay": "Spread zones to land several Hits or renew the timer with one. Full Blocks deny new stacks, and cleansing before Honor blunts the stockpiled damage.",
+      "funAssessment": "Fast ramp and a visible cap make a good heavy Weapon. A reliable multi-strike sequence could make the burn feel inevitable.",
+      "balanceHypothesis": "Test how quickly repeat-strike decks reach and maintain three Scorch at the permanent and Durability prices.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-022",
+      "name": "Folding Payroll Fan",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "5adf22ec88f150a90bb0027c7e2c13e385e3320aba95d6ca638c4ee0d489f788",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if you have 2 or fewer cards in hand, gain 2 Focus. Once per turn.",
+      "currentCost": 6,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-022",
+        "name": "Folding Payroll Fan",
+        "file": "redesign/weapons/art/ddb-wpn-core-022__art-v2.png",
+        "rawSha256": "849a0cfb79bcaafaa1dce555b3e78753597d99471369c954aeb7e765a9c3ad40",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Radial ivory paper pleats and navy ribs have crisp physical layering; integrated folder and teal slip retain muted palette.",
+            "alpha": "Actual exterior and rib gaps are clear; local support/pivot shadows only.",
+            "framing": "Full fan arc, side ribs, two small supports and lower stack fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/20-DDB-WPN-CORE-022.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The payroll fan pays as the hand empties. The program uses a declaration hand-size snapshot, but print and weakness can read as a live check when the Attack Hits.",
+      "playChoicesAndCounterplay": "Spend setup cards before declaring the Attack to qualify. The opponent can Block a qualified strike and deny the bonus Focus.",
+      "funAssessment": "Reverses the usual opener incentive. Showing the snapshot makes the timing feel earned.",
+      "proposedReplacement": {
+        "rules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if your hand had 2 or fewer cards when you declared that Attack, gain 2 Focus. Once per turn.",
+        "weakness": "It needs a Hit from an Attack declared with a hand size of 2 or fewer. The bonus Focus is limited to once per turn."
+      },
+      "verificationNeeded": "Check a declaration at the two-card boundary and establish whether the snapshot is taken after the declared Attack leaves hand.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-023",
+      "name": "Folding Chair of Destiny",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7bc20a6d722a510a89080eae45b164d86f67814029e55f0eeea1add6b1491434",
+      "currentRules": "2 Hands. While equipped: your Attacks get +2 Power.",
+      "currentCost": 7,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-023",
+        "name": "Folding Chair of Destiny",
+        "file": "redesign/weapons/art/ddb-wpn-core-023__art-v2.png",
+        "rawSha256": "3d9dcac173c499ce0fdd81b866079b588e287dfa4d6e0295c926d9e066109039",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Nested folding chairs have distinct card frames, restrained navy cushions and physical brass hinges.",
+            "alpha": "Clean open frame gaps and exterior; shadows remain localized to small tray/loose prop.",
+            "framing": "Complete folded chair feet, top grip, loose pad and tray fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/21-DDB-WPN-CORE-023.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A folding chair needs little explanation as a two-Hand +2 Weapon. Empty abilities and the sole passive contribution match the printed stat line.",
+      "playChoicesAndCounterplay": "Choose the steady Power and one printed Focus over a Weapon with riders. The opponent can still vary defenses by zone and use Armor and Barrier to blunt the bonus.",
+      "funAssessment": "The direct joke and direct upgrade make it a good baseline for the more elaborate heavy Weapons.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-024",
+      "name": "Folding-Sign Staff",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "1c2eb427936c9af064019099a9bc235f336bda3cb7882aa13a41b94b3840ef97",
+      "currentRules": "2 Hands. While equipped: your Attacks get +1 Power. At the start of your Yell: give the opponent 1 Wet Floor.",
+      "currentCost": 7,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-024",
+        "name": "Folding-Sign Staff",
+        "file": "redesign/weapons/art/ddb-wpn-core-024__art-v2.png",
+        "rawSha256": "4de52d4fea5fbad9995c69741a1bb34f5029888cac33cf2420de027a2f9cb043",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Long folded-sign shaft, thin curling ribbon and separate textured strip are bounded physical card props; no shared decorative stage.",
+            "alpha": "Actual exterior/ribbon gaps are clean with small object contact shadows.",
+            "framing": "Entire long shaft, ribbon ends, two signs and A-frame support fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/22-DDB-WPN-CORE-024.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A portable warning sign leaving a recurring Wet Floor is a good gag. Print and abilities place it at start of Yell, while the program uses onInitiate. The shared phase binding must resolve before this turn's strikes and at the printed boundary relative to Speed checks. The startOfYell alias dispatches once from the equipped list at the pass into Yell; Wet Floor is applied before Yell Attack declarations, after already-locked initiative.",
+      "playChoicesAndCounterplay": "Use the automatic spill to set up Wet Floor payoffs or push damage through reduced Character DEF. Opponents can cleanse it or lean on Guard, Armor, and Barrier.",
+      "funAssessment": "Reliable setup without an opener roll feels distinct from the Mop. The floor token should appear when the card says it will.",
+      "verificationNeeded": "Trace application on the equip turn and with the Staff already equipped. Confirm it does not reorder initiative or refresh Tempo.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted; shared trigger and selection source reviewed",
+        "sourceEvidence": "The startOfYell alias dispatches once from the equipped list at the pass into Yell; Wet Floor is applied before Yell Attack declarations, after already-locked initiative."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-025",
+      "name": "Frozen Burrito",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7af7b55e27162e940f03b49803e0c5b6185252f07bcbd0f704519ed125014598",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. At your Hide: heal 2 HP. Once per turn.",
+      "currentCost": 7,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-025",
+        "name": "Frozen Burrito",
+        "file": "redesign/weapons/art/ddb-wpn-core-025__art-v3.png",
+        "rawSha256": "f6fbf16d1c4421d04ad36e07521bf896c857e7b10cdbdc441c1559e429c7166d",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Angular frosted paper wrapper, curled tortilla layers and faceted filling stay tactile; arrow and envelopes match approved paper language.",
+            "alpha": "No pale cloud beyond wrapper/frost; exterior is clean on both composites.",
+            "framing": "Full burrito, functional plate, two envelopes and bent arrow are contained."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/23-DDB-WPN-CORE-025.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The edible blunt instrument earns recovery at Hide. The program gives the printed recurring 2 HP and once-per-turn limit, and Focus Value 0 distinguishes the investment.",
+      "playChoicesAndCounterplay": "Buy early enough to get several heals. The opponent can concentrate damage before Hide or keep damage above the recovery rate.",
+      "funAssessment": "The lunch joke lands. Repeated two-point heals can be a satisfying payoff or a drag when both fighters are already defensive.",
+      "balanceHypothesis": "Test match duration and damage breakpoints after an early Burrito, including stacking with another one-Hand healing Weapon.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-026",
+      "name": "Giant Foam Finger",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7b9d2788053f4563f9f776f1a121beb460565ef274260be6d930245a7efef7c5",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, your next Attack this turn gets +2 Power on its first strike.",
+      "currentCost": 6,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-026",
+        "name": "Giant Foam Finger",
+        "file": "redesign/weapons/art/ddb-wpn-core-026__art-v3.png",
+        "rawSha256": "636c4edcc8548d259920343caddc0a3120169fa5c9df30a66a5c691421c0c1f4",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "No human limb; giant foam finger is an explicitly hollow equipment prop with index extension, curled finger forms and opposed thumb.",
+            "styleAndCast": "Bounded teal padded prop, thick rust cuff and angular tray/easel preserve material depth.",
+            "alpha": "Clean exterior; dark shadows follow physical props closely rather than forming haze.",
+            "framing": "Entire pointing tip, hollow cuff, easel and output tray/sheet fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/24-DDB-WPN-CORE-026.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The oversized pointing gesture fits directing the second Attack. Both records grant +2 to its first strike after a Hit by the opening Attack.",
+      "playChoicesAndCounterplay": "Lead with the most reliable Hit while holding a follow-up worth boosting. An opening Block denies setup, and unused Power expires that turn.",
+      "funAssessment": "An easy combo to plan and a palpable reward for making the opener land.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-027",
+      "name": "Inbox-Divider Gladius",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "aa91f031d299d02c751019ee075c640232ea1600e307b48ce905c2686a6903f0",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if this is your first Attack this turn, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Defense from them and put it in your hand; put the rest on the bottom in your choice of order. Once per turn.",
+      "currentCost": 7,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-027",
+        "name": "Inbox-Divider Gladius",
+        "file": "redesign/weapons/art/ddb-wpn-core-027__art-v2.png",
+        "rawSha256": "18c54fa5e6775a3f1ab4904eafc7ff79e38a30e35c461486b6aaaea3f8289e19",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Gladius has thick ivory blade, faceted teal guard and navy wrap; folders/trays preserve paper layering.",
+            "alpha": "Actual exterior is clear; hard local offset shadows remain attached to each physical prop.",
+            "framing": "Full blade tip, pommel, tray and both envelopes remain visible."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/25-DDB-WPN-CORE-027.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Filing a Defense for later fits the Gladius. The inspect program represents the printed search, but it needs shared post-Hit private inspection, optional selection and public reveal, and controller ordering of the remainder on the bottom before combat resumes. The current compiler admits the inspect operation and native post-Hit execution supports an asynchronous selection, reveal and bottom order.",
+      "playChoicesAndCounterplay": "Open with a likely Hit when you need a Defense for the opposing turn. Blocking the opener prevents the search, and a revealed Defense gives the opponent information for choosing a zone.",
+      "funAssessment": "Finding the right Defense can feel tactical. Choosing the order of three rejected cards adds recurring friction to an opening Hit.",
+      "verificationNeeded": "Check fewer than three cards in deck, declining a valid Defense, and no reshuffle or draw trigger.",
+      "runtimeReconciliation": {
+        "classification": "native-loader-admitted; shared trigger and selection source reviewed",
+        "sourceEvidence": "The current compiler admits the inspect operation and native post-Hit execution supports an asynchronous selection, reveal and bottom order."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-028",
+      "name": "Grandma's Wooden Spoon",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c69d47df1a98df5afcae6ec77517216b1eb0c3f06a6df15ff598e92399ad9480",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has 1 or more Ink Blot, your next Attack this turn gets +2 Power on its first strike.",
+      "currentCost": 6,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-028",
+        "name": "Grandma's Wooden Spoon",
+        "file": "redesign/weapons/art/ddb-wpn-core-028__art-v2.png",
+        "rawSha256": "46ee68b6f5c5699da0cf5fe28942becc34be85a9bad3c2e5df5c41984c96a5ed",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Wood-grain spoon is an explicit wooden prop surrounded by angular card trays, folded crumples and bounded teal chute.",
+            "alpha": "Actual exterior and chute interior stay clear; no broad ground/cloud.",
+            "framing": "Complete spoon handle, bowl, both trays, target and connecting chute fit."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/26-DDB-WPN-CORE-028.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Repeated lessons against an ink-marked opponent fit the spoon's flavor. The program checks live Ink Blot on Hit and grants the printed next-Attack boost.",
+      "playChoicesAndCounterplay": "Apply Ink Blot first, then chain attacks while the target stays marked. Cleanse, decay, or a full Block can break the chain.",
+      "funAssessment": "The payoff gives an Ink Blot deck a reason to keep fighting instead of waiting for ticks.",
+      "balanceHypothesis": "Measure burst on turns with several eligible Hits, especially when another rider applies Ink Blot on the same Hit.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-WPN-CORE-029",
+      "name": "Fire-Door Hatchet",
+      "type": "Weapon",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "42d358535a1846c381c063972de6547960b3bd50b5d660812f8271bbd868b232",
+      "currentRules": "1 Hand. While equipped: your Attacks get +1 Power. When your Attack Hits: if the opponent has an equipped Armor, give the opponent 1 Scorch.",
+      "currentCost": 7,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-WPN-CORE-029",
+        "name": "Fire-Door Hatchet",
+        "file": "redesign/weapons/art/ddb-wpn-core-029__art-v2.png",
+        "rawSha256": "5a2157dd0ef78d8816e972085e2df146f84e0d7ce35d46f4a2543a6646cb22f2",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/batch-05.json",
+          "findings": {
+            "anatomy": "Props only; no anatomy.",
+            "styleAndCast": "Hatchet has faceted navy handle, layered rust/ivory head and angular teal target board.",
+            "alpha": "Clean real backgrounds around handle and small disk tray; contact shadows are local.",
+            "framing": "Full blade/hook, handle tip, board and separate tray are contained."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-05/27-DDB-WPN-CORE-029.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A fire-door tool creating Scorch on contact fits the emergency-cabinet joke. Both effect records check equipped Armor plus a Hit, without requiring the Armor to cover the strike zone.",
+      "playChoicesAndCounterplay": "Attack a gap in coverage while the Armor stays equipped. The defender can Block, skip equipping Armor, or cleanse the resulting Scorch.",
+      "funAssessment": "A flavorful counterpick with an active route around covered zones. The 7-Focus cost makes guessing wrong about opposing Armor consequential.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "reviewer": "A",
+  "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "reviewed": 646,
+  "uniqueCatalogIds": 646,
+  "remaining": 0,
+  "counts": {
+    "retain": 467,
+    "remake": 8,
+    "clarify": 112,
+    "scope-flag": 59
+  },
+  "newBatches": [
+    "batch-09.json",
+    "batch-10.json",
+    "batch-11.json",
+    "batch-12.json",
+    "batch-13.json"
+  ],
+  "nativeLocations": {
+    "admitted": 34,
+    "rejected": 22,
+    "exactReasons": "runtime-reconciliation-evidence-09-13.json"
+  },
+  "runtimeTests": {
+    "passed": 155,
+    "failed": 0,
+    "suites": [
+      "tests/second-printing-location-events.test.mjs",
+      "tests/second-printing-locations.test.mjs",
+      "tests/second-printing-game.test.mjs"
+    ],
+    "fixture": "Sparse checkout: tracked shared-effects/cards.json supplied from its exact HEAD blob at load time."
+  },
+  "compiledMechanicProposals": [
+    "DDB-CON-CORE-011",
+    "DDB-WPN-CORE-055",
+    "DDB-CON-CORE-052",
+    "DDB-CON-CORE-059",
+    "DDB-CON-CORE-060",
+    "DDB-ATK-CORE-013",
+    "DDB-DEF-CORE-020",
+    "DDB-KAT-CORE-011"
+  ],
+  "independence": "Reviewer B verdicts were not consulted before completing Reviewer A.",
+  "evidenceScope": "Current seeded regression and selected shared-source checks. Proposals passed native inspection and pricing, but were not applied to production or playtested for balance.",
+  "reviewComparison": "reconciled-review-crosswalk.json",
+  "testedIterationsTrackedSeparately": "The main-based design worktree contains the four selected revised designs. Its seeded tests exercise the generated Second Printing pack.",
+  "integration": {
+    "branch": "paper-fu-second-printing-design-2026-12-07",
+    "remakeCommit": "381ec2b9814940ec9d17ab58694d20fc367a741d",
+    "puzzleFollowupCommit": "ff8bc2610986bd0f3c2304decad36fdf1f35f2d2",
+    "changedCatalogIds": [
+      "DDB-KAT-CORE-011",
+      "DDB-WPN-CORE-055",
+      "DDB-CON-CORE-011",
+      "DDB-CON-CORE-052"
+    ],
+    "currentPackTests": {
+      "passed": 163,
+      "failed": 0
+    },
+    "targetedCardsInOfficialTrials": {
+      "passed": 4,
+      "matchesPerCard": 3
+    },
+    "fullPreFollowupNpmRun": {
+      "passed": 1317,
+      "failed": 5,
+      "allCardTrial": "pass"
+    },
+    "resolvedReruns": {
+      "Inbox Zero": "Both original failing assertions now pass on the follow-up. The sole winning line selects Rush Order at 6 HP.",
+      "Story Campaigns": "4/4 passed after the tracked reference folder was included in the sparse worktree.",
+      "Momentum": "1/1 passed when the unchanged regex received LF input on Windows.",
+      "Story Mode data": "15/15 passed when the unchanged test root received a native Windows drive path."
+    },
+    "worktree": "C:/Users/Thoma/.codex/worktrees/paper-fu-second-printing-design-2026-12-07/dojo-deckbuilder-v2"
+  }
+}

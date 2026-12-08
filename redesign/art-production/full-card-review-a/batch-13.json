@@ -1,0 +1,1744 @@
+{
+  "reviewer": "A",
+  "batch": "13",
+  "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+  "reviewedAt": "2026-12-08T00:13:25.672201+00:00",
+  "methodology": "methodology.json",
+  "counts": {
+    "clarify": 10,
+    "retain": 33,
+    "remake": 3
+  },
+  "reviewed": 46,
+  "costCurve": {
+    "1": 7,
+    "2": 34,
+    "3": 5
+  },
+  "newSharedVocabularyProposed": [],
+  "abilityCounts": {
+    "1": 40,
+    "2": 6
+  },
+  "effectsPerCard": {
+    "1": 9,
+    "2": 36,
+    "3": 1
+  },
+  "effectCountingMethod": "Count authored do instructions; chooseOne counts as one choice instruction, not the sum of mutually exclusive options.",
+  "proposedChangeIds": [
+    "DDB-CON-CORE-012",
+    "DDB-CON-CORE-018",
+    "DDB-CON-CORE-022",
+    "DDB-CON-CORE-024",
+    "DDB-CON-CORE-028",
+    "DDB-CON-CORE-040",
+    "DDB-CON-CORE-049",
+    "DDB-CON-CORE-051",
+    "DDB-CON-CORE-052",
+    "DDB-CON-CORE-055",
+    "DDB-CON-CORE-059",
+    "DDB-CON-CORE-060",
+    "DDB-CON-CORE-061"
+  ],
+  "balanceWatchIds": [
+    "DDB-CON-CORE-032",
+    "DDB-CON-CORE-039",
+    "DDB-CON-CORE-061"
+  ],
+  "validation": "Source hashes, unique IDs and model/edition/program parity checked. No runtime simulation or balance trial performed; recommendations remain design hypotheses pending parent integration.",
+  "results": [
+    {
+      "catalogId": "DDB-CON-CORE-012",
+      "name": "Dojo Raffle Ticket",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "643c5bbc47795c4bfbf0fbb9341206070e9bc607048c7208d73f6551676fe0cf",
+      "currentRules": "When you use this: if you have 2 or fewer cards in hand, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order.",
+      "currentCost": 1,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-012",
+        "name": "Dojo Raffle Ticket",
+        "file": "redesign/full-library/art/ddb-con-core-012__art-v2.png",
+        "rawSha256": "70d5d1b2addf8b103f27348c9f39ec8d56ac65c4df07fb6e87ccecc1401c8c82",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/priority-results-01.json",
+          "findings": {
+            "anatomy": "Displayed rust mitt is equipment, not flesh or a detached human hand; no people.",
+            "style": "Layered ivory prize drum, teal crank and rust ticket match tactile geometry; three prize silhouettes read distinctly.",
+            "alpha": "Open support-frame gaps and perforations composite cleanly on light/dark; no haze or stage.",
+            "framing": "Complete crank, support frame, ticket and two envelopes; narrow but intact left margin."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/05-DDB-CON-CORE-012.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The raffle is a cheap bounded Attack finder, but the low-hand gate should count other cards, as the runtime does.",
+      "playChoicesAndCounterplay": "Hold until at most two other cards remain. A miss or a short deck still lets the buyer choose the order of leftovers.",
+      "funAssessment": "A small draw-pile gamble fits the raffle.",
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 2 or fewer other cards in hand, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-013",
+      "name": "Electrolyte Popsicle",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "854dfce5897600fcf630f9807081b54487dea8b907caeae805cd38a21fa554dd",
+      "currentRules": "When you use this: remove 2 Scorch from yourself; then your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-013",
+        "name": "Electrolyte Popsicle",
+        "file": "redesign/full-library/art/ddb-con-core-013__art-v2.png",
+        "rawSha256": "e829800a11b6ed136123432eb488a2fc4b01a5585d70e5b53e33ccfb12b4caa9",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/priority-results-01.json",
+          "findings": {
+            "anatomy": "Props only; no human anatomy.",
+            "style": "Teal layered-paper popsicle, two curled blank scraps and manila pad fit restrained tactile material. Arrow is a physical folded stick detail explicitly requested.",
+            "alpha": "Background between curled scraps and pad remains clean on both composites; no smoke or glow from tiny rust corner details.",
+            "framing": "Popsicle, stick, two curls and pad have complete edges and clear margins."
+          },
+          "proof": "redesign/art-production/reviews/proofs-batch-01/06-DDB-CON-CORE-013.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Scorch removal and one banked Power give the popsicle a clear emergency-use role. The Power is independent of removed stacks.",
+      "playChoicesAndCounterplay": "Use before Honor to save burn damage, or before an important strike if no heat needs clearing. Guard answers that strike.",
+      "funAssessment": "Cooling off and getting back in the exchange is a natural two-part payoff.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-014",
+      "name": "Emergency Burrito",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4eb7a5e6d5ea7a50e3c3a2c8542b213a563096178503cf29db487dc34a9b23a8",
+      "currentRules": "When you use this: heal 4 HP.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-014",
+        "name": "Emergency Burrito",
+        "file": "redesign/full-library/art/ddb-con-core-014__art-v2.png",
+        "rawSha256": "8928854c2edf09c3293eca7c6938feecd82ef7c3edcf6b9bfeb781d839fcc832",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/results.json",
+          "findings": [
+            "Folded manila burrito, angular clear sleeve, slate napkin and one escaped rust bean are individually readable; paper grain, layered cut edges and muted palette match the material reference.",
+            "Both composites show clean outer isolation, complete sleeve corners and napkin, with no visible cloudy backdrop, checkerboard, stage or unrelated reference organizer/ruler/glove."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-014-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A four-HP burst is readable and substantial for a single-purpose recovery item.",
+      "playChoicesAndCounterplay": "Use after taking enough damage to realize the cap. Opponents can make it a timing trade by threatening another hit or pressure elsewhere.",
+      "funAssessment": "A modest, reliable emergency meal fits a deck with more complex food items.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-015",
+      "name": "Emergency Bus Fare",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "21ea5ccfc1fb5a79a708d44a63991718f0fe92a4bb1dd809c80e276dea2859d3",
+      "currentRules": "When you use this: if you have 1 or more Wet Floor, gain 1 Rush Order.",
+      "currentCost": 1,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-015",
+        "name": "Emergency Bus Fare",
+        "file": "redesign/full-library/art/ddb-con-core-015__art-v2.png",
+        "rawSha256": "8f74f56cf1f5c52f4e70e289532186c82be9c80605edfe3220a624205af5db60",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/results.json",
+          "findings": [
+            "Two brass tokens bridge the small blue paper puddle between a canopy with one blank ivory card and a rust envelope; tactile folds and local contact shadows match the approved style.",
+            "Light/dark outer backgrounds remain clear; roof, envelope, tokens and puddle are complete. No vehicle scene, reference filing trays, ruler, glove, writing or cast appears."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-015-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Self Wet Floor unlocks a one-Focus Rush Order without clearing the existing spill.",
+      "playChoicesAndCounterplay": "Buy as a response to likely spill setup. Pair the effects wisely, since offsetting the Speed penalty leaves the DEF penalty in place.",
+      "funAssessment": "A delayed bus rescuing somebody already in a mess is a compact comeback.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-017",
+      "name": "Emergency Shoelace",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "a182d859f04b2f6deba01d80c69a22e02b0792c9913630a3e8856885092e4129",
+      "currentRules": "When you use this: gain 1 Barrier.",
+      "currentCost": 1,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-017",
+        "name": "Emergency Shoelace",
+        "file": "redesign/full-library/art/ddb-con-core-017__art-v2.png",
+        "rawSha256": "26f6ee266e5a00cfe7576b0280da02363218c8143130b9081569b2e485041fa0",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/results.json",
+          "findings": [
+            "Native detail shows a raised navy cutter arm attached at the left pivot, a diagonal blade, a rust inset cutting bed and one compact footed tool body. Shoelace wraps the arm/body and ends in a bow with rust aglet beside the gray sheet.",
+            "The teal notched rim and ivory feet resemble the material reference, but the visible assembly reads as the explicitly requested hinged cutter/tool tray. The rust inset has no filing-folder tab; there is no separate organizer stack, ruler or glove. Resemblance alone is not a hold.",
+            "Both actual composites show clean isolation, complete lace loops, bow, aglet and sheet; no haze, checkerboard or stage. No human limbs or hands are present."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-017-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "One Barrier is a clean low-cost entry to protection. As a Consumable it must be prepared when legally usable.",
+      "playChoicesAndCounterplay": "Use before a likely narrow exchange or save it to avoid hitting the cap. Direct status damage still gets through.",
+      "funAssessment": "A single emergency shoelace makes a small, welcome save.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-018",
+      "name": "Leaking Energy Gel",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "063c0e438ebb14053be02eb8971dad421f3144cc2f303f7fd3b239962cdf392c",
+      "currentRules": "When you use this: if you have 2 or fewer cards in hand, draw 2 cards; then give the opponent 1 Ink Blot.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-018",
+        "name": "Leaking Energy Gel",
+        "file": "redesign/full-library/art/ddb-con-core-018__art-v2.png",
+        "rawSha256": "587899c3be7aec9828b5f84bebf00750ce58526c05458232128b9f683768bf4f",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/results.json",
+          "findings": [
+            "One rolled teal sachet visibly releases angular charcoal paste onto the requested opposing tray; exactly two ivory cards rise behind it and a folded gray wrapper sits below its rolled end.",
+            "Crisp cardstock/felt planes and dry grain match the material reference. Both composites retain complete packet/tray edges and clear outer background; the tray is requested, with no inherited ruler, folder or glove."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-018-v2-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The gel pays both draw and Ink Blot under a low-hand gate. The shared program excludes the gel itself from the count.",
+      "playChoicesAndCounterplay": "Save until the other cards fall to two or fewer. The opponent can cleanse the Ink and pressure through the refreshed hand.",
+      "funAssessment": "A mess that supplies both gas and a stain fits the card.",
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 2 or fewer other cards in hand, draw 2 cards; then give the opponent 1 Ink Blot."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-019",
+      "name": "Expired Protein Shake",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "217228df09bed63ca95147810bbb4e439c3bb920be609f3e797daebc38b8899d",
+      "currentRules": "When you use this: your next Attack this turn gets +2 Power on its first strike; then give the opponent 1 Scorch.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-019",
+        "name": "Expired Protein Shake",
+        "file": "redesign/full-library/art/ddb-con-core-019__art-v2.png",
+        "rawSha256": "a8c26550527d7cf06b49a63c42b0b84d1998d5f842adb0ebd4bb5768be201a0f",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/results.json",
+          "findings": [
+            "Swollen rust carton, lifted blank shaker lid, one orange folded scorch curl and single heavy charcoal droplet form the intended isolated grouping.",
+            "Both composites preserve angular paper material, coherent spout/lid relationship and clear background. Lid and low droplet are fully inside the frame; margins are close vertically but neither is clipped. No unrelated reference props or cast."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-019-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Scorch and a real next-strike spike make a strong straightforward two-part burst.",
+      "playChoicesAndCounterplay": "Queue before an eligible Attack and decide whether a burn refresh is worth spending now. Matching Guard and later cleanse answer different halves.",
+      "funAssessment": "The dubious shake adds immediate and lingering consequences.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-021",
+      "name": "Paper-Edge Foam Finger",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "da5eb53332cb2b3828f01a92c9c2a8149a1baec966bea773baf86bc9ef1a244c",
+      "currentRules": "When you use this: give the opponent 1 Paper Cut; then your next Attack this turn gets +2 Power on its first strike.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-021",
+        "name": "Paper-Edge Foam Finger",
+        "file": "redesign/full-library/art/ddb-con-core-021__art-v2.png",
+        "rawSha256": "99c13e5293ecd76c906a3bbdf8b64d2a12475865ce3e9bdaba41b1ed51ad3506",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/results.json",
+          "findings": [
+            "Empty rust foam-finger prop points at the low corner of the square paper practice pad; ivory edge seam catches one gray fiber. It is visibly an unworn foam prop, with a hollow cuff and layered paper construction.",
+            "No human hand/arm is attached, so human wrist/thumb anatomy is not implicated. Both composites have clear isolation, complete cuff and pad corners, and no unrelated material-reference props or text."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-021-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Paper Cut plus prepared Power combines counterattack friction with an offensive push. The statuses and strike rider stay separate.",
+      "playChoicesAndCounterplay": "Mark a likely active attacker and then declare a legal strike. The opponent can delay attacking or cleanse the Cut.",
+      "funAssessment": "A foam finger encouraging a hit and leaving a paper seam is a good physical gag.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-022",
+      "name": "Fortune Cookie",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "1829e8936267c1c12a46bb29df121cf9bcb3167a1ad12590d966431cd97e53e3",
+      "currentRules": "When you use this: if you have 1 or fewer cards in hand, draw 1 card.",
+      "currentCost": 1,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-022",
+        "name": "Fortune Cookie",
+        "file": "redesign/full-library/art/ddb-con-core-022__art-v2.png",
+        "rawSha256": "a4aa2a57559f1f833aae8c501fcfcc906578154707d3873fc9f0633076ef109b",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/results.json",
+          "findings": [
+            "Two fortune-cookie halves rest on a folded charcoal card; one continuous ivory slip ends in a folded fist and the second in a shield, with a small brass coin below the smaller half.",
+            "The fist is the explicitly requested paper-slip symbol, not a disconnected human limb. Muted folded cardstock and local shadows match the reference; both composites show complete framing and clear background without unrelated props or writing."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-022-v2-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "This small conditional redraw gives a bottomed-out hand one more option. Print should use the shared other-card count.",
+      "playChoicesAndCounterplay": "Keep it until only one other card is left. The draw buys flexibility and may still produce no usable action.",
+      "funAssessment": "An unreliable prophecy is an apt one-card chance.",
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 1 or fewer other cards in hand, draw 1 card."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-023",
+      "name": "Fresh Fruit",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "16884f6ff8742cedd2cdaa9541820593de4841d7d62a8e2f501ee4c733eb9d8d",
+      "currentRules": "When you use this: heal 3 HP; then give the opponent 1 Wet Floor.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-023",
+        "name": "Fresh Fruit",
+        "file": "redesign/full-library/art/ddb-con-core-023__art-v2.png",
+        "rawSha256": "bb36a42e688cde2599ba217cdeba132ea46472ce99fadae0260e47a1a65cf1e6",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/results.json",
+          "findings": [
+            "Exactly three faceted orange fruit slices sit on an ivory paper plate; gray folded napkin tips a teal cup, with a compact shaped juice spill at the plate edge.",
+            "Dry paper grain, crisp faceted cuts and local overlap shadows match the material reference. Both composites show a complete plate/cup/spill silhouette, clear outer background and no reference organizer, ruler, glove, cast or rendered text."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-023-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Healing three and setting Wet Floor give the fruit both recovery and a distinct spill payoff.",
+      "playChoicesAndCounterplay": "Buy for combined recovery and tempo. An opponent can cleanse the spill or cover reduced Character DEF with Guard and Armor.",
+      "funAssessment": "Poorly contained fruit creates a readable board effect.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-024",
+      "name": "Fresh Martial Arts Gi",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "773663cb77d7eba67286c8f544addb736415d50ef1ef0fa706b38586911edb76",
+      "currentRules": "When you use this: if you have 2 or fewer cards in hand, you may destroy up to 1 Junk from your hand; then draw 2 cards.",
+      "currentCost": 3,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-024",
+        "name": "Fresh Martial Arts Gi",
+        "file": "redesign/full-library/art/ddb-con-core-024__art-v2.png",
+        "rawSha256": "b2c8db5b0b1c718a51a0028ea618d3b26a91346792fc2b899b96feef08dd8a59",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/results.json",
+          "findings": [
+            "Crisp ivory gi folds into a square in a compact slate laundry basket; a rust belt tucks exactly two blank ivory cards against the gi. One crumpled gray sheet emerges from the old loose ivory sleeve beside it.",
+            "The sleeve is empty paper, with no actual arm or wearer. Both composites show restrained paper/felt material, complete basket/gi/scrap framing and clean outer isolation. Basket is the requested laundry prop, with no reference organizer, ruler or glove."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-024-v2-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "Optional hand-Junk thinning before a refill has a real sequencing purpose. The sidecar excludes the gi itself from the printed hand threshold.",
+      "playChoicesAndCounterplay": "Line up at most two other cards, ideally including Junk. The draw remains useful even when nothing can be destroyed.",
+      "funAssessment": "Burning an excuse and starting fresh sells the clean-uniform joke.",
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 2 or fewer other cards in hand, you may destroy up to 1 Junk from your hand; then draw 2 cards."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-025",
+      "name": "Green Tea",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "ffa7f90bc35c54c68ccdbfd11e2c2c2d1256425a652a51538cd34065ed80e7c0",
+      "currentRules": "When you use this: if you have 1 or more Rush Order, draw 2 cards; then your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-025",
+        "name": "Green Tea",
+        "file": "redesign/full-library/art/ddb-con-core-025__art-v2.png",
+        "rawSha256": "d52d1ebc5079e545f0e6db8e60027408b2870e44efcebcada65761181bc3d7d3",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/results.json",
+          "findings": [
+            "Low slate-teal bowl contains two ivory folded leaves and a limited green tea detail. Folded ivory stirrer leads toward the small ivory deck; one gray rectangular card is visibly beneath the bottom of that stack and one narrow physical ivory curl arches over it.",
+            "Card and curl retain their physical paper construction, without graphic arrows, writing or cast. Both composites show full framing, crisp cut edges, local depth and clear outer background; no copied reference filing props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-025-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Rush Order turns tea into two draws and one prepared strike Power. The requirement is visible and both rewards share it.",
+      "playChoicesAndCounterplay": "Seed Rush Order before use and save room to follow up. A missed setup makes the item idle.",
+      "funAssessment": "A pre-arranged afternoon becomes deck velocity.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-026",
+      "name": "Herbal Carbon Tea",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "70b57716fe580c8c27341d9b43141b6e75ba2c39222546d95d13bea15f12d5dc",
+      "currentRules": "When you use this: if the opponent has 1 or more Ink Blot, give the opponent 1 Ink Blot; then return 1 Kata from your discard to your hand, if able.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-026",
+        "name": "Herbal Carbon Tea",
+        "file": "redesign/full-library/art/ddb-con-core-026__art-v3.png",
+        "rawSha256": "6ee917e77bb8afd45362a1a3465bdefcb95ea805a42a8d6bd64385a4d39da084",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/non-bob-queue-results.json",
+          "findings": [
+            "The unrelated left organizer, rust folder, support risers and loose sheets are absent. The retained group contains only the charcoal cup on its small manila tray, one circular dark paper stain, one narrow ivory paper steam ribbon, the ivory/rust fan and one empty navy discard basket.",
+            "Group is recentered with complete fan/tray edges and consistent angular cardstock/felt material. Both actual composites show clear outer isolation without haze, checkerboard, floor stage or new props. Previous prop-contamination blocker is resolved."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-026-v3-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "An already Ink-marked opponent unlocks one more stack and a chosen Kata recovery. The existing status gate gives the recursion a real pricing and deck requirement.",
+      "playChoicesAndCounterplay": "Keep an eligible Kata in discard and use before the Ink clears. A full Ink cap can still leave the recovery worthwhile.",
+      "funAssessment": "Reusing yesterday\u2019s paperwork turns tea into a coherent support tool.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-027",
+      "name": "Ice Pack",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "9e4b8932233abcd570101f2f588b493ab2d3ef7c3dd695643455606b3d6c49d0",
+      "currentRules": "When you use this: remove 2 Ink Blot from yourself; then heal 2 HP.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-027",
+        "name": "Ice Pack",
+        "file": "redesign/full-library/art/ddb-con-core-027__art-v2.png",
+        "rawSha256": "1bba02fed9d8c94c23187273425c8c614a4b27aed162c8e77bda5dba5077c881",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/results.json",
+          "findings": [
+            "One faceted pale-blue ice pack straddles black toner staining and a curled rust burn mark on an unmistakably hollow ivory practice sleeve. Exactly two damp ivory scraps peel out below the pack.",
+            "The navy rest is compact and sized to the sleeve, functioning as the requested practice support. No real arm, hand or wearer appears. Both composites preserve complete sleeve openings, local paper shadows and clean background without haze, checkerboard or unrelated reference props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-027-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The ice pack prioritizes clearing two Ink Blot and offsets a little previous damage.",
+      "playChoicesAndCounterplay": "Use before Honor, especially when keeping a stack would cost several future HP. Choose a bigger heal when there is little Ink.",
+      "funAssessment": "Physical cooling a toner problem is a clear and useful absurdity.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-028",
+      "name": "Instant Noodles",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "eeea73273e29c64372c574f4567713cfb11a63a837f06da5585a7639e2215a33",
+      "currentRules": "When you use this: heal 2 HP. When you use this: if you have no cards in hand, draw 2 cards.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-028",
+        "name": "Instant Noodles",
+        "file": "redesign/full-library/art/ddb-con-core-028__art-v2.png",
+        "rawSha256": "d1d5ff48b33b5228c13a3fb8bc25a020f38dae8077d6ebb7774f42672acbdb63",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/results.json",
+          "findings": [
+            "One ivory cup contains folded rust paper broth/noodles with exactly two blank ivory practice cards and narrow paper curls; one rust chopstick lies across the otherwise empty slate-teal desk blotter.",
+            "Single steam curl is a bounded physical paper strip rather than diffuse smoke. The blotter is explicitly requested and holds only the cup/chopstick. Both composites show complete steam tip, cards, cup, mat and chopstick with clear outer isolation and no inherited reference props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-028-v2-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "Healing can fire alone, while the two-card refill requires an empty remainder hand. The hand count should explicitly exclude the noodles.",
+      "playChoicesAndCounterplay": "Keep for the last playable position if the refill can extend the turn, or take the two HP earlier in an emergency.",
+      "funAssessment": "The least effort meal having value after other options run out lands well.",
+      "proposedReplacement": {
+        "rules": "When you use this: heal 2 HP. When you use this: if you have no other cards in hand, draw 2 cards."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-029",
+      "name": "Kombucha",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "3900bc3216c4643f9f1948a3ed0648c1cf3eb00a7c717c9502a0c87b49a2736c",
+      "currentRules": "When you use this: you may destroy up to 1 Junk from your discard; then remove 3 Ink Blot from yourself.",
+      "currentCost": 3,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-029",
+        "name": "Kombucha",
+        "file": "redesign/full-library/art/ddb-con-core-029__art-v2.png",
+        "rawSha256": "c4c308e4a8cf86f4098d19ecd7e3fe58c583837762e163eddfab123dd28adf36",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/results.json",
+          "findings": [
+            "One faceted amber-paper bottle visibly contains a folded culture disk. One gray rectangular junk form frays into a small charcoal paper stain at the base, while one pristine ivory card leans against the clean side.",
+            "Amber is confined to the bottle; paper folds/grain and muted slate/rust cap preserve the material language. Both composites show clean isolation, complete cap/card/form framing, and only local base shadows, without broad haze, unrelated trays, writing, hands or cast."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs/DDB-CON-CORE-029-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Optional discard-pile thinning and a large Ink cleanse suit a committed control or recovery deck.",
+      "playChoicesAndCounterplay": "Buy when both Junk and poison are plausible. Time the use after Junk enters discard and before Honor.",
+      "funAssessment": "Fermentation processing old paperwork makes the narrow tool memorable.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-030",
+      "name": "Laminated Lunch Voucher",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "6b29d9b4768687f4c57625cee8e0638633887cf042459f581d32cdec671f104e",
+      "currentRules": "When you use this: gain 2 Focus; then give the opponent 1 Denied.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-030",
+        "name": "Laminated Lunch Voucher",
+        "file": "redesign/full-library/art/ddb-con-core-030__art-v2.png",
+        "rawSha256": "bb5472c0cd6baecc3690ed7caa03bff1a383c2cc411783cde8fb6d782aa61c7f",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "Clear folded sleeve contains one blank manila voucher, brass clip and one blank ivory receipt; its loose end visibly bends around the requested small empty teal tray.",
+            "Angular cut paper, restrained felt and local depth match the approved material reference. Light/dark composites show complete sleeve/tray/receipt framing, genuine clear outer space and no haze, checkerboard, unrelated organizer, writing or cast."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-030-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Bonus Focus and Denied push the two players\u2019 economic plans at once without changing the ordinary print-value rule.",
+      "playChoicesAndCounterplay": "Use when two Focus advances a purchase and the opponent has printed Focus coming. The target can feed Denied a smaller printed gain.",
+      "funAssessment": "A lunch redemption lodging a grievance is a good two-sided economy beat.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-031",
+      "name": "Laminated Pep Talk",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "d4c1e41f636e191e7af4e1e913f0f4cc48841937e6def802e3475acc7f139bb6",
+      "currentRules": "When you use this: give the opponent 1 Laminate.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-031",
+        "name": "Laminated Pep Talk",
+        "file": "redesign/full-library/art/ddb-con-core-031__art-v2.png",
+        "rawSha256": "c7843d8918085e44d8886a353244b3c605bce55c16de6284560fbb10fc087b55",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "One blank ivory pep-talk card is enclosed by a glossy folded clear sleeve; one navy stamp rests face-down beside it and one clean blank card slides out underneath.",
+            "Gloss belongs to the explicitly requested laminate while the stamp/cards retain tactile paper planes. Both composites isolate the complete composition without ghost cloud, checkerboard, floor stage or unrelated reference props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-031-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Laminate alone is a meaningful control status because it slows and weakens the target unless a Hit tears it first.",
+      "playChoicesAndCounterplay": "Use late if preserving the attack penalty matters, or deliberately tear it via a Hit. Scorch or removal can change that plan.",
+      "funAssessment": "Keeping a pep-talk recipient perfectly flat is readable office control.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-032",
+      "name": "Last-Call Electrolytes",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "330597ee2eb53a78799774e37fcfd667209497ae631381990217d2ef78f4aa41",
+      "currentRules": "When you use this: gain 3 Focus; then your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-032",
+        "name": "Last-Call Electrolytes",
+        "file": "redesign/full-library/art/ddb-con-core-032__art-v2.png",
+        "rawSha256": "b98c358644e7161123f535292c77db4beba45879cc6057c510bb149c73f021a2",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "One depleted teal pouch is propped by two gray folded-paper wrappers, visibly fist-shaped and shield-shaped; exactly two brass drops descend toward the little fare dish beside one rust envelope.",
+            "Fist is a faceted paper symbol rather than a detached human hand. Both composites show consistent matte grain/cut edges, complete pouch/envelope/dish framing and clear negative space without haze, checkerboard or unrelated reference props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-032-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The two-Focus acquisition spends a later slot to give three bonus Focus plus prepared Power. Both halves are useful in the same turn.",
+      "playChoicesAndCounterplay": "Spend before the next Attack and buy while the Focus is current. It can pressure even with no status in play.",
+      "funAssessment": "The last supplies turning into a small comeback make a clean burst.",
+      "balanceHypothesis": "Compare the tempo benefit of buying this at 2 and cycling it for 3 bonus Focus plus Power against cheap ordinary Market filler.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-033",
+      "name": "Stapled Fortune Dumpling",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4522dc52f4788587da308df765130c6c499256ea17a1237cd089e1196e3a971f",
+      "currentRules": "When you use this: give the opponent 1 Stapled, recording Low; then give the opponent 1 Paper Cut.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-033",
+        "name": "Stapled Fortune Dumpling",
+        "file": "redesign/full-library/art/ddb-con-core-033__art-v2.png",
+        "rawSha256": "2c397ddeafffed43f3cd5d5fea814272375dcda330d08c892e2fa23bc3e1c741",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "One faceted ivory dumpling with a crimped seam is visibly fastened by one brass staple; it sits against an openly displayed blank folded card with a shield-like low point.",
+            "Paper layers, subdued teal/ivory/brass and contact shadows match the reference. Both composites preserve full staple/dumpling/card boundaries and clean outer transparency, without backdrop, reference furniture, writing or cast."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-033-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Recording Low under Stapled and adding Paper Cut forces decisions about both zone and HP.",
+      "playChoicesAndCounterplay": "Opponents can pay the Stapled discard, choose a legal Low Attack, delay, or cleanse. An actual Attack can still cost HP.",
+      "funAssessment": "An already documented fortune turning the reply Low is a strong physical joke.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-034",
+      "name": "Manager-Approved Trail Mix",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7e2b37ba4c0b110fb6474204765aea3e840e3b44b11d2fb7e3fbf2b85714aa2e",
+      "currentRules": "When you use this: give the opponent 1 Denied; then gain 1 Barrier.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-034",
+        "name": "Manager-Approved Trail Mix",
+        "file": "redesign/full-library/art/ddb-con-core-034__art-v2.png",
+        "rawSha256": "7abb1811779b15138997f00f8174515648cad539d0aacf6eab6b04ea62a799e9",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "Navy packet contains uniform paper hexagon snacks behind a compact folded teal shell; one brass token sits protected inside and one blank ivory expense slip is pinched by a rust binder clip.",
+            "All props remain distinct and physically coherent. Both composites show muted tactile material, complete packet/clip/nut boundaries, clear outer transparency and no unrelated organizer/ruler/glove, writing or cast."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-034-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Denied plus one Barrier exchanges aggressive burst for economic pressure and a little protected HP.",
+      "playChoicesAndCounterplay": "Use shortly before relevant Market turns and a likely incoming strike. Direct damage bypasses the Barrier and bonus Focus avoids Denied.",
+      "funAssessment": "Approved food side by side with rejected reimbursement is a clean two-sided gag.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-035",
+      "name": "Solvent Muscle Ointment",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "e47f3b9dd7c02c3ac439fb69fc6bd5ce499ece225bed2c7ce282ae2a6cc33ce0",
+      "currentRules": "When you use this: remove 3 Barrier from the opponent.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-035",
+        "name": "Solvent Muscle Ointment",
+        "file": "redesign/full-library/art/ddb-con-core-035__art-v2.png",
+        "rawSha256": "76e674e52cd4f58ff49cfe521b5ab769b4804c15a3ee9bf24cb34f8b76f15725",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "Ivory ointment tube visibly extrudes one translucent folded ribbon under the lifting clear laminate; exactly three navy shell tabs lie beside an intact manila folder.",
+            "The translucent planes belong to the bounded sleeve/ribbon rather than background haze. Both composites show complete folder/sleeve tip/tube/tabs, dry material grain and clear isolation, with no unrelated reference tray/ruler/glove or cast."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-035-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Removing up to three Barrier at once has a narrow but excellent tank-breaking role.",
+      "playChoicesAndCounterplay": "Buy against repeated Barrier and use before a finisher. It is a dead pickup when the table offers no Barrier.",
+      "funAssessment": "Solvent dissolving precisely one defense layer keeps its purpose clear.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-036",
+      "name": "Muscle Relaxant",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "07be90b68a9805765d46edb185f18231f67e0c2a1d2c58fefbc8045b88e20aa3",
+      "currentRules": "When you use this: gain 2 Barrier; then heal 1 HP.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-036",
+        "name": "Muscle Relaxant",
+        "file": "redesign/full-library/art/ddb-con-core-036__art-v2.png",
+        "rawSha256": "863e1cc86a6f183f1de3399304020b2679a15c1975f6ba4bcd23bc69d3e712a8",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "One ivory paper capsule sits beside a deck topped by a padded rust paper-fist card; exactly three teal cushions stack in front. The fist has obviously constructed block digits and no flesh or attached human arm.",
+            "Cushions preserve angular folded corners and muted paper/felt material. Both composites retain complete capsule/deck/cushion framing and clean isolation, with no ghost cloud, checkerboard, stage or unrelated reference props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-036-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Two Barrier and one HP split prevention and recovery without making another timed choice.",
+      "playChoicesAndCounterplay": "Use with missing HP and room under the Barrier cap. Opponents can wait out the tokens or use direct damage.",
+      "funAssessment": "The small pause before the next punch is a low-friction recovery beat.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-037",
+      "name": "Mystery Dojo Jerky",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4e02e06cc380914fbe210bcd572380f4688582acbdc34405c4277c48a8f307b6",
+      "currentRules": "When you use this: give the opponent 2 Ink Blot; then give the opponent 1 Paper Cut.",
+      "currentCost": 3,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-037",
+        "name": "Mystery Dojo Jerky",
+        "file": "redesign/full-library/art/ddb-con-core-037__art-v2.png",
+        "rawSha256": "910b266aec0ca1e8613ef3e620003d288c3e32eda4b7b70fc4fd44ec530e1ee9",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "One stiff charcoal jerky strip protrudes from one torn manila wrapper, with exactly two heavy black paper droplets attached; one small ivory practice mitten lies separately with a visibly empty cuff.",
+            "The mitten is the requested constructed serving prop, not a detached human hand. Both composites preserve full wrapper serrations, strip tip, droplets and mitten, with dry paper texture and clear isolation without haze, checkerboard, writing, stage or imported reference props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-037-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Two Ink Blot create meaningful Honor pressure and Paper Cut taxes a retaliatory play before it fades.",
+      "playChoicesAndCounterplay": "Use when likely to reach the next Honor or when a Reversal is imminent. Two statuses give cleanse prioritization a real cost.",
+      "funAssessment": "The mystery jerky leaving both a stain and a cut suits its wrapper.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-038",
+      "name": "Night-Shift Noodles",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "af077dca0f007c8868b5c0218a5e0829681c01102aa836f8fd4d1b194e1e62a1",
+      "currentRules": "When you use this: give the opponent 1 Scorch. When you use this: if you have 1 or more Scorch, remove 1 Scorch from yourself; then give the opponent 1 Scorch.",
+      "currentCost": 3,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-038",
+        "name": "Night-Shift Noodles",
+        "file": "redesign/full-library/art/ddb-con-core-038__art-v2.png",
+        "rawSha256": "91fbb3d2f976b1ce8d3021ee1f2fd7250a3c4fd0cde4737b51e1a76b86501b10",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "One open navy noodle carton contains ivory paper noodle loops; exactly two long rust-orange physical steam ribbons curl into the small opposing tray and one shorter ribbon connects the ivory napkin to the outgoing stream.",
+            "Steam is bounded paper rather than diffuse smoke. Both composites show continuous ribbons, complete carton flaps/napkin/tray edges and clear outer transparency, with tactile angular material and no unrelated reference furniture, writing or cast."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-038-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "One Scorch always applies, and starting with Scorch yourself turns the second clause into a genuine conversion.",
+      "playChoicesAndCounterplay": "Time use before Honor to save a tick on yourself and refresh the target\u2019s timer. A capped target limits the extra benefit.",
+      "funAssessment": "An old shift's leftover heat becomes useful offense.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-039",
+      "name": "Overbooked Protein Shake",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "bda4572afb6b1cc995a6442133836c9bf3f53db514feed05e3599dac30d71512",
+      "currentRules": "When you use this: if you have played at least 3 Attacks this turn, draw 2 cards; then your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-039",
+        "name": "Overbooked Protein Shake",
+        "file": "redesign/full-library/art/ddb-con-core-039__art-v3.png",
+        "rawSha256": "83e4e979ef6b2ee3855c032fc8bd198314bbfc7bc20a5f1a3e2f3618b76c22ef",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/non-bob-queue-results.json",
+          "findings": [
+            "Actual light/dark composites show substantial transparent clearance above the raised lid tip and below the bottle base, resolving the frame-contact hold. Entire grouping is smaller and centered with clear margins on every side.",
+            "Rust shaker, two distinct paper-fist appointment cards, two blank overflow cards and crooked navy/brass clip remain intact and proportionate, with consistent angular paper/felt material. No new actor, unrelated props, haze, checkerboard or display stage."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-non-bob-cmb031-035-con039v3/DDB-CON-CORE-039-v3-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Three actual Attack plays set a high gate for drawing into a possible fourth. Repeats do not accelerate it.",
+      "playChoicesAndCounterplay": "Use real chain density to reach the threshold without emptying every playable card. A defense plan that disrupts the chain can strand it.",
+      "funAssessment": "An overbooked schedule rewarding overcommitment fits, with a spectacular ceiling.",
+      "balanceHypothesis": "Watch activation rate in decks that can reliably play three distinct Attack cards in a turn. A second draw-and-Power extension may be very polarized.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-040",
+      "name": "Overtime Espresso",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "fc198786fa592ae26e2c6f28a3ca1ef768466754d1b75a937e79e782a9a54534",
+      "currentRules": "When you use this: if you have 1 or fewer cards in hand, gain 1 Rush Order; then draw 1 card.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-040",
+        "name": "Overtime Espresso",
+        "file": "redesign/full-library/art/ddb-con-core-040__art-v2.png",
+        "rawSha256": "2996b797ae4d3335d547f8221f309a0b8559fa7be348600a0e3892b54eb92af0",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "Small navy espresso cup and saucer support one tall sculpted ivory crema spiral; one blank card rides the saucer and another peeks from the rust envelope, with one charcoal paper drop on the napkin.",
+            "All components retain folded cardstock/felt construction; the spiral is a physical object rather than smoke. Both composites show complete tips, napkin and envelope, clear transparent outer space and no writing, HUD, stage or inherited reference furniture. Narrow teal trim remains subordinate to the blank paper props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-040-v2-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "One draw now and a real Rush Order later keep espresso distinct from pure cycling. Clarify the gate's other-card count.",
+      "playChoicesAndCounterplay": "Save until at most one other card remains. Opponents can strip Rush Order before the upcoming draw.",
+      "funAssessment": "The immediate jolt and scheduled follow-up sell overtime fatigue.",
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 1 or fewer other cards in hand, gain 1 Rush Order; then draw 1 card."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-041",
+      "name": "Painkiller",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "57c2ae1906856a4b0b2fafd11aeded225483e1992e3ba83424b4ef1a67bce85a",
+      "currentRules": "When you use this: heal 3 HP; then remove 1 Ink Blot from yourself.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-041",
+        "name": "Painkiller",
+        "file": "redesign/full-library/art/ddb-con-core-041__art-v2.png",
+        "rawSha256": "c944d853afa9956a3a27a13dfb323a8efd4ad2ef779e2f6e7a4c0f5f335d1880",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "One ivory tablet spans exactly three flattened dark folded droplets, while two intact descending folded droplets remain above. The shapes are physical papercraft with readable cut facets.",
+            "Both composites show complete droplet tips and tablet boundaries, restrained navy/teal/rust/ivory material and clear isolation. Local overlap/contact shading does not form a cloudy backdrop; no extra furniture, writing or cast."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-041-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The antiviral angle is simple recovery plus a small poison reduction. Its heal-to-cleanse ratio differs usefully from Ice Pack.",
+      "playChoicesAndCounterplay": "Pick this when HP is urgent and the Ink stack is modest. Consider stronger cleansing if Honor loss will dominate.",
+      "funAssessment": "Making the problem slightly less persuasive fits the mixed relief.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-042",
+      "name": "Flamb\u00e9 Plum Wine",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "8a0edf4e64c6ef423caaa93a94912bdede51f37fcc3424fe6dd1369673a97138",
+      "currentRules": "When you use this: give the opponent 1 Crumpled; then your next Attack this turn gets +2 Power on its first strike.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-042",
+        "name": "Flamb\u00e9 Plum Wine",
+        "file": "redesign/full-library/art/ddb-con-core-042__art-v3.png",
+        "rawSha256": "883113a3bffb2da266cf05bd2696b397c2494d65a0421767ee7288aa32d5f422",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/non-bob-queue-results.json",
+          "findings": [
+            "The full navy bottle and tan cork are absent. One small standalone navy stopper lies sideways with its end pressing the single crease in the hollow ivory sleeve; cup, single orange paper flame and plum paperweight retain their established material/identity.",
+            "Both individually opened actual light/dark composites show consistent angular paper/felt rendering, clear isolation and generous complete framing. Sleeve is empty cardboard, not a limb; no unrelated props, checker residue, ghost cloud, stage or writing."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-042-v3-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Crumpled and prepared Power make a coherent damage setup. A positive pre-Barrier result is still necessary for the vulnerability bonus.",
+      "playChoicesAndCounterplay": "Follow with enough Power to cross base defenses. The target can Block or strip Crumpled before it is consumed.",
+      "funAssessment": "A rich finish and a softened target create a visible payoff.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-043",
+      "name": "Toner Pocket Sand",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "b4e7ef6b5cf393ea6dc6b6a3d8dca885d41a99bd2f05c7d51d45cadebb3bae9f",
+      "currentRules": "When you use this: choose one: give the opponent 2 Ink Blot; or remove 1 Rush Order from the opponent.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-043",
+        "name": "Toner Pocket Sand",
+        "file": "redesign/full-library/art/ddb-con-core-043__art-v2.png",
+        "rawSha256": "54cb2d55bfafa7493ee4cdbc23b9cf48a9bb569f1244a88acb6c755648854749",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "One slate pocket pouch turns its ivory lining outward and spills charcoal paper toner grains over a rust courier envelope flap; one bounded ivory curl forms the protection bubble shape.",
+            "No wearer, hand or body part is present. Both composites preserve full pouch/envelope/curl framing, crisp facets, tactile shadows and clean transparent outer space, with no ghost cloud, checkerboard, stage or imported reference props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-043-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Toner can start heavy poison or deny an unused Rush Order draw. The offered modes fit different public boards.",
+      "playChoicesAndCounterplay": "Take Rush removal when the immediate tempo benefit matters, or hit the long clock with Ink. An already consumed draw cannot be undone.",
+      "funAssessment": "The pocket-sand reveal has a clear choice between interference and lasting mess.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-044",
+      "name": "Pocket Thermos of Resolve",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "9a42ca5517db02b6debd7bcbd06845468e0d284869f58d81965f1aac76220484",
+      "currentRules": "When you use this: remove 1 Denied from yourself; then gain 3 Focus.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-044",
+        "name": "Pocket Thermos of Resolve",
+        "file": "redesign/full-library/art/ddb-con-core-044__art-v2.png",
+        "rawSha256": "a27fe6a335ce9d729e2faf6b6e588b5ecd221c0c97d51746a3225517d9782d9b",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "One navy pocket thermos releases exactly two thick brass paper curls toward a blank ivory meditation fan; one rust cap lies separately with a smooth blank approval slip emerging.",
+            "The curls are bounded paper rather than smoke. Both composites show consistent angular paper/felt geometry, complete fan/cap/slip edges and clear negative space; no human cast, writing, backdrop or unrelated filing props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-044-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Three bonus Focus is useful alone. Removing Denied beforehand protects a later printed gain in the same turn.",
+      "playChoicesAndCounterplay": "Time it before a productive printed play or use it simply to finish a planned buy. Opponents can use a different economy blocker next.",
+      "funAssessment": "A warm supply of determination defeating a withheld approval fits the flavor.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-046",
+      "name": "Rubber Chicken",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7a0c16b4c4d7e196271e2fd279a79df4577be1fdf696b9683f579ed789351ed5",
+      "currentRules": "When you use this: if the opponent has 1 or more Stapled, draw 1 card. When you use this: give the opponent 1 Stapled, recording Mid.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-046",
+        "name": "Rubber Chicken",
+        "file": "redesign/full-library/art/ddb-con-core-046__art-v2.png",
+        "rawSha256": "720e3ee0914ed6e7ae65635e23eb6c0cabcc42d165e4a30b92a01c7006675da6",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "One floppy ivory paper/felt chicken lies across a brass stapler, its rust beak pressing the top toward the low edge of the blank navy pad. One loose old staple is visible nearby.",
+            "The chicken is the requested comic prop with constructed paper eyes/beak and attached folded legs, not a new human actor. Both composites show complete feet, comb, pad and staple, consistent dry material and clear isolation without background haze, stage, writing or unrelated reference props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-046-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The order matters. The draw checks existing Stapled before this card queues a Mid token.",
+      "playChoicesAndCounterplay": "Play into an already Stapled target to get the draw, or open the constraint with no draw and plan the next pressure.",
+      "funAssessment": "A legally binding squeak gives the sequencing joke a visible consequence.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-047",
+      "name": "Seaweed Wrap",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "803263b947be4dc5227ca35ff947a7d5e7982d006e809239b5bfae353b81d479",
+      "currentRules": "When you use this: if you have 1 or more Paper Cut, remove 1 Paper Cut from yourself; then gain 3 Focus.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-047",
+        "name": "Seaweed Wrap",
+        "file": "redesign/full-library/art/ddb-con-core-047__art-v2.png",
+        "rawSha256": "e637424f161e5746ee1ab67e829a6f09687e272f232f32783711e51a6f509b77",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "One dark teal seaweed-paper strip peels a sharp ivory seam off a clearly hollow manila practice sleeve; a second ivory band remains on the sleeve and exactly two chunky brass tokens descend into the small rust dish.",
+            "No actual limb appears inside the sleeve. Both composites preserve full sleeve mouth, strip/dish/token boundaries and appropriate matte papercraft depth with clear outer transparency and no ghost cloud, checkerboard, stage or unrelated props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-047-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "The economy payoff shares the Paper Cut gate, so the wrap is a narrow response that can protect a key Attack sequence.",
+      "playChoicesAndCounterplay": "Use before attacking to avoid a stack of HP loss and convert the saved turn into a purchase. Without Cut, hold it or seek a different item.",
+      "funAssessment": "A profitable way to stop bleeding paperwork is memorable.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-048",
+      "name": "Sensei's Advice",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "e7023d51878f3576d2a56961c91ddc89c14d29bc943514740fed03af79cd0d07",
+      "currentRules": "When you use this: you may destroy up to 1 Junk from your hand; then gain 2 Focus.",
+      "currentCost": 3,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-048",
+        "name": "Sensei's Advice",
+        "file": "redesign/full-library/art/ddb-con-core-048__art-v2.png",
+        "rawSha256": "29254ee6229089954c7251371bb9810dfd3dc4011639bd9f30e63c7013d697f4",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "Blank ivory fan sits on a compact navy felt cushion; two brass tokens sit beside it. One crumpled gray sheet is visible in the small bin and one blank folded card lifts from the separate rust discard tray.",
+            "The bin lid is slightly ajar to reveal the retired sheet, a minor nonblocking staging difference from the closed-bin wording; no extra object is introduced. Both composites show complete fan/cushion/bin/tray framing, muted tactile material and clear isolation without haze, checkerboard or unrelated reference props. No human cast is present."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-048-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Destroying up to one Junk from hand and gaining two bonus Focus are independent useful actions.",
+      "playChoicesAndCounterplay": "Hold for an actual Junk to realize the stronger return, or take the economy when a purchase matters sooner.",
+      "funAssessment": "Leaving a repeated filing error behind is a small permanent gain.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-049",
+      "name": "Smoke Bomb",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "64acfb67197ab9620cec550f004e1f7ecb43c9bd74efaa4bdad2ec41308e11e1",
+      "currentRules": "When you use this: discard 1 card if able; then gain 2 Barrier.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-049",
+        "name": "Smoke Bomb",
+        "file": "redesign/full-library/art/ddb-con-core-049__art-v2.png",
+        "rawSha256": "9e6d704a83f7f3e429b87f1ba9d820d31fb23398384a2c7e2434a4324aec956a",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con030-049-results.json",
+          "findings": [
+            "One navy paper capsule splits at its rust seam on a discarded gray sheet. One dense ivory felt cloud overlaps the first of exactly three separate faceted practice-fist props, leaving the other two visible.",
+            "The cloud is the explicitly requested sharply bounded felt object, not transparency haze; all fists have block-paper digits rather than skin/anatomical limbs. Both composites preserve complete capsule/cloud/fist/sheet framing, matte material and clear outer isolation without an added stage, writing or unrelated props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con030-049/DDB-CON-CORE-049-v2-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The two Barrier are independent of the mandatory discard when able. Print can make the legal empty-hand case and lack of a paid cost clearer.",
+      "playChoicesAndCounterplay": "Use late with an empty hand for efficient cover, or intentionally feed discard synergies. It competes poorly with pure protection when the chosen discard has high value.",
+      "funAssessment": "The smoke creating a temporary opening makes a good resource trade.",
+      "proposedReplacement": {
+        "rules": "When you use this, discard 1 card from your hand if able. Gain 2 Barrier even if you could not discard."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-051",
+      "name": "Sparring Dummy",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "fe73dcebf19be7b8c5470af7017e3423d0516215f2d3ccbf288adc9e79fffc81",
+      "currentRules": "When you use this: if you have 2 or fewer cards in hand, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +2 Power on its first strike.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-051",
+        "name": "Sparring Dummy",
+        "file": "redesign/full-library/art/ddb-con-core-051__art-v2.png",
+        "rawSha256": "58031eba2af02fa536f701ea47890a01f4ce022d926a28d3846faf649432219a",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con050-053-results.json",
+          "findings": [
+            "Target identity matches the separately opened paper-dummy master: round dark punched-paper eyes, narrow bent red paper-strip mouth, layered square paper head, manila accordion torso with brass clips, one post and small navy square base. One deliberate diagonal crease crosses the middle; no arched eyes, open smile or human limbs.",
+            "Beside the target, the padded practice-mitt prop, blank shield-shaped paper form and meditation fan sit with the small blank deck. These remain constructed equipment/paper cues with no flesh or detached anatomical arm. Both composites preserve muted tactile material, full framing and clear isolation without ghost cloud, checkerboard or unrelated organizer/ruler."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-051-v2-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The practice dummy is the premium Attack finder, with an independent prepared bonus inside the same low-hand gate. Make the other-card count clear.",
+      "playChoicesAndCounterplay": "Set up the thin hand, then choose one real Attack or conserve information when you miss. Even a miss prepares the next legal strike.",
+      "funAssessment": "An opening lesson doubling as the next strike\u2019s setup gives it a real training identity.",
+      "proposedReplacement": {
+        "rules": "When you use this: if you have 2 or fewer other cards in hand, look at up to 3 top cards of your deck without reshuffling; you may reveal 1 Attack from them and put it in your hand; put the rest on the bottom in your choice of order; then your next Attack this turn gets +2 Power on its first strike."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-052",
+      "name": "Sizzling Spinach",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "51ad28503d6c1243853e6834231c7b4a3b5c2194762479d049684dddcd8fb92a",
+      "currentRules": "When you use this: give the opponent 1 Scorch; then your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-052",
+        "name": "Sizzling Spinach",
+        "file": "redesign/full-library/art/ddb-con-core-052__art-v2.png",
+        "rawSha256": "fcbd51d564da4faf53f0f9c4a5e76cdb520d97a58734c316c06962b75b0ee83e",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con050-053-results.json",
+          "findings": [
+            "Exactly three folded slate-teal leaves sit in one rust paper pan; one thin orange physical ribbon joins the rust curl above a separate blank manila pad. An ivory padded practice mitt beside the handle has a plainly empty cuff.",
+            "All curls are bounded paper, and the mitt is hollow equipment rather than a flesh fist or arm. Both actual composites show crisp cut layers, restrained paper/felt material, complete tips/handles/pad/mitt framing and clear outer transparency without haze, stage, text or unrelated props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-052-v2-pair.png"
+        }
+      },
+      "verdict": "remake",
+      "reason": "At identical cost and Focus, Expired Protein Shake gives the same Scorch with +2 next-strike Power where this gives +1. Healing creates a choice between staying power and burst.",
+      "playChoicesAndCounterplay": "Buy spinach when damaged and burn matters. The opponent can cleanse the Scorch and pressure the repaired HP separately.",
+      "funAssessment": "A hot, restorative meal gives the spinach its own payoff.",
+      "proposedReplacement": {
+        "rules": "When you use this, heal 2 HP, then give the opponent 1 Scorch.",
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "heal",
+                "amount": 2,
+                "target": "self"
+              },
+              {
+                "verb": "applyStatus",
+                "status": "Scorch",
+                "amount": 1,
+                "target": "opponent"
+              }
+            ]
+          }
+        ],
+        "archetypes": [
+          "Recovery",
+          "Scorch"
+        ],
+        "decision": "Take recovery and a future Scorch tick when the immediate Power from a shake is less valuable.",
+        "weakness": "The heal is capped at Max HP. The opponent may remove Scorch before Honor.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "heal",
+                "target": "self",
+                "amount": 2
+              },
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Scorch"
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 2.5,
+              "conditionFactor": 1,
+              "lifetimeFactor": 0.75,
+              "total": 1.875
+            }
+          ],
+          "total": 1.875,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.875 effects = 1.875 -> 2",
+          "printedAcquisitionCost": 2
+        }
+      },
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "redesign/shared-effects/standard.mjs",
+          "engine/effect-program.mjs"
+        ],
+        "validation": "Compiled from the authored abilities. Native program inspection accepts the result and compiler pricing reproduces the printed cost."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-053",
+      "name": "Sports Drink",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "fb4e74bb3aa6ceb159598af5c6087efc7f89d635d710785b7697e7fbe63960c6",
+      "currentRules": "When you use this: your next Attack this turn gets +1 Power on its first strike. When you use this: if you have 1 or more Rush Order, your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 1,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-053",
+        "name": "Sports Drink",
+        "file": "redesign/full-library/art/ddb-con-core-053__art-v2.png",
+        "rawSha256": "703cdc5f96edae21f5762583fc0c336498a694da9fb44e0bcf25fa6af622da53",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con050-053-results.json",
+          "findings": [
+            "One translucent slate-teal bottle pours one continuous arcing ivory paper stream toward an unmistakably hollow ivory practice mitt; one open empty rust envelope and one blank rectangular card complete the requested grouping.",
+            "Stream, nozzle and mitt relationship are physically legible; no human hand/arm or extra folder/tray/ruler appears. Both actual composites preserve complete bottle/envelope/card/mitt edges, tactile angular material and clear isolation without cloud, checkerboard, floor stage or writing."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-corrections-and-con050-053/DDB-CON-CORE-053-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Sports Drink has an interesting Rush Order payoff that is eclipsed by Water Bottle's unconditional +2 at the same price. Keeping the gate makes sense once the bottle gets a different role.",
+      "playChoicesAndCounterplay": "Choose this for the early Power floor and better return in a Rush deck. Guard the first strike and remove Rush before use when possible.",
+      "funAssessment": "Professional hydration is fun when the setup grants a visibly better result.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-054",
+      "name": "Sweat Towel",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "2117ef78c5bd14f712292c682afee8311dc437b834c2cad11fd118ea941af58b",
+      "currentRules": "When you use this: if you have 1 or more Stapled, remove 1 Stapled from yourself; then draw 2 cards.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-054",
+        "name": "Sweat Towel",
+        "file": "redesign/full-library/art/ddb-con-core-054__art-v3.png",
+        "rawSha256": "6148237cd215038ec947532c7a2292e74cfdf099446199cb989bbfcd6f5782c4",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/qa-con054-058-v3-results.json",
+          "findings": [
+            "New face, eyebrows, mouth, arms, cuffs and glove hands are removed. The original ivory felt towel remains, with a folded corner lifting the brass staple and another corner supporting the meditation fan beneath the navy deck/two blank cards.",
+            "Muted tactile towel/paper materials, sleeve, staple, fan, deck and two cards remain coherent and completely framed. Both actual light/dark composites show clean isolation with no ghost cloud, checkerboard, new cast or unrelated props. Previous invented-character blocker is resolved."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-qa-cmb037-050-and-corrections/DDB-CON-CORE-054-v3-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A Stapled cleanse and a two-card refill let a control-targeted fighter regain both lane and options.",
+      "playChoicesAndCounterplay": "Use before paying the normal Stapled discard or declaring its forced zone. The best answer is hard to justify against a field with no Stapled.",
+      "funAssessment": "One badly scheduled lesson coming off with the sweat fits the play.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-055",
+      "name": "Paper-Seam Sweatband",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "dbf28eceb4190a94eee5dfff969b594c76ee9fec434f5786c1b2756b314c5912",
+      "currentRules": "When you use this: give the opponent 1 Paper Cut. When you use this: if you have 1 or fewer cards in hand, draw 1 card.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-055",
+        "name": "Paper-Seam Sweatband",
+        "file": "redesign/full-library/art/ddb-con-core-055__art-v2.png",
+        "rawSha256": "5cfd6068f3183bb04a0a52e45d8839c54d5ecf9cdc535a0af5dc6137f152c71e",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con054-059-results.json",
+          "findings": [
+            "One rust felt sweatband rings a blank training pad; its ivory seam visibly catches the pad fold and one clean blank card peeks out from the opposite side. No limb wears the band.",
+            "Both actual composites show restrained tactile paper/felt construction, fully framed ring/pad/card boundaries and clear outer transparency without cloud, checkerboard, stage, writing or significant unintended props/characters."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-055-v2-pair.png"
+        }
+      },
+      "verdict": "clarify",
+      "reason": "The opponent receives Paper Cut even if the low-hand draw is unavailable. Make the draw gate's other-card count explicit.",
+      "playChoicesAndCounterplay": "Spend late when the draw might extend play, or seed deterrence before the defender's next real Attack.",
+      "funAssessment": "A seam rubbing the wrong way is a simple setup with optional upside.",
+      "proposedReplacement": {
+        "rules": "When you use this: give the opponent 1 Paper Cut. When you use this: if you have 1 or fewer other cards in hand, draw 1 card."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-056",
+      "name": "Tiger Balm",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "4e715c970be44a708f15c65191036a461b946e3a2f43384dedeaa3a9420fd6e5",
+      "currentRules": "When you use this: remove 1 Laminate from yourself; then your next Attack this turn gets +1 Power on its first strike.",
+      "currentCost": 1,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-056",
+        "name": "Tiger Balm",
+        "file": "redesign/full-library/art/ddb-con-core-056__art-v2.png",
+        "rawSha256": "d23fb017ccd48021860c76bd9c3cf626707cee11131b16e9ce83a10932071260",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con054-059-results.json",
+          "findings": [
+            "One open squat rust balm tin sits with three distinct folded-paper applicators: one at a crease, one over a blue paper spill and one lifting a bounded clear sleeve. Only the sleeve applicator carries visible balm.",
+            "All tools have constructed paper handles and no human anatomy. Both actual composites preserve full tool/lid/sheet/spill framing and muted tactile material, with clear outer space and only local prop/contact shadows; no broad ghost backdrop, checkerboard, writing or unrelated reference furniture."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-056-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "A cheap Laminate response saves Speed and avoids weakening the first strike, with modest prepared Power even on a clean fighter.",
+      "playChoicesAndCounterplay": "Use when a lost attack or a tear is imminent. Explicit removal gives no tear bonus and still respects the later reapply gate.",
+      "funAssessment": "An inexpensive little tin overcoming a pressed-flat stance is readable.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-057",
+      "name": "Vitamins",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "c7d499c171540a3b09796794a34411ba03e850f48245d35290fd1966d3ea1779",
+      "currentRules": "When you use this: heal 2 HP; then your next Attack this turn gets +2 Power on its first strike.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-057",
+        "name": "Vitamins",
+        "file": "redesign/full-library/art/ddb-con-core-057__art-v2.png",
+        "rawSha256": "2ea1aad65124bbbd684f90b38c21f78ac50e05577ad63a727e512f55d47deae7",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con054-059-results.json",
+          "findings": [
+            "Exactly four geometric paper vitamin tablets occupy the four-part ivory tray. Nearby are the explicitly requested folded-paper fist, blank meditation fan and tied supply parcel, with one blank replacement card under the tray.",
+            "Fist is a flat faceted paper cue with no flesh/attached arm, not a human actor. Both actual composites show clear outer transparency, complete tray/fan/parcel/fist/card framing and consistent muted cardstock/felt texture, without haze, checkerboard, stage or unrelated props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-057-v2-pair.png"
+        }
+      },
+      "verdict": "retain",
+      "reason": "Vitamins combine two HP with a substantial next-strike bonus, giving a different choice from raw heal or pure burst.",
+      "playChoicesAndCounterplay": "Spend when both health and a real Attack are available. A guarded strike wastes some offensive return while the heal remains.",
+      "funAssessment": "A prescribed mix giving two useful outcomes matches the routine.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-059",
+      "name": "Water Balloon",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "cd819f2edf10ea006ba627ffc512a563d75b5dbd70265452c5f0d6e9ec285a36",
+      "currentRules": "When you use this: give the opponent 1 Wet Floor. When you use this: if the opponent has 1 or more Scorch, draw 1 card.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": {
+        "catalogId": "DDB-CON-CORE-059",
+        "name": "Water Balloon",
+        "file": "redesign/full-library/art/ddb-con-core-059__art-v2.png",
+        "rawSha256": "c22e890d58630c4ab0805c835128ff81504c83a58bd0f141b128744e490e8c29",
+        "status": "pass",
+        "review": {
+          "status": "pass",
+          "report": "redesign/art-production/reviews/new-cards-02/con054-059-results.json",
+          "findings": [
+            "One pale-blue layered-paper balloon bursts into bounded paper splash shapes over one flattened orange burn curl on the ivory practice pad; one blank card rides the splash while a second orange curl remains upright.",
+            "The pad is the requested physical support, and the splash/drops are constructed paper rather than a cloudy alpha backdrop. Both actual composites retain complete balloon knot, droplets/card/pad/curl boundaries, muted tactile rendering and clear outer isolation, with no extra cast, writing or reference props."
+          ],
+          "proof": "redesign/art-production/reviews/new-cards-02/proofs-con054-059-and-con042v3/DDB-CON-CORE-059-v2-pair.png"
+        }
+      },
+      "verdict": "remake",
+      "reason": "The face calls this an extinguisher while the existing Scorch rider rewards preserving the fire. Letting it extinguish one stack trades a little future burn for the existing draw.",
+      "playChoicesAndCounterplay": "Choose whether to play on a scorched target for the cooling-and-draw exchange, or on a fresher target for Wet Floor alone. The opponent can remove the spill or rely on Armor and Guard.",
+      "funAssessment": "An actual extinguishing action that leaves a slippery hazard completes the joke.",
+      "proposedReplacement": {
+        "rules": "When you use this, give the opponent 1 Wet Floor. If they have at least 1 Scorch, remove 1 Scorch from them, then draw 1 card.",
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "applyStatus",
+                "status": "Wet Floor",
+                "amount": 1,
+                "target": "opponent"
+              }
+            ]
+          },
+          {
+            "when": "onPlay",
+            "if": [
+              {
+                "is": "targetHasStatus",
+                "status": "Scorch",
+                "amount": 1
+              }
+            ],
+            "do": [
+              {
+                "verb": "removeStatus",
+                "status": "Scorch",
+                "amount": 1,
+                "target": "opponent"
+              },
+              {
+                "verb": "draw",
+                "amount": 1,
+                "target": "self"
+              }
+            ]
+          }
+        ],
+        "archetypes": [
+          "Spill Setup",
+          "Scorch Conversion"
+        ],
+        "decision": "Trade one opposing Scorch stack for a card while leaving Wet Floor.",
+        "weakness": "The draw requires existing Scorch and grants the opponent some relief from future burn.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "applyStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Wet Floor"
+              }
+            ]
+          },
+          {
+            "id": "shared-ability-2",
+            "trigger": "onPlay",
+            "conditions": [
+              {
+                "kind": "hasStatus",
+                "target": "opponent",
+                "status": "Scorch",
+                "amount": 1,
+                "operator": ">="
+              }
+            ],
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "removeStatus",
+                "target": "opponent",
+                "amount": 1,
+                "status": "Scorch"
+              },
+              {
+                "action": "draw",
+                "target": "self",
+                "amount": 1
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1,
+              "conditionFactor": 1,
+              "lifetimeFactor": 0.75,
+              "total": 0.75
+            },
+            {
+              "when": "onPlay",
+              "base": 2,
+              "conditionFactor": 0.8,
+              "lifetimeFactor": 0.75,
+              "total": 1.2
+            }
+          ],
+          "total": 1.95,
+          "marketEquivalent": 2,
+          "arithmetic": "0 base + 0 stat + 0 zone + 1.95 effects = 1.95 -> 2",
+          "printedAcquisitionCost": 2
+        }
+      },
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "redesign/shared-effects/standard.mjs",
+          "engine/effect-program.mjs"
+        ],
+        "validation": "Compiled from the authored abilities. Native program inspection accepts the result and compiler pricing reproduces the printed cost."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-060",
+      "name": "Water Bottle",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "62f30f90d61ff1178b59439ecff8e971ec4c7a4ccbb7a4d1f0440ea555cf1c30",
+      "currentRules": "When you use this: your next Attack this turn gets +2 Power on its first strike.",
+      "currentCost": 1,
+      "currentZone": "\u2014",
+      "currentArtwork": null,
+      "verdict": "remake",
+      "reason": "The unconditional +2 duplicates and outclasses Sports Drink's gated bonus at the same price. A Wet Floor cleanse and smaller prepared strike fit the bottle's cleanup line.",
+      "playChoicesAndCounterplay": "Use while wet to regain Speed and Character DEF before the attack, or take a basic +1 setup. The target still has normal defense.",
+      "funAssessment": "A clear head and a less troublesome floor become concrete benefits.",
+      "proposedReplacement": {
+        "rules": "When you use this, remove 1 Wet Floor from yourself, then your next Attack this turn gets +1 Power on its first strike.",
+        "abilities": [
+          {
+            "when": "onPlay",
+            "do": [
+              {
+                "verb": "removeStatus",
+                "status": "Wet Floor",
+                "amount": 1,
+                "target": "self"
+              },
+              {
+                "verb": "modifyAttackPower",
+                "amount": 1,
+                "target": "self",
+                "duration": "thisTurn",
+                "appliesTo": "nextAttack"
+              }
+            ]
+          }
+        ],
+        "archetypes": [
+          "Cleanse",
+          "Setup"
+        ],
+        "decision": "Clear Wet Floor without giving up a modest next-strike setup.",
+        "weakness": "The cleanse only affects your own Wet Floor. Unused Power expires at the end of the turn.",
+        "effectProgram": [
+          {
+            "id": "shared-ability-1",
+            "trigger": "onPlay",
+            "action": "conditional",
+            "target": "self",
+            "then": [
+              {
+                "action": "removeStatus",
+                "target": "self",
+                "amount": 1,
+                "status": "Wet Floor"
+              },
+              {
+                "action": "modifyAttackPower",
+                "target": "self",
+                "amount": 1,
+                "duration": "nextAttackThisTurnFirstStrike"
+              }
+            ]
+          }
+        ],
+        "costCheck": {
+          "base": 0,
+          "stat": 0,
+          "zone": 0,
+          "effects": [
+            {
+              "when": "onPlay",
+              "base": 1.1,
+              "conditionFactor": 1,
+              "lifetimeFactor": 0.75,
+              "total": 0.825
+            }
+          ],
+          "total": 0.825,
+          "marketEquivalent": 1,
+          "arithmetic": "0 base + 0 stat + 0 zone + 0.825 effects = 0.825 -> 1",
+          "printedAcquisitionCost": 1
+        }
+      },
+      "technicalEvidence": {
+        "revision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+        "source": [
+          "redesign/shared-effects/standard.mjs",
+          "engine/effect-program.mjs"
+        ],
+        "validation": "Compiled from the authored abilities. Native program inspection accepts the result and compiler pricing reproduces the printed cost."
+      },
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-061",
+      "name": "Weighted Vest",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "76bcf3c24c8c334f53d0c04dccbc32f8f1f1d36ef6856cc4745560aed5bfa363",
+      "currentRules": "When you use this: discard 1 card if able; then your next Attack this turn gets +4 Power on its first strike.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": null,
+      "verdict": "clarify",
+      "reason": "The vest grants +4 even when the if-able discard cannot be made. Clarify that ordering and watch how often players avoid the cost yet find a later Attack.",
+      "playChoicesAndCounterplay": "Choose the hand discard if able. Expect the next Attack to be obvious pressure and choose a lane that can still get through Guard.",
+      "funAssessment": "Putting on heavy equipment to commit to one strong attack is expressive even with a simple effect.",
+      "proposedReplacement": {
+        "rules": "When you use this, discard 1 card from your hand if able. Your next Attack this turn gets +4 Power on its first strike even if you could not discard."
+      },
+      "balanceHypothesis": "Track +4 follow-up frequency after an empty-hand use, including draw or recovery that follows.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    },
+    {
+      "catalogId": "DDB-CON-CORE-062",
+      "name": "Pocket Yoyo",
+      "type": "Consumable",
+      "sourceRevision": "b8a7de739bdf8304129c917daa30dd3a546d495e",
+      "sourceModelSha256": "7bf7f2315b19ce1cd9bdf657771908f9bd36a846f4374638e22460a46c7aa575",
+      "currentRules": "When you use this: remove 2 Barrier from the opponent; then give the opponent 1 Crumpled.",
+      "currentCost": 2,
+      "currentZone": "\u2014",
+      "currentArtwork": null,
+      "verdict": "retain",
+      "reason": "Removing two Barrier and adding one Crumpled is a balanced anti-tank setup distinct from stripping a full cap without applying other pressure.",
+      "playChoicesAndCounterplay": "Use just before an attack with positive pre-Barrier damage. The target can still Block or remove Crumpled.",
+      "funAssessment": "A return string removing protection and leaving a small recurring problem is a clear two-beat trick.",
+      "evidenceStatus": "Independent design judgment from supplied text/data, not a played match or balance test."
+    }
+  ]
+}
