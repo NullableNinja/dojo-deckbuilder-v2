@@ -1,0 +1,40 @@
+{
+  "fighter": "ronin-reroll",
+  "catalogId": "DDB-CHR-CORE-029",
+  "number": 7,
+  "key": "guard-low",
+  "version": 1,
+  "file": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/07-guard-low-v1.png",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252fa-bd6a-7aa0-8c26-f8e8a33f68f6/exec-e30f831d-fa92-4515-9425-60052f929e9b.png",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "prompt": "Use case: stylized-concept. One individual full-body playable fighter PNG sprite of Ronin Reroll for Paper-Fu. Image 1 is the approved Ready Stance and establishes the exact identity, proportions, straw hat, matte cut-paper construction, and fixed attached wardrobe kit. Show only the hand-held items named by the pose; do not carry Ready's held cup or die into poses where they are not named. Keep his original compact lean adult body and golden ochre paper skin, slight teasing grin, brush-shaped black brows over dark simple eyes, angular black sideburns and side locks under the one wide straw-tan folded conical paper hat, fine original moustache and small pointed charcoal chin tuft. Keep the original muted navy crossover robe and gathered trousers, layered off-white inner collar and muted tan cuff hems, weathered sleeveless rust-red over-vest with original torn pointed hem and tan patches, flat knotted tan sash with two natural ends, tan ankle wraps, and two dark blue strapped open-toe sandals with matching warm brown soles. At his hip retain one small blank cream rolled paper scroll secured within the sash and the original small wardrobing cluster of pipped paper dice on actual brown belt cords, specifically ivory, teal, golden ochre and muted brick red. Keep the original flat brown ornamental scabbard fully closed and secured behind the hip with only the dark wrapped hilt visible, no drawn blade and no hand touching it. When the named pose asks for it, one plain moss-olive wooden dice cup is separately held in one hand, or one small pale pipped cardstock die is visibly held between fingers; omit either held prop if it is not named. Exactly two connected arms, two naturally posed hands, and two leg continua with full intact sandals. Every unobstructed hand has one opposed thumb and four believable fingers. Keep established body/head scale, short local height differences reflecting pose, warm matte texture, cut and folded paper layering, crisp internal seams and shallow paper-contact shadows. A complete character facing screen right in 5:6 portrait framing for 1147×1372 export, with generous true-alpha clearance around the straw hat, fingers, cords, clothing, scabbard and both sandal soles. Transparent RGBA negative spaces. Ignore the source extraction’s long purple/pink horizonal stripes and fringe. No scene, floor, shadow, backdrop, new outfit, real gear, loose or airborne dice, extra cards, lettering, marks, duplicate limbs or panel. The picture contains only the complete standalone paper character.\n\nPose 07 guard-low. Distinctly low tuck over one front shin, one empty fist visibly lower near the thigh and other separate at sash height. Both knees deeply bent, full sandals planted, straw hat well clear. Preserve all clothing and tethered kit; both hands are empty.\nPhysically retain only two legs and two hands attached to their own limbs. Keep one complete straw hat, one fully closed attached brown scabbard, stable sash scroll and four visibly corded costume dice. Do not add a loose die, cup, or other object unless the specific pose asks for the item visibly in one hand. Show the full paper character on true alpha.",
+  "references": [
+    "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/01-ready-stance-v1.png": "6f95237da4b8d5be73a553a541944f2d1c3b46c860eb38db827775640df33a5e"
+  },
+  "rawSha256": "7556b31acfa8f6c28d33595fbed4c0515eee9bc74fbee1d50c23dcfd3020f8fa",
+  "rawMode": "RGBA",
+  "nativeSize": [
+    1083,
+    1452
+  ],
+  "nativeVisibleAlphaBounds": [
+    19,
+    59,
+    1038,
+    1429
+  ],
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "targetCanvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "savedAt": "2026-12-08T17:10:59.568398+00:00",
+  "status": "pending-independent-review"
+}

@@ -1,0 +1,49 @@
+{
+  "fighter": "sir-kixalot",
+  "catalogId": "DDB-CHR-CORE-032",
+  "poseNumber": 1,
+  "poseKey": "ready-stance",
+  "version": 1,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Create one full-length sprite of the same Sir Kixalot from the attached canonical Paper-Fu character art. Stylized compact human knight with warm ochre skin and stocky agile build, black bead eyes, expressive russet-red eyebrows, red button nose, bold curled red handlebar moustache and small neat matched red chin patch, grin when appropriate. Keep the exact armored martial uniform: rounded warm ivory/light sand matte segmented helmet with slim dark visor slits above his exposed face, short pale cheek-plates joined to a circular hinge rivet, one large swept attached scarlet feather crest emerging from helmet crown. Rounded ivory overlapping pauldrons, two articulated ivory forearm bracers with shallow rounded seam and narrow wrist, exposed same ochre human skin hands. Deep royal cobalt blue crossed karate gi and matching pants, narrow golden-yellow tied belt with one knot and two flat tails, exactly three small original tournament medal plaques tied on three short crimson ribbons at the front-left of the belt: A tan crest, a brushed ivory-sand plate, and a golden crest. They lie across blue under the knot and stay attached, naturally overlap if pose demands. Short deep red cape around neck and physically joined across back behind both shoulders, hangs behind body with one wide hem, no disconnected red pieces. Two original armored ivory boots with layered shin plate, greave and articulated toe panels, warm layered ivory tone, round knee hinges as appropriate. Show exactly two anatomically connected arms/wrists and real five-digit warm gold human hands (4 digits and thumb, plausible folded overlap), two connected legs with thigh/knee/calf continuity and exactly two full matching boots with toe and heel whole. Belt sash and cape distinct from limbs. All proportions and pose anchor scale same as reference. Prioritize flat layered cardstock, pale armor against rich blue and red, matte embossed texture, simple cut forms, softly shaded overlaps inside silhouette only. Uncluttered paper-art style; no metallic chrome, full face plate or weapon. No shield, sword, background, floor line, ground shadow, glow, visual action trail, halo, flash, poster or text. Real alpha outside all edges, full single portrait 1147\u00d71372 contour with generous safe margins around full plume, cape, and feet. Strong three-quarter turned toward screen-right when feasible. Return one finished transparent cutout only.\nPose 01 Ready Stance. Use the only attached roster portrait as exact design authority, adapt his body to a new quiet mobile three-quarter Ready stance toward screen-right. Place both separately visible complete armored ivory boots flat and comfortably apart along one baseline, knees softly bent. Tight confident smile beneath the exact red moustache, eyes clearly rightward. Left-view fist relaxed a little higher at chest height and opposite cupped fist pulled slightly farther back near lower ribs, both visibly attached to correct shoulder and bracer with four curled warm-gold fingers and believable angled thumb overlap. Gloves are skin color because fists are bare. Preserve original plume sweep, bare face, knee greaves, tapered red cape behind the cobalt torso and between two boots only if natural, original yellow two-tail tie, and three front attached ribbon discs without additional chest jewelry. No flying leg in Ready. Entire two boots, helmet crest, cape and hands fully in frame with at least around 40 px transparent clear margin. Omit every colored line and horizontal underfoot artifact visible in source, only one original alpha sprite.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/app/assets/fighters/sir-kixalot/portrait.webp",
+      "sha256": "80c91e870bb588c40c65d19e481155960be5dd872a76a6aad3fbab7dd19408bb",
+      "role": "canonical original roster portrait; identity, crest, armor, medals, blue uniform, gold belt, red cape, and proportions"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/app/assets/fighters/sir-kixalot/portrait.webp"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/app/assets/fighters/sir-kixalot/portrait.webp": "80c91e870bb588c40c65d19e481155960be5dd872a76a6aad3fbab7dd19408bb"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-78e388da-1e82-4d4f-b810-88b501204da7.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-8/masters/sir-kixalot/01-ready-stance-v1.png",
+  "rawSha256": "32b4aba7f715d6fcbfe6f7c489f90addcd28216492a779c7d884973793252abf",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1083,
+    1452
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    114,
+    34,
+    1013,
+    1390
+  ],
+  "rawEdgeAlphaMaxima": [
+    0,
+    0,
+    1,
+    0
+  ],
+  "savedAt": "2026-12-08T17:06:21.188459+00:00"
+}
