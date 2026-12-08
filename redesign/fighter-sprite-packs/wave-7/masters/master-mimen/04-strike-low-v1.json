@@ -1,0 +1,37 @@
+{
+  "fighter": "master-mimen",
+  "name": "Strike Low",
+  "key": "strike-low",
+  "number": 4,
+  "version": 1,
+  "raw": "redesign/fighter-sprite-packs/wave-7/masters/master-mimen/04-strike-low-v1.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Image 1 is the independently approved Ready standee of Master Mimen. Draw this same male mime with exactly the same ivory face including both black eye X marks and tiny scarlet nose X, black beret, monochrome striped long-sleeve shirt with his attached note, black belt, complete white gloves and bare feet. Keep the same thin cut-paper layers and draw the requested different pose. New individual pose 04 Strike Low. Low leg sweep toward screen right at ankle height. Lower body crouched, near barefoot leg long and low with visible anatomy and toes, planted rear leg deeply bent. Arms compact, one lowered fist across ribs and one raised by shoulder. Clear air between foot shapes. The kicking bare foot must skim invisible ground only, never overlap rear foot. Match Master Mimen, one male human mime with an oval warm ivory face made of paper, short charcoal side hair, low black round beret with its one little top stem, two thick curved black brows, his own permanently visible two sewn-looking black X eye marks, tiny centered vivid scarlet X nose mark, and quiet black downturned mouth. White paper gloves with real shirt cuffs and a single pair of complete bare ivory feet with five toes each; ivory rolled-cuff wide trousers, black martial arts cloth belt with just two black hanging ends, and clean horizontal alternating charcoal/ivory stripes contained precisely inside his fitted crewneck torso and long sleeves. Preserve the single small flat warm-white paper note pinned to the front of the shirt. Its exact physical lettering in black is three lines: ‘I don’t’ then ‘talk,’ then ‘I punch.’ The note follows torso perspective, sits attached and is readable wherever the pose exposes it. Keep lips closed. Two arms, two wrist-connected gloves with five plausible digits each, two legs, and two clearly sculpted matching bare feet. No mask, no shoes, no third arm, no watch, no extra equipment. Both mime gloves are empty and there is no visible held prop or weapon. Produce one original full-body Dojo Deckbuilder puppet sprite, a crisply cut warm matte paper character rendered in the same clean thin-layer depth and modest sculpted angular creases as reference. Isolate over genuine transparent RGBA on a portrait canvas, leave clear margins around entire round beret, hands and each bare foot, align the grounded foot comfortably above the lower edge. He predominantly faces screen-right in faithful three-quarter view. Maintain his compact athletic proportions and constant head scale, even seated or bending. Stripe pattern exists only in torso and sleeves and never in the surrounding clear spaces. Keep note lettering physically attached to his torso only. No duplicate props, glowing effects, speech balloon, sound letters, icons, gradients, detached objects, floor, shadow cloud, wall outline, edge smears or other figures. Nothing beyond the isolated connected paper character and specifically named handheld item for pose 22.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-8f60959c-4c45-483f-aba8-ac51365e09a9.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1197,
+    1314
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    0,
+    28,
+    1160,
+    1302
+  ],
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/master-mimen/01-ready-stance-v1.png",
+      "sha256": "33d3083708088213f0e0a8efa7c167ffb78cde12e716d3aec9eebf11ebc1649a"
+    }
+  ],
+  "sourceSha256": "cf1da5d23ce45af224cd066b2aed1d6e82cbc9eb422dc4b75efa0ece6bfd9556",
+  "rawSha256": "cf1da5d23ce45af224cd066b2aed1d6e82cbc9eb422dc4b75efa0ece6bfd9556",
+  "createdAt": "2026-12-08T12:53:48.685130+00:00",
+  "status": "Pending independent visual review"
+}
