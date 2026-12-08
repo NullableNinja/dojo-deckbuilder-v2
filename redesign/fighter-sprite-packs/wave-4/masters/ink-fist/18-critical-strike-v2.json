@@ -1,0 +1,42 @@
+{
+  "fighter": "ink-fist",
+  "catalogId": "DDB-CHR-CORE-016",
+  "number": 18,
+  "key": "critical-strike",
+  "version": 2,
+  "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/18-critical-strike-v2.png",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252fa-bd6a-7aa0-8c26-f8e8a33f68f6/exec-3230ffe9-0626-4303-8982-7ed06bf6cbb7.png",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "prompt": "Use case: stylized-concept. One individual full-body playable fighter PNG sprite for the game Paper-Fu. Image 2 is the independently approved Ready Stance, authoritative for his exact physical identity, proportions, torn paper construction, ink-painted hand silhouettes, and facing. Retain its character design while changing the named pose. Preserve the exact Ink Fist identity: muscular compact golden-tan paper adult, tousled angular black hair, thick downward black brows, warm white eyes with small dark pupils, black moustache flowing around the mouth into a pointed full short black beard; deep ink-blue sleeveless layered gi with rough torn paper shoulder/hem edges and sparse black brushed marks, small ivory torn garment interiors visible only as original, matching dark indigo trousers, charcoal black knotted belt with its two layered ends, two charcoal cloth-wrap training shoes with distinct warm cream soles. The hands are two solid anatomical closed fists wrapped or coated with low-profile midnight indigo ink-paper layers, both visibly connected to his tan forearms. Original controlled slash edging or a few tiny shaped drips may physically attach to each forearm or fist. Keep hands legible and never form an ink glove pair with a boxing cuff, an extra fist, or new appendage. Maintain the canonical proportions and original handmade matte folded-cardstock detail, warm skin, simple facial planes, clear internal paper layers, and only short local shading between cut layers. For dark-theme readability use defined slate blue surface facets in the gi and ink fists, visible tan forearms and the existing cream soles, without a hard outline or sticker rim. Whole figure faces screen right in natural three-quarter view with full head, two arms, two legs and both feet entirely safely inside an approximately 5:6 portrait frame, for 1147×1372 delivery. Maintain consistent scale across all poses; lower poses may use extra transparent top area. Use genuine transparent RGBA background with clean space between limbs. Omit the old portrait’s extraction stripes, large black brush backdrop, full body ink arcs, floor ink puddles, detached drips, badges, labels, extra props, people, shadows on the floor, checkerboard, gray matte, glow and photoreal gloss. Except for the single blank token named in Use Item and the brief attached accent in Signature Attack, keep only the complete core character.\n\nPose 18 critical-strike. Image 1 is the edit target. Replace only the body pose with a distinct heavyweight turning gesture. The ink-coated active fist crosses toward screen right on a shallow descending arc just above the character's eye line. Keep the active elbow high and visibly bent, with a readable angle between upper arm and forearm. Bring his front shoulder across his chest, rotate the belt and torso to the right, put the weight visually over one clearly bent grounded front leg, and tip the rear shoe up to a visible raised heel on its toe. Keep the second ink fist tight at the ribs with its own connected arm. Make the overall silhouette broad, low and forward-turned instead of a straight tall diagonal reaching fist. Preserve the exact same face, hair and paper construction, indigo gi and two belt ends, exactly two attached ink-coated fists, two complete wrap shoes and no additional motion effects. Keep a normal sized head and full portrait framing. Keep everything else in Image 1. Image 2 is the approved Ready identity reference.\nPreserve precisely two continuous arms and two complete legs. Maintain safe margins beyond the hair, ragged edges, ink marks and both shoes. Render only the complete sprite on true transparent alpha.",
+  "references": [
+    "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/18-critical-strike-v1.png",
+    "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/18-critical-strike-v1.png": "fbd0a703d608cbea84397f93a0ea42c204be6ee2f73a0a8ede192148ffacf5d1",
+    "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/01-ready-stance-v1.png": "e1ba3d2045a86ce78e66e23809f4fdee659dd50fdfaffb3ede500fd8161914ec"
+  },
+  "rawSha256": "ff28626adb47e18588257b5fa43fbb772181c26c8797fa7ec9e5637c57c35633",
+  "rawMode": "RGBA",
+  "nativeSize": [
+    1083,
+    1452
+  ],
+  "nativeVisibleAlphaBounds": [
+    52,
+    173,
+    1041,
+    1378
+  ],
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "targetCanvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "savedAt": "2026-12-08T04:17:01.751479+00:00",
+  "status": "pending-independent-review"
+}

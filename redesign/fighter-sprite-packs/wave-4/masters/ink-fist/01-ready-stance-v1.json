@@ -1,0 +1,40 @@
+{
+  "fighter": "ink-fist",
+  "catalogId": "DDB-CHR-CORE-016",
+  "number": 1,
+  "key": "ready-stance",
+  "version": 1,
+  "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/01-ready-stance-v1.png",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252fa-bd6a-7aa0-8c26-f8e8a33f68f6/exec-4aee7185-6e45-4e62-887e-852e998cf765.png",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "prompt": "Use case: stylized-concept. One individual full-body playable fighter PNG sprite for the game Paper-Fu. The canonical portrait is an identity and paper-construction reference, not a background/effect template. Preserve the exact Ink Fist identity: muscular compact golden-tan paper adult, tousled angular black hair, thick downward black brows, warm white eyes with small dark pupils, black moustache flowing around the mouth into a pointed full short black beard; deep ink-blue sleeveless layered gi with rough torn paper shoulder/hem edges and sparse black brushed marks, small ivory torn garment interiors visible only as original, matching dark indigo trousers, charcoal black knotted belt with its two layered ends, two charcoal cloth-wrap training shoes with distinct warm cream soles. The hands are two solid anatomical closed fists wrapped or coated with low-profile midnight indigo ink-paper layers, both visibly connected to his tan forearms. Original controlled slash edging or a few tiny shaped drips may physically attach to each forearm or fist. Keep hands legible and never form an ink glove pair with a boxing cuff, an extra fist, or new appendage. Maintain the canonical proportions and original handmade matte folded-cardstock detail, warm skin, simple facial planes, clear internal paper layers, and only short local shading between cut layers. For dark-theme readability use defined slate blue surface facets in the gi and ink fists, visible tan forearms and the existing cream soles, without a hard outline or sticker rim. Whole figure faces screen right in natural three-quarter view with full head, two arms, two legs and both feet entirely safely inside an approximately 5:6 portrait frame, for 1147×1372 delivery. Maintain consistent scale across all poses; lower poses may use extra transparent top area. Use genuine transparent RGBA background with clean space between limbs. Omit the old portrait’s extraction stripes, large black brush backdrop, full body ink arcs, floor ink puddles, detached drips, badges, labels, extra props, people, shadows on the floor, checkerboard, gray matte, glow and photoreal gloss. Except for the single blank token named in Use Item and the brief attached accent in Signature Attack, keep only the complete core character.\n\nPose 01 Ready Stance. An alert compact ready stance in clear right-facing three-quarter view. Two planted black wrap shoes with complete cream soles, knees flexed apart, one closed ink-coated fist a little higher and farther forward than the other. Keep the fists clear of his eyes and slightly reduce foreshortening so hand-to-body proportions can serve as the asset scale reference. Ink ornament stays attached to each hand. The full character has one coherent, clean cutout silhouette with safe margins.\nThis is the resting in-game sprite and establishes exact perceived proportions for all poses. Keep his original two stern eyes, moustache and pointed beard, ink-dark layered fists and frayed indigo clothing. Turn his body and gaze to the right so the leading fist reads clearly on screen right. Both wrap shoes need complete warm cream soles with clear transparent padding. Keep the Ready composition entirely clear of extra brush rings and long streaks.",
+  "references": [
+    "app/assets/fighters/ink-fist/portrait.webp"
+  ],
+  "referenceSha256": {
+    "app/assets/fighters/ink-fist/portrait.webp": "3b39c168e8e88d609e111276eccc947fc61463ac33de2bd10c0f5e26c7a72f09"
+  },
+  "rawSha256": "e1ba3d2045a86ce78e66e23809f4fdee659dd50fdfaffb3ede500fd8161914ec",
+  "rawMode": "RGBA",
+  "nativeSize": [
+    1083,
+    1452
+  ],
+  "nativeVisibleAlphaBounds": [
+    36,
+    41,
+    1043,
+    1417
+  ],
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "targetCanvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "savedAt": "2026-12-08T03:58:48.825586+00:00",
+  "status": "pending-independent-review"
+}
