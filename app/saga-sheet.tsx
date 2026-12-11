@@ -1,0 +1,184 @@
+// Bottom-sheet cards over the board (framework S6, S7, S9): an event or a space's choice with each option's cost shown
+// before you choose, the level-up's pick 1 of 3, a crossroads, and the bout card (the VS screen). The options are the
+// engine's queued decision as they stand; whether one can be taken is the engine's legalActions. The board's top strip
+// stays visible above the sheet. A sheet is a decision, so Escape does not dismiss it.
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useModalDialog } from "./modal-dialog";
+import { sagaNames, sagaPortrait, sagaSprite } from "./saga-assets";
+import { optionView, spaceName, type Decision, type Option } from "./saga-view.ts";
+import { SpaceGlyph } from "./saga-board";
+
+const DELIVERY: Record<string, string> = { night_book: "Night Book", memo: "Memo", sticky_note: "Sticky note", overheard: "Overheard", cast: "", minutes: "Minutes", bulletin: "Bulletin", narrator_caption: "Narrator", receipt: "Receipt" };
+const SOURCE: Record<string, string> = { event: "Event", space: "Space", offer: "Pick one", levelUp: "Level up" };
+
+/** The sheet itself: a native modal dialog at the bottom of the screen, its first control focused. Escape dismisses only
+ * a sheet that is not a decision (`onDismiss`). */
+function Sheet({ label, tone = "paper", onDismiss, children }: { label: string; tone?: "paper" | "certify" | "bout"; onDismiss?: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  useModalDialog(ref, true);
+  useEffect(() => { ref.current?.querySelector<HTMLElement>("[data-autofocus], button:not([disabled])")?.focus(); }, []);
+  return <dialog ref={ref} className={`saga-sheet tone-${tone}`} aria-labelledby={titleId} onCancel={(event) => { event.preventDefault(); onDismiss?.(); }}>
+    <div className="saga-sheet-paper"><span id={titleId} className="sr-only">{label}</span>{children}</div>
+  </dialog>;
+}
+
+function textOf(text: unknown): { delivery: string | null; text: string }[] {
+  if (typeof text === "string") return [{ delivery: null, text }];
+  return Array.isArray(text) ? text.map((entry: { delivery?: string; text?: string } | string) => typeof entry === "string" ? { delivery: null, text: entry } : { delivery: entry.delivery ?? null, text: entry.text ?? "" }) : [];
+}
+
+/** One option as a button: what it is, what it costs (first) and what it gives. */
+function OptionButton({ option, legal, onPick, autoFocus }: { option: Option; legal: boolean; onPick: () => void; autoFocus?: boolean }) {
+  const view = optionView(option, sagaNames);
+  return <button type="button" className={`saga-option${view.walkAway ? " is-quiet" : ""}`} disabled={!legal} onClick={onPick} data-autofocus={autoFocus ? "" : undefined}>
+    <b>{view.label}</b>
+    {view.text && <span className="saga-option-text">{view.text}</span>}
+    <span className="saga-option-terms">
+      {view.costs.map((cost) => <i key={cost} className="is-cost">{cost}</i>)}
+      {view.gains.map((gain) => <i key={gain}>{gain}</i>)}
+      {view.gamble.length > 0 && <i className="is-gamble">Could be: {view.gamble.join(" / ")}</i>}
+      {view.nothing && <i className="is-none">Nothing</i>}
+      {!legal && <i className="is-cost">Not enough Receipts</i>}
+    </span>
+  </button>;
+}
+
+export function ChoiceSheet({ decision, onChoose }: { decision: Extract<Decision, { kind: "choice" }>; onChoose: (index: number) => void }) {
+  const { pending, options } = decision;
+  const lines = textOf(pending.text);
+  const voice = DELIVERY[pending.delivery ?? lines[0]?.delivery ?? ""] ?? "";
+  return <Sheet label={pending.title ?? "A choice"}>
+    <header className="saga-sheet-head">
+      <span className="saga-eyebrow">{SOURCE[pending.source] ?? "Choice"}{pending.rarity && pending.rarity !== "common" ? ` · ${pending.rarity}` : ""}{voice ? ` · ${voice}` : ""}</span>
+      <h2>{pending.title ?? "Choose"}</h2>
+    </header>
+    {lines.map((line, index) => <p key={index} className={`saga-voice is-${line.delivery ?? pending.delivery ?? "plain"}`}>{line.text}</p>)}
+    <div className="saga-options">{options.map(({ option, index, legal }, at) => <OptionButton key={index} option={option} legal={legal} autoFocus={at === 0} onPick={() => onChoose(index)} />)}</div>
+  </Sheet>;
+}
+
+/** Level up: pick one perk of three (framework S7): select, then Take; Reroll the offer while it has one. */
+export function LevelUpSheet({ decision, odds, onChoose }: { decision: Extract<Decision, { kind: "levelUp" }>; odds?: (option: Option) => string | null; onChoose: (index: number) => void }) {
+  const perks = decision.options.filter(({ option }) => !option.internal);
+  const extras = decision.options.filter(({ option }) => option.internal);
+  const [picked, setPicked] = useState(perks[0]?.index ?? 0);
+  const groupId = useId();
+  const chosen = perks.find((entry) => entry.index === picked);
+  return <Sheet label={`${decision.pending.title}: pick one`} tone="certify">
+    <header className="saga-sheet-head">
+      <span className="saga-eyebrow">Level up{decision.more > 0 ? ` · ${decision.more} more after this` : ""}</span>
+      <h2 id={groupId}>{decision.pending.title} · pick one</h2>
+    </header>
+    <div className="saga-perks" role="radiogroup" aria-labelledby={groupId} onKeyDown={(event) => {
+      // Enter takes the perk under focus (a radio group's default action); Space and a tap only pick it.
+      if (event.key === "Enter") { event.preventDefault(); onChoose(picked); return; }
+      const at = perks.findIndex((entry) => entry.index === picked);
+      const move = ({ ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 } as Record<string, number>)[event.key];
+      if (!move) return;
+      event.preventDefault();
+      const next = perks[(at + move + perks.length) % perks.length];
+      setPicked(next.index);
+      (event.currentTarget.querySelector(`[data-perk="${next.index}"]`) as HTMLElement | null)?.focus();
+    }}>
+      {perks.map(({ option, index, legal }) => {
+        const delta = odds?.(option) ?? null;
+        return <button type="button" role="radio" key={index} data-perk={index} aria-checked={picked === index} tabIndex={picked === index ? 0 : -1} disabled={!legal} data-autofocus={picked === index ? "" : undefined}
+          className={`saga-perk rarity-${option.rarity ?? "common"}`} onClick={() => setPicked(index)} onDoubleClick={() => onChoose(index)}>
+          <span className="saga-perk-kind">{option.board ? "Board" : "Bout"}{option.rarity && option.rarity !== "common" ? ` · ${option.rarity}` : ""}{option.unlocked ? " · unlocked" : ""}</span>
+          <b>{option.label}</b>
+          {option.text && <span>{option.text}</span>}
+          {delta && <em className="saga-odds">{delta}</em>}
+          {(option.tags?.length ?? 0) > 0 && <small>{option.tags!.join(" · ")}</small>}
+        </button>;
+      })}
+    </div>
+    {decision.pending.tagMeter && <TagMeter meter={decision.pending.tagMeter} />}
+    <div className="saga-sheet-actions">
+      <button type="button" className="saga-primary" disabled={!chosen?.legal} onClick={() => onChoose(picked)}>Take {chosen?.option.label ?? "it"}</button>
+      {extras.map(({ option, index, legal }) => <button key={index} type="button" className="saga-ghost" disabled={!legal} onClick={() => onChoose(index)}>{option.label}</button>)}
+    </div>
+  </Sheet>;
+}
+
+/** The Mastery meter under a level-up, when the engine sends one (tag → picks so far). */
+function TagMeter({ meter }: { meter: unknown }) {
+  const entries = meter && typeof meter === "object" ? Object.entries(meter as Record<string, number>).filter(([, count]) => typeof count === "number" && count > 0) : [];
+  return entries.length ? <p className="saga-tag-meter">Picked so far: {entries.map(([tag, count]) => `${tag.charAt(0).toUpperCase()}${tag.slice(1)} ×${count}`).join(" · ")}</p> : null;
+}
+
+/** A crossroads in the middle of a move: which way the peg goes on. */
+export function BranchSheet({ decision, space, onPick }: { decision: Extract<Decision, { kind: "branch" }>; space: (id: string) => { kind: string; label?: string | null; wing?: string | null } | undefined; onPick: (to: string) => void }) {
+  return <Sheet label="Which way?">
+    <header className="saga-sheet-head"><span className="saga-eyebrow">Crossroads</span><h2>Which way?</h2></header>
+    <div className="saga-options">{decision.options.map((to, index) => {
+      const next = space(to);
+      return <button key={to} type="button" className="saga-option is-way" data-autofocus={index === 0 ? "" : undefined} onClick={() => onPick(to)}>
+        {next && <SpaceGlyph kind={next.kind} />}<b>{next?.label ?? spaceName(next?.kind ?? "")}</b>{next?.wing && <span className="saga-option-text">Into the {next.wing} wing</span>}
+      </button>;
+    })}</div>
+  </Sheet>;
+}
+
+const BOUT_WORDS: Record<string, string> = { fight: "Fight", elite: "Elite fight", boss: "Boss fight", carbon: "Fight" };
+
+/**
+ * The bout card (framework S9): both fighters, their HP, what kind of bout it is. "Fight it myself" and "Watch" hand
+ * the engine's boutSetup to the host, which launches it as the protagonist (app/saga-launch.ts, the m1.5 step).
+ */
+export function BoutSheet({ decision, scene, onFight, onWatch, onResume }: {
+  decision: Extract<Decision, { kind: "bout" }>;
+  /** The scene card: the place the bout opens in (its backdrop, or the paper placeholder with its name). */
+  scene?: { art: string | undefined; place: string };
+  onFight: () => void;
+  onWatch?: () => void;
+  /** The bout is already on the mat, mid-fight: go back to it. */
+  onResume?: () => void;
+}) {
+  const bout = decision.bout;
+  const you = sagaSprite(bout.protagonistId, "ready-stance");
+  const them = sagaSprite(bout.opponentId, bout.kind === "boss" ? "taunt" : "ready-stance");
+  const yourSeat = bout.seats?.[0] ?? {};
+  return <Sheet label={`${BOUT_WORDS[bout.kind] ?? "Fight"}: ${you.name} against ${them.name}`} tone="bout">
+    <header className="saga-sheet-head"><span className="saga-eyebrow">{BOUT_WORDS[bout.kind] ?? "Fight"}{bout.attempt ? ` · try ${bout.attempt + 1}` : ""}</span><h2>{you.name} <small>vs</small> {them.name}</h2></header>
+    <div className="saga-vs">
+      <Fighter sprite={you.url} portrait={sagaPortrait(bout.protagonistId)} name={you.name} hp={`${yourSeat.hp ?? "?"}/${yourSeat.maxHp ?? "?"}`} side="you" />
+      <b className="saga-vs-mark" aria-hidden="true">VS</b>
+      <Fighter sprite={them.url} portrait={sagaPortrait(bout.opponentId)} name={them.name} hp={String(bout.opponentHp ?? "?")} side="them" />
+    </div>
+    {scene && <figure className="saga-vs-scene">
+      {scene.art ? <img src={scene.art} alt="" decoding="async" loading="lazy" /> : <span className="saga-vs-scene-placeholder" aria-hidden="true" />}
+      <figcaption>{scene.place}</figcaption>
+    </figure>}
+    {bout.storyLoan && <p className="saga-note"><span className="saga-loan">Story loan</span> You fight as {you.name}, with the run's deck.</p>}
+    <div className="saga-sheet-actions">
+      {onResume ? <button type="button" className="saga-primary" data-autofocus="" onClick={onResume}>Back to the bout</button>
+        : <button type="button" className="saga-primary" data-autofocus="" onClick={onFight}>Fight it myself</button>}
+      {onResume && <button type="button" className="saga-ghost" onClick={onFight}>Start the bout again</button>}
+      {onWatch && !onResume && <button type="button" className="saga-ghost" onClick={onWatch}>Watch</button>}
+    </div>
+  </Sheet>;
+}
+
+function Fighter({ sprite, portrait, name, hp, side }: { sprite: string | undefined; portrait: string | undefined; name: string; hp: string; side: "you" | "them" }) {
+  const art = sprite ?? portrait;
+  return <figure className={`saga-vs-fighter is-${side}`}>
+    {art ? <img src={art} alt="" decoding="async" /> : <span className="saga-silhouette" aria-hidden="true" />}
+    <figcaption><b>{name}</b><span>♥ {hp}</span></figcaption>
+  </figure>;
+}
+
+/**
+ * The chapter menu (the strip's menu button): back to the board, or back to the chapters with the run kept. A short
+ * reminder of how the board works sits under the buttons.
+ */
+export function MenuSheet({ chapterTitle, onResume, onExit }: { chapterTitle: string; onResume: () => void; onExit: () => void }) {
+  return <Sheet label={`Chapter menu: ${chapterTitle}`} onDismiss={onResume}>
+    <header className="saga-sheet-head"><span className="saga-eyebrow">Chapter menu</span><h2>{chapterTitle}</h2></header>
+    <div className="saga-sheet-actions">
+      <button type="button" className="saga-primary" data-autofocus="" onClick={onResume}>Back to the board</button>
+      <button type="button" className="saga-ghost" onClick={onExit}>Back to the chapters</button>
+    </div>
+    <p className="saga-note">Your run is saved after every move, so you can leave and pick it up again. Roll two dice, keep one: both landing spaces light up first. Story stops halt the peg; the boss gate opens after the laps and the story are done.</p>
+  </Sheet>;
+}

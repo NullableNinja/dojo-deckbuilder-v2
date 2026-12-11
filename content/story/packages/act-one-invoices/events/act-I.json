@@ -164,10 +164,10 @@
       "invoices"
     ],
     "canonEvent": "EVT-17",
-    "delivery": "night_book",
+    "delivery": "receipt",
     "text": [
       {
-        "delivery": "night_book",
+        "delivery": "receipt",
         "text": "A Carbon arrives to bill you for being helped up last chapter."
       }
     ],
@@ -200,10 +200,10 @@
       "invoices"
     ],
     "canonEvent": "EVT-13",
-    "delivery": "night_book",
+    "delivery": "receipt",
     "text": [
       {
-        "delivery": "night_book",
+        "delivery": "receipt",
         "text": "A coupon renews in your pocket; a Carbon of Carl collects."
       }
     ],
@@ -233,10 +233,10 @@
       "invoices"
     ],
     "canonEvent": "EVT-17",
-    "delivery": "night_book",
+    "delivery": "overheard",
     "text": [
       {
-        "delivery": "night_book",
+        "delivery": "overheard",
         "text": "Bento's queue. Bento says a meal is not a purchase."
       }
     ],
@@ -266,14 +266,14 @@
       "invoices"
     ],
     "canonEvent": "EVT-09",
-    "delivery": "night_book",
+    "delivery": "overheard",
     "text": [
       {
-        "delivery": "night_book",
+        "delivery": "overheard",
         "text": "Lee's bell rings before you land."
       },
       {
-        "delivery": "night_book",
+        "delivery": "overheard",
         "text": "Somebody check the time on that."
       }
     ],

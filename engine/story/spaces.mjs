@@ -3,7 +3,7 @@
 // content. Decisions are queued as choices in the one option shape ({ label, effects }), so the app shows them all
 // the same way.
 import { applyEffects, advanceObjective, receiptCost } from "./effects.mjs";
-import { drawEvent } from "./events.mjs";
+import { dealEvent } from "./events.mjs";
 import { gateOpen, kindOf, storyStopAt, storyStopWaiting, tileOf } from "./board.mjs";
 import { cardPool, enqueue } from "./run-state.mjs";
 import { nextRng, sampleWeighted } from "./streams.mjs";
@@ -122,19 +122,29 @@ function shortcutChoice(tile) {
 
 // ---------- Landing, passing and the Front Desk ----------
 
+/**
+ * A quiet landing (package.mjs QUIET_LANDINGS: a seen story stop, a story stop not open yet, a closed gate, a witness,
+ * a door) deals an event instead of its small flat payout when the package's `rules.eventLandings` lists it.
+ */
+function quietLanding(env, state, log, outcome, payout) {
+  if (!env.pkg.rules.eventLandings.includes(outcome)) return payout;
+  dealEvent(env, state, log);
+  return [];
+}
+
 const LANDING = {
   start: (env, state) => [{ kind: "hp", amount: env.pkg.rules.heal.start }],
   bout: (env, state, id, log) => boutSpace(env, state, id, log, "fight"),
   elite: (env, state, id, log) => boutSpace(env, state, id, log, "elite"),
   "boss-gate": (env, state, id, log) => {
-    if (!gateOpen(env, state)) { log.push({ kind: "gateClosed" }); return [{ kind: "xp", amount: 1 }]; }
+    if (!gateOpen(env, state)) { log.push({ kind: "gateClosed" }); return quietLanding(env, state, log, "gateClosed", [{ kind: "xp", amount: 1 }]); }
     settleIous(env, state, "bossGate", log);
     const boss = chapterOf(env, state).bouts.boss;
     if (boss.scene) enqueue(state, { kind: "scene", scene: boss.scene, tile: id, vs: true });
     queueBout(env, state, "boss", id, log);
     return [];
   },
-  event: (env, state, id, log) => enqueue(state, drawEvent(env, state, log)),
+  event: (env, state, id, log) => dealEvent(env, state, log),
   shop: (env, state, id, log) => {
     if (state.tiles[id]?.closedLap === state.lapsDone) { log.push({ kind: "shopClosed", at: id }); return [{ kind: "xp", amount: 1 }]; }
     enqueue(state, shopChoice(env, state, id));
@@ -142,18 +152,19 @@ const LANDING = {
   },
   rest: (env, state) => enqueue(state, restChoice(env)),
   training: (env, state) => enqueue(state, trainingChoice(env)),
-  story: (env, state, id) => {
+  story: (env, state, id, log) => {
     const stop = storyStopAt(env, state, id);
     if (storyStopWaiting(env, state, id)) { enqueue(state, { kind: "scene", scene: stop.scene, tile: id }); return []; }
     const seen = stop && state.seenScenes.includes(stop.scene);
-    return [{ kind: "xp", amount: seen ? env.pkg.rules.xp.storySeen : env.pkg.rules.xp.storyLocked }];
+    const { xp } = env.pkg.rules;
+    return seen ? quietLanding(env, state, log, "storySeen", [{ kind: "xp", amount: xp.storySeen }]) : quietLanding(env, state, log, "storyLocked", [{ kind: "xp", amount: xp.storyLocked }]);
   },
   treasure: (env, state) => enqueue(state, treasureChoice(env, state)),
   hazard: (env, state, id) => enqueue(state, hazardChoice(env, tileOf(env, state, id))),
   crossroads: () => [{ kind: "token.add", token: "nudge" }],
   shortcut: (env, state, id) => enqueue(state, shortcutChoice(tileOf(env, state, id))),
-  witness: (env) => [{ kind: "focus", amount: 1 }, { kind: "xp", amount: env.pkg.rules.xp.witness }],
-  door: (env) => [{ kind: "xp", amount: env.pkg.rules.xp.door }],
+  witness: (env, state, id, log) => quietLanding(env, state, log, "witness", [{ kind: "focus", amount: 1 }, { kind: "xp", amount: env.pkg.rules.xp.witness }]),
+  door: (env, state, id, log) => quietLanding(env, state, log, "door", [{ kind: "xp", amount: env.pkg.rules.xp.door }]),
   key: (env, state, id) => [{ kind: "flag.set", flag: tileOf(env, state, id).sets }, { kind: "xp", amount: 1 }],
 };
 
