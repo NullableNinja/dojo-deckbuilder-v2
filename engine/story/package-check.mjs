@@ -62,6 +62,8 @@ function checkEffects(report, context, file, path, effects, { allowWorld = false
     if (effect.kind === "curse.add" && !context.curses.has(effect.curse)) report.error(file, `${at}.curse`, `"${effect.curse}" is not a curse in package.json curses.`);
     if (effect.kind === "event.next" && !context.events.has(effect.event)) report.error(file, `${at}.event`, `"${effect.event}" is not an event in this package.`);
     if (effect.kind === "bout.now" && effect.bout && !BOUT_KINDS.includes(effect.bout)) report.error(file, `${at}.bout`, suggest(effect.bout, BOUT_KINDS, "a bout kind"));
+    if (effect.kind === "bout.now" && effect.bout === "boss") report.error(file, `${at}.bout`, "the boss is fought only at the boss gate; an event may start a fight, an elite or a carbon.");
+    if (effect.kind === "bout.now" && effect.opponentId && !context.refs.fighters.has(effect.opponentId)) report.error(file, `${at}.opponentId`, `"${effect.opponentId}" is not a fighter's Catalog ID.`);
     if (effect.kind === "board.plant" && !SPACE_KINDS.includes(effect.tileKind)) report.error(file, `${at}.tileKind`, suggest(effect.tileKind, SPACE_KINDS, "a space kind"));
     if (effect.kind === "move" && effect.to?.nearest && !SPACE_KINDS.includes(effect.to.nearest)) report.error(file, `${at}.to.nearest`, suggest(effect.to.nearest, SPACE_KINDS, "a space kind"));
     if (effect.kind === "iou") { if (!IOU_DUE.includes(effect.dueAt)) report.error(file, `${at}.dueAt`, suggest(effect.dueAt, IOU_DUE, "an IOU due time")); checkEffects(report, context, file, `${at}.effects`, effect.effects); }
@@ -320,7 +322,8 @@ export function checkPackage(raw, refs) {
   const context = {
     refs, arcs, chapters, arcOfChapter, events: eventIds, cardPools: new Set([...refs.cardPools, ...Object.keys(meta.cardPools ?? {})]),
     deskItems: new Set((raw.deskItems ?? []).map((item) => item.id)), dice: new Set((raw.dice ?? []).map((die) => die.id)), curses: new Set(Object.keys(meta.curses ?? {})),
-    speakerIds: new Set([...refs.fighters, ...refs.speakers, ...Object.values(meta.aliases ?? {})]),
+    // A script may name a speaker by Catalog ID, by speakers.json id, or by one of the package's aliases (e.g. "LEAD").
+    speakerIds: new Set([...refs.fighters, ...refs.speakers, ...Object.keys(meta.aliases ?? {})]),
   };
   for (const id of meta.saga?.arcs ?? []) if (!arcs.has(id)) report.error("package.json", "saga.arcs", `"${id}" has no arcs/${id}.json.`);
   for (const [alias, id] of Object.entries(meta.aliases ?? {})) if (!refs.fighters.has(id) && !refs.speakers.has(id)) report.error("package.json", `aliases.${alias}`, `"${id}" is not a fighter or a speaker.`);

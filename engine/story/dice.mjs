@@ -44,10 +44,10 @@ export function throwDice(env, state, pair, log) {
 
 const numeric = (result) => Number.isFinite(result.steps);
 
-/** Whether the two results are the same choice (no empty taps): equal steps, and nothing to pocket or nudge. */
+/** Whether the two results are the same choice (no empty taps): equal steps, and nothing to pocket, nudge or reroll. */
 export function trivialThrow(state) {
   const [first, second] = state.thrown.results;
-  return numeric(first) && numeric(second) && first.steps === second.steps && state.pocket.length >= state.tokens.pocket && !state.tokens.nudge;
+  return numeric(first) && numeric(second) && first.steps === second.steps && state.pocket.length >= state.tokens.pocket && !state.tokens.nudge && !state.tokens.reroll;
 }
 
 /** Every keep the player may make on a throw: which die, whether to pocket the other, a nudge, steps for a choose segment. */

@@ -87,6 +87,9 @@ function deepFreeze(value) {
   return value;
 }
 
+/** The fighter or speaker id a script's `speaker` names: a package alias resolves to its id, anything else is an id. */
+export const resolveSpeaker = (pkg, speaker) => pkg.meta.aliases?.[speaker] ?? speaker;
+
 /** A chapter's scene, following `variants` to the first whose condition holds (`met` is the condition test). */
 export function resolveScene(chapter, sceneId, met) {
   let scene = chapter.script.scenes?.[sceneId];

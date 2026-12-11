@@ -24,18 +24,21 @@ function opponentFor(env, state, boutKind, tile) {
   const bouts = chapterOf(env, state).bouts;
   if (tile?.bout?.opponentId && boutKind === "fight") return tile.bout.opponentId;
   if (boutKind === "boss") return bouts.boss.opponentId;
-  if (boutKind === "elite") return bouts.elite.opponentId;
   const list = boutKind === "carbon" ? bouts.carbons ?? bouts.fights.opponents : bouts.fights.opponents;
+  if (boutKind === "elite") return bouts.elite?.opponentId ?? list[state.docket.elites % list.length];
   return boutKind === "carbon" ? nextRng(state, "bouts").pick(list) : list[state.docket.fights % list.length];
 }
 
-/** Queues a bout: IOUs due at the next bout settle first, then the bout waits for its result. */
-export function queueBout(env, state, boutKind, tileId, log, opponentId = null) {
+/**
+ * Queues a bout: IOUs due at the next bout settle first, then the bout waits for its result. Every bout, from a space
+ * or an event, gets its opponent here (`opponentId` when content names one, else the chapter's lists).
+ */
+export function queueBout(env, state, boutKind, tileId, log, { opponentId = null, label } = {}) {
   settleIous(env, state, "nextBout", log);
   const tile = tileId ? tileOf(env, state, tileId) : null;
   if (boutKind === "fight") state.docket.fights += 1;
   if (boutKind === "elite") state.docket.elites += 1;
-  enqueue(state, { kind: "bout", boutKind, tile: tileId, attempt: 0, opponentId: opponentId ?? opponentFor(env, state, boutKind, tile) });
+  enqueue(state, { kind: "bout", boutKind, tile: tileId, attempt: 0, opponentId: opponentId ?? opponentFor(env, state, boutKind, tile), ...(label ? { label } : {}) });
   log.push({ kind: "boutQueued", bout: boutKind });
 }
 

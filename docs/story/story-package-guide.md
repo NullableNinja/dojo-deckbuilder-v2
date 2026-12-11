@@ -20,6 +20,9 @@ content/story/packages/<packageId>/
   perks.json  deskItems.json  dice.json
 ```
 
+The smallest complete example is `tests/fixtures/story-packages/late-shift/`: one playable chapter and three planned
+ones, written only in JSON. The tests load it, validate it, play it to the end and pay its stamps.
+
 A chapter that is not written yet can be listed with `{ "id", "title", "status": "planned", "tease" }`: it counts toward
 the arc's 4-6 chapters and shows as "coming soon".
 
@@ -35,7 +38,9 @@ The JSON Schema for every file is `content/story/schema/story-package.schema.jso
   wing theme or by what is on them, never only by length or cost.
 - Every event has a free "Walk away" option; costs are negative amounts and show first; a gamble can cost at most 6 HP
   or 5 Receipts; chains (`next`) never loop; random events never set `world.` flags (only authored story does).
-- Speakers resolve to a fighter, a speaker in `content/story/speakers.json`, or a package alias.
+- Speakers resolve to a fighter, a speaker in `content/story/speakers.json`, or a package alias (write `"speaker": "PARRY"`
+  when `package.json` has `"aliases": { "PARRY": "<Catalog ID>" }`).
+- An event may start a fight, an elite or a carbon with `bout.now`; the boss is fought only at the boss gate.
 - Rewards use the career pipeline's kinds. Commendation Stamps, the Forge's upgrade material, are
   `{ "kind": "forgeMaterial", "id": "commendation-stamp", "amount": 2, "for": "protagonist" }`, paid once per chapter
   and once per arc, ever.

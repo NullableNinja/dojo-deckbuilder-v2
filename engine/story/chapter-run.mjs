@@ -102,6 +102,7 @@ function chooseOption(env, state, pending, index, log) {
     return;
   }
   if (option.perk) takePerk(state, option.perk);
+  const queuedBefore = state.queue.length;
   applyEffects(env, state, option.effects ?? [], log);
   if (option.gamble) {
     const outcome = pickWeighted(nextRng(state, "gamble"), option.gamble, (entry) => entry.weight);
@@ -112,7 +113,9 @@ function chooseOption(env, state, pending, index, log) {
   if (option.then) enqueueFirst(state, { kind: "choice", source: pending.source, event: pending.event, title: option.then.title ?? pending.title, text: option.then.text, delivery: option.then.delivery ?? pending.delivery, options: option.then.options.filter((entry) => conditionMet(entry.requires, runFacts(env, state))) });
   if (option.keepOpen && state.status === "active") {
     state.tiles[pending.tile] = { ...state.tiles[pending.tile], bought: [...(state.tiles[pending.tile]?.bought ?? []), option.stock] };
-    enqueueFirst(state, shopChoice(env, state, pending.tile));
+    // What the purchase asks for (the card to shred or copy) comes first, then the shop opens again.
+    const purchase = state.queue.splice(queuedBefore);
+    state.queue.unshift(...purchase, shopChoice(env, state, pending.tile));
   }
   if (pending.source === "event" && !option.then) for (const next of env.pkg.events.get(pending.event)?.next ?? []) scheduleEvent(state, next, log);
 }
@@ -162,11 +165,17 @@ export function replay(env, start, actions) {
   return actions.reduce((state, action) => step(env, state, action).state, start);
 }
 
+/** The laps the gate waits for: the `lapsDone` its condition asks (read from the data), or every lap but the last. */
+function lapsForGate(laps) {
+  const asked = (condition) => (condition ? Math.max(condition.lapsDone ?? 0, ...(condition.allOf ?? []).map(asked)) : 0);
+  return asked(laps.gateOpens) || laps.max - 1;
+}
+
 const gateText = (env, state) => {
   const chapter = env.pkg.chapters.get(state.chapterId);
   if (gateOpen(env, state)) return "Gate open: the boss is waiting.";
   const stopsLeft = (chapter.storyStops ?? []).filter((stop) => !state.seenScenes.includes(stop.scene)).length;
-  const lapsLeft = Math.max(0, 2 - state.lapsDone);
+  const lapsLeft = Math.max(0, lapsForGate({ ...env.pkg.rules.laps, ...chapter.laps }) - state.lapsDone);
   const parts = [stopsLeft ? `${stopsLeft} story stop${stopsLeft === 1 ? "" : "s"}` : "", lapsLeft ? `${lapsLeft} lap${lapsLeft === 1 ? "" : "s"}` : ""].filter(Boolean);
   return `Gate closed: ${parts.join(" and ") || "almost there"} to go.`;
 };

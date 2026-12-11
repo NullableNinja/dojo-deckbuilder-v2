@@ -94,7 +94,9 @@ export function simulateChapter(env, options) {
   // Docket bouts: the chapter's fights, its elite and the boss (a Carbon or an event's bout does not use the docket).
   const docket = new Set(state.bouts.filter((bout) => bout.kind !== "carbon" && !(bout.kind === "elite" && !bout.tile)).map((bout) => `${bout.kind}:${bout.tile}`)).size;
   const reachedGate = state.bouts.some((bout) => bout.kind === "boss");
-  return { start, state, actions, stats: { rolls: state.rolls, laps: state.lapsDone, bouts: docket, levelUps: state.levelUps, xp: state.xp, events: state.eventsSeen.length, repeats, softLock, reachedGate, won: state.status === "won" } };
+  // A bout the app could not launch: no opponent, or the protagonist against themselves.
+  const badOpponents = state.bouts.filter((bout) => !bout.opponentId || bout.opponentId === state.protagonistId).length;
+  return { start, state, actions, stats: { rolls: state.rolls, laps: state.lapsDone, bouts: docket, levelUps: state.levelUps, xp: state.xp, events: state.eventsSeen.length, repeats, softLock, badOpponents, reachedGate, won: state.status === "won" } };
 }
 
 /**
@@ -108,7 +110,7 @@ export function simulateMany(env, options, count = 200) {
   return {
     runs: count, reachedGate: reached.length, fellBeforeGate: count - reached.length,
     rolls: band("rolls"), laps: band("laps"), bouts: band("bouts"), levelUps: band("levelUps"), xp: band("xp"), events: band("events"),
-    repeats: runs.reduce((sum, run) => sum + run.repeats, 0), softLocks: runs.filter((run) => run.softLock).length, winRate: runs.filter((run) => run.won).length / count,
+    repeats: runs.reduce((sum, run) => sum + run.repeats, 0), badOpponents: runs.reduce((sum, run) => sum + run.badOpponents, 0), softLocks: runs.filter((run) => run.softLock).length, winRate: runs.filter((run) => run.won).length / count,
   };
 }
 
@@ -119,5 +121,6 @@ export function bandFailures(summary, bands = SIM_BANDS) {
   if (summary.laps.min < 2) failures.push(`a run reached the gate after ${summary.laps.min} lap(s); every run needs 2`);
   if (summary.repeats) failures.push(`${summary.repeats} repeated event(s)`);
   if (summary.softLocks) failures.push(`${summary.softLocks} soft-lock(s)`);
+  if (summary.badOpponents) failures.push(`${summary.badOpponents} bout(s) with no opponent, or the protagonist against themselves`);
   return failures;
 }

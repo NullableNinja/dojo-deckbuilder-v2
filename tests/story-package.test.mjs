@@ -78,6 +78,8 @@ test("validator: events need a free walk-away, known effects, short lines and fa
   hasError(broken((raw) => { raw.events.global[3].options[0].effects.push({ kind: "flag.set", flag: "world.oops" }); }), /world\. flags are set only by authored story/);
   hasError(broken((raw) => { raw.events.global[4].requires = { flaag: "run.x" }; }), /"flaag" is not a condition/);
   hasError(broken((raw) => { raw.events.global[5].options[0].effects.push({ kind: "card.add", cardId: "DDB-TEC-NOPE-001" }); }), /is not a card in either printing/);
+  hasError(broken((raw) => { raw.events.global[6].options[0].effects.push({ kind: "bout.now", bout: "boss" }); }), /the boss is fought only at the boss gate/);
+  hasError(broken((raw) => { raw.events.global[6].options[0].effects.push({ kind: "bout.now", bout: "carbon", opponentId: "DDB-CHR-NOPE-001" }); }), /is not a fighter's Catalog ID/);
 });
 
 test("validator: boards must be connected, keep story stops and the gate on every lap, and junctions must differ by theme", () => {

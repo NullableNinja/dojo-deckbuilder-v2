@@ -98,14 +98,16 @@ test("roll two, keep one: a pair is thrown on the dice stream, and the kept die 
   }
 });
 
-test("equal dice with nothing to pocket or nudge are kept without a tap", () => {
-  const start = { ...fresh(), tokens: { ...fresh().tokens, pocket: 0 } };
+test("equal dice with nothing to pocket, nudge or reroll are kept without a tap", () => {
+  const start = { ...fresh(), tokens: { ...fresh().tokens, pocket: 0, reroll: 0 } };
   for (let seed = 1; seed < 400; seed += 1) {
     const { state, log } = step(TEST, { ...start, seed }, { type: "roll", pair: [0, 1] });
     const thrown = log.find((entry) => entry.kind === "throw");
     if (thrown.results[0].steps !== thrown.results[1].steps) continue;
     assert.ok(log.some((entry) => entry.kind === "autoKeep"));
     assert.equal(state.thrown, null);
+    const withReroll = step(TEST, { ...start, seed, tokens: { ...start.tokens, reroll: 1 } }, { type: "roll", pair: [0, 1] }).state;
+    assert.ok(legalActions(TEST, withReroll).some((action) => action.type === "reroll"), "doubles with a reroll token left are a real choice: keep or reroll");
     return;
   }
   assert.fail("no doubles in 400 seeds");
@@ -211,6 +213,25 @@ test("the shop sells from a stock drawn once, stays open after a purchase, and p
   assert.equal(bought.receipts, 30 - TEST.pkg.rules.shop.heal);
   const broke = moveBy(TEST, { ...at(fresh(), "t04"), receipts: 0 }, 1).state;
   assert.deepEqual(legalActions(TEST, broke).map(({ option }) => broke.queue[0].options[option].label), ["Leave"]);
+});
+
+test("a purchase that asks for a card (shred, copy) asks first; the shop opens again after", () => {
+  const landed = moveBy(TEST, { ...at(fresh(), "t04"), receipts: 30 }, 1).state;
+  const shred = landed.queue[0].options.findIndex((option) => option.label === "Shred a card");
+  const after = step(TEST, landed, { type: "choose", option: shred }).state;
+  assert.deepEqual(after.queue.map((pending) => pending.title), ["Remove a card", "Surplus Supply"]);
+});
+
+test("a bout an event starts gets an opponent from the chapter and settles next-bout IOUs first", () => {
+  const start = { ...fresh(), ious: [{ effects: [{ kind: "xp", amount: 1 }], dueAt: "nextBout", label: "Owed" }] };
+  const event = { kind: "choice", source: "event", event: "c1-e1", title: "Spar", options: [{ label: "Spar", effects: [{ kind: "bout.now", bout: "carbon" }] }, { label: "Walk away", walkAway: true }] };
+  const { state, log } = step(TEST, { ...start, queue: [event] }, { type: "choose", option: 0 });
+  assert.equal(state.queue[0].kind, "bout");
+  assert.equal(state.queue[0].opponentId, "DDB-CHR-CORE-012");
+  assert.equal(boutSetup(TEST, state).opponentId, "DDB-CHR-CORE-012");
+  assert.ok(log.some((entry) => entry.kind === "iouDue"));
+  const demo = simulateMany(DEMO, PARRY_1, 200);
+  assert.equal(demo.badOpponents, 0, "no bout in 200 demo runs lacks an opponent");
 });
 
 test("the shortcut tube jumps to its exit for its price", () => {

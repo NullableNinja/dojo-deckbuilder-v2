@@ -5,6 +5,7 @@ import { gainXp } from "./growth.mjs";
 import { nextRng, sampleWeighted, intBetween } from "./streams.mjs";
 import { cardPool, clamp, deckChoices, enqueue } from "./run-state.mjs";
 import { plantTile, revealAhead, setDoor, setTileState, startMove, swapAhead } from "./board.mjs";
+import { queueBout } from "./spaces.mjs";
 
 /** Effect kinds whose amount is a number (negative = a cost, shown first). */
 export const NUMERIC_KINDS = Object.freeze(["xp", "receipts", "hp", "maxHp", "focus"]);
@@ -114,10 +115,7 @@ const HANDLERS = {
     for (const key of ["hp", "focus"]) if (Number.isFinite(effect[key])) seat[key] += effect[key];
     log.push({ kind: "boutNext", seat: effect.seat, hp: effect.hp, focus: effect.focus });
   },
-  "bout.now": (env, state, effect, log) => {
-    enqueue(state, { kind: "bout", boutKind: effect.bout ?? "carbon", tile: state.peg, attempt: 0, opponentId: effect.opponentId ?? null, label: effect.label });
-    log.push({ kind: "boutQueued", bout: effect.bout ?? "carbon" });
-  },
+  "bout.now": (env, state, effect, log) => queueBout(env, state, effect.bout ?? "carbon", state.peg, log, { opponentId: effect.opponentId, label: effect.label }),
   iou: (env, state, effect, log) => { state.ious.push({ effects: effect.effects, dueAt: effect.dueAt, label: effect.label ?? "IOU" }); log.push({ kind: "iou", dueAt: effect.dueAt, label: effect.label }); },
   "flag.set": (env, state, effect, log) => { if (!state.flags.includes(effect.flag)) state.flags.push(effect.flag); log.push({ kind: "flag", flag: effect.flag, set: true }); },
   "flag.clear": (env, state, effect, log) => { state.flags = state.flags.filter((flag) => flag !== effect.flag); log.push({ kind: "flag", flag: effect.flag, set: false }); },
