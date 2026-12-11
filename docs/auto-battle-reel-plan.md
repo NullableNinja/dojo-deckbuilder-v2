@@ -517,6 +517,21 @@ Everything in §3 is on the branch, with these differences, each the simpler of 
   with the chip it rides above the chip as before.
 - **The Leave sheet's words** now say Auto plays on in a pop-up you can take over from, instead of "finishes the bout".
 
+**Review fixes (Dec 11, after a phone walk-through):**
+
+- **A page's own pinned bar** (the Forge's Save to Binder bar, fixed above the bottom bar) used to sit on top of the
+  pop-up and hide the chip completely. The dock now stands on any short bar fixed to its floor (found by what is fixed
+  just above the bottom bar, never by page name; `--live-dock-lift`), re-measured when the page changes. The Forge's
+  notes, which keep above its bar, keep above the dock too.
+- **Home** offered "Your match is waiting · Resume the match" behind the pop-up right after a hand-off: it read the save
+  before the pop-up marked it as its own. Home re-reads the saved match on `LIVE_BOUT_EVENT` and `AUTO_FINISHED_EVENT`.
+- **The result face** says "Auto played it out" when the bout ended before the player's eyes; "While you were away" only
+  when it finished with the tab hidden or the app closed (`endedAway` in the snapshot). The buzz is for a live ending
+  only, and never before the player has touched the page (Chrome logged a console error after a reload).
+- **Short phones** (360 × 780): the result face's stage shrinks so See the result, Watch it back and Done are in view.
+- **Tablets and phones on their side** keep the pop-up in the right corner (about 420 px wide) instead of full width; on
+  a phone on its side it stays below the site header, so search, the profile and the Index stay in reach.
+
 Browser checks (Dec 11, `vite preview`, Playwright): at 390 × 844, 360 × 780, 430 × 932, 820 × 1180 and 1360 × 900 in
 light and dark, leaving the mat opens the pop-up with focus on its heading and the decision count keeps rising; no
 horizontal overflow; every control at least 44 × 44 px; the pop-up and the chip never cover the bottom bar or a pinned

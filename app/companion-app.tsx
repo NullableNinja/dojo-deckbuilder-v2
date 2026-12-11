@@ -52,6 +52,7 @@ import { saveStorage, visitStorage } from "./save-store.ts";
 import { restoredOnStart } from "./save-startup.ts";
 import { findLegacySave } from "./save-rescue.ts";
 import { readSavedMatch } from "./saved-match.ts";
+import { AUTO_FINISHED_EVENT, LIVE_BOUT_EVENT } from "./auto-finished.ts";
 import { startCloud } from "./cloud-runtime.ts";
 import { promptInstall, useInstallOffer } from "./install-app.ts";
 import { LiveBoutMount } from "./live-bout-mount";
@@ -410,12 +411,29 @@ function heroCopy(hero: HomeHero, goTo: (view: ViewId) => void): HeroCopy {
   };
 }
 
+/**
+ * Bumps when a bout moves into the live pop-up or a bout handed to Auto is filed. The mat saves its duel as it leaves and
+ * the pop-up marks it as its own a moment later, so Home re-reads the saved match then rather than offer to resume a
+ * bout that is playing in the pop-up (docs/auto-battle-reel-plan.md §3.6).
+ */
+function useLiveBoutChanges() {
+  const [changes, setChanges] = useState(0);
+  useEffect(() => {
+    const bump = () => setChanges((count) => count + 1);
+    window.addEventListener(LIVE_BOUT_EVENT, bump);
+    window.addEventListener(AUTO_FINISHED_EVENT, bump);
+    return () => { window.removeEventListener(LIVE_BOUT_EVENT, bump); window.removeEventListener(AUTO_FINISHED_EVENT, bump); };
+  }, []);
+  return changes;
+}
+
 function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void; displayName: string; avatar: AvatarKey }) {
   const careerSummary = useCareerSummary();
   const personnel = usePersonnel();
   const compact = useMediaQuery("(max-width: 860px)");
   const [oriented, setOriented] = useState(() => orientationStatus().completed);
-  const hero = useMemo(() => HOME_ROSTER.length ? homeHero(storyModeStatus(), personnel.fighters, HOME_ROSTER, readSavedMatch()) : null, [personnel]);
+  const liveBoutChanges = useLiveBoutChanges();
+  const hero = useMemo(() => HOME_ROSTER.length ? homeHero(storyModeStatus(), personnel.fighters, HOME_ROSTER, readSavedMatch()) : null, [personnel, liveBoutChanges]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!hero) return null;
   const copy = heroCopy(hero, goTo);
   const fighter = HOME_FIGHTER_BY_ID.get(hero.faceOff.fighterId)!;

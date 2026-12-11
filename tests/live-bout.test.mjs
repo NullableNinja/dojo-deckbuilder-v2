@@ -130,6 +130,7 @@ test("Skip to result at any step ends the same bout", () => {
   clock.advance(7000);
   bout.skip();
   assert.equal(bout.snapshot().status, "finished");
+  assert.equal(bout.snapshot().endedAway, false, "ended before the player's eyes: no \"While you were away\"");
   assert.deepEqual(fingerprint(session), fingerprint(expected));
 });
 
@@ -222,6 +223,7 @@ test("hidden three seconds or more, the bout is finished at once and filed once"
   assert.equal(JSON.parse(storage.getItem(DUEL_SAVE_KEY)).unattended, true, "marked at once, so a closed tab finishes at boot");
   clock.advance(3000);
   assert.equal(bout.snapshot().status, "finished");
+  assert.equal(bout.snapshot().endedAway, true);
   hidden = false;
   bout.pageShown(clock.now());
   assert.equal(filings.length, 1);
@@ -276,6 +278,7 @@ test("reload: a pop-up save picks up on Auto; one left unattended is finished an
   assert.ok(finished);
   away.bout.showFinished(finished);
   assert.equal(away.bout.snapshot().status, "finished");
+  assert.equal(away.bout.snapshot().endedAway, true);
   assert.equal(away.bout.snapshot().beat.kind, "finish");
 });
 

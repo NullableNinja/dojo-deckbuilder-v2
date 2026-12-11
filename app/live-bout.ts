@@ -46,6 +46,8 @@ export type LiveSnapshot = {
   readonly crowd: readonly { seat: number; name: string; hp: number; maxHp: number; out: boolean }[];
   /** The result once filed: the card's facts, what was paid, and the finished save (Watch it back). */
   readonly finished: FinishedAway | null;
+  /** The bout ended while the player was away (a hidden tab, a closed app), not before their eyes in the pop-up. */
+  readonly endedAway: boolean;
   /** The latest key moment for the polite live region; `id` changes with each one. */
   readonly announcement: { readonly id: number; readonly text: string };
   /** A step could not be played (an engine fault): Auto waits for the player to take over on the mat. */
@@ -234,7 +236,7 @@ export class LiveBout {
     }
     const stage = session ? this.stage() : {};
     this.update({
-      ...this.blank(), status: "finished", view: this.rememberedView(), matsShown: this.state.matsShown, finished,
+      ...this.blank(), status: "finished", view: this.rememberedView(), matsShown: this.state.matsShown, finished, endedAway: true,
       label: session ? matchLabelOf(session.setup.event?.kind, session.setup.mode) : this.state.label,
       ...stage, beat: session ? finishBeat(session.game, this.pair) : null,
     });
@@ -325,7 +327,7 @@ export class LiveBout {
 
   // ---------- The end (§3.7): filed once, the result kept until Done ----------
 
-  private finish() {
+  private finish({ away = false } = {}) {
     const session = this.session;
     if (!session || this.state.status !== "playing" || !session.over) return;
     this.cancelTimers();
@@ -335,7 +337,7 @@ export class LiveBout {
     keepFinishedAway(finished, this.deps.storage);
     const facts = finished.facts;
     this.update({
-      ...this.stage(), status: "finished", finished, beat: finishBeat(session.game, this.pair), beatKey: this.state.beatKey + 1,
+      ...this.stage(), status: "finished", finished, endedAway: away, beat: finishBeat(session.game, this.pair), beatKey: this.state.beatKey + 1,
       announcement: this.nextAnnouncement(facts ? resultMoment(facts) : "The bout is over."),
     });
   }
@@ -344,7 +346,7 @@ export class LiveBout {
     const session = this.live;
     if (!session) return;
     this.cancelTimers();
-    if (skipToResult(session)) this.finish();
+    if (skipToResult(session)) this.finish({ away: true });
     else this.stall();
   }
 
@@ -405,7 +407,7 @@ export class LiveBout {
   private blank(): LiveSnapshot {
     return {
       status: "idle", view: "open", origin: null, speed: this.deps.readSpeed(), style: null, label: "", round: 0, fighters: null,
-      beat: null, beatKey: 0, hpBefore: NO_HP, hp: NO_HP, caption: "", crowd: [], finished: null,
+      beat: null, beatKey: 0, hpBefore: NO_HP, hp: NO_HP, caption: "", crowd: [], finished: null, endedAway: false,
       announcement: { id: this.spoken, text: "" }, stalled: false, matsShown: 0,
     };
   }

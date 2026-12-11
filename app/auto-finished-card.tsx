@@ -10,20 +10,20 @@ import "./auto-finished.css";
 
 const AutoReel = lazy(() => import("./auto-reel"));
 
-export const FINISHED_WORDS = { title: "Your fighter finished the bout.", seeResult: "See the result", watchBack: "Watch it back", done: "Done" } as const;
+export const FINISHED_WORDS = { title: "Your fighter finished the bout.", away: "While you were away", watched: "Auto played it out", seeResult: "See the result", watchBack: "Watch it back", done: "Done" } as const;
 
 /** Where the card sits: over the mat's arena, or in the live bout pop-up (which has its own live region and Done). */
 export type FinishedPlacement = "mat" | "reel";
 
 /** The card itself: the result, the round, your HP left, what it paid and the Merit split. */
-export function AutoFinishedCard({ facts, placement, onSee, onWatch, onDismiss, autoFocus = placement === "mat", children }: { facts: FinishedFacts; placement: FinishedPlacement; onSee: () => void; onWatch?: () => void; onDismiss?: () => void; autoFocus?: boolean; children?: ReactNode }) {
+export function AutoFinishedCard({ facts, placement, onSee, onWatch, onDismiss, autoFocus = placement === "mat", eyebrow = FINISHED_WORDS.away, children }: { facts: FinishedFacts; placement: FinishedPlacement; onSee: () => void; onWatch?: () => void; onDismiss?: () => void; autoFocus?: boolean; eyebrow?: string; children?: ReactNode }) {
   const titleId = useId();
   const seeRef = useRef<HTMLButtonElement>(null);
   const inReel = placement === "reel";
   useEffect(() => { if (autoFocus) seeRef.current?.focus(); }, [autoFocus]);
   return <section className={`auto-finished auto-finished--${placement}`} role="region" aria-labelledby={titleId}>
     {!inReel && <span className="auto-finished-tape" aria-hidden="true">Auto</span>}
-    <span className="eyebrow">While you were away</span>
+    <span className="eyebrow">{eyebrow}</span>
     <h2 id={titleId}>{FINISHED_WORDS.title}</h2>
     {!inReel && <p className="sr-only" role="status">{FINISHED_WORDS.title} {finishedSummary(facts)}</p>}
     <div className="auto-finished-body" aria-hidden="true">

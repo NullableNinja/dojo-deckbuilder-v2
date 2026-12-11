@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { AUTO_SPEEDS, autoTape } from "./auto-battle-controls.ts";
 import { AUTO_FINISHED_EVENT, LIVE_RETURN_EVENT, finishedFacts, readFinishedAway, reelable, reelSaveWaiting, unattendedSaveWaiting, DUEL_SAVE_KEY } from "./auto-finished.ts";
-import { AutoFinishedCard, AutoReelLayer, openFinishedResult } from "./auto-finished-card";
+import { AutoFinishedCard, AutoReelLayer, FINISHED_WORDS, openFinishedResult } from "./auto-finished-card";
 import { CURRENT_RULES, finishSavedDuel } from "./auto-runner.ts";
 import { BEAT_MS, captionFor, posesFor } from "./bout-reel.ts";
 import { ReelSide } from "./bout-reel-stage";
@@ -27,9 +27,13 @@ import "./live-bout.css";
 const IMPACT = 0.45;
 const cardName = (catalogId: string) => clashCardByCatalogId(catalogId)?.name ?? "a card";
 
-/** A short buzz when the bout ends: a guarded extra, never the only signal, and never with reduced motion. */
+/**
+ * A short buzz when the bout ends: a guarded extra, never the only signal, and never with reduced motion or before the
+ * player has touched the page (the browser refuses it then, and says so in the console).
+ */
 function buzz() {
   if (cardMotionDisabled() || typeof navigator === "undefined" || typeof navigator.vibrate !== "function") return;
+  if ((navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive === false) return;
   try { navigator.vibrate(18); } catch { /* some browsers refuse without a recent tap */ }
 }
 
@@ -58,15 +62,45 @@ function pickUp(onPlay: boolean) {
   if (waiting && waiting.at !== bout.snapshot().finished?.at) bout.showFinished(waiting);
 }
 
+/** Where the dock stands: the bottom bar's top (phones) or the window's bottom (wider screens). */
+function dockFloor() {
+  const bar = document.querySelector<HTMLElement>(".thumb-bar");
+  return bar && getComputedStyle(bar).display !== "none" ? bar.getBoundingClientRect().top : window.innerHeight;
+}
+
 /**
- * The room the page leaves at its foot for the dock: from the dock's top down to the bottom bar's top (phones) or the
- * window's bottom (wider screens), plus a gap. The page's own bottom-bar padding already covers the bar itself.
+ * The room the page leaves at its foot for the dock: from the dock's top down to the floor, plus a gap. The page's own
+ * bottom-bar padding already covers the bar itself.
  */
 function dockSpace(dock: HTMLElement | null) {
-  if (!dock) return 0;
-  const bar = document.querySelector<HTMLElement>(".thumb-bar");
-  const floor = bar && getComputedStyle(bar).display !== "none" ? bar.getBoundingClientRect().top : window.innerHeight;
-  return Math.max(0, Math.ceil(floor - dock.getBoundingClientRect().top + 12));
+  return dock ? Math.max(0, Math.ceil(dockFloor() - dock.getBoundingClientRect().top + 12)) : 0;
+}
+
+/** A page's own bar pinned to the floor (the Forge's Save to Binder bar): fixed, short, not a dialog, not ours. */
+function pinnedBarOf(element: Element, floor: number): HTMLElement | null {
+  for (let node: Element | null = element; node && node !== document.body; node = node.parentElement) {
+    if (node.matches(".live-dock, .thumb-bar, dialog, [aria-modal='true']")) return null;
+    if (getComputedStyle(node).position !== "fixed") continue;
+    const box = node.getBoundingClientRect();
+    return box.bottom >= floor - 4 && box.height > 0 && box.height <= window.innerHeight / 3 ? node as HTMLElement : null;
+  }
+  return null;
+}
+
+/**
+ * How far a page's own pinned bar rises above the floor, so the dock stands on it instead of under or over it (a pinned
+ * main button stays usable, and so do Take over and the chip). Found by what is fixed just above the floor.
+ */
+function pageBarLift() {
+  const floor = dockFloor();
+  let top = floor;
+  for (const share of [0.2, 0.5, 0.8]) {
+    for (const element of document.elementsFromPoint(window.innerWidth * share, floor - 2)) {
+      const bar = pinnedBarOf(element, floor);
+      if (bar) top = Math.min(top, bar.getBoundingClientRect().top);
+    }
+  }
+  return Math.max(0, Math.ceil(floor - top));
 }
 
 /** The strike lands IMPACT of the way through its beat: until then the HP and poses are the ones before it. */
@@ -158,7 +192,9 @@ export default function LiveBoutDock({ onPlay }: { onPlay: boolean }) {
   const focusWithin = useRef(false);
   const [focusResult, setFocusResult] = useState(false);
   useEffect(() => {
-    if (state.status === "finished") { setFocusResult(focusWithin.current); buzz(); }
+    if (state.status !== "finished") return;
+    setFocusResult(focusWithin.current);
+    if (!state.endedAway) buzz(); // a result met on return, or after a reload, is not news this instant
   }, [state.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const minimise = useCallback(() => { bout.minimise(); window.setTimeout(() => chipRef.current?.focus(), 30); }, [bout]);
@@ -178,14 +214,33 @@ export default function LiveBoutDock({ onPlay }: { onPlay: boolean }) {
   // page or its pinned main button; the toasts stand above it on phones.
   const shown = state.status !== "idle" && state.matsShown === 0;
   const dockRef = useRef<HTMLDivElement>(null);
+  // A page's own pinned bar (§3.5) comes and goes with the page and its tabs: the dock stands on it, measured again
+  // whenever the page changes.
   useEffect(() => {
     const root = document.documentElement;
-    if (!shown || !dockRef.current) { root.style.removeProperty("--pf-dock-space"); return; }
-    const measure = () => root.style.setProperty("--pf-dock-space", `${dockSpace(dockRef.current)}px`);
+    const dock = dockRef.current;
+    if (!shown || !dock) { root.style.removeProperty("--pf-dock-space"); return; }
+    let frame = 0;
+    const measure = () => {
+      dock.style.setProperty("--live-dock-lift", `${pageBarLift()}px`);
+      root.style.setProperty("--pf-dock-space", `${dockSpace(dock)}px`);
+    };
+    const soon = () => { if (!frame) frame = window.requestAnimationFrame(() => { frame = 0; measure(); }); };
     measure();
-    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
-    observer?.observe(dockRef.current);
-    return () => { observer?.disconnect(); root.style.removeProperty("--pf-dock-space"); };
+    const resized = typeof ResizeObserver === "function" ? new ResizeObserver(soon) : null;
+    resized?.observe(dock);
+    const page = document.querySelector(".site-frame");
+    // The dock's own beats change it many times a second: only the page's changes count.
+    const changed = typeof MutationObserver === "function" && page ? new MutationObserver((records) => { if (records.some((record) => !dock.contains(record.target))) soon(); }) : null;
+    if (changed && page) changed.observe(page, { childList: true, subtree: true });
+    window.addEventListener("resize", soon);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      resized?.disconnect();
+      changed?.disconnect();
+      window.removeEventListener("resize", soon);
+      root.style.removeProperty("--pf-dock-space");
+    };
   }, [shown, state.view]);
 
   const announcement = <p className="sr-only" role="status" aria-live="polite" key={state.announcement.id}>{state.announcement.text}</p>;
@@ -221,7 +276,7 @@ export default function LiveBoutDock({ onPlay }: { onPlay: boolean }) {
       </ul>}
       {!over && <p className="bout-reel__caption live-bout__caption">{caption}</p>}
       {over && facts && state.finished ? <div className="live-bout__result">
-        <AutoFinishedCard facts={facts} placement="reel" autoFocus={focusResult}
+        <AutoFinishedCard facts={facts} placement="reel" autoFocus={focusResult} eyebrow={state.endedAway ? FINISHED_WORDS.away : FINISHED_WORDS.watched}
           onSee={() => { const saved = state.finished!.saved; bout.dismiss(); openFinishedResult(saved); }}
           onWatch={reelable(state.finished.saved) ? () => setWatching(state.finished!.saved) : undefined}
           onDismiss={done} />
