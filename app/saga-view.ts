@@ -1,0 +1,246 @@
+// What the Story Mode v2 screens show, read from the chapter run (framework §7, §8.2). Framework-free so it is tested in
+// Node. Every rule stays in engine/story: this file only names things (space kinds, effect words), classifies the
+// decision the engine is waiting on, and asks the engine itself where a die would land (by stepping a copy of the run:
+// `step` is pure), so nothing here prices, scores or moves anything. It never branches on a story, chapter or fighter id.
+import { describe, legalActions, runReceipt, step } from "../engine/story/chapter-run.mjs";
+import { sceneTree } from "../engine/story/scenes.mjs";
+import { conditionMet } from "../engine/story/conditions.mjs";
+import { runFacts } from "../engine/story/run-state.mjs";
+import { resolveSpeaker } from "../engine/story/package.mjs";
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export type RunEnv = { pkg: any; catalog: unknown };
+export type RunState = any;
+export type RunAction = Record<string, unknown> & { type: string };
+export type LogEntry = Record<string, unknown> & { kind: string };
+export type Effect = Record<string, unknown> & { kind: string; amount?: number | "full" };
+export type Option = { label: string; text?: string; effects?: Effect[]; walkAway?: boolean; card?: string; deskItem?: string; perk?: string; board?: boolean; tags?: string[]; rarity?: string; unlocked?: string | null; internal?: string; gamble?: { label: string; weight?: number; effects?: Effect[] }[]; requires?: unknown };
+/** Names the screens need from outside the run: a fighter or card id to its printed name. */
+export type Names = { fighter: (id: string) => string; card: (id: string) => string };
+
+// ---------- Spaces ----------
+
+/** Each space kind's printed name and the glyph id the board draws (app/saga-board.tsx draws the glyphs). */
+export const SPACE_WORDS: Record<string, { name: string; short: string }> = {
+  start: { name: "Front Desk", short: "Start" }, bout: { name: "Fight", short: "Fight" }, elite: { name: "Elite fight", short: "Elite" },
+  "boss-gate": { name: "Boss Gate", short: "Boss" }, event: { name: "Event", short: "Event" }, shop: { name: "Shop", short: "Shop" },
+  rest: { name: "Rest stop", short: "Rest" }, training: { name: "Training", short: "Train" }, story: { name: "Story stop", short: "Story" },
+  treasure: { name: "Supply Closet", short: "Closet" }, hazard: { name: "Hazard", short: "Hazard" }, crossroads: { name: "Crossroads", short: "Cross" },
+  shortcut: { name: "Shortcut tube", short: "Tube" }, witness: { name: "Witness", short: "Witness" }, door: { name: "Door", short: "Door" }, key: { name: "Key", short: "Key" },
+};
+export const spaceName = (kind: string) => SPACE_WORDS[kind]?.name ?? kind.replace(/-/g, " ").replace(/^./, (letter) => letter.toUpperCase());
+
+/** The board's spaces as the engine describes them, with a visited state the board draws: ahead, passed or landed. */
+export function boardSpaces(described: { spaces: any[]; peg: string }) {
+  return described.spaces.map((space) => ({
+    ...space,
+    name: space.label ?? spaceName(space.kind),
+    mark: space.id === described.peg ? "here" : space.visited > 0 ? "landed" : space.passed > 0 ? "passed" : "ahead",
+  })) as (any & { name: string; mark: "here" | "landed" | "passed" | "ahead" })[];
+}
+
+/** The board's paths: the package's edges between spaces. */
+export const boardEdges = (env: RunEnv, chapterId: string): [string, string][] => {
+  const board = env.pkg.chapters.get(chapterId)?.board;
+  return board?.edges ?? [...(board?.tiles?.values?.() ?? [])].flatMap((tile: any) => (tile.next ?? []).map((to: string) => [tile.id, to]));
+};
+
+// ---------- Effects and options (the cost is shown before you choose) ----------
+
+const signed = (amount: number) => `${amount > 0 ? "+" : "−"}${Math.abs(amount)}`;
+const NUMERIC_NAMES: Record<string, string> = { xp: "XP", receipts: "Receipts", hp: "HP", maxHp: "max HP", focus: "Focus next bout" };
+
+/** One effect in a few words, or null for bookkeeping the player does not need (flags). */
+export function effectWords(effect: Effect, names?: Names): string | null {
+  const amount = effect.amount;
+  if (effect.kind === "hp" && amount === "full") return "Full heal";
+  if (effect.kind in NUMERIC_NAMES && typeof amount === "number") return `${signed(amount)} ${NUMERIC_NAMES[effect.kind]}`;
+  switch (effect.kind) {
+    case "card.add": return effect.cardId && names ? `Add ${names.card(String(effect.cardId))}` : effect.offer ? `Pick 1 of ${effect.offer} cards` : "Add a card";
+    case "card.remove": return "Shred a card";
+    case "card.copy": return "Copy a card";
+    case "card.fromDeck": return "Pick a card from your deck";
+    case "deskItem.add": return effect.offer ? `Pick 1 of ${effect.offer} Desk Items` : "A Desk Item";
+    case "token.add": return `${signed(Number(effect.amount ?? 1))} ${String(effect.token).replace(/([A-Z])/g, " $1").toLowerCase()}`;
+    case "dice.add": return "A new die for your tray";
+    case "modifier": return typeof amount === "number" ? `${signed(amount)} ${String(effect.stat).replace(/([A-Z])/g, " $1").toLowerCase()}` : null;
+    case "move": return "Move";
+    case "board.plant": case "board.swap": case "board.door": case "board.state": return "Changes the board";
+    case "board.reveal": return "Reveals spaces ahead";
+    case "bout.next": return "Changes your next bout";
+    case "bout.now": return "A fight, now";
+    case "iou": return `IOU: ${String(effect.label ?? "due later")}`;
+    case "curse.add": return "A curse";
+    case "curse.clear": return "Clears curses";
+    case "event.next": case "event.draw": return "Something follows";
+    case "objective.progress": return "Goal progress";
+    default: return null;
+  }
+}
+
+/** An option split into what it costs (first, as the plan asks) and what it gives. */
+export function optionView(option: Option, names?: Names) {
+  const effects = option.effects ?? [];
+  const costs = effects.filter((effect) => typeof effect.amount === "number" && effect.amount < 0 && effect.kind in NUMERIC_NAMES).map((effect) => effectWords(effect, names)!).filter(Boolean);
+  const gains = effects.filter((effect) => !(typeof effect.amount === "number" && effect.amount < 0 && effect.kind in NUMERIC_NAMES)).map((effect) => effectWords(effect, names)).filter(Boolean) as string[];
+  const gamble = option.gamble?.map((outcome) => outcome.label) ?? [];
+  const label = option.card && names && option.label === option.card ? names.card(option.card) : option.label;
+  return { label, text: option.text ?? null, costs, gains, gamble, walkAway: Boolean(option.walkAway), nothing: !costs.length && !gains.length && !gamble.length };
+}
+
+// ---------- What the engine is waiting on ----------
+
+export type Decision =
+  | { kind: "over"; status: string }
+  | { kind: "roll"; pairs: number[][]; pockets: number[] }
+  | { kind: "keep"; keeps: KeepChoice[]; reroll: boolean; nudges: number; pocketRoom: boolean }
+  | { kind: "branch"; at: string; options: string[] }
+  | { kind: "scene"; scene: string; vs: boolean; halt: boolean }
+  | { kind: "bout"; bout: any }
+  | { kind: "levelUp"; pending: any; options: { option: Option; index: number; legal: boolean }[] }
+  | { kind: "choice"; pending: any; options: { option: Option; index: number; legal: boolean }[] };
+
+export type KeepChoice = { index: number; die: string; steps: number | null; label: string | null; action: RunAction; landing: Landing };
+
+/** The decision waiting now, read from the engine's queue and legal actions. */
+export function decisionOf(env: RunEnv, state: RunState): Decision {
+  const legal = legalActions(env, state) as RunAction[];
+  if (state.status !== "active" || !legal.length) return { kind: "over", status: state.status };
+  const pending = state.queue[0];
+  if (pending?.kind === "branch") return { kind: "branch", at: pending.at, options: [...pending.options] };
+  if (pending?.kind === "scene") return { kind: "scene", scene: pending.scene, vs: Boolean(pending.vs), halt: Boolean(pending.halt) };
+  if (pending?.kind === "bout") return { kind: "bout", bout: describe(env, state).bout };
+  if (pending?.kind === "choice") {
+    const legalIndex = new Set(legal.filter((action) => action.type === "choose").map((action) => action.option as number));
+    const options = pending.options.map((option: Option, index: number) => ({ option, index, legal: legalIndex.has(index) }));
+    return pending.source === "levelUp" ? { kind: "levelUp", pending, options } : { kind: "choice", pending, options };
+  }
+  if (state.thrown) {
+    const keeps = state.thrown.results.map((result: any, index: number) => {
+      const action = { type: "keep", index, pocket: false, nudge: 0, ...(result.choose ? { steps: result.choose[0] } : {}) };
+      return { index, die: result.die, steps: Number.isFinite(result.steps) ? result.steps : null, label: result.label ?? null, action, landing: landingOf(env, state, action) };
+    });
+    return { kind: "keep", keeps, reroll: legal.some((action) => action.type === "reroll"), nudges: state.tokens.nudge, pocketRoom: legal.some((action) => action.pocket) };
+  }
+  return { kind: "roll", pairs: legal.filter((action) => action.type === "roll").map((action) => action.pair as number[]), pockets: legal.filter((action) => action.type === "usePocket").map((action) => action.index as number) };
+}
+
+// ---------- Where a die would land (asked of the engine) ----------
+
+export type Landing = { path: string[]; at: string | null; stop: "land" | "branch" | "halt" | "gate" | "none" };
+
+/**
+ * Where keeping a die would take the peg: the engine plays the keep on a copy of the run and the hops are read off its
+ * log, up to the first stop (the landing, a branch to choose, a story stop or the boss gate).
+ */
+export function landingOf(env: RunEnv, state: RunState, action: RunAction): Landing {
+  try {
+    const { log } = step(env, state, action) as { log: LogEntry[] };
+    return travelOf(log);
+  } catch {
+    return { path: [], at: null, stop: "none" };
+  }
+}
+
+/** The peg's journey in a step's log: each space hopped, and how it stopped. */
+export function travelOf(log: LogEntry[]): Landing {
+  const path: string[] = [];
+  for (const entry of log) {
+    if (entry.kind === "hop" || entry.kind === "jump") path.push(String(entry.to));
+    if (entry.kind === "halt") return { path, at: String(entry.at), stop: "halt" };
+    if (entry.kind === "forcedStop") return { path, at: String(entry.at), stop: "gate" };
+    if (entry.kind === "moveEnd") return { path, at: String(entry.at), stop: "land" };
+  }
+  return { path, at: path.at(-1) ?? null, stop: path.length ? "branch" : "none" };
+}
+
+// ---------- The roll's timing (framework SM2-058/059: under 1.2 s; instant under reduced motion) ----------
+
+export const ROLL_MS = { tumble: 260, hop: 110, settle: 160 } as const;
+
+/** When each hop of a journey lands (ms from the keep), and when the space is revealed; all zero under reduced motion. */
+export function travelTimes(hops: number, still: boolean) {
+  if (still) return { hops: Array.from({ length: hops }, () => 0), reveal: 0 };
+  // Long moves hop a little faster so a 6 still reveals inside the budget.
+  const hop = hops > 6 ? Math.floor((6 * ROLL_MS.hop) / hops) : ROLL_MS.hop;
+  return { hops: Array.from({ length: hops }, (_, index) => (index + 1) * hop), reveal: hops * hop + ROLL_MS.settle };
+}
+
+// ---------- Scenes ----------
+
+export type StageBeat = { scene: string; beat: any; speaker: string | null; choice: { prompt: string; options: { label: string; goto?: string }[] } | null };
+
+/** The beats a story stop plays, in order, resolved by the engine (variants, conditions); a choice beat's `goto` is
+ * followed by the player's pick (`followScene`). */
+export function stageScene(env: RunEnv, state: RunState, sceneId: string) {
+  const tree = sceneTree(env, state, sceneId) as { id: string; scene: any }[];
+  const facts = runFacts(env, state);
+  const scenes = new Map(tree.map((entry) => [entry.id, entry.scene]));
+  const beatsOf = (id: string): StageBeat[] => (scenes.get(id)?.beats ?? [])
+    .filter((beat: any) => beat.kind !== "choice" || conditionMet(beat.when, facts))
+    .map((beat: any) => ({ scene: id, beat, speaker: beat.speaker ? resolveSpeaker(env.pkg, beat.speaker) : null, choice: beat.kind === "choice" ? { prompt: beat.prompt ?? "", options: beat.options ?? [] } : null }));
+  return { first: tree[0]?.id ?? null, scene: (id: string) => scenes.get(id) ?? null, beatsOf };
+}
+
+// ---------- Chapters and the receipt ----------
+
+/** The Gold Stars a chapter's first clear pays (its forgeMaterial reward, read from the data). */
+export function goldStarsOf(chapter: any): number {
+  return (chapter?.rewards?.firstClear ?? []).filter((reward: any) => reward.kind === "forgeMaterial").reduce((sum: number, reward: any) => sum + (reward.amount ?? 0), 0);
+}
+
+export type ChapterCard = { id: string; number: number; title: string; playable: boolean; won: boolean; current: boolean; goldStars: number; bossId: string | null };
+
+/** An arc's chapters for the picker: playable when the chapter has a board; `won` and `current` from the save. */
+export function arcChapters(env: RunEnv, arcId: string, progress: { won?: string[]; current?: string | null } = {}): ChapterCard[] {
+  const arc = env.pkg.arcs.get(arcId);
+  return (arc?.chapters ?? []).map((id: string, index: number) => {
+    const chapter = env.pkg.chapters.get(id);
+    return { id, number: index + 1, title: chapter?.title ?? id, playable: Boolean(chapter?.board), won: Boolean(progress.won?.includes(id)), current: progress.current === id, goldStars: goldStarsOf(chapter), bossId: chapter?.bouts?.boss?.opponentId ?? null };
+  });
+}
+
+/** The package's arcs in the Saga's order. */
+export const sagaArcs = (env: RunEnv): any[] => (env.pkg.meta?.saga?.arcs ?? [...env.pkg.arcs.keys()]).map((id: string) => env.pkg.arcs.get(id)).filter(Boolean);
+
+/** The chapter receipt (framework S13): the engine's runReceipt, with the Gold Stars a win pays. */
+export function receiptView(env: RunEnv, state: RunState, names: Names) {
+  const receipt = runReceipt(env, state) as any;
+  const chapter = env.pkg.chapters.get(state.chapterId);
+  const watched = receipt.bouts.filter((bout: any) => bout.how && bout.how !== "hand").length;
+  return {
+    ...receipt,
+    won: receipt.status === "won",
+    title: chapter?.title ?? state.chapterId,
+    number: (env.pkg.arcs.get(state.arcId)?.chapters ?? []).indexOf(state.chapterId) + 1,
+    protagonist: names.fighter(receipt.protagonistId),
+    goldStars: receipt.status === "won" ? goldStarsOf(chapter) : 0,
+    boutsLine: `${receipt.bouts.length} bout${receipt.bouts.length === 1 ? "" : "s"}${receipt.bouts.length ? ` (${receipt.bouts.length - watched} by hand${watched ? `, ${watched} watched` : ""})` : ""}`,
+    perkNames: receipt.perks.map((id: string) => env.pkg.perks.get(id)?.name ?? id),
+    deskItemNames: receipt.deskItems.map((id: string) => env.pkg.deskItems.get(id)?.name ?? id),
+  };
+}
+
+// ---------- What just happened (a short ticker under the board) ----------
+
+/** The few log entries worth a line after a move or a choice, newest last; numbers are the engine's. */
+export function logNotes(log: LogEntry[]): string[] {
+  const notes: string[] = [];
+  for (const entry of log) {
+    const amount = Number(entry.amount);
+    if (entry.kind === "xp" && amount) notes.push(`${signed(amount)} XP`);
+    else if (entry.kind === "receipts" && amount) notes.push(`${signed(amount)} Receipts`);
+    else if (entry.kind === "hp" && amount) notes.push(`${signed(amount)} HP`);
+    else if (entry.kind === "maxHp" && amount) notes.push(`${signed(amount)} max HP`);
+    else if (entry.kind === "levelUp") notes.push(`Level ${entry.level}!`);
+    else if (entry.kind === "lap") notes.push(`Lap ${Number(entry.lapsDone) + 1} begins`);
+    else if (entry.kind === "mutation") notes.push(String(entry.label));
+    else if (entry.kind === "objective") notes.push(`Goal ${entry.progress}/${entry.of}`);
+    else if (entry.kind === "gamble") notes.push(`It came up: ${entry.label}`);
+    else if (entry.kind === "iouDue") notes.push(`IOU due: ${entry.label}`);
+    else if (entry.kind === "gateClosed") notes.push("The gate is still closed");
+    else if (entry.kind === "spareUniform") notes.push("Spare Uniform: back up at half HP");
+    else if (entry.kind === "autoKeep") notes.push("Same number on both dice: kept");
+  }
+  return notes;
+}
