@@ -5,6 +5,7 @@ import { hashText, stream } from "./streams.mjs";
 import { applyEffects } from "./effects.mjs";
 import { gainXp } from "./growth.mjs";
 import { emptyBoutNext, enqueue } from "./run-state.mjs";
+import { consolationFor } from "./consolation.mjs";
 
 export const BOUT_KINDS = Object.freeze(["fight", "elite", "boss", "carbon"]);
 /** How a bout was settled: on the mat by hand, watched, quick-filed (routine fights only), or by the simulator. */
@@ -64,13 +65,16 @@ export function boutSetup(env, state) {
   };
 }
 
-/** Ends the chapter run (won or lost); IOUs due at the chapter's end settle first. */
+/** Ends the chapter run (won or lost); IOUs due at the chapter's end settle first, and a loss proposes its consolation. */
 export function endChapter(env, state, won, log, settle) {
   settle(env, state, "chapterEnd", log);
   state.status = won ? "won" : "lost";
   state.queue = [];
   state.move = null;
   log.push({ kind: "chapterEnd", won });
+  if (won) return;
+  state.consolation = consolationFor(env, state);
+  log.push({ kind: "consolation", ...state.consolation });
 }
 
 function payWin(env, state, kind, how, hpBefore, hpAfter, log) {

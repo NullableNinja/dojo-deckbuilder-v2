@@ -21,7 +21,7 @@ import { FighterSprite, useFighterPose } from "./fighter-sprite";
 import { resolveSprite } from "./fighter-sprites";
 import { useSpriteBounds } from "./sprite-frame";
 import { HitFeedback } from "./hit-feedback";
-import { CardPicture, DockButton, MomentumMeter, OfferChip, OpponentRing, PHASE_WORD, PREVIEW_ICON, StatGlyph, bossTitle, cardKind, healthTier, healthTierWord, hpValueText, hpText, previewClass, previewSentence, useHpTrail, type DeskView, type MatButton, type MatCard, type MatExtras, type Vfx } from "./mat-parts";
+import { CardPicture, DockButton, MomentumMeter, OfferChip, OpponentRing, PHASE_WORD, PREVIEW_ICON, StatGlyph, bossTitle, cardKind, healthTier, healthTierWord, hpValueText, hpText, previewClass, previewSentence, tourCard, useHpTrail, type DeskView, type MatButton, type MatCard, type MatExtras, type Vfx } from "./mat-parts";
 import { comboLimit, knownCombos, offersCombosAtAscend, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import { buyLabel, wearPrice } from "./durability";
@@ -169,7 +169,7 @@ function PhoneHud({ game, seat, side, name, kicker, onLoadout, onCombos }: { gam
   const who = side === "player" ? "You" : seat.isBoss ? "Boss" : "Opponent";
   const title = seat.isBoss ? bossTitle(game) : fighter.name;
   const seatLabel = name === title ? kicker : name;
-  return <section className={`pm-hud pm-hud--${side} hp-tier-${healthTier(seat.hp, seat.maxHp)}${seat.isBoss ? " is-boss" : ""}`} aria-label={`${who}: ${fighter.name}, ${hpValueText(seat.hp, seat.maxHp)}, ${seat.focus} Focus, ${belt.name} Belt`}>
+  return <section data-tour={side === "player" ? "hud-self" : "hud-opponent"} className={`pm-hud pm-hud--${side} hp-tier-${healthTier(seat.hp, seat.maxHp)}${seat.isBoss ? " is-boss" : ""}`} aria-label={`${who}: ${fighter.name}, ${hpValueText(seat.hp, seat.maxHp)}, ${seat.focus} Focus, ${belt.name} Belt`}>
     <button type="button" className={`pm-hud-portrait${hurt ? " is-hurt" : ""}`} key={hurt} onClick={onLoadout} aria-haspopup="dialog" aria-label={`${fighter.name}: loadout${game.comboRules ? ", Combos known" : ""} and every stat source`}>
       <img src={portrait} alt="" decoding="async" {...facingProps(portrait)} />
       <b className="pm-belt" data-belt={presentationSlug(belt.name)}>{belt.name}</b>
@@ -231,7 +231,7 @@ function PhoneArena({ game, me, them, incoming, exchange, latest, takeTheHit, th
 
 function IncomingStrike({ card, zone, attackTotal, onInspect }: { card: EngineCard; zone?: string | null; attackTotal?: number; onInspect: (card: MatCard) => void }) {
   const label = `Incoming · ${zone && zone !== "—" ? zone : "Any"}`;
-  return <button type="button" className="pm-incoming" onClick={() => onInspect(card as MatCard)} aria-label={`${label}: ${card.name}${attackTotal === undefined ? "" : `, ${attackTotal} ATK`}. Inspect`}>
+  return <button type="button" className="pm-incoming" data-tour="incoming" onClick={() => onInspect(card as MatCard)} aria-label={`${label}: ${card.name}${attackTotal === undefined ? "" : `, ${attackTotal} ATK`}. Inspect`}>
     <span>{label}</span>
     <strong>{attackTotal === undefined ? card.name : <>{attackTotal} <small>ATK</small></>}</strong>
   </button>;
@@ -267,7 +267,7 @@ function PhoneClash({ exchange, latest, me, onInspect }: { exchange: Exchange | 
     return <div className={`pm-clash is-settled is-${hit ? "hit" : "block"}`} key={exchange.key}>
       {exchange.attackCard && <ClashCard card={exchange.attackCard} ribbon={yours ? "Your strike" : "Their strike"} onInspect={onInspect} />}
       {exchange.defenseCard && <ClashCard card={exchange.defenseCard} ribbon={yours ? "Their guard" : "Your guard"} onInspect={onInspect} />}
-      <p className="pm-result" aria-label={`${exchange.attackCard?.name ?? "Attack"}: ${exchange.attack} attack minus ${exchange.block} defense, ${hit ? `${exchange.damage} damage` : "blocked"}`}>
+      <p className="pm-result" data-tour="clash-result" aria-label={`${exchange.attackCard?.name ?? "Attack"}: ${exchange.attack} attack minus ${exchange.block} defense, ${hit ? `${exchange.damage} damage` : "blocked"}`}>
         <strong>{hit ? `−${exchange.damage}` : "Blocked"}</strong>
         <small>{exchange.attack} ATK − {exchange.block} DEF{exchange.reversal ? " · Reversal" : ""}</small>
       </p>
@@ -427,7 +427,7 @@ function StandingCard({ card, playable, why, action, preview, answering, still, 
     {preview && <p className={`pm-stand-preview ${previewClass(preview)}`} aria-hidden="true"><i>{PREVIEW_ICON[preview.tone]}</i>{hpText(preview) ?? preview.headline}</p>}
     <div className="pm-stand-row">
       <button type="button" className="pm-stand-side pm-stand-read" onClick={onInspect} aria-label={`Read all of ${card.name}`}><span aria-hidden="true">⤢</span>Read</button>
-      <button type="button" className={`pm-stand-card pm-card--${cardKind(card)}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { start.current = null; setDrag({ x: 0, y: 0 }); }}
+      <button type="button" className={`pm-stand-card pm-card--${cardKind(card)}`} {...tourCard("standing-card", card)} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { start.current = null; setDrag({ x: 0, y: 0 }); }}
         onClick={() => { if (moved.current || pressed.current) return; if (playable) { setLeaving(true); window.setTimeout(onPlay, still ? 0 : 140); } else onInspect(); }}
         aria-label={`${speech}${refinedCardWords(card)}${carePackageCardWords(card)}. ${playable ? `Tap again to ${verb}, or swipe up.` : `${liftedWhy(card, why)} Tap to read it.`}`}>
         <CardPicture card={card} lazy={false} state={state} />
@@ -530,13 +530,13 @@ export function PhoneDesk({ view, stations, live, focus, market, combo, belt, co
       <b className="pm-desk-focus" aria-live="polite" aria-label={`${focus} Focus to spend`}><StatGlyph stat="FP" /><span>{focus}</span><small>FOCUS</small></b>
       <button type="button" className="pm-icon pm-desk-close" onClick={onClose} aria-label="Close the Ascend desk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
     </header>
-    <nav className="pm-desk-tabs" aria-label="Ascend steps">{stations.map((station) => <button type="button" key={station} aria-current={view === station ? "step" : undefined} onClick={() => onView(station)}><b>{DESK_TAB[station]}</b><small>{notes[station]}</small></button>)}</nav>
+    <nav className="pm-desk-tabs" aria-label="Ascend steps">{stations.map((station) => <button type="button" key={station} data-tour={`desk-tab-${station}`} aria-current={view === station ? "step" : undefined} onClick={() => onView(station)}><b>{DESK_TAB[station]}</b><small>{notes[station]}</small></button>)}</nav>
     <div className="pm-desk-body">
       {view === "market" && wearOn && <p className="market-wear-note pm-desk-wear"><WearGlyph />Durability: Weapons and Armor cost their Wear price.</p>}
       {view === "market" && <ul className="pm-desk-market" aria-label="Market">
         {market.map(({ card, price, buy }) => { const worn = wearOn && wearPrice(card) !== null; return <li key={card.instanceId} className={buy ? "is-affordable" : ""}>
           <button type="button" className="pm-desk-card" onClick={() => onInspect(card as MatCard)} aria-label={`Read ${card.name}`}><CardPicture card={card} price state={buy || !live ? undefined : { playable: false, why: marketWhy(price, focus) }} /></button>
-          <button type="button" className="pm-desk-buy" disabled={!buy || !live} onClick={() => buy && onBuy(buy)} aria-label={buy ? buyLabel(`Buy ${card.name}`, price, worn) : `${card.name} costs ${price} Focus${worn ? ", Durability price" : ""}`}>
+          <button type="button" className="pm-desk-buy" {...tourCard("market-card", card)} disabled={!buy || !live} onClick={() => buy && onBuy(buy)} aria-label={buy ? buyLabel(`Buy ${card.name}`, price, worn) : `${card.name} costs ${price} Focus${worn ? ", Durability price" : ""}`}>
             {worn && <WearGlyph />}{!live ? <>Costs <span>{price}</span></> : buy ? <>Buy <span>{price}</span></> : price > focus ? <>Need <span>{price - focus}</span> more</> : <>Costs <span>{price}</span></>}
           </button>
         </li>; })}
@@ -546,7 +546,7 @@ export function PhoneDesk({ view, stations, live, focus, market, combo, belt, co
     </div>
     {onFinish && <footer className="pm-desk-foot">
       {promote && view !== "belt" && <button type="button" className="pm-desk-promote" onClick={promote.open}>{promote.label}</button>}
-      <button type="button" className={`pm-desk-finish${promote ? " is-quiet" : ""}`} onClick={onFinish}>{promote ? "Finish without promoting" : "Finish turn → Hide"}</button>
+      <button type="button" className={`pm-desk-finish${promote ? " is-quiet" : ""}`} data-tour="desk-finish" onClick={onFinish}>{promote ? "Finish without promoting" : "Finish turn → Hide"}</button>
     </footer>}
   </dialog>;
 }

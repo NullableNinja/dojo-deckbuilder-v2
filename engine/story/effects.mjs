@@ -6,6 +6,7 @@ import { nextRng, sampleWeighted, intBetween } from "./streams.mjs";
 import { cardPool, clamp, deckChoices, enqueue } from "./run-state.mjs";
 import { plantTile, revealAhead, setDoor, setTileState, startMove, swapAhead } from "./board.mjs";
 import { queueBout } from "./spaces.mjs";
+import { dealEvent } from "./events.mjs";
 
 /** Effect kinds whose amount is a number (negative = a cost, shown first). */
 export const NUMERIC_KINDS = Object.freeze(["xp", "receipts", "hp", "maxHp", "focus"]);
@@ -120,6 +121,7 @@ const HANDLERS = {
   "flag.set": (env, state, effect, log) => { if (!state.flags.includes(effect.flag)) state.flags.push(effect.flag); log.push({ kind: "flag", flag: effect.flag, set: true }); },
   "flag.clear": (env, state, effect, log) => { state.flags = state.flags.filter((flag) => flag !== effect.flag); log.push({ kind: "flag", flag: effect.flag, set: false }); },
   "event.next": (env, state, effect, log) => scheduleEvent(state, effect, log),
+  "event.draw": (env, state, effect, log) => dealEvent(env, state, log),
   "curse.add": (env, state, effect, log) => { if (!state.curses.includes(effect.curse)) state.curses.push(effect.curse); log.push({ kind: "curse", curse: effect.curse, added: true }); },
   "curse.clear": (env, state, effect, log) => { state.curses = effect.curse ? state.curses.filter((curse) => curse !== effect.curse) : []; log.push({ kind: "curse", curse: effect.curse ?? "all", added: false }); },
   "objective.progress": (env, state, effect, log) => advanceObjective(env, state, effect.amount ?? 1, log),

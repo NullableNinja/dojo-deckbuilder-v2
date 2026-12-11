@@ -190,6 +190,56 @@
       "id": "title:certified-recruit",
       "name": "Certified Recruit",
       "exams": 4
+    },
+    {
+      "id": "title:iron-wall-archivist",
+      "name": "Iron Wall Archivist",
+      "series": "iron-wall"
+    },
+    {
+      "id": "title:pressure-point-archivist",
+      "name": "Pressure Point Archivist",
+      "series": "pressure-point"
+    },
+    {
+      "id": "title:flow-state-archivist",
+      "name": "Flow State Archivist",
+      "series": "flow-state"
+    },
+    {
+      "id": "title:back-room-armory-archivist",
+      "name": "Back-Room Armory Archivist",
+      "series": "back-room-armory"
+    },
+    {
+      "id": "title:counter-culture-archivist",
+      "name": "Counter Culture Archivist",
+      "series": "counter-culture"
+    },
+    {
+      "id": "title:stockroom-hustle-archivist",
+      "name": "Stockroom Hustle Archivist",
+      "series": "stockroom-hustle"
+    },
+    {
+      "id": "title:combo-theory-archivist",
+      "name": "Combo Theory Archivist",
+      "series": "combo-theory"
+    },
+    {
+      "id": "title:red-tape-riot-archivist",
+      "name": "Red Tape Riot Archivist",
+      "series": "red-tape-riot"
+    },
+    {
+      "id": "title:first-printing-curator",
+      "name": "First Printing Curator",
+      "printing": "first-printing"
+    },
+    {
+      "id": "title:second-printing-curator",
+      "name": "Second Printing Curator",
+      "printing": "second-printing"
     }
   ],
   "cardFaces": [

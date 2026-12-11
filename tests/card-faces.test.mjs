@@ -270,11 +270,16 @@ test("long names break where they read, and the name itself never changes", () =
 
 test("a Library tile's notes sit under the card, never over its effect line", () => {
   const css = read("app/second-printing-page.css");
-  for (const note of ["sp-tile-source", "sp-tile-pending"]) {
+  for (const note of ["sp-tile-pending"]) {
     const rule = css.match(new RegExp(`\\.${note} \\{[^}]*\\}`))?.[0] ?? "";
     assert.doesNotMatch(rule, /position: absolute/, `${note} is laid out under the face`);
     assert.match(rule, /font: 800 10px/, `${note} keeps the 10 px floor`);
   }
+  // The old "In … packs" note became the Unfiled folder tab (docs/collection-packs-plan.md section 4): on the Second
+  // Printing grid it stands above the card, clear of the face, and its type keeps the 10 px floor.
+  const ownership = read("app/ownership-look.css");
+  assert.match(ownership, /\.sp-grid \.ownership\) \.ownership-tab \{[^}]*transform: translateY\(-100%\)/);
+  assert.match(ownership.match(/\.ownership-tab \{[^}]*\}/)?.[0] ?? "", /font: 700 10px/);
 });
 
 test("the Forge's unofficial mark keeps clear of the badge word and the 10 px floor at every size", () => {

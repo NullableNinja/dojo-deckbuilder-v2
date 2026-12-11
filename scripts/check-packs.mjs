@@ -162,8 +162,10 @@ function checkPackFields(ctx, fail) {
     if (pack.kind === "booster" && (pack.grant || pack.choiceGroup)) fail(`booster "${pack.id}" cannot have a grant or choiceGroup`);
     if (pack.grant === "choose-one" && !pack.choiceGroup) fail(`starter pack "${pack.id}" is choose-one but has no choiceGroup`);
     if (pack.grant === "every-profile" && pack.choiceGroup) fail(`starter pack "${pack.id}" is every-profile and cannot have a choiceGroup`);
-    if (pack.completionReward && pack.kind !== "booster") fail(`starter pack "${pack.id}" cannot have a completionReward`);
-    if (pack.completionReward) checkReward(ctx, pack.completionReward, `${pack.id} completionReward`, fail);
+    for (const { reward, where } of completionRewardsOf(pack)) {
+      if (pack.kind !== "booster") fail(`starter pack "${pack.id}" cannot have a completion reward`);
+      checkReward(ctx, reward, where, fail);
+    }
     for (const path of pack.themeBuildPaths) if (!knownBuildPaths.has(path)) fail(`pack "${pack.id}" theme build path "${path}" is used by no card`);
   }
   for (const [group, members] of choiceGroups(ctx.packs)) {
@@ -273,13 +275,20 @@ const trackRewards = (packs) => [
 
 const allRewards = (packs) => [
   ...trackRewards(packs),
-  ...packs.packs.filter((pack) => pack.completionReward).map((pack) => ({ reward: pack.completionReward, where: `${pack.id} completionReward` })),
+  ...packs.packs.flatMap(completionRewardsOf),
+  ...(packs.secondPrinting?.mirrorCompletionRewards ?? []).map((reward) => ({ reward, where: "secondPrinting mirrorCompletionRewards" })),
 ];
+
+/** A series' completion rewards: its list, or the single reward older files carry. */
+function completionRewardsOf(pack) {
+  const rewards = pack.completionRewards ?? (pack.completionReward ? [pack.completionReward] : []);
+  return rewards.map((reward, index) => ({ reward, where: `${pack.id} completion reward ${index + 1}` }));
+}
 
 const REWARD_FIELDS = {
   "booster-ticket": ["count"], "unlock-booster": ["pack"], "starter-kit-choice": ["choiceGroup"],
   "unlock-character": ["catalogId", "name"], "unlock-boss": ["catalogId", "name"], cosmetic: ["id"], title: ["id"],
-  "unlock-edition": ["edition", "name"], "forge-slot": ["slot"], "gold-star": ["count"],
+  "unlock-edition": ["edition", "name"], "forge-slot": ["slot"], "gold-star": ["count"], "foil-sheet": ["count"],
 };
 const EDITION_IDS = new Set(["first-printing", "second-printing"]);
 const UNLOCK_KINDS = { "unlock-character": "characters", "unlock-boss": "bosses" };
@@ -352,7 +361,7 @@ function summarize(ctx) {
     kind: pack.kind,
     cards: pack.cards.length,
     subtypes: Object.fromEntries(countBy(ctx.cardsOf(pack), (card) => card.subtype)),
-    completionReward: pack.completionReward?.name ?? null,
+    completionReward: completionRewardsOf(pack).find(({ reward }) => reward.kind === "unlock-character")?.reward.name ?? null,
   }));
 }
 

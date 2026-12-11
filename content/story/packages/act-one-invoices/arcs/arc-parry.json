@@ -33,7 +33,7 @@
     "onComplete": [
       {
         "kind": "forgeMaterial",
-        "id": "commendation-stamp",
+        "id": "gold-star",
         "amount": 6,
         "for": "protagonist"
       }

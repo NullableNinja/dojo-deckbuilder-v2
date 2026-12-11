@@ -49,7 +49,7 @@
     "firstClear": [
       {
         "kind": "forgeMaterial",
-        "id": "commendation-stamp",
+        "id": "gold-star",
         "amount": 2,
         "for": "protagonist"
       }

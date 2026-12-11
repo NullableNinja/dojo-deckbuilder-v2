@@ -60,6 +60,7 @@
             "flag.set",
             "flag.clear",
             "event.next",
+            "event.draw",
             "curse.add",
             "curse.clear",
             "objective.progress"
@@ -396,7 +397,8 @@
             "cast",
             "minutes",
             "bulletin",
-            "narrator_caption"
+            "narrator_caption",
+            "receipt"
           ]
         },
         "text": {
@@ -464,7 +466,8 @@
             "cast",
             "minutes",
             "bulletin",
-            "narrator_caption"
+            "narrator_caption",
+            "receipt"
           ]
         },
         "text": {
@@ -1097,6 +1100,31 @@
             }
           }
         },
+        "consolation": {
+          "type": "object",
+          "properties": {
+            "tornPage": {
+              "type": "object",
+              "required": [
+                "id",
+                "text"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "title": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 140
+                }
+              }
+            }
+          }
+        },
         "worldChanges": {
           "type": "array",
           "items": {
@@ -1264,7 +1292,24 @@
           }
         },
         "rules": {
-          "type": "object"
+          "type": "object",
+          "properties": {
+            "eventLandings": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "storySeen",
+                  "storyLocked",
+                  "gateClosed",
+                  "witness",
+                  "door"
+                ]
+              }
+            },
+            "consolation": {
+              "type": "object"
+            }
+          }
         }
       }
     },
@@ -1304,8 +1349,26 @@
           "board": {
             "type": "boolean"
           },
-          "stacks": {
-            "type": "boolean"
+          "unlock": {
+            "type": "object",
+            "description": "A stronger version: { perks: [id] } upgrades a perk, { perks: [a, b] } is a synergy, { tag, picks } a Mastery.",
+            "properties": {
+              "perks": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "tag": {
+                "type": "string"
+              },
+              "picks": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
           },
           "effects": {
             "type": "array",

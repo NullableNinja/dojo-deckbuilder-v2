@@ -22,7 +22,7 @@ significantly better in every aspect that's measurable."
 
 Scope of this workflow: Story Mode only. Accounts and saves, mode unlocks, the Forge itself, card programs and the UX
 fixes outside Story Mode belong to other teams. Story Mode only **grants** the Forge's resource, through data, as a
-career reward `{ kind: "forgeMaterial", id: "commendation-stamp", amount }`.
+career reward `{ kind: "forgeMaterial", id: "gold-star", amount }`.
 
 ---
 
@@ -62,9 +62,9 @@ career reward `{ kind: "forgeMaterial", id: "commendation-stamp", amount }`.
 8. **The chapter ends at the Boss Gate.** The gate opens once you have seen the chapter's story stops **and** done two
    laps; landing on it starts the chapter's boss bout, as the protagonist, on the real mat (or watched, with Take over).
    A chapter holds 3 or 4 bouts: two fights, one elite and the boss.
-9. **Winning pays.** A chapter win pays Commendation Stamps (the Forge's upgrade material) the first time. Finishing a
+9. **Winning pays.** A chapter win pays Gold Stars (the Forge's upgrade material) the first time. Finishing a
    character's whole arc pays a bigger bundle. A run receipt shows the dice, the route, the fights, the growth, the
-   events and the stamps.
+   events and the Gold Stars.
 10. **You always play the lead, whether you own them or not.** Story Mode lends you the protagonist (a "Story loan"
     badge on the arc screen); it does not add them to your collection.
 11. **The story connects.** The next arc can be the same events from another side (the opponent you just beat becomes
@@ -102,7 +102,7 @@ to the next" idea is playable in the first full build. ChatGPT's finished story 
 ### What I need from you
 
 The questions are in §12. None blocks the M1 engine or the M1.5 slice (each has a default). The ones that matter
-soonest: how many stamps a chapter and an arc pay (Q1); which outside-Story World Change kinds you approve (Q2); Arc 3 as
+soonest: how many Gold Stars a chapter and an arc pay (Q1); which outside-Story World Change kinds you approve (Q2); Arc 3 as
 Coupon Carl instead of Steve until Steve's sprites land (Q5); and chapter length with bouts counted (Q7).
 
 ### Phone screens (390 x 844), in text
@@ -142,13 +142,13 @@ rarity and certification; green appears only as the guard colour on the mat.
 | HP 25 · Deck 12 · Keepsake: orange lid|
 | [Story loan] you play Parry in her arc |
 |--------------------------------------|
-| 1 The Dish      ★ won  · 2 stamps     |
-| 2 The Receipt   ★ won  · 2 stamps     |
+| 1 The Dish      ★ won  · 2 Gold Stars|
+| 2 The Receipt   ★ won  · 2 Gold Stars|
 | 3 Falling Class ● now                 |
 | 4 One More Chair ○ locked             |
 |--------------------------------------|
-| Arc complete pays: 6 Commendation     |
-| Stamps for Auntie Parry (once)        |
+| Arc complete pays: 6 Gold Stars      |
+| Gold Stars for Auntie Parry (once)   |
 | [ Play chapter 3 ]          (ember)   |
 +--------------------------------------+
 ```
@@ -295,7 +295,7 @@ rarity and certification; green appears only as the guard colour on the mat.
 | Goal: 3/3 statements · exact lands 2  |
 | Level 1 → 7 · Perks: ... · Mastery ✓  |
 | Events 6 · IOUs settled 1             |
-| + 2 Commendation Stamps (Parry)       |
+| + 2 Gold Stars (Parry)                |
 | [ Next: chapter 4 ] (ember)  [Share]  |
 ```
 
@@ -304,7 +304,7 @@ rarity and certification; green appears only as the guard colour on the mat.
 ```
 | AUNTIE PARRY · ARC COMPLETE           |
 | [sprite: victory pose]                |
-| + 6 Commendation Stamps (first time)  |
+| + 6 Gold Stars (first time)           |
 | Keepsake retired to the Corkboard     |
 | Next lead: Master Bento Blitz         |
 | "Same lunch rush. His side of it."    |
@@ -342,7 +342,7 @@ Saga (one per Story Package; the demo is "act-one-invoices")
              ├─ Story stops: fixed spaces that play the chapter's scenes, always in order, opening lap by lap
              ├─ Event pool: the chapter's own events (≥ 12, ≥ 6 replay-only) on top of the act and global pools
              ├─ Bouts: 2 fights, 1 elite and the boss (opponents named by data; a tile may pin a specific bout)
-             └─ Rewards: first-clear grants (Commendation Stamps and career rewards), world changes
+             └─ Rewards: first-clear grants (Gold Stars and career rewards), world changes
 ```
 
 - **Protagonist.** `arc.protagonistId` is a fighter Catalog ID. Every bout in the arc is launched with that fighter in
@@ -480,7 +480,7 @@ source and nothing is retyped. The importer cuts each campaign into four chapter
   "chapters": ["parry-1", "parry-2", "parry-3", "parry-4"],
   "next": [{ "arcId": "arc-bento", "when": { "arcComplete": "arc-parry" } }],
   "keepsake": { "offer": 3, "fromTags": ["domestic"] },
-  "rewards": { "onComplete": [{ "kind": "forgeMaterial", "id": "commendation-stamp", "amount": 6, "for": "protagonist" }] }
+  "rewards": { "onComplete": [{ "kind": "forgeMaterial", "id": "gold-star", "amount": 6, "for": "protagonist" }] }
 }
 ```
 
@@ -512,7 +512,7 @@ source and nothing is retyped. The importer cuts each campaign into four chapter
     "scaling": "act-i"
   },
   "events": { "chapter": "events.json", "act": "I", "mix": { "chapter": 0.5, "act": 0.3, "global": 0.2 } },
-  "rewards": { "firstClear": [{ "kind": "forgeMaterial", "id": "commendation-stamp", "amount": 2, "for": "protagonist" }] },
+  "rewards": { "firstClear": [{ "kind": "forgeMaterial", "id": "gold-star", "amount": 2, "for": "protagonist" }] },
   "worldChanges": [],
   "retells": []
 }
@@ -640,11 +640,16 @@ Board JSON (§3.1), event JSON (§4.1) and growth JSON (§5) are specified in th
   effects use the one effect schema (§2.8); conditions use the one condition schema; `goto` and `variants` resolve;
   speech lines ≤ 140 characters; every speaker resolves through aliases, `speakers.json` or the roster; `retells`
   events list both protagonists in the Bible; no `draft: true` item ships.
-- **Warnings** (shown, not fatal): a pool where one delivery is over 40% of setups; a pool where under 50% of events
-  have a non-numeric effect; a chapter pool under 12 or with under 6 `replayOnly`; missing art.
+- **Errors** too (M1.5): a chapter's own pool where one voice (`delivery`) is over 40% of its events; a perk whose
+  `unlock` builds on a perk that does not exist; a Torn Page over 140 characters.
+- **Warnings** (shown, not fatal): an act or global pool where one voice is over 40% of its events; a pool where under
+  50% of events have a non-numeric effect; a chapter pool under 12 first-run events or with under 6 `replayOnly`; fewer
+  than 40 perks; missing art.
 - A simulated playthrough (`npm run story:check -- --sim 200`) plays every chapter 200 times from seeds with the auto
   policy and reports, with **pass/fail bands**: rolls per chapter (14-20), laps per chapter (≥ 2 on every seed: the
-  check that catches a chapter collapsing to one lap), bouts per chapter (3-4), level-ups (5-7), minutes estimated
+  check that catches a chapter collapsing to one lap), bouts per chapter (3-4), level-ups (5-7), events met (8-12), the share of runs
+  reaching the boss gate (≥ 85%), the loudest voice among events met (≤ 40%), perks offered twice (0), level-up offers
+  with fewer than two fight perks (0), lost runs that paid no consolation (0), minutes estimated
   **including bout time** (board 5-7; whole chapter 10-15 with the boss on the mat, using the measured medians for a
   watched bout at 2x and a hand-played bout), events seen, repeat rate per chapter and per arc (must be 0), dominated
   choices and dominated dice, objective completion rate, win rate per lap and difficulty, and any soft-lock (must be 0).
@@ -686,7 +691,7 @@ engine (`engine/story/effects.mjs`, `engine/story/conditions.mjs`).
   saved ID without an entry.
 - **A real package replacing the demo.** Grants are keyed by **canon**, not by package: a chapter's key is
   `saga:chapter:<livingDojoNode>` (or `saga:chapter:<protagonistId>:<canonId>` when a new chapter has no node), and an
-  arc's is `saga:arc:<protagonistId>:<canon arc id>`. When ChatGPT's package replaces `act-one-invoices`, Parry's stamps
+  arc's is `saga:arc:<protagonistId>:<canon arc id>`. When ChatGPT's package replaces `act-one-invoices`, Parry's Gold Stars
   for chapters already won are not granted again. `tests/saga-grants.test.mjs` swaps packages and renames IDs.
 - **The spot picker (dev only).** A local-development route in the Design Lab's style (internal, never in player-facing
   navigation, and not rendered by production builds, like `#lab`): load a board image, click the spots in order, drag
@@ -860,7 +865,9 @@ and the text is the game").
   filed when the chapter has `livingDojoNode`.
 - **Loss:** a Spare Uniform (1 per chapter) retries the boss at half HP. Without one, the chapter run ends: story stops
   seen stay seen (the story never re-locks), XP earned becomes the run receipt's "lessons" line, and **Retry chapter**
-  starts a new seed. No stamps on a loss, no penalty beyond the lost run.
+  starts a new seed. A loss is never wasted (M1.5): it pays a **consolation** (§6.1a): a share of its XP as a head start
+  on the next try, a Spare Uniform for that try when the boss was reached, a shard toward the next Gold Star, and the
+  chapter's Torn Page.
 
 ### 3.6 Bouts on the board
 
@@ -921,9 +928,10 @@ and the text is the game").
   before you choose. Unknowns are written as such ("a random card from the Market, common or better").
 - **Every event has a walk-away** option that costs nothing (the validator enforces it).
 - **Deliveries vary.** `delivery` is one of `night_book`, `memo`, `sticky_note`, `overheard`, `cast` (a character
-  speaks, with a sprite or bust from the chapter's cast or `speakers.json`), `minutes`, `bulletin`. `story:check` warns
-  when one delivery is over 40% of a pool's setups. The Night Receptionist's voice stays for the Night Book, not for
-  everything.
+  speaks, with a sprite or bust from the chapter's cast or `speakers.json`), `minutes`, `bulletin`, `receipt` (the till slip or
+  invoice itself, read off the paper). `story:check` fails a chapter whose own pool gives one voice more than 40% of
+  its events (a warning for the act and global pools), and the sim fails a chapter when one voice is over 40% of the
+  events actually met. The Night Receptionist's voice stays for the Night Book, not for everything.
 - **Protagonist-aware options** use data tags: `requires: { protagonistTag: "domestic" }` reads the fighter's tags
   (Parry's `pageStyle` is `domestic` today), never an ID. An option hidden by its tag is simply not shown.
 - **Event kinds:** `choice`, `gamble` (odds shown, wheel), `trade` (pay a card, HP or Receipts for something), `rest`,
@@ -950,7 +958,12 @@ and the text is the game").
   (weight halves per recent sighting, back to full after 3 chapters unseen), so replays and later arcs feel new.
 - Rarity weights: common 60, uncommon 28, rare 10, legendary 2. A **pity counter** guarantees at least one uncommon or
   better per lap. Each lap steps the tier up by one (lap 2 draws as if one tier richer). Rarity shows in brass.
-- About a quarter of spaces are events, so a chapter deals 5 to 7 events.
+- **Lots of events: 8 to 12 a chapter run** (the M1 review measured about 4). About a quarter of spaces are events;
+  **quiet landings deal an event** instead of a small flat payout (a story stop already seen or not open yet, a closed
+  boss gate, a witness, a door: `rules.eventLandings`); and **noticeboards** (a space whose `passing` holds
+  `{ "kind": "event.draw" }`) deal one as the peg goes by, halting it like a story stop and resuming with the pips
+  left (an event there that moves the peg by steps adds them to the pips left; one that sends it to a space replaces
+  the walk). The sim band is `events: [8, 12]` on the median.
 
 ### 4.3 Chains and later consequences
 
@@ -988,13 +1001,19 @@ approval, per the phase rules). The M1.5 slice ships with 20 events in all (12 f
 - Levels come fast early and slow later: thresholds 8, 20, 34, 50, 68, 88, 110. A typical chapter reaches level 5 to 7,
   so **5 to 7 level-ups**, about one every three rolls (revision 3's 8-10 picks in about 20 rolls was a modal every
   two rolls). Fewer picks, bigger perks.
-- **Pick 1 of 3** perks. **At least two of the three options are bout-relevant** (they change HP, Focus, the deck, the
+- **Pick 1 of 3** perks, **never the same perk twice in a chapter** (an offered perk is spent, taken or not; the demo
+  has 51 perks with rarities, so a chapter's 5-7 level-ups always show new faces). **At least two of the three options
+  are bout-relevant** (they change HP, Focus, the deck, the
   opening hand, equipment or a witness assist), so growth meets the player on the mat; at most one is a board perk
   (dice, nudges, shop, see-ahead). Offers are drawn with the seeded `offers` stream: commons only at levels 1-2; after
   two picks with a shared tag, offers lean 2:1 toward that tag (the Dec 7 archetype meter, kept). One **reroll of the
   offer** per chapter.
 - **Every pick shows its boss-odds change**, from the engine's odds cache (§3.6): "+4 max HP: boss 48% → 55%". A board
   perk shows "(board)" and its board effect instead.
+- **Stronger versions.** A perk with `unlock` opens once its condition holds and is offered as a guaranteed fourth
+  option on the next level-up: `{ "perks": ["perk-thick-skin"] }` is an **upgrade** (Thick Skin II),
+  `{ "perks": ["perk-pep-talk", "perk-scouting-report"] }` a **synergy** of two perks that combine into a stronger one
+  (Game Plan), `{ "tag": "guard", "picks": 2 }` a **Mastery**. `stacks` is retired.
 - **Synergy sets you can see.** Perks carry tags; the level-up card shows the tag meter and what the next pick of a
   tag unlocks. **Mastery:** two picks with the same tag unlock that tag's capstone as a guaranteed fourth option on the
   next level-up (declared in `perks.json`, e.g. Guard → "Unbreakable": +6 max HP and start every bout with Guard
@@ -1033,18 +1052,35 @@ engine rule. This keeps the mat's contract untouched in Phase 1.
 
 ## 6. Rewards and meta
 
-### 6.1 Commendation Stamps
+### 6.1 Gold Stars
 
-- Granted through the career reward pipeline as `{ kind: "forgeMaterial", id: "commendation-stamp", amount, for }`,
-  where `for` is `"protagonist"` (stamps are credited to that fighter, for the Forge's permanent upgrades) unless the
-  Forge team decides stamps are a shared pool (Q1). Story Mode never spends stamps; the Forge does.
+- Granted through the career reward pipeline as `{ kind: "forgeMaterial", id: "gold-star", amount, for }`,
+  where `for` is `"protagonist"` (Gold Stars are credited to that fighter, for the Forge's permanent upgrades) unless the
+  Forge team decides Gold Stars are a shared pool (Q1). Story Mode never spends Gold Stars; the Forge does.
 - **First clear only**, keyed by **canon**, not by package (§2.9): `saga:chapter:<livingDojoNode>` and
   `saga:arc:<protagonistId>:<canon arc id>`, so replays, reloads, renames and a real package replacing the demo never
   grant twice (`grants` ledger in the Saga save; `tests/saga-grants.test.mjs`).
 - Proposed amounts (Q1): chapter first clear 2; arc complete 6 (a 4-chapter arc pays 14 in all); Crossed Paths chapters
-  +1. The amount shows on the arc and chapter screens before you start. Stamps are credited to the protagonist even on
-  a Story loan (the Forge decides what a stamp for an unowned fighter does; Q1).
-- Stamps come from Story Mode only in solo play; they never count in fair or shared modes (the Forge's rule).
+  +1. The amount shows on the arc and chapter screens before you start. Gold Stars are credited to the protagonist even on
+  a Story loan (the Forge decides what a Gold Star for an unowned fighter does; Q1).
+- Gold Stars come from Story Mode only in solo play; they never count in fair or shared modes (the Forge's rule).
+
+### 6.1a Consolation: a lost chapter still pays
+
+Every lost run ends with a consolation (`engine/story/consolation.mjs`, numbers in `rules.consolation`), shown on the
+receipt and filed by the Saga:
+
+- **Head start:** a quarter of the XP earned in that try (at least 1, at most 24; the head start it began with is not
+  counted again) is kept on the chapter; the next try starts with it, so it can level up before the first roll.
+- **Retry token:** a run that reached the boss earns one extra Spare Uniform for the next try.
+- **Gold Star shard:** one shard toward the protagonist's next Gold Star (the chapter's own first-clear material), at
+  most 2 from one chapter and none once it is cleared; 3 shards pay one Gold Star through the career pipeline, keyed
+  `saga:shards:<protagonistId>:<material>:<n>` so it pays once. A lost run carries its identity (seed and action
+  count), so filing the same run twice (a reload) pays one shard, not two.
+- **Torn Page:** the chapter's `consolation.tornPage` (`{ id, title, text }`, written with the chapter) goes on the
+  Corkboard.
+
+A win clears the head start. The sim fails a chapter if any lost run paid nothing.
 
 ### 6.2 Other career rewards
 
@@ -1064,14 +1100,14 @@ Chapter and arc rewards may carry any existing career reward (`booster-ticket`, 
 
 Every chapter ends (win or loss) on a printed receipt (S13): rolls, laps, spaces visited, the route inked on a mini
 board, fights and how each was played (watched, hand, quick-filed, taken over), level and perks, Mastery, events and
-choices, IOUs settled, Desk Items, stamps granted, and the seed as a Case Number that replays the same chapter. Past
+choices, IOUs settled, Desk Items, Gold Stars granted, and the seed as a Case Number that replays the same chapter. Past
 receipts live under Story → Receipts (last 20).
 
 ### 6.5 Coming back (never nagging)
 
 - Home's Continue card shows the arc cover, chapter, lap, HP and level, and "Next on the docket".
 - **Night Shift** (M4): one seeded chapter board a day, the same for everyone, with an archive; no streak to lose.
-- **Arc Ledger:** every arc's chapters with their stamps and best receipts.
+- **Arc Ledger:** every arc's chapters with their Gold Stars and best receipts.
 
 ## 7. Auto-play
 
@@ -1083,7 +1119,7 @@ receipts live under Story → Receipts (last 20).
   and 1 lap to go"), shop prices, Quick-file eligibility, odds and every number on a card come from the engine's
   `legalActions(state)` and `describe(state, target)` descriptors. `tests/saga-no-rules-in-app.test.mjs` fails if an
   `app/saga-*` file imports a rules constant or computes a price, an odds figure or an equivalence.
-- **Auto-resolve trivial spaces:** passing effects, read story stops, lap bonuses with one option, and stamps.
+- **Auto-resolve trivial spaces:** passing effects, read story stops, lap bonuses with one option, and Gold Stars.
 - **Never auto-chosen:** story choices, event options, level-up picks, shop purchases, Keepsakes, crossroads and hubs,
   the pre-roll tray pick when the tray holds build dice, pocketing, elites and the boss. Auto-play always stops there.
 - **Bouts:** Watch (Ringside, built on the Ladder's bout reel and `EngineSession`), **Take over** at any beat on the real
@@ -1160,7 +1196,7 @@ Kept as they are: `story-night-book*`, `story-drawers.tsx` (Corkboard, Record, D
 - **The v1 key stays read-only** to v2, so an old tab can never destroy a v2 save and v2 never trusts what an old tab
   wrote beyond the union-merge.
 - **v1 act progress into the Saga** (a mapping table in `content/story/saga-migration.json`, data, not code):
-  - each v1 chapter won marks the Saga chapter with the same `livingDojoNode` as won (no stamps retroactively unless the
+  - each v1 chapter won marks the Saga chapter with the same `livingDojoNode` as won (no Gold Stars retroactively unless the
     owner says so, Q3);
   - an arc whose chapters are all won is marked complete;
   - v1 acts beyond the demo (Acts II-VI unlocked, chapters won there, the hearing kit) appear on an **Archive shelf** on
@@ -1286,13 +1322,13 @@ the wheel, the event pools to 60 global + Act I + 12 per chapter with varied del
 bout-changing events, opponent scaling by level and lap, Quick-file at ≥ 75% (half XP) with odds from the engine in a
 Web Worker, elites, shops, Receipts, the Saga spine (S1), arc screen (S2), arc complete and the **hand-off to Bento's
 Crossed Paths chapter 1**; per-bout `onWin`/`onLoss` scenes and tile-pinned bouts; `speakers.json` as the cast
-registry with aliases; the 140-character line limit; canon grant keys and the `renamed` map; stamps through the career
+registry with aliases; the 140-character line limit; canon grant keys and the `renamed` map; Gold Stars through the career
 pipeline; the archive key, seen-scene `legacyIds`, package-change validation, two-tab revisions, export/import and
 sync registration; `npm run story:art` derivatives; the full `story:check`.
 
 **Acceptance:** Arc 1 plays from the Story tab to the arc complete screen on a 390 x 844 phone, in both themes, with
 every boss fought as Auntie Parry, then hands off to Bento's chapter 1 with the Crossed Paths stamp; a won boss files
-the Living Dojo chapter exactly once; stamps are granted once per first clear across reloads, replays and a package
+the Living Dojo chapter exactly once; Gold Stars are granted once per first clear across reloads, replays and a package
 swap; a v1 save opens with chapters won, Corkboard, Night Book, record and finale kit intact, and a new Corkboard find
 in v2 survives an old tab writing the v1 key; every screen works with all story art removed.
 
@@ -1357,8 +1393,8 @@ themes at the three phone sizes, tablet and desktop, plus reduced motion and Fas
 
 Each has a default, so none blocks M1 or M1.5.
 
-1. **Stamp amounts (Q1).** Proposed: 2 per chapter first clear, 6 per arc complete, +1 for a Crossed Paths chapter. Are
-   stamps credited to the protagonist only (so finishing Parry's arc upgrades Parry, even if you do not own her yet),
+1. **Gold Star amounts (Q1).** Proposed: 2 per chapter first clear, 6 per arc complete, +1 for a Crossed Paths chapter. Are
+   Gold Stars credited to the protagonist only (so finishing Parry's arc upgrades Parry, even if you do not own her yet),
    or to a shared pool you spend on any fighter? (This needs a word with the Forge team; Story Mode only grants.)
 2. **World Changes outside Story (Q2).** Proposed default **on** for the five presentation-only kinds (a location's look
    on the Quick Duel mat, a Job Board contract, a Ladder event, fighter banter, a pinned Home post) and **off** for
@@ -1366,7 +1402,7 @@ Each has a default, so none blocks M1 or M1.5.
    everyone. Agree?
 3. **A v1 run in progress (Q3).** Close it with a "Case closed early" receipt and offer its Desk Items as the first v2
    Keepsake (proposed), or keep the v1 board alive until that run finishes? And should chapters already won in v1 pay
-   their first-clear stamps when v2 arrives?
+   their first-clear Gold Stars when v2 arrives?
 4. **HP between chapters (Q4).** Proposed: HP resets each chapter; a Keepsake and one card carry. Or should HP carry
    across the whole arc for more tension?
 5. **Arc 3 (Q5).** Proposed: the demo's Arc 3 is **Coupon Carl** (full sprites, fights Steve and Parry), and Steve's arc

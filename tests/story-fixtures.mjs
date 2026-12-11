@@ -28,7 +28,7 @@ export function testRaw() {
   const choiceEvent = (id, extra = {}) => ({ id, title: id, rarity: "common", delivery: "memo", text: [{ delivery: "memo", text: "A test." }], options: [{ label: "Take 2 XP", effects: [{ kind: "xp", amount: 2 }] }, { label: "Walk away", walkAway: true }], ...extra });
   return {
     package: { id: "test-package", title: "Test", version: "1.0.0", schemaVersion: 1, curses: { inky: { label: "Inky", bout: { seat: "you", focus: -1 } } }, rules: {} },
-    arcs: [{ id: "arc-test", title: "Test arc", protagonistId: "DDB-CHR-CORE-001", protagonistTags: ["domestic"], act: "I", chapters: ["c1", "c2", "c3", "c4"], rewards: { onComplete: [{ kind: "forgeMaterial", id: "commendation-stamp", amount: 6, for: "protagonist" }] } }],
+    arcs: [{ id: "arc-test", title: "Test arc", protagonistId: "DDB-CHR-CORE-001", protagonistTags: ["domestic"], act: "I", chapters: ["c1", "c2", "c3", "c4"], rewards: { onComplete: [{ kind: "forgeMaterial", id: "gold-star", amount: 6, for: "protagonist" }] } }],
     chapters: [
       {
         chapter: {
@@ -37,7 +37,7 @@ export function testRaw() {
           laps: { max: 3, gateOpens: { allOf: [{ storyStopsSeen: "all" }, { lapsDone: 2 }] } },
           storyStops: [{ scene: "c1.open", opensOnLap: 1 }, { scene: "c1.pre", opensOnLap: 2 }],
           bouts: { fights: { count: 2, opponents: ["DDB-CHR-CORE-012"], difficulty: "student" }, elite: { opponentId: "DDB-CHR-CORE-006", difficultySteps: 1 }, boss: { opponentId: "DDB-CHR-CORE-014", scene: "c1.vs", onWin: "c1.won" } },
-          events: { act: "I" }, rewards: { firstClear: [{ kind: "forgeMaterial", id: "commendation-stamp", amount: 2, for: "protagonist" }] },
+          events: { act: "I" }, rewards: { firstClear: [{ kind: "forgeMaterial", id: "gold-star", amount: 2, for: "protagonist" }] },
         },
         script: { scenes: {
           "c1.open": { beats: [line("Open."), { id: "c", kind: "choice", prompt: "Which?", options: [{ label: "A", effects: [{ kind: "flag.set", flag: "arc.a" }] }, { label: "B", effects: [{ kind: "xp", amount: 1 }], goto: "c1.b" }] }] },

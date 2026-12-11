@@ -16,6 +16,8 @@ export type CareerSummary = {
   nextLevel: { level: number; merit: number; rewards: Reward[] } | null;
   owned: number;
   total: number;
+  /** The collection score (packs.json collectionScore): a personal record, never a leaderboard. */
+  collectionScore: number;
   openDojo: boolean;
   readOnly: boolean;
 };
@@ -41,6 +43,7 @@ export function summarizeCareer(snapshot: CareerSnapshot): CareerSummary | null 
     nextLevel: next ? { level: next.level, merit: next.meritTotal, rewards: next.rewards } : null,
     owned: Math.min(CATALOG_SIZE, economy.ownedCards(state).size),
     total: CATALOG_SIZE,
+    collectionScore: economy.collectionScore(state).total,
     openDojo: Boolean(state.openDojo),
     readOnly: snapshot.status === "read-only",
   };

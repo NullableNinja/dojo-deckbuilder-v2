@@ -147,7 +147,7 @@ export function renderLedger(ledger) {
     "topologies and objectives, pre-roll dice decisions, World Changes outside Story Mode, the Story loan, package format",
     "gaps and save-migration gaps.", "");
   out.push("**Version 2, Dec 11: re-aimed at the owner's Saga vision** (third-person arcs, battling as the protagonist, a real",
-    "board per chapter with dice and a travelling peg, lots of events, growth inside a chapter, Commendation Stamps, World",
+    "board per chapter with dice and a travelling peg, lots of events, growth inside a chapter, Gold Stars, World",
     "Changes). The framework is `docs/story-mode-v2-framework.md`, which supersedes the Dec 7 plan where they differ. Rows",
     "that still fit from version 1 are kept with their measured baselines; rows tied to the rejected risky/safe lanes,",
     "Hall Passes and act sheets are gone.", "");

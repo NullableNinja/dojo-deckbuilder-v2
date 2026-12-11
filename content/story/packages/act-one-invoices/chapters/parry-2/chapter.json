@@ -104,11 +104,18 @@
     "firstClear": [
       {
         "kind": "forgeMaterial",
-        "id": "commendation-stamp",
+        "id": "gold-star",
         "amount": 3,
         "for": "protagonist"
       }
     ]
+  },
+  "consolation": {
+    "tornPage": {
+      "id": "torn-parry-2-terminal",
+      "title": "Purchase Not Found",
+      "text": "Half a terminal printout: 'MEAL RECEIVED. PURCHASE NOT FOUND. PLEASE SEE STAFF.' Someone has underlined 'staff' twice."
+    }
   },
   "worldChanges": [],
   "retells": [

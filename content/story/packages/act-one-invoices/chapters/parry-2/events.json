@@ -378,5 +378,477 @@
         "walkAway": true
       }
     ]
+  },
+  {
+    "id": "parry-2-e09-complimentary-surcharge",
+    "title": "Complimentary Surcharge",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "receipt",
+    "text": [
+      {
+        "delivery": "receipt",
+        "text": "RECEIPT. Bread roll (complimentary): 1 Receipt. Complimentary surcharge: 1 Receipt."
+      }
+    ],
+    "options": [
+      {
+        "label": "Pay the surcharge",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": -2
+          },
+          {
+            "kind": "maxHp",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Return the roll",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 3
+          },
+          {
+            "kind": "flag.set",
+            "flag": "run.returned-roll"
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-2-e10-tray-return-jam",
+    "title": "Tray Return Jam",
+    "rarity": "common",
+    "kind": "board",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "overheard",
+    "text": [
+      {
+        "delivery": "overheard",
+        "text": "\"The conveyor's stopped.\" \"Then carry your tray.\" \"To where? The conveyor's stopped.\""
+      }
+    ],
+    "options": [
+      {
+        "label": "Carry everyone's trays",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": -2
+          },
+          {
+            "kind": "xp",
+            "amount": 5
+          }
+        ]
+      },
+      {
+        "label": "Kick the conveyor",
+        "effects": [
+          {
+            "kind": "move",
+            "range": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-2-e11-terminal-update",
+    "title": "Terminal Update",
+    "rarity": "uncommon",
+    "kind": "choice",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "memo",
+    "text": [
+      {
+        "delivery": "memo",
+        "text": "Memo: The terminal will update tonight. During the update, all meals are pending."
+      }
+    ],
+    "options": [
+      {
+        "label": "Eat while it's pending",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": 6
+          },
+          {
+            "kind": "iou",
+            "dueAt": "lapStart",
+            "label": "The pending meal clears: 3 Receipts at the next lap",
+            "effects": [
+              {
+                "kind": "receipts",
+                "amount": -3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Unplug it early",
+        "effects": [
+          {
+            "kind": "board.state",
+            "nearest": "shop",
+            "state": "restock"
+          },
+          {
+            "kind": "xp",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-2-e12-specials-board",
+    "title": "The Specials Board",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "cast",
+    "text": [
+      {
+        "delivery": "cast",
+        "text": "\"Today's special is lunch. Tomorrow's special is also lunch.\""
+      }
+    ],
+    "options": [
+      {
+        "label": "Order the special",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": 5
+          },
+          {
+            "kind": "focus",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "label": "Ask what's in it",
+        "effects": [
+          {
+            "kind": "board.reveal",
+            "ahead": 8
+          },
+          {
+            "kind": "xp",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-2-e13-spare-ladle",
+    "title": "The Spare Ladle",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "sticky_note",
+    "text": [
+      {
+        "delivery": "sticky_note",
+        "text": "THIS IS BENTO'S SPARE LADLE. THERE IS NO SPARE LADLE."
+      }
+    ],
+    "options": [
+      {
+        "label": "Borrow it anyway",
+        "effects": [
+          {
+            "kind": "card.add",
+            "pool": "equipment",
+            "count": 1,
+            "to": "equipment"
+          },
+          {
+            "kind": "flag.set",
+            "flag": "arc.borrowed-spare-ladle"
+          }
+        ]
+      },
+      {
+        "label": "Put it back",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-2-e14-queue-committee",
+    "title": "The Queue Committee",
+    "rarity": "uncommon",
+    "kind": "choice",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "minutes",
+    "text": [
+      {
+        "delivery": "minutes",
+        "text": "Minutes: The queue has formed a committee. The committee has formed a queue."
+      }
+    ],
+    "options": [
+      {
+        "label": "Chair the committee",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": -1
+          },
+          {
+            "kind": "token.add",
+            "token": "reroll",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "label": "Join the queue",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-2-e15-gramma-soup",
+    "title": "Gramma Inspects the Soup",
+    "rarity": "uncommon",
+    "kind": "bout",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "cast",
+    "text": [
+      {
+        "delivery": "cast",
+        "text": "\"Too much salt. Not enough soup. Fine. I will have two.\""
+      }
+    ],
+    "options": [
+      {
+        "label": "Fetch her a second bowl",
+        "effects": [
+          {
+            "kind": "maxHp",
+            "amount": 2
+          },
+          {
+            "kind": "xp",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Ask her for a lesson",
+        "effects": [
+          {
+            "kind": "bout.now",
+            "bout": "elite"
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-2-e16-napkin-invoice",
+    "title": "An Invoice in the Napkins",
+    "rarity": "uncommon",
+    "kind": "choice",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "night_book",
+    "text": [
+      {
+        "delivery": "night_book",
+        "text": "Entry. An unpaid invoice was folded into the napkin dispenser. It has been taking napkins with it."
+      }
+    ],
+    "options": [
+      {
+        "label": "File it with the others",
+        "effects": [
+          {
+            "kind": "objective.progress",
+            "amount": 1
+          },
+          {
+            "kind": "xp",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Use it as a napkin",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-2-e17-second-terminal",
+    "title": "The Second Terminal",
+    "rarity": "rare",
+    "kind": "board",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "bulletin",
+    "text": [
+      {
+        "delivery": "bulletin",
+        "text": "Bulletin: a second terminal has been installed to bill the first terminal."
+      }
+    ],
+    "options": [
+      {
+        "label": "Let them bill each other",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": 5
+          },
+          {
+            "kind": "board.swap",
+            "within": 6
+          }
+        ]
+      },
+      {
+        "label": "Unplug both",
+        "effects": [
+          {
+            "kind": "bout.next",
+            "seat": "opponent",
+            "hp": -3
+          },
+          {
+            "kind": "xp",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ],
+    "replayOnly": true
+  },
+  {
+    "id": "parry-2-e18-receipt-for-receipt",
+    "title": "The Receipt for the Receipt",
+    "rarity": "uncommon",
+    "kind": "choice",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "receipt",
+    "text": [
+      {
+        "delivery": "receipt",
+        "text": "RECEIPT. Printing of receipt: 1 Receipt. This receipt: see overleaf."
+      }
+    ],
+    "options": [
+      {
+        "label": "Read overleaf",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 4
+          },
+          {
+            "kind": "flag.set",
+            "flag": "run.read-overleaf"
+          }
+        ]
+      },
+      {
+        "label": "Recycle it",
+        "effects": [
+          {
+            "kind": "card.remove"
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ],
+    "replayOnly": true
   }
 ]

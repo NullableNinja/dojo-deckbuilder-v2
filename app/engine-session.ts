@@ -50,6 +50,9 @@ export type EngineGame = {
 };
 
 export type SessionMode = "quick-duel" | "standard-clash" | "tag-team" | "dojo-drama";
+/** A mode's run context, shown on the mat during its bout (app/event-context-strip.tsx): a title, a badge and facts. */
+export type EventContext = { title: string; badge?: string; facts: { label: string; value: string }[] };
+
 export type SessionSetup = {
   mode: SessionMode;
   seed: number;
@@ -78,8 +81,9 @@ export type SessionSetup = {
   /**
    * A special match (the Daily Bout, Orientation Day, a puzzle, a Case File, a Field Test bout). The engine never reads
    * it. `carbon`: a Story Mode Carbon bout, where the copied fighter never speaks (app/match-events.ts matchBanterMode).
+   * `context`: what the mode wants kept in view during the bout (a Story Mode run's strip), shown as plain text.
    */
-  event?: { kind: string; id?: string; day?: number; carbon?: boolean };
+  event?: { kind: string; id?: string; day?: number; carbon?: boolean; context?: EventContext };
   /** A career table (it pays and records card stamps), decided when the table is set up. Older saves: a table with a card pool. */
   career?: boolean;
   /** The printing of the game (app/editions.ts). Stamped on every session; older saves are inferred from their table. */

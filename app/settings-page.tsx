@@ -6,16 +6,17 @@ import { CardStyleSettings } from "./card-style-settings";
 import { ProfileSave } from "./profile-save";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
+import { GuidedToursSettings } from "./tour/guided-tours";
 
 type SettingsTab = "you" | "look" | "play" | "save";
 const SETTINGS_TABS: PageTab<SettingsTab>[] = [
   { id: "you", label: "You", hint: "Name, avatar, record" },
   { id: "look", label: "Look", hint: "Cards, colour, light" },
-  { id: "play", label: "Play", hint: "Printing, motion, sound" },
+  { id: "play", label: "Play", hint: "Printing, motion, sound, tours" },
   { id: "save", label: "Your saves", hint: "Protect, back up, move" },
 ];
 import { AVATAR_IMAGES } from "./avatar-catalog";
-import { economy, walletOf } from "./career";
+import { careerStore, economy, walletOf } from "./career";
 import { CareerRecord } from "./career-record";
 import { readPersonalRecord } from "./personal-record";
 import { RULE_CHAPTERS } from "./rule-chapters";
@@ -55,6 +56,24 @@ const ACCENT_HEX: Record<AccentKey, string> = {
   plum: "#79568c",
   guard: "#377b7d",
 };
+/** The Open Dojo switch (moved here from the Card Library's retired Packs tab): a preference, not a pack action. */
+function OpenDojoSetting({ onToast }: { onToast: SettingsPageProps["onToast"] }) {
+  const career = useCareer();
+  if (career.status !== "career" || !career.state) return null;
+  const on = career.state.openDojo;
+  const choose = (next: boolean) => {
+    if (next === on) return;
+    careerStore.setOpenDojo(next);
+    onToast(next
+      ? { kind: "note", eyebrow: "Open Dojo", title: "Every card on loan", message: "Matches use the full catalog and earn nothing until you switch back.", duration: 3600 }
+      : { kind: "stamp", eyebrow: "My Collection", title: "Back on the record", message: "Matches pay Merit and Booster Tickets again.", duration: 3600 });
+  };
+  return <section className="settings-section paper-stack" aria-labelledby="open-dojo-title">
+    <div className="settings-section-heading"><div><span className="eyebrow">Collection</span><h2 id="open-dojo-title">My Collection or Open Dojo</h2><p>Open Dojo lends you the full catalog, every fighter and Boss, and pays nothing. Your record is kept either way.</p></div></div>
+    <div className="settings-choice-grid"><SettingChoice label="My Collection" detail="Matches pay Merit and tickets" selected={!on} onClick={() => choose(false)} /><SettingChoice label="Open Dojo" detail="Everything on loan, nothing earned" selected={on} onClick={() => choose(true)} /></div>
+  </section>;
+}
+
 function SettingChoice({ label, detail, selected, onClick }: { label: string; detail: string; selected: boolean; onClick: () => void }) {
   return <button type="button" className={`settings-choice${selected ? " is-selected" : ""}`} aria-pressed={selected} onClick={onClick}><strong>{label}</strong><span>{detail}</span>{selected && <b aria-hidden="true">✓</b>}</button>;
 }
@@ -137,7 +156,9 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
         <div className="settings-choice-grid"><SettingChoice label="Full HIYAH!" detail="Shake, burst, and cannon" selected={!presentationPreferences.reducedMotion} onClick={() => onPresentationPreferencesChange({ reducedMotion: false })} /><SettingChoice label="Quiet technique" detail="No motion theatrics" selected={presentationPreferences.reducedMotion} onClick={() => onPresentationPreferencesChange({ reducedMotion: true })} /></div>
       </section>
       <ComboOfferSettings />
+      <OpenDojoSetting onToast={onToast} />
       <SoundSettings />
+      <GuidedToursSettings />
       <section className="settings-section paper-stack" aria-labelledby="rhythm-title">
         <div className="settings-section-heading"><div><span className="eyebrow">Interface rhythm</span><h2 id="rhythm-title">Tune the tempo</h2><p>These preferences travel with your profile so the website keeps the same rhythm wherever you go.</p></div></div>
         <div className="settings-control-grid">
