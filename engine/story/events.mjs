@@ -3,10 +3,11 @@
 // repeats within a chapter, and no act or global event repeated within an arc; chains (`next`) scheduled for later.
 import { conditionMet } from "./conditions.mjs";
 import { nextRng, pickWeighted } from "./streams.mjs";
-import { runFacts } from "./run-state.mjs";
+import { enqueue, runFacts } from "./run-state.mjs";
 
 export const RARITIES = Object.freeze(["common", "uncommon", "rare", "legendary"]);
-export const DELIVERIES = Object.freeze(["night_book", "memo", "sticky_note", "overheard", "cast", "minutes", "bulletin", "narrator_caption"]);
+/** The voices an event's setup is delivered in (§4.1); a receipt is the till slip or invoice itself, read off the paper. */
+export const DELIVERIES = Object.freeze(["night_book", "memo", "sticky_note", "overheard", "cast", "minutes", "bulletin", "narrator_caption", "receipt"]);
 export const EVENT_KINDS = Object.freeze(["choice", "gamble", "trade", "rest", "shop", "cameo", "challenge", "curse", "cleanse", "board", "bout", "multi"]);
 
 /** The event a quiet space deals when every pool is spent (never a soft-lock). */
@@ -78,4 +79,15 @@ export function drawEvent(env, state, log) {
   }
   log.push({ kind: "event", event: event.id, rarity: event.rarity ?? "common" });
   return eventChoice(env, state, event);
+}
+
+/** Deals the next event as the run's next decision (an event space, a quiet landing, or a space that deals on passing). */
+export function dealEvent(env, state, log) { enqueue(state, drawEvent(env, state, log)); }
+
+/** How many events use each voice (an event's setup `delivery`), and the largest share any one voice takes. */
+export function voiceMix(events) {
+  const counts = {};
+  for (const event of events) counts[event.delivery] = (counts[event.delivery] ?? 0) + 1;
+  const [voice, count] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0] ?? [null, 0];
+  return { counts, top: voice, topShare: events.length ? count / events.length : 0 };
 }

@@ -61,6 +61,10 @@ test("Story Mode keeps every #campaigns/story address: home, acts, the hearing a
   assert.deepEqual(parseRoute("#campaigns/story/hearing"), { page: "campaigns", story: { view: "hearing" } });
   assert.equal(serializeRoute({ page: "campaigns", story: { view: "night-book" } }), "#campaigns/story/night-book");
   assert.deepEqual(parseRoute("#campaigns/story/Night-Book"), { page: "campaigns", story: { view: "night-book" } });
+  // Story Mode v2: the Saga's board, and the v1 boards kept as the Classic boards.
+  assert.equal(serializeRoute({ page: "campaigns", story: { view: "board" } }), "#campaigns/story/board");
+  assert.deepEqual(parseRoute("#campaigns/story/board"), { page: "campaigns", story: { view: "board" } });
+  assert.deepEqual(parseRoute("#campaigns/story/classic"), { page: "campaigns", story: { view: "classic" } });
   // "story" is read before a fighter id, so no fighter link can shadow Story Mode.
   assert.deepEqual(parseRoute("#campaigns/Story/ii"), { page: "campaigns", story: { act: "II" } });
 });
@@ -85,4 +89,14 @@ test("a fighter's Personnel File has its own address", () => {
   assert.deepEqual(parseRoute("#personnel"), { page: "personnel" });
   assert.equal(serializeRoute({ page: "personnel", fighterId: "DDB-CHR-CORE-001" }), "#personnel/DDB-CHR-CORE-001");
   assert.equal(serializeRoute({ page: "personnel" }), "#personnel");
+});
+
+test("the Saga is Story Mode's home; acts, the hearing, the Night Book and old fighter links stay on the Classic boards", async () => {
+  const { isClassicStory, classicPage } = await import("../app/routing.ts");
+  assert.equal(isClassicStory({}), false);
+  assert.equal(isClassicStory({ view: "board" }), false);
+  for (const story of [{ view: "classic" }, { view: "hearing" }, { view: "night-book" }, { act: "II" }, { fighter: "DDB-CHR-CORE-001" }]) assert.equal(isClassicStory(story), true, JSON.stringify(story));
+  assert.equal(classicPage("hearing"), "hearing");
+  assert.equal(classicPage("classic"), undefined);
+  assert.equal(classicPage("board"), undefined);
 });

@@ -1,6 +1,6 @@
 // A writer can add a chapter in data alone: tests/fixtures/story-packages/late-shift is a tiny Story Package written
 // only as JSON files (no code), the way a finished story will be delivered. It loads through the same folder loader,
-// passes the validator, plays to its end headlessly, replays from its seed, and pays Commendation Stamps once.
+// passes the validator, plays to its end headlessly, replays from its seed, and pays Gold Stars once.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -53,9 +53,9 @@ test("the writer's numbers drive the run: aliases resolve, and the gate text rea
   assert.equal(describe(env, createChapterRun(env, { ...LATE_1, seed: 1 })).gate.text, "Gate closed: 2 story stops and 1 lap to go.");
 });
 
-test("winning the writer's chapter pays its Commendation Stamps once, to the protagonist", () => {
+test("winning the writer's chapter pays its Gold Stars once, to the protagonist", () => {
   const won = recordChapterResult(ENV.pkg, emptySaga(ENV.pkg), { ...LATE_1, won: true });
-  assert.deepEqual(won.grants.map((grant) => grant.rewards), [[{ kind: "forgeMaterial", id: "commendation-stamp", amount: 2, for: "DDB-CHR-CORE-001" }]]);
+  assert.deepEqual(won.grants.map((grant) => grant.rewards), [[{ kind: "forgeMaterial", id: "gold-star", amount: 2, for: "DDB-CHR-CORE-001" }]]);
   assert.equal(recordChapterResult(ENV.pkg, won.saga, { ...LATE_1, won: true }).grants.length, 0);
   assert.equal(won.saga.arcs["arc-late"].complete, false, "planned chapters keep the arc open");
 });

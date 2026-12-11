@@ -1,7 +1,7 @@
 # Story Mode v2: the plan
 
 > **Superseded where it differs (Dec 11).** The owner's Saga vision (third-person arcs, battling as the protagonist,
-> a real board per chapter with dice and a travelling peg, lots of events, growth inside a chapter, Commendation Stamps,
+> a real board per chapter with dice and a travelling peg, lots of events, growth inside a chapter, Gold Stars,
 > World Changes) is specified in `docs/story-mode-v2-framework.md`, which supersedes this plan wherever the two differ.
 > The ledger (`docs/story-mode-v2-changes.json`) is re-aimed there, and its milestone lines now live in the framework.
 > This plan remains the record of the performance study, the reference study and the critique; what carries forward

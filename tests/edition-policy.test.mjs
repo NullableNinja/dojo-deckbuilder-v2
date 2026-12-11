@@ -55,7 +55,7 @@ test("switch on: each activity follows its written rule", () => {
   const expected = {
     play: "second-printing", friend: "second-printing", personnel: "second-printing", story: "second-printing", "story-mode": "second-printing", case: "second-printing",
     daily: "second-printing", incident: "second-printing", orientation: "second-printing", exam: "second-printing",
-    weekly: "second-printing", kata: "first-printing", "field-test": "first-printing", contract: "first-printing", dispatch: "first-printing", forge: "first-printing",
+    weekly: "second-printing", kata: "first-printing", "field-test": "first-printing", contract: "first-printing", dispatch: "first-printing", forge: "first-printing", saga: "first-printing",
   };
   assert.deepEqual([...ACTIVITIES].sort(), Object.keys(expected).sort(), "every activity has an expected printing");
   for (const [activity, edition] of Object.entries(expected)) assert.equal(editionFor(activity, newcomer, ON), edition, activity);
@@ -97,7 +97,7 @@ test("activities waiting on rewritten content point at an item of the backlog fi
 });
 
 test("every special match kind maps to a policy activity", () => {
-  const byEvent = { daily: "daily", orientation: "orientation", incident: "incident", case: "case", story: "story", "field-test": "field-test", weekly: "weekly", contract: "contract", exam: "exam", personnel: "personnel", kata: "kata", "story-mode": "story-mode" };
+  const byEvent = { daily: "daily", orientation: "orientation", incident: "incident", case: "case", story: "story", "field-test": "field-test", weekly: "weekly", contract: "contract", exam: "exam", personnel: "personnel", kata: "kata", "story-mode": "story-mode", saga: "saga" };
   for (const kind of Object.keys(MATCH_EVENTS)) assert.ok(ACTIVITIES.includes(byEvent[kind]), kind);
 });
 

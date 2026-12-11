@@ -34,7 +34,7 @@ test("the demo holds Parry's full arc of four chapters and Bento's first chapter
   assert.deepEqual(pkg.chapters.get("bento-1").retells, pkg.chapters.get("parry-2").retells, "the same canon event from the other side");
   assert.ok(pkg.events.size >= 60, `${pkg.events.size} events`);
   assert.equal(pkg.pools.get("global").length, 60);
-  assert.ok(parry.rewards.onComplete.some((reward) => reward.kind === "forgeMaterial" && reward.id === "commendation-stamp"));
+  assert.ok(parry.rewards.onComplete.some((reward) => reward.kind === "forgeMaterial" && reward.id === "gold-star"));
   for (const id of parry.chapters) assert.ok(pkg.chapters.get(id).rewards.firstClear.some((reward) => reward.kind === "forgeMaterial"));
 });
 
@@ -99,4 +99,43 @@ test("validator: scripts resolve every scene, speaker and goto, and keep lines t
 
 test("validator: rewards go through the career pipeline's kinds", () => {
   hasError(broken((raw) => { chapter(raw, "parry-1").chapter.rewards.firstClear[0].kind = "forge-material"; }), /"forge-material" is not a career reward kind\. Did you mean "forgeMaterial"\?/);
+});
+
+test("the demo deals lots of events in many voices: every chapter has 12 first-run events, 6 held back, and no voice over 40%", () => {
+  const raw = demoRaw();
+  const deliveries = new Set();
+  for (const entry of raw.chapters.filter((item) => item.board)) {
+    const events = entry.events;
+    assert.ok(events.filter((event) => !event.replayOnly && !event.chainOnly).length >= 12, entry.chapter.id);
+    assert.ok(events.filter((event) => event.replayOnly).length >= 6, entry.chapter.id);
+    const counts = {};
+    for (const event of events) { counts[event.delivery] = (counts[event.delivery] ?? 0) + 1; deliveries.add(event.delivery); }
+    assert.ok(Math.max(...Object.values(counts)) / events.length <= 0.4, `${entry.chapter.id}: ${JSON.stringify(counts)}`);
+    assert.ok(entry.board.tiles.some((tile) => (tile.passing ?? []).some((effect) => effect.kind === "event.draw")), `${entry.chapter.id} has a noticeboard`);
+    assert.ok(entry.chapter.consolation?.tornPage?.text, `${entry.chapter.id} has a Torn Page for a lost run`);
+  }
+  for (const voice of ["memo", "sticky_note", "overheard", "cast", "receipt", "night_book"]) assert.ok(deliveries.has(voice), voice);
+  assert.equal(checkPackage(raw, REFS).warnings.filter((line) => /delivered as/.test(line)).length, 0);
+});
+
+test("the demo has at least 40 perks with rarities, and stronger versions that build on them: upgrades, synergies, Masteries", () => {
+  const { perks } = demoRaw();
+  assert.ok(perks.length >= 40, `${perks.length} perks`);
+  assert.ok(perks.every((perk) => ["common", "uncommon", "rare"].includes(perk.rarity)));
+  const ids = new Set(perks.map((perk) => perk.id));
+  const kinds = { upgrade: 0, synergy: 0, mastery: 0 };
+  for (const perk of perks.filter((entry) => entry.unlock)) {
+    for (const id of perk.unlock.perks ?? []) assert.ok(ids.has(id), `${perk.id} builds on ${id}`);
+    kinds[perk.unlock.tag ? "mastery" : perk.unlock.perks.length > 1 ? "synergy" : "upgrade"] += 1;
+  }
+  assert.ok(kinds.upgrade >= 3 && kinds.synergy >= 3 && kinds.mastery >= 3, JSON.stringify(kinds));
+  assert.ok(perks.filter((perk) => !perk.board && !perk.unlock && perk.rarity === "common").length >= 6, "enough fight perks for the first, commons-only level-ups");
+});
+
+test("validator: one voice over 40% of a chapter's events, a perk built on a missing perk, a long Torn Page", () => {
+  hasError(broken((raw) => { for (const event of chapter(raw, "parry-1").events) event.delivery = "night_book"; }), /parry-1\/events\.json: 100% of this pool's events are delivered as night_book/);
+  hasError(broken((raw) => { raw.perks.find((perk) => perk.unlock).unlock = { perks: ["perk-nope"] }; }), /"perk-nope" is not another perk/);
+  hasError(broken((raw) => { raw.perks[0].rarity = "mythic"; }), /"mythic" is not a perk rarity/);
+  hasError(broken((raw) => { chapter(raw, "parry-1").chapter.consolation.tornPage.text = "x".repeat(141); }), /the page is 141 characters/);
+  hasError(broken((raw) => { raw.package.rules.eventLandings = ["witnes"]; }), /"witnes" is not a quiet landing. Did you mean "witness"/);
 });

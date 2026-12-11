@@ -4,12 +4,13 @@
 import { CONDITION_KEYS, unknownConditionKeys } from "./conditions.mjs";
 import { CARD_DESTINATIONS, EFFECT_KINDS, FLAG_PREFIXES, IOU_DUE, MODIFIERS, NUMERIC_KINDS, TOKENS } from "./effects.mjs";
 import { SPACE_KINDS } from "./board.mjs";
-import { DELIVERIES, EVENT_KINDS, RARITIES } from "./events.mjs";
+import { DELIVERIES, EVENT_KINDS, RARITIES, voiceMix } from "./events.mjs";
+import { PERK_RARITIES } from "./growth.mjs";
 import { REWARD_KINDS } from "./saga.mjs";
 import { BOUT_KINDS } from "./bouts.mjs";
-import { packageEvents } from "./package.mjs";
+import { QUIET_LANDINGS, packageEvents } from "./package.mjs";
 
-export const LIMITS = Object.freeze({ line: 140, arcChapters: [4, 6], boardTiles: [24, 40], chapterEvents: 12, replayOnly: 6, deliveryShare: 0.4, nonNumericShare: 0.5, gambleHp: -6, gambleReceipts: -5, junctionLook: 12 });
+export const LIMITS = Object.freeze({ line: 140, arcChapters: [4, 6], boardTiles: [24, 40], chapterEvents: 12, replayOnly: 6, deliveryShare: 0.4, nonNumericShare: 0.5, gambleHp: -6, gambleReceipts: -5, junctionLook: 12, perks: 40 });
 export const BEAT_KINDS = Object.freeze(["caption", "line", "action", "choice", "cut", "illustration"]);
 const BEAT_DELIVERIES = Object.freeze(["night_book", "minutes", "narrator_caption", "memo", "sticky_note", "overheard"]);
 
@@ -137,17 +138,43 @@ function chainCycles(events) {
   return cycles;
 }
 
+/**
+ * A pool's mix: no one voice over 40% of its setups (an error in a chapter's own pool, a warning elsewhere), half its
+ * events changing more than a number, and a chapter's 12 first-run events plus 6 held back for replays.
+ */
 function checkPool(report, file, events, { chapter = false } = {}) {
   if (!events.length) return;
-  const counts = {};
-  for (const event of events) for (const box of event.text ?? []) counts[box.delivery] = (counts[box.delivery] ?? 0) + 1;
-  const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
-  for (const [delivery, count] of Object.entries(counts)) if (total >= 8 && count / total > LIMITS.deliveryShare) report.warn(file, "", `${Math.round((count / total) * 100)}% of this pool's setups are ${delivery}; vary the voices (warning above ${LIMITS.deliveryShare * 100}%).`);
+  const voices = voiceMix(events);
+  if (events.length >= 8 && voices.topShare > LIMITS.deliveryShare) (chapter ? report.error : report.warn)(file, "", `${Math.round(voices.topShare * 100)}% of this pool's events are delivered as ${voices.top}; no voice may be over ${LIMITS.deliveryShare * 100}% (mix memos, sticky notes, overheard lines, cast speech, receipts and Night Book entries).`);
   const rich = events.filter((event) => (event.options ?? []).some((option) => [...(option.effects ?? []), ...(option.gamble ?? []).flatMap((outcome) => outcome.effects ?? []), ...(option.then ? [{ kind: "multi" }] : [])].some((effect) => !NUMERIC_KINDS.includes(effect.kind))));
   if (rich.length / events.length < LIMITS.nonNumericShare) report.warn(file, "", `only ${rich.length} of ${events.length} events change something other than a number (board, bout, card, chain, token); aim for half.`);
-  if (chapter && events.length < LIMITS.chapterEvents) report.warn(file, "", `the chapter has ${events.length} events of its own; aim for at least ${LIMITS.chapterEvents}.`);
+  if (!chapter) return;
   const replays = events.filter((event) => event.replayOnly).length;
-  if (chapter && replays < LIMITS.replayOnly) report.warn(file, "", `${replays} events are marked replayOnly; aim for at least ${LIMITS.replayOnly} so a replay meets new ones.`);
+  const firstRun = events.filter((event) => !event.replayOnly && !event.chainOnly).length;
+  if (firstRun < LIMITS.chapterEvents) report.warn(file, "", `the chapter has ${firstRun} events a first run can meet; aim for at least ${LIMITS.chapterEvents}.`);
+  if (replays < LIMITS.replayOnly) report.warn(file, "", `${replays} events are marked replayOnly; aim for at least ${LIMITS.replayOnly} so a replay meets new ones.`);
+}
+
+// ---------- Perks ----------
+
+/** Perks: known effects and rarities, unlocks that build on real perks and tags, and enough of them for variety. */
+function checkPerks(report, context, perks) {
+  const ids = new Set(perks.map((perk) => perk.id));
+  const tags = new Set(perks.flatMap((perk) => perk.tags ?? []));
+  perks.forEach((perk, index) => {
+    const at = `[${index}]`;
+    checkEffects(report, context, "perks.json", `${at}.effects`, perk.effects);
+    if (perk.rarity === undefined) report.warn("perks.json", `${at}.rarity`, `no rarity; it is drawn as common (${PERK_RARITIES.join(", ")}).`);
+    else if (!PERK_RARITIES.includes(perk.rarity)) report.error("perks.json", `${at}.rarity`, suggest(perk.rarity, PERK_RARITIES, "a perk rarity"));
+    if (perk.stacks !== undefined) report.warn("perks.json", `${at}.stacks`, "`stacks` is ignored: a perk is offered once a chapter. Write a stronger version with `unlock: { perks: [\"<this id>\"] }`.");
+    if (!perk.unlock) return;
+    for (const [built, id] of (perk.unlock.perks ?? []).entries()) if (!ids.has(id) || id === perk.id) report.error("perks.json", `${at}.unlock.perks[${built}]`, `"${id}" is not another perk in perks.json.`);
+    if (perk.unlock.tag !== undefined && (!tags.has(perk.unlock.tag) || !(perk.unlock.picks > 0))) report.error("perks.json", `${at}.unlock`, "a Mastery unlock names a tag the perks use and a positive number of picks.");
+    if (!(perk.unlock.perks ?? []).length && perk.unlock.tag === undefined) report.error("perks.json", `${at}.unlock`, "an unlock needs `perks` (an upgrade or synergy) or a `tag` and `picks` (a Mastery).");
+  });
+  const boutPerks = perks.filter((perk) => !perk.board && !perk.unlock).length;
+  if (perks.length && boutPerks < 2) report.error("perks.json", "", "a level-up offers at least two bout-relevant perks; the pool needs at least two perks without `board: true`.");
+  if (perks.length && perks.length < LIMITS.perks) report.warn("perks.json", "", `${perks.length} perks; aim for at least ${LIMITS.perks} so no level-up repeats an offer.`);
 }
 
 // ---------- Boards ----------
@@ -281,6 +308,9 @@ function checkChapter(report, context, entry) {
   for (const [index, mutation] of (chapter.laps?.mutations ?? []).entries()) checkEffects(report, context, file, `laps.mutations[${index}].effects`, mutation.effects);
   if (chapter.objective) checkEffects(report, context, file, "objective.reward", chapter.objective.reward);
   checkRewards(report, file, "rewards.firstClear", chapter.rewards?.firstClear);
+  const page = chapter.consolation?.tornPage;
+  if (page && (!page.id || !page.text)) report.error(file, "consolation.tornPage", "a Torn Page needs an id and its text.");
+  if (page?.text && page.text.length > LIMITS.line) report.error(file, "consolation.tornPage.text", `the page is ${page.text.length} characters; the limit is ${LIMITS.line}.`);
   for (const [index, id] of (chapter.retells ?? []).entries()) {
     const knownBy = context.refs.canonEvents.get(id);
     if (!knownBy) report.error(file, `retells[${index}]`, `"${id}" is not a canon event in docs/story/events.json.`);
@@ -333,9 +363,8 @@ export function checkPackage(raw, refs) {
   for (const { pool, event } of events) checkEvent(report, context, fileOf(pool), event.id, event);
   for (const cycle of chainCycles(events)) report.error("events", cycle[0], `the event chain loops: ${cycle.join(" -> ")}.`);
   for (const [pool, list] of Object.entries({ global: raw.events?.global ?? [], ...Object.fromEntries(Object.entries(raw.events?.acts ?? {}).map(([act, entries]) => [`act:${act}`, entries])) })) checkPool(report, fileOf(pool), list);
-  for (const [index, perk] of (raw.perks ?? []).entries()) checkEffects(report, context, "perks.json", `[${index}].effects`, perk.effects);
-  const boutPerks = (raw.perks ?? []).filter((perk) => !perk.board).length;
-  if ((raw.perks ?? []).length && boutPerks < 2) report.error("perks.json", "", "a level-up offers at least two bout-relevant perks; the pool needs at least two perks without `board: true`.");
+  checkPerks(report, context, raw.perks ?? []);
+  for (const [index, outcome] of (meta.rules?.eventLandings ?? []).entries()) if (!QUIET_LANDINGS.includes(outcome)) report.error("package.json", `rules.eventLandings[${index}]`, suggest(outcome, QUIET_LANDINGS, "a quiet landing"));
   for (const [index, item] of (raw.deskItems ?? []).entries()) checkEffects(report, context, "deskItems.json", `[${index}].effects`, item.effects);
   for (const [index, die] of (raw.dice ?? []).entries()) {
     if (die.type === "wheel") { if (!(die.segments ?? []).length) report.error("dice.json", `[${index}].segments`, "a wheel needs segments."); }

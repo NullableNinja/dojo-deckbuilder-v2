@@ -3,6 +3,9 @@
 // package folder: { package, arcs[], chapters[{ chapter, script, board, events }], events: { acts, global }, perks,
 // deskItems, dice, curses }. Framework-free; names no story ID.
 
+/** Landings that may deal an event instead of a small flat payout, so no space is dull (spaces.mjs). */
+export const QUIET_LANDINGS = Object.freeze(["storySeen", "storyLocked", "gateClosed", "witness", "door"]);
+
 /** The engine's default numbers; a package may override any of them in package.json `rules`. */
 export const DEFAULT_RULES = Object.freeze({
   startingHp: 25, startingReceipts: 5, startingTray: ["d6", "d6"], nudgeCap: 3, rerolls: 1, pocketSlots: 1, spareUniforms: 1,
@@ -23,6 +26,11 @@ export const DEFAULT_RULES = Object.freeze({
   pityAfter: 2,
   mix: { chapter: 0.5, act: 0.3, global: 0.2 },
   laps: { max: 3 },
+  eventLandings: QUIET_LANDINGS,
+  // What a lost chapter still pays (consolation.mjs): a share of its XP as a head start on the next try, a Spare
+  // Uniform for that try when the boss was reached, a shard toward the next Gold Star (a few per chapter, until it is
+  // cleared), and the chapter's Torn Page.
+  consolation: { xpShare: 0.25, xpMax: 24, retryAfterBoss: 1, shardsPerStar: 3, shardsPerChapter: 2 },
 });
 
 /** Rules with the package's overrides merged one level deep. */
