@@ -1,0 +1,62 @@
+/* The Collection desk (app/collection-desk.tsx): today's filing (the Card of the Day) and the Starter Kit requisition.
+   Moved from the Card Library with the Packs tab; the daily filing is an ink stage in both themes. */
+@layer components {
+  .daily-filing { position: relative; display: grid; grid-template-columns: minmax(130px, 180px) minmax(0, 1fr); gap: 24px; align-items: center; overflow: hidden; border-radius: var(--pf-radius) 3px var(--pf-radius) 4px; padding: 28px 26px; color: #fffaf0; background: var(--pf-ink-panel); box-shadow: 8px 9px 0 var(--pf-stage-edge), var(--pf-shadow-paper); isolation: isolate; }
+  .daily-filing::before { content: ""; position: absolute; inset: 0; z-index: -1; background: repeating-conic-gradient(from 200deg at 22% 40%, rgba(255, 250, 240, .045) 0 8deg, transparent 8deg 22deg); }
+  .daily-filing-print { position: relative; transform: rotate(-3deg); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+  .daily-filing:hover .daily-filing-print, .daily-filing:focus-within .daily-filing-print { transform: rotate(-1deg) translateY(-4px); }
+  .daily-filing-print img { width: 100%; aspect-ratio: 11 / 15; object-fit: contain; border-radius: 7px; filter: drop-shadow(6px 9px 0 rgba(0, 0, 0, .35)); }
+  .daily-filing-tape { top: -9px; left: 50%; width: 82px; transform: translateX(-50%) rotate(-4deg); }
+  .daily-filing-stamp { position: absolute; right: -14px; bottom: 14px; z-index: 3; display: grid; place-items: center; width: 74px; height: 74px; border: 3px double var(--pf-action); border-radius: 50%; color: var(--pf-action-text); background: color-mix(in srgb, var(--pf-surface-raised) 88%, transparent); font: 400 10px/1.05 var(--pf-impact); letter-spacing: .02em; text-align: center; text-transform: uppercase; transform: rotate(14deg); box-shadow: 2px 3px 0 rgba(0, 0, 0, .25); }
+  .daily-filing-copy { min-width: 0; display: grid; justify-items: start; gap: 10px; }
+  .daily-filing-copy .eyebrow { margin: 0; color: var(--pf-brass-on-ink); }
+  .daily-filing-copy .eyebrow::before { color: var(--pf-action); }
+  .daily-filing-copy h2 { max-width: 100%; margin: 0; color: #fffaf0; font: 400 clamp(24px, 2.1vw, 32px)/.95 var(--pf-display); overflow-wrap: anywhere; text-transform: uppercase; text-shadow: 3px 3px 0 rgba(0, 0, 0, .35); }
+  .daily-filing-meta { max-width: 100%; margin: 0; overflow-wrap: anywhere; color: rgba(255, 250, 240, .72); font-family: var(--pf-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+  .daily-filing-flavor { max-width: 46ch; margin: 0; color: rgba(255, 250, 240, .82); font-size: 14px; font-style: italic; line-height: 1.5; }
+  .daily-filing-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .daily-filing-actions .button.ghost { border-color: rgba(255, 250, 240, .4); color: #fffaf0; background: transparent; }
+  .daily-filing-actions .button.ghost:hover { background: rgba(255, 250, 240, .08); box-shadow: 4px 5px 0 rgba(0, 0, 0, .3); }
+  .kit-requisition { display: grid; gap: 18px; margin: 0 0 30px; padding: 24px; border-top: 6px solid var(--pf-brass); }
+  .kit-requisition-head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px 20px; }
+  .kit-requisition-head > div { max-width: 70ch; }
+  .kit-requisition-head h2 { margin: 2px 0 6px; color: var(--pf-ink); font: 400 clamp(26px, 3vw, 38px)/1 var(--pf-display); text-transform: uppercase; }
+  .kit-requisition-head p { margin: 0; color: var(--pf-ink-soft); line-height: 1.5; }
+  .kit-requisition-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .kit-option { display: grid; grid-template-rows: auto 1fr auto; gap: 12px; border: 1px solid var(--pf-line-strong); border-radius: 4px; padding: 16px; background: var(--pf-surface); }
+  .kit-option-fan { position: relative; height: 150px; display: flex; justify-content: center; align-items: end; }
+  .kit-option-fan img { width: 92px; aspect-ratio: 11 / 15; object-fit: contain; margin: 0 -18px; filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, .18)); transform: rotate(calc(var(--i) * 8deg)) translateY(calc(var(--i) * var(--i) * 6px)); transition: transform .2s ease; }
+  .kit-option:hover .kit-option-fan img { transform: rotate(calc(var(--i) * 11deg)) translateY(calc(var(--i) * var(--i) * 4px - 4px)); }
+  .kit-option-copy h3 { margin: 0 0 4px; color: var(--pf-ink); font: 400 24px/1 var(--pf-display); text-transform: uppercase; }
+  .kit-option-copy p { margin: 0 0 10px; color: var(--pf-ink-soft); font-size: 14px; }
+  .kit-option-paths { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .kit-option-paths li { border: 1px solid var(--pf-line-strong); border-radius: 2px; padding: 4px 7px; color: var(--pf-ink-soft); font: 700 12px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+  .kit-option-actions { display: grid; gap: 8px; }
+  .kit-option-actions .button { width: 100%; min-height: 44px; justify-content: center; }
+  .daily-filing .origin-tag { color: var(--pf-brass-on-ink); }
+  .daily-filing .origin-tag--starter i { box-shadow: inset 0 0 0 2px var(--pf-ink-panel), inset 0 0 0 5px var(--pf-brass-on-ink); border-color: var(--pf-brass-on-ink); }
+}
+
+@layer responsive {
+  @media (max-width: 1100px) {
+    .kit-requisition-options { grid-template-columns: 1fr; }
+    .kit-option { grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: auto auto; }
+    .kit-option-fan { grid-row: span 2; height: 130px; }
+    .kit-option-fan img { width: 74px; }
+    .daily-filing { grid-template-columns: minmax(130px, 190px) minmax(0, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .daily-filing { grid-template-columns: 1fr; justify-items: center; gap: 18px; padding: 24px 18px 20px; text-align: left; }
+    .daily-filing-copy { justify-items: stretch; }
+    .daily-filing-actions .button { flex: 1 1 100%; }
+    .kit-option { grid-template-columns: 1fr; }
+    .kit-option-fan { grid-row: auto; height: 118px; }
+    .kit-option-fan img { width: 70px; }
+    .kit-requisition { padding: 20px 16px; }
+    .kit-requisition-later { width: 100%; }
+    .daily-filing-print { width: min(48vw, 180px); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) { .kit-option-fan img { transition: none; } }
+:root[data-motion="reduced"] .kit-option-fan img { transition: none; }

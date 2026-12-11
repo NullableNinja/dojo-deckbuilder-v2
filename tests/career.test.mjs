@@ -20,6 +20,8 @@ const ticketsAt = (n) => level(n).rewards.filter((reward) => reward.kind === TIC
 const firstBooster = packs.packs.find((pack) => pack.kind === "booster" && economy.seriesStatus(fresh()).find((series) => series.id === pack.id).unlocked);
 const lockedBooster = packs.packs.find((pack) => pack.kind === "booster" && !economy.seriesStatus(fresh()).find((series) => series.id === pack.id).unlocked);
 const kit = packs.packs.find((pack) => pack.grant === "choose-one");
+/** The fighter a series pays on completion (its completionRewards list). */
+const seriesFighter = (pack) => pack.completionRewards.find((reward) => reward.kind === "unlock-character");
 const withTickets = (state, count) => ({ ...state, wallet: { ...state.wallet, [TICKET]: count } });
 const receipt = (overrides = {}) => ({ matchId: `match-${Math.random()}`, mode: "quick-duel", table: "vs-bots", result: "win", rounds: 6, difficulty: "certified", promotions: 0, opponents: 1, day: "2026-11-27", ...overrides });
 
@@ -93,7 +95,7 @@ test("opening a whole series never repeats a card, never hands out an owned card
   assert.equal(seen.size, firstBooster.cards.length);
   assert.equal(sizes.length, Math.ceil(firstBooster.cards.length / packs.boosterRules.cardsPerPack));
   assert.equal(sizes.at(-1), firstBooster.cards.length % packs.boosterRules.cardsPerPack || packs.boosterRules.cardsPerPack);
-  const reward = firstBooster.completionReward;
+  const reward = seriesFighter(firstBooster);
   assert.ok(economy.unlockedRoster(state).characters.has(reward.catalogId), "completing a series unlocks its Character");
   assert.equal(economy.boosterBlocker(withTickets(state, 1), firstBooster.id), "complete");
 });
@@ -229,7 +231,7 @@ test("unlock sources explain every locked card, Character and Boss", () => {
   assert.equal(economy.unlockSource(booster).kind, "booster");
   const levelUnlock = level(2).rewards.find((reward) => reward.kind === "unlock-character");
   assert.deepEqual(economy.unlockSource(levelUnlock.catalogId), { kind: "level", level: 2 });
-  assert.equal(economy.unlockSource(firstBooster.completionReward.catalogId).kind, "series");
+  assert.equal(economy.unlockSource(seriesFighter(firstBooster).catalogId).kind, "series");
   assert.equal(economy.unlockSource(kit.cards[0].catalogId).kind, "starter-kit");
 });
 
