@@ -199,6 +199,46 @@
           "speaker": "DDB-CHR-CORE-001"
         }
       ]
+    },
+    "bento-1.crossed": {
+      "backdrop": "canteen-tray-return-conveyor",
+      "legacyIds": [],
+      "cast": [
+        {
+          "id": "DDB-CHR-CORE-023",
+          "side": "right"
+        },
+        {
+          "id": "DDB-CHR-CORE-001",
+          "side": "left"
+        }
+      ],
+      "beats": [
+        {
+          "id": "b1",
+          "kind": "caption",
+          "text": "Crossed Paths. The same afternoon, the same canteen, the other side of the counter.",
+          "delivery": "narrator_caption"
+        },
+        {
+          "id": "b2",
+          "kind": "action",
+          "text": "The terminal beeps. Master Bento Blitz looks up from a tray of dumplings."
+        },
+        {
+          "id": "b3",
+          "kind": "line",
+          "text": "A customer is paying with a casserole dish. I will need a receipt for a dumpling.",
+          "speaker": "DDB-CHR-CORE-023"
+        },
+        {
+          "id": "b4",
+          "kind": "caption",
+          "text": "Entry. Mrs. Parry's afternoon, filed. Master Bento's begins at the same minute.",
+          "delivery": "night_book"
+        }
+      ],
+      "stamp": "Crossed Paths"
     }
   }
 }

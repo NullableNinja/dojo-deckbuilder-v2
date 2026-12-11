@@ -61,9 +61,12 @@
     },
     {
       "id": "s09",
-      "kind": "event",
+      "kind": "shortcut",
       "x": 58,
-      "y": 32
+      "y": 32,
+      "exit": "s13",
+      "cost": 2,
+      "label": "Laundry chute"
     },
     {
       "id": "s10",

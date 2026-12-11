@@ -76,6 +76,8 @@ function chapterScript(spec, source) {
     [`${id}.lost`]: scene(backdrop, cast, source.defeat, source.legacy?.lost ?? []),
   };
   for (const [sceneId, extra] of Object.entries(spec.choices ?? {})) scenes[sceneId].beats.push(extra);
+  // Scenes the plan writes itself (a hand-off's perspective switch), not cut from a v1 script.
+  for (const [sceneId, written] of Object.entries(spec.scenes ?? {})) scenes[sceneId] = scene(written.backdrop ?? backdrop, written.cast ?? cast, written.boxes, [], written.extra ?? {});
   return { scenes };
 }
 
@@ -92,51 +94,65 @@ function sourceFor(spec) {
 }
 
 // ---------- Boards ----------
-
-/** A point on the ring: a rounded rectangle on the portrait board, clockwise from the bottom middle. */
-function ringPoint(index, count) {
-  const t = index / count;
-  const [left, right, top, bottom] = [12, 88, 9, 91];
-  const width = right - left;
-  const height = bottom - top;
-  const perimeter = 2 * (width + height);
-  let distance = t * perimeter;
-  const edges = [
-    [width / 2, (d) => [50 - d, bottom]], [height, (d) => [left, bottom - d]], [width, (d) => [left + d, top]], [height, (d) => [right, top + d]], [width / 2, (d) => [right - d, bottom]],
-  ];
-  for (const [length, at] of edges) { if (distance <= length) return at(distance).map((value) => Math.round(value * 10) / 10); distance -= length; }
-  return [50, bottom];
-}
-
-/**
- * A token in a board plan: `kind`, `kind*` (an objective space), `kind^` (it also deals an event when the peg passes it),
- * `story:open`, `key:<flag>`, `door:<flag>`, `shortcut><tile>`.
- */
-function tileFrom(token, id, spec, extra = {}) {
-  const objective = token.includes("*");
-  const dealsOnPass = token.includes("^");
-  const bare = token.replace(/[*^]/g, "");
-  const [kind, arg] = bare.split(/[:>]/);
-  const tile = { id, kind, ...extra };
-  if (objective) tile.objective = true;
-  if (dealsOnPass) { tile.label = spec.noticeboard ?? "Noticeboard"; tile.passing = [{ kind: "event.draw" }]; }
-  if (kind === "story") tile.scene = `${spec.id}.${arg}`;
-  if (kind === "key") tile.sets = arg;
-  if (kind === "shortcut") { tile.exit = arg; tile.cost = 3; tile.label = "Pneumatic tube"; }
-  if (kind === "door") tile.opensWhen = { flag: arg };
-  if (kind === "hazard") tile.label = spec.hazardLabel ?? "Wet floor";
-  return tile;
-}
-
-// A wing bows into the board on a curve from the ring space it leaves to the one it rejoins, its spaces evenly spaced
-// along it. Of a few depths of bow, the one whose spaces keep the most room from every other space wins, so 44 px
-// buttons do not overlap on a phone. On a 390 x 844 phone the board is about 330 x 500 px: one percent across is
-// 3.3 px, one percent down is 5 px.
+// A board plan is a ring of tokens (the main loop: the Front Desk, the gate and the story stops are on it, so they are on
+// every way round) plus wings that leave the ring and rejoin it. The shape (`topology`, §3.1) decides how the ring is
+// drawn and where the wings bow: positions are presentation only (percentages over a portrait board), the rules read the
+// spaces and edges. On a 390 x 844 phone the board is about 330 x 500 px: one percent across is 3.3 px, one percent down
+// is 5 px, and spaces are 44 px buttons, so every layout keeps them at least that far apart (tests/saga-board.test.mjs).
 const PHONE_PX = { x: 3.3, y: 5 };
 const BOWS = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
 const SAMPLES = 200;
 const round1 = (value) => Math.round(value * 10) / 10;
 const phoneGap = (a, b) => Math.hypot((a.x - b.x) * PHONE_PX.x, (a.y - b.y) * PHONE_PX.y);
+const point = ([x, y]) => ({ x, y });
+
+/** `count` points evenly spaced by phone length along a closed path through `corners`, the first on its first corner. */
+function alongLoop(corners, count) {
+  const points = corners.map(point);
+  const legs = points.map((from, index) => ({ from, to: points[(index + 1) % points.length] }));
+  const lengths = legs.map((leg) => phoneGap(leg.from, leg.to));
+  const total = lengths.reduce((sum, length) => sum + length, 0);
+  return Array.from({ length: count }, (_, index) => {
+    let distance = (total * index) / count;
+    for (const [at, leg] of legs.entries()) {
+      if (distance <= lengths[at]) { const t = distance / lengths[at]; return { x: round1(leg.from.x + (leg.to.x - leg.from.x) * t), y: round1(leg.from.y + (leg.to.y - leg.from.y) * t) }; }
+      distance -= lengths[at];
+    }
+    return points[0];
+  });
+}
+
+/** A smooth closed curve, sampled finely, as corners for alongLoop. */
+const curve = (at, samples = 240) => Array.from({ length: samples }, (_, index) => at((index / samples) * 2 * Math.PI));
+
+/**
+ * Ring layouts by shape, each from the Front Desk (the first token, bottom middle) round. A rounded rectangle for a ring
+ * with wings; a hexagon for a hub with spokes; a figure-8 whose lower lobe climbs to the hub at the middle, goes round
+ * the upper lobe and comes back down past the hub; a tall box that a wing crosses at the middle, making two loops; and a
+ * ladder of switchbacks climbing the board with a return lane down its left edge.
+ */
+const RING_LAYOUTS = {
+  "ring-wings": (count) => alongLoop([[50, 91], [12, 91], [12, 9], [88, 9], [88, 91]], count),
+  "hub-spokes": (count) => alongLoop([[50, 91], [14, 91], [8, 50], [14, 9], [86, 9], [92, 50], [86, 91]], count),
+  "figure-8": (count) => alongLoop([[50, 93], [24, 92], [7, 82], [8, 65], [26, 54], [50, 46], [36, 38], [18, 32], [8, 21], [18, 9], [38, 5], [62, 5], [82, 9], [92, 21], [82, 32], [64, 38], [74, 54], [92, 65], [93, 82], [76, 92]], count),
+  "two-loops": (count) => alongLoop([[50, 93], [16, 93], [8, 85], [8, 15], [16, 6], [84, 6], [92, 15], [92, 85], [84, 93]], count),
+  switchback: (count) => alongLoop([[50, 92], [90, 92], [90, 64], [30, 64], [30, 37], [90, 37], [90, 10], [10, 10], [10, 92]], count),
+};
+
+/** `count` points evenly spaced by phone length along an open path, excluding its two ends. */
+function alongPath(corners, count) {
+  const legs = corners.slice(1).map((to, index) => ({ from: point(corners[index]), to: point(to) }));
+  const lengths = legs.map((leg) => phoneGap(leg.from, leg.to));
+  const total = lengths.reduce((sum, length) => sum + length, 0);
+  return Array.from({ length: count }, (_, index) => {
+    let distance = (total * (index + 1)) / (count + 1);
+    for (const [at, leg] of legs.entries()) {
+      if (distance <= lengths[at]) { const t = distance / lengths[at]; return { x: round1(leg.from.x + (leg.to.x - leg.from.x) * t), y: round1(leg.from.y + (leg.to.y - leg.from.y) * t) }; }
+      distance -= lengths[at];
+    }
+    return point(corners.at(-1));
+  });
+}
 
 /** `count` points evenly spaced (by length on the phone) along a quadratic curve, excluding its ends. */
 function alongCurve(from, control, to, count) {
@@ -152,29 +168,60 @@ function alongCurve(from, control, to, count) {
   });
 }
 
-/** Where a wing's spaces go: the bow that leaves the most room between them and every space already placed. */
-function wingPoints(from, to, count, placed) {
+/**
+ * Where a wing's spaces go: a curve from the ring space it leaves to the one it rejoins, bowed toward `toward` (the
+ * board's middle unless the plan says otherwise); of a few depths of bow, the one that leaves the most room between
+ * its spaces and every space already placed.
+ */
+function wingPoints(from, to, count, placed, toward = [50, 50]) {
   const middle = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
-  const room = (points) => Math.min(...points.flatMap((point, index) => [...placed, from, to, ...points.slice(0, index)].map((other) => phoneGap(point, other))));
-  const options = BOWS.map((bow) => alongCurve(from, { x: middle.x + (50 - middle.x) * bow * 2, y: middle.y + (50 - middle.y) * bow * 2 }, to, count));
+  const room = (points) => Math.min(...points.flatMap((spot, index) => [...placed, from, to, ...points.slice(0, index)].map((other) => phoneGap(spot, other))));
+  const options = BOWS.map((bow) => alongCurve(from, { x: middle.x + (toward[0] - middle.x) * bow * 2, y: middle.y + (toward[1] - middle.y) * bow * 2 }, to, count));
   return options.reduce((best, points) => (room(points) > room(best) ? points : best));
 }
 
+/**
+ * A token in a board plan: `kind`, `kind*` (an objective space), `kind^` (it also deals an event when the peg passes it),
+ * `story:open`, `key:<flag>`, `door:<flag>`, `shortcut><tile>`, `bout@<Catalog ID>` (a fight pinned to that opponent),
+ * and `start!` (an exact landing on the Front Desk moves the objective on).
+ */
+function tileFrom(token, id, spec, extra = {}) {
+  const objective = token.includes("*");
+  const dealsOnPass = token.includes("^");
+  const exactGoal = token.includes("!");
+  const bare = token.replace(/[*^!]/g, "");
+  const [kind, arg] = bare.split(/[:>@]/);
+  const tile = { id, kind, ...extra };
+  if (objective) tile.objective = true;
+  if (exactGoal) tile.exact = { effects: [{ kind: "objective.progress" }] };
+  if (dealsOnPass) { tile.label = spec.noticeboard ?? "Noticeboard"; tile.passing = [{ kind: "event.draw" }]; }
+  if (kind === "story") tile.scene = `${spec.id}.${arg}`;
+  if (kind === "key") tile.sets = arg;
+  if (kind === "shortcut") { tile.exit = arg; tile.cost = 3; tile.label = "Pneumatic tube"; }
+  if (kind === "door") tile.opensWhen = { flag: arg };
+  if (kind === "hazard") tile.label = spec.hazardLabel ?? "Wet floor";
+  if (kind === "bout" && arg) { tile.bout = { opponentId: arg }; tile.label = spec.pinnedLabel ?? "Grudge match"; }
+  return tile;
+}
+
 function boardFor(spec) {
-  const { ring, wings } = spec.board;
-  const tiles = ring.map((token, index) => { const [x, y] = ringPoint(index, ring.length); return tileFrom(token, `t${String(index).padStart(2, "0")}`, spec, { x, y }); });
+  const { ring, wings, topology } = spec.board;
+  const ringAt = RING_LAYOUTS[topology](ring.length);
+  const tiles = ring.map((token, index) => tileFrom(token, `t${String(index).padStart(2, "0")}`, spec, ringAt[index]));
   const edges = ring.map((_, index) => [tiles[index].id, tiles[(index + 1) % ring.length].id]);
   const wingsOut = {};
   wings.forEach((wing, wingIndex) => {
     const from = tiles[wing.at];
     const to = tiles[wing.rejoin];
     const letter = String.fromCharCode(97 + wingIndex);
-    const wingTiles = wingPoints(from, to, wing.tiles.length, tiles).map(({ x, y }, index) => tileFrom(wing.tiles[index], `${letter}${index + 1}`, spec, { x, y, wing: wing.theme }));
+    // A wing with `via` runs along the path the plan draws (a lobe, a rung); otherwise it bows into the board.
+    const spots = wing.via ? alongPath([[from.x, from.y], ...wing.via, [to.x, to.y]], wing.tiles.length) : wingPoints(from, to, wing.tiles.length, tiles, wing.toward);
+    const wingTiles = spots.map(({ x, y }, index) => tileFrom(wing.tiles[index], `${letter}${index + 1}`, spec, { x, y, wing: wing.theme }));
     tiles.push(...wingTiles);
     edges.push([from.id, wingTiles[0].id], ...wingTiles.slice(1).map((tile, index) => [wingTiles[index].id, tile.id]), [wingTiles.at(-1).id, to.id]);
     wingsOut[wing.theme] = { theme: wing.theme, label: wing.label };
   });
-  return { id: `${spec.id}-board`, topology: "hand", art: `boards/${spec.id}`, start: tiles[0].id, bossGate: tiles[1].id, tiles, wings: wingsOut, edges };
+  return { id: `${spec.id}-board`, topology, art: `boards/${spec.id}`, start: tiles[0].id, bossGate: tiles[1].id, tiles, wings: wingsOut, edges };
 }
 
 // ---------- Chapters, arcs, the act pool ----------
@@ -184,8 +231,8 @@ function chapterFile(spec, arc) {
   const stops = [{ scene: `${spec.id}.open`, opensOnLap: 1 }, { scene: `${spec.id}.mid`, opensOnLap: 1 }, { scene: `${spec.id}.pre-boss`, opensOnLap: 2 }];
   return {
     id: spec.id, title: spec.title, livingDojoNode: spec.node ?? null, canonId: spec.canonId ?? spec.id, location: spec.backdrop,
-    titleCard: spec.titleCard ?? null, board: { topology: "hand", file: "board.json" },
-    objective: { kind: "collect", count: spec.objective.count, label: spec.objective.label, reward: spec.objective.reward },
+    titleCard: spec.titleCard ?? null, board: { topology: spec.board.topology, file: "board.json" },
+    objective: { kind: spec.objective.kind ?? "collect", count: spec.objective.count, label: spec.objective.label, reward: spec.objective.reward },
     laps: { max: 3, gateOpens: { allOf: [{ storyStopsSeen: "all" }, { lapsDone: 2 }] }, mutations: spec.mutations ?? [] },
     storyStops: stops,
     bouts: {
@@ -241,6 +288,12 @@ function actPool(act, chapters) {
 
 // ---------- Writing ----------
 
+/** The events a writer added by hand to a generated pool (marked `"source": "writer"`): kept, after the generated ones. */
+function writerEvents(path) {
+  const target = join(OUT, path);
+  return existsSync(target) ? JSON.parse(readFileSync(target, "utf8")).filter((event) => event.source === "writer") : [];
+}
+
 function files() {
   const out = new Map();
   const put = (path, value) => out.set(path, `${JSON.stringify(value, null, 2)}\n`);
@@ -251,10 +304,11 @@ function files() {
       put(`chapters/${spec.id}/chapter.json`, chapterFile(spec, arc));
       if (spec.status === "planned") continue;
       put(`chapters/${spec.id}/script.json`, chapterScript(spec, sourceFor(spec)));
-      put(`chapters/${spec.id}/board.json`, boardFor(spec));
+      // A hand-authored board (`topology: "hand"`) is the designer's file: never generated, never overwritten.
+      if (spec.board.topology !== "hand") put(`chapters/${spec.id}/board.json`, boardFor(spec));
     }
   }
-  for (const act of DEMO.acts) put(`events/act-${act}.json`, actPool(act, DEMO.arcs.flatMap((arc) => arc.chapters)));
+  for (const act of DEMO.acts) put(`events/act-${act}.json`, [...actPool(act, DEMO.arcs.flatMap((arc) => arc.chapters)), ...writerEvents(`events/act-${act}.json`)]);
   return out;
 }
 

@@ -12,7 +12,7 @@ const parry = {
     id: "arc-parry", title: "The Last Clean Casserole Dish", protagonistId: "DDB-CHR-CORE-001", protagonistTags: ["domestic", "kitchen"], act: "I",
     cover: "covers/arc-parry", tease: "Mrs. Parry has come to collect her dish.", opensAfter: null, introducedIn: null,
     chapters: ["parry-1", "parry-2", "parry-3", "parry-4"],
-    next: [{ arcId: "arc-bento", when: { arcComplete: "arc-parry" }, tease: "Bento has asked for a receipt for a dumpling." }],
+    next: [{ arcId: "arc-bento", when: { arcComplete: "arc-parry" }, chapterId: "bento-1", scene: "bento-1.crossed", stamp: "Crossed Paths", tease: "Same lunch rush. His side of it." }],
     keepsake: { offer: 3 }, rewards: { onComplete: STAMP(6) },
   },
   chapters: [
@@ -20,7 +20,7 @@ const parry = {
       id: "parry-1", noticeboard: "Sign-up sheet by the mats", tornPage: { id: "torn-parry-1-dish", title: "The Dish, Itemized", text: "A page torn from a ledger: 'One casserole dish, orange, with lid. Lid: on loan.' The loan has no end date." }, title: "The Dish", campaign: "DDB-CHR-CORE-001", node: "001-chapter-1", withOpening: true, backdrop: "break-room-sink",
       titleCard: "campaigns/001/001-chapter-1", cast: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-014"],
       fights: ["DDB-CHR-CORE-012", "DDB-CHR-CORE-029"], elite: "DDB-CHR-CORE-006", boss: "DDB-CHR-CORE-014",
-      objective: { count: 3, label: "Take three witness statements", reward: [{ kind: "deskItem.add", offer: 2 }] },
+      objective: { kind: "collect", count: 3, label: "Take three witness statements", reward: [{ kind: "deskItem.add", offer: 2 }] },
       mutations: [
         { onLap: 2, label: "A spare table appears by the hatch", effects: [{ kind: "board.plant", tileKind: "treasure", ahead: [3, 9] }] },
         { onLap: 3, label: "Someone has put the kettle on", effects: [{ kind: "board.plant", tileKind: "rest", ahead: [1, 4] }] },
@@ -31,8 +31,10 @@ const parry = {
           { label: "Nothing, yet", effects: [{ kind: "flag.set", flag: "arc.parry-hovering" }, { kind: "focus", amount: 1 }] },
         ] },
       },
+      // Hand-authored: chapters/parry-1/board.json is the designer's file (cut from this plan, then given its tube).
       board: {
-        ring: ["start", "boss-gate", "event", "witness*", "bout", "story:open", "event^", "crossroads", "treasure", "event", "hazard", "bout", "event", "shop", "witness*", "story:mid", "event^", "rest", "bout", "event", "treasure", "story:pre-boss", "rest", "event"],
+        topology: "hand",
+        ring: ["start", "boss-gate", "event", "witness*", "bout", "story:open", "event^", "crossroads", "treasure", "shortcut>t14", "hazard", "bout", "event", "shop", "witness*", "story:mid", "event^", "rest", "bout", "event", "treasure", "story:pre-boss", "rest", "event"],
         wings: [{ at: 7, rejoin: 11, theme: "dojo", label: "The practice mats", tiles: ["event", "elite", "witness*", "training", "treasure"] }],
       },
     },
@@ -40,13 +42,17 @@ const parry = {
       id: "parry-2", noticeboard: "Canteen noticeboard", tornPage: { id: "torn-parry-2-terminal", title: "Purchase Not Found", text: "Half a terminal printout: 'MEAL RECEIVED. PURCHASE NOT FOUND. PLEASE SEE STAFF.' Someone has underlined 'staff' twice." }, title: "The Terminal", campaign: "DDB-CHR-CORE-001", node: "001-chapter-2", backdrop: "canteen-tray-return-conveyor",
       titleCard: "campaigns/001/001-chapter-2", cast: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-023"], retells: ["EVT-17"],
       fights: ["DDB-CHR-CORE-029", "DDB-CHR-CORE-005"], elite: "DDB-CHR-CORE-014", boss: "DDB-CHR-CORE-023",
-      objective: { count: 3, label: "Collect three unpaid invoices", reward: [{ kind: "token.add", token: "reroll" }, { kind: "maxHp", amount: 3 }] },
+      objective: { kind: "key", count: 3, label: "Find the archive key, then two invoices behind its door", reward: [{ kind: "token.add", token: "reroll" }, { kind: "maxHp", amount: 3 }] },
       mutations: [{ onLap: 2, label: "The canteen restocks", effects: [{ kind: "board.plant", tileKind: "shop", ahead: [2, 8] }] }],
+      // A figure-8: the lower lobe climbs to the hub at the middle, the loop goes round the upper lobe (the canteen) and
+      // comes back down past the hub; the hub's wing cuts up through the middle of the upper lobe, the records room sits in
+      // the lower lobe.
       board: {
-        ring: ["start", "boss-gate", "event^", "bout", "key:run.archive-key", "story:open", "crossroads", "event", "hazard", "witness*", "bout", "event", "shortcut>b2", "story:mid", "rest", "crossroads", "event", "treasure", "hazard", "bout", "event^", "story:pre-boss", "shop", "event"],
+        topology: "figure-8",
+        ring: ["start", "boss-gate", "event", "crossroads", "key:run.archive-key*", "bout", "story:open", "crossroads", "event^", "hazard", "treasure", "event", "witness", "bout", "rest", "event", "shop", "story:mid", "event", "shortcut>t22", "event", "rest", "bout", "story:pre-boss", "event^", "treasure"],
         wings: [
-          { at: 6, rejoin: 10, theme: "canteen", label: "The canteen counter", tiles: ["shop", "treasure", "event", "rest"] },
-          { at: 15, rejoin: 19, theme: "archive", label: "The records room", tiles: ["door:run.archive-key", "witness*", "event", "elite", "witness*"] },
+          { at: 3, rejoin: 6, theme: "archive", label: "The records room", toward: [40, 76], tiles: ["door:run.archive-key", "witness*", "elite", "witness*"] },
+          { at: 7, rejoin: 12, theme: "canteen", label: "The service corridor", via: [[56, 30], [48, 18]], tiles: ["event", "rest", "treasure", "event"] },
         ],
       },
     },
@@ -54,13 +60,16 @@ const parry = {
       id: "parry-3", noticeboard: "Class noticeboard", tornPage: { id: "torn-parry-3-register", title: "The Register's Corner", text: "One corner of the Falling Class register: twelve names, eleven ticks. Beside Parry's, in pencil: 'caught everyone.'" }, title: "Falling Class", campaign: "DDB-CHR-CORE-001", node: "001-chapter-3", backdrop: "first-aid-certification-classroom",
       titleCard: "campaigns/001/001-chapter-3", cast: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-033"],
       fights: ["DDB-CHR-CORE-012", "DDB-CHR-CORE-005"], elite: "DDB-CHR-CORE-023", boss: "DDB-CHR-CORE-033",
-      objective: { count: 3, label: "Find three dropped lanyards", reward: [{ kind: "card.add", pool: "market", offer: 3 }] },
+      objective: { kind: "exact", count: 1, label: "Land exactly on the Front Desk", reward: [{ kind: "card.add", pool: "market", offer: 3 }] },
       mutations: [{ onLap: 2, label: "The mats are rolled out again", effects: [{ kind: "board.plant", tileKind: "training", ahead: [2, 6] }] }],
+      // Two loops: one tall loop round the hall, crossed by the corridor, so the class downstairs and the first-aid room
+      // upstairs are each a loop; the corridor skips the upstairs.
       board: {
-        ring: ["start", "boss-gate", "event", "bout", "story:open", "crossroads", "event", "treasure", "hazard", "bout", "event^", "witness*", "shop", "story:mid", "event", "rest", "crossroads", "event", "bout", "witness", "event^", "hazard", "treasure", "story:pre-boss", "rest", "event"],
+        topology: "two-loops",
+        ring: ["start!", "boss-gate", "event", "bout", "story:open", "treasure", "event^", "hazard", "event", "crossroads", "witness", "rest", "bout", "event", "shop", "treasure", "event^", "witness", "event", "rest", "event", "story:mid", "crossroads", "shortcut>t26", "rest", "event", "bout", "story:pre-boss", "event", "witness"],
         wings: [
-          { at: 5, rejoin: 9, theme: "dojo", label: "The practice mats", tiles: ["event", "elite", "training", "rest"] },
-          { at: 16, rejoin: 20, theme: "archive", label: "The first-aid cupboard", tiles: ["witness*", "event", "witness*", "treasure"] },
+          { at: 9, rejoin: 21, theme: "archive", label: "The corridor", via: [], tiles: ["event", "witness", "hazard", "event", "rest"] },
+          { at: 22, rejoin: 26, theme: "dojo", label: "The practice mats", toward: [66, 64], tiles: ["event", "elite", "training", "rest"] },
         ],
       },
     },
@@ -68,13 +77,16 @@ const parry = {
       id: "parry-4", noticeboard: "Front desk corkboard", tornPage: { id: "torn-parry-4-chair", title: "A Seating Plan", text: "A seating plan on a napkin. Three places drawn. A fourth, smaller, in different ink: 'one more chair.'" }, title: "One More Chair", campaign: "DDB-CHR-CORE-001", node: null, canonId: "ending", backdrop: "night-shift-reception-kiosk",
       cast: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-014"], fights: ["DDB-CHR-CORE-029", "DDB-CHR-CORE-012"], elite: "DDB-CHR-CORE-033", boss: "DDB-CHR-CORE-014",
       defeat: [{ kind: "narration", delivery: "night_book", text: "Entry. Mrs. Gramma kept the lid another night. Mrs. Parry set the extra chair anyway." }],
-      objective: { count: 3, label: "Set three places at the table", reward: [{ kind: "hp", amount: "full" }, { kind: "deskItem.add", offer: 2 }] },
+      objective: { kind: "collect", count: 3, label: "Set three places at the table", reward: [{ kind: "hp", amount: "full" }, { kind: "deskItem.add", offer: 2 }] },
       mutations: [{ onLap: 2, label: "Dinner is nearly ready", effects: [{ kind: "board.plant", tileKind: "rest", ahead: [2, 8] }] }],
+      pinnedLabel: "Grudge match at the hatch",
+      // A ladder of switchbacks up the board and a lane back down; two rungs climb a row early.
       board: {
-        ring: ["start", "boss-gate", "event", "witness*", "bout", "story:open", "event^", "crossroads", "event", "rest", "treasure", "bout", "event", "story:mid", "shop", "crossroads", "event", "witness", "rest", "bout", "event^", "story:pre-boss", "rest", "event"],
+        topology: "switchback",
+        ring: ["start", "boss-gate", "story:open", "event", "bout", "crossroads", "event^", "rest", "witness*", "event", "crossroads", "bout", "treasure", "event", "hazard", "witness", "shop", "event", "shortcut>t22", "rest", "event", "treasure", "story:mid", "bout@DDB-CHR-CORE-005", "story:pre-boss", "event^"],
         wings: [
-          { at: 7, rejoin: 11, theme: "kitchen", label: "Parry's kitchen", tiles: ["rest", "witness*", "event", "treasure"] },
-          { at: 15, rejoin: 19, theme: "front-desk", label: "The front desk", tiles: ["event", "elite", "witness*", "shop"] },
+          { at: 5, rejoin: 11, theme: "kitchen", label: "Parry's kitchen stairs", via: [[70.7, 55], [70.5, 46]], tiles: ["witness*", "treasure"] },
+          { at: 10, rejoin: 16, theme: "front-desk", label: "The front desk stairs", via: [[49.6, 28], [49.3, 19]], tiles: ["elite", "witness*"] },
         ],
       },
     },
@@ -94,10 +106,20 @@ const bento = {
       id: "bento-1", noticeboard: "Queue noticeboard", tornPage: { id: "torn-bento-1-stub", title: "Till Roll Stub", text: "A till roll stub: 'DUMPLING x1. PAID: thanks.' The terminal has flagged the payment method for review." }, title: "Crossed Paths", campaign: "DDB-CHR-CORE-023", node: "023-chapter-1", backdrop: "canteen-tray-return-conveyor",
       titleCard: "campaigns/023/023-chapter-1", cast: ["DDB-CHR-CORE-023", "DDB-CHR-CORE-001"], retells: ["EVT-17"],
       fights: ["DDB-CHR-CORE-012", "DDB-CHR-CORE-029"], elite: "DDB-CHR-CORE-005", boss: "DDB-CHR-CORE-001",
-      objective: { count: 3, label: "Feed three people before the rush", reward: [{ kind: "maxHp", amount: 4 }, { kind: "token.add", token: "nudge", amount: 2 }] },
+      // The perspective switch Parry's arc hands over with (arc-parry next[].scene): the same afternoon, his side.
+      scenes: {
+        "bento-1.crossed": { extra: { stamp: "Crossed Paths" }, boxes: [
+          { kind: "narration", delivery: "narrator_caption", text: "Crossed Paths. The same afternoon, the same canteen, the other side of the counter." },
+          { kind: "action", text: "The terminal beeps. Master Bento Blitz looks up from a tray of dumplings." },
+          { kind: "dialogue", speakerId: "DDB-CHR-CORE-023", text: "A customer is paying with a casserole dish. I will need a receipt for a dumpling." },
+          { kind: "narration", delivery: "night_book", text: "Entry. Mrs. Parry's afternoon, filed. Master Bento's begins at the same minute." },
+        ] },
+      },
+      objective: { kind: "collect", count: 3, label: "Feed three people before the rush", reward: [{ kind: "maxHp", amount: 4 }, { kind: "token.add", token: "nudge", amount: 2 }] },
       mutations: [{ onLap: 2, label: "The lunch rush begins", effects: [{ kind: "board.plant", tileKind: "hazard", ahead: [3, 8] }, { kind: "board.plant", tileKind: "treasure", ahead: [2, 6] }] }],
       board: {
-        ring: ["start", "boss-gate", "event", "bout", "witness*", "story:open", "crossroads", "event", "hazard", "event", "bout", "treasure", "event^", "story:mid", "crossroads", "event", "shop", "rest", "bout", "event^", "hazard", "story:pre-boss", "rest", "event"],
+        topology: "hub-spokes",
+        ring: ["start", "boss-gate", "event", "bout", "witness*", "story:open", "crossroads", "event", "hazard", "shortcut>t12", "bout", "treasure", "event^", "story:mid", "crossroads", "event", "shop", "rest", "bout", "event^", "hazard", "story:pre-boss", "rest", "event"],
         wings: [
           { at: 6, rejoin: 10, theme: "kitchen", label: "The serving hatch", tiles: ["witness*", "rest", "event", "treasure"] },
           { at: 14, rejoin: 18, theme: "front-desk", label: "The front desk queue", tiles: ["event", "elite", "witness*", "shop"] },

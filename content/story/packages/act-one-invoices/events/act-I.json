@@ -333,5 +333,647 @@
         "walkAway": true
       }
     ]
+  },
+  {
+    "id": "act-i-w01",
+    "source": "writer",
+    "title": "The Vending Machine Hums",
+    "rarity": "common",
+    "kind": "board",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "delivery": "overheard",
+    "text": [
+      {
+        "delivery": "overheard",
+        "text": "Snack-Fu 5000 is humming a tune nobody taught it. Coins drop somewhere inside."
+      }
+    ],
+    "options": [
+      {
+        "label": "Shake it for change",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": 2
+          },
+          {
+            "kind": "curse.add",
+            "curse": "caught"
+          }
+        ]
+      },
+      {
+        "label": "Follow the coins down the corridor",
+        "effects": [
+          {
+            "kind": "move",
+            "to": {
+              "nearest": "treasure"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "act-i-w02",
+    "source": "writer",
+    "title": "Invoice in the Tray Return",
+    "rarity": "common",
+    "kind": "bout",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "delivery": "receipt",
+    "text": [
+      {
+        "delivery": "receipt",
+        "text": "INVOICE 0041. One tray, returned. One lunch, never paid for. Amount due: you."
+      }
+    ],
+    "options": [
+      {
+        "label": "Contest the invoice",
+        "effects": [
+          {
+            "kind": "bout.now",
+            "bout": "carbon"
+          }
+        ]
+      },
+      {
+        "label": "Pay it and keep the stub",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": -3
+          },
+          {
+            "kind": "bout.next",
+            "seat": "opponent",
+            "hp": -3
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "act-i-w03",
+    "source": "writer",
+    "title": "The Lunch Rush Starts Early",
+    "rarity": "uncommon",
+    "kind": "board",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "delivery": "bulletin",
+    "text": [
+      {
+        "delivery": "bulletin",
+        "text": "NOTICE: lunch is now served from 11:40. Queue accordingly."
+      }
+    ],
+    "options": [
+      {
+        "label": "Jump the queue",
+        "effects": [
+          {
+            "kind": "move",
+            "steps": 2
+          },
+          {
+            "kind": "curse.add",
+            "curse": "rude"
+          }
+        ]
+      },
+      {
+        "label": "Hold a place for someone",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 3
+          },
+          {
+            "kind": "board.plant",
+            "tileKind": "rest",
+            "ahead": [
+              2,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "act-i-w04",
+    "source": "writer",
+    "title": "Form WX-19, Again",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "delivery": "memo",
+    "text": [
+      {
+        "delivery": "memo",
+        "text": "Please complete Form WX-19 in triplicate. The carbon copies will be checked."
+      }
+    ],
+    "options": [
+      {
+        "label": "Fill it in properly",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 4
+          },
+          {
+            "kind": "iou",
+            "dueAt": "bossGate",
+            "label": "WX-19 is approved",
+            "effects": [
+              {
+                "kind": "bout.next",
+                "seat": "you",
+                "focus": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Sign the bottom copy only",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": 2
+          },
+          {
+            "kind": "iou",
+            "dueAt": "nextBout",
+            "label": "WX-19 bounces",
+            "effects": [
+              {
+                "kind": "bout.next",
+                "seat": "opponent",
+                "hp": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "act-i-w05",
+    "source": "writer",
+    "title": "A Sticky Note on the Mat",
+    "rarity": "common",
+    "kind": "bout",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "delivery": "sticky_note",
+    "text": [
+      {
+        "delivery": "sticky_note",
+        "text": "'Your guard drops on the left. - a friend.' The handwriting is very neat."
+      }
+    ],
+    "options": [
+      {
+        "label": "Practise the left guard",
+        "effects": [
+          {
+            "kind": "bout.next",
+            "seat": "you",
+            "focus": 1
+          },
+          {
+            "kind": "xp",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Pin it to the noticeboard",
+        "effects": [
+          {
+            "kind": "board.reveal",
+            "ahead": 6
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "act-i-w06",
+    "source": "writer",
+    "title": "The Casserole Dish Is Seen",
+    "rarity": "uncommon",
+    "kind": "cameo",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "delivery": "cast",
+    "text": [
+      {
+        "delivery": "cast",
+        "text": "'That orange dish was on the canteen counter at noon,' says the dinner lady. 'Lid and all.'"
+      }
+    ],
+    "options": [
+      {
+        "label": "Ask where it went",
+        "effects": [
+          {
+            "kind": "objective.progress"
+          },
+          {
+            "kind": "xp",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Thank her with a coin",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": -1
+          },
+          {
+            "kind": "hp",
+            "amount": 5
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "act-i-w07",
+    "source": "writer",
+    "title": "Spin the Refund Wheel",
+    "rarity": "uncommon",
+    "kind": "gamble",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "delivery": "bulletin",
+    "text": [
+      {
+        "delivery": "bulletin",
+        "text": "The canteen's refund wheel is out. Three slices: refund, voucher, 'see staff'."
+      }
+    ],
+    "options": [
+      {
+        "label": "Spin it (costs 2 Receipts)",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": -2
+          }
+        ],
+        "gamble": [
+          {
+            "weight": 2,
+            "label": "Refund",
+            "effects": [
+              {
+                "kind": "receipts",
+                "amount": 5
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "label": "Voucher",
+            "effects": [
+              {
+                "kind": "card.add",
+                "pool": "market",
+                "offer": 3
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "label": "See staff",
+            "effects": [
+              {
+                "kind": "bout.now",
+                "bout": "carbon"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "act-i-w08",
+    "source": "writer",
+    "title": "Minutes of the Canteen Committee",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "delivery": "minutes",
+    "text": [
+      {
+        "delivery": "minutes",
+        "text": "Item 4: the terminal. Item 5: who keeps paying with dishes. Item 6: biscuits."
+      }
+    ],
+    "options": [
+      {
+        "label": "Read item 5 aloud",
+        "effects": [
+          {
+            "kind": "flag.set",
+            "flag": "arc.committee-heard"
+          },
+          {
+            "kind": "xp",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "Take a biscuit",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "act-i-w09",
+    "source": "writer",
+    "title": "The Terminal Says No",
+    "rarity": "uncommon",
+    "kind": "bout",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "delivery": "receipt",
+    "text": [
+      {
+        "delivery": "receipt",
+        "text": "PAYMENT DECLINED. REASON: CASSEROLE. PLEASE SEE STAFF."
+      }
+    ],
+    "options": [
+      {
+        "label": "See staff",
+        "effects": [
+          {
+            "kind": "bout.now",
+            "bout": "fight"
+          }
+        ]
+      },
+      {
+        "label": "Try the card again",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": -1
+          }
+        ],
+        "gamble": [
+          {
+            "weight": 1,
+            "label": "Approved",
+            "effects": [
+              {
+                "kind": "receipts",
+                "amount": 4
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "label": "Declined again",
+            "effects": [
+              {
+                "kind": "curse.add",
+                "curse": "inky"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "act-i-w10",
+    "source": "writer",
+    "title": "Overheard at the Hatch",
+    "rarity": "common",
+    "kind": "cameo",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "delivery": "overheard",
+    "text": [
+      {
+        "delivery": "overheard",
+        "text": "'If she wants the lid back,' someone mutters, 'she can win it back. Properly.'"
+      }
+    ],
+    "options": [
+      {
+        "label": "Warm up for a proper bout",
+        "effects": [
+          {
+            "kind": "bout.next",
+            "seat": "you",
+            "hp": 3
+          },
+          {
+            "kind": "bout.next",
+            "seat": "you",
+            "focus": 1
+          }
+        ]
+      },
+      {
+        "label": "Note who said it",
+        "effects": [
+          {
+            "kind": "flag.set",
+            "flag": "run.heard-at-hatch"
+          },
+          {
+            "kind": "xp",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "act-i-w11",
+    "source": "writer",
+    "title": "The Lost Property Box",
+    "rarity": "rare",
+    "kind": "board",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "delivery": "night_book",
+    "text": [
+      {
+        "delivery": "night_book",
+        "text": "Entry. Lost property, Thursday: one ladle, one belt, one receipt for a dumpling."
+      }
+    ],
+    "options": [
+      {
+        "label": "Take the ladle",
+        "effects": [
+          {
+            "kind": "deskItem.add",
+            "offer": 2
+          }
+        ]
+      },
+      {
+        "label": "Take the receipt",
+        "effects": [
+          {
+            "kind": "board.door",
+            "state": "open"
+          },
+          {
+            "kind": "xp",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "act-i-w12",
+    "source": "writer",
+    "title": "Close of Business",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "delivery": "memo",
+    "text": [
+      {
+        "delivery": "memo",
+        "text": "Reminder: invoices issued after 17:00 will be dated tomorrow. Tomorrow is also busy."
+      }
+    ],
+    "options": [
+      {
+        "label": "File everything tonight",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": 3
+          },
+          {
+            "kind": "hp",
+            "amount": -2
+          }
+        ]
+      },
+      {
+        "label": "Leave it for tomorrow",
+        "effects": [
+          {
+            "kind": "iou",
+            "dueAt": "lapStart",
+            "label": "Tomorrow's invoices",
+            "effects": [
+              {
+                "kind": "receipts",
+                "amount": -2
+              }
+            ]
+          },
+          {
+            "kind": "hp",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
   }
 ]

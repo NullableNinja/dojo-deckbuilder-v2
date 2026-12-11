@@ -1,7 +1,7 @@
 // The chapter receipt (framework S13, SM2-153): win or loss, the run filed as a paper receipt: rolls, laps, spaces, the
 // route, the bouts and how they were played, the goal, the level and perks, events, Desk Items, and the Gold Stars a
 // first clear pays. Every fact is the engine's runReceipt (saga-view receiptView).
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { sagaNames } from "./saga-assets";
 import { receiptView, type RunEnv, type RunState } from "./saga-view.ts";
 
@@ -9,7 +9,7 @@ import { receiptView, type RunEnv, type RunState } from "./saga-view.ts";
  * `granted`: the Gold Stars the Saga paid when it filed this run (a replay of a cleared chapter pays none); null shows
  * what a first clear pays.
  */
-export function SagaReceipt({ env, state, granted = null, onNext, nextLabel, onBoard }: { env: RunEnv; state: RunState; granted?: number | null; onNext: () => void; nextLabel: string; onBoard?: () => void }) {
+export function SagaReceipt({ env, state, granted = null, onNext, nextLabel, onBoard, extra }: { env: RunEnv; state: RunState; granted?: number | null; onNext: () => void; nextLabel: string; onBoard?: () => void; extra?: ReactNode }) {
   const receipt = receiptView(env, state, sagaNames);
   const stars = granted ?? receipt.goldStars;
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -37,6 +37,7 @@ export function SagaReceipt({ env, state, granted = null, onNext, nextLabel, onB
       {!receipt.won && <p className="saga-receipt-stars is-none">No Gold Stars this time.{receipt.consolation ? ` Your next try starts with ${receipt.consolation.xp} XP${receipt.consolation.spareUniforms ? " and a spare uniform" : ""}${receipt.consolation.shard ? ", and a Gold Star shard is filed toward the next one" : ""}.` : ""}</p>}
       <p className="saga-receipt-case">Case {receipt.caseLabel}</p>
     </div>
+    {extra}
     <div className="saga-sheet-actions">
       <button type="button" className="saga-primary" onClick={onNext}>{nextLabel}</button>
       {onBoard && <button type="button" className="saga-ghost" onClick={onBoard}>Back to the chapters</button>}

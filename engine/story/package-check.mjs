@@ -3,14 +3,14 @@
 // { errors, warnings } as plain sentences: the file, the path inside it, what is wrong, and a suggestion.
 import { CONDITION_KEYS, unknownConditionKeys } from "./conditions.mjs";
 import { CARD_DESTINATIONS, EFFECT_KINDS, FLAG_PREFIXES, IOU_DUE, MODIFIERS, NUMERIC_KINDS, TOKENS } from "./effects.mjs";
-import { SPACE_KINDS } from "./board.mjs";
+import { SPACE_KINDS, TOPOLOGIES } from "./board.mjs";
 import { DELIVERIES, EVENT_KINDS, RARITIES, voiceMix } from "./events.mjs";
 import { PERK_RARITIES } from "./growth.mjs";
 import { REWARD_KINDS } from "./saga.mjs";
 import { BOUT_KINDS } from "./bouts.mjs";
 import { QUIET_LANDINGS, packageEvents } from "./package.mjs";
 
-export const LIMITS = Object.freeze({ line: 140, arcChapters: [4, 6], boardTiles: [24, 40], chapterEvents: 12, replayOnly: 6, deliveryShare: 0.4, nonNumericShare: 0.5, gambleHp: -6, gambleReceipts: -5, junctionLook: 12, perks: 40 });
+export const LIMITS = Object.freeze({ passingShare: 0.15, shortcuts: 1, topologies: 4, line: 140, arcChapters: [4, 6], boardTiles: [24, 40], chapterEvents: 12, replayOnly: 6, deliveryShare: 0.4, nonNumericShare: 0.5, gambleHp: -6, gambleReceipts: -5, junctionLook: 12, perks: 40 });
 export const BEAT_KINDS = Object.freeze(["caption", "line", "action", "choice", "cut", "illustration"]);
 const BEAT_DELIVERIES = Object.freeze(["night_book", "minutes", "narrator_caption", "memo", "sticky_note", "overheard"]);
 
@@ -255,7 +255,26 @@ function checkBoard(report, context, file, board, chapter) {
     const same = list.some((first, index) => list.slice(index + 1).some((other) => { const [a, b] = branchContents(exits, tiles, first, other); return a === b; }));
     if (same) report.error(file, `tiles.${id}`, "this junction's branches differ only by length or cost; give each branch a different wing theme or a different mix of spaces (§3.1).");
   }
-  if (chapter.objective && [...tiles.values()].filter((tile) => tile.objective).length < chapter.objective.count) report.error(file, "tiles", `the objective needs ${chapter.objective.count} objective spaces; the board marks ${[...tiles.values()].filter((tile) => tile.objective).length}.`);
+  if (chapter.objective && objectiveSources(board) < chapter.objective.count) report.error(file, "tiles", `the objective needs ${chapter.objective.count} ways to progress; the board marks ${objectiveSources(board)} (objective spaces, or exact landings that give objective.progress).`);
+  if (!TOPOLOGIES.includes(board.topology)) report.error(file, "topology", suggest(board.topology, TOPOLOGIES, "a board shape"));
+  if ([...tiles.values()].filter((tile) => tile.kind === "shortcut").length < LIMITS.shortcuts) report.error(file, "tiles", "the board has no shortcut tube; every board needs at least one (a `shortcut` space with an `exit`).");
+  const passing = [...tiles.values()].filter((tile) => tile.passing?.length || PASSING_KINDS.includes(tile.kind)).length;
+  if (passing / tiles.size < LIMITS.passingShare) report.warn(file, "tiles", `${passing} of ${tiles.size} spaces act when the peg passes them; aim for ${LIMITS.passingShare * 100}% (noticeboards, hazards, witnesses).`);
+  for (const [index, tile] of (board.tiles ?? []).entries()) if (tile.bout) checkPinnedBout(report, context, file, `tiles[${index}]`, tile, chapter);
+}
+
+/** Space kinds that act when the peg passes them (spaces.mjs PASSING, and the Front Desk's lap). */
+const PASSING_KINDS = Object.freeze(["start", "hazard", "witness"]);
+
+/** The ways a board's objective can move: objective spaces, and exact landings that give objective progress. */
+const objectiveSources = (board) => (board.tiles ?? []).filter((tile) => tile.objective || (tile.exact?.effects ?? []).some((effect) => effect.kind === "objective.progress")).length;
+
+/** A bout pinned to a space by the writer (SM2-239): a fight, against a real opponent who is not the protagonist. */
+function checkPinnedBout(report, context, file, at, tile, chapter) {
+  if (tile.kind !== "bout") report.error(file, `${at}.bout`, "only a fight space (kind bout) can pin a bout.");
+  const opponentId = tile.bout.opponentId;
+  if (!context.refs.fighters.has(opponentId)) report.error(file, `${at}.bout.opponentId`, `"${opponentId}" is not a fighter's Catalog ID.`);
+  if (opponentId === context.arcOfChapter.get(chapter.id)?.protagonistId) report.error(file, `${at}.bout.opponentId`, "the protagonist cannot fight themselves; pin another opponent.");
 }
 
 // ---------- Scripts ----------
@@ -264,7 +283,7 @@ function checkScript(report, context, file, script, chapter) {
   const scenes = script?.scenes ?? {};
   const needed = new Set([...(chapter.storyStops ?? []).map((stop) => stop.scene), ...["fights", "elite", "boss"].flatMap((key) => [chapter.bouts?.[key]?.scene, chapter.bouts?.[key]?.onWin, chapter.bouts?.[key]?.onLoss]).filter(Boolean)]);
   for (const id of needed) if (!scenes[id]) report.error(file, `scenes`, `the scene "${id}" is used by the chapter but not written.`);
-  const reached = new Set(needed);
+  const reached = new Set([...needed, ...(context.handoffScenes.get(chapter.id) ?? [])]);
   for (const [id, scene] of Object.entries(scenes)) {
     for (const variant of scene.variants ?? []) { reached.add(variant.scene); if (!scenes[variant.scene]) report.error(file, `scenes.${id}.variants`, `"${variant.scene}" is not a scene in this script.`); checkCondition(report, file, `scenes.${id}.variants.when`, variant.when); }
     if (scene.backdrop && !context.refs.art.has(scene.backdrop)) report.warn(file, `scenes.${id}.backdrop`, `no art for "${scene.backdrop}" yet; the paper placeholder will show (asset request).`);
@@ -273,7 +292,7 @@ function checkScript(report, context, file, script, chapter) {
       if (!BEAT_KINDS.includes(beat.kind)) report.error(file, `${at}.kind`, suggest(beat.kind, BEAT_KINDS, "a beat kind"));
       if (beat.text && beat.text.length > LIMITS.line) report.error(file, `${at}.text`, `the line is ${beat.text.length} characters; the limit is ${LIMITS.line}. Split it at a sentence break.`);
       if (beat.delivery && !BEAT_DELIVERIES.includes(beat.delivery)) report.error(file, `${at}.delivery`, suggest(beat.delivery, BEAT_DELIVERIES, "a caption delivery"));
-      if (beat.speaker && !context.speakerIds.has(beat.speaker)) report.error(file, `${at}.speaker`, `"${beat.speaker}" is not a fighter, a speaker in content/story/speakers.json or a package alias.`);
+      if (beat.speaker && !context.speakerIds.has(beat.speaker)) report.error(file, `${at}.speaker`, `"${beat.speaker}" is not a fighter, a speaker in content/story/speakers.json or a package alias. Did you mean "${closest(beat.speaker, context.speakerIds)}"?`);
       checkCondition(report, file, `${at}.when`, beat.when);
       if (beat.reveals && !context.refs.canonEvents.has(beat.reveals)) report.error(file, `${at}.reveals`, `"${beat.reveals}" is not a canon event in docs/story/events.json.`);
       if (beat.kind === "choice") {
@@ -323,15 +342,46 @@ function checkChapter(report, context, entry) {
   checkPool(report, `${dir}/events.json`, entry.events ?? [], { chapter: true });
 }
 
+/**
+ * A hand-off to the next lead (SM2-097, SM2-218): a real arc, its condition, and the chapter it starts on (one of that
+ * arc's) with the perspective switch scene written in that chapter's script.
+ */
+function checkHandoff(report, context, file, path, next) {
+  const to = context.arcs.get(next.arcId);
+  if (!to) { report.error(file, `${path}.arcId`, `"${next.arcId}" is not an arc in this package.`); return; }
+  checkCondition(report, file, `${path}.when`, next.when);
+  if (next.chapterId && !(to.chapters ?? []).includes(next.chapterId)) report.error(file, `${path}.chapterId`, `"${next.chapterId}" is not a chapter of ${next.arcId}.`);
+  const chapterId = next.chapterId ?? to.chapters?.[0];
+  if (next.scene && !context.chapters.get(chapterId)?.script?.scenes?.[next.scene]) report.error(file, `${path}.scene`, `the hand-off scene "${next.scene}" is not written in chapters/${chapterId}/script.json.`);
+  if (next.tease && next.tease.length > LIMITS.line) report.error(file, `${path}.tease`, `the tease is ${next.tease.length} characters; the limit is ${LIMITS.line}.`);
+}
+
 function checkArc(report, context, arc) {
   const file = `arcs/${arc.id}.json`;
   if (!context.refs.fighters.has(arc.protagonistId)) report.error(file, "protagonistId", `"${arc.protagonistId}" is not a fighter's Catalog ID.`);
   const [low, high] = LIMITS.arcChapters;
   if ((arc.chapters ?? []).length < low || arc.chapters.length > high) report.error(file, "chapters", `an arc has ${low} to ${high} chapters; this one lists ${(arc.chapters ?? []).length}.`);
   for (const [index, id] of (arc.chapters ?? []).entries()) if (!context.chapters.has(id)) report.error(file, `chapters[${index}]`, `"${id}" has no chapters/${id}/chapter.json.`);
-  for (const [index, next] of (arc.next ?? []).entries()) { if (!context.arcs.has(next.arcId)) report.error(file, `next[${index}].arcId`, `"${next.arcId}" is not an arc in this package.`); checkCondition(report, file, `next[${index}].when`, next.when); }
+  for (const [index, next] of (arc.next ?? []).entries()) checkHandoff(report, context, file, `next[${index}]`, next);
   checkCondition(report, file, "opensAfter", arc.opensAfter);
   checkRewards(report, file, "rewards.onComplete", arc.rewards?.onComplete);
+}
+
+/** The hand-off scenes each chapter plays first when an arc hands over to it ({ chapterId: [sceneId] }). */
+function handoffScenes(arcs) {
+  const scenes = new Map();
+  for (const arc of arcs.values()) for (const next of arc.next ?? []) {
+    const chapterId = next.chapterId ?? arcs.get(next.arcId)?.chapters?.[0];
+    if (next.scene && chapterId) scenes.set(chapterId, [...(scenes.get(chapterId) ?? []), next.scene]);
+  }
+  return scenes;
+}
+
+/** The board shapes a package's playable chapters use, for the topology report (§3.1: at least four in a demo). */
+export function topologyReport(raw) {
+  const shapes = {};
+  for (const entry of raw.chapters ?? []) if (entry.board) shapes[entry.board.topology] = [...(shapes[entry.board.topology] ?? []), entry.chapter.id];
+  return shapes;
 }
 
 /**
@@ -354,6 +404,7 @@ export function checkPackage(raw, refs) {
     deskItems: new Set((raw.deskItems ?? []).map((item) => item.id)), dice: new Set((raw.dice ?? []).map((die) => die.id)), curses: new Set(Object.keys(meta.curses ?? {})),
     // A script may name a speaker by Catalog ID, by speakers.json id, or by one of the package's aliases (e.g. "LEAD").
     speakerIds: new Set([...refs.fighters, ...refs.speakers, ...Object.keys(meta.aliases ?? {})]),
+    handoffScenes: handoffScenes(arcs),
   };
   for (const id of meta.saga?.arcs ?? []) if (!arcs.has(id)) report.error("package.json", "saga.arcs", `"${id}" has no arcs/${id}.json.`);
   for (const [alias, id] of Object.entries(meta.aliases ?? {})) if (!refs.fighters.has(id) && !refs.speakers.has(id)) report.error("package.json", `aliases.${alias}`, `"${id}" is not a fighter or a speaker.`);
@@ -364,6 +415,9 @@ export function checkPackage(raw, refs) {
   for (const cycle of chainCycles(events)) report.error("events", cycle[0], `the event chain loops: ${cycle.join(" -> ")}.`);
   for (const [pool, list] of Object.entries({ global: raw.events?.global ?? [], ...Object.fromEntries(Object.entries(raw.events?.acts ?? {}).map(([act, entries]) => [`act:${act}`, entries])) })) checkPool(report, fileOf(pool), list);
   checkPerks(report, context, raw.perks ?? []);
+  const shapes = Object.keys(topologyReport(raw));
+  const playable = (raw.chapters ?? []).filter((entry) => entry.board).length;
+  if (playable >= LIMITS.topologies && shapes.length < LIMITS.topologies) report.warn("chapters", "board.topology", `the playable chapters use ${shapes.length} board shape(s) (${shapes.join(", ")}); use at least ${LIMITS.topologies} so boards feel different (§3.1).`);
   for (const [index, outcome] of (meta.rules?.eventLandings ?? []).entries()) if (!QUIET_LANDINGS.includes(outcome)) report.error("package.json", `rules.eventLandings[${index}]`, suggest(outcome, QUIET_LANDINGS, "a quiet landing"));
   for (const [index, item] of (raw.deskItems ?? []).entries()) checkEffects(report, context, "deskItems.json", `[${index}].effects`, item.effects);
   for (const [index, die] of (raw.dice ?? []).entries()) {

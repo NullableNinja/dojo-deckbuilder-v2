@@ -83,3 +83,29 @@ Done, item by item against the list above:
    bout by hand on the real mat, the rest watched, a reload mid-board and on the mat), 390 x 844 dark with motion,
    360 x 780 light and 430 x 932 dark. `npm run measure:story` now walks the Saga (see
    `docs/story-mode-v2-performance.md`).
+
+## M2a (Dec 11): Arc 1 complete and the hand-off to Bento
+
+What the M2a step added on top of M1.5, file by file. The ledger's M2a rows now carry a status
+(`docs/story-mode-v2-changes.md`: 53 delivered, 8 partial, 4 open, each with what is left).
+
+| File | What it does |
+|---|---|
+| `engine/story/saga.mjs` | `sagaSpine` (arcs open and complete, chapters open once the one before is won), `arcHandoff` and `takeHandoff` (the next lead, the perspective-switch scene, the stamp filed once on the Saga's new `stamps` list), `keepsakeOffer` / `chooseKeepsake`, `applyRenames`, `reassignRun`. |
+| `engine/story/bouts.mjs`, `odds.mjs` | `boutPrizes` (the pay printed on each way in), the elite's reward, Quick-file checked against `rules.quickFile`, `bossPreview` (the boss as the run stands), the fixed-seed odds tally; a setup's `quickFile` carries the package's threshold so the app never reads the rules. |
+| `engine/story/events.mjs` | `gambleShares`: the wheel's segments are the gamble's weights; the `gamble` log entry names the segment drawn. |
+| `app/saga-bout-play.ts`, `app/saga-odds.worker.ts`, `app/saga-odds.ts` | One bout played by the computer on both seats in the run's printing (Watch, the odds and Quick-file share it); a worker plays the odds' 8 seeds and Quick-file's one; the client queues requests and caches odds per setup. |
+| `app/saga-sheet.tsx` | The bout card prints who fights (lead, HP, deck, printing), the odds in brass, and Fight it myself / Watch / Quick-file with the pay on each (Quick-file says why it is off). The crossroads shows the next three spaces down each branch. |
+| `app/saga-play.tsx`, `app/saga-wheel.tsx` | The level-up shows each pick's boss-odds change ("boss 48% → 55%"); a gamble spins the wheel to the engine's draw (instant under reduced motion); a hand-off's intro scene is titled with its stamp. |
+| `app/saga-arc.tsx` | The Saga spine (covers with chapters won, a locked arc as a silhouette with its tease and what opens it) and the arc screen (chapters won, now, open, locked or planned; the Keepsake carried in; the stamp a chapter was opened with; the arc's Gold Stars). |
+| `app/saga-arc-complete.tsx`, `app/saga-keepsake.tsx` | S14: the arc's Gold Stars, the Keepsake retired, the next lead and **Meet** (starts their chapter with the switch). The Keepsake pick on a won chapter's receipt, saved at once. |
+| `app/saga-store.ts`, `app/saga-home.tsx` | `startHandoff`, `pickKeepsake`, `reconcileSaga` (renames, Case reassigned), `absorbV1` (v1 finds union-merged into the archive on every load; a never-written Saga takes v1's chapters won by Living Dojo node). A won chapter files its Living Dojo chapter, however the boss was beaten. |
+
+Browser pass: `scratchpad/sm2-shots/m2a/` at 390 x 844 light and dark, reduced motion, 360 x 780 and 430 x 932 (spine,
+locked arc, bout card odds and three ways in, level-up odds, crossroads, boss card, receipt with the Keepsake pick,
+receipt to arc complete, Meet Bento, the Crossed Paths scene, Bento's board, the spine after).
+
+Left for M2b and later: per-space info sheets, card faces in offers and the opponent's deck on the bout card, the
+Ringside status strip, the first-completion foil for a Story Mode v2 boss, pose-name checks, automatic continuation
+beats, `npm run story:art` derivatives (no board art exists yet), `npm run audit:story`, and the Second Printing switch
+for chapters (an owner decision in `content/edition-policy.json`).

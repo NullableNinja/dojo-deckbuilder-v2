@@ -17,6 +17,8 @@ export const DEFAULT_RULES = Object.freeze({
   training: { hpCost: 2, xp: 5 }, dummyXp: 6, hazard: { hp: 3, receipts: 3 },
   shop: { card: 5, deskItem: 8, heal: 4, healAmount: 8, remove: 4, copy: 6, cards: 2 },
   difficulties: ["student", "certified", "master"],
+  // Quick-file (SM2-238): routine fights only, at these engine odds or better, for this share of the fight's XP.
+  quickFile: { minOdds: 0.75, xpShare: 0.5 },
   scaling: { fight: 18, elite: 22, boss: 26, carbon: 16, perLevel: 1, perLap: 2 },
   rarityWeights: [
     { common: 60, uncommon: 28, rare: 10, legendary: 2 },

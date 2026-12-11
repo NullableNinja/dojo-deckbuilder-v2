@@ -6,13 +6,13 @@
   "location": "first-aid-certification-classroom",
   "titleCard": "campaigns/001/001-chapter-3",
   "board": {
-    "topology": "hand",
+    "topology": "two-loops",
     "file": "board.json"
   },
   "objective": {
-    "kind": "collect",
-    "count": 3,
-    "label": "Find three dropped lanyards",
+    "kind": "exact",
+    "count": 1,
+    "label": "Land exactly on the Front Desk",
     "reward": [
       {
         "kind": "card.add",

@@ -4,6 +4,7 @@
 // next unit of the Forge's material, and its Torn Page. Pure and framework-free: the app reads and writes localStorage
 // around these functions.
 import { retryFrom } from "./consolation.mjs";
+import { conditionMet } from "./conditions.mjs";
 
 export const SAGA_KEY = "dojo-deckbuilder-v2:paper-fu-story-saga-v1";
 export const ARCHIVE_KEY = "dojo-deckbuilder-v2:paper-fu-story-archive-v1";
@@ -21,7 +22,7 @@ export const emptyArchive = () => ({
 export const emptySaga = (pkg = null) => ({
   version: SAGA_VERSION, revision: 0, packageId: pkg?.id ?? null, packageVersion: pkg?.version ?? null,
   arcs: {}, world: { revealed: [], applied: [] }, run: null, arcRun: {}, grants: {}, seen: { events: {}, scenes: [] },
-  receipts: [], archiveShelf: [], keepsakeOffer: [], migratedFromV1: false, shards: {}, tornPages: [], credits: [],
+  receipts: [], archiveShelf: [], keepsakeOffer: [], migratedFromV1: false, shards: {}, tornPages: [], credits: [], stamps: [],
 });
 
 const list = (value) => (Array.isArray(value) ? value.filter((entry) => typeof entry === "string" || typeof entry === "number") : []);
@@ -30,6 +31,9 @@ const record = (value) => (value && typeof value === "object" && !Array.isArray(
 
 /** A grant the Saga has made: its canon key and its career rewards (credited here until the career pipeline takes them). */
 const isCredit = (entry) => Boolean(entry) && typeof entry.key === "string" && Array.isArray(entry.rewards);
+
+/** A hand-off stamp the Saga has filed (`Crossed Paths`): the stamp's words and the arc and chapter it opened. */
+const isStamp = (entry) => Boolean(entry) && typeof entry.stamp === "string" && typeof entry.arcId === "string" && typeof entry.chapterId === "string";
 
 /** Reads a Saga save, field by field; anything unreadable becomes empty. A different version gives an empty save. */
 export function parseSaga(raw) {
@@ -44,6 +48,7 @@ export function parseSaga(raw) {
     receipts: Array.isArray(parsed.receipts) ? parsed.receipts.slice(-RECEIPTS_KEPT) : [], archiveShelf: Array.isArray(parsed.archiveShelf) ? parsed.archiveShelf : [],
     keepsakeOffer: list(parsed.keepsakeOffer), migratedFromV1: Boolean(parsed.migratedFromV1),
     shards: record(parsed.shards), tornPages: list(parsed.tornPages), credits: Array.isArray(parsed.credits) ? parsed.credits.filter(isCredit) : [],
+    stamps: Array.isArray(parsed.stamps) ? parsed.stamps.filter(isStamp) : [],
   };
 }
 
@@ -170,6 +175,7 @@ export function recordChapterResult(pkg, saga, { arcId, chapterId, won, receipt 
   arcSave.flags = union(arcSave.flags, (carry.flags ?? []).filter((flag) => flag.startsWith("arc.")));
   if (won && carry.keepsake !== undefined) arcSave.keepsake = carry.keepsake;
   if (won && carry.card !== undefined) arcSave.card = carry.card;
+  if (won) arcSave.offer = keepsakeOffer(arc, carry);
   for (const id of carry.eventsDrawn ?? []) next.seen.events[id] = (next.seen.events[id] ?? 0) + 1;
   next.arcRun[arcId] = { drawn: union(next.arcRun[arcId]?.drawn, carry.arcDrawn) };
   next.seen.scenes = union(next.seen.scenes, carry.scenes);
@@ -178,7 +184,9 @@ export function recordChapterResult(pkg, saga, { arcId, chapterId, won, receipt 
   if (won) grant(chapterGrantKey(pkg, chapterId), chapter.rewards?.firstClear);
   else if (consolation) fileConsolation(pkg, next, arc, arcSave.chapters[chapterId], consolation, grant);
   const playable = arc.chapters.filter((id) => pkg.chapters.get(id)?.status !== "planned");
+  const wasComplete = arcSave.complete;
   arcSave.complete = arc.chapters.length === playable.length && arc.chapters.every((id) => arcSave.chapters[id]?.won);
+  if (arcSave.complete && !wasComplete) arcSave.retired = arcSave.keepsake ?? null;
   if (arcSave.complete) grant(arcGrantKey(pkg, arcId), arc.rewards?.onComplete);
   next.arcs[arcId] = arcSave;
   if (receipt) next.receipts = [...next.receipts, receipt].slice(-RECEIPTS_KEPT);
@@ -216,4 +224,116 @@ export function forgeMaterialTotals(saga) {
     }
   }
   return totals;
+}
+
+// ---------- The spine, the hand-off and the Keepsake (framework S1, S2, S14; SM2-096, SM2-097, SM2-154) ----------
+
+/** The facts a Saga-level condition reads (an arc's `opensAfter`, a hand-off's `when`): chapters won and arcs complete. */
+export function sagaFacts(saga, worldFlags = []) {
+  const arcs = Object.entries(saga.arcs ?? {});
+  return {
+    flags: new Set(arcs.flatMap(([, entry]) => entry.flags ?? [])), worldFlags: new Set(worldFlags), protagonistTags: new Set(),
+    arcsComplete: new Set(arcs.filter(([, entry]) => entry.complete).map(([id]) => id)),
+    chaptersWon: new Set(arcs.flatMap(([, entry]) => Object.entries(entry.chapters ?? {}).filter(([, chapter]) => chapter.won).map(([id]) => id))),
+    lapsDone: 0, storyStopsSeen: 0, storyStopsTotal: 0, level: 0, hp: 0, maxHp: 0, receipts: 0, objectiveDone: false,
+  };
+}
+
+/**
+ * The Saga's arcs in order, as the spine and the arc screen show them: whether each is open (its `opensAfter` holds) and
+ * complete, and its chapters: won, playable (written, with a board) and open (playable, and the chapter before it won).
+ */
+export function sagaSpine(pkg, saga) {
+  const facts = sagaFacts(saga);
+  return (pkg.meta.saga?.arcs ?? [...pkg.arcs.keys()]).map((id) => pkg.arcs.get(id)).filter(Boolean).map((arc) => {
+    const arcSave = saga.arcs[arc.id];
+    const open = conditionMet(arc.opensAfter, facts);
+    let previousWon = true;
+    const chapters = arc.chapters.map((id) => {
+      const won = Boolean(arcSave?.chapters?.[id]?.won);
+      const playable = Boolean(pkg.chapters.get(id)?.board);
+      const entry = { id, won, playable, open: open && playable && (won || previousWon) };
+      previousWon = won;
+      return entry;
+    });
+    return { id: arc.id, open, complete: Boolean(arcSave?.complete), won: chapters.filter((chapter) => chapter.won).length, chapters };
+  });
+}
+
+/**
+ * Where a complete arc hands the player next: the first `next` entry whose `when` holds and whose arc is open, with the
+ * chapter it starts on (the entry's `chapterId`, or the arc's first playable chapter), the tease, and the perspective
+ * switch (`scene`, played before that chapter's first roll, and the `stamp` it is filed under). Null when none is open.
+ */
+export function arcHandoff(pkg, saga, arcId) {
+  const facts = sagaFacts(saga);
+  for (const next of pkg.arcs.get(arcId)?.next ?? []) {
+    const to = pkg.arcs.get(next.arcId);
+    if (!to || !conditionMet(next.when, facts) || !conditionMet(to.opensAfter, facts)) continue;
+    const chapterId = next.chapterId ?? to.chapters.find((id) => pkg.chapters.get(id)?.board);
+    if (!chapterId) continue;
+    return { arcId: to.id, chapterId, protagonistId: to.protagonistId, title: to.title, tease: next.tease ?? to.tease ?? null, scene: next.scene ?? null, stamp: next.stamp ?? null };
+  }
+  return null;
+}
+
+/**
+ * Takes the hand-off a complete arc offers (S14, SM2-097, SM2-218): files its stamp once on the Saga and returns the run
+ * to start (the next lead's arc and chapter) with the perspective-switch scene as the run's intro. Null when the arc
+ * hands off to nothing yet.
+ */
+export function takeHandoff(pkg, saga, arcId) {
+  const handoff = arcHandoff(pkg, saga, arcId);
+  if (!handoff) return null;
+  const filed = (saga.stamps ?? []).some((entry) => entry.chapterId === handoff.chapterId && entry.stamp === handoff.stamp);
+  const stamps = handoff.stamp && !filed ? [...(saga.stamps ?? []), { stamp: handoff.stamp, arcId: handoff.arcId, chapterId: handoff.chapterId, from: arcId }] : saga.stamps ?? [];
+  return { saga: { ...saga, stamps }, handoff, introScene: handoff.scene };
+}
+
+/** The stamp a chapter was opened with by a hand-off (`Crossed Paths`), or null. */
+export const chapterStamp = (saga, chapterId) => (saga.stamps ?? []).find((entry) => entry.chapterId === chapterId)?.stamp ?? null;
+
+/**
+ * What a won chapter offers to carry into the arc's next chapter (§6.3): up to the arc's `keepsake.offer` of the run's
+ * Desk Items, one of which becomes the Keepsake, and as many of the cards the run added, one of which is kept.
+ */
+export function keepsakeOffer(arc, { deskItems = [], cardsAdded = [] } = {}) {
+  const count = arc.keepsake?.offer ?? 0;
+  const latest = (list) => (count ? [...new Set(list)].slice(-count) : []);
+  return { deskItems: latest(deskItems), cards: latest(cardsAdded) };
+}
+
+/** The player's pick from the last won chapter's offer: the Keepsake and the card the arc's next chapter starts with. */
+export function chooseKeepsake(saga, arcId, { keepsake = null, card = null }) {
+  const arcSave = saga.arcs[arcId];
+  const offer = arcSave?.offer;
+  if (!offer) return saga;
+  const next = structuredClone(saga);
+  next.arcs[arcId].keepsake = offer.deskItems.includes(keepsake) ? keepsake : null;
+  next.arcs[arcId].card = offer.cards.includes(card) ? card : null;
+  return next;
+}
+
+/**
+ * A package that replaced or renamed chapters (§2.9, SM2-244): the Saga's arc and chapter keys and its run are moved to
+ * the new ids in the package's `renamed` map ({ oldId: newId }). Grants are keyed by canon, so nothing pays twice.
+ */
+export function applyRenames(pkg, saga) {
+  const renamed = pkg.meta.renamed ?? {};
+  if (!Object.keys(renamed).length) return saga;
+  const to = (id) => renamed[id] ?? id;
+  const next = structuredClone(saga);
+  next.arcs = Object.fromEntries(Object.entries(next.arcs).map(([arcId, entry]) => [to(arcId), { ...entry, chapters: Object.fromEntries(Object.entries(entry.chapters ?? {}).map(([id, chapter]) => [to(id), chapter])) }]));
+  if (next.run) next.run = { ...next.run, arcId: to(next.run.arcId), chapterId: to(next.run.chapterId) };
+  return next;
+}
+
+/**
+ * A run the package no longer fits (its chapter is gone, or its action log no longer replays after a package change,
+ * SM2-252) is closed with a "Case reassigned" receipt. Grants already made are kept; the chapter can be started again.
+ */
+export function reassignRun(saga) {
+  if (!saga.run) return saga;
+  const { arcId, chapterId, seed } = saga.run;
+  return { ...saga, run: null, receipts: [...saga.receipts, { kind: "case-reassigned", arcId, chapterId, seed }].slice(-RECEIPTS_KEPT) };
 }

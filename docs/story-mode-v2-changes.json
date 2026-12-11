@@ -218,7 +218,9 @@
       "scorecard": [
         5,
         8
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "The odds and Quick-file run in app/saga-odds.worker.ts; the measure:story timing row is added with the M2b audit."
     },
     {
       "id": "SM2-014",
@@ -575,7 +577,8 @@
       "scorecard": [
         3,
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-037",
@@ -669,7 +672,8 @@
       "scorecard": [
         2,
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-043",
@@ -730,7 +734,9 @@
       "scorecard": [
         2,
         4
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "Every kind has its glyph and landing rule; tapping a space shows a ticker line, the per-space sheet comes in M2b."
     },
     {
       "id": "SM2-047",
@@ -838,7 +844,8 @@
       "scorecard": [
         7,
         2
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-054",
@@ -885,7 +892,8 @@
       "scorecard": [
         2,
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-057",
@@ -901,7 +909,8 @@
       "scorecard": [
         2,
         3
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-058",
@@ -979,7 +988,8 @@
       "verify": "npm run audit:story",
       "scorecard": [
         3
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-063",
@@ -1010,7 +1020,8 @@
       "scorecard": [
         7,
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-065",
@@ -1041,7 +1052,8 @@
       "verify": "npm run story:check",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-067",
@@ -1103,7 +1115,8 @@
       "scorecard": [
         7,
         1
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-071",
@@ -1135,7 +1148,8 @@
       "scorecard": [
         3,
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-073",
@@ -1151,7 +1165,8 @@
       "scorecard": [
         3,
         9
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-074",
@@ -1321,7 +1336,8 @@
       "verify": "tests/saga-launch.test.mjs",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-085",
@@ -1381,7 +1397,8 @@
       "verify": "tests/story-economy.test.mjs (Receipts never negative; shop re-entry)",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-089",
@@ -1396,7 +1413,8 @@
       "verify": "tests/story-economy.test.mjs (elite reward)",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-090",
@@ -1442,7 +1460,8 @@
       "verify": "npm run story:check (arc chapter count 4-6 is an error otherwise); tests/story-package-check.test.mjs",
       "scorecard": [
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-093",
@@ -1504,7 +1523,8 @@
       "scorecard": [
         1,
         3
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-097",
@@ -1520,7 +1540,8 @@
       "scorecard": [
         1,
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-098",
@@ -1684,7 +1705,8 @@
       "verify": "tests/saga-package-check.test.mjs",
       "scorecard": [
         3
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-109",
@@ -1744,7 +1766,8 @@
       "verify": "tests/saga-assets.test.mjs",
       "scorecard": [
         10
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-113",
@@ -1757,7 +1780,9 @@
       "target": "0",
       "milestone": "M2a",
       "verify": "npm run story:check",
-      "scorecard": []
+      "scorecard": [],
+      "status": "partial",
+      "statusNote": "Missing art files are warnings; pose names in scripts are not yet checked against the sprite packs."
     },
     {
       "id": "SM2-114",
@@ -1930,7 +1955,8 @@
       "verify": "tests/story-docket-ui.test.mjs (every v1 Pending kind renders a face)",
       "scorecard": [
         4
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-125",
@@ -1964,7 +1990,8 @@
         2,
         4,
         10
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-127",
@@ -1979,7 +2006,9 @@
       "verify": "tests/story-docket-ui.test.mjs (prize strip)",
       "scorecard": [
         4
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "The prize strip prints XP, Receipts, the size of each pick and the boss's Gold Stars; naming the card pool and the Desk Item waits for card faces (M2b)."
     },
     {
       "id": "SM2-128",
@@ -1995,7 +2024,8 @@
       "scorecard": [
         4,
         5
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-129",
@@ -2043,7 +2073,8 @@
       "scorecard": [
         5,
         8
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-132",
@@ -2058,7 +2089,9 @@
       "verify": "npm run audit:story: Ringside status strip, phone and desktop",
       "scorecard": [
         5
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "Watch plays the Corporate Ladder's bout reel; its six-fact status strip is not built yet."
     },
     {
       "id": "SM2-133",
@@ -2119,7 +2152,9 @@
       "scorecard": [
         4,
         5
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "Measured on the phone profile in the M2b audit; desktop: about 1 s for 8 seeds, cached after."
     },
     {
       "id": "SM2-137",
@@ -2277,7 +2312,9 @@
       "scorecard": [
         5,
         12
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "A won chapter files its Living Dojo chapter once however it was won; the first-completion foil is not wired to Story Mode v2 yet."
     },
     {
       "id": "SM2-147",
@@ -2323,7 +2360,8 @@
       "verify": "tests/saga-grants.test.mjs",
       "scorecard": [
         1
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-150",
@@ -2338,7 +2376,8 @@
       "verify": "tests/saga-grants.test.mjs",
       "scorecard": [
         1
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-151",
@@ -2351,7 +2390,8 @@
       "target": "0",
       "milestone": "M2a",
       "verify": "tests/saga-grants.test.mjs",
-      "scorecard": []
+      "scorecard": [],
+      "status": "delivered"
     },
     {
       "id": "SM2-152",
@@ -2367,7 +2407,8 @@
       "scorecard": [
         1,
         3
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-153",
@@ -2399,7 +2440,8 @@
       "scorecard": [
         1,
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-155",
@@ -2414,7 +2456,8 @@
       "verify": "tests/saga-chapter-run.test.mjs",
       "scorecard": [
         1
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-156",
@@ -2536,7 +2579,9 @@
       "verify": "npm run audit:story: offer face text fits at 390 × 664 and 1440 × 900",
       "scorecard": [
         6
-      ]
+      ],
+      "status": "open",
+      "statusNote": "Offers show card names; full faces one per page come with the card face work (M2b)."
     },
     {
       "id": "SM2-164",
@@ -2551,7 +2596,9 @@
       "verify": "tests/story-docket-ui.test.mjs (tap opens the inspector; Take is a separate button)",
       "scorecard": [
         6
-      ]
+      ],
+      "status": "open",
+      "statusNote": "Waits for the card inspector in offers (M2b)."
     },
     {
       "id": "SM2-165",
@@ -2567,7 +2614,9 @@
       "scorecard": [
         4,
         6
-      ]
+      ],
+      "status": "open",
+      "statusNote": "The bout card does not list the opponent's deck yet."
     },
     {
       "id": "SM2-166",
@@ -2583,7 +2632,9 @@
       "scorecard": [
         3,
         6
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "The arc screen shows the lead's sprite, the Story loan and what is carried in; the card face, ability and starter deck are not shown yet."
     },
     {
       "id": "SM2-167",
@@ -3061,7 +3112,9 @@
       "target": "4 (mid-run, M2 and M3 v1 shapes, finale kit)",
       "milestone": "M2a",
       "verify": "tests/saga-migration.test.mjs (v1 mid-run, v1 finished, finale kit, empty, corrupt; archive union-merge)",
-      "scorecard": []
+      "scorecard": [],
+      "status": "partial",
+      "statusNote": "Chapters won (by Living Dojo node), read scenes and the archive carry over on load; v1 acts beyond the package are not shelved yet (no campaign list is passed)."
     },
     {
       "id": "SM2-198",
@@ -3074,7 +3127,8 @@
       "target": "0",
       "milestone": "M2a",
       "verify": "tests/story-mode-migration.test.mjs (old tab spun in between; shop re-entry)",
-      "scorecard": []
+      "scorecard": [],
+      "status": "delivered"
     },
     {
       "id": "SM2-199",
@@ -3162,7 +3216,8 @@
       "verify": "tests/story-live-bout.test.mjs (reload at any beat)",
       "scorecard": [
         5
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-205",
@@ -3175,7 +3230,8 @@
       "target": "keyed on the finished-bouts note, across tabs and reloads",
       "milestone": "M2a",
       "verify": "tests/story-file-bout.test.mjs (two tabs file once)",
-      "scorecard": []
+      "scorecard": [],
+      "status": "delivered"
     },
     {
       "id": "SM2-206",
@@ -3244,7 +3300,9 @@
       "target": "Second Printing (decision 225, O-12)",
       "milestone": "M2a",
       "verify": "tests/story-mode-run.test.mjs (runEdition after the switch)",
-      "scorecard": []
+      "scorecard": [],
+      "status": "open",
+      "statusNote": "The edition policy still deals Story Mode chapters in the First Printing (content/edition-policy.json); switching is the owner's call."
     },
     {
       "id": "SM2-211",
@@ -3259,7 +3317,8 @@
       "verify": "tests/edition-policy.test.mjs",
       "scorecard": [
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-212",
@@ -3349,7 +3408,8 @@
       "verify": "npm run story:check (boss required per chapter)",
       "scorecard": [
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-218",
@@ -3365,7 +3425,8 @@
       "scorecard": [
         1,
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-219",
@@ -3427,7 +3488,8 @@
       "scorecard": [
         2,
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-223",
@@ -3459,7 +3521,8 @@
       "scorecard": [
         2,
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-225",
@@ -3566,7 +3629,8 @@
       "verify": "npm run story:check (event effect report)",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-232",
@@ -3581,7 +3645,8 @@
       "verify": "npm run story:check (delivery share warning)",
       "scorecard": [
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-233",
@@ -3612,7 +3677,8 @@
       "verify": "tests/story-engine-events.test.mjs (bout position fields)",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-235",
@@ -3628,7 +3694,8 @@
       "scorecard": [
         7,
         3
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-236",
@@ -3643,7 +3710,8 @@
       "verify": "npm run story:check -- --sim 200 (win rate per lap)",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-237",
@@ -3674,7 +3742,8 @@
       "scorecard": [
         5,
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-239",
@@ -3689,7 +3758,8 @@
       "verify": "npm run story:check; tests/story-package-check.test.mjs",
       "scorecard": [
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-240",
@@ -3704,7 +3774,8 @@
       "verify": "npm run story:check (unknown speaker suggests the closest name)",
       "scorecard": [
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-241",
@@ -3750,7 +3821,9 @@
       "scorecard": [
         10,
         12
-      ]
+      ],
+      "status": "partial",
+      "statusNote": "The 140-character limit is an error in story:check; automatic continuation beats are not generated yet."
     },
     {
       "id": "SM2-244",
@@ -3765,7 +3838,8 @@
       "verify": "tests/saga-grants.test.mjs (package swap and rename)",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-245",
@@ -3841,7 +3915,8 @@
       "verify": "tests/saga-migration.test.mjs (old tab writes absorbed)",
       "scorecard": [
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-250",
@@ -3871,7 +3946,8 @@
       "verify": "tests/saga-migration.test.mjs (seenScenes mapping)",
       "scorecard": [
         12
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-252",
@@ -3886,7 +3962,8 @@
       "verify": "tests/saga-migration.test.mjs (package version bump)",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-253",
@@ -3901,7 +3978,8 @@
       "verify": "tests/save-export.test.mjs (round-trip)",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-254",
@@ -3916,7 +3994,8 @@
       "verify": "tests/saga-store.test.mjs (two writers)",
       "scorecard": [
         7
-      ]
+      ],
+      "status": "delivered"
     },
     {
       "id": "SM2-255",
