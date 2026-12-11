@@ -7,6 +7,7 @@ import { boardFor, completedOn } from "./job-board";
 import { attemptsLeft, readReview, REVIEW, reviewFor } from "./quarterly-review";
 import { serializeRoute, type SiteRoute, type StoryActId } from "./routing";
 import { storyModeStatus } from "./story-mode-status";
+import { LockSeal, useModeAccess } from "./mode-gate";
 import mailroomArt from "./assets/locations/backdrops/pneumatic-records-transfer-room.webp";
 import officeArt from "./assets/locations/backdrops/office-cubicle-maze.webp";
 import storyArt from "./assets/locations/backdrops/corporate-conference-room.webp";
@@ -87,27 +88,31 @@ function Today({ storyUrl, storyFighterId }: { storyUrl: string; storyFighterId:
   const board = boardFor();
   const done = completedOn();
   const open = board.filter((contract) => !done.has(contract.id));
+  // A locked mode keeps its card as a teaser: the caption says when it opens, and the card opens its gate.
+  const access = useModeAccess();
+  const sealed = (page: string, caption: string) => { const lock = access.forPage(page); return lock && !lock.open ? <>Unlocks at Level {lock.level}<LockSeal access={lock} compact /></> : caption; };
+  const lockedClass = (page: string) => (access.forPage(page)?.open === false ? " is-mode-locked" : "");
 
   return <section className="mobile-dojo-today" aria-labelledby="mobile-dojo-today-title">
     <h2 id="mobile-dojo-today-title">Today</h2>
     <div className="mobile-dojo-today-grid">
-      <a className="mobile-dojo-today-card" href={serializeRoute({ page: "daily" })}>
+      <a className={`mobile-dojo-today-card${lockedClass("daily")}`} href={serializeRoute({ page: "daily" })}>
         <div className="mobile-dojo-today-art mobile-dojo-today-art--duel" aria-hidden="true">
           <FighterArt fighterId={bout.fighterId} /><b>VS</b><FighterArt fighterId={bout.opponentId} />
         </div>
-        <span className="mobile-dojo-today-caption"><strong>Daily Bout</strong><small>{daily.results[bout.day] ? "Filed today" : `Bout #${bout.number}`}</small></span>
+        <span className="mobile-dojo-today-caption"><strong>Daily Bout</strong><small>{sealed("daily", daily.results[bout.day] ? "Filed today" : `Bout #${bout.number}`)}</small></span>
       </a>
-      <a className="mobile-dojo-today-card" href={serializeRoute({ page: "review" })}>
+      <a className={`mobile-dojo-today-card${lockedClass("review")}`} href={serializeRoute({ page: "review" })}>
         <div className="mobile-dojo-today-art mobile-dojo-today-art--review" aria-hidden="true"><FighterArt fighterId={bossId} /></div>
-        <span className="mobile-dojo-today-caption"><strong>{REVIEW.title}</strong><small>{left ? `${left} ${left === 1 ? "attempt" : "attempts"} left` : "Back tomorrow"}</small></span>
+        <span className="mobile-dojo-today-caption"><strong>{REVIEW.title}</strong><small>{sealed("review", left ? `${left} ${left === 1 ? "attempt" : "attempts"} left` : "Back tomorrow")}</small></span>
       </a>
       <a className="mobile-dojo-today-card" href={storyUrl}>
         <div className="mobile-dojo-today-art mobile-dojo-today-art--story" aria-hidden="true"><img className="mobile-dojo-today-venue" src={storyArt} alt="" loading="lazy" decoding="async" /><FighterArt fighterId={storyFighterId} /></div>
         <span className="mobile-dojo-today-caption"><strong>Story Mode</strong><small>{storyCaption()}</small></span>
       </a>
-      <a className="mobile-dojo-today-card" href={serializeRoute({ page: "jobs" })}>
+      <a className={`mobile-dojo-today-card${lockedClass("jobs")}`} href={serializeRoute({ page: "jobs" })}>
         <div className="mobile-dojo-today-art mobile-dojo-today-art--jobs" aria-hidden="true"><FighterArt fighterId={(open[0] ?? board[0])?.client ?? bout.opponentId} /></div>
-        <span className="mobile-dojo-today-caption"><strong>Job Board</strong><small>{open.length ? `${open.length} of ${board.length} open` : "All done today"}</small></span>
+        <span className="mobile-dojo-today-caption"><strong>Job Board</strong><small>{sealed("jobs", open.length ? `${open.length} of ${board.length} open` : "All done today")}</small></span>
       </a>
     </div>
   </section>;
@@ -115,6 +120,8 @@ function Today({ storyUrl, storyFighterId }: { storyUrl: string; storyFighterId:
 
 export function MobileDojoHome({ hero }: { hero: HomeHero }) {
   const lead = homeLead(hero);
+  const access = useModeAccess();
+  const seal = (page: string) => <LockSeal access={access.forPage(page)} compact />;
   const storyUrl = serializeRoute(storyDestination(hero));
   return <section className="mobile-dojo-home shell" aria-label="Dojo home">
     <section className="mobile-dojo-feature" aria-labelledby="mobile-dojo-title">
@@ -134,10 +141,10 @@ export function MobileDojoHome({ hero }: { hero: HomeHero }) {
 
     {/* Story Mode and the Job Board live in Today now; a lone last link spans the row (no orphan). */}
     <nav className="mobile-dojo-files" aria-label="More ways to play">
-      <a href={serializeRoute({ page: "cases" })}>Case Files <span aria-hidden="true">→</span></a>
+      <a href={serializeRoute({ page: "cases" })}>Case Files {seal("cases")}<span aria-hidden="true">→</span></a>
       {lead.route.page !== "playtest" && <a href={serializeRoute({ page: "playtest" })}>Quick Duel <span aria-hidden="true">→</span></a>}
       {lead.route.page !== "fieldtest" && <a href={serializeRoute({ page: "fieldtest" })}>Corporate Ladder <span aria-hidden="true">→</span></a>}
-      <a href={serializeRoute({ page: "duel" })}>Fight a Friend <span aria-hidden="true">→</span></a>
+      <a href={serializeRoute({ page: "duel" })}>Fight a Friend {seal("duel")}<span aria-hidden="true">→</span></a>
     </nav>
   </section>;
 }

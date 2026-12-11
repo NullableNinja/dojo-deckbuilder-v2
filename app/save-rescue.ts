@@ -4,7 +4,7 @@
 // brings them back: the career is merged (nothing is lost either way) and other records are copied only where this
 // device has nothing under the new name. Never automatic: on the shared github.io origin a bare name could belong to
 // an older copy of the game, so the player sees what was found first. Nothing old is deleted.
-import { CAREER_KEY, economy, parseStoredRecord, type CareerState } from "./career.ts";
+import { CAREER_KEY, careerLevel, parseStoredRecord, type CareerState } from "./career.ts";
 import { isSynced, recordName, SAVE_RECORDS } from "./save-manifest.ts";
 import { saveKey, type StorageBackend } from "./save-store.ts";
 
@@ -23,7 +23,7 @@ export function findLegacySave(storage: Pick<StorageBackend, "getItem">): Rescue
   const career = parseStoredRecord(storage.getItem(CAREER));
   // Without a career, only offer when the old records hold something this device lacks.
   if (!career && records.every((name) => storage.getItem(saveKey(name)) !== null)) return null;
-  return { career, level: career ? economy.levelFor(career.merit) : null, merit: career?.merit ?? null, wins: career?.stats.wins ?? null, records };
+  return { career, level: career ? careerLevel(career) : null, merit: career?.merit ?? null, wins: career?.stats.wins ?? null, records };
 }
 
 /**

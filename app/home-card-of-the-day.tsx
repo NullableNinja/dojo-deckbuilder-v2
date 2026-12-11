@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CardFace, type FaceCard } from "./card-face";
 import { DailyClaim } from "./daily-claim";
+import { LockSeal, useModeAccess } from "./mode-gate";
 import { dayNumber, pickBySeed } from "./daily-card";
 import { navigate } from "./routing";
 import { saveKey, saveStorage } from "./save-store.ts";
@@ -66,6 +67,7 @@ function useNearScreen<T extends Element>() {
 
 export function HomeCardOfTheDay({ onBrowse }: { onBrowse: () => void }) {
   const [ref, near] = useNearScreen<HTMLElement>();
+  const library = useModeAccess().forMode("card-library");
   const { cards, failed, retry } = useSecondPrintingCards(near);
   const [today] = useState(dayNumber);
   const [cached] = useState(() => readCachedCard(today));
@@ -94,7 +96,7 @@ export function HomeCardOfTheDay({ onBrowse }: { onBrowse: () => void }) {
       <div className="cotd-actions">
         {failed ? <button type="button" className="button primary" onClick={retry}>Try again <span aria-hidden="true">↻</span></button>
           : <button type="button" className="button primary" disabled={!cards?.length} onClick={() => setSeed((current) => current + 1)}>Draw another <span aria-hidden="true">↻</span></button>}
-        <button type="button" className="button ghost" onClick={onBrowse}>Browse the Card Library</button>
+        <button type="button" className="button ghost" onClick={onBrowse}>Browse the Card Library<LockSeal access={library} /></button>
       </div>
     </div>
   </section>;

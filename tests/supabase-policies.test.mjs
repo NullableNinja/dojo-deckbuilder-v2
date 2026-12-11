@@ -1,5 +1,7 @@
 // The database protections in docs/supabase-setup.md (step 2): nobody can read or write another player's save with
 // the public key, the save's shape and size are checked, and "Delete my account" only ever deletes the caller.
+// Migration 2 (step 2b, agent profiles): signed-in players read every handle, only the owner writes theirs, handles
+// stay unique, refused names never land, no e-mail anywhere, and the profile leaves with the account.
 //
 // The static checks always run. The live checks run the setup SQL against a throwaway Postgres made to look like
 // Supabase (API roles, auth.users, auth.uid(), auth.jwt(); automatic grants on and off) and attack it, when
@@ -15,6 +17,7 @@ import { readFileSync } from "node:fs";
 const doc = readFileSync(new URL("../docs/supabase-setup.md", import.meta.url), "utf8");
 const SQL = doc.match(/```sql\n([\s\S]*?)```/)[1];
 const statements = (pattern) => SQL.split(";").filter((statement) => pattern.test(statement));
+const PROFILE_SQL = doc.match(/```sql\n(-- Migration 2 \(agent profiles\)[\s\S]*?)```/)[1];
 
 test("the save table denies by default: row-level security on and forced, nothing for signed-out visitors", () => {
   assert.match(SQL, /alter table public\.player_saves enable row level security;/);
@@ -49,6 +52,24 @@ test("the write check covers owner, anonymous sign-ins, size, shape, rate and re
   assert.match(SQL, /before insert or update on public\.player_saves/);
 });
 
+test("agent profiles: deny by default, everyone signed in reads, only the owner writes, no e-mail, no direct delete", () => {
+  assert.match(PROFILE_SQL, /user_id\s+uuid primary key references auth\.users \(id\) on delete cascade/, "keyed by the sign-in id");
+  assert.match(PROFILE_SQL, /unique \(name_key, discriminator\)/);
+  assert.match(PROFILE_SQL, /alter table public\.agent_profiles enable row level security;/);
+  assert.match(PROFILE_SQL, /alter table public\.agent_profiles force row level security;/);
+  assert.match(PROFILE_SQL, /revoke all on table public\.agent_profiles from public, anon, authenticated;/);
+  assert.doesNotMatch(PROFILE_SQL, /email/i, "no e-mail column or lookup");
+  const grants = PROFILE_SQL.split(";").filter((statement) => /^\s*grant\b/.test(statement));
+  assert.ok(grants.every((grant) => !/\banon\b/.test(grant) && !/\bdelete\b/i.test(grant)), "nothing for anon, no delete");
+  assert.match(PROFILE_SQL, /grant update \(display_name, discriminator, avatar, board_token\) on table public\.agent_profiles to authenticated;/, "owner and times are not writable");
+  const policies = PROFILE_SQL.match(/create policy[\s\S]*?;/g);
+  assert.equal(policies.length, 3);
+  for (const policy of policies.filter((entry) => !/for select/.test(entry))) assert.match(policy, /\(select auth\.uid\(\)\) = user_id/, policy);
+  assert.match(policies.find((entry) => /for select/.test(entry)), /is_anonymous/, "anonymous sign-ins read nothing");
+  for (const fn of PROFILE_SQL.match(/create or replace function[\s\S]*?\$\$;/g)) assert.match(fn, /set search_path = ''/);
+  assert.match(PROFILE_SQL, /revoke all on function public\.check_agent_profile\(\) from public, anon, authenticated;/);
+});
+
 // ---------- Live: the SQL against a Supabase-like Postgres ----------
 
 const target = process.env.PAPER_FU_TEST_POSTGRES;
@@ -73,7 +94,7 @@ function as(role, claims, sql) {
 }
 const player = (sub, sql) => as("authenticated", { sub }, sql);
 /** As the database owner, with triggers off: put a row's last write in the past so the next one is not rate limited. */
-const age = () => psql("set session_replication_role = replica; update public.player_saves set updated_at = now() - interval '1 minute';");
+const age = () => psql("set session_replication_role = replica; update public.player_saves set updated_at = now() - interval '1 minute'; update public.agent_profiles set updated_at = now() - interval '1 minute';");
 
 /**
  * A scratch database made to look like Supabase. `autoGrant`: new tables and functions are granted to the API roles
@@ -107,7 +128,10 @@ for (const scenario of SCENARIOS) test(`live (${scenario.name}): the setup SQL h
   t.after(reset);
   assert.equal(psql(`create database ${DB}`, { database: "postgres" }).error, null);
   assert.equal(psql(emulation(scenario)).error, null);
-  for (let run = 0; run < 2; run += 1) assert.equal(psql(SQL, { user: "policy_owner" }).error, null, `setup run ${run + 1} (it must be safe to run again)`);
+  for (let run = 0; run < 2; run += 1) {
+    assert.equal(psql(SQL, { user: "policy_owner" }).error, null, `setup run ${run + 1} (it must be safe to run again)`);
+    assert.equal(psql(PROFILE_SQL, { user: "policy_owner" }).error, null, `migration 2 run ${run + 1} (it must be safe to run again)`);
+  }
 
   await t.test("players create their own rows", () => {
     assert.equal(player(A, `insert into public.player_saves (user_id, save) values ('${A}', ${quote(GOOD)}) returning revision`).out, "1");
@@ -160,8 +184,44 @@ for (const scenario of SCENARIOS) test(`live (${scenario.name}): the setup SQL h
     assert.match(as("authenticated", { sub: GHOST, is_anonymous: true }, `insert into public.player_saves (user_id, save) values ('${GHOST}', ${quote(GOOD)})`).error, /paper_fu_save_not_yours/);
   });
 
+  const profile = (sub, name, number) => player(sub, `insert into public.agent_profiles (user_id, display_name, discriminator, avatar) values ('${sub}', ${quote(name)}, ${number}, 'ink-fist') returning discriminator`);
+  const rename = (sub, name) => { age(); return player(sub, `update public.agent_profiles set display_name = ${quote(name)} where user_id = '${sub}' returning display_name`); };
+
+  await t.test("agent profiles: one per player, handles unique in any letter case, readable by every signed-in player", () => {
+    assert.equal(profile(A, "Laminated Tiger", 4821).out, "4821");
+    const second = profile(B, "laminated tiger", 4821);
+    assert.equal(second.error, null);
+    assert.notEqual(second.out, "4821", "a taken handle is given a free number");
+    assert.ok(Number(second.out) >= 1 && Number(second.out) <= 9999 && ![69, 420, 1488, 6969, 8008].includes(Number(second.out)));
+    assert.equal(player(B, `select display_name || '#' || discriminator from public.agent_profiles where user_id = '${A}'`).out, "Laminated Tiger#4821", "friend search reads other handles");
+    assert.match(profile(A, "Second Profile", 1).error ?? "", /duplicate key|agent_profiles_pkey/, "one profile per sign-in");
+  });
+
+  await t.test("agent profiles: only the owner writes; the public key and anonymous sign-ins read nothing; no e-mail reachable", () => {
+    assert.match(as("anon", null, "select display_name from public.agent_profiles").error ?? "", /permission denied/);
+    assert.equal(as("authenticated", { sub: GHOST, is_anonymous: true }, "select count(*) from public.agent_profiles").out, "0");
+    assert.match(as("authenticated", { sub: GHOST, is_anonymous: true }, `insert into public.agent_profiles (user_id, display_name, discriminator) values ('${GHOST}', 'Ghost Agent', 7)`).error ?? "", /paper_fu_profile_not_yours/);
+    assert.match(player(A, `insert into public.agent_profiles (user_id, display_name, discriminator) values ('${GHOST}', 'Impostor Tiger', 7)`).error ?? "", /paper_fu_profile_not_yours|row-level security/);
+    age();
+    assert.equal(player(A, `update public.agent_profiles set display_name = 'Hijacked Name' where user_id = '${B}' returning 1`).out, "", "another player's profile is out of reach");
+    assert.match(player(A, `update public.agent_profiles set user_id = '${B}' where user_id = '${A}'`).error ?? "", /permission denied/);
+    assert.match(player(A, "update public.agent_profiles set created_at = '2000-01-01'").error ?? "", /permission denied/);
+    assert.match(player(A, `delete from public.agent_profiles where user_id = '${A}'`).error ?? "", /permission denied/);
+    assert.match(player(A, "select email from auth.users").error ?? "", /permission denied/);
+    assert.equal(psql("select count(*) from information_schema.columns where table_name = 'agent_profiles' and column_name ilike '%mail%'").out, "0");
+  });
+
+  await t.test("agent profiles: refused names never land, accents are welcome, one change every 5 seconds", () => {
+    for (const name of ["Super Admin", "Tiger 1488", "Fuck Ninja", "Ninja--Tiger", "<b>Tiger</b>", "Ti", "Paper-Fu Agent", "Moderator"]) {
+      assert.match(rename(A, name).error ?? "", /paper_fu_name_refused|agent_profiles_shape/, name);
+    }
+    assert.equal(rename(A, "José Núñez").out, "José Núñez");
+    assert.match(player(A, "update public.agent_profiles set display_name = 'Stapled Lotus'").error ?? "", /paper_fu_profile_rate_limited/);
+  });
+
   await t.test("delete_my_account deletes the caller's save and sign-in, and nobody else's", () => {
     assert.equal(player(A, "select public.delete_my_account()").error, null);
+    assert.equal(psql("select string_agg(user_id::text, ',') from public.agent_profiles").out, B, "the profile leaves with the account");
     assert.equal(psql("select string_agg(user_id::text, ',') from public.player_saves").out, B);
     assert.equal(psql(`select count(*) from auth.users where id = '${A}'`).out, "0");
     assert.equal(psql(`select count(*) from auth.users where id = '${B}'`).out, "1");
