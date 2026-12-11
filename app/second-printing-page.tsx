@@ -21,14 +21,15 @@ import { hasTwoPrices, priceLine } from "./durability";
 import { PriceExplainer, WearGlyph } from "./durability-parts";
 import "./second-printing-page.css";
 
-type ProofCard = FaceCard & { cardType?: string; subtype?: string; timing?: string | null; stats?: Record<string, string | number>; decision?: string | null; weakness?: string | null; ruling?: string | null; example?: string | null; reminder?: string | null; archetypes?: string[]; triggerLabel?: string | null; limitLabel?: string | null };
+type ProofCard = FaceCard & { rarity?: string | null; cardType?: string; subtype?: string; timing?: string | null; stats?: Record<string, string | number>; decision?: string | null; weakness?: string | null; ruling?: string | null; example?: string | null; reminder?: string | null; archetypes?: string[]; triggerLabel?: string | null; limitLabel?: string | null };
 type Program = Record<string, unknown> & { trigger?: string; action?: string };
 /** The Dojo Binder, shared with the First Printing tab; Second Printing cards are saved under `SP:<id>`. */
 export type Binder = { savedIds: Set<string>; toggle: (key: string) => void };
 // The same dossier as the First Printing (app/card-inspector.tsx), loaded when a card is opened.
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
 
-const FAMILIES: [string, string][] = [["all", "All"], ["attack", "Attacks"], ["defense", "Defenses"], ["kata", "Katas"], ["consumable", "Consumables"], ["weapon", "Weapons"], ["armor", "Armor"], ["gear", "Gear"], ["reaction", "Reactions"], ["combo", "Combos"], ["location", "Locations"], ["boss", "Bosses"]];
+const STARTER_FILTER = "starter";
+const FAMILIES: [string, string][] = [["all", "All"], [STARTER_FILTER, "Starter deck"], ["attack", "Attacks"], ["defense", "Defenses"], ["kata", "Katas"], ["consumable", "Consumables"], ["weapon", "Weapons"], ["armor", "Armor"], ["gear", "Gear"], ["reaction", "Reactions"], ["combo", "Combos"], ["location", "Locations"], ["boss", "Bosses"]];
 const PAGE = 24;
 
 function useProofs() {
@@ -121,6 +122,8 @@ function CardStylePicker({ stampKey }: { stampKey: string }) {
 }
 
 const KEY = (catalogId: string) => `SP:${catalogId}`;
+/** A card of the fixed starter deck: issued to every player on day one, never found in a pack (its printed rarity). */
+const isStarterCard = (card: { rarity?: string | null }) => card.rarity === "Starter";
 const PACK_REFUSAL: Record<string, string> = { "no-ticket": "No Booster Ticket to spend. Finish matches to earn one.", locked: "This series opens at a later Clearance Level.", complete: "You already hold every card in this series.", "no-career": "Start a Dojo Record to collect cards." };
 
 /** The Second Printing booster series and your progress in each (career only). */
@@ -155,7 +158,10 @@ export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { 
   const cards = useProofs();
   const running = useRunning();
   const career = useCareer();
-  const owned = useMemo(() => (career.state ? economy.ownedCards(career.state) : null), [career.state]);
+  const starterKeys = useMemo(() => cards ? new Set(cards.filter(isStarterCard).map((card) => KEY(card.catalogId))) : null, [cards]);
+  const collection = useMemo(() => (career.state ? economy.ownedCards(career.state) : null), [career.state]);
+  // The starter deck is issued on day one, so a career owns its eleven cards without opening a pack.
+  const owned = useMemo(() => collection ? { has: (key: string) => collection.has(key) || Boolean(starterKeys?.has(key)) } : null, [collection, starterKeys]);
   const foils = useMemo(() => (career.state ? economy.ownedFoils(career.state) : null), [career.state]);
   const byId = useMemo(() => new Map((cards ?? []).map((card) => [card.catalogId, card])), [cards]);
   const seriesOf = useMemo(() => new Map(economy.boosters.filter((pack) => pack.edition === "second-printing").flatMap((pack) => pack.cards.map((entry) => [entry.catalogId, pack.name.replace(" · Second Printing", "")]))), []);
@@ -183,7 +189,7 @@ export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { 
   const runs = (card: ProofCard) => running ? running.has(card.catalogId) : null;
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return (cards ?? []).filter((card) => (family === "all" || familyOf(card.designType) === family) && (!playableOnly || running?.has(card.catalogId)) && (!needle || `${card.name} ${card.rulesText} ${(card.tags ?? []).join(" ")}`.toLowerCase().includes(needle)));
+    return (cards ?? []).filter((card) => (family === "all" || (family === STARTER_FILTER ? isStarterCard(card) : familyOf(card.designType) === family)) && (!playableOnly || running?.has(card.catalogId)) && (!needle || `${card.name} ${card.rulesText} ${(card.tags ?? []).join(" ")}`.toLowerCase().includes(needle)));
   }, [cards, family, query, playableOnly, running]);
   useEffect(() => { setShown(PAGE); }, [family, query, playableOnly]);
   const finished = cards ? cards.filter(hasFinishedArt).length : 0;
@@ -218,7 +224,7 @@ export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { 
     </ul>
     {filtered.length > shown && <div className="sp-more"><button type="button" className="button ghost" onClick={() => setShown(shown + PAGE)}>Show {Math.min(PAGE, filtered.length - shown)} more</button></div>}
     </>}
-    {open && <Dossier card={open} cards={filtered.some((card) => card.catalogId === open.catalogId) ? filtered : cards ?? [open]} runs={runs(open)} series={seriesOf.get(KEY(open.catalogId))}
+    {open && <Dossier card={open} cards={filtered.some((card) => card.catalogId === open.catalogId) ? filtered : cards ?? [open]} runs={runs(open)} series={seriesOf.get(KEY(open.catalogId))} starter={isStarterCard(open)}
       owned={owned ? owned.has(KEY(open.catalogId)) : null} foil={Boolean(foils?.has(KEY(open.catalogId)))} binder={binder} onOpen={setOpen} onClose={() => setOpen(null)} />}
     {ceremony && <PackCeremony source={ceremony.source} cards={ceremonyCards} packNumber={ceremony.number} mode="career" foils={ceremony.foils}
       reprint={reprint}
@@ -234,7 +240,7 @@ export default SecondPrintingPage;
 /** A Second Printing card in the full dossier: its digital face, specs, printed rules, the Technique Breakdown from its
  *  effect program, tags and archetypes, its notes, collecting status and style picker, paging through the list on show,
  *  the Dojo Binder star and its own address (#cards/second-printing/<id>). */
-function Dossier({ card, cards, runs, series, owned, foil, binder, onOpen, onClose }: { card: ProofCard; cards: ProofCard[]; runs: boolean | null; series?: string; owned: boolean | null; foil: boolean; binder?: Binder; onOpen: (card: ProofCard) => void; onClose: () => void }) {
+function Dossier({ card, cards, runs, series, starter, owned, foil, binder, onOpen, onClose }: { card: ProofCard; cards: ProofCard[]; runs: boolean | null; series?: string; starter: boolean; owned: boolean | null; foil: boolean; binder?: Binder; onOpen: (card: ProofCard) => void; onClose: () => void }) {
   const programs = usePrograms(true);
   const [foilPreview, setFoilPreview] = useState(false);
   const at = cards.findIndex((entry) => entry.catalogId === card.catalogId);
@@ -259,7 +265,7 @@ function Dossier({ card, cards, runs, series, owned, foil, binder, onOpen, onClo
     onPrevious={() => previous && onOpen(previous)} onNext={() => next && onOpen(next)}
     onClose={onClose}
     reveal
-    provenance={<div className={`dossier-provenance${owned === false ? " is-sealed" : ""}`}><p><b>{series ? `Found in ${series} packs (Second Printing).` : "Second Printing."}</b> {status}{runs === false ? " Not in play yet." : ""}</p>
+    provenance={<div className={`dossier-provenance${owned === false ? " is-sealed" : ""}`}><p><b>{starter ? "Starter deck (Second Printing): issued to every player on day one." : series ? `Found in ${series} packs (Second Printing).` : "Second Printing."}</b> {status}{runs === false ? " Not in play yet." : ""}</p>
       <button type="button" className="button ghost sp-foil-toggle" aria-pressed={foilPreview} onClick={() => setFoilPreview(!foilPreview)} disabled={foil}>{foil ? "Foil printing on file" : foilPreview ? "Show the plain printing" : "Preview the foil printing"}</button>
       {owned !== null && series && <FoilOrder cardKey={key} name={card.name} />}</div>}
     related={<><PriceExplainer card={card} /><ProofNotes card={card} runs={runs} /><CardStylePicker stampKey={stampKeyOf(card)} /></>}

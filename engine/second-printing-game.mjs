@@ -10,8 +10,8 @@
 //     the table plays the Durability house rule (definition.equipment.durability.enabled); without it, Weapons and
 //     Armor last the whole match.
 //
-// Only cards whose whole program runs are dealt (createSecondPrintingData). Fighters and the starter deck keep their
-// canonical cards and abilities. A Learned Combo whose program runs is an equipped ultimate a player knows (at most
+// Only cards whose whole program runs are dealt (createSecondPrintingData). Fighters keep their canonical cards and
+// abilities; the fixed starter deck deals the rewritten Second Printing starters (an older table keeps the canonical ones). A Learned Combo whose program runs is an equipped ultimate a player knows (at most
 // the rules' known.max), learned in a free draft at each Belt promotion (one sheet) or by a Breakthrough (performing
 // the pattern of a Combo nobody knows may earn a quiet standing offer, at most the rules' perMatch), never offered the
 // same Combo twice in a match, and used once per controller cycle in that player's Yell by paying its printed Momentum from a
@@ -157,12 +157,14 @@ function unreachableTagReasons(program, attackTags) {
  * whole program runs. `pack` is { cards, programs, statuses, learnedCombos? } from content/editions/second-printing/
  * (learnedCombos: how Combos are learned and paid for; without it nothing is drafted or discovered).
  */
-export function createSecondPrintingData(base, pack) {
+export function createSecondPrintingData(base, pack, { starters: starterRule = "second-printing" } = {}) {
   const rules = statusRules(pack.statuses);
-  const starters = new Set(base.definition.starterDeck.map((entry) => entry.catalogId));
-  const retained = base.cards.filter((card) => card.cardType === "Character" || starters.has(card.catalogId));
-  const retainedIds = new Set(retained.map((card) => card.catalogId));
+  const starterIds = new Set(base.definition.starterDeck.map((entry) => entry.catalogId));
   const programs = new Map(), support = [], playable = [];
+  const rewritten = starterRule === CANONICAL_STARTERS ? new Map() : starterOverlay(base, pack, starterIds);
+  const retained = base.cards.filter((card) => card.cardType === "Character" || starterIds.has(card.catalogId)).map((card) => rewritten.get(card.catalogId)?.card ?? card);
+  const retainedIds = new Set(retained.map((card) => card.catalogId));
+  for (const [catalogId, { program }] of rewritten) if (program) programs.set(catalogId, clone(program));
   const attackTags = editionAttackTags([...retained, ...pack.cards]);
   for (const card of pack.cards) {
     if (retainedIds.has(card.catalogId) || card.designType === "Fighter") continue;
@@ -175,7 +177,8 @@ export function createSecondPrintingData(base, pack) {
     playable.push(engineCard(card));
   }
   const cards = [...retained.map(clone), ...playable];
-  const effects = new Map(retained.map((card) => [card.catalogId, clone(base.cardEffectById.get(card.catalogId) ?? { name: card.name, effects: [] })]));
+  // A rewritten starter's rules are its program (or a core rule), never the canonical effect too.
+  const effects = new Map(retained.map((card) => [card.catalogId, rewritten.has(card.catalogId) ? { name: card.name, effects: [] } : clone(base.cardEffectById.get(card.catalogId) ?? { name: card.name, effects: [] })]));
   for (const card of playable) effects.set(card.catalogId, { name: card.name, effects: [] });
   const definition = withHandSlotEquipment(clone(base.definition));
   return {
@@ -184,6 +187,29 @@ export function createSecondPrintingData(base, pack) {
     comboRequirements: { ...base.comboRequirements, cards: {} },
     secondPrinting: { rules, programs, support, combos: comboLearning(pack.learnedCombos, base, playable) },
   };
+}
+
+/** The starter rule of an older table: the canonical starter cards and their canonical effects. */
+export const CANONICAL_STARTERS = "canonical";
+
+/**
+ * The Second Printing's rewritten starters (redesign/starters-v2), laid over the canonical starter deck: each starter the
+ * pack prints keeps its catalog ID, its Starter identity and its place in the fixed deck (never the Market), and takes
+ * its printed type, stats, zone, tags, rules, face and program. A starter whose whole text is a core rule (Bad Habit's
+ * discard for Focus) has no program and keeps that rule. A starter whose program does not run keeps its canonical card.
+ * Returns catalog ID -> { card, program }.
+ */
+function starterOverlay(base, pack, starterIds) {
+  const overlay = new Map();
+  for (const printed of pack.cards) {
+    const canonical = starterIds.has(printed.catalogId) ? base.byId.get(printed.catalogId) : null;
+    if (!canonical) continue;
+    const program = pack.programs[printed.catalogId] ?? null;
+    if (program?.length && inspectCardProgram(printed, program).length) continue;
+    const card = { ...engineCard(printed), cardType: canonical.cardType, deck: canonical.deck, details: { ...canonical.details, Type: printed.subtype } };
+    overlay.set(printed.catalogId, { card, program: program?.length ? program : null });
+  }
+  return overlay;
 }
 
 /** The Combo learning rules (current, and those older tables keep), and the Breakthrough pattern of each Learned Combo
