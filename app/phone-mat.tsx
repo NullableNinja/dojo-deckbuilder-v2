@@ -26,7 +26,7 @@ import { DurabilityStamp, useWearTable, WearGlyph } from "./durability-parts";
 import { carePackageCardWords, carePackageOn } from "./care-package";
 import { CarePackageMark, CarePackageStamp } from "./care-package-parts";
 import { RefinedMark, refinedCardWords } from "./refined-mark";
-import { hasDigitalFace, liftedWhy, PhoneHandCard, playStateOf, useHandCardSpeech } from "./phone-hand-card";
+import { liftedWhy, PhoneHandCard, playStateOf, useBadgedFace, useHandCardSpeech } from "./phone-hand-card";
 import { handWhy, marketWhy, type WhyReason } from "./why-chip.ts";
 import "./phone-mat.css";
 import { saveStorage } from "./save-store.ts";
@@ -350,7 +350,7 @@ function PhoneHandFan({ hand, why, still, deck, discard, onInspect }: { hand: Ph
 
   return <section className="pm-hand" aria-label="Your hand" style={{ "--pm-card-w": `${cardWidth}px` } as CSSProperties}>
     <p className="pm-piles" aria-label={`Deck ${deck} cards, discard ${discard} cards`}><span><i aria-hidden="true">▤</i>{deck}</span><span><i aria-hidden="true">⌫</i>{discard}</span></p>
-    <ol ref={fanRef} className="pm-fan" data-pager-ignore="" aria-label={`Your hand, ${cards.length} card${cards.length === 1 ? "" : "s"}. ${hand.heading}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onKeyDown={onKey}>
+    <ol ref={fanRef} className="pm-fan pf-fan" data-pager-ignore="" aria-label={`Your hand, ${cards.length} card${cards.length === 1 ? "" : "s"}. ${hand.heading}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onKeyDown={onKey}>
       {cards.map((card, index) => {
         const playable = enabled(card);
         const isSelected = card.instanceId === selectedId;
@@ -402,9 +402,10 @@ function StandingCard({ card, playable, why, action, preview, answering, still, 
   };
   const state = playStateOf(playable, why);
   const speech = useHandCardSpeech(card, state);
+  const badged = useBadgedFace(card);
   const verb = (action ?? (answering ? "answer" : "play")).toLowerCase();
   // Read and Back sit beside the card, never on it, so nothing covers its name, badge or price.
-  return <div className={`pm-stand${ready ? " is-ready" : ""}${leaving ? " is-leaving" : ""}${playable ? " is-playable" : ""}${hasDigitalFace(card) ? " is-digital" : ""}`} style={{ "--dx": `${drag.x}px`, "--dy": `${drag.y}px`, "--tilt": `${drag.x / 24}deg` } as CSSProperties}>
+  return <div className={`pm-stand${ready ? " is-ready" : ""}${leaving ? " is-leaving" : ""}${playable ? " is-playable" : ""}${badged ? " is-digital" : ""}`} style={{ "--dx": `${drag.x}px`, "--dy": `${drag.y}px`, "--tilt": `${drag.x / 24}deg` } as CSSProperties}>
     {preview && <p className={`pm-stand-preview ${previewClass(preview)}`} aria-hidden="true"><i>{PREVIEW_ICON[preview.tone]}</i>{hpText(preview) ?? preview.headline}</p>}
     <div className="pm-stand-row">
       <button type="button" className="pm-stand-side pm-stand-read" onClick={onInspect} aria-label={`Read all of ${card.name}`}><span aria-hidden="true">⤢</span>Read</button>

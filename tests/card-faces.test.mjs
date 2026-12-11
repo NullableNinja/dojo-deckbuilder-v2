@@ -10,6 +10,7 @@ import { phraseStep, summarize } from "../app/card-summary.ts";
 import { NOT_NOW, handWhy, marketWhy, stateSpeech, whyChip, whySentence } from "../app/why-chip.ts";
 import { CARD_FACES, CARD_PRINTS, faceIdOf, faceRequirement, faceUnlocked, migrateFaceRecord, parseFaceRecord, printOf, wornFace } from "../app/card-style-rules.ts";
 import { recordSpec } from "../app/save-manifest.ts";
+import { softBreak } from "../app/card-name-breaks.ts";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const cards = JSON.parse(read("content/editions/second-printing/cards.json")).cards;
@@ -220,4 +221,68 @@ test("the face record is in the save manifest, so it syncs and survives the save
   assert.equal(recordSpec("paper-fu-card-face-v1")?.policy, "setting");
   assert.equal(recordSpec("paper-fu-card-layout-v1")?.policy, "setting");
   assert.equal(recordSpec("paper-fu-card-picks-v1")?.policy, "progress");
+});
+
+// ---------- Review fixes: the strip a phone fan leaves, the Market price, the Case File hand ----------
+
+const containerBlock = (css, query) => {
+  const start = css.indexOf(`@container pf-face (${query}) {\n  .sf-art`);
+  return start < 0 ? "" : css.slice(start, css.indexOf("\n}\n", start));
+};
+
+test("in a fan the badge word sits inside the strip, and the spine word never runs under the Focus pill", () => {
+  const pip = containerBlock(read("app/card-face-standard.css"), "width < 140px");
+  assert.match(pip, /\.pf-fan \.sf-word \{[^}]*left: 2px;[^}]*max-width: var\(--bw\)/, "the word is no wider than the badge, flush with it");
+  assert.match(pip, /\.pf-fan \.pf-face:has\(\.sf-word\) \.sf-spine > span \{ display: none; \}/, "a numbered card's word names the type");
+  assert.match(pip, /\.sf-spine \{ place-items: start center; \}/, "the spine word starts under the badge");
+  assert.match(read("app/card-face-two-faces.css"), /\.pf-fan \.tf-spine:has\(\.tf-label\) \.tf-word \{ display: none; \}/, "Two Faces does the same");
+  assert.match(read("app/phone-mat.tsx"), /className="pm-fan pf-fan"/, "the phone hand is a fan");
+});
+
+test("a pip card in the Market wears its price at the foot, so the name keeps the head", () => {
+  const pip = containerBlock(read("app/card-face-standard.css"), "width < 140px");
+  assert.match(pip, /\.sf-price \{ top: auto; bottom: 3px; \}/);
+  assert.match(pip, /\.pf-face\[data-price\] \.sf-head \{ padding-right: 0; \}/);
+  assert.match(read("app/card-face-two-faces.tsx"), /data-price=\{price \|\| undefined\}/, "Two Faces marks a priced face too");
+});
+
+test("faces without a badge keep the hand's index chip; the fan fades as one sheet behind a lifted card", () => {
+  const hand = read("app/phone-hand-card.tsx");
+  assert.match(hand, /export function useBadgedFace[\s\S]*?hasDigitalFace\(card\) && face !== "case-file"/);
+  assert.match(hand, /const mark = badged \? null : rasterIndex\(card\);/);
+  assert.match(read("app/quick-duel-table.tsx"), /const badged = useBadgedFace\(card\);/, "the table hand keeps the file tab for Case File");
+  const mat = read("app/phone-mat.css");
+  assert.match(mat, /\.phone-mat\.has-stand \.pm-fan \{ opacity: \.62; \}/);
+  assert.doesNotMatch(mat, /\.phone-mat\.has-stand \.pm-slot \{ opacity/, "slots no longer fade one by one");
+  assert.doesNotMatch(mat, /font-size: 9\.5px/, "the index chip keeps the 10 px floor");
+});
+
+// ---------- Second review: names, notes over faces, the Forge mark, the inspector's floor ----------
+
+test("long names break where they read, and the name itself never changes", () => {
+  const shy = "\u00ad";
+  assert.equal(softBreak("Boardroom Paper Katana"), `Board${shy}room Paper Katana`);
+  assert.equal(softBreak("Cable-Management Sweep"), `Cable-Manage${shy}ment Sweep`);
+  assert.equal(softBreak("Chestplate"), `Chest${shy}plate`, "never between a pair that opens a syllable (pl)");
+  assert.equal(softBreak("Side Kick"), "Side Kick", "short words are left alone");
+  for (const card of cards) assert.equal(softBreak(card.name).replaceAll(shy, ""), card.name);
+});
+
+test("a Library tile's notes sit under the card, never over its effect line", () => {
+  const css = read("app/second-printing-page.css");
+  for (const note of ["sp-tile-source", "sp-tile-pending"]) {
+    const rule = css.match(new RegExp(`\\.${note} \\{[^}]*\\}`))?.[0] ?? "";
+    assert.doesNotMatch(rule, /position: absolute/, `${note} is laid out under the face`);
+    assert.match(rule, /font: 800 10px/, `${note} keeps the 10 px floor`);
+  }
+});
+
+test("the Forge's unofficial mark keeps clear of the badge word and the 10 px floor at every size", () => {
+  assert.match(read("app/card-face-standard.css"), /\.pf-face\[data-face="standard"\] \.sf-art \.pf-face-forged \{[^}]*top: auto; bottom: 4px;[^}]*font-size: 10px/);
+  assert.match(read("app/card-face-two-faces.css"), /\.pf-face\[data-face="two-faces"\] \.tf-art \.pf-face-forged \{[^}]*font-size: 10px/);
+});
+
+test("the inspector beside the card keeps the 10 px floor, and a lifted card hides the fan's why-chips", () => {
+  assert.doesNotMatch(read("app/card-inspector.css"), /font-size: [6-9](\.\d+)?px/);
+  assert.match(read("app/phone-mat.css"), /\.phone-mat\.has-stand \.pm-fan \.sf-why \{ visibility: hidden; \}/);
 });

@@ -12,9 +12,20 @@ import type { PreviewLine } from "./mat-view.ts";
 import { carePackageCardWords } from "./care-package";
 import { CarePackageMark } from "./care-package-parts";
 import { RefinedMark, refinedCardWords } from "./refined-mark";
+import { useCardFace } from "./card-style";
 
 /** A Second Printing card or a forged one: drawn as a digital face, with the shape language. */
 export const hasDigitalFace = (card: EngineCard) => isDigitalCard(card) || Boolean((card as { custom?: boolean }).custom);
+
+/**
+ * Whether the card wears a badged face (Standard Issue or Two Faces), which shows its own type, number, zone and
+ * why-chip. A First Printing raster and the Case File face have no badge, so the hand keeps today's index chip, action
+ * hint and playable ring for them.
+ */
+export function useBadgedFace(card: EngineCard): boolean {
+  const face = useCardFace();
+  return hasDigitalFace(card) && face !== "case-file";
+}
 
 /** The corner index a First Printing raster shows: what kind of card it is and its number that matters most. */
 function rasterIndex(card: EngineCard) {
@@ -50,14 +61,14 @@ export function PhoneHandCard({ card, index, slot, playable, why, answering, sel
   card: EngineCard; index: number; slot: HandSlot; playable: boolean; why: WhyReason; answering: boolean; selected: boolean;
   action?: string; preview: PreviewLine | null; onPress: () => void;
 }) {
-  const digital = hasDigitalFace(card);
+  const badged = useBadgedFace(card);
   const state = playStateOf(playable, why);
   const speech = useHandCardSpeech(card, state);
   const now = selected ? (action ? `Standing up. Press again to ${action}.` : `Standing up. ${liftedWhy(card, why)}`) : action ? `Playable now: ${action}.` : `Not playable now. ${liftedWhy(card, why)}`;
   const label = `${speech}${refinedCardWords(card)}${carePackageCardWords(card)}. ${now}${preview ? ` ${previewSentence(preview)}` : ""}`;
-  const mark = digital ? null : rasterIndex(card);
+  const mark = badged ? null : rasterIndex(card);
   const zone = zoneMark(card);
-  return <li className={`pm-slot${playable ? " is-playable" : " is-unplayable"}${answering && playable ? " is-answer" : ""}${selected ? " is-selected" : ""}${digital ? " is-digital" : ""}`}
+  return <li className={`pm-slot${playable ? " is-playable" : " is-unplayable"}${answering && playable ? " is-answer" : ""}${selected ? " is-selected" : ""}${badged ? " is-digital" : ""}`}
     style={{ "--x": `${slot.x}px`, "--r": `${slot.rotate}deg`, "--drop": `${slot.drop}px`, zIndex: index + 1 } as CSSProperties}>
     <button type="button" className={`pm-card pm-card--${cardKind(card)}`} data-card-id={card.id} aria-pressed={selected} aria-label={label} onClick={onPress}>
       {/* The hand is always on screen: lazy pictures inside its rotated, fixed fan were never painted on tablet widths. */}
@@ -65,7 +76,7 @@ export function PhoneHandCard({ card, index, slot, playable, why, answering, sel
       {mark && <span className="pm-card-index" aria-hidden="true"><i>{mark.glyph}</i>{mark.value !== null && <b>{mark.value}</b>}{zone && <small>{zone === "Any" ? "ANY" : zone.slice(0, 1)}</small>}</span>}
       <CarePackageMark card={card} />
       <RefinedMark card={card} />
-      {!digital && action && <span className="pm-card-hint" aria-hidden="true">{action}</span>}
+      {!badged && action && <span className="pm-card-hint" aria-hidden="true">{action}</span>}
     </button>
   </li>;
 }

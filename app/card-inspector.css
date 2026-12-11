@@ -104,7 +104,7 @@ body:has(.universal-card-inspector-backdrop) {
 .card-inspector-nav small {
   display: block;
   color: var(--pf-action-text);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 900;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -253,7 +253,7 @@ body:has(.universal-card-inspector-backdrop) {
   border-radius: 999px;
   padding: 6px 9px;
   background: var(--pf-surface);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 850;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -278,7 +278,7 @@ body:has(.universal-card-inspector-backdrop) {
 .card-inspector-facts span {
   margin-top: 3px;
   color: var(--pf-muted);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 850;
   letter-spacing: .09em;
   text-transform: uppercase;
@@ -303,7 +303,7 @@ body:has(.universal-card-inspector-backdrop) {
   display: block;
   margin-bottom: 6px;
   color: var(--pf-action-text);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 900;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -340,7 +340,7 @@ body:has(.universal-card-inspector-backdrop) {
   padding: 6px 9px;
   color: var(--pf-muted);
   background: var(--pf-surface);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 900;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -371,7 +371,7 @@ body:has(.universal-card-inspector-backdrop) {
 }
 .structured-effect > header span {
   color: var(--pf-blue);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 900;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -399,7 +399,7 @@ body:has(.universal-card-inspector-backdrop) {
 .structured-effect dt {
   margin-bottom: 4px;
   color: var(--pf-muted);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 900;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -427,10 +427,10 @@ body:has(.universal-card-inspector-backdrop) {
 .structured-source {
   margin: 10px 2px 0;
   color: var(--pf-muted);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.45;
 }
-.structured-source code { font-size: 9px; }
+.structured-source code { font-size: 10px; }
 
 .card-inspector-taxonomy {
   display: grid;
@@ -452,7 +452,7 @@ body:has(.universal-card-inspector-backdrop) {
   border-radius: 999px;
   padding: 4px 7px;
   background: color-mix(in srgb, var(--pf-ink) 7%, transparent);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .card-inspector-design-notes {
@@ -507,7 +507,7 @@ body:has(.universal-card-inspector-backdrop) {
   border-radius: 4px;
   padding: 3px 5px;
   background: color-mix(in srgb, var(--pf-ink) 8%, transparent);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 /* The Dossier's sections as pages (app/page-tabs.tsx): compact tabs under the title, the page below a rule. The
@@ -581,6 +581,10 @@ body:has(.universal-card-inspector-backdrop) {
 
 @media (max-width: 430px) {
   .card-inspector-nav b { display: none; }
+  /* At the 10 px floor the tracked labels no longer fit beside the position pill: tighten the tracking, and on the
+     narrowest phones keep the arrows alone (each button still names its card to a screen reader). */
+  .card-inspector-nav small { letter-spacing: .03em; }
+  .card-inspector-nav > span { padding: 6px 7px; letter-spacing: 0; }
   .card-inspector-nav > button { justify-content: center; }
   .card-inspector-nav > button:last-child { justify-content: center; }
   .card-inspector-card-wrap { width: min(88vw, 365px); }
@@ -588,6 +592,11 @@ body:has(.universal-card-inspector-backdrop) {
   .structured-effect dl { grid-template-columns: 1fr; }
   .structured-effect dl > div { border-right: 0; border-bottom: 1px solid var(--pf-line); }
   .structured-effect dl > div:last-child { border-bottom: 0; }
+}
+@media (max-width: 400px) {
+  .card-inspector-nav small { display: none; }
+  .card-inspector-nav > button > span:first-child,
+  .card-inspector-nav > button > span:last-child { font-size: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -53,7 +53,7 @@ import { DurabilityStamp, useWearTable, WearGlyph, WearTableContext } from "./du
 import { carePackageCardWords, carePackageOf, carePackageOn } from "./care-package";
 import { CarePackageMark, CarePackageNote, CarePackageReveal, CarePackageStamp } from "./care-package-parts";
 import { RefinedMark, refinedCardWords } from "./refined-mark";
-import { hasDigitalFace, liftedWhy, playStateOf, useHandCardSpeech } from "./phone-hand-card";
+import { hasDigitalFace, liftedWhy, playStateOf, useBadgedFace, useHandCardSpeech } from "./phone-hand-card";
 import { handWhy, type WhyReason } from "./why-chip.ts";
 import { usePaperToast } from "./paper-toast-context";
 import "./quick-duel-hand.css";
@@ -712,16 +712,17 @@ function HandCard({ card, offset, total, selected, playable, why, answer, hint, 
   const zone = card.zone && card.zone !== "—" ? card.zone : null;
   const focus = card.focusValue ?? card.details?.["Focus Value"];
   const action = playable && hint ? hint : null;
-  // A digital face names its own type, number and zone (the shape language); the file tab is for First Printing rasters.
-  const digital = hasDigitalFace(card);
+  // A badged face names its own type, number and zone (the shape language); the file tab is for faces without a badge
+  // (First Printing rasters and the Case File face).
+  const badged = useBadgedFace(card);
   const state = playStateOf(playable, why);
   const speech = useHandCardSpeech(card, state);
-  const label = `${digital ? speech : `${card.name}, ${kindLabel}${zone ? `, ${zone}` : ""}`}${refinedCardWords(card)}${carePackageCardWords(card)}. ${selected ? (action ? `Selected. Press again to ${action}.` : `Selected. ${liftedWhy(card, why)}`) : action ? `Press to look closer, then again to ${action}.` : `Not playable now. ${digital ? liftedWhy(card, why) : ""} Press to look closer.`}${preview ? ` ${previewSentence(preview)}` : ""}`;
+  const label = `${badged ? speech : `${card.name}, ${kindLabel}${zone ? `, ${zone}` : ""}`}${refinedCardWords(card)}${carePackageCardWords(card)}. ${selected ? (action ? `Selected. Press again to ${action}.` : `Selected. ${liftedWhy(card, why)}`) : action ? `Press to look closer, then again to ${action}.` : `Not playable now. ${badged ? liftedWhy(card, why) : ""} Press to look closer.`}${preview ? ` ${previewSentence(preview)}` : ""}`;
   // The fan pose lives on the slot, so the card inside stays free for useCardMotion's draw animation.
-  return <li className={`qd-hand-slot${playable ? " is-playable" : " is-unplayable"}${answer ? " is-answer" : ""}${selected ? " is-selected" : ""}${digital ? " is-digital" : ""}`} style={{ "--fan-offset": offset, "--fan-total": total } as CSSProperties}>
+  return <li className={`qd-hand-slot${playable ? " is-playable" : " is-unplayable"}${answer ? " is-answer" : ""}${selected ? " is-selected" : ""}${badged ? " is-digital" : ""}`} style={{ "--fan-offset": offset, "--fan-total": total } as CSSProperties}>
     <article className={`qd-hand-card qd-hand-card--${cardKind(card)}`} draggable={playable} onDragStart={(event) => beginCardDrag(event, card, playable)} data-card-id={card.id}>
       <button type="button" className="qd-hand-card-face" aria-disabled={!playable || undefined} aria-label={label} onClick={onPress}>
-        {!digital && <span className="qd-hand-card-tab" aria-hidden="true"><b>{action ?? kindLabel}</b>{zone && <i>{zone}</i>}{focus !== undefined && focus !== null && focus !== "—" && <em title="Focus value">{focus}</em>}</span>}
+        {!badged && <span className="qd-hand-card-tab" aria-hidden="true"><b>{action ?? kindLabel}</b>{zone && <i>{zone}</i>}{focus !== undefined && focus !== null && focus !== "—" && <em title="Focus value">{focus}</em>}</span>}
         <span className="qd-hand-card-art"><CardPicture card={card} state={state} /></span>
         <CarePackageMark card={card} />
         <RefinedMark card={card} />
@@ -732,7 +733,7 @@ function HandCard({ card, offset, total, selected, playable, why, answer, hint, 
         </span>}
       </button>
       {/* The whole card at reading size, popped above a hovered, focused or selected digital card. */}
-      {digital && <span className="qd-hand-pop" aria-hidden="true"><CardPicture card={card} state={state} /></span>}
+      {badged && <span className="qd-hand-pop" aria-hidden="true"><CardPicture card={card} state={state} /></span>}
       <button type="button" className="qd-hand-card-inspect" onClick={onInspect} aria-label={`Inspect ${card.name}`}>Inspect</button>
     </article>
   </li>;

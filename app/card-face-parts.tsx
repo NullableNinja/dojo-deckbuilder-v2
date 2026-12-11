@@ -1,6 +1,6 @@
 // Parts every digital card face shares (app/card-face.tsx dispatches to the Standard, Case File and Two Faces
-// faces): the card's art, its rules text with status chips, the presentation-only soft breaks for long names, and
-// the marks a card earns (stamp, foil sheen, "Forged · Unofficial"). Presentation only.
+// faces): the card's art, its rules text with status chips and the marks a card earns (stamp, foil sheen,
+// "Forged · Unofficial"). Presentation only.
 import type { ReactNode } from "react";
 import { ForgeScene } from "./forge-scene-view";
 import type { FaceCard } from "./card-face-model.ts";
@@ -49,15 +49,4 @@ export function ArtMarks({ card, look, foil }: { card: FaceCard; look: CardLook 
     {foil && <span className="foil-sheen pf-face-art-sheen" aria-hidden="true" />}
     {card.series === "Card Forge" && <span className="pf-face-forged" title="Made in the Card Forge: unofficial, for fun">Forged · Unofficial</span>}
   </>;
-}
-
-/** Long words get a soft hyphen near their middle, so a narrow face breaks "Presen-tation", not "Presentatio-n". */
-export function softBreak(name: string) {
-  return name.replace(/[A-Za-z]{9,}/g, (word) => {
-    const middle = Math.floor(word.length / 2);
-    const near = [0, 1, -1, 2, -2].map((step) => middle + step);
-    const consonant = (letter: string) => !/[aeiouy]/i.test(letter);
-    const at = near.find((index) => consonant(word[index - 1]) && consonant(word[index]) && !/^(sc|st|sp|ch|th|sh|ph|ck)$/i.test(word.slice(index - 1, index + 1))) ?? middle;
-    return `${word.slice(0, at)}­${word.slice(at)}`;
-  });
 }

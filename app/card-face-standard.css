@@ -144,7 +144,9 @@
 .sf-art .pf-face-cast[data-chosen] > img { opacity: 1; filter: none; }
 .sf-art .pf-face-wip { right: 3px; bottom: 3px; padding: 1px 4px; font-size: 10px; border-width: 1.5px; }
 .sf-art .pf-face-stamp { left: auto; right: 4px; bottom: 4px; padding: 1px 5px; font-size: 10px; border-width: 2px; }
-.sf-art .pf-face-forged { left: auto; right: 4px; bottom: auto; top: 4px; font-size: 10px; }
+/* The Forge's "unofficial" mark sits at the art's foot: the top-left corner holds the badge word ("POWER / HIGH"),
+   which a wrapped mark covered on a shelf-size face. Scoped to the face so a small face never drops it under 10 px. */
+.pf-face[data-face="standard"] .sf-art .pf-face-forged { left: 4px; right: auto; top: auto; bottom: 4px; max-width: calc(100% - 8px); padding: 1px 5px; font-size: 10px; }
 
 .sf-rail { display: none; flex-wrap: wrap; gap: 3px; margin: 0; }
 .sf-rail > div { display: flex; flex: 1 1 auto; align-items: baseline; gap: 4px; min-width: 0; padding: 3px 5px 2px; background: var(--pf-surface-raised); border: 1px solid color-mix(in srgb, var(--pf-type-edge) 35%, transparent); border-radius: 2px; }
@@ -204,8 +206,23 @@
   .sf-name { -webkit-line-clamp: 2; }
   .sf-art { min-height: 30%; }
 }
+
+/* ---------- pip: the strip a fan leaves visible, the spine word clear of the Focus pill, the Market's price tag ---------- */
 @container pf-face (width < 140px) {
   .sf-art :is(.pf-face-stamp, .pf-face-forged, .pf-face-wip) { display: none; }
+  /* In a fan (.pf-fan: faces overlapping right over left) the word sits flush under the badge, so "POWER" or "GUARD"
+     is never cut by the next card. It names the type as well, so on a numbered card the spine word gives way to it
+     and the spine keeps its pattern. */
+  .pf-fan .sf-word { left: 2px; top: calc(var(--bh) + 2px); max-width: var(--bw); padding: 1px 2px; letter-spacing: .02em; }
+  .pf-fan .pf-face:has(.sf-word) .sf-spine > span { display: none; }
+  /* A card with no number (Kata, Consumable, Reaction) reads its spine word from just under the badge, clear of the
+     Focus pill at the foot. */
+  .sf-spine { place-items: start center; }
+  .sf-spine > span { padding: 3px 0; letter-spacing: .03em; }
+  /* In a Market the price tag sits at the foot across from the Focus pill, so the name keeps the whole head. */
+  .sf-price { top: auto; bottom: 3px; }
+  .sf-price-other { top: auto; bottom: 38px; }
+  .pf-face[data-price] .sf-head { padding-right: 0; }
 }
 
 /* ---------- read: the whole card. Series line, labelled rail, trigger and limit, full rules ---------- */

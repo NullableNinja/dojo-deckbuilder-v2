@@ -6,7 +6,8 @@ import type { CSSProperties } from "react";
 import { priceTag } from "./durability";
 import { useWearTable } from "./durability-parts";
 import { badgeMask, iconMask } from "./card-frame.ts";
-import { Art, ArtMarks, RulesText, softBreak } from "./card-face-parts";
+import { Art, ArtMarks, RulesText } from "./card-face-parts";
+import { softBreak } from "./card-name-breaks.ts";
 import type { FaceCard, FaceModel } from "./card-face-model.ts";
 import { whyChip, type PlayState } from "./why-chip.ts";
 import type { CardLook, CardPrint } from "./card-style";
@@ -40,7 +41,7 @@ export function TwoFacesFace({ card, model, finish, print, look, label, state, p
   const facts = (card.rail ?? []).filter((cell) => !SPINE_CELLS.has(cell.label) && cell.role !== "power");
   const shapes = { "--tf-badge": badgeMask(frame.badge), "--tf-icon": iconMask(frame.icon), ...style } as CSSProperties;
   return <article className={`pf-face ${className}`} data-face="two-faces" data-family={frame.family} data-badge={frame.badge} data-spine={frame.spine}
-    data-colour={frame.colour} data-print={print} data-finish={finish} data-off={off ? "" : undefined} style={shapes} aria-label={label}>
+    data-colour={frame.colour} data-print={print} data-finish={finish} data-off={off ? "" : undefined} data-price={price || undefined} style={shapes} aria-label={label}>
     <div className="tf-card">
       <Spine model={model} />
       <div className="tf-main">

@@ -62,7 +62,7 @@
 .tf-art > img, .tf-art .pf-face-cast > img { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); object-fit: contain; }
 .tf-art .pf-face-wip { right: 2px; bottom: 2px; padding: 1px 3px; font-size: 10px; border-width: 1.5px; }
 .tf-art .pf-face-stamp { left: auto; right: 3px; bottom: 3px; padding: 1px 4px; font-size: 10px; border-width: 2px; }
-.tf-art .pf-face-forged { left: auto; right: 3px; bottom: auto; top: 3px; font-size: 10px; }
+.pf-face[data-face="two-faces"] .tf-art .pf-face-forged { left: auto; right: 3px; bottom: auto; top: 3px; padding: 1px 4px; font-size: 10px; }
 .tf-why { position: absolute; left: 0; bottom: 0; z-index: 2; padding: 2px 4px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: 2px; font: 700 10px/1 var(--pf-label); letter-spacing: .04em; text-transform: uppercase; }
 .tf-sum { margin: 0; font-size: var(--sum); font-weight: 600; line-height: 1.17; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--sum-lines); overflow: hidden; }
 .tf-sum b { font-family: var(--pf-label); font-size: 10px; letter-spacing: .06em; }
@@ -73,6 +73,14 @@
 @container pf-face (width >= 120px) {
   .tf-focus { display: inline-flex; }
   .tf-art .pf-face-wip { display: block; }
+}
+
+/* In a fan (.pf-fan) the foot of every card sits behind the next card or the dock, so the spine word, anchored to the
+   foot, lost its first letters. A numbered card's label already names the type ("POWER", "GUARD"), so its word gives
+   way; a card with no number reads its word from just under the badge. */
+@container pf-face (width < 150px) {
+  .pf-fan .tf-spine:has(.tf-label) .tf-word { display: none; }
+  .pf-fan .tf-word { margin-top: 6px; }
 }
 
 /* ---------- The full face ---------- */
@@ -97,6 +105,8 @@
 @container pf-face (width < 210px) {
   .tf-cost { position: absolute; top: 2px; right: 2px; z-index: 2; display: inline-flex; align-items: baseline; gap: 3px; padding: 2px 6px; color: var(--pf-surface-raised); background: var(--pf-ink); border-radius: 2px 2px 6px 2px; font: 400 15px/1 var(--pf-display); }
   .tf-cost small { font: 700 10px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+  /* The cost tag sits over the head's right side: the name starts under it, so it is never covered. */
+  .pf-face[data-face="two-faces"][data-price] .tf-head { padding-top: 18px; }
 }
 @container pf-face (width >= 300px) {
   .tf-flavor { display: block; margin: 0; color: var(--pf-ink-soft); font: italic max(11px, 3.6cqw)/1.3 Georgia, serif; }

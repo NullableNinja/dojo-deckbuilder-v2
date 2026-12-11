@@ -216,7 +216,14 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 :root[data-theme="dark"] .phone-mat .pm-slot.is-unplayable:not(.is-digital) { filter: saturate(.35) brightness(.62); }
 /* A focused card rises above its neighbours, so its focus ring is never covered. */
 .phone-mat .pm-slot:focus-within { z-index: 30 !important; }
-.phone-mat.has-stand .pm-slot { opacity: .62; transform: translateX(calc(-50% + var(--x) * 1.08)) translateY(calc(var(--drop) + 18px)) rotate(var(--r)); }
+/* While a card stands up, the fan behind it fades as one sheet: fading each card on its own let the faces under it
+   show through, so their names printed over each other. */
+.phone-mat.has-stand .pm-fan { opacity: .62; }
+.phone-mat .pm-fan { transition: opacity .2s ease; }
+/* Each card's why-chip hangs above its top edge; behind a lifted card only their tails showed ("NOW NOW NOW"). The
+   lifted card says why for itself, so the chips behind it wait until it is put back. */
+.phone-mat.has-stand .pm-fan .sf-why { visibility: hidden; }
+.phone-mat.has-stand .pm-slot { transform: translateX(calc(-50% + var(--x) * 1.08)) translateY(calc(var(--drop) + 18px)) rotate(var(--r)); }
 .phone-mat.has-stand .pm-slot.is-selected { opacity: 0; }
 .phone-mat .pm-card { position: relative; display: block; width: 100%; padding: 0; background: var(--pf-surface-raised); border: 2px solid var(--pf-surface-raised); border-radius: 7px; box-shadow: 0 0 0 1px var(--pf-line-strong), 3px 4px 0 rgba(20, 25, 28, .24); cursor: pointer; }
 .phone-mat .pm-card > img, .phone-mat .pm-card > .native-card-art { display: block; width: 100%; aspect-ratio: 5 / 7; object-fit: cover; border-radius: 5px; pointer-events: none; }
@@ -228,7 +235,7 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-card-index { position: absolute; top: 4px; left: 4px; display: grid; justify-items: center; min-width: 24px; padding: 3px 3px 2px; color: var(--pm-dock-ink); background: var(--pf-ink-panel); border: 1px solid color-mix(in srgb, var(--pm-dock-ink) 45%, transparent); border-radius: 4px; font: 900 13px/1 var(--pf-mono); }
 .phone-mat .pm-card-index i { font-size: 10px; font-style: normal; color: var(--pf-brass-on-ink); }
 .phone-mat .pm-card--attack .pm-card-index i { color: #ffb4a3; }
-.phone-mat .pm-card-index small { margin-top: 1px; font-size: 9.5px; letter-spacing: .04em; }
+.phone-mat .pm-card-index small { margin-top: 1px; font-size: 10px; letter-spacing: .02em; }
 .phone-mat .pm-card-hint { position: absolute; top: -10px; left: 50%; translate: -50% 0; padding: 2px 7px; color: var(--pf-on-action); background: var(--pf-action); border-radius: 999px; font: 800 10px/1.2 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; box-shadow: 1px 2px 0 var(--pf-action-deep); }
 .phone-mat .pm-slot.is-answer .pm-card-hint { color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); box-shadow: 1px 2px 0 var(--pf-brass-text); }
 
