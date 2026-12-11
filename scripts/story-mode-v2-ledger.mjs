@@ -15,7 +15,7 @@ export const LEDGER_MD = fileURLToPath(new URL("docs/story-mode-v2-changes.md", 
 export const PLAN_MD = fileURLToPath(new URL("docs/story-mode-v2-framework.md", ROOT));
 
 export const MIN_CHANGES = 120;
-export const MILESTONES = ["M1", "M2", "M3", "M4"];
+export const MILESTONES = ["M1", "M1.5", "M2a", "M2b", "M3", "M4"];
 export const BASELINE_KINDS = ["measured", "counted from code", "absent"];
 /** Areas the owner's briefs name (Dec 7 and the Dec 11 Saga vision); each must carry at least three changes. */
 export const REQUIRED_AREAS = [
@@ -142,6 +142,10 @@ export function renderLedger(ledger) {
   out.push("Owner (Tommy), Dec 7: \"For story mode v2, I want to see at least a hundred measurable changes. This is not a",
     "fix or an update; this is a true v2. It needs to have dramatically improved performance. It needs to be significantly",
     "better in every aspect that's measurable.\"", "");
+  out.push("**Version 3, Dec 11: critique folded in.** A playable vertical slice (M1.5) now comes before engine breadth; M2",
+    "is split into M2a (the loop is playable, with the hand-off to the second lead) and M2b (polish); new rows cover board",
+    "topologies and objectives, pre-roll dice decisions, World Changes outside Story Mode, the Story loan, package format",
+    "gaps and save-migration gaps.", "");
   out.push("**Version 2, Dec 11: re-aimed at the owner's Saga vision** (third-person arcs, battling as the protagonist, a real",
     "board per chapter with dice and a travelling peg, lots of events, growth inside a chapter, Commendation Stamps, World",
     "Changes). The framework is `docs/story-mode-v2-framework.md`, which supersedes the Dec 7 plan where they differ. Rows",
@@ -156,8 +160,9 @@ export function renderLedger(ledger) {
     "  `docs/story-mode-v2-scorecard.md`); **counted** from the v1 code (the file is named); or **absent** when v1 has no such",
     "  feature.",
     "- **Target** is the v2 number. Where a performance budget tightens build by build, the staged budgets are in brackets;",
-    "  **M** is the build where the final target is met (M1 engine and demo package, M2 phone UI end to end, M3 connected",
-    "  arcs and World Changes, M4 juice, auto-play and coming back).",
+    "  **M** is the build where the final target is met (M1 engine core and the demo chapter, M1.5 the playable vertical",
+    "  slice on a phone, M2a the loop playable across Arc 1 and the hand-off to Arc 2, M2b phone polish, M3 connected arcs",
+    "  and World Changes, M4 juice, auto-play and coming back).",
     "- **Checked by** names the test, the npm script or the browser audit. `npm run audit:story` is the scripted browser",
     "  pass added in M2: phones at 360 x 780, 390 x 844 and 430 x 932, phone landscape, tablet portrait (820 x 1180)",
     "  and desktop (1440 x 900), each in light **and** dark, plus phone dark with reduced motion. Test files that do not",

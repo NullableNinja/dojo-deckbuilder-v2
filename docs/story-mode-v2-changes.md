@@ -6,13 +6,18 @@ Owner (Tommy), Dec 7: "For story mode v2, I want to see at least a hundred measu
 fix or an update; this is a true v2. It needs to have dramatically improved performance. It needs to be significantly
 better in every aspect that's measurable."
 
+**Version 3, Dec 11: critique folded in.** A playable vertical slice (M1.5) now comes before engine breadth; M2
+is split into M2a (the loop is playable, with the hand-off to the second lead) and M2b (polish); new rows cover board
+topologies and objectives, pre-roll dice decisions, World Changes outside Story Mode, the Story loan, package format
+gaps and save-migration gaps.
+
 **Version 2, Dec 11: re-aimed at the owner's Saga vision** (third-person arcs, battling as the protagonist, a real
 board per chapter with dice and a travelling peg, lots of events, growth inside a chapter, Commendation Stamps, World
 Changes). The framework is `docs/story-mode-v2-framework.md`, which supersedes the Dec 7 plan where they differ. Rows
 that still fit from version 1 are kept with their measured baselines; rows tied to the rejected risky/safe lanes,
 Hall Passes and act sheets are gone.
 
-**214 changes**, each a distinct thing you will see or a number we measure, with today's value (v1), the
+**256 changes**, each a distinct thing you will see or a number we measure, with today's value (v1), the
 v2 target, the build that delivers it and how we check it. The plan is `docs/story-mode-v2-framework.md`; each milestone
 there lists its ledger IDs. The same data is in `docs/story-mode-v2-changes.json` for automated checks
 (`tests/story-mode-v2-ledger.test.mjs`).
@@ -24,8 +29,9 @@ there lists its ledger IDs. The same data is in `docs/story-mode-v2-changes.json
   `docs/story-mode-v2-scorecard.md`); **counted** from the v1 code (the file is named); or **absent** when v1 has no such
   feature.
 - **Target** is the v2 number. Where a performance budget tightens build by build, the staged budgets are in brackets;
-  **M** is the build where the final target is met (M1 engine and demo package, M2 phone UI end to end, M3 connected
-  arcs and World Changes, M4 juice, auto-play and coming back).
+  **M** is the build where the final target is met (M1 engine core and the demo chapter, M1.5 the playable vertical
+  slice on a phone, M2a the loop playable across Arc 1 and the hand-off to Arc 2, M2b phone polish, M3 connected arcs
+  and World Changes, M4 juice, auto-play and coming back).
 - **Checked by** names the test, the npm script or the browser audit. `npm run audit:story` is the scripted browser
   pass added in M2: phones at 360 x 780, 390 x 844 and 430 x 932, phone landscape, tablet portrait (820 x 1180)
   and desktop (1440 x 900), each in light **and** dark, plus phone dark with reduced motion. Test files that do not
@@ -38,185 +44,209 @@ there lists its ledger IDs. The same data is in `docs/story-mode-v2-changes.json
 
 | Build | Changes |
 |---|---:|
-| M1 | 39 |
-| M2 | 92 |
-| M3 | 39 |
+| M1 | 38 |
+| M1.5 | 28 |
+| M2a | 65 |
+| M2b | 34 |
+| M3 | 47 |
 | M4 | 44 |
-| **All** | **214** |
+| **All** | **256** |
 
 | Area | Changes |
 |---|---:|
-| Performance | 25 |
-| Pacing | 10 |
+| Performance | 26 |
+| Pacing | 12 |
 | Clarity | 6 |
-| Board and dice | 22 |
-| Events | 14 |
-| Growth | 13 |
-| Saga and perspective | 9 |
-| World Changes | 6 |
-| Story Package | 9 |
+| Board and dice | 31 |
+| Events | 18 |
+| Growth | 15 |
+| Saga and perspective | 13 |
+| World Changes | 8 |
+| Story Package | 18 |
 | Story delivery | 9 |
 | Pop-up cards | 7 |
-| Auto-battle and take-over | 18 |
+| Auto-battle and take-over | 19 |
 | Rewards and meta | 14 |
 | Card inspection | 8 |
 | Animation and reduced motion | 8 |
 | Phone and tablet layout | 9 |
 | Accessibility | 9 |
-| Save carry-over | 6 |
-| Determinism and fairness | 7 |
+| Save carry-over | 12 |
+| Determinism and fairness | 9 |
 | Second Printing | 5 |
 
-v1 baselines: 60 measured, 72 counted from code, 82 absent in v1.
+v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 
 | Scorecard measure | Rows that move it |
 |---|---:|
-| 1. Fun and pull | 32 |
-| 2. The map | 18 |
-| 3. Clarity | 19 |
+| 1. Fun and pull | 38 |
+| 2. The map | 23 |
+| 3. Clarity | 22 |
 | 4. Pop-up cards | 15 |
-| 5. Auto-play and take-over | 28 |
+| 5. Auto-play and take-over | 29 |
 | 6. Card inspection | 11 |
-| 7. Roguelike depth | 48 |
-| 8. Pacing | 21 |
-| 9. Animation and juice | 22 |
-| 10. Phone layout | 17 |
+| 7. Roguelike depth | 71 |
+| 8. Pacing | 24 |
+| 9. Animation and juice | 23 |
+| 10. Phone layout | 19 |
 | 11. Accessibility | 15 |
-| 12. Story delivery | 35 |
+| 12. Story delivery | 48 |
 
 ## Performance
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-001 | The board stops downloading the match runtime and its stylesheet; they load when a bout's card opens. | Mat bytes (playtest-*.js and the mat stylesheet) fetched before the board is interactive | 2,777 KB raw JS + 454 KB raw CSS (measured; [perf]) | 0 bytes | M2 | npm run check:story-budget (fails if the map's import closure contains the mat chunk); measure:story per-file list | - |
-| SM2-002 | Less JavaScript to reach a playable board, from the mat split, import hygiene and route chunks. | JS gzip to an interactive board (cold) | 808.2 KB gzip (4,154.6 KB raw) (measured; [perf]) | ≤ 300 KB gzip [M2 ≤ 380, M1b-M2 ≤ 340, M3 ≤ 350] | M4 | npm run measure:story, row "JS, gzip"; check:story-budget gzip ceiling | - |
-| SM2-003 | Stylesheets load by route: the board gets Story CSS only. | CSS gzip to an interactive board (cold) | 120.2 KB gzip (672.6 KB raw, 8 files) (measured; [perf]) | ≤ 45 KB gzip [M2 ≤ 60, M2-M3 ≤ 55] | M4 | npm run measure:story, row "CSS, gzip" | - |
-| SM2-004 | Fewer files and requests before the board, by merging small Story chunks. | Requests to an interactive board (cold) | 41 requests (28 JS files) (measured; [perf]) | ≤ 22 requests [M2 ≤ 30, M2-M3 ≤ 28] | M4 | npm run measure:story, row "Requests to the board" | - |
-| SM2-005 | Fighter portraits and art load after the board is interactive, not before. | Image bytes before the board is interactive | 69.8 KB (measured; [perf]) | ≤ 20 KB | M2 | npm run measure:story, row "Images before the board is interactive" | 2 |
-| SM2-006 | A cold first visit paints and becomes playable much sooner on a phone. | First contentful paint / board interactive, cold (iPhone 13, 4× CPU, Fast 3G) | 6,220 ms / 9,434 ms (measured; [perf]) | ≤ 3,500 ms / ≤ 4,500 ms [M2 ≤ 4,500 / ≤ 6,000; M2-M3 ≤ 4,000 / ≤ 5,500] | M4 | npm run measure:story, row "Cold: first contentful paint" and "Cold: board interactive" | - |
-| SM2-007 | A repeat visit is one or two round trips, because the board's whole module closure is preloaded at once. | Board interactive, warm reload | 5,873 ms (41 files revalidated in an import chain) (measured; [perf]) | ≤ 2,500 ms [M2 ≤ 3,500; M2-M3 ≤ 3,000] | M4 | npm run measure:story, row "Warm: board interactive" | - |
-| SM2-008 | Loading the board no longer blocks the main thread with long script tasks. | Cold long tasks / longest task / total blocking time; warm long tasks | 4 / 281 ms / 74 ms; warm 3 (measured; [perf]) | ≤ 2 / ≤ 150 ms / ≤ 50 ms; warm ≤ 1 [longest task ≤ 150 ms from M1b] | M4 | npm run measure:story, row "Cold: long tasks, longest task, total blocking time; Warm: long tasks" | - |
-| SM2-009 | Home prefetches the Story Mode chunk in idle time while it shows the Continue card. | Tap Story Mode → board on screen | 4.6 s (measured; [perf]) | ≤ 2.0 s | M2 | npm run measure:story, row "… of which Story Mode opened → board on screen" | 8 |
-| SM2-010 | Tapping the die or a space answers faster. | Tap a space → visible response / Event Timing duration | 103 ms / 136 ms (measured; [perf]) | ≤ 80 ms / ≤ 100 ms | M2 | npm run measure:story, row "Tap a board space" | 11 |
-| SM2-011 | The run strip opens and closes within one frame budget on a slowed phone. | Run panel open / close | 119 ms / 130 ms (measured; [perf]) | ≤ 100 ms / ≤ 100 ms | M2 | npm run measure:story, row "Run panel" | - |
+| SM2-001 | The board stops downloading the match runtime and its stylesheet; they load when a bout's card opens. | Mat bytes (playtest-*.js and the mat stylesheet) fetched before the board is interactive | 2,777 KB raw JS + 454 KB raw CSS (measured; [perf]) | 0 bytes | M1.5 | npm run check:story-budget (fails if the map's import closure contains the mat chunk); measure:story per-file list | - |
+| SM2-002 | Less JavaScript to reach a playable board, from the mat split, import hygiene and route chunks. | JS gzip to an interactive board (cold) | 808.2 KB gzip (4,154.6 KB raw) (measured; [perf]) | ≤ 300 KB gzip [M1.5 ≤ 380, M2a ≤ 340, M3 ≤ 320] | M4 | npm run measure:story, row "JS, gzip"; check:story-budget gzip ceiling | - |
+| SM2-003 | Stylesheets load by route: the board gets Story CSS only. | CSS gzip to an interactive board (cold) | 120.2 KB gzip (672.6 KB raw, 8 files) (measured; [perf]) | ≤ 45 KB gzip [M2a ≤ 60, M2b-M3 ≤ 55] | M4 | npm run measure:story, row "CSS, gzip" | - |
+| SM2-004 | Fewer files and requests before the board, by merging small Story chunks. | Requests to an interactive board (cold) | 41 requests (28 JS files) (measured; [perf]) | ≤ 22 requests [M2a ≤ 30, M2b-M3 ≤ 28] | M4 | npm run measure:story, row "Requests to the board" | - |
+| SM2-005 | Fighter portraits and art load after the board is interactive, not before. | Image bytes before the board is interactive | 69.8 KB (measured; [perf]) | ≤ 20 KB | M2b | npm run measure:story, row "Images before the board is interactive" | 2 |
+| SM2-006 | A cold first visit paints and becomes playable much sooner on a phone. | First contentful paint / board interactive, cold (iPhone 13, 4× CPU, Fast 3G) | 6,220 ms / 9,434 ms (measured; [perf]) | ≤ 3,500 ms / ≤ 4,500 ms [M2a ≤ 4,500 / ≤ 6,000; M2b-M3 ≤ 4,000 / ≤ 5,500] | M4 | npm run measure:story, row "Cold: first contentful paint" and "Cold: board interactive" | - |
+| SM2-007 | A repeat visit is one or two round trips, because the board's whole module closure is preloaded at once. | Board interactive, warm reload | 5,873 ms (41 files revalidated in an import chain) (measured; [perf]) | ≤ 2,500 ms [M2a ≤ 3,500; M2b-M3 ≤ 3,000] | M4 | npm run measure:story, row "Warm: board interactive" | - |
+| SM2-008 | Loading the board no longer blocks the main thread with long script tasks. | Cold long tasks / longest task / total blocking time; warm long tasks | 4 / 281 ms / 74 ms; warm 3 (measured; [perf]) | ≤ 2 / ≤ 150 ms / ≤ 50 ms; warm ≤ 1 [longest task ≤ 150 ms from M1.5] | M4 | npm run measure:story, row "Cold: long tasks, longest task, total blocking time; Warm: long tasks" | - |
+| SM2-009 | Home prefetches the Story Mode chunk in idle time while it shows the Continue card. | Tap Story Mode → board on screen | 4.6 s (measured; [perf]) | ≤ 2.0 s | M2b | npm run measure:story, row "… of which Story Mode opened → board on screen" | 8 |
+| SM2-010 | Tapping the die or a space answers faster. | Tap a space → visible response / Event Timing duration | 103 ms / 136 ms (measured; [perf]) | ≤ 80 ms / ≤ 100 ms | M2b | npm run measure:story, row "Tap a board space" | 11 |
+| SM2-011 | The run strip opens and closes within one frame budget on a slowed phone. | Run panel open / close | 119 ms / 130 ms (measured; [perf]) | ≤ 100 ms / ≤ 100 ms | M2b | npm run measure:story, row "Run panel" | - |
 | SM2-012 | The Deck drawer opens and closes faster even though it now shows card faces. | Deck drawer open / close | 150 ms / 112 ms (measured; [perf]) | ≤ 100 ms / ≤ 100 ms | M3 | npm run measure:story, row "Deck drawer" | 6 |
-| SM2-013 | Quick-file and the odds run in a Web Worker, so resolving a bout never freezes the screen. | Quick-file: tap → result shown; main-thread long tasks during it | absent (Story bouts cannot auto-resolve) (absent; [SC 5]) | ≤ 1.0 s, 0 long tasks | M3 | npm run measure:story, row "Quick-file, tap → result" (new v2 row) | 5, 8 |
-| SM2-014 | The engine steps in slices of 8 ms or less, so a whole run stays smooth on a phone. | Long tasks / total blocking time over the seeded mid-run walk (mat included) | 120 / 4,777 ms (measured; [perf]) | ≤ 60 / ≤ 2,000 ms | M2 | npm run measure:story, row "Seeded mid-run: long tasks, total blocking" | - |
-| SM2-015 | Taking over a watched bout puts you on a playable mat almost at once (mat preloaded while the card is open). | Take over tap → first playable turn on the mat | absent (no take-over) (absent; [SC 5]) | ≤ 1.5 s [M2-M3 ≤ 2.0 s] | M4 | npm run measure:story, row "Take over → first playable turn" (new v2 row) | 5 |
+| SM2-013 | Quick-file and the odds run in a Web Worker, so resolving a bout never freezes the screen. | Quick-file: tap → result shown; main-thread long tasks during it | absent (Story bouts cannot auto-resolve) (absent; [SC 5]) | ≤ 1.0 s, 0 long tasks | M2a | npm run measure:story, row "Quick-file, tap → result" (new v2 row) | 5, 8 |
+| SM2-014 | The engine steps in slices of 8 ms or less, so a whole run stays smooth on a phone. | Long tasks / total blocking time over the seeded mid-run walk (mat included) | 120 / 4,777 ms (measured; [perf]) | ≤ 60 / ≤ 2,000 ms | M2b | npm run measure:story, row "Seeded mid-run: long tasks, total blocking" | - |
+| SM2-015 | Taking over a watched bout puts you on a playable mat almost at once (mat preloaded while the card is open). | Take over tap → first playable turn on the mat | absent (no take-over) (absent; [SC 5]) | ≤ 1.5 s [M2b-M3 ≤ 2.0 s] | M4 | npm run measure:story, row "Take over → first playable turn" (new v2 row) | 5 |
 | SM2-016 | Handing a bout back resumes the auto-battle quickly. | Hand back tap → Ringside playing | absent (no hand back) (absent; [SC 5]) | ≤ 1.0 s | M4 | npm run measure:story, row "Hand back → Ringside playing" (new v2 row) | 5 |
-| SM2-017 | Panning the board stays at full frame rate. | Board pan/scroll: frame rate / dropped frames / longest frame | 53.2 fps / 17 / 34 ms (measured; [perf]) | ≥ 58 fps / ≤ 5 / ≤ 25 ms [M2-M3 ≥ 57 fps] | M4 | npm run measure:story, row "Board scroll" | 2 |
-| SM2-018 | The peg's hops no longer hitch (static SVG board layer, separate peg layer). | Move and hop: frame rate / dropped frames over the journey / longest frame | 51.6 fps / 88 / 117 ms (measured; [perf]) | ≥ 58 fps / ≤ 20 / ≤ 33 ms [M1b ≥ 57 fps / ≤ 50 ms] | M2 | npm run measure:story, row "Spin and hop" (v2: pass and hop) | 2, 9 |
-| SM2-019 | Scenes and pop-up cards animate at a smooth frame rate (no live filters, compositor-only motion). | Scenes and pop-ups: frame rate / dropped frames | 30.0 fps / 172 (measured; [perf]) | ≥ 55 fps / ≤ 30 | M2 | npm run measure:story, row "Scenes and pop-ups" | 4, 9 |
-| SM2-020 | Ringside plays a bout at 4× without stutter. | Ringside frame rate at 4× | absent in Story (the Ladder reel tops out at 2×) (absent; code: app/bout-reel-dialog.tsx) | ≥ 58 fps [M2-M1b ≥ 50, M2-M3 ≥ 55] | M4 | npm run measure:story, row "Ringside frame rate at 4x" (new v2 row) | 5, 9 |
-| SM2-021 | The board screen holds fewer DOM nodes while drawing far more (fogged stretches use content-visibility). | DOM nodes on the board screen | 773 (measured; [perf]) | ≤ 600 [M2 ≤ 773, M2-M3 ≤ 650] | M4 | npm run measure:story, row "DOM nodes on the board" | - |
-| SM2-022 | Memory on the board drops even with the drawn board and Docket. | JS heap after a forced GC on the board | 9.1 MB (measured; [perf]) | ≤ 8 MB [M2 ≤ 8, M2-M3 ≤ 9] | M4 | npm run measure:story, row "JS heap after a forced GC" | - |
+| SM2-017 | Panning the board stays at full frame rate. | Board pan/scroll: frame rate / dropped frames / longest frame | 53.2 fps / 17 / 34 ms (measured; [perf]) | ≥ 58 fps / ≤ 5 / ≤ 25 ms [M2b-M3 ≥ 57 fps] | M4 | npm run measure:story, row "Board scroll" | 2 |
+| SM2-018 | The peg's hops no longer hitch (static SVG board layer, separate peg layer). | Move and hop: frame rate / dropped frames over the journey / longest frame | 51.6 fps / 88 / 117 ms (measured; [perf]) | ≥ 58 fps / ≤ 20 / ≤ 33 ms [M1.5 ≥ 57 fps / ≤ 50 ms] | M1.5 | npm run measure:story, row "Spin and hop" (v2: pass and hop) | 2, 9 |
+| SM2-019 | Scenes and pop-up cards animate at a smooth frame rate (no live filters, compositor-only motion). | Scenes and pop-ups: frame rate / dropped frames | 30.0 fps / 172 (measured; [perf]) | ≥ 55 fps / ≤ 30 | M2b | npm run measure:story, row "Scenes and pop-ups" | 4, 9 |
+| SM2-020 | Ringside plays a bout at 4× without stutter. | Ringside frame rate at 4× | absent in Story (the Ladder reel tops out at 2×) (absent; code: app/bout-reel-dialog.tsx) | ≥ 58 fps [M1.5 ≥ 50, M2b-M3 ≥ 55] | M4 | npm run measure:story, row "Ringside frame rate at 4x" (new v2 row) | 5, 9 |
+| SM2-021 | The board screen holds fewer DOM nodes while drawing far more (fogged stretches use content-visibility). | DOM nodes on the board screen | 773 (measured; [perf]) | ≤ 600 [M2a ≤ 773, M2b-M3 ≤ 650] | M4 | npm run measure:story, row "DOM nodes on the board" | - |
+| SM2-022 | Memory on the board drops even with the drawn board and Docket. | JS heap after a forced GC on the board | 9.1 MB (measured; [perf]) | ≤ 8 MB [M2a ≤ 8, M2b-M3 ≤ 9] | M4 | npm run measure:story, row "JS heap after a forced GC" | - |
 | SM2-023 | The chapter engine steps fast enough to replay a whole chapter on every load. | Engine step / replay of a 300-action chapter (node, desktop) | none (v1 run rules live in app/story-mode.ts) (absent; app/story-mode.ts) | ≤ 1 ms / ≤ 50 ms | M1 | tests/saga-engine-perf.test.mjs | 8 |
 | SM2-024 | Board art and the first sprites arrive within a fixed byte budget before the board is interactive. | Image bytes before the board is interactive (phone profile) | 69.8 KB (portraits only; no board art) (measured; [perf]) | ≤ 220 KB with board art and two sprites | M4 | npm run measure:story, row "Images before interactive" | 2, 10 |
-| SM2-025 | Phone-sized sprite derivatives replace full-size pose files in Story Mode. | Bytes per sprite pose shown on a phone | 130-210 KB webp; 1-2 MB png for 4 fighters (counted from code; app/assets/fighters/*/sprites) | ≤ 60 KB (640 px tall webp) | M2 | npm run check:story-budget (sprite derivative sizes) | 10 |
+| SM2-025 | Phone-sized sprite derivatives replace full-size pose files in Story Mode. | Bytes per sprite pose shown on a phone | 130-210 KB webp; 1-2 MB png for 4 fighters (counted from code; app/assets/fighters/*/sprites) | ≤ 60 KB (640 px tall webp) | M2b | npm run check:story-budget (sprite derivative sizes) | 10 |
+| SM2-248 | Chapter art and backdrops get phone derivatives, and the scene card on the VS screen uses a small thumbnail. | Bytes of the VS screen scene card image | 378 KB (median chapter illustration) (measured; node scripts/story-asset-inventory.mjs (sizes); app/assets/story/campaigns) | ≤ 30 KB (srcset 540w / 1080w elsewhere) | M1.5 | npm run measure:story (scene card bytes) | 10 |
 
 ## Pacing
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-026 | The way from opening the Story tab to your first fight is cut to a handful of taps. | Open Story Mode → first playable turn: taps / seconds | 17 taps / 23.2 s (measured; [perf]) | ≤ 7 taps / ≤ 9 s [M2 ≤ 14 / 16 s; M2-M3 ≤ 9 / 12 s] | M4 | npm run measure:story, row "Open Story Mode → first playable turn of a bout" | 8 |
-| SM2-027 | You can be watching your first auto-battle within six taps of opening Story Mode. | Open Story Mode → first Watched bout playing: taps / seconds | absent (no Watch) (absent; [SC 5]) | ≤ 6 taps / ≤ 8 s [M2 ≤ 13 / 15 s; M2-M3 ≤ 6 / 10 s] | M4 | npm run measure:story, row "First fight, watched" (new v2 row) | 5, 8 |
-| SM2-028 | A bout won on the mat returns to the board in one tap (the mat's quick return for Story events), with the K.O. comic and payroll one tap away on the receipt. | Winning tap → the board's next action: taps / seconds | 4 taps / 12.4 s (measured; [perf]) | ≤ 1 tap / ≤ 3 s | M2 | npm run measure:story, row "Won bout (the winning tap) → the board's next action" | 8 |
-| SM2-029 | Moving takes fewer taps and less time per roll. | Seconds and taps per roll, bouts excluded (quickest path) | 2.36 s / 3.25 taps (measured; [perf]) | ≤ 1.0 s / ≤ 1.3 taps [M1b ≤ 1.2 s / 1.3] | M2 | npm run measure:story, row "Seeded mid-run: seconds per space, bouts excluded" | 8 |
-| SM2-030 | A scene you have already read starts with "Skip to the bout"; Skip is on every scene page. | Taps from a read Testimony's card to the first move on the mat | 11 taps, 14 s (Play chapter, 8 scene pages, Fight!, Got it) (measured; [SC 8]) | ≤ 2 taps | M2 | tests/story-docket-ui.test.mjs (read testimony offers Skip to the bout); npm run audit:story: replayed chapter | 8, 12 |
-| SM2-031 | One-time ceremonies (cold open, act opener, board drawing itself, Lead-pick theatre) play in full once, then skip. | Ceremonies replayed in full on a second run of an act | 4 (counted from code; docs/story-mode-v2-plan.md §5 row 122 (counted from v1 code)) | 0 | M2 | tests/story-mode-ui.test.mjs (second run skips each ceremony) | 8, 12 |
-| SM2-032 | A chapter is sized for one phone session. | Median rolls and minutes per chapter (sim, 200 seeds; minutes estimated at 1x Watch) | v1 act: 4 stretches, no chapter unit (counted from code; content/story/story-mode.json board) | 16-24 rolls; 5-8 minutes | M1 | npm run story:check -- --sim 200 | 8 |
+| SM2-026 | The way from opening the Story tab to your first fight is cut to a handful of taps. | Open Story Mode → first playable turn: taps / seconds | 17 taps / 23.2 s (measured; [perf]) | ≤ 7 taps / ≤ 9 s [M2a ≤ 14 / 16 s; M2b-M3 ≤ 9 / 12 s] | M4 | npm run measure:story, row "Open Story Mode → first playable turn of a bout" | 8 |
+| SM2-027 | You can be watching your first auto-battle within six taps of opening Story Mode. | Open Story Mode → first Watched bout playing: taps / seconds | absent (no Watch) (absent; [SC 5]) | ≤ 6 taps / ≤ 8 s [M2a ≤ 13 / 15 s; M2b-M3 ≤ 6 / 10 s] | M4 | npm run measure:story, row "First fight, watched" (new v2 row) | 5, 8 |
+| SM2-028 | A bout won on the mat returns to the board in one tap (the mat's quick return for Story events), with the K.O. comic and payroll one tap away on the receipt. | Winning tap → the board's next action: taps / seconds | 4 taps / 12.4 s (measured; [perf]) | ≤ 1 tap / ≤ 3 s | M1.5 | npm run measure:story, row "Won bout (the winning tap) → the board's next action" | 8 |
+| SM2-029 | Moving takes fewer taps and less time per roll. | Seconds and taps per roll, bouts excluded (quickest path) | 2.36 s / 3.25 taps (measured; [perf]) | ≤ 1.0 s / ≤ 1.3 taps [M1.5 ≤ 1.2 s / 1.3] | M1.5 | npm run measure:story, row "Seeded mid-run: seconds per space, bouts excluded" | 8 |
+| SM2-030 | A scene you have already read starts with "Skip to the bout"; Skip is on every scene page. | Taps from a read Testimony's card to the first move on the mat | 11 taps, 14 s (Play chapter, 8 scene pages, Fight!, Got it) (measured; [SC 8]) | ≤ 2 taps | M2b | tests/story-docket-ui.test.mjs (read testimony offers Skip to the bout); npm run audit:story: replayed chapter | 8, 12 |
+| SM2-031 | One-time ceremonies (cold open, act opener, board drawing itself, Lead-pick theatre) play in full once, then skip. | Ceremonies replayed in full on a second run of an act | 4 (counted from code; docs/story-mode-v2-plan.md §5 row 122 (counted from v1 code)) | 0 | M2b | tests/story-mode-ui.test.mjs (second run skips each ceremony) | 8, 12 |
+| SM2-032 | A chapter is sized for one phone session, with bout time counted. | Rolls per chapter and minutes per chapter (board + bouts) in the sim | v1 act: 4 stretches, no chapter unit (counted from code; content/story/story-mode.json board) | 14-20 rolls; board 5-7 min; 10-15 min with 3-4 bouts (sim estimate includes bout time) | M1 | npm run story:check -- --sim 200 (rolls and minutes per chapter, bout time from the measured reel and mat medians) | 8 |
 | SM2-033 | From the Story tab, Continue puts the die in your hand. | Taps and seconds from the Story tab to the first roll | 17 taps / 23.2 s to the first fight (v1 has no roll before it) (measured; [perf]) | ≤ 3 taps / ≤ 6 s | M4 | npm run measure:story, row "Story tab to first roll" | 8, 3 |
-| SM2-034 | No empty taps on rolls: when both dice land on equivalent spaces the peg moves by itself. | Taps on rolls with no real choice (sim) | every v1 spin is a tap (counted from code; app/story-mode.ts spin()) | 0 | M2 | tests/saga-dice.test.mjs | 8 |
-| SM2-035 | Every chapter ends within one lap after the boss gate opens. | Rolls after the gate opens (sim, max) | n/a (no gate) (absent; app/story-board-gen.ts) | ≤ 1 lap of rolls (≤ 12) | M1 | npm run story:check -- --sim 200 | 8 |
+| SM2-034 | No empty taps on rolls: when both dice land on equivalent spaces the peg moves by itself. | Taps on rolls with no real choice (sim) | every v1 spin is a tap (counted from code; app/story-mode.ts spin()) | 0 | M1.5 | tests/saga-dice.test.mjs | 8 |
+| SM2-035 | Every chapter ends within one lap after the boss gate opens, and the gate needs both the story and the laps. | Rolls after the gate opens (sim, max) | n/a (no gate) (absent; app/story-board-gen.ts) | ≤ 1 lap of rolls after opening; gate = allOf(all story stops seen, laps ≥ 2) | M1 | npm run story:check -- --sim 200 | 8 |
+| SM2-215 | A playable vertical slice comes before engine breadth: one chapter, end to end, on a 390 x 844 phone. | Ledger rows delivered before the first playable build | 131 (framework rev 3: M1 39 rows with no UI, then M2) (counted from code; docs/story-mode-v2-framework.md rev 3 §11) | ≤ 66 (M1 38 + M1.5 28), playable at the end of M1.5 | M1.5 | npm run audit:story (slice pass at 390 x 844, light and dark) | 1, 8 |
+| SM2-237 | A chapter holds 3 to 4 bouts: two fights, one elite, the boss. | Bouts per chapter | 9 (6 fights, 2 elites, boss) (counted from code; docs/story-mode-v2-framework.md rev 3 §3.1 default mix) | 3-4 | M1 | npm run story:check -- --sim 200 (bouts per chapter) | 8 |
 
 ## Clarity
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-036 | Every Bout card names who fights: the arc's protagonist, the HP at stake, the kit and the printing. | Bout cards that state who fights, with which HP, kit and printing | 0 ("run fighter" vs chapter fighter unexplained) (measured; [SC 3]) | every bout card (6 kinds) | M2 | tests/story-docket-ui.test.mjs (Who fights per bout kind) | 3, 12 |
-| SM2-037 | Story terms are explained where they appear (Carbon, Desk Item, Keepsake, IOU, lap, Mastery, Crossed Paths). | Terms explained in place without the glossary | 0 of 6 (measured; [SC 3]) | 6 of 6 | M2 | npm run audit:story: each term has an in-place definition (tooltip or inline line) | 3 |
-| SM2-038 | Story Mode's HP bars use ink with ember when low; green stays the guard colour. | Story Mode HP bars drawn in --pf-health-high (green) | 2 (.sm-strip-hp, .field-hp in the run panel) (counted from code; code: app/story-mode.css line 373, app/run-kit.css line 12) | 0 | M2 | accidental-green check in tests/theme-tokens.test.mjs extended to Story Mode | 3 |
-| SM2-039 | Both landing spaces light up, with their icons, before you keep a die. | Rolls where the destination is shown before the peg moves | 0% (v1 spin moves at once) (counted from code; app/story-mode.ts spinAndMove()) | 100% | M2 | npm run audit:story (roll step) and tests/saga-dice.test.mjs | 3, 7 |
-| SM2-040 | The spin result sits beside the die, not in a line of text below the board. | Distance from the die to its result (390 px phone) | result in the panel text, below the board (counted from code; app/story-board.tsx) | adjacent (≤ 16 px) | M2 | npm run audit:story | 3, 2 |
-| SM2-041 | Run context is visible on the board and on the mat: chapter, lap, HP, level, IOUs. | Run facts visible without a tap, board / mat | 3 on the board (act, page, HP) / 0 on the mat (counted from code; app/story-run-panel.tsx) | 5 / 4 | M2 | npm run audit:story | 3, 10 |
+| SM2-036 | Every Bout card names who fights: the arc's protagonist, the HP at stake, the kit and the printing. | Bout cards that state who fights, with which HP, kit and printing | 0 ("run fighter" vs chapter fighter unexplained) (measured; [SC 3]) | every bout card (6 kinds) | M2a | tests/story-docket-ui.test.mjs (Who fights per bout kind) | 3, 12 |
+| SM2-037 | Story terms are explained where they appear (Carbon, Desk Item, Keepsake, IOU, lap, Mastery, Crossed Paths). | Terms explained in place without the glossary | 0 of 6 (measured; [SC 3]) | 6 of 6 | M2b | npm run audit:story: each term has an in-place definition (tooltip or inline line) | 3 |
+| SM2-038 | Story Mode's HP bars use ink with ember when low; green stays the guard colour. | Story Mode HP bars drawn in --pf-health-high (green) | 2 (.sm-strip-hp, .field-hp in the run panel) (counted from code; code: app/story-mode.css line 373, app/run-kit.css line 12) | 0 | M2b | accidental-green check in tests/theme-tokens.test.mjs extended to Story Mode | 3 |
+| SM2-039 | Both landing spaces light up, with their icons, before you keep a die. | Rolls where the destination is shown before the peg moves | 0% (v1 spin moves at once) (counted from code; app/story-mode.ts spinAndMove()) | 100% | M1.5 | npm run audit:story (roll step) and tests/saga-dice.test.mjs | 3, 7 |
+| SM2-040 | The spin result sits beside the die, not in a line of text below the board. | Distance from the die to its result (390 px phone) | result in the panel text, below the board (counted from code; app/story-board.tsx) | adjacent (≤ 16 px) | M1.5 | npm run audit:story | 3, 2 |
+| SM2-041 | Run context is visible on the board and on the mat: chapter, lap, HP, level, IOUs. | Run facts visible without a tap, board / mat | 3 on the board (act, page, HP) / 0 on the mat (counted from code; app/story-run-panel.tsx) | 5 / 4 | M1.5 | npm run audit:story | 3, 10 |
 
 ## Board and dice
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-042 | Every chapter has its own real board: a loop with at least one branch and one shortcut. | Chapters with a looping board (graph with a cycle, ≥ 1 branch, ≥ 1 shortcut) | 0 (linear trunk with risky/safe forks) (counted from code; app/story-board-gen.ts) | every chapter of the demo package | M1 | tests/saga-board.test.mjs | 2, 7 |
+| SM2-042 | Every chapter has its own real board: a loop with at least one branch and one shortcut. | Chapters with a looping board (graph with a cycle, ≥ 1 branch, ≥ 1 shortcut) | 0 (linear trunk with risky/safe forks) (counted from code; app/story-board-gen.ts) | every chapter of the demo package | M2a | tests/saga-board.test.mjs | 2, 7 |
 | SM2-043 | Boards are sized for laps. | Spaces per board | 4 stretches of 4-6 spaces, no loop (counted from code; content/story/story-mode.json board) | 24-40 | M1 | npm run story:check | 2 |
 | SM2-044 | "Short and risky or long and safe" is gone as the movement model. | Two-lane risky/safe forks per board | 4 per act board (counted from code; app/story-board-stretches.ts) | 0 | M1 | tests/saga-board.test.mjs | 7 |
 | SM2-045 | A board can be drawn by the writer in JSON or generated from a seeded template. | Board sources supported | 1 (generator only) (counted from code; app/story-board-gen.ts) | 2 (data, template) | M1 | tests/saga-board.test.mjs | 7 |
-| SM2-046 | Twelve space kinds plus the Front Desk, each with its own icon and rule. | Distinct space kinds on chapter boards | 21 v1 kinds, most of them text-only screens (counted from code; app/story-mode-data.ts SpaceKind) | 13 kinds, each with an icon, a landing rule and a sheet | M2 | tests/saga-board.test.mjs and npm run audit:story | 2, 4 |
+| SM2-046 | Twelve space kinds plus the Front Desk, each with its own icon and rule. | Distinct space kinds on chapter boards | 21 v1 kinds, most of them text-only screens (counted from code; app/story-mode-data.ts SpaceKind) | 13 kinds, each with an icon, a landing rule and a sheet | M2a | tests/saga-board.test.mjs and npm run audit:story | 2, 4 |
 | SM2-047 | No blank spaces: every space pays or costs something. | Spaces with no effect | v1 'pass' and filler spaces (counted from code; app/story-board-gen.ts) | 0 | M1 | npm run story:check | 7 |
 | SM2-048 | Roll two dice, keep one. | Dice choices per roll | 0 (one 1-3 spinner) (counted from code; content/story/story-mode.json board.spinner) | 2 (3 with the Third die perk) | M1 | tests/saga-dice.test.mjs | 7, 1 |
 | SM2-049 | Movement uses a real die range. | Pips per move | 1-3 (counted from code; content/story/story-mode.json board.spinner) | 1-6 (die faces from data) | M1 | tests/saga-dice.test.mjs | 7 |
 | SM2-050 | Nudge tokens adjust the kept die by one. | Ways to change a roll after seeing it | 1 (reroll, once per run) (counted from code; content/story/story-mode.json run.rerollsPerRun) | 3 (keep-one, nudge ±1, reroll) | M1 | tests/saga-dice.test.mjs | 7 |
 | SM2-051 | Dice become build pieces: slow, sprint, third and loaded dice. | Die types in data | 0 (absent; content/story/story-mode.json) | ≥ 5 | M3 | tests/saga-dice.test.mjs | 7 |
 | SM2-052 | Laps: passing the Front Desk pays a lap bonus and the board gets harder and richer. | Laps per chapter / escalation steps per lap | 0 / 0 (absent; app/story-board-gen.ts) | 2-3 / 2 (fight tier, event tier) | M1 | tests/saga-board.test.mjs | 7, 1 |
-| SM2-053 | About a fifth of spaces also act when passed. | Share of spaces with a passing effect | 0% (absent; app/story-mode.ts move()) | ≥ 15% | M1 | npm run story:check | 7, 2 |
-| SM2-054 | Story stops always stop the peg, so the chapter's scenes play in order whatever you roll. | Story scenes skipped or played out of order (sim, 200 seeds) | possible (story spaces are rolled past) (counted from code; app/story-mode.ts) | 0 | M1 | npm run story:check -- --sim 200 | 12 |
+| SM2-053 | About a fifth of spaces also act when passed. | Share of spaces with a passing effect | 0% (absent; app/story-mode.ts move()) | ≥ 15% | M2a | npm run story:check | 7, 2 |
+| SM2-054 | Story stops halt the peg, the scene plays, and the move resumes with the leftover pips. | Pips lost to a forced stop | all leftover pips (framework rev 3) (counted from code; docs/story-mode-v2-framework.md rev 3 §3.4) | 0 | M1 | tests/story-engine-board.test.mjs (halt, scene, resume) | 12 |
 | SM2-055 | A boss gate ends every chapter. | Chapters ending in a boss bout as the protagonist | 0 (acts end in an elite as the player's pick) (counted from code; content/story/story-mode.json acts.elites) | 100% | M1 | tests/saga-chapter-run.test.mjs | 1, 12 |
-| SM2-056 | Shortcut tubes jump across the board for a shown price. | Shortcuts per board | 0 (absent; app/story-board-gen.ts) | ≥ 1 | M1 | npm run story:check | 2, 7 |
-| SM2-057 | Crossroads let you pick a branch mid-move, with the next three spaces of each shown. | Branch choices that show what lies ahead | fork shows kinds only, not positions (counted from code; app/story-board.tsx) | 3 spaces ahead on each branch | M2 | npm run audit:story | 2, 3 |
-| SM2-058 | The peg travels space by space instead of teleporting. | Hops animated per move | 0 (token jumps to the target) (counted from code; app/board-token.tsx) | one per space (120-150 ms) | M2 | npm run audit:story (roll step) | 2, 9 |
-| SM2-059 | Roll to reveal is quick. | Die, travel, stop and reveal for a 6 (motion on) | none (absent; app/story-board.tsx) | ≤ 1.2 s | M2 | npm run measure:story, row "Roll to reveal" | 8, 9 |
-| SM2-060 | Passed spaces get a pencil tick and landed spaces an ink stamp: the board is the record. | Visited states drawn on the board | 1 (check badge) (counted from code; app/story-board.tsx) | 3 (ahead, passed, landed with outcome) | M2 | npm run audit:story | 2 |
-| SM2-061 | Boards are drawn as art with tiles placed by percentage, and stay playable with no art. | Boards that render with their art missing | n/a (absent; app/story-board.tsx) | 100% (ink-on-paper fallback) | M2 | tests/saga-assets.test.mjs | 2, 10 |
-| SM2-062 | The boss gate's opening rule is shown on the gate. | Gate shows what opens it | n/a (absent; app/story-board.tsx) | always (e.g. "2 story stops to go") | M2 | npm run audit:story | 3 |
+| SM2-056 | Shortcut tubes jump across the board for a shown price. | Shortcuts per board | 0 (absent; app/story-board-gen.ts) | ≥ 1 | M2a | npm run story:check | 2, 7 |
+| SM2-057 | Crossroads let you pick a branch mid-move, with the next three spaces of each shown. | Branch choices that show what lies ahead | fork shows kinds only, not positions (counted from code; app/story-board.tsx) | 3 spaces ahead on each branch | M2a | npm run audit:story | 2, 3 |
+| SM2-058 | The peg travels space by space instead of teleporting. | Hops animated per move | 0 (token jumps to the target) (counted from code; app/board-token.tsx) | one per space (120-150 ms) | M1.5 | npm run audit:story (roll step) | 2, 9 |
+| SM2-059 | Roll to reveal is quick. | Die, travel, stop and reveal for a 6 (motion on) | none (absent; app/story-board.tsx) | ≤ 1.2 s | M1.5 | npm run measure:story, row "Roll to reveal" | 8, 9 |
+| SM2-060 | Passed spaces get a pencil tick and landed spaces an ink stamp: the board is the record. | Visited states drawn on the board | 1 (check badge) (counted from code; app/story-board.tsx) | 3 (ahead, passed, landed with outcome) | M1.5 | npm run audit:story | 2 |
+| SM2-061 | Boards are drawn as art with tiles placed by percentage, and stay playable with no art. | Boards that render with their art missing | n/a (absent; app/story-board.tsx) | 100% (ink-on-paper fallback) | M1.5 | tests/saga-assets.test.mjs | 2, 10 |
+| SM2-062 | The boss gate's opening rule is shown on the gate. | Gate shows what opens it | n/a (absent; app/story-board.tsx) | always (e.g. "2 story stops to go") | M2a | npm run audit:story | 3 |
 | SM2-063 | Every board is checked to be finishable on every path. | Soft-locks found by the sim (200 seeds per chapter) | not checked (absent; scripts/check-story-mode.mjs) | 0 | M1 | npm run story:check -- --sim 200 | 7 |
+| SM2-222 | Boards come in at least four topologies, and one demo board is hand-authored. | Board topologies in the demo | 1 (ring-30-branch, rev 3) (counted from code; docs/story-mode-v2-framework.md rev 3 §3.1) | ≥ 4 topologies + ≥ 1 hand-authored board | M2a | npm run story:check (topology report); tests/story-engine-board.test.mjs | 2, 7 |
+| SM2-223 | No junction is a plain short-or-long choice: branches differ by theme, and story:check rejects one that differs only by length or cost. | Junctions whose branches differ only by length or cost | every junction (rev 3 template) (counted from code; docs/story-mode-v2-framework.md rev 3 §3.1) | 0 | M1 | npm run story:check (junction theme rule); tests/story-package-check.test.mjs | 2, 7 |
+| SM2-224 | Each chapter has a board objective beyond the gate: witness statements, flag doors, key spaces, exact-landing bonuses. | Demo chapters with a board objective | 0 (absent; docs/story-mode-v2-framework.md rev 3 §3) | 100% of demo chapters | M2a | npm run story:check (objective present and reachable); sim reports objective completion rate | 2, 7 |
+| SM2-225 | Spaces change from lap to lap: an event becomes an elite, a door opens, a shop restocks, a story tile moves. | Space mutations per lap | 0 (rev 3 only made visited fights calmer) (counted from code; docs/story-mode-v2-framework.md rev 3 §3.5) | ≥ 3 per lap | M3 | tests/story-engine-board.test.mjs (lap mutations from data) | 2, 7 |
+| SM2-226 | The sim catches a chapter that finishes in one lap. | Chapters the sim finishes in one lap | n/a (rev 3 rule allowed it: all stops seen in lap 1) (absent; docs/story-mode-v2-framework.md rev 3 §3.5) | 0 of 200 seeds per chapter | M1 | npm run story:check -- --sim 200 (laps per chapter ≥ 2) | 8 |
+| SM2-227 | All movement, including events that move the peg, goes through one engine move() that honours stops and the gate. | Movement code paths in the engine | n/a (absent; docs/story-mode-v2-framework.md rev 3 §4 (G15, G31 unspecified)) | 1 (move()) | M1 | tests/story-engine-board.test.mjs (event moves halt at stops) | 7 |
+| SM2-228 | Rolls have decisions before the throw: pick the tray dice to throw, and bank a pocket die for later. | Decisions per roll | 1 (keep one of two) (counted from code; docs/story-mode-v2-framework.md rev 3 §3.3) | up to 3 (tray, keep, pocket) | M3 | tests/story-engine-dice.test.mjs | 7 |
+| SM2-229 | No die is strictly better than another: each has a trade-off the sim can see. | Dice dominated in the sim | n/a (absent; docs/story-mode-v2-framework.md rev 3 §3.3) | 0 | M3 | npm run story:check -- --sim 200 (die dominance report) | 7 |
+| SM2-230 | The wheel is a mover too: a wheel die type with segments in data. | Mover types | 1 (d6 faces) (counted from code; docs/story-mode-v2-framework.md rev 3 §3.3) | 2 (dice, wheel) | M3 | tests/story-engine-dice.test.mjs (wheel segments) | 1, 7 |
 
 ## Events
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-064 | A general event pool of at least 60 events in Paper-Fu voice. | Events in the global pool | 9 incidents (counted from code; content/story/story-mode.json incidents) | ≥ 60 | M1 | npm run story:check | 7, 12 |
-| SM2-065 | Each chapter brings 8 to 12 of its own events from the script. | Chapter-specific events per demo chapter | 0 (absent; content/story/story-mode.json) | 8-12 | M3 | npm run story:check | 7, 12 |
-| SM2-066 | Act pools carry today's incidents and encounters into events. | Events in the Act I pool | 9 incidents + 5 Act I encounters, separate systems (counted from code; content/story/story-mode.json) | ≥ 20 in one deck | M1 | npm run story:check | 7 |
-| SM2-067 | An event never repeats within a chapter. | Repeated events within a chapter (sim) | allowed (counted from code; app/story-mode.ts) | 0 | M1 | tests/saga-events.test.mjs | 7 |
+| SM2-064 | A general event pool of at least 60 events in Paper-Fu voice. | Events in the global pool | 9 incidents (counted from code; content/story/story-mode.json incidents) | ≥ 60 | M2a | npm run story:check | 7, 12 |
+| SM2-065 | Each chapter brings at least 12 of its own events, 6 of them held back for replays. | Chapter events per chapter (and replay-only among them) | 0 (absent; content/story/story-mode.json) | ≥ 12 (≥ 6 replay-only) | M3 | npm run story:check | 7, 12 |
+| SM2-066 | Act pools carry today's incidents and encounters into events. | Events in the Act I pool | 9 incidents + 5 Act I encounters, separate systems (counted from code; content/story/story-mode.json) | ≥ 20 in one deck | M2a | npm run story:check | 7 |
+| SM2-067 | No event repeats within a chapter, and global and act events do not repeat within an arc. | Repeated events per chapter run and per arc (global and act pools) | allowed (counted from code; app/story-mode.ts) | 0 per chapter; 0 per arc | M1 | npm run story:check -- --sim 200 (repeat rate per chapter and per arc) | 7 |
 | SM2-068 | Every event option shows its cost and gain before you choose. | Options whose cost is shown up front | some v1 choices hide the cost (counted from code; content/story/story-mode.json incidents) | 100% | M1 | npm run story:check | 3, 4 |
 | SM2-069 | Every event has a free walk-away option. | Events with a walk-away | 0 of 9 (counted from code; content/story/story-mode.json incidents) | 100% | M1 | npm run story:check | 7 |
-| SM2-070 | Rarity tiers with a per-lap guarantee of something uncommon. | Rarity tiers / laps without an uncommon-or-better event (sim) | 0 / n/a (absent; content/story/story-mode.json) | 4 / 0 | M1 | tests/saga-events.test.mjs | 7, 1 |
+| SM2-070 | Rarity tiers with a per-lap guarantee of something uncommon. | Rarity tiers / laps without an uncommon-or-better event (sim) | 0 / n/a (absent; content/story/story-mode.json) | 4 / 0 | M2a | tests/saga-events.test.mjs | 7, 1 |
 | SM2-071 | Event chains: choices plant follow-ups later in the chapter or arc. | Events with a follow-up | 0 (absent; content/story/story-mode.json) | ≥ 12 | M3 | npm run story:check | 7, 12 |
-| SM2-072 | IOU slips pin delayed consequences to the run strip. | Hidden delayed consequences | n/a (none exist) (absent; app/story-mode.ts) | 0 hidden; every IOU pinned | M2 | npm run audit:story | 3, 7 |
-| SM2-073 | Gambles show odds and spin a wheel whose segments equal them. | Gambles whose shown odds equal the real odds | v1 gamble odds are not shown (counted from code; app/run-kit.ts settleGamble) | 100% | M2 | tests/saga-events.test.mjs | 3, 9 |
+| SM2-072 | IOU slips pin delayed consequences to the run strip. | Hidden delayed consequences | n/a (none exist) (absent; app/story-mode.ts) | 0 hidden; every IOU pinned | M2a | npm run audit:story | 3, 7 |
+| SM2-073 | Gambles show odds and spin a wheel whose segments equal them. | Gambles whose shown odds equal the real odds | v1 gamble odds are not shown (counted from code; app/run-kit.ts settleGamble) | 100% | M2a | tests/saga-events.test.mjs | 3, 9 |
 | SM2-074 | Event kinds beyond choices: trades, cameos, challenges, curses and cleanses. | Event kinds | 1 (choice) (counted from code; content/story/story-mode.json incidents) | 8 | M3 | npm run story:check | 7 |
 | SM2-075 | No option dominates: the sim flags options chosen over 85% of the time. | Dominant options in the demo pools (sim) | not measured (absent; scripts/check-story-mode.mjs) | 0 unreviewed | M3 | npm run story:check -- --sim 200 | 7 |
-| SM2-076 | Replays feel new: recently seen events are held back. | Events repeated from the last 3 runs of a chapter while unseen ones remain | no memory across runs (counted from code; app/story-mode-store.ts) | 0 | M3 | tests/saga-events.test.mjs | 1, 7 |
+| SM2-076 | Replays feel new: a per-save seen ledger weights draws across every chapter, not just the last 3 runs of one. | Events repeated from the last 3 runs of a chapter while unseen ones remain | no memory across runs (counted from code; app/story-mode-store.ts) | 0 events seen in the last 3 runs drawn again while unseen ones remain; ledger spans all chapters | M3 | tests/story-engine-events.test.mjs (seen ledger across chapters) | 1, 7 |
 | SM2-077 | Events have illustrations or illustrated icons, full width on the phone. | Events with art or an illustrated icon | 0 (absent; app/story-space.tsx) | 100% (icon fallback) | M4 | npm run audit:story | 4, 9 |
+| SM2-231 | At least half the events do something other than move a number: change the board, the next bout, or chain. | Share of events with a non-numeric effect | about 63% (38 of 60 in Appendix A rev 3, counting board, bout, deck, chain, cameo and Desk Item effects); the 13 thinnest were XP-vs-Receipts swaps (counted from code; docs/story-mode-v2-framework.md rev 3 Appendix A) | ≥ 75% of the demo global pool (51 of 60 after the 13 replacements); ≥ 50% in every pool (warned) | M2a | npm run story:check (event effect report) | 7 |
+| SM2-232 | Event deliveries vary (memo, overheard line, sticky note, cast speech, Night Book), and story:check warns when one delivery passes 40% of a pool. | Largest single-delivery share of an event pool | 100% (Appendix A rev 3: every setup in the Night Book voice) (counted from code; docs/story-mode-v2-framework.md rev 3 Appendix A) | ≤ 40% | M2a | npm run story:check (delivery share warning) | 12 |
+| SM2-233 | Events can offer options only some protagonists see, through data tags. | Events with protagonist-tagged options | 0 (absent; docs/story-mode-v2-framework.md rev 3 §4) | ≥ 10 | M3 | npm run story:check (tag resolves to ≥ 1 demo protagonist) | 7, 12 |
+| SM2-234 | Events can change the next bout: a status on the opponent, a card in your opening hand. | Events that change the next bout | 8 (G04, G12, G18, G30, G32, G37, G46, G49) (counted from code; docs/story-mode-v2-framework.md rev 3 Appendix A) | ≥ 14 in the demo global pool | M2a | tests/story-engine-events.test.mjs (bout position fields) | 7 |
 
 ## Growth
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-078 | XP and levels inside a chapter. | Level-ups per chapter (sim median) | 0 (absent; app/run-kit.ts) | 8-10 | M1 | npm run story:check -- --sim 200 | 7, 1 |
-| SM2-079 | Every level-up offers three perks; you keep one. | Perk picks per chapter | offers only after some wins (counted from code; content/story/story-mode.json run.offers) | 8-10 | M1 | tests/saga-growth.test.mjs | 7 |
+| SM2-078 | XP and levels inside a chapter, paced at a pick every three or so rolls. | Level-ups per chapter (sim median) | 0 (absent; app/run-kit.ts) | 5-7 level-ups per chapter | M1 | npm run story:check -- --sim 200 | 7, 1 |
+| SM2-079 | Every level-up offers three perks; you keep one. | Perk picks per chapter | offers only after some wins (counted from code; content/story/story-mode.json run.offers) | 5-7 picks per chapter, ≥ 2 of 3 options bout-relevant | M1 | tests/saga-growth.test.mjs | 7 |
 | SM2-080 | A perk pool with tags. | Perks in the pool / tags | 6 boons, untagged (counted from code; app/run-kit.ts Boon) | ≥ 40 / 6 tags | M3 | npm run story:check | 7 |
 | SM2-081 | Mastery capstones for two picks of one tag. | Mastery capstones | 0 (absent; app/run-kit.ts) | 6 (one per tag) | M3 | tests/saga-growth.test.mjs | 7, 1 |
 | SM2-082 | Perks are run modifiers in data, applied to the bout through engine positions. | Perk effects that name a card or fighter in code | n/a (absent; engine/positions.mjs) | 0 | M1 | tests/saga-growth.test.mjs | 7 |
-| SM2-083 | Cards can be upgraded, not only added or removed. | Ways to change the deck | 2 (add, shred) (counted from code; app/run-kit.ts) | 3 (add, remove, upgrade) | M3 | tests/saga-growth.test.mjs | 7, 6 |
-| SM2-084 | Bouts open with what you built: opening hand and first-draw perks. | Position fields used by Story bouts | 5 (hp, maxHp, focus, equipment, deck/remove) (counted from code; app/story-bouts.ts) | 7 (+ hand, deckTop) | M2 | tests/saga-launch.test.mjs | 7 |
+| SM2-083 | Cards can be copied, not only added or removed (no upgrade map to author). | Deck edits available in a chapter | 2 (add, shred) (counted from code; app/run-kit.ts) | 3 (add, remove, copy) | M3 | tests/story-engine-growth.test.mjs (copyCard through positions.mjs deck) | 7, 6 |
+| SM2-084 | Bouts open with what you built: opening hand and first-draw perks. | Position fields used by Story bouts | 5 (hp, maxHp, focus, equipment, deck/remove) (counted from code; app/story-bouts.ts) | 7 (+ hand, deckTop) | M2a | tests/saga-launch.test.mjs | 7 |
 | SM2-085 | Offers lean toward your build after two picks. | Share of offers matching your leading tag after two picks (sim) | n/a (absent; app/run-kit.ts) | ≈ 2 of 3 | M3 | tests/saga-growth.test.mjs | 7 |
 | SM2-086 | Desk Items grow from 6 stat nudges to 24, half of which change how you play, plus 4 Liabilities that trade a cost for a boon. | Desk Items (build-defining) | 6 (0 build-defining) (measured; [SC 7]; code: content/story/story-mode.json deskItems) | 24 (≥ 12 build-defining, 4 Liabilities) | M3 | npm run story:check (counts and effect keys) | 7 |
 | SM2-087 | Matched sets: two related Desk Items unlock a named bonus. | Matched sets | 0 (absent; absent in v1: no such feature in app/story-*.ts(x)) | ≥ 6 | M3 | npm run story:check; tests/story-economy.test.mjs (generic set resolver) | 7 |
-| SM2-088 | Receipts, the chapter's money, are earned from fights, events and treasure and spent in shops and shortcuts. | Shop kinds with Receipt prices in data | 0 (shred is free once, vending costs HP) (measured; [SC 7]) | 3 | M2 | tests/story-economy.test.mjs (Receipts never negative; shop re-entry) | 7 |
-| SM2-089 | Elites offer a choice of two Desk Items plus a rare perk. | Desk Item choices after an elite | 1 (dropped, no choice) (measured; [SC 4]) | 2 to choose from + a rare pick | M2 | tests/story-economy.test.mjs (elite reward) | 7 |
+| SM2-088 | Receipts, the chapter's money, are earned from fights, events and treasure and spent in shops and shortcuts. | Shop kinds with Receipt prices in data | 0 (shred is free once, vending costs HP) (measured; [SC 7]) | 3 | M2a | tests/story-economy.test.mjs (Receipts never negative; shop re-entry) | 7 |
+| SM2-089 | Elites offer a choice of two Desk Items plus a rare perk. | Desk Item choices after an elite | 1 (dropped, no choice) (measured; [SC 4]) | 2 to choose from + a rare pick | M2a | tests/story-economy.test.mjs (elite reward) | 7 |
 | SM2-090 | Offers are tagged, and a build meter shows your lean. | Offer tags / build meter shown | 0; absent (absent; absent in v1: no such feature in app/story-*.ts(x)) | 5 tags (Attack, Kata, Guard, Equipment, Focus); meter on the Deck drawer | M3 | tests/story-economy.test.mjs (seeded weights lean after two picks) | 7 |
+| SM2-235 | At least two of every three level-up options matter in the bout, and each pick shows its boss-odds change. | Bout-relevant options per level-up offer | not required (rev 3) (absent; docs/story-mode-v2-framework.md rev 3 §5) | ≥ 2 of 3; odds delta on every pick | M2a | tests/story-engine-growth.test.mjs; npm run audit:story (odds delta shown) | 7, 3 |
+| SM2-236 | Opponents scale with the run's level as well as the lap, from data tables tuned by the sim. | Inputs to opponent HP and difficulty | 1 (lap) (counted from code; docs/story-mode-v2-framework.md rev 3 §3.5) | 2 (lap, run level) with sim win rate per lap in band | M2a | npm run story:check -- --sim 200 (win rate per lap) | 7 |
 
 ## Saga and perspective
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
 | SM2-091 | You battle as the story's protagonist. | Story bouts where seat 0 is the arc's protagonist | 0% (the run's picked fighter; decision P-1) (counted from code; app/story-bouts.ts) | 100% | M1 | tests/saga-launch.test.mjs | 12, 1 |
-| SM2-092 | Each character gets an arc of 4 to 6 chapters. | Chapters per protagonist | 3 (a campaign) (counted from code; content/story/story-mode.json campaigns) | 4-6 | M1 | npm run story:check | 12 |
-| SM2-093 | The demo plays three connected arcs from today's script with no new writing. | Playable arcs in the demo package | 0 (absent; content/story/story-mode.json) | 3 (Parry, Bento, Steve) | M3 | tests/saga-package.test.mjs | 12, 1 |
+| SM2-092 | Each character gets an arc of 4 to 6 chapters, enforced by story:check. | Chapters per protagonist | 3 (a campaign) (counted from code; content/story/story-mode.json campaigns) | 4-6 | M2a | npm run story:check (arc chapter count 4-6 is an error otherwise); tests/story-package-check.test.mjs | 12 |
+| SM2-093 | The demo plays three connected Act I arcs from today's script with no new writing. | Playable arcs in the demo package | 0 (absent; content/story/story-mode.json) | 3 (Parry, Bento, Coupon Carl), 4 chapters each | M3 | tests/saga-package.test.mjs | 12, 1 |
 | SM2-094 | Crossed Paths: the same event from another protagonist's side. | Chapters marked as retelling an event from another arc | 0 (absent; content/story/story-mode.json) | ≥ 2 in the demo | M3 | npm run story:check | 12 |
 | SM2-095 | A minor character in one arc becomes the lead of a later one, marked when they appear. | Arcs with an introducedIn link | 0 (absent; content/story/story-mode.json) | ≥ 1 in the demo | M3 | npm run story:check | 12 |
-| SM2-096 | The Saga spine shows every arc, the current one lit and the next teased. | Arcs visible on the Story tab | 6 acts as a list (counted from code; app/story-act-map.tsx) | every arc as a cover | M2 | npm run audit:story | 1, 3 |
-| SM2-097 | Arc complete hands you to the next lead with their tease. | Arc ends that name the next lead | 0 (absent; app/story-mode-page.tsx) | 100% | M3 | npm run audit:story | 1, 12 |
+| SM2-096 | The Saga spine shows every arc, the current one lit and the next teased. | Arcs visible on the Story tab | 6 acts as a list (counted from code; app/story-act-map.tsx) | every arc as a cover | M2a | npm run audit:story | 1, 3 |
+| SM2-097 | Arc complete hands you to the next lead with their tease. | Arc ends that name the next lead | 0 (absent; app/story-mode-page.tsx) | 100% | M2a | npm run audit:story | 1, 12 |
 | SM2-098 | Differing accounts of one event appear side by side in The Case So Far. | Canon events with two or more accounts shown | 0 (absent; docs/story/events.json) | ≥ 2 in the demo | M3 | npm run audit:story | 12 |
 | SM2-099 | The Case So Far explains the universe's major events as you uncover them: the summary when a space is stamped, the truth once the act is filed. | Major story events explained in Story Mode | 0 of 37 (measured; docs/story/events.json; [SC 12]) | 37, revealed as earned | M3 | tests/story-case-so-far.test.mjs; npm run story:check (every eventId exists) | 1, 12 |
+| SM2-216 | Story always loans the protagonist: a "Story loan" badge, no collection credit, and a save that owns no fighters can play. | Saves that cannot start a chapter because they do not own its protagonist | n/a (rev 3 did not say) (absent; docs/story-mode-v2-framework.md rev 3 §1.1) | 0 (tested with a zero-fighter save) | M1.5 | tests/saga-loan.test.mjs | 1, 3 |
+| SM2-217 | Every demo chapter, including each arc's cut 4th chapter, names its boss in data. | Demo chapters with no defined boss | 3 (each arc's ending has no bout) (counted from code; content/story/campaigns/DDB-CHR-CORE-001/023/006.json (ending)) | 0 | M2a | npm run story:check (boss required per chapter) | 12 |
+| SM2-218 | The hand-off to the next character is playable in the first full build: Bento's Crossed Paths chapter 1 follows Parry's arc. | Protagonists playable in the first full build | 1 (rev 3: the hand-off waits for M3) (counted from code; docs/story-mode-v2-framework.md rev 3 §11) | 2 (Parry's arc, then Bento ch 1 via the hand-off) | M2a | npm run audit:story (hand-off path) | 1, 12 |
+| SM2-219 | Every demo lead has a full sprite pack: Arc 3 is Coupon Carl, and Steve's sprites are delivery order 1. | Demo protagonists without a sprite pack | 1 (Some Guy Named Steve, rev 3) (counted from code; node scripts/story-asset-inventory.mjs) | 0 | M3 | npm run story:assets; npm run story:check (protagonist sprite pack warning) | 12 |
 
 ## World Changes
 
@@ -224,10 +254,12 @@ v1 baselines: 60 measured, 72 counted from code, 82 absent in v1.
 |---|---|---|---|---|---|---|---|
 | SM2-100 | Revealing a canon event can change the game, through data. | World Changes defined in the demo package | 0 (absent; content/story/story-mode.json) | ≥ 4 | M3 | npm run story:check | 12, 1 |
 | SM2-101 | Every World Change posts a Bulletin that lists exactly what changed. | World Changes with a Bulletin receipt | n/a (absent; app/bulletin) | 100% | M3 | tests/saga-world.test.mjs | 3, 12 |
-| SM2-102 | World Changes add spaces and events to later boards. | World Change effect kinds supported | 0 (absent; content/story/story-mode.json) | 7 (flag, event pool, tile kind, backdrop, dialogue, career reward, bulletin) | M3 | tests/saga-world.test.mjs | 7 |
+| SM2-102 | World Changes add spaces and events to later boards. | World Change effect kinds supported | 0 (absent; content/story/story-mode.json) | 12 (flag, event pool, tile kind, backdrop, dialogue, career reward, bulletin, location variant, job board, ladder event, banter, home pin) | M3 | tests/saga-world.test.mjs | 7 |
 | SM2-103 | World Changes apply once, even across reloads and replays. | World Changes applied twice (test) | n/a (absent; app/story-mode-store.ts) | 0 | M3 | tests/saga-world.test.mjs | - |
 | SM2-104 | Random events never write canon. | Canon or world flags written by random events (validator) | n/a (absent; content/story/story-mode.json) | 0 | M1 | npm run story:check | 12 |
 | SM2-105 | The Story tab keeps a list of every World Change so far. | World Changes listed on the Saga screen | 0 (absent; app/story-mode-page.tsx) | 100% | M3 | npm run audit:story | 1 |
+| SM2-220 | Story events change the game outside Story Mode through presentation-safe kinds: a location variant on the Quick Duel mat, a Job Board contract, a Ladder event, fighter banter and a Home pin. | Visible changes outside Story Mode in the Arc 1-3 demo | 0 (absent; docs/story-mode-v2-framework.md rev 3 §1.3 (Story-internal kinds only)) | ≥ 4 | M3 | npm run audit:story (each change seen in its mode after the reveal) | 1, 7 |
+| SM2-221 | Other modes read world flags through one engine-side reader, gated in their data, never by ID in code. | World-flag readers outside engine/story | 0 (absent; code: engine/ (none)) | 1 (engine/world-flags.mjs); 0 ad-hoc reads | M3 | tests/world-flags.test.mjs (reader and a grep for direct save reads) | 7 |
 
 ## Story Package
 
@@ -235,50 +267,59 @@ v1 baselines: 60 measured, 72 counted from code, 82 absent in v1.
 |---|---|---|---|---|---|---|---|
 | SM2-106 | A writer can deliver a story as a package of JSON with no code. | Code changes needed to add an arc | several modules (data plus app) (counted from code; app/story-mode-data.ts) | 0 | M1 | tests/saga-package.test.mjs | 12 |
 | SM2-107 | A JSON Schema covers every package file. | Package files covered by the schema | 0 (story-mode.json checked by script only) (counted from code; scripts/story-mode-check.mjs) | 100% | M1 | npm run story:check | - |
-| SM2-108 | story:check checks packages and explains each problem in a plain sentence with a suggestion. | Validator messages naming file, path and a fix | story-mode.json only, no suggestions (counted from code; scripts/check-story-mode.mjs) | 100% of errors | M1 | tests/saga-package-check.test.mjs | 3 |
+| SM2-108 | story:check checks packages and explains each problem in a plain sentence with a suggestion. | Validator messages naming file, path and a fix | story-mode.json only, no suggestions (counted from code; scripts/check-story-mode.mjs) | 100% of errors | M2a | tests/saga-package-check.test.mjs | 3 |
 | SM2-109 | A screenplay-style Markdown script converts to the JSON script. | Script formats accepted | 1 (campaign JSON) (counted from code; content/story/campaigns) | 2 (JSON, Markdown) | M3 | tests/saga-script-import.test.mjs | 12 |
 | SM2-110 | Today's 41 campaign scripts import unchanged. | Campaign boxes that import without edits | n/a (absent; content/story/campaigns) | 2,110 of 2,110 | M1 | tests/saga-package.test.mjs | 12 |
 | SM2-111 | Beats carry stage directions: speaker, pose, expression, side, backdrop. | Stage fields per beat | 0 (text, speaker, delivery only) (counted from code; app/story-scenes.ts) | 5 | M1 | npm run story:check | 12 |
-| SM2-112 | Missing art falls back to a designed placeholder, never a broken screen. | Screens broken by a missing asset (test with every asset removed) | untested (absent; app/story-runner.tsx) | 0 | M2 | tests/saga-assets.test.mjs | 10 |
-| SM2-113 | Art references are checked: wrong pose names are errors, missing files are warnings. | Unchecked art references | all (counted from code; scripts/story-mode-check.mjs) | 0 | M1 | npm run story:check | - |
+| SM2-112 | Missing art falls back to a designed placeholder, never a broken screen. | Screens broken by a missing asset (test with every asset removed) | untested (absent; app/story-runner.tsx) | 0 | M2a | tests/saga-assets.test.mjs | 10 |
+| SM2-113 | Art references are checked: wrong pose names are errors, missing files are warnings. | Unchecked art references | all (counted from code; scripts/story-mode-check.mjs) | 0 | M2a | npm run story:check | - |
 | SM2-114 | A simulated playthrough reports pacing, repeats, dominance and soft-locks per chapter. | Chapters covered by the sim report | 0 (absent; scripts/check-story-mode.mjs) | 100% | M1 | npm run story:check -- --sim 200 | 7, 8 |
+| SM2-239 | Each bout has its own scenes: a pre-bout scene, a win scene and a loss scene, and a writer can pin a bout to a tile. | Scene hooks per bout | 1 (boss.scene only, rev 3) (counted from code; docs/story-mode-v2-framework.md rev 3 §2.3) | 3 (scene, onWin, onLoss) + per-tile bout override | M2a | npm run story:check; tests/story-package-check.test.mjs | 12 |
+| SM2-240 | speakers.json is the cast registry: names, aliases, art slug and expressions for every non-fighter speaker. | Sources a script speaker name resolves through | 1 (the roster) (counted from code; docs/story-mode-v2-framework.md rev 3 §2.4) | 3 (roster, speakers.json, package aliases) | M2a | npm run story:check (unknown speaker suggests the closest name) | 12 |
+| SM2-241 | A writer can branch a whole scene: a choice can go to another scene, or a scene can have variants by condition. | Branching mechanisms in a script | 1 (line-level when) (counted from code; docs/story-mode-v2-framework.md rev 3 §2.4) | 3 (when, choice goto, scene variants) | M3 | tests/story-package-check.test.mjs (goto targets resolve, no unreachable scene) | 12 |
+| SM2-242 | One effect schema and one condition schema serve beats, events, tiles and world changes. | Effect and condition grammars in the package format | 4 (2 effect shapes, 2 condition grammars) (counted from code; docs/story-mode-v2-framework.md rev 3 §2.4, §4.1, §2.2) | 2 (one of each) | M1 | content/story/schema/story-package.schema.json; tests/story-package-check.test.mjs | 7 |
+| SM2-243 | Speech lines fit a 360 px phone: a 140-character limit with automatic continuation beats, and a 360 x 780 preview. | Speech lines over the bubble limit | n/a (no limit) (absent; docs/story-mode-v2-framework.md rev 3 §2.7) | 0 | M2a | npm run story:check (line length); npm run audit:story (360 x 780 scene pass) | 10, 12 |
+| SM2-244 | IDs survive renames and package swaps: a renamed map, and grants keyed by canon chapter, not by package. | Grants that could pay twice when a real package replaces the demo | every chapter (keys were saga:<packageId>:..., rev 3) (counted from code; docs/story-mode-v2-framework.md rev 3 §6.1) | 0 | M2a | tests/saga-grants.test.mjs (package swap and rename) | 7 |
+| SM2-245 | A dev-only spot picker places board spots on delivered art and exports board.json. | Ways to place spots on board art | 1 (type percentages by hand) (counted from code; docs/story-mode-v2-framework.md rev 3 §3.1) | 2 (by hand, spot picker); 0 in production builds | M3 | tests/spot-picker.test.mjs (export round-trip; absent from the production bundle) | 2 |
+| SM2-246 | Scenes and beats can carry optional audio cues. | Audio cue fields in the package format | 0 (absent; docs/story-mode-v2-framework.md rev 3 §2) | 2 (scene cue, beat cue) | M1 | content/story/schema/story-package.schema.json; npm run story:check | 9, 12 |
+| SM2-247 | The art requests ask for what a generator can make (2x PNG) and a script converts it; the sprite inventory is generated. | Art contract items a generator cannot reliably meet, and wrong rows in the sprite inventory | 3 contract items (24 px currentColor SVG, exact-size webp, 9-slice insets); 5 wrong inventory rows (counted from code; docs/story-mode-asset-requests.md rev 1) | 0; 0 (generated by script) | M1 | npm run story:assets | 12 |
 
 ## Story delivery
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-115 | Scenes play on a third-person stage: backdrop, sprites, speech bubbles. | Scene beats shown with the speaker's sprite on a backdrop | 0% (text boxes over chapter art) (counted from code; app/story-runner.tsx) | 100% of spoken beats (portrait fallback) | M2 | npm run audit:story | 12, 9 |
-| SM2-116 | Speakers change pose with the line. | Poses used in demo scenes | 0 (absent; app/story-runner.tsx) | ≥ 8 distinct | M2 | npm run audit:story | 12, 9 |
+| SM2-115 | Scenes play on a third-person stage: backdrop, sprites, speech bubbles. | Scene beats shown with the speaker's sprite on a backdrop | 0% (text boxes over chapter art) (counted from code; app/story-runner.tsx) | 100% of spoken beats (portrait fallback) | M1.5 | npm run audit:story | 12, 9 |
+| SM2-116 | Speakers change pose with the line. | Poses used in demo scenes | 0 (absent; app/story-runner.tsx) | ≥ 8 distinct | M2b | npm run audit:story | 12, 9 |
 | SM2-117 | Phone scenes use portrait backdrops. | Scene backgrounds cropped from landscape on a phone | 100% (counted from code; app/assets/locations/backdrops) | 0 once portrait art lands (crop rule meanwhile) | M4 | npm run audit:story | 10, 12 |
-| SM2-118 | Each chapter's scene sits on the VS screen as a scene card, not over turn one. | Scenes shown over the mat's first turn | 1 per chapter bout (counted from code; app/story-runner.tsx) | 0 | M2 | npm run audit:story | 12, 4 |
-| SM2-119 | Scenes are shorter: one beat per tap, with a persistent Skip. | Scene pages before a chapter bout (median) | 8 (measured; [SC 12]) | ≤ 5, Skip on every page | M2 | npm run audit:story | 12, 8 |
+| SM2-118 | Each chapter's scene sits on the VS screen as a scene card, not over turn one. | Scenes shown over the mat's first turn | 1 per chapter bout (counted from code; app/story-runner.tsx) | 0 | M1.5 | npm run audit:story | 12, 4 |
+| SM2-119 | Scenes are shorter: one beat per tap, with a persistent Skip. | Scene pages before a chapter bout (median) | 8 (measured; [SC 12]) | ≤ 5, Skip on every page | M1.5 | npm run audit:story | 12, 8 |
 | SM2-120 | Story choices inside scenes set flags that change later lines. | Script choices in the demo | 0 (absent; content/story/campaigns) | ≥ 1 per chapter | M3 | npm run story:check | 12, 7 |
-| SM2-121 | Each chapter has a location backdrop named in data. | Chapters with a backdrop | 0 (no chapter-to-backdrop link) (counted from code; content/story/story-mode.json) | 100% of demo chapters | M2 | npm run story:check | 12 |
-| SM2-122 | A beat you have already read no longer stops you; an unread must-read beat always does. | Already-read beats that stop the token; unread must-read beats hopped | every story stop stops the piece; 0 (measured; [SC 8]) | 0; 0 (200 seeds, all acts, both lengths) | M2 | tests/story-passes.test.mjs (property test) | 8, 12 |
-| SM2-123 | "TEXT ONLY" leaves page titles. | Page titles carrying "TEXT ONLY" | every page title (measured; [SC 12]) | 0 | M2 | npm run story:check (title lint) | 12 |
+| SM2-121 | Each chapter has a location backdrop named in data. | Chapters with a backdrop | 0 (no chapter-to-backdrop link) (counted from code; content/story/story-mode.json) | 100% of demo chapters | M2b | npm run story:check | 12 |
+| SM2-122 | A beat you have already read no longer stops you; an unread must-read beat always does. | Already-read beats that stop the token; unread must-read beats hopped | every story stop stops the piece; 0 (measured; [SC 8]) | 0; 0 (200 seeds, all acts, both lengths) | M2b | tests/story-passes.test.mjs (property test) | 8, 12 |
+| SM2-123 | "TEXT ONLY" leaves page titles. | Page titles carrying "TEXT ONLY" | every page title (measured; [SC 12]) | 0 | M2b | npm run story:check (title lint) | 12 |
 
 ## Pop-up cards
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-124 | Every space opens the same bottom-sheet card over the board. | Space kinds that open a pop-up | 0 (only story scenes open a dialog) (measured; [SC 4]) | all 10 faces | M2 | tests/story-docket-ui.test.mjs (every v1 Pending kind renders a face) | 4 |
-| SM2-125 | The Docket opens fast and unfolds with tape in a quarter of a second; any tap finishes it. | Docket first frame / fully unfolded / close | absent (no pop-up) (absent; [perf] ("A space's own panel: none in v1")) | ≤ 80 ms / ≤ 250 ms / ≤ 100 ms [M2-M3 ≤ 100 ms first frame] | M4 | npm run measure:story, row "Docket first frame / unfolded / close" (new v2 row) | 4, 9 |
-| SM2-126 | On a phone a space's card rises as a bottom sheet over the board, with a strip of the board kept on top. | Distance from a space to its action on the phone | 1,489 px (2.2 screens below the board) (measured; [SC 2]) | same viewport | M2 | npm run audit:story: space and its action share the viewport, 390 × 664 | 2, 4, 10 |
-| SM2-127 | Bout cards show prizes in concrete terms: the card pool to pick from, the named Desk Item and the stamp. | Bout cards with concrete prizes | 0 (words only: "drops a Desk Item") (measured; [SC 4]) | every bout card | M2 | tests/story-docket-ui.test.mjs (prize strip) | 4 |
-| SM2-128 | Every bout card offers three ways in, with the pay printed on each button before you choose. | Ways into a bout, with pay stated | 1 ("Fight →"), pay not stated (measured; [SC 4]) | 3 (Watch, Fight it myself, Quick-file), pay on each | M2 | tests/story-docket-ui.test.mjs (three buttons, pay labels from content/packs.json) | 4, 5 |
-| SM2-129 | Tapping a space ahead shows a read-only peek of its card. | What a tapped space ahead shows | a one-line note under the board (measured; [SC 3]) | its full card face, read-only | M2 | tests/story-docket-ui.test.mjs (peek is read-only) | 3, 4 |
+| SM2-124 | Every space opens the same bottom-sheet card over the board. | Space kinds that open a pop-up | 0 (only story scenes open a dialog) (measured; [SC 4]) | all 10 faces | M2a | tests/story-docket-ui.test.mjs (every v1 Pending kind renders a face) | 4 |
+| SM2-125 | The Docket opens fast and unfolds with tape in a quarter of a second; any tap finishes it. | Docket first frame / fully unfolded / close | absent (no pop-up) (absent; [perf] ("A space's own panel: none in v1")) | ≤ 80 ms / ≤ 250 ms / ≤ 100 ms [M2b-M3 ≤ 100 ms first frame] | M4 | npm run measure:story, row "Docket first frame / unfolded / close" (new v2 row) | 4, 9 |
+| SM2-126 | On a phone a space's card rises as a bottom sheet over the board, with a strip of the board kept on top. | Distance from a space to its action on the phone | 1,489 px (2.2 screens below the board) (measured; [SC 2]) | same viewport | M2a | npm run audit:story: space and its action share the viewport, 390 × 664 | 2, 4, 10 |
+| SM2-127 | Bout cards show prizes in concrete terms: the card pool to pick from, the named Desk Item and the stamp. | Bout cards with concrete prizes | 0 (words only: "drops a Desk Item") (measured; [SC 4]) | every bout card | M2a | tests/story-docket-ui.test.mjs (prize strip) | 4 |
+| SM2-128 | Every bout card offers three ways in, with the pay printed on each button before you choose. | Ways into a bout, with pay stated | 1 ("Fight →"), pay not stated (measured; [SC 4]) | 3 (Watch, Fight it myself, Quick-file), pay on each | M2a | tests/story-docket-ui.test.mjs (three buttons, pay labels from content/packs.json) | 4, 5 |
+| SM2-129 | Tapping a space ahead shows a read-only peek of its card. | What a tapped space ahead shows | a one-line note under the board (measured; [SC 3]) | its full card face, read-only | M2b | tests/story-docket-ui.test.mjs (peek is read-only) | 3, 4 |
 | SM2-130 | Event kinds get an animated vignette with a still twin (vending drop, shredder, dinner steam, burn bin, bell, Lost and Found, ledger, Torn Page). | Event kinds with an animated vignette | 0 (measured; [SC 4]) | ≥ 8, each with a still twin | M4 | tests/story-motion-twins.test.mjs; npm run audit:story: each vignette with motion and reduced | 4, 9 |
 
 ## Auto-battle and take-over
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-131 | Every kind of Story bout (fight, elite, boss) can be resolved without hand play. | Story bout kinds that can auto-battle; matches a page forces you to hand-play | 0 of 6; 7-10 a page (measured; [SC 5]; [SC 8]) | 6 of 6 (encounter, Carbon, Senior, Testimony, elite, Hearing); 0 forced | M2 | tests/story-act-sims.test.mjs (every act deals, resolves and files on Quick-file) | 5, 8 |
-| SM2-132 | Watch any bout in Ringside, built on the Corporate Ladder's bout reel, with a status strip. | Facts on the watched bout's status strip | absent in Story (the Ladder reel shows HP and the round) (absent; code: app/bout-reel-dialog.tsx) | 6 (round, HP, Belt pips, Momentum, Location, opponent's hand count) | M2 | npm run audit:story: Ringside status strip, phone and desktop | 5 |
+| SM2-131 | Every kind of Story bout (fight, elite, boss) can be resolved without hand play. | Story bout kinds that can auto-battle; matches a page forces you to hand-play | 0 of 6; 7-10 a page (measured; [SC 5]; [SC 8]) | 6 of 6 (encounter, Carbon, Senior, Testimony, elite, Hearing); 0 forced | M2a | tests/story-act-sims.test.mjs (every act deals, resolves and files on Quick-file) | 5, 8 |
+| SM2-132 | Watch any bout in Ringside, built on the Corporate Ladder's bout reel, with a status strip. | Facts on the watched bout's status strip | absent in Story (the Ladder reel shows HP and the round) (absent; code: app/bout-reel-dialog.tsx) | 6 (round, HP, Belt pips, Momentum, Location, opponent's hand count) | M2a | npm run audit:story: Ringside status strip, phone and desktop | 5 |
 | SM2-133 | Stop any watched bout at any beat and take over on the real mat with the exact game state. | Beats at which you can take over | none (absent; [SC 5]) | every beat; exact state (watched-to-end equals taken-over-and-handed-back) | M4 | tests/story-live-bout.test.mjs (exactness, both printings, Care Package included) | 5 |
 | SM2-134 | Hand a bout back to your agent from the mat at any time. | Ways back from the mat to auto-play mid-bout | absent (absent; [SC 5]) | Hand back on Story bouts only; Ringside resumes "Handed back, round N" | M4 | tests/story-live-bout.test.mjs (handBack); match-events test that only story-mode and story render Hand back | 5 |
 | SM2-135 | Playback speeds go from Normal and 2× to Step, 1×, 2×, 4× and Skip, all free from the first bout. | Playback speeds | 2 + Skip (Ladder reel); none in Story (counted from code; code: app/bout-reel-dialog.tsx line 183) | 5 (Step, 1×, 2×, 4×, Skip) | M4 | tests/story-docket-ui.test.mjs (speed controls) | 5 |
-| SM2-136 | Every bout card shows odds in brass, "if your agent fights", with the HP you should expect to lose. | Bout cards with an odds slip; time to first band / final | absent (absent; [SC 4]) | every bout card; ≤ 1.0 s / ≤ 3 s | M3 | tests/story-odds.test.mjs (seeded practice bouts, never the real seed); npm run measure:story, row "Odds slip" (new v2 row) | 4, 5 |
+| SM2-136 | Every bout card shows odds in brass, from an engine API run on a fixed seed set in a Web Worker and cached per state and opponent. | Bout cards with an odds slip; time to first band / final | absent (absent; [SC 4]) | every bout card; ≤ 150 ms on the phone profile (cached ≤ 5 ms) | M2a | tests/story-engine-odds.test.mjs (fixed seeds, cache key); npm run measure:story (odds time) | 4, 5 |
 | SM2-137 | The corner is tuned so watching wins most even fights but not all, keeping hand play worthwhile. | Act sheets × printings where the corner wins 60-75% of Even bouts | not measured (absent; absent in v1: no such feature in app/story-*.ts(x)) | 14 of 14 | M3 | tests/story-act-sims.test.mjs (win-rate band per sheet and printing) | 5, 7 |
 | SM2-138 | Taking over pays in proportion to how much of the bout you played; card stamps go only to cards you played. | Pay rule for a taken-over bout | absent (no take-over) (absent; [SC 5]) | pro rata by share of your seat's decisions; one bout pays once | M4 | tests/story-economy.test.mjs (pay share from run.live.swaps, matchIdFor dedupe) | 5 |
 | SM2-139 | Ringside nudges you to take over at the big moments, without taking focus or timing you out. | Take-over nudges; nudges that move focus | 0; n/a (absent; absent in v1: no such feature in app/story-*.ts(x)) | 2 nudges (your agent ≤ 30% HP; opponent ≤ 25%); 0 move focus | M4 | tests/story-docket-ui.test.mjs (nudge thresholds, focus unchanged) | 5, 11 |
@@ -288,112 +329,121 @@ v1 baselines: 60 measured, 72 counted from code, 82 absent in v1.
 | SM2-143 | Moments that matter get a highlight strip and a Bout Receipt saying how the bout was played. | Facts on the post-bout receipt | absent in Story (the mat's K.O. comic and payroll only) (absent; [perf]) | how played ("Watched · took over R6 · handed back R9"), HP before and after, the 2 cards that mattered, the calls, the auto share; shown for moments only by default (Always / Moments only / Never) | M3 | tests/story-highlights.test.mjs (≤ 5 beats, picker is pure) | 1, 5, 9 |
 | SM2-144 | Bout defaults are remembered per kind: encounters Watch at 2×, Testimonies at 1× with banter, elites at 1× with pauses. | Remembered per-kind bout defaults | 0 (absent; absent in v1: no such feature in app/story-*.ts(x)) | 3 per-kind defaults, in the prefs key | M4 | tests/story-mode-migration.test.mjs (prefs key survives a v1 parse) | 5, 8 |
 | SM2-145 | The Ladder's auto-battle and the Quarterly Review's coached bout run on one LiveBout, with identical results. | Seat-policy copies behind the Ladder and Quarterly Review auto-battles | 2 (app/field-test-page.tsx seatPolicy, app/quarterly-coaching.ts inline) (counted from code; code) | 0 (both on LiveBout); Ladder and Quarterly Review snapshots unchanged | M3 | tests/field-test.test.mjs and tests/quarterly-review.test.mjs snapshots; tests/engine-session.test.mjs (driveSeats off = today) | 5 |
-| SM2-146 | A watched or Quick-filed chapter boss counts as won: the Living Dojo chapter, the first-completion foil and the confidential records file exactly as a hand-played win. | Story progress filed from an auto-played Testimony | not possible (absent; [SC 5]) | the same as a hand-played win, filed exactly once | M2 | tests/story-file-bout.test.mjs (Watched and Quick-filed Testimony file once with foil and records) | 5, 12 |
+| SM2-146 | A watched or Quick-filed chapter boss counts as won: the Living Dojo chapter, the first-completion foil and the confidential records file exactly as a hand-played win. | Story progress filed from an auto-played Testimony | not possible (absent; [SC 5]) | the same as a hand-played win, filed exactly once | M2a | tests/story-file-bout.test.mjs (Watched and Quick-filed Testimony file once with foil and records) | 5, 12 |
 | SM2-147 | Auto-roll and Auto-steer play the board until something matters. | Rolls played with no tap when auto-play is on (sim) | 0 (every spin is a tap) (counted from code; app/story-mode.ts) | ≥ 80% | M4 | tests/saga-auto.test.mjs | 5, 8 |
 | SM2-148 | Auto-play never chooses story decisions, event options, rewards, shops or Keepsakes. | Decisions auto-play takes that the rules forbid (test) | n/a (absent; app/story-mode.ts) | 0 | M4 | tests/saga-auto.test.mjs | 5 |
+| SM2-238 | Quick-file is for easy fights only and pays half XP; elites and the boss always go to the mat or to Watch. | Bouts that can be Quick-filed | every routine fight (rev 3) (counted from code; docs/story-mode-v2-framework.md rev 3 §3.6) | routine fights at ≥ 75% odds, half XP; 0 elites or bosses | M2a | tests/story-engine-chapter-run.test.mjs (legalActions) | 5, 7 |
 
 ## Rewards and meta
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-149 | Completing a chapter grants Commendation Stamps, the Forge's upgrade material. | forgeMaterial commendation-stamp grants per chapter first clear | 0 (absent; app/career.ts) | the chapter's data amount (proposed 2) | M2 | tests/saga-grants.test.mjs | 1 |
-| SM2-150 | Completing a character's arc grants a bigger stamp bundle. | Stamps per arc complete | 0 (absent; app/career.ts) | the arc's data amount (proposed 6) | M2 | tests/saga-grants.test.mjs | 1 |
-| SM2-151 | Grants pay once, whatever you replay or reload. | Duplicate grants across replays and reloads (test) | n/a (absent; app/career.ts) | 0 | M2 | tests/saga-grants.test.mjs | - |
-| SM2-152 | The stamp amount is shown before you start. | Arc and chapter screens that show the reward | n/a (absent; app/story-mode-page.tsx) | 100% | M2 | npm run audit:story | 1, 3 |
-| SM2-153 | A run receipt closes every chapter, win or loss. | Receipt facts | 0 (a verdict line) (counted from code; app/story-mode-verdict.tsx) | ≥ 10 (rolls, laps, route, fights, how played, levels, perks, events, IOUs, stamps) | M2 | npm run audit:story | 1, 9 |
-| SM2-154 | A Keepsake and one card carry from chapter to chapter of an arc. | Things carried between chapters | n/a (absent; app/story-mode.ts) | 3 (Keepsake, one card, arc flags) | M2 | tests/saga-chapter-run.test.mjs | 1, 7 |
-| SM2-155 | A lost chapter keeps the story you saw and retries from a new seed. | Story stops re-locked by a loss | n/a (absent; app/story-mode.ts) | 0 | M2 | tests/saga-chapter-run.test.mjs | 1 |
-| SM2-156 | The chapter seed is shown as a Case Number, and "Open a case by number" replays it. | Seed shown and replayable | no (measured; [SC 7]) | Case Number on the run panel and receipt; replay in its own slot | M2 | tests/story-meta.test.mjs (same case number deals the same board) | 7 |
+| SM2-149 | Completing a chapter grants Commendation Stamps, the Forge's upgrade material. | forgeMaterial commendation-stamp grants per chapter first clear | 0 (absent; app/career.ts) | the chapter's data amount (proposed 2) | M2a | tests/saga-grants.test.mjs | 1 |
+| SM2-150 | Completing a character's arc grants a bigger stamp bundle. | Stamps per arc complete | 0 (absent; app/career.ts) | the arc's data amount (proposed 6) | M2a | tests/saga-grants.test.mjs | 1 |
+| SM2-151 | Grants pay once, whatever you replay or reload. | Duplicate grants across replays and reloads (test) | n/a (absent; app/career.ts) | 0 | M2a | tests/saga-grants.test.mjs | - |
+| SM2-152 | The stamp amount is shown before you start. | Arc and chapter screens that show the reward | n/a (absent; app/story-mode-page.tsx) | 100% | M2a | npm run audit:story | 1, 3 |
+| SM2-153 | A run receipt closes every chapter, win or loss. | Receipt facts | 0 (a verdict line) (counted from code; app/story-mode-verdict.tsx) | ≥ 10 (rolls, laps, route, fights, how played, levels, perks, events, IOUs, stamps) | M1.5 | npm run audit:story | 1, 9 |
+| SM2-154 | A Keepsake and one card carry from chapter to chapter of an arc. | Things carried between chapters | n/a (absent; app/story-mode.ts) | 3 (Keepsake, one card, arc flags) | M2a | tests/saga-chapter-run.test.mjs | 1, 7 |
+| SM2-155 | A lost chapter keeps the story you saw and retries from a new seed. | Story stops re-locked by a loss | n/a (absent; app/story-mode.ts) | 0 | M2a | tests/saga-chapter-run.test.mjs | 1 |
+| SM2-156 | The chapter seed is shown as a Case Number, and "Open a case by number" replays it. | Seed shown and replayable | no (measured; [SC 7]) | Case Number on the run panel and receipt; replay in its own slot | M2b | tests/story-meta.test.mjs (same case number deals the same board) | 7 |
 | SM2-157 | The Night Shift: one seeded chapter board a day, the same for everyone, with an archive and no streak to lose. | Daily seeded Story challenge | none (absent; [SC 1]) | 1 a day; archive never expires; nights played counted, never reset | M4 | tests/story-night-shift.test.mjs (identical for two clocks on one UTC day; old days playable) | 1 |
 | SM2-158 | The Arc Ledger collects every arc's chapters with their stamps and best receipts. | Place where your stamps collect across runs | absent (progress is counters) (absent; [SC 1]) | 1 Ledger, 6 acts and the finale | M3 | tests/story-meta.test.mjs (Ledger keeps the heaviest Clause set) | 1, 2 |
 | SM2-159 | The Highlight Binder keeps your best moments as replayable codes. | Saved highlight replays | 0 (absent; absent in v1: no such feature in app/story-*.ts(x)) | up to 10, ≤ 64 KB, replayable in Instant Replay | M4 | tests/story-highlights.test.mjs (Binder cap) | 1 |
 | SM2-160 | Leaving Story Mode ends on "Next on the docket", and Home shows the same line. | Exits that end on a next-up hook | 0% (measured; [SC 1]) | 100% | M4 | npm run audit:story: every exit route shows the hook | 1 |
-| SM2-161 | Home's Continue card shows the arc cover, chapter, lap, HP and level. | Facts on Home's Continue card | 1 line (act, page, HP) (measured; [SC 1]) | line + map thumbnail + stamps | M2 | tests/home-hero.test.mjs (Continue card fields) | 1 |
+| SM2-161 | Home's Continue card shows the arc cover, chapter, lap, HP and level. | Facts on Home's Continue card | 1 line (act, page, HP) (measured; [SC 1]) | line + map thumbnail + stamps | M2b | tests/home-hero.test.mjs (Continue card fields) | 1 |
 | SM2-162 | Clauses: opt-in, named difficulty clauses that seal your filed act. | Clauses | 0 (measured; [SC 7]) | ≥ 6 | M4 | npm run story:check (clause effects validate) | 1, 7 |
 
 ## Card inspection
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-163 | Offered cards show their full face, one per page, with rules text never clipped. | Offers with clipped rules text | all (80 × 120 px thumbnails) (measured; [SC 6]) | none | M2 | npm run audit:story: offer face text fits at 390 × 664 and 1440 × 900 | 6 |
-| SM2-164 | Taking a card is a separate button; a tap only inspects. | Offers taken by one accidental tap | possible (tap = take) (measured; [SC 6]) | never | M2 | tests/story-docket-ui.test.mjs (tap opens the inspector; Take is a separate button) | 6 |
-| SM2-165 | The opponent's whole deck is visible before a bout, each card inspectable. | Opponent cards visible before a bout | 0 (measured; [SC 6]) | the whole deck, key cards first | M2 | tests/story-docket-ui.test.mjs (deck tab lists the setup's deck) | 4, 6 |
-| SM2-166 | The arc screen shows the protagonist's card face, ability, HP and starter deck, each inspectable. | Facts shown when picking the run's fighter | 2 (portrait and short name) (counted from code; code: app/story-fighter-pick.tsx) | 5 (face, ability, HP, starter deck, Who fights) | M2 | npm run audit:story: Lead pick, both widths | 3, 6 |
+| SM2-163 | Offered cards show their full face, one per page, with rules text never clipped. | Offers with clipped rules text | all (80 × 120 px thumbnails) (measured; [SC 6]) | none | M2a | npm run audit:story: offer face text fits at 390 × 664 and 1440 × 900 | 6 |
+| SM2-164 | Taking a card is a separate button; a tap only inspects. | Offers taken by one accidental tap | possible (tap = take) (measured; [SC 6]) | never | M2a | tests/story-docket-ui.test.mjs (tap opens the inspector; Take is a separate button) | 6 |
+| SM2-165 | The opponent's whole deck is visible before a bout, each card inspectable. | Opponent cards visible before a bout | 0 (measured; [SC 6]) | the whole deck, key cards first | M2a | tests/story-docket-ui.test.mjs (deck tab lists the setup's deck) | 4, 6 |
+| SM2-166 | The arc screen shows the protagonist's card face, ability, HP and starter deck, each inspectable. | Facts shown when picking the run's fighter | 2 (portrait and short name) (counted from code; code: app/story-fighter-pick.tsx) | 5 (face, ability, HP, starter deck, Who fights) | M2a | npm run audit:story: Lead pick, both widths | 3, 6 |
 | SM2-167 | The Deck drawer shows card faces grouped by type, with counts and "added this run" marks. | Deck drawer contents | names and counts only (measured; [SC 6]) | faces by type, counts, added-this-run marks, inspector | M3 | npm run audit:story: Deck drawer, both themes | 6 |
 | SM2-168 | "What you could be offered": browse the pool your next pick is drawn from. | Pool preview for the next pick | absent (absent; [SC 6]) | browsable binder filtered by the offer rules, in the run's printing | M3 | tests/story-economy.test.mjs (binder equals the offer pool) | 6, 7 |
 | SM2-169 | Ringside lists your hand, draw pile and discard (sorted, with counts) and each card opens the inspector. | Card lists inspectable during a watched bout | 0 (absent; absent in v1: no such feature in app/story-*.ts(x)) | 3 (hand, draw pile in sorted order, discard) + the in-bout Market | M4 | tests/story-docket-ui.test.mjs (draw pile never shows seeded order) | 5, 6 |
-| SM2-170 | Shop stock, the Testimony pick, loaners and Witness assists open the full face too. | Run-layer card surfaces without an inspector (shop, Testimony pick, loaners, assists) | 4 of 4 (counted from code; code: app/story-space.tsx) | 0 of 4 | M2 | npm run audit:story: every card tile opens the CardInspector | 6 |
+| SM2-170 | Shop stock, the Testimony pick, loaners and Witness assists open the full face too. | Run-layer card surfaces without an inspector (shop, Testimony pick, loaners, assists) | 4 of 4 (counted from code; code: app/story-space.tsx) | 0 of 4 | M2b | npm run audit:story: every card tile opens the CardInspector | 6 |
 
 ## Animation and reduced motion
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-171 | Every animation in Story Mode has a still twin under reduced motion, enforced by a test. | Animations without a reduced-motion branch | not tracked (measured; [SC 9]) | 0 | M2 | tests/story-motion-twins.test.mjs (grep test) | 9, 11 |
+| SM2-171 | Every animation in Story Mode has a still twin under reduced motion, enforced by a test. | Animations without a reduced-motion branch | not tracked (measured; [SC 9]) | 0 | M1.5 | tests/story-motion-twins.test.mjs (grep test) | 9, 11 |
 | SM2-172 | The picked card flips into your deck and a Desk Item is pinned, instead of a text line. | Rewards with a reveal | 0 ("Added to deck" line) (measured; [SC 9]) | card flip, Desk Item pin, Corkboard pin, record line | M3 | npm run audit:story: reward reveal, motion and reduced | 1, 9 |
-| SM2-173 | A paper wipe carries you into and out of a bout; a plain cut under reduced motion. | Transitions between board and bout | 0 (no transition into battle from the board) (measured; [SC 9]) | 2 (in and out) | M2 | npm run audit:story: View Transition in and out, reduced motion cut | 9 |
+| SM2-173 | A paper wipe carries you into and out of a bout; a plain cut under reduced motion. | Transitions between board and bout | 0 (no transition into battle from the board) (measured; [SC 9]) | 2 (in and out) | M2b | npm run audit:story: View Transition in and out, reduced motion cut | 9 |
 | SM2-174 | A "Fast animations" preference halves every Story duration. | Animation speed preferences | 0 (absent; absent in v1: no such feature in app/story-*.ts(x)) | 1 (halves every duration) | M4 | tests/story-motion-twins.test.mjs (durations scale) | 9 |
 | SM2-175 | Paper Foley plays in Story Mode: the stamp thump, pass tear, receipt print and bout bell. | Foley cues in Story Mode | 0 (counted from code; code: no foley import in app/story-*.ts(x)) | ≥ 6, following the site sound setting | M4 | tests/foley-cues.test.mjs (Story cues registered) | 9 |
 | SM2-176 | Haptics mark a stamp and a take-over as a guarded extra, never the only feedback. | Haptic cues, each with a visual twin | 0 (absent; absent in v1: no such feature in app/story-*.ts(x)) | 2, guarded, each with a visual and sound twin | M4 | tests/story-motion-twins.test.mjs (haptic call sites guarded) | 9 |
-| SM2-177 | The die tumbles and settles; under reduced motion its face shows at once. | Die animation with a still twin | 0 (a number) (counted from code; app/story-board.tsx) | 1, with still twin | M2 | tests/saga-motion.test.mjs and npm run audit:story | 9, 11 |
-| SM2-178 | The peg's hop has a reduced-motion rule of its own. | Peg animation rules honouring prefers-reduced-motion in board-token.css | 0 (only story-mode.css:419 has one) (counted from code; app/board-token.css) | 1 | M2 | tests/saga-motion.test.mjs | 9, 11 |
+| SM2-177 | The die tumbles and settles; under reduced motion its face shows at once. | Die animation with a still twin | 0 (a number) (counted from code; app/story-board.tsx) | 1, with still twin | M1.5 | tests/saga-motion.test.mjs and npm run audit:story | 9, 11 |
+| SM2-178 | The peg's hop has a reduced-motion rule of its own. | Peg animation rules honouring prefers-reduced-motion in board-token.css | 0 (only story-mode.css:419 has one) (counted from code; app/board-token.css) | 1 | M1.5 | tests/saga-motion.test.mjs | 9, 11 |
 
 ## Phone and tablet layout
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-179 | On the phone the board is one screen and pans inside it; the dice and the action sit in the thumb zone. | Board screen length at 390 × 664; board area height | 2,300 px page (3.5 screens; 4.1-4.4 by the scorecard) (measured; [perf]; [SC 10]) | 1 screen; map ≥ 440 px tall | M2 | npm run measure:story, row "Page height on the phone"; npm run audit:story: dvh chrome measured | 2, 10 |
-| SM2-180 | The primary action sits in a pinned bar with the safe-area inset, visible on arrival at every screen. | Screens where the primary action is visible on arrival (phone); taps whose target was off screen (first fight / mid-run walk) | fails after forks; 4 / 8 (measured; [SC 3]; [perf]) | every screen; 0 / 0 | M2 | npm run audit:story: primary action in viewport on arrival, 390 × 664; npm run measure:story, row "taps on a target that was off screen" | 3, 8, 10 |
-| SM2-181 | Fixed controls never cover an action (the floating Top button is hidden in Story Mode). | Fixed controls covering an action | 1 (the Top button over the panel's action row) (measured; [SC 10]) | 0 | M2 | npm run audit:story: overlap check of fixed elements vs buttons | 10 |
-| SM2-182 | Board labels and icons are readable on a phone. | Smallest label on the board | 9 px (lane tags; space labels 9.5 px) (measured; [SC 10]) | ≥ 12 px | M2 | npm run audit:story: computed font sizes | 10, 11 |
-| SM2-183 | Phone landscape gets a side sheet so the board and the card share the screen. | Phone landscape (664 × 390) layout | none (width breakpoints only) (absent; code: app/story-mode.css media queries 1180/860/480 px) | side sheet beside the map | M2 | npm run audit:story: 664 × 390, both themes | 10 |
-| SM2-184 | Tablet portrait gets its own layout: the board above, the card as a 60% bottom sheet. | Tablet portrait (820 × 1180) layout | none (desktop or phone layout by width) (absent; code: app/story-mode.css media queries) | own layout, map and card in one viewport | M2 | npm run audit:story: 820 × 1180, both themes | 10 |
-| SM2-185 | On tablet landscape and desktop the card docks 420 px wide beside the space with a leader line, leaving the board usable. | Board usable while a space's card is open (≥ 1024 px wide) | no (the panel is below the board, under the fold) (measured; [SC 2]) | yes (non-modal panel) | M2 | tests/story-docket-ui.test.mjs (complementary panel at desktop widths) | 2, 10 |
-| SM2-186 | Story Mode lives in the mobile shell's Story tab. | Taps from Home to the Story tab | 2 (Play hub, then the tile) (counted from code; app/site-navigation.ts) | 1 | M2 | npm run audit:story | 1, 10 |
-| SM2-187 | Checked at the three phone sizes, not one. | Phone sizes in the audit | 1 (390 x 664) (counted from code; [perf]) | 3 (360 x 780, 390 x 844, 430 x 932) | M2 | npm run audit:story | 10 |
+| SM2-179 | On the phone the board is one screen and pans inside it; the dice and the action sit in the thumb zone. | Board screen length at 390 × 664; board area height | 2,300 px page (3.5 screens; 4.1-4.4 by the scorecard) (measured; [perf]; [SC 10]) | 1 screen; map ≥ 440 px tall | M1.5 | npm run measure:story, row "Page height on the phone"; npm run audit:story: dvh chrome measured | 2, 10 |
+| SM2-180 | The primary action sits in a pinned bar with the safe-area inset, visible on arrival at every screen. | Screens where the primary action is visible on arrival (phone); taps whose target was off screen (first fight / mid-run walk) | fails after forks; 4 / 8 (measured; [SC 3]; [perf]) | every screen; 0 / 0 | M2b | npm run audit:story: primary action in viewport on arrival, 390 × 664; npm run measure:story, row "taps on a target that was off screen" | 3, 8, 10 |
+| SM2-181 | Fixed controls never cover an action (the floating Top button is hidden in Story Mode). | Fixed controls covering an action | 1 (the Top button over the panel's action row) (measured; [SC 10]) | 0 | M2b | npm run audit:story: overlap check of fixed elements vs buttons | 10 |
+| SM2-182 | Board labels and icons are readable on a phone. | Smallest label on the board | 9 px (lane tags; space labels 9.5 px) (measured; [SC 10]) | ≥ 12 px | M2b | npm run audit:story: computed font sizes | 10, 11 |
+| SM2-183 | Phone landscape gets a side sheet so the board and the card share the screen. | Phone landscape (664 × 390) layout | none (width breakpoints only) (absent; code: app/story-mode.css media queries 1180/860/480 px) | side sheet beside the map | M2b | npm run audit:story: 664 × 390, both themes | 10 |
+| SM2-184 | Tablet portrait gets its own layout: the board above, the card as a 60% bottom sheet. | Tablet portrait (820 × 1180) layout | none (desktop or phone layout by width) (absent; code: app/story-mode.css media queries) | own layout, map and card in one viewport | M2b | npm run audit:story: 820 × 1180, both themes | 10 |
+| SM2-185 | On tablet landscape and desktop the card docks 420 px wide beside the space with a leader line, leaving the board usable. | Board usable while a space's card is open (≥ 1024 px wide) | no (the panel is below the board, under the fold) (measured; [SC 2]) | yes (non-modal panel) | M2b | tests/story-docket-ui.test.mjs (complementary panel at desktop widths) | 2, 10 |
+| SM2-186 | Story Mode lives in the mobile shell's Story tab. | Taps from Home to the Story tab | 2 (Play hub, then the tile) (counted from code; app/site-navigation.ts) | 1 | M1.5 | npm run audit:story | 1, 10 |
+| SM2-187 | Checked at the three phone sizes, not one. | Phone sizes in the audit | 1 (390 x 664) (counted from code; [perf]) | 3 (360 x 780, 390 x 844, 430 x 932) | M2b | npm run audit:story | 10 |
 
 ## Accessibility
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-188 | The board is one tab stop with roving focus: arrows move along the road, Enter opens the card, Home and End jump. | Tab presses from the board to the current action | 7 (measured; [SC 11]) | ≤ 2 | M2 | tests/story-mode-ui.test.mjs (roving focus keys) | 11 |
-| SM2-189 | "Spaces as a list" offers the board as an equivalent list for screen readers and 200% zoom. | Text-equivalent view of the board | absent (absent; absent in v1: no such feature in app/story-*.ts(x)) | 1 list view with every space's state | M2 | npm run audit:story: list view at 200% zoom | 11 |
-| SM2-190 | Space labels announce hopped and route-not-taken states. | Space states announced | 3 (position, kind, ahead/done) (measured; [SC 11]) | 5 (+ hopped, route not taken) | M2 | tests/story-mode-ui.test.mjs (space aria-labels) | 11 |
-| SM2-191 | Every label meets 4.5:1 contrast on both sheets. | Labels below 4.5:1 | 1 (dark "Risky" lane tag, 4.21:1) (measured; [SC 11]) | 0 in both themes | M2 | npm run audit:story: scripted contrast check, light and dark | 11 |
-| SM2-192 | Space cards keep focus where it belongs: trapped and returned to the space on phones, F6 between panel and board on desktop, and Escape in a nested card inspector closes only the inspector. | Space-card focus behaviours tested | absent (no pop-up) (absent; [SC 4]; [SC 11]) | 3 (trap and return; F6; nested Escape) | M2 | tests/story-docket-ui.test.mjs (focus trap, F6, nested Escape) | 4, 11 |
+| SM2-188 | The board is one tab stop with roving focus: arrows move along the road, Enter opens the card, Home and End jump. | Tab presses from the board to the current action | 7 (measured; [SC 11]) | ≤ 2 | M2b | tests/story-mode-ui.test.mjs (roving focus keys) | 11 |
+| SM2-189 | "Spaces as a list" offers the board as an equivalent list for screen readers and 200% zoom. | Text-equivalent view of the board | absent (absent; absent in v1: no such feature in app/story-*.ts(x)) | 1 list view with every space's state | M2b | npm run audit:story: list view at 200% zoom | 11 |
+| SM2-190 | Space labels announce hopped and route-not-taken states. | Space states announced | 3 (position, kind, ahead/done) (measured; [SC 11]) | 5 (+ hopped, route not taken) | M2b | tests/story-mode-ui.test.mjs (space aria-labels) | 11 |
+| SM2-191 | Every label meets 4.5:1 contrast on both sheets. | Labels below 4.5:1 | 1 (dark "Risky" lane tag, 4.21:1) (measured; [SC 11]) | 0 in both themes | M2b | npm run audit:story: scripted contrast check, light and dark | 11 |
+| SM2-192 | Space cards keep focus where it belongs: trapped and returned to the space on phones, F6 between panel and board on desktop, and Escape in a nested card inspector closes only the inspector. | Space-card focus behaviours tested | absent (no pop-up) (absent; [SC 4]; [SC 11]) | 3 (trap and return; F6; nested Escape) | M2b | tests/story-docket-ui.test.mjs (focus trap, F6, nested Escape) | 4, 11 |
 | SM2-193 | Ringside announces each beat politely at 1× and Step, and one summary per round at 2× and 4×. | Watched-bout announcements | absent (absent; absent in v1: no such feature in app/story-*.ts(x)) | per beat at 1× / Step; per round at 2× / 4× | M4 | tests/story-docket-ui.test.mjs (live region cadence) | 5, 11 |
 | SM2-194 | Ringside's single-key shortcuts (T, Space) act only inside Ringside and can be switched off. | Single-key shortcuts without an off switch (WCAG 2.1.4) | n/a (absent; absent in v1: no such feature in app/story-*.ts(x)) | 0 (Settings toggle behind the Field Agent menu) | M4 | tests/story-docket-ui.test.mjs (shortcuts scoped and toggleable) | 11 |
-| SM2-195 | Rolls, die choices and moves are announced politely. | Roll outcomes announced to screen readers | 0 (absent; app/story-board.tsx) | 100% (die, choice, stop, space) | M2 | npm run audit:story | 11 |
-| SM2-196 | Every board control is at least 44 px. | Controls under 44 px on the board and sheets | several (9-12 px lane tags) (counted from code; app/story-board.tsx) | 0 | M2 | npm run audit:story | 10, 11 |
+| SM2-195 | Rolls, die choices and moves are announced politely. | Roll outcomes announced to screen readers | 0 (absent; app/story-board.tsx) | 100% (die, choice, stop, space) | M2b | npm run audit:story | 11 |
+| SM2-196 | Every board control is at least 44 px. | Controls under 44 px on the board and sheets | several (9-12 px lane tags) (counted from code; app/story-board.tsx) | 0 | M1.5 | npm run audit:story | 10, 11 |
 
 ## Save carry-over
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-197 | A v1 save carries into v2: chapters won, Corkboard, Night Book, record, rulings and the finale kit intact. | v1 save shapes proven to carry over | 0 (no migration fixtures) (absent; absent in v1: no such feature in app/story-*.ts(x)) | 4 (mid-run, M2 and M3 v1 shapes, finale kit) | M2 | tests/story-mode-migration.test.mjs | - |
-| SM2-198 | An old tab open during a deploy can no longer destroy a v2 save (v2 writes only its own keys). | Known old-tab data-loss paths | 3 (plan bump, settings wipe, unvalidated fields) (counted from code; code: app/story-mode-store.ts parseStorySave / parseRun, counted in docs/story-mode-v2-plan.md §8.2) | 0 | M2 | tests/story-mode-migration.test.mjs (old tab spun in between; shop re-entry) | - |
+| SM2-197 | A v1 save carries into v2: chapters won, Corkboard, Night Book, record, rulings and the finale kit intact, with new finds kept in a story-archive key. | v1 save shapes proven to carry over | 0 (no migration fixtures) (absent; absent in v1: no such feature in app/story-*.ts(x)) | 4 (mid-run, M2 and M3 v1 shapes, finale kit) | M2a | tests/saga-migration.test.mjs (v1 mid-run, v1 finished, finale kit, empty, corrupt; archive union-merge) | - |
+| SM2-198 | An old tab open during a deploy can no longer destroy a v2 save (v2 writes only its own keys). | Known old-tab data-loss paths | 3 (plan bump, settings wipe, unvalidated fields) (counted from code; code: app/story-mode-store.ts parseStorySave / parseRun, counted in docs/story-mode-v2-plan.md §8.2) | 0 | M2a | tests/story-mode-migration.test.mjs (old tab spun in between; shop re-entry) | - |
 | SM2-199 | Your v1 history shows up on first v2 load (chapters won marked on the arc screen), idempotently. | v1 progress shown as stamps | 0 (absent; absent in v1: no such feature in app/story-*.ts(x)) | every chapter won, special event seen, Torn Page and Carbon won | M3 | tests/story-meta.test.mjs (backfill idempotent) | 1 |
 | SM2-200 | A watched bout saves its place on every shown beat, so a reload or crash resumes at the same beat. | Where a reload resumes a bout in progress | the mat's own save only; no Story bout state (counted from code; code: app/story-runner.tsx) | the last shown beat (≤ 500 ms write throttle + visibilitychange) | M4 | tests/story-live-bout.test.mjs (reload at every beat) | 5 |
 | SM2-201 | The Night Shift and "Open a case" get their own slot, so they never overwrite your act run. | Run slots | 1 (counted from code; code: app/story-mode-store.ts) | 2 (act run + side run), with a confirm before any replace | M4 | tests/story-mode-migration.test.mjs (side slot leaves the act run) | 1 |
-| SM2-202 | A chapter is saved as its seed and action log, plus a snapshot. | Saga save size mid-chapter | 5.15 KB (v1 run) (measured; [perf]) | ≤ 8 KB | M2 | tests/saga-store.test.mjs | - |
+| SM2-202 | A chapter is saved as its seed and action log, plus a snapshot. | Saga save size mid-chapter | 5.15 KB (v1 run) (measured; [perf]) | ≤ 8 KB | M1.5 | tests/saga-store.test.mjs | - |
+| SM2-249 | v1 Corkboard, Night Book, record, rulings and finale live on in a story-archive key that v2 can write, union-merged on every load. | v1 collections v2 can add to | 0 (v1 key is read-only in rev 3) (counted from code; app/story-mode-types.ts StoryProgress) | 5 (corkboard, nightBook, recordAdded, rulingsFiled, finale) | M2a | tests/saga-migration.test.mjs (old tab writes absorbed) | 12 |
+| SM2-250 | v1 act progress maps into the Saga: arcs won via the Living Dojo, and an Archive shelf for v1 acts beyond the demo. | v1 acts beyond the demo shown in v2 | 0 (absent; docs/story-mode-v2-framework.md rev 3 §8.3) | all (Archive shelf) | M3 | tests/saga-migration.test.mjs (deep Act III save) | 1 |
+| SM2-251 | Scenes read in v1 stay read in v2, through legacyIds on each scene. | v1 read scenes that replay as unseen | all (no mapping in rev 3) (counted from code; app/story-mode-types.ts nightBook.seenScenes) | 0 | M2a | tests/saga-migration.test.mjs (seenScenes mapping) | 12 |
+| SM2-252 | A run whose package changed is checked against the new package; if it no longer fits it closes with a "Case reassigned" receipt and keeps its grants. | Runs that load pointing at a missing tile or event | n/a (absent; docs/story-mode-v2-framework.md rev 3 §8.3) | 0 | M2a | tests/saga-migration.test.mjs (package version bump) | 7 |
+| SM2-253 | The Saga keys join save export and import and the cloud sync list. | Saga keys in the export, import and sync round-trip | 0 (absent; docs/story-mode-v2-framework.md rev 3 §8.3) | 3 (saga, prefs, archive) | M2a | tests/save-export.test.mjs (round-trip) | 7 |
+| SM2-254 | Two open tabs can no longer overwrite each other's Saga save: a revision counter and a storage listener. | Stale cross-tab writes accepted | n/a (last write wins) (absent; docs/story-mode-v2-framework.md rev 3 §8.3) | 0 | M2a | tests/saga-store.test.mjs (two writers) | 7 |
 
 ## Determinism and fairness
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
 | SM2-203 | Chapter bouts are seeded from the run, with an attempt counter: a reload is the same bout, a retry is a new one. | Story bout seeds from Math.random | 1 (chapters) (counted from code; code: app/story-runner.tsx line 141) | 0 | M1 | tests/story-file-bout.test.mjs (same attempt replays, retry differs) | 7 |
-| SM2-204 | Reloading never changes an auto bout's result (the result is noted before it is shown). | Reloads that change an auto bout's outcome | n/a (no auto bouts) (absent; absent in v1: no such feature in app/story-*.ts(x)) | 0 | M2 | tests/story-live-bout.test.mjs (reload at any beat) | 5 |
-| SM2-205 | A finished bout is filed exactly once across tabs and reloads, through one filing path. | Duplicate-filing guard | an in-memory WeakSet per tab (counted from code; code: app/story-runner.tsx line 153) | keyed on the finished-bouts note, across tabs and reloads | M2 | tests/story-file-bout.test.mjs (two tabs file once) | - |
+| SM2-204 | Reloading never changes an auto bout's result (the result is noted before it is shown). | Reloads that change an auto bout's outcome | n/a (no auto bouts) (absent; absent in v1: no such feature in app/story-*.ts(x)) | 0 | M2a | tests/story-live-bout.test.mjs (reload at any beat) | 5 |
+| SM2-205 | A finished bout is filed exactly once across tabs and reloads, through one filing path. | Duplicate-filing guard | an in-memory WeakSet per tab (counted from code; code: app/story-runner.tsx line 153) | keyed on the finished-bouts note, across tabs and reloads | M2a | tests/story-file-bout.test.mjs (two tabs file once) | - |
 | SM2-206 | Story run rules live in the engine, framework-free. | Lines of run rules in app/ for Story Mode | ≈ 1,100 (story-mode.ts, story-run-state.ts, story-board-gen.ts) (counted from code; app/story-mode.ts) | 0 new; v1 files retired by M4 | M4 | tests/saga-engine-boundary.test.mjs | - |
 | SM2-207 | Named random streams: choosing one event option never changes later dice. | Dice sequences changed by an unrelated choice (test) | possible (one shared stream) (counted from code; app/run-seeds.ts) | 0 | M1 | tests/saga-engine.test.mjs | 7 |
 | SM2-208 | A chapter replays identically from its seed and action log. | Replay mismatches across 200 seeds per chapter | n/a (absent; app/story-mode.ts) | 0 | M1 | tests/saga-engine.test.mjs | - |
-| SM2-209 | No money, timers or energy on dice and no fake near-misses. | Dark patterns in Story Mode (energy, paid rerolls, timers, fake near-miss) | 0 (counted from code; app/story-mode.ts) | 0 (kept at 0, checked at every milestone) | M2 | npm run audit:story (IP and fairness review) | 1 |
+| SM2-209 | No money, timers or energy on dice and no fake near-misses. | Dark patterns in Story Mode (energy, paid rerolls, timers, fake near-miss) | 0 (counted from code; app/story-mode.ts) | 0 (kept at 0, checked at every milestone) | M1.5 | npm run audit:story (IP and fairness review) | 1 |
+| SM2-255 | Bout setup math (opponent HP, elite bonus, win heal, kit to position) moves into the engine; the app only launches. | Rule constants Saga bouts read from app/ | 3 (RULES.eliteHpBonus, deskItemCap, afterBout win heal in app/story-bouts.ts) (counted from code; app/story-bouts.ts lines 74, 133, 189) | 0 | M1 | tests/story-engine-chapter-run.test.mjs; grep test for RULES in app/saga-* | 7 |
+| SM2-256 | Auto-steer's policy, the equivalence check, gate text and shop prices come from engine legalActions and descriptors. | Rule-derived numbers or strings computed in app/saga-* | n/a (absent; docs/story-mode-v2-framework.md rev 3 §7) | 0 | M1.5 | tests/saga-no-rules-in-app.test.mjs | 3, 7 |
 
 ## Second Printing
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-210 | New chapters default to the Second Printing. | Default printing of a new run | First Printing unless the player picked the preview (counted from code; code: app/story-mode.ts runEdition, pinned by tests/story-mode-run.test.mjs line 647) | Second Printing (decision 225, O-12) | M2 | tests/story-mode-run.test.mjs (runEdition after the switch) | - |
-| SM2-211 | A chapter's bouts all use the run's printing. | Printing rules a run's bouts follow | 2 (chapters follow "story", the board follows "story-mode") (counted from code; code: content/edition-policy.json) | 1 (the run's) | M2 | tests/edition-policy.test.mjs | 12 |
-| SM2-212 | CI plays every demo chapter on each printing with the auto policy. | Demo chapters played in CI per printing | 0 (counted from code; code: tests/story-mode-run.test.mjs (printing choice only)) | every chapter × 2 printings | M2 | tests/story-act-sims.test.mjs | - |
+| SM2-210 | New chapters default to the Second Printing. | Default printing of a new run | First Printing unless the player picked the preview (counted from code; code: app/story-mode.ts runEdition, pinned by tests/story-mode-run.test.mjs line 647) | Second Printing (decision 225, O-12) | M2a | tests/story-mode-run.test.mjs (runEdition after the switch) | - |
+| SM2-211 | A chapter's bouts all use the run's printing. | Printing rules a run's bouts follow | 2 (chapters follow "story", the board follows "story-mode") (counted from code; code: content/edition-policy.json) | 1 (the run's) | M2a | tests/edition-policy.test.mjs | 12 |
+| SM2-212 | CI plays every demo chapter on each printing with the auto policy. | Demo chapters played in CI per printing | 0 (counted from code; code: tests/story-mode-run.test.mjs (printing choice only)) | every chapter × 2 printings | M2b | tests/story-act-sims.test.mjs | - |
 | SM2-213 | Every perk, Desk Item and event card is checked to resolve in both printings' card pools. | Run-layer effects checked against both printings | 0 (counted from code; code: scripts/check-story-mode.mjs (no printing check)) | all, both marketFor pools | M3 | npm run story:check | 7 |
 | SM2-214 | Every card face Story Mode shows (offers, decks, binders, Ringside) renders in the run's printing. | Card faces shown in the run's printing on a Second Printing run | n/a (no faces shown) (absent; [SC 6]) | 100% | M3 | npm run audit:story: Second Printing run, every card tile | 6 |
