@@ -1,9 +1,9 @@
 // A one-shot hand-off from any page to the #play mat: "start this exact match". Pages that launch a special
 // match (the Daily Bout, Orientation Day, puzzles, Case Files, the Field Test) queue a request, then navigate
 // to #play; the play page takes it once on arrival. Kept in sessionStorage so a refresh does not relaunch it.
-import type { SavedSession, SessionMode, SessionSetup, TableOptions } from "./engine-session.ts";
+import type { EventContext, SavedSession, SessionMode, SessionSetup, TableOptions } from "./engine-session.ts";
 import type { FriendMeta } from "./friend-duel.ts";
-import { visitStorage } from "./save-store.ts";
+import { saveStorage, visitStorage } from "./save-store.ts";
 
 /**
  * A launch's say over Auto battle (docs/auto-battle-plan.md §3.9). `offer: false` hides Auto for this bout (a mode that
@@ -14,7 +14,7 @@ import { visitStorage } from "./save-store.ts";
 export type AutoLaunch = { offer?: boolean; start?: { style?: string } };
 
 /** What kind of special match this is. The mat and the payroll read it; the engine never does. */
-export type MatchEvent = { kind: "daily"; day: number } | { kind: string; id?: string; day?: number; carbon?: boolean };
+export type MatchEvent = { kind: "daily"; day: number } | { kind: string; id?: string; day?: number; carbon?: boolean; context?: EventContext };
 
 export type LaunchRequest = {
   mode?: SessionMode;
@@ -51,6 +51,13 @@ export const OFFERS_AUTO: AutoLaunch = { offer: true };
 export const NEEDS_THE_PLAYER: AutoLaunch = { offer: false };
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-launch-v1";
+/** Where the #play mat keeps the engine duel in progress (app/quick-duel-table.tsx), so a page can tell one is waiting. */
+export const ENGINE_DUEL_STORAGE_KEY = "dojo-deckbuilder-v2:ddb-engine-duel";
+
+/** The event of the engine duel the mat has saved mid-bout, if any (a mode offers "Back to the bout" for its own). */
+export function savedDuelEvent(): { kind?: string; id?: string } | null {
+  try { return (JSON.parse(saveStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ?? "null") as SavedSession | null)?.setup?.event ?? null; } catch { return null; }
+}
 /** Fired after a launch is queued, so a #play page that is already open can take it at once. */
 export const LAUNCH_EVENT = "paper-fu-launch";
 let memory: LaunchRequest | null = null;

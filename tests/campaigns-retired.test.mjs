@@ -45,10 +45,10 @@ test("an old #campaigns/<fighter> link opens the act holding that fighter's page
 test("Story Mode mounts straight from the shell and places an old fighter link, rewriting the address", () => {
   const shell = readFileSync(new URL("../app/companion-app.tsx", import.meta.url), "utf8");
   assert.match(shell, /lazyWithRetry\(\(\) => import\("\.\/story-mode-page"\)\)/);
-  assert.match(shell, /<StoryModePage act=\{route\.story\.act\} view=\{route\.story\.view\} fighter=\{route\.story\.fighter\} \/>/);
+  assert.match(shell, /isClassicStory\(route\.story\) \? <StoryModePage act=\{route\.story\.act\} view=\{classicPage\(route\.story\.view\)\} fighter=\{route\.story\.fighter\} \/> : <SagaHome board=\{route\.story\.view === "board"\} \/>/);
   const page = readFileSync(new URL("../app/story-mode-page.tsx", import.meta.url), "utf8");
   assert.match(page, /storyActForFighter\(fighter, save\.story\.actsFiled\)/);
-  assert.match(page, /replaceRoute\(\{ page: "campaigns", story: act \? \{ act \} : \{\} \}\)/);
+  assert.match(page, /replaceRoute\(\{ page: "campaigns", story: act \? \{ act \} : \{ view: "classic" \} \}\)/);
 });
 
 test("chapters won in the old flow stay won: Story Mode's facts, its story sync and the records they opened", () => {

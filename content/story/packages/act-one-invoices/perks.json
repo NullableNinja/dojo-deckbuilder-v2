@@ -7,7 +7,6 @@
     "tags": [
       "guard"
     ],
-    "stacks": true,
     "effects": [
       {
         "kind": "maxHp",
@@ -23,7 +22,6 @@
     "tags": [
       "guard"
     ],
-    "stacks": true,
     "effects": [
       {
         "kind": "hp",
@@ -55,7 +53,6 @@
     "tags": [
       "deck"
     ],
-    "stacks": true,
     "effects": [
       {
         "kind": "card.add",
@@ -72,7 +69,6 @@
     "tags": [
       "deck"
     ],
-    "stacks": true,
     "effects": [
       {
         "kind": "card.remove"
@@ -87,7 +83,6 @@
     "tags": [
       "gear"
     ],
-    "stacks": true,
     "effects": [
       {
         "kind": "card.add",
@@ -105,7 +100,6 @@
     "tags": [
       "deck"
     ],
-    "stacks": true,
     "effects": [
       {
         "kind": "card.copy"
@@ -152,7 +146,6 @@
     "tags": [
       "deck"
     ],
-    "stacks": true,
     "effects": [
       {
         "kind": "card.fromDeck",
@@ -209,7 +202,6 @@
       "dice"
     ],
     "board": true,
-    "stacks": true,
     "effects": [
       {
         "kind": "token.add",
@@ -243,7 +235,6 @@
       "dice"
     ],
     "board": true,
-    "stacks": true,
     "effects": [
       {
         "kind": "token.add",
@@ -330,6 +321,644 @@
         "kind": "modifier",
         "stat": "xpBonus",
         "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "perk-warm-up",
+    "name": "Warm-Up Stretches",
+    "text": "+2 Focus in the next bout.",
+    "rarity": "common",
+    "tags": [
+      "focus"
+    ],
+    "effects": [
+      {
+        "kind": "focus",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "perk-knee-pads",
+    "name": "Knee Pads",
+    "text": "+2 max HP and heal 4.",
+    "rarity": "common",
+    "tags": [
+      "guard"
+    ],
+    "effects": [
+      {
+        "kind": "maxHp",
+        "amount": 2
+      },
+      {
+        "kind": "hp",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "id": "perk-spare-gi",
+    "name": "A Spare Gi",
+    "text": "+1 Spare Uniform: a lost fight costs half your HP instead of the chapter.",
+    "rarity": "common",
+    "tags": [
+      "guard"
+    ],
+    "effects": [
+      {
+        "kind": "token.add",
+        "token": "spareUniform"
+      }
+    ]
+  },
+  {
+    "id": "perk-lucky-draw",
+    "name": "Lucky Draw",
+    "text": "A random Market card sits on top of your deck in the next bout.",
+    "rarity": "common",
+    "tags": [
+      "deck"
+    ],
+    "effects": [
+      {
+        "kind": "card.add",
+        "pool": "market",
+        "count": 1,
+        "to": "deckTop"
+      }
+    ]
+  },
+  {
+    "id": "perk-trash-talk",
+    "name": "Trash Talk",
+    "text": "The next opponent starts with 3 less HP.",
+    "rarity": "common",
+    "tags": [
+      "focus"
+    ],
+    "effects": [
+      {
+        "kind": "bout.next",
+        "seat": "opponent",
+        "hp": -3
+      }
+    ]
+  },
+  {
+    "id": "perk-ice-pack",
+    "name": "Ice Pack",
+    "text": "Lap bonuses heal and pay 2 more.",
+    "rarity": "common",
+    "tags": [
+      "guard"
+    ],
+    "effects": [
+      {
+        "kind": "modifier",
+        "stat": "lapBonus",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "perk-second-wind",
+    "name": "Second Wind",
+    "text": "Heal 8 and +2 max HP.",
+    "rarity": "uncommon",
+    "tags": [
+      "guard"
+    ],
+    "effects": [
+      {
+        "kind": "hp",
+        "amount": 8
+      },
+      {
+        "kind": "maxHp",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "perk-heavy-bag",
+    "name": "Heavy Bag Work",
+    "text": "+3 max HP; opponents start every bout with 1 less HP.",
+    "rarity": "uncommon",
+    "tags": [
+      "focus",
+      "guard"
+    ],
+    "effects": [
+      {
+        "kind": "maxHp",
+        "amount": 3
+      },
+      {
+        "kind": "modifier",
+        "stat": "opponentHp",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "perk-pocket-notes",
+    "name": "Pocket Notes",
+    "text": "Choose a card from your deck to sit on top of it in the next bout.",
+    "rarity": "uncommon",
+    "tags": [
+      "deck"
+    ],
+    "effects": [
+      {
+        "kind": "card.fromDeck",
+        "to": "deckTop"
+      }
+    ]
+  },
+  {
+    "id": "perk-equipment-locker",
+    "name": "Equipment Locker",
+    "text": "Add 1 of 3 Equipment cards to your deck.",
+    "rarity": "uncommon",
+    "tags": [
+      "gear"
+    ],
+    "effects": [
+      {
+        "kind": "card.add",
+        "pool": "equipment",
+        "offer": 3
+      }
+    ]
+  },
+  {
+    "id": "perk-leftovers",
+    "name": "Thursday Leftovers",
+    "text": "+3 max HP; winning a bout heals a tenth more of the HP it cost.",
+    "rarity": "uncommon",
+    "tags": [
+      "guard"
+    ],
+    "effects": [
+      {
+        "kind": "maxHp",
+        "amount": 3
+      },
+      {
+        "kind": "modifier",
+        "stat": "healOnWin",
+        "amount": 0.1
+      }
+    ]
+  },
+  {
+    "id": "perk-desk-drawer",
+    "name": "The Desk Drawer",
+    "text": "Pick 1 of 2 Desk Items.",
+    "rarity": "uncommon",
+    "tags": [
+      "gear"
+    ],
+    "effects": [
+      {
+        "kind": "deskItem.add",
+        "offer": 2
+      }
+    ]
+  },
+  {
+    "id": "perk-black-belt-notes",
+    "name": "Black Belt Notes",
+    "text": "+1 Focus at the start of every bout; opponents start every bout with 1 less HP.",
+    "rarity": "rare",
+    "tags": [
+      "focus"
+    ],
+    "effects": [
+      {
+        "kind": "modifier",
+        "stat": "boutFocus",
+        "amount": 1
+      },
+      {
+        "kind": "modifier",
+        "stat": "opponentHp",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "perk-iron-lunchbox",
+    "name": "Iron Lunchbox",
+    "text": "+8 max HP.",
+    "rarity": "rare",
+    "tags": [
+      "guard"
+    ],
+    "effects": [
+      {
+        "kind": "maxHp",
+        "amount": 8
+      }
+    ]
+  },
+  {
+    "id": "perk-staff-discount",
+    "name": "Staff Discount",
+    "text": "Shop prices are 2 Receipts lower.",
+    "rarity": "uncommon",
+    "tags": [
+      "shop"
+    ],
+    "board": true,
+    "effects": [
+      {
+        "kind": "modifier",
+        "stat": "shopDiscount",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "perk-second-opinion",
+    "name": "Second Opinion",
+    "text": "One more reroll of a level-up offer.",
+    "rarity": "common",
+    "tags": [
+      "study"
+    ],
+    "board": true,
+    "effects": [
+      {
+        "kind": "token.add",
+        "token": "offerRerolls"
+      }
+    ]
+  },
+  {
+    "id": "perk-thick-skin-2",
+    "name": "Thick Skin II",
+    "text": "Upgrade: +6 more max HP.",
+    "rarity": "uncommon",
+    "tags": [
+      "guard"
+    ],
+    "unlock": {
+      "perks": [
+        "perk-thick-skin"
+      ]
+    },
+    "effects": [
+      {
+        "kind": "maxHp",
+        "amount": 6
+      }
+    ]
+  },
+  {
+    "id": "perk-pep-talk-2",
+    "name": "Pep Talk II",
+    "text": "Upgrade: another +1 Focus at the start of every bout.",
+    "rarity": "uncommon",
+    "tags": [
+      "focus"
+    ],
+    "unlock": {
+      "perks": [
+        "perk-pep-talk"
+      ]
+    },
+    "effects": [
+      {
+        "kind": "modifier",
+        "stat": "boutFocus",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "perk-market-regular",
+    "name": "Market Regular",
+    "text": "Upgrade: add 1 of 3 Market cards, then copy a card in your deck.",
+    "rarity": "uncommon",
+    "tags": [
+      "deck"
+    ],
+    "unlock": {
+      "perks": [
+        "perk-market-pick"
+      ]
+    },
+    "effects": [
+      {
+        "kind": "card.add",
+        "pool": "market",
+        "offer": 3
+      },
+      {
+        "kind": "card.copy"
+      }
+    ]
+  },
+  {
+    "id": "perk-full-dossier",
+    "name": "Full Dossier",
+    "text": "Upgrade: opponents start every bout with another 2 HP less (4 in all).",
+    "rarity": "rare",
+    "tags": [
+      "focus"
+    ],
+    "unlock": {
+      "perks": [
+        "perk-scouting-report"
+      ]
+    },
+    "effects": [
+      {
+        "kind": "modifier",
+        "stat": "opponentHp",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "perk-game-plan",
+    "name": "Game Plan",
+    "text": "Synergy (Pep Talk + Scouting Report): +1 Focus every bout, opponents -1 HP, and choose your opening card.",
+    "rarity": "rare",
+    "tags": [
+      "focus"
+    ],
+    "unlock": {
+      "perks": [
+        "perk-pep-talk",
+        "perk-scouting-report"
+      ]
+    },
+    "effects": [
+      {
+        "kind": "modifier",
+        "stat": "boutFocus",
+        "amount": 1
+      },
+      {
+        "kind": "modifier",
+        "stat": "opponentHp",
+        "amount": 1
+      },
+      {
+        "kind": "card.fromDeck",
+        "to": "hand"
+      }
+    ]
+  },
+  {
+    "id": "perk-house-call",
+    "name": "House Call",
+    "text": "Synergy (Field Medic + Second Helping): heal to full; wins heal a quarter more of the HP they cost.",
+    "rarity": "rare",
+    "tags": [
+      "guard"
+    ],
+    "unlock": {
+      "perks": [
+        "perk-field-medic",
+        "perk-second-helping"
+      ]
+    },
+    "effects": [
+      {
+        "kind": "hp",
+        "amount": "full"
+      },
+      {
+        "kind": "modifier",
+        "stat": "healOnWin",
+        "amount": 0.25
+      }
+    ]
+  },
+  {
+    "id": "perk-curated-deck",
+    "name": "Curated Deck",
+    "text": "Synergy (Shredder Access + Copy Machine): remove a card, copy a card, and choose your opening card.",
+    "rarity": "rare",
+    "tags": [
+      "deck"
+    ],
+    "unlock": {
+      "perks": [
+        "perk-shredder",
+        "perk-copy-machine"
+      ]
+    },
+    "effects": [
+      {
+        "kind": "card.remove"
+      },
+      {
+        "kind": "card.copy"
+      },
+      {
+        "kind": "card.fromDeck",
+        "to": "hand"
+      }
+    ]
+  },
+  {
+    "id": "perk-kitted-out",
+    "name": "Kitted Out",
+    "text": "Synergy (Gear Up + Equipment Locker): start the next bout with 1 of 3 Equipment cards, and +3 max HP.",
+    "rarity": "rare",
+    "tags": [
+      "gear"
+    ],
+    "unlock": {
+      "perks": [
+        "perk-gear-up",
+        "perk-equipment-locker"
+      ]
+    },
+    "effects": [
+      {
+        "kind": "card.add",
+        "pool": "equipment",
+        "offer": 3,
+        "to": "equipment"
+      },
+      {
+        "kind": "maxHp",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "perk-hot-dinner",
+    "name": "Hot Dinner",
+    "text": "Synergy (Second Helping + Thursday Leftovers): +4 max HP and heal to full.",
+    "rarity": "rare",
+    "tags": [
+      "guard"
+    ],
+    "unlock": {
+      "perks": [
+        "perk-second-helping",
+        "perk-leftovers"
+      ]
+    },
+    "effects": [
+      {
+        "kind": "maxHp",
+        "amount": 4
+      },
+      {
+        "kind": "hp",
+        "amount": "full"
+      }
+    ]
+  },
+  {
+    "id": "perk-war-chest",
+    "name": "War Chest",
+    "text": "Synergy (Expense Account + Staff Discount): pick 1 of 2 Desk Items and +6 Receipts.",
+    "rarity": "rare",
+    "tags": [
+      "shop"
+    ],
+    "unlock": {
+      "perks": [
+        "perk-expense-account",
+        "perk-staff-discount"
+      ]
+    },
+    "effects": [
+      {
+        "kind": "deskItem.add",
+        "offer": 2
+      },
+      {
+        "kind": "receipts",
+        "amount": 6
+      }
+    ]
+  },
+  {
+    "id": "perk-mastery-guard",
+    "name": "Unbreakable Spirit",
+    "text": "Guard Mastery: +6 max HP and +1 Spare Uniform.",
+    "rarity": "rare",
+    "tags": [
+      "guard"
+    ],
+    "unlock": {
+      "tag": "guard",
+      "picks": 2
+    },
+    "effects": [
+      {
+        "kind": "maxHp",
+        "amount": 6
+      },
+      {
+        "kind": "token.add",
+        "token": "spareUniform"
+      }
+    ]
+  },
+  {
+    "id": "perk-mastery-focus",
+    "name": "Centred",
+    "text": "Focus Mastery: +2 Focus at the start of every bout.",
+    "rarity": "rare",
+    "tags": [
+      "focus"
+    ],
+    "unlock": {
+      "tag": "focus",
+      "picks": 2
+    },
+    "effects": [
+      {
+        "kind": "modifier",
+        "stat": "boutFocus",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "perk-mastery-deck",
+    "name": "Well-Thumbed Deck",
+    "text": "Deck Mastery: add 1 of 3 Market cards and choose your opening card.",
+    "rarity": "rare",
+    "tags": [
+      "deck"
+    ],
+    "unlock": {
+      "tag": "deck",
+      "picks": 2
+    },
+    "effects": [
+      {
+        "kind": "card.add",
+        "pool": "market",
+        "offer": 3
+      },
+      {
+        "kind": "card.fromDeck",
+        "to": "hand"
+      }
+    ]
+  },
+  {
+    "id": "perk-mastery-gear",
+    "name": "Fully Equipped",
+    "text": "Gear Mastery: start the next bout with 1 of 3 Equipment cards, and add 1 of 2 to your deck.",
+    "rarity": "rare",
+    "tags": [
+      "gear"
+    ],
+    "unlock": {
+      "tag": "gear",
+      "picks": 2
+    },
+    "effects": [
+      {
+        "kind": "card.add",
+        "pool": "equipment",
+        "offer": 3,
+        "to": "equipment"
+      },
+      {
+        "kind": "card.add",
+        "pool": "equipment",
+        "offer": 2
+      }
+    ]
+  },
+  {
+    "id": "perk-mastery-dice",
+    "name": "Loaded Dice",
+    "text": "Dice Mastery: +2 nudges and +1 reroll.",
+    "rarity": "rare",
+    "tags": [
+      "dice"
+    ],
+    "board": true,
+    "unlock": {
+      "tag": "dice",
+      "picks": 2
+    },
+    "effects": [
+      {
+        "kind": "token.add",
+        "token": "nudge",
+        "amount": 2
+      },
+      {
+        "kind": "token.add",
+        "token": "reroll"
       }
     ]
   }

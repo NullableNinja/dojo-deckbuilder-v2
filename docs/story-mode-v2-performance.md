@@ -178,3 +178,66 @@ The scripted path in every run, for the record:
    beside this table.
 4. If v2 resolves bouts without the mat (auto-battle or Quick-file), time that path too. Keep the rigged mat bout, so
    "take over" is measured the same way as v1's hand-played bout.
+
+## M1.5: the Saga (Dec 11)
+
+**Branch `story-mode-v2`, the M1.5 commit (Parry's chapter 1 playable from `#campaigns/story`). Median of 3 runs,
+`--base` on a `vite preview` of the commit's build.** The `UI` block of `scripts/measure-story-mode.mjs` now walks the
+Saga: open Story Mode → Play (chapter picker) → Roll → keep the first die → the space's sheet or scene → ... → the first
+bout's card → Fight it myself → the mat. The machine was shared with other agents' test runs during the measure (load
+average about 20 at the start), so the frame rows and the long-task rows are noisier than the v1 baseline's; the byte,
+tap, DOM, height and save rows are exact.
+
+| Measure | v1 median | M1.5 median | Change |
+|---|---:|---:|---|
+| JS to the board, raw / gzip | 4,154.6 / 808.2 KB | 3,889.9 / 733.1 KB | −6% / −9% |
+| JS files / requests to the board | 28 / 41 | 16 / 27 | −12 / −14 |
+| Bytes on the wire to the board | 1,061.5 KB | 978.5 KB | −8% |
+| Cold: board interactive | 9,434 ms | 8,502 ms | −10% |
+| Warm: board interactive | 5,873 ms | 5,109 ms | −13% |
+| Cold: total blocking time | 74 ms | 202 ms | worse (noisy: 64 to 306) |
+| DOM nodes on the board | 773 | 380 | −51% |
+| Page height on the phone | 2,300 px (3.5 screens) | 854 px (one screen) | the board is the screen |
+| Story Mode save mid-run | 5.15 KB | 2.73 KB | −47% (seed + action log + snapshot) |
+| Open Story Mode → first playable turn | 23.2 s, 17 taps | 35.6 s, 18 taps | slower: see below |
+| … of which on a target off screen | 4 | 1 | −3 |
+| Won bout → the board's next action | 12.4 s, 4 taps | 7.3 s, 1 tap | −41%, −3 taps |
+| Seeded mid-run: seconds per board space (bouts included) | 10.15 s | 5.30 s | −48% |
+| Seeded mid-run: taps per space (bouts included) | 5.42 | 4.42 | −1 |
+| Seeded mid-run: seconds / taps per space, bouts excluded | 2.36 s / 3.25 | 3.76 s / 4.18 | slower: see below |
+| Seeded mid-run: board → a bout's first turn | 7.1 s, 3 taps | 10.3 s, 3 taps | slower (face-off + scene card on the mat) |
+| Seeded mid-run: won bout → board | 11.1 s, 4 taps | 9.2 s, 1 tap | −17%, −3 taps |
+| Seeded mid-run: taps on a target off screen | 8 | 3 | −5 |
+| Board scroll fps / roll and hop fps | 53.2 / 51.6 | 52.1 / 37.0 | hop slower (noisy: 29.5 to 44.4) |
+| Scenes and pop-ups fps / board panels fps | 30.0 / 41.3 | 36.5 / 32.0 | pop-ups better, panels worse |
+| Page errors / steps that never settled | 0 / 0 | 0 / 0 | |
+
+**What the numbers say**
+
+- **The board is one screen and the way back from a bout is one tap.** The page height fell from 3.5 screens to one,
+  the DOM halved, off-screen taps fell from 8 to 3 in the walk, and every won bout returns to the board in one tap
+  (v1: 4, through the K.O. comic, the payroll and the victory scene; they now wait behind buttons on the result).
+  Seconds per board space, bouts included, halved.
+- **The board still downloads the mat's shared chunk.** "Match runtime fetched before the board" is 3,433 KB: the
+  `playtest-*.js` chunk that Rolldown fills with every module the app entry shares with the mat (card catalog, art,
+  engine session). `main-*.js` itself imports it, so every page of the app loads it, not only Story Mode; the Saga's
+  own chunk (`saga-home`, 226 KB raw, 58 KB gzip) only adds its own code. SM2-001 (board without the mat) needs the
+  entry's shared modules split out of that chunk (`vite.config.ts` `codeSplitting.groups`), an app-wide change for its
+  own step.
+- **The quickest path to the first bout is longer because the board is a real board.** v1's first bout was four Spins
+  away on a fixed act page; the Saga's first bout comes where the dice put it (seed 7: the third roll, after an event,
+  a story stop with a choice beat and a level-up). Each space is now Roll + keep a die (2 taps, the keep showing both
+  landings) plus the space's own sheet, so a space without a bout costs about one tap and 1.4 s more than v1's single
+  Spin.
+- **Interaction rows are n/a.** v2 has no tap-a-space panel, no Deck drawer and the run panel is the chapter menu
+  sheet, which the harness's `UI` block does not open yet; fill these rows when M2b adds the space peek (SM2-129).
+
+**Against the ledger's M1.5 targets** (docs/story-mode-v2-changes.md), three are not met yet:
+
+| ID | Target | M1.5 | What is left |
+|---|---|---|---|
+| SM2-001 | 0 bytes of the mat before the board | 3,433 KB (the app-wide shared chunk, above) | split the entry's shared modules out of `playtest-*.js`; add `check:story-budget` |
+| SM2-028 | won bout → board in ≤ 1 tap, ≤ 3 s | 1 tap, 7.3 s | the time is the mat's: the K.O. hit plays out (`lastBeatDone` in app/quick-duel-table.tsx) and the result certificate enters before its button can be tapped; a quick-return event could shorten both |
+| SM2-029 | ≤ 1.2 s and ≤ 1.3 taps per roll, bouts excluded | 3.76 s, 4.18 taps | Roll and keep are two taps, and most spaces then open a sheet that needs a choice; one-tap rolls (keep the only landing when both dice agree, roll from the sheet's close) |
+
+Raw runs: `npm run measure:story -- --runs 3 --out <file>` reproduces them (the scripted path is identical in every run).

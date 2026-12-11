@@ -47,7 +47,13 @@
       "id": "t06",
       "kind": "event",
       "x": 12,
-      "y": 50
+      "y": 50,
+      "label": "Front desk corkboard",
+      "passing": [
+        {
+          "kind": "event.draw"
+        }
+      ]
     },
     {
       "id": "t07",
@@ -63,10 +69,9 @@
     },
     {
       "id": "t09",
-      "kind": "hazard",
+      "kind": "rest",
       "x": 12,
-      "y": 10.5,
-      "label": "Wet floor"
+      "y": 10.5
     },
     {
       "id": "t10",
@@ -133,7 +138,13 @@
       "id": "t20",
       "kind": "event",
       "x": 88,
-      "y": 76.3
+      "y": 76.3,
+      "label": "Front desk corkboard",
+      "passing": [
+        {
+          "kind": "event.draw"
+        }
+      ]
     },
     {
       "id": "t21",
@@ -157,59 +168,59 @@
     {
       "id": "a1",
       "kind": "rest",
-      "x": 29.5,
-      "y": 38.4,
+      "x": 28.4,
+      "y": 45.5,
       "wing": "kitchen"
     },
     {
       "id": "a2",
       "kind": "witness",
-      "x": 32.6,
-      "y": 34.9,
+      "x": 46.6,
+      "y": 48,
       "wing": "kitchen",
       "objective": true
     },
     {
       "id": "a3",
       "kind": "event",
-      "x": 35.7,
-      "y": 31.5,
+      "x": 48,
+      "y": 34.6,
       "wing": "kitchen"
     },
     {
       "id": "a4",
       "kind": "treasure",
-      "x": 38.7,
-      "y": 28,
+      "x": 43.1,
+      "y": 21.6,
       "wing": "kitchen"
     },
     {
       "id": "b1",
       "kind": "event",
-      "x": 73.6,
-      "y": 32,
+      "x": 76,
+      "y": 21.5,
       "wing": "front-desk"
     },
     {
       "id": "b2",
       "kind": "elite",
-      "x": 73.6,
-      "y": 38.6,
+      "x": 66.1,
+      "y": 33.4,
       "wing": "front-desk"
     },
     {
       "id": "b3",
       "kind": "witness",
-      "x": 73.6,
-      "y": 45.1,
+      "x": 61.4,
+      "y": 46.1,
       "wing": "front-desk",
       "objective": true
     },
     {
       "id": "b4",
       "kind": "shop",
-      "x": 73.6,
-      "y": 51.6,
+      "x": 69.7,
+      "y": 57.9,
       "wing": "front-desk"
     }
   ],

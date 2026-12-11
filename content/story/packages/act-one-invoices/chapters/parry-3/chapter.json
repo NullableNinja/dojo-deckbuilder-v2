@@ -101,11 +101,18 @@
     "firstClear": [
       {
         "kind": "forgeMaterial",
-        "id": "commendation-stamp",
+        "id": "gold-star",
         "amount": 2,
         "for": "protagonist"
       }
     ]
+  },
+  "consolation": {
+    "tornPage": {
+      "id": "torn-parry-3-register",
+      "title": "The Register's Corner",
+      "text": "One corner of the Falling Class register: twelve names, eleven ticks. Beside Parry's, in pencil: 'caught everyone.'"
+    }
   },
   "worldChanges": [],
   "retells": []

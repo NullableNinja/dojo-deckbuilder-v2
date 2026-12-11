@@ -44,6 +44,9 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "paper-fu-cosmetics-v1", "paper-fu-card-picks-v1", "dojo-binder-v1", "paper-fu-forge-v3", "paper-fu-forge-v1",
     "paper-fu-forge-field-v1", "paper-fu-forge-workshop-v1", "paper-fu-rules-certified-v1", "ddb-saved-teams",
   ]),
+  // Story Mode v2, the Saga (app/saga-store.ts, engine/story/saga.mjs SAGA_KEY): won chapters, Gold Stars and the run in
+  // progress as seed + actions.
+  ...local("progress", ["paper-fu-story-saga-v1"]),
   // Guided tours (docs/spotlight-tutorial-plan.md §3.4): where each spotlight tour stands (in progress at a step,
   // declined, skipped or completed).
   ...local("progress", ["paper-fu-tours-v1"]),

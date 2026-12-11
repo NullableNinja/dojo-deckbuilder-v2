@@ -104,11 +104,18 @@
     "firstClear": [
       {
         "kind": "forgeMaterial",
-        "id": "commendation-stamp",
+        "id": "gold-star",
         "amount": 2,
         "for": "protagonist"
       }
     ]
+  },
+  "consolation": {
+    "tornPage": {
+      "id": "torn-parry-4-chair",
+      "title": "A Seating Plan",
+      "text": "A seating plan on a napkin. Three places drawn. A fourth, smaller, in different ink: 'one more chair.'"
+    }
   },
   "worldChanges": [],
   "retells": []
