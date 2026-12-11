@@ -71,6 +71,11 @@
     --pf-scrim: rgba(7, 16, 27, .75);
     /* The featured "ink" card surface (live mode, featured filings). Must read as ink in both themes. */
     --pf-ink-panel: #0e2943;
+    /* Auto battle (docs/auto-battle-plan.md §3.10): the ink-blue paper tape that says Auto has your seat, a shade lighter
+       than the ink panel it lies on so it reads as tape; the hand Auto holds, dimmed; the card Auto is about to play. */
+    --pf-auto-tape: #2f5b86; --pf-auto-tape-ink: #fffaf0; --pf-auto-tape-edge: var(--pf-brass-on-ink);
+    --pf-auto-hand-filter: saturate(.55) brightness(.9);
+    --pf-auto-pick: var(--pf-brass);
     /* Stacked back sheets drawn behind .paper-stack as offset hard shadows. */
     --pf-stack-sheets: 5px 6px 0 -1px var(--pf-surface-dim), 5px 6px 0 0 var(--pf-line-strong), 10px 12px 0 -1px var(--pf-surface), 10px 12px 0 0 var(--pf-line);
     /* Same sheets, offset by the .interactive-paper lift (-3px, -5px) so the back sheets stay planted. */
@@ -130,6 +135,9 @@
     --pf-blue: #cfd3d8; --pf-blue-deep: #15171a; --pf-action: #f3866c; --pf-on-action: #1b1310; --pf-action-text: var(--pf-action); --pf-action-deep: #b84535; --pf-brass: #e3b457; --pf-brass-soft: #5a4522; --pf-guard: #8fc6c4; --pf-guard-soft: #1e4046; --pf-violet: #c9adde; --pf-danger: #f0786d;
     --pf-brass-on-ink: #ecd59c; --pf-brass-text: #e8bd62; --pf-focus: var(--pf-brass); --pf-on-blue: #16181b; --pf-scrim: rgba(8, 9, 11, .8);
     --pf-ink-panel: #2d3239;
+    --pf-auto-tape: #3b5674; --pf-auto-tape-ink: #f3f1ec; --pf-auto-tape-edge: var(--pf-brass-on-ink);
+    --pf-auto-hand-filter: saturate(.5) brightness(.68);
+    --pf-auto-pick: var(--pf-brass);
     --pf-gloss: rgba(255, 240, 210, .22);
     --pf-manila: #a68d5a; --pf-manila-deep: #85703f; --pf-manila-ink: #1e180c;
     --pf-spot-strength: 9%;
