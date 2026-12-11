@@ -2,7 +2,6 @@
 // by card, where the hits landed, and the biggest hit, the turning point and the MVP card, with buttons to watch the replay or copy its link. Every number comes from
 // app/incident-report.ts, which replays the match in the engine.
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { clashCardByCatalogId } from "./clash-engine.ts";
 import { incidentReport, type IncidentReport } from "./incident-report.ts";
 import { encodeReplay } from "./replay-code.ts";
 import { archiveMatch } from "./replay-archive.ts";
@@ -13,7 +12,8 @@ import { DamageByCard, DamageByRound, DamageByZone, TaleOfTheTape } from "./inci
 import { CARE_PACKAGE_USED } from "./care-package.ts";
 import "./incident-report.css";
 
-const nameOf = (catalogId: string) => clashCardByCatalogId(catalogId)?.name ?? "a card";
+/** A card the report mentions, as the match's own printing named it. */
+const nameOf = (report: IncidentReport, catalogId: string) => report.cardNames[catalogId] ?? "a card";
 
 /** HP after each round for two fighters: one axis, two thin lines, direct labels, a crosshair and a table view. */
 export function HpChart({ report, labels }: { report: IncidentReport; labels: string[] }) {
@@ -86,9 +86,9 @@ export function IncidentFindings({ report, labels, human }: { report: IncidentRe
   return <>
     <HpChart report={report} labels={labels} />
     <dl className="incident-facts">
-      {report.biggestHit && <div><dt>Biggest hit</dt><dd><b>{report.biggestHit.damage}</b> {labels[report.biggestHit.seat]}'s {nameOf(report.biggestHit.card)}, round {report.biggestHit.round}</dd></div>}
+      {report.biggestHit && <div><dt>Biggest hit</dt><dd><b>{report.biggestHit.damage}</b> {labels[report.biggestHit.seat]}'s {nameOf(report, report.biggestHit.card)}, round {report.biggestHit.round}</dd></div>}
       {report.turningPoint && winnerName && <div><dt>Turning point</dt><dd><b>R{report.turningPoint.round}</b> {winnerName} {TURN_TEXT[report.turningPoint.kind]}</dd></div>}
-      {report.mvp && <div><dt>Your MVP card</dt><dd><b>{report.mvp.damage}</b> damage from {nameOf(report.mvp.card)}</dd></div>}
+      {report.mvp && <div><dt>Your MVP card</dt><dd><b>{report.mvp.damage}</b> damage from {nameOf(report, report.mvp.card)}</dd></div>}
       {report.carePackage && <div><dt>Assist</dt><dd><b>{CARE_PACKAGE_USED}</b> five Common cards on loan for this match</dd></div>}
     </dl>
     <DamageByRound report={report} series={series} />

@@ -7,7 +7,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { facingProps, hasLocationBackdrop, locationBackdropUrl, type ArtCard } from "./card-art";
 import { resolveSprite, type PoseId } from "./fighter-sprites";
-import { clashCardByCatalogId } from "./clash-engine.ts";
+import { sessionCard, type CardNameSource } from "./session-card-name.ts";
 import { voiceLine } from "./fighter-voices";
 import { playFoley } from "./paper-foley";
 import type { EngineGame } from "./engine-session.ts";
@@ -43,7 +43,8 @@ export function KoComic({ game, story, still, onDone }: { game: EngineGame; stor
   const sideOf = (seat: number): Side => (seat === 0 ? "left" : "right");
   const hitter = sideOf(story.attacker);
   const fallen = sideOf(story.defender);
-  const card = clashCardByCatalogId(story.card);
+  // The finishing card as the match's own printing dealt it.
+  const card = sessionCard(game as unknown as CardNameSource, story.card);
   const move = card?.name ?? "the finishing move";
   const word = (WORDS.find((tier) => story.damage >= tier.min) ?? WORDS[2]).words[story.round % 3];
   const zone = story.zone ?? "Mid";
