@@ -15,5 +15,5 @@ export default function AutoReel({ saved, onClose }: { saved: SavedSession; onCl
   useEffect(() => { if (!reel) onClose(); }, [reel]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!reel) return null;
   return <BoutReelDialog beats={reel.beats} start={reel.start} fighters={reel.fighters} place="Auto" eyebrow="Auto · watch it back"
-    cardName={cardName} opening={reel.opening} closing={reel.closing} calls={reel.calls} onClose={onClose} />;
+    cardName={cardName} opening={reel.opening} closing={reel.closing} calls={reel.calls} finishLabel="Back to the result" onClose={onClose} />;
 }

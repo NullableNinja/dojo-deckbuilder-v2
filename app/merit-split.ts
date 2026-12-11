@@ -18,6 +18,13 @@ export function meritRate({ turns, autoTurns }: TurnSplit, allAutoShare = 0.75) 
   return allAutoShare + (1 - allAutoShare) * self;
 }
 
+/**
+ * Whether a bout counts as fought by its player: they played at least half of their turns themselves. A mode that
+ * rewards fighting bouts yourself (the Corporate Ladder's Booster Ticket) reads this, so handing a bout to Auto on the
+ * mat counts the same as letting its bout reel play it.
+ */
+export const foughtYourself = ({ turns, autoTurns }: TurnSplit) => 2 * (turns - Math.min(turns, autoTurns)) >= turns;
+
 /** "Auto played 6 of 8 turns: 81% of Merit", or null when every turn was the player's. */
 export function meritSplitWords(split: TurnSplit & { rate?: number }, allAutoShare = 0.75): string | null {
   if (split.turns <= 0 || split.autoTurns <= 0) return null;

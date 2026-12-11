@@ -10,19 +10,26 @@ import { parseContractEvent } from "./job-board.ts";
 import { settleContract, unsettled, type Settled } from "./job-settle.ts";
 
 /** What a kind's filer reads of a finished match. */
-export type FinishedEvent = { id: string; won: boolean; hpAfter: number; opponentId: string; fighterId: string; stagesCleared: number };
+export type FinishedEvent = {
+  id: string; won: boolean; hpAfter: number; opponentId: string; fighterId: string; stagesCleared: number;
+  /** The player fought it themselves (app/merit-split.ts foughtYourself); absent, they did (a verdict filing late). */
+  foughtYourself?: boolean;
+};
 
 /** The Ladder bout's outcome for its verdict: won, lost the run, cleared the top floor, saved by a Spare Uniform, or not this run's. */
 export type LadderFiling = "won" | "lost" | "over" | "spare" | "stale";
 export type CaseFiling = ReturnType<typeof fileCaseResult>;
 export type ContractFiling = Settled;
 
-/** A Corporate Ladder bout fought on the mat, filed into its run (once per attempt: recordBout checks the attempt). */
-export function fileLadderBout({ id, won, hpAfter, opponentId }: FinishedEvent): LadderFiling {
+/**
+ * A Corporate Ladder bout fought on the mat, filed into its run (once per attempt: recordBout checks the attempt). A bout
+ * Auto played most of is filed as an auto bout, like one its bout reel played (the run's "fought yourself" share).
+ */
+export function fileLadderBout({ id, won, hpAfter, opponentId, foughtYourself = true }: FinishedEvent): LadderFiling {
   const [runId, stopText, attemptText] = id.split(":");
   const { run } = readFieldTest();
   if (!run || run.id !== runId) return "stale";
-  const next = recordBout(run, { stop: Number(stopText), won, hpAfter, opponentId, auto: false, attempt: Number(attemptText ?? 0) });
+  const next = recordBout(run, { stop: Number(stopText), won, hpAfter, opponentId, auto: !foughtYourself, attempt: Number(attemptText ?? 0) });
   if (next !== run) writeFieldTest(next);
   return next.status === "won" ? "over" : next.status === "lost" ? "lost" : won ? "won" : "spare";
 }

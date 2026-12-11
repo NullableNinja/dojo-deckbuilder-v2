@@ -8,7 +8,7 @@ import { EngineSession } from "../app/engine-session.ts";
 import { clashData } from "../app/clash-engine.ts";
 import { matSetup, newMatSession } from "../app/mat-session.ts";
 import { OFFERS_AUTO, NEEDS_THE_PLAYER } from "../app/launch-queue.ts";
-import { meritSplitWords, payrollSplitWords, percentWords } from "../app/merit-split.ts";
+import { foughtYourself, meritSplitWords, payrollSplitWords, percentWords } from "../app/merit-split.ts";
 import { clearFinishedAway, finishedFacts, finishedSummary, keepFinishedAway, readFinishedAway, reelable, unattendedSaveWaiting, DUEL_SAVE_KEY } from "../app/auto-finished.ts";
 import { finishSavedDuel, markUnattended } from "../app/auto-runner.ts";
 import { fileFinishedMatch } from "../app/match-filing.ts";
@@ -111,6 +111,20 @@ test("filing at match end runs the special match's own filing once, and keeps th
   fileFinishedMatch(session, deps);
   assert.equal(calls.events.length, 1, "a second call finds it filed");
   assert.deepEqual(Object.keys(KIND_FILERS).sort(), ["case", "contract", "field-test"]);
+});
+
+test("a Ladder bout counts as fought yourself only when the player played at least half of their turns", () => {
+  assert.equal(foughtYourself({ turns: 8, autoTurns: 0 }), true);
+  assert.equal(foughtYourself({ turns: 8, autoTurns: 4 }), true, "half and half is still the player's bout");
+  assert.equal(foughtYourself({ turns: 8, autoTurns: 5 }), false);
+  assert.equal(foughtYourself({ turns: 0, autoTurns: 0 }), true);
+  const session = handedToAuto({ kind: "field-test", id: "run-2:1:0" }, 89);
+  session.runToEnd();
+  const { calls, deps } = countingDeps(memoryStorage());
+  fileFinishedMatch(session, deps);
+  const split = session.turnSplit(0);
+  assert.ok(split.autoTurns > split.turns / 2, "the fixture hands most of the bout to Auto");
+  assert.equal(calls.events[0].event.foughtYourself, false, "a bout Auto mostly played is filed like one its bout reel played");
 });
 
 test("a mat that pays nothing (a puzzle) files the bout and Personnel but no payroll", () => {

@@ -434,6 +434,8 @@ so the cost of `peeksAtHand: false` is on record.
 
 - **From here.** `session.setController(seat, { kind: "person" })`. The mat cancels any Auto timer, announces the
   change, and moves focus to what needs you (§3.11). Nothing else happens: same decisions, same RNG, same position.
+  While the Take over choice is open the table holds (Auto and the opponent wait), so "here" is the position the
+  player saw when they pressed Take over; "Let Auto play on" carries on from it.
 - **From the start.** A new `EngineSession` from the **same setup** (seed, fighters, table, position, encounters, Care
   Package) with no decisions and the seat on a person. The match id (`matchIdFor`: mode, seed, fighters) is the same, so
   pay can never be filed twice: the abandoned run never finished and filed nothing. The face-off and the Care Package
@@ -668,6 +670,8 @@ Each step ends with `npm test` and `npm run build` green, a commit, and (for ste
 - Hidden for 3 s or more with Auto on counts as "away": the bout is finished at once; a shorter glance does not.
 - "Leave the mat" offers Hand it to Auto, Keep it for later, or Abandon (today it abandons).
 - A turn counts as Auto if Auto made any decision in it.
+- A Corporate Ladder bout fought on the mat counts as "fought yourself" (the run's share for its Booster Ticket) when you
+  played at least half of your turns yourself; a bout Auto played most of is filed like one its bout reel played.
 - Tickets and Stubs need at least half the turns played yourself; bonuses are scaled, not dropped; no daily cap.
 - Merit is filed when the match ends, not when the payroll panel opens (fixes a pay loss on closed tabs).
 - The Corporate Ladder's instant auto-battle and its reel stay as they are (60% on the `auto-battle` table, 750 a day).

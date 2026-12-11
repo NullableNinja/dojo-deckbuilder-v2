@@ -124,17 +124,18 @@ export function useAutoSeat(options: AutoSeatOptions): AutoSeat {
   });
 
   // Auto's pace: its own decisions one at a time (the chosen card stands up first), the opponent's at its usual
-  // floor, every wait divided by the speed (§3.6). The table's own computer timer stands aside while Auto is on.
+  // floor, every wait divided by the speed (§3.6). The table's own computer timer stands aside while Auto is on. While
+  // the Take over choice is open the table holds, so "from here" is the position the player saw when they pressed it.
   useEffect(() => {
-    if (!on || paused || session.over || personToAct(session, seat)) return;
+    if (!on || paused || takeOverOpen || session.over || personToAct(session, seat)) return;
     const autoToAct = session.waitingOn() === seat;
     const wait = autoWait({ speed, beatLeft: latest.current.beatLeft(), gap: latest.current.gap, autoToAct });
     const timers: number[] = [];
     if (autoToAct) timers.push(window.setTimeout(() => setPickId(autoNextCard(session, seat)), Math.max(0, wait - AUTO_STAND_MS / speed)));
     timers.push(window.setTimeout(() => { setPickId(null); stepPaced(session); latest.current.afterMove(); }, wait));
     return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [tick, on, paused, speed, session]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (!on) setPickId(null); }, [on]);
+  }, [tick, on, paused, takeOverOpen, speed, session]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!on || takeOverOpen) setPickId(null); }, [on, takeOverOpen]);
   // The match ended under an open sheet (Auto played it out): nothing is left to choose.
   useEffect(() => { if (session.over) { setSheetOpen(false); setTakeOverOpen(false); } }, [session.over, tick]); // eslint-disable-line react-hooks/exhaustive-deps
 

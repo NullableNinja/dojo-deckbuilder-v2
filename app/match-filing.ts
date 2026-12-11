@@ -9,6 +9,7 @@ import { fileDailyResult } from "./daily-store.ts";
 import type { EngineSession } from "./engine-session.ts";
 import { finishedBoutOf, noteFinishedBout } from "./finished-bouts.ts";
 import { KIND_FILERS, type FinishedEvent } from "./match-kind-filers.ts";
+import { foughtYourself } from "./merit-split.ts";
 import { recordPersonnel } from "./personnel.ts";
 
 /** What the Forge Five did in the match (app/forge-ledger-record.ts), kept for the receipt. */
@@ -73,6 +74,7 @@ function finishedEvent(session: EngineSession, seat: number): FinishedEvent {
     fighterId: setup.fighters[0] ?? "",
     // A Case File's task force clears all three stages on a win; otherwise the stage it reached.
     stagesCleared: game.winner === seat ? 3 : Math.max(0, Number((game as unknown as { stageIndex?: number }).stageIndex ?? 0)),
+    foughtYourself: foughtYourself(session.turnSplit(seat)),
   };
 }
 

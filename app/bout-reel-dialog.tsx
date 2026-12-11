@@ -77,7 +77,7 @@ function captionFor(beat: ReelBeat | null, fighters: [Fighter, Fighter], cardNam
   return `${loser} hits the carpet. ${winner} wins.`;
 }
 
-export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls }: {
+export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report" }: {
   beats: ReelBeat[]; fighters: [Fighter, Fighter]; start: [number, number]; place: string; cardName: (id: string) => string; onClose: () => void;
   /** Shown while the reel waits on a break (a coached bout's call). */
   between?: ReactNode;
@@ -90,6 +90,8 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
   closing?: ReelTalk;
   /** Announcer calls on some beats, by beat index. */
   calls?: Record<number, CommentaryLine[]>;
+  /** The closing button's words once the reel has finished (a reel watched back closes to what opened it). */
+  finishLabel?: string;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [still] = useState(() => cardMotionDisabled());
@@ -183,7 +185,7 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
       {!finished && <button type="button" className="button ghost" aria-pressed={fast} onClick={() => setFast((value) => !value)}>{fast ? "Normal speed" : "2× speed"}</button>}
       {!finished && <button type="button" className="button ghost" onClick={skip}>Skip to the end</button>}
       {onBreak && between}
-      {finished && !onBreak && <button type="button" ref={finishRef} className="button primary" onClick={onClose}>See the report <span aria-hidden="true">→</span></button>}
+      {finished && !onBreak && <button type="button" ref={finishRef} className="button primary" onClick={onClose}>{finishLabel} <span aria-hidden="true">→</span></button>}
     </footer>
   </dialog>;
 }
