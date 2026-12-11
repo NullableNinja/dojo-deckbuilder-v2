@@ -67,7 +67,7 @@ export function LevelUpSheet({ decision, odds, onChoose }: { decision: Extract<D
   const chosen = perks.find((entry) => entry.index === picked);
   return <Sheet label={`${decision.pending.title}: pick one`} tone="certify">
     <header className="saga-sheet-head">
-      <span className="saga-eyebrow">Level up</span>
+      <span className="saga-eyebrow">Level up{decision.more > 0 ? ` · ${decision.more} more after this` : ""}</span>
       <h2 id={groupId}>{decision.pending.title} · pick one</h2>
     </header>
     <div className="saga-perks" role="radiogroup" aria-labelledby={groupId} onKeyDown={(event) => {
@@ -104,7 +104,7 @@ export function LevelUpSheet({ decision, odds, onChoose }: { decision: Extract<D
 /** The Mastery meter under a level-up, when the engine sends one (tag → picks so far). */
 function TagMeter({ meter }: { meter: unknown }) {
   const entries = meter && typeof meter === "object" ? Object.entries(meter as Record<string, number>).filter(([, count]) => typeof count === "number" && count > 0) : [];
-  return entries.length ? <p className="saga-tag-meter">Picked so far: {entries.map(([tag, count]) => `${tag} ${count}`).join(" · ")}</p> : null;
+  return entries.length ? <p className="saga-tag-meter">Picked so far: {entries.map(([tag, count]) => `${tag.charAt(0).toUpperCase()}${tag.slice(1)} ×${count}`).join(" · ")}</p> : null;
 }
 
 /** A crossroads in the middle of a move: which way the peg goes on. */

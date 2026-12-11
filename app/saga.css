@@ -93,19 +93,29 @@
 .saga-light-die { position: absolute; top: -12px; left: 50%; translate: -50% 0; z-index: 2; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border: 2px solid var(--pf-ink); border-radius: 5px; font: 900 13px/1 var(--pf-mono); pointer-events: none; }
 .saga-space.is-lit { z-index: 2; }
 /* The peg: the protagonist's token, hopping space by space. */
-.saga-peg { position: absolute; z-index: 3; inset: calc(var(--saga-space) / 2 + 4px); pointer-events: none; }
+/* The peg layer is the playfield's size, so translating it by (x%, y%) puts its corner on the space: the hop is a
+   compositor-only move (translate), never a layout of the board. */
+.saga-peg {
+  position: absolute; z-index: 3; inset: calc(var(--saga-space) / 2 + 4px); pointer-events: none;
+  translate: var(--x) var(--y); transition: translate var(--hop) cubic-bezier(.3, .7, .4, 1); will-change: translate;
+}
 .saga-peg > * {
-  position: absolute; left: var(--x); top: var(--y); width: 34px; height: 34px; translate: -50% -88%;
+  position: absolute; left: 0; top: 0; width: 34px; height: 34px; translate: -50% -88%;
   background: var(--pf-ink-panel); border: 3px solid var(--pf-action); border-radius: 50% 50% 50% 4px; rotate: -45deg;
   box-shadow: 2px 4px 0 var(--pf-object-shadow);
-  transition: left var(--hop) cubic-bezier(.3, .7, .4, 1), top var(--hop) cubic-bezier(.3, .7, .4, 1);
   object-fit: cover; object-position: 50% 15%; overflow: hidden;
 }
 .saga-peg > img { rotate: 0deg; border-radius: 50%; }
 .saga-ticker { position: absolute; left: calc(var(--saga-gutter) + 10px); right: calc(var(--saga-gutter) + 10px); bottom: 18px; z-index: 4; margin: 0; padding: 6px 10px; color: var(--saga-on-ink); background: color-mix(in srgb, var(--pf-ink-panel) 92%, transparent); border-radius: var(--pf-radius-small); font: 700 12px/1.3 var(--pf-sans); text-align: center; }
 
 /* ---------- The dock: dice in the thumb zone ---------- */
-.saga-dock { display: grid; gap: 8px; padding: 10px var(--saga-gutter) calc(10px + env(safe-area-inset-bottom)); color: var(--saga-on-ink); background: var(--pf-ink-panel); border-top: 3px solid var(--pf-action); }
+/* The dock keeps one height from Roll to Keep (contents sit at the bottom, in the thumb zone), so the board above never
+   resizes, and its spaces never jump, between a throw and the keep. */
+.saga-dock {
+  --saga-dock-room: 150px;
+  display: grid; align-content: end; gap: 8px; min-height: calc(var(--saga-dock-room) + env(safe-area-inset-bottom));
+  padding: 10px var(--saga-gutter) calc(10px + env(safe-area-inset-bottom)); color: var(--saga-on-ink); background: var(--pf-ink-panel); border-top: 3px solid var(--pf-action);
+}
 .saga-dock-wait { min-height: 52px; display: grid; place-items: center; margin: 0; color: color-mix(in srgb, var(--saga-on-ink) 80%, transparent); font: 800 13px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
 .saga-dice { display: grid; gap: 8px; }
 .saga-dice-hint { margin: 0; color: color-mix(in srgb, var(--saga-on-ink) 80%, transparent); font-size: 12px; }
@@ -133,7 +143,9 @@
   color: var(--pf-ink); background: var(--pf-surface-raised); border: 2px solid var(--pf-brass-on-ink); border-radius: var(--pf-radius-small);
   box-shadow: 3px 4px 0 color-mix(in srgb, var(--pf-brass) 70%, #000);
 }
-.saga-keep-main:hover, .saga-keep-main:focus-visible { border-color: var(--pf-action); }
+.saga-keep-main:focus-visible { border-color: var(--pf-action); }
+/* Hover only where there is a pointer that hovers: on a phone a tap would leave the next sheet's option lit. */
+@media (hover: hover) { .saga-keep-main:hover, .saga-option:not(:disabled):hover { border-color: var(--pf-action); } }
 .saga-keep-to { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 4px; min-width: 0; }
 .saga-keep-to small { color: var(--pf-muted); font-size: 14px; }
 .saga-keep-to .saga-glyph { width: 18px; height: 18px; stroke: var(--pf-ink); }
@@ -182,7 +194,6 @@
 .saga-option-terms i.is-cost { color: var(--pf-action-text); border-color: currentColor; }
 .saga-option-terms i.is-gamble { border-style: dashed; }
 .saga-option-terms i.is-none { opacity: .7; }
-.saga-option:not(:disabled):hover { border-color: var(--pf-action); }
 .saga-sheet-actions { display: grid; gap: 8px; }
 .saga-sheet-actions .saga-ghost { color: var(--pf-ink); }
 .saga-note { margin: 0; color: var(--pf-ink-soft); font-size: 13px; line-height: 1.4; }
@@ -264,8 +275,10 @@
 .saga-receipt dl > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding-bottom: 3px; border-bottom: 1px dashed var(--pf-line-strong); font-size: 13px; }
 .saga-receipt dt { color: var(--pf-muted); font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: .06em; }
 .saga-receipt dd { margin: 0; font-weight: 800; }
-.saga-receipt-route { display: flex; flex-wrap: wrap; gap: 3px; margin: 4px 0 0; }
-.saga-receipt-route i { width: 10px; height: 10px; background: var(--pf-ink); border-radius: 50%; }
+.saga-receipt-route { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: center; margin: 4px 0 0; }
+.saga-receipt-route > span:first-child { color: var(--pf-muted); font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: .06em; }
+.saga-receipt-dots { display: flex; flex-wrap: wrap; gap: 3px; }
+.saga-receipt-dots i { width: 10px; height: 10px; background: var(--pf-ink); border-radius: 50%; }
 .saga-receipt-stars { margin: 6px 0 0; padding: 10px 12px; color: var(--pf-ink); background: var(--pf-brass-soft); border: 2px solid var(--pf-brass); border-radius: var(--pf-radius-small); font-family: var(--pf-sans); font-size: 14px; }
 .saga-receipt-stars b { display: block; color: var(--pf-brass-text); font: 400 22px/1.1 var(--pf-display); }
 .saga-receipt-stars.is-none { background: var(--pf-surface); border-color: var(--pf-line-strong); }
@@ -303,6 +316,7 @@
   .saga-strip-facts dd { font-size: 13px; }
   .saga-goal { font-size: 11px; }
   .saga-keep-main { min-height: 56px; }
+  .saga-dock { --saga-dock-room: 142px; }
 }
 
 /* ---------- Motion, and its still twin ---------- */

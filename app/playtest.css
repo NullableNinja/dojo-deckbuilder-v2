@@ -6315,6 +6315,10 @@ button.clash-seat:hover { transform: translateY(-2px); }
 .result-pages-bar .page-tabs button.is-on { color: var(--mat-ink, var(--pf-ink)); border-top-color: var(--pf-action); }
 .result-pages-bar .page-tabs button b { font-size: clamp(14px, 3.6vw, 20px); }
 .result-pages-panel { display: grid; }
+/* A quick-return event (Story Mode) leads with its way back, full width, above the certificate. */
+.match-result-lead { width: min(1120px, 100%); min-width: 0; margin: 8px 0; }
+.match-result-lead .match-result-actions { display: flex; justify-content: stretch; }
+.match-result-lead .match-result-actions .button { flex: 1 1 100%; min-width: 0; min-height: 52px; }
 .result-pages-panel:focus { outline: none; }
 .result-pages-panel > .victory-certificate { width: 100%; }
 .result-pages-panel > [hidden] { display: none !important; }
@@ -6323,5 +6327,9 @@ button.clash-seat:hover { transform: translateY(-2px); }
 .result-page-actions { display: flex; justify-content: flex-end; border-top: 2px dashed var(--mat-line, var(--pf-line)); padding-top: 14px; }
 .result-pages-bar .page-tabs-step { color: var(--mat-ink, var(--pf-ink)); background: var(--mat-raised, var(--pf-surface)); border-color: var(--mat-line-strong, var(--pf-line-strong)); }
 .result-pages-bar .page-tabs-count { color: var(--mat-ink-soft, var(--pf-ink-soft)); }
-/* The result's rows pack together (tabs right above their page) instead of spreading over the full-screen grid. */
-.match-result:has(> .result-pages-bar) { align-content: center; row-gap: 0; }
+/* The result's rows pack together (tabs right above their page) instead of spreading over the full-screen grid.
+   "safe" centring: a result taller than the phone starts at the top of its scroller instead of overflowing above it,
+   where the tabs (and a quick return's way back) could not be scrolled to. */
+.match-result:has(> .result-pages-bar) { align-content: start; align-content: safe center; row-gap: 0; }
+/* A still K.O. header sits in that column: its tilted plaque keeps clear of the tabs below it. */
+.match-result:has(> .result-pages-bar) > .ko-slam { padding-bottom: 16px; }

@@ -2,7 +2,7 @@
 // there is a choice), then the two dice with each result beside its die and the space it would land on, lit on the
 // board. Keep one; nudge it or pocket the other while you have tokens; reroll both. Every action is one the engine
 // listed (legalActions); where a die lands is the engine's own answer (saga-view landingOf).
-import { useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { SpaceGlyph } from "./saga-board";
 import { spaceName, type Decision, type KeepChoice, type RunAction } from "./saga-view.ts";
 
@@ -32,8 +32,11 @@ export function SagaDice({ decision, pocket: pocketed = [], dieName, trayName, s
   onFocusKeep: (index: number | null) => void;
 }) {
   const [pocket, setPocket] = useState(false);
+  const dock = useRef<HTMLElement>(null);
+  useKeepFocusInDock(dock, !busy && !tumbling, decision.kind);
   if (decision.kind === "roll") {
-    return <section className="saga-dice" aria-label="Dice">
+    return <section ref={dock} className="saga-dice" aria-label="Dice">
+      <p className="saga-dice-hint">Roll two dice, then keep one. Both landing spaces light up before you choose.</p>
       {decision.pockets.length > 0 && <div className="saga-dice-row">{decision.pockets.map((index) => <button key={index} type="button" className="saga-ghost saga-pocketed" disabled={busy} onClick={() => onAct({ type: "usePocket", index })}>
         <span className="saga-die is-small" aria-hidden="true"><i>{pocketed[index] ?? "?"}</i></span>Use the pocketed {pocketed[index] ?? "die"}
       </button>)}</div>}
@@ -41,7 +44,7 @@ export function SagaDice({ decision, pocket: pocketed = [], dieName, trayName, s
     </section>;
   }
   const keepAction = (keep: KeepChoice, nudge = 0): RunAction => ({ ...keep.action, pocket: pocket && decision.pocketRoom, nudge });
-  return <section className="saga-dice" aria-label="Pick a die to keep">
+  return <section ref={dock} className="saga-dice" aria-label="Pick a die to keep">
     <p className="saga-dice-hint" id="saga-keep-hint">{tumbling ? "Rolling…" : "Keep one die. Both landing spaces are lit on the board."}</p>
     <div className="saga-keeps" role="group" aria-describedby="saga-keep-hint">
       {decision.keeps.map((keep) => {
@@ -66,6 +69,23 @@ export function SagaDice({ decision, pocket: pocketed = [], dieName, trayName, s
       {decision.pocketRoom && <label className="saga-check"><input type="checkbox" checked={pocket} disabled={busy || tumbling} onChange={(event) => setPocket(event.target.checked)} /><span>Pocket the other die</span></label>}
     </div>
   </section>;
+}
+
+/**
+ * Keyboard continuity: when the button that had focus is gone (Roll gives way to the keeps, a sheet closes, the board
+ * opens), focus lands on the dock's next move instead of falling back to the page's top. Focus that is somewhere
+ * else on purpose is left alone, and a pointer user sees no ring (programmatic focus after a tap is not :focus-visible).
+ */
+function useKeepFocusInDock(dock: RefObject<HTMLElement | null>, ready: boolean, kind: string) {
+  useEffect(() => {
+    if (!ready) return;
+    const frame = window.requestAnimationFrame(() => {
+      const active = document.activeElement;
+      if (active && active !== document.body && active.isConnected) return;
+      dock.current?.querySelector<HTMLButtonElement>(".saga-roll:enabled, .saga-keep-main:enabled")?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [dock, ready, kind]);
 }
 
 /** Roll, and which two dice of the tray to throw when the tray holds more than two kinds. */

@@ -50,6 +50,35 @@ export const boardEdges = (env: RunEnv, chapterId: string): [string, string][] =
 const signed = (amount: number) => `${amount > 0 ? "+" : "−"}${Math.abs(amount)}`;
 const NUMERIC_NAMES: Record<string, string> = { xp: "XP", receipts: "Receipts", hp: "HP", maxHp: "max HP", focus: "Focus next bout" };
 
+/** A run modifier's stat in words (camelCase ids read as words when they have no entry). */
+const STAT_WORDS: Record<string, string> = { nextMovePips: "on your next move", opponentHp: "opponent HP in bouts", boutFocus: "Focus in every bout", xpBonus: "XP bonus", receiptBonus: "Receipts bonus", shopDiscount: "off in shops", lapBonus: "lap bonus" };
+const STATE_WORDS: Record<string, string> = { closed: "Closes", open: "Opens", restock: "Restocks" };
+const statWords = (stat: string) => STAT_WORDS[stat] ?? stat.replace(/([A-Z])/g, " $1").toLowerCase();
+
+function modifierWords(stat: string, amount: number): string {
+  if (Math.abs(amount) < 1) return `${signed(Math.round(amount * 100))}% ${statWords(stat)}`;
+  return `${signed(amount)} ${statWords(stat)}`;
+}
+
+/** Where a `move` effect takes the peg: so many spaces, somewhere in a range, or to the nearest space of a kind. */
+function moveWords(effect: Effect): string {
+  const to = effect.to as { nearest?: string } | undefined;
+  if (to?.nearest) return `Move to the nearest ${spaceName(to.nearest)}`;
+  const range = effect.range as number[] | undefined;
+  if (Array.isArray(range) && range.length === 2) return `Move ${range[0]}–${range[1]} spaces`;
+  const steps = Number(effect.steps);
+  if (Number.isInteger(steps) && steps !== 0) return steps > 0 ? `Move ${steps} ahead` : `Move ${-steps} back`;
+  return "Move";
+}
+
+/** What a `bout.next` effect does to the next bout, seat by seat (the numbers are the effect's own). */
+function boutNextWords(effect: Effect): string {
+  const who = effect.seat === "opponent" ? "Next opponent" : "Next bout";
+  const parts = (["hp", "focus"] as const).filter((stat) => typeof effect[stat] === "number" && effect[stat] !== 0)
+    .map((stat) => `${signed(Number(effect[stat]))} ${stat === "hp" ? "HP" : "Focus"}`);
+  return parts.length ? `${who}: ${parts.join(", ")}` : "Changes your next bout";
+}
+
 /** One effect in a few words, or null for bookkeeping the player does not need (flags). */
 export function effectWords(effect: Effect, names?: Names): string | null {
   const amount = effect.amount;
@@ -63,11 +92,14 @@ export function effectWords(effect: Effect, names?: Names): string | null {
     case "deskItem.add": return effect.offer ? `Pick 1 of ${effect.offer} Desk Items` : "A Desk Item";
     case "token.add": return `${signed(Number(effect.amount ?? 1))} ${String(effect.token).replace(/([A-Z])/g, " $1").toLowerCase()}`;
     case "dice.add": return "A new die for your tray";
-    case "modifier": return typeof amount === "number" ? `${signed(amount)} ${String(effect.stat).replace(/([A-Z])/g, " $1").toLowerCase()}` : null;
-    case "move": return "Move";
-    case "board.plant": case "board.swap": case "board.door": case "board.state": return "Changes the board";
-    case "board.reveal": return "Reveals spaces ahead";
-    case "bout.next": return "Changes your next bout";
+    case "modifier": return typeof amount === "number" ? modifierWords(String(effect.stat), amount) : null;
+    case "move": return moveWords(effect);
+    case "board.plant": return effect.tileKind ? `Puts a ${spaceName(String(effect.tileKind))} ahead` : "Changes the board";
+    case "board.swap": return "Shuffles spaces ahead";
+    case "board.door": return effect.state === "open" ? "Opens a door" : "Changes the board";
+    case "board.state": return effect.nearest && effect.state ? `${STATE_WORDS[String(effect.state)] ?? "Changes"} the nearest ${spaceName(String(effect.nearest))}` : "Changes the board";
+    case "board.reveal": return typeof effect.ahead === "number" ? `Reveals ${effect.ahead} spaces ahead` : "Reveals spaces ahead";
+    case "bout.next": return boutNextWords(effect);
     case "bout.now": return "A fight, now";
     case "iou": return `IOU: ${String(effect.label ?? "due later")}`;
     case "curse.add": return "A curse";
@@ -97,7 +129,8 @@ export type Decision =
   | { kind: "branch"; at: string; options: string[] }
   | { kind: "scene"; scene: string; vs: boolean; halt: boolean }
   | { kind: "bout"; bout: any }
-  | { kind: "levelUp"; pending: any; options: { option: Option; index: number; legal: boolean }[] }
+  /** `more`: level-ups queued behind this one (a big XP gain can cross two thresholds at once). */
+  | { kind: "levelUp"; pending: any; options: { option: Option; index: number; legal: boolean }[]; more: number }
   | { kind: "choice"; pending: any; options: { option: Option; index: number; legal: boolean }[] };
 
 export type KeepChoice = { index: number; die: string; steps: number | null; label: string | null; action: RunAction; landing: Landing };
@@ -113,7 +146,9 @@ export function decisionOf(env: RunEnv, state: RunState): Decision {
   if (pending?.kind === "choice") {
     const legalIndex = new Set(legal.filter((action) => action.type === "choose").map((action) => action.option as number));
     const options = pending.options.map((option: Option, index: number) => ({ option, index, legal: legalIndex.has(index) }));
-    return pending.source === "levelUp" ? { kind: "levelUp", pending, options } : { kind: "choice", pending, options };
+    if (pending.source !== "levelUp") return { kind: "choice", pending, options };
+    const more = state.queue.slice(1).filter((queued: { source?: string }) => queued.source === "levelUp").length;
+    return { kind: "levelUp", pending, options, more };
   }
   if (state.thrown) {
     const keeps = state.thrown.results.map((result: any, index: number) => {
@@ -215,6 +250,10 @@ export function receiptView(env: RunEnv, state: RunState, names: Names) {
     number: (env.pkg.arcs.get(state.arcId)?.chapters ?? []).indexOf(state.chapterId) + 1,
     protagonist: names.fighter(receipt.protagonistId),
     goldStars: receipt.status === "won" ? goldStarsOf(chapter) : 0,
+    /** The chapter's goal as the receipt files it: its label and how far the run got (null when it has none). */
+    goal: chapter?.objective ? { label: chapter.objective.label ?? "Goal", progress: receipt.objective.progress ?? 0, count: chapter.objective.count ?? null, done: Boolean(receipt.objective.done) } : null,
+    /** The case number as printed: the seed only (the package and chapter are on the receipt already). */
+    caseLabel: `No. ${String(receipt.caseNumber).split("/").at(-1)}`,
     boutsLine: `${receipt.bouts.length} bout${receipt.bouts.length === 1 ? "" : "s"}${receipt.bouts.length ? ` (${receipt.bouts.length - watched} by hand${watched ? `, ${watched} watched` : ""})` : ""}`,
     perkNames: receipt.perks.map((id: string) => env.pkg.perks.get(id)?.name ?? id),
     deskItemNames: receipt.deskItems.map((id: string) => env.pkg.deskItems.get(id)?.name ?? id),

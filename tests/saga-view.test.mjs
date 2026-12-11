@@ -30,6 +30,14 @@ test("every decision of a whole chapter is classified, and the chapter ends", ()
   for (const kind of ["roll", "keep", "choice", "levelUp", "scene", "bout"]) assert.ok(kinds.has(kind), `saw a ${kind}`);
 });
 
+test("a level-up counts the level-ups queued behind it", () => {
+  playChapter(7, (env, state, decision) => {
+    if (decision.kind !== "levelUp") return;
+    const queued = state.queue.filter((pending) => pending.source === "levelUp").length;
+    assert.equal(decision.more, queued - 1);
+  });
+});
+
 test("both landing spaces shown before a keep are where the engine then moves the peg", () => {
   let checked = 0;
   playChapter(11, (env, state, decision) => {
@@ -60,6 +68,26 @@ test("an option shows what it costs first, then what it gives", () => {
   assert.deepEqual(view.gains, ["+4 XP", "Copy a card"]);
   assert.equal(optionView({ label: "Walk away", walkAway: true }).nothing, true);
   assert.equal(optionView({ label: "DDB-X", card: "DDB-X", effects: [{ kind: "card.add", cardId: "DDB-X" }] }, names).label, "C:DDB-X");
+});
+
+test("an option says where a move goes, what the next bout changes and what the board gains", () => {
+  const gains = (effects) => optionView({ label: "x", effects }, names).gains;
+  assert.deepEqual(gains([{ kind: "move", steps: 2 }, { kind: "move", steps: -1 }, { kind: "move", range: [1, 3] }, { kind: "move", to: { nearest: "witness" } }]),
+    ["Move 2 ahead", "Move 1 back", "Move 1–3 spaces", "Move to the nearest Witness"]);
+  assert.deepEqual(gains([{ kind: "bout.next", seat: "opponent", hp: -2 }, { kind: "bout.next", seat: "you", focus: 1 }, { kind: "bout.next", seat: "you", hand: ["X"] }]),
+    ["Next opponent: −2 HP", "Next bout: +1 Focus", "Changes your next bout"]);
+  assert.deepEqual(gains([{ kind: "board.plant", tileKind: "rest", ahead: [2, 6] }, { kind: "board.state", nearest: "shop", state: "closed" }, { kind: "board.reveal", ahead: 6 }]),
+    ["Puts a Rest stop ahead", "Closes the nearest Shop", "Reveals 6 spaces ahead"]);
+  assert.deepEqual(gains([{ kind: "modifier", stat: "healOnWin", amount: 0.25 }, { kind: "modifier", stat: "opponentHp", amount: -1 }]), ["+25% heal on win", "−1 opponent HP in bouts"]);
+});
+
+test("the receipt files the goal against its count and prints a short case number", () => {
+  const { env, state } = playChapter(7);
+  const receipt = receiptView(env, state, names);
+  const objective = env.pkg.chapters.get("parry-1").objective;
+  assert.equal(receipt.goal.count, objective.count);
+  assert.equal(receipt.goal.label, objective.label);
+  assert.equal(receipt.caseLabel, `No. ${state.seed}`);
 });
 
 test("the receipt says Gold Stars on a win, and the chapter list reads the data", () => {
