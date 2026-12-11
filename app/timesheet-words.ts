@@ -40,3 +40,13 @@ export function paidTimeOffWords(status: { bank: number; cap: number; bonus: num
   if (status.bank <= 0) return `Paid Time Off: none banked. Each hour away banks some; hand-played bouts then pay ${bonus} Merit.`;
   return `Paid Time Off ${status.bank} / ${status.cap}${status.bank >= status.cap ? " (full)" : ""}: your next hand-played bouts pay ${bonus} Merit until it is spent.`;
 }
+
+/**
+ * Offline sparring's own daily share on the "While you were out" sheet: "Sparring pays up to 250 Merit a day." When
+ * the share was full, what the bouts earned past it, and that the next day's share starts fresh.
+ */
+export function offlineShareWords({ share, short }: { share: number; short: number }) {
+  const cap = `Sparring pays up to ${share} Merit a day.`;
+  if (short <= 0) return cap;
+  return `${cap} That day's share filled up, so the other ${short} Merit these bouts earned was not paid. The next day starts fresh, and every report still counts.`;
+}

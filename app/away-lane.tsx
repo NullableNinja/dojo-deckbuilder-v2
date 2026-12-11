@@ -8,9 +8,9 @@
 // the sheet: a headline, the totals, the best two or three moments, and every report in an expandable list, each one
 // watchable in the bout reel. Collect puts the slip away. "Before you go" (the Field Agent menu, or the sheet's link)
 // picks the fighter who trains. Native <dialog>s: focus stays inside, Escape closes, focus returns where it was.
-import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
+import { Component, lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { closeModal, openModal } from "./modal-dialog";
-import { accrueNow, collectAwaySlip, fileSheetReports, markHere, readAwayRecord, setDrill, sheetToPlay, AWAY_RULES, type AwaySlip } from "./away.ts";
+import { accrueNow, collectAwaySlip, drilledFighter, fileSheetReports, markHere, readAwayRecord, setDrill, sheetToPlay, AWAY_RULES, type AwaySlip } from "./away.ts";
 import { browserAwayDeps, awayActive } from "./away-browser";
 import { summariseSheet } from "./away-summary.ts";
 import type { ReportFacts, ReportSpec } from "./away-sim.ts";
@@ -21,7 +21,7 @@ import { useCareer } from "./use-career";
 import { catalogCardName, fighterPortrait, fighterShortName, ownedFighters } from "./fighter-roster";
 import { reportSeed } from "../engine/away.mjs";
 import { TimesheetGauge } from "./timesheet-meter";
-import { paidTimeOffWords } from "./timesheet-words";
+import { offlineShareWords, paidTimeOffWords } from "./timesheet-words";
 import { saveStorage } from "./save-store.ts";
 import "./auto-finished.css";
 import "./away-lane.css";
@@ -116,6 +116,8 @@ function BeforeYouGo({ open, onClose }: { open: boolean; onClose: () => void }) 
   const [chosen, setChosen] = useState<string | null>(null);
   useEffect(() => { if (open) setChosen(readAwayRecord(saveStorage).drill); }, [open]);
   const pto = careerStore.paidTimeOff();
+  // Who "Last fighter played" means right now, so the player knows who will train.
+  const fallback = useMemo(() => (open ? drilledFighter({ ...readAwayRecord(saveStorage), drill: null }, browserAwayDeps()) : null), [open]);
   const save = () => { setDrill(chosen, { storage: saveStorage }); onClose(); };
   return <Sheet open={open} onClose={onClose} labelledBy={titleId} className="away-sheet--drill">
     <span className="away-tape" aria-hidden="true">Training</span>
@@ -125,7 +127,7 @@ function BeforeYouGo({ open, onClose }: { open: boolean; onClose: () => void }) 
     {pto && <p className="away-note away-note--pto">{paidTimeOffWords(pto)}</p>}
     <ul className="away-drill" role="list">
       <li><button type="button" aria-pressed={chosen === null} className={chosen === null ? "is-chosen" : undefined} onClick={() => setChosen(null)} data-autofocus={chosen === null ? "" : undefined}>
-        <span className="away-drill__any" aria-hidden="true">↺</span><b>Last fighter played</b>
+        <span className="away-drill__any" aria-hidden="true">↺</span><b>Last fighter played</b>{fallback && <small>{fighterShortName(fallback)}</small>}
       </button></li>
       {roster.map((id) => <li key={id}><button type="button" aria-pressed={chosen === id} className={chosen === id ? "is-chosen" : undefined} onClick={() => setChosen(id)} data-autofocus={chosen === id ? "" : undefined}>
         <img src={fighterPortrait(id)} alt="" loading="lazy" /><b>{fighterShortName(id)}</b>
@@ -170,7 +172,7 @@ function WhileYouWereOut({ slip, open, onClose, onCollect, onDrill }: { slip: Aw
       <div><dt>Lost</dt><dd>{summary.losses}</dd></div>
       <div><dt>Merit filed</dt><dd>{summary.merit}</dd></div>
     </dl>
-    {slip.short > 0 && <p className="away-note">The Timesheet's offline share was full: {slip.short} Merit was not paid. Every report still counts, and you can watch them all.</p>}
+    <p className="away-note">{offlineShareWords({ share: OFFLINE_SHARE, short: slip.short })}</p>
     {status && <TimesheetGauge status={status} />}
     {pto && <p className="away-note away-note--pto">{paidTimeOffWords(pto)}</p>}
     {summary.moments.length > 0 && <section className="away-moments" aria-labelledby={`${titleId}-best`}>
@@ -196,9 +198,20 @@ function WhileYouWereOut({ slip, open, onClose, onCollect, onDrill }: { slip: Aw
 
 type Progress = { played: number; total: number; fighterId: string };
 
+/** A fault in the lane (a damaged save, a missing fighter) hides the lane; it never takes the page down with it. */
+class LaneGuard extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? null : this.props.children; }
+}
+
+export default function AwayLaneGuarded(props: { quiet?: boolean }): ReactElement | null {
+  return <LaneGuard><AwayLane {...props} /></LaneGuard>;
+}
+
 /** The lane under the header, and the two sheets. `quiet` (on the mat): reports still play and file, but the slip
  * waits for another page, so nothing covers a match. */
-export default function AwayLane({ quiet = false }: { quiet?: boolean }): ReactElement | null {
+function AwayLane({ quiet = false }: { quiet?: boolean }): ReactElement | null {
   const [slip, setSlip] = useState<AwaySlip | null>(() => readAwayRecord(saveStorage).slip as AwaySlip | null);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -236,7 +249,9 @@ export default function AwayLane({ quiet = false }: { quiet?: boolean }): ReactE
     // After the first paint: the shell loads this lane lazily, and the clock work waits for an idle moment too.
     const idle = "requestIdleCallback" in window;
     const handle = idle ? window.requestIdleCallback(back, { timeout: 1500 }) : window.setTimeout(back, 200);
-    const here = () => { if (awayActive()) markHere({ storage: saveStorage, now: () => Date.now() }); };
+    // Time on screen is never time away, whatever the career is doing (Open Dojo included), so switching back to My
+    // Collection never turns hours spent here into reports.
+    const here = () => markHere({ storage: saveStorage, now: () => Date.now() });
     const onVisibility = () => (document.visibilityState === "visible" ? back() : here());
     const timer = window.setInterval(() => { if (document.visibilityState === "visible") here(); }, PRESENT_EVERY_MS);
     const openDrill = () => setDrillOpen(true);

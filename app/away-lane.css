@@ -71,6 +71,7 @@
 }
 .away-drill img { inline-size: 56px; block-size: 56px; object-fit: cover; object-position: top; border-radius: 50%; background: var(--pf-surface-dim); }
 .away-drill b { font-size: 12px; line-height: 1.2; text-align: center; }
+.away-drill small { color: var(--pf-ink-soft); font-size: 11px; line-height: 1.2; text-align: center; }
 .away-drill__any { display: grid; place-items: center; inline-size: 56px; block-size: 56px; border: 2px dashed var(--pf-line-strong); border-radius: 50%; font-size: 24px; }
 .away-drill button.is-chosen { border-color: var(--pf-action); box-shadow: 3px 3px 0 var(--pf-action-deep); }
 .away-drill button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
