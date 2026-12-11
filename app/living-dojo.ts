@@ -4,6 +4,7 @@
 // fighters' campaigns is complete and the full report once all are. These gates are progression, not security.
 // The reducer is pure; the store is localStorage. No cloud, no other players' progress.
 import { useSyncExternalStore } from "react";
+import { saveStorage } from "./save-store.ts";
 
 // ---------- Content shapes (scripts/project-living-dojo.mjs writes them from roster.json) ----------
 
@@ -122,13 +123,13 @@ export function parseLivingSave(raw: string | null): LivingSave {
 
 export function readLivingSave(): LivingSave {
   if (cached) return cached;
-  try { cached = parseLivingSave(window.localStorage.getItem(KEY)); } catch { cached = emptyLivingSave(); }
+  try { cached = parseLivingSave(saveStorage.getItem(KEY)); } catch { cached = emptyLivingSave(); }
   return cached;
 }
 
 function write(next: LivingSave) {
   cached = next;
-  try { window.localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage blocked */ }
+  try { saveStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage blocked */ }
   for (const listener of listeners) listener();
   return next;
 }

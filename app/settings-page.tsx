@@ -6,13 +6,14 @@ import { CardStyleSettings } from "./card-style-settings";
 import { ProfileSave } from "./profile-save";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
+import { GuidedToursSettings } from "./tour/guided-tours";
 
 type SettingsTab = "you" | "look" | "play" | "save";
 const SETTINGS_TABS: PageTab<SettingsTab>[] = [
   { id: "you", label: "You", hint: "Name, avatar, record" },
   { id: "look", label: "Look", hint: "Cards, colour, light" },
-  { id: "play", label: "Play", hint: "Printing, motion, sound" },
-  { id: "save", label: "Your save", hint: "Back up and move" },
+  { id: "play", label: "Play", hint: "Printing, motion, sound, tours" },
+  { id: "save", label: "Your saves", hint: "Protect, back up, move" },
 ];
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import { economy, walletOf } from "./career";
@@ -25,18 +26,20 @@ import { useCareerSummary } from "./career-ui";
 import { WardrobeRow } from "./wardrobe";
 import "./settings-record.css";
 import { playFoley, setFoleySettings, useFoleySettings } from "./paper-foley";
-import { commentaryEnabled } from "./local-toggle";
-import { ACCENT_OPTIONS, AVATAR_OPTIONS, DEFAULT_USER_PREFERENCES, type AccentKey, type AvatarKey, type PresentationPreferences } from "./user-preferences";
+import { comboOffersOpenAtOnce, commentaryEnabled } from "./local-toggle";
+import { ACCENT_OPTIONS, AVATAR_OPTIONS, DEFAULT_USER_PREFERENCES, type AccentKey, type AvatarKey, type PresentationPreferences, type ThemeChoice } from "./user-preferences";
 
 type Theme = "light" | "dark";
 
-type SettingsPageProps = { /** A transfer code from a #save/<code> link, ready to load. */ saveCode?: string;
+type SettingsPageProps = { /** A transfer code from a #save/<code> link, ready to load. */ saveCode?: string; /** Opened as #save ("Your saves" in the Field Agent menu): start on that tab. */ openSaves?: boolean;
   theme: Theme;
+  /** What the player picked: a fixed theme, or "system" to follow the device (the default). */
+  themeChoice: ThemeChoice;
+  onThemeChoice: (choice: ThemeChoice) => void;
   accent: AccentKey;
   displayName: string;
   avatar: AvatarKey;
   presentationPreferences: PresentationPreferences;
-  onToggleTheme: () => void;
   onAccentChange: (accent: AccentKey) => void;
   onNameChange: (name: string) => void;
   onAvatarChange: (avatar: AvatarKey) => void;
@@ -57,10 +60,11 @@ function SettingChoice({ label, detail, selected, onClick }: { label: string; de
   return <button type="button" className={`settings-choice${selected ? " is-selected" : ""}`} aria-pressed={selected} onClick={onClick}><strong>{label}</strong><span>{detail}</span>{selected && <b aria-hidden="true">✓</b>}</button>;
 }
 
-export default function SettingsPage({ theme, accent, displayName, avatar, presentationPreferences, onToggleTheme, onAccentChange, onNameChange, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode }: SettingsPageProps) {
+export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent, displayName, avatar, presentationPreferences, onAccentChange, onNameChange, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode, openSaves }: SettingsPageProps) {
   const [savedNotice, setSavedNotice] = useState("Profile loaded from this browser.");
-  // One tab at a time instead of eight sections in a row; a #save link opens on "Your save". Remembered for the visit.
-  const [tab, chooseTab] = usePageTab(SETTINGS_TABS, "dojo-deckbuilder-v2:paper-fu-settings-tab", saveCode ? "save" : undefined);
+  // One tab at a time instead of eight sections in a row; #save (and a #save/<code> link) opens on "Your saves".
+  // Remembered for the visit.
+  const [tab, chooseTab] = usePageTab(SETTINGS_TABS, "dojo-deckbuilder-v2:paper-fu-settings-tab", saveCode || openSaves ? "save" : undefined);
   const selectedAccent = useMemo(() => ACCENT_OPTIONS.find((option) => option.id === accent) ?? ACCENT_OPTIONS[0], [accent]);
 
   useEffect(() => setSavedNotice("Saved locally · this dojo remembers"), [presentationPreferences]);
@@ -120,7 +124,7 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
       </section>
         <section className="settings-section paper-stack" aria-labelledby="lighting-title">
         <div className="settings-section-heading"><div><span className="eyebrow">Lighting department</span><h2 id="lighting-title">Choose the dojo hour</h2><p>Light and dark are both first-class Paper-Fu tables. Pick the one that makes your paperwork look most dangerous.</p></div></div>
-        <div className="settings-choice-grid settings-choice-grid--theme"><SettingChoice label="Daylight dojo" detail="Paper, pigment, open play" selected={theme === "light"} onClick={() => theme !== "light" && onToggleTheme()} /><SettingChoice label="After-hours dojo" detail="Ink, brass, quiet focus" selected={theme === "dark"} onClick={() => theme !== "dark" && onToggleTheme()} /></div>
+        <div className="settings-choice-grid settings-choice-grid--theme"><SettingChoice label="Match this device" detail={`Follows your device · ${theme === "dark" ? "after hours" : "daylight"} now`} selected={themeChoice === "system"} onClick={() => themeChoice !== "system" && onThemeChoice("system")} /><SettingChoice label="Daylight dojo" detail="Paper, pigment, open play" selected={themeChoice === "light"} onClick={() => themeChoice !== "light" && onThemeChoice("light")} /><SettingChoice label="After-hours dojo" detail="Ink, brass, quiet focus" selected={themeChoice === "dark"} onClick={() => themeChoice !== "dark" && onThemeChoice("dark")} /></div>
       </section>
       <div className="settings-profile-actions"><button type="button" className="button ghost" onClick={resetPreferences}>Restore style defaults</button></div>
     </>}
@@ -133,7 +137,9 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
         <div className="settings-section-heading"><div><span className="eyebrow">Motion protocol</span><h2 id="motion-title">Control the theatrics</h2><p>Keep the meaning, turn down the spectacle. This setting affects the shared interaction language.</p></div></div>
         <div className="settings-choice-grid"><SettingChoice label="Full HIYAH!" detail="Shake, burst, and cannon" selected={!presentationPreferences.reducedMotion} onClick={() => onPresentationPreferencesChange({ reducedMotion: false })} /><SettingChoice label="Quiet technique" detail="No motion theatrics" selected={presentationPreferences.reducedMotion} onClick={() => onPresentationPreferencesChange({ reducedMotion: true })} /></div>
       </section>
+      <ComboOfferSettings />
       <SoundSettings />
+      <GuidedToursSettings />
       <section className="settings-section paper-stack" aria-labelledby="rhythm-title">
         <div className="settings-section-heading"><div><span className="eyebrow">Interface rhythm</span><h2 id="rhythm-title">Tune the tempo</h2><p>These preferences travel with your profile so the website keeps the same rhythm wherever you go.</p></div></div>
         <div className="settings-control-grid">
@@ -150,6 +156,15 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
     </>}
     </PageTabs>
   </main>;
+}
+
+/** Second Printing Combo offers: a Breakthrough waits as a quiet chip on the mat, or opens its sheet at once. */
+function ComboOfferSettings() {
+  const atOnce = comboOffersOpenAtOnce.use();
+  return <section className="settings-section paper-stack" aria-labelledby="combo-offers-title">
+    <div className="settings-section-heading"><div><span className="eyebrow">Learned Combos</span><h2 id="combo-offers-title">Breakthrough offers</h2><p>In the Second Printing, performing a Combo's pattern can earn a Breakthrough: a free Combo, offered once a match at most. A Belt promotion's draft always opens as one sheet.</p></div></div>
+    <div className="settings-choice-grid"><SettingChoice label="Quiet chip" detail="Waits beside the mat until you open it" selected={!atOnce} onClick={() => comboOffersOpenAtOnce.set(false)} /><SettingChoice label="Open at once" detail="Shows the offer sheet as soon as it appears" selected={atOnce} onClick={() => comboOffersOpenAtOnce.set(true)} /></div>
+  </section>;
 }
 
 /** Paper Foley: on/off, volume and a few test sounds. Kept in its own store (app/paper-foley.ts) so the mat's mute chip and this page agree. */

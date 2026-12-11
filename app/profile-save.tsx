@@ -3,9 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { bundleFromFile, bundleToFile, collectBundle, decodeTransfer, describeBundle, encodeTransfer, listBackups, loadBundle, saveBackup, saveFileName, type Backup, type ProfileBundle } from "./profile-bundle";
 import type { ToastInput } from "./paper-toast-context";
+import { CloudAccount } from "./cloud-account";
+import { cloudEnabled } from "./cloud-config";
+import { DeviceSaveStatus, LegacyRescue } from "./save-status";
 import "./profile-save.css";
+import { saveStorage } from "./save-store.ts";
 
 const QR_LIMIT = 2800;
+const BACKUP_REASONS: Record<Backup["reason"], string> = { daily: "Daily", "before-load": "Before loading a save", "before-sync": "Before syncing" };
 /** A link that opens this site with the code ready to load (what the QR carries). */
 const saveLink = (code: string) => `${window.location.origin}${window.location.pathname}#save/${code}`;
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
@@ -39,9 +44,9 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
     setIncoming(initialCode);
     decodeTransfer(initialCode).then((bundle) => { setPending({ bundle, source: "scanned code" }); window.requestAnimationFrame(() => section.current?.querySelector(".save-confirm")?.scrollIntoView({ block: "center" })); }).catch(fail);
   }, [initialCode]); // eslint-disable-line react-hooks/exhaustive-deps
-  const fail = (error: unknown) => onToast({ kind: "warning", eyebrow: "Your save", title: "That did not load", message: error instanceof Error ? error.message : "Try again.", duration: 4200 });
+  const fail = (error: unknown) => onToast({ kind: "warning", eyebrow: "Your saves", title: "That did not load", message: error instanceof Error ? error.message : "Try again.", duration: 4200 });
 
-  const fileOf = () => new File([bundleToFile(collectBundle(window.localStorage))], saveFileName(), { type: "application/json" });
+  const fileOf = () => new File([bundleToFile(collectBundle(saveStorage))], saveFileName(), { type: "application/json" });
   const download = () => {
     const file = fileOf();
     const url = URL.createObjectURL(file);
@@ -49,7 +54,7 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     navigator.storage?.persist?.().catch(() => undefined);
-    onToast({ kind: "stamp", eyebrow: "Your save", title: "Save file filed", message: "Keep it somewhere safe, or load it on another device.", duration: 3200 });
+    onToast({ kind: "stamp", eyebrow: "Your saves", title: "Save file filed", message: "Keep it somewhere safe, or load it on another device.", duration: 3200 });
   };
   const canShare = typeof navigator !== "undefined" && typeof navigator.canShare === "function";
   const share = async () => {
@@ -59,7 +64,7 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
   };
   const makeCode = async () => {
     setBusy(true);
-    try { const next = await encodeTransfer(collectBundle(window.localStorage, { light: true })); setCode(next); await navigator.clipboard?.writeText(next).catch(() => undefined); onToast({ kind: "stamp", eyebrow: "Your save", title: "Transfer code copied", message: "Paste it into Personal settings on your other device.", duration: 3200 }); }
+    try { const next = await encodeTransfer(collectBundle(saveStorage, { light: true })); setCode(next); await navigator.clipboard?.writeText(next).catch(() => undefined); onToast({ kind: "stamp", eyebrow: "Your saves", title: "Transfer code copied", message: "Paste it into Personal settings on your other device.", duration: 3200 }); }
     finally { setBusy(false); }
   };
   const readFile = async (file: File | undefined) => {
@@ -76,11 +81,17 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
     try { await loadBundle(pending.bundle); window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#settings`); window.location.reload(); }
     catch (error) { setBusy(false); fail(error); }
   };
-  const backupNow = async () => { const made = await saveBackup("daily"); setBackups(await listBackups()); if (made) onToast({ kind: "stamp", eyebrow: "Your save", title: "Backup filed", message: "Kept on this device.", duration: 2600 }); };
+  const backupNow = async () => { const made = await saveBackup("daily"); setBackups(await listBackups()); if (made) onToast({ kind: "stamp", eyebrow: "Your saves", title: "Backup filed", message: "Kept on this device.", duration: 2600 }); };
   const summary = pending ? describeBundle(pending.bundle) : null;
 
   return <section ref={section} className="settings-section paper-stack profile-save" aria-labelledby="profile-save-title">
-    <div className="settings-section-heading"><div><span className="eyebrow">Your save</span><h2 id="profile-save-title">Keep and move your progress</h2><p>Everything you have earned lives in this browser: your career, card stamps and foils, Personnel Files, Story Mode, Kata, Corporate Ladder runs, your Card Forge binder and settings. Pictures you uploaded to forged cards stay on this device. Save it to a file, or copy a transfer code, to move it to another browser or device or to keep it safe if this browser is cleared. Nothing is uploaded anywhere.</p></div></div>
+    <div className="settings-section-heading"><div><span className="eyebrow">Your saves</span><h2 id="profile-save-title">Keep and move your progress</h2><p>Everything you have earned lives in this browser: your career, card stamps and foils, Personnel Files, Story Mode, Kata, Corporate Ladder runs, your Card Forge binder and settings. Pictures you uploaded to forged cards stay on this device. Save it to a file, or copy a transfer code, to move it to another browser or device or to keep it safe if this browser is cleared. {cloudEnabled ? "Nothing is uploaded unless you sign in." : "Nothing is uploaded anywhere."}</p></div></div>
+
+    <div className="save-grid save-grid--status">
+      <LegacyRescue onToast={onToast} />
+      <DeviceSaveStatus onToast={onToast} />
+      <CloudAccount onToast={onToast} />
+    </div>
 
     <div className="save-grid">
       <article className="save-card">
@@ -108,7 +119,7 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
       <article className="save-card">
         <h3>Automatic backups</h3>
         <p>Kept on this device: one a day when you visit, and one before every load.</p>
-        {backups.length ? <ul className="save-backups">{backups.map((backup) => <li key={backup.id}><span><b>{when(backup.at)}</b><small>{backup.reason === "daily" ? "Daily" : "Before loading a save"} · {describeBundle(backup.bundle).level !== null ? `Clearance Level ${describeBundle(backup.bundle).level}` : "no career"}</small></span><button type="button" className="button ghost" onClick={() => setPending({ bundle: backup.bundle, source: `backup from ${when(backup.at)}` })}>Restore</button></li>)}</ul> : <p className="save-empty">No backups yet.</p>}
+        {backups.length ? <ul className="save-backups">{backups.map((backup) => <li key={backup.id}><span><b>{when(backup.at)}</b><small>{BACKUP_REASONS[backup.reason] ?? "Backup"} · {describeBundle(backup.bundle).level !== null ? `Clearance Level ${describeBundle(backup.bundle).level}` : "no career"}</small></span><button type="button" className="button ghost" onClick={() => setPending({ bundle: backup.bundle, source: `backup from ${when(backup.at)}` })}>Restore</button></li>)}</ul> : <p className="save-empty">No backups yet.</p>}
         <div className="save-actions"><button type="button" className="button ghost" onClick={backupNow}>Back up now</button></div>
       </article>
     </div>

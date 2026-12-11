@@ -71,6 +71,15 @@
     --pf-scrim: rgba(7, 16, 27, .75);
     /* The featured "ink" card surface (live mode, featured filings). Must read as ink in both themes. */
     --pf-ink-panel: #0e2943;
+    /* Auto battle (docs/auto-battle-plan.md §3.10): the ink-blue paper tape that says Auto has your seat, a shade lighter
+       than the ink panel it lies on so it reads as tape; the hand Auto holds, dimmed; the card Auto is about to play. */
+    --pf-auto-tape: #2f5b86; --pf-auto-tape-ink: #fffaf0; --pf-auto-tape-edge: var(--pf-brass-on-ink);
+    /* Spotlight tours (docs/spotlight-tutorial-plan.md §4.1): the dimmed page around the lit control, the brass ring
+       around it and the paper shadow under the ring. The scrim is ink-blue by day and near-black after hours. */
+    --pf-tour-scrim: rgba(9, 27, 46, .56); --pf-tour-ring: var(--pf-brass); --pf-tour-ring-shadow: var(--pf-stage-edge); --pf-tour-blur: 3px;
+    --pf-auto-hand-filter: saturate(.35) brightness(.88);
+    --pf-auto-hand-opacity: .74;
+    --pf-auto-pick: var(--pf-brass);
     /* Stacked back sheets drawn behind .paper-stack as offset hard shadows. */
     --pf-stack-sheets: 5px 6px 0 -1px var(--pf-surface-dim), 5px 6px 0 0 var(--pf-line-strong), 10px 12px 0 -1px var(--pf-surface), 10px 12px 0 0 var(--pf-line);
     /* Same sheets, offset by the .interactive-paper lift (-3px, -5px) so the back sheets stay planted. */
@@ -97,6 +106,18 @@
     /* Card Library materials: the laminate gloss on printed cards and the sealed manila envelope. */
     --pf-gloss: rgba(255, 246, 220, .5);
     --pf-manila: #dcc48e; --pf-manila-deep: #c4a565; --pf-manila-ink: #3b2f17;
+    /* Card types (docs/card-faces-plan.md, 2.2): the shape-language family fills and the text printed on them ("-on").
+       Their own values, never aliases of --pf-action, --pf-blue or --pf-violet: the accent setting re-colours
+       --pf-action and must never re-colour a card type. Green is no type. */
+    --pf-type-attack: #bf4630; --pf-type-attack-on: #fffaf0;
+    --pf-type-defense: #2f6db0; --pf-type-defense-on: #fffaf0;
+    --pf-type-kata: #4a2c63; --pf-type-kata-on: #fffaf0;
+    --pf-type-item: #dcc48e; --pf-type-item-on: #3b2f17;
+    --pf-type-combo: #c7962e; --pf-type-combo-on: #17263a;
+    --pf-type-plain: #405064; --pf-type-plain-on: #fffaf0;
+    --pf-type-belt: #17263a;
+    --pf-type-edge: #17263a;
+    --pf-type-wash: 11%;
     --pf-shadow-paper: 0 5px 0 rgba(32, 46, 64, .12), 0 18px 34px rgba(25, 35, 49, .13);
     /* Fighter art is a paper cut-out: 3px paper edge, 1px ink line (filter #pf-cutout in index.html). Same in both themes. */
     --pf-cutout-paper: #fffaf0; --pf-cutout-ink: #17263a; --pf-cutout: url(#pf-cutout);
@@ -130,8 +151,24 @@
     --pf-blue: #cfd3d8; --pf-blue-deep: #15171a; --pf-action: #f3866c; --pf-on-action: #1b1310; --pf-action-text: var(--pf-action); --pf-action-deep: #b84535; --pf-brass: #e3b457; --pf-brass-soft: #5a4522; --pf-guard: #8fc6c4; --pf-guard-soft: #1e4046; --pf-violet: #c9adde; --pf-danger: #f0786d;
     --pf-brass-on-ink: #ecd59c; --pf-brass-text: #e8bd62; --pf-focus: var(--pf-brass); --pf-on-blue: #16181b; --pf-scrim: rgba(8, 9, 11, .8);
     --pf-ink-panel: #2d3239;
+    --pf-auto-tape: #3b5674; --pf-auto-tape-ink: #f3f1ec; --pf-auto-tape-edge: var(--pf-brass-on-ink);
+    --pf-tour-scrim: rgba(6, 7, 9, .68); --pf-tour-ring: var(--pf-brass); --pf-tour-ring-shadow: rgba(0, 0, 0, .7);
+    --pf-auto-hand-filter: saturate(.4) brightness(.66);
+    --pf-auto-hand-opacity: .8;
+    --pf-auto-pick: var(--pf-brass);
     --pf-gloss: rgba(255, 240, 210, .22);
     --pf-manila: #a68d5a; --pf-manila-deep: #85703f; --pf-manila-ink: #1e180c;
+    /* Card types at night, designed separately: Defense is a mid cobalt with cream text (the opposite polarity to
+       the pale lilac Kata), and the Combo seal a darker brass so it stays apart from Attack under deuteranopia. */
+    --pf-type-attack: #f3866c; --pf-type-attack-on: #1b1310;
+    --pf-type-defense: #3a72b8; --pf-type-defense-on: #fffaf0;
+    --pf-type-kata: #c7a6ee; --pf-type-kata-on: #1d1426;
+    --pf-type-item: #ead9ad; --pf-type-item-on: #1e180c;
+    --pf-type-combo: #a67a22; --pf-type-combo-on: #16181b;
+    --pf-type-plain: #c9ccd0; --pf-type-plain-on: #16181b;
+    --pf-type-belt: #0d0f12;
+    --pf-type-edge: rgba(243, 241, 236, .5);
+    --pf-type-wash: 13%;
     --pf-spot-strength: 9%;
     --pf-stage: #191b1f; --pf-stage-deep: #111316; --pf-stage-glow: #2c3038; --pf-stage-edge: #0a0b0d;
     --pf-curtain-a: #2f2a2c; --pf-curtain-b: #3a3234; --pf-floor-top: #3b3f46; --pf-floor-bottom: #2e3238; --pf-floor-seam: rgba(255, 250, 240, .07);
@@ -257,6 +294,7 @@
   .user-menu-settings { display: flex; justify-content: space-between; align-items: center; min-height: 44px; border: 1px solid var(--pf-action); padding: 0 12px; color: var(--pf-ink); background: var(--pf-surface); font-weight: 850; text-align: left; cursor: pointer; }
   .user-menu-settings:hover { color: var(--pf-on-action); background: var(--pf-action); }
   .user-menu-settings span { font-size: 18px; }
+  .user-menu-install-note { margin: 0; padding: 8px 12px; color: var(--pf-ink); background: var(--pf-surface); border: 1px dashed var(--pf-line-strong); font-size: 13px; line-height: 1.4; }
   .user-menu-lighting { display: grid; gap: 7px; }
   .user-menu-lighting .theme-toggle-full { width: 100%; height: 42px; justify-content: flex-start; margin-top: 0; border-radius: 2px; padding-inline: 12px; color: var(--pf-ink); background: var(--pf-surface); }
   .user-menu-lighting .theme-toggle-full:hover { color: var(--pf-ink); background: var(--pf-surface-dim); }
@@ -705,6 +743,8 @@
   @keyframes page-turn-right { from { transform: translateX(28px); opacity: .35; } }
   @keyframes page-turn-left { from { transform: translateX(-28px); opacity: .35; } }
   .settings-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+  /* Three lighting choices (device, daylight, after hours): one row on wide screens, stacked on narrow phones. */
+  .settings-choice-grid--theme { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
   .settings-choice { position: relative; min-height: 78px; display: grid; align-content: center; gap: 5px; border: 1px solid var(--pf-line); padding: 13px 35px 13px 14px; color: var(--pf-ink); background: var(--pf-surface); text-align: left; cursor: pointer; }
   .settings-choice:hover, .settings-choice.is-selected { border-color: var(--pf-action); background: var(--pf-surface-raised); }
   .settings-choice.is-selected { box-shadow: 4px 5px 0 var(--pf-action); }
@@ -1748,7 +1788,17 @@
   .cotd-print:hover { transform: translateY(-6px) rotate(2deg); }
   /* A Second Printing card of the day is a digital card (app/card-face.tsx), not a scan; the pending frame holds its place. */
   .cotd-print--face { aspect-ratio: auto; background: transparent; box-shadow: none; }
-  .cotd-print--pending { border: 2px dashed var(--pf-line-strong); background: var(--pf-surface); box-shadow: none; }
+  /* Card of the Day before the file arrives: a paper skeleton of a card (title strip, art window, two text lines). */
+  .cotd-print--pending { display: grid; grid-template-rows: 12% 1fr 9% 9%; gap: 6%; padding: 9%; border: 2px dashed var(--pf-line-strong); background: var(--pf-surface); box-shadow: none; }
+  .cotd-print--pending i, .cotd-skeleton i { display: block; border-radius: 4px; background: linear-gradient(90deg, var(--pf-surface-dim), var(--pf-surface-raised), var(--pf-surface-dim)) 0 0 / 300% 100%; animation: pf-skeleton 1.6s ease-in-out infinite; }
+  .cotd-print--pending i:nth-child(3), .cotd-print--pending i:nth-child(4) { width: 80%; }
+  .cotd-print--pending.is-failed i { animation: none; opacity: .5; }
+  .cotd-skeleton { display: grid; gap: 10px; max-width: 520px; }
+  .cotd-skeleton i { height: 18px; }
+  .cotd-skeleton i:last-child { width: 62%; }
+  @keyframes pf-skeleton { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .cotd-print--pending i, .cotd-skeleton i { animation: none; } }
+  :root[data-motion="reduced"] :is(.cotd-print--pending, .cotd-skeleton) i { animation: none; }
   .cotd-pin { position: absolute; top: -12px; left: 50%; width: 26px; height: 26px; translate: -50% 0; border: 3px solid var(--pf-stage-edge); border-radius: 50%; background: var(--pf-action); box-shadow: 2px 3px 0 var(--pf-stage-edge); }
   .cotd-copy { display: grid; gap: 14px; }
   .cotd-copy .home-block-tab { margin-bottom: 4px; }

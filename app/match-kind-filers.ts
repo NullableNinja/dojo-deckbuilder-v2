@@ -1,0 +1,51 @@
+// Each special match's own filing, run once by app/match-filing.ts the moment the match ends (docs/auto-battle-plan.md
+// §3.7), so a bout Auto finished while its player was away is already in its mode: the Corporate Ladder run has its
+// result, the Case File its attempt, the Job Board contract its fee. The verdict under the result certificate
+// (app/match-verdicts.tsx) then shows what was filed instead of filing on mount. Every result here is plain data, kept
+// with the filing in storage. The Daily Bout files in match-filing itself; Story Mode's board files its noted bouts on
+// its next visit (app/finished-bouts.ts), so it needs nothing here.
+import { fileCaseResult } from "./case-files.ts";
+import { readFieldTest, recordBout, writeFieldTest } from "./field-test.ts";
+import { parseContractEvent } from "./job-board.ts";
+import { settleContract, unsettled, type Settled } from "./job-settle.ts";
+
+/** What a kind's filer reads of a finished match. */
+export type FinishedEvent = {
+  id: string; won: boolean; hpAfter: number; opponentId: string; fighterId: string; stagesCleared: number;
+  /** The player fought it themselves (app/merit-split.ts foughtYourself); absent, they did (a verdict filing late). */
+  foughtYourself?: boolean;
+};
+
+/** The Ladder bout's outcome for its verdict: won, lost the run, cleared the top floor, saved by a Spare Uniform, or not this run's. */
+export type LadderFiling = "won" | "lost" | "over" | "spare" | "stale";
+export type CaseFiling = ReturnType<typeof fileCaseResult>;
+export type ContractFiling = Settled;
+
+/**
+ * A Corporate Ladder bout fought on the mat, filed into its run (once per attempt: recordBout checks the attempt). A bout
+ * Auto played most of is filed as an auto bout, like one its bout reel played (the run's "fought yourself" share).
+ */
+export function fileLadderBout({ id, won, hpAfter, opponentId, foughtYourself = true }: FinishedEvent): LadderFiling {
+  const [runId, stopText, attemptText] = id.split(":");
+  const { run } = readFieldTest();
+  if (!run || run.id !== runId) return "stale";
+  const next = recordBout(run, { stop: Number(stopText), won, hpAfter, opponentId, auto: !foughtYourself, attempt: Number(attemptText ?? 0) });
+  if (next !== run) writeFieldTest(next);
+  return next.status === "won" ? "over" : next.status === "lost" ? "lost" : won ? "won" : "spare";
+}
+
+/** A Case File's attempt: closed on a win, its best stage kept either way. */
+export const fileCaseBout = ({ id, won, stagesCleared }: FinishedEvent): CaseFiling => fileCaseResult(id, won, stagesCleared);
+
+/** A Job Board contract: on a win, the completion, the fee (once per contract per day) and any punch card it fills. */
+export function fileContractBout({ id, won, fighterId }: FinishedEvent): ContractFiling {
+  const parsed = parseContractEvent(id);
+  return parsed && won ? settleContract(parsed.day, parsed.contract, [fighterId]) : unsettled();
+}
+
+/** The kinds that file something of their own, by event kind (app/match-events.ts names the kinds). */
+export const KIND_FILERS: Record<string, (event: FinishedEvent) => unknown> = {
+  "field-test": fileLadderBout,
+  case: fileCaseBout,
+  contract: fileContractBout,
+};

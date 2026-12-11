@@ -1,7 +1,9 @@
 import { AVATAR_OPTIONS } from "./avatar-catalog";
+import { saveStorage } from "./save-store.ts";
 
 export type AccentKey = "ember" | "crimson" | "hot-pink" | "cobalt" | "brass" | "plum" | "guard";
-export type Theme = "light" | "dark";
+import type { Theme } from "./theme-choice.ts";
+export type { Theme } from "./theme-choice.ts";
 export type AvatarKey = "baron-von-backflip" | "blurry-monk" | "boo-fu" | "century-bob" | "coach-karen" | "crash-test-dummy" | "disco-dojo-dan" | "doodle-bopper" | "dopplebopper" | "flaming-monk-dude-broski" | "glitterpunch" | "honorable-trash-panda" | "ink-fist" | "janitor-joe" | "karatesaurus" | "master-mimefu" | "miss-direction" | "paper-crain" | "punchline-pete" | "sleepy-chad" | "the-belt-collector" | "the-nerfhammer" | "the-rebooter" | "el-pollo-rojo" | "mr-bobby" | "sensei-ducktape" | "wavey-davey";
 export type PreferenceDensity = "roomy" | "tight";
 export type ToastDuration = "1800" | "4200" | "9000";
@@ -30,7 +32,7 @@ export type PresentationPreferences = Pick<UserPreferences, "density" | "reduced
 
 export const USER_PREFERENCES_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-user-profile-v1";
 export const LEGACY_LAB_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-design-lab-v2";
-export const THEME_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-theme";
+export { THEME_STORAGE_KEY } from "./theme-choice.ts";
 
 /* Browser chrome colour per theme: the light header's --pf-surface-raised and the dark --pf-canvas-deep. index.html sets
    the same values before first paint; tests/theme-tokens.test.mjs keeps all three in step with app/globals.css. */
@@ -39,21 +41,14 @@ export const THEME_COLORS: Record<Theme, string> = {
   dark: "#181a1e",
 };
 
-export const readInitialTheme = (): Theme => {
-  if (typeof window === "undefined") return "light";
-  // Blocked site storage throws on access; fall back to the system theme instead of a blank page.
-  let saved: string | null = null;
-  try { saved = window.localStorage.getItem(THEME_STORAGE_KEY); } catch { /* storage blocked: use the system theme */ }
-  if (saved === "light" || saved === "dark") return saved;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-};
+export { LEGACY_THEME_STORAGE_KEY, migrateThemeChoice, readInitialTheme, readThemeChoice, resolveTheme, saveThemeChoice, systemTheme, type ThemeChoice } from "./theme-choice.ts";
 
 export const applyThemeToDocument = (theme: Theme) => {
   if (typeof document === "undefined") return;
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
-  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (themeColor) themeColor.content = THEME_COLORS[theme];
+  // Both per-scheme tags follow the theme the player picked (index.html sets them the same way before first paint).
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => { meta.content = THEME_COLORS[theme]; });
 };
 
 export const ACCENT_OPTIONS: Array<{ id: AccentKey; label: string; shortLabel: string; description: string }> = [
@@ -93,7 +88,7 @@ const recordStrings = (value: unknown) => typeof value === "object" && value !==
 const readJson = (key: string): Record<string, unknown> => {
   if (typeof window === "undefined") return {};
   try {
-    const parsed: unknown = JSON.parse(window.localStorage.getItem(key) ?? "{}");
+    const parsed: unknown = JSON.parse(saveStorage.getItem(key) ?? "{}");
     return typeof parsed === "object" && parsed !== null ? parsed as Record<string, unknown> : {};
   } catch {
     return {};
@@ -125,7 +120,7 @@ export const readUserPreferences = (): UserPreferences => {
 
 export const writeUserPreferences = (preferences: UserPreferences) => {
   if (typeof window === "undefined") return;
-  try { window.localStorage.setItem(USER_PREFERENCES_STORAGE_KEY, JSON.stringify(preferences)); } catch { /* storage blocked or full: preferences last this visit */ }
+  try { saveStorage.setItem(USER_PREFERENCES_STORAGE_KEY, JSON.stringify(preferences)); } catch { /* storage blocked or full: preferences last this visit */ }
 };
 
 export const updateUserPreferences = (update: Partial<Omit<UserPreferences, "lab">> & { lab?: Partial<LabProfile> }) => {

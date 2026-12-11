@@ -1,9 +1,11 @@
 // Uploaded pictures for binder designs, kept in IndexedDB under `forge-picture:<uid>` so the binder's text stays small
-// (one picture is about 400 KB as text). Every call resolves, never throws: where IndexedDB is missing, blocked or full
+// (one picture is about 400 KB as text). The unsaved draft's picture is kept under `forge-draft-picture`
+// (app/forge-draft.ts). Every call resolves, never throws: where IndexedDB is missing, blocked or full
 // (a private window, say) a put answers false and the design is saved without its picture.
 const DB = "paper-fu-forge";
 const STORE = "pictures";
 const keyOf = (uid: string) => `forge-picture:${uid}`;
+const DRAFT_PICTURE = "forge-draft-picture";
 
 let opening: Promise<IDBDatabase | null> | null = null;
 function database(): Promise<IDBDatabase | null> {
@@ -48,4 +50,20 @@ export async function getPicture(uid: string): Promise<string | null> {
 
 export async function deletePicture(uid: string): Promise<void> {
   await run("readwrite", (store) => store.delete(keyOf(uid)));
+}
+
+/** Keep the draft's uploaded picture (a data URL). True when it was kept. */
+export async function putDraftPicture(dataUrl: string): Promise<boolean> {
+  const result = await run("readwrite", (store) => store.put(dataUrl, DRAFT_PICTURE));
+  return result !== null;
+}
+
+/** The draft's picture as a data URL, or null. */
+export async function getDraftPicture(): Promise<string | null> {
+  const result = await run<string>("readonly", (store) => store.get(DRAFT_PICTURE) as IDBRequest<string>);
+  return typeof result === "string" ? result : null;
+}
+
+export async function deleteDraftPicture(): Promise<void> {
+  await run("readwrite", (store) => store.delete(DRAFT_PICTURE));
 }

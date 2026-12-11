@@ -1,5 +1,6 @@
 // Per-device record kept by the website pages (never by the game engine): Dojo Binder saves, Certified
 // Reader stamps and recent searches. One place for the storage keys so Settings can show the record.
+import { saveStorage } from "./save-store.ts";
 export const PERSONAL_STORAGE_KEYS = {
   binder: "dojo-deckbuilder-v2:dojo-binder-v1",
   rulesCertified: "dojo-deckbuilder-v2:paper-fu-rules-certified-v1",
@@ -9,7 +10,7 @@ export const PERSONAL_STORAGE_KEYS = {
 export function readStoredList(key: string): string[] {
   if (typeof window === "undefined") return [];
   try {
-    const parsed = JSON.parse(window.localStorage.getItem(key) ?? "[]");
+    const parsed = JSON.parse(saveStorage.getItem(key) ?? "[]");
     return Array.isArray(parsed) ? parsed.filter((value): value is string => typeof value === "string") : [];
   } catch {
     return [];
@@ -17,7 +18,7 @@ export function readStoredList(key: string): string[] {
 }
 
 export function writeStoredList(key: string, values: Iterable<string>) {
-  try { window.localStorage.setItem(key, JSON.stringify([...values])); } catch { /* storage blocked: lasts this visit */ }
+  try { saveStorage.setItem(key, JSON.stringify([...values])); } catch { /* storage blocked: lasts this visit */ }
 }
 
 export function readPersonalRecord() {

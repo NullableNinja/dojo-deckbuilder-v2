@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import type { EngineEvent, SavedSession } from "./engine-session.ts";
 import { forgedCardIds } from "./forge-five.ts";
+import { saveStorage } from "./save-store.ts";
 
 export type FighterRecord = { matches: number; wins: number; damage: number; biggest: number; fastestWin: number | null; cards: Record<string, number>; lastPlayed: string };
 export type Personnel = { version: 1; fighters: Record<string, FighterRecord>; filed: string[] };
@@ -61,7 +62,7 @@ let cached: Personnel | null = null;
 
 export function readPersonnel(): Personnel {
   if (cached) return cached;
-  try { const parsed = JSON.parse(window.localStorage.getItem(KEY) ?? "null"); cached = parsed?.version === 1 ? parsed : emptyPersonnel(); } catch { cached = emptyPersonnel(); }
+  try { const parsed = JSON.parse(saveStorage.getItem(KEY) ?? "null"); cached = parsed?.version === 1 ? parsed : emptyPersonnel(); } catch { cached = emptyPersonnel(); }
   return cached!;
 }
 
@@ -70,7 +71,7 @@ export function recordPersonnel(input: Parameters<typeof fileMatch>[1]) {
   const next = fileMatch(before, input);
   if (next === before) return;
   cached = next;
-  try { window.localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage blocked */ }
+  try { saveStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage blocked */ }
   queueMicrotask(() => { for (const listener of listeners) listener(); });
 }
 

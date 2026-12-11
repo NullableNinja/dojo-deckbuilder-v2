@@ -9,6 +9,7 @@ import { faceOff as legacyFaceOff, rivalryFor, voiceLine } from "./fighter-voice
 import { fileResult, parseBanterMemory, priorPairMatches, rememberPick, rivalryExchange, seededPick, selectInMatch, selectPostMatch, selectPreMatch, statement, pairKey, type BanterContext, type BanterMemory, type Facts, type PreMatch, type Said, type Trigger, type Voice } from "./banter.ts";
 import { campaignDone, readLivingSave } from "./living-dojo";
 import { readPersonnel, sealsFor } from "./personnel.ts";
+import { saveStorage } from "./save-store.ts";
 
 const voiceFiles = import.meta.glob<{ default: Voice }>("./data/living-dojo/voices/*.json");
 const TRIGGERS = (index as unknown as { triggers: Trigger[] }).triggers ?? [];
@@ -28,12 +29,12 @@ const KEY = "dojo-deckbuilder-v2:paper-fu-banter-v1";
 let cached: BanterMemory | null = null;
 export function readBanterMemory(): BanterMemory {
   if (cached) return cached;
-  try { cached = parseBanterMemory(window.localStorage.getItem(KEY)); } catch { cached = parseBanterMemory(null); }
+  try { cached = parseBanterMemory(saveStorage.getItem(KEY)); } catch { cached = parseBanterMemory(null); }
   return cached;
 }
 function writeBanterMemory(next: BanterMemory) {
   cached = next;
-  try { window.localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage blocked: banter still works this session */ }
+  try { saveStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage blocked: banter still works this session */ }
   return next;
 }
 

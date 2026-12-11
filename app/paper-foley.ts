@@ -3,6 +3,7 @@
 // tear, a desk bell, a register, a stapler, a filing drawer. Presentation only; nothing here decides a rule.
 import { useSyncExternalStore } from "react";
 import type { FoleyCue, FoleySound } from "./foley-cues";
+import { saveStorage } from "./save-store.ts";
 
 export type FoleySettings = { enabled: boolean; volume: number };
 
@@ -12,7 +13,7 @@ const MAX_VOICES = 14;
 
 function readSettings(): FoleySettings {
   try {
-    const parsed = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "null") as Partial<FoleySettings> | null;
+    const parsed = JSON.parse(saveStorage.getItem(STORAGE_KEY) ?? "null") as Partial<FoleySettings> | null;
     if (!parsed) return DEFAULT_SETTINGS;
     const volume = typeof parsed.volume === "number" && Number.isFinite(parsed.volume) ? Math.min(1, Math.max(0, parsed.volume)) : DEFAULT_SETTINGS.volume;
     return { enabled: typeof parsed.enabled === "boolean" ? parsed.enabled : DEFAULT_SETTINGS.enabled, volume };
@@ -28,7 +29,7 @@ export function foleySettings() { return settings; }
 
 export function setFoleySettings(update: Partial<FoleySettings>) {
   settings = { ...settings, ...update, volume: Math.min(1, Math.max(0, update.volume ?? settings.volume)) };
-  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); } catch { /* storage blocked: lasts this visit */ }
+  try { saveStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); } catch { /* storage blocked: lasts this visit */ }
   if (master && context) master.gain.setTargetAtTime(settings.volume, context.currentTime, 0.02);
   for (const listener of listeners) listener();
 }

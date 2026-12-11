@@ -16,6 +16,7 @@ import { PERSONAL_STORAGE_KEYS, readStoredList, writeStoredList } from "./person
 import { navigate, replaceRoute } from "./routing";
 import { EDITION_POLICY } from "./edition-policy";
 import type { Edition } from "./editions";
+import { PrintingBadge, PrintingBanner } from "./printing-choice";
 import { cardSearchText, type CardEntry } from "./search";
 import { SectionHeader } from "./section-header";
 import { PageTabs, usePageTab } from "./page-tabs";
@@ -103,8 +104,8 @@ function CardTile({ card, art, saved, sealed, hint, unsealing, index, onOpen, fo
   const status = sealed ? `${sealWord(source)}. ${hint}.` : "";
   const style = { "--deal": index % PAGE_SIZE } as CSSProperties;
   const classes = `library-card paper-stack interactive-paper ${typeClassFor(card)}${sealed ? " is-sealed" : ""}${sealed && unsealing ? " is-unsealing" : ""}${foil && !sealed ? " is-foil" : ""}`;
-  const savedStar = <>{saved && <span className="binder-star" aria-hidden="true" title="Saved in Dojo Binder">★</span>}{foil && !sealed && <span className="foil-badge library-foil-badge" aria-hidden="true">Foil</span>}</>;
-  const label = `${card.name}, ${card.cardType}, ${source?.name ?? "Standard issue"}.${saved ? " Saved in Dojo Binder." : ""}${foil && !sealed ? " Foil." : ""}${stamp ? ` ${stamp.name} stamp.` : ""} ${status} Open card details.`;
+  const savedStar = <><PrintingBadge edition="first-printing" onCard />{saved && <span className="binder-star" aria-hidden="true" title="Saved in Dojo Binder">★</span>}{foil && !sealed && <span className="foil-badge library-foil-badge" aria-hidden="true">Foil</span>}</>;
+  const label = `${card.name}, ${card.cardType}, First Printing, ${source?.name ?? "Standard issue"}.${saved ? " Saved in Dojo Binder." : ""}${foil && !sealed ? " Foil." : ""}${stamp ? ` ${stamp.name} stamp.` : ""} ${status} Open card details.`;
   const foot = <span className="library-card-foot"><OriginTag card={card} compact /><span className="open-card" aria-hidden="true">View →</span></span>;
   if (art.hasArt(card)) {
     return <button type="button" className={`${classes} library-card--printed`} style={style} onClick={onOpen} aria-label={label}>
@@ -492,6 +493,7 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
   useEffect(() => onLibraryTabRequest(setLibraryTab), []); // eslint-disable-line react-hooks/exhaustive-deps
   if (edition === "second-printing") return <main className="page-shell shell card-library-page is-second-printing"><LibraryHeading edition={edition} artwork={headerArt} />
     <PrintingSwitch edition={edition} />
+    <PrintingBanner />
     {pendingKits > 0 && <p className="library-printing-note" role="status">A Starter Kit is waiting for you on the First Printing tab. <button type="button" className="text-link" onClick={() => navigate({ page: "cards", edition: "first-printing" })}>Choose it →</button></p>}
     <PageTabs id="library" label="Card Library" tabs={LIBRARY_TABS} value={libraryTab} onChange={setLibraryTab}>
       <Suspense fallback={<p className="sp-loading" aria-live="polite">Loading the Second Printing…</p>}><SecondPrintingPage embedded cardId={cardId || undefined} tab={libraryTab} binder={{ savedIds, toggle }} /></Suspense>
@@ -499,6 +501,7 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
   </main>;
   return <main className="page-shell shell card-library-page"><LibraryHeading edition={edition} artwork={headerArt} />
     <PrintingSwitch edition={edition} />
+    <PrintingBanner />
     <PageTabs id="library" label="Card Library" tabs={LIBRARY_TABS.map((entry) => entry.id === "packs" && pendingKits > 0 ? { ...entry, hint: "a Starter Kit is waiting" } : entry)} value={libraryTab} onChange={setLibraryTab}>
     {libraryTab === "packs" && <><div className="library-desk">
       <DailyFiling card={featured} art={art} onOpen={() => openCard(featured)} onRandom={openRandom} />

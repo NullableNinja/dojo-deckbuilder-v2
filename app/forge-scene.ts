@@ -1,4 +1,4 @@
-// The Card Forge's art: a scene of layers on the card's 4:3 art box. Each layer is a cast member (Alice, Bob, the form,
+// The Card Forge's art: a scene of layers on the card's 4:3 art box. Each layer is a cast member (Alice, Bob, Formless,
 // the dummy) in a pose, or an office prop; each has a position, a size and a facing, and the layer order sets what is
 // in front. Plain data, kept in the design and its share code; rendered by app/forge-scene-view.tsx.
 //
@@ -50,7 +50,7 @@ export function cleanScene(raw: unknown): Scene {
 const CAST_FILE: Record<string, string> = { "ILL-ALICE": "alice", "ILL-BOB": "bob", "ILL-DUMMY": "dummy", "ILL-FORM": "form" };
 /** A scene from the old cast picks (up to two cast ids): side by side, the second one facing the first. */
 export function sceneFromCast(castIds: string[]): Scene {
-  const ids = castIds.map((id) => CAST_FILE[id] ?? id).filter((id) => SLUG.test(id)).slice(0, 2);
+  const ids = castIds.filter((id) => typeof id === "string").map((id) => CAST_FILE[id] ?? id).filter((id) => SLUG.test(id)).slice(0, 2);
   return { layers: ids.map((id, index) => ({ kind: "cast", id, pose: null, x: ids.length === 1 ? 0.5 : index === 0 ? 0.3 : 0.7, y: 1, scale: 1, flip: index === 1 })) };
 }
 

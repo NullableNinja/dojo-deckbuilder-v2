@@ -7,12 +7,13 @@
 // No account and no server: cloud sync can later upload exactly this package.
 import { CAREER_KEY, careerStore, crc32, economy, parseStoredRecord } from "./career.ts";
 import { withBinderV3 } from "./forge-binder.ts";
+import { exportableRecords, saveStorage } from "./save-store.ts";
+import { isExported, SAVE_PREFIX } from "./save-manifest.ts";
 
-export const PREFIX = "dojo-deckbuilder-v2:";
-/** Never carried: one-shot hand-offs, caches, internal tools and the career's own backup copy. */
-const SKIP = new Set(["paper-fu-launch-v1", "ddb-stale-build-retry-at", "paper-fu-career-v1-backup", "paper-fu-design-lab-v2", "ddb-ticket-toast"]);
-/** In the save file, but left out of the transfer code to keep it short: replays, postcards and matches in progress. */
-const HEAVY = new Set(["paper-fu-replays-v1", "ddb-engine-duel", "ddb-field-match", "paper-fu-postcards-v1"]);
+export const PREFIX = SAVE_PREFIX;
+// What a bundle carries is decided by the record list (app/save-manifest.ts): bookkeeping (the career's own backup,
+// change times) and secrets (sign-in tokens) never travel; heavy records (replays, postcards, matches in progress)
+// stay in the save file but out of the transfer code.
 const CAREER = CAREER_KEY.slice(PREFIX.length);
 
 export type ProfileBundle = { format: "paper-fu-profile"; version: 1; savedAt: string; keys: Record<string, string> };
@@ -26,16 +27,7 @@ const KEY_PATTERN = /^[a-z0-9][a-z0-9._-]{0,79}$/;
 type StorageLike = Pick<Storage, "getItem" | "setItem" | "length" | "key">;
 
 export function collectBundle(storage: StorageLike, { light = false } = {}, now = new Date()): ProfileBundle {
-  const keys: Record<string, string> = {};
-  for (let index = 0; index < storage.length; index += 1) {
-    const full = storage.key(index);
-    if (!full?.startsWith(PREFIX)) continue;
-    const key = full.slice(PREFIX.length);
-    if (SKIP.has(key) || (light && HEAVY.has(key))) continue;
-    const value = storage.getItem(full);
-    if (value !== null) keys[key] = value;
-  }
-  return { format: "paper-fu-profile", version: 1, savedAt: now.toISOString(), keys };
+  return { format: "paper-fu-profile", version: 1, savedAt: now.toISOString(), keys: exportableRecords(storage, { light }) };
 }
 
 export function isBundle(value: unknown): value is ProfileBundle {
@@ -116,11 +108,11 @@ export async function decodeTransfer(code: string): Promise<ProfileBundle> {
  * Load a bundle into this browser: back up first, merge the career (cards, foils, stamps, Merit: the larger of each),
  * replace everything else. The page reloads afterwards so every screen reads the new records.
  */
-export async function loadBundle(bundle: ProfileBundle, storage: Storage = window.localStorage) {
+export async function loadBundle(bundle: ProfileBundle, storage: Pick<Storage, "getItem" | "setItem" | "removeItem"> = saveStorage) {
   if (!isBundle(bundle)) throw new Error("That is not a Paper-Fu save.");
   await saveBackup("before-load");
   // Staged: remember what each record held, and if any write fails (storage full) put every record back as it was.
-  const writes = Object.entries(withBinderV3(bundle.keys)).filter(([key]) => key !== CAREER && !SKIP.has(key));
+  const writes = Object.entries(withBinderV3(bundle.keys)).filter(([key]) => key !== CAREER && isExported(key));
   const previous = writes.map(([key]) => [key, storage.getItem(PREFIX + key)] as const);
   try {
     for (const [key, value] of writes) storage.setItem(PREFIX + key, value);
@@ -137,7 +129,8 @@ export async function loadBundle(bundle: ProfileBundle, storage: Storage = windo
 
 // ---------- Automatic backups (IndexedDB: room for full bundles, kept apart from the live records) ----------
 
-export type Backup = { id: string; at: string; reason: "daily" | "before-load"; bundle: ProfileBundle };
+/** `before-sync`: taken before cloud sync first replaces a record on this device with another device's copy. */
+export type Backup = { id: string; at: string; reason: "daily" | "before-load" | "before-sync"; bundle: ProfileBundle };
 const DB = "paper-fu-backups", STORE = "backups", KEEP = 8;
 function database(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -161,7 +154,7 @@ export async function listBackups(): Promise<Backup[]> {
 }
 export async function saveBackup(reason: Backup["reason"]) {
   try {
-    const bundle = collectBundle(window.localStorage);
+    const bundle = collectBundle(saveStorage);
     if (!Object.keys(bundle.keys).length) return null;
     const backup: Backup = { id: `${bundle.savedAt}-${reason}`, at: bundle.savedAt, reason, bundle };
     await inStore("readwrite", (store) => store.put(backup));

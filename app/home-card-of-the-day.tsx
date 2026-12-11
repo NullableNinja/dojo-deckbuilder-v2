@@ -1,11 +1,14 @@
 // Home's Card of the Day, from the Second Printing: the Card Library's main catalog (content/edition-policy.json). The Second
-// Printing's cards are a large file, so they load only when the section comes near the screen; until then the section
-// keeps its shape with a placeholder. The same day picks the same card for everyone (app/daily-card.ts).
-import { useEffect, useRef, useState } from "react";
+// Printing's cards are a large file, so they load only when the section comes near the screen. Today's card is kept on
+// this device once drawn, so a return visit shows it at once (outside UX review, point 4); a first visit shows a paper
+// skeleton, and a failed load says so with a retry instead of waiting for ever. The same day picks the same card for
+// everyone (app/daily-card.ts).
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CardFace, type FaceCard } from "./card-face";
 import { DailyClaim } from "./daily-claim";
 import { dayNumber, pickBySeed } from "./daily-card";
 import { navigate } from "./routing";
+import { saveKey, saveStorage } from "./save-store.ts";
 import type { CardEntry } from "./search";
 
 type DailyCard = FaceCard & { designType: string };
@@ -13,17 +16,38 @@ type DailyCard = FaceCard & { designType: string };
 const featurable = (card: DailyCard) => card.designType !== "Fighter" && card.designType !== "Boss";
 const claimKey = (card: DailyCard) => `SP:${card.catalogId}`;
 
-function useSecondPrintingCards(near: boolean) {
+/** Today's card, kept on this device so Home can show it before the large file arrives. */
+const COTD_CACHE_KEY = "paper-fu-cotd-v1";
+type CachedCard = { day: number; card: DailyCard };
+
+function readCachedCard(day: number): DailyCard | null {
+  try {
+    const cached = JSON.parse(saveStorage.getItem(saveKey(COTD_CACHE_KEY)) ?? "null") as CachedCard | null;
+    return cached?.day === day && cached.card?.catalogId ? cached.card : null;
+  } catch { return null; }
+}
+
+function writeCachedCard(day: number, card: DailyCard) {
+  try { saveStorage.setItem(saveKey(COTD_CACHE_KEY), JSON.stringify({ day, card } satisfies CachedCard)); } catch { /* storage full or blocked: no cache */ }
+}
+
+type Load = { cards: DailyCard[] | null; failed: boolean; retry: () => void };
+
+function useSecondPrintingCards(near: boolean): Load {
   const [cards, setCards] = useState<DailyCard[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!near || cards) return;
     let live = true;
-    import("../content/editions/second-printing/cards.json").then((module) => {
-      if (live) setCards((module.default as unknown as { cards: DailyCard[] }).cards.filter(featurable));
-    });
+    setFailed(false);
+    import("../content/editions/second-printing/cards.json")
+      .then((module) => { if (live) setCards((module.default as unknown as { cards: DailyCard[] }).cards.filter(featurable)); })
+      .catch(() => { if (live) setFailed(true); });
     return () => { live = false; };
-  }, [near, cards]);
-  return cards;
+  }, [near, cards, attempt]);
+  const retry = useCallback(() => setAttempt((count) => count + 1), []);
+  return { cards, failed, retry };
 }
 
 /** True once the element is within a screen or so of the viewport (at once where IntersectionObserver is missing). */
@@ -42,26 +66,36 @@ function useNearScreen<T extends Element>() {
 
 export function HomeCardOfTheDay({ onBrowse }: { onBrowse: () => void }) {
   const [ref, near] = useNearScreen<HTMLElement>();
-  const cards = useSecondPrintingCards(near);
-  const [seed, setSeed] = useState(dayNumber);
-  const card = cards?.length ? pickBySeed(cards, seed) : null;
+  const { cards, failed, retry } = useSecondPrintingCards(near);
+  const [today] = useState(dayNumber);
+  const [cached] = useState(() => readCachedCard(today));
+  const [seed, setSeed] = useState(today);
+  const card = cards?.length ? pickBySeed(cards, seed) : seed === today ? cached : null;
+  useEffect(() => { if (cards?.length && seed === today) writeCachedCard(today, pickBySeed(cards, today)); }, [cards, seed, today]);
   const open = () => card && navigate({ page: "cards", edition: "second-printing", cardId: card.catalogId });
   // The claim works on collection keys: Second Printing cards are filed as "SP:" + catalog ID.
   const entry = card ? { id: claimKey(card), catalogId: claimKey(card), name: card.name, cardType: card.designType } as unknown as CardEntry : null;
-  return <section ref={ref} className="shell home-block cotd" aria-labelledby="cotd-title" aria-busy={!card}>
+  const waiting = !card && !failed;
+  return <section ref={ref} className="shell home-block cotd" aria-labelledby="cotd-title" aria-busy={waiting}>
     <div className="cotd-card">
       {card
         ? <button type="button" className="cotd-print cotd-print--face" key={card.catalogId} data-card-motion="fold-in" onClick={open} aria-label={`Open ${card.name} in the Card Library`}><CardFace card={card} stampKey={claimKey(card)} /></button>
-        : <div className="cotd-print cotd-print--pending" aria-hidden="true" />}
+        : <div className={`cotd-print cotd-print--pending${failed ? " is-failed" : ""}`} aria-hidden="true"><i /><i /><i /><i /></div>}
       <span className="cotd-pin" aria-hidden="true" />
     </div>
     <div className="cotd-copy">
       <span className="home-block-tab" aria-hidden="true" />
-      <h2 id="cotd-title">Card of the day: <em>{card?.name ?? "pulling the file…"}</em></h2>
-      <p>{card ? card.flavorText || card.rulesText || "Filed, stamped and ready for the mat." : "Today's card is on its way up from the records room."}</p>
+      <h2 id="cotd-title">Card of the day{card ? <>: <em>{card.name}</em></> : failed ? <>: <em>file not found</em></> : <span className="sr-only">: loading today's card</span>}</h2>
+      {card ? <p>{card.flavorText || card.rulesText || "Filed, stamped and ready for the mat."}</p>
+        : failed ? <p>The records room did not answer. Check your connection and try again.</p>
+        : <p className="cotd-skeleton" aria-hidden="true"><i /><i /></p>}
       {card && <dl><div><dt>Type</dt><dd>{card.designType}</dd></div><div><dt>Printing</dt><dd>Second Printing</dd></div><div><dt>Filing</dt><dd>{card.catalogId}</dd></div></dl>}
-      {card && entry && seed === dayNumber() && <DailyClaim card={entry} imageUrlFor={() => ""} faceFor={() => <CardFace card={card} />} openRoute={{ page: "cards", edition: "second-printing", cardId: card.catalogId }} />}
-      <div className="cotd-actions"><button type="button" className="button primary" disabled={!card} onClick={() => setSeed((current) => current + 1)}>Draw another <span aria-hidden="true">↻</span></button><button type="button" className="button ghost" onClick={onBrowse}>Browse the Card Library</button></div>
+      {card && entry && seed === today && <DailyClaim card={entry} imageUrlFor={() => ""} faceFor={() => <CardFace card={card} />} openRoute={{ page: "cards", edition: "second-printing", cardId: card.catalogId }} />}
+      <div className="cotd-actions">
+        {failed ? <button type="button" className="button primary" onClick={retry}>Try again <span aria-hidden="true">↻</span></button>
+          : <button type="button" className="button primary" disabled={!cards?.length} onClick={() => setSeed((current) => current + 1)}>Draw another <span aria-hidden="true">↻</span></button>}
+        <button type="button" className="button ghost" onClick={onBrowse}>Browse the Card Library</button>
+      </div>
     </div>
   </section>;
 }

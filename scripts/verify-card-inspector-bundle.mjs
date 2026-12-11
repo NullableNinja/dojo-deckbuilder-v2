@@ -5,13 +5,16 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const assetsDir = path.join(root, "dist", "assets");
 const assetNames = await readdir(assetsDir);
-const playtestName = assetNames.find((name) => /^playtest-.*\.js$/.test(name));
+// The bundler may also name a shared chunk after the playtest page (two playtest-*.js files): certify the one that
+// loads the Card Inspector, so the check never passes by reading the wrong file.
+const playtestNames = assetNames.filter((name) => /^playtest-.*\.js$/.test(name));
 
-if (!playtestName) {
+if (!playtestNames.length) {
   throw new Error("Card Inspector bundle certification could not find the generated playtest chunk.");
 }
 
-const playtestSource = await readFile(path.join(assetsDir, playtestName), "utf8");
+const playtestChunks = await Promise.all(playtestNames.map(async (name) => ({ name, source: await readFile(path.join(assetsDir, name), "utf8") })));
+const { name: playtestName, source: playtestSource } = playtestChunks.find((chunk) => chunk.source.includes("CardInspector")) ?? playtestChunks[0];
 const lazyResolver = playtestSource.match(/import\(`\.\/([^`]+\.js)`\)\.then\(([$\w]+)=>\(\{default:\2\.CardInspector\}\)\)/);
 
 if (!lazyResolver) {

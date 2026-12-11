@@ -22,7 +22,7 @@ import { boutStory, type BoutStory, type StoryEvent } from "./field-test-story";
 import { reelBeats, type HpSnapshot, type ReelBeat, type ReelEvent } from "./bout-reel";
 import { BoutReelDialog } from "./bout-reel-dialog";
 import type { ArtCard } from "./card-art";
-import { queueLaunch } from "./launch-queue";
+import { OFFERS_AUTO, queueLaunch } from "./launch-queue";
 import { recordPersonnel } from "./personnel";
 import { navigate } from "./routing";
 import { LadderMap, STOP_LABEL } from "./ladder-map";
@@ -32,6 +32,7 @@ import { IncidentChoices, OfferCard } from "./run-offers";
 import "./field-test.css";
 import { HeroIntro } from "./hero-intro";
 import { useMediaQuery } from "./use-media-query";
+import { saveStorage } from "./save-store.ts";
 
 type Card = { catalogId: string; name: string; cardType: string; stats?: Record<string, string> };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -51,8 +52,8 @@ const shortName = fighterShortName;
 type Reel = { beats: ReelBeat[]; start: [number, number]; maxHp: [number, number]; ids: [string, string]; place: string };
 const reelFighter = (reel: Reel, side: 0 | 1) => ({ card: BY_ID.get(reel.ids[side]) as unknown as ArtCard, name: shortName(reel.ids[side]), maxHp: reel.maxHp[side] });
 const WATCH_KEY = "dojo-deckbuilder-v2:paper-fu-field-test-watch";
-const readWatch = () => { try { return window.localStorage.getItem(WATCH_KEY) !== "off"; } catch { return true; } };
-const writeWatch = (on: boolean) => { try { window.localStorage.setItem(WATCH_KEY, on ? "on" : "off"); } catch { /* a per-browser convenience only */ } };
+const readWatch = () => { try { return saveStorage.getItem(WATCH_KEY) !== "off"; } catch { return true; } };
+const writeWatch = (on: boolean) => { try { saveStorage.setItem(WATCH_KEY, on ? "on" : "off"); } catch { /* a per-browser convenience only */ } };
 
 /** An auto-battled bout, already filed: what happened, the story, and what it paid. */
 type Report = { won: boolean; hpAfter: number; rounds: number; boss: boolean; opponentId: string; story: BoutStory; payroll: Payroll | null; forge: ForgeMatchRecord; outcome: "advanced" | "spare" | "over" | "lost" };
@@ -102,18 +103,27 @@ function ReferencesNote({ best }: { best: FieldBest }) {
   </p>;
 }
 
+/** Choosing who climbs. A tap only selects (outside UX review, point 3: a stray tap used to start a run); the pinned
+ * "Clock in as ..." button starts it. */
 function FighterPick({ best, onPick }: { best: FieldBest; onPick: (id: string) => void }) {
   const roster = useMemo(() => { const owned = new Set(ownedFighters()); return FIGHTERS.filter((card) => owned.has(card.catalogId)); }, []);
+  const [chosenId, setChosenId] = useState<string | null>(null);
+  const chosen = roster.find((card) => card.catalogId === chosenId) ?? null;
   return <section className="field-pick" aria-labelledby="field-pick-title">
     <h2 id="field-pick-title">Choose your field agent</h2>
     <ReferencesNote best={best} />
-    <ul>{roster.map((card) => {
+    <p className="field-pick-hint" id="field-pick-hint">Tap a fighter to look them over. The run starts when you clock in.</p>
+    <ul aria-describedby="field-pick-hint">{roster.map((card) => {
       const record = best.byFighter[card.catalogId];
-      return <li key={card.catalogId}><button type="button" onClick={() => onPick(card.catalogId)} className={record?.passed ? "is-passed" : undefined}>
+      const isChosen = card.catalogId === chosenId;
+      return <li key={card.catalogId}><button type="button" aria-pressed={isChosen} onClick={() => setChosenId(card.catalogId)} className={[record?.passed ? "is-passed" : "", isChosen ? "is-chosen" : ""].filter(Boolean).join(" ") || undefined}>
         <img src={portrait(card.catalogId)} alt="" loading="lazy" /><b>{card.name}</b><small>{card.stats?.ATK ?? "?"} ATK · {card.stats?.DEF ?? "?"} DEF · {card.stats?.Speed ?? "?"} SPD</small>
         <span className="field-pick-record">{record ? (record.passed ? `Passed ×${record.passed}` : `Best: Floor ${record.bestFloor}`) : "No runs yet"}</span>
       </button></li>;
     })}</ul>
+    <div className="field-clock-in pf-pinned-cta">
+      <button type="button" className="button primary" disabled={!chosen} onClick={() => chosen && onPick(chosen.catalogId)}>{chosen ? <>Clock in as {shortName(chosen.catalogId)} <span aria-hidden="true">→</span></> : "Pick a fighter to clock in"}</button>
+    </div>
   </section>;
 }
 
@@ -258,7 +268,7 @@ export function FieldTestPage() {
   const fightYourself = () => {
     if (!run) return;
     const setup = boutSetup(run);
-    queueLaunch({ mode: "quick-duel", fighterId: setup.fighterId, opponentId: setup.opponentId, seed: setup.seed, table: TABLE(run), difficulty: setup.difficulty, event: setup.event, position: setup.position });
+    queueLaunch({ mode: "quick-duel", fighterId: setup.fighterId, opponentId: setup.opponentId, seed: setup.seed, table: TABLE(run), difficulty: setup.difficulty, event: setup.event, position: setup.position, auto: OFFERS_AUTO });
     navigate({ page: "playtest" });
   };
   const auto = () => {

@@ -2,6 +2,7 @@
 // A convenience only: the table option they produce is recorded in each game's setup, so saves and replays never
 // depend on this storage.
 import registry from "../content/experimental/experiments.json" with { type: "json" };
+import { saveStorage } from "./save-store.ts";
 
 /** `visuals`: look-and-feel tests. They change only how the mat looks, so they never enter the engine's table option. */
 export type ExperimentSettings = { modules: string[]; exclude: string[]; visuals: string[] };
@@ -23,7 +24,7 @@ export const EMPTY_EXPERIMENTS: ExperimentSettings = { modules: [], exclude: [],
 export function loadExperimentSettings(): ExperimentSettings {
   const modules = [...KNOWN];
   try {
-    const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "null") as Partial<ExperimentSettings> | null;
+    const saved = JSON.parse(saveStorage.getItem(STORAGE_KEY) ?? "null") as Partial<ExperimentSettings> | null;
     if (!saved) return { ...EMPTY_EXPERIMENTS, modules };
     const visuals = Array.isArray(saved.visuals) ? saved.visuals.filter((id) => typeof id === "string" && KNOWN_VISUALS.has(id)) : EMPTY_EXPERIMENTS.visuals;
     return { modules, exclude: [], visuals };
@@ -31,7 +32,7 @@ export function loadExperimentSettings(): ExperimentSettings {
 }
 
 export function saveExperimentSettings(settings: ExperimentSettings) {
-  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); } catch { /* storage blocked: the switches last for this visit */ }
+  try { saveStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); } catch { /* storage blocked: the switches last for this visit */ }
 }
 
 

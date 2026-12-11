@@ -1,8 +1,8 @@
 // Settles a won Job Board contract, fought or dispatched: files the completion, pays the fee (once per contract per
 // day; part of it when dispatched), and a punch card's prize when this contract fills one. Framework-free.
-import { careerStore, type Payroll } from "./career";
-import { fileCompletion, type Contract } from "./job-board";
-import { jobsForClient, tallyJobs, TRUST_JOBS } from "./job-progress";
+import { careerStore, type Payroll } from "./career.ts";
+import { fileCompletion, type Contract } from "./job-board.ts";
+import { jobsForClient, tallyJobs, TRUST_JOBS } from "./job-progress.ts";
 
 export type Settled = { payroll: Payroll | null; punch: Payroll | null; punches: number; filledCard: number; trustedNow: boolean };
 export const unsettled = (): Settled => ({ payroll: null, punch: null, punches: 0, filledCard: 0, trustedNow: false });

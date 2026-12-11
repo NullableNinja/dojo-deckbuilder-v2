@@ -54,9 +54,9 @@ const toasts = (page) => page.$$eval('.paper-toast', (nodes) => nodes.filter((no
       const outline = await page.$eval('.forge-edit-layer.is-selected .forge-edit-body', (node) => { const r = node.getBoundingClientRect(); return { l: r.left, r: r.right }; });
       check(`${scheme} phone: selection outline stays on the stage`, outline.l >= stage.x - 4 && outline.r <= stage.x + stage.w + 4, JSON.stringify(outline));
       // The dummy can still be picked on its own body.
-      const dummyPoint = await page.evaluate(() => { const body = [...document.querySelectorAll('.forge-edit-body')].find((n) => n.getAttribute('aria-label').startsWith('The paper dummy')); const r = body.getBoundingClientRect(); return { x: r.right - 10, y: r.top + r.height / 2 }; });
+      const dummyPoint = await page.evaluate(() => { const body = [...document.querySelectorAll('.forge-edit-body')].find((n) => n.getAttribute('aria-label').startsWith('The Dummy')); const r = body.getBoundingClientRect(); return { x: r.right - 10, y: r.top + r.height / 2 }; });
       const dummyHit = await page.evaluate(([px, py]) => document.elementFromPoint(px, py)?.closest('.forge-edit-body')?.getAttribute('aria-label') ?? 'none', [dummyPoint.x, dummyPoint.y]);
-      check(`${scheme} phone: the dummy is still tappable`, dummyHit.startsWith('The paper dummy'));
+      check(`${scheme} phone: the dummy is still tappable`, dummyHit.startsWith('The Dummy'));
       await page.screenshot({ path: `${OUT}/phone-${scheme}-02-art-selected.png` });
       // Presets: every layer has a point that hits it.
       for (const preset of ['Duel', 'Ambush', 'Solo pose']) {

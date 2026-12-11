@@ -3,8 +3,8 @@
 
 .field-pick h2 { margin: 26px 0 12px; font: 400 clamp(24px, 3vw, 34px)/1 var(--pf-display); text-transform: uppercase; }
 .field-pick ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
-.field-pick button { display: grid; gap: 4px; justify-items: center; width: 100%; min-height: 44px; padding: 10px 8px 12px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: var(--pf-radius); box-shadow: var(--pf-shadow-paper); cursor: pointer; font: inherit; text-align: center; transition: transform .15s ease; }
-.field-pick button:hover { transform: translateY(-3px); }
+.field-pick li > button { display: grid; gap: 4px; justify-items: center; width: 100%; min-height: 44px; padding: 10px 8px 12px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: var(--pf-radius); box-shadow: var(--pf-shadow-paper); cursor: pointer; font: inherit; text-align: center; transition: transform .15s ease; }
+.field-pick li > button:hover { transform: translateY(-3px); }
 .field-pick img { width: 100%; height: 120px; object-fit: contain; }
 .field-pick b { font-size: 13px; line-height: 1.2; }
 .field-pick small { color: var(--pf-muted); font-size: 11px; }
@@ -32,7 +32,7 @@
   .field-board { grid-template-columns: 1fr; grid-template-areas: "track" "stage" "kit" "abandon"; }
   .field-stage { padding: 18px 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .field-stamp { animation: none; } .field-pick button { transition: none; } .field-pick button:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .field-stamp { animation: none; } .field-pick li > button { transition: none; } .field-pick li > button:hover, .field-pick li > button.is-chosen { transform: none; } }
 :root[data-motion="reduced"] .field-stamp { animation: none; }
 .field-pay-note { flex-basis: 100%; color: var(--pf-muted); font-size: 13px; }
 .field-auto-error { flex-basis: 100%; margin: 0; padding: 8px 12px; color: var(--pf-ink); background: var(--pf-surface); border-left: 4px solid var(--pf-danger); }
@@ -65,8 +65,16 @@
 .field-end-stats dd { margin: 4px 0 0; font: 400 22px/1.1 var(--pf-display); }
 
 .field-references { margin: 12px 0; padding: 10px 12px; background: var(--pf-surface); border-left: 4px solid var(--pf-brass); border-radius: 0 var(--pf-radius-small) var(--pf-radius-small) 0; font-size: 14px; line-height: 1.5; }
+.field-pick-hint { margin: 0 0 12px; color: var(--pf-ink-soft); font-size: 14px; }
+.field-pick li > button.is-chosen { border: 2px solid var(--pf-action); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pf-action) 22%, transparent), var(--pf-shadow-paper); transform: translateY(-3px); }
+.field-pick li > button.is-chosen b::before { content: "✓ "; color: var(--pf-action-text); }
+.field-pick li > button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+/* The pinned start: sticky at the bottom of the window on every width, above the thumb bar on phones. */
+.field-clock-in { position: sticky; bottom: 16px; z-index: 5; display: flex; justify-content: center; margin-top: 16px; padding: 10px; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-lifted); }
+.field-clock-in .button { min-height: 48px; width: min(100%, 420px); justify-content: center; }
+.field-clock-in .button:disabled { cursor: default; opacity: 1; color: var(--pf-muted); background: var(--pf-surface); border-color: var(--pf-line-strong); box-shadow: none; }
 .field-pick-record { margin-top: 2px; padding: 2px 8px; color: var(--pf-muted); border: 1px dashed var(--pf-line-strong); border-radius: 999px; font: 800 10px/1.4 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
-.field-pick button.is-passed .field-pick-record { color: var(--pf-brass-text); border-style: solid; border-color: var(--pf-brass); }
+.field-pick li > button.is-passed .field-pick-record { color: var(--pf-brass-text); border-style: solid; border-color: var(--pf-brass); }
 
 @media (max-width: 860px) {
   .field-story-round { display: block; min-width: 0; margin: 0 0 2px; }

@@ -1,0 +1,75 @@
+// "Your fighter finished the bout" (docs/auto-battle-plan.md §3.7): what the card says about a bout Auto finished while
+// its player was away, and the record that keeps the card waiting under the header of whatever page they are on until
+// they open or dismiss it. Tiny and framework-free, with no engine: the app shell reads it on every page, and loads the
+// runner (app/auto-runner.ts) only when an unattended save is actually waiting to be finished.
+import type { EventReturn } from "./match-events.ts";
+import type { FiledMatch } from "./match-filing.ts";
+import { payrollSplitWords } from "./merit-split.ts";
+import type { SavedSession } from "./engine-session.ts";
+import { saveStorage } from "./save-store.ts";
+
+/** The calls these records need; app/save-store.ts provides them in the browser, a test hands in its own. */
+type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+
+/** The mat's in-progress duel (app/quick-duel-table.tsx keeps its save here after every move). */
+export const DUEL_SAVE_KEY = "dojo-deckbuilder-v2:ddb-engine-duel";
+const AWAY_KEY = "dojo-deckbuilder-v2:auto-finished-v1";
+/** Fired on the window when a bout was finished away, so the page you are on shows the card at once. */
+export const AUTO_FINISHED_EVENT = "paper-fu-auto-finished";
+
+// ---------- What the card says ----------
+
+export type FinishedFacts = { won: boolean; round: number; hp: number; maxHp: number; merit: number | null; split: string | null };
+
+type PayrollLike = { lines?: { id: string; turns?: number; autoTurns?: number; rate?: number }[]; merit?: number; eligible?: boolean } | null | undefined;
+type FinishedTable = { winner: number | null; round: number; players: readonly { hp: number; maxHp: number }[] };
+
+/** What the card says about a finished bout: the result, the round, your HP left, what it paid and the Merit split. */
+export function finishedFacts(game: FinishedTable, seat: number, payroll?: PayrollLike): FinishedFacts {
+  const me = game.players[seat];
+  const merit = payroll && payroll.eligible !== false && typeof payroll.merit === "number" ? payroll.merit : null;
+  return {
+    won: game.winner === seat,
+    round: game.round,
+    hp: Math.max(0, me?.hp ?? 0),
+    maxHp: me?.maxHp ?? 0,
+    merit,
+    split: payrollSplitWords(payroll?.lines),
+  };
+}
+
+export const finishedSummary = (facts: FinishedFacts) => `${facts.won ? "Won" : "Lost"} in round ${facts.round}, ${facts.hp} of ${facts.maxHp} HP left${facts.merit !== null ? `, ${facts.merit} Merit` : ""}.`;
+
+/** Whether a finished match can be watched back as a bout reel (one on one; a crowd has no reel). */
+export const reelable = (saved: Pick<SavedSession, "setup">) => saved.setup.fighters.length === 2 && !saved.setup.rosters;
+
+// ---------- The record that keeps the card waiting ----------
+
+/** A bout Auto finished while its player was away: the finished save, the card's facts, what was filed, and where its mode lives. */
+export type FinishedAway = { saved: SavedSession; facts?: FinishedFacts; filed: FiledMatch | null; returnTo: EventReturn | null; at: string };
+
+/** The device's save store (app/save-store.ts): every record goes through the adapter and is listed in app/save-manifest.ts. */
+const browserStorage = (): Store | null => saveStorage;
+
+/** The bout that finished while its player was away, until they open or dismiss its card. */
+export function readFinishedAway(storage: Store | null = browserStorage()): FinishedAway | null {
+  try {
+    const parsed = JSON.parse(storage?.getItem(AWAY_KEY) ?? "null");
+    return parsed?.saved?.format === 1 ? parsed as FinishedAway : null;
+  } catch { return null; }
+}
+
+/** Keep the card waiting, and tell the page on screen (a storage failure still leaves the result filed). */
+export function keepFinishedAway(finished: FinishedAway, storage: Store | null = browserStorage()) {
+  try { storage?.setItem(AWAY_KEY, JSON.stringify(finished)); } catch { /* storage blocked: the result was still filed */ }
+  try { if (typeof window !== "undefined") window.dispatchEvent(new Event(AUTO_FINISHED_EVENT)); } catch { /* no window events (Node) */ }
+}
+
+export function clearFinishedAway(storage: Store | null = browserStorage()) {
+  try { storage?.removeItem(AWAY_KEY); } catch { /* storage blocked: nothing kept */ }
+}
+
+/** Whether the mat's saved duel was left to Auto (cheap: no engine needed to ask). */
+export function unattendedSaveWaiting(storage: Store | null = browserStorage()) {
+  try { return Boolean(JSON.parse(storage?.getItem(DUEL_SAVE_KEY) ?? "null")?.unattended); } catch { return false; }
+}

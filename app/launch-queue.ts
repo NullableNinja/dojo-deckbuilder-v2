@@ -3,6 +3,16 @@
 // to #play; the play page takes it once on arrival. Kept in sessionStorage so a refresh does not relaunch it.
 import type { EventContext, SavedSession, SessionMode, SessionSetup, TableOptions } from "./engine-session.ts";
 import type { FriendMeta } from "./friend-duel.ts";
+import { saveStorage, visitStorage } from "./save-store.ts";
+import { DUEL_SAVE_KEY } from "./auto-finished.ts";
+
+/**
+ * A launch's say over Auto battle (docs/auto-battle-plan.md §3.9). `offer: false` hides Auto for this bout (a mode that
+ * needs its player); `offer: true` states that the mode offers it (the default for a match against the computer);
+ * `start` begins the bout with the player's seat on Auto, in `style` or the player's last style (Story Mode's "Watch").
+ * A launch can only narrow who may have Auto (the seats and the event kind decide first), never widen it.
+ */
+export type AutoLaunch = { offer?: boolean; start?: { style?: string } };
 
 /** What kind of special match this is. The mat and the payroll read it; the engine never does. */
 export type MatchEvent = { kind: "daily"; day: number } | { kind: string; id?: string; day?: number; carbon?: boolean; context?: EventContext };
@@ -32,15 +42,22 @@ export type LaunchRequest = {
   position?: SessionSetup["position"];
   /** Fighters not in the catalog (The Fundamentals' examiners), carried in the setup so saves rebuild them. */
   characterCards?: SessionSetup["characterCards"];
+  /** Auto battle for this bout: offered (the default against the computer), hidden, or started on Auto. */
+  auto?: AutoLaunch;
 };
+
+/** The launch option every mode that offers Auto battle sends (docs/auto-battle-plan.md §3.9). */
+export const OFFERS_AUTO: AutoLaunch = { offer: true };
+/** The launch option of a mode that needs its player at the table (a puzzle, an exam, a lesson). */
+export const NEEDS_THE_PLAYER: AutoLaunch = { offer: false };
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-launch-v1";
 /** Where the #play mat keeps the engine duel in progress (app/quick-duel-table.tsx), so a page can tell one is waiting. */
-export const ENGINE_DUEL_STORAGE_KEY = "dojo-deckbuilder-v2:ddb-engine-duel";
+export const ENGINE_DUEL_STORAGE_KEY = DUEL_SAVE_KEY;
 
 /** The event of the engine duel the mat has saved mid-bout, if any (a mode offers "Back to the bout" for its own). */
 export function savedDuelEvent(): { kind?: string; id?: string } | null {
-  try { return (JSON.parse(window.localStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ?? "null") as SavedSession | null)?.setup?.event ?? null; } catch { return null; }
+  try { return (JSON.parse(saveStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ?? "null") as SavedSession | null)?.setup?.event ?? null; } catch { return null; }
 }
 /** Fired after a launch is queued, so a #play page that is already open can take it at once. */
 export const LAUNCH_EVENT = "paper-fu-launch";
@@ -48,14 +65,14 @@ let memory: LaunchRequest | null = null;
 
 export function queueLaunch(request: LaunchRequest) {
   memory = request;
-  try { window.sessionStorage.setItem(KEY, JSON.stringify(request)); } catch { /* storage blocked: the in-memory copy is enough */ }
+  try { visitStorage.setItem(KEY, JSON.stringify(request)); } catch { /* storage blocked: the in-memory copy is enough */ }
   window.dispatchEvent(new Event(LAUNCH_EVENT));
 }
 
 /** The queued request without taking it (safe in a React state initializer, which may run twice). */
 export function peekLaunch(): LaunchRequest | null {
   try {
-    const raw = window.sessionStorage.getItem(KEY);
+    const raw = visitStorage.getItem(KEY);
     if (raw) return JSON.parse(raw) as LaunchRequest;
   } catch { /* storage blocked: fall back to memory */ }
   return memory;
@@ -64,7 +81,7 @@ export function peekLaunch(): LaunchRequest | null {
 /** Forget the queued request once it has started. */
 export function clearLaunch() {
   memory = null;
-  try { window.sessionStorage.removeItem(KEY); } catch { /* storage blocked */ }
+  try { visitStorage.removeItem(KEY); } catch { /* storage blocked */ }
 }
 
 /** Takes the queued request (once). */

@@ -1,5 +1,6 @@
 // A page opened before a new deploy asks for game files (hashed names) that the new deploy removed.
 // Recovery: reload once to fetch the new page; if that does not help within the window, stop and tell the player.
+import { visitStorage } from "./save-store.ts";
 export const STALE_BUILD_RETRY_KEY = "dojo-deckbuilder-v2:ddb-stale-build-retry-at";
 export const STALE_BUILD_WINDOW_MS = 30_000;
 
@@ -19,5 +20,5 @@ export function claimStaleBuildReload(store: KeyValueStore | null, now: number):
 }
 
 export function sessionStoreOrNull(): KeyValueStore | null {
-  try { return typeof window === "undefined" ? null : window.sessionStorage; } catch { return null; }
+  return visitStorage.available ? visitStorage : null;
 }

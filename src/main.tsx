@@ -9,10 +9,8 @@ import "../app/a11y-contrast.css";
 import "../app/mobile-pages.css";
 import { reloadForNewVersion } from "../app/lazy-with-retry";
 import { applyThemeToDocument, readInitialTheme, readUserPreferences } from "../app/user-preferences";
-
-const initialPreferences = readUserPreferences();
-document.documentElement.dataset.accent = initialPreferences.accent;
-applyThemeToDocument(readInitialTheme());
+import { visitStorage } from "../app/save-store.ts";
+import { prepareSaves } from "../app/save-startup.ts";
 
 const buildMeta = document.querySelector<HTMLMetaElement>('meta[name="ddb-build"]');
 const currentBuild = buildMeta?.content;
@@ -24,8 +22,8 @@ if (import.meta.env.MODE !== "offline" && currentBuild && currentBuild !== "__DD
       const latestBuild = payload?.build;
       if (!latestBuild || latestBuild === currentBuild) return;
       const reloadKey = `dojo-deckbuilder-v2:ddb-reloaded-${latestBuild}`;
-      if (window.sessionStorage.getItem(reloadKey)) return;
-      window.sessionStorage.setItem(reloadKey, "1");
+      if (visitStorage.getItem(reloadKey)) return;
+      visitStorage.setItem(reloadKey, "1");
       const refreshedUrl = new URL(window.location.href);
       refreshedUrl.searchParams.set("_ddb_build", latestBuild.slice(0, 12));
       window.location.replace(refreshedUrl.toString());
@@ -42,8 +40,8 @@ if (import.meta.env.DEV && "serviceWorker" in navigator) {
         if (!localRegistrations.length) return;
         await Promise.all(localRegistrations.map((registration) => registration.unregister()));
         const reloadKey = "dojo-deckbuilder-v2:ddb-dev-service-worker-cleared";
-        if (navigator.serviceWorker.controller && !window.sessionStorage.getItem(reloadKey)) {
-          window.sessionStorage.setItem(reloadKey, "1");
+        if (navigator.serviceWorker.controller && !visitStorage.getItem(reloadKey)) {
+          visitStorage.setItem(reloadKey, "1");
           window.location.reload();
         }
       })
@@ -53,9 +51,13 @@ if (import.meta.env.DEV && "serviceWorker" in navigator) {
 
 if (import.meta.env.PROD && import.meta.env.MODE !== "offline" && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
+    // Reload only when a new build's worker replaces an older one. A first visit's worker taking control (after it has
+    // kept every file, which can take a while) serves the build already on screen, so reloading then would only throw
+    // away what the player started, such as a match they just began.
+    const updatingWorker = Boolean(navigator.serviceWorker.controller);
     let refreshingForWorker = false;
     navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (refreshingForWorker) return;
+      if (!updatingWorker || refreshingForWorker) return;
       refreshingForWorker = true;
       window.location.reload();
     });
@@ -69,13 +71,18 @@ if (import.meta.env.PROD && import.meta.env.MODE !== "offline" && "serviceWorker
 // Vite reports a failed preload of a deploy-removed file here; recover instead of leaving a blank page.
 window.addEventListener("vite:preloadError", (event) => { if (reloadForNewVersion()) event.preventDefault(); });
 
-const rootElement = document.getElementById("root")!;
-
-createRoot(rootElement).render(
-  <StrictMode>
-    <>
-      <CompanionApp />
-      <PlaytestCardRouteLifecycle />
-    </>
-  </StrictMode>,
-);
+// Saves first (migrations, and the automatic restore from the device mirror), then the theme and the app, so every
+// page reads the restored records.
+void prepareSaves().then(() => {
+  const initialPreferences = readUserPreferences();
+  document.documentElement.dataset.accent = initialPreferences.accent;
+  applyThemeToDocument(readInitialTheme());
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <>
+        <CompanionApp />
+        <PlaytestCardRouteLifecycle />
+      </>
+    </StrictMode>,
+  );
+});

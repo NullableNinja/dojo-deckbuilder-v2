@@ -66,3 +66,21 @@ test("loading is staged: if the browser runs out of room part-way, every record 
   assert.equal(storage.getItem(`${PREFIX}paper-fu-kata-v1`), "old kata", "restored");
   assert.equal(storage.getItem(`${PREFIX}paper-fu-forge-v1`), null, "the half-written record is removed");
 });
+
+test("junk is refused before anything is read in: wrong types, prototype tricks, nested values, broken JSON", () => {
+  const bundle = (keys, extra = {}) => ({ format: "paper-fu-profile", version: 1, savedAt: "2026-12-11T00:00:00Z", keys, ...extra });
+  for (const junk of [null, 7, "save", [], [bundle({})], { format: "paper-fu-profile", version: 1 }, bundle([]), bundle(null), bundle({ "paper-fu-kata-v1": { nested: true } }), bundle({ "paper-fu-kata-v1": null }), { ...bundle({}), version: 2 }]) {
+    assert.ok(!isBundle(junk), JSON.stringify(junk));
+  }
+  assert.ok(!isBundle(JSON.parse('{"format":"paper-fu-profile","version":1,"savedAt":"x","keys":{"__proto__":"x"}}')), "a prototype key");
+  assert.ok(!isBundle(bundle({ "Paper-Fu-Kata": "x" })), "upper case is not a record name");
+  assert.ok(!isBundle(bundle({ "dojo-deckbuilder-v2:paper-fu-kata-v1": "x" })), "a full storage key is not a record name");
+  for (const text of ["", "{", "null", "[]", "{\"format\":\"paper-fu-profile\"}", "<html>"]) assert.throws(() => bundleFromFile(text), /not a Paper-Fu save/);
+});
+
+test("a loaded save can never plant sign-in tokens or bookkeeping on this device", async () => {
+  const target = fakeStorage();
+  const bundle = { format: "paper-fu-profile", version: 1, savedAt: "2026-12-11T00:00:00Z", keys: { "paper-fu-kata-v1": "{}", "cloud-session-v1": "{\"accessToken\":\"stolen\"}", "cloud-pkce-v1": "{}", "save-stamps": "{}", "save-format": "99", "paper-fu-career-v1-backup": "x" } };
+  await loadBundle(bundle, target);
+  assert.deepEqual([...target.data.keys()], [`${PREFIX}paper-fu-kata-v1`]);
+});

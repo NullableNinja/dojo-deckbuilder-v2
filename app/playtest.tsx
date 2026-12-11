@@ -9,6 +9,7 @@ import { navigate, type StoryActId } from "./routing";
 import { useCardMotion } from "./use-card-motion";
 import { cardMotionDisabled } from "./card-motion";
 import { SceneReveal } from "./scene-reveal";
+import { saveStorage } from "./save-store.ts";
 const ClashTable = lazyWithRetry(() => import("./clash-table.tsx"));
 const QuickDuelMat = lazyWithRetry(() => import("./quick-duel-table.tsx"));
 const FriendMat = lazyWithRetry(() => import("./friend-table.tsx"));
@@ -68,6 +69,7 @@ import { economy, playableBosses, playableCharacters } from "./career";
 import { useCareer } from "./use-career";
 import { SetupPayroll } from "./career-ui";
 import { VictoryTape } from "./victory-tape";
+import { FirstMatchOffer } from "./tour/guided-tours";
 import { ChoiceCards, FighterStats, FighterTile, MysteryTile, RandomButton, SavedTeams, Segmented, SettingsTabs, SignatureAbility, Switch, fighterArt } from "./play-setup-parts";
 import { loadExperimentSettings, saveExperimentSettings, visualOn } from "./experiment-settings";
 import { fieldTestPitch } from "./field-test-pitch";
@@ -79,7 +81,10 @@ import { useMatchEdition } from "./match-edition";
 import { defaultMatchEdition, editionForMode } from "./edition-policy";
 import { PrintingField } from "./printing-choice";
 import { ForgeFiveRow, forgeBadge, forgeKicker } from "./forge-five-row";
+import { UpgradesRow } from "./workshop-row";
 import { currentForgeFive, forgeSlots, withForgeFiveOnMat } from "./forge-five";
+import { withUpgradesOnMat } from "./workshop-table";
+import { currentUpgrades } from "./workshop-store";
 import { useForgeBinder } from "./forge-binder-store";
 
 /**
@@ -358,7 +363,7 @@ const BINDER_STORAGE_KEY = "dojo-deckbuilder-v2:dojo-binder-v1";
 function readBinderIds() {
   if (typeof window === "undefined") return new Set<string>();
   try {
-    const raw = JSON.parse(window.localStorage.getItem(BINDER_STORAGE_KEY) ?? "[]");
+    const raw = JSON.parse(saveStorage.getItem(BINDER_STORAGE_KEY) ?? "[]");
     return new Set<string>(Array.isArray(raw) ? raw.filter((entry): entry is string => typeof entry === "string") : []);
   } catch {
     return new Set<string>();
@@ -3065,6 +3070,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const modeName = plainModeName(mode, selectedMode.title);
   const readySummary = `${modeName} · ${fighterSummary}${edition === matchDefault ? "" : ` · ${EDITIONS[edition].name}`}`;
   return <main className="playtest-shell playtest-shell--setup shell play-desk play-desk--steps">
+    <FirstMatchOffer />
     <header className="play-desk__bar">
       <div className="play-desk__title"><span className="play-label">Play · {characters.length} fighters on file</span><h1>Choose your fight</h1><p className="play-desk__lede">Pick a game, pick a fighter, and go. The rules are already set.</p></div>
     </header>
@@ -3117,6 +3123,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
               <Switch label="Balanced opening Market" description={tableDescription("balancedMarket")} checked={settings.balancedMarket} onChange={(value) => setSettings({ ...settings, balancedMarket: value })} />
             </div>
             <ForgeFiveRow edition={edition} mode={sessionMode} />
+            <UpgradesRow fighterId={selected.catalogId} edition={edition} />
             <h3 className="play-panel-title">Your experience</h3>
             <div className="play-switch-list"><Switch label="Decision Coach" description="Explains each phase and suggests a sensible move while you learn." checked={settings.guided} onChange={(value) => setSettings({ ...settings, guided: value })} /></div>
             <Segmented label="Combat motion" value={settings.motion} onChange={(value) => setSettings({ ...settings, motion: value as MotionMode })} options={[{ id: "full", label: "Full impact", hint: "Screen shake, impact words and card motion." }, { id: "reduced", label: "Reduced", hint: "Short cues without shake or travel." }, { id: "off", label: "Off", hint: "No combat animation at all." }]} />
@@ -3211,13 +3218,13 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
   });
   const [mode, setMode] = useState<GameModeId>(() => {
     let saved: string | null = null;
-    try { saved = window.localStorage.getItem("dojo-deckbuilder-v2:ddb-selected-game-mode"); } catch { /* storage blocked: default mode */ }
+    try { saved = saveStorage.getItem("dojo-deckbuilder-v2:ddb-selected-game-mode"); } catch { /* storage blocked: default mode */ }
     return CANONICAL_GAME_MODES.some((entry) => entry.id === saved) ? saved as GameModeId : "quick-duel";
   });
   const [settings, setSettings] = useState<HouseSettings>(() => {
     try {
-      const saved = JSON.parse(window.localStorage.getItem("dojo-deckbuilder-v2:ddb-field-settings") ?? "null") as Partial<HouseSettings> | null;
-      const storedMotion = window.localStorage.getItem("dojo-deckbuilder-v2:ddb-vfx-mode");
+      const saved = JSON.parse(saveStorage.getItem("dojo-deckbuilder-v2:ddb-field-settings") ?? "null") as Partial<HouseSettings> | null;
+      const storedMotion = saveStorage.getItem("dojo-deckbuilder-v2:ddb-vfx-mode");
       const motion = saved?.motion ?? (storedMotion === "reduced" || storedMotion === "off" ? storedMotion : "full");
       return { tempo: saved?.tempo ?? true, locations: saved?.locations ?? true, openMarket: saved?.openMarket ?? true, guided: saved?.guided ?? true, autoAi: saved?.autoAi ?? true, balancedMarket: saved?.balancedMarket ?? true, difficulty: saved?.difficulty && DIFFICULTIES[saved.difficulty] ? saved.difficulty : "certified", motion, houseRuleIds: sanitizeQuickDuelHouseRuleIds(saved?.houseRuleIds), rulesEngine: saved?.rulesEngine === "classic" ? "classic" : "shared" };
     } catch { return { tempo: true, locations: true, openMarket: true, guided: true, autoAi: true, balancedMarket: true, difficulty: "certified", motion: "full", houseRuleIds: [], rulesEngine: "shared" }; }
@@ -3231,7 +3238,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
     // A special match queued by another page (the Daily Bout, Orientation Day, a puzzle, a Case File) starts first.
     const launch = peekLaunch();
     if (launch) return { start: launch, key: Date.now() };
-    try { return window.localStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ? { start: "resume", key: 0 } : null; } catch { return null; }
+    try { return saveStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ? { start: "resume", key: 0 } : null; } catch { return null; }
   });
   // A launch queued while #play is already open (a "next bout" button on a result) starts at once.
   useEffect(() => {
@@ -3243,7 +3250,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
   const [match, setRawMatch] = useState<Match | null>(() => {
     // The shared engine is the default game; an old saved Classic-mat game resumes only for players who chose Classic.
     if (settings.rulesEngine === "classic") try {
-      const saved = JSON.parse(window.localStorage.getItem("dojo-deckbuilder-v2:ddb-field-match") ?? "null") as Match | null;
+      const saved = JSON.parse(saveStorage.getItem("dojo-deckbuilder-v2:ddb-field-match") ?? "null") as Match | null;
       const validSavedMatch = saved?.schema === 8 && saved?.player?.fighterId && saved?.ai?.fighterId && saved.turnOrder?.length === 2 && cardFor(saved.player.fighterId) && cardFor(saved.ai.fighterId) ? saved : null;
       if (!validSavedMatch) return null;
       const normalized = normalizePendingDamageChoice(validSavedMatch);
@@ -3289,7 +3296,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
   const [coachOpen, setCoachOpen] = useState(false);
   const [deskView, setDeskView] = useState<DeskView | null>(() => {
     try {
-      const saved = JSON.parse(window.localStorage.getItem("dojo-deckbuilder-v2:ddb-field-match") ?? "null") as Match | null;
+      const saved = JSON.parse(saveStorage.getItem("dojo-deckbuilder-v2:ddb-field-match") ?? "null") as Match | null;
       return saved?.phase === "player-ascend" ? "market" : null;
     } catch { return null; }
   });
@@ -3393,23 +3400,23 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
 
   useEffect(() => {
     try {
-      window.localStorage.setItem("dojo-deckbuilder-v2:ddb-field-settings", JSON.stringify(settings));
-      window.localStorage.setItem("dojo-deckbuilder-v2:ddb-vfx-mode", settings.motion);
+      saveStorage.setItem("dojo-deckbuilder-v2:ddb-field-settings", JSON.stringify(settings));
+      saveStorage.setItem("dojo-deckbuilder-v2:ddb-vfx-mode", settings.motion);
     } catch { /* storage blocked or full: settings last this visit */ }
   }, [settings]);
   useEffect(() => {
-    try { window.localStorage.setItem("dojo-deckbuilder-v2:ddb-selected-game-mode", mode); } catch { /* storage blocked: the mode lasts this visit */ }
+    try { saveStorage.setItem("dojo-deckbuilder-v2:ddb-selected-game-mode", mode); } catch { /* storage blocked: the mode lasts this visit */ }
   }, [mode]);
   useEffect(() => {
     try {
-      if (match) window.localStorage.setItem("dojo-deckbuilder-v2:ddb-field-match", JSON.stringify(match));
-      else window.localStorage.removeItem("dojo-deckbuilder-v2:ddb-field-match");
+      if (match) saveStorage.setItem("dojo-deckbuilder-v2:ddb-field-match", JSON.stringify(match));
+      else saveStorage.removeItem("dojo-deckbuilder-v2:ddb-field-match");
     } catch {
-      try { window.localStorage.removeItem("dojo-deckbuilder-v2:ddb-field-match"); } catch { /* storage blocked: the match is not saved */ }
+      try { saveStorage.removeItem("dojo-deckbuilder-v2:ddb-field-match"); } catch { /* storage blocked: the match is not saved */ }
     }
   }, [match]);
   useEffect(() => {
-    try { window.localStorage.setItem(BINDER_STORAGE_KEY, JSON.stringify([...savedCardIds])); } catch { /* storage blocked: the binder lasts this visit */ }
+    try { saveStorage.setItem(BINDER_STORAGE_KEY, JSON.stringify([...savedCardIds])); } catch { /* storage blocked: the binder lasts this visit */ }
   }, [savedCardIds]);
   useEffect(() => {
     const controller = new AbortController();
@@ -5043,19 +5050,20 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
   const sceneRevealElement = sceneReveal && revealedScene && !match?.winner ? <SceneReveal key={sceneReveal.key} card={revealedScene} art={artistUrl(revealedScene)} previousName={sceneReveal.previousId ? cardFor(sceneReveal.previousId)?.name : null} round={sceneReveal.round} opening={sceneReveal.opening} targetSelector=".playtest-shell--live .combat-stage-heading > button" reducedMotion={cardMotionDisabled(settings.motion)} onDone={() => setSceneReveal(null)} /> : null;
   /** The player's table for an engine match in this printing: their switches, and only the house rules it plays. */
   const duelTable = (printing: Edition) => withEdition({ tempo: settings.tempo, locations: settings.locations, balancedMarket: settings.balancedMarket, houseRules: houseRulesForEdition(settings.houseRuleIds, printing) }, printing);
-  /** The table a new match on the mat starts from. The player's own match adds their Forge Five to the Market; an event
-   * (the Daily Bout, Orientation Day, the Fundamentals, a puzzle) never does, and a resumed match keeps its own table. */
+  /** The table a new match on the mat starts from. The player's own match adds their Forge Five to the Market and their
+   * upgrades to their seat; an event (the Daily Bout, Orientation Day, the Fundamentals, a puzzle) never does, and a
+   * resumed match keeps its own table. */
   const matTable = (start: QuickDuelStart) => {
     const mode = start === "resume" ? "quick-duel" : start.mode ?? "quick-duel";
     const table = duelTable(editionForMode(edition, mode));
-    return withForgeFiveOnMat(table, start, currentForgeFive());
+    return withUpgradesOnMat(withForgeFiveOnMat(table, start, currentForgeFive()), start, currentUpgrades());
   };
   // The classic mat is the First Printing's retiring runtime.
   const classicHouseRuleIds = classicMatHouseRules(settings.houseRuleIds);
   useCardMotion(liveShellRef, match && player ? { deck: player.deck, hand: player.hand, discard: player.discard, playArea: player.playArea, market: match.market } : null, settings.motion, duelSerial.current);
   if (engineDuel && engineDuel.start !== "resume" && engineDuel.start.event?.kind === "kata" && engineDuel.start.event.id) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><KataMat key={engineDuel.key} problemId={engineDuel.start.event.id} guided={settings.guided} motion={matMotion} /></Suspense>;
   if (engineDuel && engineDuel.start !== "resume" && engineDuel.start.friends && engineDuel.start.restore) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><FriendMat key={engineDuel.key} saved={engineDuel.start.restore} meta={engineDuel.start.friends} viewSeat={engineDuel.start.viewSeat ?? 0} startKey={engineDuel.key} guided={settings.guided} motion={matMotion} sprites={visualOn(loadExperimentSettings(), "fighter-sprites") ? {} : undefined} /></Suspense>;
-  if (engineDuel) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><QuickDuelMat key={engineDuel.key} start={engineDuel.start} startKey={engineDuel.key} rulesVersion={activeRulesRevision} difficulty={settings.difficulty} table={matTable(engineDuel.start)} agentName={agentName} guided={settings.guided} motion={matMotion} sprites={visualOn(loadExperimentSettings(), "fighter-sprites") ? {} : undefined} onExit={() => setEngineDuel(null)} onRematch={() => engineDuel.start !== "resume" && engineDuel.start.event ? setEngineDuel({ start: engineDuel.start, key: Date.now() }) : begin(engineDuel.start === "resume" ? { fighterId: selectedId } : { mode: engineDuel.start.mode === "dojo-drama" ? "boss-blitz" : engineDuel.start.mode ?? "quick-duel", fighterId: engineDuel.start.fighterId, team: engineDuel.start.team, opponents: engineDuel.start.opponents?.length })} /></Suspense>;
+  if (engineDuel) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><QuickDuelMat key={engineDuel.key} start={engineDuel.start} startKey={engineDuel.key} rulesVersion={activeRulesRevision} difficulty={settings.difficulty} table={matTable(engineDuel.start)} agentName={agentName} guided={settings.guided} motion={matMotion} sprites={visualOn(loadExperimentSettings(), "fighter-sprites") ? {} : undefined} onExit={() => setEngineDuel(null)} onRematch={() => engineDuel.start !== "resume" && engineDuel.start.event ? setEngineDuel({ start: { ...engineDuel.start, restore: undefined }, key: Date.now() }) : begin(engineDuel.start === "resume" ? { fighterId: selectedId } : { mode: engineDuel.start.mode === "dojo-drama" ? "boss-blitz" : engineDuel.start.mode ?? "quick-duel", fighterId: engineDuel.start.fighterId, team: engineDuel.start.team, opponents: engineDuel.start.opponents?.length })} /></Suspense>;
   if (clash) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the Clash table…</section>}><ClashTable key={clash.key} fighterId={clash.fighterId} opponents={clash.opponents} onExit={() => setClash(null)} onRematch={() => setClash({ ...clash, key: clash.key + 1 })} artFor={(card) => artistUrl(card as unknown as CardEntry)} fighterArtFor={(card) => fighterIllustrationUrl(card as unknown as CardEntry)} placeholder={cardPlaceholderUrl} reducedMotion={cardMotionDisabled(settings.motion)} difficulty={settings.difficulty} /></Suspense>;
   if (!match || !player || !ai || !playerFighter || !aiFighter) return <SetupView selectedId={selectedId} setSelectedId={setSelectedId} settings={settings} setSettings={setSettings} begin={begin} mode={mode} setMode={setMode} goTo={goTo} />;
   const pendingAttack = match.selectedAttackId ? cardFor(match.selectedAttackId) : null;

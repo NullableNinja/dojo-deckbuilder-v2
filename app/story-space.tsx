@@ -23,6 +23,7 @@ import { navigate } from "./routing";
 import { CarePackageAsk } from "./care-package-parts";
 import { boxToBeat, boxesToScript, hasWords } from "./story-scenes";
 import { ChapterArtwork, ChapterLauncher, launchChapter, type StoryScript } from "./story-runner";
+import { chapterBoutFor } from "./story-mode-status";
 
 const portraitOf = fighterPortrait;
 const shortName = fighterShortName;
@@ -216,6 +217,7 @@ function ChapterScreen({ run, save, facts, dossier, commit }: SpaceProps) {
   const node = dossier?.campaign?.nodes.find((entry) => entry.id === nodeId) ?? null;
   const won = facts.won(nodeId);
   if (!node || !dossier) return <div className="sm-chapter"><Heading kicker="Chapter">{dossier === undefined ? "Pulling the file…" : "This chapter could not be found"}</Heading></div>;
+  const terms = chapterBoutFor(dossier.id);
   return <div className="sm-chapter">
     <button type="button" className="button ghost sm-chapter-back" onClick={() => navigate({ page: "campaigns", story: { view: "classic" } })}><span aria-hidden="true">←</span> Classic boards</button>
     <header className="sm-chapter-heading">
@@ -234,7 +236,7 @@ function ChapterScreen({ run, save, facts, dossier, commit }: SpaceProps) {
         <label><input type="radio" name="story-chapter-start" checked={showScene} onChange={() => setShowScene(true)} /><span><b>Read the scene</b><small>Illustration and dialogue before the match</small></span></label>
         <label><input type="radio" name="story-chapter-start" checked={!showScene} onChange={() => setShowScene(false)} /><span><b>Go straight to the match</b><small>Start against {node.opponentName}</small></span></label>
       </fieldset>
-      <p className="sm-chapter-terms">The chapter starts at full HP. Your run’s HP, deck and Desk Items stay on the board.</p>
+      <p className="sm-chapter-terms"><b>{node.opponentName}</b> · {terms.opponentHp} HP · {terms.difficulty} difficulty. {dossier.name} starts at full HP; your run’s HP, deck and Desk Items stay on the board.</p>
       <button type="submit" className="button primary">{won ? "Replay chapter" : "Continue"} <span aria-hidden="true">→</span></button>
       {won && <button type="button" className="button ghost" onClick={() => { const next = passSpace(run, save.story, facts); commit(next.run, next.story); }}>Move on</button>}
     </form>

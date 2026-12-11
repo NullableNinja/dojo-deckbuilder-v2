@@ -1,12 +1,14 @@
-// A fighter's loadout, made transparent: every attached Equipment card and where each number comes from.
-// Opened from the fighter panel's Loadout button, so Equipment never piles up over the stats. Presentation only.
+// A fighter's loadout, made transparent: every attached Equipment card, the Combos they know and where each number
+// comes from. Opened from the fighter panel's Loadout button, so Equipment never piles up over the stats. Presentation only.
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { artistUrl } from "./card-art";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import type { EngineCard } from "./clash-engine.ts";
 import type { EngineGame, EngineSeat } from "./engine-session.ts";
-import { loadoutLedger, type LedgerLine } from "./mat-view.ts";
+import { comboLimit, knownCombos, loadoutLedger, type LedgerLine } from "./mat-view.ts";
+import { commendationLoadout } from "./workshop-table.ts";
+import { MomentumMeter } from "./mat-parts";
 import "./loadout-panel.css";
 
 const signed = (value: number) => (value > 0 ? `+${value}` : `${value}`);
@@ -19,11 +21,31 @@ function Ledger({ title, line, hint }: { title: string; line: LedgerLine; hint?:
   </section>;
 }
 
+/**
+ * The Combos a fighter knows, with what each costs to use. The Second Printing has no Combo step at Ascend (Combos are
+ * learned at Belt promotions and by Breakthrough and used from the action dock), so this is where they are looked up.
+ */
+function KnownCombos({ game, seat, onInspect }: { game: EngineGame; seat: EngineSeat; onInspect: (card: EngineCard) => void }) {
+  const combos = knownCombos(game, seat);
+  if (!game.comboRules) return null;
+  const momentum = (card: EngineCard) => card.stats?.Momentum;
+  return <section className="loadout__shelf loadout__combos" aria-label="Combos known">
+    <h3>Combos <small>{combos.length} of {comboLimit(game)} known</small></h3>
+    <MomentumMeter game={game} seat={seat} />
+    {combos.length ? <ul>{combos.map((card) => <li key={card.instanceId}><button type="button" onClick={() => onInspect(card)} aria-label={`Inspect ${card.name}`}>
+      <span className="loadout__art"><img src={artistUrl(card) ?? cardPlaceholderUrl} alt="" loading="lazy" /></span>
+      <span className="loadout__card"><span className="loadout__kind">{card.subtype || "Combo"}{momentum(card) ? ` · ${momentum(card)} Momentum` : ""}</span><b>{card.name}</b><small>{card.rulesText}</small></span>
+    </button></li>)}</ul> : <p className="loadout__empty">No Combos yet. Each Belt promotion offers some to learn, and a Breakthrough can teach one mid-match.</p>}
+  </section>;
+}
+
 export function LoadoutPanel({ game, seat, title, onInspect, onClose }: { game: EngineGame; seat: EngineSeat; title: string; onInspect: (card: EngineCard) => void; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLElement>(null);
   const ledger = loadoutLedger(game, seat, { equipmentEffects: true });
   const fighter = seat.character as EngineCard;
+  // What the player's Gold Stars bought for this fighter, as the table recorded it (app/workshop-table.ts).
+  const commendation = commendationLoadout((game as { tableOptions?: Parameters<typeof commendationLoadout>[0] }).tableOptions, seat.id, fighter.catalogId, seat.maxHp);
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
@@ -47,13 +69,14 @@ export function LoadoutPanel({ game, seat, title, onInspect, onClose }: { game: 
       <div className="loadout__stats">
         <Ledger title="Attack (ATK)" line={ledger.atk} hint="Added to the Attack card's own Power on each Attack." />
         <Ledger title="Speed (SPD)" line={ledger.speed} hint="Higher Speed acts first and can spend Tempo." />
+        {commendation?.hp && <Ledger title="Max HP" line={commendation.hp} hint="A Field Commendation, bought with a Gold Star. It counts only in your own matches against the computer." />}
         <section className="loadout-ledger loadout-ledger--def" aria-label="Defense by zone">
           <header><b>Defense (DEF) by zone</b></header>
           <div className="loadout-def">{(["High", "Mid", "Low"] as const).map((zone) => <div key={zone}><span>{zone}</span><b>{ledger.def[zone].total}</b><small>{ledger.def[zone].parts.filter((part, index) => index > 0 && part.value).map((part) => `${part.label} ${signed(part.value)}`).join(" · ") || "Base"}</small></div>)}</div>
           <small className="loadout-ledger__hint">Fighter {ledger.def.High.parts[0]?.value ?? 0} base. Armor only counts in the zones it covers; Defense cards add their Guard on top.</small>
         </section>
       </div>
-      <section className="loadout__gear" aria-label="Attached Equipment">
+      <section className="loadout__shelf" aria-label="Attached Equipment">
         <h3>Equipment <small>{seat.equipment.length ? `${seat.equipment.length} attached` : "none attached"}</small></h3>
         {seat.equipment.length ? <ul>{seat.equipment.map((card) => {
           const exhausted = seat.exhaustedEquipment.includes(card.instanceId ?? "");
@@ -66,9 +89,10 @@ export function LoadoutPanel({ game, seat, title, onInspect, onClose }: { game: 
           </button></li>;
         })}</ul> : <p className="loadout__empty">Nothing equipped. Weapons, Armor and Gear you equip appear here with what they add.</p>}
       </section>
+      <KnownCombos game={game} seat={seat} onInspect={onInspect} />
       <section className="loadout__effects" aria-label="Active effects">
         <h3>Active effects</h3>
-        {ledger.effects.length ? <ul>{ledger.effects.map((effect) => <li key={effect}>{effect}</li>)}</ul> : <p className="loadout__empty">No active effects.</p>}
+        {ledger.effects.length || commendation ? <ul>{commendation && <li>Field Commendation · {commendation.option.label}: {commendation.option.line}</li>}{ledger.effects.map((effect) => <li key={effect}>{effect}</li>)}</ul> : <p className="loadout__empty">No active effects.</p>}
       </section>
     </section>
   </div>, document.body);

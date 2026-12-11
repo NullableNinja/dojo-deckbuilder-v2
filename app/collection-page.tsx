@@ -17,10 +17,13 @@ import "./collection-page.css";
 import { DiplomaWall, Wardrobe } from "./wardrobe";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
 import { CollectionForgeTile } from "./forge-showcase";
+import { PrintingBanner } from "./printing-choice";
 
 type CollectionTab = "progress" | "cards" | "wardrobe";
 /** Unlocks shown before "Show all": the next two rows. */
 const UNLOCK_PREVIEW = 12;
+/** Levels shown before "Show all" (outside UX review, point 12): yours and the next two. */
+const LEVEL_PREVIEW = 3;
 // One tab at a time: your progress (levels, unlocks, how Merit works), your card series, and the Wardrobe with Diplomas.
 const COLLECTION_TABS: PageTab<CollectionTab>[] = [
   { id: "progress", label: "Progress", hint: "Levels and unlocks" },
@@ -35,13 +38,20 @@ const starting = (economy.packs.unlockables as unknown as { characters: { starti
 
 type Unlock = { catalogId: string; name: string; level: number | null; kind: "fighter" | "boss"; owned: boolean };
 
+/** Your level and the next two (the last three once you are near the top). */
+function previewLevels(level: number) {
+  const at = Math.max(0, economy.levels.findIndex((entry) => entry.level === level));
+  const start = Math.max(0, Math.min(at, economy.levels.length - LEVEL_PREVIEW));
+  return economy.levels.slice(start, start + LEVEL_PREVIEW);
+}
+
 /** Reward chips for one level, by importance: tickets, fighters, Bosses, series, the rest. */
 function rewardChips(rewards: Reward[]) {
-  const order = (reward: Reward) => ["unlock-edition", "booster-ticket", "unlock-character", "unlock-boss", "unlock-booster", "forge-slot", "starter-kit-choice", "title", "cosmetic"].indexOf(reward.kind);
+  const order = (reward: Reward) => ["unlock-edition", "booster-ticket", "unlock-character", "unlock-boss", "unlock-booster", "forge-slot", "gold-star", "starter-kit-choice", "title", "cosmetic"].indexOf(reward.kind);
   return [...rewards].sort((a, b) => order(a) - order(b)).map((reward, index) => ({ reward, key: `${reward.kind}-${index}`, label: reward.kind === "unlock-booster" ? `${rewardLabel(reward)}` : rewardLabel(reward) }));
 }
 
-const KIND_ICON: Record<string, string> = { "unlock-edition": "❡", "booster-ticket": "▤", "unlock-character": "☗", "unlock-boss": "♛", "unlock-booster": "✦", "starter-kit-choice": "▣", "forge-slot": "⚒", title: "★", cosmetic: "◇" };
+const KIND_ICON: Record<string, string> = { "unlock-edition": "❡", "booster-ticket": "▤", "unlock-character": "☗", "unlock-boss": "♛", "unlock-booster": "✦", "starter-kit-choice": "▣", "forge-slot": "⚒", "gold-star": "✪", title: "★", cosmetic: "◇" };
 
 function useUnlocks(roster: { characters: Set<string>; bosses: Set<string> } | null): Unlock[] {
   return useMemo(() => {
@@ -70,6 +80,7 @@ export default function CollectionPage() {
   const currentRef = useRef<HTMLLIElement>(null);
   const [tab, chooseTab] = usePageTab(COLLECTION_TABS, "dojo-deckbuilder-v2:paper-fu-collection-tab");
   const [showAllUnlocks, setShowAllUnlocks] = useState(false);
+  const [showAllLevels, setShowAllLevels] = useState(false);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduced";
     // Centre the current level on its own sideways track only: scrollIntoView would also scroll the page down to it.
@@ -78,7 +89,7 @@ export default function CollectionPage() {
     if (!node || !track) return;
     const offset = node.getBoundingClientRect().left - track.getBoundingClientRect().left;
     track.scrollTo({ left: track.scrollLeft + offset - (track.clientWidth - node.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
-  }, [summary?.level, tab]);
+  }, [summary?.level, tab, showAllLevels]);
 
   if (!summary || !state) {
     return <main className="page-shell shell collection-page" aria-labelledby="collection-title">
@@ -110,6 +121,7 @@ export default function CollectionPage() {
     <div className="collection-printings" role="group" aria-label="Collection printing">
       {COLLECTION_PRINTINGS.map((printing) => <button key={printing} type="button" aria-pressed={printing === edition} onClick={() => chooseEdition(printing)}>{collectionPrintingLabel(printing)}</button>)}
     </div>
+    <PrintingBanner />
 
     {state.openDojo && <aside className="collection-note" role="note"><p><b>Open Dojo is on.</b> The full catalog is on loan and matches pay nothing. Your record is safe.</p><button type="button" className="button ghost" onClick={() => careerStore.setOpenDojo(false)}>Back to My Collection</button></aside>}
     <CollectionShelf edition={edition} series={editionSeries} state={state} readOnly={summary.readOnly} />
@@ -135,8 +147,8 @@ export default function CollectionPage() {
 
         <section className="collection-block" aria-labelledby="track-title">
           <header><span className="eyebrow">The level track</span><h2 id="track-title">{economy.levels.length} levels of paperwork</h2><p>Every level pays Booster Tickets, and most open a fighter, a Boss, a booster series or a keepsake. Merit comes from every match you finish.</p></header>
-          <ol className="level-track">
-            {economy.levels.map((entry) => {
+          <ol className={`level-track${showAllLevels ? "" : " is-preview"}`} id="level-track">
+            {(showAllLevels ? economy.levels : previewLevels(summary.level)).map((entry) => {
               const state = entry.level < summary.level ? "cleared" : entry.level === summary.level ? "current" : "locked";
               return <li key={entry.level} ref={state === "current" ? currentRef : undefined} className={`level-node is-${state}${summary.nextLevel?.level === entry.level ? " is-next" : ""}`} aria-current={state === "current" ? "step" : undefined}>
                 <span className="level-node-badge"><small>Lv</small><b>{entry.level}</b>{state === "cleared" && <i aria-hidden="true">✓</i>}</span>
@@ -146,6 +158,7 @@ export default function CollectionPage() {
               </li>;
             })}
           </ol>
+          <button type="button" className="text-link collection-more" aria-expanded={showAllLevels} aria-controls="level-track" onClick={() => setShowAllLevels((value) => !value)}>{showAllLevels ? "Show your level and the next two" : `Show all ${economy.levels.length} levels`}</button>
           {summary.progress.maxed && <p className="level-track-end">Past level {economy.levels.length}, every {economy.packs.levelTrack.afterFinalLevel?.meritPerReward?.toLocaleString() ?? "2,000"} Merit pays another Booster Ticket.</p>}
         </section>
         {/* Forged cards: the Forge Five slots open on the track above. */}

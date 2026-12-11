@@ -37,6 +37,14 @@ jobs:
 
       - name: Verify canonical JSON, runtime, and production build
         run: npm run verify
+        env:
+          # Sign-in (docs/supabase-setup.md). Repository variables, not secrets: both values are public by design and
+          # end up in the page. Absent by default, which leaves sign-in off and the site making no cloud requests.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_REDIRECT_URL: ${{ vars.VITE_SUPABASE_REDIRECT_URL }}
+          # Social sign-ins to show besides e-mail links, e.g. "google,discord" (only once switched on in Supabase).
+          VITE_AUTH_PROVIDERS: ${{ vars.VITE_AUTH_PROVIDERS }}
 
       - name: Configure GitHub Pages
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

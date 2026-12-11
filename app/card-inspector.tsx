@@ -439,6 +439,8 @@ function CardInspectorContent({
     card.timing ? ["Timing", card.timing] : null,
   ].filter((entry): entry is string[] => Boolean(entry));
 
+  const hint = <p>Use the star to {saved ? "remove this card from" : "save this card to"} your Dojo Binder.</p>;
+  const star = <button type="button" className={`card-inspector-star${saved ? " is-saved" : ""}`} aria-pressed={saved} aria-label={saved ? `Remove ${card.name} from Dojo Binder` : `Add ${card.name} to Dojo Binder`} title={saved ? "Remove from Dojo Binder" : "Add to Dojo Binder"} onClick={onToggleSaved}>{saved ? "★" : "☆"}</button>;
   return createPortal(<div className="universal-card-inspector-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
     <article ref={dialogRef} className="universal-card-inspector" role="dialog" aria-modal="true" aria-labelledby="universal-card-inspector-title" tabIndex={-1} data-edition={edition}>
       <button className="card-inspector-close" type="button" onClick={onClose} aria-label="Close card inspector">×</button>
@@ -456,9 +458,10 @@ function CardInspectorContent({
               {saved && <span className={`card-inspector-filed${freshlyFiled ? " is-fresh" : ""}`} aria-hidden="true">Filed<small>Dojo Binder</small></span>}
             </span>
             {stageOverlay}
-            <button type="button" className={`card-inspector-star${saved ? " is-saved" : ""}`} aria-pressed={saved} aria-label={saved ? `Remove ${card.name} from Dojo Binder` : `Add ${card.name} to Dojo Binder`} title={saved ? "Remove from Dojo Binder" : "Add to Dojo Binder"} onClick={onToggleSaved}>{saved ? "★" : "☆"}</button>
+            {!face && star}
           </div>
-          <p>Use the star to {saved ? "remove this card from" : "save this card to"} your Dojo Binder.</p>
+          {/* A digital face keeps its price tag and badge clear: its star sits beside the card, not on it. */}
+          {face ? <div className="card-inspector-save-row">{star}{hint}</div> : hint}
         </section>
 
         <section className="card-inspector-details">

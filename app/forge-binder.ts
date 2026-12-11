@@ -8,8 +8,11 @@
 //   - The old store (`paper-fu-forge-v1`: an array of up to 24 designs) is read when there is no v3 record and is
 //     migrated in memory; it is never written or removed, so going back a release still finds it.
 //   - A save that does not fit says so; nothing is ever dropped without the player's say.
+//   - The binder records the menu it was last read under (`menuRevision`, app/card-forge.ts) and each design's cost when
+//     it was filed (`filedCost`). When a menu update clamps or re-prices a saved design, reading the binder adds a
+//     `notice` to that entry ("Draw cards 3 → 2, Focus cost 4 → 3"); the binder card shows it until the design is opened.
 import { customCardProblems } from "../engine/custom-cards.mjs";
-import { cleanDesign, effectsFor, FORGE_KINDS, FORGE_MENU, specOf, type ForgeDesign, type ForgeKind } from "./card-forge.ts";
+import { cleanDesign, costOf, effectsFor, FORGE_KINDS, FORGE_MENU, MENU_REVISION, specOf, type ForgeDesign, type ForgeKind } from "./card-forge.ts";
 
 export const BINDER_V1_KEY = "paper-fu-forge-v1";
 export const BINDER_KEY = "paper-fu-forge-v3";
@@ -35,11 +38,16 @@ export type BinderEntry = {
   updatedAt: string;
   design: ForgeDesign;
   origin?: BinderOrigin;
+  /** The design's Focus cost when it was last filed or read, so a re-pricing can be told. */
+  filedCost?: number;
+  /** What a menu update changed on this design, until the player opens it ("Updated by the Forge: …"). */
+  notice?: string[];
 };
-export type Binder = { v: 3; nextSerial: number; designs: BinderEntry[]; five: string[]; fiveOn: boolean };
+/** `menuRevision`: the menu this binder was last read under (MENU_REVISION). */
+export type Binder = { v: 3; nextSerial: number; designs: BinderEntry[]; five: string[]; fiveOn: boolean; menuRevision?: string };
 export type BinderFile = { format: typeof BINDER_FILE_FORMAT; v: 3; exportedAt: string; designs: Omit<BinderEntry, "serial">[]; five: string[] };
 
-export const emptyBinder = (): Binder => ({ v: 3, nextSerial: 1, designs: [], five: [], fiveOn: true });
+export const emptyBinder = (): Binder => ({ v: 3, nextSerial: 1, designs: [], five: [], fiveOn: true, menuRevision: MENU_REVISION });
 export const serialLabel = (serial: number) => `No. ${String(serial).padStart(4, "0")}`;
 export const pictureRef = (uid: string) => `idb:${uid}`;
 export const isPictureRef = (picture: string | null | undefined): picture is string => typeof picture === "string" && picture.startsWith("idb:");
@@ -96,19 +104,70 @@ export function migrateV1(list: unknown, random: () => number = Math.random): Bi
   return { v: 3, nextSerial: kept.length + 1, designs: kept.reverse(), five: [], fiveOn: true };
 }
 
+const MAX_NOTICE = 8;
+const shortText = (value: unknown) => typeof value === "string" && value.length > 0 && value.length <= 24 ? value : null;
+const effectLabel = (id: string) => FORGE_MENU.effects.find((effect) => effect.id === id)?.label ?? id;
+
+/**
+ * What cleaning a stored design under this menu changed, in words: a type, power, zone or effect amount the menu no
+ * longer allows, an effect it dropped or had to add, and the Focus cost against `filedCost` (its cost when filed).
+ * [] when nothing changed. `raw` is the design as stored; `clean` is cleanDesign(raw).
+ */
+export function menuUpdateNotes(raw: unknown, clean: ForgeDesign, filedCost?: number): string[] {
+  const stored = (raw && typeof raw === "object" ? raw : {}) as Partial<Record<keyof ForgeDesign, unknown>>;
+  const notes: string[] = [];
+  const kind = FORGE_MENU.kinds[clean.kind];
+  const storedKind = shortText(stored.kind);
+  if (storedKind && storedKind !== clean.kind) notes.push(`Type ${storedKind} → ${clean.kind}`);
+  else {
+    const power = Number(stored.power);
+    if (kind.stat && stored.power !== undefined && Number.isFinite(power) && power !== clean.power) notes.push(`${kind.stat} ${power} → ${clean.power}`);
+    const zone = shortText(stored.zone);
+    if (kind.zone && zone && zone !== clean.zone) notes.push(`Zone ${zone} → ${clean.zone}`);
+  }
+  const storedEffects = (Array.isArray(stored.effects) ? stored.effects : []).filter((entry): entry is { id: string; amount: unknown } => Boolean(shortText(entry?.id)));
+  for (const entry of storedEffects) {
+    const kept = clean.effects.find((effect) => effect.id === entry.id);
+    if (!kept) notes.push(`${effectLabel(entry.id)} removed`);
+    else if (Number(entry.amount) !== kept.amount && Number.isFinite(Number(entry.amount))) notes.push(`${effectLabel(entry.id)} ${Number(entry.amount)} → ${kept.amount}`);
+  }
+  if (Array.isArray(stored.effects)) for (const effect of clean.effects) if (!storedEffects.some((entry) => entry.id === effect.id)) notes.push(`${effectLabel(effect.id)} added`);
+  const cost = costOf(clean);
+  if (Number.isFinite(filedCost) && filedCost !== cost) notes.push(`Focus cost ${filedCost} → ${cost}`);
+  return notes;
+}
+
+const storedNotice = (value: unknown) => (Array.isArray(value) ? value : []).filter((line): line is string => typeof line === "string" && line.length <= 80);
+
+/** One stored entry, cleaned; a menu update since the binder was last read adds its notes to the entry's notice. */
+function parseEntry(entry: BinderEntry, revised: boolean): BinderEntry {
+  const design = cleanDesign(entry.design);
+  const notice = [...storedNotice(entry.notice), ...(revised ? menuUpdateNotes(entry.design, design, Number(entry.filedCost ?? NaN)) : [])].slice(-MAX_NOTICE);
+  return {
+    uid: entry.uid, serial: Math.max(1, Math.round(Number(entry.serial)) || 1), createdAt: String(entry.createdAt ?? ""), updatedAt: String(entry.updatedAt ?? ""), design,
+    ...(entry.origin ? { origin: entry.origin } : {}), filedCost: costOf(design), ...(notice.length ? { notice } : {}),
+  };
+}
+
 /** A stored v3 record, cleaned; null when it is not one. */
 export function parseBinder(text: string | null): Binder | null {
   if (!text) return null;
   try {
     const raw = JSON.parse(text);
     if (raw?.v !== 3 || !Array.isArray(raw.designs)) return null;
-    const designs: BinderEntry[] = raw.designs.filter((entry: BinderEntry) => entry && UID.test(String(entry.uid)))
-      .map((entry: BinderEntry) => ({ uid: entry.uid, serial: Math.max(1, Math.round(Number(entry.serial)) || 1), createdAt: String(entry.createdAt ?? ""), updatedAt: String(entry.updatedAt ?? ""), design: cleanDesign(entry.design), ...(entry.origin ? { origin: entry.origin } : {}) }));
+    const revised = raw.menuRevision !== MENU_REVISION;
+    const designs: BinderEntry[] = raw.designs.filter((entry: BinderEntry) => entry && UID.test(String(entry.uid))).map((entry: BinderEntry) => parseEntry(entry, revised));
     const uids = new Set(designs.map((entry) => entry.uid));
     const five = (Array.isArray(raw.five) ? raw.five : []).filter((uid: unknown, index: number, list: unknown[]) => typeof uid === "string" && uids.has(uid) && list.indexOf(uid) === index).slice(0, FIVE_MAX);
     const nextSerial = Math.max(Number(raw.nextSerial) || 1, ...designs.map((entry) => entry.serial + 1));
-    return { v: 3, nextSerial, designs, five, fiveOn: raw.fiveOn !== false };
+    return { v: 3, nextSerial, designs, five, fiveOn: raw.fiveOn !== false, menuRevision: MENU_REVISION };
   } catch { return null; }
+}
+
+/** The binder with a design's "Updated by the Forge" notice read (the player opened it). */
+export function clearNotice(binder: Binder, uid: string): Binder {
+  if (!binder.designs.some((entry) => entry.uid === uid && entry.notice)) return binder;
+  return { ...binder, designs: binder.designs.map((entry) => entry.uid === uid ? (({ notice: _notice, ...rest }) => rest)(entry) : entry) };
 }
 
 /** The binder on this device: the v3 record, else the old v1 list migrated, else an empty binder. Never throws. */
@@ -147,11 +206,12 @@ type SaveOptions = { openUid?: string | null; asCopy?: boolean; origin?: BinderO
 export function saveDesign(binder: Binder, design: ForgeDesign, { openUid, asCopy = false, origin, now, random }: SaveOptions): { binder: Binder; entry: BinderEntry; created: boolean } {
   const open = !asCopy && openUid ? binder.designs.find((entry) => entry.uid === openUid) : undefined;
   if (open) {
-    const entry = { ...open, design: cleanDesign(design), updatedAt: now };
+    const { notice: _notice, ...kept } = open;
+    const entry = { ...kept, design: cleanDesign(design), updatedAt: now, filedCost: costOf(cleanDesign(design)) };
     return { binder: { ...binder, designs: binder.designs.map((other) => other.uid === open.uid ? entry : other) }, entry, created: false };
   }
   const uid = newUid(random, binder.designs.map((entry) => entry.uid));
-  const entry: BinderEntry = { uid, serial: binder.nextSerial, createdAt: now, updatedAt: now, design: cleanDesign(design), ...(origin ? { origin } : {}) };
+  const entry: BinderEntry = { uid, serial: binder.nextSerial, createdAt: now, updatedAt: now, design: cleanDesign(design), ...(origin ? { origin } : {}), filedCost: costOf(cleanDesign(design)) };
   return { binder: { ...binder, nextSerial: binder.nextSerial + 1, designs: [entry, ...binder.designs] }, entry, created: true };
 }
 
@@ -267,7 +327,7 @@ export const binderFileName = (now: Date) => `paper-fu-forge-binder-${now.toISOS
 export function exportBinder(binder: Binder, now: string): BinderFile {
   return {
     format: BINDER_FILE_FORMAT, v: 3, exportedAt: now,
-    designs: binder.designs.map(({ serial: _serial, ...entry }) => ({ ...entry, design: { ...entry.design, picture: null } })),
+    designs: binder.designs.map(({ serial: _serial, notice: _notice, ...entry }) => ({ ...entry, design: { ...entry.design, picture: null } })),
     five: [...binder.five],
   };
 }

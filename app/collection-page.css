@@ -84,6 +84,8 @@
   .reward-chip--booster-ticket { font-weight: 800; }
   .reward-chip--unlock-character, .reward-chip--unlock-boss { font-weight: 700; }
   .level-track-end { margin: 0; color: var(--pf-ink-soft); }
+  /* Collapsed: three levels side by side, no sideways scrolling; stacked on phones (see the media rule below). */
+  .level-track.is-preview { grid-auto-columns: minmax(0, 1fr); overflow-x: visible; }
 
   .series-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
   .series-card { display: grid; gap: 8px; padding: 14px; border: 1.5px solid var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface-raised); }
@@ -131,6 +133,7 @@
     .collection-wallet { grid-auto-flow: row; justify-items: stretch; }
     .collection-ticket { justify-self: center; }
     .level-track { grid-auto-columns: minmax(170px, 78vw); }
+    .level-track.is-preview { grid-auto-flow: row; grid-auto-columns: auto; }
     .unlock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .series-grid, .collection-earn dl { grid-template-columns: minmax(0, 1fr); }
   }

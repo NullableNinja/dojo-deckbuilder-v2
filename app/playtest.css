@@ -504,6 +504,8 @@
 .fighter-ability b { color: var(--mat-green); font-size: 6px; letter-spacing: .11em; text-transform: uppercase; }
 .is-enemy .fighter-ability { border-right: 5px solid var(--mat-red); border-left: 0; text-align: right; }
 .is-enemy .fighter-ability b { color: var(--mat-red); }
+/* A Field Commendation the player's Gold Stars bought (app/workshop-table.ts): brass certification, never green. */
+.fighter-ability .fighter-commendation b { color: var(--pf-brass-text); }
 
 /* Equipment is physically clipped to the fighter dossier. */
 .fighter-equipment-tabs {
@@ -6333,3 +6335,16 @@ button.clash-seat:hover { transform: translateY(-2px); }
 .match-result:has(> .result-pages-bar) { align-content: start; align-content: safe center; row-gap: 0; }
 /* A still K.O. header sits in that column: its tilted plaque keeps clear of the tabs below it. */
 .match-result:has(> .result-pages-bar) > .ko-slam { padding-bottom: 16px; }
+
+/* The live mat is the whole screen (outside UX review, point 1). The site footer never shows under a match, and on wide
+   screens the mat fits the window below the 12px gameplay header strip, so a match never scrolls the page. A window
+   too short for the mat's own minimums still scrolls rather than clipping the hand. */
+.site-frame:has(.playtest-shell--live) .site-footer { display: none; }
+@media (min-width: 761px) {
+  .site-frame:has(.playtest-shell--live) .playtest-shell.playtest-shell--live:not(.phone-shell) {
+    min-height: calc(100dvh - 12px);
+    padding-bottom: 6px;
+    /* The tucked hand peeks up from below the mat's edge; what hangs past the edge must not grow the page. */
+    overflow-y: clip;
+  }
+}

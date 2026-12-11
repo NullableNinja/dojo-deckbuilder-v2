@@ -17,7 +17,7 @@ import { EXAMINERS, examSetup, FUNDAMENTALS, passedCount, practiceFor, readFunda
 import { CERTIFICATE_PAGE, exhibitLetter, exhibitState, FILE_PAGES, fileShift, openingPage, readSeenPassed, rememberSeenPassed, sealedUntil, shiftAnnouncement, type ExhibitState, type FileShift } from "./fundamentals-file";
 import { launchKata } from "./kata-launch";
 import { readKataProgress } from "./kata-progress";
-import { queueLaunch } from "./launch-queue";
+import { NEEDS_THE_PLAYER, queueLaunch } from "./launch-queue";
 import { PageTabs, type PageAdvance, type PageTab } from "./page-tabs";
 import { paperScrollBehavior, prefersReducedMotion } from "./paper-toast-context";
 import { navigate, serializeRoute } from "./routing";
@@ -95,7 +95,7 @@ function Exhibit({ examiner, index, progress, fighterId, edition, justPassed }: 
   const titleId = `${examiner.id}-title`;
   const takeExam = () => {
     const setup = examSetup(examiner, fighterId, newSeed());
-    queueLaunch({ ...setup, table: withEdition(EXAM_TABLE, edition) });
+    queueLaunch({ ...setup, table: withEdition(EXAM_TABLE, edition), auto: NEEDS_THE_PLAYER });
     navigate({ page: "playtest" });
   };
   return <article className={`exhibit paper-stack is-${state}${justPassed ? " is-just-passed" : ""}`} aria-labelledby={titleId}>

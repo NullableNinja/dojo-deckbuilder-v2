@@ -3,6 +3,7 @@
 // line. Every write is based on the stored revision and bumps it, so a stale tab cannot overwrite a newer save. A bout
 // sent to the mat is remembered by its key until its result is filed, so a reload mid-bout loses nothing.
 // Framework-free (Storage is passed in), so Node tests run it. No rules here: replay, results and grants are the engine's.
+import { saveStorage } from "./save-store.ts";
 import {
   ARCHIVE_KEY, SAGA_KEY, V1_KEY, applyRenames, carryFor, chooseKeepsake, emptyArchive, emptySaga, mergeArchive, migrateV1, parseSaga, pendingHandoff,
   reassignRun, recordChapterResult, takeHandoff,
@@ -26,15 +27,16 @@ export type SagaRun = {
 export type Saga = ReturnType<typeof emptySaga> & { run: SagaRun | null };
 export type Grant = { key: string; rewards: { kind: string; id?: string; amount?: number; for?: string }[] };
 
-function browserStorage(): Storage | null {
-  try { return typeof window === "undefined" ? null : window.localStorage; } catch { return null; }
-}
+/** The store the Saga lives in: get and set by full key (the site's save adapter in the browser, a Map in tests). */
+export type SagaStore = Pick<Storage, "getItem" | "setItem">;
+/** The browser's store, through the site's save adapter (app/save-store.ts), so the Saga travels in saves and syncs. */
+const browserStorage = (): SagaStore | null => (saveStorage.available ? saveStorage : null);
 
 const isRun = (run: any): run is SagaRun => Boolean(run) && typeof run.arcId === "string" && typeof run.chapterId === "string"
   && Number.isInteger(run.seed) && Array.isArray(run.actions);
 
 /** The stored Saga (an empty one when there is none or it cannot be read); a run that cannot be read is dropped. */
-export function readSaga(store: Storage | null = browserStorage()): Saga {
+export function readSaga(store: SagaStore | null = browserStorage()): Saga {
   let raw: string | null = null;
   try { raw = store?.getItem(SAGA_KEY) ?? null; } catch { /* storage blocked: a fresh Saga */ }
   const saga = parseSaga(raw) as Saga;
@@ -47,7 +49,7 @@ export function readSaga(store: Storage | null = browserStorage()): Saga {
  * Applies `change` to the newest stored Saga and writes it with the next revision. Returns the Saga now stored, or null
  * when storage refused the write (the screen keeps playing; the next write tries again).
  */
-export function commitSaga(change: (saga: Saga) => Saga, store: Storage | null = browserStorage()): Saga | null {
+export function commitSaga(change: (saga: Saga) => Saga, store: SagaStore | null = browserStorage()): Saga | null {
   const stored = readSaga(store);
   const next = { ...change(stored), revision: stored.revision + 1 };
   try { store?.setItem(SAGA_KEY, JSON.stringify(next)); return next; } catch { return null; }
@@ -173,7 +175,7 @@ export function reconcileSaga(env: RunEnv, saga: Saga): Saga {
 
 const LIVING_DOJO_KEY = "dojo-deckbuilder-v2:paper-fu-living-dojo-v1";
 
-function readJson(store: Storage | null, key: string): any {
+function readJson(store: SagaStore | null, key: string): any {
   try { const raw = store?.getItem(key); return raw ? JSON.parse(raw) : null; } catch { return null; }
 }
 
@@ -182,7 +184,7 @@ function readJson(store: Storage | null, key: string): any {
  * story archive (an old tab writing the v1 key never loses a v2 find), and the first time, a Saga that has never been
  * written takes v1's chapters won (by Living Dojo node), the Night Book's read scenes and a closed run's Desk Items.
  */
-export function absorbV1(env: RunEnv, saga: Saga, store: Storage | null = browserStorage()): Saga {
+export function absorbV1(env: RunEnv, saga: Saga, store: SagaStore | null = browserStorage()): Saga {
   const v1 = readJson(store, V1_KEY);
   if (!v1) return saga;
   const archive = mergeArchive(readJson(store, ARCHIVE_KEY) ?? emptyArchive(), v1);

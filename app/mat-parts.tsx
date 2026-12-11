@@ -7,10 +7,12 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { Impact } from "./hit-feedback";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
 import { CardFace, type FaceCard } from "./card-face";
+import type { PlayState } from "./why-chip.ts";
+import { faceModel } from "./card-face-model.ts";
 import "./mat-momentum.css";
 import type { EngineCard } from "./clash-engine.ts";
 import type { EngineAction, EngineGame, EnginePending, EngineSeat } from "./engine-session.ts";
-import { momentumMeter, statusLabels, windowAnswers, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
+import { momentumMeter, offersCombosAtAscend, standingOfferSheet, statusLabels, windowAnswers, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
 
 export type MatCard = EngineCard & { timing?: string | null; flavorText?: string | null; details?: Record<string, string | number> };
 /**
@@ -57,8 +59,22 @@ export function answerHint(choice: EnginePending) {
   return choice.kind === "defense" ? "Block" : choice.kind === "reversal" ? "Counter" : "React";
 }
 
-/** The action pill's label for using the selected card. */
+const ANSWER_VERB: Record<string, string> = { defense: "Block with", reversal: "Counter with", reaction: "React with" };
+const titleCase = (word: string) => `${word.slice(0, 1)}${word.slice(1).toLowerCase()}`;
+
+/**
+ * The action pill's label for using the selected card. A digital card's label names its type and its labelled
+ * number and zone from the card's own data ("Play Attack · 3 Power · Low", "Block with Defense · 2 Guard · Any"),
+ * since its face no longer carries an action pill.
+ */
 export function playLabel(card: EngineCard, handChoice: EnginePending | null, action: EngineAction | null) {
+  if (isDigitalCard(card) && !action?.replaceCardIds?.length && action?.type !== "bad-habit-focus") {
+    const face = card as unknown as FaceCard;
+    const model = faceModel(face);
+    const verb = handChoice ? ANSWER_VERB[handChoice.kind] ?? "Answer with" : action?.type === "practice" ? "Practice" : "Play";
+    const facts = [model.key && `${model.key.value} ${titleCase(model.key.word)}`, model.zone && titleCase(model.zone)].filter(Boolean);
+    return [`${verb} ${face.designType}`, ...facts].join(" · ");
+  }
   if (handChoice) return `${answerHint(handChoice)} · ${card.name}`;
   if (action?.type === "play-attack") return "Declare Attack →";
   return `${actionHint(action) ?? "Play"} · ${card.name}`;
@@ -68,6 +84,12 @@ export function healthTier(hp: number, maxHp: number) {
   const ratio = maxHp > 0 ? hp / maxHp : 0;
   return ratio <= .34 ? "critical" : ratio <= .66 ? "warning" : "healthy";
 }
+
+/** The HP tier in words, so it never rests on colour alone (outside UX review, accessibility). */
+const HP_TIER_WORDS: Record<ReturnType<typeof healthTier>, string> = { healthy: "Steady", warning: "Hurt", critical: "Critical" };
+export const healthTierWord = (hp: number, maxHp: number) => HP_TIER_WORDS[healthTier(hp, maxHp)];
+/** What a screen reader hears for an HP bar: the number and the tier. */
+export const hpValueText = (hp: number, maxHp: number) => `${hp} of ${maxHp} HP, ${healthTierWord(hp, maxHp)}`;
 
 export function dockLabel(game: EngineGame, phase: MatPhase, selected: EngineCard | null, handChoice: EnginePending | null, HUMAN: number) {
   if (handChoice) return handChoice.kind === "defense" ? `Defend ${handChoice.zone ?? ""} or take it` : handChoice.kind === "reversal" ? "Counter or decline" : "React or pass";
@@ -95,7 +117,7 @@ export function coachLine(game: EngineGame, phase: MatPhase, legal: EngineAction
   if (handChoice?.kind === "reversal") return "You blocked with a Defense. Choose an Attack for a counter, or decline.";
   if (phase === "player-initiate") return legal.some((action) => action.type === "play-card") ? "Equip any Equipment you want before Yell. Each Equip generates its printed Focus." : "Nothing to equip. Proceed to Yell.";
   if (phase === "player-yell") return selected ? `Declare ${selected.name}, or pick another card.` : legal.some((action) => action.type === "play-attack") ? "Pick an Attack, practice a Defense for Focus, or play a Kata or Consumable." : "No legal Attacks. Play support cards or proceed to Ascend.";
-  if (phase === "player-ascend") return "Buy from the Market, decide the Combo offer, and promote if your Belt is ready. Then finish the turn.";
+  if (phase === "player-ascend") return offersCombosAtAscend(game) ? "Buy from the Market, decide the Combo offer, and promote if your Belt is ready. Then finish the turn." : "Buy from the Market and promote if your Belt is ready. Then finish the turn.";
   return "The computer is taking its turn.";
 }
 
@@ -184,7 +206,15 @@ type DockState = {
   act: (action: EngineAction) => void; choose: (optionId: string) => void; deskAct: (action: EngineAction) => void;
   commit: (card: EngineCard) => void; deselect: () => void; openDesk: (view: "market" | "belt") => void;
   stripeHeal: () => number; findCard: (instanceId: string) => EngineCard | null;
+  /** Opens the standing Combo offer's sheet (Second Printing Breakthrough); absent where the mat cannot show it. */
+  openOffer?: () => void;
 };
+
+/** "Take the hit" says what it costs: "Take the hit · 3 damage", or "no damage" when the strike is stopped anyway. */
+export function takeTheHitLabel(preview: PreviewLine | null): string {
+  if (!preview) return "Take the hit";
+  return `Take the hit · ${preview.amount > 0 ? `${preview.amount} damage` : "no damage"}`;
+}
 
 /** What the player can press right now, most important first, for any mat layout. */
 export function dockButtons(state: DockState): MatButton[] {
@@ -204,16 +234,21 @@ export function dockButtons(state: DockState): MatButton[] {
     if (pass) buttons.push({ id: "finish", label: "Finish turn → Hide", tone: lead(Boolean(selectedUse || promote)), run: () => act(pass) });
   }
   if (handChoice) {
-    const label = handChoice.kind === "defense" ? "Take the hit" : handChoice.kind === "reversal" ? "Decline Reversal" : "No Reaction";
-    buttons.push({ id: "decline", label, tone: lead(Boolean(selectedUse)), className: takeTheHit ? "has-preview" : undefined, preview: takeTheHit, run: () => choose("pass") });
+    const label = handChoice.kind === "defense" ? takeTheHitLabel(takeTheHit) : handChoice.kind === "reversal" ? "Decline Reversal" : "No Reaction";
+    // The damage is in the label itself (outside UX review, point 10), so the line under it shows only the HP it leaves.
+    const preview = takeTheHit && takeTheHit.hpBefore !== null ? { ...takeTheHit, headline: `HP ${takeTheHit.hpBefore}` } : takeTheHit;
+    buttons.push({ id: "decline", label, tone: lead(Boolean(selectedUse)), className: takeTheHit ? "has-preview" : undefined, preview, run: () => choose("pass") });
   }
   if (selected) buttons.push({ id: "cancel", label: "×", tone: "cancel", ariaLabel: `Put ${selected.name} back in your hand`, title: "Put it back (Esc)", run: deselect });
   return buttons;
 }
 
+export type MatExtras = { answers: MatExtra[]; exhausts: MatExtra[]; scene: MatExtra[]; combos: MatExtra[]; offers: MatExtra[] };
+
 /** What can act now besides your hand: an Equipment answer to the open window, an Exhaust on your own turn, the
- * current Location's action, or a known Learned Combo the meter can pay for (Second Printing). */
-export function dockExtras({ game, legal, handChoice, act, choose, findCard }: Pick<DockState, "game" | "legal" | "handChoice" | "act" | "choose" | "findCard">): { answers: MatExtra[]; exhausts: MatExtra[]; scene: MatExtra[]; combos: MatExtra[] } {
+ * current Location's action, a known Learned Combo the meter can pay for, or a quiet Breakthrough offer waiting to be
+ * opened (Second Printing). */
+export function dockExtras({ game, legal, handChoice, act, choose, findCard, openOffer }: Pick<DockState, "game" | "legal" | "handChoice" | "act" | "choose" | "findCard" | "openOffer">): MatExtras {
   // An Equipment's activation, or a Learned Combo that makes the Reversal: answers the hand cannot show.
   const answers = windowAnswers(game, handChoice).map((answer) => ({ ...answer, run: () => choose(answer.id) }));
   const exhausts = legal.filter((action) => action.type === "activate-equipment").map((action) => { const item = findCard(action.cardId!); return { id: action.cardId!, kicker: "Exhaust", label: item?.name ?? "Equipment", title: item?.rulesText ?? undefined, run: () => act(action) }; });
@@ -224,7 +259,14 @@ export function dockExtras({ game, legal, handChoice, act, choose, findCard }: P
     const cost = num((combo as MatCard | null)?.stats?.Momentum);
     return { id: action.cardId!, kicker: `Use Combo · ${cost} Momentum`, label: combo?.name ?? "Learned Combo", title: combo?.rulesText ?? undefined, run: () => act(action) };
   });
-  return { answers, exhausts, scene, combos };
+  const offer = openOffer ? standingOfferSheet(game, legal)?.offers[0] : undefined;
+  const offers = offer && openOffer ? [{ id: offer.instanceId!, kicker: "Breakthrough!", label: offer.name, title: offer.rulesText ?? undefined, run: openOffer }] : [];
+  return { answers, exhausts, scene, combos, offers };
+}
+
+/** A quiet Breakthrough offer: opens its sheet (learn it, decline it, or leave it for later). */
+export function OfferChip({ chip }: { chip: MatExtra }) {
+  return <button type="button" className="is-offer" onClick={chip.run} title={chip.title} aria-haspopup="dialog" aria-label={`Breakthrough offer: ${chip.label}. Open to learn it or decline it.`}><span>{chip.kicker}</span><b>{chip.label}</b></button>;
 }
 
 /**
@@ -243,10 +285,16 @@ export function MomentumMeter({ game, seat, compact = false }: { game: EngineGam
   </p>;
 }
 
+/**
+ * A card's hooks for a spotlight tour (docs/spotlight-tutorial-plan.md §3.2): the control's role, its catalog card and
+ * its kind, so a tour file can light "the hand card Basic Shin Kick" or "any Attack in hand". Presentation only.
+ */
+export const tourCard = (role: string, card: EngineCard) => ({ "data-tour": role, "data-tour-card": card.catalogId, "data-tour-kind": cardKind(card) });
+
 /** A dock button; `prefix` names its classes (`qd-pill-primary` on the table, `pm-dock-primary` on the phone). */
 export function DockButton({ button, prefix }: { button: MatButton; prefix: string }) {
   const { preview } = button;
-  return <button type="button" className={`${prefix}-${button.tone}${button.className ? ` ${button.className}` : ""}`} onClick={button.run} aria-label={button.ariaLabel} title={button.title}>
+  return <button type="button" className={`${prefix}-${button.tone}${button.className ? ` ${button.className}` : ""}`} data-tour={`dock-${button.id}`} onClick={button.run} aria-label={button.ariaLabel} title={button.title}>
     {button.label}
     {preview && <small className={previewClass(preview)}><i aria-hidden="true">{PREVIEW_ICON[preview.tone]}</i>{preview.headline}{preview.hpAfter !== null ? ` → HP ${preview.hpAfter}` : ""}</small>}
   </button>;
@@ -254,7 +302,7 @@ export function DockButton({ button, prefix }: { button: MatButton; prefix: stri
 
 export type VfxKind = "attack" | "hit" | "block" | "ko" | "certified" | "promotion";
 export type Vfx = { id: number; /** How long the moment holds on screen. */ ms?: number; accent?: string; human?: VfxKind; computer?: VfxKind; screen?: "impact" | "scene"; cue: string; cueScale?: number; tone: "attack" | "damage" | "block" | "certified" | "promotion" | "summary"; announcement: string; promotion?: { side: "human" | "computer"; belt: string; previous: string }; impact?: Impact };
-export type DeskView = "market" | "combo" | "belt";
+export type { DeskView } from "./mat-view.ts";
 
 /** The HP bar's chip trail: after a Hit the lost chunk shows in cream, then drains away; a heal flashes the bar. */
 export function useHpTrail(percent: number) {
@@ -273,11 +321,14 @@ export function useHpTrail(percent: number) {
 /** A Second Printing card: drawn as its digital face (its art file is the illustration alone, not a printed card). */
 export const isDigitalCard = (card: EngineCard) => (card as { edition?: string }).edition === "second-printing" && Boolean((card as { designType?: string }).designType);
 
-/** A card as the mat shows it: the digital face for Second Printing, the printed card image for the First Printing. */
-export function CardPicture({ card, lazy = true }: { card: EngineCard; lazy?: boolean }) {
-  if (isDigitalCard(card)) return <CardFace card={card as unknown as FaceCard} size="sm" stampKey={`SP:${card.catalogId}`} />;
+/**
+ * A card as the mat shows it: the digital face for Second Printing, the printed card image for the First Printing.
+ * `price` shows the buy price (a Market, the inspector); `state` says whether a hand card can be played now, and why not.
+ */
+export function CardPicture({ card, lazy = true, price = false, state }: { card: EngineCard; lazy?: boolean; price?: boolean; state?: PlayState }) {
+  if (isDigitalCard(card)) return <CardFace card={card as unknown as FaceCard} size="sm" stampKey={`SP:${card.catalogId}`} price={price} state={state} />;
   // A forged card (the Card Forge's test bench) wears the same face it has in the Forge.
-  if ((card as { custom?: boolean }).custom) return <CardFace card={faceOfDealt(card as never) as unknown as FaceCard} size="sm" />;
+  if ((card as { custom?: boolean }).custom) return <CardFace card={faceOfDealt(card as never) as unknown as FaceCard} size="sm" price={price} state={state} />;
   const art = artistUrl(card as MatCard);
   return art ? <img src={art} alt="" loading={lazy ? "lazy" : undefined} decoding="async" draggable={false} /> : <NativeCardArt card={card as MatCard} />;
 }

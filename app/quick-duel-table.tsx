@@ -1,10 +1,11 @@
 // Quick Duel on the canonical engine. The engine owns every rule; this component renders its
 // state with the Paper-Fu mat, offers the human seat its legal actions and choices, and lets the
 // computer seat play through EngineSession. No rules live here.
+import { carriedUpgrades } from "./workshop-table";
 import { PagerSteps, usePager } from "./page-tabs";
 import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
-import { eventQuickReturn, eventReturn, eventReturnHash, type EventReturn } from "./match-events";
+import { eventLabel, eventQuickReturn, eventReturn, eventReturnHash, type EventReturn } from "./match-events";
 import { storyModeStatus } from "./story-mode-status";
 import { artistUrl, facingProps, fighterIllustrationUrl, hasLocationBackdrop, locationBackdropUrl, locationTheme, presentationSlug } from "./card-art";
 import { cardMotionDisabled } from "./card-motion";
@@ -12,8 +13,8 @@ import { SceneReveal } from "./scene-reveal";
 import { useCardMotion } from "./use-card-motion";
 import type { EngineCard } from "./clash-engine.ts";
 import { sessionCardName, tableCardName, type CardNameSource } from "./session-card-name.ts";
-import { EngineSession, newSeed, type SessionMode, type SessionSetup, type TableOptions, type EngineAction, type EngineGame, type EnginePending, type EngineSeat, type SavedSession } from "./engine-session.ts";
-import { choicePrompt, choiceTitle, comboLimit, fightLog, findInstance, knownCombos, incomingAttack, latestExchange, livePreviews, matPhase, reasonLabel, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
+import { EngineSession, type TableOptions, type EngineAction, type EngineGame, type EnginePending, type EngineSeat, type SavedSession } from "./engine-session.ts";
+import { ascendStations, choicePrompt, choiceTitle, comboLimit, draftSheet, offersCombosAtAscend, standingOfferSheet, fightLog, fightLogEntries, findInstance, knownCombos, incomingAttack, latestExchange, livePreviews, matPhase, reasonLabel, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import { PayrollDialog, PayrollSlip } from "./career-payroll";
 import { LoadoutPanel } from "./loadout-panel";
@@ -26,39 +27,55 @@ import { comboRequirementText } from "./combo-engine.ts";
 import { beltRequirements, beltRoad, promotionThisTurn, stripeStatus, type BeltRequirements, type BeltStop, type StripeStatus } from "./belt-progress.ts";
 import { arenaCardDecor, arenaMomentsFor, type ArenaSeatState } from "./arena-card-fx";
 import { foleyCuesFor } from "./foley-cues";
-import type { FriendMeta } from "./friend-duel";
+import { newMatSession, type MatLaunch } from "./mat-session.ts";
 import { FaceOff } from "./face-off";
 import { KoComic, koStory } from "./ko-comic";
-import { recordPersonnel } from "./personnel";
 import { banterMode, deliveryNote, useMatchCue, usePostMatchBanter } from "./banter-runtime";
 import { titleName, useEquipped } from "./cosmetics";
 import { careerStore, economy } from "./career";
 import { matchIdFor } from "./career";
-import { orientationFacts } from "./orientation";
 import { commentaryFor, type CommentaryLine } from "./commentary";
 import { CommentaryDesk, CommentaryTranscript } from "./commentary-desk";
 import { IncidentReportPanel } from "./incident-report-ui";
 import { SenseiReviewPanel } from "./sensei-review-ui";
 import { commentaryEnabled } from "./local-toggle";
-import { OrientationCoach, useOrientation } from "./orientation-coach";
+import { matTourFacts } from "./tour/mat-tour-facts.ts";
+import { useTour } from "./tour/use-tour.ts";
+import { SpotlightTour } from "./tour/spotlight-overlay";
+import { FIRST_MATCH_TOUR } from "./tour/tours.ts";
+import { skipOrientation } from "./orientation-launch.ts";
 import { EventVerdict } from "./match-verdicts";
-import { ENGINE_DUEL_STORAGE_KEY } from "./launch-queue";
+import { DUEL_SAVE_KEY, finishSavedDuel, markUnattended } from "./auto-runner";
+import { browserDeps, fileFinishedMatch, type FiledMatch } from "./match-filing";
+import { recordForgeMatch } from "./forge-ledger-record";
+import { finishedFacts, reelable } from "./auto-finished";
+import { AutoReelLayer, MeritSplitLine } from "./auto-finished-card";
+import { payrollSplitWords } from "./merit-split";
+import { navigate } from "./routing";
 import { EventContextStrip } from "./event-context-strip";
-import { finishedBoutOf, noteFinishedBout } from "./finished-bouts";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
 import { BossTelegraphStrip } from "./boss-telegraph";
-import { CardPicture, isDigitalCard, DockButton, MomentumMeter, num, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
+import { CardPicture, isDigitalCard, DockButton, tourCard, MomentumMeter, OfferChip, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, healthTierWord, hpValueText, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
 import { PhoneDesk, PhoneMat, usePhoneMat, type PhoneDeskProps, type PhoneMatProps } from "./phone-mat";
 import { brokenItems, buyLabel, durabilityOn, wearPrice, wearTableOf } from "./durability";
 import { DurabilityStamp, useWearTable, WearGlyph, WearTableContext } from "./durability-parts";
 import { carePackageCardWords, carePackageOf, carePackageOn } from "./care-package";
 import { CarePackageMark, CarePackageNote, CarePackageReveal, CarePackageStamp } from "./care-package-parts";
+import { RefinedMark, refinedCardWords } from "./refined-mark";
+import { hasDigitalFace, liftedWhy, playStateOf, useBadgedFace, useHandCardSpeech } from "./phone-hand-card";
+import { handWhy, type WhyReason } from "./why-chip.ts";
 import { usePaperToast } from "./paper-toast-context";
+import { AutoButton, AutoFinishedCard, AutoLogLines, AutoSeatLayer, AutoTakeOverBar, LeaveMatSheet, useAutoSeat } from "./auto-battle-ui";
+import { AUTO_WORDS, autoFightLog, autoStyleOf, beatAtSpeed } from "./auto-battle-controls.ts";
 import "./quick-duel-hand.css";
 import "./hp-bar.css";
 import "./ffa-ring.css";
 import "./choice-dialog.css";
+import { ComboOfferSheet } from "./combo-offer-sheet";
+import { comboOffersOpenAtOnce } from "./local-toggle";
 import "./tablet-mat.css";
+import { saveStorage } from "./save-store.ts";
+import { FightLogDialog } from "./fight-log-dialog";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
 
@@ -92,46 +109,113 @@ type TableProps = {
   briefing?: ReactNode;
   /** Answers a decision for a human seat that is not here (a postcard friend's standing orders), or null to wait. */
   autoChoice?: (game: EngineGame, pending: EnginePending) => string | null;
+  /** Take over from the start (docs/auto-battle-plan.md §3.5): the host mounts the same match from the first bell. */
+  onRestartBout?: () => void;
+  /** Auto has the seat and the page was hidden (true) or shown again (false): the host marks the save unattended. */
+  onUnattended?: (unattended: boolean) => void;
+  /**
+   * Leave the mat with the match still on (docs/auto-battle-plan.md §1): hand it to Auto and go, or keep it for later.
+   * A host that keeps a save passes both, and "Leave the mat" asks first; without them it abandons the match as before.
+   */
+  onHandOff?: () => void;
+  onKeep?: () => void;
+  /** The match was finished on Auto while its player was away, before this mat opened: the card waits over the arena. */
+  finishedAway?: boolean;
+  /** The bout was just started over (Take over from the start): focus goes to the mat's heading after the face-off. */
+  restarted?: boolean;
 };
 
-export { ENGINE_DUEL_STORAGE_KEY };
+/** The mat's filing deps: the browser's stores, with the Forge ledger (already loaded here) recorded at once for the receipt. */
+const matFilingDeps = () => browserDeps({ recordForge: (session) => recordForgeMatch(session) });
+
+export const ENGINE_DUEL_STORAGE_KEY = DUEL_SAVE_KEY;
 /** A launch can fix the seed, table and difficulty (the Daily Bout, puzzles, Case Files); otherwise the player's settings apply. */
-export type QuickDuelStart = { mode?: SessionMode; fighterId: string; opponentId: string; team?: string[]; opponentTeam?: string[]; seed?: number; table?: TableOptions; difficulty?: string; event?: SessionSetup["event"]; restore?: SavedSession; viewSeat?: number; friends?: FriendMeta; bossProfiles?: string[]; bossStages?: SessionSetup["bossStages"]; encounters?: SessionSetup["encounters"]; position?: SessionSetup["position"]; opponents?: string[]; characterCards?: SessionSetup["characterCards"] } | "resume";
+export type QuickDuelStart = MatLaunch | "resume";
+
 export type QuickDuelMatProps = Omit<TableProps, "session" | "sessionKey" | "onSave"> & { start: QuickDuelStart; startKey: number; rulesVersion: string; table: TableOptions; difficulty: string };
 
 function readSaved(): SavedSession | null {
-  try { return JSON.parse(window.localStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ?? "null") as SavedSession | null; } catch { return null; }
+  try { return JSON.parse(saveStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ?? "null") as SavedSession | null; } catch { return null; }
 }
 
 function clearSaved() {
-  try { window.localStorage.removeItem(ENGINE_DUEL_STORAGE_KEY); } catch { /* storage blocked: nothing was saved */ }
+  try { saveStorage.removeItem(ENGINE_DUEL_STORAGE_KEY); } catch { /* storage blocked: nothing was saved */ }
+}
+
+/**
+ * The session a mat opens with: a launch's new match, a finished save to show its result ("See the result" on the
+ * card), or the saved duel. A save left to Auto (unattended) is not resumed: the table plays it to its end at once and
+ * opens on the "Your fighter finished the bout" card (docs/auto-battle-plan.md §3.7). Pure, so it may run twice.
+ */
+function openingSession(start: QuickDuelStart, options: { rulesVersion: string; table: TableOptions; difficulty: string }): { session: EngineSession | null; finishedAway: boolean } {
+  if (start !== "resume") return { session: start.restore ? EngineSession.restore(start.restore) : newMatSession(start, { ...options, player: careerStore.get().state?.profileId ?? "" }), finishedAway: false };
+  const saved = readSaved();
+  if (!saved || saved.setup.rulesVersion !== options.rulesVersion) return { session: null, finishedAway: false };
+  const session = EngineSession.restore(saved);
+  return { session, finishedAway: Boolean(saved.unattended && session?.allOnAuto()) };
 }
 
 /** Starts (or resumes) a Quick Duel session and keeps its save up to date. */
 export default function QuickDuelMat({ start, startKey, rulesVersion, table, difficulty, onExit, ...props }: QuickDuelMatProps) {
-  const [session] = useState<EngineSession | null>(() => {
-    if (start === "resume") {
-      const saved = readSaved();
-      return saved && saved.setup.rulesVersion === rulesVersion ? EngineSession.restore(saved) : null;
-    }
-    const mode = start.mode ?? "quick-duel";
-    const rosters = mode === "tag-team" ? [start.team!, start.opponentTeam!] : mode === "dojo-drama" ? [start.team!] : undefined;
-    return new EngineSession({ mode, seed: start.seed ?? newSeed(), fighters: rosters ? rosters.map((roster) => roster[0]) : mode === "standard-clash" && start.opponents?.length ? [start.fighterId, ...start.opponents] : [start.fighterId, start.opponentId], ...(rosters ? { rosters } : {}), humanSeats: [0], rulesVersion, table: start.table ?? table, difficulty: start.difficulty ?? difficulty, ...(start.event ? { event: start.event } : {}), ...(start.bossProfiles ? { bossProfiles: start.bossProfiles } : {}), ...(start.bossStages ? { bossStages: start.bossStages } : {}), ...(start.encounters ? { encounters: start.encounters } : {}), ...(start.position ? { position: start.position } : {}), ...(start.characterCards ? { characterCards: start.characterCards } : {}) });
-  });
-  const save = (current: EngineSession) => {
-    try {
-      if (current.over) window.localStorage.removeItem(ENGINE_DUEL_STORAGE_KEY);
-      else window.localStorage.setItem(ENGINE_DUEL_STORAGE_KEY, JSON.stringify(current.save()));
-    } catch { /* storage full or blocked: the duel continues unsaved */ }
-  };
+  // Take over from the start swaps in the same match from the first bell; the table remounts with it.
+  const [restarts, setRestarts] = useState(0);
+  const unattended = useRef(false);
+  const toast = usePaperToast();
+  const [opening] = useState(() => openingSession(start, { rulesVersion, table, difficulty }));
+  const [session, setSession] = useState<EngineSession | null>(opening.session);
+  const live = useRef(session);
+  live.current = session;
+  // Leaving by "Keep it for later" or "Abandon" decides the match's fate; any other way out with Auto on hands it over.
+  const decided = useRef(false);
   useEffect(() => {
     if (!session) { clearSaved(); onExit(); return; }
     // A new duel is saved before its first move, so a reload during the face-off resumes it (a launched special
     // match, such as a Story Mode bout, would otherwise be lost: its launch request is taken on arrival).
     if (start !== "resume") save(session);
-  }, [session]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Leaving the mat with Auto holding the seat (another page, the Index): Auto finishes the bout and files it, and the
+  // card waits on the page you went to (§3.7). Checked a moment after unmount, so a development remount is not a leave.
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      window.setTimeout(() => { if (!mounted.current && !decided.current) handOffIfOnAuto(live.current); }, 0);
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   if (!session) return null;
-  return <QuickDuelTable {...props} session={session} sessionKey={startKey} onSave={save} onExit={() => { clearSaved(); onExit(); }} />;
+  const save = (current: EngineSession) => {
+    try {
+      if (current.over) saveStorage.removeItem(ENGINE_DUEL_STORAGE_KEY);
+      else saveStorage.setItem(ENGINE_DUEL_STORAGE_KEY, JSON.stringify(unattended.current ? markUnattended(current.save()) : current.save()));
+    } catch { /* storage full or blocked: the duel continues unsaved */ }
+  };
+  /** Auto holds every seat its person owns: mark the save unattended, then finish and file it now. */
+  function handOffIfOnAuto(current: EngineSession | null) {
+    if (!current || current.over || !current.allOnAuto()) return;
+    unattended.current = true;
+    save(current);
+    finishSavedDuel(undefined, (finished) => fileFinishedMatch(finished, matFilingDeps()), { rulesVersion });
+  }
+  const restartBout = () => {
+    const next = session.restart();
+    unattended.current = false;
+    save(next);
+    setSession(next);
+    setRestarts((count) => count + 1);
+    toast({ kind: "note", eyebrow: "Take over", title: AUTO_WORDS.restarted, message: "Same fighters, same shuffle, same Market. You have the seat.", duration: 3600 });
+  };
+  const markUnattendedNow = (flag: boolean) => { unattended.current = flag; save(session); };
+  const leave = (fate: "hand-off" | "keep" | "abandon") => {
+    decided.current = true;
+    if (fate === "hand-off") { handOffIfOnAuto(session); onExit(); return; }
+    if (fate === "keep") { save(session); navigate({ page: "home" }); return; }
+    clearSaved();
+    onExit();
+  };
+  return <QuickDuelTable {...props} key={restarts} session={session} sessionKey={startKey + restarts} onSave={save} onExit={() => leave("abandon")}
+    onRestartBout={restartBout} onUnattended={markUnattendedNow} onHandOff={() => leave("hand-off")} onKeep={() => leave("keep")}
+    finishedAway={restarts === 0 && opening.finishedAway} restarted={restarts > 0} />;
 }
 
 /** How long the mat holds a promotion (the BELT UP! moment) before the Ascend desk returns. */
@@ -143,8 +227,11 @@ const IMPACT_WORDS = [
   { min: 1, scale: 1, words: ["BONK!", "BOP!", "TAP!"] },
 ];
 
+/** The mat's heading for screen readers (focus lands here after a bout is started over). */
+const matHeading = (kind: string | undefined, round: number) => `${eventLabel(kind) ?? "Quick Duel"} mat, round ${round}`;
+
 /** The engine-driven game mat. Exported for the experimental status-effects feature, which hosts it with the arena rule variant. */
-export function QuickDuelTable({ session, sessionKey, agentName, guided, motion, onSave, onExit, onRematch, seatOverlay, seatDecor: hostDecor, nudge, sprites, viewSeat = 0, opponentTitle, friendly, autoChoice, resultless, briefing: hostBriefing }: TableProps) {
+export function QuickDuelTable({ session, sessionKey, agentName, guided, motion, onSave, onExit, onRematch, seatOverlay, seatDecor: hostDecor, nudge, sprites, viewSeat = 0, opponentTitle, friendly, autoChoice, resultless, briefing: hostBriefing, onRestartBout, onUnattended, onHandOff, onKeep, finishedAway, restarted }: TableProps) {
   // A mode's run context (a Story Mode run strip) rides on the match's event, so it survives a reload mid-bout.
   const eventContext = session.setup.event?.context;
   const briefing = hostBriefing ?? (eventContext ? <EventContextStrip context={eventContext} /> : undefined);
@@ -170,11 +257,21 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const [deskView, setDeskView] = useState<DeskView | null>(null);
   const [inspected, setInspected] = useState<MatCard | null>(null);
   const [logOpen, setLogOpen] = useState(false);
+  const moreMenu = useRef<HTMLDetailsElement>(null);
+  /** Picking from "More" folds the menu away (left open, it covers Market and Leave the mat) and leaves focus on "More",
+   * so a dialog opened from it hands focus back there. */
+  const fromMoreMenu = (run: () => void) => () => {
+    const menu = moreMenu.current;
+    if (menu) { menu.open = false; menu.querySelector("summary")?.focus({ preventScroll: true }); }
+    run();
+  };
   // A quick-return match (a Story Mode v2 bout) leads straight back: the payroll and the K.O. comic wait behind buttons.
   const quickReturn = eventQuickReturn(session.setup.event?.kind);
   const [payrollOpen, setPayrollOpen] = useState(!quickReturn);
   const [loadoutSeat, setLoadoutSeat] = useState<number | null>(null);
   const [equipChoices, setEquipChoices] = useState<EngineAction[] | null>(null);
+  // A quiet Breakthrough offer's sheet, opened from its chip (or at once, for a player who asked for that in Settings).
+  const [offerOpen, setOfferOpen] = useState(false);
   const [vfx, setVfx] = useState<Vfx | null>(null);
   const [sceneReveal, setSceneReveal] = useState<{ key: number; card: MatCard; previous: string | null; opening: boolean } | null>(null);
   const shellRef = useRef<HTMLElement>(null);
@@ -199,7 +296,10 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const [comicDone, setComicDone] = useState(quickReturn);
   // The match's last moment (the K.O. hit) plays out on the mat before the comic, result and payroll take over.
   const [lastBeatDone, setLastBeatDone] = useState(false);
-  const settled = game.winner !== null && lastBeatDone;
+  const [awayCard, setAwayCard] = useState(Boolean(finishedAway));
+  const [watching, setWatching] = useState<SavedSession | null>(null);
+  const [leaveOpen, setLeaveOpen] = useState(false);
+  const settled = game.winner !== null && lastBeatDone && !awayCard;
   const comicOpen = Boolean(story) && settled && !comicDone && !resultless;
   // Story chapters skip the face-off: their own scenes already introduced the fight (campaign scripts take precedence).
   const [facingOff, setFacingOff] = useState(() => game.players.length === 2 && session.decisions.length === 0 && game.round === 1 && game.winner === null && session.setup.event?.kind !== "story");
@@ -210,17 +310,14 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const cue = useMatchCue({ matchId: matchIdFor(session.setup), mode: banterMode(session.setup.event), game, paused: facingOff || game.winner !== null || Boolean(session.setup.position) });
   // The finished match as setup + decisions, taken once, for the Incident Report and the replay archive.
   const finished = useMemo(() => game.winner !== null ? session.save() : null, [game.winner !== null]); // eslint-disable-line react-hooks/exhaustive-deps
-  // A special match's result is noted the moment it ends (app/finished-bouts.ts). The duel's save is cleared at that
-  // same moment, so a reload or a closed tab during the K.O. beat or comic, before the result panel opens, would
-  // otherwise lose a won bout: the player lands on Play and the Story Mode board waits on the same bout.
+  // The match is filed the moment it ends (app/match-filing.ts), not when its payroll opens: the career receipt with its
+  // Auto split, the Forge ledger, the noted bout a mode's home files (Story Mode), Personnel, the Daily Bout score and
+  // the special match's own filing. The duel's save is cleared at that same moment, so a reload or a closed tab during
+  // the K.O. beat or comic loses nothing. The verdicts and the payroll show what was filed. Friendlies file nothing.
+  const [filed, setFiled] = useState<FiledMatch | null>(null);
   useEffect(() => {
-    const bout = finished ? finishedBoutOf(session.setup.event, game, HUMAN) : null;
-    if (bout) noteFinishedBout(bout);
-  }, [finished]); // eslint-disable-line react-hooks/exhaustive-deps
-  // Personnel Files: every finished match against the computer is filed under the fighter you played.
-  useEffect(() => {
-    if (!finished || friendly || session.setup.position || session.setup.humanSeats.length !== 1) return;
-    recordPersonnel({ id: `${matchIdFor(session.setup)}:${finished.decisions.length}`, saved: finished, events: game.events, winner: game.winner, rounds: game.round, seat: HUMAN, at: new Date().toISOString() });
+    if (!finished || friendly) return;
+    setFiled(fileFinishedMatch(session, matFilingDeps(), { pays: !resultless }));
   }, [finished]); // eslint-disable-line react-hooks/exhaustive-deps
   const commentaryOn = commentaryEnabled.use();
   const [commentary, setCommentary] = useState<CommentaryLine[]>([]);
@@ -230,10 +327,12 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const belts = game.definition.progression.belts;
   const over = game.winner !== null;
   const phase = matPhase(game, HUMAN);
-  const pending = game.pendingChoice?.playerId === HUMAN ? game.pendingChoice : null;
+  // While Auto plays the seat (app/auto-battle-ui.tsx), nothing on the mat is the player's to answer or play.
+  const autoOn = Boolean(autoStyleOf(session, HUMAN));
+  const pending = !autoOn && game.pendingChoice?.playerId === HUMAN ? game.pendingChoice : null;
   const handChoice = pending && ["defense", "reaction", "reversal"].includes(pending.kind) ? pending : null;
   const dialogChoice = pending && !handChoice ? pending : null;
-  const legal = session.legalFor(HUMAN);
+  const legal = autoOn ? [] : session.legalFor(HUMAN);
   const pass = legal.find((action) => action.type === "pass");
   const selected = selectedId ? human.hand.find((card) => card.instanceId === selectedId) ?? null : null;
   const exchange = useMemo(() => latestExchange(game), [tick]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -241,21 +340,51 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const incoming = incomingAttack(game, HUMAN);
 
   const afterMove = () => { onSave(session); rerender(); };
+  const auto = useAutoSeat({
+    session, seat: HUMAN, tick, paused: facingOff || packOpen || Boolean(sceneReveal), still: reducedMotion, player: careerStore.get().state?.profileId ?? "",
+    beatLeft: () => beatUntil.current - performance.now(), gap: reducedMotion ? 0 : BEAT_GAP_MS, afterMove, root: shellRef,
+    restart: friendly ? undefined : onRestartBout, onUnattended, onHandOff, finishedAway,
+    replay: () => EngineSession.restore({ ...session.save(), decisions: [] }),
+  });
+  useEffect(() => { if (auto.finished) setAwayCard(true); }, [auto.finished]);
+  // A save left to Auto opens here finished: Auto plays it to its end at once and the card waits (§3.7).
+  useEffect(() => {
+    if (!finishedAway || session.over) return;
+    try { session.runToEnd(); } catch { /* an engine fault: the bout stays open on Auto, and the player can take over */ }
+    afterMove();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Take over from the start: once the first bell's face-off is over, focus goes to the mat's heading (§3.11).
+  // The opening scene's reveal hands focus back to its chip when it closes, so the heading waits for it too.
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const headingFocused = useRef(false);
+  useEffect(() => {
+    if (!restarted || headingFocused.current || facingOff || packOpen || sceneReveal) return;
+    const timer = window.setTimeout(() => { headingFocused.current = true; headingRef.current?.focus(); }, 120);
+    return () => window.clearTimeout(timer);
+  }, [restarted, facingOff, packOpen, sceneReveal]);
+  /** "Leave the mat": with the match still on and a save to keep, ask first (hand it to Auto, keep it, abandon). */
+  const requestLeave = () => { if (onKeep && !over) setLeaveOpen(true); else onExit(); };
+  useEffect(() => { if (autoOn) setSelectedId(null); }, [autoOn]);
   const act = (action: EngineAction) => { if (session.act(crowd && action.type === "play-attack" ? { ...action, targetId: COMPUTER } : action)) { setSelectedId(null); afterMove(); } };
   // A promotion is a moment: the desk steps aside so the mat's promotion (and the fighter's Belt Up pose) is seen,
   // then the desk returns to the step you promoted from, where a receipt shows what the new Belt gave you, so the
-  // rest of Ascend (and any Focus the Belt granted) is still spent without starting the review over.
+  // rest of Ascend (and any Focus the Belt granted) is still spent without starting the review over. A question the
+  // promotion asked (its Combo draft sheet) is answered first: the desk waits behind it, so only one sheet is ever open.
   const ceremony = useRef<number | undefined>(undefined);
+  const deskAfterChoice = useRef<DeskView | null>(null);
   useEffect(() => () => window.clearTimeout(ceremony.current), []);
+  const returnToDesk = (view: DeskView) => {
+    if (session.game.phase !== "Ascend" || session.game.activePlayer !== HUMAN || session.game.winner !== null) return;
+    if (session.game.pendingChoice?.playerId === HUMAN) { deskAfterChoice.current = view; return; }
+    setDeskView((current) => current ?? view);
+  };
   const deskAct = (action: EngineAction) => {
     const returnTo = deskView ?? "belt";
     act(action);
     if (action.type !== "promote") return;
     setDeskView(null);
     window.clearTimeout(ceremony.current);
-    ceremony.current = window.setTimeout(() => {
-      if (session.game.phase === "Ascend" && session.game.activePlayer === HUMAN && session.game.winner === null) setDeskView((current) => current ?? returnTo);
-    }, reducedMotion ? 400 : PROMOTION_CEREMONY_MS);
+    ceremony.current = window.setTimeout(() => returnToDesk(returnTo), reducedMotion ? 400 : PROMOTION_CEREMONY_MS);
   };
   const choose = (optionId: string) => { if (session.choose(optionId)) { setSelectedId(null); afterMove(); } };
 
@@ -265,13 +394,31 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     if (hide && !pending) act(hide);
   }, [tick]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // The desk a promotion stepped away from comes back once its draft sheet is answered.
+  useEffect(() => {
+    const view = deskAfterChoice.current;
+    if (pending || !view) return;
+    deskAfterChoice.current = null;
+    returnToDesk(view);
+  }, [pending]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A new Breakthrough offer stays a quiet chip unless the player asked (Settings) to see Combo offers at once.
+  const offerOpenAtOnce = comboOffersOpenAtOnce.use();
+  const shownOffer = useRef<string | null>(null);
+  const standingOfferId = standingOfferSheet(game, legal)?.offers[0]?.instanceId ?? null;
+  useEffect(() => {
+    if (!standingOfferId || shownOffer.current === standingOfferId) return;
+    shownOffer.current = standingOfferId;
+    if (offerOpenAtOnce) setOfferOpen(true);
+  }, [standingOfferId]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // The Ascend desk opens on its own when the player's Ascend begins.
   useEffect(() => {
     // Open on the Belt step when a promotion is already available, otherwise on the Market.
     // Always open on the Market (step 1): a ready promotion shows as a banner there, so shopping is never skipped.
-    if (phase === "player-ascend" && game.phase === "Ascend") setDeskView((current) => current ?? "market");
-    if (phase !== "player-ascend") setDeskView(null);
-  }, [phase, game.phase]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (phase === "player-ascend" && game.phase === "Ascend" && !autoOn) setDeskView((current) => current ?? "market");
+    if (phase !== "player-ascend" || autoOn) setDeskView(null);
+  }, [phase, game.phase, autoOn]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Combat, promotion and scene-change effects, read from the engine's event log.
   useEffect(() => {
@@ -288,7 +435,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     const next = vfxFor(fresh, game, belts, HUMAN);
     if (!next) return;
     const id = ++vfxSerial.current;
-    const ms = Math.max(beatLength({ kinds: [next.human, next.computer], damage: next.impact?.damage, cue: true }, reducedMotion), next.promotion && !reducedMotion ? PROMOTION_CEREMONY_MS : 0);
+    const full = Math.max(beatLength({ kinds: [next.human, next.computer], damage: next.impact?.damage, cue: true }, reducedMotion), next.promotion && !reducedMotion ? PROMOTION_CEREMONY_MS : 0);
+    // At 2x and 4x the beats Auto watches play faster too (docs/auto-battle-plan.md §3.6).
+    const ms = autoOn ? beatAtSpeed(full, auto.speed) : full;
     beatUntil.current = performance.now() + ms;
     setVfx({ id, ms, ...next });
     // The clear-up timer outlives later ticks: a move that brings no new effect must not leave this one up for good.
@@ -313,11 +462,14 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
       const timer = window.setTimeout(() => { session.choose(standing); afterMove(); }, wait);
       return () => window.clearTimeout(timer);
     }
-    if (over || facingOff || packOpen || session.humanToAct()) return;
+    // While Auto holds the seat it paces both seats itself (useAutoSeat).
+    if (over || facingOff || packOpen || autoOn || session.humanToAct()) return;
     const timer = window.setTimeout(() => { session.stepBots(); afterMove(); }, wait);
     return () => window.clearTimeout(timer);
-  }, [tick, over, facingOff, packOpen]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [tick, over, facingOff, packOpen, autoOn]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // The fight log with Auto's plays marked, once the seat has changed hands.
+  const autoLog = useMemo(() => logOpen && auto.switches.length ? autoFightLog(fightLogEntries(game, HUMAN), auto.switches, HUMAN) : null, [logOpen, tick, auto.switches, HUMAN]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The opening Location and every scene change take the stage once.
   useEffect(() => {
@@ -325,6 +477,8 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     if (!location || over || seenLocation.current === location.catalogId) return;
     const previous = seenLocation.current;
     seenLocation.current = location.catalogId;
+    // While Auto plays, a scene change is not a stop: the scene chip and the fight log carry it.
+    if (autoOn) return;
     setSceneReveal({ key: Date.now(), card: location, previous: previous ? tableCardName(game as unknown as CardNameSource, previous) : null, opening: previous === null });
   }, [tick, over]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -380,7 +534,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   };
   useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
   const toggleHand = () => { if (handRaised) setSelectedId(null); setHandOpen(!handRaised); };
-  const modalOpen = Boolean(deskView || dialogChoice || equipChoices || inspected || logOpen);
+  const offerSheet = standingOfferSheet(game, legal);
+  const offerSheetOpen = offerOpen && offerSheet !== null;
+  const modalOpen = Boolean(deskView || dialogChoice || equipChoices || inspected || logOpen || leaveOpen || offerSheetOpen);
   useEffect(() => {
     if (modalOpen || (!selectedId && !handOpen)) return;
     const onKey = (event: KeyboardEvent) => {
@@ -392,13 +548,21 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     return () => window.removeEventListener("keydown", onKey);
   }, [modalOpen, selectedId, handOpen]);
 
-  // Orientation Day: the Officer's lesson for this moment, read from the table (app/orientation.ts).
-  const orienting = session.setup.event?.kind === "orientation";
-  const orientation = useOrientation(orienting ? orientationFacts({ phase, round: game.round, over, legal, pendingKind: pending?.kind ?? null, human, canPromote: phase === "player-ascend" && game.canPromote(human), promotions: game.events.filter((event) => event.type === "promotion" && event.player === HUMAN).length }) : null);
-  const lesson = orientation.lesson;
+  // Orientation Day: the first-match spotlight tour (app/tour) on the real match. It only points and waits; skipping it
+  // files Orientation Day like "I know the drill", and the match carries on. Never at a table another person shares.
+  const orienting = session.setup.event?.kind === "orientation" && !friendly && session.setup.humanSeats.length === 1;
+  const tour = useTour({
+    tour: FIRST_MATCH_TOUR, active: orienting, done: over,
+    facts: orienting ? matTourFacts(game, HUMAN, { standingCardId: selectedId, deskOpen: Boolean(deskView) }) : null,
+    onEnd: (status) => { if (status === "skipped") skipOrientation(); },
+  });
+  const touring = tour.view.status === "running" || tour.view.status === "outro";
+  const tourStep = tour.view.status === "running" && !tour.view.step.waiting ? tour.view.step : null;
+  // A step that lights a hand card raises the hand so the card is in reach.
+  useEffect(() => { if (tourStep?.targets.some((target) => target.tour === "hand-card")) setHandOpen(true); }, [tourStep?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const selectedUse = selected && handCardEnabled(selected) ? selected : null;
-  const dockState = { game, phase, human, legal, selected, selectedUse, handChoice, takeTheHit: previews.takeTheHit, act, choose, deskAct, commit: commitHandCard, deselect: () => setSelectedId(null), openDesk: (view: "market" | "belt") => setDeskView((current) => current ?? view), stripeHeal: () => stripeStatus(game, human, true).healHp, findCard: (id: string) => findInstance(game, id) };
+  const dockState = { game, phase, human, legal, selected, selectedUse, handChoice, takeTheHit: previews.takeTheHit, act, choose, deskAct, commit: commitHandCard, deselect: () => setSelectedId(null), openDesk: (view: "market" | "belt") => setDeskView((current) => current ?? view), stripeHeal: () => stripeStatus(game, human, true).healHp, findCard: (id: string) => findInstance(game, id), openOffer: () => setOfferOpen(true) };
   const buttons = dockButtons(dockState);
   const extras = dockExtras(dockState);
   /** The Ascend desk as the phone shows it; the Combo and Belt steps are the table's own stations. */
@@ -408,7 +572,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     const req = beltRequirements(game, human);
     const live = game.activePlayer === HUMAN && game.phase === "Ascend";
     return {
-      view, live, focus: human.focus,
+      view, stations: ascendStations(game), live, focus: human.focus,
       market: game.market.map((card) => ({ card, price: game.purchaseCost(human, card), buy: legal.find((action) => action.type === "purchase" && action.cardId === card.instanceId) ?? null })),
       combo: <ComboStation game={game} offer={human.comboOffered as MatCard | null} learn={legal.find((action) => action.type === "learn-combo")} decline={legal.find((action) => action.type === "decline-combo")} onAct={deskAct} onInspect={setInspected} />,
       belt: <BeltCheck game={game} seat={human} req={req} live={live} promote={promote} recover={recover} onAct={deskAct} />,
@@ -429,8 +593,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     hand: { cards: human.hand, selectedId, select: setSelectedId, enabled: handCardEnabled, hint: (card) => handChoice ? answerHint(handChoice) : actionHint(primaryAction(legal, card)), preview: (card) => card.instanceId && handCardEnabled(card) ? previews.byCard[card.instanceId] ?? null : null, play: commitHandCard, answering: handChoice?.kind ?? null, heading: handHeading(game, phase, handChoice, human) },
     dock: { status: dockLabel(game, phase, selected, handChoice, HUMAN), buttons, extras, tags: legal.filter((action) => action.type === "tag").map((action) => ({ action, name: (human.roster?.[action.fighterIndex ?? 0]?.character as MatCard | undefined)?.name ?? "Teammate" })), tag: act },
     arena: { incoming, exchange, latest: log[0] ?? null, coach: guided ? coach : null, takeTheHit: previews.takeTheHit, thinking: phase === "ai-ready" && !over ? (game.pendingChoice ? "Computer is deciding" : "Clipboard thinking") : null, vfx, location: currentLocation },
-    open: { inspect: setInspected, loadout: setLoadoutSeat, desk: setDeskView, log: () => setLogOpen(true), exit: onExit, tableLayout: () => layout.setLayout("table") },
+    open: { inspect: setInspected, loadout: setLoadoutSeat, desk: setDeskView, log: () => setLogOpen(true), exit: requestLeave, tableLayout: () => layout.setLayout("table") },
     sound: { on: sound.enabled, toggle: () => setFoleySettings({ enabled: !sound.enabled }) },
+    auto,
   };
   const pill = !over && <nav className={`qd-action-pill pill-${phase}`} aria-label="Next legal action">
     <dl className="qd-hand-counters" aria-label="Hand counters"><div><dt>Deck</dt><dd>{human.deck.length}</dd></div><div><dt>Discard</dt><dd>{human.discard.length}</dd></div><div><dt>Attacks</dt><dd>{human.attackCount ?? 0}</dd></div><div><dt>Practice</dt><dd>{human.practiceUsed ? "Used" : "Ready"}</dd></div><div className="is-focus"><dt>Focus</dt><dd>{human.focus}</dd></div></dl>
@@ -439,16 +604,23 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {extras.answers.length > 0 && <div className="qd-action-pill-extras" aria-label="Equipment and Combos you can use now">{extras.answers.map((extra) => <button type="button" onClick={extra.run} key={extra.id} title={extra.title}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
     {extras.exhausts.length > 0 && <div className="qd-action-pill-extras" aria-label="Available Equipment actions">{extras.exhausts.map((extra) => <button type="button" onClick={extra.run} key={extra.id} title={extra.title}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
     {extras.combos.length > 0 && <div className="qd-action-pill-extras" aria-label="Learned Combos you can use now">{extras.combos.map((extra) => <button type="button" className="is-combo" onClick={extra.run} key={extra.id} title={extra.title} aria-label={`Use Combo: ${extra.label}. ${extra.kicker}. ${extra.title ?? ""}`}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
+    {extras.offers.length > 0 && <div className="qd-action-pill-extras" aria-label="Combo offer waiting">{extras.offers.map((extra) => <OfferChip key={extra.id} chip={extra} />)}</div>}
     {extras.scene.length > 0 && <div className="qd-action-pill-extras" aria-label="Location action">{extras.scene.map((extra) => <button type="button" className="is-scene" onClick={extra.run} key={extra.id} title={extra.title} aria-label={`Use the scene: ${extra.label}. ${extra.title ?? ""}`}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
   </nav>;
 
-  return <SeatContext.Provider value={{ me: HUMAN, them: COMPUTER }}><WearTableContext.Provider value={wearTable}><main ref={shellRef} data-orientation-target={lesson?.target} className={`playtest-shell playtest-shell--live playtest-shell--engine mat-v3 location-${locationTheme(currentLocation)} motion-${motion}${guided ? " playtest-shell--guided" : ""}${over ? " playtest-shell--finished" : ""}${vfx?.screen === "impact" ? ` ddb-vfx-screen-impact ddb-vfx-screen-v${vfx.id % 5}` : ""}${vfx?.screen === "scene" ? " ddb-vfx-scene" : ""}${phone ? " phone-shell" : " shell"}`}>
+  return <SeatContext.Provider value={{ me: HUMAN, them: COMPUTER }}><WearTableContext.Provider value={wearTable}><main ref={shellRef} className={`playtest-shell playtest-shell--live playtest-shell--engine mat-v3 location-${locationTheme(currentLocation)} motion-${motion}${guided ? " playtest-shell--guided" : ""}${over ? " playtest-shell--finished" : ""}${vfx?.screen === "impact" ? ` ddb-vfx-screen-impact ddb-vfx-screen-v${vfx.id % 5}` : ""}${vfx?.screen === "scene" ? " ddb-vfx-scene" : ""}${phone ? " phone-shell" : " shell"}`}>
     {cue && !over && <MatchCue key={cue.id} said={cue} name={game.players.find((seat) => seat.character.catalogId === cue.speakerId)?.character.name ?? ""} side={game.players[HUMAN]?.character.catalogId === cue.speakerId ? "player" : "ai"} still={reducedMotion} />}
     {facingOff && <FaceOff left={human} right={computer} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event)} still={reducedMotion} onDone={() => setFacingOff(false)} />}
     {packOpen && !facingOff && <CarePackageReveal game={game} seat={HUMAN} still={reducedMotion} onDone={() => setPackOpen(false)} />}
     {sceneReveal && !over && !facingOff && !packOpen && <SceneReveal key={sceneReveal.key} card={sceneReveal.card} art={artistUrl(sceneReveal.card)} previousName={sceneReveal.previous} round={game.round} opening={sceneReveal.opening} targetSelector=".phone-shell .pm-location, .playtest-shell--live .combat-stage-heading > button" reducedMotion={reducedMotion} onDone={() => setSceneReveal(null)} />}
     {vfx && <><div className="playtest-vfx-layer" aria-hidden="true"><div className={`playtest-vfx-cue playtest-vfx-cue--combat playtest-vfx-cue--${vfx.tone}${vfx.accent ? ` arena-cue arena-cue--${vfx.accent}` : ""}`} style={{ "--cue-scale": vfx.cueScale ?? 1, "--beat-ms": `${vfx.ms ?? 1100}ms` } as CSSProperties} key={vfx.id}><strong>{vfx.cue}</strong><small>{vfx.announcement}</small></div>{vfx.promotion && <div className={`playtest-belt-promotion playtest-belt-promotion--${vfx.promotion.side === "human" ? "player" : "ai"}`} key={`promotion-${vfx.id}`}><span>{vfx.promotion.side === "human" ? "CERTIFICATION APPROVED" : "OPPONENT FILING"}</span><strong>{vfx.promotion.belt} BELT</strong><small>{vfx.promotion.previous} → {vfx.promotion.belt}</small></div>}</div><div className="playtest-vfx-announcer" role="status" aria-live="polite">{vfx.announcement}</div></>}
 
+    <h1 ref={headingRef} className="sr-only" tabIndex={-1}>{matHeading(session.setup.event?.kind, game.round)}</h1>
+    <AutoSeatLayer auto={auto} variant={phone ? "phone" : "desk"} />
+    {onKeep && <LeaveMatSheet open={leaveOpen} variant={phone ? "phone" : "desk"} auto={auto} onKeep={() => { setLeaveOpen(false); onKeep(); }} onAbandon={() => { setLeaveOpen(false); onExit(); }} onClose={() => setLeaveOpen(false)} />}
+    {awayCard && auto.finished && over && <AutoFinishedCard facts={finishedFacts(game, HUMAN, filed?.payroll)} placement="mat" onSee={() => { setAwayCard(false); auto.dismissFinished(); }}
+      onWatch={finished && reelable(finished) ? () => setWatching(finished) : undefined} />}
+    <AutoReelLayer saved={watching} onClose={() => setWatching(null)} />
     {phone ? <PhoneMat {...phoneProps} /> : <>
       {briefing}
       <header className="playtest-topbar battle-versus-hud">
@@ -461,9 +633,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     </>}
 
     {comicOpen && story && <KoComic game={game} story={story} still={reducedMotion} onDone={() => setComicDone(true)} />}
-    {settled && !resultless && !comicOpen && <ResultCertificate still={reducedMotion} returnTo={eventReturn(session.setup.event?.kind)} leadWithReturn={quickReturn} game={game} friendly={friendly} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""} pages={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? [{ id: "report", label: "Incident Report", node: <IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} /> }, ...(!friendly && !session.setup.position ? [{ id: "sensei", label: "Sensei's Review", node: <SenseiReviewPanel saved={finished} /> }] : [])] : []} addendum={<EventVerdict game={game} setup={session.setup} human={HUMAN} decisions={finished?.decisions.length ?? 0} held={!friendly && payrollOpen} />} payroll={<><button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>{quickReturn && story && <button type="button" className="button ghost result-payroll-reopen" onClick={() => setComicDone(false)}>Read the K.O. comic</button>}</>} onRematch={onRematch} onExit={onExit} />}
+    {settled && !resultless && !comicOpen && <ResultCertificate still={reducedMotion} returnTo={eventReturn(session.setup.event?.kind)} leadWithReturn={quickReturn} game={game} friendly={friendly} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""} pages={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? [{ id: "report", label: "Incident Report", node: <IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} /> }, ...(!friendly && !session.setup.position ? [{ id: "sensei", label: "Sensei's Review", node: <SenseiReviewPanel saved={finished} /> }] : [])] : []} addendum={<><MeritSplitLine words={payrollSplitWords(filed?.payroll?.lines)} /><EventVerdict game={game} setup={session.setup} human={HUMAN} decisions={finished?.decisions.length ?? 0} held={!friendly && payrollOpen} assisted={session.turnSplit(HUMAN).autoTurns > 0} filed={filed} /></>} payroll={<><button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>{quickReturn && story && <button type="button" className="button ghost result-payroll-reopen" onClick={() => setComicDone(false)}>Read the K.O. comic</button>}</>} onRematch={onRematch} onExit={onExit} />}
     {loadoutSeat !== null && <LoadoutPanel game={game} seat={game.players[loadoutSeat]} title={loadoutSeat === HUMAN ? "You" : "Opponent"} onInspect={(card) => { setLoadoutSeat(null); setInspected(card as MatCard); }} onClose={() => setLoadoutSeat(null)} />}
-    {settled && !friendly && !resultless && !comicOpen && <PayrollDialog open={payrollOpen} onClose={() => setPayrollOpen(false)} delay={reducedMotion ? 300 : game.winner === HUMAN ? 3400 : 1900}><PayrollSlip session={session} motion={motion} startDelay={500} /></PayrollDialog>}
+    {settled && !friendly && !resultless && !comicOpen && <PayrollDialog open={payrollOpen} onClose={() => setPayrollOpen(false)} delay={reducedMotion ? 300 : game.winner === HUMAN ? 3400 : 1900}><PayrollSlip session={session} filed={filed} motion={motion} startDelay={500} /></PayrollDialog>}
 
     {!phone && <>
     <section className={`playtest-arena${illustratedStage ? " playtest-arena--illustrated" : ""}`}>
@@ -477,31 +649,32 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
         </>}
       </div>
       <section className="playtest-table">
-        <div className="fighter-column fighter-column--player">{human.roster && <EngineRosterRail seat={human} tags={legal.filter((action) => action.type === "tag")} onTag={act} />}<SeatPanel game={game} seat={human} sprites={sprites} moment={vfx ? { id: vfx.id, zone: vfx.impact?.zone ?? null, damage: vfx.impact?.damage ?? 0, reversal: vfx.impact?.reversal ?? false } : null} impact={vfx?.impact?.side === "human" ? vfx.impact : null} impactKey={vfx?.id} still={reducedMotion} onLoadout={() => setLoadoutSeat(human.id)} overlay={seatOverlay?.(human)} decor={seatDecor?.(human)} label="You" vfx={vfx?.human} vfxVariant={vfx ? vfx.id % 5 : undefined} onInspect={setInspected} onOpenCombo={() => setDeskView("combo")} /></div>
+        <div className="fighter-column fighter-column--player">{human.roster && <EngineRosterRail seat={human} tags={legal.filter((action) => action.type === "tag")} onTag={act} />}<SeatPanel game={game} seat={human} sprites={sprites} moment={vfx ? { id: vfx.id, zone: vfx.impact?.zone ?? null, damage: vfx.impact?.damage ?? 0, reversal: vfx.impact?.reversal ?? false } : null} impact={vfx?.impact?.side === "human" ? vfx.impact : null} impactKey={vfx?.id} still={reducedMotion} onLoadout={() => setLoadoutSeat(human.id)} overlay={seatOverlay?.(human)} decor={seatDecor?.(human)} label="You" vfx={vfx?.human} vfxVariant={vfx ? vfx.id % 5 : undefined} onInspect={setInspected} onOpenCombo={offersCombosAtAscend(game) ? () => setDeskView("combo") : undefined} /></div>
         <div className={`combat-stage-column${crowd ? " has-ffa-ring" : ""}`}>
           {computer.isBoss && !over && <BossTelegraphStrip game={game} tick={tick} still={reducedMotion} />}
           <CombatStage game={game} phase={phase} location={currentLocation} selected={selected} incoming={incoming} exchange={exchange} log={log} coach={guided ? coach : null} preview={selectedPreview} takeTheHit={previews.takeTheHit} onInspect={setInspected} onDropCard={(instanceId) => { const card = human.hand.find((entry) => entry.instanceId === instanceId); if (card) commitHandCard(card); }} />
-          {commentaryOn && <CommentaryDesk lines={lesson ? [] : commentary} still={reducedMotion} />}
+          {commentaryOn && <CommentaryDesk lines={touring ? [] : commentary} still={reducedMotion} />}
           {phase === "ai-ready" && !over && <span className="ai-thinking"><i /><i /><i /> {game.pendingChoice ? "Computer is deciding" : "Clipboard thinking"}</span>}
         </div>
         <div className={`fighter-column fighter-column--enemy${computer.isBoss ? " fighter-column--boss" : ""}`}>{computer.roster && <EngineRosterRail seat={computer} tags={[]} />}<SeatPanel game={game} seat={computer} sprites={sprites} moment={vfx ? { id: vfx.id, zone: vfx.impact?.zone ?? null, damage: vfx.impact?.damage ?? 0, reversal: vfx.impact?.reversal ?? false } : null} impact={vfx?.impact?.side === "computer" ? vfx.impact : null} impactKey={vfx?.id} still={reducedMotion} onLoadout={() => setLoadoutSeat(computer.id)} overlay={seatOverlay?.(computer)} decor={seatDecor?.(computer)} label={computer.isBoss ? `Boss · ${bossTitle(game)}` : "Computer"} enemy vfx={vfx?.computer} vfxVariant={vfx ? vfx.id % 5 : undefined} onInspect={setInspected} /></div>
       </section>
     </section>
 
-    <HandFan cards={human.hand} raised={handRaised} idle={phase === "player-initiate" && !human.hand.some(handCardEnabled)} answering={handChoice?.kind ?? null} heading={handHeading(game, phase, handChoice, human)} selectedId={selectedId} enabled={handCardEnabled} hintFor={(card) => handChoice ? answerHint(handChoice) : actionHint(primaryAction(legal, card))} previewFor={(card) => card.instanceId && handCardEnabled(card) ? previews.byCard[card.instanceId] ?? null : null} onPress={pressHandCard} onHover={hoverHand} onInspect={setInspected} onToggle={toggleHand}
-      pill={pill} />
+    <HandFan cards={human.hand} raised={handRaised} idle={phase === "player-initiate" && !human.hand.some(handCardEnabled)} answering={handChoice?.kind ?? null} heading={autoOn ? "Auto is playing it; press a card to read it." : handHeading(game, phase, handChoice, human)} selectedId={autoOn ? auto.pickId : selectedId} auto={autoOn} enabled={handCardEnabled} hintFor={(card) => handChoice ? answerHint(handChoice) : actionHint(primaryAction(legal, card))} previewFor={(card) => card.instanceId && handCardEnabled(card) ? previews.byCard[card.instanceId] ?? null : null} onPress={autoOn ? (card) => setInspected(card as MatCard) : pressHandCard} onHover={hoverHand} onInspect={setInspected} onToggle={toggleHand}
+      why={handWhy({ yourTurn: phase.startsWith("player-"), answering: Boolean(handChoice), openChoice: Boolean(game.pendingChoice && game.pendingChoice.playerId === HUMAN && !handChoice) })}
+      pill={autoOn && !over ? <AutoTakeOverBar auto={auto} variant="desk" /> : pill} />
 
     {/* Mat utilities float as small chips beside the hand toggle (wide screens) or after the mat (phones). */}
     <footer className="qd-mat-utilities" aria-label="Quick Duel utilities">
-      <button type="button" onClick={() => setDeskView("market")}>Market</button><button type="button" onClick={onExit}>Leave the mat</button>
+      <button type="button" onClick={() => setDeskView("market")}>Market</button><button type="button" onClick={requestLeave} aria-haspopup={onKeep && !over ? "dialog" : undefined}>Leave the mat</button>
       {/* The rest of the mat's tools fold into one menu, so the hand has room to breathe. */}
-      <details className="qd-mat-more"><summary>More</summary><div className="qd-mat-more__menu"><button type="button" onClick={() => setLogOpen(true)}>Fight log</button><button type="button" onClick={() => setDeskView("belt")}>Belt ledger</button>{layout.fits && <button type="button" onClick={() => layout.setLayout("auto")}>Phone layout</button>}</div></details><button type="button" className="qd-sound-toggle" aria-pressed={sound.enabled} title={sound.enabled ? "Sound on (Paper Foley)" : "Sound off"} onClick={() => setFoleySettings({ enabled: !sound.enabled })}><span className="qd-sound-icon" aria-hidden="true">{sound.enabled ? "♪" : "×"}</span><span className="qd-sound-label">{sound.enabled ? "Sound on" : "Sound off"}</span></button>
+      <details className="qd-mat-more" ref={moreMenu}><summary>More</summary><div className="qd-mat-more__menu"><button type="button" onClick={fromMoreMenu(() => setLogOpen(true))}>Fight log</button><button type="button" onClick={fromMoreMenu(() => setDeskView("belt"))}>Belt ledger</button>{layout.fits && <button type="button" onClick={fromMoreMenu(() => layout.setLayout("auto"))}>Phone layout</button>}</div></details>{!over && <AutoButton auto={auto} variant="desk" />}<button type="button" className="qd-sound-toggle" aria-pressed={sound.enabled} title={sound.enabled ? "Sound on (Paper Foley)" : "Sound off"} onClick={() => setFoleySettings({ enabled: !sound.enabled })}><span className="qd-sound-icon" aria-hidden="true">{sound.enabled ? "♪" : "×"}</span><span className="qd-sound-label">{sound.enabled ? "Sound on" : "Sound off"}</span></button>
       <span className="qd-mat-rules">Rules {game.definition.rulesVersion} · engine</span>
     </footer>
     </>}
 
     {deskView && phone && <PhoneDesk {...phoneDeskProps(deskView)} />}
-    {deskView && !phone && <AscendDesk game={game} view={deskView} legal={legal} note={lesson ? <OrientationCoach key={lesson.id} inline lesson={lesson} progress={orientation.progress} onDismiss={() => orientation.dismiss(lesson.id)} onSkip={orientation.skip} /> : null} onView={setDeskView} onAct={deskAct} onInspect={setInspected} onClose={() => setDeskView(null)} onFinish={pass && phase === "player-ascend" ? () => act(pass) : null} />}
+    {deskView && !phone && <AscendDesk game={game} view={deskView} legal={legal} onView={setDeskView} onAct={deskAct} onInspect={setInspected} onClose={() => setDeskView(null)} onFinish={pass && phase === "player-ascend" ? () => act(pass) : null} />}
     {equipChoices && <div className="qd-choice" role="presentation"><section className="qd-choice__sheet tone-action" role="dialog" aria-modal="true" aria-labelledby="equip-choice-title" aria-describedby="equip-choice-prompt">
       <header className="qd-choice__head"><div><span className="qd-choice__eyebrow">Two Hands, no more</span><h2 id="equip-choice-title">Make room for {findInstance(game, equipChoices[0].cardId!)?.name}</h2><p id="equip-choice-prompt">Your Hands are full. Equipping this Weapon discards {equipChoices.length > 1 ? "the Weapon you choose" : "the Weapon below"} first.</p></div></header>
       <div className="qd-choice__options has-cards">{equipChoices.map((action, index) => { const replaced = (action.replaceCardIds ?? []).map((id) => findInstance(game, id)).filter(Boolean) as MatCard[]; return <button type="button" className="is-card" autoFocus={index === 0} key={(action.replaceCardIds ?? []).join("+") || index} onClick={() => { setEquipChoices(null); act(action); }}>
@@ -510,10 +683,15 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
       </button>; })}</div>
       <footer className="qd-choice__secondary"><button type="button" onClick={() => setEquipChoices(null)}>Keep my Weapons</button></footer>
     </section></div>}
-    {lesson && !modalOpen && <OrientationCoach key={lesson.id} lesson={lesson} progress={orientation.progress} onDismiss={() => orientation.dismiss(lesson.id)} onSkip={orientation.skip} />}
-    {dialogChoice && <ChoiceDialog game={game} pending={dialogChoice} zones={zonePreview.current} onChoose={choose} />}
-    {logOpen && <div className="playtest-inspector-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setLogOpen(false)}><section className="fight-log-dialog paper-stack" role="dialog" aria-modal="true" aria-labelledby="fight-log-title"><button className="modal-close" onClick={() => setLogOpen(false)} aria-label="Close fight log">×</button><span className="eyebrow">Department receipt</span><h2 id="fight-log-title">Fight log</h2><ol>{log.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</ol><CommentaryTranscript lines={commentary} /></section></div>}
-    {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} /> : undefined} edition={isDigitalCard(inspected) ? "second-printing" : undefined} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
+    {orienting && <SpotlightTour view={tour.view} title={FIRST_MATCH_TOUR.title} guide={{ name: FIRST_MATCH_TOUR.guide.name, art: fighterIllustrationUrl({ name: FIRST_MATCH_TOUR.guide.name, catalogId: "" } as MatCard) }} still={reducedMotion}
+      hold={facingOff || packOpen || Boolean(sceneReveal) || Boolean(vfx) || comicOpen || over} onNext={tour.next} onPause={tour.pause} onResume={tour.resume} onSkip={tour.skip} onFinish={tour.finish}
+      returnFocus={() => shellRef.current?.querySelector<HTMLElement>(".pm-dock-primary, .qd-pill-primary") ?? null} />}
+    {dialogChoice && (dialogChoice.kind === "combo-draft"
+      ? <ComboOfferSheet key={dialogChoice.options.map((option) => option.id).join()} sheet={draftSheet(game, dialogChoice)} eyebrow="Your decision · one free Combo" title={choiceTitle(dialogChoice)} prompt={choicePrompt(game, dialogChoice, HUMAN)} onAnswer={choose} />
+      : <ChoiceDialog game={game} pending={dialogChoice} zones={zonePreview.current} onChoose={choose} />)}
+    {offerSheetOpen && <ComboOfferSheet key={offerSheet.offers[0]?.instanceId} sheet={offerSheet} eyebrow="Breakthrough · offered once this match" title="Breakthrough!" prompt={`You performed the pattern of ${offerSheet.offers[0]?.name ?? "a Combo"}. Learn it free now, or close this and open the chip again before it lapses. Once it passes, it is not offered again this match.`} onAnswer={(action) => { setOfferOpen(false); act(action); }} onLater={() => setOfferOpen(false)} />}
+    {logOpen && <FightLogDialog transcript={<CommentaryTranscript lines={commentary} />} onClose={() => setLogOpen(false)}>{autoLog ? <AutoLogLines lines={autoLog} /> : log.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</FightLogDialog>}
+    {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} price /> : undefined} edition={isDigitalCard(inspected) ? "second-printing" : undefined} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
   </main></WearTableContext.Provider></SeatContext.Provider>;
 }
 
@@ -523,11 +701,11 @@ function HudFighter({ game, seat, side, title, kicker }: { game: EngineGame; sea
   const portrait = fighterIllustrationUrl(seat.character as MatCard) ?? artistUrl(seat.character as MatCard);
   const moods = hpMood(seat);
   const notches = Math.max(1, Math.floor(seat.maxHp / 5));
-  return <div className={`battle-hud-fighter battle-hud-fighter--${side} hp-tier-${healthTier(seat.hp, seat.maxHp)} hp-band-${hpBand(percent)}${moods.map((mood) => ` hp-${mood}`).join("")}`} style={{ "--hp-progress": `${percent}%` } as CSSProperties}>
+  return <div data-tour={side === "player" ? "hud-self" : "hud-opponent"} className={`battle-hud-fighter battle-hud-fighter--${side} hp-tier-${healthTier(seat.hp, seat.maxHp)} hp-band-${hpBand(percent)}${moods.map((mood) => ` hp-${mood}`).join("")}`} style={{ "--hp-progress": `${percent}%` } as CSSProperties}>
     {/* Phones: the fighter columns scroll away during an exchange, so the HUD carries a small portrait token. */}
     {portrait && <picture key={hurt} className={`hud-portrait${hurt ? " is-hurt" : ""}`} aria-hidden="true"><img src={portrait} alt="" decoding="async" {...facingProps(portrait)} /></picture>}
     <span><small>{side === "player" ? (kicker && kicker !== "Field Agent" ? `YOU · ${kicker}` : "YOU") : seat.isBoss ? "BOSS" : kicker ?? "COMPUTER"} · {seat.character.name}</small></span><b>{title}</b>
-    <div className="hp-row"><strong>{seat.hp}<small> HP</small></strong><i role="progressbar" aria-label={`${seat.character.name} health${moods.length ? `, ${moods.join(", ")}` : ""}`} aria-valuemin={0} aria-valuemax={seat.maxHp} aria-valuenow={seat.hp}>
+    <div className="hp-row"><strong>{seat.hp}<small> HP</small><span className="hp-tier-word" aria-hidden="true">{healthTierWord(seat.hp, seat.maxHp)}</span></strong><i role="progressbar" aria-label={`${seat.character.name} health${moods.length ? `, ${moods.join(", ")}` : ""}`} aria-valuemin={0} aria-valuemax={seat.maxHp} aria-valuenow={seat.hp} aria-valuetext={hpValueText(seat.hp, seat.maxHp)}>
       <em className="hp-trail" style={{ width: `${Math.max(trail, percent)}%` }} />
       <em className="hp-fill" style={{ width: `${percent}%` }}>
         <span className="hp-gloss" />
@@ -675,7 +853,11 @@ type HandFanProps = {
   onHover: (inside: boolean) => void;
   onInspect: (card: MatCard) => void;
   onToggle: () => void;
+  /** Why a card the engine did not offer can't be played now (app/why-chip.ts). */
+  why: WhyReason;
   pill: ReactNode;
+  /** Auto is playing the seat: the hand is dimmed, to read only, and the card Auto picked stands up. */
+  auto?: boolean;
 };
 
 /**
@@ -683,7 +865,7 @@ type HandFanProps = {
  * keyboard focus, a tap, a selection or an answer window raises them. The ledger (counters) and
  * the action pill sit in their own columns, so the fan can never cover them.
  */
-function HandFan({ cards, raised, idle, answering, heading, selectedId, enabled, hintFor, previewFor, onPress, onHover, onInspect, onToggle, pill }: HandFanProps) {
+function HandFan({ cards, raised, idle, answering, heading, selectedId, enabled, hintFor, previewFor, onPress, onHover, onInspect, onToggle, why, pill, auto }: HandFanProps) {
   const moveFocus = (event: ReactKeyboardEvent<HTMLOListElement>) => {
     const faces = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>(".qd-hand-card-face"));
     const index = faces.findIndex((face) => face.parentElement?.contains(document.activeElement));
@@ -694,11 +876,11 @@ function HandFan({ cards, raised, idle, answering, heading, selectedId, enabled,
     faces[Math.max(0, Math.min(faces.length - 1, target))]?.focus();
   };
   const middle = (cards.length - 1) / 2;
-  return <section className={`qd-hand${raised ? " is-raised" : ""}${idle ? " is-idle" : ""}${answering ? ` is-answering is-answering--${answering}` : ""}${selectedId ? " has-selection" : ""}`} aria-label="Your hand">
+  return <section className={`qd-hand${raised ? " is-raised" : ""}${idle ? " is-idle" : ""}${answering ? ` is-answering is-answering--${answering}` : ""}${selectedId ? " has-selection" : ""}${auto ? " is-auto" : ""}`} aria-label="Your hand">
     <div className="qd-hand-fan-zone" data-pager-ignore="" onPointerEnter={(event) => event.pointerType === "mouse" && onHover(true)} onPointerLeave={(event) => event.pointerType === "mouse" && onHover(false)}>
       <ol className="qd-hand-fan" id="qd-hand-fan" aria-label={`Your hand, ${cards.length} card${cards.length === 1 ? "" : "s"}. ${heading}`} onKeyDown={moveFocus}>
-        {cards.map((card, index) => <HandCard key={card.instanceId} card={card} offset={index - middle} total={cards.length} selected={selectedId === card.instanceId} playable={enabled(card)} answer={Boolean(answering) && enabled(card)} hint={hintFor(card)} preview={previewFor(card)}
-          onPress={() => onPress(card)} onInspect={() => onInspect(card)} />)}
+        {cards.map((card, index) => <HandCard key={card.instanceId} card={card} offset={index - middle} total={cards.length} selected={selectedId === card.instanceId} playable={enabled(card)} why={why} answer={Boolean(answering) && enabled(card)} hint={hintFor(card)} preview={previewFor(card)}
+          auto={auto} onPress={() => onPress(card)} onInspect={() => onInspect(card)} />)}
       </ol>
     </div>
     <div className="qd-hand-bar">
@@ -710,26 +892,39 @@ function HandFan({ cards, raised, idle, answering, heading, selectedId, enabled,
   </section>;
 }
 
-function HandCard({ card, offset, total, selected, playable, answer, hint, preview, onPress, onInspect }: { card: MatCard; offset: number; total: number; selected: boolean; playable: boolean; answer: boolean; hint?: string; preview: PreviewLine | null; onPress: () => void; onInspect: () => void }) {
+/** `auto`: Auto holds the hand; pressing a card reads it, and the selected card is the one Auto is about to play. */
+function HandCard({ card, offset, total, selected, playable, why, answer, hint, preview, auto = false, onPress, onInspect }: { card: MatCard; offset: number; total: number; selected: boolean; playable: boolean; why: WhyReason; answer: boolean; hint?: string; preview: PreviewLine | null; auto?: boolean; onPress: () => void; onInspect: () => void }) {
   const kindLabel = String(card.details?.Type ?? card.subtype ?? card.cardType);
   const zone = card.zone && card.zone !== "—" ? card.zone : null;
   const focus = card.focusValue ?? card.details?.["Focus Value"];
   const action = playable && hint ? hint : null;
-  const label = `${card.name}, ${kindLabel}${zone ? `, ${zone}` : ""}${carePackageCardWords(card)}. ${selected ? (action ? `Selected. Press again to ${action}.` : "Selected. Not playable right now.") : action ? `Press to look closer, then again to ${action}.` : "Not playable right now. Press to look closer."}${preview ? ` ${previewSentence(preview)}` : ""}`;
+  const autoPick = auto && selected;
+  // A badged face names its own type, number and zone (the shape language); the file tab is for faces without a badge
+  // (First Printing rasters and the Case File face). While Auto holds the hand no card wears a why-chip.
+  const badged = useBadgedFace(card);
+  const playState = auto ? undefined : playStateOf(playable, why);
+  const speech = useHandCardSpeech(card, playStateOf(playable, why));
+  const state = auto ? (autoPick ? "Auto is playing this card. Press to read it." : "Press to read it.")
+    : selected ? (action ? `Selected. Press again to ${action}.` : `Selected. ${liftedWhy(card, why)}`) : action ? `Press to look closer, then again to ${action}.` : `Not playable now. ${badged ? liftedWhy(card, why) : ""} Press to look closer.`;
+  const label = `${badged ? speech : `${card.name}, ${kindLabel}${zone ? `, ${zone}` : ""}`}${refinedCardWords(card)}${carePackageCardWords(card)}. ${state}${preview ? ` ${previewSentence(preview)}` : ""}`;
   // The fan pose lives on the slot, so the card inside stays free for useCardMotion's draw animation.
-  return <li className={`qd-hand-slot${playable ? " is-playable" : " is-unplayable"}${answer ? " is-answer" : ""}${selected ? " is-selected" : ""}`} style={{ "--fan-offset": offset, "--fan-total": total } as CSSProperties}>
+  return <li className={`qd-hand-slot${playable ? " is-playable" : " is-unplayable"}${answer ? " is-answer" : ""}${selected ? " is-selected" : ""}${autoPick ? " is-auto-pick" : ""}${badged ? " is-digital" : ""}`} style={{ "--fan-offset": offset, "--fan-total": total } as CSSProperties}>
     <article className={`qd-hand-card qd-hand-card--${cardKind(card)}`} draggable={playable} onDragStart={(event) => beginCardDrag(event, card, playable)} data-card-id={card.id}>
-      <button type="button" className="qd-hand-card-face" aria-disabled={!playable || undefined} aria-label={label} onClick={onPress}>
-        <span className="qd-hand-card-tab" aria-hidden="true"><b>{action ?? kindLabel}</b>{zone && <i>{zone}</i>}{focus !== undefined && focus !== null && focus !== "—" && <em title="Focus value">{focus}</em>}</span>
-        <span className="qd-hand-card-art"><CardPicture card={card} /></span>
+      <button type="button" className="qd-hand-card-face" {...tourCard(selected && !auto ? "hand-card standing-card" : "hand-card", card)} aria-disabled={!playable || undefined} aria-label={label} onClick={onPress}>
+        {!badged && <span className="qd-hand-card-tab" aria-hidden="true"><b>{action ?? kindLabel}</b>{zone && <i>{zone}</i>}{focus !== undefined && focus !== null && focus !== "—" && <em title="Focus value">{focus}</em>}</span>}
+        <span className="qd-hand-card-art"><CardPicture card={card} state={playState} /></span>
         <CarePackageMark card={card} />
+        <RefinedMark card={card} />
         {preview && <span className={`qd-hand-card-preview ${previewClass(preview)}`} aria-hidden="true">
           <b><i>{PREVIEW_ICON[preview.tone]}</i>{preview.whose === "opponent" ? "→ " : ""}{preview.headline}</b>
           {/* The numbers behind it read once the card stands up and zooms. */}
           <span className="qd-hand-card-preview-more"><small>{preview.detail}</small>{preview.zones && preview.zones.length > 1 && <small>{zoneText(preview)}</small>}{preview.breakdown && <small>{preview.breakdown}</small>}</span>
         </span>}
       </button>
-      <button type="button" className="qd-hand-card-inspect" onClick={onInspect} aria-label={`Inspect ${card.name}`}>Inspect</button>
+      {/* The whole card at reading size, popped above a hovered, focused or selected digital card. */}
+      {badged && <span className="qd-hand-pop" aria-hidden="true"><CardPicture card={card} state={playState} /></span>}
+      {/* Auto's pick carries the Auto tape instead: the card itself already opens it to read. */}
+      {autoPick ? <span className="qd-hand-card-auto" aria-hidden="true">Auto</span> : <button type="button" className="qd-hand-card-inspect" onClick={onInspect} aria-label={`Inspect ${card.name}`}>Inspect</button>}
     </article>
   </li>;
 }
@@ -739,9 +934,11 @@ function PlayCard({ card, selected, disabled, hint, onClick, onInspect, price }:
   const wearTable = useWearTable();
   const worn = price !== undefined && wearTable === "on" && wearPrice(card) !== null;
   const canDrag = !disabled && Boolean(onClick);
-  return <article className={`play-card play-card--${kind} ${selected ? "is-selected" : ""} ${disabled ? "is-disabled" : ""}`} draggable={canDrag} onDragStart={(event) => beginCardDrag(event, card, canDrag)} data-card-id={card.id}>
-    <button className="play-card-main" disabled={disabled || !onClick} onClick={onClick} aria-label={price !== undefined ? buyLabel(`${hint ?? "Use"} ${card.name}`, Number(price), worn) : `${hint ?? "Use"} ${card.name}`}>
-      <span className="play-card-art-window"><CardPicture card={card} /></span>
+  // A digital card is its whole face, price tag included; the art-window crop and its meta line are for rasters.
+  const digital = hasDigitalFace(card);
+  return <article className={`play-card play-card--${kind} ${selected ? "is-selected" : ""} ${disabled ? "is-disabled" : ""}${digital ? " is-digital" : ""}`} draggable={canDrag} onDragStart={(event) => beginCardDrag(event, card, canDrag)} data-card-id={card.id}>
+    <button className="play-card-main" {...(price !== undefined ? tourCard("market-card", card) : {})} disabled={disabled || !onClick} onClick={onClick} aria-label={price !== undefined ? buyLabel(`${hint ?? "Use"} ${card.name}`, Number(price), worn) : `${hint ?? "Use"} ${card.name}`}>
+      {digital ? <span className="play-card-face"><CardPicture card={card} price={price !== undefined} /></span> : <span className="play-card-art-window"><CardPicture card={card} /></span>}
       <span className="play-card-kind">{hint && !disabled ? hint : card.subtype || card.cardType}</span>
       <span className="play-card-fallback"><b>{card.name}</b><small>{(card.rulesText ?? "No additional effect.").slice(0, 88)}</small><em>{card.catalogId}</em></span>
       <span className="play-card-meta"><b className={worn ? "is-worn" : undefined}>{worn && <WearGlyph />}{price ?? card.fpCost ?? "—"}<small> COST</small></b><strong>{card.focusValue ?? "—"}<small> FOCUS</small></strong><em>{card.zone ?? "—"} · {card.timing ?? "—"}</em></span>
@@ -760,6 +957,10 @@ function SeatPanel({ game, seat, label, enemy, vfx, vfxVariant, onInspect, onOpe
   const hpProgress = Math.max(0, Math.min(100, seat.hp / Math.max(1, seat.maxHp) * 100));
   const stats = seatStats(game, seat);
   const statuses = statusLabels(seat);
+  // What the player's Gold Stars bought for this seat's fighter (app/workshop-table.ts), as the table recorded it.
+  const commendation = carriedUpgrades((game as unknown as { tableOptions?: Parameters<typeof carriedUpgrades>[0] }).tableOptions, seat.id, fighter.catalogId).commendation;
+  // Where the table has no Combo step at Ascend, the Combos a fighter knows are looked up in their loadout.
+  const combosInLoadout = Boolean(game.comboRules) && !offersCombosAtAscend(game);
   const pose = useFighterPose({ game, seat, vfx: vfx === "attack" || vfx === "hit" || vfx === "block" || vfx === "ko" || vfx === "promotion" ? vfx : undefined, vfxId: moment?.id, zone: moment?.zone, damage: moment?.damage, reversal: moment?.reversal, pinned: sprites?.pinned?.[seat.id] ?? null, still });
   return <section className={`fighter-panel fighter-dossier living-fighter-card paper-stack hp-tier-${healthTier(seat.hp, seat.maxHp)} ${enemy ? "is-enemy" : ""}${seat.isBoss ? " is-boss" : ""}${decor?.className ? ` ${decor.className}` : ""}${vfx ? ` ddb-vfx-${vfx} ddb-vfx-v${vfxVariant ?? 0}` : ""}`} data-side={enemy ? "ai" : "player"} data-fighter={presentationSlug(fighter.name)}>
     <i className="fighter-paperclip" aria-hidden="true" />
@@ -777,19 +978,19 @@ function SeatPanel({ game, seat, label, enemy, vfx, vfxVariant, onInspect, onOpe
       <b className="fighter-focus-seal"><StatGlyph stat="FP" /><span>{seat.focus}</span><small>FOCUS</small></b>
     </div>
     <div className="fighter-status-tray" aria-label={`${fighter.name} current statuses`}>{statuses.map((status) => <span key={status}>{status}</span>)}</div>
-    <p className="fighter-ability"><b>Registered ability</b><span>{fighter.rulesText ?? "No additional ability."}</span></p>
-    <button type="button" className="fighter-loadout" onClick={onLoadout} aria-haspopup="dialog" aria-label={`${fighter.name} loadout: ${seat.equipment.length} Equipment, see every stat source`}>
+    <p className="fighter-ability"><b>Registered ability</b><span>{fighter.rulesText ?? "No additional ability."}</span>{commendation && <span className="fighter-commendation"><b>Field Commendation: {commendation.label}</b> {commendation.line}</span>}</p>
+    <button type="button" className="fighter-loadout" onClick={onLoadout} aria-haspopup="dialog" aria-label={`${fighter.name} loadout: ${seat.equipment.length} Equipment${combosInLoadout ? `, ${knownCombos(game, seat).length} Combos known` : ""}, see every stat source`}>
       <span className="fighter-loadout__label">Loadout</span>
       <span className="fighter-loadout__gear" aria-hidden="true">{seat.equipment.slice(0, 4).map((item) => <i key={item.instanceId} className={seat.exhaustedEquipment.includes(item.instanceId ?? "") ? "is-exhausted" : ""}>{(item.subtype ?? "E").slice(0, 1)}</i>)}{seat.equipment.length > 4 && <i>+{seat.equipment.length - 4}</i>}</span>
-      <small>{seat.equipment.length ? `${seat.equipment.length} equipped` : "Stats"}</small>
+      <small>{seat.equipment.length ? `${seat.equipment.length} equipped` : "Stats"}{combosInLoadout ? ` · ${knownCombos(game, seat).length}/${comboLimit(game)} Combos` : ""}</small>
     </button>
     {onOpenCombo && <button type="button" className="fighter-combo-launch" onClick={onOpenCombo} aria-label={`Open Combo docket, ${knownCombos(game, seat).length} of ${comboLimit(game)} learned`}><span>∞ COMBOS</span><b>{knownCombos(game, seat).length}/{comboLimit(game)}</b><small>Open docket</small></button>}
     {decor?.panel}
   </section>;
 }
 
-function StageSlot({ card, side, label, onInspect }: { card: MatCard | null; side: "player" | "ai"; label: string; onInspect: (card: MatCard) => void }) {
-  return <div className={`clash-card-slot clash-card-slot--${side} ${card ? "is-occupied" : ""}`}>
+function StageSlot({ card, side, label, tour, onInspect }: { card: MatCard | null; side: "player" | "ai"; label: string; tour?: string; onInspect: (card: MatCard) => void }) {
+  return <div className={`clash-card-slot clash-card-slot--${side} ${card ? "is-occupied" : ""}`} data-tour={tour}>
     <span>{label}</span>
     {card ? <button type="button" onClick={() => onInspect(card)} aria-label={`Inspect ${card.name}`} key={card.instanceId ?? card.id}>
       <span className="clash-card-art"><CardPicture card={card} lazy={false} /></span>
@@ -821,7 +1022,7 @@ function CombatStage({ game, phase, location, selected, incoming, exchange, log,
     <div className="clash-field" onDragOver={(event) => event.preventDefault()} onDrop={handleDrop} aria-label="Combat stage. Drag a playable card here or use its button.">
       <StageSlot card={humanCard as MatCard | null} side="player" label={incoming ? "Your response" : "Your declaration"} onInspect={onInspect} />
       <div className="clash-seal" aria-label={`${hotZone ?? "No"} combat zone`}><span>{settled ? (exchange.damage > 0 ? "HIT" : "BLOCK") : PHASE_WORD[phase]}</span><b>{(hotZone ?? "—").slice(0, 1)}</b><small>{hotZone ?? "Choose a card"}</small></div>
-      <StageSlot card={computerCard as MatCard | null} side="ai" label={incoming ? "Incoming strike" : "Opponent filing"} onInspect={onInspect} />
+      <StageSlot card={computerCard as MatCard | null} side="ai" label={incoming ? "Incoming strike" : "Opponent filing"} tour={incoming ? "incoming" : undefined} onInspect={onInspect} />
       {stageLine && <div className={`clash-preview ${previewClass(stageLine)}`} aria-hidden="true">
         <span>{selected && preview ? `Preview · ${selected.name}` : "If you take the hit"}</span>
         <b><i>{PREVIEW_ICON[stageLine.tone]}</i>{hpText(stageLine) ?? stageLine.headline}</b>
@@ -841,7 +1042,7 @@ function CombatStage({ game, phase, location, selected, incoming, exchange, log,
         {theirs.length > 0 && <Lane label="Opponent filings" cards={theirs} onInspect={onInspect} />}
       </div> : null;
     })()}
-    {exchange ? <blockquote className={`impact-readout exchange-receipt is-${exchange.damage > 0 ? "hit" : "block"}`} key={exchange.key}>
+    {exchange ? <blockquote className={`impact-readout exchange-receipt is-${exchange.damage > 0 ? "hit" : "block"}`} data-tour="clash-result" key={exchange.key}>
       <header><span>{exchange.damage > 0 ? "Impact certified" : "Block certified"}</span><b>{exchange.zone ?? exchange.attackCard?.zone ?? ""} · {exchange.reversal ? "REVERSAL" : "STRIKE"}</b></header>
       <p><strong>{exchange.attackCard?.name ?? "Attack"}</strong>{exchange.defenseCard ? <> met <strong>{exchange.defenseCard.name}</strong></> : <> met standing defense</>}</p>
       <div><b>{exchange.attack}<small>ATK</small></b><i>−</i><b>{exchange.block}<small>DEF</small></b><i>=</i><strong>{exchange.damage}<small>HP</small></strong></div>
@@ -861,16 +1062,16 @@ function Lane({ label, cards, onInspect }: { label: string; cards: EngineCard[];
   </section>;
 }
 
-const STATION_ORDER = ["market", "combo", "belt"] as const;
 const STATION_NAME: Record<DeskView, string> = { market: "Buy", combo: "Combo", belt: "Belt" };
 const STATION_TITLE: Record<DeskView, string> = { market: "Acquisition Desk", combo: "Combo Docket", belt: "Belt Check" };
 
-/** What the player should do at this station, in one sentence (live Ascend only). */
-function stationCoach(view: DeskView, req: BeltRequirements, offerName: string | null, canLearn: boolean, affordable: number, healHp: number | null): string {
+/** What the player should do at this station, in one sentence (live Ascend only). `following` is the next step, if any. */
+function stationCoach(view: DeskView, following: DeskView | undefined, req: BeltRequirements, offer: { name: string; canLearn: boolean } | null, affordable: number, healHp: number | null): string {
   if (req.ready && view !== "belt") return `You qualify for ${req.next?.name} Belt. Open the Belt step to promote.`;
   if (healHp !== null && view !== "belt") return `You hold a Training Stripe: spend it in the Belt step to recover ${healHp} HP.`;
-  if (view === "market") return affordable ? `Optional: buy up to what your Focus allows (${affordable} card${affordable === 1 ? "" : "s"} in reach). Then go on to the Combo step.` : "Nothing in the Market is in reach with your Focus. Go on to the Combo step.";
-  if (view === "combo") return offerName ? (canLearn ? `Optional: learn ${offerName} now, or pass on it. Then go on to the Belt step.` : `${offerName} is on offer but you cannot learn it right now. Go on to the Belt step.`) : "No Combo is on offer. Go on to the Belt step.";
+  const onward = following ? `go on to the ${STATION_NAME[following]} step.` : "finish your turn.";
+  if (view === "market") return affordable ? `Optional: buy up to what your Focus allows (${affordable} card${affordable === 1 ? "" : "s"} in reach). Then ${onward}` : `Nothing in the Market is in reach with your Focus. ${onward.replace(/^./, (letter) => letter.toUpperCase())}`;
+  if (view === "combo") return offer ? (offer.canLearn ? `Optional: learn ${offer.name} now, or pass on it. Then go on to the Belt step.` : `${offer.name} is on offer but you cannot learn it right now. Go on to the Belt step.`) : "No Combo is on offer. Go on to the Belt step.";
   if (healHp !== null && !req.ready) return `Spend a Training Stripe to recover ${healHp} HP, or work toward ${req.next?.name ?? "the next"} Belt. Then finish your turn.`;
   return req.ready ? `Promote to ${req.next?.name} Belt, then finish your turn.` : `${req.nextStep} Then finish your turn.`;
 }
@@ -929,7 +1130,11 @@ function BeltPayout({ stop, fighter, gained = false, compact = false }: { stop: 
   </div>;
 }
 
-/** The Combo step: the offered Combo as its printed card, what it needs and what it pays, why you cannot learn it, and the Combos you know. */
+/**
+ * The Combo step (First Printing): the Combo Deck's face-up offer as its printed card, what it needs and what it pays,
+ * why you cannot learn it, and the Combos you know. The Second Printing has no Combo step: Combos are learned at Belt
+ * promotions and by Breakthrough, and the ones you know show in your loadout.
+ */
 function ComboStation({ game, offer, learn, decline, onAct, onInspect }: { game: EngineGame; offer: MatCard | null; learn?: EngineAction; decline?: EngineAction; onAct: (action: EngineAction) => void; onInspect: (card: MatCard) => void }) {
   const { me: HUMAN } = useSeats();
   const human = game.players[HUMAN];
@@ -940,12 +1145,6 @@ function ComboStation({ game, offer, learn, decline, onAct, onInspect }: { game:
     : price > human.focus ? `It costs ${price} Focus and you have ${human.focus}. Earn Focus in a Yell or from the Market and try again next turn.`
     : "You cannot learn it right now.";
   const art = (card: MatCard) => artistUrl(card) ?? cardPlaceholderUrl;
-  // Second Printing: Combos are learned at Belt promotions and by Breakthrough, never bought, and used with Momentum.
-  if (game.comboRules) return <section className="ascend-combo combo-station" aria-label="Learned Combos">
-    <header><div><span className="eyebrow">Learned at each Belt promotion · or by Breakthrough</span><h3>{knownCombos(game, human).length} of {comboLimit(game)} Combos known</h3></div><MomentumMeter game={game} seat={human} /></header>
-    <p className="combo-station-empty">Each Belt promotion offers three Combos: learn one free. Perform the pattern of a Combo nobody knows and it is offered at once. Your own Hits and Blocks fill Momentum; in your Yell, a Combo you know costs its printed Momentum.</p>
-    {knownCombos(game, human).length > 0 && <div className="combo-station-known"><h4>Combos you know</h4><ul>{knownCombos(game, human).map((combo) => <li key={combo.instanceId}><button type="button" onClick={() => onInspect(combo as MatCard)}>{isDigitalCard(combo) ? <span className="combo-station-face"><CardPicture card={combo} /></span> : <img src={art(combo as MatCard)} alt="" decoding="async" />}<span><b>{combo.name}</b><small>{num((combo as MatCard).stats?.Momentum)} Momentum · {combo.rulesText}</small></span></button></li>)}</ul></div>}
-  </section>;
   return <section className="ascend-combo combo-station" aria-label="Combo offer">
     <header><div><span className="eyebrow">One face-up offer · one attempt per turn</span><h3>{knownCombos(game, human).length} of {comboLimit(game)} Combos learned</h3></div><span className="combo-limit">{human.comboAttemptedThisTurn ? "Attempt filed" : "Ready"}</span></header>
     {offer ? <div className="combo-station-offer">
@@ -969,7 +1168,7 @@ function ComboStation({ game, offer, learn, decline, onAct, onInspect }: { game:
   </section>;
 }
 
-function AscendDesk({ game, view, legal, note, onView, onAct, onInspect, onClose, onFinish }: { game: EngineGame; view: DeskView; legal: EngineAction[]; note?: ReactNode; onView: (view: DeskView) => void; onAct: (action: EngineAction) => void; onInspect: (card: MatCard) => void; onClose: () => void; onFinish: (() => void) | null }) {
+function AscendDesk({ game, view, legal, onView, onAct, onInspect, onClose, onFinish }: { game: EngineGame; view: DeskView; legal: EngineAction[]; onView: (view: DeskView) => void; onAct: (action: EngineAction) => void; onInspect: (card: MatCard) => void; onClose: () => void; onFinish: (() => void) | null }) {
   const { me: HUMAN } = useSeats();
   const human = game.players[HUMAN];
   const offer = human.comboOffered as MatCard | null;
@@ -982,8 +1181,9 @@ function AscendDesk({ game, view, legal, note, onView, onAct, onInspect, onClose
   const stripes = stripeStatus(game, human, Boolean(recover));
   const affordable = legal.filter((action) => action.type === "purchase").length;
   const [confirmFinish, setConfirmFinish] = useState(false);
-  const stationIndex = STATION_ORDER.indexOf(view);
-  const following = STATION_ORDER[stationIndex + 1] as DeskView | undefined;
+  const stations = ascendStations(game);
+  const stationIndex = stations.indexOf(view);
+  const following = stations[stationIndex + 1];
   const dialogRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
@@ -998,13 +1198,12 @@ function AscendDesk({ game, view, legal, note, onView, onAct, onInspect, onClose
   return <div className="ascend-desk-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
     <section ref={dialogRef} tabIndex={-1} className={`ascend-desk paper-stack ${live ? "ascend-desk--functional" : ""}`} role="dialog" aria-modal="true" aria-labelledby="ascend-desk-title">
       <header className="ascend-desk-header">
-        <div><span className="eyebrow">{live ? `Ascend review · step ${stationIndex + 1} of 3` : "Reference desk · inspection only"}</span><h2 id="ascend-desk-title">{STATION_TITLE[view]}</h2><p>{live ? stationCoach(view, req, offer?.name ?? null, Boolean(learn), affordable, recover ? stripes.healHp : null) : "Inspect this station without advancing the turn."}</p></div>
+        <div><span className="eyebrow">{live ? `Ascend review · step ${stationIndex + 1} of ${stations.length}` : "Reference desk · inspection only"}</span><h2 id="ascend-desk-title">{STATION_TITLE[view]}</h2><p>{live ? stationCoach(view, following, req, offer ? { name: offer.name, canLearn: Boolean(learn) } : null, affordable, recover ? stripes.healHp : null) : "Inspect this station without advancing the turn."}</p></div>
         <div className="ascend-desk-balance"><span>Available Focus</span><b>{human.focus}</b><small>{affordable} of {game.market.length} Market cards in reach</small></div>
         <button className="modal-close" onClick={onClose} aria-label="Close Ascend Desk">×</button>
       </header>
-      <nav className="ascend-desk-stations" aria-label="Ascend steps">{STATION_ORDER.map((station, index) => <button type="button" key={station} className={`button ${view === station ? "primary" : "ghost"}${station === "belt" && req.ready ? " is-ready" : ""}`} aria-current={view === station ? "step" : undefined} onClick={() => onView(station)}><b aria-hidden="true">{index + 1}</b><span>{STATION_NAME[station]}</span><small>{stationNote(station)}</small></button>)}</nav>
+      <nav className="ascend-desk-stations" aria-label="Ascend steps">{stations.map((station, index) => <button type="button" key={station} data-tour={`desk-tab-${station}`} className={`button ${view === station ? "primary" : "ghost"}${station === "belt" && req.ready ? " is-ready" : ""}`} aria-current={view === station ? "step" : undefined} onClick={() => onView(station)}><b aria-hidden="true">{index + 1}</b><span>{STATION_NAME[station]}</span><small>{stationNote(station)}</small></button>)}</nav>
       <div className="ascend-desk-body">
-        {note}
         {live && !req.ready && recover && view !== "belt" && <div className="ascend-promo-banner" role="status"><span><b>Training Stripe ready.</b> Spend it to recover {stripes.healHp} HP ({human.hp}/{human.maxHp}).</span><button type="button" className="button primary" onClick={() => onView("belt")}>Open Belt Check →</button></div>}
         {live && req.ready && view !== "belt" && <div className="ascend-promo-banner" role="status"><span><b>Promotion ready.</b> You qualify for {req.next?.name} Belt{req.next?.rewardSummary ? `: ${req.next.rewardSummary}` : "."}</span><button type="button" className="button primary" onClick={() => onView("belt")}>Open Belt Check →</button></div>}
         {view === "market" && <section className="ascend-market" aria-label="Shared Market">
@@ -1019,7 +1218,7 @@ function AscendDesk({ game, view, legal, note, onView, onAct, onInspect, onClose
           : <div className="ascend-guide-actions">
             {promote && view !== "belt" && <button type="button" className="button primary is-ready" onClick={() => onView("belt")}>Promote to {req.next?.name} →</button>}
             {following && <button type="button" className={promote ? "button ghost" : "button primary"} onClick={() => onView(following)}>Next: {STATION_NAME[following]} →</button>}
-            <button type="button" className={following || promote ? "button ghost" : "button primary"} onClick={finish}>Finish turn → Hide</button>
+            <button type="button" className={following || promote ? "button ghost" : "button primary"} data-tour="desk-finish" onClick={finish}>Finish turn → Hide</button>
           </div>}
       </footer>}
     </section>
@@ -1064,7 +1263,7 @@ function ChoiceDialog({ game, pending, zones, onChoose }: { game: EngineGame; pe
   }, [pending]); // eslint-disable-line react-hooks/exhaustive-deps
   const key = (option: EnginePending["options"][number]) => [...primary, ...secondary].indexOf(option) + 1;
   return <div className="qd-choice" role="presentation">
-    <section ref={sheetRef} className={`qd-choice__sheet tone-${tone}`} role="dialog" aria-modal="true" aria-labelledby="qd-choice-title" aria-describedby="qd-choice-prompt">
+    <section ref={sheetRef} className={`qd-choice__sheet tone-${tone}`} data-tour={`choice-${pending.kind}`} role="dialog" aria-modal="true" aria-labelledby="qd-choice-title" aria-describedby="qd-choice-prompt">
       <header className="qd-choice__head">
         {source && <span className="qd-choice__source"><img src={artistUrl(source as MatCard) ?? cardPlaceholderUrl} alt="" /></span>}
         <div><span className="qd-choice__eyebrow">Your decision{source ? ` · ${source.name}` : ""}</span><h2 id="qd-choice-title">{choiceTitle(pending)}</h2><p id="qd-choice-prompt">{choicePrompt(game, pending, HUMAN)}</p></div>

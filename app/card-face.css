@@ -1,4 +1,5 @@
-/* Digital card face (app/card-face.tsx). Sizes scale with the card's own width (container units), so one design
+/* The Case File card face (app/card-face-case-file.tsx) and the art parts every face shares (cast art, status chips,
+   stamps, the forged mark). Case File sizes scale with the card's own width (container units), so one design
    serves a hand fan, a gallery tile and the inspector. Colours come from the Paper-Fu tokens, so light and dark
    themes are both covered by the token system; the family accent is the only per-card colour. */
 .pf-face {
@@ -29,7 +30,7 @@
 .pf-face[data-family="junk"] { --face-accent: var(--pf-muted); }
 
 /* An offset paper sheet behind the card, owned by the card. */
-.pf-face::before {
+.pf-face[data-face="case-file"]::before {
   content: "";
   position: absolute;
   inset: 1.6cqw -1.6cqw -1.8cqw 1.6cqw;
@@ -291,7 +292,7 @@
 /* The ring and the weave are overlays owned by the card, so foil works the same on every card style. */
 .pf-face { --face-radius: 3cqw; }
 .pf-face[data-layout="index"], .pf-face[data-layout="comic"] { --face-radius: 1.4cqw; }
-.pf-face[data-finish="foil"]::after {
+.pf-face[data-face="case-file"][data-finish="foil"]::after {
   content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; padding: 1cqw; border-radius: var(--face-radius);
   background: conic-gradient(from var(--foil-turn), var(--pf-brass), var(--pf-violet), var(--pf-blue), var(--pf-guard), var(--pf-action), var(--pf-brass));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
@@ -309,8 +310,8 @@
 .pf-face .pf-face-art-sheen { border-radius: inherit; mix-blend-mode: color-dodge; opacity: .7; background-size: 260% 100%, auto; }
 .pf-face[data-finish="foil"] .pf-face-series::after { content: " · Foil"; color: var(--pf-brass-text); }
 @keyframes pf-face-foil-turn { to { --foil-turn: 360deg; } }
-@media (prefers-reduced-motion: reduce) { .pf-face[data-finish="foil"]::after { animation: none; --foil-turn: 40deg; } }
-:root[data-motion="reduced"] .pf-face[data-finish="foil"]::after { animation: none; --foil-turn: 40deg; }
+@media (prefers-reduced-motion: reduce) { .pf-face[data-face="case-file"][data-finish="foil"]::after { animation: none; --foil-turn: 40deg; } }
+:root[data-motion="reduced"] .pf-face[data-face="case-file"][data-finish="foil"]::after { animation: none; --foil-turn: 40deg; }
 
 
 /* =====================================================================================================

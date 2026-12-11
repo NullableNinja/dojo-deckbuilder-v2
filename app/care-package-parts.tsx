@@ -72,16 +72,19 @@ export function CarePackageReveal({ game, seat, still, onDone }: { game: EngineG
     onKeepGoing={onDone} onDone={onDone} />;
 }
 
+const RUN_NOTE = "One Attack, Defense, Armor, Weapon and Consumable, all Common, for this bout only: they never join your run deck. The bout pays as usual, but a win with it never counts as clean.";
+
 /**
- * Story Mode's offer after a knockout sent the run back to its checkpoint, or on a Spare Uniform retry: one tap to
- * take a Care Package for this bout (no by default), one more to change your mind.
+ * Story Mode's offer after a knockout sent the run back to its checkpoint, on a Spare Uniform retry, or on a chapter's
+ * retry after a loss: one tap to take a Care Package for this bout (no by default), one more to change your mind.
+ * `note` says what the pack is for where it is offered (the run's bouts by default).
  */
-export function CarePackageAsk({ accepted, onAccept, onDecline }: { accepted: boolean; onAccept: () => void; onDecline: () => void }) {
+export function CarePackageAsk({ accepted, onAccept, onDecline, note = RUN_NOTE }: { accepted: boolean; onAccept: () => void; onDecline: () => void; note?: string }) {
   return <div className={`care-package-ask${accepted ? " is-on" : ""}`}>
     <button type="button" role="switch" aria-checked={accepted} aria-describedby="care-package-ask-note" className="care-package-ask__switch" onClick={accepted ? onDecline : onAccept}>
       <span className="care-package-ask__text"><b>Want a Care Package for this bout?</b><small>{accepted ? "Packed: five Common cards go into your deck for this bout." : "No thanks, for now. Tap to take one."}</small></span>
       <span className="care-package-ask__track" aria-hidden="true"><i /></span>
     </button>
-    <p id="care-package-ask-note" className="care-package-ask__note">One Attack, Defense, Armor, Weapon and Consumable, all Common, for this bout only: they never join your run deck. The bout pays as usual, but a win with it never counts as clean.</p>
+    <p id="care-package-ask-note" className="care-package-ask__note">{note}</p>
   </div>;
 }
