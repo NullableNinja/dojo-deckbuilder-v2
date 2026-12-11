@@ -8,10 +8,13 @@ import { boutSetup } from "./bouts.mjs";
 import { sceneChoices } from "./scenes.mjs";
 import { stream } from "./streams.mjs";
 import { receiptCost } from "./effects.mjs";
+import { voiceMix } from "./events.mjs";
 
-/** Simulator bands a demo chapter should land in (framework §2.7). */
-export const SIM_BANDS = Object.freeze({ rolls: [14, 20], laps: [2, 3], bouts: [3, 4], levelUps: [5, 7] });
-const MAX_ACTIONS = 600;
+/** Simulator bands a demo chapter should land in (framework §2.7; events raised to 8-12 by the M1 review). */
+export const SIM_BANDS = Object.freeze({ rolls: [14, 20], laps: [2, 3], bouts: [3, 4], levelUps: [5, 7], events: [8, 12] });
+/** The floors the whole batch must meet: runs that reach the boss gate, and the largest share one event voice may take. */
+export const SIM_FLOORS = Object.freeze({ reachGate: 0.85, voiceShare: 0.4 });
+const MAX_ACTIONS = 1500;
 const BOUT_BASE = { fight: 0.72, carbon: 0.7, elite: 0.55, boss: 0.5 };
 
 function landingScore(env, state, id) {
@@ -78,15 +81,24 @@ export function simBout(env, state) {
   return { type: "boutResult", won, hpAfter: won ? Math.max(1, state.hp - lost) : 0, how: "sim" };
 }
 
+/** What a level-up offer showed: its perk ids and how many of them help in the fight. */
+const offerSeen = (pending) => {
+  const perks = pending.options.filter((option) => option.perk);
+  return { perks: perks.map((option) => option.perk), boutRelevant: perks.filter((option) => !option.board).length, regular: perks.filter((option) => !option.unlocked).length };
+};
+
 /** Plays one chapter to its end with the auto policy. Returns the final state, its action log and its stats. */
 export function simulateChapter(env, options) {
   let state = createChapterRun(env, options);
   const start = state;
   const actions = [];
+  const offers = [];
   let softLock = false;
   while (state.status === "active") {
     if (actions.length >= MAX_ACTIONS || !legalActions(env, state).length) { softLock = true; break; }
-    const action = state.queue[0]?.kind === "bout" ? simBout(env, state) : autoAction(env, state);
+    const pending = state.queue[0];
+    const action = pending?.kind === "bout" ? simBout(env, state) : autoAction(env, state);
+    if (pending?.source === "levelUp" && action.type === "choose") offers.push(offerSeen(pending));
     actions.push(action);
     state = step(env, state, action).state;
   }
@@ -96,30 +108,45 @@ export function simulateChapter(env, options) {
   const reachedGate = state.bouts.some((bout) => bout.kind === "boss");
   // A bout the app could not launch: no opponent, or the protagonist against themselves.
   const badOpponents = state.bouts.filter((bout) => !bout.opponentId || bout.opponentId === state.protagonistId).length;
-  return { start, state, actions, stats: { rolls: state.rolls, laps: state.lapsDone, bouts: docket, levelUps: state.levelUps, xp: state.xp, events: state.eventsSeen.length, repeats, softLock, badOpponents, reachedGate, won: state.status === "won" } };
+  const voices = state.eventsSeen.map((id) => env.pkg.events.get(id)?.delivery);
+  const perkRepeats = state.perksOffered.length - new Set(state.perksOffered).size;
+  const thinOffers = offers.filter((offer) => offer.boutRelevant < 2).length;
+  const wasted = state.status === "lost" && !state.consolation;
+  return { start, state, actions, stats: { rolls: state.rolls, laps: state.lapsDone, bouts: docket, levelUps: state.levelUps, xp: state.xp, events: state.eventsSeen.length, repeats, softLock, badOpponents, reachedGate, won: state.status === "won", voices, perkRepeats, offers: offers.length, thinOffers, unlockedOffered: offers.filter((offer) => offer.perks.length > offer.regular).length, wasted } };
 }
 
 /**
  * Plays a chapter from `count` seeds and summarises it: the bands (min, median, max) over the runs that reached the
- * boss gate (a run knocked out earlier is counted in `fellBeforeGate`), repeats, soft-locks and the win rate.
+ * boss gate (a run knocked out earlier is counted in `fellBeforeGate`), repeats, soft-locks, the win rate, the voices of
+ * every event met, perk offers (repeats, offers with fewer than two fight perks, stronger versions shown) and lost runs
+ * that paid nothing.
  */
 export function simulateMany(env, options, count = 200) {
   const runs = Array.from({ length: count }, (_, index) => simulateChapter(env, { ...options, seed: (index + 1) * 7919 }).stats);
   const reached = runs.filter((run) => run.reachedGate);
   const band = (key) => { const values = reached.map((run) => run[key]).sort((a, b) => a - b); return { min: values[0], median: values[Math.floor(values.length / 2)], max: values.at(-1) }; };
+  const sum = (key) => runs.reduce((total, run) => total + Number(run[key]), 0);
   return {
-    runs: count, reachedGate: reached.length, fellBeforeGate: count - reached.length,
+    runs: count, reachedGate: reached.length, fellBeforeGate: count - reached.length, reachRate: reached.length / count,
     rolls: band("rolls"), laps: band("laps"), bouts: band("bouts"), levelUps: band("levelUps"), xp: band("xp"), events: band("events"),
-    repeats: runs.reduce((sum, run) => sum + run.repeats, 0), badOpponents: runs.reduce((sum, run) => sum + run.badOpponents, 0), softLocks: runs.filter((run) => run.softLock).length, winRate: runs.filter((run) => run.won).length / count,
+    repeats: sum("repeats"), badOpponents: sum("badOpponents"), softLocks: sum("softLock"), winRate: sum("won") / count,
+    voices: voiceMix(runs.flatMap((run) => run.voices).map((delivery) => ({ delivery }))),
+    perkRepeats: sum("perkRepeats"), offers: sum("offers"), thinOffers: sum("thinOffers"), unlockedOffered: sum("unlockedOffered"),
+    lost: runs.filter((run) => !run.won).length, wasted: sum("wasted"),
   };
 }
 
-/** The bands a summary misses (empty when the chapter is in band). */
-export function bandFailures(summary, bands = SIM_BANDS) {
+/** The bands and floors a summary misses (empty when the chapter is in band). */
+export function bandFailures(summary, bands = SIM_BANDS, floors = SIM_FLOORS) {
   const failures = [];
   for (const [key, [low, high]] of Object.entries(bands)) if (summary[key].median < low || summary[key].median > high) failures.push(`${key} median ${summary[key].median} is outside ${low}-${high}`);
   if (summary.laps.min < 2) failures.push(`a run reached the gate after ${summary.laps.min} lap(s); every run needs 2`);
+  if (summary.reachRate < floors.reachGate) failures.push(`${Math.round(summary.reachRate * 100)}% of runs reached the boss gate; at least ${floors.reachGate * 100}% should`);
+  if (summary.voices.topShare > floors.voiceShare) failures.push(`${Math.round(summary.voices.topShare * 100)}% of the events met are ${summary.voices.top}; no voice should be over ${floors.voiceShare * 100}%`);
   if (summary.repeats) failures.push(`${summary.repeats} repeated event(s)`);
+  if (summary.perkRepeats) failures.push(`${summary.perkRepeats} perk(s) offered twice in a chapter`);
+  if (summary.thinOffers) failures.push(`${summary.thinOffers} level-up offer(s) with fewer than two perks that help in the fight`);
+  if (summary.wasted) failures.push(`${summary.wasted} lost run(s) paid no consolation`);
   if (summary.softLocks) failures.push(`${summary.softLocks} soft-lock(s)`);
   if (summary.badOpponents) failures.push(`${summary.badOpponents} bout(s) with no opponent, or the protagonist against themselves`);
   return failures;

@@ -8,8 +8,8 @@ import { autoAction, bandFailures, simulateChapter, simulateMany, simBout } from
 import { eventChoice } from "../engine/story/events.mjs";
 import { SPACE_KINDS } from "../engine/story/board.mjs";
 import { stream } from "../engine/story/streams.mjs";
-import { gainXp } from "../engine/story/growth.mjs";
-import { demoEnv, testEnv } from "./story-fixtures.mjs";
+import { gainXp, levelUpChoice } from "../engine/story/growth.mjs";
+import { demoEnv, testEnv, testRaw } from "./story-fixtures.mjs";
 
 const DEMO = demoEnv();
 const PARRY_1 = { arcId: "arc-parry", chapterId: "parry-1" };
@@ -80,10 +80,26 @@ test("choosing a different event option never changes the dice that follow", () 
   assert.ok(compared >= 5, `compared ${compared} event branches`);
 });
 
-test("the simulator keeps parry-1 in its bands: rolls, laps, bouts, level-ups, no repeats, no soft-locks", () => {
-  const summary = simulateMany(DEMO, PARRY_1, 200);
-  assert.deepEqual(bandFailures(summary), []);
-  assert.ok(summary.reachedGate >= 150, `${summary.reachedGate} of 200 reached the gate`);
+test("the simulator keeps every demo chapter in band: 8-12 events, 85% at the gate, no voice over 40%, no perk offered twice, every loss paid", () => {
+  for (const [chapterId, chapter] of DEMO.pkg.chapters) {
+    if (!chapter.board) continue;
+    const summary = simulateMany(DEMO, { arcId: DEMO.pkg.arcOfChapter.get(chapterId), chapterId }, 200);
+    assert.deepEqual(bandFailures(summary), [], chapterId);
+    assert.ok(summary.events.median >= 8 && summary.events.median <= 12, `${chapterId}: ${summary.events.median} events`);
+    assert.ok(summary.reachRate >= 0.85, `${chapterId}: ${summary.reachedGate} of 200 reached the gate`);
+    assert.ok(summary.voices.topShare <= 0.4, `${chapterId}: ${summary.voices.top} is ${summary.voices.topShare}`);
+    assert.equal(summary.perkRepeats, 0, chapterId);
+    assert.equal(summary.thinOffers, 0, chapterId);
+    assert.ok(summary.unlockedOffered > 0, `${chapterId}: stronger versions are offered`);
+    assert.ok(summary.lost > 0 && summary.wasted === 0, `${chapterId}: ${summary.wasted} of ${summary.lost} losses paid nothing`);
+  }
+});
+
+test("bandFailures names each miss: too few events, the gate rarely reached, one voice too loud, repeats, a wasted loss", () => {
+  const summary = simulateMany(DEMO, PARRY_1, 20);
+  const failing = { ...summary, events: { ...summary.events, median: 4 }, reachRate: 0.8, voices: { ...summary.voices, top: "night_book", topShare: 0.5 }, perkRepeats: 2, thinOffers: 1, wasted: 1 };
+  const failures = bandFailures(failing).join("\n");
+  for (const pattern of [/events median 4/, /80% of runs reached the boss gate/, /50% of the events met are night_book/, /2 perk\(s\) offered twice/, /fewer than two perks/, /1 lost run\(s\) paid no consolation/]) assert.match(failures, pattern);
 });
 
 test("roll two, keep one: a pair is thrown on the dice stream, and the kept die moves the peg that far", () => {
@@ -183,10 +199,10 @@ test("every space kind does what its rule says on landing", () => {
   assert.equal(pending("shortcut").space, "shortcut");
   assert.equal(pending("story").kind, "scene");
   assert.equal(landings.crossroads.state.tokens.nudge, 1);
-  assert.equal(landings.witness.state.boutNext.you.focus, 1);
   assert.equal(landings.witness.state.objective.progress, 1);
   assert.ok(landings.key.state.flags.includes("run.key"));
-  assert.ok(landings.door.log.some((entry) => entry.kind === "xp"));
+  // Quiet landings (a witness, a door, a closed gate) deal an event instead of a small flat payout.
+  for (const kind of ["witness", "door", "boss-gate"]) assert.equal(pending(kind).source, "event", `${kind} deals an event`);
   assert.ok(landings["boss-gate"].log.some((entry) => entry.kind === "gateClosed"));
   assert.ok(landings.start.log.some((entry) => entry.kind === "lap"));
   assert.equal(pending("start").source, "lapBonus");
@@ -306,6 +322,72 @@ test("level-ups: thresholds queue a pick of three perks, at least two bout-relev
   assert.equal(picked.perks.length, 1);
 });
 
+test("quiet landings pay their old flat payout when the package's rules leave them out", () => {
+  const raw = testRaw();
+  raw.package.rules = { eventLandings: [] };
+  const env = testEnv(raw);
+  const witness = moveBy(env, at(createChapterRun(env, { arcId: "arc-test", chapterId: "c1", seed: 7 }), "t08"), 1).state;
+  assert.equal(witness.boutNext.you.focus, 1);
+  assert.equal(witness.queue.length, 0);
+});
+
+test("a noticeboard deals an event as the peg passes it; the move resumes with every pip left", () => {
+  const raw = testRaw();
+  raw.chapters[0].board.tiles.find((tile) => tile.id === "t05").passing = [{ kind: "event.draw" }];
+  const env = testEnv(raw);
+  const { state, log } = moveBy(env, at(createChapterRun(env, { arcId: "arc-test", chapterId: "c1", seed: 7 }), "t04"), 3);
+  assert.equal(state.peg, "t05");
+  assert.equal(state.queue[0].source, "event");
+  assert.equal(state.move.remaining, 2);
+  assert.ok(log.some((entry) => entry.kind === "pass" && entry.at === "t05"));
+  assert.ok(describe(env, state).spaces.find((space) => space.id === "t05").dealsOnPass);
+  const resumed = step(env, state, { type: "choose", option: 0 }).state;
+  assert.equal(resumed.peg, "t07");
+  assert.equal(resumed.queue[0].space, "treasure", "the move ends where the pips say");
+  assert.equal(resumed.eventsSeen.length, 1);
+});
+
+test("level-ups never offer a perk twice in a chapter, and open upgrades, synergies and Masteries as a fourth option", () => {
+  const state = structuredClone(createChapterRun(DEMO, { ...PARRY_1, seed: 9 }));
+  state.tokens.offerRerolls = 0;
+  const offered = [];
+  for (let level = 0; level < 7; level += 1) {
+    gainXp(DEMO, state, DEMO.pkg.rules.levels[state.level] - state.xp, []);
+    const offer = state.queue.shift();
+    const perks = offer.options.filter((option) => option.perk);
+    assert.ok(perks.filter((option) => !option.unlocked && !option.board).length >= 2, `level ${state.level}: two of the three help in the fight`);
+    offered.push(...perks.map((option) => option.perk));
+    const pick = perks.find((option) => !option.board);
+    state.perks.push(pick.perk);
+  }
+  assert.equal(new Set(offered).size, offered.length, "no perk offered twice");
+  assert.ok(DEMO.pkg.perks.size >= 40);
+
+  const built = structuredClone(createChapterRun(DEMO, { ...PARRY_1, seed: 9 }));
+  built.level = 3;
+  built.perks = ["perk-pep-talk", "perk-scouting-report"];
+  const kinds = new Set();
+  // Pep Talk and Scouting Report open two upgrades, their synergy (Game Plan) and the Focus Mastery: one a level-up.
+  for (let draw = 0; draw < 4; draw += 1) {
+    const offer = levelUpChoice(DEMO, built);
+    const extra = offer.options.filter((option) => option.unlocked);
+    assert.equal(extra.length, 1, "one stronger version, guaranteed");
+    kinds.add(extra[0].unlocked);
+  }
+  assert.deepEqual([...kinds].sort(), ["mastery", "synergy", "upgrade"]);
+  assert.equal(levelUpChoice(DEMO, built).options.filter((option) => option.unlocked).length, 0, "each is offered once");
+});
+
+test("a lost run ends with its consolation on the receipt: a head start, a shard and the chapter's Torn Page", () => {
+  const state = { ...createChapterRun(DEMO, { ...PARRY_1, seed: 5 }), xp: 40 };
+  state.tokens = { ...state.tokens, spareUniform: 0 };
+  state.queue = [{ kind: "bout", boutKind: "fight", tile: "t04", attempt: 0, opponentId: "DDB-CHR-CORE-012" }];
+  const { state: lost, log } = step(DEMO, state, { type: "boutResult", won: false, hpAfter: 0 });
+  assert.equal(lost.status, "lost");
+  assert.deepEqual(runReceipt(DEMO, lost).consolation, { xp: 10, spareUniforms: 0, shard: { material: "gold-star", amount: 1 }, tornPage: DEMO.pkg.chapters.get("parry-1").consolation.tornPage });
+  assert.ok(log.some((entry) => entry.kind === "consolation"));
+});
+
 test("events: chains are dealt when due, nothing repeats in a chapter, and an empty deck deals a quiet corridor", () => {
   let state = fresh();
   const seen = [];
@@ -349,6 +431,6 @@ test("describe and legalActions tell the app everything: the strip, the gate tex
 test("no engine/story file names a card, fighter, chapter or story ID", () => {
   for (const name of readdirSync("engine/story")) {
     const text = readFileSync(`engine/story/${name}`, "utf8");
-    assert.doesNotMatch(text, /DDB-[A-Z]{3}-|EVT-\d|parry|bento|arc-|act-one|commendation-stamp/i, name);
+    assert.doesNotMatch(text, /DDB-[A-Z]{3}-|EVT-\d|parry|bento|arc-|act-one|gold-star/i, name);
   }
 });

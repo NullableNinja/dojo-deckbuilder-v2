@@ -84,7 +84,13 @@
       "id": "t12",
       "kind": "event",
       "x": 50,
-      "y": 9
+      "y": 9,
+      "label": "Queue noticeboard",
+      "passing": [
+        {
+          "kind": "event.draw"
+        }
+      ]
     },
     {
       "id": "t13",
@@ -127,7 +133,13 @@
       "id": "t19",
       "kind": "event",
       "x": 88,
-      "y": 63.2
+      "y": 63.2,
+      "label": "Queue noticeboard",
+      "passing": [
+        {
+          "kind": "event.draw"
+        }
+      ]
     },
     {
       "id": "t20",

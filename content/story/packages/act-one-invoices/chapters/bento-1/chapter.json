@@ -113,11 +113,18 @@
     "firstClear": [
       {
         "kind": "forgeMaterial",
-        "id": "commendation-stamp",
+        "id": "gold-star",
         "amount": 3,
         "for": "protagonist"
       }
     ]
+  },
+  "consolation": {
+    "tornPage": {
+      "id": "torn-bento-1-stub",
+      "title": "Till Roll Stub",
+      "text": "A till roll stub: 'DUMPLING x1. PAID: thanks.' The terminal has flagged the payment method for review."
+    }
   },
   "worldChanges": [],
   "retells": [

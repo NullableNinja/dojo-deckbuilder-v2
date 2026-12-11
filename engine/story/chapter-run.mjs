@@ -20,7 +20,8 @@ export { boutSetup };
 
 /**
  * A new chapter run. `carry` is what the arc and the saga bring in: arc flags, the arc's drawn events, world flags,
- * chapters won and arcs complete (for conditions), the Keepsake Desk Item and the kept card.
+ * chapters won and arcs complete (for conditions), the Keepsake Desk Item and the kept card, and `retry`: what a lost
+ * try of this chapter left for the next one (an XP head start and extra Spare Uniforms, consolation.mjs).
  */
 export function createChapterRun(env, { arcId, chapterId, seed, replay = false, protagonistTags, carry = {} }) {
   const { pkg } = env;
@@ -34,16 +35,26 @@ export function createChapterRun(env, { arcId, chapterId, seed, replay = false, 
     seed: seed >>> 0 || 1, replay: Boolean(replay), counters: {}, peg: chapter.board.start, lapsDone: 0, rolls: 0, actions: 0,
     hp: rules.startingHp, maxHp: rules.startingHp, xp: 0, level: 0, levelUps: 0, receipts: rules.startingReceipts,
     tokens: { nudge: 0, reroll: rules.rerolls, pocket: rules.pocketSlots, spareUniform: rules.spareUniforms, offerRerolls: rules.offerRerolls },
-    pocket: [], tray: [...rules.startingTray], deck: { added: carry.card ? [carry.card] : [], removed: [] }, deskItems: [], perks: [],
+    pocket: [], tray: [...rules.startingTray], deck: { added: carry.card ? [carry.card] : [], removed: [] }, deskItems: [], perks: [], perksOffered: [],
     modifiers: { xpBonus: 0, receiptBonus: 0, healOnWin: 0, shopDiscount: 0, nextMovePips: 0, lapBonus: 0, boutFocus: 0, opponentHp: 0 },
     flags: [...(carry.arcFlags ?? [])], worldFlags: [...(carry.worldFlags ?? [])], protagonistTags: [...(protagonistTags ?? arc.protagonistTags ?? [])],
     chaptersWon: [...(carry.chaptersWon ?? [])], arcsComplete: [...(carry.arcsComplete ?? [])], arcDrawn: [...(carry.arcDrawn ?? [])],
     seenScenes: [], visited: { [chapter.board.start]: 1 }, passed: {}, tiles: {}, docket: { fights: 0, elites: 0 },
     objective: { progress: 0, done: false }, eventsSeen: [], lapEvents: { drawn: 0, rareSeen: false }, scheduled: [], ious: [], curses: [],
-    boutNext: emptyBoutNext(), bouts: [], choices: [], queue: [], move: null, thrown: null, status: "active",
+    boutNext: emptyBoutNext(), bouts: [], choices: [], queue: [], move: null, thrown: null, status: "active", consolation: null, headStart: 0,
   };
   if (carry.keepsake && pkg.deskItems.has(carry.keepsake)) applyEffects(env, state, [{ kind: "deskItem.add", id: carry.keepsake }], []);
+  applyRetry(env, state, carry.retry);
   return state;
+}
+
+/** A lost try's consolation, carried into the next try: extra Spare Uniforms, and XP that may level up at once. */
+function applyRetry(env, state, retry) {
+  if (!retry) return;
+  state.tokens.spareUniform += retry.spareUniforms ?? 0;
+  if (!(retry.xp > 0)) return;
+  state.headStart = retry.xp;
+  gainXp(env, state, retry.xp, []);
 }
 
 const clone = (value) => structuredClone(value);
@@ -190,11 +201,12 @@ export function describe(env, state) {
     objective: chapter.objective ? { label: chapter.objective.label, progress: state.objective.progress, count: chapter.objective.count, done: state.objective.done } : null,
     gate: { open: gateOpen(env, state), text: gateText(env, state) },
     peg: state.peg,
-    spaces: [...chapter.board.tiles.values()].map((tile) => ({ id: tile.id, x: tile.x, y: tile.y, kind: kindOf(env, state, tile.id), wing: tile.wing ?? null, visited: state.visited[tile.id] ?? 0, passed: state.passed[tile.id] ?? 0, story: storyStopAt(env, state, tile.id) })),
+    spaces: [...chapter.board.tiles.values()].map((tile) => ({ id: tile.id, x: tile.x, y: tile.y, kind: kindOf(env, state, tile.id), wing: tile.wing ?? null, label: tile.label ?? null, visited: state.visited[tile.id] ?? 0, passed: state.passed[tile.id] ?? 0, story: storyStopAt(env, state, tile.id), dealsOnPass: (tile.passing ?? []).some((effect) => effect.kind === "event.draw") })),
     pending: pending?.kind === "scene" ? { ...pending, choices: sceneChoices(env, state, pending.scene) } : pending,
     bout: boutSetup(env, state),
     thrown: state.thrown,
     canRoll: idle(state),
+    consolation: state.consolation,
   };
 }
 
@@ -205,6 +217,6 @@ export function runReceipt(env, state) {
     rolls: state.rolls, laps: state.lapsDone, spacesVisited: Object.keys(state.visited).length, route: Object.keys(state.visited),
     bouts: state.bouts.map((bout) => ({ ...bout })), level: state.level, levelUps: state.levelUps, perks: [...state.perks],
     events: [...state.eventsSeen], choices: state.choices.length, deskItems: [...state.deskItems], cardsAdded: [...state.deck.added], cardsRemoved: [...state.deck.removed],
-    objective: { ...state.objective },
+    objective: { ...state.objective }, headStart: state.headStart, consolation: state.consolation ? structuredClone(state.consolation) : null,
   };
 }

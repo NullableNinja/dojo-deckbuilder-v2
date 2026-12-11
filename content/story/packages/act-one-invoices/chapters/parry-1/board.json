@@ -47,7 +47,13 @@
       "id": "t06",
       "kind": "event",
       "x": 12,
-      "y": 50
+      "y": 50,
+      "label": "Sign-up sheet by the mats",
+      "passing": [
+        {
+          "kind": "event.draw"
+        }
+      ]
     },
     {
       "id": "t07",
@@ -110,7 +116,13 @@
       "id": "t16",
       "kind": "event",
       "x": 88,
-      "y": 23.7
+      "y": 23.7,
+      "label": "Sign-up sheet by the mats",
+      "passing": [
+        {
+          "kind": "event.draw"
+        }
+      ]
     },
     {
       "id": "t17",

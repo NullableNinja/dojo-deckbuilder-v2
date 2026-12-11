@@ -590,5 +590,352 @@
         "walkAway": true
       }
     ]
+  },
+  {
+    "id": "parry-1-e13-drying-fee",
+    "title": "The Drying Fee",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "parry-1"
+    ],
+    "delivery": "receipt",
+    "text": [
+      {
+        "delivery": "receipt",
+        "text": "RECEIPT. Tea towel, one, used to dry the orange dish. Drying fee: 2 Receipts. Thank you for drying with us."
+      }
+    ],
+    "options": [
+      {
+        "label": "Pay it",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": -2
+          },
+          {
+            "kind": "xp",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "Fold the towel into a sling",
+        "effects": [
+          {
+            "kind": "card.add",
+            "pool": "equipment",
+            "count": 1,
+            "to": "equipment"
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-1-e14-lid-sign-out",
+    "title": "The Lid Sign-Out Sheet",
+    "rarity": "common",
+    "kind": "board",
+    "tags": [
+      "parry-1"
+    ],
+    "delivery": "sticky_note",
+    "text": [
+      {
+        "delivery": "sticky_note",
+        "text": "LID SIGNED OUT: GRAMMA. EXPECTED BACK: SOON. DEFINE SOON."
+      }
+    ],
+    "options": [
+      {
+        "label": "Write a date",
+        "effects": [
+          {
+            "kind": "flag.set",
+            "flag": "run.lid-dated"
+          },
+          {
+            "kind": "xp",
+            "amount": 2
+          },
+          {
+            "kind": "board.reveal",
+            "ahead": 6
+          }
+        ]
+      },
+      {
+        "label": "Go and ask a witness",
+        "effects": [
+          {
+            "kind": "move",
+            "to": {
+              "nearest": "witness"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-1-e15-warm-up-circle",
+    "title": "Warm-Up Circle",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "parry-1"
+    ],
+    "delivery": "cast",
+    "text": [
+      {
+        "delivery": "cast",
+        "text": "\"Circle up. Gramma leads the stretches tonight, and Gramma does not count out loud.\""
+      }
+    ],
+    "options": [
+      {
+        "label": "Stretch with her",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": 3
+          },
+          {
+            "kind": "focus",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "label": "Count for her",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 3
+          },
+          {
+            "kind": "board.reveal",
+            "ahead": 6
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-1-e16-lost-lid-minutes",
+    "title": "Lost Property Minutes",
+    "rarity": "uncommon",
+    "kind": "bout",
+    "tags": [
+      "parry-1"
+    ],
+    "delivery": "minutes",
+    "text": [
+      {
+        "delivery": "minutes",
+        "text": "Minutes: One orange lid reported lost. One orange lid reported found. Same lid. Motion to stop reporting it: carried."
+      }
+    ],
+    "options": [
+      {
+        "label": "Second the motion",
+        "effects": [
+          {
+            "kind": "token.add",
+            "token": "nudge",
+            "amount": 1
+          },
+          {
+            "kind": "xp",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Object to the minutes",
+        "effects": [
+          {
+            "kind": "bout.now",
+            "bout": "carbon"
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-1-e17-sink-duty",
+    "title": "Sink Duty",
+    "rarity": "common",
+    "kind": "curse",
+    "tags": [
+      "parry-1"
+    ],
+    "delivery": "overheard",
+    "text": [
+      {
+        "delivery": "overheard",
+        "text": "\"Whose turn is the sink?\" \"Parry's.\" \"It's always Parry's.\" \"That's why it's clean.\""
+      }
+    ],
+    "options": [
+      {
+        "label": "Wash up",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": -1
+          },
+          {
+            "kind": "card.remove"
+          },
+          {
+            "kind": "xp",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Delegate",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": 2
+          },
+          {
+            "kind": "curse.add",
+            "curse": "rude"
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-1-e18-mat-inspection",
+    "title": "Mat Inspection",
+    "rarity": "uncommon",
+    "kind": "board",
+    "tags": [
+      "parry-1"
+    ],
+    "delivery": "bulletin",
+    "text": [
+      {
+        "delivery": "bulletin",
+        "text": "Bulletin: the mats will be inspected tonight. Anyone caught falling on an uninspected mat will be asked to fall again."
+      }
+    ],
+    "options": [
+      {
+        "label": "Inspect them yourself",
+        "effects": [
+          {
+            "kind": "board.plant",
+            "tileKind": "training",
+            "ahead": [
+              2,
+              6
+            ]
+          },
+          {
+            "kind": "xp",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Hide the worst mat",
+        "effects": [
+          {
+            "kind": "board.swap",
+            "within": 6
+          },
+          {
+            "kind": "receipts",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-1-e19-casserole-deposit",
+    "title": "The Casserole Deposit",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "parry-1"
+    ],
+    "delivery": "receipt",
+    "text": [
+      {
+        "delivery": "receipt",
+        "text": "RECEIPT. Deposit on one casserole dish, refundable on return of the dish. Dish: not returned. Lid: see Gramma."
+      }
+    ],
+    "options": [
+      {
+        "label": "Claim the deposit",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": 4
+          },
+          {
+            "kind": "flag.set",
+            "flag": "run.claimed-deposit"
+          }
+        ]
+      },
+      {
+        "label": "Let the deposit ride",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 1
+          },
+          {
+            "kind": "iou",
+            "dueAt": "bossGate",
+            "label": "The deposit comes back: heal 6 at the boss gate",
+            "effects": [
+              {
+                "kind": "hp",
+                "amount": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
   }
 ]

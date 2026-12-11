@@ -12,7 +12,7 @@ topologies and objectives, pre-roll dice decisions, World Changes outside Story 
 gaps and save-migration gaps.
 
 **Version 2, Dec 11: re-aimed at the owner's Saga vision** (third-person arcs, battling as the protagonist, a real
-board per chapter with dice and a travelling peg, lots of events, growth inside a chapter, Commendation Stamps, World
+board per chapter with dice and a travelling peg, lots of events, growth inside a chapter, Gold Stars, World
 Changes). The framework is `docs/story-mode-v2-framework.md`, which supersedes the Dec 7 plan where they differ. Rows
 that still fit from version 1 are kept with their measured baselines; rows tied to the rejected risky/safe lanes,
 Hall Passes and act sheets are gone.
@@ -338,7 +338,7 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
-| SM2-149 | Completing a chapter grants Commendation Stamps, the Forge's upgrade material. | forgeMaterial commendation-stamp grants per chapter first clear | 0 (absent; app/career.ts) | the chapter's data amount (proposed 2) | M2a | tests/saga-grants.test.mjs | 1 |
+| SM2-149 | Completing a chapter grants Gold Stars, the Forge's upgrade material. | forgeMaterial gold-star grants per chapter first clear | 0 (absent; app/career.ts) | the chapter's data amount (proposed 2) | M2a | tests/saga-grants.test.mjs | 1 |
 | SM2-150 | Completing a character's arc grants a bigger stamp bundle. | Stamps per arc complete | 0 (absent; app/career.ts) | the arc's data amount (proposed 6) | M2a | tests/saga-grants.test.mjs | 1 |
 | SM2-151 | Grants pay once, whatever you replay or reload. | Duplicate grants across replays and reloads (test) | n/a (absent; app/career.ts) | 0 | M2a | tests/saga-grants.test.mjs | - |
 | SM2-152 | The stamp amount is shown before you start. | Arc and chapter screens that show the reward | n/a (absent; app/story-mode-page.tsx) | 100% | M2a | npm run audit:story | 1, 3 |

@@ -71,7 +71,13 @@
       "id": "t10",
       "kind": "event",
       "x": 13.5,
-      "y": 9
+      "y": 9,
+      "label": "Class noticeboard",
+      "passing": [
+        {
+          "kind": "event.draw"
+        }
+      ]
     },
     {
       "id": "t11",
@@ -133,7 +139,13 @@
       "id": "t20",
       "kind": "event",
       "x": 88,
-      "y": 56.1
+      "y": 56.1,
+      "label": "Class noticeboard",
+      "passing": [
+        {
+          "kind": "event.draw"
+        }
+      ]
     },
     {
       "id": "t21",

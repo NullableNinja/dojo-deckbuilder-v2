@@ -108,13 +108,18 @@ function ringPoint(index, count) {
   return [50, bottom];
 }
 
-/** A token in a board plan: `kind`, `kind*` (an objective space), `story:open`, `key:<flag>`, `shortcut><tile>`. */
+/**
+ * A token in a board plan: `kind`, `kind*` (an objective space), `kind^` (it also deals an event when the peg passes it),
+ * `story:open`, `key:<flag>`, `door:<flag>`, `shortcut><tile>`.
+ */
 function tileFrom(token, id, spec, extra = {}) {
-  const objective = token.endsWith("*");
-  const bare = objective ? token.slice(0, -1) : token;
+  const objective = token.includes("*");
+  const dealsOnPass = token.includes("^");
+  const bare = token.replace(/[*^]/g, "");
   const [kind, arg] = bare.split(/[:>]/);
   const tile = { id, kind, ...extra };
   if (objective) tile.objective = true;
+  if (dealsOnPass) { tile.label = spec.noticeboard ?? "Noticeboard"; tile.passing = [{ kind: "event.draw" }]; }
   if (kind === "story") tile.scene = `${spec.id}.${arg}`;
   if (kind === "key") tile.sets = arg;
   if (kind === "shortcut") { tile.exit = arg; tile.cost = 3; tile.label = "Pneumatic tube"; }
@@ -164,7 +169,8 @@ function chapterFile(spec, arc) {
       carbons: spec.fights,
     },
     events: { file: "events.json", act: arc.act, mix: { chapter: 0.5, act: 0.2, global: 0.3 } },
-    rewards: { firstClear: [{ kind: "forgeMaterial", id: "commendation-stamp", amount: spec.retells?.length ? 3 : 2, for: "protagonist" }] },
+    rewards: { firstClear: [{ kind: "forgeMaterial", id: "gold-star", amount: spec.retells?.length ? 3 : 2, for: "protagonist" }] },
+    consolation: spec.tornPage ? { tornPage: spec.tornPage } : {},
     worldChanges: [], retells: spec.retells ?? [],
   };
 }
@@ -176,6 +182,12 @@ const V1_EFFECT = {
 };
 const v1Effects = (effects = {}) => Object.entries(effects).flatMap(([key, value]) => V1_EFFECT[key]?.(value) ?? []);
 const V1_DELIVERY = { night_book: "night_book", minutes: "minutes", transcript: "memo", stage_direction: "narrator_caption", spoken: "cast" };
+/**
+ * v1 filed every encounter under the Night Book; v2 gives each encounter the voice of what it is (an invoice is read off
+ * the receipt itself, a meal or a bell is heard), so the Night Receptionist keeps her voice for her own entries.
+ */
+const ENCOUNTER_VOICE = { "carbon-bout": "receipt", heal: "overheard", move: "overheard" };
+const voiceOf = (entry, box) => (box.delivery === "night_book" && ENCOUNTER_VOICE[entry.kind]) || V1_DELIVERY[box.delivery] || "night_book";
 const walkAway = { label: "Walk away", walkAway: true };
 
 /** v1's incidents and encounters of an act as its event pool (gates become `chapterWon` where the package has the node). */
@@ -192,8 +204,8 @@ function actPool(act, chapters) {
     const options = entry.choices ? entry.choices.map((choice) => ({ label: choice.label, effects: v1Effects(choice.effects) })) : ENCOUNTER_OPTIONS[entry.kind](entry);
     const event = {
       id: `act-${act.toLowerCase()}-${entry.id}`, title: entry.title, rarity: entry.choices ? "uncommon" : "common", kind: entry.choices ? "choice" : entry.kind === "carbon-bout" ? "bout" : "choice",
-      tags: ["act", "invoices"], canonEvent: entry.eventId, delivery: V1_DELIVERY[entry.text[0].delivery] ?? "night_book",
-      text: entry.text.flatMap((box) => splitLine(box.text).map((text) => ({ delivery: V1_DELIVERY[box.delivery] ?? "night_book", text }))), options: [...options, walkAway],
+      tags: ["act", "invoices"], canonEvent: entry.eventId, delivery: voiceOf(entry, entry.text[0]),
+      text: entry.text.flatMap((box) => splitLine(box.text).map((text) => ({ delivery: voiceOf(entry, box), text }))), options: [...options, walkAway],
     };
     const gate = chapterOfNode.get(entry.availableAfter);
     if (gate) event.requires = { chapterWon: gate };

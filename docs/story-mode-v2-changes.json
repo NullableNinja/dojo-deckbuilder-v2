@@ -2313,8 +2313,8 @@
     {
       "id": "SM2-149",
       "area": "Rewards and meta",
-      "change": "Completing a chapter grants Commendation Stamps, the Forge's upgrade material.",
-      "metric": "forgeMaterial commendation-stamp grants per chapter first clear",
+      "change": "Completing a chapter grants Gold Stars, the Forge's upgrade material.",
+      "metric": "forgeMaterial gold-star grants per chapter first clear",
       "baseline": "0",
       "baselineKind": "absent",
       "baselineSource": "app/career.ts",
