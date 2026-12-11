@@ -1,7 +1,6 @@
 // "Department payroll": the stamped slip on an engine table's result screen. It records the finished
 // match in the career once (app/career-match.ts) and shows what it paid: Merit, tickets and stubs,
 // any Clearance Level reached with its rewards, and the wallet afterwards.
-import { preferLibraryPacks } from "./library-tabs";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { UnlockReveal, type Unlock } from "./unlock-reveal";
@@ -220,7 +219,7 @@ function FiledSlip({ payroll, motion, startDelay }: { payroll: Payroll; motion?:
     {!finished && <button type="button" className="button ghost payroll-skip" onClick={(event) => { event.stopPropagation(); skipNow(); }}>Skip</button>}
     {finished && unlocks.length > 0 && !revealDone && <UnlockReveal unlocks={unlocks} level={payroll.levelAfter} motion={motion} onDone={() => { setRevealDone(true); headingRef.current?.focus(); }} />}
     {finished && <div className="payroll-links">
-      {wallet.tickets > 0 && <button type="button" className="button ghost payroll-open" onClick={() => { preferLibraryPacks(); navigate({ page: "cards" }); }}>{ticketActionLabel(state, wallet.tickets)} in the Card Library <span aria-hidden="true">→</span></button>}
+      {wallet.tickets > 0 && <button type="button" className="button ghost payroll-open" onClick={() => navigate({ page: "collection" })}>{ticketActionLabel(state, wallet.tickets)} at the Pack Counter <span aria-hidden="true">→</span></button>}
       <button type="button" className="button ghost payroll-open" onClick={() => navigate({ page: "collection" })}>See your Collection <span aria-hidden="true">→</span></button>
     </div>}
   </section>;

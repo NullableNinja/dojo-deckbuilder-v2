@@ -1,7 +1,6 @@
-// The Collection: your Clearance Level, the whole level track and what each level pays, your card series,
-// the fighters and Bosses still locked, and how Merit is earned. One page that makes the career feel like
-// the game's second layer. Presentation only: every number comes from the career store and content/packs.json.
-import { preferLibraryBrowse, preferLibraryPacks } from "./library-tabs";
+// The Collection: the Pack Counter (the one place packs are opened), the Supply Cabinet, today's filing, your card
+// series as binder pages, your Clearance Level and its track, the fighters and Bosses still locked, and how Merit is
+// earned (docs/collection-packs-plan.md). Presentation only: every number comes from the career store and the data.
 import { useEffect, useMemo, useRef, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
@@ -12,7 +11,12 @@ import { useCareer } from "./use-career";
 import { navigate } from "./routing";
 import { EDITION_POLICY } from "./edition-policy";
 import type { Edition } from "./editions";
-import { COLLECTION_PRINTINGS, CollectionShelf, collectionPrintingLabel, collectionSeriesName, seriesForPrinting } from "./collection-shelf";
+import { COLLECTION_PRINTINGS, collectionPrintingLabel, collectionSeriesName, RecentCards, seriesForPrinting, useCollectionFaces } from "./collection-shelf";
+import type { CardArt } from "./card-library";
+import { StarterKitBanner, TodaysFiling } from "./collection-desk";
+import { PackCounter } from "./pack-counter";
+import { SeriesBinder } from "./series-binder";
+import { SupplyCabinet } from "./supply-cabinet";
 import "./collection-page.css";
 import { DiplomaWall, Wardrobe } from "./wardrobe";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
@@ -66,7 +70,7 @@ function useUnlocks(roster: { characters: Set<string>; bosses: Set<string> } | n
   }, [roster]);
 }
 
-export default function CollectionPage() {
+export default function CollectionPage({ art }: { art: CardArt }) {
   const career = useCareer();
   const summary = useCareerSummary();
   const state = career.state;
@@ -81,6 +85,9 @@ export default function CollectionPage() {
   const [tab, chooseTab] = usePageTab(COLLECTION_TABS, "dojo-deckbuilder-v2:paper-fu-collection-tab");
   const [showAllUnlocks, setShowAllUnlocks] = useState(false);
   const [showAllLevels, setShowAllLevels] = useState(false);
+  const [binderId, setBinderId] = useState<string | null>(null);
+  const faces = useCollectionFaces(edition);
+  const score = useMemo(() => (state ? economy.collectionScore(state).total : 0), [state]);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduced";
     // Centre the current level on its own sideways track only: scrollIntoView would also scroll the page down to it.
@@ -94,7 +101,7 @@ export default function CollectionPage() {
   if (!summary || !state) {
     return <main className="page-shell shell collection-page" aria-labelledby="collection-title">
       <header className="collection-heading"><h1 id="collection-title">Collection</h1></header>
-      <section className="collection-note" aria-label="Dojo record"><p>{economy.unlockEverything ? "Everything is unlocked in this build. Play any card, fighter or Boss." : "Turn on site storage to save your Dojo Record, Merit and Booster Tickets."}</p><button type="button" className="button ghost" onClick={() => { preferLibraryBrowse(); navigate({ page: "cards" }); }}>Browse all cards <span aria-hidden="true">→</span></button></section>
+      <section className="collection-note" aria-label="Dojo record"><p>{economy.unlockEverything ? "Everything is unlocked in this build. Play any card, fighter or Boss." : "Turn on site storage to save your Dojo Record, Merit and Booster Tickets."}</p><button type="button" className="button ghost" onClick={() => navigate({ page: "cards" })}>Browse all cards <span aria-hidden="true">→</span></button></section>
     </main>;
   }
 
@@ -110,13 +117,14 @@ export default function CollectionPage() {
   const multipliers = economy.packs.earnRules.difficultyMeritMultipliers as Record<string, number>;
   const bonus = (id: string) => (economy.packs.earnRules.bonuses.find((entry) => entry.id === id)?.grants ?? {}) as Record<string, number>;
   const editionSeries = seriesForPrinting(series, edition);
+  const binderSeries = editionSeries.find((entry) => entry.id === binderId) ?? editionSeries.find((entry) => entry.unlocked && !entry.complete) ?? editionSeries[0];
   const filed = editionSeries.reduce((total, entry) => total + entry.owned, 0);
   const inSeries = editionSeries.reduce((total, entry) => total + entry.total, 0);
 
   return <main className="page-shell shell collection-page" aria-labelledby="collection-title">
     <header className="collection-heading">
       <h1 id="collection-title">Collection</h1>
-      <span>Clearance Level {summary.level}</span>
+      <span>Clearance Level {summary.level} · <b className="collection-score" title="Your collection score: every card, foil, finished series and fighter adds to it">Collection {score.toLocaleString()}</b></span>
     </header>
     <div className="collection-printings" role="group" aria-label="Collection printing">
       {COLLECTION_PRINTINGS.map((printing) => <button key={printing} type="button" aria-pressed={printing === edition} onClick={() => chooseEdition(printing)}>{collectionPrintingLabel(printing)}</button>)}
@@ -124,7 +132,12 @@ export default function CollectionPage() {
     <PrintingBanner />
 
     {state.openDojo && <aside className="collection-note" role="note"><p><b>Open Dojo is on.</b> The full catalog is on loan and matches pay nothing. Your record is safe.</p><button type="button" className="button ghost" onClick={() => careerStore.setOpenDojo(false)}>Back to My Collection</button></aside>}
-    <CollectionShelf edition={edition} series={editionSeries} state={state} readOnly={summary.readOnly} />
+    <PackCounter edition={edition} series={editionSeries} state={state} readOnly={summary.readOnly} />
+    <StarterKitBanner state={state} art={art} />
+    <RecentCards edition={edition} opened={state.opened} faces={faces} />
+    <button type="button" className="button ghost collection-browse" onClick={() => navigate({ page: "cards", edition })}>Browse all cards <span aria-hidden="true">→</span></button>
+    {!summary.readOnly && <SupplyCabinet state={state} />}
+    <TodaysFiling art={art} />
 
     <PageTabs id="collection" label="Collection details" tabs={COLLECTION_TABS} value={tab} onChange={chooseTab}>
       {tab === "progress" && <>
@@ -140,7 +153,7 @@ export default function CollectionPage() {
             <div className="collection-ticket"><b>{summary.tickets}</b><span>Booster {summary.tickets === 1 ? "Ticket" : "Tickets"}</span></div>
             <span className="collection-stubs" role="img" aria-label={`${summary.stubs} of ${summary.stubRate} stubs`}>{Array.from({ length: summary.stubRate }, (_, index) => <i key={index} className={index < summary.stubs ? "is-held" : ""} />)}<small>{summary.stubs}/{summary.stubRate} stubs</small></span>
             {summary.tickets > 0
-              ? <button type="button" className="button primary" onClick={() => { preferLibraryPacks(); navigate({ page: "cards", edition }); }}>Open packs →</button>
+              ? <button type="button" className="button primary" onClick={() => document.getElementById("pack-counter-title")?.scrollIntoView({ block: "center" })}>To the Pack Counter ↑</button>
               : <button type="button" className="button ghost" onClick={() => navigate({ page: "playtest" })}>Play a match to earn one</button>}
           </div>
         </header>
@@ -196,17 +209,17 @@ export default function CollectionPage() {
       </>}
       {tab === "cards" && <>
         <section className="collection-block" aria-labelledby="series-title">
-          <header><span className="eyebrow">{collectionPrintingLabel(edition)} · {filed} of {inSeries} series cards filed</span><h2 id="series-title">Card series</h2><p>Booster packs contain up to five cards you can add to your collection. Finish a series for its completion reward.</p></header>
+          <header><span className="eyebrow">{collectionPrintingLabel(edition)} · {filed} of {inSeries} series cards filed</span><h2 id="series-title">Card series</h2><p>Booster packs hold up to five cards you have not filed yet. Finishing a series pays every time: its rewards, and confetti. Choose a series to open its binder page.</p></header>
           <div className="series-grid">
-            {editionSeries.map((entry) => <article key={entry.id} className={`series-card${entry.unlocked ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}`}>
+            {editionSeries.map((entry) => <button type="button" key={entry.id} aria-pressed={entry.id === binderSeries?.id} onClick={() => setBinderId(entry.id)} className={`series-card${entry.unlocked ? "" : " is-locked"}${entry.complete ? " is-complete" : ""}`}>
               <h3>{collectionSeriesName(entry.name)}</h3>
               <div className="series-bar" role="img" aria-label={`${entry.owned} of ${entry.total} cards`}><i style={{ width: `${entry.total ? Math.round((entry.owned / entry.total) * 100) : 0}%` }} /></div>
               <p><b>{entry.owned}/{entry.total}</b> {entry.complete ? "· complete" : entry.unlocked ? "· open" : `· opens at Clearance Level ${entry.unlockLevel}`}</p>
               {entry.completionReward && <small>Complete: {rewardLabel(entry.completionReward)}</small>}
-            </article>)}
+            </button>)}
           </div>
-          <div className="collection-actions"><button type="button" className="button ghost" onClick={() => { preferLibraryPacks(); navigate({ page: "cards", edition }); }}>View booster packs <span aria-hidden="true">→</span></button></div>
         </section>
+        {binderSeries && <SeriesBinder key={binderSeries.id} series={binderSeries} edition={edition} state={state} />}
       </>}
       {tab === "wardrobe" && <>
         <Wardrobe level={summary.level} />

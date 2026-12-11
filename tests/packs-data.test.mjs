@@ -63,7 +63,7 @@ test("packs carry no rarity, and every booster holds at least one pack", () => {
 
 test("every Character and Boss Profile starts available or is unlocked exactly once", () => {
   const { packs, cards } = fresh();
-  const rewards = [...packs.levelTrack.levels.flatMap((level) => level.rewards), ...packs.packs.map((candidate) => candidate.completionReward).filter(Boolean)];
+  const rewards = [...packs.levelTrack.levels.flatMap((level) => level.rewards), ...packs.packs.flatMap((candidate) => candidate.completionRewards ?? [])];
   for (const [kind, rewardKind] of [["characters", "unlock-character"], ["bosses", "unlock-boss"]]) {
     const { deck, starting } = packs.unlockables[kind];
     const available = [...starting.map((ref) => ref.catalogId), ...rewards.filter((reward) => reward.kind === rewardKind).map((reward) => reward.catalogId)].sort();
@@ -99,7 +99,7 @@ test("unlockEverything is the single switch that turns packs and unlocks off", (
   open.packs.unlockEverything = true;
   firstBooster(open).cards.pop();
   for (const level of open.packs.levelTrack.levels) level.rewards = level.rewards.filter((reward) => reward.kind !== "unlock-character" && reward.kind !== "unlock-boss");
-  for (const candidate of open.packs.packs) delete candidate.completionReward;
+  for (const candidate of open.packs.packs) delete candidate.completionRewards;
   assert.deepEqual(errorsOf(open), []);
 });
 

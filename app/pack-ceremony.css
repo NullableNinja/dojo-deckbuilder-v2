@@ -1,136 +1,120 @@
-/* Pack-opening ceremony: the manila wrapper tears, five cards fan out and flip in a cascade.
-   Timing: tear 0–.5s, fan from .35s, flips .55s + .12s per card. Reduced motion skips straight to the end. */
+/* Pack opening with suspense (app/pack-ceremony.tsx). Beats: the bag drops (0-400ms), tears, cards deal face down
+   (140ms apart), teased cards breathe a glow until flipped, each flip turns in 450ms (700ms after a 250ms hold for a
+   teased card), a foil shimmers once. Reduced motion drops every animation: cards arrive face down and turn at once.
+   The bag, the card backs and the stage are printed objects; the dialog chrome uses theme tokens in both themes. */
 
 @layer components {
   .pack-ceremony-backdrop { position: fixed; inset: 0; z-index: 14000; display: grid; place-items: center; padding: 16px; background: var(--pf-scrim); backdrop-filter: blur(8px); }
-  .pack-ceremony { position: relative; width: min(980px, 100%); max-height: calc(100vh - 32px); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; border: 1px solid var(--pf-line-strong); border-top: 6px solid var(--pf-action); border-radius: 6px; color: var(--pf-ink); background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--pf-brass) 16%, transparent), transparent 62%), var(--pf-surface-raised); box-shadow: 10px 12px 0 var(--pf-stage-edge), var(--pf-shadow-lifted); animation: pf-ceremony-in .22s ease-out; }
-  .pack-ceremony-head { padding: 22px 26px 6px; text-align: center; }
+  .pack-ceremony { position: relative; width: min(980px, 100%); max-height: calc(100dvh - 32px); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; border: 1px solid var(--pf-line-strong); border-top: 6px solid var(--pf-action); border-radius: 6px; color: var(--pf-ink); background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--pf-brass) 16%, transparent), transparent 62%), var(--pf-surface-raised); box-shadow: 10px 12px 0 var(--pf-stage-edge), var(--pf-shadow-lifted); }
+  .pack-ceremony-head { padding: 20px 26px 4px; text-align: center; }
   .pack-ceremony-head .eyebrow { margin-bottom: 4px; }
-  .pack-ceremony-head h2 { margin: 0; font: 400 clamp(30px, 4vw, 46px)/1 var(--pf-display); text-transform: uppercase; }
+  .pack-ceremony-head h2 { margin: 0; font: 400 clamp(28px, 4vw, 44px)/1 var(--pf-display); text-transform: uppercase; }
   .pack-ceremony-head p { margin: 6px 0 0; color: var(--pf-ink-soft); font-size: 15px; }
-
-  /* One special card: bigger, centered, no fan. */
   .pack-ceremony--daily { width: min(560px, 100%); }
-  .pack-ceremony--daily .pack-fan { grid-template-columns: minmax(0, 260px); }
-  .pack-ceremony--daily .pack-card { transform: none; }
-  .pack-ceremony-stage { position: relative; min-height: 0; display: grid; place-items: start center; overflow: auto; padding: 22px 26px 44px; }
-  .pack-fan { width: 100%; display: grid; grid-template-columns: repeat(var(--count, 5), minmax(0, 168px)); justify-content: center; gap: 14px; margin: auto 0; padding: 0; list-style: none; perspective: 1200px; }
-  .pack-card { display: grid; gap: 8px; justify-items: center; transform: rotate(calc(var(--offset) * 2deg)) translateY(calc(var(--offset) * var(--offset) * 4px)); animation: pf-pack-fan .45s cubic-bezier(.2, .9, .3, 1.15) backwards; animation-delay: calc(.35s + var(--i) * .05s); }
-  .pack-card-inner { position: relative; width: 100%; aspect-ratio: 11 / 15; display: block; transform-style: preserve-3d; animation: pf-pack-flip .5s cubic-bezier(.3, .7, .2, 1) backwards; animation-delay: calc(.6s + var(--i) * .12s); }
+
+  .pack-ceremony-stage { position: relative; min-height: min(56vh, 460px); display: grid; align-content: center; justify-items: center; gap: 16px; overflow: auto; padding: 18px 22px 24px; }
+
+  /* Beat 0-1: the bag on the counter, a button. */
+  .pack-bag-button { display: grid; justify-items: center; gap: 14px; min-width: 44px; min-height: 44px; padding: 10px; border: 0; color: var(--pf-ink); background: none; cursor: pointer; font: inherit; }
+  .pack-bag-button:focus-visible { outline: none; }
+  .pack-bag-button:focus-visible .paper-bag { outline: 4px solid var(--pf-focus); outline-offset: 8px; }
+  .pack-sealed-hint { color: var(--pf-ink-soft); font: 700 12px/1.2 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; }
+  .pack-sealed-hint::after { content: " ↓"; color: var(--pf-action); }
+
+  /* Beat 2-4: the row of cards, face down, flipped one by one. */
+  .pack-row { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: repeat(var(--count, 5), minmax(0, 168px)); justify-content: center; gap: 14px; margin: 0; padding: 0; list-style: none; perspective: 1200px; }
+  .pack-card { position: relative; display: grid; gap: 6px; justify-items: center; align-content: start; min-width: 0; }
+  .pack-card-button { display: block; width: 100%; min-height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; }
+  .pack-card-button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 4px; }
+  .pack-card-inner { position: relative; display: block; width: 100%; aspect-ratio: 11 / 15; transform-style: preserve-3d; }
   .pack-card-front, .pack-card-back { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 7px; backface-visibility: hidden; }
   .pack-card-front { object-fit: contain; filter: drop-shadow(4px 6px 0 rgba(0, 0, 0, .22)); }
-  /* A Second Printing card in the pack: its digital face fills the card. */
   .pack-card-face { display: block; }
   .pack-card-face .pf-face { width: 100%; height: 100%; }
-  .pack-card-back { display: grid; place-items: center; align-content: center; gap: 6px; border: 3px solid var(--pf-surface-raised); color: var(--pf-brass-on-ink); background: repeating-linear-gradient(45deg, rgba(255, 250, 240, .05) 0 6px, transparent 6px 12px), var(--pf-ink-panel); box-shadow: 0 0 0 1px var(--pf-line-strong), 4px 6px 0 rgba(0, 0, 0, .22); transform: rotateY(180deg); }
+  .pack-card-back { display: grid; place-items: center; align-content: center; gap: 6px; border: 3px solid #fffaf0; color: #ecd59c; background: repeating-linear-gradient(45deg, rgba(255, 250, 240, .06) 0 6px, transparent 6px 12px), #1d3a5f; box-shadow: 0 0 0 1px var(--pf-line-strong), 4px 6px 0 rgba(0, 0, 0, .22); }
+  .pack-card.is-up .pack-card-back { transform: rotateY(180deg); }
   .pack-card-back b { font: 400 18px/1 var(--pf-display); letter-spacing: .06em; text-transform: uppercase; }
-  .pack-card-back small { font: 700 10px/1 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
-  .pack-card-name { max-width: 100%; color: var(--pf-ink); font: 400 14px/1.1 var(--pf-display); text-align: center; text-wrap: balance; overflow-wrap: anywhere; text-transform: uppercase; animation: pf-ceremony-fade .3s ease-out backwards; animation-delay: calc(.95s + var(--i) * .12s); }
+  .pack-card-back small { font: 700 10px/1 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+  .pack-card.is-spotlit .pack-card-button { outline: 2px solid var(--pf-brass); outline-offset: 3px; }
 
-  .pack-wrapper { position: absolute; inset: 18px 50% auto auto; z-index: 3; width: min(250px, 60%); aspect-ratio: 11 / 15; translate: 50% 0; pointer-events: none; }
-  .pack-wrapper-top, .pack-wrapper-body { position: absolute; inset: 0; border-radius: 8px; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .03) 0 1px, transparent 1px 6px), linear-gradient(160deg, var(--pf-manila), var(--pf-manila-deep)); box-shadow: 0 14px 20px rgba(0, 0, 0, .25); }
-  .pack-wrapper-top { clip-path: polygon(0 0, 100% 0, 100% 17%, 92% 21%, 84% 16%, 76% 21%, 68% 16%, 60% 21%, 52% 16%, 44% 21%, 36% 16%, 28% 21%, 20% 16%, 12% 21%, 4% 16%, 0 19%); animation: pf-pack-tear-top .5s cubic-bezier(.5, 0, .7, .4) forwards; }
-  .pack-wrapper-body { display: grid; place-items: center; align-content: center; gap: 8px; padding: 20px; color: var(--pf-manila-ink); text-align: center; clip-path: polygon(0 19%, 4% 16%, 12% 21%, 20% 16%, 28% 21%, 36% 16%, 44% 21%, 52% 16%, 60% 21%, 68% 16%, 76% 21%, 84% 16%, 92% 21%, 100% 17%, 100% 100%, 0 100%); animation: pf-pack-tear-body .55s .12s cubic-bezier(.5, 0, .7, .4) forwards; }
-  .pack-wrapper-body b { border: 3px solid var(--pf-action-deep); padding: 6px 10px; color: var(--pf-action-deep); font: 400 20px/1 var(--pf-impact); text-transform: uppercase; transform: rotate(-5deg); }
-  .pack-wrapper-body small { font: 700 12px/1.2 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
+  /* Teased cards: a brass or prismatic edge, and a visible tag (the tag is the reduced-motion signal too). */
+  .pack-card.is-teased .pack-card-back { box-shadow: 0 0 0 3px var(--pf-brass), 0 0 18px 4px color-mix(in srgb, var(--pf-brass) 70%, transparent), 4px 6px 0 rgba(0, 0, 0, .22); }
+  .pack-card.is-teased.glow-prismatic .pack-card-back { box-shadow: 0 0 0 3px #e2b84a, 0 0 0 6px #7ab8ff, 0 0 22px 6px rgba(212, 156, 255, .6), 4px 6px 0 rgba(0, 0, 0, .22); }
+  .pack-card-tag { padding: 3px 8px 2px; border: 2px solid var(--pf-brass); border-radius: 2px; color: var(--pf-brass-text); background: var(--pf-surface-raised); font: 400 11px/1 var(--pf-impact); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .pack-card-new { border: 2px solid var(--pf-brass); border-radius: 2px; padding: 3px 7px 2px; color: var(--pf-brass-text); font: 400 11px/1 var(--pf-impact); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-4deg); }
+  .pack-card-foil { backface-visibility: hidden; border-radius: 7px; }
+  .pack-card.is-foil .pack-card-front { filter: drop-shadow(4px 6px 0 rgba(0, 0, 0, .22)) drop-shadow(0 0 6px var(--pf-brass)); }
+
+  /* The spotlight: the card just flipped, large (phones); desktop flips in place, so it hides there. */
+  .pack-spotlight { position: relative; display: none; justify-items: center; gap: 8px; }
+  .pack-spotlight-card { position: relative; display: block; width: min(240px, 62vw); aspect-ratio: 11 / 15; }
+  .pack-spotlight-card .pack-card-front { position: absolute; }
+  .pack-teaser-stamp { padding: 5px 12px; border: 3px double var(--pf-brass); border-radius: 3px; color: var(--pf-brass-text); background: var(--pf-surface-raised); font: 400 16px/1 var(--pf-impact); letter-spacing: .05em; text-transform: uppercase; transform: rotate(-4deg); box-shadow: 3px 3px 0 var(--pf-line-strong); }
+
+  /* Beat 6: the series is complete. */
+  .pack-completion { position: relative; z-index: 2; width: 100%; padding: 4px 0 8px; }
+  .pack-completion .series-certificates h3 { display: none; }
+  .pack-ceremony.is-summary .pack-row { grid-template-columns: repeat(var(--count, 5), minmax(0, 120px)); }
 
   .pack-ceremony-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; border-top: 1px solid var(--pf-line); padding: 14px 26px 18px; background: var(--pf-surface); }
   .pack-ceremony-actions > span { color: var(--pf-muted); font-family: var(--pf-mono); font-size: 11px; text-transform: uppercase; }
   .pack-ceremony-actions > div { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pack-ceremony-actions .button { min-height: 44px; }
   .pack-ceremony-tickets { color: var(--pf-brass-text); font-weight: 700; }
-  /* Career packs: each revealed card carries a small brass "New" stamp once it has flipped. */
-  .pack-card-new { border: 2px solid var(--pf-brass); border-radius: 2px; padding: 3px 7px 2px; color: var(--pf-brass-text); font: 400 11px/1 var(--pf-impact); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-4deg); animation: pf-ceremony-fade .3s ease-out backwards; animation-delay: calc(1.05s + var(--i) * .12s); }
 
-  @keyframes pf-ceremony-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
-  @keyframes pf-ceremony-fade { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes pf-pack-tear-top { 0% { transform: none; } 35% { transform: translate(-4px, -6px) rotate(-3deg); } 100% { opacity: 0; transform: translate(-40px, -140px) rotate(-24deg); } }
-  @keyframes pf-pack-tear-body { 0% { transform: none; } 100% { opacity: 0; transform: translateY(160px) rotate(4deg); } }
-  @keyframes pf-pack-fan { from { opacity: 0; transform: translateX(calc(var(--offset) * -100%)) translateY(30px) scale(.86) rotate(0deg); } to { opacity: 1; } }
-  @keyframes pf-pack-flip { from { transform: rotateY(180deg); } to { transform: rotateY(0deg); } }
-
-  /* The grid's "Break every seal" wave: each sealed tile's envelope lifts away in turn. */
-  .library-card.is-unsealing .library-envelope { animation: pf-envelope-lift .5s cubic-bezier(.4, 0, .2, 1) forwards; animation-delay: calc(var(--deal, 0) * 40ms); }
-  @keyframes pf-envelope-lift { 0% { transform: none; opacity: 1; } 30% { transform: translateY(-6px) rotate(-1deg); } 100% { transform: translateY(-110%) rotate(-6deg); opacity: 0; } }
+  /* Light behind the cards once the bag is torn. */
+  .pack-burst { position: absolute; left: 50%; top: 46%; z-index: 0; width: min(900px, 140%); aspect-ratio: 1; border-radius: 50%; pointer-events: none; opacity: 0;
+    background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--pf-brass) 55%, transparent) 0 7deg, transparent 7deg 18deg);
+    -webkit-mask: radial-gradient(closest-side, #000 10%, transparent 72%); mask: radial-gradient(closest-side, #000 10%, transparent 72%); transform: translate(-50%, -50%); }
 }
 
 @layer responsive {
   @media (max-width: 700px) {
-    .pack-fan { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 10px; }
-    .pack-card { width: calc(33.333% - 7px); transform: none; }
-    .pack-ceremony-head { padding: 18px 16px 4px; }
-    .pack-ceremony-stage { padding: 14px 14px 8px; }
-    .pack-card-name { font-size: 13px; }
-    .pack-ceremony-actions { padding: 12px 16px 16px; }
+    .pack-ceremony-backdrop { padding: 8px; }
+    .pack-ceremony { max-height: calc(100dvh - 16px); }
+    .pack-ceremony-head { padding: 16px 16px 2px; }
+    .pack-ceremony-stage { padding: 12px 12px 14px; gap: 12px; }
+    .pack-spotlight { display: grid; }
+    .pack-row, .pack-ceremony.is-summary .pack-row { grid-template-columns: repeat(var(--count, 5), minmax(0, 60px)); gap: 6px; }
+    /* Dealt and nothing turned yet: the face-down cards lie large, three and two, so the glow can be seen. Once a card
+       turns it takes the spotlight and the rest collect in the strip below. */
+    .pack-ceremony:not(.pack-ceremony--daily) .pack-ceremony-stage:not(.has-spotlight) .pack-row { grid-template-columns: repeat(auto-fit, minmax(84px, 96px)); gap: 14px 10px; }
+    .pack-ceremony:not(.pack-ceremony--daily) .pack-ceremony-stage:not(.has-spotlight) .pack-card-back b { font-size: 14px; }
+    .pack-ceremony--daily .pack-row { grid-template-columns: minmax(0, 200px); }
+    .pack-ceremony--daily .pack-spotlight { display: none; }
+    /* The tag hangs under its 60px card without widening it: two whole words, never broken mid-word. */
+    .pack-row { padding-bottom: 26px; }
+    .pack-card-tag { position: absolute; top: calc(100% + 4px); left: 50%; width: max-content; max-width: 74px; padding: 2px 3px; font-size: 8px; letter-spacing: .02em; line-height: 1.1; white-space: normal; text-align: center; transform: translateX(-50%); }
+    .pack-card-new, .pack-card-foil-badge { display: none; }
+    .pack-card-back b { font-size: 10px; }
+    .pack-card-back small { display: none; }
+    .pack-ceremony-actions { padding: 12px 14px 14px; }
     .pack-ceremony-actions > div, .pack-ceremony-actions .button { flex: 1 1 auto; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pack-ceremony, .pack-card, .pack-card-inner, .pack-card-name, .pack-card-new, .library-card.is-unsealing .library-envelope { animation: none; }
-}
-:root[data-motion="reduced"] :is(.pack-ceremony, .pack-card, .pack-card-inner, .pack-card-name, .pack-card-new, .library-card.is-unsealing .library-envelope) { animation: none; }
-/* A caller's own stillness (a match's Combat motion set to Reduced or Off) drops the same motion for this ceremony. */
-.pack-ceremony.is-still, .pack-ceremony.is-still :is(.pack-card, .pack-card-inner, .pack-card-name, .pack-card-new) { animation: none; }
-/* Foil reveals (the sheen is app/foil.css): it rides the front face of the flipping card. */
-.pack-card-foil { backface-visibility: hidden; border-radius: 7px; }
-.pack-card.is-foil .pack-card-front { filter: drop-shadow(4px 6px 0 rgba(0, 0, 0, .22)) drop-shadow(0 0 6px var(--pf-brass)); }
-.pack-card-foil-badge { margin-top: 4px; }
-
-/* ---------- The sealed foil pack, the tear, the burst and the confetti (owner, Dec 6) ----------
-   A printed object, so it looks the same in both themes: ink-blue foil with an ember fade, brass print, paper crimps.
-   Everything that moves is dropped with reduced motion (the pack then never appears: the cards show at once). */
-.pack-ceremony-stage.is-sealed, .pack-ceremony-stage.is-open { min-height: min(54vh, 440px); }
-.pack-ceremony-stage.is-sealed { place-items: center; }
-.pack-sealed { display: grid; justify-items: center; gap: 14px; padding: 10px; border: 0; color: var(--pf-ink); background: none; cursor: pointer; font: inherit; }
-.pack-sealed:focus-visible { outline: none; }
-.pack-sealed:focus-visible .pack-foil { outline: 4px solid var(--pf-focus); outline-offset: 6px; }
-.pack-foil {
-  position: relative; display: grid; place-items: center; align-content: center; gap: 12px; width: min(250px, 58vw); aspect-ratio: 11 / 16; overflow: hidden;
-  padding: 40px 18px; border-radius: 10px; color: #fffaf0; text-align: center;
-  background: radial-gradient(120% 70% at 50% 18%, rgba(255, 255, 255, .16), transparent 60%), linear-gradient(160deg, #1d3a5f 0%, #13263f 46%, #7a2a1d 100%);
-  box-shadow: inset 0 0 0 2px rgba(255, 250, 240, .2), inset 0 -30px 60px rgba(0, 0, 0, .35), 8px 10px 0 rgba(0, 0, 0, .3), 0 24px 50px rgba(0, 0, 0, .35);
-  transition: transform .2s ease;
-}
-.pack-sealed:hover .pack-foil, .pack-sealed:focus-visible .pack-foil { transform: rotate(-2deg) scale(1.03); }
-/* The holographic layer and the light sweep. */
-.pack-foil-holo { position: absolute; inset: 0; background: conic-gradient(from 200deg at 30% 40%, #ff8a7a, #ffd36e, #8ef0c4, #7ab8ff, #d49cff, #ff8a7a); mix-blend-mode: overlay; opacity: .32; }
-.pack-foil-shine { position: absolute; inset: -40% -60%; background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .55) 50%, transparent 58%); transform: translateX(-60%); }
-/* Crimped ends: ridged paper bands with a zigzag edge. */
-.pack-foil-crimp { position: absolute; left: 0; right: 0; height: 22px; background: repeating-linear-gradient(90deg, rgba(255, 250, 240, .85) 0 3px, rgba(200, 190, 170, .9) 3px 6px); }
-.pack-foil-crimp--top { top: 0; clip-path: polygon(0 0, 100% 0, 100% 70%, 95% 100%, 90% 70%, 85% 100%, 80% 70%, 75% 100%, 70% 70%, 65% 100%, 60% 70%, 55% 100%, 50% 70%, 45% 100%, 40% 70%, 35% 100%, 30% 70%, 25% 100%, 20% 70%, 15% 100%, 10% 70%, 5% 100%, 0 70%); }
-.pack-foil-crimp--bottom { bottom: 0; clip-path: polygon(0 30%, 5% 0, 10% 30%, 15% 0, 20% 30%, 25% 0, 30% 30%, 35% 0, 40% 30%, 45% 0, 50% 30%, 55% 0, 60% 30%, 65% 0, 70% 30%, 75% 0, 80% 30%, 85% 0, 90% 30%, 95% 0, 100% 30%, 100% 100%, 0 100%); }
-.pack-foil-brand { position: relative; color: #f0dca9; font: 700 9.5px/1.3 var(--pf-mono); letter-spacing: .18em; text-transform: uppercase; }
-.pack-foil-name { position: relative; padding: 8px 12px; border: 3px solid #e2b84a; color: #fffaf0; background: rgba(11, 19, 32, .35); box-shadow: 3px 3px 0 rgba(0, 0, 0, .35); font: 400 clamp(20px, 3.4vw, 26px)/1 var(--pf-display); text-transform: uppercase; transform: rotate(-3deg); text-wrap: balance; }
-.pack-foil-count { position: relative; color: rgba(255, 250, 240, .85); font: 700 11px/1.2 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
-.pack-foil-seal { position: absolute; right: 14px; bottom: 34px; display: grid; place-items: center; width: 62px; aspect-ratio: 1; border: 3px double #e2b84a; border-radius: 50%; color: #e2b84a; background: rgba(11, 19, 32, .5); font: 400 13px/1 var(--pf-impact); letter-spacing: .06em; text-transform: uppercase; transform: rotate(12deg); }
-.pack-sealed-hint { color: var(--pf-ink-soft); font: 700 12px/1.2 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; }
-.pack-sealed-hint::after { content: " ↓"; color: var(--pf-action); }
-
-/* The tear: the wrapper is the same foil, its crimped strip flies off and the body drops away. */
-.pack-wrapper-top, .pack-wrapper-body { background: linear-gradient(160deg, #1d3a5f 0%, #13263f 46%, #7a2a1d 100%); }
-.pack-wrapper-body b { border-color: #e2b84a; color: #fffaf0; }
-/* Light bursting out of the opened pack, behind the cards. */
-.pack-burst { position: absolute; left: 50%; top: 42%; z-index: 0; width: min(900px, 140%); aspect-ratio: 1; border-radius: 50%; pointer-events: none; opacity: 0;
-  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--pf-brass) 55%, transparent) 0 7deg, transparent 7deg 18deg);
-  -webkit-mask: radial-gradient(closest-side, #000 10%, transparent 72%); mask: radial-gradient(closest-side, #000 10%, transparent 72%); transform: translate(-50%, -50%); }
-.pack-ceremony-stage.is-open .pack-fan { position: relative; z-index: 1; }
-/* The big-moment stamp: a foil pull or a completed series. */
-.pack-celebrate-stamp { position: absolute; top: 10px; left: 50%; z-index: 4; padding: 6px 14px; border: 4px double var(--pf-action); border-radius: 4px; color: var(--pf-action-text); background: var(--pf-surface-raised); font: 400 clamp(20px, 3vw, 30px)/1 var(--pf-impact); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; transform: translateX(-50%) rotate(-5deg); box-shadow: 4px 4px 0 var(--pf-line-strong); }
-.pack-celebrate-stamp.is-foil { border-color: var(--pf-brass); color: var(--pf-brass-text); }
-:root[data-theme="dark"] .pack-celebrate-stamp.is-foil { color: var(--pf-brass); }
+/* Motion: only when the player has not asked for stillness. */
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="reduced"]) .pack-foil { animation: pf-pack-float 2.8s ease-in-out infinite; }
-  :root:not([data-motion="reduced"]) .pack-foil-shine { animation: pf-pack-shine 3.2s ease-in-out infinite; }
-  :root:not([data-motion="reduced"]) .pack-foil-holo { animation: pf-pack-holo 6s linear infinite; }
-  :root:not([data-motion="reduced"]) .pack-sealed-hint::after { display: inline-block; animation: pf-pack-hint 1.2s ease-in-out infinite; }
-  :root:not([data-motion="reduced"]) .pack-burst { animation: pf-pack-burst 1.8s ease-out forwards; }
-  :root:not([data-motion="reduced"]) .pack-celebrate-stamp { animation: pf-pack-stamp .35s cubic-bezier(.3, 1.6, .5, 1) backwards; animation-delay: var(--wait, 1.6s); }
+  :root:not([data-motion="reduced"]) .pack-ceremony:not(.is-still) { animation: pf-ceremony-in .22s ease-out; }
+  :root:not([data-motion="reduced"]) .pack-ceremony:not(.is-still) .pack-bag-button .paper-bag { animation: pf-bag-drop .4s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+  :root:not([data-motion="reduced"]) .pack-ceremony:not(.is-still) .pack-burst { animation: pf-pack-burst 1.6s ease-out forwards; }
+  :root:not([data-motion="reduced"]) .pack-ceremony:not(.is-still) .pack-card.is-down { animation: pf-pack-deal .42s cubic-bezier(.2, .9, .3, 1.1) backwards; animation-delay: calc(.5s + var(--i) * .14s); }
+  :root:not([data-motion="reduced"]) .pack-ceremony:not(.is-still) .pack-card.is-teased .pack-card-back { animation: pf-tease-breathe 1.6s ease-in-out infinite; }
+  :root:not([data-motion="reduced"]) .pack-ceremony:not(.is-still) .pack-card.is-turning.is-teased .pack-card-inner { animation: pf-tease-hold .25s ease-in-out infinite; }
+  :root:not([data-motion="reduced"]) .pack-ceremony:not(.is-still) .pack-card.is-up .pack-card-inner { animation: pf-pack-flip .45s cubic-bezier(.3, .7, .2, 1); }
+  :root:not([data-motion="reduced"]) .pack-ceremony:not(.is-still) .pack-card.is-up.is-foil .pack-card-inner { animation-duration: .7s; }
+  :root:not([data-motion="reduced"]) .pack-ceremony:not(.is-still) .pack-card.is-foil .pack-card-foil,
+  :root:not([data-motion="reduced"]) .pack-ceremony:not(.is-still) .pack-spotlight.is-foil .pack-card-foil { animation: pf-foil-shimmer .9s ease-out 1; }
+  :root:not([data-motion="reduced"]) .pack-ceremony:not(.is-still) .pack-spotlight { animation: pf-spot-in .3s ease-out; }
+  :root:not([data-motion="reduced"]) .pack-ceremony:not(.is-still) .pack-sealed-hint::after { display: inline-block; animation: pf-pack-hint 1.2s ease-in-out infinite; }
 }
-@keyframes pf-pack-float { 0%, 100% { translate: 0 0; rotate: -1deg; } 50% { translate: 0 -8px; rotate: 1deg; } }
-@keyframes pf-pack-shine { 0%, 55% { transform: translateX(-60%); } 85%, 100% { transform: translateX(60%); } }
-@keyframes pf-pack-holo { to { filter: hue-rotate(360deg); } }
-@keyframes pf-pack-hint { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+@keyframes pf-ceremony-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes pf-bag-drop { from { opacity: 0; transform: translateY(-60px) rotate(-6deg); } 70% { transform: translateY(4px) rotate(1deg); } }
+@keyframes pf-pack-deal { from { opacity: 0; transform: translateY(-80px) scale(.7) rotate(-8deg); } }
+@keyframes pf-tease-breathe { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
+@keyframes pf-tease-hold { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes pf-pack-flip { from { transform: rotateY(180deg); } to { transform: rotateY(0deg); } }
+@keyframes pf-foil-shimmer { from { filter: brightness(1.6) saturate(1.4); } to { filter: none; } }
+@keyframes pf-spot-in { from { opacity: 0; transform: scale(.92); } }
 @keyframes pf-pack-burst { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(0deg); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.1) rotate(40deg); } }
-@keyframes pf-pack-stamp { from { opacity: 0; transform: translateX(-50%) scale(2.2) rotate(-5deg); } }
-@media (prefers-reduced-motion: reduce) { .pack-burst { display: none; } }
-:root[data-motion="reduced"] .pack-burst { display: none; }
+@keyframes pf-pack-hint { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }

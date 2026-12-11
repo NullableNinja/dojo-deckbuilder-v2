@@ -8,13 +8,14 @@ import { PackCeremony } from "./pack-ceremony";
 import { navigate, type SiteRoute } from "./routing";
 import type { CardEntry } from "./search";
 import type { UnlockSource } from "./collection";
+import { packReveal, type PackReveal } from "./pack-reveal";
 
 const DAILY_SOURCE = (card: CardEntry): UnlockSource => ({ id: "card-of-the-day", kind: "booster", name: "Card of the Day", tagline: "Today's special issue, filed straight into your collection.", catalogIds: [card.catalogId] });
 
 /** `faceFor` draws a digital card in the ceremony; `openRoute` is where "Open it" goes (a First Printing card by default). */
 export function DailyClaim({ card, imageUrlFor, faceFor, openRoute }: { card: CardEntry; imageUrlFor: (card: CardEntry) => string; faceFor?: (card: CardEntry) => ReactNode | null; openRoute?: SiteRoute }) {
   const career = useCareer();
-  const [ceremony, setCeremony] = useState(false);
+  const [ceremony, setCeremony] = useState<PackReveal | null>(null);
   const [claimedNow, setClaimedNow] = useState(false);
   const state = career.state;
   if (career.status !== "career" || !state) return null;
@@ -23,7 +24,11 @@ export function DailyClaim({ card, imageUrlFor, faceFor, openRoute }: { card: Ca
 
   const claim = () => {
     const result = careerStore.claimCard(card.catalogId);
-    if (!result.error) { setClaimedNow(true); setCeremony(true); }
+    const after = careerStore.get().state;
+    if (result.error || !after) return;
+    const source = economy.unlockSource(card.catalogId);
+    setClaimedNow(true);
+    setCeremony(packReveal(after, source.kind === "booster" ? source.series : null, [card.catalogId]));
   };
 
   let status: React.ReactNode;
@@ -40,6 +45,6 @@ export function DailyClaim({ card, imageUrlFor, faceFor, openRoute }: { card: Ca
         ? <p className="cotd-claim-status is-claimed" role="status"><b>Filed.</b> Today's card is in your collection. <button type="button" className="cotd-claim-link" onClick={() => navigate(openRoute ?? { page: "cards", cardId: card.catalogId })}>Open it in the Card Library →</button></p>
         : <button type="button" className="button primary cotd-claim-button" onClick={claim}><span aria-hidden="true">✦</span> Unwrap today's card</button>)
       : status && <p className="cotd-claim-status" role="status">{status}</p>}
-    {ceremony && <PackCeremony source={DAILY_SOURCE(card)} cards={[card]} packNumber={1} remaining={0} mode="career" daily imageUrlFor={imageUrlFor} faceFor={faceFor} onKeepGoing={() => undefined} onDone={() => setCeremony(false)} />}
+    {ceremony && <PackCeremony source={DAILY_SOURCE(card)} cards={[card]} packNumber={1} remaining={0} mode="career" daily plan={ceremony.plan} completion={ceremony.completion} imageUrlFor={imageUrlFor} faceFor={faceFor} onKeepGoing={() => undefined} onDone={() => setCeremony(null)} />}
   </div>;
 }
