@@ -75,6 +75,7 @@ import { comboOffersOpenAtOnce } from "./local-toggle";
 import "./tablet-mat.css";
 import { saveStorage } from "./save-store.ts";
 import { FightLogDialog } from "./fight-log-dialog";
+import { ShellHold } from "./shell-busy-hooks";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
 
@@ -599,7 +600,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {extras.scene.length > 0 && <div className="qd-action-pill-extras" aria-label="Location action">{extras.scene.map((extra) => <button type="button" className="is-scene" onClick={extra.run} key={extra.id} title={extra.title} aria-label={`Use the scene: ${extra.label}. ${extra.title ?? ""}`}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
   </nav>;
 
-  return <SeatContext.Provider value={{ me: HUMAN, them: COMPUTER }}><WearTableContext.Provider value={wearTable}><main ref={shellRef} className={`playtest-shell playtest-shell--live playtest-shell--engine mat-v3 location-${locationTheme(currentLocation)} motion-${motion}${guided ? " playtest-shell--guided" : ""}${over ? " playtest-shell--finished" : ""}${vfx?.screen === "impact" ? ` ddb-vfx-screen-impact ddb-vfx-screen-v${vfx.id % 5}` : ""}${vfx?.screen === "scene" ? " ddb-vfx-scene" : ""}${phone ? " phone-shell" : " shell"}`}>
+  return <SeatContext.Provider value={{ me: HUMAN, them: COMPUTER }}><WearTableContext.Provider value={wearTable}><main ref={shellRef} className={`playtest-shell playtest-shell--live playtest-shell--engine mat-v3 location-${locationTheme(currentLocation)} motion-${motion}${guided ? " playtest-shell--guided" : ""}${over ? " playtest-shell--finished" : ""}${vfx?.screen === "impact" ? ` ddb-vfx-screen-impact ddb-vfx-screen-v${vfx.id % 5}` : ""}${vfx?.screen === "scene" ? " ddb-vfx-scene" : ""}${phone ? " phone-shell" : " shell"}`}><ShellHold reason="match" />
     {cue && !over && <MatchCue key={cue.id} said={cue} name={game.players.find((seat) => seat.character.catalogId === cue.speakerId)?.character.name ?? ""} side={game.players[HUMAN]?.character.catalogId === cue.speakerId ? "player" : "ai"} still={reducedMotion} />}
     {facingOff && <FaceOff left={human} right={computer} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event)} still={reducedMotion} onDone={() => setFacingOff(false)} />}
     {packOpen && !facingOff && <CarePackageReveal game={game} seat={HUMAN} still={reducedMotion} onDone={() => setPackOpen(false)} />}

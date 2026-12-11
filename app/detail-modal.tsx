@@ -2,8 +2,10 @@
 // bottom edge on phones (a bottom sheet) and stays a centred modal on wider screens.
 import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { useShellHold } from "./shell-busy-hooks";
 
 export function DetailModal({ eyebrow, title, children, onClose, accent = "red", variant, closeLabel = "Close details" }: { eyebrow: string; title: string; children: ReactNode; onClose: () => void; accent?: "red" | "green" | "gold"; variant?: "sheet"; closeLabel?: string }) {
+  useShellHold("modal");
   const modalRef = useRef<HTMLElement>(null);
   const onCloseRef = useRef(onClose);
   // Where focus was before the modal, read while rendering: by the time an effect runs, the close button's autoFocus

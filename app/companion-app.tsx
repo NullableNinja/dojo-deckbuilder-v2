@@ -57,6 +57,7 @@ import { readSavedMatch } from "./saved-match.ts";
 import { startCloud } from "./cloud-runtime.ts";
 import { promptInstall, useInstallOffer } from "./install-app.ts";
 import { AutoFinishedLane } from "./auto-finished-card";
+import { useShellHold, useShellOverlay } from "./shell-busy-hooks";
 
 // The game client is the largest chunk; load it only when someone opens the mat.
 const PlaytestView = lazyWithRetry(() => import("./playtest"));
@@ -316,8 +317,13 @@ function PaperToastItem({ toast, onDismiss }: { toast: PaperToast; onDismiss: (i
   </article>;
 }
 
+/** Toasts never cover an overlay (app/shell-busy.ts): while one is open they wait their turn, except warnings. */
+const toastWaitsForOverlay = (toast: PaperToast) => toast.kind !== "warning" && toast.kind !== "critical";
+
 function PaperToastStack({ toasts, onDismiss }: { toasts: PaperToast[]; onDismiss: (id: number) => void }) {
-  return <aside className="paper-toast-stack" aria-label="Dojo notifications" aria-live="polite">{toasts.map((toast) => <PaperToastItem key={toast.id} toast={toast} onDismiss={onDismiss} />)}</aside>;
+  const overlay = useShellOverlay();
+  const shown = overlay ? toasts.filter((toast) => !toastWaitsForOverlay(toast)) : toasts;
+  return <aside className="paper-toast-stack" aria-label="Dojo notifications" aria-live="polite" data-held={overlay && shown.length < toasts.length ? "true" : undefined}>{shown.map((toast) => <PaperToastItem key={toast.id} toast={toast} onDismiss={onDismiss} />)}</aside>;
 }
 
 function StarterExampleCard({ kind, name, zone, timing, power, focus, art, catalogId }: { kind: "Attack" | "Defense"; name: string; zone: string; timing: string; power: number; focus: number; art?: string; catalogId: string }) {
@@ -658,6 +664,9 @@ export default function CompanionApp() {
   const menuRestoreRef = useRef<HTMLElement | null>(null);
   const menuCloseTimerRef = useRef<number | null>(null);
   const view = route.page;
+  useShellHold("desk", menuOpen);
+  useShellHold("search", searchOpen);
+  useShellHold("agent-card", userMenuOpen);
 
   const pushToast = useCallback((input: ToastInput) => {
     toastSequence += 1;

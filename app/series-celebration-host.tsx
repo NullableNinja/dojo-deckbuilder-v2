@@ -13,6 +13,7 @@ import { celebrationsHeld, claimCelebrations, markCelebrated, onCelebrationsRele
 import { completionAnnouncement, SeriesCertificates } from "./series-certificates";
 import { useCareer } from "./use-career";
 import "./series-celebration.css";
+import { useShellHold } from "./shell-busy-hooks";
 
 export function SeriesCelebrationHost() {
   const career = useCareer();
@@ -36,6 +37,7 @@ export function SeriesCelebrationHost() {
   }, [career, released]);
 
   const current = queue[0];
+  useShellHold("reveal", Boolean(current));
   useEffect(() => {
     if (!current) return;
     playFoley("fanfare", 1);

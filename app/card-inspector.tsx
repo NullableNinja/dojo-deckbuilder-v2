@@ -6,6 +6,7 @@ import type { Edition } from "./editions";
 import cardEffectsJson from "./data/card-effects.json";
 import { FieldDataPanel } from "./field-data";
 import { PageTabs, type PageTab } from "./page-tabs";
+import { useShellHold } from "./shell-busy-hooks";
 
 type CardEntry = {
   id: string;
@@ -99,6 +100,7 @@ const effectRegistry = cardEffectsJson as unknown as CardEffectRegistry;
 type InspectorPaging = { onPrevious?: () => void; onNext?: () => void; previousDisabled?: boolean; nextDisabled?: boolean };
 
 function useInspectorDialog(onClose: () => void, paging: InspectorPaging = {}) {
+  useShellHold("modal");
   const dialogRef = useRef<HTMLElement>(null);
   const onCloseRef = useRef(onClose);
   const pagingRef = useRef(paging);

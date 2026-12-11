@@ -22,6 +22,7 @@ import { holdCelebrations, markCelebrated } from "./series-celebration";
 import { completionAnnouncement, SeriesCertificates } from "./series-certificates";
 import "./foil.css";
 import "./pack-ceremony.css";
+import { useShellHold } from "./shell-busy-hooks";
 
 type PackCeremonyProps = {
   source: UnlockSource;
@@ -75,6 +76,7 @@ function eyebrowFor({ mode, daily, reprint, packNumber }: Pick<PackCeremonyProps
 }
 
 export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], reprint = false, still = false, plan, completion = null, progress }: PackCeremonyProps) {
+  useShellHold("pack");
   const career = mode === "career";
   const loan = mode === "loan";
   const canKeepGoing = !daily && !loan && remaining > 0 && (!career || tickets > 0);
