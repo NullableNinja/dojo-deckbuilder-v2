@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { applyRecords, exportableRecords, listRecords, migrateRenamedRecords, onSaveChange, readStamps, resetSaveBackends, runSaveMigrations, saveKey, saveStorage, setSaveBackend, setSaveClock, visitStorage } from "../app/save-store.ts";
+import { applyRecords, exportableRecords, listRecords, migrateRenamedRecords, noticeOutsideWrites, onSaveChange, readStamps, resetSaveBackends, runSaveMigrations, saveKey, saveStorage, setSaveBackend, setSaveClock, visitStorage } from "../app/save-store.ts";
 import { isExported, isSynced, recordSpec, SAVE_RECORDS } from "../app/save-manifest.ts";
 
 export function fakeStorage(entries = {}) {
@@ -89,7 +89,42 @@ test("applying merged records keeps the change times they carry and announces th
   assert.equal(device.getItem(saveKey("paper-fu-theme")), "dark");
   assert.deepEqual(readStamps(device), { "paper-fu-theme": "2026-12-01T00:00:00.000Z", "paper-fu-kata-v1": "2026-12-02T00:00:00.000Z" });
   assert.deepEqual(heard.sort(), ["paper-fu-kata-v1", "paper-fu-theme"]);
-  assert.deepEqual(Object.keys(listRecords(device)).sort(), ["paper-fu-kata-v1", "paper-fu-theme", "save-stamps"]);
+  assert.deepEqual(Object.keys(listRecords(device)).sort(), ["paper-fu-kata-v1", "paper-fu-theme", "save-prints", "save-stamps"]);
+  setSaveClock(() => new Date("2026-12-11T10:00:00Z"));
+  assert.deepEqual(noticeOutsideWrites(device), [], "applied records are never mistaken later for new changes made here");
+  assert.equal(readStamps(device)["paper-fu-theme"], "2026-12-01T00:00:00.000Z");
+});
+
+// ---------- Writes made around the adapter (Story Mode and the Forge write directly) ----------
+
+test("a write made around the adapter gets a change time of now and a notice the next time the adapter looks", () => {
+  const device = withDevice({ [saveKey("paper-fu-story-mode-v1")]: "chapter 1", [saveKey("ddb-field-match")]: "{}" });
+  assert.deepEqual(noticeOutsideWrites(device), [], "the first look only learns what is there");
+  assert.deepEqual(readStamps(device), {}, "records from before keep the time they had (the oldest)");
+  saveStorage.setItem(saveKey("paper-fu-kata-v1"), "{}");
+  assert.deepEqual(noticeOutsideWrites(device), [], "a write through the adapter is not reported twice");
+
+  const heard = [];
+  const stop = onSaveChange((change) => heard.push(change));
+  setSaveClock(() => new Date("2026-12-11T12:00:00Z"));
+  device.setItem(saveKey("paper-fu-story-mode-v1"), "chapter 2"); // directly, like Story Mode
+  device.setItem(saveKey("paper-fu-forge-v3"), "binder"); // a new record, directly
+  device.removeItem(saveKey("paper-fu-kata-v1"));
+  device.setItem(saveKey("ddb-field-match"), "{\"turn\":2}"); // device-only: never synced, never stamped
+  assert.deepEqual(noticeOutsideWrites(device).sort(), ["paper-fu-forge-v3", "paper-fu-kata-v1", "paper-fu-story-mode-v1"]);
+  stop();
+  const stamps = readStamps(device);
+  assert.equal(stamps["paper-fu-story-mode-v1"], "2026-12-11T12:00:00.000Z");
+  assert.equal(stamps["paper-fu-forge-v3"], "2026-12-11T12:00:00.000Z");
+  assert.equal(stamps["ddb-field-match"], undefined);
+  assert.deepEqual(heard.map(({ name, removed }) => `${name}:${removed}`).sort(), ["paper-fu-forge-v3:false", "paper-fu-kata-v1:true", "paper-fu-story-mode-v1:false"]);
+  assert.deepEqual(noticeOutsideWrites(device), [], "each change is reported once");
+});
+
+test("looking for outside writes never throws, even with storage blocked", () => {
+  assert.deepEqual(noticeOutsideWrites(null), []);
+  const throwing = { get length() { throw new Error("SecurityError"); }, key() { throw new Error("SecurityError"); }, getItem() { throw new Error("SecurityError"); }, setItem() { throw new Error("SecurityError"); }, removeItem() { throw new Error("SecurityError"); } };
+  assert.deepEqual(noticeOutsideWrites(throwing), []);
 });
 
 // ---------- Migrations ----------
@@ -133,6 +168,7 @@ test("a renamed record is copied to its new name and the old one removed only af
     const both = fakeStorage({ [saveKey("paper-fu-kata-v1")]: "old", [saveKey("paper-fu-kata-v2")]: "new" });
     migrateRenamedRecords(both);
     assert.equal(both.getItem(saveKey("paper-fu-kata-v2")), "new", "a record already under the new name is never overwritten");
+    assert.equal(both.getItem(saveKey("paper-fu-kata-v1")), "old", "and the old record, which differs, is kept rather than dropped");
 
     const full = fakeStorage({ [saveKey("paper-fu-kata-v1")]: "old" });
     full.setItem = () => { throw new Error("QuotaExceededError"); };

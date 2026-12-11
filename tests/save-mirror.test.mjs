@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { crc32, economy } from "../app/career.ts";
-import { planMirrorRestore } from "../app/save-mirror.ts";
+import { planLateRestore, planMirrorRestore } from "../app/save-mirror.ts";
 import { declineLegacySave, findLegacySave, rescueLegacySave } from "../app/save-rescue.ts";
 import { SAVE_RECORDS, isSynced } from "../app/save-manifest.ts";
 import { saveKey } from "../app/save-store.ts";
@@ -47,6 +47,15 @@ test("a damaged career is replaced by the mirror's good copy", () => {
 test("no mirror, or a mirror without a readable career, restores nothing", () => {
   assert.deepEqual(planMirrorRestore({}, null), {});
   assert.deepEqual(planMirrorRestore({}, mirror({ "paper-fu-theme": "dark", "paper-fu-career-v1": "junk" })), {});
+});
+
+test("a mirror that answers after a slow start brings back its career to merge, and only records the device lacks", () => {
+  const copy = mirror({ "paper-fu-career-v1": careerRecord(careerState(5000)), "paper-fu-kata-v1": "{\"solved\":[1]}", "paper-fu-theme": "dark" });
+  const plan = planLateRestore({ "paper-fu-career-v1": careerRecord(careerState(0, 0, "fresh")), "paper-fu-theme": "light" }, copy);
+  assert.equal(plan.career, copy.records["paper-fu-career-v1"], "the career is handed over for the career merge");
+  assert.deepEqual(plan.records, { "paper-fu-kata-v1": "{\"solved\":[1]}" }, "a record made since the start is kept");
+  assert.deepEqual(planLateRestore({}, null), { career: null, records: {} });
+  assert.deepEqual(planLateRestore({}, mirror({ "paper-fu-career-v1": "junk", "paper-fu-kata-v1": "{}" })), { career: null, records: {} }, "without a readable career there is nothing to restore");
 });
 
 // ---------- Pre-Dec-3 rescue ----------

@@ -7,7 +7,7 @@
 //   progress - a mode's progress: travels in save files, the device mirror and the cloud; newest copy wins
 //   setting  - a preference: travels like progress; newest copy wins
 //   device   - this device only: the save file and the mirror carry it, the cloud never does (matches in progress)
-//   internal - bookkeeping: never exported, mirrored or synced (the career's own backup, format number, stamps)
+//   internal - bookkeeping: never exported, mirrored or synced (the career's own backup, format number, stamps, prints)
 //   private  - secrets: never exported, mirrored, synced or shown (sign-in tokens)
 //
 // tests/save-manifest.test.mjs fails when the code uses a record name that is not listed here, and when a name that
@@ -52,7 +52,7 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ]),
   ...local("device", ["paper-fu-mat-layout", "paper-fu-recent-searches-v1", "save-rescue-v1", "cloud-sync-v1"]),
   ...local("device", ["ddb-engine-duel", "ddb-field-match"], { heavy: true }),
-  ...local("internal", ["paper-fu-career-v1-backup", "paper-fu-career-v1-probe", "paper-fu-design-lab-v2", "save-format", "save-stamps"]),
+  ...local("internal", ["paper-fu-career-v1-backup", "paper-fu-career-v1-probe", "paper-fu-design-lab-v2", "save-format", "save-stamps", "save-prints"]),
   ...local("private", ["cloud-session-v1", "cloud-pkce-v1"]),
   ...visit([
     "paper-fu-launch-v1", "ddb-stale-build-retry-at", "ddb-ticket-toast", "fundamentals-file-seen",

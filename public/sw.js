@@ -4,7 +4,8 @@
 //   - Every build has its own page cache; activating deletes every older one, so an old version is never kept.
 //   - Content-hashed files live in one shared cache: a deploy only downloads the files that changed, and activating
 //     drops the files the new build no longer lists.
-//   - Pages are asked of the network first (with a short wait), so a new deploy shows on the next online visit.
+//   - Pages are asked of the network first (with a short wait), so a new deploy shows on the next online visit; offline,
+//     the page this build kept at install opens, so the page and its files always match.
 const BUILD = "__SW_BUILD__";
 const ASSETS = __SW_ASSETS__;
 const CACHE_PREFIX = "dojo-deckbuilder-v2-companion-";
@@ -47,11 +48,8 @@ async function navigation(request) {
   const timeout = new Promise((resolve) => { setTimeout(() => resolve(null), NAVIGATION_WAIT_MS); });
   try {
     const response = await Promise.race([network, timeout]);
-    if (response && response.ok) {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then((cache) => cache.put(SHELL, copy)).catch(() => undefined);
-      return response;
-    }
+    // A page from the network is never kept here: it may belong to a newer deploy whose files this worker does not
+    // hold, which would leave a blank page offline. Each worker keeps only the page of its own build (install).
     if (response) return response;
   } catch { /* offline: fall through to the kept page */ }
   return (await caches.match(SHELL)) ?? network;

@@ -8,6 +8,11 @@
 //   - change notices, which the device mirror and cloud sync listen to,
 //   - ordered migrations that run before any page reads (`runSaveMigrations`).
 //
+// A few modules still write browser storage directly (Story Mode and the Forge, owned elsewhere). Their records carry
+// no change time and send no notice by themselves, so `noticeOutsideWrites` compares every synced record with the
+// fingerprint the adapter last saw and treats a difference as a change made now. The mirror and cloud sync call it
+// before they read, so newer Story Mode progress is never treated as older than a cloud copy.
+//
 // Framework-free and synchronous, like the browser storage it wraps. Blocked storage behaves like the browser:
 // reads give null, writes throw, and every caller already catches.
 import { isExported, isHeavy, isSynced, recordName, recordSpec, SAVE_PREFIX, SAVE_RECORDS, type SaveArea } from "./save-manifest.ts";
@@ -61,23 +66,88 @@ let clock = () => new Date();
 /** Tests fix the clock. */
 export function setSaveClock(next: () => Date) { clock = next; }
 
-function stamp(backend: StorageBackend, name: string) {
+// ---------- Fingerprints (to notice writes made around the adapter) ----------
+
+const PRINTS = `${SAVE_PREFIX}save-prints`;
+type Prints = Record<string, string>;
+
+/** A short fingerprint of a record's text (FNV-1a, plus the length). Not a checksum against tampering. */
+export function fingerprint(text: string) {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < text.length; index += 1) {
+    hash ^= text.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return `${text.length.toString(36)}.${hash.toString(36)}`;
+}
+
+function readPrints(backend: StorageBackend): Prints | null {
   try {
-    const stamps = readStamps(backend);
-    stamps[name] = clock().toISOString();
+    const text = backend.getItem(PRINTS);
+    if (text === null) return null;
+    const parsed: unknown = JSON.parse(text);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    return Object.fromEntries(Object.entries(parsed).filter(([, value]) => typeof value === "string"));
+  } catch {
+    return {};
+  }
+}
+
+/** Record the change time and fingerprint of synced records the adapter just wrote (`at` per name). */
+function remember(backend: StorageBackend, at: Record<string, string | null>) {
+  try {
+    const stamps = readStamps(backend), prints = readPrints(backend) ?? {};
+    for (const [name, time] of Object.entries(at)) {
+      if (time) stamps[name] = time;
+      const value = backend.getItem(saveKey(name));
+      if (value === null) delete prints[name];
+      else prints[name] = fingerprint(value);
+    }
     backend.setItem(STAMPS, JSON.stringify(stamps));
+    backend.setItem(PRINTS, JSON.stringify(prints));
   } catch {
     /* storage full: the record itself was written; it reads as older, which only matters when merging */
   }
 }
 
+const tell = (change: SaveChange) => {
+  for (const listener of listeners) {
+    try { listener(change); } catch { /* a listener never breaks a save */ }
+  }
+};
+
 function afterChange(area: SaveArea, backend: StorageBackend, key: string, removed: boolean) {
   if (area !== "local") return;
   const name = recordName(key);
-  if (name === null || key === STAMPS) return;
-  if (isSynced(name)) stamp(backend, name);
-  for (const listener of listeners) {
-    try { listener({ name, removed }); } catch { /* a listener never breaks a save */ }
+  if (name === null || key === STAMPS || key === PRINTS) return;
+  if (isSynced(name)) remember(backend, { [name]: clock().toISOString() });
+  tell({ name, removed });
+}
+
+/**
+ * Find synced records written around the adapter since it last looked (Story Mode and the Forge write directly), give
+ * each a change time of now and send the usual notice. The first look on a device only learns the fingerprints: a
+ * record from before then keeps the time it had. Returns the names found changed.
+ */
+export function noticeOutsideWrites(backend: StorageBackend | null = providers.local()): string[] {
+  if (!backend) return [];
+  try {
+    const prints = readPrints(backend);
+    const records = Object.fromEntries(Object.entries(listRecords(backend)).filter(([name]) => isSynced(name)));
+    if (prints === null) {
+      backend.setItem(PRINTS, JSON.stringify(Object.fromEntries(Object.entries(records).map(([name, value]) => [name, fingerprint(value)]))));
+      return [];
+    }
+    const now = clock().toISOString();
+    const changed: Record<string, string | null> = {};
+    for (const [name, value] of Object.entries(records)) if (prints[name] !== fingerprint(value)) changed[name] = now;
+    for (const name of Object.keys(prints)) if (!(name in records)) changed[name] = null;
+    if (!Object.keys(changed).length) return [];
+    remember(backend, changed);
+    for (const name of Object.keys(changed)) tell({ name, removed: changed[name] === null });
+    return Object.keys(changed);
+  } catch {
+    return []; // storage blocked or full: the next look tries again
   }
 }
 
@@ -155,14 +225,9 @@ export function applyRecords(records: Record<string, string | null>, stamps: Sav
       /* storage full: keep going; the next sync tries again */
     }
   }
-  try {
-    const merged = { ...readStamps(backend) };
-    for (const name of written) if (stamps[name] && isSynced(name)) merged[name] = stamps[name];
-    backend.setItem(STAMPS, JSON.stringify(merged));
-  } catch { /* storage full */ }
-  for (const name of written) for (const listener of listeners) {
-    try { listener({ name, removed: records[name] === null }); } catch { /* a listener never breaks a save */ }
-  }
+  // The records keep the change times they arrived with; their fingerprints are learnt so they never read as new.
+  remember(backend, Object.fromEntries(written.filter(isSynced).map((name) => [name, stamps[name] ?? null])));
+  for (const name of written) tell({ name, removed: records[name] === null });
   return written;
 }
 
@@ -184,7 +249,9 @@ export function migrateRenamedRecords(backend: StorageBackend) {
       const value = backend.getItem(oldKey);
       if (value === null) continue;
       if (backend.getItem(newKey) === null) backend.setItem(newKey, value);
-      if (backend.getItem(newKey) !== null) backend.removeItem(oldKey);
+      // Remove the old record only once the new name reads back the same text. When both names already held
+      // different records, both stay: a migration never decides which progress to throw away.
+      if (backend.getItem(newKey) === value) backend.removeItem(oldKey);
     }
   }
 }

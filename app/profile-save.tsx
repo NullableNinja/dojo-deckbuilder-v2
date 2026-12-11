@@ -10,6 +10,7 @@ import "./profile-save.css";
 import { saveStorage } from "./save-store.ts";
 
 const QR_LIMIT = 2800;
+const BACKUP_REASONS: Record<Backup["reason"], string> = { daily: "Daily", "before-load": "Before loading a save", "before-sync": "Before syncing" };
 /** A link that opens this site with the code ready to load (what the QR carries). */
 const saveLink = (code: string) => `${window.location.origin}${window.location.pathname}#save/${code}`;
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
@@ -118,7 +119,7 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
       <article className="save-card">
         <h3>Automatic backups</h3>
         <p>Kept on this device: one a day when you visit, and one before every load.</p>
-        {backups.length ? <ul className="save-backups">{backups.map((backup) => <li key={backup.id}><span><b>{when(backup.at)}</b><small>{backup.reason === "daily" ? "Daily" : "Before loading a save"} · {describeBundle(backup.bundle).level !== null ? `Clearance Level ${describeBundle(backup.bundle).level}` : "no career"}</small></span><button type="button" className="button ghost" onClick={() => setPending({ bundle: backup.bundle, source: `backup from ${when(backup.at)}` })}>Restore</button></li>)}</ul> : <p className="save-empty">No backups yet.</p>}
+        {backups.length ? <ul className="save-backups">{backups.map((backup) => <li key={backup.id}><span><b>{when(backup.at)}</b><small>{BACKUP_REASONS[backup.reason] ?? "Backup"} · {describeBundle(backup.bundle).level !== null ? `Clearance Level ${describeBundle(backup.bundle).level}` : "no career"}</small></span><button type="button" className="button ghost" onClick={() => setPending({ bundle: backup.bundle, source: `backup from ${when(backup.at)}` })}>Restore</button></li>)}</ul> : <p className="save-empty">No backups yet.</p>}
         <div className="save-actions"><button type="button" className="button ghost" onClick={backupNow}>Back up now</button></div>
       </article>
     </div>

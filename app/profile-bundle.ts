@@ -129,7 +129,8 @@ export async function loadBundle(bundle: ProfileBundle, storage: Pick<Storage, "
 
 // ---------- Automatic backups (IndexedDB: room for full bundles, kept apart from the live records) ----------
 
-export type Backup = { id: string; at: string; reason: "daily" | "before-load"; bundle: ProfileBundle };
+/** `before-sync`: taken before cloud sync first replaces a record on this device with another device's copy. */
+export type Backup = { id: string; at: string; reason: "daily" | "before-load" | "before-sync"; bundle: ProfileBundle };
 const DB = "paper-fu-backups", STORE = "backups", KEEP = 8;
 function database(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
