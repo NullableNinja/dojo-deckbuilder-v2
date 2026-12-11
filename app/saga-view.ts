@@ -362,6 +362,30 @@ export function levelUpPreviews(env: RunEnv, state: RunState, options: { option:
 
 export type BoutPay = { fight: string; watch: string; quick: string | null };
 
+/** What a win hands over, by name (the engine's winPreview): "Laminated Badge, Stapler Nunchaku or Overtime (rare perk)". */
+export function namedPrizes(env: RunEnv, named: { deskItems: string[]; perks: string[]; cards: string[] } | null | undefined, names: Names): string | null {
+  if (!named) return null;
+  const items = [
+    ...named.deskItems.map((id) => env.pkg.deskItems.get(id)?.name ?? id),
+    ...named.perks.map((id) => `${env.pkg.perks.get(id)?.name ?? id} (rare perk)`),
+    ...named.cards.map((id) => names.card(id)),
+  ];
+  if (!items.length) return null;
+  return items.length === 1 ? items[0] : `${items.slice(0, -1).join(", ")} or ${items.at(-1)}`;
+}
+
+/** The starter deck every chapter of an arc begins with (the catalog the run deals from). */
+export const starterDeckOf = (env: RunEnv): string[] => (env.catalog as { starterDeck?: string[] } | null)?.starterDeck ?? [];
+
+/** A deck as rows of a card and its copies, the rarest first (the cards that make this deck itself before the basics). */
+export function deckRows(deck: string[], added: string[] = []): { cardId: string; copies: number; added: boolean }[] {
+  const counts = new Map<string, number>();
+  for (const id of deck) counts.set(id, (counts.get(id) ?? 0) + 1);
+  const extra = new Set(added);
+  return [...counts].map(([cardId, copies]) => ({ cardId, copies, added: extra.has(cardId) }))
+    .sort((a, b) => Number(b.added) - Number(a.added) || a.copies - b.copies || a.cardId.localeCompare(b.cardId));
+}
+
 /**
  * What each way into a bout pays, printed on its button before you choose (SM2-128): the engine's prizes for the bout
  * (XP by hand or watched, half on Quick-file, Receipts, an elite's pick, a Carbon's card) and, for the boss, the

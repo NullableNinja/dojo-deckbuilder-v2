@@ -13,7 +13,7 @@ import { SagaStage, type ScenePick } from "./saga-stage";
 import { SagaStrip } from "./saga-strip";
 import { SagaReceipt } from "./saga-receipt";
 import { sagaBackdrop, sagaNames, sagaPlaceName } from "./saga-assets";
-import { ROLL_MS, boutPay, decisionOf, goldStarsOf, levelUpPreviews, logNotes, travelOf, travelTimes, type Decision, type LogEntry, type Option, type RunAction, type RunEnv, type RunState } from "./saga-view.ts";
+import { ROLL_MS, boutPay, namedPrizes, decisionOf, goldStarsOf, levelUpPreviews, logNotes, travelOf, travelTimes, type Decision, type LogEntry, type Option, type RunAction, type RunEnv, type RunState } from "./saga-view.ts";
 import { GambleWheel, type WheelDraw } from "./saga-wheel";
 import { quickFileBout, useOddsList } from "./saga-odds";
 import { oddsChange } from "../engine/story/odds.mjs";
@@ -150,7 +150,7 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
     {sheetsOpen && decision.kind === "levelUp" && <LevelUpWithOdds key={run.actions.length} env={env} state={run.state} decision={decision} onChoose={(option) => act({ type: "choose", option })} />}
     {sheetsOpen && decision.kind === "branch" && <BranchSheet key={run.actions.length} decision={decision} space={spaceOf} onPick={(to) => act({ type: "branch", to })} />}
     {sheetsOpen && decision.kind === "bout" && <BoutSheet key={run.actions.length} decision={decision} scene={boutScene(env, chapterId, decision.bout?.scene)}
-      pay={boutPay(decision.bout, goldStarsOf(chapter))} printing={sagaPrinting()} quickBusy={quickBusy} onQuick={quickFile}
+      pay={boutPay(decision.bout, goldStarsOf(chapter))} prizes={namedPrizes(env, decision.bout?.named, sagaNames)} printing={sagaPrinting()} quickBusy={quickBusy} onQuick={quickFile}
       onResume={boutOnMat ? onResumeBout : undefined}
       onFight={() => onBout(decision.bout, "hand", (result) => act({ type: "boutResult", how: "hand", ...result }))}
       onWatch={() => onBout(decision.bout, "watched", (result) => act({ type: "boutResult", how: "watched", ...result }))} />}

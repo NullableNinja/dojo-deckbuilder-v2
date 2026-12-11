@@ -4,7 +4,7 @@
   "plan": "docs/story-mode-v2-framework.md",
   "supersedes": "version 1 (Dec 7, docs/story-mode-v2-plan.md, milestones M1a-M4)",
   "status": [
-    "Dec 11, story-v2-next: main merged in (auto battle and match filing keep the Saga's one-tap return). Tapping any board space opens its info sheet (SM2-046, SM2-124 delivered). Next: card faces in offers and the opponent's deck on the bout card, then the rest of the M2a rows, M2b phone polish and M3."
+    "Dec 11, story-v2-next: cards are shown whole in every offer (one per page, a tap inspects, Buy/Take is its own button), the bout card names an elite's prize and lists both decks, and the arc screen shows who fights (card, ability, stats, starter deck): SM2-127, SM2-163 to SM2-166 delivered. Earlier today: main merged in; tapping a space opens its info sheet (SM2-046, SM2-124). Next: the Ringside status strip, the boss foil, pose checks, the uncommon floor and the no-art pass, then M2b and M3."
   ],
   "areas": [
     "Performance",
@@ -2007,12 +2007,11 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 4",
       "target": "every bout card",
       "milestone": "M2a",
-      "verify": "tests/story-docket-ui.test.mjs (prize strip)",
+      "verify": "tests/story-v2-next.test.mjs (the bout card names an elite's prize exactly as a win deals it); tests/story-m2a.test.mjs (pay printed on each way in)",
       "scorecard": [
         4
       ],
-      "status": "partial",
-      "statusNote": "The prize strip prints XP, Receipts, the size of each pick and the boss's Gold Stars; naming the card pool and the Desk Item waits for card faces (M2b)."
+      "status": "delivered"
     },
     {
       "id": "SM2-128",
@@ -2580,12 +2579,11 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 6",
       "target": "none",
       "milestone": "M2a",
-      "verify": "npm run audit:story: offer face text fits at 390 × 664 and 1440 × 900",
+      "verify": "M2b browser audit (Playwright, light and dark; scripted as audit:story): an offer's rules text is never clipped at 390 x 664, 360 x 780 and 1440 x 900 (app/saga-card.tsx prints it as text beside the card)",
       "scorecard": [
         6
       ],
-      "status": "open",
-      "statusNote": "Offers show card names; full faces one per page come with the card face work (M2b)."
+      "status": "delivered"
     },
     {
       "id": "SM2-164",
@@ -2597,12 +2595,11 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 6",
       "target": "never",
       "milestone": "M2a",
-      "verify": "tests/story-docket-ui.test.mjs (tap opens the inspector; Take is a separate button)",
+      "verify": "M2b browser audit (Playwright, light and dark; scripted as audit:story): a tap on an offered card opens it (SagaCardInspect); Buy / Take is its own button",
       "scorecard": [
         6
       ],
-      "status": "open",
-      "statusNote": "Waits for the card inspector in offers (M2b)."
+      "status": "delivered"
     },
     {
       "id": "SM2-165",
@@ -2614,13 +2611,12 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 6",
       "target": "the whole deck, key cards first",
       "milestone": "M2a",
-      "verify": "tests/story-docket-ui.test.mjs (deck tab lists the setup's deck)",
+      "verify": "tests/story-v2-next.test.mjs (a bout's setup lists both decks; the rarest cards first); browser check (Playwright, light and dark): the bout card's Decks list, each card opens",
       "scorecard": [
         4,
         6
       ],
-      "status": "open",
-      "statusNote": "The bout card does not list the opponent's deck yet."
+      "status": "delivered"
     },
     {
       "id": "SM2-166",
@@ -2632,13 +2628,12 @@
       "baselineSource": "code: app/story-fighter-pick.tsx",
       "target": "5 (face, ability, HP, starter deck, Who fights)",
       "milestone": "M2a",
-      "verify": "npm run audit:story: Lead pick, both widths",
+      "verify": "M2b browser audit (Playwright, light and dark; scripted as audit:story) at 360 x 780: the arc screen's Who fights shows the lead's card, ability, HP and stats and the starter deck, each card inspectable",
       "scorecard": [
         3,
         6
       ],
-      "status": "partial",
-      "statusNote": "The arc screen shows the lead's sprite, the Story loan and what is carried in; the card face, ability and starter deck are not shown yet."
+      "status": "delivered"
     },
     {
       "id": "SM2-167",

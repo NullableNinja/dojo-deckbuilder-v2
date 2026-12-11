@@ -5,7 +5,8 @@
 // What is open is the engine's (engine/story/saga.mjs sagaSpine); won and current come from the save.
 import { useId, useState } from "react";
 import { sagaChapterArt, sagaNames, sagaPortrait, sagaSprite } from "./saga-assets";
-import { arcChapters, arcStars, type RunEnv } from "./saga-view.ts";
+import { arcChapters, arcStars, deckRows, starterDeckOf, type RunEnv } from "./saga-view.ts";
+import { LeadFile } from "./saga-card";
 
 export type SagaProgress = { won: string[]; current: string | null };
 /** An arc as the spine shows it (engine sagaSpine). */
@@ -63,6 +64,7 @@ export function SagaArcPicker({ env, progress, shelf, onPlay, initialArc }: { en
         {!locked && (kept.deskItem || kept.card) && <p className="saga-note saga-kept">Carried in: {[kept.deskItem ? `Keepsake ${env.pkg.deskItems.get(kept.deskItem)?.name ?? kept.deskItem}` : "", kept.card ? `card ${sagaNames.card(kept.card)}` : ""].filter(Boolean).join(" · ")}</p>}
       </div>
     </div>
+    {!locked && <LeadFile leadId={arc.protagonistId} starterDeck={starterDeckOf(env)} rows={(deck) => deckRows(deck)} />}
     <ol className="saga-chapters" aria-label="Chapters">
       {chapters.map((chapter) => {
         const art = sagaChapterArt(env.pkg.chapters.get(chapter.id)?.titleCard);

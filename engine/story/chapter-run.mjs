@@ -183,6 +183,22 @@ export function replay(env, start, actions) {
   return actions.reduce((state, action) => step(env, state, action).state, start);
 }
 
+/**
+ * What winning the waiting bout would hand over, by name (SM2-127): the Desk Items and perk an elite offers and the
+ * cards a pick deals. A dry run of the win on a copy of the run (step never changes the state it is given), so the
+ * names are exactly the ones a win deals.
+ */
+export function winPreview(env, state) {
+  if (state.queue[0]?.kind !== "bout") return null;
+  const { state: after } = step(env, state, { type: "boutResult", won: true, hpAfter: state.hp, how: "hand" });
+  const picks = after.queue.filter((entry) => entry.kind === "choice" && (entry.source === "eliteReward" || entry.source === "offer")).flatMap((entry) => entry.options);
+  return {
+    deskItems: picks.filter((option) => option.deskItem).map((option) => option.deskItem),
+    perks: picks.filter((option) => option.perk).map((option) => option.perk),
+    cards: picks.filter((option) => option.card).map((option) => option.card),
+  };
+}
+
 /** Everything the app shows, computed by the rules: the run strip, the board's spaces as they stand, the decision waiting. */
 export function describe(env, state) {
   const chapter = env.pkg.chapters.get(state.chapterId);
@@ -195,7 +211,7 @@ export function describe(env, state) {
     peg: state.peg,
     spaces: [...chapter.board.tiles.values()].map((tile) => ({ id: tile.id, x: tile.x, y: tile.y, kind: kindOf(env, state, tile.id), wing: tile.wing ?? null, label: tile.label ?? null, visited: state.visited[tile.id] ?? 0, passed: state.passed[tile.id] ?? 0, story: storyStopAt(env, state, tile.id), dealsOnPass: (tile.passing ?? []).some((effect) => effect.kind === "event.draw") })),
     pending: describePending(env, state, pending),
-    bout: boutSetup(env, state),
+    bout: pending?.kind === "bout" ? { ...boutSetup(env, state), named: winPreview(env, state) } : null,
     thrown: state.thrown,
     canRoll: idle(state),
     consolation: state.consolation,
