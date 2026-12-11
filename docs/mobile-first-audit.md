@@ -123,9 +123,11 @@ Pixel 7 profile, 4× CPU slowdown:
 ### Economy today
 `content/packs.json` and `engine/collection.mjs`:
 - **Match rewards:** a win pays 1 ticket and 100 Merit; a loss pays 1 stub and 40 Merit; 3 stubs make a ticket.
-- **Packs:** 8 booster series of about 42 cards. A pack is 5 cards you don't own, all equally likely, each with an 8%
-  foil chance, rolled from a seed stored on the device.
-- **Totals:** about 68 tickets for each printing, and 14,500 Merit to Clearance Level 30 (about 100 wins).
+- **Packs:** 8 booster series of about 42 cards. A pack is 5 cards you don't own, all equally likely, each with a 2%
+  foil chance (8% when this audit was written), rolled from a seed stored on the device. Foils otherwise come from
+  Foil Sheets (`docs/progression.md`).
+- **Totals:** about 68 tickets for each printing, and 84,000 Merit to Clearance Level 30 (14,500 when this audit was
+  written; `docs/progression.md`).
 
 ### Ads that don't wreck the game
 Rewarded hooks, in priority order:

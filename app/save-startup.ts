@@ -1,11 +1,12 @@
 // What runs before the first page reads a save: migrations, then the automatic restore from the device mirror when
-// the career has gone missing. Afterwards the mirror keeps itself up to date and the browser is asked to protect the
-// storage once there is real progress.
+// the career has gone missing, then the profile's agent name (a new profile is dealt one). Afterwards the mirror keeps
+// itself up to date and the browser is asked to protect the storage once there is real progress.
 import { careerStore, parseStoredRecord } from "./career.ts";
 import { PAPER_FU_TOAST_EVENT, type PaperFuToastDetail } from "./paper-fu-events.ts";
 import { planLateRestore, restoreFromMirror, startMirror, type MirrorCopy } from "./save-mirror.ts";
 import { protectAfterFirstMatch } from "./save-protection.ts";
 import { applyRecords, listRecords, noticeOutsideWrites, runSaveMigrations, saveStorage } from "./save-store.ts";
+import { settleUserProfile } from "./user-preferences.ts";
 
 let restored: string[] = [];
 /** The records the mirror wrote back on this start (the app says so in a toast). */
@@ -33,6 +34,7 @@ export async function prepareSaves() {
     ({ written: restored, missed } = await restoreFromMirror());
     if (restored.length) careerStore.reload();
     noticeOutsideWrites();
+    settleUserProfile();
   } catch {
     restored = []; // never stop the site from starting
   }

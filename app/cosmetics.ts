@@ -42,7 +42,15 @@ export function requirementLabel(item: Cosmetic) {
   if (item.clean !== undefined) return `${item.clean} clean Kata solves`;
   if (item.series !== undefined) return `Complete the ${seriesName(item.series)} series`;
   if (item.printing !== undefined) return `Complete every ${item.printing === "second-printing" ? "Second" : "First"} Printing series`;
-  return `Level ${item.level}`;
+  return levelPositionLabel(item.level ?? 1);
+}
+
+/** A track position in words: 7 is "Level 7", 7.75 is "Level 7, three quarters of the way to 8". */
+export function levelPositionLabel(position: number) {
+  const level = Math.floor(position);
+  const quarter = Math.round((position - level) * 100);
+  if (!quarter) return `Level ${level}`;
+  return `Level ${level}, ${quarter === 25 ? "a quarter" : quarter === 50 ? "halfway" : "three quarters"}${quarter === 50 ? "" : " of the way"} to ${level + 1}`;
 }
 
 /** Every Kata reward in ladder order (solves first, then clean solves), with the slot each one fills. */

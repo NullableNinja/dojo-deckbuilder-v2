@@ -2,6 +2,7 @@
 // 3. match settings. Each step is a section that opens and closes; a sticky ready bar can launch at any time once
 // the choices are complete. Presentation only: SetupView (playtest.tsx) owns the choices and starts the match.
 import { useEffect, useRef, type ReactNode } from "react";
+import { LockSeal, useModeAccess } from "./mode-gate";
 import "./play-stepper.css";
 
 /** One step of the desk: a header that names the step and what was chosen, and its body when open. */
@@ -47,18 +48,25 @@ export const plainModeName = (id: string, fallback: string) => PLAIN[id]?.name ?
 /** Step 1: pick a game: the four match formats (Quick Duel marked "Start here"), and a row of links to the other ways to play. */
 export function ModeBoard({ formats, value, onChoose, specials }: { formats: FormatCard[]; value: string; onChoose: (id: string) => void; specials: SpecialCard[] }) {
   const ordered = [...formats].sort((a, b) => (PLAIN[a.id]?.order ?? 9) - (PLAIN[b.id]?.order ?? 9));
+  // A format still locked by Clearance Level (Boss Fight) shows its level and cannot be picked; a choice remembered
+  // from before it locked falls back to Quick Duel.
+  const access = useModeAccess();
+  const lockOf = (id: string) => { const lock = access.forPlayCard(id); return lock && !lock.open ? lock : null; };
+  const chosenLocked = Boolean(lockOf(value));
+  useEffect(() => { if (chosenLocked) onChoose("quick-duel"); }, [chosenLocked]); // eslint-disable-line react-hooks/exhaustive-deps
   return <div className="play-modes">
     <h3 className="play-modes__group-title" id="play-modes-match">Play a match</h3>
     <div className="play-modes__formats" role="radiogroup" aria-labelledby="play-modes-match">
       {ordered.map((format) => {
         const on = format.id === value;
         const plain = PLAIN[format.id];
-        return <button type="button" role="radio" aria-checked={on} key={format.id} className={`play-format-card${on ? " is-on" : ""}`} data-mode={format.id} onClick={() => onChoose(format.id)}>
+        const lock = lockOf(format.id);
+        return <button type="button" role="radio" aria-checked={on} aria-disabled={lock ? true : undefined} key={format.id} className={`play-format-card${on ? " is-on" : ""}${lock ? " is-mode-locked" : ""}`} data-mode={format.id} onClick={() => { if (!lock) onChoose(format.id); }}>
           <span className="play-format-card__check" aria-hidden="true">{on ? "✓" : ""}</span>
           <span className="play-format-card__text">
             <b>{plain?.name ?? format.title}{plain?.badge && <em className="play-format-card__badge">{plain.badge}</em>}</b>
             <span className="play-format-card__hook">{plain?.line ?? format.hook}</span>
-            <span className="play-format-card__facts">{plain?.who ?? format.players}</span>
+            <span className="play-format-card__facts">{lock ? `Unlocks at Clearance Level ${lock.level}` : plain?.who ?? format.players}<LockSeal access={lock} /></span>
           </span>
         </button>;
       })}
@@ -66,7 +74,7 @@ export function ModeBoard({ formats, value, onChoose, specials }: { formats: For
     {/* Everything else lives on its own page: one quiet row of links, so this step is four choices, not eleven. */}
     {specials.length > 0 && <nav className="play-modes__elsewhere" aria-label="Other ways to play">
       <span>Or jump to</span>
-      <ul>{specials.map((special) => <li key={special.id}><button type="button" className="text-link" onClick={special.onSelect}>{special.title}{special.badge ? ` · ${special.badge}` : ""}</button></li>)}</ul>
+      <ul>{specials.map((special) => <li key={special.id}><button type="button" className="text-link" onClick={special.onSelect}>{special.title}{special.badge ? ` · ${special.badge}` : ""}<LockSeal access={access.forPlayCard(special.id)} compact /></button></li>)}</ul>
     </nav>}
   </div>;
 }

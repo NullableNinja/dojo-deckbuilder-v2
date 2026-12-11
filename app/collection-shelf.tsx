@@ -23,6 +23,7 @@ export function seriesForPrinting(series: SeriesStatus[], edition: Edition) {
   return series.filter((entry) => entry.edition === edition);
 }
 
+/** A collection key's printing, catalog ID, name and picture ("SP:" + catalog ID is the Second Printing). */
 export const cardPrinting = (key: string): Edition => key.startsWith(SECOND_PREFIX) ? "second-printing" : "first-printing";
 export const cardId = (key: string) => key.startsWith(SECOND_PREFIX) ? key.slice(SECOND_PREFIX.length) : key;
 export const cardName = (key: string) => (SECOND_CARDS.get(key) ?? FIRST_CARDS.get(key))?.name ?? key;

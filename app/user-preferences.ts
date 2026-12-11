@@ -1,5 +1,8 @@
 import { AVATAR_OPTIONS } from "./avatar-catalog";
-import { saveStorage } from "./save-store.ts";
+import { identityFromRecord, type AgentIdentity } from "./agent-identity.ts";
+import { newAgentSeed } from "./agent-name.ts";
+import { recordName } from "./save-manifest.ts";
+import { applyRecords, saveStorage } from "./save-store.ts";
 
 export type AccentKey = "ember" | "crimson" | "hot-pink" | "cobalt" | "brass" | "plum" | "guard";
 import type { Theme } from "./theme-choice.ts";
@@ -16,8 +19,8 @@ export type LabProfile = {
   notes: Record<string, string>;
 };
 
-export type UserPreferences = {
-  displayName: string;
+/** The screen name, where it came from and its seed (app/agent-identity.ts), then the player's choices. */
+export type UserPreferences = AgentIdentity & {
   avatar: AvatarKey;
   accent: AccentKey;
   density: PreferenceDensity;
@@ -63,8 +66,8 @@ export const ACCENT_OPTIONS: Array<{ id: AccentKey; label: string; shortLabel: s
 
 export { AVATAR_OPTIONS } from "./avatar-catalog";
 
-export const DEFAULT_USER_PREFERENCES: UserPreferences = {
-  displayName: "Paper-Fu Agent",
+/** Every choice's default. A profile's name is dealt from its own seed instead (app/agent-name.ts). */
+export const DEFAULT_USER_PREFERENCES: Omit<UserPreferences, keyof AgentIdentity> = {
   avatar: "honorable-trash-panda",
   accent: "ember",
   density: "roomy",
@@ -95,6 +98,10 @@ const readJson = (key: string): Record<string, unknown> => {
   }
 };
 
+// A profile with no seed yet is dealt one per visit, so every read in the visit agrees until `settleUserProfile` files it.
+let visitSeed: number | null = null;
+const seedForNewProfile = () => (visitSeed ??= newAgentSeed());
+
 export const readUserPreferences = (): UserPreferences => {
   const saved = readJson(USER_PREFERENCES_STORAGE_KEY);
   const legacy = readJson(LEGACY_LAB_STORAGE_KEY);
@@ -106,7 +113,7 @@ export const readUserPreferences = (): UserPreferences => {
     notes: { ...recordStrings(legacy.notes), ...recordStrings(savedLab.notes) },
   };
   return {
-    displayName: typeof saved.displayName === "string" && saved.displayName.trim() ? saved.displayName.trim().slice(0, 36) : DEFAULT_USER_PREFERENCES.displayName,
+    ...identityFromRecord(saved, seedForNewProfile()),
     avatar: isAvatar(saved.avatar) ? saved.avatar : DEFAULT_USER_PREFERENCES.avatar,
     accent: isAccent(saved.accent) ? saved.accent : DEFAULT_USER_PREFERENCES.accent,
     density: isDensity(saved.density) ? saved.density : isDensity(legacySettings.density) ? legacySettings.density : DEFAULT_USER_PREFERENCES.density,
@@ -118,10 +125,26 @@ export const readUserPreferences = (): UserPreferences => {
   };
 };
 
+/** Save the profile. An unchanged profile is not written again, so it keeps the change time of the player's last choice. */
 export const writeUserPreferences = (preferences: UserPreferences) => {
   if (typeof window === "undefined") return;
-  try { saveStorage.setItem(USER_PREFERENCES_STORAGE_KEY, JSON.stringify(preferences)); } catch { /* storage blocked or full: preferences last this visit */ }
+  const text = JSON.stringify(preferences);
+  try {
+    if (saveStorage.getItem(USER_PREFERENCES_STORAGE_KEY) !== text) saveStorage.setItem(USER_PREFERENCES_STORAGE_KEY, text);
+  } catch { /* storage blocked or full: preferences last this visit */ }
 };
+
+/**
+ * File the profile in its current shape before any page reads it: a new profile gets its generated name and seed, an
+ * older one its identity. This is not a choice the player made, so the record keeps the change time it had (none for
+ * a new profile): a name the player filed on another device still wins when the saves meet (app/cloud-sync.ts).
+ */
+export function settleUserProfile() {
+  if (typeof window === "undefined") return;
+  const text = JSON.stringify(readUserPreferences());
+  if (saveStorage.getItem(USER_PREFERENCES_STORAGE_KEY) === text) return;
+  applyRecords({ [recordName(USER_PREFERENCES_STORAGE_KEY)!]: text });
+}
 
 export const updateUserPreferences = (update: Partial<Omit<UserPreferences, "lab">> & { lab?: Partial<LabProfile> }) => {
   const current = readUserPreferences();

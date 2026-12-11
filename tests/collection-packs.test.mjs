@@ -226,7 +226,8 @@ test("short, owed and Open Dojo balances refuse to sell; a pack is not sold when
   const owing = { ...rich(400), purchases: [{ id: "x", item: "foil-sheet", kind: SHEET, price: 500, count: 1, at: null }] };
   assert.equal(shop.balance(owing).owed, 100);
   assert.equal(shop.buyBlocker(owing, "booster-pack"), "owed");
-  assert.equal(owing.wallet[SHEET] ?? 0, 0, "an owed balance takes nothing away (the sheet was paid when bought)");
+  // The level track pays Foil Sheets of its own (quarter milestones, docs/progression.md); owing takes none of them away.
+  assert.equal(owing.wallet[SHEET] ?? 0, rich(400).wallet[SHEET] ?? 0, "an owed balance takes nothing away (the sheet was paid when bought)");
   const everything = economy.boosters.reduce((state, pack) => fileSeries(state, pack.id), rich(400000));
   assert.equal(shop.buyBlocker(everything, "booster-pack"), "nothing-to-open");
   assert.equal(shop.buy(rich(), "booster-pack", { id: "r", at: null }).state.purchases.length, 1);
@@ -265,7 +266,10 @@ test("the transfer code round-trips claimed series and receipts; an older record
   const older = normalizeState({ schema: 1, profileId: "old", merit: 300, opened: [], wallet: { [TICKET]: 2 } });
   assert.deepEqual(older.claimedSeries, []);
   assert.deepEqual(older.purchases, []);
-  assert.equal(economy.settle(older).state.merit, 300);
+  // An older record is also on the older level curve: it moves once to the same place on today's track, never lower.
+  const settled = economy.settle(older).state;
+  assert.ok(settled.merit >= 300, "an older record never loses Merit");
+  assert.equal(settled.curveRevision, packs.levelTrack.curveRevision);
 });
 
 test("every new record is listed in the save manifest", () => {

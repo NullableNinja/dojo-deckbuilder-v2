@@ -141,9 +141,9 @@ export function cardRefinement(workshop: Workshop, catalogId: string) {
 // ---------- The wallet ----------
 
 /** Gold Stars the Clearance Level track has granted this career: one per reward at or below its level (all, when everything is unlocked). */
-export function levelStamps(state: CareerState | null): { level: number; count: number }[] {
-  const level = economy.unlockEverything ? Infinity : state ? economy.levelFor(state.merit) : economy.levels[0].level;
-  return economy.levels.filter((entry) => entry.level <= level).flatMap((entry) => entry.rewards.filter((reward) => reward.kind === STAMP_REWARD).map((reward) => ({ level: entry.level, count: reward.count ?? 1 })));
+export function levelStamps(state: CareerState | null): { level: number; quarter: number | null; count: number }[] {
+  // Level-ups the career holds and the quarter milestones it has claimed (engine/collection.mjs earnedTrackRewards).
+  return economy.earnedTrackRewards(state).filter((reward) => reward.kind === STAMP_REWARD).map((reward) => ({ level: reward.level, quarter: reward.quarter, count: reward.count ?? 1 }));
 }
 
 /** Gold Stars completed booster series have granted this career: their `gold-star` completion rewards. */
@@ -209,7 +209,7 @@ export function stampWallet(workshop: Workshop, state: CareerState | null): Stam
   const spent = standing.reduce((sum, spend) => sum + priceOf(spend), 0);
   const unpaid = standing.length - paidSpends(workshop, earned).length;
   const receipts: Receipt[] = [
-    ...levels.map((entry) => ({ label: `Clearance Level ${entry.level}`, change: entry.count, at: null })),
+    ...levels.map((entry) => ({ label: entry.quarter ? `Clearance Level ${entry.level}, ${entry.quarter}% milestone` : `Clearance Level ${entry.level}`, change: entry.count, at: null })),
     ...seriesStamps(state).map((entry) => ({ label: `Series complete: ${entry.name}`, change: entry.count, at: null })),
     ...workshop.grants.map((grant) => ({ label: grantLabel(grant.source), change: grant.count, at: grant.at })),
     ...workshop.spends.map((spend) => ({

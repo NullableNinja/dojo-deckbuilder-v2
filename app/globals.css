@@ -293,10 +293,11 @@
   .user-menu-links { display: grid; gap: 6px; }
   .user-menu-settings { display: flex; justify-content: space-between; align-items: center; min-height: 44px; border: 1px solid var(--pf-action); padding: 0 12px; color: var(--pf-ink); background: var(--pf-surface); font-weight: 850; text-align: left; cursor: pointer; }
   .user-menu-settings:hover { color: var(--pf-on-action); background: var(--pf-action); }
-  .user-menu-settings span { font-size: 18px; }
+  .user-menu-settings > span:last-child { font-size: 18px; }
+  .user-menu-settings .mode-seal { margin-inline: 8px auto; }
   .user-menu-install-note { margin: 0; padding: 8px 12px; color: var(--pf-ink); background: var(--pf-surface); border: 1px dashed var(--pf-line-strong); font-size: 13px; line-height: 1.4; }
   .user-menu-lighting { display: grid; gap: 7px; }
-  .user-menu-lighting .theme-toggle-full { width: 100%; height: 42px; justify-content: flex-start; margin-top: 0; border-radius: 2px; padding-inline: 12px; color: var(--pf-ink); background: var(--pf-surface); }
+  .user-menu-lighting .theme-toggle-full { width: 100%; height: 44px; justify-content: flex-start; margin-top: 0; border-radius: 2px; padding-inline: 12px; color: var(--pf-ink); background: var(--pf-surface); }
   .user-menu-lighting .theme-toggle-full:hover { color: var(--pf-ink); background: var(--pf-surface-dim); }
   .user-menu-accent { display: flex; justify-content: space-between; border-top: 1px solid var(--pf-line); padding-top: 10px; }
   .user-menu-accent b { color: var(--pf-action); font-family: var(--pf-display); font-size: 17px; }
@@ -666,11 +667,8 @@
   .settings-profile-badge { display: flex; align-items: center; gap: 11px; flex: 0 0 auto; border: 1px solid var(--pf-line); padding: 8px 11px; background: var(--pf-surface); }
   .settings-profile-badge img { width: 52px; height: 52px; border: 1px solid var(--pf-line-strong); object-fit: contain; object-position: center bottom; background: var(--pf-surface-raised); }
   .settings-profile-badge span { display: grid; gap: 5px; max-width: 180px; }
-  .settings-profile-badge small, .settings-name-field > span { color: var(--pf-action-text); font-family: var(--pf-mono); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
+  .settings-profile-badge small { color: var(--pf-action-text); font-family: var(--pf-mono); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
   .settings-profile-badge strong { overflow: hidden; color: var(--pf-ink); font-family: var(--pf-display); font-size: 19px; line-height: .9; text-overflow: ellipsis; text-transform: uppercase; }
-  .settings-name-field { display: grid; gap: 7px; max-width: 650px; margin-top: 25px; }
-  .settings-name-field input { min-height: 45px; border: 1px solid var(--pf-line-strong); padding: 0 12px; color: var(--pf-ink); background: var(--pf-surface); }
-  .settings-name-field small { color: var(--pf-muted); font-size: 10px; }
   .settings-avatar-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; margin-top: 20px; max-height: 405px; overflow: auto; padding: 3px 4px 8px 2px; }
   .settings-avatar-choice { position: relative; min-height: 141px; display: grid; align-content: end; overflow: hidden; border: 1px solid var(--pf-line); padding: 0; color: var(--pf-ink); background: var(--pf-surface); text-align: left; cursor: pointer; transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
   .settings-avatar-choice:hover, .settings-avatar-choice:focus-visible { border-color: var(--pf-action); transform: translateY(-2px); }

@@ -21,6 +21,8 @@ export function loadPackInputs(root = resolve(dirname(fileURLToPath(import.meta.
     cards: readJson("content/cards.json").cards,
     comboRequirements: readJson("content/combo-requirements.json").cards,
     game: readJson("content/dojo-game.json"),
+    modes: readJson("content/modes.json").modes,
+    cosmetics: readJson("content/cosmetics.json"),
   };
 }
 
@@ -128,13 +130,15 @@ function checkBoosterSizes(ctx, fail) {
   }
 }
 
-// Foil orders: the stamped price starts at a rung of the card-stamp ladder (content/card-stamps.json).
+// Foil Sheets: the draw is paid in an earn-rule currency, and the old foil-order conversion names a card-stamp rung.
 function checkFoilOrders(ctx, fail) {
-  const order = ctx.packs.boosterRules.foil?.order;
-  if (!order) return;
+  const draw = ctx.packs.boosterRules.foil?.draw;
+  if (draw && !ctx.packs.earnRules.currencies.some((currency) => currency.id === draw.currency)) fail(`foil draw currency "${draw.currency}" is not an earn-rule currency`);
   const rungs = ctx.stamps.ladder.map((rung) => rung.id);
-  if (order.stampedFrom && !rungs.includes(order.stampedFrom)) fail(`foil order stampedFrom "${order.stampedFrom}" is not a card-stamp rung (${rungs.join(", ")})`);
-  if (order.stampedCost > order.cost) fail(`foil order stampedCost ${order.stampedCost} is above its cost ${order.cost}`);
+  for (const revision of ctx.packs.levelTrack.previousRevisions ?? []) {
+    const conversion = revision.foilOrderConversion;
+    if (conversion && !rungs.includes(conversion.stampedFrom)) fail(`previous revision ${revision.revision}: foilOrderConversion.stampedFrom "${conversion.stampedFrom}" is not a card-stamp rung (${rungs.join(", ")})`);
+  }
 }
 
 function checkMembership(ctx, fail) {
@@ -262,14 +266,19 @@ function checkLevelTrack(ctx, fail) {
     if (times !== 1) fail(`booster "${pack.id}" is unlocked ${times} times by the level track; expected exactly once`);
   }
   checkForgeSlots(levels, fail);
+  checkModes(ctx, rewards, fail);
+  checkTrackCosmetics(ctx, fail);
+  checkPreviousRevisions(ctx, fail);
   for (const [group, members] of choiceGroups(ctx.packs)) {
     const choices = rewards.filter(({ reward }) => reward.kind === "starter-kit-choice" && reward.choiceGroup === group).length;
     if (choices < 1 || choices > members.length) fail(`choice group "${group}" is offered ${choices} times; expected 1..${members.length}`);
   }
 }
 
+const QUARTERS = ["25", "50", "75"];
 const trackRewards = (packs) => [
-  ...packs.levelTrack.levels.flatMap((entry) => entry.rewards.map((reward) => ({ reward, where: `level ${entry.level}` }))),
+  ...packs.levelTrack.levels.flatMap((entry) => entry.rewards.map((reward) => ({ reward, where: `level ${entry.level}`, position: entry.level }))),
+  ...packs.levelTrack.levels.flatMap((entry) => QUARTERS.flatMap((quarter) => (entry.quarters?.[quarter] ?? []).map((reward) => ({ reward, where: `level ${entry.level} at ${quarter}%`, position: entry.level + Number(quarter) / 100 })))),
   ...packs.levelTrack.afterFinalLevel.rewards.map((reward) => ({ reward, where: "afterFinalLevel" })),
 ];
 
@@ -288,25 +297,66 @@ function completionRewardsOf(pack) {
 const REWARD_FIELDS = {
   "booster-ticket": ["count"], "unlock-booster": ["pack"], "starter-kit-choice": ["choiceGroup"],
   "unlock-character": ["catalogId", "name"], "unlock-boss": ["catalogId", "name"], cosmetic: ["id"], title: ["id"],
-  "unlock-edition": ["edition", "name"], "forge-slot": ["slot"], "gold-star": ["count"], "foil-sheet": ["count"],
+  "unlock-edition": ["edition", "name"], "forge-slot": ["slot"], "gold-star": ["count"], "foil-sheet": ["count"], "unlock-mode": ["mode"],
 };
+/** Fields a reward kind may carry besides the ones it needs. */
+const REWARD_OPTIONAL = { "unlock-character": ["comingSoon"] };
 const EDITION_IDS = new Set(["first-printing", "second-printing"]);
 const UNLOCK_KINDS = { "unlock-character": "characters", "unlock-boss": "bosses" };
 
-/** Forge Five slots (forge-slot rewards) open in order, 1, 2, 3..., each on one level, the first at Level 1. */
+/** Forge Five slots (forge-slot rewards) open in order, 1, 2, 3..., each on one level, slot 1 with the Forge itself. */
 function checkForgeSlots(levels, fail) {
   const opened = levels.flatMap((entry) => entry.rewards.filter((reward) => reward.kind === "forge-slot").map((reward) => ({ slot: reward.slot, level: entry.level })));
   opened.forEach((entry, index) => { if (entry.slot !== index + 1) fail(`forge-slot rewards must open slots 1, 2, 3... in level order; slot ${entry.slot} at level ${entry.level}`); });
-  if (opened.length && opened[0].level !== 1) fail("forge-slot 1 must open at level 1, so every player has a Forge Five slot");
+  const forge = levels.find((entry) => entry.rewards.some((reward) => reward.kind === "unlock-mode" && reward.mode === "forge"))?.level ?? 1;
+  if (opened.length && opened[0].level !== forge) fail(`forge-slot 1 must open with the Card Forge (level ${forge}), so every player who reaches the Forge has a slot`);
+}
+
+/** Every mode in content/modes.json opens exactly once on the track; every unlock-mode reward names a known mode. */
+function checkModes(ctx, rewards, fail) {
+  const known = new Set(ctx.modes.map((mode) => mode.id));
+  const opened = rewards.filter(({ reward }) => reward.kind === "unlock-mode");
+  for (const { reward, where } of opened) if (!known.has(reward.mode)) fail(`${where}: unknown mode "${reward.mode}" (content/modes.json)`);
+  for (const mode of ctx.modes) {
+    const times = opened.filter(({ reward }) => reward.mode === mode.id).length;
+    if (times !== 1) fail(`mode "${mode.id}" is opened ${times} times by the level track; expected exactly once`);
+  }
+  for (const { reward, where } of opened) if (where.includes("%")) fail(`${where}: a mode opens on a level-up, not a quarter milestone`);
+}
+
+/** A cosmetic or title on the track is in content/cosmetics.json at the same position (7.75: Level 7 at 75%). */
+function checkTrackCosmetics(ctx, fail) {
+  const catalog = ["cardBacks", "matFrames", "boardTokens", "titles"].flatMap((slot) => ctx.cosmetics[slot] ?? []);
+  const byId = new Map(catalog.map((item) => [item.id, item]));
+  for (const { reward, where, position } of trackRewards(ctx.packs).filter(({ reward }) => reward.kind === "cosmetic" || reward.kind === "title")) {
+    if (position === undefined) continue;
+    const item = byId.get(reward.id);
+    if (!item) fail(`${where}: ${reward.id} is not in content/cosmetics.json`);
+    else if (item.level !== position) fail(`${where}: ${reward.id} is at level ${item.level} in content/cosmetics.json, not ${position}`);
+  }
+}
+
+/** An earlier track lists one Merit total per level, rising, from 0. */
+function checkPreviousRevisions(ctx, fail) {
+  const { levelTrack } = ctx.packs;
+  for (const revision of levelTrack.previousRevisions ?? []) {
+    if (revision.revision >= (levelTrack.curveRevision ?? 1)) fail(`previous revision ${revision.revision} is not older than curveRevision ${levelTrack.curveRevision}`);
+    const totals = revision.meritTotals;
+    if (totals[0] !== 0 || totals.some((total, index) => index > 0 && total <= totals[index - 1])) fail(`previous revision ${revision.revision}: meritTotals must start at 0 and rise`);
+  }
 }
 
 function checkReward(ctx, reward, where, fail) {
   const needs = REWARD_FIELDS[reward.kind];
   for (const field of needs) if (!(field in reward)) fail(`${where}: ${reward.kind} reward needs "${field}"`);
-  for (const field of Object.keys(reward)) if (field !== "kind" && !needs.includes(field)) fail(`${where}: ${reward.kind} reward does not take "${field}"`);
+  if (!needs) return fail(`${where}: unknown reward kind "${reward.kind}"`);
+  const optional = REWARD_OPTIONAL[reward.kind] ?? [];
+  for (const field of Object.keys(reward)) if (field !== "kind" && !needs.includes(field) && !optional.includes(field)) fail(`${where}: ${reward.kind} reward does not take "${field}"`);
   if (reward.kind === "unlock-booster" && ctx.packById.get(reward.pack)?.kind !== "booster") fail(`${where}: "${reward.pack}" is not a booster`);
   if (reward.kind === "starter-kit-choice" && !choiceGroups(ctx.packs).has(reward.choiceGroup)) fail(`${where}: unknown choice group "${reward.choiceGroup}"`);
   if (reward.kind === "unlock-edition" && !EDITION_IDS.has(reward.edition)) fail(`${where}: unknown edition "${reward.edition}"`);
+  // A fighter still being written reserves its ID and is checked once its card exists (the flag is then ignored).
+  if (reward.comingSoon && !ctx.cardsById.has(reward.catalogId)) return;
   if (UNLOCK_KINDS[reward.kind] && reward.catalogId) checkCardRef(ctx, reward, ctx.packs.unlockables[UNLOCK_KINDS[reward.kind]].deck, where, fail);
 }
 

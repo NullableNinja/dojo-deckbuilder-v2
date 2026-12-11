@@ -3,6 +3,6 @@
   "currency": { "id": "petty-cash", "name": "Petty Cash", "perMerit": 1 },
   "items": [
     { "id": "booster-pack", "kind": "booster-ticket", "count": 1, "price": 300, "label": "Booster pack", "summary": "One pack from a series you have open, opened at the Pack Counter." },
-    { "id": "foil-sheet", "kind": "foil-sheet", "count": 1, "price": 500, "label": "Foil Sheet", "summary": "Prints one card you own in foil." }
+    { "id": "foil-sheet", "kind": "foil-sheet", "count": 1, "price": 500, "label": "Foil Sheet", "summary": "Draws one foil you do not hold yet, from both printings, at the foil desk below. Cards you own or have played come up more often." }
   ]
 }
