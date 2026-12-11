@@ -5,7 +5,7 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { PrintingBadge } from "./printing-choice";
 import { lazyWithRetry } from "./lazy-with-retry";
-import { CardFace, familyOf, hasFinishedArt, type FaceCard } from "./card-face";
+import { CardFace, familyOf, hasFinishedArt } from "./card-face";
 import { economy } from "./career";
 import { useCareer } from "./use-career";
 import { FoilOrder } from "./foil-order";
@@ -16,12 +16,10 @@ import { OwnershipMark, ownershipClass, ownershipLabel } from "./ownership-mark"
 import { CARD_PRINTS, pickCardPrint, printOf, useCardLook, type CardPrint } from "./card-style";
 import { navigate, replaceRoute } from "./routing";
 import { EDITION_POLICY } from "./edition-policy";
-import { hasTwoPrices, priceLine } from "./durability";
 import { PriceExplainer, WearGlyph } from "./durability-parts";
+import { dossierEntry, usePrograms, type ProofCard } from "./second-printing-dossier";
 import "./second-printing-page.css";
 
-type ProofCard = FaceCard & { cardType?: string; subtype?: string; timing?: string | null; stats?: Record<string, string | number>; decision?: string | null; weakness?: string | null; ruling?: string | null; example?: string | null; reminder?: string | null; archetypes?: string[]; triggerLabel?: string | null; limitLabel?: string | null };
-type Program = Record<string, unknown> & { trigger?: string; action?: string };
 /** The Dojo Binder, shared with the First Printing tab; Second Printing cards are saved under `SP:<id>`. */
 export type Binder = { savedIds: Set<string>; toggle: (key: string) => void };
 // The same dossier as the First Printing (app/card-inspector.tsx), loaded when a card is opened.
@@ -56,31 +54,6 @@ function useRunning() {
 }
 
 const stampKeyOf = (card: ProofCard) => `SP:${card.catalogId}`;
-
-/** The Second Printing's effect programs (content/editions/second-printing/effects.json), loaded with the dossier. */
-function usePrograms(wanted: boolean) {
-  const [programs, setPrograms] = useState<Record<string, Program[]> | null>(null);
-  useEffect(() => {
-    if (!wanted || programs) return;
-    let live = true;
-    import("../content/editions/second-printing/effects.json").then((module) => { if (live) setPrograms((module.default as unknown as { programs: Record<string, Program[]> }).programs); });
-    return () => { live = false; };
-  }, [wanted, programs]);
-  return programs;
-}
-
-/** A Second Printing card in the First Printing dossier's shape: the same specs grid, rules, tags and notes. */
-function dossierEntry(card: ProofCard, runs: boolean | null, series: string | undefined) {
-  return {
-    id: `sp-${card.catalogId}`, name: card.name, cardType: card.cardType ?? card.designType, subtype: card.subtype ?? card.designType, category: card.designType,
-    catalogId: card.catalogId, catalogOrder: 0, deck: "Second Printing", lineage: series ? `${series} series` : null,
-    availability: runs === null ? null : runs ? "Runs on the engine" : "Not in play yet",
-    fpCost: hasTwoPrices(card) ? priceLine(card) : card.fpCost ?? null, focusValue: card.focusValue ?? null, zone: card.zone ?? null, timing: card.timing ?? null,
-    rulesText: card.rulesText ?? null, flavorText: card.flavorText ?? null, tags: card.tags ?? [], buildPaths: card.archetypes ?? [],
-    stats: (card.stats ?? {}) as Record<string, string | number>, image: null, sourceSheet: "Second Printing proofs", sourceRulesVersion: card.limitLabel ? `${card.triggerLabel ?? ""} · ${card.limitLabel}`.replace(/^ · /, "") : null,
-    details: { ...(card.decision ? { "Design Purpose": card.decision } : {}), ...(card.weakness ? { "Playtest Focus": card.weakness } : {}) },
-  };
-}
 
 /** The Second Printing's own notes in the dossier: how to use it, its weakness, the ruling, an example, and its status. */
 function ProofNotes({ card, runs }: { card: ProofCard; runs: boolean | null }) {
