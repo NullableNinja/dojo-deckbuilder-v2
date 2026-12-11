@@ -1,9 +1,11 @@
 // Where the player picks their printing (Settings → Play, and Play's Step 3): what each printing is, whether it is open,
 // and what opens it. The edition policy (app/edition-policy.ts) decides; these only say it.
-import { EDITION_POLICY, editionForMode, secondPrintingWaitsFor, type ActivityPolicy } from "./edition-policy.ts";
+import { useId } from "react";
+import { EDITION_POLICY, editionForMode, secondPrintingRuns, secondPrintingWaitsFor, type ActivityPolicy } from "./edition-policy.ts";
 import { EDITIONS, editionName, saveEdition, type Edition } from "./editions.ts";
 import { usePrintingOptions, useMatchEdition, type PrintingOption } from "./match-edition";
 import { Segmented } from "./play-setup-parts";
+import "./printing-banner.css";
 
 const labelsWhere = (test: (activity: ActivityPolicy) => boolean) => Object.values(EDITION_POLICY.activities).filter(test).map((activity) => activity.label);
 const list = (items: string[]) => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
@@ -58,4 +60,37 @@ export function PrintingField({ mode, modeName }: { mode: string; modeName: stri
     <p className="play-printing-fixed"><b>{editionName(current)}</b> {modeLine || EDITIONS[current].blurb}</p>
     {lockLine && !modeLine && <small className="play-field-hint">{lockLine}</small>}
   </div>;
+}
+
+const MODE_NAMES: Record<string, string> = { "quick-duel": "Quick Duel", "dojo-drama": "Boss fights", "tag-team": "Tag Team", "standard-clash": "Free-for-All" };
+
+/** The small printing badge: "1st" or "2nd". `onCard` pins it to a card tile's corner (the tile's label names the
+ * printing, so the badge itself is hidden from screen readers there). */
+export function PrintingBadge({ edition, onCard = false }: { edition: Edition; onCard?: boolean }) {
+  return <span className={`printing-badge printing-badge--${edition}${onCard ? " is-on-card" : ""}`} title={EDITIONS[edition].name} aria-hidden={onCard || undefined}>{EDITIONS[edition].short}</span>;
+}
+
+/**
+ * One explainer for the two printings (outside UX review, point 5), in the Card Library and the Collection: which one
+ * your matches deal, and what each printing is. Every clause comes from the edition policy, so it stays true when the
+ * switch moves.
+ */
+export function PrintingBanner() {
+  const titleId = useId();
+  const yours = editionForMode(useMatchEdition("play"), "quick-duel");
+  const modes = list(EDITION_POLICY.secondPrintingModes.filter((mode) => secondPrintingRuns(mode)).map((mode) => MODE_NAMES[mode] ?? mode));
+  const playable = EDITION_POLICY.secondPrintingPlayable;
+  const second = playable
+    ? `The main game: ${modes || "Quick Duel"} deal it.`
+    : EDITION_POLICY.secondPrintingPreview
+      ? `The redesign. Collect it now. To play it, pick it in Play (step 3)${modes ? `; ${modes} then deal it` : ""}. Cards marked Not in play yet are still being wired in.`
+      : "The redesign. Collect it now; it becomes playable later.";
+  const first = playable ? "The original cards. Some formats still deal it; every card in it plays." : "The original cards. Every match deals it unless you pick the Second Printing, and every card in it plays.";
+  return <aside className="printing-banner" aria-labelledby={titleId}>
+    <h2 id={titleId}>Your matches deal the {EDITIONS[yours].name}.</h2>
+    <dl>
+      <div><dt><PrintingBadge edition="first-printing" /> First Printing</dt><dd>{first}</dd></div>
+      <div><dt><PrintingBadge edition="second-printing" /> Second Printing</dt><dd>{second}</dd></div>
+    </dl>
+  </aside>;
 }

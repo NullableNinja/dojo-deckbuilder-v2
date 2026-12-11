@@ -51,9 +51,13 @@ if (import.meta.env.DEV && "serviceWorker" in navigator) {
 
 if (import.meta.env.PROD && import.meta.env.MODE !== "offline" && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
+    // Reload only when a new build's worker replaces an older one. A first visit's worker taking control (after it has
+    // kept every file, which can take a while) serves the build already on screen, so reloading then would only throw
+    // away what the player started, such as a match they just began.
+    const updatingWorker = Boolean(navigator.serviceWorker.controller);
     let refreshingForWorker = false;
     navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (refreshingForWorker) return;
+      if (!updatingWorker || refreshingForWorker) return;
       refreshingForWorker = true;
       window.location.reload();
     });

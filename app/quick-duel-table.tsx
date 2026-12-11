@@ -51,7 +51,7 @@ import { payrollSplitWords } from "./merit-split";
 import { navigate } from "./routing";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
 import { BossTelegraphStrip } from "./boss-telegraph";
-import { CardPicture, isDigitalCard, DockButton, MomentumMeter, num, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
+import { CardPicture, isDigitalCard, DockButton, MomentumMeter, num, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, healthTierWord, hpValueText, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
 import { PhoneDesk, PhoneMat, usePhoneMat, type PhoneDeskProps, type PhoneMatProps } from "./phone-mat";
 import { brokenItems, buyLabel, durabilityOn, wearPrice, wearTableOf } from "./durability";
 import { DurabilityStamp, useWearTable, WearGlyph, WearTableContext } from "./durability-parts";
@@ -67,6 +67,7 @@ import "./ffa-ring.css";
 import "./choice-dialog.css";
 import "./tablet-mat.css";
 import { saveStorage } from "./save-store.ts";
+import { FightLogDialog } from "./fight-log-dialog";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
 
@@ -242,6 +243,14 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const [deskView, setDeskView] = useState<DeskView | null>(null);
   const [inspected, setInspected] = useState<MatCard | null>(null);
   const [logOpen, setLogOpen] = useState(false);
+  const moreMenu = useRef<HTMLDetailsElement>(null);
+  /** Picking from "More" folds the menu away (left open, it covers Market and Leave the mat) and leaves focus on "More",
+   * so a dialog opened from it hands focus back there. */
+  const fromMoreMenu = (run: () => void) => () => {
+    const menu = moreMenu.current;
+    if (menu) { menu.open = false; menu.querySelector("summary")?.focus({ preventScroll: true }); }
+    run();
+  };
   const [payrollOpen, setPayrollOpen] = useState(true);
   const [loadoutSeat, setLoadoutSeat] = useState<number | null>(null);
   const [equipChoices, setEquipChoices] = useState<EngineAction[] | null>(null);
@@ -484,7 +493,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   };
   useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
   const toggleHand = () => { if (handRaised) setSelectedId(null); setHandOpen(!handRaised); };
-  const modalOpen = Boolean(deskView || dialogChoice || equipChoices || inspected || logOpen);
+  const modalOpen = Boolean(deskView || dialogChoice || equipChoices || inspected || logOpen || leaveOpen);
   useEffect(() => {
     if (modalOpen || (!selectedId && !handOpen)) return;
     const onKey = (event: KeyboardEvent) => {
@@ -604,9 +613,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
 
     {/* Mat utilities float as small chips beside the hand toggle (wide screens) or after the mat (phones). */}
     <footer className="qd-mat-utilities" aria-label="Quick Duel utilities">
-      <button type="button" onClick={() => setDeskView("market")}>Market</button><button type="button" onClick={requestLeave}>Leave the mat</button>
+      <button type="button" onClick={() => setDeskView("market")}>Market</button><button type="button" onClick={requestLeave} aria-haspopup={onKeep && !over ? "dialog" : undefined}>Leave the mat</button>
       {/* The rest of the mat's tools fold into one menu, so the hand has room to breathe. */}
-      <details className="qd-mat-more"><summary>More</summary><div className="qd-mat-more__menu"><button type="button" onClick={() => setLogOpen(true)}>Fight log</button><button type="button" onClick={() => setDeskView("belt")}>Belt ledger</button>{layout.fits && <button type="button" onClick={() => layout.setLayout("auto")}>Phone layout</button>}</div></details>{!over && <AutoButton auto={auto} variant="desk" />}<button type="button" className="qd-sound-toggle" aria-pressed={sound.enabled} title={sound.enabled ? "Sound on (Paper Foley)" : "Sound off"} onClick={() => setFoleySettings({ enabled: !sound.enabled })}><span className="qd-sound-icon" aria-hidden="true">{sound.enabled ? "♪" : "×"}</span><span className="qd-sound-label">{sound.enabled ? "Sound on" : "Sound off"}</span></button>
+      <details className="qd-mat-more" ref={moreMenu}><summary>More</summary><div className="qd-mat-more__menu"><button type="button" onClick={fromMoreMenu(() => setLogOpen(true))}>Fight log</button><button type="button" onClick={fromMoreMenu(() => setDeskView("belt"))}>Belt ledger</button>{layout.fits && <button type="button" onClick={fromMoreMenu(() => layout.setLayout("auto"))}>Phone layout</button>}</div></details>{!over && <AutoButton auto={auto} variant="desk" />}<button type="button" className="qd-sound-toggle" aria-pressed={sound.enabled} title={sound.enabled ? "Sound on (Paper Foley)" : "Sound off"} onClick={() => setFoleySettings({ enabled: !sound.enabled })}><span className="qd-sound-icon" aria-hidden="true">{sound.enabled ? "♪" : "×"}</span><span className="qd-sound-label">{sound.enabled ? "Sound on" : "Sound off"}</span></button>
       <span className="qd-mat-rules">Rules {game.definition.rulesVersion} · engine</span>
     </footer>
     </>}
@@ -623,7 +632,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     </section></div>}
     {lesson && !modalOpen && <OrientationCoach key={lesson.id} lesson={lesson} progress={orientation.progress} onDismiss={() => orientation.dismiss(lesson.id)} onSkip={orientation.skip} />}
     {dialogChoice && <ChoiceDialog game={game} pending={dialogChoice} zones={zonePreview.current} onChoose={choose} />}
-    {logOpen && <div className="playtest-inspector-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setLogOpen(false)}><section className="fight-log-dialog paper-stack" role="dialog" aria-modal="true" aria-labelledby="fight-log-title"><button className="modal-close" onClick={() => setLogOpen(false)} aria-label="Close fight log">×</button><span className="eyebrow">Department receipt</span><h2 id="fight-log-title">Fight log</h2><ol>{autoLog ? <AutoLogLines lines={autoLog} /> : log.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</ol><CommentaryTranscript lines={commentary} /></section></div>}
+    {logOpen && <FightLogDialog transcript={<CommentaryTranscript lines={commentary} />} onClose={() => setLogOpen(false)}>{autoLog ? <AutoLogLines lines={autoLog} /> : log.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</FightLogDialog>}
     {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} /> : undefined} edition={isDigitalCard(inspected) ? "second-printing" : undefined} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
   </main></WearTableContext.Provider></SeatContext.Provider>;
 }
@@ -638,7 +647,7 @@ function HudFighter({ game, seat, side, title, kicker }: { game: EngineGame; sea
     {/* Phones: the fighter columns scroll away during an exchange, so the HUD carries a small portrait token. */}
     {portrait && <picture key={hurt} className={`hud-portrait${hurt ? " is-hurt" : ""}`} aria-hidden="true"><img src={portrait} alt="" decoding="async" {...facingProps(portrait)} /></picture>}
     <span><small>{side === "player" ? (kicker && kicker !== "Field Agent" ? `YOU · ${kicker}` : "YOU") : seat.isBoss ? "BOSS" : kicker ?? "COMPUTER"} · {seat.character.name}</small></span><b>{title}</b>
-    <div className="hp-row"><strong>{seat.hp}<small> HP</small></strong><i role="progressbar" aria-label={`${seat.character.name} health${moods.length ? `, ${moods.join(", ")}` : ""}`} aria-valuemin={0} aria-valuemax={seat.maxHp} aria-valuenow={seat.hp}>
+    <div className="hp-row"><strong>{seat.hp}<small> HP</small><span className="hp-tier-word" aria-hidden="true">{healthTierWord(seat.hp, seat.maxHp)}</span></strong><i role="progressbar" aria-label={`${seat.character.name} health${moods.length ? `, ${moods.join(", ")}` : ""}`} aria-valuemin={0} aria-valuemax={seat.maxHp} aria-valuenow={seat.hp} aria-valuetext={hpValueText(seat.hp, seat.maxHp)}>
       <em className="hp-trail" style={{ width: `${Math.max(trail, percent)}%` }} />
       <em className="hp-fill" style={{ width: `${percent}%` }}>
         <span className="hp-gloss" />

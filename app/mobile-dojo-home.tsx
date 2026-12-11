@@ -1,10 +1,12 @@
 import { facingProps, fighterIllustrationUrl } from "./card-art";
-import { fighterById, todaysBout } from "./daily-launch";
+import { fighterById, fighterName, todaysBout } from "./daily-launch";
 import { useDailyRecord } from "./daily-store";
 import { fieldTestStatus } from "./field-test-status";
 import type { HomeHero } from "./home-hero";
+import { boardFor, completedOn } from "./job-board";
 import { attemptsLeft, readReview, REVIEW, reviewFor } from "./quarterly-review";
 import { serializeRoute, type SiteRoute, type StoryActId } from "./routing";
+import { storyModeStatus } from "./story-mode-status";
 import mailroomArt from "./assets/locations/backdrops/pneumatic-records-transfer-room.webp";
 import officeArt from "./assets/locations/backdrops/office-cubicle-maze.webp";
 import storyArt from "./assets/locations/backdrops/corporate-conference-room.webp";
@@ -17,7 +19,8 @@ type HomeLead = {
   action: string;
   artwork: string;
   fighterId: string;
-  inProgress?: boolean;
+  /** The stamp on the art while something is in progress ("Run in progress", "Match on hold"). */
+  stamp?: string;
 };
 
 function storyDestination(hero: HomeHero): SiteRoute {
@@ -27,18 +30,26 @@ function storyDestination(hero: HomeHero): SiteRoute {
 }
 
 function homeLead(hero: HomeHero): HomeLead {
+  // A match left on the mat and kept leads: it is what the player walked away from last.
+  if (hero.kind === "match") {
+    const { match } = hero;
+    return {
+      route: { page: "playtest" }, title: "Your match is waiting", detail: `${match.label} · ${fighterName(match.fighterId)}${match.opponentId ? ` vs ${fighterName(match.opponentId)}` : ""}`,
+      action: "Resume the match", artwork: officeArt, fighterId: hero.faceOff.fighterId, stamp: "Match on hold",
+    };
+  }
   const ladder = fieldTestStatus();
   if (ladder.active) {
     const { fighterId, floor, floorName } = ladder.active;
     return {
       route: { page: "fieldtest" }, title: floorName, detail: `Corporate Ladder · Floor ${floor} of ${ladder.floors}`,
-      action: "Continue run", artwork: floor === 1 ? mailroomArt : officeArt, fighterId, inProgress: true,
+      action: "Continue run", artwork: floor === 1 ? mailroomArt : officeArt, fighterId, stamp: "Run in progress",
     };
   }
   const { fighterId } = hero.faceOff;
   if (hero.kind === "story") return {
     route: storyDestination(hero), title: `Story Mode · Act ${hero.act}`, detail: `${hero.hp}/${hero.maxHp} HP`,
-    action: "Continue Story Mode", artwork: storyArt, fighterId, inProgress: true,
+    action: "Continue Story Mode", artwork: storyArt, fighterId, stamp: "Run in progress",
   };
   if (hero.kind === "hearing") return {
     route: storyDestination(hero), title: "The Renewal Hearing", detail: "Story Mode",
@@ -56,12 +67,26 @@ function FighterArt({ fighterId, eager = false }: { fighterId: string; eager?: b
   return image ? <img src={image} alt="" {...facingProps(image)} loading={eager ? "eager" : "lazy"} decoding="async" /> : null;
 }
 
-function Today() {
+/** Story Mode's card in Today: the run in progress, the hearing, else where the story stands. */
+function storyCaption(): string {
+  const status = storyModeStatus();
+  if (status.active) return `Act ${status.active.act} · ${status.active.hp}/${status.active.maxHp} HP`;
+  if (status.finale === "hearing") return "The Board is sitting";
+  if (status.finale === "renewed") return "Renewed · the Night Book";
+  return status.actsFiled.length ? `${status.actsFiled.length} of 6 acts filed` : "Act I is open";
+}
+
+/** Today: four even cards (owner's mockup; outside UX review, points 6 and 13), so Story Mode and the Job Board are
+ * one tap from Home without a fifth tab in the bottom bar. */
+function Today({ storyUrl, storyFighterId }: { storyUrl: string; storyFighterId: string }) {
   const bout = todaysBout();
   const daily = useDailyRecord();
   const review = readReview();
   const left = attemptsLeft(review);
   const { bossId } = reviewFor(review.week);
+  const board = boardFor();
+  const done = completedOn();
+  const open = board.filter((contract) => !done.has(contract.id));
 
   return <section className="mobile-dojo-today" aria-labelledby="mobile-dojo-today-title">
     <h2 id="mobile-dojo-today-title">Today</h2>
@@ -76,6 +101,14 @@ function Today() {
         <div className="mobile-dojo-today-art mobile-dojo-today-art--review" aria-hidden="true"><FighterArt fighterId={bossId} /></div>
         <span className="mobile-dojo-today-caption"><strong>{REVIEW.title}</strong><small>{left ? `${left} ${left === 1 ? "attempt" : "attempts"} left` : "Back tomorrow"}</small></span>
       </a>
+      <a className="mobile-dojo-today-card" href={storyUrl}>
+        <div className="mobile-dojo-today-art mobile-dojo-today-art--story" aria-hidden="true"><img className="mobile-dojo-today-venue" src={storyArt} alt="" loading="lazy" decoding="async" /><FighterArt fighterId={storyFighterId} /></div>
+        <span className="mobile-dojo-today-caption"><strong>Story Mode</strong><small>{storyCaption()}</small></span>
+      </a>
+      <a className="mobile-dojo-today-card" href={serializeRoute({ page: "jobs" })}>
+        <div className="mobile-dojo-today-art mobile-dojo-today-art--jobs" aria-hidden="true"><FighterArt fighterId={(open[0] ?? board[0])?.client ?? bout.opponentId} /></div>
+        <span className="mobile-dojo-today-caption"><strong>Job Board</strong><small>{open.length ? `${open.length} of ${board.length} open` : "All done today"}</small></span>
+      </a>
     </div>
   </section>;
 }
@@ -88,23 +121,23 @@ export function MobileDojoHome({ hero }: { hero: HomeHero }) {
       <div className="mobile-dojo-feature-art" aria-hidden="true">
         <img className="mobile-dojo-venue" src={lead.artwork} alt="" fetchPriority="high" decoding="async" />
         <div className="mobile-dojo-feature-fighter"><FighterArt fighterId={lead.fighterId} eager /></div>
-        {lead.inProgress && <span className="mobile-dojo-feature-stamp">Run in progress</span>}
+        {lead.stamp && <span className="mobile-dojo-feature-stamp">{lead.stamp}</span>}
       </div>
       <div className="mobile-dojo-feature-copy">
         <h1 id="mobile-dojo-title">{lead.title}</h1>
-        <p>{lead.detail}{lead.inProgress && <span className="sr-only">. Run in progress.</span>}</p>
+        <p>{lead.detail}{lead.stamp && <span className="sr-only">. {lead.stamp}.</span>}</p>
         <a className="mobile-dojo-feature-action button primary" href={serializeRoute(lead.route)}>{lead.action}<span aria-hidden="true">→</span></a>
       </div>
     </section>
 
-    <Today />
+    <Today storyUrl={storyUrl} storyFighterId={hero.faceOff.fighterId} />
 
+    {/* Story Mode and the Job Board live in Today now; a lone last link spans the row (no orphan). */}
     <nav className="mobile-dojo-files" aria-label="More ways to play">
-      <a href={storyUrl}>Story Mode <span aria-hidden="true">→</span></a>
       <a href={serializeRoute({ page: "cases" })}>Case Files <span aria-hidden="true">→</span></a>
-      <a href={serializeRoute({ page: "playtest" })}>Quick Duel <span aria-hidden="true">→</span></a>
-      <a href={serializeRoute({ page: "jobs" })}>Job Board <span aria-hidden="true">→</span></a>
+      {lead.route.page !== "playtest" && <a href={serializeRoute({ page: "playtest" })}>Quick Duel <span aria-hidden="true">→</span></a>}
       {lead.route.page !== "fieldtest" && <a href={serializeRoute({ page: "fieldtest" })}>Corporate Ladder <span aria-hidden="true">→</span></a>}
+      <a href={serializeRoute({ page: "duel" })}>Fight a Friend <span aria-hidden="true">→</span></a>
     </nav>
   </section>;
 }

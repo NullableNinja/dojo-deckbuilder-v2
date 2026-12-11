@@ -46,11 +46,12 @@ import { ModeCard } from "./mode-card";
 import { navigate, readRoute, replaceRoute, subscribeToRoute, topLevelRoute, type RulingsTab, type SitePage, type SiteRoute, type StoryActId } from "./routing";
 import { SEARCH_GROUP_LABELS, groupSearchResults, normalizeSearchQuery, searchDojo, type CardEntry, type SearchResult } from "./search";
 import { hubItems, MOBILE_BOTTOM_NAVIGATION, NAVIGATION_HUBS, mobileNavigationCurrent, navigationItemIsActive, type MobileNavigationIcon } from "./site-navigation";
-import { AVATAR_OPTIONS, applyThemeToDocument, readInitialTheme, readUserPreferences, THEME_STORAGE_KEY, updateUserPreferences, type AccentKey, type AvatarKey, type PresentationPreferences } from "./user-preferences";
+import { AVATAR_OPTIONS, applyThemeToDocument, readThemeChoice, readUserPreferences, resolveTheme, saveThemeChoice, updateUserPreferences, type AccentKey, type AvatarKey, type PresentationPreferences, type ThemeChoice } from "./user-preferences";
 import { useMediaQuery } from "./use-media-query";
 import { saveStorage, visitStorage } from "./save-store.ts";
 import { restoredOnStart } from "./save-startup.ts";
 import { findLegacySave } from "./save-rescue.ts";
+import { readSavedMatch } from "./saved-match.ts";
 import { startCloud } from "./cloud-runtime.ts";
 import { promptInstall, useInstallOffer } from "./install-app.ts";
 import { AutoFinishedLane } from "./auto-finished-card";
@@ -366,7 +367,7 @@ const HOME_FIGHTERS: HomeFighter[] = cardData.cards
   .flatMap((card) => { const art = FIGHTER_CUTOUTS[fighterSlug(card.name)]; return art ? [{ card, art }] : []; });
 const HOME_ROSTER = HOME_FIGHTERS.map((fighter) => fighter.card.catalogId);
 const HOME_FIGHTER_BY_ID = new Map(HOME_FIGHTERS.map((fighter) => [fighter.card.catalogId, fighter]));
-const homeFighterName = (id: string) => HOME_FIGHTER_BY_ID.get(id)?.card.name ?? "a fighter";
+const homeFighterName = (id: string) => HOME_FIGHTER_BY_ID.get(id)?.card.name ?? cardData.cards.find((card) => card.catalogId === id)?.name ?? "a fighter";
 const fighterStat = (card: CardEntry, key: string) => card.stats?.[key] ?? "—";
 
 function FighterStandee({ fighter, side }: { fighter: HomeFighter; side: "left" | "right" }) {
@@ -383,8 +384,16 @@ function FighterStandee({ fighter, side }: { fighter: HomeFighter; side: "left" 
 /** The hero's words and its one action, for what it leads with (app/home-hero.ts). */
 type HeroCopy = { status: string; title: string; subtitle: string; action: string; note: string; go: () => void };
 
+/** How far a kept match got, for Home's note under Resume. */
+const movesFiled = (moves: number) => moves === 0 ? "not started yet" : `${moves} ${moves === 1 ? "move" : "moves"} filed`;
+
 function heroCopy(hero: HomeHero, goTo: (view: ViewId) => void): HeroCopy {
   const onFile = `${HOME_FIGHTERS.length} fighters on file · two printings · 4 formats · one very tired clipboard`;
+  if (hero.kind === "match") return {
+    status: "Match on hold", title: "Your match is waiting.", subtitle: `${hero.match.label} · ${homeFighterName(hero.match.fighterId)}${hero.match.opponentId ? ` vs ${homeFighterName(hero.match.opponentId)}` : ""}`,
+    action: "Resume the match", note: `Kept on this device · ${movesFiled(hero.match.moves)}`,
+    go: () => goTo("playtest"),
+  };
   if (hero.kind === "story") return {
     status: "Story Mode in progress", title: "Back to the board.", subtitle: `Act ${hero.act} · ${homeFighterName(hero.page)}'s page · ${hero.hp}/${hero.maxHp} HP`,
     action: "Continue Story Mode", note: `${homeFighterName(hero.faceOff.fighterId)} carries the Recruit's file this act`,
@@ -406,7 +415,7 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
   const personnel = usePersonnel();
   const compact = useMediaQuery("(max-width: 860px)");
   const [oriented, setOriented] = useState(() => orientationStatus().completed);
-  const hero = useMemo(() => HOME_ROSTER.length ? homeHero(storyModeStatus(), personnel.fighters, HOME_ROSTER) : null, [personnel]);
+  const hero = useMemo(() => HOME_ROSTER.length ? homeHero(storyModeStatus(), personnel.fighters, HOME_ROSTER, readSavedMatch()) : null, [personnel]);
   if (!hero) return null;
   const copy = heroCopy(hero, goTo);
   const fighter = HOME_FIGHTER_BY_ID.get(hero.faceOff.fighterId)!;
@@ -594,7 +603,8 @@ function ThumbBar({ route, onNavigate }: { route: SiteRoute; onNavigate: (page: 
   return <nav className="thumb-bar" aria-label="Quick navigation">
     {MOBILE_BOTTOM_NAVIGATION.map((item) => {
       const current = mobileNavigationCurrent(item, route);
-      return <button type="button" key={item.page} className="thumb-bar-item" aria-current={current} onClick={() => onNavigate(item.page)}>
+      // The short word stays first in the name; the full page name says where it goes ("Run: The Corporate Ladder").
+      return <button type="button" key={item.page} className="thumb-bar-item" aria-current={current} aria-label={`${item.shortLabel}: ${item.label}`} title={item.label} onClick={() => onNavigate(item.page)}>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={THUMB_BAR_ICON_PATHS[item.mobileBottomIcon]} /></svg>
         <b>{item.shortLabel}</b>
       </button>;
@@ -621,7 +631,10 @@ export default function CompanionApp() {
   }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuClosing, setMenuClosing] = useState(false);
-  const [theme, setTheme] = useState<Theme>(readInitialTheme);
+  // One theme record (UX review, point 7): the player's choice, or "system" (the default) to follow the device.
+  const [themeChoice, setThemeChoice] = useState<ThemeChoice>(readThemeChoice);
+  const systemDark = useMediaQuery("(prefers-color-scheme: dark)");
+  const theme: Theme = themeChoice === "system" ? (systemDark ? "dark" : "light") : resolveTheme(themeChoice);
   const [presentationPreferences, setPresentationPreferences] = useState<PresentationPreferences>(() => readUserPreferences());
   const [accent, setAccent] = useState<AccentKey>(initialAccent);
   const [displayName, setDisplayName] = useState(initialDisplayName);
@@ -765,10 +778,7 @@ export default function CompanionApp() {
     if (menuCloseTimerRef.current !== null) window.clearTimeout(menuCloseTimerRef.current);
   }, []);
 
-  useEffect(() => {
-    applyThemeToDocument(theme);
-    try { saveStorage.setItem(THEME_STORAGE_KEY, theme); } catch { /* storage blocked: the theme lasts this visit */ }
-  }, [theme]);
+  useEffect(() => { applyThemeToDocument(theme); }, [theme]);
 
   useEffect(() => {
     document.documentElement.dataset.accent = accent;
@@ -974,11 +984,14 @@ export default function CompanionApp() {
 
   const renderGlobalResults = (className: string, id: string) => <div className={className} id={id} role="listbox" aria-label="Dojo search results">{groupedGlobalResults.map((group) => <section className="global-result-group" key={group.type} role="group" aria-labelledby={`${id}-group-${group.type}`}><strong id={`${id}-group-${group.type}`}>{SEARCH_GROUP_LABELS[group.type]}</strong>{group.results.map((result) => { const index = orderedGlobalResults.indexOf(result); return <button id={`${id}-option-${index}`} type="button" tabIndex={-1} role="option" aria-selected={selectionIntent && index === globalSelection} className={selectionIntent && index === globalSelection ? "is-selected" : ""} onMouseDown={(event) => event.preventDefault()} onMouseEnter={() => { setGlobalSelection(index); setSelectionIntent(true); }} onClick={() => chooseResult(result)} key={`${result.type}-${result.title}-${result.detail}`}><span>{SEARCH_GROUP_LABELS[result.type]}</span><b>{result.title}</b><small>{result.detail}</small></button>; })}</section>)}</div>;
 
-  const toggleTheme = () => {
-    const next = theme === "light" ? "dark" : "light";
-    setTheme(next);
-    pushToast({ kind: "stamp", eyebrow: "Lighting cue", title: next === "dark" ? "After-hours dojo" : "Daylight dojo", message: next === "dark" ? "Ink, brass, and quiet focus." : "Paper, pigment, and open play." });
+  /** Only a choice the player makes is written down; until then the device decides. */
+  const chooseTheme = (choice: ThemeChoice) => {
+    setThemeChoice(choice);
+    saveThemeChoice(choice);
+    const shown = choice === "system" ? (systemDark ? "dark" : "light") : choice;
+    pushToast({ kind: "stamp", eyebrow: "Lighting cue", title: choice === "system" ? "Matching this device" : shown === "dark" ? "After-hours dojo" : "Daylight dojo", message: choice === "system" ? `The dojo follows your device's lighting: ${shown} for now.` : shown === "dark" ? "Ink, brass, and quiet focus." : "Paper, pigment, and open play." });
   };
+  const toggleTheme = () => chooseTheme(theme === "light" ? "dark" : "light");
   // Rules and Glossary keep their own state (search, hovercards, open term) across in-page routes.
   const routeKey = view;
   // A page listed on two floors (Story Mode is in Play and Story) is "here" only on the first, so the Index has one
@@ -1019,7 +1032,7 @@ export default function CompanionApp() {
       {globalResults.length > 0 ? renderGlobalResults("global-results", "dojo-global-results") : <div className="search-palette-empty">{globalSearch.trim().length >= 2 ? <p>No matching filing number. Try a shorter search.</p> : <><span>Try a filing</span><div>{["Basic Jab", "Tempo", "Combo", "Belt", "Reaction"].map((hint) => <button type="button" key={hint} onClick={() => { setGlobalSearch(hint); searchInputRef.current?.focus(); }}>{hint}</button>)}</div></>}</div>}
       <footer className="search-palette-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></footer>
     </div></div>}
-    <div key={routeKey} className="view-stage">{route.page === "home" && <HomeView goTo={goTo} displayName={displayName} avatar={avatar} />}{route.page === "playtest" && <Suspense fallback={<MatLoading />}><PlaytestView goTo={goTo} /></Suspense>}{route.page === "quickstart" && <QuickStartView goTo={goTo} />}{route.page === "story" && <StoryPage art={headerBackstoryUrl} goldenRule={GOLDEN_RULE} onPlay={() => goTo("quickstart")} />}{route.page === "rules" && <RulesReader initialChapterId={route.chapterId ?? ""} initialSectionId={route.sectionId ?? ""} headerArt={headerRulesUrl} />}{route.page === "cards" && <CardLibrary cardId={route.cardId} edition={libraryEditionFor(route)} headerArt={headerCardsUrl} imageUrlFor={cardImageUrl} hasArt={hasCardArt} />}{route.page === "collection" && <CollectionPage />}{route.page === "daily" && <Suspense fallback={<MatLoading />}><DailyBoutPage /></Suspense>}{route.page === "replay" && <Suspense fallback={<MatLoading />}><ReplayPage code={route.code} /></Suspense>}{route.page === "duel" && <Suspense fallback={<MatLoading />}><FriendsPage code={route.code} /></Suspense>}{route.page === "kata" && <Suspense fallback={<MatLoading />}><KataPage edition={route.edition} /></Suspense>}{route.page === "fieldtest" && <Suspense fallback={<MatLoading />}><FieldTestPage /></Suspense>}{route.page === "forge" && <Suspense fallback={<MatLoading />}><CardForgePage code={route.code} tab={route.tab} fighterId={route.fighterId} /></Suspense>}{route.page === "personnel" && <Suspense fallback={<MatLoading />}><PersonnelPage fighterId={route.fighterId} /></Suspense>}{route.page === "campaigns" && <Suspense fallback={<MatLoading />}><StoryModePage act={route.story.act} view={route.story.view} fighter={route.story.fighter} /></Suspense>}{route.page === "cases" && <Suspense fallback={<MatLoading />}><CasesPage /></Suspense>}{route.page === "jobs" && <Suspense fallback={<MatLoading />}><JobBoardPage /></Suspense>}{route.page === "fundamentals" && <Suspense fallback={<MatLoading />}><FundamentalsPage /></Suspense>}{route.page === "review" && <Suspense fallback={<MatLoading />}><ReviewPage /></Suspense>}{route.page === "rulings" && <RulingsView initialTab={route.tab ?? "official"} initialQuery={route.query ?? ""} />}{route.page === "glossary" && <GlossaryPage initialQuery={route.term ?? ""} headerArt={headerGlossaryUrl} />}{route.page === "lab" && DesignLab && <Suspense fallback={null}><DesignLab theme={theme} onToggleTheme={toggleTheme} onToast={pushToast} /></Suspense>}{(route.page === "settings" || route.page === "save") && <SettingsPage saveCode={route.page === "save" ? route.code : undefined} openSaves={route.page === "save"} theme={theme} accent={accent} displayName={displayName} avatar={avatar} presentationPreferences={presentationPreferences} onPresentationPreferencesChange={changePresentationPreferences} onToggleTheme={toggleTheme} onAccentChange={(next) => { setAccent(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: `${next.toLocaleUpperCase()} accent filed`, message: "The whole website has received the memo.", duration: 2800 }); }} onNameChange={(next) => setDisplayName(next)} onAvatarChange={(next) => { setAvatar(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: "Avatar filed", message: "The new field agent has been cleared for the dojo.", duration: 2800 }); }} onToast={pushToast} />}{route.page === "search" && <SearchPage query={route.query ?? ""} />}</div>
+    <div key={routeKey} className="view-stage">{route.page === "home" && <HomeView goTo={goTo} displayName={displayName} avatar={avatar} />}{route.page === "playtest" && <Suspense fallback={<MatLoading />}><PlaytestView goTo={goTo} /></Suspense>}{route.page === "quickstart" && <QuickStartView goTo={goTo} />}{route.page === "story" && <StoryPage art={headerBackstoryUrl} goldenRule={GOLDEN_RULE} onPlay={() => goTo("quickstart")} />}{route.page === "rules" && <RulesReader initialChapterId={route.chapterId ?? ""} initialSectionId={route.sectionId ?? ""} headerArt={headerRulesUrl} />}{route.page === "cards" && <CardLibrary cardId={route.cardId} edition={libraryEditionFor(route)} headerArt={headerCardsUrl} imageUrlFor={cardImageUrl} hasArt={hasCardArt} />}{route.page === "collection" && <CollectionPage />}{route.page === "daily" && <Suspense fallback={<MatLoading />}><DailyBoutPage /></Suspense>}{route.page === "replay" && <Suspense fallback={<MatLoading />}><ReplayPage code={route.code} /></Suspense>}{route.page === "duel" && <Suspense fallback={<MatLoading />}><FriendsPage code={route.code} /></Suspense>}{route.page === "kata" && <Suspense fallback={<MatLoading />}><KataPage edition={route.edition} /></Suspense>}{route.page === "fieldtest" && <Suspense fallback={<MatLoading />}><FieldTestPage /></Suspense>}{route.page === "forge" && <Suspense fallback={<MatLoading />}><CardForgePage code={route.code} tab={route.tab} fighterId={route.fighterId} /></Suspense>}{route.page === "personnel" && <Suspense fallback={<MatLoading />}><PersonnelPage fighterId={route.fighterId} /></Suspense>}{route.page === "campaigns" && <Suspense fallback={<MatLoading />}><StoryModePage act={route.story.act} view={route.story.view} fighter={route.story.fighter} /></Suspense>}{route.page === "cases" && <Suspense fallback={<MatLoading />}><CasesPage /></Suspense>}{route.page === "jobs" && <Suspense fallback={<MatLoading />}><JobBoardPage /></Suspense>}{route.page === "fundamentals" && <Suspense fallback={<MatLoading />}><FundamentalsPage /></Suspense>}{route.page === "review" && <Suspense fallback={<MatLoading />}><ReviewPage /></Suspense>}{route.page === "rulings" && <RulingsView initialTab={route.tab ?? "official"} initialQuery={route.query ?? ""} />}{route.page === "glossary" && <GlossaryPage initialQuery={route.term ?? ""} headerArt={headerGlossaryUrl} />}{route.page === "lab" && DesignLab && <Suspense fallback={null}><DesignLab theme={theme} onToggleTheme={toggleTheme} onToast={pushToast} /></Suspense>}{(route.page === "settings" || route.page === "save") && <SettingsPage saveCode={route.page === "save" ? route.code : undefined} openSaves={route.page === "save"} theme={theme} themeChoice={themeChoice} onThemeChoice={chooseTheme} accent={accent} displayName={displayName} avatar={avatar} presentationPreferences={presentationPreferences} onPresentationPreferencesChange={changePresentationPreferences} onAccentChange={(next) => { setAccent(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: `${next.toLocaleUpperCase()} accent filed`, message: "The whole website has received the memo.", duration: 2800 }); }} onNameChange={(next) => setDisplayName(next)} onAvatarChange={(next) => { setAvatar(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: "Avatar filed", message: "The new field agent has been cleared for the dojo.", duration: 2800 }); }} onToast={pushToast} />}{route.page === "search" && <SearchPage query={route.query ?? ""} />}</div>
     <ThumbBar route={route} onNavigate={goTo} />
     <footer className="site-footer"><div className="shell footer-inner"><div className="brand footer-brand"><BrandMark /><span><b>DOJO</b><em>PAPER-FU // DECKBUILDER</em></span></div><p>Build your deck. Earn your belt. File the incident.</p><span>Filed with the Department. Probably correctly.</span></div></footer>
     {scrollProgress > .2 && <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: paperScrollBehavior() })} aria-label="Back to top"><span aria-hidden="true">↑</span><b>Top</b></button>}

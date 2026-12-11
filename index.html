@@ -18,7 +18,8 @@
       (function () {
         var root = document.documentElement, theme = null, accent = null;
         try {
-          theme = localStorage.getItem("dojo-deckbuilder-v2:paper-fu-theme");
+          // The pre-Dec-3 bare record counts until the app moves it under the prefix (migrateThemeChoice).
+          theme = localStorage.getItem("dojo-deckbuilder-v2:paper-fu-theme") || localStorage.getItem("paper-fu-theme");
           accent = (JSON.parse(localStorage.getItem("dojo-deckbuilder-v2:paper-fu-user-profile-v1") || "null") || {}).accent;
         } catch (error) { /* storage blocked: use the system theme */ }
         if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";

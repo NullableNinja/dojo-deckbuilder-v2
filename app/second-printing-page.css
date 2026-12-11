@@ -11,7 +11,12 @@
 .sp-families { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 1 480px; }
 .sp-families button { min-height: 44px; padding: 0 14px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .sp-families button.is-active { color: var(--pf-on-blue); background: var(--pf-blue); border-color: var(--pf-blue); }
-.sp-families button:focus-visible, .sp-tile:focus-visible, .sp-search input:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
+/* "Playable in matches": a toggle beside the families, ticked when on. */
+.sp-playable { min-height: 44px; padding: 0 14px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px dashed var(--pf-line-strong); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.sp-playable.is-active { border-style: solid; border-color: var(--pf-blue); color: var(--pf-on-blue); background: var(--pf-blue); }
+.sp-playable.is-active::before { content: "✓ "; }
+.sp-playable:disabled { cursor: progress; opacity: .6; }
+.sp-families button:focus-visible, .sp-playable:focus-visible, .sp-tile:focus-visible, .sp-search input:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
 .sp-count { margin: 8px 0 16px; color: var(--pf-muted); font-size: 13px; }
 .sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 24px; margin: 0; padding: 0; list-style: none; }
 .sp-tile { display: block; width: 100%; padding: 0; color: inherit; background: none; border: 0; border-radius: 12px; cursor: pointer; text-align: left; transition: transform .18s ease; }

@@ -4,6 +4,7 @@
 // Collecting, not gating. Cards the Second Printing engine does not run yet are marked "Not in play yet"; the runtime pack
 // (content/editions/second-printing/runtime.json, written by the build) is the list of cards that run.
 import { Suspense, useEffect, useMemo, useState } from "react";
+import { PrintingBadge } from "./printing-choice";
 import { lazyWithRetry } from "./lazy-with-retry";
 import { CardFace, familyOf, hasFinishedArt, type FaceCard } from "./card-face";
 import { careerStore, economy, TICKET } from "./career";
@@ -143,6 +144,13 @@ function SecondPrintingPacks({ onOpen }: { onOpen: (seriesId: string) => void })
 }
 
 /** `tab` (inside the Card Library's tabs): "browse" shows the search and the cards, "packs" the pack shelf; without it, both. */
+/** Where these cards play today, from the edition policy (it must agree with the printing explainer above the page). */
+function whereItPlays(): string {
+  if (EDITION_POLICY.secondPrintingPlayable) return "Quick Duel deals every card that runs; collecting them earns stamps, styles and foils.";
+  if (EDITION_POLICY.secondPrintingPreview) return "Matches deal the First Printing unless you pick this printing in Play (step 3); collecting these cards already earns their series.";
+  return "Matches deal the First Printing until the rewritten cards are cleared for play; collecting them already earns their series.";
+}
+
 export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { embedded?: boolean; cardId?: string; tab?: "browse" | "packs"; binder?: Binder }) {
   const cards = useProofs();
   const running = useRunning();
@@ -166,6 +174,8 @@ export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { 
   const ceremonyCards = (ceremony?.ids ?? []).map((key) => { const card = byId.get(key.replace(/^SP:/, "")); return { id: key, catalogId: key, name: card?.name ?? key } as unknown as CardEntry; });
   const [family, setFamily] = useState("all");
   const [query, setQuery] = useState("");
+  // "Playable in matches" (outside UX review, point 5): only the cards the Second Printing engine runs today.
+  const [playableOnly, setPlayableOnly] = useState(false);
   const [shown, setShown] = useState(PAGE);
   // The open card lives in the address (#cards/second-printing/<id>), so it can be linked to and Back closes it.
   const open = cardId ? byId.get(cardId) ?? null : null;
@@ -173,9 +183,9 @@ export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { 
   const runs = (card: ProofCard) => running ? running.has(card.catalogId) : null;
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return (cards ?? []).filter((card) => (family === "all" || familyOf(card.designType) === family) && (!needle || `${card.name} ${card.rulesText} ${(card.tags ?? []).join(" ")}`.toLowerCase().includes(needle)));
-  }, [cards, family, query]);
-  useEffect(() => { setShown(PAGE); }, [family, query]);
+    return (cards ?? []).filter((card) => (family === "all" || familyOf(card.designType) === family) && (!playableOnly || running?.has(card.catalogId)) && (!needle || `${card.name} ${card.rulesText} ${(card.tags ?? []).join(" ")}`.toLowerCase().includes(needle)));
+  }, [cards, family, query, playableOnly, running]);
+  useEffect(() => { setShown(PAGE); }, [family, query, playableOnly]);
   const finished = cards ? cards.filter(hasFinishedArt).length : 0;
   const collected = owned ? (cards ?? []).filter((card) => owned.has(KEY(card.catalogId))).length : null;
   const Title = embedded ? "h2" : "h1";
@@ -183,7 +193,7 @@ export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { 
     <header className="sp-head">
       <span className="eyebrow">Second Printing</span>
       <Title id="sp-title">The redesigned cards</Title>
-      <p>Every redesigned card as a digital card. {cards ? `${cards.length} cards${collected !== null ? `, ${collected} collected` : ""}${running ? `; ${cards.filter((card) => running.has(card.catalogId)).length} run on the engine, the rest are marked Not in play yet` : ""}; ${finished} with finished illustrations, the rest wait under a cast sketch.` : "Loading the cards…"} {EDITION_POLICY.secondPrintingPlayable ? "Quick Duel deals every card that runs; collecting them earns stamps, styles and foils." : "Matches deal the First Printing until the rewritten cards are cleared for play; collecting them already earns their series."}</p>
+      <p>Every redesigned card as a digital card. {cards ? `${cards.length} cards${collected !== null ? `, ${collected} collected` : ""}${running ? `; ${cards.filter((card) => running.has(card.catalogId)).length} run on the engine, the rest are marked Not in play yet` : ""}; ${finished} with finished illustrations, the rest wait under a cast sketch.` : "Loading the cards…"} {whereItPlays()}</p>
       <p className="sp-two-prices"><WearGlyph />Weapons and Armor print two prices: the coin is the normal price, for an item that lasts the whole match; the small <b>Wear</b> tag is the cheaper price it costs with the Durability house rule, when it can break. Open a card to see both explained.</p>
     </header>
     {tab !== "browse" && <SecondPrintingPacks onOpen={openPack} />}
@@ -193,12 +203,14 @@ export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { 
       <div className="sp-families" role="group" aria-label="Card family">
         {FAMILIES.map(([id, label]) => <button key={id} type="button" className={family === id ? "is-active" : ""} aria-pressed={family === id} onClick={() => setFamily(id)}>{label}</button>)}
       </div>
+      <button type="button" className={`sp-playable${playableOnly ? " is-active" : ""}`} aria-pressed={playableOnly} disabled={!running} onClick={() => setPlayableOnly((value) => !value)}>Playable in matches</button>
     </div>
     {cards && <p className="sp-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? "card" : "cards"}</p>}
     <ul className="sp-grid">
       {filtered.slice(0, shown).map((card) => <li key={card.catalogId}>
-        <button type="button" className={`sp-tile${owned && !owned.has(KEY(card.catalogId)) ? " is-uncollected" : ""}`} onClick={() => setOpen(card)} aria-label={`Open ${card.name}${owned ? (owned.has(KEY(card.catalogId)) ? ", collected" : ", not collected yet") : ""}${runs(card) === false ? ", not in play yet" : ""}`}>
+        <button type="button" className={`sp-tile${owned && !owned.has(KEY(card.catalogId)) ? " is-uncollected" : ""}`} onClick={() => setOpen(card)} aria-label={`Open ${card.name}, Second Printing${owned ? (owned.has(KEY(card.catalogId)) ? ", collected" : ", not collected yet") : ""}${runs(card) === false ? ", not in play yet" : ""}`}>
           <CardFace card={card} stampKey={stampKeyOf(card)} finish={foils?.has(KEY(card.catalogId)) ? "foil" : undefined} />
+          <PrintingBadge edition="second-printing" onCard />
           {owned && !owned.has(KEY(card.catalogId)) && seriesOf.get(KEY(card.catalogId)) && <span className="sp-tile-source">In {seriesOf.get(KEY(card.catalogId))} packs</span>}
           {runs(card) === false && <span className="sp-tile-pending">Not in play yet</span>}
         </button>

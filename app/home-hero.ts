@@ -1,13 +1,16 @@
 // What Home's hero leads with (owner, Dec 7: Home should not shout about the Daily Bout). The player's own game comes
-// first: a Story Mode run in progress, else the Renewal Hearing while it is in session, else a calm Play preview of the
-// player's own fighter. The Daily Bout is one quiet row in Today (app/today-checklist.tsx). Pure, for tests.
+// first: a match they left on the mat and kept (app/saved-match.ts), else a Story Mode run in progress, else the
+// Renewal Hearing while it is in session, else a calm Play preview of the player's own fighter. The Daily Bout is one
+// quiet row in Today (app/today-checklist.tsx). Pure, for tests.
 import type { StoryModeStatus } from "./story-mode-status.ts";
 import type { FighterRecord } from "./personnel.ts";
+import type { SavedMatch } from "./saved-match.ts";
 
 /** Two standees on the stage, or one (`opponentId` null) when there is nobody honest to put opposite: Story Mode, the hearing. */
 export type FaceOff = { fighterId: string; opponentId: string | null };
 
 export type HomeHero =
+  | { kind: "match"; match: SavedMatch; faceOff: FaceOff }
   | { kind: "story"; act: string; page: string; hp: number; maxHp: number; faceOff: FaceOff }
   | { kind: "hearing"; faceOff: FaceOff }
   | { kind: "play"; faceOff: FaceOff; lastPlayed: boolean };
@@ -34,9 +37,15 @@ export function sparringPartner(fighterId: string, rosterIds: readonly string[])
   return rosterIds[(index + 1) % rosterIds.length];
 }
 
-/** What the hero leads with. `rosterIds` must not be empty. */
-export function homeHero(story: StoryModeStatus, records: Readonly<Record<string, FighterRecord>>, rosterIds: readonly string[]): HomeHero {
+/** What the hero leads with. `rosterIds` must not be empty; `match` is the match kept on the mat, if any. */
+export function homeHero(story: StoryModeStatus, records: Readonly<Record<string, FighterRecord>>, rosterIds: readonly string[], match: SavedMatch | null = null): HomeHero {
   const own = homeFighter(records, rosterIds);
+  if (match) {
+    // Fighters without Home stage art (a Forge card, a Boss) fall back to the player's own, and to no opponent.
+    const fighterId = rosterIds.includes(match.fighterId) ? match.fighterId : own.id;
+    const opponentId = match.opponentId && rosterIds.includes(match.opponentId) && match.opponentId !== fighterId ? match.opponentId : null;
+    return { kind: "match", match, faceOff: { fighterId, opponentId } };
+  }
   if (story.active) {
     // The run fighter alone: the page's own fighter plays its chapters on the same side, so it is nobody's opponent.
     const { act, page, hp, maxHp, fighterId } = story.active;
