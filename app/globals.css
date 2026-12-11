@@ -706,6 +706,8 @@
   @keyframes page-turn-right { from { transform: translateX(28px); opacity: .35; } }
   @keyframes page-turn-left { from { transform: translateX(-28px); opacity: .35; } }
   .settings-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+  /* Three lighting choices (device, daylight, after hours): one row on wide screens, stacked on narrow phones. */
+  .settings-choice-grid--theme { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
   .settings-choice { position: relative; min-height: 78px; display: grid; align-content: center; gap: 5px; border: 1px solid var(--pf-line); padding: 13px 35px 13px 14px; color: var(--pf-ink); background: var(--pf-surface); text-align: left; cursor: pointer; }
   .settings-choice:hover, .settings-choice.is-selected { border-color: var(--pf-action); background: var(--pf-surface-raised); }
   .settings-choice.is-selected { box-shadow: 4px 5px 0 var(--pf-action); }
@@ -1749,7 +1751,17 @@
   .cotd-print:hover { transform: translateY(-6px) rotate(2deg); }
   /* A Second Printing card of the day is a digital card (app/card-face.tsx), not a scan; the pending frame holds its place. */
   .cotd-print--face { aspect-ratio: auto; background: transparent; box-shadow: none; }
-  .cotd-print--pending { border: 2px dashed var(--pf-line-strong); background: var(--pf-surface); box-shadow: none; }
+  /* Card of the Day before the file arrives: a paper skeleton of a card (title strip, art window, two text lines). */
+  .cotd-print--pending { display: grid; grid-template-rows: 12% 1fr 9% 9%; gap: 6%; padding: 9%; border: 2px dashed var(--pf-line-strong); background: var(--pf-surface); box-shadow: none; }
+  .cotd-print--pending i, .cotd-skeleton i { display: block; border-radius: 4px; background: linear-gradient(90deg, var(--pf-surface-dim), var(--pf-surface-raised), var(--pf-surface-dim)) 0 0 / 300% 100%; animation: pf-skeleton 1.6s ease-in-out infinite; }
+  .cotd-print--pending i:nth-child(3), .cotd-print--pending i:nth-child(4) { width: 80%; }
+  .cotd-print--pending.is-failed i { animation: none; opacity: .5; }
+  .cotd-skeleton { display: grid; gap: 10px; max-width: 520px; }
+  .cotd-skeleton i { height: 18px; }
+  .cotd-skeleton i:last-child { width: 62%; }
+  @keyframes pf-skeleton { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .cotd-print--pending i, .cotd-skeleton i { animation: none; } }
+  :root[data-motion="reduced"] :is(.cotd-print--pending, .cotd-skeleton) i { animation: none; }
   .cotd-pin { position: absolute; top: -12px; left: 50%; width: 26px; height: 26px; translate: -50% 0; border: 3px solid var(--pf-stage-edge); border-radius: 50%; background: var(--pf-action); box-shadow: 2px 3px 0 var(--pf-stage-edge); }
   .cotd-copy { display: grid; gap: 14px; }
   .cotd-copy .home-block-tab { margin-bottom: 4px; }

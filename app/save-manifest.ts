@@ -52,7 +52,7 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   ]),
   ...local("device", ["paper-fu-mat-layout", "paper-fu-recent-searches-v1", "save-rescue-v1", "cloud-sync-v1"]),
   ...local("device", ["ddb-engine-duel", "ddb-field-match"], { heavy: true }),
-  ...local("internal", ["paper-fu-career-v1-backup", "paper-fu-career-v1-probe", "paper-fu-design-lab-v2", "save-format", "save-stamps", "save-prints"]),
+  ...local("internal", ["paper-fu-career-v1-backup", "paper-fu-career-v1-probe", "paper-fu-design-lab-v2", "save-format", "save-stamps", "save-prints", "paper-fu-cotd-v1"]),
   ...local("private", ["cloud-session-v1", "cloud-pkce-v1"]),
   ...visit([
     "paper-fu-launch-v1", "ddb-stale-build-retry-at", "ddb-ticket-toast", "fundamentals-file-seen",

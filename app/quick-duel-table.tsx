@@ -45,7 +45,7 @@ import { EventVerdict } from "./match-verdicts";
 import { finishedBoutOf, noteFinishedBout } from "./finished-bouts";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
 import { BossTelegraphStrip } from "./boss-telegraph";
-import { CardPicture, isDigitalCard, DockButton, MomentumMeter, num, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
+import { CardPicture, isDigitalCard, DockButton, MomentumMeter, num, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, healthTierWord, hpValueText, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
 import { PhoneDesk, PhoneMat, usePhoneMat, type PhoneDeskProps, type PhoneMatProps } from "./phone-mat";
 import { brokenItems, buyLabel, durabilityOn, wearPrice, wearTableOf } from "./durability";
 import { DurabilityStamp, useWearTable, WearGlyph, WearTableContext } from "./durability-parts";
@@ -58,6 +58,9 @@ import "./ffa-ring.css";
 import "./choice-dialog.css";
 import "./tablet-mat.css";
 import { saveStorage } from "./save-store.ts";
+import { navigate } from "./routing";
+import { LeaveMatSheet } from "./leave-mat-sheet";
+import { FightLogDialog } from "./fight-log-dialog";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
 
@@ -70,6 +73,8 @@ type TableProps = {
   motion: "full" | "reduced" | "off";
   onSave: (session: EngineSession) => void;
   onExit: () => void;
+  /** Leave the mat but keep the match to resume later. With it, "Leave the mat" asks first (LeaveMatSheet). */
+  onKeep?: () => void;
   onRematch: () => void;
   /** Extra layers drawn over each fighter's art (lingering experimental effects). */
   seatOverlay?: (seat: EngineSeat) => ReactNode;
@@ -127,7 +132,9 @@ export default function QuickDuelMat({ start, startKey, rulesVersion, table, dif
       else saveStorage.setItem(ENGINE_DUEL_STORAGE_KEY, JSON.stringify(current.save()));
     } catch { /* storage full or blocked: the duel continues unsaved */ }
   };
-  return <QuickDuelTable {...props} session={session} sessionKey={startKey} onSave={save} onExit={() => { clearSaved(); onExit(); }} />;
+  // Kept matches wait on Home (app/saved-match.ts); opening Play resumes them.
+  const keep = () => { save(session); navigate({ page: "home" }); };
+  return <QuickDuelTable {...props} session={session} sessionKey={startKey} onSave={save} onExit={() => { clearSaved(); onExit(); }} onKeep={keep} />;
 }
 
 /** How long the mat holds a promotion (the BELT UP! moment) before the Ascend desk returns. */
@@ -140,7 +147,7 @@ const IMPACT_WORDS = [
 ];
 
 /** The engine-driven game mat. Exported for the experimental status-effects feature, which hosts it with the arena rule variant. */
-export function QuickDuelTable({ session, sessionKey, agentName, guided, motion, onSave, onExit, onRematch, seatOverlay, seatDecor: hostDecor, nudge, sprites, viewSeat = 0, opponentTitle, friendly, autoChoice, resultless, briefing }: TableProps) {
+export function QuickDuelTable({ session, sessionKey, agentName, guided, motion, onSave, onExit, onKeep, onRematch, seatOverlay, seatDecor: hostDecor, nudge, sprites, viewSeat = 0, opponentTitle, friendly, autoChoice, resultless, briefing }: TableProps) {
   const game = session.game;
   const HUMAN = viewSeat;
   // A Free-for-All has several opponents: the big panel shows whoever is attacking you, else the fighter you target.
@@ -163,6 +170,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const [deskView, setDeskView] = useState<DeskView | null>(null);
   const [inspected, setInspected] = useState<MatCard | null>(null);
   const [logOpen, setLogOpen] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [payrollOpen, setPayrollOpen] = useState(true);
   const [loadoutSeat, setLoadoutSeat] = useState<number | null>(null);
   const [equipChoices, setEquipChoices] = useState<EngineAction[] | null>(null);
@@ -371,7 +379,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   };
   useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
   const toggleHand = () => { if (handRaised) setSelectedId(null); setHandOpen(!handRaised); };
-  const modalOpen = Boolean(deskView || dialogChoice || equipChoices || inspected || logOpen);
+  /** "Leave the mat": a finished match, or a host without a keep (a puzzle, a postcard), leaves at once; else ask. */
+  const leave = () => { if (over || !onKeep) onExit(); else setLeaving(true); };
+  const modalOpen = Boolean(deskView || dialogChoice || equipChoices || inspected || logOpen || leaving);
   useEffect(() => {
     if (modalOpen || (!selectedId && !handOpen)) return;
     const onKey = (event: KeyboardEvent) => {
@@ -420,7 +430,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     hand: { cards: human.hand, selectedId, select: setSelectedId, enabled: handCardEnabled, hint: (card) => handChoice ? answerHint(handChoice) : actionHint(primaryAction(legal, card)), preview: (card) => card.instanceId && handCardEnabled(card) ? previews.byCard[card.instanceId] ?? null : null, play: commitHandCard, answering: handChoice?.kind ?? null, heading: handHeading(game, phase, handChoice, human) },
     dock: { status: dockLabel(game, phase, selected, handChoice, HUMAN), buttons, extras, tags: legal.filter((action) => action.type === "tag").map((action) => ({ action, name: (human.roster?.[action.fighterIndex ?? 0]?.character as MatCard | undefined)?.name ?? "Teammate" })), tag: act },
     arena: { incoming, exchange, latest: log[0] ?? null, coach: guided ? coach : null, takeTheHit: previews.takeTheHit, thinking: phase === "ai-ready" && !over ? (game.pendingChoice ? "Computer is deciding" : "Clipboard thinking") : null, vfx, location: currentLocation },
-    open: { inspect: setInspected, loadout: setLoadoutSeat, desk: setDeskView, log: () => setLogOpen(true), exit: onExit, tableLayout: () => layout.setLayout("table") },
+    open: { inspect: setInspected, loadout: setLoadoutSeat, desk: setDeskView, log: () => setLogOpen(true), exit: leave, tableLayout: () => layout.setLayout("table") },
     sound: { on: sound.enabled, toggle: () => setFoleySettings({ enabled: !sound.enabled }) },
   };
   const pill = !over && <nav className={`qd-action-pill pill-${phase}`} aria-label="Next legal action">
@@ -484,7 +494,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
 
     {/* Mat utilities float as small chips beside the hand toggle (wide screens) or after the mat (phones). */}
     <footer className="qd-mat-utilities" aria-label="Quick Duel utilities">
-      <button type="button" onClick={() => setDeskView("market")}>Market</button><button type="button" onClick={onExit}>Leave the mat</button>
+      <button type="button" onClick={() => setDeskView("market")}>Market</button><button type="button" onClick={leave} aria-haspopup={onKeep ? "dialog" : undefined}>Leave the mat</button>
       {/* The rest of the mat's tools fold into one menu, so the hand has room to breathe. */}
       <details className="qd-mat-more"><summary>More</summary><div className="qd-mat-more__menu"><button type="button" onClick={() => setLogOpen(true)}>Fight log</button><button type="button" onClick={() => setDeskView("belt")}>Belt ledger</button>{layout.fits && <button type="button" onClick={() => layout.setLayout("auto")}>Phone layout</button>}</div></details><button type="button" className="qd-sound-toggle" aria-pressed={sound.enabled} title={sound.enabled ? "Sound on (Paper Foley)" : "Sound off"} onClick={() => setFoleySettings({ enabled: !sound.enabled })}><span className="qd-sound-icon" aria-hidden="true">{sound.enabled ? "♪" : "×"}</span><span className="qd-sound-label">{sound.enabled ? "Sound on" : "Sound off"}</span></button>
       <span className="qd-mat-rules">Rules {game.definition.rulesVersion} · engine</span>
@@ -503,7 +513,8 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     </section></div>}
     {lesson && !modalOpen && <OrientationCoach key={lesson.id} lesson={lesson} progress={orientation.progress} onDismiss={() => orientation.dismiss(lesson.id)} onSkip={orientation.skip} />}
     {dialogChoice && <ChoiceDialog game={game} pending={dialogChoice} zones={zonePreview.current} onChoose={choose} />}
-    {logOpen && <div className="playtest-inspector-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setLogOpen(false)}><section className="fight-log-dialog paper-stack" role="dialog" aria-modal="true" aria-labelledby="fight-log-title"><button className="modal-close" onClick={() => setLogOpen(false)} aria-label="Close fight log">×</button><span className="eyebrow">Department receipt</span><h2 id="fight-log-title">Fight log</h2><ol>{log.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</ol><CommentaryTranscript lines={commentary} /></section></div>}
+    {onKeep && <LeaveMatSheet open={leaving} onKeep={() => { setLeaving(false); onKeep(); }} onForfeit={() => { setLeaving(false); onExit(); }} onStay={() => setLeaving(false)} returnFocus={phone ? ".pm-menu-button" : undefined} />}
+    {logOpen && <FightLogDialog lines={log} transcript={<CommentaryTranscript lines={commentary} />} onClose={() => setLogOpen(false)} />}
     {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} /> : undefined} edition={isDigitalCard(inspected) ? "second-printing" : undefined} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
   </main></WearTableContext.Provider></SeatContext.Provider>;
 }
@@ -518,7 +529,7 @@ function HudFighter({ game, seat, side, title, kicker }: { game: EngineGame; sea
     {/* Phones: the fighter columns scroll away during an exchange, so the HUD carries a small portrait token. */}
     {portrait && <picture key={hurt} className={`hud-portrait${hurt ? " is-hurt" : ""}`} aria-hidden="true"><img src={portrait} alt="" decoding="async" {...facingProps(portrait)} /></picture>}
     <span><small>{side === "player" ? (kicker && kicker !== "Field Agent" ? `YOU · ${kicker}` : "YOU") : seat.isBoss ? "BOSS" : kicker ?? "COMPUTER"} · {seat.character.name}</small></span><b>{title}</b>
-    <div className="hp-row"><strong>{seat.hp}<small> HP</small></strong><i role="progressbar" aria-label={`${seat.character.name} health${moods.length ? `, ${moods.join(", ")}` : ""}`} aria-valuemin={0} aria-valuemax={seat.maxHp} aria-valuenow={seat.hp}>
+    <div className="hp-row"><strong>{seat.hp}<small> HP</small><span className="hp-tier-word" aria-hidden="true">{healthTierWord(seat.hp, seat.maxHp)}</span></strong><i role="progressbar" aria-label={`${seat.character.name} health${moods.length ? `, ${moods.join(", ")}` : ""}`} aria-valuemin={0} aria-valuemax={seat.maxHp} aria-valuenow={seat.hp} aria-valuetext={hpValueText(seat.hp, seat.maxHp)}>
       <em className="hp-trail" style={{ width: `${Math.max(trail, percent)}%` }} />
       <em className="hp-fill" style={{ width: `${percent}%` }}>
         <span className="hp-gloss" />

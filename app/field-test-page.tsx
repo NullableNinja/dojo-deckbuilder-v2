@@ -103,18 +103,27 @@ function ReferencesNote({ best }: { best: FieldBest }) {
   </p>;
 }
 
+/** Choosing who climbs. A tap only selects (outside UX review, point 3: a stray tap used to start a run); the pinned
+ * "Clock in as ..." button starts it. */
 function FighterPick({ best, onPick }: { best: FieldBest; onPick: (id: string) => void }) {
   const roster = useMemo(() => { const owned = new Set(ownedFighters()); return FIGHTERS.filter((card) => owned.has(card.catalogId)); }, []);
+  const [chosenId, setChosenId] = useState<string | null>(null);
+  const chosen = roster.find((card) => card.catalogId === chosenId) ?? null;
   return <section className="field-pick" aria-labelledby="field-pick-title">
     <h2 id="field-pick-title">Choose your field agent</h2>
     <ReferencesNote best={best} />
-    <ul>{roster.map((card) => {
+    <p className="field-pick-hint" id="field-pick-hint">Tap a fighter to look them over. The run starts when you clock in.</p>
+    <ul aria-describedby="field-pick-hint">{roster.map((card) => {
       const record = best.byFighter[card.catalogId];
-      return <li key={card.catalogId}><button type="button" onClick={() => onPick(card.catalogId)} className={record?.passed ? "is-passed" : undefined}>
+      const isChosen = card.catalogId === chosenId;
+      return <li key={card.catalogId}><button type="button" aria-pressed={isChosen} onClick={() => setChosenId(card.catalogId)} className={[record?.passed ? "is-passed" : "", isChosen ? "is-chosen" : ""].filter(Boolean).join(" ") || undefined}>
         <img src={portrait(card.catalogId)} alt="" loading="lazy" /><b>{card.name}</b><small>{card.stats?.ATK ?? "?"} ATK · {card.stats?.DEF ?? "?"} DEF · {card.stats?.Speed ?? "?"} SPD</small>
         <span className="field-pick-record">{record ? (record.passed ? `Passed ×${record.passed}` : `Best: Floor ${record.bestFloor}`) : "No runs yet"}</span>
       </button></li>;
     })}</ul>
+    <div className="field-clock-in pf-pinned-cta">
+      <button type="button" className="button primary" disabled={!chosen} onClick={() => chosen && onPick(chosen.catalogId)}>{chosen ? <>Clock in as {shortName(chosen.catalogId)} <span aria-hidden="true">→</span></> : "Pick a fighter to clock in"}</button>
+    </div>
   </section>;
 }
 

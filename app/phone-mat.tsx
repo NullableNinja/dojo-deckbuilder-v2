@@ -18,7 +18,7 @@ import { FighterSprite, useFighterPose } from "./fighter-sprite";
 import { resolveSprite } from "./fighter-sprites";
 import { useSpriteBounds } from "./sprite-frame";
 import { HitFeedback } from "./hit-feedback";
-import { CardPicture, DockButton, MomentumMeter, OpponentRing, PHASE_WORD, PREVIEW_ICON, StatGlyph, bossTitle, cardKind, healthTier, hpText, isAttackCard, isDefenseCard, num, previewClass, previewSentence, useHpTrail, type DeskView, type MatButton, type MatCard, type MatExtra, type Vfx } from "./mat-parts";
+import { CardPicture, DockButton, MomentumMeter, OpponentRing, PHASE_WORD, PREVIEW_ICON, StatGlyph, bossTitle, cardKind, healthTier, healthTierWord, hpValueText, hpText, isAttackCard, isDefenseCard, num, previewClass, previewSentence, useHpTrail, type DeskView, type MatButton, type MatCard, type MatExtra, type Vfx } from "./mat-parts";
 import { comboLimit, knownCombos, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import { buyLabel, wearPrice } from "./durability";
@@ -153,18 +153,18 @@ function PhoneHud({ game, seat, side, name, kicker, onLoadout, onCombos }: { gam
   const who = side === "player" ? "You" : seat.isBoss ? "Boss" : "Opponent";
   const title = seat.isBoss ? bossTitle(game) : fighter.name;
   const seatLabel = name === title ? kicker : name;
-  return <section className={`pm-hud pm-hud--${side} hp-tier-${healthTier(seat.hp, seat.maxHp)}${seat.isBoss ? " is-boss" : ""}`} aria-label={`${who}: ${fighter.name}, ${seat.hp} of ${seat.maxHp} HP, ${seat.focus} Focus, ${belt.name} Belt`}>
+  return <section className={`pm-hud pm-hud--${side} hp-tier-${healthTier(seat.hp, seat.maxHp)}${seat.isBoss ? " is-boss" : ""}`} aria-label={`${who}: ${fighter.name}, ${hpValueText(seat.hp, seat.maxHp)}, ${seat.focus} Focus, ${belt.name} Belt`}>
     <button type="button" className={`pm-hud-portrait${hurt ? " is-hurt" : ""}`} key={hurt} onClick={onLoadout} aria-haspopup="dialog" aria-label={`${fighter.name}: loadout and every stat source`}>
       <img src={portrait} alt="" decoding="async" {...facingProps(portrait)} />
       <b className="pm-belt" data-belt={presentationSlug(belt.name)}>{belt.name}</b>
     </button>
     <div className="pm-hud-main">
       <p className="pm-hud-name" title={title}><b>{title}</b>{seatLabel && <small>{seatLabel}</small>}</p>
-      <div className="pm-hp" role="progressbar" aria-label={`${fighter.name} health`} aria-valuemin={0} aria-valuemax={seat.maxHp} aria-valuenow={seat.hp}>
+      <div className="pm-hp" role="progressbar" aria-label={`${fighter.name} health`} aria-valuemin={0} aria-valuemax={seat.maxHp} aria-valuenow={seat.hp} aria-valuetext={hpValueText(seat.hp, seat.maxHp)}>
         <i className="pm-hp-trail" style={{ width: `${trail}%` }} />
         <i className="pm-hp-fill" style={{ width: `${percent}%` }} />
         {healed > 0 && <i key={healed} className="pm-hp-heal" />}
-        <strong>{seat.hp}<small>/{seat.maxHp} HP</small></strong>
+        <strong>{seat.hp}<small>/{seat.maxHp} HP · {healthTierWord(seat.hp, seat.maxHp)}</small></strong>
       </div>
       <div className="pm-hud-row">
         {([["ATK", stats.atk], ["DEF", stats.def], ["SPD", stats.speed]] as const).map(([stat, value]) => <span className="pm-stat" key={stat} title={stat}><StatGlyph stat={stat} /><b>{value}</b><small className="sr-only">{stat}</small></span>)}

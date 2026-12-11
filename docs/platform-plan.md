@@ -348,9 +348,14 @@ touched; the gate wraps routes from the outside.
 
 ## 7. Build order (each step: tests, build, both themes, three phone sizes, then a commit)
 
-Status (Dec 11): steps 2, 3 and 4 are built, with the pre-Dec-3 rescue and the protection request from step 1
-(modules `app/save-*.ts`, `app/cloud-*.ts`, `app/install-app.ts`, `scripts/app-shell.mjs`). Still open from step 1:
-"Leave the mat" keeping the match behind a confirm sheet (with the UX review fixes, step 6).
+Status (Dec 11): steps 1-4 and 6 are built: the pre-Dec-3 rescue and the protection request, the storage adapter and
+mirror, cloud sync, the installable app (modules `app/save-*.ts`, `app/cloud-*.ts`, `app/install-app.ts`,
+`scripts/app-shell.mjs`), and the UX review fixes: "Leave the mat" asks first and keeps the match, which Home offers to
+resume (`app/leave-mat-sheet.tsx`, `app/saved-match.ts`); the desktop mat fits the window without the footer; the Ladder's
+"Clock in as ..."; Card of the Day cached with a skeleton; one printing explainer, printing badges and "Playable in
+matches"; one theme record with a "Match this device" default (`app/theme-choice.ts`); "Take the hit · N damage"; the
+fight log as a focus-managed dialog; the level track at three levels with "Show all"; HP tiers in words; Story Mode and
+the Job Board in Home's Today. Step 5 (mode unlocks) waits for the owner's revised levels.
 
 1. **Save rescue**: pre-Dec-3 rescue card; "Leave the mat" keeps the match with a confirm sheet; `persist()` and
    the protection line in Settings; the storage-name manifest test.

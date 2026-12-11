@@ -129,7 +129,7 @@
   }
 
   .mobile-dojo-today h2::after { content: ""; flex: 1; height: 2px; background: var(--pf-brass); }
-  .mobile-dojo-today-grid { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 10px; }
+  .mobile-dojo-today-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
   .mobile-dojo-today-card {
     display: grid;
@@ -159,6 +159,9 @@
   .mobile-dojo-today-art--duel b { align-self: center; color: var(--pf-brass-on-ink); font: 400 clamp(12px, 3vw, 21px)/1 var(--pf-display); }
   .mobile-dojo-today-art--duel img:nth-of-type(2) { transform: scaleX(-1); }
   .mobile-dojo-today-art--review { background: linear-gradient(150deg, var(--pf-stage), var(--pf-stage-glow)); }
+  .mobile-dojo-today-art--story { position: relative; isolation: isolate; }
+  .mobile-dojo-today-art--story > .mobile-dojo-today-venue { position: absolute; z-index: -1; inset: 0; object-fit: cover; object-position: center 56%; filter: none; }
+  .mobile-dojo-today-art--jobs { background: linear-gradient(210deg, var(--pf-stage), var(--pf-stage-glow)); }
 
   .mobile-dojo-today-caption { display: grid; align-content: center; gap: 3px; min-height: 54px; padding: 7px 5px; }
   .mobile-dojo-today-caption strong { font: 400 clamp(15px, 4.1vw, 23px)/1.04 var(--pf-display); text-transform: uppercase; text-wrap: balance; }
@@ -191,6 +194,7 @@
   }
 
   .mobile-dojo-files a span { color: var(--pf-action-text); }
+  .mobile-dojo-files a:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .mobile-dojo-home a:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
   .mobile-dojo-today-card:hover,
   .mobile-dojo-files a:hover { border-color: var(--pf-action); }

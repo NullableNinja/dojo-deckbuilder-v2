@@ -3,6 +3,8 @@
    bleeding drips). The bar keeps its slanted paper-strip frame from playtest.css; only the fill changes here.
    Reduced motion keeps every colour and drops the movement. */
 @layer components {
+  /* The tier in words under the HP number (Steady, Hurt, Critical): the colour bands are never the only signal. */
+  .battle-hud-fighter .hp-tier-word { display: block; margin-top: 3px; color: var(--stage-gold, var(--mat-ink-soft)); font: 800 10px/1 var(--pf-label); letter-spacing: .1em; text-shadow: none; text-transform: uppercase; white-space: nowrap; }
   .playtest-shell.mat-v3 .battle-hud-fighter .hp-row { position: relative; }
   .playtest-shell.mat-v3 .battle-hud-fighter .hp-row > i > em.hp-trail,
   .playtest-shell.mat-v3 .battle-hud-fighter .hp-row > i > em.hp-fill { position: absolute !important; top: 0; bottom: 0; left: 0; height: auto !important; margin: 0 !important; overflow: hidden; }

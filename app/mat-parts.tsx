@@ -69,6 +69,12 @@ export function healthTier(hp: number, maxHp: number) {
   return ratio <= .34 ? "critical" : ratio <= .66 ? "warning" : "healthy";
 }
 
+/** The HP tier in words, so it never rests on colour alone (outside UX review, accessibility). */
+const HP_TIER_WORDS: Record<ReturnType<typeof healthTier>, string> = { healthy: "Steady", warning: "Hurt", critical: "Critical" };
+export const healthTierWord = (hp: number, maxHp: number) => HP_TIER_WORDS[healthTier(hp, maxHp)];
+/** What a screen reader hears for an HP bar: the number and the tier. */
+export const hpValueText = (hp: number, maxHp: number) => `${hp} of ${maxHp} HP, ${healthTierWord(hp, maxHp)}`;
+
 export function dockLabel(game: EngineGame, phase: MatPhase, selected: EngineCard | null, handChoice: EnginePending | null, HUMAN: number) {
   if (handChoice) return handChoice.kind === "defense" ? `Defend ${handChoice.zone ?? ""} or take it` : handChoice.kind === "reversal" ? "Counter or decline" : "React or pass";
   if (game.pendingChoice?.playerId === HUMAN) return "Make your decision";
@@ -186,6 +192,12 @@ type DockState = {
   stripeHeal: () => number; findCard: (instanceId: string) => EngineCard | null;
 };
 
+/** "Take the hit" says what it costs: "Take the hit · 3 damage", or "no damage" when the strike is stopped anyway. */
+export function takeTheHitLabel(preview: PreviewLine | null): string {
+  if (!preview) return "Take the hit";
+  return `Take the hit · ${preview.amount > 0 ? `${preview.amount} damage` : "no damage"}`;
+}
+
 /** What the player can press right now, most important first, for any mat layout. */
 export function dockButtons(state: DockState): MatButton[] {
   const { game, phase, human, legal, selected, selectedUse, handChoice, takeTheHit, act, choose, deskAct, commit, deselect, openDesk, stripeHeal } = state;
@@ -204,8 +216,10 @@ export function dockButtons(state: DockState): MatButton[] {
     if (pass) buttons.push({ id: "finish", label: "Finish turn → Hide", tone: lead(Boolean(selectedUse || promote)), run: () => act(pass) });
   }
   if (handChoice) {
-    const label = handChoice.kind === "defense" ? "Take the hit" : handChoice.kind === "reversal" ? "Decline Reversal" : "No Reaction";
-    buttons.push({ id: "decline", label, tone: lead(Boolean(selectedUse)), className: takeTheHit ? "has-preview" : undefined, preview: takeTheHit, run: () => choose("pass") });
+    const label = handChoice.kind === "defense" ? takeTheHitLabel(takeTheHit) : handChoice.kind === "reversal" ? "Decline Reversal" : "No Reaction";
+    // The damage is in the label itself (outside UX review, point 10), so the line under it shows only the HP it leaves.
+    const preview = takeTheHit && takeTheHit.hpBefore !== null ? { ...takeTheHit, headline: `HP ${takeTheHit.hpBefore}` } : takeTheHit;
+    buttons.push({ id: "decline", label, tone: lead(Boolean(selectedUse)), className: takeTheHit ? "has-preview" : undefined, preview, run: () => choose("pass") });
   }
   if (selected) buttons.push({ id: "cancel", label: "×", tone: "cancel", ariaLabel: `Put ${selected.name} back in your hand`, title: "Put it back (Esc)", run: deselect });
   return buttons;

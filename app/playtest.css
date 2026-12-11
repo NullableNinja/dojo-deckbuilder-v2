@@ -6325,3 +6325,16 @@ button.clash-seat:hover { transform: translateY(-2px); }
 .result-pages-bar .page-tabs-count { color: var(--mat-ink-soft, var(--pf-ink-soft)); }
 /* The result's rows pack together (tabs right above their page) instead of spreading over the full-screen grid. */
 .match-result:has(> .result-pages-bar) { align-content: center; row-gap: 0; }
+
+/* The live mat is the whole screen (outside UX review, point 1). The site footer never shows under a match, and on wide
+   screens the mat fits the window below the 12px gameplay header strip, so a match never scrolls the page. A window
+   too short for the mat's own minimums still scrolls rather than clipping the hand. */
+.site-frame:has(.playtest-shell--live) .site-footer { display: none; }
+@media (min-width: 761px) {
+  .site-frame:has(.playtest-shell--live) .playtest-shell.playtest-shell--live:not(.phone-shell) {
+    min-height: calc(100dvh - 12px);
+    padding-bottom: 6px;
+    /* The tucked hand peeks up from below the mat's edge; what hangs past the edge must not grow the page. */
+    overflow-y: clip;
+  }
+}

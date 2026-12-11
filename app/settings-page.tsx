@@ -26,17 +26,19 @@ import { WardrobeRow } from "./wardrobe";
 import "./settings-record.css";
 import { playFoley, setFoleySettings, useFoleySettings } from "./paper-foley";
 import { commentaryEnabled } from "./local-toggle";
-import { ACCENT_OPTIONS, AVATAR_OPTIONS, DEFAULT_USER_PREFERENCES, type AccentKey, type AvatarKey, type PresentationPreferences } from "./user-preferences";
+import { ACCENT_OPTIONS, AVATAR_OPTIONS, DEFAULT_USER_PREFERENCES, type AccentKey, type AvatarKey, type PresentationPreferences, type ThemeChoice } from "./user-preferences";
 
 type Theme = "light" | "dark";
 
 type SettingsPageProps = { /** A transfer code from a #save/<code> link, ready to load. */ saveCode?: string; /** Opened as #save ("Your saves" in the Field Agent menu): start on that tab. */ openSaves?: boolean;
   theme: Theme;
+  /** What the player picked: a fixed theme, or "system" to follow the device (the default). */
+  themeChoice: ThemeChoice;
+  onThemeChoice: (choice: ThemeChoice) => void;
   accent: AccentKey;
   displayName: string;
   avatar: AvatarKey;
   presentationPreferences: PresentationPreferences;
-  onToggleTheme: () => void;
   onAccentChange: (accent: AccentKey) => void;
   onNameChange: (name: string) => void;
   onAvatarChange: (avatar: AvatarKey) => void;
@@ -57,7 +59,7 @@ function SettingChoice({ label, detail, selected, onClick }: { label: string; de
   return <button type="button" className={`settings-choice${selected ? " is-selected" : ""}`} aria-pressed={selected} onClick={onClick}><strong>{label}</strong><span>{detail}</span>{selected && <b aria-hidden="true">✓</b>}</button>;
 }
 
-export default function SettingsPage({ theme, accent, displayName, avatar, presentationPreferences, onToggleTheme, onAccentChange, onNameChange, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode, openSaves }: SettingsPageProps) {
+export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent, displayName, avatar, presentationPreferences, onAccentChange, onNameChange, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode, openSaves }: SettingsPageProps) {
   const [savedNotice, setSavedNotice] = useState("Profile loaded from this browser.");
   // One tab at a time instead of eight sections in a row; #save (and a #save/<code> link) opens on "Your saves".
   // Remembered for the visit.
@@ -121,7 +123,7 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
       </section>
         <section className="settings-section paper-stack" aria-labelledby="lighting-title">
         <div className="settings-section-heading"><div><span className="eyebrow">Lighting department</span><h2 id="lighting-title">Choose the dojo hour</h2><p>Light and dark are both first-class Paper-Fu tables. Pick the one that makes your paperwork look most dangerous.</p></div></div>
-        <div className="settings-choice-grid settings-choice-grid--theme"><SettingChoice label="Daylight dojo" detail="Paper, pigment, open play" selected={theme === "light"} onClick={() => theme !== "light" && onToggleTheme()} /><SettingChoice label="After-hours dojo" detail="Ink, brass, quiet focus" selected={theme === "dark"} onClick={() => theme !== "dark" && onToggleTheme()} /></div>
+        <div className="settings-choice-grid settings-choice-grid--theme"><SettingChoice label="Match this device" detail={`Follows your device · ${theme === "dark" ? "after hours" : "daylight"} now`} selected={themeChoice === "system"} onClick={() => themeChoice !== "system" && onThemeChoice("system")} /><SettingChoice label="Daylight dojo" detail="Paper, pigment, open play" selected={themeChoice === "light"} onClick={() => themeChoice !== "light" && onThemeChoice("light")} /><SettingChoice label="After-hours dojo" detail="Ink, brass, quiet focus" selected={themeChoice === "dark"} onClick={() => themeChoice !== "dark" && onThemeChoice("dark")} /></div>
       </section>
       <div className="settings-profile-actions"><button type="button" className="button ghost" onClick={resetPreferences}>Restore style defaults</button></div>
     </>}
