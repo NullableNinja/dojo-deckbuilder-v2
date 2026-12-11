@@ -318,8 +318,8 @@ subtypes and structured effects only; the Quarterly Review's coaching plans can 
 | `reactionFrom` | integer 0–6 | The same threshold for Reactions and Equipment activations in the Reaction Window. |
 | `practice` | `"eager"` \| `"spare"` \| `"never"` | Turning Defenses into Focus in Yell: any Defense (the richest in Focus), only a Defense beyond the best one in hand, or never. (`"eager"` is today's behaviour.) |
 | `spendFocus` | `"all"` \| `"planned"` \| `"save-for-combo"` | At Ascend: the set that buys the most cards (best such set first); today's purchase plan; or keep back what the offered Combo costs to learn. |
-| `learnCombo` | `"always"` \| `"leftover"` \| `"never"` | Learning an offered Combo: at once, only with Focus no purchase wants (today's Certified and Master), or never. With `"always"`, a Second Printing draft or Breakthrough learns the Combo cheapest in Momentum, keeps what it knows when every offer costs more, and forgets the dearest. |
-| `useCombos` | `"always"` \| `"judged"` | `"always"` takes every Combo the engine offers in a Defense window, even where Master's look-ahead would weigh it (`"judged"`, today's). |
+| `learnCombo` | `"always"` \| `"leftover"` \| `"never"` | Learning an offered Combo: at once, only with Focus no purchase wants (today's Certified and Master), or never. With `"always"`, a Second Printing draft or Breakthrough learns the Combo its own cards can set up best (the engine's `comboDeckFit`: the Attack it plays, the cards it selects, the Equipment it spends or counts, read from printed data), then one used in its own Yell, then the cheapest in Momentum; it keeps what it knows when no offer beats its least usable Combo, and forgets the least usable. |
+| `useCombos` | `"always"` \| `"judged"` | `"always"` takes every Combo the engine offers in a Defense window, even where Master's look-ahead would weigh it (`"judged"`, today's), and cashes an Ascend-window Combo before buying. |
 | `evaluation` | multipliers 0–3 for `ownHp`, `foeHp`, `xp`, `focus`, `speed`, `momentum` | The weights of the look-ahead's table value (`fighterValue` / `evaluate`). Defaults reproduce today's numbers exactly (Speed and Momentum count 0). Momentum is counted in Hits' worth (one Hit or Block fills `perHit`), so a weight of 1 values a Hit like 1 HP. |
 
 **Not peeking reaches the look-ahead.** Master's look-ahead plays each option forward on a copy of the table, and a
@@ -367,8 +367,12 @@ the default Quick Duel table with Tempo, Locations and the balanced Market) and 
   difference is the number of cards it buys.
 - In the Second Printing every policy already uses **every Combo the engine offers** (in Yell, after a Block, as a
   Reversal); Momentum (filled only by Hits and Blocks) is the limit, so 2× is out of reach for any bot. Combo-hunter
-  blocks more and keeps cheap Combos, for a modest gain. In the First Printing Balanced learns a Combo in under 0.05
-  games in 1; Combo-hunter learns two in every game.
+  blocks more and keeps the Combos it can use, for a modest gain. Since the calm-combos change (a Combo comes from a
+  Belt draft or, rarely, a quiet Breakthrough, and every Combo costs the full meter) cheapness no longer separates
+  Combos, so the hunter learns the ones its own cards meet the needs of: with a full meter and a known Combo it cashes
+  one in about half of its Yells against Balanced's two in five: 1.40 Combos a game against Balanced's 1.12 (vs
+  Certified) and 1.07 (vs Master) over 60 seeds. In the First Printing Balanced learns a Combo in under 0.05 games in
+  1; Combo-hunter learns two in every game.
 
 **Acceptance as tuned** (checked by the report and summarised in its last lines; `tests/auto-styles.test.mjs` runs a
 12-seed version that asks for each direction, so a later bot change cannot quietly flatten the styles):

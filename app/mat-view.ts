@@ -3,10 +3,13 @@
 import type { EngineCard } from "./clash-engine.ts";
 import { sessionCard, type CardNameSource } from "./session-card-name.ts";
 import arenaEffectsJson from "../content/experimental/status-effects.json" with { type: "json" };
-import type { EngineEvent, EngineGame, EnginePending, EngineSeat, EngineStatus } from "./engine-session.ts";
+import type { EngineAction, EngineEvent, EngineGame, EnginePending, EngineSeat, EngineStatus } from "./engine-session.ts";
 import { previewAttack, previewDefense } from "../engine/preview.mjs";
 import { cloneGame } from "../engine/game-clone.mjs";
 const ARENA_EFFECTS = arenaEffectsJson.effects as { id: string; name: string; durationUnit?: string }[];
+
+/** A step of the Ascend desk: the Market, the Combo offer (First Printing) and the Belt Check. */
+export type DeskView = "market" | "combo" | "belt";
 
 export type MatPhase = "player-initiate" | "player-yell" | "player-ascend" | "defense-window" | "reversal-window" | "ai-ready";
 
@@ -231,6 +234,9 @@ export function fightLogEntries(game: EngineGame, human: number, limit = 32): Fi
       case "commendation": return event.action === "heal" ? `Field Commendation: ${name(event.player)} ${verb(event.player, "heal", "heals")} ${event.amount}.` : null;
       case "refined": return `${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.card)} is refined: +${event.amount} ${event.stat}.`;
       case "combo-learned": return `${name(event.player)} ${verb(event.player, "learn", "learns")} ${cardName(event.combo)}.`;
+      // A quiet Breakthrough: the offer waits as a chip beside the mat; an unanswered one lapses.
+      case "combo-breakthrough": return event.standing ? `Breakthrough! ${name(event.player)} ${verb(event.player, "find", "finds")} ${cardName((event.offers as string[])[0])}${event.player === human ? ": open the chip to learn it" : ""}.` : null;
+      case "combo-offer-lapsed": return `${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} Breakthrough offer for ${cardName(event.combo)} lapses.`;
       case "combo-completed": return `Combo! ${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.combo)} fires.`;
       case "defense-practice": return `${name(event.player)} ${verb(event.player, "practice", "practices")} ${cardName(event.card)} for ${event.focus} Focus.`;
       case "bad-habit-focus": return `${name(event.player)} ${verb(event.player, "cash", "cashes")} in a Bad Habit for ${event.focus} Focus.`;
@@ -353,9 +359,58 @@ export function choicePrompt(game: EngineGame, pending: EnginePending, human: nu
   return source ? `${source} asks you to choose.` : "Choose one option.";
 }
 
+/**
+ * A Combo offer as one sheet (Second Printing): the Combos on offer and, when the player already knows the most they
+ * may, the known Combos one of them replaces. `answer` turns a pick into what the engine takes: a draft's option id, or
+ * a standing Breakthrough's action. `decline` is the "no thanks" answer, if any.
+ */
+export type ComboOfferSheet<Answer> = { offers: EngineCard[]; forget: EngineCard[]; answer: (offerId: string, forgetId: string | null) => Answer | null; decline: { label: string; answer: Answer } | null };
+
+const uniqueCards = (game: EngineGame, ids: (string | undefined)[]) => [...new Set(ids.filter((id): id is string => Boolean(id)))].map((id) => findInstance(game, id)).filter((card): card is EngineCard => Boolean(card));
+
+/** A Belt promotion's draft (a pending "combo-draft"): one sheet, with what to forget on it when the player is full. */
+export function draftSheet(game: EngineGame, pending: EnginePending): ComboOfferSheet<string> {
+  const learn = pending.options.filter((option) => option.cardId);
+  const keep = pending.options.find((option) => !option.cardId);
+  return {
+    offers: uniqueCards(game, learn.map((option) => option.cardId)),
+    forget: uniqueCards(game, learn.map((option) => option.forgetId)),
+    answer: (offerId, forgetId) => learn.find((option) => option.cardId === offerId && (option.forgetId ?? null) === forgetId)?.id ?? null,
+    decline: keep ? { label: keep.label, answer: keep.id } : null,
+  };
+}
+
+/** A quiet Breakthrough standing beside the mat (legal "answer-combo-offer" actions), or null when none stands. */
+export function standingOfferSheet(game: EngineGame, legal: EngineAction[]): ComboOfferSheet<EngineAction> | null {
+  const answers = legal.filter((action) => action.type === "answer-combo-offer");
+  const learn = answers.filter((action) => !action.decline);
+  const decline = answers.find((action) => action.decline);
+  if (!learn.length) return null;
+  return {
+    offers: uniqueCards(game, learn.map((action) => action.cardId)),
+    forget: uniqueCards(game, learn.map((action) => action.forgetId)),
+    answer: (offerId, forgetId) => learn.find((action) => action.cardId === offerId && (action.forgetId ?? null) === forgetId) ?? null,
+    decline: decline ? { label: "Not this match", answer: decline } : null,
+  };
+}
+
 /** The Combos a fighter knows: a Second Printing player's known Learned Combos, else the First Printing's learned ones. */
 export function knownCombos(game: EngineGame, seat: EngineSeat): EngineCard[] {
   return game.knownCombos?.(seat) ?? seat.learnedCombos;
+}
+
+/**
+ * Whether Combos are offered during Ascend: the First Printing's Combo Deck turns one face up each Ascend, learned for
+ * Focus. A table without a Combo Deck (the Second Printing teaches Learned Combos at Belt promotions and by
+ * Breakthrough) has no Combo step at Ascend.
+ */
+export function offersCombosAtAscend(game: EngineGame): boolean {
+  return Boolean(game.comboDeck?.length) || game.players.some((seat) => Boolean(seat.comboOffered) || seat.learnedCombos.length > 0);
+}
+
+/** The Ascend desk's steps, in order: Buy, the Combo offer where the table deals one, then Belt. */
+export function ascendStations(game: EngineGame): DeskView[] {
+  return offersCombosAtAscend(game) ? ["market", "combo", "belt"] : ["market", "belt"];
 }
 
 /** How many Combos a fighter may know at once (the Second Printing's rules, else the First Printing's two). */

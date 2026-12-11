@@ -323,6 +323,44 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   ruling as "decision 244", a number main has since given the tablet mat layout; it is the lead's delegated ruling for card
   round 5, to be recorded with the round's decision.
 
+  Combo offers calm down (2026-12-11; the owner: "2-3 breakthroughs EVERY round for the same combos, and like 3 on level
+  up alone"). **Why it happened:** a Breakthrough was offered every time a player performed the pattern of any Combo
+  nobody knew (only capped at one a turn), and most turns perform some pattern; drafts drew from the whole supply, so a
+  Combo declined, passed over or forgotten came back on the next sheet; and a promotion asked up to three questions in
+  the same turn: the draft, then "which do you forget" when the player already knew two, then any Breakthrough the turn
+  had noted. **The fix, as data** (`learned-combos.json`, `engine/learned-combos.mjs`): `breakthrough.offer: "quiet"`
+  (a standing offer: a brass "Breakthrough!" chip beside the hand on both mats, opened when the player likes, for
+  `standsForTurns: 2` of their turns, then it lapses), `breakthrough.perMatch: 1`, `breakthrough.chance: 0.06` (rolled
+  once per player per turn from the match seed, `seededRoll`, so no dice move and the same match always discovers the
+  same), `repeatOffers: false` (a Combo offered to a player, on a sheet or as a Breakthrough, is never offered to them
+  again that match: taken, declined, passed over or lapsed), and `draft.forget: "same-sheet"` (a full player picks the
+  Combo to learn and the one it replaces on the one draft sheet). Generic engine rules: no Breakthrough while a Combo
+  sheet is open or queued for the player, in the turn they were promoted, or while one already stands; a Breakthrough
+  still standing when its player is promoted moves onto that promotion's one sheet (the `combo-draft` event names it in
+  `carried`). The mat shows a promotion's draft as one sheet with the cards to learn and, when full, the cards to forget
+  (`app/combo-offer-sheet.tsx`); the Ascend desk waits behind it instead of reopening over it. Settings ("Learned
+  Combos: Breakthrough offers") lets a player opt in to "Open at once". Table option `learnedCombos: "v1"` (table
+  revision 5) keeps the first rules (`earlierTables.v1`) for Second Printing saves made at revision 4; they replay
+  exactly as before. **Measured** with 60 seeded Master-vs-Master matches (seeds 1-60, same fighters each run;
+  `ignores` = seat 0 declines every question it can and never opens a chip):
+
+  | Per match (2 players) | Before | After | Before, ignores | After, ignores |
+  | --- | --- | --- | --- | --- |
+  | Breakthroughs (per player) | 9.92 (4.96) | 0.85 (0.42) | 10.23 (5.12) | 0.80 (0.40) |
+  | Matches with a Breakthrough | 60 of 60 | 39 of 60 | 60 of 60 | 39 of 60 |
+  | Breakthroughs per player per round | 0.88, up to 2 | 0.07, at most 1 | 0.88, up to 2 | 0.07, at most 1 |
+  | Promotions / draft sheets | 5.18 / 5.18 | 5.13 / 5.13 | 5.33 / 5.33 | 4.98 / 4.98 |
+  | Blocking Combo questions | 26.17 | 5.13 (drafts only) | 21.50 | 4.98 |
+  | Questions in a promotion turn (mean, most) | 3.52, 4 | 1.00, 1 | 2.77, 4 | 1.00, 1 |
+  | Same Combo offered to a player again | 114 | 0 | 113 | 0 |
+  | A declined Combo offered again | 0 | 0 | 35 | 0 |
+
+  Before, 310 of 311 promotion turns asked more than one question (311 drafts, 496 "which do you forget", 289
+  Breakthroughs). After, every promotion asks one question; in 19 of 308 the player had already been shown a
+  Breakthrough chip earlier that turn (before the Ascend), and the promotion's sheet carries it instead of leaving a
+  second offer beside it. So a player now sees about one Breakthrough every two or three matches (0.42 a match) and one
+  sheet per promotion. Tests: tests/second-printing-combo-learning.test.mjs, tests/engine-session.test.mjs.
+
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
 order finishes about 1.5 cards per piece. Most of the remaining work is card-specific behaviour the published models
 describe exactly; it lands in waves, each proven by the trials.
@@ -372,6 +410,6 @@ wave 4). Switching to the redesigned starters is a separate decision.
 - **Locations**: 54 of 56 run (Locations rounds 1 to 3, then card unlocks waves 5 and 6). Policy Reference Library waits
   on an owner ruling (it prints the retired Combo Deck); Mail-Canal Sorting Dock runs in the engine but is not dealt until
   an Attack of the edition prints Push.
-- **Learned Combos**: 58 of 59 run, learned in real matches at Belt promotions and by Breakthrough and paid for with
-  Momentum. Blocked: Blitzed Expectations (no Attack prints a bounded multi-strike; the one-card copy pass).
+- **Learned Combos**: 58 of 59 run, learned in real matches at Belt promotions (one sheet each) and by a quiet Breakthrough
+  (at most one a match) and paid for with Momentum. Blocked: Blitzed Expectations (no Attack prints a bounded multi-strike; the one-card copy pass).
 - **Boss cards** and **Fighters** (fighters keep their existing abilities by design).

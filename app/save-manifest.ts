@@ -50,6 +50,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "paper-fu-card-layout-v1", "paper-fu-commentary-v1", "paper-fu-field-test-watch", "ddb-field-settings",
     "ddb-vfx-mode", "ddb-selected-game-mode",
   ]),
+  // Second Printing Combo offers: a Breakthrough waits as a quiet chip or opens its draft sheet at once.
+  ...local("setting", ["combo-offers-open-v1"]),
   // Auto battle (docs/auto-battle-plan.md): the watch speed, and the style each career profile used last (`auto-style:<profile>`).
   ...local("setting", ["auto-speed"]),
   ...local("setting", ["auto-style"], { family: true }),

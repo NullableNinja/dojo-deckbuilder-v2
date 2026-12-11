@@ -64,7 +64,7 @@ test("a balanced table set up before table revision 3 keeps its fixed Market pri
   const { withEdition } = await import("../app/editions.ts");
   const balanced = (seed, edition, tableRevision) => ({ ...setup(seed), table: withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [], cardPool: null }, edition), ...(tableRevision ? { tableRevision } : {}) });
   const marketIds = (session) => session.game.market.map((card) => card.catalogId).join();
-  assert.equal(TABLE_REVISION, 4);
+  assert.equal(TABLE_REVISION, 5);
   for (const edition of ["first-printing", "second-printing"]) {
     assert.equal(currentSetup(balanced(1, edition, 2)).table.balancedMarketCaps, "fixed", `an older ${edition} balanced table keeps fixed caps`);
     assert.equal(currentSetup(balanced(1, edition)).table.balancedMarketCaps, "fixed", `an unrevised ${edition} save keeps fixed caps`);
@@ -96,4 +96,16 @@ test("a Second Printing table set up before table revision 4 plays without Combo
   assert.equal("learnedCombos" in fresh.setup.table, false);
   assert.ok(fresh.game.comboRules, "a new Second Printing table learns Combos");
   assert.equal(EngineSession.restore({ format: 1, setup: table("second-printing", 3), decisions: [] }).game.comboRules, null, "an older save rebuilds without it");
+});
+
+test("a Second Printing table set up at table revision 4 keeps the first Combo learning rules; a new one has the calmer offers", async () => {
+  const { currentSetup } = await import("../app/engine-session.ts");
+  const { withEdition } = await import("../app/editions.ts");
+  const table = (edition, tableRevision) => ({ ...setup(5), table: withEdition({ tempo: true, locations: true, balancedMarket: false, houseRules: [], cardPool: null }, edition), ...(tableRevision ? { tableRevision } : {}) });
+  assert.equal(currentSetup(table("second-printing", 4)).table.learnedCombos, "v1", "a revision 4 save keeps the first rules");
+  assert.equal(currentSetup(table("second-printing", 3)).table.learnedCombos, "off", "an older one still learns nothing");
+  assert.equal("learnedCombos" in currentSetup(table("first-printing", 4)).table, false);
+  const restored = EngineSession.restore({ format: 1, setup: table("second-printing", 4), decisions: [] });
+  assert.equal(restored.game.comboRules.breakthrough.offer, "prompt");
+  assert.equal(new EngineSession(table("second-printing")).game.comboRules.breakthrough.offer, "quiet");
 });

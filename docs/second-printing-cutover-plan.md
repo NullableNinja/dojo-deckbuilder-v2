@@ -1,0 +1,307 @@
+# Second Printing cut-over plan: one printing for everyone
+
+Status: **plan, awaiting the owner** (Dec 11). Nothing in this document is built. The edition switch
+(`secondPrintingPlayable` in `content/edition-policy.json`) is still **off**.
+
+Owner (Dec 11): "where are we on having everything play on second printing? I'd really like to get rid of the first
+printing all together and want to get that done when we can, because they were right, two printings IS confusing."
+
+This plan replaces Phase 3 of `docs/roadmap.md` ("flip the switch; the First Printing stays available at Clearance
+Level 5") with a full retirement of the First Printing. It builds on `docs/second-printing-backlog.md` (items 1-12),
+`docs/second-printing-bosses-plan.md` and `content/editions/second-printing/COVERAGE.md`.
+
+---
+
+## For the owner, in plain English
+
+**Where we are.** The Second Printing is nearly ready for everyone. 602 of its 646 cards play in the engine. The other
+44 are the 41 fighters (they keep their current abilities on purpose) and 3 cards whose wording needs a fix from
+ChatGPT (already on the ChatGPT list as Printing 2.5 errata). Quick Duel, every boss fight (Boss Blitz, Story Mode's
+elites and finale, the Case Files), Story Mode itself, sparring in the Personnel Files, Fight a Friend and postcard
+duels already deal the Second Printing, but only to players who pick "Second Printing (preview)". The shared tables
+(Daily Bout, Weekly Incident, Quarterly Review, Orientation Day, The Fundamentals) are wired for it and wait for the
+switch.
+
+**What still only plays the First Printing.** Five things: the Corporate Ladder, the Job Board, the Card Forge's test
+bench and sparring, Tag Team, and Free-for-All (which includes the Six-Fighter Brawl). Each names First Printing cards
+or needs engine work. Several smaller screens also still name First Printing cards after a Second Printing match (the
+Instant Replay, Incident Report, K.O. Comic Strip, Sensei's Review, the replay page and the Personnel favourites).
+
+**Your remade starter cards are real, and they are not lost.** Basic Jab, Basic Body Kick, Basic Shin Kick, Wild
+Swing, Center Guard, High Guard, Low Guard, Cover Up, Breathing Drill, Footwork Drill and Bad Habit were rebuilt on
+Dec 5 with new effects and new art (for example, Basic Jab: "On Hit: draw 1 card"; High Guard: "On Block: deal 1
+direct damage to the opponent"). They are in `content/editions/second-printing/cards.json`, they pass their own tests
+(17 focused scenarios and 30 seeded matches, `redesign/starters-v2/`), and the engine can run every one of them. But
+the step that puts them into players' decks was never done: the hand-off note says "the live loader does not yet deal
+these redesigned starters". Today every match, Second Printing matches included, hands out the **old** starter cards,
+which mostly say "No additional effect". That is why you do not see them in play. The only place they appear is the
+Card Library's Second Printing tab, where they are mixed in with the other Attacks, Defenses and Katas and shown greyed
+out as "not collected yet" (checked in the browser on Dec 11: searching "Basic Jab" there finds one card, "not collected
+yet"), because no pack in `content/packs.json` contains a starter card, so nobody can ever own them. Milestone 1 below
+fixes both.
+
+**The plan in three stages.**
+
+1. **Finish the gaps** (milestones 1-10). Each is one sitting. The starters come first, because you want to play with
+   them, and the after-match screens second, because they are what makes a Second Printing match feel wrong today.
+2. **Flip the switch** (milestone 11). Everyone plays the Second Printing everywhere. The "preview" pick goes away.
+3. **Retire the First Printing** (milestones 12-13). It disappears from every menu, the printing picker goes, and the
+   Card Library has one set of cards. Nothing a player earned is lost (see "What players keep").
+
+**What players keep.** Their collection, card stamps, foils, Forge designs, replays, Kata progress and career stats.
+Every First Printing card already has a Second Printing card with the same catalog number (309 keep their name, 288
+were renamed in the rewrite), so a collection moves across one card for one card. Old replays still play back, from a
+frozen read-only copy of the First Printing rules that no new match can use.
+
+**What I need from you** (the questions at the end): whether to drop the old "First Printing at Clearance Level 5"
+plan (I recommend yes); what happens to the 18 First Printing Kata Problems (I recommend an archive tab that still
+plays, with their solves kept); whether Tag Team and Free-for-All must move before the switch or may sit out for a
+while (I recommend they move first); and whether the Job Board is rebuilt or rethought before it moves (it is already
+on the brainstorming list).
+
+---
+
+## 1. The audit: every mode and screen
+
+Verdicts: **Works** (plays the Second Printing today when the policy deals it, with tests), **Needs work** (what), or
+**Depends on the First Printing** (cannot deal the Second Printing until the named work lands).
+
+| Mode or screen | Policy today | Verdict | What is needed |
+|---|---|---|---|
+| Quick Duel and Play formats (one on one) | `play`: player | **Works** | Deals every card that runs. Needs milestone 1 (starters) to deal the rewritten starter deck. |
+| Tag Team | `play`, mode `tag-team` | **Depends on the First Printing** | The Second Printing engine does not play Tag Team (`engine/second-printing-modes.mjs` lists only `quick-duel` and `dojo-drama`). Backlog item 11. Milestone 9. |
+| Free-for-All, Six-Fighter Brawl | `play`, mode `standard-clash` | **Depends on the First Printing** | As Tag Team. The shared list of opposing fighters (decision 210) is already there; seats, targeting and turn order for 3-6 players on the Second Printing host are not. Milestone 9. |
+| Boss host (`engine/boss-seat.mjs`, `SecondPrintingBossGame`) | mode `dojo-drama`, listed | **Works** | All 45 Boss cards run, the readiness gate is open (`modes.json` waits for nothing), 16 seeded real-card Boss games replay exactly. The boss redesign is a data change later. |
+| Boss Blitz (Play) | `play`, `dojo-drama` | **Works** | Preview players get it now; everyone at the switch. |
+| Story Mode (runs, act elites, finale) | `story-mode`: player | **Works** | The run stamps its printing once (`runEdition`); offers, finds and loaners draw from that printing. Check by hand that every board offer's card name comes from the run's printing (milestone 2 covers the shared lookup). Story Mode v2 is being built in another worktree and must keep the stamp. |
+| Story chapters (old chapter runner inside Story Mode) | `story`: player | **Works** | Quick Duel bouts; follows the player. |
+| Case Files | `case`: player, `dojo-drama` | **Works** | All four ladders build and finish on the Second Printing in tests. The page reads fighters from the First Printing catalog (same names in both printings); it moves to the shared fighter data at milestone 13. |
+| Personnel Files sparring | `personnel`: player | **Works** | Quick Duel. The page's favourite filings and card lore link the First Printing card: milestone 2. |
+| Fight a Friend (pass-and-play) and postcard duels | `friend`: player | **Works** | The host's printing travels with the invite (`friendSetup`); older invites open on the First Printing. Postcards in flight at retirement need the archive (milestone 12). |
+| Daily Bout | `daily`: main | **Needs work** | Already follows the switch; every table plays to a finish on the Second Printing. Its house rules were tuned on First Printing Markets: re-check each on the Second Printing Market and reword notices that no longer fit (backlog item 3). Milestone 4. |
+| Weekly Incident (Bulletin) | `incident`: main | **Needs work** | Same as the Daily Bout (`market-scramble`, `fast-belts`). Milestone 4. The featured Kata Problem already draws from both sets. |
+| Quarterly Review | `weekly`: main | **Works** (one open question) | The Regional Manager's Equipment is drawn by a data rule from the dealt printing; every week of 2027 builds on the Second Printing. Open: one best score per week across printings (bosses plan question 6). Retirement makes the question moot: record the printing, compare within it. |
+| Orientation Day and the Quick Start | `orientation`: main | **Needs work** | Its seed (5) was chosen for a First Printing opening hand; its Combo lesson describes the retired Combo Deck ("Combos are learned in Ascend… triggers on its own"), which is false on the Second Printing (Momentum, Belt draft). Backlog item 8. Milestone 3. |
+| The Fundamentals | `exam`: main | **Works** | Exams play to a finish on the Second Printing; practice and technique links follow the exam's printing (backlog item 2, built). The retune the owner asked for (shorter, one lesson each) is parked and independent. |
+| Kata Problems, Second Printing set (18) | always Second Printing | **Works** | Solver-checked in tests. |
+| Kata Problems, First Printing set (18) | `kata`: first-printing | **Depends on the First Printing** (by design) | Positions built from First Printing cards. See section 4. |
+| Corporate Ladder | `field-test`: first-printing | **Depends on the First Printing** | `app/field-test.ts` deals finds, Locker, elite rewards and shredder by First Printing catalog ID (`dealCardOffers(..., { edition: "first-printing" })`); stories and the bout reel name First Printing cards. Backlog item 4. Milestone 5. |
+| Job Board (fought) | `contract`: first-printing | **Depends on the First Printing** | Twists hand out Equipment by First Printing catalog ID; 7 contracts name cards the Second Printing does not deal at all. Backlog item 6. Milestone 6, after the Job Board rethink. |
+| Job Board (dispatched) | `dispatch`: first-printing | **Depends on the First Printing** | Field kits come from First Printing boosters (`app/job-dispatch.ts` reads `app/data/cards.json`). Milestone 6. |
+| Card Forge: design, binder, stamps | not a match | **Works** as a designer | The designer, binder, ledger, Commendation Stamps and showcase are printing-free. |
+| Card Forge: test bench and sparring | `forge`: first-printing | **Depends on the First Printing** | Forged cards are First Printing card shapes run by the canonical effect registry and the First Printing status layer (`engine/custom-cards.mjs`, `app/forge-sparring.ts` hard-codes `"first-printing"`). A Second Printing forged card must be an effect program (`engine/effect-program.mjs`). Backlog item 7. Milestone 7 (two sittings). |
+| Forge Five in the Market | follows the activity | **Depends on the First Printing** | The five go into First Printing tables only, until forged cards are Second Printing programs. Milestone 7. |
+| Career: Merit, Clearance Levels, belts, fighter records | printing-free | **Works** | Nothing names a printing except the First Printing's Clearance Level 5 unlock (`packs.json` `edition: "first-printing"`), which retirement removes. |
+| Card stamps | `SP:` keys for Second Printing sessions | **Works** | Keyed by printing (`engine/card-stamps.mjs` `usageKey`). Merging First Printing stamps into their Second Printing cards is milestone 10. |
+| Packs and boosters | mirror series | **Needs work** | Each Second Printing series mirrors a First Printing booster by catalog ID (`packs.json` `secondPrinting`). They must become their own lists (backlog item 10), and the rewritten starters must count as issued on day one (milestone 1). Milestone 10. |
+| Card of the Day | Home draws the Second Printing | **Works** | Claimed as `SP:<id>`. The First Printing tab's own Card of the Day goes with the tab. |
+| Card Library | opens on the Second Printing | **Needs work** | Two tabs; the Second Printing tab hides nothing and marks cards that do not run. Starters are mixed in and shown uncollected (milestone 1). A bare `#cards/<id>` link opens the **First Printing** (`libraryEditionFor`); after retirement it must open the Second Printing card of that ID. Milestone 12. |
+| Collection page | both printings | **Needs work** | Shows First Printing ownership; becomes one collection after the migration (milestone 10). |
+| Search | both | **Needs work** | Reads names; must read the Second Printing list including rules text (backlog item 10). Milestone 10. |
+| Rules, glossary, rules examples | First Printing examples | **Needs work** | Examples name *Parking Lot Behind the Dojo*, *Swan Song*, *Wild Swing*, *Witness Protection Stance* and the old starters; card lore links open the First Printing. Backlog item 9. Milestone 3. |
+| Instant Replay reel, Incident Report, K.O. Comic Strip, Sensei's Review, replay page | read `clashCardByCatalogId` | **Needs work** | They name cards from the First Printing catalog after a Second Printing match (248 shared IDs carry a different card). Use `sessionCard` (`app/session-card-name.ts`) on the replayed game, as the mat already does. Backlog item 12. Milestone 2. |
+| Replays and saves | stamped printing | **Works** | A session replays in the printing stamped on its setup; Second Printing saves replay on the engine's own mode list. After retirement, First Printing replays need the archive (section 4). |
+| Bot policies (`engine/difficulty.mjs`, `engine/bots.mjs`) | both | **Needs work** | Bots value a card by its printed stats (`attackPower`, `guard`, `focus`, `cost`) and the First Printing's structured effects. Second Printing cards carry their rules as effect programs, which the bots do not read when scoring a purchase or a play, so they undervalue effect-heavy cards (they do read "wants Attacks first", decision 211, and they draft and use Combos). Milestone 8: score cards from their programs (generic: by action and amount, never by ID). |
+| Balance report (`scripts/balance-report.mjs`, `docs/BALANCE.md`) | First Printing | **Needs work** | Measures the First Printing. Milestone 11 runs a Second Printing pass per mode. |
+| Classic mat (`app/playtest.tsx` and its runtime modules) | First Printing by design | **Depends on the First Printing** | Retire, do not port (backlog item 12). Milestone 13. |
+| Care Package assist | both | **Works** | On the First Printing every card counts as Common; that rule goes with the printing. |
+| Durability house rule | Second Printing only | **Works** | Greyed out on First Printing tables today; after retirement the "tagged Second Printing" label goes. |
+| Three cards that cannot run | n/a | **Needs work** (copy) | Blitzed Expectations, Policy Reference Library, Mail-Canal Sorting Dock: `docs/for-chatgpt/printing-2.5-card-fixes.md` (ready to send). Not a blocker for the switch: those cards are simply not dealt. |
+
+**Count:** 18 rows work today, 12 need work, 9 depend on the First Printing (Tag Team, Free-for-All, the Corporate
+Ladder, the two Job Board activities, the Forge test bench and the Forge Five, the First Printing Kata set and the
+classic mat).
+
+---
+
+## 2. The steps, in order
+
+### Stage A: finish the gaps (switch still off)
+
+Every milestone below is one sitting: built, reviewed, `npm test` and `npm run build` green, checked in the browser in
+**both themes** at **390 px (phone)** and **1280 px (desktop)**, committed. Engine work stays generic (no card ID or name
+branches), deterministic (seeded RNG only) and data-driven. Every change that alters how a saved game rebuilds bumps
+the table revision (`TABLE_REVISION` in `app/engine-session.ts`, 5 today) so older saves rebuild as they were played.
+
+**M1. Deal the rewritten starters.** In `createSecondPrintingData` (`engine/second-printing-game.mjs`), take the starter
+deck's cards and programs from the Second Printing pack instead of keeping the First Printing ones (a generic "starter
+overlay" at the loader seam, as `redesign/starters-v2/README.md` asks: fixed 15-card deck, never in the Market, Bad
+Habit keeps its core discard action). New table revision 6: older Second Printing saves keep the old starters, so every
+recorded game still rebuilds. The Card Library's Second Printing tab gets a "Starter deck" filter and shows the eleven
+as issued on day one (`collectible.json` / `economy.ownedCards`), not "not collected yet".
+*Acceptance:* a seeded Second Printing duel deals Basic Jab with its program, its On Hit draw happens, and Cover Up and
+Wild Swing offer both branches; a revision 5 save rebuilds move for move; the First Printing fingerprint
+(`faa460963bf8e556baf2bbbc`) and Boss Blitz digest (`74ea50f6f4a1f9fd1e55b017`) do not move; the per-card trials pass.
+*Browser:* pick the Second Printing preview, start Quick Duel, see the new starter faces in the opening hand and the
+Jab's draw in the log; open the Library's Starter filter and see eleven owned cards; light and dark, phone and desktop.
+
+**M2. After-match screens read the match's printing.** Instant Replay reel, Incident Report, K.O. Comic Strip,
+Sensei's Review, the replay page, the Personnel favourites and card lore use
+`sessionCard` / an edition-aware lookup instead of `clashCardByCatalogId` / `app/data/cards.json`.
+*Acceptance:* a test plays a Second Printing match and checks every one of those views names the dealt card (it fails
+on the old lookup), and a First Printing match names cards as before.
+*Browser:* finish a Second Printing duel, open each after-match view and the replay; both themes, both widths.
+
+**M3. Orientation Day, the Quick Start and the rules copy.** Re-choose Orientation's seed on the Second Printing so the
+opening hand still teaches what it teaches; replace the Combo lesson with the Momentum and Belt-draft lesson; a test
+plays the scripted path and reaches every lesson's trigger. Rules examples and the glossary name cards that exist in
+the Second Printing; card lore links open `#cards/second-printing/<id>`. Backlog items 8 and 9.
+*Browser:* play Orientation start to finish on a phone in dark mode and on desktop in light mode with the switch
+previewed (`withSwitch(true)` in a local build); reduced motion on.
+
+**M4. Daily Bout and Weekly Incident on the Second Printing Market.** Each house rule and Incident re-checked with
+seeded games on the Second Printing; notices reworded where they no longer say what happens. Decide (owner) whether
+the Daily Bout stays one table (recommended: yes, one printing now).
+*Acceptance:* a test plays every Incident and a week of Daily Bouts to a finish on the Second Printing with the switch
+on; the notices match the rules data.
+
+**M5. The Corporate Ladder.** The run records its printing when it starts; finds, Locker, elite rewards, shredder and
+incidents draw from that printing's dealt cards by data rule (subtype, rarity, price), not by catalog ID; stories and
+the bout reel name cards from that printing. `field-test` becomes rule `"main"`.
+*Acceptance:* `tests/field-test.test.mjs` runs a whole seeded run on each printing; an old First Printing run in
+progress finishes on the First Printing.
+*Browser:* a full run's first three floors, auto-battle and take-over, both themes, phone and desktop.
+
+**M6. The Job Board** (after the owner's rethink, roadmap "Job Board rethink"). Twists and dispatch kits name cards of
+the contract's printing by data rule; brief text matches. `contract` and `dispatch` become rule `"main"`. If the
+rethink retires dispatching, this milestone shrinks to the fought contracts.
+
+**M7. The Card Forge on the Second Printing (two sittings).**
+- *M7a:* a forged card is a Second Printing effect program from the closed lists in `docs/card-writing-guidelines.md`
+  (the same menu, written as triggers, conditions and effects); `SecondPrintingGame` accepts custom cards through the
+  same loader seam as the starters; forged codes record their printing.
+- *M7b:* the test bench, sparring (`app/forge-sparring.ts`) and the Forge Five in the Market deal the Second Printing;
+  `forge` becomes rule `"main"`. Existing First Printing designs are converted where their effects map one to one to
+  the program menu (most of the Forge menu does) and kept as "needs reforging" otherwise (see section 3).
+*Acceptance:* every Forge menu entry compiles to a program that `inspectCardProgram` accepts and plays in a seeded
+match; the Forge scorecard does not drop. *Browser:* forge, test, spar and share a card on a phone in both themes.
+
+**M8. Bots read Second Printing cards.** Card scoring in `engine/difficulty.mjs` adds a generic value for a card's
+program (draws, damage, Guard, statuses, Focus) so Certified and Master buy and play effect cards sensibly.
+*Acceptance:* Master beats Certified on the Second Printing at least as often as on the First Printing over seeded
+games; the First Printing fingerprint does not move.
+
+**M9. Tag Team and Free-for-All on the Second Printing engine.** Add `tag-team` and `standard-clash` to
+`SECOND_PRINTING_ENGINE_MODES` and `createSecondPrintingModeGame`, then to `secondPrintingModes`. Tag swaps, bench
+fighters, 3-6 seats, "each player" effects in seat order (decision 226) and the opposing-fighter list (decision 210).
+Likely two sittings (Tag Team, then Free-for-All). *Acceptance:* seeded matches in each mode finish clean and replay
+exactly. *Browser:* a Six-Fighter Brawl on desktop and a Tag Team match on a phone, both themes.
+
+**M10. One collection.** Second Printing booster series become their own lists (not mirrors); search reads the Second
+Printing list and rules text; and the collection migration (section 3) is written and tested, but not yet run for
+players. *Acceptance:* a test migrates a fixture career with First Printing cards, stamps and foils and checks nothing
+is lost and that running it twice changes nothing.
+
+### Stage B: flip the switch
+
+**M11. The switch.** Set `secondPrintingPlayable: true`, remove `secondPrintingPreview`, run the collection migration
+once per career on load (versioned, idempotent, with a backup of the old save in the export). Then the Phase 3 pass:
+seeded balance runs per mode on the Second Printing (a new `docs/BALANCE.md` section), the per-card trial sweep, and
+the owner's play reports first.
+*Acceptance:* every activity's `editionFor` returns the Second Printing (the edition-policy tests with the switch on);
+an old career loads with every card, stamp and foil; the full suite passes.
+*Browser:* a fresh profile and an imported old profile, each through Home, Play (every mode), Story Mode, Daily Bout,
+Case Files, Library, Collection and Forge, both themes, phone and desktop.
+
+### Stage C: retire the First Printing
+
+**M12. Retire it for players.** Remove the printing picker (Play step 3, Settings → Play) and the Clearance Level 5
+First Printing unlock; the Library has one set of cards and a bare `#cards/<id>` opens the Second Printing card of that
+ID; the First Printing Kata set becomes an archive (section 4); every remaining "First Printing" label, blurb and tag
+(Durability's "Second Printing" tag, Care Package's "all Common" note) goes. Old replays and postcards in flight open
+on the archive rules with a small "Archive" stamp.
+*Browser:* search the built site for the words "First Printing" and "printing" in the player-facing UI; none left
+except the archive stamp.
+
+**M13. Retire it in code.** Delete the classic mat (`app/playtest.tsx`, `app/defense-effect-resolvers.ts`,
+`app/equipment-structured.ts` and the other First Printing runtime modules), the edition policy's First Printing rules
+and the preview plumbing. Freeze the First Printing card data and effect registry as `content/archive/first-printing/`
+(read by replays only). Fighters and Bosses move to the Second Printing data, so nothing live reads the archive.
+Replace the First Printing fingerprint tests with archive replay tests (section 4).
+*Acceptance:* no live module imports the archive except the replay loader; build size drops; the full suite passes.
+
+---
+
+## 3. What players keep, and how
+
+| Kept | Today | After the cut-over |
+|---|---|---|
+| **Collection** | First Printing cards by catalog ID; Second Printing cards as `SP:<id>` | Every First Printing card owned becomes the Second Printing card with the same catalog ID (every one of the 597 has one: 309 same name, 288 renamed). A career owns the union. Renamed cards get a one-time "Your *Cranium Fortress* is now *Hard-Hat Complaint Box*" note in the migration summary. |
+| **Starter kits** | First Printing kits | Kits are re-pointed at the Second Printing cards of the same IDs; the rewritten starters are issued on day one. |
+| **Card stamps** | plays and wins per key | First Printing usage is added into the same ID's `SP:` entry (plays and wins summed), so no card loses a rung it reached. |
+| **Foils and Gold Seals** | per key | A First Printing foil becomes the Second Printing foil of the same ID. |
+| **Forge designs** | First Printing card shapes | Converted to Second Printing programs where every effect maps (M7); the rest stay in the binder, marked "needs reforging", with their art, name, stamps and history, and can be reforged free. Shared codes keep opening: a First Printing code opens as a read-only archive card. |
+| **Replays** | setup plus decisions, stamped printing | Keep playing back on the frozen archive rules (section 4). |
+| **Kata progress** | solves per problem, one reward ladder | Every First Printing solve still counts toward the ladder; the problems stay in an archive tab. |
+| **Career stats** | Merit, Clearance Level, belts, fighter records, Story Mode, Personnel | Printing-free today; unchanged. History rows keep the printing they were played in. |
+| **Story Mode runs in progress** | stamped printing | Finish in their printing; new runs deal the Second Printing. |
+| **Postcards in flight** | stamped printing | Finish on the archive rules; new invites deal the Second Printing. |
+
+The migration is one versioned step on the career save (`CAREER_SCHEMA` in `engine/collection.mjs`), run on load,
+idempotent, and the pre-migration save is kept in the profile export so it can be restored.
+
+---
+
+## 4. The hard parts
+
+**The 18 First Printing Kata Problems.** They are positions built from First Printing cards, and decision "Kata Problems
+stay on the First Printing for good" made them permanent. Options:
+- **A. Archive tab (recommended).** Keep them playable on the frozen archive rules behind a quiet "Archive" tab; solves
+  keep counting; no new First Printing problems. Cheapest, loses nothing.
+- **B. Port them.** Rebuild each position with Second Printing cards and re-solve it. Many would become different
+  puzzles, because 288 IDs are different cards. The 18 Second Printing problems already exist; this would make 36.
+- **C. Retire them.** Remove the tab, keep the solves on the ladder. Simplest for players; a puzzle fan loses 18 puzzles.
+
+**Old replays.** A replay is a seed plus decisions, so it needs the rules it was played under. Options:
+- **A. Frozen archive rules (recommended).** Keep the First Printing data and effect registry as a read-only archive
+  that only the replay loader reads. `SecondPrintingGame` already extends the shared `Game` core, so the core stays
+  either way.
+- **B. Bake replays.** Convert each stored replay once into its recorded event log and play that back without an
+  engine. Lets the archive go entirely, but loses "take over from here" on old replays.
+- **C. Drop them.** Not recommended.
+
+**The First Printing fingerprint tests.** `npm run engine:fingerprint` (Quick Duel, `faa460963bf8e556baf2bbbc`), the
+Boss Blitz digest (`tests/boss-blitz-engine.test.mjs`, `74ea50f6f4a1f9fd1e55b017`), the six pinned Quarterly Review
+weeks and the First Printing Kata solves guard the First Printing against accidental change. Until M13 they stay as
+they are: they are what proves old replays still replay. At M13 they become **archive replay tests**: a fixed corpus of
+recorded First Printing sessions (Quick Duel, Boss Blitz, a Story bout, a postcard) must replay to the same result, and
+a **Second Printing fingerprint** (a new `--edition=second-printing` option on the same script, recorded at M11) becomes the
+main regression guard.
+
+**Shared catalog IDs.** The Second Printing reuses First Printing IDs for different cards. Any lookup that forgets the
+printing shows the wrong card (the mat had this bug for 248 IDs). After M13 there is only one catalog, so the class of
+bug disappears; until then, M2 closes the known places and a test per view keeps them closed.
+
+---
+
+## 5. Risks
+
+1. **Save migration loses something.** Mitigation: versioned, idempotent migration; pre-migration copy kept in the
+   export; a fixture career test (M10) with every kind of item.
+2. **Balance.** `docs/BALANCE.md` measures the First Printing; the Second Printing has had per-card trials, not a
+   per-mode balance pass. Mitigation: M11's seeded balance runs before the switch ships, owner play reports first.
+3. **Weaker computer opponents.** Bots score cards by stats, not programs. Mitigation: M8 before the switch.
+4. **Renamed cards confuse collectors.** 288 IDs carry a new name. Mitigation: the migration summary lists them; the
+   card dossier shows "formerly *X*" for one season.
+5. **Other teams' work in flight.** Story Mode v2, saves and unlocks, the Forge and auto-battle are being built in
+   other worktrees and touch the same pages. Mitigation: each milestone rebases on `origin/main` and keeps the
+   printing stamp contract (`edition` on setups and runs).
+6. **The Job Board and the Forge are the biggest pieces.** If they are not ready, the switch can still flip with those
+   two activities on the First Printing (their rule stays `"first-printing"`), and retirement (M12) waits for them.
+7. **Shared tables change for everyone at once.** The Daily Bout and Weekly Incident move on the switch day; their
+   history keeps each result's printing.
+
+---
+
+## 6. Questions for the owner
+
+1. **Drop the "First Printing at Clearance Level 5" plan** and retire it completely after the switch? *Recommended: yes*
+   (your Dec 11 message).
+2. **The 18 First Printing Kata Problems:** archive tab, port, or retire? *Recommended: archive tab.*
+3. **Old replays:** frozen archive rules, baked reels, or drop? *Recommended: frozen archive rules.*
+4. **Tag Team and Free-for-All:** move before the switch (M9), or let them deal the First Printing for a while after it?
+   *Recommended: move first, so there is never a mixed week.*
+5. **Job Board:** rethink first (it unlocks at Clearance Level 8), then move? *Recommended: yes.*
+6. **Starters (M1):** deal the rewritten 15-card starter deck (five Bad Habits) as built, or try the variant from the
+   September starter experiment (three Bad Habits plus two new starter cards)? *Recommended: as built; revisit in Printing 2.5
+   (`docs/printing-2.5-rules-candidates.md`).*

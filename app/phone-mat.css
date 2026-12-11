@@ -340,7 +340,7 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .pm-desk-close { color: #fffaf0; }
 .pm-desk .pm-icon { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; cursor: pointer; }
 .pm-desk .pm-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-.pm-desk-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 12px; background: var(--pf-surface-raised); border-bottom: 1px solid var(--pf-line-strong); }
+.pm-desk-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 8px 12px; background: var(--pf-surface-raised); border-bottom: 1px solid var(--pf-line-strong); }
 .pm-desk-tabs button { display: grid; min-height: 48px; padding: 4px 6px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); font: inherit; cursor: pointer; }
 .pm-desk-tabs button b { font: 400 16px/1.1 var(--pf-display); }
 .pm-desk-tabs button small { color: var(--pf-muted); font-size: 11px; font-weight: 700; }

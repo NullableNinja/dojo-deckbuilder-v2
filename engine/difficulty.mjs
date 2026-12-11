@@ -453,6 +453,9 @@ function defenderFor(game, player) {
 /** A slotted Learned Combo (Second Printing): used whenever the engine offers it (it is offered only when it can finish). */
 const comboAction = (legal) => legal.find((action) => action.type === "activate-combo") ?? null;
 
+/** A standing Combo offer (a Second Printing Breakthrough): learned at once, forgetting the Combo known longest. */
+const comboOfferAction = (legal) => legal.find((action) => action.type === "answer-combo-offer" && !action.decline) ?? null;
+
 /** The current Location's action (Second Printing): taken while the fighter is healthy, since some cost HP. */
 const sceneAction = (player, legal) => player.hp * 2 > player.maxHp ? legal.find((action) => action.type === "use-location") ?? null : null;
 
@@ -476,6 +479,9 @@ function ascendAction(game, player, legal, profile) {
   if (ascendCard) return ascendCard;
   const recover = legal.find((action) => action.type === "recover-training-stripe");
   if (recover) return recover;
+  // A Learned Combo of the Ascend window (Second Printing): `useCombos: "always"` cashes it before buying.
+  const ascendCombo = profile.useCombos === "always" ? comboAction(legal) : null;
+  if (ascendCombo) return ascendCombo;
   // A Combo is a long-term investment; Master only learns one with Focus no purchase needs. `learnCombo`: "always"
   // learns at once, "never" declines, "leftover" (the default) keeps the level's own rule.
   const learn = profile.learnCombo === "never" ? null : legal.find((action) => action.type === "learn-combo");
@@ -489,6 +495,8 @@ function chooseActionFor(game, legal, profile) {
   if (legal.length === 1 && legal[0].type !== "resolve-choice") return legal[0];
   if (legal[0]?.type === "resolve-choice") return { type: "resolve-choice", playerId: legal[0].playerId, choice: chooseChoiceFor(game, game.getPendingChoice(), profile) };
   const player = game.players[game.activePlayer];
+  const offer = comboOfferAction(legal);
+  if (offer) return offer;
   if (game.phase === "Initiate") return initiateAction(game, player, legal, profile);
   if (game.phase === "Yell") return withTarget(game, yellAction(game, player, legal, profile), profile);
   if (game.phase === "Ascend") return ascendAction(game, player, legal, profile);
@@ -693,23 +701,36 @@ const CHOICE_HANDLERS = {
 // Student plays the combat windows (with its own slips) but leaves card upkeep to chance.
 const STUDENT_RANDOM_KINDS = new Set(["card-movement", "zone-choice", "hit-choice", "incoming-attack-choice", "equipment-toggle", "discard-or-destroy", "deck-look", "cycle-discard-draw", "structured"]);
 
-/** The printed Momentum a Learned Combo costs to use (Second Printing). */
-const momentumCost = (game, instanceId) => num(game.comboCard?.(instanceId)?.stats?.Momentum);
+/**
+ * How usable a Learned Combo is for a player (Second Printing), higher is better: first how well the player's own cards
+ * meet what it needs (the engine's `comboDeckFit`: the Attack it plays, the cards it selects or spends, read from
+ * printed data), then whether its window opens every turn (its own Yell), then how little Momentum it costs. Combos are
+ * rare now (a Belt draft, a quiet Breakthrough), so a hunter learns the ones its deck can actually set up.
+ */
+function comboUsability(game, player, combo) {
+  if (!combo) return -Infinity;
+  const fit = typeof game.comboDeckFit === "function" ? game.comboDeckFit(player, combo) : 1;
+  const everyTurn = (combo.comboWindow?.kind ?? "ownYell") === "ownYell" ? 1 : 0;
+  return fit * 10 + everyTurn - num(combo.stats?.Momentum) / 1000;
+}
 
 /**
  * A plan that hunts Combos (`learnCombo: "always"`) keeps the Combos it can use most often: from a draft or a
- * Breakthrough it learns the one cheapest in Momentum (and keeps what it knows when every offer costs more than its
- * dearest known Combo); asked which to forget, it forgets the dearest.
+ * Breakthrough it learns the most usable one (and keeps what it knows when no offer beats its least usable known
+ * Combo); asked which to forget, it forgets the least usable. A same-sheet option names both (`<offer>|forget:<known>`).
  */
 function comboDraftChoice(game, pending) {
+  const player = game.players[pending.playerId];
+  const usability = (instanceId) => comboUsability(game, player, game.comboCard?.(instanceId));
   const ids = optionIds(pending);
   const offers = ids.filter((id) => id !== "keep");
-  if (pending.kind === "combo-forget") return maxBy(offers, (id) => momentumCost(game, id)) ?? ids[0];
-  const cheapest = minBy(offers, (id) => momentumCost(game, id));
-  const known = typeof game.knownCombos === "function" ? game.knownCombos(game.players[pending.playerId]) : [];
+  if (pending.kind === "combo-forget") return minBy(offers, usability) ?? ids[0];
+  const gain = (id) => { const [offer, old] = id.split("|forget:"); return usability(offer) - (old ? usability(old) : 0); };
+  const best = maxBy(offers, gain);
+  const known = typeof game.knownCombos === "function" ? game.knownCombos(player) : [];
   const full = ids.includes("keep") && known.length >= (game.comboRules?.known?.max ?? Infinity);
-  if (cheapest && full && momentumCost(game, cheapest) >= Math.max(...known.map((card) => num(card.stats?.Momentum)))) return "keep";
-  return cheapest ?? ids[0];
+  if (best && full && usability(best.split("|forget:")[0]) <= Math.min(...known.map((card) => comboUsability(game, player, card)))) return "keep";
+  return best ?? ids[0];
 }
 
 function chooseChoiceFor(game, pending, profile) {

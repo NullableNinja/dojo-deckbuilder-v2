@@ -24,3 +24,6 @@ export function toggleStore(key: string, fallback: boolean): ToggleStore {
 
 /** The Ringside Commentary Desk on the mat (on by default). */
 export const commentaryEnabled = toggleStore("dojo-deckbuilder-v2:paper-fu-commentary-v1", true);
+
+/** Second Printing Combo offers: a Breakthrough waits as a quiet chip (off, the default) or opens its sheet at once. */
+export const comboOffersOpenAtOnce = toggleStore("dojo-deckbuilder-v2:combo-offers-open-v1", false);

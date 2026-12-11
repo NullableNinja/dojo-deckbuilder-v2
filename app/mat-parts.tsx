@@ -10,7 +10,7 @@ import { CardFace, type FaceCard } from "./card-face";
 import "./mat-momentum.css";
 import type { EngineCard } from "./clash-engine.ts";
 import type { EngineAction, EngineGame, EnginePending, EngineSeat } from "./engine-session.ts";
-import { momentumMeter, statusLabels, windowAnswers, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
+import { momentumMeter, offersCombosAtAscend, standingOfferSheet, statusLabels, windowAnswers, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
 
 export type MatCard = EngineCard & { timing?: string | null; flavorText?: string | null; details?: Record<string, string | number> };
 /**
@@ -101,7 +101,7 @@ export function coachLine(game: EngineGame, phase: MatPhase, legal: EngineAction
   if (handChoice?.kind === "reversal") return "You blocked with a Defense. Choose an Attack for a counter, or decline.";
   if (phase === "player-initiate") return legal.some((action) => action.type === "play-card") ? "Equip any Equipment you want before Yell. Each Equip generates its printed Focus." : "Nothing to equip. Proceed to Yell.";
   if (phase === "player-yell") return selected ? `Declare ${selected.name}, or pick another card.` : legal.some((action) => action.type === "play-attack") ? "Pick an Attack, practice a Defense for Focus, or play a Kata or Consumable." : "No legal Attacks. Play support cards or proceed to Ascend.";
-  if (phase === "player-ascend") return "Buy from the Market, decide the Combo offer, and promote if your Belt is ready. Then finish the turn.";
+  if (phase === "player-ascend") return offersCombosAtAscend(game) ? "Buy from the Market, decide the Combo offer, and promote if your Belt is ready. Then finish the turn." : "Buy from the Market and promote if your Belt is ready. Then finish the turn.";
   return "The computer is taking its turn.";
 }
 
@@ -190,6 +190,8 @@ type DockState = {
   act: (action: EngineAction) => void; choose: (optionId: string) => void; deskAct: (action: EngineAction) => void;
   commit: (card: EngineCard) => void; deselect: () => void; openDesk: (view: "market" | "belt") => void;
   stripeHeal: () => number; findCard: (instanceId: string) => EngineCard | null;
+  /** Opens the standing Combo offer's sheet (Second Printing Breakthrough); absent where the mat cannot show it. */
+  openOffer?: () => void;
 };
 
 /** "Take the hit" says what it costs: "Take the hit · 3 damage", or "no damage" when the strike is stopped anyway. */
@@ -225,9 +227,12 @@ export function dockButtons(state: DockState): MatButton[] {
   return buttons;
 }
 
+export type MatExtras = { answers: MatExtra[]; exhausts: MatExtra[]; scene: MatExtra[]; combos: MatExtra[]; offers: MatExtra[] };
+
 /** What can act now besides your hand: an Equipment answer to the open window, an Exhaust on your own turn, the
- * current Location's action, or a known Learned Combo the meter can pay for (Second Printing). */
-export function dockExtras({ game, legal, handChoice, act, choose, findCard }: Pick<DockState, "game" | "legal" | "handChoice" | "act" | "choose" | "findCard">): { answers: MatExtra[]; exhausts: MatExtra[]; scene: MatExtra[]; combos: MatExtra[] } {
+ * current Location's action, a known Learned Combo the meter can pay for, or a quiet Breakthrough offer waiting to be
+ * opened (Second Printing). */
+export function dockExtras({ game, legal, handChoice, act, choose, findCard, openOffer }: Pick<DockState, "game" | "legal" | "handChoice" | "act" | "choose" | "findCard" | "openOffer">): MatExtras {
   // An Equipment's activation, or a Learned Combo that makes the Reversal: answers the hand cannot show.
   const answers = windowAnswers(game, handChoice).map((answer) => ({ ...answer, run: () => choose(answer.id) }));
   const exhausts = legal.filter((action) => action.type === "activate-equipment").map((action) => { const item = findCard(action.cardId!); return { id: action.cardId!, kicker: "Exhaust", label: item?.name ?? "Equipment", title: item?.rulesText ?? undefined, run: () => act(action) }; });
@@ -238,7 +243,14 @@ export function dockExtras({ game, legal, handChoice, act, choose, findCard }: P
     const cost = num((combo as MatCard | null)?.stats?.Momentum);
     return { id: action.cardId!, kicker: `Use Combo · ${cost} Momentum`, label: combo?.name ?? "Learned Combo", title: combo?.rulesText ?? undefined, run: () => act(action) };
   });
-  return { answers, exhausts, scene, combos };
+  const offer = openOffer ? standingOfferSheet(game, legal)?.offers[0] : undefined;
+  const offers = offer && openOffer ? [{ id: offer.instanceId!, kicker: "Breakthrough!", label: offer.name, title: offer.rulesText ?? undefined, run: openOffer }] : [];
+  return { answers, exhausts, scene, combos, offers };
+}
+
+/** A quiet Breakthrough offer: opens its sheet (learn it, decline it, or leave it for later). */
+export function OfferChip({ chip }: { chip: MatExtra }) {
+  return <button type="button" className="is-offer" onClick={chip.run} title={chip.title} aria-haspopup="dialog" aria-label={`Breakthrough offer: ${chip.label}. Open to learn it or decline it.`}><span>{chip.kicker}</span><b>{chip.label}</b></button>;
 }
 
 /**
@@ -268,7 +280,7 @@ export function DockButton({ button, prefix }: { button: MatButton; prefix: stri
 
 export type VfxKind = "attack" | "hit" | "block" | "ko" | "certified" | "promotion";
 export type Vfx = { id: number; /** How long the moment holds on screen. */ ms?: number; accent?: string; human?: VfxKind; computer?: VfxKind; screen?: "impact" | "scene"; cue: string; cueScale?: number; tone: "attack" | "damage" | "block" | "certified" | "promotion" | "summary"; announcement: string; promotion?: { side: "human" | "computer"; belt: string; previous: string }; impact?: Impact };
-export type DeskView = "market" | "combo" | "belt";
+export type { DeskView } from "./mat-view.ts";
 
 /** The HP bar's chip trail: after a Hit the lost chunk shows in cream, then drains away; a heal flashes the bar. */
 export function useHpTrail(percent: number) {
