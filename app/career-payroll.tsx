@@ -15,7 +15,7 @@ import type { EngineSession } from "./engine-session";
 import type { FiledMatch } from "./match-filing";
 import { navigate } from "./routing";
 import { payrollSplitWords } from "./merit-split";
-import { timesheetLineWords } from "./timesheet-words";
+import { paidTimeOffLineWords, timesheetLineWords } from "./timesheet-words";
 import { plural, rewardLabel, ticketActionLabel, titleCase } from "./career-labels";
 import { cardMotionDisabled } from "./card-motion";
 import { revealBeats, revealState, type RevealInput } from "./payroll-reveal";
@@ -45,6 +45,7 @@ function lineLabel(line: PayrollLine) {
   if (line.id === "punch-card") return `Job Board punch card #${line.times ?? 1} filled`;
   if (line.id === "weekly-milestone") return `Quarterly Review: ${line.times ?? 0} damage`;
   if (line.id === "timesheet") return timesheetLineWords(line);
+  if (line.id === "paid-time-off") return paidTimeOffLineWords(line);
   // Slips filed before the Timesheet carried the old per-table cap.
   if (line.id === "daily-cap") return `Daily auto-battle limit reached (${line.cap ?? 0} Merit)`;
   if (line.id === "auto-share") return payrollSplitWords([line]) ?? "Auto played none of your turns";

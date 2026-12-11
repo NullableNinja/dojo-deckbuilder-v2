@@ -12,6 +12,7 @@ import { Rng } from "./rng.mjs";
 export const CAREER_SCHEMA = 1;
 import { mergeUsage, recordPlays, stampLadder, stampsOf } from "./card-stamps.mjs";
 import { chargeTimesheet, mergeTimesheets, readTimesheet, timesheetStatus, validateTimesheetRules } from "./timesheet.mjs";
+import { creditPaidTimeOff, mergePaidTimeOff, readPaidTimeOff, spendPaidTimeOff, validatePaidTimeOffRules } from "./paid-time-off.mjs";
 const TICKET = "booster-ticket";
 const STUB = "ticket-stub";
 const ZONES = ["High", "Mid", "Low"];
@@ -54,6 +55,8 @@ export function createEconomy(packs, cards, stamps = null) {
   const earn = packs.earnRules;
   const timesheetRules = earn.timesheet ?? null;
   if (timesheetRules) { const errors = validateTimesheetRules(timesheetRules); if (errors.length) throw new Error(errors.join("; ")); }
+  const ptoRules = earn.paidTimeOff ?? null;
+  if (ptoRules) { const errors = validatePaidTimeOffRules(ptoRules); if (errors.length) throw new Error(errors.join("; ")); }
   const stubRate = earn.currencies.find((currency) => currency.id === STUB)?.exchangeRate ?? 3;
   const foilRules = packs.boosterRules.foil ?? null;
 
@@ -444,6 +447,25 @@ export function createEconomy(packs, cards, stamps = null) {
   /** The split a receipt keeps: turns, Auto turns, and the unwatched ones when there were any. */
   const receiptControl = ({ turns, autoTurns, unwatchedTurns }) => ({ turns, autoTurns, ...(unwatchedTurns ? { unwatchedTurns } : {}) });
 
+  // ---- Paid Time Off (engine/paid-time-off.mjs): banked while away, spent only by hand play -------------------------
+  /** The bank and its rules, for Home and the "While you were out" slip (null without Paid Time Off rules). */
+  const paidTimeOff = (state) => (ptoRules ? { bank: readPaidTimeOff(state.pto).bank, cap: ptoRules.bank, perHour: ptoRules.perHour, bonus: ptoRules.bonus } : null);
+  /** Bank `hours` whole hours away. Returns { state, credited }. */
+  function applyPaidTimeOffHours(state, hours) {
+    if (!ptoRules || unlockEverything) return { state, credited: 0 };
+    const { pto, credited } = creditPaidTimeOff(state.pto, ptoRules, hours);
+    return { state: credited ? { ...state, pto } : state, credited };
+  }
+  /** The payroll's "paid-time-off" line for a hand-played match, and the bank after it (null when nothing is spent). */
+  function paidTimeOffLine(state, lines, autoShare) {
+    if (!ptoRules) return null;
+    const turns = autoShare.line?.turns ?? 0;
+    const selfShare = turns ? (turns - autoShare.line.autoTurns) / turns : 1;
+    const merit = lines.reduce((sum, line) => sum + line.merit, 0);
+    const { pto, spent } = spendPaidTimeOff(state.pto, ptoRules, { merit, selfShare });
+    return spent > 0 ? { pto, line: { id: "paid-time-off", merit: spent, tickets: 0, stubs: 0, bank: pto.bank } } : null;
+  }
+
   /** The Timesheet source of a match played wholly without its player: the receipt's own (auto-continue, a sparring report), else its table's (a Ladder auto-battle). */
   const unattendedSource = (receipt) => receipt.timesheet?.source ?? tableEntry(receipt.table).timesheet ?? null;
 
@@ -494,6 +516,10 @@ export function createEconomy(packs, cards, stamps = null) {
     const day = receipt.day ?? null;
     const parts = unattended ? lines.map((line) => line.merit) : unwatchedParts(lines, autoShare);
     const charged = chargeLines(state, lines, parts, { day, source: unattended ?? "unwatched", unpaid: Boolean(unattended && receipt.timesheet?.unpaid) });
+    // Paid Time Off (engine/paid-time-off.mjs): a match played by hand draws its bonus from the bank, scaled by the
+    // share of turns played by hand. A match played wholly without its player never touches it.
+    const pto = unattended ? null : paidTimeOffLine(state, lines, autoShare);
+    if (pto) lines.push(pto.line);
     if (autoShare.line) lines.push(autoShare.line);
     if (charged.line) lines.push(charged.line);
 
@@ -510,6 +536,7 @@ export function createEconomy(packs, cards, stamps = null) {
       stats: { wins: state.stats.wins + (won ? 1 : 0), losses: state.stats.losses + (won ? 0 : 1), byMode: { ...state.stats.byMode, [receipt.mode]: { wins: byMode.wins + (won ? 1 : 0), losses: byMode.losses + (won ? 0 : 1) } } },
       receipts: [...state.receipts, { matchId: receipt.matchId, mode: receipt.mode, result: receipt.result, merit, tickets, stubs, at: receipt.at ?? null, ...(autoShare.line ? { control: receiptControl(autoShare.line) } : {}), ...(charged.line ? { source: charged.line.source } : {}) }].slice(-100),
       ...charged.fields,
+      ...(pto ? { pto: pto.pto } : {}),
     };
     // Card stamps (content/card-stamps.json): the cards played in a match that pays climb their ladders; a Gold
     // Seal files that card's foil printing. A match played without its player stamps nothing.
@@ -724,6 +751,8 @@ export function createEconomy(packs, cards, stamps = null) {
       // Two devices' Timesheets: the later day, the larger use and the smaller bank (engine/timesheet.mjs).
       timesheet: mergeTimesheets(ledgerOf(local), ledgerOf(imported)),
       capped: undefined,
+      // Paid Time Off: the smaller bank, so merging never mints it (engine/paid-time-off.mjs).
+      pto: mergePaidTimeOff(local.pto, imported.pto),
     };
     return settle(merged).state;
   }
@@ -731,7 +760,7 @@ export function createEconomy(packs, cards, stamps = null) {
   return {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
     stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, forgeSlotLevels, forgeSlotsOpen, unlockSource,
-    collectionComplete, foilRules, ownedFoils, foilsComplete, nothingLeftToCollect, foilReprintBlocker, foilPackSize, openFoilReprint, foilOrderCost, foilOrderBlocker, orderFoil, ticketUse, foilTally, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard, timesheet, timesheetRules,
+    collectionComplete, foilRules, ownedFoils, foilsComplete, nothingLeftToCollect, foilReprintBlocker, foilPackSize, openFoilReprint, foilOrderCost, foilOrderBlocker, orderFoil, ticketUse, foilTally, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard, timesheet, timesheetRules, paidTimeOff, applyPaidTimeOffHours,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };
 }

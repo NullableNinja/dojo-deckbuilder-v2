@@ -1,0 +1,6 @@
+{
+  "$comment": "Time away (docs/proposals/progression-plan.md section 3.2, engine/away.mjs, app/away.ts). One sparring report for each whole hour with the app closed or hidden, up to maxReports waiting: a full day away fills the sheet, and after that it stops filling until the sheet is played. Each report is a seeded Quick Duel: the drilled fighter on Auto in the player's style against a sparring partner at this difficulty. Reports pay at the auto-battle table's rate (packs.json earnRules.tables auto-battle) with no bonuses, and only from the Timesheet's offline share (earnRules.timesheet.sources.offline.dayShare, 250 of 750 a day): that share is the daily cap on what time away can pay. Never paid offline: Booster Tickets, Ticket Stubs, card stamps, Gold Stars, Grading passes or Personnel Seals.",
+  "hoursPerReport": 1,
+  "maxReports": 24,
+  "difficulty": "certified"
+}
