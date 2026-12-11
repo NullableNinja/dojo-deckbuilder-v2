@@ -9,10 +9,14 @@
  */
 import { Rng } from "./rng.mjs";
 
-export const CAREER_SCHEMA = 1;
+export const CAREER_SCHEMA = 2;
 import { mergeUsage, recordPlays, stampLadder, stampsOf } from "./card-stamps.mjs";
 const TICKET = "booster-ticket";
 const STUB = "ticket-stub";
+/** The Foil Sheet wallet kind (the platform team's foil economy; app/foil-sheet-adapter.ts reads it). */
+const FOIL_SHEET = "foil-sheet";
+/** Series rewards paid into the wallet once, when the series completes; the other kinds are derived from completion. */
+const WALLET_REWARDS = new Set([TICKET, STUB, FOIL_SHEET]);
 const ZONES = ["High", "Mid", "Low"];
 
 const cardZones = (card) => (String(card.zone ?? "").trim() === "Any" ? ZONES : String(card.zone ?? "").split(/,\s*/).filter((zone) => ZONES.includes(zone)));
@@ -33,6 +37,7 @@ export function createEconomy(packs, cards, stamps = null) {
   const mirrors = !mirrorRules ? [] : packs.packs.filter((pack) => pack.kind === "booster").map((pack) => ({
     id: `${pack.id}${mirrorRules.idSuffix}`, kind: "booster", edition: "second-printing", mirrorOf: pack.id,
     name: `${pack.name}${mirrorRules.nameSuffix}`, tagline: pack.tagline, description: pack.description, themeBuildPaths: pack.themeBuildPaths,
+    completionRewards: mirrorRules.mirrorCompletionRewards ?? [],
     cards: pack.cards.map((entry) => ({ catalogId: `${mirrorRules.keyPrefix}${entry.catalogId}`, name: entry.name })).filter((entry) => cardsById.has(entry.catalogId)),
   })).filter((pack) => pack.cards.length);
   const allPacks = [...packs.packs, ...mirrors];
@@ -53,12 +58,14 @@ export function createEconomy(packs, cards, stamps = null) {
   const earn = packs.earnRules;
   const stubRate = earn.currencies.find((currency) => currency.id === STUB)?.exchangeRate ?? 3;
   const foilRules = packs.boosterRules.foil ?? null;
+  /** What finishing a series pays: its list, or the single reward older packs.json files carry. */
+  const seriesRewards = (pack) => pack.completionRewards ?? (pack.completionReward ? [pack.completionReward] : []);
 
   // Where each Character or Boss Profile comes from: starting, a Clearance Level, or a series.
   const rosterSource = new Map();
   for (const entry of [...characters.starting, ...bosses.starting]) rosterSource.set(entry.catalogId, { kind: "starting" });
   for (const { level, rewards } of levels) for (const reward of rewards) if (reward.catalogId) rosterSource.set(reward.catalogId, { kind: "level", level });
-  for (const pack of boosters) if (pack.completionReward?.catalogId) rosterSource.set(pack.completionReward.catalogId, { kind: "series", series: pack.id });
+  for (const pack of boosters) for (const reward of seriesRewards(pack)) if (reward.kind === "unlock-character" && reward.catalogId) rosterSource.set(reward.catalogId, { kind: "series", series: pack.id });
   const seriesLevel = new Map();
   for (const { level, rewards } of levels) for (const reward of rewards) if (reward.kind === "unlock-booster" && !seriesLevel.has(reward.pack)) seriesLevel.set(reward.pack, level);
   for (const mirror of mirrors) if (seriesLevel.has(mirror.mirrorOf)) seriesLevel.set(mirror.id, Math.min(finalLevel.level, seriesLevel.get(mirror.mirrorOf) + mirrorRules.unlockLevelOffset));
@@ -113,7 +120,8 @@ export function createEconomy(packs, cards, stamps = null) {
       const ids = packIds(pack);
       const have = ids.filter((id) => owned.has(id)).length;
       const foiled = ids.filter((id) => (state.foils ?? []).includes(id)).length;
-      return { id: pack.id, name: pack.name, foils: foiled, gilded: Boolean(foilRules) && ids.length > 0 && foiled === ids.length, unlockLevel: seriesLevel.get(pack.id) ?? null, unlocked: unlockEverything || (seriesLevel.has(pack.id) && level >= seriesLevel.get(pack.id)), owned: have, total: ids.length, complete: have === ids.length, completionReward: pack.completionReward ?? null };
+      const rewards = seriesRewards(pack);
+      return { id: pack.id, name: pack.name, edition: pack.edition ?? "first-printing", foils: foiled, gilded: Boolean(foilRules) && ids.length > 0 && foiled === ids.length, unlockLevel: seriesLevel.get(pack.id) ?? null, unlocked: unlockEverything || (seriesLevel.has(pack.id) && level >= seriesLevel.get(pack.id)), owned: have, total: ids.length, complete: have === ids.length, rewards, completionReward: rewards.find((reward) => reward.kind === "unlock-character") ?? null };
     });
   }
 
@@ -200,13 +208,29 @@ export function createEconomy(packs, cards, stamps = null) {
   }
 
   /**
+   * Pay the one-time part of every completed series' rewards (wallet kinds such as Foil Sheets) and record the series in
+   * `claimedSeries`, so a reload, an import or a merge never pays it again. Fighters, Gold Stars and titles are derived
+   * from completion itself and need no claim.
+   */
+  function claimSeries(state) {
+    const claimed = new Set(state.claimedSeries ?? []);
+    const fresh = seriesStatus(state).filter((series) => series.complete && !claimed.has(series.id));
+    if (!fresh.length) return { state, claimed: [] };
+    let wallet = state.wallet;
+    for (const series of fresh) for (const reward of series.rewards) if (WALLET_REWARDS.has(reward.kind)) wallet = addWallet(wallet, reward.kind, reward.count ?? 1);
+    const next = { ...state, wallet, claimedSeries: sortedUnique([...claimed, ...fresh.map((series) => series.id)]) };
+    return { state: next, claimed: fresh.map((series) => ({ series: series.id, rewards: series.rewards })) };
+  }
+
+  /**
    * Bring a state to rest: stubs exchange for tickets, newly reached levels pay out, and once the
    * whole collection is owned every ticket turns into Merit (which can reach a level, and so on).
    */
   function settle(state) {
     let next = state;
-    const report = { stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, levels: [] };
+    const report = { stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, levels: [], series: [] };
     for (let guard = 0; guard < 1000; guard += 1) {
+      if (!unlockEverything) { const paid = claimSeries(next); next = paid.state; report.series.push(...paid.claimed); }
       const exchanged = Math.floor((next.wallet[STUB] ?? 0) / stubRate);
       if (exchanged) { next = { ...next, wallet: addWallet(addWallet(next.wallet, STUB, -exchanged * stubRate), TICKET, exchanged) }; report.stubsExchanged += exchanged; }
       const claimed = claimLevels(next);
@@ -226,7 +250,7 @@ export function createEconomy(packs, cards, stamps = null) {
     const blank = {
       schema: CAREER_SCHEMA, profileId, createdAt, packsRevision: packs.packsRevision, rngSeed: Number(rngSeed) >>> 0 || 1,
       packSerial: 0, starterKits: [], opened: [], packHistory: [], wallet: { [TICKET]: 0, [STUB]: 0 }, merit: 0,
-      claimedLevels: [], bonusRewards: 0, streak: { current: 0, best: 0, lastWinDay: null },
+      claimedLevels: [], claimedSeries: [], purchases: [], bonusRewards: 0, streak: { current: 0, best: 0, lastWinDay: null },
       stats: { wins: 0, losses: 0, byMode: {} }, receipts: [], openDojo: false,
     };
     return settle(blank).state;
@@ -365,6 +389,59 @@ export function createEconomy(packs, cards, stamps = null) {
     if (ownedCards(state).has(catalogId)) return { state, cards: [], error: "owned" };
     const settled = settle({ ...state, opened: [...state.opened, catalogId] });
     return { state: settled.state, cards: [catalogId], error: null, report: settled.report };
+  }
+
+  // ---- The reveal (packs.json boosterRules.reveal) ----------------------------------------------
+  const revealRules = packs.boosterRules.reveal ?? { teasers: [], maxTeased: 0, flipMs: {} };
+  const subtypeOf = (key) => cardsById.get(key)?.subtype ?? null;
+  /** Each teaser's test, by the reveal rules' `when` vocabulary. `before` is what the profile owned before this pack. */
+  const TEASER_TESTS = {
+    foil: (key, { foils }) => foils.has(key),
+    "completes-series": (key, { completesSeries, lastKey }) => completesSeries && key === lastKey,
+    "first-of-subtype-in-collection": (key, { before, cards }) => {
+      const subtype = subtypeOf(key);
+      if (!subtype || [...before].some((owned) => subtypeOf(owned) === subtype)) return false;
+      return cards.find((other) => subtypeOf(other) === subtype) === key;
+    },
+  };
+
+  /**
+   * How an opened pack is revealed: every card face down, plain cards first and teased cards last (ties in the pack's
+   * catalog order), at most `maxTeased` teased by the rules' order. Pure: the same state and pack always reveal the same
+   * way. `state` is the career after the pack was filed; `pack` is { series, cards, foils }.
+   */
+  function revealPlan(state, pack) {
+    const cards = pack.cards ?? [];
+    const owned = ownedCards(state);
+    const context = {
+      cards, foils: new Set(pack.foils ?? []), lastKey: cards[cards.length - 1],
+      before: new Set([...owned].filter((key) => !cards.includes(key))),
+      completesSeries: Boolean(pack.series) && seriesStatus(state, owned).find((series) => series.id === pack.series)?.complete === true,
+    };
+    const teaserFor = (key) => revealRules.teasers.find((teaser) => TEASER_TESTS[teaser.when]?.(key, context)) ?? null;
+    const rank = (teaser) => revealRules.teasers.indexOf(teaser);
+    const candidates = cards.map((key, index) => ({ key, index, teaser: teaserFor(key) }));
+    const chosen = new Set(candidates.filter((entry) => entry.teaser).sort((left, right) => rank(left.teaser) - rank(right.teaser) || left.index - right.index).slice(0, revealRules.maxTeased).map((entry) => entry.key));
+    const order = candidates.map((entry) => ({ key: entry.key, index: entry.index, teaser: chosen.has(entry.key) ? entry.teaser : null }))
+      .sort((left, right) => Number(Boolean(left.teaser)) - Number(Boolean(right.teaser)) || left.index - right.index)
+      .map(({ key, teaser }) => ({ key, teaser }));
+    return { order, completesSeries: context.completesSeries, flipMs: revealRules.flipMs ?? {} };
+  }
+
+  // ---- The collection score (packs.json collectionScore) ---------------------------------------
+  /** One personal number from data: points per card, foil, completed and gilded series, and fighter cleared for duty. */
+  function collectionScore(state) {
+    const weights = packs.collectionScore ?? {};
+    const series = seriesStatus(state);
+    const parts = {
+      card: ownedCards(state).size,
+      foil: ownedFoils(state).size,
+      seriesComplete: series.filter((entry) => entry.complete).length,
+      seriesGilded: series.filter((entry) => entry.gilded).length,
+      fighter: unlockedRoster(state).characters.size,
+    };
+    const total = Object.entries(parts).reduce((sum, [part, count]) => sum + count * (weights[part] ?? 0), 0);
+    return { total, parts };
   }
 
   // ---- Matches ------------------------------------------------------------------------------
@@ -661,6 +738,12 @@ export function createEconomy(packs, cards, stamps = null) {
     }));
   }
 
+  /** Shop receipts: the union by receipt id, oldest first, so two devices' purchases are both kept and none twice. */
+  function mergePurchases(local = [], imported = []) {
+    const byId = new Map([...local, ...imported].map((receipt) => [receipt.id, receipt]));
+    return [...byId.values()].sort((left, right) => String(left.at ?? "").localeCompare(String(right.at ?? "")) || String(left.id).localeCompare(String(right.id)));
+  }
+
   function mergeCareers(local, imported) {
     const sameProfile = local.profileId === imported.profileId;
     const currencies = new Set([...Object.keys(local.wallet), ...Object.keys(imported.wallet)]);
@@ -683,6 +766,8 @@ export function createEconomy(packs, cards, stamps = null) {
       wallet,
       merit: Math.max(local.merit, imported.merit),
       claimedLevels: [...new Set([...local.claimedLevels, ...imported.claimedLevels].map(Number))].sort((left, right) => left - right),
+      claimedSeries: sortedUnique([...(local.claimedSeries ?? []), ...(imported.claimedSeries ?? [])]),
+      purchases: mergePurchases(local.purchases, imported.purchases),
       bonusRewards: Math.max(local.bonusRewards, imported.bonusRewards),
       streak: { current: Math.max(local.streak.current, imported.streak.current), best: Math.max(local.streak.best, imported.streak.best), lastWinDay: [local.streak.lastWinDay, imported.streak.lastWinDay].filter(Boolean).sort().pop() ?? null },
       stats: { wins: Math.max(local.stats.wins, imported.stats.wins), losses: Math.max(local.stats.losses, imported.stats.losses), byMode: Object.fromEntries([...modes].map((mode) => [mode, maxStats(local.stats.byMode[mode], imported.stats.byMode[mode])])) },
@@ -695,6 +780,7 @@ export function createEconomy(packs, cards, stamps = null) {
   return {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
     stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, forgeSlotLevels, forgeSlotsOpen, unlockSource,
+    seriesRewards, revealPlan, collectionScore, FOIL_SHEET,
     collectionComplete, foilRules, ownedFoils, foilsComplete, nothingLeftToCollect, foilReprintBlocker, foilPackSize, openFoilReprint, foilOrderCost, foilOrderBlocker, orderFoil, ticketUse, foilTally, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };

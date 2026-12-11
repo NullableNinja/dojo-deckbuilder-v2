@@ -170,14 +170,28 @@
       "reprintCost": 1,
       "reprintPackSize": 5,
       "order": { "cost": 3, "stampedCost": 1, "stampedFrom": "filed" }
+    },
+    "reveal": {
+      "teasers": [
+        { "when": "foil", "glow": "prismatic", "stamp": "Foil pull!" },
+        { "when": "completes-series", "glow": "brass", "stamp": "Last one!" },
+        { "when": "first-of-subtype-in-collection", "glow": "brass", "stamp": "New kind of card" }
+      ],
+      "maxTeased": 2,
+      "flipMs": { "plain": 450, "teased": 700, "hold": 250, "shimmer": 900 }
     }
   },
+  "collectionScore": { "card": 1, "foil": 3, "seriesComplete": 25, "seriesGilded": 50, "fighter": 5 },
   "secondPrinting": {
     "summary": "Each booster series has a Second Printing mirror: the same cards, redesigned, collected under their own keys (\"SP:\" + catalog ID). A mirror opens a few Clearance Levels after its original. Collecting, not gating: every card is playable.",
     "keyPrefix": "SP:",
     "idSuffix": "-second-printing",
     "nameSuffix": " · Second Printing",
-    "unlockLevelOffset": 2
+    "unlockLevelOffset": 2,
+    "mirrorCompletionRewards": [
+      { "kind": "gold-star", "count": 1 },
+      { "kind": "foil-sheet", "count": 2 }
+    ]
   },
   "earnRules": {
     "currencies": [
@@ -1690,11 +1704,12 @@
         "Sustain",
         "Anti-Weapon"
       ],
-      "completionReward": {
-        "kind": "unlock-character",
-        "catalogId": "DDB-CHR-CORE-026",
-        "name": "Mr. Clip"
-      },
+      "completionRewards": [
+        { "kind": "unlock-character", "catalogId": "DDB-CHR-CORE-026", "name": "Mr. Clip" },
+        { "kind": "gold-star", "count": 1 },
+        { "kind": "foil-sheet", "count": 2 },
+        { "kind": "title", "id": "title:iron-wall-archivist" }
+      ],
       "cards": [
         {
           "catalogId": "DDB-ATK-CORE-011",
@@ -1877,11 +1892,12 @@
         "Anti-Armor",
         "Momentum"
       ],
-      "completionReward": {
-        "kind": "unlock-character",
-        "catalogId": "DDB-CHR-CORE-035",
-        "name": "The Nerfhammer"
-      },
+      "completionRewards": [
+        { "kind": "unlock-character", "catalogId": "DDB-CHR-CORE-035", "name": "The Nerfhammer" },
+        { "kind": "gold-star", "count": 1 },
+        { "kind": "foil-sheet", "count": 2 },
+        { "kind": "title", "id": "title:pressure-point-archivist" }
+      ],
       "cards": [
         {
           "catalogId": "DDB-ATK-CORE-030",
@@ -2068,11 +2084,12 @@
         "Kata",
         "Speed"
       ],
-      "completionReward": {
-        "kind": "unlock-character",
-        "catalogId": "DDB-CHR-CORE-041",
-        "name": "Whirlwind Wynn"
-      },
+      "completionRewards": [
+        { "kind": "unlock-character", "catalogId": "DDB-CHR-CORE-041", "name": "Whirlwind Wynn" },
+        { "kind": "gold-star", "count": 1 },
+        { "kind": "foil-sheet", "count": 2 },
+        { "kind": "title", "id": "title:flow-state-archivist" }
+      ],
       "cards": [
         {
           "catalogId": "DDB-ATK-CORE-007",
@@ -2255,11 +2272,12 @@
         "Anti-Weapon",
         "Unarmed"
       ],
-      "completionReward": {
-        "kind": "unlock-character",
-        "catalogId": "DDB-CHR-CORE-036",
-        "name": "The Rebooter"
-      },
+      "completionRewards": [
+        { "kind": "unlock-character", "catalogId": "DDB-CHR-CORE-036", "name": "The Rebooter" },
+        { "kind": "gold-star", "count": 1 },
+        { "kind": "foil-sheet", "count": 2 },
+        { "kind": "title", "id": "title:back-room-armory-archivist" }
+      ],
       "cards": [
         {
           "catalogId": "DDB-ATK-CORE-051",
@@ -2442,11 +2460,12 @@
         "Catch-Up",
         "Control"
       ],
-      "completionReward": {
-        "kind": "unlock-character",
-        "catalogId": "DDB-CHR-CORE-040",
-        "name": "Wavey Davey"
-      },
+      "completionRewards": [
+        { "kind": "unlock-character", "catalogId": "DDB-CHR-CORE-040", "name": "Wavey Davey" },
+        { "kind": "gold-star", "count": 1 },
+        { "kind": "foil-sheet", "count": 2 },
+        { "kind": "title", "id": "title:counter-culture-archivist" }
+      ],
       "cards": [
         {
           "catalogId": "DDB-ATK-CORE-026",
@@ -2634,11 +2653,12 @@
         "Consumable",
         "Catch-Up"
       ],
-      "completionReward": {
-        "kind": "unlock-character",
-        "catalogId": "DDB-CHR-CORE-023",
-        "name": "Master Bento Blitz"
-      },
+      "completionRewards": [
+        { "kind": "unlock-character", "catalogId": "DDB-CHR-CORE-023", "name": "Master Bento Blitz" },
+        { "kind": "gold-star", "count": 1 },
+        { "kind": "foil-sheet", "count": 2 },
+        { "kind": "title", "id": "title:stockroom-hustle-archivist" }
+      ],
       "cards": [
         {
           "catalogId": "DDB-ATK-CORE-001",
@@ -2824,11 +2844,12 @@
         "Combo",
         "Momentum"
       ],
-      "completionReward": {
-        "kind": "unlock-character",
-        "catalogId": "DDB-CHR-CORE-038",
-        "name": "Tia Three Gates"
-      },
+      "completionRewards": [
+        { "kind": "unlock-character", "catalogId": "DDB-CHR-CORE-038", "name": "Tia Three Gates" },
+        { "kind": "gold-star", "count": 1 },
+        { "kind": "foil-sheet", "count": 2 },
+        { "kind": "title", "id": "title:combo-theory-archivist" }
+      ],
       "cards": [
         {
           "catalogId": "DDB-ATK-CORE-022",
@@ -3011,11 +3032,12 @@
         "Chaos",
         "Utility"
       ],
-      "completionReward": {
-        "kind": "unlock-character",
-        "catalogId": "DDB-CHR-CORE-034",
-        "name": "The Belt Collector"
-      },
+      "completionRewards": [
+        { "kind": "unlock-character", "catalogId": "DDB-CHR-CORE-034", "name": "The Belt Collector" },
+        { "kind": "gold-star", "count": 1 },
+        { "kind": "foil-sheet", "count": 2 },
+        { "kind": "title", "id": "title:red-tape-riot-archivist" }
+      ],
       "cards": [
         {
           "catalogId": "DDB-ATK-CORE-009",

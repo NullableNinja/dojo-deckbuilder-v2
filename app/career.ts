@@ -40,6 +40,10 @@ export type CareerState = {
   wallet: Wallet;
   merit: number;
   claimedLevels: number[];
+  /** Series whose one-time completion rewards (wallet kinds such as Foil Sheets) were paid. */
+  claimedSeries?: string[];
+  /** Supply Cabinet receipts (engine/shop.mjs): the spendable balance is lifetime Merit less what these spent. */
+  purchases?: Purchase[];
   bonusRewards: number;
   streak: { current: number; best: number; lastWinDay: string | null };
   stats: { wins: number; losses: number; byMode: Record<string, { wins: number; losses: number }> };
@@ -49,6 +53,7 @@ export type CareerState = {
   /** Merit paid today by tables with a daily cap (packs.json earnRules.tables dailyMeritCap), by table id. */
   capped?: Record<string, { day: string | null; merit: number }>;
 };
+export type Purchase = { id: string; item: string; kind: string; price: number; count: number; at: string | null };
 export type Reward = { kind: string; count?: number; pack?: string; catalogId?: string; name?: string; id?: string; choiceGroup?: string; edition?: string; slot?: number };
 export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null };
 export type StampEarned = { key: string; stamp: string; unlocks: string };
@@ -66,7 +71,10 @@ export type Payroll = {
   unlocked: { characters: string[]; bosses: string[] };
 };
 export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number>; event?: string; assist?: string };
-export type SeriesStatus = { id: string; name: string; unlockLevel: number | null; unlocked: boolean; owned: number; total: number; complete: boolean; completionReward: Reward | null; foils: number; gilded: boolean };
+export type SeriesStatus = { id: string; name: string; edition: string; unlockLevel: number | null; unlocked: boolean; owned: number; total: number; complete: boolean; rewards: Reward[]; completionReward: Reward | null; foils: number; gilded: boolean };
+export type Teaser = { when: string; glow: "prismatic" | "brass"; stamp: string };
+export type RevealPlan = { order: { key: string; teaser: Teaser | null }[]; completesSeries: boolean; flipMs: { plain?: number; teased?: number; hold?: number; shimmer?: number } };
+export type CollectionScore = { total: number; parts: Record<"card" | "foil" | "seriesComplete" | "seriesGilded" | "fighter", number> };
 export type UnlockSourceInfo =
   | { kind: "starting" } | { kind: "standard" }
   | { kind: "level"; level: number }
@@ -76,7 +84,7 @@ export type UnlockSourceInfo =
 export type LevelProgress = { level: number; maxed: boolean; floor: number; next: number | null; into: number; span: number };
 type Manifest = { cards: string[]; bosses: string[] };
 type Diploma = { id: string; name: string; belt: string; fromLevel: number };
-type PackDefinition = { id: string; kind: string; name: string; tagline: string; grant?: string; themeBuildPaths: string[]; cards: { catalogId: string; name: string }[]; completionReward?: Reward; edition?: string; mirrorOf?: string };
+type PackDefinition = { id: string; kind: string; name: string; tagline: string; grant?: string; themeBuildPaths: string[]; cards: { catalogId: string; name: string }[]; completionReward?: Reward; completionRewards?: Reward[]; edition?: string; mirrorOf?: string };
 
 /** The economy bound to content/packs.json and the card catalog (engine/collection.mjs). */
 export type Economy = {
@@ -102,7 +110,10 @@ export type Economy = {
   forgeSlotsOpen(state: CareerState | null): number;
   unlockSource(catalogId: string): UnlockSourceInfo;
   collectionComplete(state: CareerState): boolean;
-  settle(state: CareerState): { state: CareerState };
+  seriesRewards(pack: PackDefinition): Reward[];
+  revealPlan(state: CareerState, pack: { series?: string; cards: string[]; foils?: string[] }): RevealPlan;
+  collectionScore(state: CareerState): CollectionScore;
+  settle(state: CareerState): { state: CareerState; report: { series: { series: string; rewards: Reward[] }[] } };
   newCareer(seed: { profileId: string; createdAt: string; rngSeed: number }): CareerState;
   chooseStarterKit(state: CareerState, kitId: string): CareerState;
   boosterBlocker(state: CareerState, seriesId: string): "unknown-series" | "locked" | "complete" | "no-ticket" | null;
@@ -196,6 +207,7 @@ export async function exportCode(state: CareerState) {
     k: state.starterKits, o: encodeCardSet(state.opened), w: state.wallet, m: state.merit, l: state.claimedLevels,
     b: state.bonusRewards, st: state.streak, x: state.stats,
     ...(state.foils?.length ? { f: state.foils } : {}), ...(state.usage && Object.keys(state.usage).length ? { u: state.usage } : {}),
+    ...(state.claimedSeries?.length ? { cs: state.claimedSeries } : {}), ...(state.purchases?.length ? { pu: state.purchases } : {}),
   });
   const bytes = new TextEncoder().encode(payload);
   const [mode, body] = canCompress() ? ["z", await pipeBytes(bytes, new CompressionStream("deflate-raw"))] : ["j", bytes];
@@ -205,7 +217,14 @@ export async function exportCode(state: CareerState) {
 const asNumber = (value: unknown, fallback = 0) => (typeof value === "number" && Number.isFinite(value) ? value : fallback);
 const asStrings = (value: unknown) => (Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === "string") : []);
 
-/** Read a Dojo Record code. Throws with a player-readable message when the code is damaged. */
+/** Shop receipts with a usable shape, once each by receipt id; anything else is dropped. */
+function asPurchases(value: unknown): Purchase[] {
+  if (!Array.isArray(value)) return [];
+  const valid = value.filter((entry): entry is Purchase => Boolean(entry) && typeof entry.id === "string" && typeof entry.item === "string" && typeof entry.kind === "string"
+    && Number.isInteger(entry.price) && entry.price >= 0 && Number.isInteger(entry.count) && entry.count > 0);
+  return [...new Map(valid.map((entry) => [entry.id, { id: entry.id, item: entry.item, kind: entry.kind, price: entry.price, count: entry.count, at: typeof entry.at === "string" ? entry.at : null }])).values()];
+}
+
 /** A career as stored on a device ({ checksum, data }); null when missing or damaged. */
 export function parseStoredRecord(text: string | null | undefined): CareerState | null {
   if (!text) return null;
@@ -216,6 +235,7 @@ export function parseStoredRecord(text: string | null | undefined): CareerState 
   } catch { return null; }
 }
 
+/** Read a Dojo Record code. Throws with a player-readable message when the code is damaged. */
 export async function parseCode(code: string): Promise<CareerState> {
   const [prefix, mode, body, checksum] = code.trim().replace(/\s+/g, "").split(".");
   if (prefix !== CODE_PREFIX || !body || !checksum || !["z", "j"].includes(mode)) throw new Error("That is not a Dojo Record code.");
@@ -233,6 +253,7 @@ export async function parseCode(code: string): Promise<CareerState> {
     schema: CAREER_SCHEMA, profileId: data.id, createdAt: data.c, packsRevision: data.r, rngSeed: data.s, packSerial: data.n,
     starterKits: data.k, opened: decodeCardSet((data.o ?? {}) as { bits?: Record<string, string>; loose?: string[] }), wallet: data.w,
     merit: data.m, claimedLevels: data.l, bonusRewards: data.b, streak: data.st, stats: data.x, foils: data.f, usage: data.u,
+    claimedSeries: data.cs, purchases: data.pu,
   });
 }
 
@@ -255,6 +276,8 @@ export function normalizeState(raw: Record<string, unknown>): CareerState {
     wallet: Object.fromEntries(Object.entries(wallet).map(([currency, amount]) => [currency, Math.max(0, Math.floor(asNumber(amount)))])),
     merit: Math.max(0, Math.floor(asNumber(raw.merit))),
     claimedLevels: Array.isArray(raw.claimedLevels) ? raw.claimedLevels.filter((level): level is number => Number.isInteger(level)) : [],
+    claimedSeries: [...new Set(asStrings(raw.claimedSeries))].sort(),
+    purchases: asPurchases(raw.purchases),
     bonusRewards: Math.max(0, Math.floor(asNumber(raw.bonusRewards))),
     streak: { current: Math.max(0, asNumber(streak.current)), best: Math.max(0, asNumber(streak.best)), lastWinDay: typeof streak.lastWinDay === "string" ? streak.lastWinDay : null },
     stats: { wins: Math.max(0, asNumber(stats.wins)), losses: Math.max(0, asNumber(stats.losses)), byMode: Object.fromEntries(Object.entries(byMode).map(([mode, entry]) => [mode, { wins: asNumber(entry?.wins), losses: asNumber(entry?.losses) }])) },
@@ -273,7 +296,11 @@ export function normalizeState(raw: Record<string, unknown>): CareerState {
  * shown and exportable but never written. "unavailable": this browser keeps no records (storage is
  * blocked), so the site falls back to Open Dojo. "everything": packs.json unlocks everything.
  */
-export type CareerSnapshot = { status: "career" | "read-only" | "unavailable" | "everything"; state: CareerState | null; restoredFromBackup: boolean };
+export type CareerSnapshot = {
+  status: "career" | "read-only" | "unavailable" | "everything"; state: CareerState | null; restoredFromBackup: boolean;
+  /** "import": the last change merged another copy of the career (a save file or code), not something played here. */
+  changedBy?: "import";
+};
 type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 type StoreOptions = { storage: () => StorageLike | null; now?: () => Date; random?: () => number };
 
@@ -346,13 +373,13 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
   }
 
   /** Apply a change to a working career, save it (write-ahead, before any animation) and tell subscribers. */
-  function update(change: (state: CareerState) => CareerState) {
+  function update(change: (state: CareerState) => CareerState, changedBy?: CareerSnapshot["changedBy"]) {
     const current = get();
     if (current.status !== "career" || !current.state) return current.state;
     const next = change(current.state);
     if (next === current.state) return next;
     writeRecord(next);
-    snapshot = { status: "career", state: next, restoredFromBackup: false };
+    snapshot = { status: "career", state: next, restoredFromBackup: false, ...(changedBy ? { changedBy } : {}) };
     notify();
     return next;
   }
@@ -477,17 +504,28 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       });
       return payroll;
     },
+    /** Buy one Supply Cabinet item (engine/shop.mjs): the receipt is saved before anything animates. */
+    buy(itemId: string, shop: { buy(state: CareerState, itemId: string, receipt: { id: string; at: string | null }): { state: CareerState; error: string | null } }) {
+      let error: string | null = get().status === "career" ? null : "no-career";
+      update((state) => {
+        const at = now().toISOString();
+        const bought = shop.buy(state, itemId, { id: `${at}:${itemId}:${Math.floor(random() * 2 ** 32).toString(16)}`, at });
+        error = bought.error;
+        return bought.error ? state : bought.state;
+      });
+      return { error };
+    },
     async exportCode() { const state = get().state; return state ? exportCode(state) : null; },
     /** Merge another copy of a career (a profile bundle) into this one: nothing is ever removed. */
     importState(imported: CareerState) {
       const before = get().state;
-      const merged = update((state) => economy.mergeCareers(state, imported));
+      const merged = update((state) => economy.mergeCareers(state, imported), "import");
       return { before, after: merged };
     },
     async importCode(code: string) {
       const imported = await parseCode(code);
       const before = get().state;
-      const merged = update((state) => economy.mergeCareers(state, imported));
+      const merged = update((state) => economy.mergeCareers(state, imported), "import");
       return { before, after: merged };
     },
   };

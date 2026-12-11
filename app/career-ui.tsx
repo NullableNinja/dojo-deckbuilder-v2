@@ -2,7 +2,6 @@
 // and what the next level pays. The header, Field Agent panel, Home, setup and the Collection page all
 // read it, so the progression feels like one system. Presentation only: the numbers come from the
 // career store (app/career.ts) and the level track in content/packs.json.
-import { preferLibraryPacks } from "./library-tabs";
 import { useMemo, type ReactNode } from "react";
 import { economy } from "./career";
 import { summarizeCareer, type CareerSummary } from "./career-summary";
@@ -47,10 +46,10 @@ export function CareerPanel({ summary, onGo }: { summary: CareerSummary; onGo: (
     <div className="user-menu-career-head"><b>Clearance Level {summary.level}</b><span>{summary.diploma}</span></div>
     <div className="career-bar" role="progressbar" aria-label="Merit toward the next level" aria-valuemin={0} aria-valuemax={summary.progress.span || 1} aria-valuenow={summary.progress.into}><i style={{ width: `${Math.round(summary.fraction * 100)}%` }} /></div>
     <p>{meritText(summary)}{next && <> · Level {next.level} pays {next.rewards.map((reward) => rewardLabel(reward)).slice(0, 2).join(", ")}{next.rewards.length > 2 ? "…" : ""}</>}</p>
-    <p className="user-menu-career-wallet"><b>{summary.tickets}</b> Booster {summary.tickets === 1 ? "Ticket" : "Tickets"} · {summary.stubs}/{summary.stubRate} stubs · {summary.owned}/{summary.total} cards</p>
+    <p className="user-menu-career-wallet"><b>{summary.tickets}</b> Booster {summary.tickets === 1 ? "Ticket" : "Tickets"} · {summary.stubs}/{summary.stubRate} stubs · {summary.owned}/{summary.total} cards · Collection {summary.collectionScore.toLocaleString()}</p>
     <div className="user-menu-career-actions">
       <button type="button" onClick={() => onGo("collection")}>Collection <span aria-hidden="true">→</span></button>
-      {summary.tickets > 0 && <button type="button" className="is-ticket" onClick={() => { preferLibraryPacks(); onGo("cards"); }}>{ticketActionLabel(careerStore.get().state, summary.tickets)} <span aria-hidden="true">→</span></button>}
+      {summary.tickets > 0 && <button type="button" className="is-ticket" onClick={() => onGo("collection")}>{ticketActionLabel(careerStore.get().state, summary.tickets)} <span aria-hidden="true">→</span></button>}
     </div>
   </section>;
 }
@@ -72,7 +71,7 @@ export function CareerBand({ summary, onGo }: { summary: CareerSummary; onGo: (p
         <ul className="career-band-next" aria-label="Coming up">{upcoming.map((entry) => <li key={entry.level}><b>Lv {entry.level}</b><span>{entry.rewards.slice(0, 3).map((reward) => rewardLabel(reward)).join(" · ")}</span></li>)}</ul>
       </div>
       <div className="career-band-actions">
-        {summary.tickets > 0 && <button type="button" className="button primary" onClick={() => { preferLibraryPacks(); onGo("cards"); }}>{ticketActionLabel(careerStore.get().state, summary.tickets)} →</button>}
+        {summary.tickets > 0 && <button type="button" className="button primary" onClick={() => onGo("collection")}>{ticketActionLabel(careerStore.get().state, summary.tickets)} →</button>}
         <button type="button" className={`button ${summary.tickets > 0 ? "ghost" : "primary"}`} onClick={() => onGo("collection")}>See the Collection →</button>
         {summary.tickets === 0 && <button type="button" className="button ghost" onClick={() => onGo("playtest")}>Earn Merit: play</button>}
       </div>

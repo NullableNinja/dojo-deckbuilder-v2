@@ -1,9 +1,10 @@
 # Collection, packs and the shop: the plan
 
-Status: plan for the owner and the lead, written Dec 11 after a browser audit of `origin/main` (Collection, Card
-Library, pack opening) on phones (390x844, 360x780, 430x932) and desktop (1366x900), light and dark, with a brand-new
-profile and a veteran one (Clearance Level 12, one series complete, 97 cards filed, 7 foils). Nothing in this document
-is built yet. Screenshots of the audit: the scratchpad folder `collection-shots/plan-audit/` of this session.
+Status: **built** (Dec 11) on branch `collection-packs`, from the plan written that morning after a browser audit of
+`origin/main` (Collection, Card Library, pack opening) on phones (390x844, 360x780, 430x932) and desktop (1366x900),
+light and dark, with a brand-new profile and a veteran one (Clearance Level 12, one series complete, 97 cards filed, 7
+foils). Section 12 says what was built, where, and what still waits on the owner or another team. Screenshots: the
+scratchpad folders `collection-shots/plan-audit/` (before) and `collection-shots/final-pages/`, `final-pack/` (after).
 
 **What this workstream owns:** the Collection screens, the pack opening, the filed/unfiled look in the Collection and
 the Card Library, set-completion rewards, the collection score and the shop.
@@ -441,3 +442,52 @@ veteran one:
 - A match after all this: cards on the mat look exactly as before (no stamp, no desaturation).
 - Before handoff: no accidental green, no theme drift between the two themes, no dead selectors left from the envelope
   and the Packs tab, search, navigation, modals and toasts unaffected.
+
+---
+
+## 12. As built (Dec 11)
+
+Everything in sections 3 to 8 is built as written, with these notes.
+
+**Where it lives**
+
+| Piece | Files |
+| --- | --- |
+| Rewards, reveal plan, collection score, `claimedSeries`, merge | `engine/collection.mjs` (`seriesRewards`, `claimSeries` inside `settle`, `revealPlan`, `collectionScore`, `mergePurchases`), `content/packs.json` (`completionRewards` per series, `boosterRules.reveal`, `collectionScore`, `secondPrinting.mirrorCompletionRewards`), `content/packs.schema.json`, `scripts/check-packs.mjs` |
+| The shop | `content/shop.json`, `engine/shop.mjs` (`shopProblems`, `createShop`: `balance`, `oddsLine`, `buyBlocker`, `buy`), `app/shop.ts`, `app/supply-cabinet.tsx` |
+| Career fields and transfer | `app/career.ts` (`claimedSeries`, `purchases`, transfer keys `cs`/`pu`, `careerStore.buy`, `changedBy: "import"`), `CAREER_SCHEMA` 2 |
+| Foil Sheet adapter | `app/foil-sheet-adapter.ts` (reads `wallet["foil-sheet"]`; the only file to change when the platform economy lands) |
+| Pack Counter and reveal | `app/pack-counter.tsx`, `app/paper-bag.tsx`, `app/pack-reveal.ts`, `app/pack-ceremony.tsx` (beats 0 to 6), `app/series-certificates.tsx` |
+| Celebration outside a pack | `app/series-celebration.ts` (device record, hold while a ceremony is open), `app/series-celebration-host.tsx` (mounted once in `app/companion-app.tsx`) |
+| Filed / unfiled | `app/collection.ts` (`look`), `app/ownership-mark.tsx`, `app/ownership-look.css`, `app/collection-filter.ts`, `app/ownership-filter-chips.tsx`, used by `app/card-library.tsx`, `app/second-printing-page.tsx`, `app/series-binder.tsx` |
+| Moved off the Library | `app/collection-desk.tsx` (Today's filing, Starter Kit banner), Open Dojo in `app/settings-page.tsx`; `app/library-tabs.ts` deleted |
+| Derived rewards | `app/series-progress.ts`, `app/workshop.ts` (series Gold Stars), `app/cosmetics.ts` + `content/cosmetics.json` (series and printing titles) |
+| Collection score | `app/career-summary.ts`, the Field Agent card (`app/career-ui.tsx`), the Collection heading |
+| Tests | `tests/collection-packs.test.mjs` (20 tests), plus updates in `tests/career.test.mjs`, `tests/packs-data.test.mjs` |
+
+**Notes and small calls made while building**
+
+- The shop's pack is sold only while a series is open to it (`nothing-to-open`), so a bought ticket can never turn
+  into Merit through the "everything owned" conversion.
+- When the Pack Counter has no ticket, its one button reads "Buy a pack · 300 Petty Cash" if the cabinet can sell
+  one, otherwise "Earn a ticket". Buying there files the receipt and opens the pack straight away.
+- A completed series offers a foil reprint at the counter as before (that is the existing foil rule); the platform
+  team's Foil Sheet economy replaces or keeps it.
+- The pack opening tells the page-wide celebration to wait while it is open and marks the completion it showed as
+  celebrated, so a completion never plays twice. An imported save (`changedBy: "import"`) records its completions
+  silently.
+- The booster foil chance is read from `boosterRules.foil.chance` (8% today); the platform team lowers it to about 2%
+  and the odds line follows the data. The dossier's "Preview the foil printing" button is still there for them to
+  remove.
+- The card stamp ladder's first rung is still named "Filed" (owner question 2 is open).
+
+**Browser checks run** (built site, `vite preview`, Playwright, veteran profile): the Collection, the binder page, the
+Supply Cabinet and both Library printings at 390, 360, 430 and 1366 in light and dark; the pack opening at every width
+in both themes, and with reduced motion at 390 in both themes. Results: no horizontal scroll, no control under 44 px
+on the Collection, the cabinet or the binder; the bag has focus when the dialog opens, Enter tears it and flips the
+cards in order, "Reveal all" works, confetti only on the pack that completes the series (none with reduced motion),
+Escape returns focus to "Open pack", and after a reload the Foil Sheets paid stay at the paid amount and nothing is
+celebrated again. A Foil Sheet bought in the cabinet left Merit (and so the level) unchanged. Two fixes came out of
+the checks: the "Something good" tag no longer widens its card on phones, and the binder's "Unfiled" tab stands above
+the card instead of covering its name.
+

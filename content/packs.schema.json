@@ -26,7 +26,21 @@
         "keyPrefix": { "type": "string", "minLength": 1 },
         "idSuffix": { "type": "string", "minLength": 1 },
         "nameSuffix": { "type": "string", "minLength": 1 },
-        "unlockLevelOffset": { "type": "integer", "minimum": 0 }
+        "unlockLevelOffset": { "type": "integer", "minimum": 0 },
+        "mirrorCompletionRewards": { "type": "array", "items": { "$ref": "#/$defs/reward" }, "description": "What finishing any Second Printing mirror series pays (its fighter came with the First Printing series)." }
+      }
+    },
+    "collectionScore": {
+      "type": "object",
+      "description": "The collection score (engine/collection.mjs collectionScore): points per owned card, foil, completed series, gilded series and fighter cleared for duty. A personal record, never a leaderboard.",
+      "required": ["card", "foil", "seriesComplete", "seriesGilded", "fighter"],
+      "additionalProperties": false,
+      "properties": {
+        "card": { "$ref": "#/$defs/nonNegativeInteger" },
+        "foil": { "$ref": "#/$defs/nonNegativeInteger" },
+        "seriesComplete": { "$ref": "#/$defs/nonNegativeInteger" },
+        "seriesGilded": { "$ref": "#/$defs/nonNegativeInteger" },
+        "fighter": { "$ref": "#/$defs/nonNegativeInteger" }
       }
     },
     "boosterRules": { "$ref": "#/$defs/boosterRules" },
@@ -143,6 +157,39 @@
           "properties": { "ticketConvertsToMerit": { "$ref": "#/$defs/nonNegativeInteger" } }
         },
         "randomness": { "enum": ["seeded-per-profile"] },
+        "reveal": {
+          "type": "object",
+          "description": "How an opened pack is revealed (engine/collection.mjs revealPlan): cards land face down; cards a teaser matches glow before they are flipped, at most maxTeased of them, in the teasers' order.",
+          "required": ["teasers", "maxTeased", "flipMs"],
+          "additionalProperties": false,
+          "properties": {
+            "teasers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["when", "glow", "stamp"],
+                "additionalProperties": false,
+                "properties": {
+                  "when": { "enum": ["foil", "completes-series", "first-of-subtype-in-collection"] },
+                  "glow": { "enum": ["prismatic", "brass"] },
+                  "stamp": { "type": "string", "minLength": 1 }
+                }
+              }
+            },
+            "maxTeased": { "$ref": "#/$defs/nonNegativeInteger" },
+            "flipMs": {
+              "type": "object",
+              "required": ["plain", "teased", "hold", "shimmer"],
+              "additionalProperties": false,
+              "properties": {
+                "plain": { "$ref": "#/$defs/nonNegativeInteger" },
+                "teased": { "$ref": "#/$defs/nonNegativeInteger" },
+                "hold": { "$ref": "#/$defs/nonNegativeInteger" },
+                "shimmer": { "$ref": "#/$defs/nonNegativeInteger" }
+              }
+            }
+          }
+        },
         "foil": {
           "type": "object",
           "description": "Foil printings: a booster card may arrive foil, and a completed series prints foil packs (one ticket a card) and takes foil orders for a chosen card. Tickets turn into Merit only once every booster card is also owned in foil.",
@@ -292,7 +339,7 @@
       "required": ["kind"],
       "additionalProperties": false,
       "properties": {
-        "kind": { "enum": ["booster-ticket", "unlock-booster", "starter-kit-choice", "unlock-character", "unlock-boss", "cosmetic", "title", "unlock-edition", "forge-slot", "gold-star"] },
+        "kind": { "enum": ["booster-ticket", "unlock-booster", "starter-kit-choice", "unlock-character", "unlock-boss", "cosmetic", "title", "unlock-edition", "forge-slot", "gold-star", "foil-sheet"] },
         "slot": { "$ref": "#/$defs/positiveInteger", "description": "forge-slot: the Forge Five slot this Clearance Level opens (app/forge-five.ts). Slot 1 opens at Level 1; a slot past content/card-forge.json market.maxCards adds nothing." },
         "edition": { "enum": ["first-printing", "second-printing"], "description": "unlock-edition: the printing a Clearance Level clears for play (app/edition-policy.ts enforces it once the Second Printing is playable)." },
         "count": { "$ref": "#/$defs/positiveInteger" },
@@ -364,7 +411,8 @@
         "tagline": { "type": "string" },
         "description": { "type": "string" },
         "themeBuildPaths": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
-        "completionReward": { "$ref": "#/$defs/reward", "description": "Boosters only: granted once the player owns every card in the series." },
+        "completionReward": { "$ref": "#/$defs/reward", "description": "Boosters only, older files: one reward granted once the player owns every card in the series. completionRewards replaces it." },
+        "completionRewards": { "type": "array", "items": { "$ref": "#/$defs/reward" }, "description": "Boosters only: what finishing the series pays. Fighters, Gold Stars and titles are derived from completion; wallet kinds (Foil Sheets) are paid once and recorded in the career's claimedSeries." },
         "cards": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/cardRef" } }
       }
     }

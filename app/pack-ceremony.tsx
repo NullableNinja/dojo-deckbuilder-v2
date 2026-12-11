@@ -1,23 +1,32 @@
-// Pack-opening ceremony: a sealed foil pack waits for you to tear it (tap, click or Enter); the strip flies off, light
-// bursts out of the opening, the cards fan out and flip in a cascade, and paper confetti falls once they have all
-// landed, with a stamp and extra (gold) confetti for a foil pull or a completed series. "Keep going" brings the next
-// sealed pack of the same series; "Done" closes. In the career the pack has already been saved (a ticket spent, the
-// cards filed) before the ceremony starts; in preview nothing is. A loan (the Care Package) is opened for one bout and
-// filed nowhere: it can be skipped, and its cards never say "New". Reduced motion: no tear, no confetti, cards at once.
-import { useEffect, useRef, useState, type ReactNode } from "react";
+// Pack opening with suspense (docs/collection-packs-plan.md, section 3). The beats: the paper bag arrives on the
+// counter; you tear it (tap, click, Enter); the cards are dealt face down; cards that hold something good glow before
+// they turn (the reveal plan, engine/collection.mjs revealPlan); you flip them one by one (tap a card, or Enter/Space
+// on the focused card, focus then moving to the next), a teased card holding its breath first and a foil shimmering as
+// it turns; then the summary. Only a pack that completes its series gets the stamp, the confetti and the certificates.
+//
+// In the career the pack is filed before the bag appears, so leaving early loses nothing. "Reveal all" turns every
+// remaining card at once. Reduced motion (the system, the site setting or the caller's `still`): no drop, tear, deal,
+// glow animation, shimmer or confetti; the bag is still a button, the cards arrive face down at once and flips are
+// instant. A loan (the Care Package) is opened for one bout and filed nowhere; the Card of the Day is one card.
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import type { RevealPlan, Teaser } from "./career";
 import type { UnlockSource } from "./collection";
+import type { SeriesCompletion } from "./pack-reveal";
 import { prefersReducedMotion } from "./paper-toast-context";
 import type { CardEntry } from "./search";
 import { playFoley } from "./paper-foley";
 import { PaperConfetti } from "./paper-confetti";
+import { PaperBag } from "./paper-bag";
+import { holdCelebrations, markCelebrated } from "./series-celebration";
+import { completionAnnouncement, SeriesCertificates } from "./series-certificates";
 import "./foil.css";
 import "./pack-ceremony.css";
 
 type PackCeremonyProps = {
   source: UnlockSource;
   cards: CardEntry[];
-  /** Changes for every pack so the tear and the cascade replay. */
+  /** Changes for every pack so the bag and the deal replay. */
   packNumber: number;
   remaining: number;
   /** "career": a real pack, already filed. "preview": a free pack, nothing saved. "loan": cards for one bout only. */
@@ -29,29 +38,43 @@ type PackCeremonyProps = {
   faceFor?: (card: CardEntry) => ReactNode | null;
   onKeepGoing: () => void;
   onDone: () => void;
-  /** One special card from the Card of the Day: no ticket, no "keep going". */
+  /** One special card from the Card of the Day: no ticket, no "open another". */
   daily?: boolean;
   /** Cards in this pack that arrived foil. */
   foils?: string[];
   /** A foil reprint of a completed series: every card shown is a new foil, not a new card. */
   reprint?: boolean;
-  /** The caller's own motion setting asks for stillness (a match's Combat motion): cards at once, as with reduced motion. */
+  /** The caller's own motion setting asks for stillness (a match's Combat motion). */
   still?: boolean;
+  /** The reveal order and teasers; without one, cards turn in the order given with no teasers. */
+  plan?: RevealPlan;
+  /** Set when this pack completed its series: the last beat shows the rewards, with confetti. */
+  completion?: SeriesCompletion | null;
+  /** "Iron Wall 30 / 42" for the summary line. */
+  progress?: { owned: number; total: number };
 };
 
-const FOCUSABLE = "button:not([disabled]), [href], [tabindex]:not([tabindex='-1'])";
-/** When the last card has flipped, for `count` cards (CSS: fan from .35s, flips .6s + .12s per card, .5s long). */
-const landedMs = (count: number) => 600 + Math.max(0, count - 1) * 120 + 500;
+type Phase = "sealed" | "dealt" | "summary";
+type Slot = { card: CardEntry; teaser: Teaser | null; foil: boolean };
 
-/** The ceremony's header line: what kind of pack this is and where its cards go. */
+const FOCUSABLE = "button:not([disabled]), [href], [tabindex]:not([tabindex='-1'])";
+const DEFAULT_MS = { plain: 450, teased: 700, hold: 250, shimmer: 900 };
+
+/** The cards in reveal order, each with its teaser (if the plan teases it) and whether it is foil. */
+function slotsFor(cards: CardEntry[], plan: RevealPlan | undefined, foils: string[]): Slot[] {
+  const byKey = new Map(cards.map((card) => [card.catalogId, card]));
+  const ordered = plan ? plan.order.flatMap((entry) => byKey.has(entry.key) ? [{ card: byKey.get(entry.key)!, teaser: entry.teaser }] : []) : cards.map((card) => ({ card, teaser: null }));
+  return ordered.map((slot) => ({ ...slot, foil: foils.includes(slot.card.catalogId) }));
+}
+
 function eyebrowFor({ mode, daily, reprint, packNumber }: Pick<PackCeremonyProps, "mode" | "daily" | "reprint" | "packNumber">) {
   if (daily) return "Card of the day · filed to your collection";
   if (mode === "loan") return "For this bout only · not filed to your collection";
   if (reprint) return `Foil reprint ${packNumber} · filed to your collection`;
-  return mode === "career" ? `Pack ${packNumber} · filed to your collection` : `Preview only · pack ${packNumber}`;
+  return mode === "career" ? `Pack ${packNumber} · already filed` : `Preview only · pack ${packNumber}`;
 }
 
-export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], reprint = false, still = false }: PackCeremonyProps) {
+export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], reprint = false, still = false, plan, completion = null, progress }: PackCeremonyProps) {
   const career = mode === "career";
   const loan = mode === "loan";
   const canKeepGoing = !daily && !loan && remaining > 0 && (!career || tickets > 0);
@@ -59,11 +82,21 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
   const onDoneRef = useRef(onDone);
   onDoneRef.current = onDone;
   const reduced = still || prefersReducedMotion();
-  // Each pack arrives sealed (unless motion is reduced): tearing it is yours to do.
-  const [opened, setOpened] = useState(reduced);
-  const foilCount = cards.filter((card) => foils.includes(card.catalogId)).length;
-  const completed = !daily && !loan && remaining === 0;
-  const bigMoment = foilCount > 0 || completed;
+  const ms = { ...DEFAULT_MS, ...plan?.flipMs };
+  const slots = slotsFor(cards, plan, foils);
+  const [phase, setPhase] = useState<Phase>("sealed");
+  const [flipped, setFlipped] = useState<ReadonlySet<number>>(() => new Set());
+  const [turning, setTurning] = useState<number | null>(null);
+  const [spotlight, setSpotlight] = useState<number | null>(null);
+  const timers = useRef<number[]>([]);
+  const faceDown = slots.map((_, index) => index).filter((index) => !flipped.has(index));
+
+  // The pack opening owns a completion it shows: the page-wide celebration waits, and never repeats it.
+  useLayoutEffect(() => {
+    const release = holdCelebrations();
+    if (completion) markCelebrated([completion.seriesId]);
+    return release;
+  }, [completion]);
 
   // Modal behaviour: scroll lock, Escape, focus trap, and focus back where the ceremony was started.
   useEffect(() => {
@@ -81,80 +114,137 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     };
     window.addEventListener("keydown", onKeyDown);
+    const pending = timers.current;
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = overflow;
+      pending.forEach((timer) => window.clearTimeout(timer));
       if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
   }, []);
 
-  // Each new pack arrives sealed with focus on the pack, so Enter tears it and Enter again spends the next ticket.
+  // Each new pack arrives sealed, with focus on the bag so Enter tears it.
   useEffect(() => {
-    setOpened(reduced);
-    const target = reduced ? ".pack-ceremony-actions .button" : ".pack-sealed";
-    window.requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>(target)?.focus({ preventScroll: true }));
+    setPhase("sealed"); setFlipped(new Set()); setTurning(null); setSpotlight(null);
+    focusSoon(".pack-bag-button");
   }, [packNumber]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  function later(delay: number, run: () => void) {
+    if (reduced || delay <= 0) { run(); return; }
+    timers.current.push(window.setTimeout(run, delay));
+  }
+  function focusSoon(selector: string) {
+    window.requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true }));
+  }
+
   const tear = () => {
-    if (opened) return;
-    setOpened(true);
-    // Paper Foley: the wrapper rips, the cards fan out and flip one after another, then a chime (a fanfare for a big pull).
+    if (phase !== "sealed") return;
     playFoley("rip", 1.2);
-    cards.forEach((_, index) => playFoley("card", 1, 260 + index * 110));
-    playFoley(bigMoment ? "fanfare" : "chime", 0.8, landedMs(cards.length) - 100);
-    window.requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>(".pack-ceremony-actions .button")?.focus({ preventScroll: true }));
+    if (!reduced) slots.forEach((_, index) => playFoley("slide", 0.6, 500 + index * 140));
+    setPhase("dealt");
+    focusSoon(".pack-card-button");
   };
 
+  const finish = (nextFlipped: ReadonlySet<number>) => {
+    if (nextFlipped.size < slots.length) return;
+    later(450, () => {
+      setPhase("summary");
+      if (completion) playFoley("fanfare", 1, reduced ? 0 : 300);
+      focusSoon(".pack-ceremony-actions .button.primary");
+    });
+  };
+
+  const flip = (index: number) => {
+    if (flipped.has(index) || turning !== null) return;
+    const slot = slots[index];
+    setTurning(index);
+    later(slot.teaser ? ms.hold : 0, () => {
+      playFoley(slot.foil ? "chime" : "card", slot.teaser ? 1 : 0.8);
+      const next = new Set(flipped).add(index);
+      setFlipped(next);
+      setSpotlight(index);
+      later(slot.teaser ? ms.teased : ms.plain, () => {
+        setTurning(null);
+        const nextDown = slots.findIndex((_, other) => !next.has(other));
+        if (nextDown >= 0) focusSoon(`.pack-card-button[data-index="${nextDown}"]`);
+        finish(next);
+      });
+    });
+  };
+
+  const revealAll = () => {
+    timers.current.forEach((timer) => window.clearTimeout(timer));
+    const all = new Set(slots.map((_, index) => index));
+    setTurning(null); setFlipped(all); setSpotlight(slots.length - 1);
+    playFoley("shuffle", 0.8);
+    finish(all);
+  };
+
+  const shown = spotlight !== null ? slots[spotlight] : null;
+  const face = (card: CardEntry) => faceFor?.(card) ? <span className="pack-card-front pack-card-face">{faceFor(card)}</span> : <img className="pack-card-front" src={imageUrlFor(card)} alt="" decoding="async" />;
+  const cardLabel = (slot: Slot, index: number) => flipped.has(index)
+    ? `${slot.card.name}.${career && !reprint && !daily ? " New." : ""}${slot.foil ? " Foil." : ""} Show it large.`
+    : `Card ${index + 1} of ${slots.length}, face down${slot.teaser ? ", something good" : ""}. Flip it.`;
+  const summaryLine = loan ? "Shuffled into your deck for this bout. Gone when it ends."
+    : daily ? "Yours to keep. It is in your collection now."
+      : reprint ? (remaining ? `${remaining} still to find in foil` : `${source.name} is gilded: every card in foil`)
+        : `${slots.length} filed${progress ? ` · ${source.name} ${progress.owned} / ${progress.total}` : ""}`;
+  const turned = slots.filter((_, index) => flipped.has(index)).map((slot) => `${slot.card.name}${slot.foil ? " (foil)" : ""}`);
+  const announcement = phase === "sealed" ? `${source.name}: a sealed pack. Tear it open to deal the cards face down.`
+    : phase === "dealt" ? (turned.length ? `${turned.join(", ")}.` : `${slots.length} cards face down.${slots.some((slot) => slot.teaser) ? " Something good is in there." : ""}`)
+      : `${summaryLine}.${completion ? ` ${completionAnnouncement(completion.seriesName, completion.rewards)}` : ""}`;
+  const footNote = phase === "summary" ? summaryLine : phase === "dealt" ? `${faceDown.length} face down · tap a card or press Enter` : career && !daily && !reprint ? "Already filed: leaving early loses nothing" : "";
+
   return createPortal(<div className="pack-ceremony-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onDone()}>
-    <div ref={dialogRef} className={`pack-ceremony${daily ? " pack-ceremony--daily" : ""}${still ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-labelledby="pack-ceremony-title" aria-describedby="pack-ceremony-reveal">
+    <div ref={dialogRef} className={`pack-ceremony is-${phase}${daily ? " pack-ceremony--daily" : ""}${reduced ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-labelledby="pack-ceremony-title" aria-describedby="pack-ceremony-reveal">
       <header className="pack-ceremony-head">
         <span className="eyebrow">{eyebrowFor({ mode, daily, reprint, packNumber })}</span>
         <h2 id="pack-ceremony-title">{source.name}</h2>
-        <p>{source.tagline}</p>
+        {phase === "sealed" && <p>{source.tagline}</p>}
       </header>
-      <div className={`pack-ceremony-stage${opened ? " is-open" : " is-sealed"}`} key={`${packNumber}-${opened}`}>
-        {!opened && <button type="button" className="pack-sealed" onClick={tear} aria-label={`Tear open ${source.name}`}>
-          <span className="pack-foil" aria-hidden="true">
-            <span className="pack-foil-crimp pack-foil-crimp--top" />
-            <span className="pack-foil-holo" />
-            <span className="pack-foil-shine" />
-            <span className="pack-foil-brand">Paper-Fu · Department issue</span>
-            <b className="pack-foil-name">{source.name}</b>
-            <small className="pack-foil-count">{daily ? "Today's special issue" : `${cards.length} cards inside`}</small>
-            <span className="pack-foil-seal">Sealed</span>
-            <span className="pack-foil-crimp pack-foil-crimp--bottom" />
-          </span>
+      <div className="pack-ceremony-stage" key={packNumber}>
+        {phase === "sealed" && <button type="button" className="pack-bag-button" onClick={tear} aria-label={`Tear open ${source.name}`}>
+          <PaperBag name={source.name} note={daily ? "Today's special issue" : `${slots.length} ${slots.length === 1 ? "card" : "cards"} inside`} size="lg" />
           <span className="pack-sealed-hint">Tap to tear it open</span>
         </button>}
-        {opened && !reduced && <>
-          <div className="pack-burst" aria-hidden="true" />
-          <div className="pack-wrapper" aria-hidden="true">
-            <span className="pack-wrapper-top" />
-            <span className="pack-wrapper-body"><b>{source.name}</b></span>
-          </div>
+        {phase !== "sealed" && <>
+          {!reduced && <div className="pack-burst" aria-hidden="true" />}
+          {phase === "summary" && completion && <div className="pack-completion"><SeriesCertificates seriesName={completion.seriesName} rewards={completion.rewards} /></div>}
+          {shown && phase === "dealt" && <div className={`pack-spotlight${shown.foil ? " is-foil" : ""}`} aria-hidden="true" key={spotlight}>
+            <span className="pack-spotlight-card">{face(shown.card)}{shown.foil && <span className="foil-sheen pack-card-foil" />}</span>
+            {shown.teaser && <span className={`pack-teaser-stamp is-${shown.teaser.glow}`}>{shown.teaser.stamp}</span>}
+          </div>}
+          <ol className="pack-row" style={{ ["--count" as string]: slots.length }}>
+            {slots.map((slot, index) => {
+              const up = flipped.has(index);
+              const classes = ["pack-card", up ? "is-up" : "is-down", turning === index ? "is-turning" : "", slot.teaser && !up ? `is-teased glow-${slot.teaser.glow}` : "", slot.foil && up ? "is-foil" : "", spotlight === index ? "is-spotlit" : ""].filter(Boolean).join(" ");
+              return <li key={slot.card.catalogId} className={classes} style={{ ["--i" as string]: index }}>
+                <button type="button" className="pack-card-button" data-index={index} aria-label={cardLabel(slot, index)} onClick={() => (up ? setSpotlight(index) : flip(index))}>
+                  <span className="pack-card-inner">
+                    <span className="pack-card-back" aria-hidden="true"><b>Paper-Fu</b><small>Department issue</small></span>
+                    {up && face(slot.card)}
+                    {up && slot.foil && <span className="foil-sheen pack-card-foil" aria-hidden="true" />}
+                  </span>
+                </button>
+                {slot.teaser && !up && <span className="pack-card-tag" aria-hidden="true">Something good</span>}
+                {up && career && !reprint && !daily && <span className="pack-card-new" aria-hidden="true">New</span>}
+                {up && slot.foil && <span className="foil-badge pack-card-foil-badge" aria-hidden="true">Foil</span>}
+              </li>;
+            })}
+          </ol>
         </>}
-        {opened && bigMoment && <span className={`pack-celebrate-stamp${foilCount ? " is-foil" : ""}`} style={{ ["--wait" as string]: `${landedMs(cards.length) / 1000}s` }} aria-hidden="true">{completed ? (reprint ? "Series gilded!" : "Series complete!") : foilCount > 1 ? `${foilCount} foils!` : "Foil pull!"}</span>}
-        {opened && <ol className="pack-fan" style={{ ["--count" as string]: cards.length }}>
-          {cards.map((card, index) => <li key={card.id} className={`pack-card${foils.includes(card.catalogId) ? " is-foil" : ""}`} style={{ ["--i" as string]: index, ["--offset" as string]: index - (cards.length - 1) / 2 }}>
-            <span className="pack-card-inner">
-              <span className="pack-card-back" aria-hidden="true"><b>Paper-Fu</b><small>Department issue</small></span>
-              {faceFor?.(card) ? <span className="pack-card-front pack-card-face">{faceFor(card)}</span> : <img className="pack-card-front" src={imageUrlFor(card)} alt="" decoding="async" />}
-              {foils.includes(card.catalogId) && <span className="foil-sheen pack-card-foil" aria-hidden="true" />}
-            </span>
-            <span className="pack-card-name">{card.name}</span>
-            {career && !reprint && <span className="pack-card-new" aria-hidden="true">New</span>}
-            {foils.includes(card.catalogId) && <span className="foil-badge pack-card-foil-badge" aria-hidden="true">Foil</span>}
-          </li>)}
-        </ol>}
       </div>
-      <p className="sr-only" id="pack-ceremony-reveal" aria-live="polite">{opened ? `Revealed${career ? " and added to your collection" : ""}: ${cards.map((card) => `${card.name}${foils.includes(card.catalogId) ? " (foil)" : ""}`).join(", ")}.${completed ? ` ${source.name} is ${reprint ? "gilded" : "complete"}.` : ""}` : `${source.name}: a sealed pack. Tear it open to see the cards.`}</p>
+      <p className="sr-only" id="pack-ceremony-reveal" aria-live="polite">{announcement}</p>
       <footer className="pack-ceremony-actions">
-        <span>{loan ? "Shuffled into your deck for this bout. Gone when it ends." : daily ? "Yours to keep. It is in your collection now." : reprint ? (remaining ? `${remaining} still to find in foil` : `${source.name} is gilded: every card in foil`) : remaining ? `${remaining} still sealed in ${source.name}` : `${source.name} is complete`}{career && !daily && <> · <b className="pack-ceremony-tickets">{tickets} {tickets === 1 ? "ticket" : "tickets"} left</b></>}</span>
+        <span>{footNote}{career && !daily && phase === "summary" && <> · <b className="pack-ceremony-tickets">{tickets} {tickets === 1 ? "ticket" : "tickets"} left</b></>}</span>
         <div>
-          {opened && canKeepGoing && <button type="button" className="button primary" onClick={onKeepGoing}>{career ? "Spend a ticket" : "Keep going"} <span aria-hidden="true">→</span></button>}
-          <button type="button" className={`button ${opened && canKeepGoing ? "ghost" : opened ? "primary" : "ghost"}`} onClick={onDone}>{opened ? (loan ? "To the mat" : "Done") : (loan ? "Skip" : "Later")}</button>
+          {phase === "dealt" && faceDown.length > 0 && <button type="button" className="button ghost" onClick={revealAll}>Reveal all</button>}
+          {phase === "summary" && canKeepGoing && <button type="button" className="button primary" onClick={onKeepGoing}>Open another pack <span aria-hidden="true">→</span></button>}
+          {phase === "summary" && <button type="button" className={`button ${canKeepGoing ? "ghost" : "primary"}`} onClick={onDone}>{loan ? "To the mat" : "Done"}</button>}
+          {phase !== "summary" && <button type="button" className="button ghost" onClick={onDone}>{loan ? "Skip" : "Later"}</button>}
         </div>
       </footer>
     </div>
-    {opened && !reduced && <PaperConfetti key={packNumber} seed={packNumber + cards.length} count={bigMoment ? 110 : 60} delay={landedMs(cards.length) - 250} gold={bigMoment} />}
+    {phase === "summary" && completion && !reduced && <PaperConfetti key={packNumber} seed={packNumber + slots.length} count={110} delay={150} gold />}
   </div>, document.body);
 }
