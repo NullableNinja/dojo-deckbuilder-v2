@@ -1,0 +1,316 @@
+/* Story Mode v2 phone screens (app/saga-*.tsx). Paper-Fu tokens only, light and dark designed together: the board is a
+   paper sheet with ink paths, the run strip and the dock are the ink panel in both themes, ember is the one primary
+   action, brass marks what is lit, certified or a story stop; green never appears (it is the mat's guard colour).
+   Every control is 44 px or more. Every animation has a still twin (.is-still and prefers-reduced-motion).
+   Unlayered and prefixed .saga-, like the mat's own stylesheets. */
+
+.saga-screen, .saga-sheet, .saga-stage, .saga-arcs {
+  --saga-on-ink: #fffaf0;
+  --saga-gutter: 12px;
+  --saga-space: 44px;
+  --saga-dot: 36px;
+}
+
+/* ---------- The screen: strip / board / dock, one phone screen ---------- */
+.saga-screen {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; min-height: 0; overflow: hidden;
+  color: var(--pf-ink); background: var(--pf-canvas); font-family: var(--pf-sans);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+.saga-screen.is-receipt { display: block; overflow-y: auto; padding: calc(env(safe-area-inset-top) + 16px) var(--saga-gutter) calc(env(safe-area-inset-bottom) + 16px); }
+:where(.saga-screen, .saga-sheet, .saga-stage, .saga-arcs) :where(button) { font: inherit; color: inherit; cursor: pointer; }
+:is(.saga-screen, .saga-sheet, .saga-stage, .saga-arcs) :is(button, input, [tabindex]):focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+:is(.saga-screen, .saga-sheet, .saga-stage, .saga-arcs) button:disabled { cursor: default; opacity: .55; }
+.saga-eyebrow { display: block; color: var(--pf-muted); font: 800 11px/1.3 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; }
+
+/* ---------- Run strip ---------- */
+.saga-strip { display: grid; gap: 4px; padding: 6px var(--saga-gutter) 8px; color: var(--saga-on-ink); background: var(--pf-ink-panel); border-bottom: 3px solid var(--pf-action); }
+.saga-strip-top { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.saga-strip-title { display: flex; flex: 1 1 auto; align-items: baseline; gap: 8px; min-width: 0; margin: 0; }
+.saga-strip-title b { overflow: hidden; font: 400 18px/1.1 var(--pf-display); white-space: nowrap; text-overflow: ellipsis; }
+.saga-strip-title span { flex: none; color: var(--pf-brass-on-ink); font: 800 12px/1 var(--pf-mono); }
+.saga-icon-button { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: var(--pf-radius-small); }
+.saga-icon-button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.saga-loan { display: inline-block; padding: 2px 6px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border-radius: 2px; font: 800 10px/1.3 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-2deg); }
+.saga-strip-facts { display: grid; grid-template-columns: 1.15fr 1.6fr repeat(3, 1fr); gap: 4px; margin: 0; }
+.saga-strip-facts > div { position: relative; display: grid; gap: 1px; padding: 3px 6px 4px; overflow: hidden; background: color-mix(in srgb, var(--saga-on-ink) 9%, transparent); border-radius: var(--pf-radius-small); }
+.saga-strip-facts > div::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; width: calc(var(--share, 0) * 100%); }
+.saga-strip-facts .is-hp::after { background: var(--pf-health-high); }
+.saga-strip-facts .is-level::after { background: var(--pf-brass-on-ink); }
+.saga-strip-facts dt { color: color-mix(in srgb, var(--saga-on-ink) 70%, transparent); font: 800 9px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
+.saga-strip-facts dd { margin: 0; overflow: hidden; font: 900 15px/1.1 var(--pf-mono); white-space: nowrap; text-overflow: ellipsis; }
+.saga-strip-facts dd small { font-size: 10px; font-weight: 700; opacity: .8; }
+.saga-goal { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0; font-size: 12px; line-height: 1.35; }
+.saga-goal b { margin-right: 4px; color: var(--pf-brass-on-ink); font: 800 10px/1 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
+.saga-goal .is-done { text-decoration: line-through; text-decoration-thickness: 2px; }
+.saga-goal.is-open span:last-child { color: var(--pf-brass-on-ink); font-weight: 800; }
+.saga-slips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+.saga-slip { padding: 2px 7px; color: var(--pf-manila-ink); background: var(--pf-manila); border-radius: 2px; font: 700 11px/1.3 var(--pf-sans); transform: rotate(-1deg); }
+.saga-slip.is-curse { color: var(--saga-on-ink); background: var(--pf-danger); }
+
+/* ---------- The board ---------- */
+.saga-board-wrap { position: relative; min-height: 0; padding: 10px var(--saga-gutter); }
+.saga-board {
+  position: absolute; inset: 10px var(--saga-gutter);
+  background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small);
+  box-shadow: var(--pf-stack-sheets);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+/* The playfield sits inside a margin of half a space, so edge spaces stay whole. */
+.saga-board-ink, .saga-spaces { position: absolute; inset: calc(var(--saga-space) / 2 + 4px); }
+.saga-board-ink { width: calc(100% - var(--saga-space) - 8px); height: calc(100% - var(--saga-space) - 8px); overflow: visible; }
+.saga-board-ink line { stroke: var(--pf-line-strong); stroke-width: 3; stroke-dasharray: 2 6; stroke-linecap: round; }
+.saga-board-ink line.is-walked { stroke: var(--pf-ink); stroke-dasharray: none; }
+.saga-spaces { margin: 0; padding: 0; list-style: none; }
+.saga-space { position: absolute; left: var(--x); top: var(--y); width: var(--saga-space); height: var(--saga-space); translate: -50% -50%; }
+.saga-space button {
+  position: relative; display: grid; place-items: center; width: var(--saga-space); height: var(--saga-space); padding: 0;
+  background: none; border: 0; border-radius: 50%;
+}
+.saga-space button::before {
+  content: ""; position: absolute; inset: calc((var(--saga-space) - var(--saga-dot)) / 2);
+  background: var(--pf-surface-raised); border: 2px solid var(--space-ink, var(--pf-ink)); border-radius: 50%;
+  box-shadow: 1px 2px 0 var(--pf-line-strong);
+}
+.saga-glyph { position: relative; width: 20px; height: 20px; fill: none; stroke: var(--space-ink, var(--pf-ink)); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.saga-space:is(.is-bout, .is-elite, .is-boss-gate) { --space-ink: var(--pf-action-text); }
+.saga-space.is-boss-gate button::before { border-width: 3px; border-radius: 6px; }
+.saga-space.is-elite button::before { border-style: double; border-width: 4px; }
+.saga-space.is-event { --space-ink: var(--pf-violet); }
+.saga-space:is(.is-shop, .is-treasure, .is-story) { --space-ink: var(--pf-brass-text); }
+.saga-space.is-story button::before { border-radius: 5px; transform: rotate(45deg) scale(.86); }
+.saga-space.is-hazard { --space-ink: var(--pf-danger); }
+.saga-space.is-start button::before { background: var(--pf-ink-panel); }
+.saga-space.is-start .saga-glyph { stroke: var(--saga-on-ink); }
+.saga-space.is-objective button::after { content: ""; position: absolute; inset: 0; border: 2px dotted var(--pf-brass-text); border-radius: 50%; }
+/* The board is the record: a pencil tick on spaces passed, an ink stamp on spaces landed. */
+.saga-tick { position: absolute; right: 2px; bottom: 4px; width: 9px; height: 5px; border: solid var(--pf-muted); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.saga-stamp { position: absolute; top: 1px; right: 1px; width: 12px; height: 12px; background: var(--pf-ink); border: 2px solid var(--pf-surface-raised); border-radius: 50%; }
+.saga-space.mark-ahead button::before { box-shadow: none; }
+/* The two landing spaces of a throw, lit before you keep a die; the one under focus brighter. */
+.saga-space.is-lit button::before { background: var(--pf-brass-soft); border-color: var(--pf-brass-text); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pf-brass) 45%, transparent); }
+.saga-space.is-lit-focus button::before { box-shadow: 0 0 0 5px var(--pf-action), 0 0 0 8px color-mix(in srgb, var(--pf-action) 30%, transparent); }
+.saga-light-die { position: absolute; top: -12px; left: 50%; translate: -50% 0; z-index: 2; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border: 2px solid var(--pf-ink); border-radius: 5px; font: 900 13px/1 var(--pf-mono); pointer-events: none; }
+.saga-space.is-lit { z-index: 2; }
+/* The peg: the protagonist's token, hopping space by space. */
+.saga-peg { position: absolute; z-index: 3; inset: calc(var(--saga-space) / 2 + 4px); pointer-events: none; }
+.saga-peg > * {
+  position: absolute; left: var(--x); top: var(--y); width: 34px; height: 34px; translate: -50% -88%;
+  background: var(--pf-ink-panel); border: 3px solid var(--pf-action); border-radius: 50% 50% 50% 4px; rotate: -45deg;
+  box-shadow: 2px 4px 0 var(--pf-object-shadow);
+  transition: left var(--hop) cubic-bezier(.3, .7, .4, 1), top var(--hop) cubic-bezier(.3, .7, .4, 1);
+  object-fit: cover; object-position: 50% 15%; overflow: hidden;
+}
+.saga-peg > img { rotate: 0deg; border-radius: 50%; }
+.saga-ticker { position: absolute; left: calc(var(--saga-gutter) + 10px); right: calc(var(--saga-gutter) + 10px); bottom: 18px; z-index: 4; margin: 0; padding: 6px 10px; color: var(--saga-on-ink); background: color-mix(in srgb, var(--pf-ink-panel) 92%, transparent); border-radius: var(--pf-radius-small); font: 700 12px/1.3 var(--pf-sans); text-align: center; }
+
+/* ---------- The dock: dice in the thumb zone ---------- */
+.saga-dock { display: grid; gap: 8px; padding: 10px var(--saga-gutter) calc(10px + env(safe-area-inset-bottom)); color: var(--saga-on-ink); background: var(--pf-ink-panel); border-top: 3px solid var(--pf-action); }
+.saga-dock-wait { min-height: 52px; display: grid; place-items: center; margin: 0; color: color-mix(in srgb, var(--saga-on-ink) 80%, transparent); font: 800 13px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
+.saga-dice { display: grid; gap: 8px; }
+.saga-dice-hint { margin: 0; color: color-mix(in srgb, var(--saga-on-ink) 80%, transparent); font-size: 12px; }
+.saga-dice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.saga-roll, .saga-primary {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 54px; padding: 0 16px;
+  color: var(--pf-on-action) !important; background: var(--pf-action); border: 2px solid var(--pf-action); border-radius: var(--pf-radius-small);
+  box-shadow: 3px 4px 0 var(--pf-action-deep); font: 400 22px/1 var(--pf-display) !important; letter-spacing: .03em; text-transform: uppercase;
+}
+.saga-primary { min-height: 50px; font-size: 19px !important; }
+.saga-roll:active, .saga-primary:active { translate: 1px 2px; box-shadow: 1px 2px 0 var(--pf-action-deep); }
+.saga-ghost {
+  min-height: 44px; padding: 0 14px; color: inherit; background: transparent; border: 1.5px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: var(--pf-radius-small); font: 800 13px/1.1 var(--pf-label) !important; letter-spacing: .06em; text-transform: uppercase;
+}
+.saga-check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13px; font-weight: 700; }
+.saga-check input { width: 22px; height: 22px; accent-color: var(--pf-action); }
+.saga-tray { display: flex; flex-wrap: wrap; gap: 6px; }
+.saga-tray button { min-height: 44px; padding: 0 10px; color: inherit; background: transparent; border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: var(--pf-radius-small); font: 700 12px/1.1 var(--pf-sans); }
+.saga-tray button[aria-checked="true"] { color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border-color: var(--pf-brass-on-ink); }
+.saga-keeps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.saga-keep { display: grid; gap: 6px; }
+.saga-keep-main {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; min-height: 64px; padding: 8px; text-align: left;
+  color: var(--pf-ink); background: var(--pf-surface-raised); border: 2px solid var(--pf-brass-on-ink); border-radius: var(--pf-radius-small);
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--pf-brass) 70%, #000);
+}
+.saga-keep-main:hover, .saga-keep-main:focus-visible { border-color: var(--pf-action); }
+.saga-keep-to { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 4px; min-width: 0; }
+.saga-keep-to small { color: var(--pf-muted); font-size: 14px; }
+.saga-keep-to .saga-glyph { width: 18px; height: 18px; stroke: var(--pf-ink); }
+.saga-keep-to b { overflow: hidden; font: 800 14px/1.15 var(--pf-label); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+.saga-keep-to em { grid-column: 1 / -1; color: var(--pf-action-text); font: 700 11px/1.2 var(--pf-sans); font-style: normal; }
+.saga-nudges { display: flex; gap: 6px; }
+.saga-nudges button { flex: 1; min-height: 44px; color: var(--saga-on-ink); background: transparent; border: 1.5px dashed color-mix(in srgb, var(--pf-brass-on-ink) 75%, transparent); border-radius: var(--pf-radius-small); font: 900 14px/1 var(--pf-mono); }
+/* A die: paper, ink pips as a number; it tumbles for a moment, and under reduced motion shows its face at once. */
+.saga-die { display: grid; flex: none; place-items: center; width: 44px; height: 44px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 2px solid var(--pf-ink); border-radius: 8px; box-shadow: 2px 3px 0 var(--pf-line-strong); }
+.saga-die i { font: 400 26px/1 var(--pf-display); font-style: normal; }
+.saga-die small { padding: 0 2px; font: 800 9px/1.1 var(--pf-label); text-align: center; text-transform: uppercase; }
+.saga-die.is-idle { width: 36px; height: 36px; background: var(--pf-surface-raised); }
+.saga-die.is-idle i { font-size: 24px; }
+.saga-die.is-tumbling { animation: saga-tumble .26s cubic-bezier(.3, .7, .4, 1) infinite; }
+
+/* ---------- Bottom sheets ---------- */
+.saga-sheet { width: 100%; max-width: 560px; max-height: 80dvh; margin: auto auto 0; padding: 0; color: var(--pf-ink); background: transparent; border: 0; overflow: visible; }
+.saga-sheet::backdrop { background: color-mix(in srgb, var(--pf-scrim) 70%, transparent); }
+.saga-sheet[data-fallback] { position: fixed; inset: auto 0 0; z-index: 90; }
+.saga-sheet-paper {
+  display: grid; gap: 12px; max-height: 80dvh; overflow-y: auto; overscroll-behavior: contain;
+  padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+  background: var(--pf-surface-raised); border-top: 4px solid var(--pf-action); border-radius: 14px 14px 0 0; box-shadow: var(--pf-shadow-lifted);
+  animation: saga-sheet-in .2s cubic-bezier(.2, .9, .3, 1.05) both;
+}
+.saga-sheet.tone-certify .saga-sheet-paper { border-top-color: var(--pf-brass); }
+.saga-sheet.tone-bout .saga-sheet-paper { border-top-color: var(--pf-ink-panel); }
+.saga-sheet-head h2 { margin: 2px 0 0; font: 400 24px/1.1 var(--pf-display); }
+.saga-sheet-head h2 small { color: var(--pf-muted); font-size: .7em; }
+.saga-voice { margin: 0; color: var(--pf-ink-soft); font-size: 15px; line-height: 1.45; }
+.saga-voice.is-memo, .saga-voice.is-minutes, .saga-voice.is-bulletin { padding: 8px 10px; font-family: var(--pf-mono); font-size: 13px; background: var(--pf-surface); border-left: 3px solid var(--pf-line-strong); }
+.saga-voice.is-sticky_note { padding: 10px; color: var(--pf-manila-ink); background: var(--pf-manila); transform: rotate(-.6deg); }
+.saga-voice.is-night_book { font-style: italic; }
+.saga-options { display: grid; gap: 8px; }
+.saga-option {
+  display: grid; gap: 4px; min-height: 56px; padding: 10px 12px; text-align: left;
+  color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: 2px 3px 0 var(--pf-line);
+}
+.saga-option b { font: 400 18px/1.15 var(--pf-display); }
+.saga-option.is-way { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 10px; }
+.saga-option.is-way .saga-option-text { grid-column: 2; }
+.saga-option.is-quiet b { color: var(--pf-ink-soft); }
+.saga-option-text { color: var(--pf-ink-soft); font-size: 13px; line-height: 1.35; }
+.saga-option-terms { display: flex; flex-wrap: wrap; gap: 4px; }
+.saga-option-terms i { padding: 2px 6px; color: var(--pf-ink-soft); background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: 2px; font: 800 11px/1.3 var(--pf-mono); font-style: normal; }
+.saga-option-terms i.is-cost { color: var(--pf-action-text); border-color: currentColor; }
+.saga-option-terms i.is-gamble { border-style: dashed; }
+.saga-option-terms i.is-none { opacity: .7; }
+.saga-option:not(:disabled):hover { border-color: var(--pf-action); }
+.saga-sheet-actions { display: grid; gap: 8px; }
+.saga-sheet-actions .saga-ghost { color: var(--pf-ink); }
+.saga-note { margin: 0; color: var(--pf-ink-soft); font-size: 13px; line-height: 1.4; }
+/* Level up: three perks to pick from. */
+.saga-perks { display: grid; gap: 8px; }
+.saga-perk {
+  display: grid; gap: 3px; min-height: 64px; padding: 10px 12px; text-align: left;
+  color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: 2px 3px 0 var(--pf-line);
+}
+.saga-perk[aria-checked="true"] { background: var(--pf-surface-raised); border: 2px solid var(--pf-brass); box-shadow: 3px 4px 0 var(--pf-brass-text); }
+.saga-perk b { font: 400 19px/1.1 var(--pf-display); }
+.saga-perk > span { color: var(--pf-ink-soft); font-size: 14px; line-height: 1.35; }
+.saga-perk-kind { color: var(--pf-muted) !important; font: 800 10px/1.2 var(--pf-label) !important; letter-spacing: .12em; text-transform: uppercase; }
+.saga-perk small { color: var(--pf-muted); font: 700 11px/1.2 var(--pf-mono); }
+.saga-perk.rarity-rare { border-style: double; border-width: 4px; }
+.saga-odds { color: var(--pf-brass-text); font: 800 12px/1.2 var(--pf-mono); font-style: normal; }
+.saga-tag-meter { margin: 0; color: var(--pf-muted); font: 700 12px/1.3 var(--pf-mono); }
+/* The bout card: the VS screen. */
+.saga-vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 6px; padding: 8px; background: radial-gradient(ellipse at 50% 70%, var(--pf-stage-glow), var(--pf-stage) 70%); border-radius: var(--pf-radius-small); }
+.saga-vs-fighter { display: grid; justify-items: center; gap: 4px; margin: 0; }
+.saga-vs-fighter img, .saga-vs-fighter .saga-silhouette { width: 100%; max-width: 150px; height: 160px; object-fit: contain; object-position: 50% 100%; }
+.saga-vs-fighter.is-them img { transform: scaleX(-1); }
+.saga-vs-fighter figcaption { display: grid; justify-items: center; color: var(--saga-on-ink); text-align: center; }
+.saga-vs-fighter figcaption b { font: 400 15px/1.1 var(--pf-display); }
+.saga-vs-fighter figcaption span { font: 800 12px/1.3 var(--pf-mono); }
+.saga-vs-mark { align-self: center; color: var(--pf-brass-on-ink); font: 400 28px/1 var(--pf-impact); }
+.saga-silhouette { display: block; background: color-mix(in srgb, var(--pf-ink) 22%, transparent); -webkit-mask: radial-gradient(circle at 50% 22%, #000 17%, transparent 18%), radial-gradient(ellipse 34% 48% at 50% 80%, #000 98%, transparent 100%); mask: radial-gradient(circle at 50% 22%, #000 17%, transparent 18%), radial-gradient(ellipse 34% 48% at 50% 80%, #000 98%, transparent 100%); }
+
+/* ---------- Scene player ---------- */
+.saga-stage { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; color: var(--pf-ink); background: var(--pf-stage-deep); border: 0; }
+.saga-stage::backdrop { background: var(--pf-stage-deep); }
+.saga-stage[data-fallback] { position: fixed; inset: 0; z-index: 95; }
+.saga-stage-set { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; height: 100%; overflow: hidden; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.saga-stage-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.saga-stage-set.has-backdrop::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, color-mix(in srgb, var(--pf-stage-deep) 55%, transparent), transparent 30%, transparent 55%, color-mix(in srgb, var(--pf-stage-deep) 80%, transparent)); pointer-events: none; }
+.saga-stage-placeholder { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: color-mix(in srgb, var(--saga-on-ink) 14%, transparent); background: radial-gradient(ellipse at 50% 60%, var(--pf-stage-glow), var(--pf-stage) 60%, var(--pf-stage-deep)); font: 400 clamp(30px, 11vw, 54px)/1 var(--pf-impact); text-align: center; text-transform: uppercase; }
+.saga-stage-head, .saga-cast, .saga-beat, .saga-stage-foot { position: relative; z-index: 2; }
+.saga-stage-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px var(--saga-gutter); }
+.saga-stage-head .saga-eyebrow { color: var(--pf-brass-on-ink); }
+.saga-skip { min-height: 44px; padding: 0 14px; color: var(--saga-on-ink); background: color-mix(in srgb, var(--pf-stage-deep) 70%, transparent); border: 1.5px solid color-mix(in srgb, var(--saga-on-ink) 60%, transparent); border-radius: 999px; font: 800 13px/1 var(--pf-label) !important; letter-spacing: .08em; text-transform: uppercase; }
+.saga-cast { pointer-events: none; }
+.saga-actor { position: absolute; bottom: 0; width: 48%; height: 100%; margin: 0; display: grid; align-items: end; justify-items: center; transition: filter .2s ease, transform .2s ease; }
+.saga-actor.is-left { left: 0; }
+.saga-actor.is-right { right: 0; }
+.saga-actor img, .saga-actor .saga-silhouette { width: 100%; height: min(46dvh, 100%); object-fit: contain; object-position: 50% 100%; }
+.saga-actor img.is-portrait { width: 80%; height: auto; max-height: 36dvh; border: 3px solid var(--pf-surface-raised); border-radius: 10px; object-fit: cover; }
+.saga-actor.is-right img { transform: scaleX(-1); }
+.saga-actor.is-listening { filter: brightness(.62) saturate(.7); transform: scale(.94); transform-origin: 50% 100%; }
+.saga-actor figcaption { position: absolute; bottom: 6px; padding: 2px 8px; color: var(--saga-on-ink); background: color-mix(in srgb, var(--pf-stage-deep) 80%, transparent); border-radius: 2px; font: 800 11px/1.3 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
+.saga-beat { padding: 0 var(--saga-gutter); animation: saga-beat-in .18s ease-out both; }
+.saga-bubble { position: relative; margin: 0; padding: 12px 14px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 2px solid var(--pf-ink); border-radius: 14px; box-shadow: 3px 4px 0 var(--pf-object-shadow); font-size: 16px; line-height: 1.4; }
+.saga-bubble b { display: block; margin-bottom: 2px; color: var(--pf-action-text); font: 800 11px/1.2 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
+.saga-bubble::after { content: ""; position: absolute; top: -12px; width: 18px; height: 12px; background: inherit; border: solid var(--pf-ink); border-width: 2px 2px 0 0; clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+.saga-bubble.from-left::after { left: 22%; transform: scaleX(-1); }
+.saga-bubble.from-right::after { right: 22%; }
+.saga-caption { margin: 0; padding: 12px 14px; color: var(--saga-on-ink); background: color-mix(in srgb, var(--pf-ink-panel) 94%, transparent); border-left: 4px solid var(--pf-brass-on-ink); border-radius: var(--pf-radius-small); font-size: 15px; line-height: 1.45; }
+.saga-caption b { display: block; margin-bottom: 3px; color: var(--pf-brass-on-ink); font: 800 10px/1.2 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; }
+.saga-caption.is-night_book { font-style: italic; }
+.saga-direction { margin: 0; padding: 10px 14px; color: var(--saga-on-ink); background: color-mix(in srgb, var(--pf-stage-deep) 82%, transparent); border-radius: var(--pf-radius-small); font-size: 14px; font-style: italic; line-height: 1.45; }
+.saga-stage-choice { display: grid; gap: 8px; }
+.saga-stage-prompt { margin: 0; padding: 8px 12px; color: var(--saga-on-ink); background: color-mix(in srgb, var(--pf-ink-panel) 94%, transparent); border-radius: var(--pf-radius-small); font: 400 18px/1.2 var(--pf-display); }
+.saga-stage-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px var(--saga-gutter) 12px; }
+.saga-stage-count { color: color-mix(in srgb, var(--saga-on-ink) 70%, transparent); font: 800 12px/1 var(--pf-mono); }
+.saga-next { min-width: 120px; min-height: 50px; padding: 0 18px; color: var(--pf-on-action) !important; background: var(--pf-action); border: 2px solid var(--pf-action); border-radius: var(--pf-radius-small); box-shadow: 3px 4px 0 var(--pf-action-deep); font: 400 19px/1 var(--pf-display) !important; text-transform: uppercase; }
+
+/* ---------- Receipt ---------- */
+.saga-receipt { display: grid; gap: 16px; max-width: 460px; margin: 0 auto; }
+.saga-receipt-paper {
+  position: relative; display: grid; gap: 8px; padding: 22px 20px 26px; color: var(--pf-ink); background: var(--pf-surface-raised);
+  border: 1.5px solid var(--pf-line-strong); box-shadow: var(--pf-stack-sheets), var(--pf-shadow-paper); font-family: var(--pf-mono);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 95% 100%, 90% calc(100% - 8px), 85% 100%, 80% calc(100% - 8px), 75% 100%, 70% calc(100% - 8px), 65% 100%, 60% calc(100% - 8px), 55% 100%, 50% calc(100% - 8px), 45% 100%, 40% calc(100% - 8px), 35% 100%, 30% calc(100% - 8px), 25% 100%, 20% calc(100% - 8px), 15% 100%, 10% calc(100% - 8px), 5% 100%, 0 calc(100% - 8px));
+}
+.saga-receipt h1 { margin: 0; font: 400 30px/1.05 var(--pf-display); outline: none; }
+.saga-receipt-who { margin: 0; color: var(--pf-muted); font: 800 12px/1.2 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
+.saga-receipt-stamp { position: absolute; top: 18px; right: 16px; display: grid; place-items: center; width: 82px; height: 82px; border: 3px double currentColor; border-radius: 50%; font: 400 22px/1 var(--pf-impact); text-transform: uppercase; transform: rotate(-12deg); }
+.saga-receipt-stamp.is-won { color: var(--pf-brass-text); }
+.saga-receipt-stamp.is-lost { color: var(--pf-ink-soft); }
+.saga-receipt dl { display: grid; gap: 4px; margin: 6px 0 0; }
+.saga-receipt dl > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding-bottom: 3px; border-bottom: 1px dashed var(--pf-line-strong); font-size: 13px; }
+.saga-receipt dt { color: var(--pf-muted); font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: .06em; }
+.saga-receipt dd { margin: 0; font-weight: 800; }
+.saga-receipt-route { display: flex; flex-wrap: wrap; gap: 3px; margin: 4px 0 0; }
+.saga-receipt-route i { width: 10px; height: 10px; background: var(--pf-ink); border-radius: 50%; }
+.saga-receipt-stars { margin: 6px 0 0; padding: 10px 12px; color: var(--pf-ink); background: var(--pf-brass-soft); border: 2px solid var(--pf-brass); border-radius: var(--pf-radius-small); font-family: var(--pf-sans); font-size: 14px; }
+.saga-receipt-stars b { display: block; color: var(--pf-brass-text); font: 400 22px/1.1 var(--pf-display); }
+.saga-receipt-stars.is-none { background: var(--pf-surface); border-color: var(--pf-line-strong); }
+.saga-receipt-case { margin: 0; color: var(--pf-muted); font-size: 11px; }
+
+/* ---------- Arcs and chapters ---------- */
+.saga-arcs { display: grid; gap: 14px; max-width: 560px; min-height: 100dvh; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 14px) var(--saga-gutter) calc(env(safe-area-inset-bottom) + 96px); color: var(--pf-ink); background: var(--pf-canvas); }
+.saga-covers { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
+.saga-cover { display: grid; flex: 0 0 auto; justify-items: center; gap: 4px; width: 92px; min-height: 44px; padding: 6px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
+.saga-cover img, .saga-cover .saga-silhouette { width: 64px; height: 64px; object-fit: cover; object-position: 50% 15%; border-radius: 4px; background: var(--pf-stage); }
+.saga-cover b { font: 800 11px/1.2 var(--pf-label); letter-spacing: .04em; text-align: center; text-transform: uppercase; }
+.saga-cover[aria-selected="true"] { background: var(--pf-surface-raised); border: 2px solid var(--pf-action); box-shadow: 2px 3px 0 var(--pf-action-deep); }
+.saga-lead { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: end; gap: 12px; padding: 12px; background: radial-gradient(ellipse at 30% 80%, var(--pf-stage-glow), var(--pf-stage) 70%); color: var(--saga-on-ink); border-radius: var(--pf-radius-small); }
+.saga-lead img, .saga-lead .saga-silhouette { width: 112px; height: 150px; object-fit: contain; object-position: 50% 100%; }
+.saga-lead h1 { margin: 0 0 4px; font: 400 24px/1.05 var(--pf-display); }
+.saga-lead p { margin: 0 0 6px; font-size: 14px; line-height: 1.35; }
+.saga-lead .saga-note { color: color-mix(in srgb, var(--saga-on-ink) 85%, transparent); }
+.saga-chapters { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.saga-chapter { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 64px; padding: 8px; text-align: left; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: 2px 3px 0 var(--pf-line); }
+.saga-chapter img, .saga-chapter-art { display: grid; place-items: center; width: 72px; height: 46px; object-fit: cover; border-radius: 3px; background: var(--pf-stage); color: var(--saga-on-ink); font: 400 22px/1 var(--pf-display); }
+.saga-chapter-text { display: grid; gap: 1px; min-width: 0; }
+.saga-chapter-text small { color: var(--pf-muted); font: 800 10px/1.2 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
+.saga-chapter-text b { font: 400 18px/1.1 var(--pf-display); }
+.saga-chapter-text span { color: var(--pf-ink-soft); font-size: 12px; }
+.saga-chapter-state { padding: 2px 7px; border: 2px solid currentColor; border-radius: 2px; font: 800 10px/1.2 var(--pf-mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; transform: rotate(-3deg); }
+.saga-chapter-state.is-won { color: var(--pf-brass-text); }
+.saga-chapter-state.is-now, .saga-chapter-state.is-open { color: var(--pf-action-text); }
+.saga-chapter-state.is-planned { color: var(--pf-muted); }
+.saga-chapter.is-picked { background: var(--pf-surface-raised); border: 2px solid var(--pf-action); box-shadow: 3px 4px 0 var(--pf-action-deep); }
+.saga-sheet-actions.is-docked { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 10px var(--saga-gutter) calc(10px + env(safe-area-inset-bottom)); background: var(--pf-ink-panel); border-top: 3px solid var(--pf-action); }
+@media (min-width: 600px) { .saga-sheet-actions.is-docked { left: 50%; right: auto; width: 560px; translate: -50% 0; } }
+
+/* ---------- Short phones ---------- */
+@media (max-height: 760px) {
+  .saga-strip-facts dd { font-size: 13px; }
+  .saga-goal { font-size: 11px; }
+  .saga-keep-main { min-height: 56px; }
+}
+
+/* ---------- Motion, and its still twin ---------- */
+@keyframes saga-tumble { 0% { rotate: 0deg; translate: 0 0; } 35% { rotate: 120deg; translate: 0 -8px; } 70% { rotate: 250deg; translate: 0 -3px; } 100% { rotate: 360deg; translate: 0 0; } }
+@keyframes saga-sheet-in { from { transform: translateY(26px); opacity: .5; } }
+@keyframes saga-beat-in { from { transform: translateY(6px); opacity: 0; } }
+:is(.saga-screen, .saga-sheet, .saga-stage).is-still *, .saga-stage.is-still *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.saga-screen, .saga-sheet, .saga-stage, .saga-arcs) *, :is(.saga-screen, .saga-sheet, .saga-stage, .saga-arcs) *::before, :is(.saga-screen, .saga-sheet, .saga-stage, .saga-arcs) *::after { animation: none !important; transition: none !important; }
+  .saga-roll:active, .saga-primary:active { translate: none; }
+}
