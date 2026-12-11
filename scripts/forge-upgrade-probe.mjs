@@ -1,4 +1,4 @@
-// Forge v5 upgrade probe: how much does each upgrade a Commendation Stamp buys move the win rate? Each shipped upgrade
+// Forge v5 upgrade probe: how much does each upgrade a Gold Star buys move the win rate? Each shipped upgrade
 // is dealt exactly as the game deals it, as the `seatUpgrades` table option (engine/seat-upgrades.mjs) checked against
 // content/fighter-upgrades.json; only the comparison rows that are not shipped (Second Wind healing 2, a cheaper card,
 // placement without a refinement) use a game subclass. Same method as scripts/commendation-probe.mjs: each seed is one

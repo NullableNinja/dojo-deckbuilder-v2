@@ -90,7 +90,7 @@ function resolveCardPool(requested) {
  * Unknown option ids are rejected so a typo never silently plays a different game, and so is a house rule that is
  * not part of the table's edition (a variant's `editions`). `forgeMenu` (content/card-forge.json, data.forge) caps how
  * many custom cards a Market-placed table brings; `upgradeRules` (content/fighter-upgrades.json, data.upgrades) checks
- * the seat upgrades Commendation Stamps bought (engine/seat-upgrades.mjs).
+ * the seat upgrades Gold Stars bought (engine/seat-upgrades.mjs).
  */
 export function resolveTableOptions(definition, requested = {}, edition = DEFAULT_EDITION, forgeMenu = null, upgradeRules = null) {
   const declared = optionDefinitions(definition);

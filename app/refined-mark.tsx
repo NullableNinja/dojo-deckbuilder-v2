@@ -1,5 +1,5 @@
 // The mark a refined card wears on the mat (docs/card-forge-v5-plan.md B2): the owner's copy of a Market card their
-// Commendation Stamp refined. A First Printing card is drawn from its printed image, which still shows the printed
+// Gold Star refined. A First Printing card is drawn from its printed image, which still shows the printed
 // number, so the brass mark says what changed. Decoration for sighted players: the card's own label carries the same
 // words (refinedCardWords). The engine marks the copy (engine/seat-upgrades.mjs refineInstance); nothing here knows a
 // card by its ID or name.

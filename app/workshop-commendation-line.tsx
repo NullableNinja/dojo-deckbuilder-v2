@@ -10,7 +10,7 @@ export function CommendationLine({ fighterId }: { fighterId: string }) {
   const commendation = fighterCommendation(useWorkshop(), fighterId);
   return <div className="workshop-commendation-line" data-filed={commendation ? true : undefined}>
     {commendation ? <BrassStamp label={`Field Commendation: ${commendation.label}`}>Commended</BrassStamp> : null}
-    <p><b>Field Commendation{commendation ? ` · ${commendation.label}` : ""}</b><br /><span>{commendation ? commendation.line : "Not filed yet: spend a Commendation Stamp in the Card Forge's Workshop."}</span></p>
+    <p><b>Field Commendation{commendation ? ` · ${commendation.label}` : ""}</b><br /><span>{commendation ? commendation.line : "Not filed yet: spend a Gold Star in the Card Forge's Workshop."}</span></p>
     <button type="button" className="button ghost" onClick={() => navigate({ page: "forge", tab: "workshop", fighterId })}>Fighter Upgrades <span aria-hidden="true">→</span></button>
   </div>;
 }

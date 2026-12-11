@@ -580,7 +580,7 @@
             "name": "Baron von Backflip"
           },
           {
-            "kind": "commendation-stamp",
+            "kind": "gold-star",
             "count": 1
           }
         ]
@@ -669,7 +669,7 @@
             "name": "Sensei Ducktape"
           },
           {
-            "kind": "commendation-stamp",
+            "kind": "gold-star",
             "count": 1
           }
         ]
@@ -746,7 +746,7 @@
             "name": "Librarian Lin"
           },
           {
-            "kind": "commendation-stamp",
+            "kind": "gold-star",
             "count": 1
           }
         ]
@@ -857,7 +857,7 @@
             "name": "Master Mimen"
           },
           {
-            "kind": "commendation-stamp",
+            "kind": "gold-star",
             "count": 1
           }
         ]
@@ -909,7 +909,7 @@
             "count": 1
           },
           {
-            "kind": "commendation-stamp",
+            "kind": "gold-star",
             "count": 1
           }
         ]
@@ -961,7 +961,7 @@
             "id": "mat-frame:black-diploma"
           },
           {
-            "kind": "commendation-stamp",
+            "kind": "gold-star",
             "count": 1
           }
         ]

@@ -8,7 +8,7 @@ import { cleanWorkshop, emptyWorkshop, forStorage, grantStamps, paidUpgrades, ty
 import { NO_UPGRADES, type UpgradeProfile } from "./workshop-table";
 
 export const WORKSHOP_KEY = "dojo-deckbuilder-v2:paper-fu-forge-workshop-v1";
-/** This visit: a Stamp spent during it can be returned until the page is left (app/workshop.ts returnSpend). */
+/** This visit: a Gold Star spent during it can be returned until the page is left (app/workshop.ts returnSpend). */
 export const WORKSHOP_VISIT = `visit-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e9).toString(36)}`;
 
 const listeners = new Set<() => void>();
@@ -42,15 +42,15 @@ export function commitWorkshop(next: Workshop): { ok: boolean } {
 }
 
 /**
- * File Commendation Stamps from a source, once per source: Story Mode v2 calls this when a chapter or an arc is
+ * File Gold Stars from a source, once per source: Story Mode v2 calls this when a chapter or an arc is
  * completed (source "story:<chapter or arc id>"), with the count its data grants. Returns whether it was filed now.
  */
-export function grantCommendationStamps(source: string, count = 1): boolean {
+export function grantGoldStars(source: string, count = 1): boolean {
   const result = grantStamps(workshopNow(), source, count, new Date().toISOString());
   return !result.error && commitWorkshop(result.workshop).ok;
 }
 
-/** What the player's own matches carry on this device right now: the upgrades the career's Stamps paid for (app/workshop-table.ts). Never throws. */
+/** What the player's own matches carry on this device right now: the upgrades the career's Gold Stars paid for (app/workshop-table.ts). Never throws. */
 export function currentUpgrades(): UpgradeProfile {
   try { return paidUpgrades(workshopNow(), careerStore.get().state); } catch { return NO_UPGRADES; }
 }

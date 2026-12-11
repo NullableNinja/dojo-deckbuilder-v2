@@ -25,7 +25,7 @@ export function LoadoutPanel({ game, seat, title, onInspect, onClose }: { game: 
   const sheetRef = useRef<HTMLElement>(null);
   const ledger = loadoutLedger(game, seat, { equipmentEffects: true });
   const fighter = seat.character as EngineCard;
-  // What the player's Commendation Stamps bought for this fighter, as the table recorded it (app/workshop-table.ts).
+  // What the player's Gold Stars bought for this fighter, as the table recorded it (app/workshop-table.ts).
   const commendation = commendationLoadout((game as { tableOptions?: Parameters<typeof commendationLoadout>[0] }).tableOptions, seat.id, fighter.catalogId, seat.maxHp);
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
@@ -50,7 +50,7 @@ export function LoadoutPanel({ game, seat, title, onInspect, onClose }: { game: 
       <div className="loadout__stats">
         <Ledger title="Attack (ATK)" line={ledger.atk} hint="Added to the Attack card's own Power on each Attack." />
         <Ledger title="Speed (SPD)" line={ledger.speed} hint="Higher Speed acts first and can spend Tempo." />
-        {commendation?.hp && <Ledger title="Max HP" line={commendation.hp} hint="A Field Commendation, bought with a Commendation Stamp. It counts only in your own matches against the computer." />}
+        {commendation?.hp && <Ledger title="Max HP" line={commendation.hp} hint="A Field Commendation, bought with a Gold Star. It counts only in your own matches against the computer." />}
         <section className="loadout-ledger loadout-ledger--def" aria-label="Defense by zone">
           <header><b>Defense (DEF) by zone</b></header>
           <div className="loadout-def">{(["High", "Mid", "Low"] as const).map((zone) => <div key={zone}><span>{zone}</span><b>{ledger.def[zone].total}</b><small>{ledger.def[zone].parts.filter((part, index) => index > 0 && part.value).map((part) => `${part.label} ${signed(part.value)}`).join(" · ") || "Base"}</small></div>)}</div>

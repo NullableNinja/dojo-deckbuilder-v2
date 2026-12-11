@@ -1,4 +1,4 @@
-// What Commendation Stamps buy (docs/card-forge-v5-plan.md part B): the engine plays the upgrades as table data
+// What Gold Stars buy (docs/card-forge-v5-plan.md part B): the engine plays the upgrades as table data
 // (engine/seat-upgrades.mjs) and refuses anything content/fighter-upgrades.json does not offer; a table without them
 // deals exactly as before; seeded simulations keep each shipped upgrade within the size limit; and the Workshop's
 // wallet and the fairness rule (app/workshop.ts, app/workshop-table.ts) behave in every activity.
@@ -242,7 +242,7 @@ test("a commendation costs one Stamp to open, changes for free, and can be retur
   assert.equal(opened.error, null);
   workshop = opened.workshop;
   assert.equal(stampWallet(workshop, state).balance, 0);
-  assert.match(openCommendation(workshop, stampWallet(workshop, state), FIGHTERS[5].catalogId, "conditioning", "x", "visit-a").error, /no Commendation Stamp/);
+  assert.match(openCommendation(workshop, stampWallet(workshop, state), FIGHTERS[5].catalogId, "conditioning", "x", "visit-a").error, /no Gold Star/);
   assert.equal(chooseCommendation(workshop, fighter, "fast-tracked").error, "That option is not open to this fighter.");
   workshop = chooseCommendation(workshop, fighter, "conditioning").workshop;
   assert.equal(workshop.commendations[fighter], "conditioning");
@@ -338,5 +338,5 @@ test("refined cards share the five Forge slots with the Forge Five, at most one 
   assert.doesNotThrow(() => game(table), "what the host sends, the engine accepts");
   assert.equal(carriedUpgrades(table, 0, FIGHTERS[0].catalogId).commendation.id, "conditioning");
   assert.deepEqual(carriedUpgrades(table, 0, FIGHTERS[0].catalogId).refined, [ATTACK.catalogId], "the first refined card, as many as the Market has room for");
-  assert.equal(UPGRADE_RULES.material.id, "commendation-stamp");
+  assert.equal(UPGRADE_RULES.material.id, "gold-star");
 });

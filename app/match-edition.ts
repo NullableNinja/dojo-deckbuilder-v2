@@ -1,7 +1,7 @@
 // The edition policy in the browser: the player's pick (app/editions.ts) and their Clearance Level (app/career.ts)
 // fed to app/edition-policy.ts. Every page that starts a match asks here which printing to deal; none decides itself.
 // The same call adds the player's Forge Five to the Market where the activity takes them (app/forge-five.ts), and the
-// upgrades their Commendation Stamps bought for their own seat (app/workshop-table.ts).
+// upgrades their Gold Stars bought for their own seat (app/workshop-table.ts).
 import { careerStore, economy, editionCleared, type CareerSnapshot } from "./career";
 import { EDITION_POLICY, editionFor, printingLock, type Activity, type PlayerPrinting } from "./edition-policy.ts";
 import { EDITION_IDS, readEditionPick, useEditionPick, withEdition, type Edition } from "./editions.ts";

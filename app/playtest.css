@@ -504,7 +504,7 @@
 .fighter-ability b { color: var(--mat-green); font-size: 6px; letter-spacing: .11em; text-transform: uppercase; }
 .is-enemy .fighter-ability { border-right: 5px solid var(--mat-red); border-left: 0; text-align: right; }
 .is-enemy .fighter-ability b { color: var(--mat-red); }
-/* A Field Commendation the player's Commendation Stamps bought (app/workshop-table.ts): brass certification, never green. */
+/* A Field Commendation the player's Gold Stars bought (app/workshop-table.ts): brass certification, never green. */
 .fighter-ability .fighter-commendation b { color: var(--pf-brass-text); }
 
 /* Equipment is physically clipped to the fighter dossier. */

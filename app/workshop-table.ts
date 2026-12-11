@@ -1,4 +1,4 @@
-// The fairness rule for what Commendation Stamps bought, in one place: which matches carry the player's upgrades, and
+// The fairness rule for what Gold Stars bought, in one place: which matches carry the player's upgrades, and
 // the table option that carries them (engine/seat-upgrades.mjs). Upgrades count only in the player's own matches
 // against the computer: the Forge Five's activity list (content/card-forge.json `forgeFive`, read here, never copied).
 // Never on an event launch (the Daily Bout, Orientation Day, the Fundamentals, a puzzle), never on a resumed match

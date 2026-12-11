@@ -211,7 +211,7 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
       case "scene-exit-requested": return "The scene is wrapping up: it changes once this action is done.";
       case "scene-state": return sceneStateLine(placeName(event), event.value);
       case "purchase": return `${name(event.player)} ${verb(event.player, "buy", "buys")} ${cardName(event.card)} for ${event.cost} Focus.`;
-      // What Commendation Stamps bought (engine/seat-upgrades.mjs): a commendation ability firing, a refined copy bought.
+      // What Gold Stars bought (engine/seat-upgrades.mjs): a commendation ability firing, a refined copy bought.
       case "commendation": return event.action === "heal" ? `Field Commendation: ${name(event.player)} ${verb(event.player, "heal", "heals")} ${event.amount}.` : null;
       case "refined": return `${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.card)} is refined: +${event.amount} ${event.stat}.`;
       case "combo-learned": return `${name(event.player)} ${verb(event.player, "learn", "learns")} ${cardName(event.combo)}.`;

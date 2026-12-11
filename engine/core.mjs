@@ -499,7 +499,7 @@ export class Game {
     this.runCommendation(player, "startOfTurn");
   }
 
-  // ---- Seat upgrades (engine/seat-upgrades.mjs): what Commendation Stamps bought ----------
+  // ---- Seat upgrades (engine/seat-upgrades.mjs): what Gold Stars bought ----------
   /** The Field Commendation the fighter a seat plays carries, or null. */
   commendationOf(player) { return seatUpgradesFor(this.tableOptions.seatUpgrades, player?.id, player?.character).commendation; }
 

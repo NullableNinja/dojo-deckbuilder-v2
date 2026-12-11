@@ -218,7 +218,7 @@ export function parseRoute(location: string): SiteRoute {
     case "campaigns": return { page: "campaigns", story: campaignsRoute(parts) };
     case "kata": return isEdition(parts[0]) ? { page: "kata", edition: parts[0] } : { page: "kata" };
     case "fieldtest": return { page: "fieldtest" };
-    // #forge/binder opens the binder; #forge/workshop[/<fighter>] the Workshop (Commendation Stamps and Fighter
+    // #forge/binder opens the binder; #forge/workshop[/<fighter>] the Workshop (Gold Stars and Fighter
     // Upgrades); #forge/c/<code> is a short share link, #forge/<code> a full one.
     case "forge": { if (parts[0] === "binder") return { page: "forge", tab: "binder" }; if (parts[0] === "workshop") { const fighterId = nonEmpty(parts[1] ?? ""); return fighterId ? { page: "forge", tab: "workshop", fighterId } : { page: "forge", tab: "workshop" }; } const code = nonEmpty(parts.join("/")); return code ? { page: "forge", code } : { page: "forge" }; }
     case "save": { const code = nonEmpty(parts.join("/")); return code ? { page: "save", code } : { page: "save" }; }

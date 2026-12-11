@@ -1,14 +1,14 @@
-// The Forge's Workshop: Commendation Stamps and what they buy (docs/card-forge-v5-plan.md part B). Framework-free, so
+// The Forge's Workshop: Gold Stars and what they buy (docs/card-forge-v5-plan.md part B). Framework-free, so
 // Node tests it: every change is a pure function from one workshop record to the next, and storage lives in
 // app/workshop-store.ts.
 //
-// The Stamp wallet is a ledger, never a bare counter, so a save can be checked and a retired upgrade refunded:
-//   - earned: one Stamp per `commendation-stamp` reward on the Clearance Level track at or below the player's level
-//     (content/packs.json; derived from Merit, so a player already past a level has its Stamp), plus each grant
+// The Gold Star wallet is a ledger, never a bare counter, so a save can be checked and a retired upgrade refunded:
+//   - earned: one Gold Star per `gold-star` reward on the Clearance Level track at or below the player's level
+//     (content/packs.json; derived from Merit, so a player already past a level has its Gold Star), plus each grant
 //     recorded by source (Story Mode v2 files one per completed chapter or arc; a source pays once);
 //   - spent: each spend recorded as { kind, target, option, at }; a spend whose upgrade the rules no longer offer is
 //     refunded on read.
-// What a Stamp buys is data (content/fighter-upgrades.json): a Field Commendation for one fighter (one option, changed
+// What a Gold Star buys is data (content/fighter-upgrades.json): a Field Commendation for one fighter (one option, changed
 // for free between matches) or a refinement of one Market card the player owns (+1 Attack Power or +1 Guard on their
 // copies, for good). Who may take which option is read from the fighter's printed data (whether it has a Belt-gated
 // ability), never from its ID or name.
@@ -38,7 +38,7 @@ export type UpgradeRules = {
   };
 };
 export const UPGRADE_RULES = upgradesJson as unknown as UpgradeRules;
-/** The career reward kind that grants Stamps (content/packs.json, and Story Mode v2's own data). */
+/** The career reward kind that grants Gold Stars (content/packs.json, and Story Mode v2's own data). */
 export const STAMP_REWARD = UPGRADE_RULES.material.id;
 
 type PrintedCard = { catalogId: string; name: string; cardType: string; subtype?: string; deck: string; fpCost?: number | string; zone?: string; stats?: Record<string, string>; rulesText?: string | null };
@@ -75,7 +75,7 @@ export function cleanWorkshop(raw: unknown): Workshop {
     ? { kind: entry.kind, target: entry.target as string, option: entry.option as string, at: entry.at as string } as StampSpend : null);
   const refinements = list(source.refinements, (entry) => isText(entry.catalogId) && isText(entry.option, 40) && isText(entry.at, 40)
     ? { catalogId: entry.catalogId as string, option: entry.option as string, at: entry.at as string } : null);
-  // An upgrade stands only on a Stamp spent for it: a record that lists one without its spend loses it, never gains it.
+  // An upgrade stands only on a Gold Star spent for it: a record that lists one without its spend loses it, never gains it.
   const paidFor = (kind: StampSpend["kind"], target: string) => spends.some((spend) => spend.kind === kind && spend.target === target);
   const commendations = Object.fromEntries(Object.entries(source.commendations && typeof source.commendations === "object" ? source.commendations : {})
     .filter(([fighter, option]) => isText(fighter) && isText(option, 40) && paidFor("commendation", fighter)));
@@ -140,13 +140,13 @@ export function cardRefinement(workshop: Workshop, catalogId: string) {
 
 // ---------- The wallet ----------
 
-/** Stamps the Clearance Level track has granted this career: one per reward at or below its level (all, when everything is unlocked). */
+/** Gold Stars the Clearance Level track has granted this career: one per reward at or below its level (all, when everything is unlocked). */
 export function levelStamps(state: CareerState | null): { level: number; count: number }[] {
   const level = economy.unlockEverything ? Infinity : state ? economy.levelFor(state.merit) : economy.levels[0].level;
   return economy.levels.filter((entry) => entry.level <= level).flatMap((entry) => entry.rewards.filter((reward) => reward.kind === STAMP_REWARD).map((reward) => ({ level: entry.level, count: reward.count ?? 1 })));
 }
 
-/** The Clearance Levels that grant a Stamp, in order. */
+/** The Clearance Levels that grant a Gold Star, in order. */
 export const stampLevels = () => economy.levels.flatMap((entry) => entry.rewards.some((reward) => reward.kind === STAMP_REWARD) ? [entry.level] : []);
 
 /** Whether a spend still buys something the rules offer (a retired upgrade is refunded). */
@@ -157,14 +157,14 @@ function spendStands(spend: StampSpend) {
 }
 
 export type Receipt = { label: string; change: number; at: string | null };
-/** `unpaid`: spends the Stamps earned do not cover (a hand-edited save, or a career with fewer levels than before). */
+/** `unpaid`: spends the Gold Stars earned do not cover (a hand-edited save, or a career with fewer levels than before). */
 export type StampWallet = { earned: number; spent: number; refunded: number; unpaid: number; balance: number; receipts: Receipt[] };
 
 const priceOf = (spend: StampSpend) => spend.kind === "commendation" ? UPGRADE_RULES.fighterCommendation.price : UPGRADE_RULES.cardRefinement.price;
 const earnedStamps = (workshop: Workshop, state: CareerState | null) =>
   levelStamps(state).reduce((sum, entry) => sum + entry.count, 0) + workshop.grants.reduce((sum, grant) => sum + grant.count, 0);
 
-/** The standing spends the Stamps earned pay for, oldest first: a spend past what was earned pays for nothing. */
+/** The standing spends the Gold Stars earned pay for, oldest first: a spend past what was earned pays for nothing. */
 function paidSpends(workshop: Workshop, earned: number) {
   let left = earned;
   return workshop.spends.filter(spendStands).filter((spend) => {
@@ -175,9 +175,9 @@ function paidSpends(workshop: Workshop, earned: number) {
 }
 
 /**
- * What the player's matches carry: only the upgrades a Stamp the career earned paid for. An upgrade whose spend the
- * Stamps do not cover sits out (it is kept, and plays again once enough Stamps are earned), so a record can never
- * carry more than its Stamps bought.
+ * What the player's matches carry: only the upgrades a Gold Star the career earned paid for. An upgrade whose spend the
+ * Gold Stars do not cover sits out (it is kept, and plays again once enough Gold Stars are earned), so a record can never
+ * carry more than its Gold Stars bought.
  */
 export function paidUpgrades(workshop: Workshop, state: CareerState | null): Pick<Workshop, "commendations" | "refinements" | "upgradesOn"> {
   const paid = paidSpends(workshop, earnedStamps(workshop, state));
@@ -193,7 +193,7 @@ const fighterName = (fighterId: string) => CARDS.find((card) => card.catalogId =
 const cardName = (catalogId: string) => CARDS.find((card) => card.catalogId === catalogId)?.name ?? catalogId;
 const grantLabel = (source: string) => source.startsWith("story:") ? `Story Mode: ${source.slice("story:".length).replaceAll("-", " ")}` : source;
 
-/** The Stamps this career has: earned, spent, what was refunded, the balance, and one receipt per change (newest first). */
+/** The Gold Stars this career has: earned, spent, what was refunded, the balance, and one receipt per change (newest first). */
 export function stampWallet(workshop: Workshop, state: CareerState | null): StampWallet {
   const levels = levelStamps(state);
   const earned = earnedStamps(workshop, state);
@@ -218,22 +218,22 @@ export function stampWallet(workshop: Workshop, state: CareerState | null): Stam
 export type WorkshopResult = { workshop: Workshop; error: string | null };
 const refuse = (workshop: Workshop, error: string): WorkshopResult => ({ workshop, error });
 
-/** Record Stamps from a source (a Story Mode chapter or arc): each source pays once, however often it is reported. */
+/** Record Gold Stars from a source (a Story Mode chapter or arc): each source pays once, however often it is reported. */
 export function grantStamps(workshop: Workshop, source: string, count: number, at: string | null): WorkshopResult {
   if (!isText(source) || !Number.isInteger(count) || count < 1 || count > 10) return refuse(workshop, "That grant is not one the Workshop can file.");
   if (workshop.grants.some((grant) => grant.source === source)) return refuse(workshop, "Already filed.");
   return { workshop: { ...workshop, grants: [...workshop.grants, { source, count, at }] }, error: null };
 }
 
-/** Whether this fighter's commendation is open (a Stamp was spent on it). */
+/** Whether this fighter's commendation is open (a Gold Star was spent on it). */
 export const commendationOpen = (workshop: Workshop, fighterId: string) => workshop.spends.some((spend) => spend.kind === "commendation" && spend.target === fighterId && spendStands(spend));
 
-/** Spend a Stamp to open a fighter's Field Commendation with this option. */
+/** Spend a Gold Star to open a fighter's Field Commendation with this option. */
 export function openCommendation(workshop: Workshop, wallet: StampWallet, fighterId: string, optionId: string, at: string, visit: string): WorkshopResult {
   if (!fighterExists(fighterId)) return refuse(workshop, "No such fighter.");
   if (commendationOpen(workshop, fighterId)) return chooseCommendation(workshop, fighterId, optionId);
   if (!commendationOptions(fighterId).some((option) => option.id === optionId)) return refuse(workshop, "That option is not open to this fighter.");
-  if (wallet.balance < UPGRADE_RULES.fighterCommendation.price) return refuse(workshop, "You have no Commendation Stamp to spend.");
+  if (wallet.balance < UPGRADE_RULES.fighterCommendation.price) return refuse(workshop, "You have no Gold Star to spend.");
   const spend: StampSpend = { kind: "commendation", target: fighterId, option: optionId, at, visit };
   return { workshop: { ...workshop, spends: [...workshop.spends, spend], commendations: { ...workshop.commendations, [fighterId]: optionId } }, error: null };
 }
@@ -245,13 +245,13 @@ export function chooseCommendation(workshop: Workshop, fighterId: string, option
   return { workshop: { ...workshop, commendations: { ...workshop.commendations, [fighterId]: optionId } }, error: null };
 }
 
-/** Spend a Stamp to refine a Market card the player owns: once per card, for good. */
+/** Spend a Gold Star to refine a Market card the player owns: once per card, for good. */
 export function refineCard(workshop: Workshop, wallet: StampWallet, catalogId: string, owned: (catalogId: string) => boolean, at: string, visit: string): WorkshopResult {
   const refinable = refinableById().get(catalogId);
   if (!refinable) return refuse(workshop, "Only Market Attacks and Defenses can be refined.");
   if (!owned(catalogId)) return refuse(workshop, "Collect this card first: only cards you own can be refined.");
   if (workshop.refinements.some((entry) => entry.catalogId === catalogId)) return refuse(workshop, "This card is already refined.");
-  if (wallet.balance < UPGRADE_RULES.cardRefinement.price) return refuse(workshop, "You have no Commendation Stamp to spend.");
+  if (wallet.balance < UPGRADE_RULES.cardRefinement.price) return refuse(workshop, "You have no Gold Star to spend.");
   return {
     workshop: { ...workshop, spends: [...workshop.spends, { kind: "refinement", target: catalogId, option: refinable.option.id, at, visit }], refinements: [...workshop.refinements, { catalogId, option: refinable.option.id, at }] },
     error: null,
@@ -271,9 +271,9 @@ export function carryFirst(workshop: Workshop, catalogId: string): WorkshopResul
 /** Whether a spend can still be returned: in the same visit to the Workshop (after that it is permanent). */
 export const returnable = (workshop: Workshop, kind: StampSpend["kind"], target: string, visit: string) => workshop.spends.some((spend) => spend.kind === kind && spend.target === target && spend.visit === visit);
 
-/** Return a spend made in this visit, Stamp back: a refinement is undone, a commendation closed. */
+/** Return a spend made in this visit, Gold Star back: a refinement is undone, a commendation closed. */
 export function returnSpend(workshop: Workshop, kind: StampSpend["kind"], target: string, visit: string): WorkshopResult {
-  if (!returnable(workshop, kind, target, visit)) return refuse(workshop, "Only a Stamp spent in this visit can be returned.");
+  if (!returnable(workshop, kind, target, visit)) return refuse(workshop, "Only a Gold Star spent in this visit can be returned.");
   const spends = workshop.spends.filter((spend) => !(spend.kind === kind && spend.target === target && spend.visit === visit));
   if (kind === "refinement") return { workshop: { ...workshop, spends, refinements: workshop.refinements.filter((entry) => entry.catalogId !== target) }, error: null };
   const { [target]: _closed, ...commendations } = workshop.commendations;

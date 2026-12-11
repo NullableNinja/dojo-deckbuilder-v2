@@ -86,7 +86,7 @@ export type SessionSetup = {
 /** `experiments`: optional v1.7 test packages (engine/experiments.mjs); left out when none are on. */
 /** `customCards` and `customCardPlacement`: forged cards (engine/custom-cards.mjs), dealt into a deck (the Forge's test
  * bench) or placed in the Market (the Forge Five, app/forge-five.ts). */
-/** `seatUpgrades`: what the player's Commendation Stamps bought for their seat (engine/seat-upgrades.mjs, app/workshop-table.ts). */
+/** `seatUpgrades`: what the player's Gold Stars bought for their seat (engine/seat-upgrades.mjs, app/workshop-table.ts). */
 /** `printing`: "combat-v3" plays Quick Duel with the Second Printing cards that run (engine/second-printing-game.mjs). */
 /** `balancedMarketCaps`: "fixed" keeps a balanced Market's older fixed price caps (set only by currentSetup). */
 /** `learnedCombos`: "off" keeps an older Second Printing table without Combo learning or Momentum (set only by currentSetup). */

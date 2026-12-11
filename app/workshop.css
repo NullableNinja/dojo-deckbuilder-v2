@@ -1,5 +1,5 @@
 /* The Forge's Workshop (#forge/workshop) and the Fighter Upgrades screen (also in the Personnel File). Paper surfaces,
-   ink structure, brass certification for Stamps and commendations; never green. Tokens only, so light and dark are
+   ink structure, brass certification for Gold Stars and commendations; never green. Tokens only, so light and dark are
    designed together: brass on paper in light mode, brass on ink in dark mode. */
 .workshop { display: grid; gap: 18px; min-width: 0; }
 .workshop :is(h2, h3) { margin: 0; font-family: var(--pf-display); }

@@ -555,7 +555,7 @@ export function CardForgePage({ code, tab: routeTab, fighterId: routeFighter }: 
       onStart={(start, label) => { startFrom(start, label); chooseTab("rules"); }} onExport={exportNow} onImport={(file) => void importFile(file)} />,
     workshop: () => <ForgeWorkshopPanel fighterId={routeFighter} say={say} />,
   };
-  // The Workshop spends Commendation Stamps, not this design: it takes the full width, without the card's preview or dock.
+  // The Workshop spends Gold Stars, not this design: it takes the full width, without the card's preview or dock.
   const designing = tab !== "workshop";
 
   return <main className="page-shell shell forge-page" aria-labelledby="forge-title">

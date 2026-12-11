@@ -1,5 +1,5 @@
 /**
- * Seat upgrades: what Commendation Stamps buy, delivered to a table as data (docs/card-forge-v5-plan.md part B).
+ * Seat upgrades: what Gold Stars buy, delivered to a table as data (docs/card-forge-v5-plan.md part B).
  * The table option `seatUpgrades` lists, per seat, the Field Commendations that seat's fighters carry and the Market
  * cards it refined:
  *

@@ -1,9 +1,9 @@
 {
-  "description": "What Commendation Stamps buy (docs/card-forge-v5-plan.md part B, docs/field-commendations-proposal.md Shape 1). A Stamp is a rare career material: Clearance Levels grant some (content/packs.json `commendation-stamp` rewards) and Story Mode v2 grants more through its own data. It buys a Field Commendation for one fighter (one option, changeable between matches, never stacked) or a refinement of one Market card the player owns. The engine reads `fighterCommendation.options[].effect` and `cardRefinement` to check a table's `seatUpgrades` option (engine/seat-upgrades.mjs, passed in as data.upgrades); everything else is read by the app. `measured` is the seeded probe's result for each shipped option (scripts/forge-upgrade-probe.mjs, the change in win-rate points and its 95% margin): every option must stay at or under `sizeLimit.winRatePoints` on both printings, and tests/fighter-upgrades.test.mjs fails if one does not. Upgrades count only in the player's own matches against the computer (the Forge Five's activity list in content/card-forge.json `forgeFive`), never for the computer's seat.",
+  "description": "What Gold Stars buy (docs/card-forge-v5-plan.md part B, docs/field-commendations-proposal.md Shape 1). A Stamp is a rare career material: Clearance Levels grant some (content/packs.json `gold-star` rewards) and Story Mode v2 grants more through its own data. It buys a Field Commendation for one fighter (one option, changeable between matches, never stacked) or a refinement of one Market card the player owns. The engine reads `fighterCommendation.options[].effect` and `cardRefinement` to check a table's `seatUpgrades` option (engine/seat-upgrades.mjs, passed in as data.upgrades); everything else is read by the app. `measured` is the seeded probe's result for each shipped option (scripts/forge-upgrade-probe.mjs, the change in win-rate points and its 95% margin): every option must stay at or under `sizeLimit.winRatePoints` on both printings, and tests/fighter-upgrades.test.mjs fails if one does not. Upgrades count only in the player's own matches against the computer (the Forge Five's activity list in content/card-forge.json `forgeFive`), never for the computer's seat.",
   "material": {
-    "id": "commendation-stamp",
-    "name": "Commendation Stamp",
-    "plural": "Commendation Stamps",
+    "id": "gold-star",
+    "name": "Gold Star",
+    "plural": "Gold Stars",
     "summary": "A rare Department stamp. Spend one to file a Field Commendation for a fighter or to refine a Market card you own, for good."
   },
   "sizeLimit": {
@@ -49,8 +49,8 @@
     "openingRow": true
   },
   "sources": [
-    { "kind": "clearance-level", "note": "content/packs.json levelTrack: a commendation-stamp reward at Levels 8, 12, 16, 22, 26 and 30" },
-    { "kind": "story-mode", "note": "granted by Story Mode v2 data when a chapter or an arc is completed (app/workshop-store.ts grantCommendationStamps)" }
+    { "kind": "clearance-level", "note": "content/packs.json levelTrack: a gold-star reward at Levels 8, 12, 16, 22, 26 and 30" },
+    { "kind": "story-mode", "note": "granted by Story Mode v2 data when a chapter or an arc is completed (app/workshop-store.ts grantGoldStars)" }
   ],
   "measured": {
     "method": "Certified bot in both seats, the upgraded seat alternating by seed, paired against the same seeds without the upgrade (scripts/forge-upgrade-probe.mjs); change and 95% margin in win-rate points. Refinements are placed once in the opening Market row, as the game deals them. Fast-tracked counts only seeds whose fighter has a Belt-gated ability.",

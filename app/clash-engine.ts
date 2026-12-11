@@ -32,7 +32,7 @@ export function clashData() {
     experiments: { registry: experimentRegistry, cards: experimentalCards, retunes: experimentRetunes, statusEffects },
     // The Card Forge menu (engine/custom-cards.mjs) builds a table's forged cards when it brings some.
     forge: cardForgeMenu,
-    // What Commendation Stamps buy (engine/seat-upgrades.mjs) checks a table's seatUpgrades when it brings some.
+    // What Gold Stars buy (engine/seat-upgrades.mjs) checks a table's seatUpgrades when it brings some.
     upgrades: fighterUpgrades,
   };
   return cached;
