@@ -11,6 +11,7 @@ import { Rng } from "./rng.mjs";
 
 export const CAREER_SCHEMA = 1;
 import { mergeUsage, recordPlays, stampLadder, stampsOf } from "./card-stamps.mjs";
+import { chargeTimesheet, mergeTimesheets, readTimesheet, timesheetStatus, validateTimesheetRules } from "./timesheet.mjs";
 const TICKET = "booster-ticket";
 const STUB = "ticket-stub";
 const ZONES = ["High", "Mid", "Low"];
@@ -51,6 +52,8 @@ export function createEconomy(packs, cards, stamps = null) {
   const boosterIds = boosters.flatMap(packIds);
   const cardsPerPack = packs.boosterRules.cardsPerPack;
   const earn = packs.earnRules;
+  const timesheetRules = earn.timesheet ?? null;
+  if (timesheetRules) { const errors = validateTimesheetRules(timesheetRules); if (errors.length) throw new Error(errors.join("; ")); }
   const stubRate = earn.currencies.find((currency) => currency.id === STUB)?.exchangeRate ?? 3;
   const foilRules = packs.boosterRules.foil ?? null;
 
@@ -372,18 +375,26 @@ export function createEconomy(packs, cards, stamps = null) {
   /** The share of Merit a table pays (an auto-battled bout pays part of what fighting it yourself pays). */
   const tableEntry = (table) => earn.tables.find((entry) => entry.id === table) ?? {};
   const tableShare = (table) => Math.min(1, Math.max(0, earn.tables.find((entry) => entry.id === table)?.meritShare ?? 1));
-  /** Merit a capped table may still pay today (Infinity without a cap), and the record after paying `merit` more. */
-  const allowanceToday = (state, table, day) => {
-    const cap = tableEntry(table).dailyMeritCap;
-    if (cap === undefined) return Infinity;
-    const entry = state.capped?.[table];
-    return Math.max(0, cap - (entry?.day === day ? entry.merit : 0));
-  };
-  const withCapped = (state, table, day, merit) => {
-    if (tableEntry(table).dailyMeritCap === undefined) return {};
-    const entry = state.capped?.[table];
-    return { capped: { ...state.capped, [table]: { day, merit: (entry?.day === day ? entry.merit : 0) + merit } } };
-  };
+  // ---- The Timesheet (engine/timesheet.mjs): one daily allowance for Merit earned without the player -----------------
+  /** The career's ledger; a record from before the Timesheet reads its old auto-battle cap as today's use, with no carry. */
+  const ledgerOf = (state) => readTimesheet(state.timesheet, state.capped);
+  /** The brass meter's numbers on `day` (null without Timesheet rules). */
+  const timesheet = (state, day) => (timesheetRules ? timesheetStatus(ledgerOf(state), timesheetRules, day) : null);
+  /**
+   * Charge the unattended part of each line to the Timesheet. `parts[i]` is how much of `lines[i].merit` was earned
+   * without the player; what does not fit is taken off that line, in line order. Returns the payroll's "timesheet" line
+   * (null when nothing was charged) and the career fields to write.
+   */
+  function chargeLines(state, lines, parts, { day, source, unpaid = false }) {
+    const asked = parts.reduce((sum, part) => sum + part, 0);
+    if (!timesheetRules || (asked <= 0 && !unpaid)) return { line: null, fields: {}, paid: 0 };
+    const charge = chargeTimesheet(ledgerOf(state), timesheetRules, { day, source, merit: asked, unpaid });
+    let room = charge.paid;
+    lines.forEach((line, index) => { const kept = Math.min(parts[index], room); room -= kept; line.merit -= parts[index] - kept; });
+    const status = timesheetStatus(charge.sheet, timesheetRules, charge.sheet.day);
+    const line = { id: "timesheet", merit: 0, tickets: 0, stubs: 0, source, charged: charge.paid, asked, short: charge.short, ...(unpaid ? { unpaid: true } : {}), used: status.used, allowance: status.allowance, carried: status.carried };
+    return { line, fields: { timesheet: charge.sheet }, paid: charge.paid };
+  }
   const modeRule = (mode) => earn.modes.find((entry) => entry.mode === mode) ?? {};
 
   /** Bonuses a receipt qualifies for, by the earn rules' `when` vocabulary. */
@@ -412,11 +423,29 @@ export function createEconomy(packs, cards, stamps = null) {
     const turns = Math.max(0, Math.floor(Number(control?.turns) || 0));
     const autoTurns = Math.min(turns, Math.max(0, Math.floor(Number(control?.autoTurns) || 0)));
     if (!earn.autoPlay || !turns || !autoTurns) return { rate: 1, ticketsPaid: true, line: null };
+    const unwatchedTurns = Math.min(autoTurns, Math.max(0, Math.floor(Number(control?.unwatchedTurns) || 0)));
     const self = (turns - autoTurns) / turns;
     const floor = Math.min(1, Math.max(0, earn.autoPlay.allAutoMeritShare));
     const rate = floor + (1 - floor) * self;
-    return { rate, ticketsPaid: self >= (earn.autoPlay.ticketsNeedSelfShare ?? 0), line: { id: "auto-share", merit: 0, tickets: 0, stubs: 0, turns, autoTurns, rate } };
+    return { rate, floor, ticketsPaid: self >= (earn.autoPlay.ticketsNeedSelfShare ?? 0), line: { id: "auto-share", merit: 0, tickets: 0, stubs: 0, turns, autoTurns, rate, ...(unwatchedTurns ? { unwatchedTurns } : {}) } };
   }
+
+  /**
+   * How much of each line Auto earned in turns finished unwatched: of a match paid at `rate`, each Auto turn earned
+   * `floor / turns` of the full Merit, so the unwatched turns' part of what is paid is (floor x unwatched / turns) / rate.
+   */
+  function unwatchedParts(lines, autoShare) {
+    const unwatched = autoShare.line?.unwatchedTurns ?? 0;
+    if (!unwatched) return lines.map(() => 0);
+    const part = (autoShare.floor * unwatched / autoShare.line.turns) / autoShare.rate;
+    return lines.map((line) => Math.min(line.merit, wholeMerit(line.merit * part)));
+  }
+
+  /** The split a receipt keeps: turns, Auto turns, and the unwatched ones when there were any. */
+  const receiptControl = ({ turns, autoTurns, unwatchedTurns }) => ({ turns, autoTurns, ...(unwatchedTurns ? { unwatchedTurns } : {}) });
+
+  /** The Timesheet source of a match played wholly without its player: the receipt's own (auto-continue, a sparring report), else its table's (a Ladder auto-battle). */
+  const unattendedSource = (receipt) => receipt.timesheet?.source ?? tableEntry(receipt.table).timesheet ?? null;
 
   function applyMatchResult(state, receipt) {
     const tableRewards = tableRule(receipt.table);
@@ -428,6 +457,7 @@ export function createEconomy(packs, cards, stamps = null) {
 
     const won = receipt.result === "win";
     const mode = modeRule(receipt.mode);
+    const unattended = unattendedSource(receipt);
     const lines = [];
     const base = earn.matchResults[won ? "win" : "loss"];
     let multiplier = 1;
@@ -443,7 +473,8 @@ export function createEconomy(packs, cards, stamps = null) {
     // Effort: longer modes and special events pay more (packs.json effortMeritMultiplier, eventMeritMultipliers), as
     // their own line, on top of the result's own Merit. Never below 1, so nothing pays less than Quick Duel.
     // A table without bonuses (auto-battles: the computer played your seat) pays the result alone.
-    const extras = tableEntry(receipt.table).bonuses !== false;
+    // A match played wholly without its player pays the same way, whatever table it names: no bonuses, Merit only.
+    const extras = tableEntry(receipt.table).bonuses !== false && !unattended;
     const effort = extras ? Math.max(1, mode.effortMeritMultiplier ?? 1) * Math.max(1, earn.eventMeritMultipliers?.[receipt.event] ?? 1) : 1;
     if (effort > 1) lines.push({ id: "effort", merit: wholeMerit(lines[0].merit * (effort - 1)), tickets: 0, stubs: 0, multiplier: { kind: "effort", key: receipt.event && earn.eventMeritMultipliers?.[receipt.event] ? receipt.event : receipt.mode, value: effort } });
     if (extras && (!won || mode.extraMeritOnWin) && mode.extraMeritPerOpponent && Number(receipt.opponents) > 1) lines.push({ id: "extra-opponents", merit: mode.extraMeritPerOpponent * (Number(receipt.opponents) - 1), tickets: 0, stubs: 0, times: Number(receipt.opponents) - 1 });
@@ -453,19 +484,18 @@ export function createEconomy(packs, cards, stamps = null) {
       lines.push({ id: bonus.id, merit: (bonus.grants.merit ?? 0) * times, tickets: (bonus.grants[TICKET] ?? 0) * times, stubs: (bonus.grants[STUB] ?? 0) * times, times });
     }
     const autoShare = autoPlayShare(receipt.control);
-    const meritOnly = tableRewards === "merit-only" || !autoShare.ticketsPaid;
+    const meritOnly = tableRewards === "merit-only" || !autoShare.ticketsPaid || Boolean(unattended);
     if (meritOnly) for (const line of lines) { line.tickets = 0; line.stubs = 0; }
     const share = tableShare(receipt.table) * autoShare.rate;
     if (share < 1) for (const line of lines) line.merit = wholeMerit(line.merit * share);
-    if (autoShare.line) lines.push(autoShare.line);
-    // A daily Merit cap (auto-battles): lines are paid in order until today's allowance runs out.
+    // The Timesheet: a match played wholly without its player (a Ladder auto-battle, auto-continue, a sparring report)
+    // charges all of its Merit to its source; a match on the mat charges the share earned by Auto turns finished
+    // unwatched. Turns Auto played while you watched are never charged.
     const day = receipt.day ?? null;
-    let allowance = allowanceToday(state, receipt.table, day);
-    if (allowance !== Infinity) {
-      const asked = lines.reduce((sum, line) => sum + line.merit, 0);
-      for (const line of lines) { const paid = Math.min(line.merit, allowance); allowance -= paid; line.merit = paid; }
-      if (asked > lines.reduce((sum, line) => sum + line.merit, 0)) lines.push({ id: "daily-cap", merit: 0, tickets: 0, stubs: 0, cap: tableEntry(receipt.table).dailyMeritCap });
-    }
+    const parts = unattended ? lines.map((line) => line.merit) : unwatchedParts(lines, autoShare);
+    const charged = chargeLines(state, lines, parts, { day, source: unattended ?? "unwatched", unpaid: Boolean(unattended && receipt.timesheet?.unpaid) });
+    if (autoShare.line) lines.push(autoShare.line);
+    if (charged.line) lines.push(charged.line);
 
     const merit = lines.reduce((sum, line) => sum + line.merit, 0);
     const tickets = lines.reduce((sum, line) => sum + line.tickets, 0);
@@ -478,12 +508,12 @@ export function createEconomy(packs, cards, stamps = null) {
       wallet: addWallet(addWallet(state.wallet, TICKET, tickets), STUB, stubs),
       streak: { current: streakCurrent, best: Math.max(state.streak.best, streakCurrent), lastWinDay: won ? receipt.day ?? state.streak.lastWinDay : state.streak.lastWinDay },
       stats: { wins: state.stats.wins + (won ? 1 : 0), losses: state.stats.losses + (won ? 0 : 1), byMode: { ...state.stats.byMode, [receipt.mode]: { wins: byMode.wins + (won ? 1 : 0), losses: byMode.losses + (won ? 0 : 1) } } },
-      receipts: [...state.receipts, { matchId: receipt.matchId, mode: receipt.mode, result: receipt.result, merit, tickets, stubs, at: receipt.at ?? null, ...(autoShare.line ? { control: { turns: autoShare.line.turns, autoTurns: autoShare.line.autoTurns } } : {}) }].slice(-100),
-      ...withCapped(state, receipt.table, day, merit),
+      receipts: [...state.receipts, { matchId: receipt.matchId, mode: receipt.mode, result: receipt.result, merit, tickets, stubs, at: receipt.at ?? null, ...(autoShare.line ? { control: receiptControl(autoShare.line) } : {}), ...(charged.line ? { source: charged.line.source } : {}) }].slice(-100),
+      ...charged.fields,
     };
     // Card stamps (content/card-stamps.json): the cards played in a match that pays climb their ladders; a Gold
-    // Seal files that card's foil printing.
-    const stamped = ladder && receipt.played ? recordPlays(state.usage ?? {}, receipt.played, won, ladder) : { usage: state.usage, earned: [] };
+    // Seal files that card's foil printing. A match played without its player stamps nothing.
+    const stamped = ladder && receipt.played && !unattended ? recordPlays(state.usage ?? {}, receipt.played, won, ladder) : { usage: state.usage, earned: [] };
     if (stamped.usage) paid.usage = stamped.usage;
     const goldFoils = stamped.earned.filter((entry) => entry.unlocks === "foil").map((entry) => entry.key).filter((key) => !(state.foils ?? []).includes(key));
     if (goldFoils.length) paid.foils = [...(state.foils ?? []), ...goldFoils];
@@ -501,7 +531,7 @@ export function createEconomy(packs, cards, stamps = null) {
    * bonus for passing, and a first-pass bonus the first time a fighter passes (the caller knows the fighter's record).
    * Paid once per run id, like a match. The bouts themselves are paid as matches.
    */
-  function applyFieldTestRun(state, { runId, floorsCleared, passed, firstPassWithFighter = false, foughtShare = 1, day = null, at = null }) {
+  function applyFieldTestRun(state, { runId, floorsCleared, passed, firstPassWithFighter = false, foughtShare = 1, day = null, at = null, timesheetSource = "ladder-auto", unpaid = false }) {
     const rules = earn.fieldTestRun;
     const level = levelFor(state.merit);
     const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
@@ -509,19 +539,16 @@ export function createEconomy(packs, cards, stamps = null) {
     const matchId = `field-run:${runId}`;
     if (!rules || state.receipts.some((entry) => entry.matchId === matchId)) return none("already-paid");
     // The commendation scales with the bouts you fought yourself. The auto-battled share pays at the auto-battle
-    // table's rate and counts toward its daily cap, so auto-played runs cannot farm Merit past it.
+    // table's rate and is charged to the Timesheet, so auto-played runs cannot farm Merit past it.
     const fought = Math.min(1, Math.max(0, Number(foughtShare) || 0));
     const autoRate = (1 - fought) * tableShare("auto-battle");
     const ticketsEarned = fought >= (rules.ticketsNeedFoughtShare ?? 0);
-    let allowance = allowanceToday(state, "auto-battle", day);
-    let autoPaid = 0;
-    let capped = false;
+    const autoParts = [];
     const grant = (id, amounts, times) => {
       const base = (amounts.merit ?? 0) * times;
       const auto = wholeMerit(base * autoRate);
-      const autoNow = Math.min(auto, allowance);
-      allowance -= autoNow; autoPaid += autoNow; capped ||= autoNow < auto;
-      return { id, merit: wholeMerit(base * fought) + autoNow, tickets: ticketsEarned ? (amounts[TICKET] ?? 0) * times : 0, stubs: ticketsEarned ? (amounts[STUB] ?? 0) * times : 0, times };
+      autoParts.push(auto);
+      return { id, merit: wholeMerit(base * fought) + auto, tickets: ticketsEarned ? (amounts[TICKET] ?? 0) * times : 0, stubs: ticketsEarned ? (amounts[STUB] ?? 0) * times : 0, times };
     };
     const floors = Math.max(0, Math.floor(Number(floorsCleared) || 0));
     const lines = [
@@ -530,7 +557,8 @@ export function createEconomy(packs, cards, stamps = null) {
       ...(passed && firstPassWithFighter ? [grant("field-first-pass", rules.firstPassWithFighter, 1)] : []),
     ];
     if (!lines.length) return none("too-short");
-    if (capped) lines.push({ id: "daily-cap", merit: 0, tickets: 0, stubs: 0, cap: tableEntry("auto-battle").dailyMeritCap });
+    const charged = chargeLines(state, lines, autoParts, { day, source: timesheetSource, unpaid });
+    if (charged.line) lines.push(charged.line);
     const merit = lines.reduce((sum, line) => sum + line.merit, 0);
     const tickets = lines.reduce((sum, line) => sum + line.tickets, 0);
     const stubs = lines.reduce((sum, line) => sum + line.stubs, 0);
@@ -539,8 +567,8 @@ export function createEconomy(packs, cards, stamps = null) {
       ...state,
       merit: state.merit + merit,
       wallet: addWallet(addWallet(state.wallet, TICKET, tickets), STUB, stubs),
-      receipts: [...state.receipts, { matchId, mode: "field-test", result: passed ? "win" : "loss", merit, tickets, stubs, at }].slice(-100),
-      ...withCapped(state, "auto-battle", day, autoPaid),
+      receipts: [...state.receipts, { matchId, mode: "field-test", result: passed ? "win" : "loss", merit, tickets, stubs, at, ...(charged.line ? { source: charged.line.source } : {}) }].slice(-100),
+      ...charged.fields,
     });
     const after = unlockedRoster(settled.state);
     const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
@@ -667,17 +695,6 @@ export function createEconomy(packs, cards, stamps = null) {
    * unioned, the higher Merit wins, and unspent wallets are added together only when the two
    * records are different profiles (the same profile keeps the larger of each).
    */
-  /** Daily caps: the later day wins; on the same day, the larger amount already paid. */
-  function mergeCapped(local = {}, imported = {}) {
-    const tables = new Set([...Object.keys(local), ...Object.keys(imported)]);
-    return Object.fromEntries([...tables].map((table) => {
-      const [mine, theirs] = [local[table], imported[table]];
-      if (!mine || !theirs) return [table, mine ?? theirs];
-      if (mine.day !== theirs.day) return [table, String(mine.day) > String(theirs.day) ? mine : theirs];
-      return [table, { day: mine.day, merit: Math.max(mine.merit, theirs.merit) }];
-    }));
-  }
-
   function mergeCareers(local, imported) {
     const sameProfile = local.profileId === imported.profileId;
     const currencies = new Set([...Object.keys(local.wallet), ...Object.keys(imported.wallet)]);
@@ -704,7 +721,9 @@ export function createEconomy(packs, cards, stamps = null) {
       streak: { current: Math.max(local.streak.current, imported.streak.current), best: Math.max(local.streak.best, imported.streak.best), lastWinDay: [local.streak.lastWinDay, imported.streak.lastWinDay].filter(Boolean).sort().pop() ?? null },
       stats: { wins: Math.max(local.stats.wins, imported.stats.wins), losses: Math.max(local.stats.losses, imported.stats.losses), byMode: Object.fromEntries([...modes].map((mode) => [mode, maxStats(local.stats.byMode[mode], imported.stats.byMode[mode])])) },
       receipts,
-      capped: mergeCapped(local.capped, imported.capped),
+      // Two devices' Timesheets: the later day, the larger use and the smaller bank (engine/timesheet.mjs).
+      timesheet: mergeTimesheets(ledgerOf(local), ledgerOf(imported)),
+      capped: undefined,
     };
     return settle(merged).state;
   }
@@ -712,7 +731,7 @@ export function createEconomy(packs, cards, stamps = null) {
   return {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
     stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, forgeSlotLevels, forgeSlotsOpen, unlockSource,
-    collectionComplete, foilRules, ownedFoils, foilsComplete, nothingLeftToCollect, foilReprintBlocker, foilPackSize, openFoilReprint, foilOrderCost, foilOrderBlocker, orderFoil, ticketUse, foilTally, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard,
+    collectionComplete, foilRules, ownedFoils, foilsComplete, nothingLeftToCollect, foilReprintBlocker, foilPackSize, openFoilReprint, foilOrderCost, foilOrderBlocker, orderFoil, ticketUse, foilTally, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard, timesheet, timesheetRules,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };
 }

@@ -545,15 +545,15 @@ test("an auto-battled bout pays only the result at the auto-battle share: no bon
   const paid = economy.applyMatchResult(fresh(), receipt({ ...event, table: "auto-battle", promotions: 3 }));
   const auto = paid.payroll;
   assert.ok(auto.eligible && auto.merit > 0);
-  assert.deepEqual(auto.lines.map((line) => line.id), ["win"], "no effort bonus, Belt promotions or first-win bonus");
+  assert.deepEqual(auto.lines.map((line) => line.id), ["win", "timesheet"], "no effort bonus, Belt promotions or first-win bonus; the Timesheet line names its source");
   assert.ok(auto.merit < fought.merit * table.meritShare + 1 && auto.merit < fought.lines[0].merit);
   assert.equal(auto.tickets, 0);
   assert.equal(auto.stubs, 0);
   assert.equal(paid.state.streak.current, 0, "an auto win does not build a win streak");
 });
 
-test("auto-battles stop paying Merit at the daily cap, bouts and run commendations together, and pay again the next day", () => {
-  const cap = packs.earnRules.tables.find((entry) => entry.id === "auto-battle").dailyMeritCap;
+test("auto-battles stop paying Merit when the Timesheet is full, bouts and run commendations together, and pay again the next day", () => {
+  const cap = packs.earnRules.timesheet.dailyMerit;
   let state = fresh();
   let paidToday = 0;
   for (let bout = 0; bout < 40; bout += 1) {
@@ -562,9 +562,9 @@ test("auto-battles stop paying Merit at the daily cap, bouts and run commendatio
   }
   assert.equal(paidToday, cap);
   const commendation = economy.applyFieldTestRun(state, { runId: "spam", floorsCleared: 6, passed: true, firstPassWithFighter: true, foughtShare: 0, day: "2026-12-04" }).payroll;
-  assert.equal(commendation.merit, 0, "an auto-played run's commendation is under the same cap");
+  assert.equal(commendation.merit, 0, "an auto-played run's commendation is on the same Timesheet");
   assert.equal(commendation.tickets, 0, "and pays no tickets");
-  assert.ok(commendation.lines.some((line) => line.id === "daily-cap"));
+  assert.ok(commendation.lines.some((line) => line.id === "timesheet" && line.short > 0));
   const tomorrow = economy.applyMatchResult(state, receipt({ mode: "quick-duel", event: "field-test", difficulty: "master", table: "auto-battle", matchId: "auto-next", day: "2026-12-05" })).payroll;
   assert.ok(tomorrow.merit > 0);
   const foughtRun = economy.applyFieldTestRun(state, { runId: "fought", floorsCleared: 6, passed: true, foughtShare: 1, day: "2026-12-04" }).payroll;

@@ -44,8 +44,9 @@ const FIGHTERS = CARDS.filter((card) => card.cardType === "Character");
 const TABLE = (run: FieldRun) => matchTable("field-test", { tempo: true, locations: false, balancedMarket: true, houseRules: [] as string[] }, "quick-duel", runForgeFive(run));
 const portrait = (id: string) => { const card = BY_ID.get(id); return card ? fighterIllustrationUrl(card) ?? artistUrl(card) : undefined; };
 const AUTO_TABLE = economy.packs.earnRules.tables.find((table) => table.id === "auto-battle");
-const AUTO_CAP = AUTO_TABLE?.dailyMeritCap ?? 0;
 const AUTO_SHARE = AUTO_TABLE?.meritShare ?? 0;
+const TIMESHEET_DAILY = economy.timesheetRules?.dailyMerit ?? 0;
+const TIMESHEET_CARRY = economy.timesheetRules?.carryDays ?? 0;
 const shortName = fighterShortName;
 
 /** What the bout reel plays back. */
@@ -336,7 +337,7 @@ export function FieldTestPage() {
               </div>
               <div className="field-actions">
                 <label className="field-watch"><input type="checkbox" checked={watch} onChange={(event) => { setWatch(event.target.checked); writeWatch(event.target.checked); }} /> Watch auto-battles play out</label>
-                <small className="field-pay-note">Fighting it yourself pays full Merit and stamps the cards you play. An auto-battle pays {Math.round(AUTO_SHARE * 100)}% of the Merit, with no bonuses or tickets, up to {AUTO_CAP} Merit a day. Both count as a match for {shortName(run.fighterId)}.</small>
+                <small className="field-pay-note">Fighting it yourself pays full Merit and stamps the cards you play. An auto-battle pays {Math.round(AUTO_SHARE * 100)}% of the Merit, with no bonuses or tickets, charged to your Timesheet: {TIMESHEET_DAILY} Merit a day for everything that plays without you, and unused days bank for up to {TIMESHEET_CARRY} days. Both count as a match for {shortName(run.fighterId)}.</small>
                 {autoError && <p className="field-auto-error" role="alert">That auto-battle could not finish. Nothing was filed: try again, or fight it yourself.</p>}
               </div>
             </div>;

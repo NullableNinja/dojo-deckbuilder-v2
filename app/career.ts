@@ -15,6 +15,7 @@ import cardsJson from "./data/cards.json" with { type: "json" };
 import secondPrintingCollectible from "../content/editions/second-printing/collectible.json" with { type: "json" };
 import cardStamps from "../content/card-stamps.json" with { type: "json" };
 import { CAREER_SCHEMA, createEconomy } from "../engine/collection.mjs";
+import { readTimesheet } from "../engine/timesheet.mjs";
 import { saveStorage } from "./save-store.ts";
 
 export const CAREER_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1";
@@ -43,15 +44,29 @@ export type CareerState = {
   bonusRewards: number;
   streak: { current: number; best: number; lastWinDay: string | null };
   stats: { wins: number; losses: number; byMode: Record<string, { wins: number; losses: number }> };
-  receipts: { matchId: string; mode: string; result: string; merit: number; tickets: number; stubs: number; at: string | null; control?: { turns: number; autoTurns: number } }[];
+  /** `source`: the Timesheet source the receipt was charged to (engine/timesheet.mjs), when any of it was. */
+  receipts: { matchId: string; mode: string; result: string; merit: number; tickets: number; stubs: number; at: string | null; control?: TurnControl; source?: TimesheetSource }[];
   /** The player's Open Dojo switch: play with the full catalog, earn nothing. */
   openDojo: boolean;
-  /** Merit paid today by tables with a daily cap (packs.json earnRules.tables dailyMeritCap), by table id. */
+  /** Before the Timesheet: Merit paid today by the auto-battle table. Read once as today's use, with no carry. */
   capped?: Record<string, { day: string | null; merit: number }>;
+  /** The Timesheet (engine/timesheet.mjs): one daily ledger for Merit earned without the player. */
+  timesheet?: TimesheetLedger;
 };
+/** Who played a match: its turns, those Auto played, and those Auto finished while nobody watched (Skip, away). */
+export type TurnControl = { turns: number; autoTurns: number; unwatchedTurns?: number };
+/** Where unattended Merit came from (content/packs.json earnRules.timesheet.sources). */
+export type TimesheetSource = "ladder-auto" | "auto-continue" | "offline" | "unwatched";
+export type TimesheetLedger = { day: string | null; used: number; carried: number; bySource: Partial<Record<TimesheetSource, number>> };
+/** The brass meter's numbers: "Timesheet 310 / 750 today (+2 days banked)". */
+export type TimesheetStatus = { day: string | null; allowance: number; used: number; leftToday: number; carried: number; bankedDays: number; bankCap: number; available: number; full: boolean; bySource: Partial<Record<TimesheetSource, number>> };
 export type Reward = { kind: string; count?: number; pack?: string; catalogId?: string; name?: string; id?: string; choiceGroup?: string; edition?: string; slot?: number };
-/** `turns`, `autoTurns` and `rate`: the "auto-share" line, how much of the match Auto played and the Merit rate it set. */
-export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null; turns?: number; autoTurns?: number; rate?: number };
+/**
+ * `turns`, `autoTurns`, `unwatchedTurns` and `rate`: the "auto-share" line, how much of the match Auto played and the
+ * Merit rate it set. `source`, `charged`, `asked`, `short`, `unpaid`, `used`, `allowance` and `carried`: the
+ * "timesheet" line, what was charged to the Timesheet, what did not fit, and the meter after it.
+ */
+export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null; turns?: number; autoTurns?: number; unwatchedTurns?: number; rate?: number; source?: TimesheetSource; charged?: number; asked?: number; short?: number; unpaid?: boolean; used?: number; allowance?: number; carried?: number };
 export type StampEarned = { key: string; stamp: string; unlocks: string };
 export type StampRung = { id: string; name: string; plays: number; wins: number; unlocks: string };
 export type Payroll = {
@@ -66,8 +81,13 @@ export type Payroll = {
   stubsExchanged: number; ticketsConverted: number; meritFromTickets: number;
   unlocked: { characters: string[]; bosses: string[] };
 };
-/** `control`: the player handed their seat to Auto for some turns (docs/auto-battle-plan.md §3.8); pay is split by it. */
-export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number>; event?: string; assist?: string; control?: { turns: number; autoTurns: number } };
+/**
+ * `control`: the player handed their seat to Auto for some turns (docs/auto-battle-plan.md §3.8); pay is split by it, and
+ * the share earned by turns finished unwatched is charged to the Timesheet. `timesheet`: the match was played wholly
+ * without its player (auto-continue, a sparring report): all its Merit is charged to `source`, and `unpaid` ("Keep
+ * going unpaid") files it for no Merit at all. A table with its own source (the Ladder's auto-battle) needs neither.
+ */
+export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number>; event?: string; assist?: string; control?: TurnControl; timesheet?: { source: TimesheetSource; unpaid?: boolean } };
 export type SeriesStatus = { id: string; name: string; unlockLevel: number | null; unlocked: boolean; owned: number; total: number; complete: boolean; completionReward: Reward | null; foils: number; gilded: boolean };
 export type UnlockSourceInfo =
   | { kind: "starting" } | { kind: "standard" }
@@ -127,12 +147,18 @@ export type Economy = {
   applyWeeklyBoss(state: CareerState, result: { week: string; damage: number; at?: string | null }): { state: CareerState; payroll: Payroll };
   applyJobBoard(state: CareerState, result: { day: string; contractId: string; tier: string; dispatched?: boolean; at?: string | null }): { state: CareerState; payroll: Payroll };
   applyPunchCard(state: CareerState, result: { card: number; at?: string | null }): { state: CareerState; payroll: Payroll };
-  applyFieldTestRun(state: CareerState, run: { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; foughtShare?: number; day?: string | null; at?: string | null }): { state: CareerState; payroll: Payroll };
+  applyFieldTestRun(state: CareerState, run: FieldRunFiling & { day?: string | null; at?: string | null }): { state: CareerState; payroll: Payroll };
+  /** The Timesheet on `day` ("YYYY-MM-DD"), or null without Timesheet rules. */
+  timesheet(state: CareerState, day: string | null): TimesheetStatus | null;
+  timesheetRules: { dailyMerit: number; carryDays: number; sources: Record<string, { label: string; dayShare?: number }> } | null;
   manifest(state: CareerState): Manifest;
   poolIsPlayable(catalogIds: string[]): boolean;
   resolveMatchPool(manifests: Manifest[]): string[] | null;
   mergeCareers(local: CareerState, imported: CareerState): CareerState;
 };
+
+/** A finished Corporate Ladder run's commendation. `timesheetSource`: who played its auto bouts (default the one-tap auto-battle); `unpaid`: Keep going unpaid. */
+export type FieldRunFiling = { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; foughtShare?: number; timesheetSource?: TimesheetSource; unpaid?: boolean };
 
 type CatalogCard = { catalogId: string; deck: string; subtype?: string; zone?: string; name: string };
 // The Second Printing is collected too: its cards (keys "SP:" + catalog ID) fill the mirror booster series.
@@ -264,7 +290,8 @@ export function normalizeState(raw: Record<string, unknown>): CareerState {
     foils: [...new Set(asStrings(raw.foils))],
     usage: Object.fromEntries(Object.entries((raw.usage && typeof raw.usage === "object" ? raw.usage : {}) as Record<string, { plays?: unknown; wins?: unknown }>).map(([key, entry]) => [key, { plays: Math.max(0, Math.floor(asNumber(entry?.plays))), wins: Math.max(0, Math.floor(asNumber(entry?.wins))) }])),
     openDojo: raw.openDojo === true,
-    capped: Object.fromEntries(Object.entries((raw.capped && typeof raw.capped === "object" ? raw.capped : {}) as Record<string, { day?: unknown; merit?: unknown }>).map(([table, entry]) => [table, { day: typeof entry?.day === "string" ? entry.day : null, merit: Math.max(0, Math.floor(asNumber(entry?.merit))) }])),
+    // A career from before the Timesheet has only the old auto-battle cap: it reads as today's use, with no carry.
+    timesheet: readTimesheet(raw.timesheet, raw.capped) as TimesheetLedger,
   };
 }
 
@@ -431,7 +458,7 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       return payroll;
     },
     /** File a finished Field Test run's commendation once (packs.json earnRules.fieldTestRun). */
-    recordFieldTestRun(run: { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; foughtShare?: number }): Payroll {
+    recordFieldTestRun(run: FieldRunFiling): Payroll {
       const current = get();
       if (current.status !== "career" || !current.state) return emptyPayroll(current.status === "everything" ? "unlock-everything" : "no-career");
       let payroll = emptyPayroll("no-career");
@@ -442,6 +469,11 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
         return paid.state;
       });
       return payroll;
+    },
+    /** Today's Timesheet (the brass meter), or null without a career. */
+    timesheet(): TimesheetStatus | null {
+      const current = get();
+      return current.state ? economy.timesheet(current.state, localDay(now())) : null;
     },
     /** File the Quarterly Review milestones this week's damage reaches, once each (packs.json earnRules.weeklyBoss). */
     recordWeeklyBoss(result: { week: string; damage: number }): Payroll {

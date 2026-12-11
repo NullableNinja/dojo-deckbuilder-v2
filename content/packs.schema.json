@@ -248,6 +248,29 @@
             "ticketsNeedSelfShare": { "type": "number", "minimum": 0, "maximum": 1 }
           }
         },
+        "timesheet": {
+          "type": "object",
+          "description": "The Timesheet (engine/timesheet.mjs, docs/proposals/progression-plan.md section 3.4): one daily Merit allowance for everything played without the player, with carry-over.",
+          "required": ["summary", "dailyMerit", "carryDays", "sources"],
+          "additionalProperties": false,
+          "properties": {
+            "summary": { "type": "string" },
+            "dailyMerit": { "type": "integer", "minimum": 0 },
+            "carryDays": { "type": "integer", "minimum": 0 },
+            "sources": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": ["label"],
+                "additionalProperties": false,
+                "properties": {
+                  "label": { "type": "string", "minLength": 1 },
+                  "dayShare": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+                }
+              }
+            }
+          }
+        },
         "jobBoard": {
           "type": "object",
           "description": "The Job Board's contract fees by tier, paid once per contract per day (engine/collection.mjs applyJobBoard).",
@@ -282,7 +305,7 @@
               "rewards": { "enum": ["none", "merit-only", "full"] },
               "meritShare": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "The share of a match's Merit this table pays (auto-battled bouts pay part of it). Default 1." },
               "bonuses": { "type": "boolean", "description": "False: this table pays only the match result: no effort bonus, no extra-opponent Merit, no bonuses, and its wins do not count toward the win streak. Default true." },
-              "dailyMeritCap": { "type": "integer", "minimum": 0, "description": "The most Merit this table pays per local day; past it, matches still count but pay no Merit." }
+              "timesheet": { "type": "string", "pattern": "^[a-z][a-z-]*$", "description": "A table played wholly without its player: all its Merit is charged to this Timesheet source (earnRules.timesheet.sources). Past the allowance, matches still count but pay no Merit." }
             }
           }
         },
