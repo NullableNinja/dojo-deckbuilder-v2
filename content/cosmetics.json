@@ -49,6 +49,30 @@
       "name": "The Fixer",
       "contracts": 50,
       "blurb": "Cork board, a pinned job slip and red string to every client. All fifty contracts, filed."
+    },
+    {
+      "id": "card-back:interoffice",
+      "name": "Interoffice Envelope",
+      "level": 5.75,
+      "blurb": "String-tied, re-used, every old recipient crossed out but yours."
+    },
+    {
+      "id": "card-back:graph-paper",
+      "name": "Graph Paper",
+      "level": 11.75,
+      "blurb": "Blue grid on cream. Every strike planned to the square."
+    },
+    {
+      "id": "card-back:legal-pad",
+      "name": "Legal Pad",
+      "level": 17.75,
+      "blurb": "Yellow ruled sheets with a red margin. Notes for the hearing."
+    },
+    {
+      "id": "card-back:gilt-ledger",
+      "name": "Gilt Ledger",
+      "level": 27.75,
+      "blurb": "Black cloth and gold leaf: the book the Department keeps on its best."
     }
   ],
   "matFrames": [
@@ -81,6 +105,42 @@
       "name": "Hanko Frame",
       "clean": 12,
       "blurb": "A red seal stamped in each corner: twelve clean solves, notarised."
+    },
+    {
+      "id": "mat-frame:gold-diploma",
+      "name": "Gold Diploma Frame",
+      "level": 3.75,
+      "blurb": "A bright gold rule around the mat: you passed your third level."
+    },
+    {
+      "id": "mat-frame:green-diploma",
+      "name": "Green Diploma Frame",
+      "level": 9.75,
+      "blurb": "A green double rule, the colour of the guard you learned to keep."
+    },
+    {
+      "id": "mat-frame:purple-diploma",
+      "name": "Purple Diploma Frame",
+      "level": 12.75,
+      "blurb": "Purple and brass: halfway up the Department's stairs."
+    },
+    {
+      "id": "mat-frame:blue-diploma",
+      "name": "Blue Diploma Frame",
+      "level": 15.75,
+      "blurb": "Ink-blue rules, as on every form that ever mattered."
+    },
+    {
+      "id": "mat-frame:red-diploma",
+      "name": "Red Diploma Frame",
+      "level": 19.75,
+      "blurb": "Red tape, finally used for decoration."
+    },
+    {
+      "id": "mat-frame:brown-diploma",
+      "name": "Brown Diploma Frame",
+      "level": 23.75,
+      "blurb": "Old leather brown, like the chair in the corner office."
     }
   ],
   "boardTokens": [
@@ -240,6 +300,101 @@
       "id": "title:second-printing-curator",
       "name": "Second Printing Curator",
       "printing": "second-printing"
+    },
+    {
+      "id": "title:new-hire",
+      "name": "New Hire",
+      "level": 1.75
+    },
+    {
+      "id": "title:filed-in-triplicate",
+      "name": "Filed in Triplicate",
+      "level": 2.75
+    },
+    {
+      "id": "title:mailroom-regular",
+      "name": "Mailroom Regular",
+      "level": 4.75
+    },
+    {
+      "id": "title:desk-warrior",
+      "name": "Desk Warrior",
+      "level": 6.75
+    },
+    {
+      "id": "title:break-room-legend",
+      "name": "Break Room Legend",
+      "level": 7.75
+    },
+    {
+      "id": "title:copy-room-contender",
+      "name": "Copy Room Contender",
+      "level": 8.75
+    },
+    {
+      "id": "title:expense-report-survivor",
+      "name": "Expense Report Survivor",
+      "level": 10.75
+    },
+    {
+      "id": "title:middle-management-material",
+      "name": "Middle Management Material",
+      "level": 13.75
+    },
+    {
+      "id": "title:stapler-sensei",
+      "name": "Stapler Sensei",
+      "level": 14.75
+    },
+    {
+      "id": "title:red-pen-ronin",
+      "name": "Red Pen Ronin",
+      "level": 16.75
+    },
+    {
+      "id": "title:water-cooler-champion",
+      "name": "Water Cooler Champion",
+      "level": 18.75
+    },
+    {
+      "id": "title:quarterly-overachiever",
+      "name": "Quarterly Overachiever",
+      "level": 20.75
+    },
+    {
+      "id": "title:senior-associate-of-pain",
+      "name": "Senior Associate of Pain",
+      "level": 21.75
+    },
+    {
+      "id": "title:notarised-menace",
+      "name": "Notarised Menace",
+      "level": 22.75
+    },
+    {
+      "id": "title:keeper-of-the-good-stapler",
+      "name": "Keeper of the Good Stapler",
+      "level": 24.75
+    },
+    {
+      "id": "title:regional-hero",
+      "name": "Regional Hero",
+      "level": 25.75
+    },
+    {
+      "id": "title:department-legend",
+      "name": "Department Legend",
+      "level": 26.75
+    },
+    {
+      "id": "title:chairman-of-the-bored",
+      "name": "Chairman of the Bored",
+      "level": 28.75
+    },
+    {
+      "id": "title:one-signature-from-black",
+      "name": "One Signature from Black",
+      "level": 29.75
     }
   ],
   "cardFaces": [

@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
-import { CareerRing, holdingsText, meritText, useCareerSummary } from "./career-ui";
+import { CareerRing, holdingsText, useCareerSummary } from "./career-ui";
 import { plural, rewardLabel, titleCase } from "./career-labels";
 import { careerStore, economy, type Reward } from "./career";
 import { useCareer } from "./use-career";
@@ -22,6 +22,8 @@ import { DiplomaWall, Wardrobe } from "./wardrobe";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
 import { CollectionForgeTile } from "./forge-showcase";
 import { PrintingBanner } from "./printing-choice";
+import { FoilDrawDesk } from "./foil-draw";
+import { LevelMeter } from "./level-meter";
 
 type CollectionTab = "progress" | "cards" | "wardrobe";
 /** Unlocks shown before "Show all": the next two rows. */
@@ -40,7 +42,9 @@ type CatalogCard = { catalogId: string; name: string; image?: string };
 const CARDS = new Map((cardsJson as unknown as { cards: CatalogCard[] }).cards.map((card) => [card.catalogId, card]));
 const starting = (economy.packs.unlockables as unknown as { characters: { starting: { catalogId: string }[] }; bosses: { starting: { catalogId: string }[] } });
 
-type Unlock = { catalogId: string; name: string; level: number | null; kind: "fighter" | "boss"; owned: boolean };
+/** `comingSoon`: a fighter whose card is still being written (its ID is reserved on the track). */
+type Unlock = { catalogId: string; name: string; level: number | null; kind: "fighter" | "boss"; owned: boolean; comingSoon?: boolean };
+const QUARTER_MARKS = ["25", "50", "75"] as const;
 
 /** Your level and the next two (the last three once you are near the top). */
 function previewLevels(level: number) {
@@ -51,11 +55,11 @@ function previewLevels(level: number) {
 
 /** Reward chips for one level, by importance: tickets, fighters, Bosses, series, the rest. */
 function rewardChips(rewards: Reward[]) {
-  const order = (reward: Reward) => ["unlock-edition", "booster-ticket", "unlock-character", "unlock-boss", "unlock-booster", "forge-slot", "gold-star", "starter-kit-choice", "title", "cosmetic"].indexOf(reward.kind);
+  const order = (reward: Reward) => ["unlock-mode", "unlock-character", "unlock-edition", "forge-slot", "gold-star", "booster-ticket", "foil-sheet", "unlock-boss", "unlock-booster", "starter-kit-choice", "title", "cosmetic"].indexOf(reward.kind);
   return [...rewards].sort((a, b) => order(a) - order(b)).map((reward, index) => ({ reward, key: `${reward.kind}-${index}`, label: reward.kind === "unlock-booster" ? `${rewardLabel(reward)}` : rewardLabel(reward) }));
 }
 
-const KIND_ICON: Record<string, string> = { "unlock-edition": "❡", "booster-ticket": "▤", "unlock-character": "☗", "unlock-boss": "♛", "unlock-booster": "✦", "starter-kit-choice": "▣", "forge-slot": "⚒", "gold-star": "✪", title: "★", cosmetic: "◇" };
+const KIND_ICON: Record<string, string> = { "unlock-mode": "⚑", "foil-sheet": "✧", "unlock-edition": "❡", "booster-ticket": "▤", "unlock-character": "☗", "unlock-boss": "♛", "unlock-booster": "✦", "starter-kit-choice": "▣", "forge-slot": "⚒", "gold-star": "✪", title: "★", cosmetic: "◇" };
 
 function useUnlocks(roster: { characters: Set<string>; bosses: Set<string> } | null): Unlock[] {
   return useMemo(() => {
@@ -63,7 +67,7 @@ function useUnlocks(roster: { characters: Set<string>; bosses: Set<string> } | n
     for (const level of economy.levels) for (const reward of level.rewards) {
       if ((reward.kind === "unlock-character" || reward.kind === "unlock-boss") && reward.catalogId) {
         const kind = reward.kind === "unlock-boss" ? "boss" : "fighter";
-        list.push({ catalogId: reward.catalogId, name: reward.name ?? CARDS.get(reward.catalogId)?.name ?? reward.catalogId, level: level.level, kind, owned: Boolean(roster && (kind === "boss" ? roster.bosses : roster.characters).has(reward.catalogId)) });
+        list.push({ catalogId: reward.catalogId, name: reward.name ?? CARDS.get(reward.catalogId)?.name ?? reward.catalogId, level: level.level, kind, owned: Boolean(roster && (kind === "boss" ? roster.bosses : roster.characters).has(reward.catalogId)), comingSoon: Boolean(reward.comingSoon && !CARDS.has(reward.catalogId)) });
       }
     }
     return list;
@@ -137,6 +141,7 @@ export default function CollectionPage({ art }: { art: CardArt }) {
     <RecentCards edition={edition} opened={state.opened} faces={faces} />
     <button type="button" className="button ghost collection-browse" onClick={() => navigate({ page: "cards", edition })}>Browse all cards <span aria-hidden="true">→</span></button>
     {!summary.readOnly && <SupplyCabinet state={state} />}
+    <FoilDrawDesk />
     <TodaysFiling art={art} />
 
     <PageTabs id="collection" label="Collection details" tabs={COLLECTION_TABS} value={tab} onChange={chooseTab}>
@@ -146,8 +151,7 @@ export default function CollectionPage({ art }: { art: CardArt }) {
           <div className="collection-hero-copy">
             <span className="eyebrow">Dojo record · {summary.diploma}</span>
             <h2>Clearance Level {summary.level}</h2>
-            <div className="collection-meter" role="progressbar" aria-label="Merit toward the next Clearance Level" aria-valuemin={0} aria-valuemax={summary.progress.span || 1} aria-valuenow={summary.progress.into}><i style={{ width: `${Math.round(summary.fraction * 100)}%` }} /></div>
-            <p className="collection-merit">{meritText(summary)}{summary.nextLevel && <> · <b>Level {summary.nextLevel.level}</b> pays {rewardChips(summary.nextLevel.rewards).map((chip) => chip.label).join(", ")}</>}</p>
+            <LevelMeter state={state} underHeading />
           </div>
           <div className="collection-wallet" aria-label="Booster Tickets and Ticket Stubs">
             <div className="collection-ticket"><b>{summary.tickets}</b><span>Booster {summary.tickets === 1 ? "Ticket" : "Tickets"}</span></div>
@@ -159,14 +163,19 @@ export default function CollectionPage({ art }: { art: CardArt }) {
         </header>
 
         <section className="collection-block" aria-labelledby="track-title">
-          <header><span className="eyebrow">The level track</span><h2 id="track-title">{economy.levels.length} levels of paperwork</h2><p>Every level pays Booster Tickets, and most open a fighter, a Boss, a booster series or a keepsake. Merit comes from every match you finish.</p></header>
+          <header><span className="eyebrow">The level track</span><h2 id="track-title">{economy.levels.length} levels of paperwork</h2><p>Every level pays four times: a Foil Sheet a quarter of the way, something good halfway, a keepsake at three quarters, and then the level-up itself: new modes, fighters, Forge slots and Gold Stars. Merit comes from every match you finish.</p></header>
           <ol className={`level-track${showAllLevels ? "" : " is-preview"}`} id="level-track">
             {(showAllLevels ? economy.levels : previewLevels(summary.level)).map((entry) => {
+              const careerState = careerStore.get().state ?? { claimedQuarters: [] };
               const state = entry.level < summary.level ? "cleared" : entry.level === summary.level ? "current" : "locked";
               return <li key={entry.level} ref={state === "current" ? currentRef : undefined} className={`level-node is-${state}${summary.nextLevel?.level === entry.level ? " is-next" : ""}`} aria-current={state === "current" ? "step" : undefined}>
                 <span className="level-node-badge"><small>Lv</small><b>{entry.level}</b>{state === "cleared" && <i aria-hidden="true">✓</i>}</span>
                 <span className="level-node-merit">{entry.meritTotal.toLocaleString()} Merit</span>
                 <ul>{rewardChips(entry.rewards).map((chip) => <li key={chip.key} className={`reward-chip reward-chip--${chip.reward.kind}`}><i aria-hidden="true">{KIND_ICON[chip.reward.kind] ?? "•"}</i>{chip.label}</li>)}</ul>
+                {entry.quarters && <ol className="level-node-quarters" aria-label={`On the way to Level ${entry.level + 1}`}>{QUARTER_MARKS.filter((quarter) => entry.quarters?.[quarter]?.length).map((quarter) => {
+                  const paid = (state === "cleared") || (state === "current" && (careerState.claimedQuarters ?? []).includes(`${entry.level}:${quarter}`));
+                  return <li key={quarter} className={paid ? "is-paid" : undefined}><b>{quarter}%</b>{entry.quarters![quarter]!.map(rewardLabel).join(", ")}{paid && <span className="sr-only"> (paid)</span>}</li>;
+                })}</ol>}
                 <span className="sr-only">{state === "cleared" ? "Cleared" : state === "current" ? "Your current level" : "Locked"}</span>
               </li>;
             })}
@@ -183,9 +192,9 @@ export default function CollectionPage({ art }: { art: CardArt }) {
               const card = CARDS.get(entry.catalogId);
               const art = card ? (fighterIllustrationUrl(card) ?? artistUrl(card)) : undefined;
               return <li key={entry.catalogId} className={`unlock-tile${entry.owned ? " is-owned" : ""} unlock-tile--${entry.kind}`}>
-                <span className="unlock-art" aria-hidden="true">{art ? <img src={art} alt="" loading="lazy" decoding="async" /> : <em>{entry.name.slice(0, 1)}</em>}{!entry.owned && <i>Locked</i>}</span>
+                <span className={`unlock-art${entry.comingSoon ? " is-silhouette" : ""}`} aria-hidden="true">{art ? <img src={art} alt="" loading="lazy" decoding="async" /> : <em>{entry.comingSoon ? "?" : entry.name.slice(0, 1)}</em>}{!entry.owned && <i>{entry.comingSoon ? "Coming soon" : "Locked"}</i>}</span>
                 <b>{entry.name}</b>
-                <small>{entry.owned ? (entry.kind === "boss" ? "Boss · cleared" : "Cleared for duty") : `${entry.kind === "boss" ? "Boss · " : ""}Level ${entry.level}`}</small>
+                <small>{entry.owned ? (entry.kind === "boss" ? "Boss · cleared" : "Cleared for duty") : `${entry.kind === "boss" ? "Boss · " : ""}Level ${entry.level}${entry.comingSoon ? " · being written" : ""}`}</small>
               </li>;
             })}
           </ul>
@@ -202,7 +211,8 @@ export default function CollectionPage({ art }: { art: CardArt }) {
             <div><dt>Three wins in a row</dt><dd>+{plural(bonus("win-streak")["ticket-stub"], "stub")}</dd></div>
             <div><dt>Beat a Master</dt><dd>+{plural(bonus("master-win")["ticket-stub"], "stub")}</dd></div>
             <div><dt>Difficulty</dt><dd>{Object.entries(multipliers).map(([key, value]) => `${titleCase(key)} ×${value}`).join(" · ")}</dd></div>
-            <div><dt>Holdings now</dt><dd>{holdingsText(summary)}</dd></div>
+            <div><dt>Foil Sheets</dt><dd>A quarter of the way to each level, at every level-up and from events · one sheet draws one foil</dd></div>
+            <div><dt>Holdings now</dt><dd>{holdingsText(summary)} · {summary.sheets} {summary.sheets === 1 ? "Foil Sheet" : "Foil Sheets"}</dd></div>
           </dl>
           <p className="collection-fineprint">Matches shorter than {economy.packs.earnRules.eligibility.minimumCompletedRounds} rounds and Open Dojo matches pay nothing. Your record lives in this browser; export or import it from Settings.</p>
         </section>
@@ -222,7 +232,7 @@ export default function CollectionPage({ art }: { art: CardArt }) {
         {binderSeries && <SeriesBinder key={binderSeries.id} series={binderSeries} edition={edition} state={state} />}
       </>}
       {tab === "wardrobe" && <>
-        <Wardrobe level={summary.level} />
+        <Wardrobe level={summary.position} />
         <DiplomaWall level={summary.level} />
       </>}
     </PageTabs>

@@ -16,6 +16,7 @@ Background and design: `docs/platform-plan.md` (section 2). Code: `app/cloud-con
 |---|---|
 | Stored in the cloud | One row per player: the sign-in id (a random UUID), the save (the same records as a save file, minus device-only ones and heavy replays), a revision number, and two timestamps. No e-mail address or Google / Discord profile (name, picture) is copied into our table. The save does carry what the player typed or picked in the game, like any save file: the agent name and avatar choice from Settings. |
 | Stored by Supabase Auth | The sign-in account itself (e-mail address and the provider's id). That is Supabase's `auth.users`, which our site never reads back except as "Signed in as" on the player's own device. |
+| Public profile (migration 2, not used by the site yet) | The agent name, its four-digit number, avatar and board token, readable by signed-in players for friend search. Keyed by the sign-in id; no e-mail. See step 2b. |
 | Stored on the device | The session tokens, in the storage adapter under a private record (`cloud-session-v1`). They are never put in a save file, the device mirror or the cloud, and signing out revokes the session and deletes them. |
 | Sent before sign-in | Nothing. No analytics, no anonymous sessions, no request at all. |
 | Who can read a save | Only its owner. Row-level security is on and forced; there is no policy for signed-out visitors, so the public key alone reads nothing. |
@@ -155,6 +156,148 @@ Then **Database, Advisors, Security Advisor, Rerun**: it should list no warning 
 `check_player_save`. It may note that signed-in users can run the security-definer function `delete_my_account`:
 that is intended (it is how a player deletes their own account, and it can only ever act on the caller).
 
+### 2b. Migration 2: public agent profiles (for friends, later)
+
+**Separate from step 2, and not needed yet:** the site does not read or write this table today. It is the schema the
+friends features will use, ready so that names have a home that cannot clash. Run it once, any time after step 2
+(**SQL Editor, New query**, paste, **Run**); it is safe to run again.
+
+- **The key is the sign-in's user id** (`auth.users.id`, a random UUID), never the name. Names change; the id does not.
+- **Public on purpose:** the display name, the four-digit number (unique together, in any letter case), avatar and
+  board token, and when the profile was made and changed. Any signed-in player can read these, to find a friend.
+- **Never here:** e-mail addresses or anything else from the sign-in account.
+- **Only the owner** can create or change their profile. A name and number another player already holds is given a
+  free number by the database. The word lists in `content/agent-names.json` are checked here too (whole words; the
+  site's own check also folds look-alike letters, accents and digits). `tests/agent-names.test.mjs` keeps the lists,
+  the letters and the blocked numbers in this SQL equal to the site's.
+
+```sql
+-- Migration 2 (agent profiles): a public profile per signed-in player, so friends can find each other by handle
+-- ("Laminated Tiger #4821"). Run it after step 2's SQL, in a new query. It is safe to run again.
+-- The key is the sign-in's user id (a UUID from auth.users), never the name. No e-mail address is stored here, and
+-- nothing from auth.users is ever exposed.
+create table if not exists public.agent_profiles (
+  user_id       uuid primary key references auth.users (id) on delete cascade,
+  display_name  text not null,
+  discriminator smallint not null,
+  name_key      text generated always as (lower(display_name)) stored,
+  avatar        text,
+  board_token   text,
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now()
+);
+
+-- A handle is the name (in any letter case) plus the four-digit number, unique together.
+alter table public.agent_profiles drop constraint if exists agent_profiles_handle_unique;
+alter table public.agent_profiles add constraint agent_profiles_handle_unique unique (name_key, discriminator);
+
+-- The site's screen-name rules (app/screen-name.ts): 3 to 24 characters; Latin letters, digits, spaces and . - ' _;
+-- starting and ending with a letter or digit, symbols never side by side (except "Dr. Ink"). Avatar and board token
+-- are catalog ids.
+alter table public.agent_profiles drop constraint if exists agent_profiles_shape;
+alter table public.agent_profiles add constraint agent_profiles_shape check (
+  char_length(display_name) between 3 and 24
+  and display_name ~ '^[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u1E00-\u1EFF0-9](?:[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u1E00-\u1EFF0-9]|[ ''._-](?=[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u1E00-\u1EFF0-9])|\. (?=[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u1E00-\u1EFF0-9]))*$'
+  and display_name ~ '[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F\u1E00-\u1EFF]'
+  and discriminator between 1 and 9999
+  and (avatar is null or avatar ~ '^[a-z0-9-]{1,48}$')
+  and (board_token is null or board_token ~ '^[a-z0-9-]{1,48}$')
+);
+
+-- Deny by default, then: signed-in players read every profile (name, number, avatar, token: friend search); each
+-- player creates and changes only their own. Signed-out visitors get nothing. No one deletes a profile directly: it
+-- goes with the account (delete_my_account(), on delete cascade).
+alter table public.agent_profiles enable row level security;
+alter table public.agent_profiles force row level security;
+revoke all on table public.agent_profiles from public, anon, authenticated;
+grant select on table public.agent_profiles to authenticated;
+grant insert (user_id, display_name, discriminator, avatar, board_token) on table public.agent_profiles to authenticated;
+grant update (display_name, discriminator, avatar, board_token) on table public.agent_profiles to authenticated;
+
+drop policy if exists "signed-in players read profiles" on public.agent_profiles;
+drop policy if exists "players create their own profile" on public.agent_profiles;
+drop policy if exists "players update their own profile" on public.agent_profiles;
+create policy "signed-in players read profiles" on public.agent_profiles
+  for select to authenticated using (coalesce((select auth.jwt()) ->> 'is_anonymous', 'false') = 'false');
+create policy "players create their own profile" on public.agent_profiles
+  for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "players update their own profile" on public.agent_profiles
+  for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+
+-- Every write is checked: owner (and not an anonymous sign-in), the word lists (the site's lists in
+-- content/agent-names.json, matched whole word by whole word; the site also folds look-alikes, accents and digits),
+-- at most one change every 5 seconds, times and owner set here. A handle another player holds gets a free number.
+create or replace function public.check_agent_profile() returns trigger
+language plpgsql security invoker set search_path = '' as $$
+declare
+  me uuid := (select auth.uid());
+  name_words text[] := regexp_split_to_array(lower(new.display_name), '[ ''._-]+');
+  free integer;
+begin
+  if me is null or new.user_id is distinct from me
+     or coalesce((select auth.jwt()) ->> 'is_anonymous', 'false') <> 'false' then
+    raise exception 'paper_fu_profile_not_yours' using errcode = '42501';
+  end if;
+  if exists (select 1 from unnest(name_words) as word where
+       word = any (array['ass', 'arse', 'asses', 'dick', 'dicks', 'cock', 'cocks', 'prick', 'sex', 'sexy',
+         'nude', 'nudes', 'naked', 'horny', 'tit', 'tits', 'titty', 'boob', 'boobs', 'anal',
+         'anus', 'cum', 'semen', 'rape', 'raped', 'spic', 'chink', 'kike', 'dyke', 'fag',
+         'fags', 'heil', 'kys', 'kms', 'jihad', 'crap', 'hoe', 'hoes', 'thot', 'nut',
+         'nuts', 'milf', 'dildos', 'coon', 'gook', 'wetback', 'beaner', 'negro', 'homo',
+         'lesbo', 'incel', 'admin', 'admins', 'administrator', 'moderator', 'moderators',
+         'mod', 'mods', 'staff', 'support', 'official', 'officials', 'system', 'sysadmin',
+         'sysop', 'root', 'owner', 'developer', 'developers', 'dev', 'devs', 'gm',
+         'helpdesk', 'anthropic', 'claude', 'null', 'undefined', 'bot'])
+       or word ~ any (array['fuck', 'shit', 'cunt', 'nigger', 'nigga', 'faggot', 'bitch', 'whore', 'slut',
+         'rapist', 'nazi', 'hitler', 'porn', 'penis', 'vagina', 'dildo', 'wank', 'twat',
+         'bastard', 'asshole', 'jackass', 'cocksuck', 'retard', 'molest', 'pedophile',
+         'paedophile', 'tranny', 'kkk', 'jizz', 'pussy', 'piss', 'suicide', 'terrorist',
+         'dickhead', 'blowjob', 'handjob', 'orgasm', 'masturbat', 'ejaculat', 'erection',
+         'genital', 'testicle', 'scrotum', 'boner'])
+       or word ~ any (array['^admin', '^moderator', '^official', '^nullableninja', '^anthropic', 'admin$',
+         'moderator$', 'official$', 'nullableninja$', 'anthropic$']))
+     or array_to_string(name_words, '') = any (array['paperfu', 'paperfuagent', 'fieldagent', 'dojoagent', 'agent', 'player', 'player1',
+         'player2', 'guest', 'anonymous', 'unknown', 'deleted', 'deleteduser', 'everyone',
+         'here', 'you', 'me', 'department', 'thedepartment', 'sensei', 'dojodeckbuilder'])
+     or exists (select 1 from regexp_matches(new.display_name, '[0-9]+', 'g') as run
+                where ltrim(run[1], '0') = any (array['69', '420', '1488', '8008', '6969', '80085', '58008']))
+  then
+    raise exception 'paper_fu_name_refused' using errcode = '22023';
+  end if;
+  if tg_op = 'INSERT' then
+    new.created_at := now();
+  else
+    if old.updated_at > now() - interval '5 seconds' then
+      raise exception 'paper_fu_profile_rate_limited' using errcode = 'P0001';
+    end if;
+    new.user_id := old.user_id;
+    new.created_at := old.created_at;
+  end if;
+  if exists (select 1 from public.agent_profiles as taken where taken.name_key = lower(new.display_name)
+             and taken.discriminator = new.discriminator and taken.user_id <> new.user_id) then
+    select number into free from generate_series(1, 9999) as number
+      where number <> all (array[69, 420, 1488, 8008, 6969])
+        and not exists (select 1 from public.agent_profiles as taken where taken.name_key = lower(new.display_name)
+                        and taken.discriminator = number and taken.user_id <> new.user_id)
+      order by random() limit 1;
+    if free is null then
+      raise exception 'paper_fu_name_full' using errcode = '23505';
+    end if;
+    new.discriminator := free;
+  end if;
+  new.updated_at := now();
+  return new;
+end $$;
+revoke all on function public.check_agent_profile() from public, anon, authenticated;
+
+drop trigger if exists agent_profiles_check on public.agent_profiles;
+create trigger agent_profiles_check before insert or update on public.agent_profiles
+  for each row execute function public.check_agent_profile();
+```
+
+Then rerun the **Security Advisor**: no warning for `agent_profiles` or `check_agent_profile`. "Delete my account and
+cloud save" removes the profile with the account (on delete cascade).
+
 ### 3. Lock down the API surface
 
 1. **Project Settings, Data API**: *Exposed schemas* only `public`. Leave *Extra search path* as is.
@@ -242,6 +385,8 @@ the page's Content-Security-Policy allows exactly that project host.
       `authenticated` has no DELETE on `player_saves`.
 - [ ] **Authentication, Sign In / Providers**: *Allow anonymous sign-ins* **off** (the default; the database refuses
       their saves anyway). *Allow new users to sign up* on.
+- [ ] If migration 2 has run: row-level security **enabled and forced** on `agent_profiles`; `anon` has no privileges
+      on it; `authenticated` has no DELETE on it.
 - [ ] Exposed schemas: only `public`; `pg_graphql` off if unused.
 - [ ] Email provider: *Confirm email* on, *Secure email change* on.
 - [ ] Redirect URLs: only the Pages address (plus localhost while testing, removed afterwards). No wildcards.
