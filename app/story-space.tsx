@@ -53,7 +53,7 @@ export function focusInView(element: HTMLElement | null) {
   if (!element) return;
   element.focus({ preventScroll: true });
   const box = element.getBoundingClientRect();
-  const top = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+  const top = document.querySelector(".shell-top")?.getBoundingClientRect().bottom ?? 0;
   if (box.top >= Math.max(0, top) && box.bottom <= window.innerHeight - BOTTOM_BAR) return;
   element.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" });
 }

@@ -3943,8 +3943,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
    speak through the component that changed instead of the global toast rail.
    ======================================================================== */
 
-.site-header .brand b::after { content: none !important; }
-
 .playtest-shell--live .fighter-belt-badge {
   --belt-color: var(--pf-brass);
   --belt-ink: #18202a;
@@ -4276,74 +4274,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
   .playtest-shell--live .match-result-actions .button { flex: 1 1 180px; min-width: 0; }
 }
 
-/* Immersive gameplay chrome ----------------------------------------------- */
-/* The site shell becomes a small paper tab on the match route. Hovering it
-   or focusing anything inside it reopens the full directory without making
-   the arena pay the full navigation tax on every viewport. */
-.site-frame:has(.playtest-shell--live) .site-header--gameplay {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  height: 12px;
-  min-height: 12px;
-  overflow: visible;
-  border-bottom: 0;
-  background: transparent;
-  box-shadow: none;
-  isolation: isolate;
-}
-.site-frame:has(.playtest-shell--live) .site-header--gameplay::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 0;
-  height: 76px;
-  background: var(--pf-blue-deep);
-  transform: translateY(-64px);
-  transition: transform 180ms cubic-bezier(.2,.8,.2,1);
-}
-.site-frame:has(.playtest-shell--live) .site-header--gameplay .header-inner {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 1;
-  height: 76px;
-  min-height: 76px;
-  transform: translateY(-64px);
-  transition: transform 180ms cubic-bezier(.2,.8,.2,1);
-}
-.site-frame:has(.playtest-shell--live) .site-header--gameplay:hover .header-inner,
-.site-frame:has(.playtest-shell--live) .site-header--gameplay:focus-within .header-inner { transform: translateY(0); }
-.site-frame:has(.playtest-shell--live) .site-header--gameplay:hover::before,
-.site-frame:has(.playtest-shell--live) .site-header--gameplay:focus-within::before { transform: translateY(0); }
-.site-frame:has(.playtest-shell--live) .site-header--gameplay .reading-progress {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 3;
-  height: 12px;
-  border-top: 1px solid color-mix(in srgb, var(--pf-brass) 55%, transparent);
-  color: var(--pf-brass-on-ink);
-  background: var(--pf-blue-deep);
-  cursor: pointer;
-  transition: top 180ms cubic-bezier(.2,.8,.2,1);
-}
-.site-frame:has(.playtest-shell--live) .site-header--gameplay .reading-progress::after {
-  content: "DOJO NAV · HOVER / FOCUS TO OPEN";
-  position: absolute;
-  inset: 0 12px 0 auto;
-  display: grid;
-  align-items: center;
-  color: var(--pf-brass-on-ink);
-  font: 800 6px/1 var(--pf-mono);
-  letter-spacing: .14em;
-}
-.site-frame:has(.playtest-shell--live) .site-header--gameplay .reading-progress > b { visibility: hidden; }
-.site-frame:has(.playtest-shell--live) .site-header--gameplay:hover .reading-progress,
-.site-frame:has(.playtest-shell--live) .site-header--gameplay:focus-within .reading-progress { top: 76px; }
-.site-frame:has(.playtest-shell--live) .site-header--gameplay:hover .reading-progress > b,
-.site-frame:has(.playtest-shell--live) .site-header--gameplay:focus-within .reading-progress > b { visibility: visible; }
-.site-frame:has(.playtest-shell--live) .site-header--gameplay:hover .reading-progress::after,
-.site-frame:has(.playtest-shell--live) .site-header--gameplay:focus-within .reading-progress::after { content: none; }
-
 /* The fighter panels are the health meter now: a tinted remainder field,
    a neutral consumed field, and a three-pixel filing edge for precision. */
 .playtest-shell--live > .playtest-topbar.battle-versus-hud {
@@ -4396,20 +4326,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .versus-center { width: 42px !important; height: 34px !important; }
 .playtest-shell--live .versus-center > b { width: 36px !important; height: 24px !important; font-size: 18px; }
 
-/* When the directory is opened, the rail steps below it instead of being
-   hidden beneath the expanded chrome. */
-.site-header--gameplay:hover + .view-stage .playtest-shell--live > .playtest-topbar.battle-versus-hud,
-.site-header--gameplay:focus-within + .view-stage .playtest-shell--live > .playtest-topbar.battle-versus-hud { top: 95px !important; }
-
 @media (max-width: 760px) {
-  .site-frame:has(.playtest-shell--live) .site-header--gameplay .header-inner { min-height: 66px; height: 66px; transform: translateY(-54px); }
-  .site-frame:has(.playtest-shell--live) .site-header--gameplay::before { height: 66px; transform: translateY(-54px); }
-  .site-frame:has(.playtest-shell--live) .site-header--gameplay:hover .header-inner,
-  .site-frame:has(.playtest-shell--live) .site-header--gameplay:focus-within .header-inner { transform: translateY(0); }
-  .site-frame:has(.playtest-shell--live) .site-header--gameplay:hover::before,
-  .site-frame:has(.playtest-shell--live) .site-header--gameplay:focus-within::before { transform: translateY(0); }
-  .site-frame:has(.playtest-shell--live) .site-header--gameplay:hover .reading-progress,
-  .site-frame:has(.playtest-shell--live) .site-header--gameplay:focus-within .reading-progress { top: 66px; }
   .playtest-shell--live > .playtest-topbar.battle-versus-hud { top: 12px !important; height: 40px !important; min-height: 40px !important; grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr); gap: 3px; padding: 2px 3px !important; }
   .playtest-shell--live .battle-hud-fighter,
   .playtest-shell--live .battle-hud-fighter--ai { height: 34px !important; min-height: 34px !important; max-height: 34px !important; padding: 1px 6px 4px !important; }
@@ -4418,14 +4335,6 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
   .playtest-shell--live .battle-hud-fighter > div > strong { font-size: 11px; }
   .playtest-shell--live .versus-center { width: 36px !important; height: 30px !important; }
   .playtest-shell--live .versus-center > b { width: 30px !important; height: 21px !important; font-size: 16px; }
-  .site-header--gameplay:hover + .view-stage .playtest-shell--live > .playtest-topbar.battle-versus-hud,
-  .site-header--gameplay:focus-within + .view-stage .playtest-shell--live > .playtest-topbar.battle-versus-hud { top: 79px !important; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-frame:has(.playtest-shell--live) .site-header--gameplay .header-inner,
-  .site-frame:has(.playtest-shell--live) .site-header--gameplay .reading-progress,
-  .site-frame:has(.playtest-shell--live) .site-header--gameplay::before { transition: none; }
 }
 
 /* Filed card theater ------------------------------------------------------- */
@@ -5729,24 +5638,7 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
 .playtest-shell.mat-v3 .versus-center { grid-template-columns: auto !important; justify-items: center !important; }
 .playtest-shell.mat-v3 .versus-center > b { grid-column: 1 !important; grid-row: 2 !important; }
 
-/* Game-screen header: a real "Menu" pull tab (opens the Dojo Index; hover still slides the header down). */
-.site-frame:has(.playtest-shell--live) .site-header--gameplay .reading-progress { background: var(--pf-stage) !important; border-top: 0 !important; height: 10px !important; }
-.site-frame:has(.playtest-shell--live) .site-header--gameplay .reading-progress::after { content: none !important; }
-.gameplay-menu-tab { display: none; }
-.site-frame:has(.playtest-shell--live) .site-header--gameplay .gameplay-menu-tab {
-  position: absolute; top: 8px; left: 50%; z-index: 4; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 18px; translate: -50% 0;
-  border: 2px solid var(--pf-stage-edge); border-top: 0; border-radius: 0 0 12px 12px; color: #fffaf0; background: var(--pf-stage); box-shadow: 0 4px 0 var(--pf-stage-edge);
-  font-family: var(--pf-display); font-size: 15px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: translate .18s ease, opacity .18s ease;
-  animation: pf-menu-tab-hint 2.6s ease-in-out 1.2s 2 both;
-}
-.site-frame:has(.playtest-shell--live) .site-header--gameplay .gameplay-menu-tab:hover { background: var(--pf-action); }
-:root[data-motion="reduced"] .site-frame:has(.playtest-shell--live) .site-header--gameplay .gameplay-menu-tab { animation: none; }
-.site-frame:has(.playtest-shell--live) .site-header--gameplay .gameplay-menu-tab:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
-.site-frame:has(.playtest-shell--live) .site-header--gameplay:hover .gameplay-menu-tab,
-.site-frame:has(.playtest-shell--live) .site-header--gameplay:focus-within .gameplay-menu-tab { top: 76px; transition: top 180ms cubic-bezier(.2, .8, .2, 1); }
-@keyframes pf-menu-tab-hint { 0%, 100% { translate: -50% 0; } 50% { translate: -50% 5px; } }
-@media (prefers-reduced-motion: reduce) { .site-frame:has(.playtest-shell--live) .site-header--gameplay .gameplay-menu-tab { animation: none !important; } }
-/* Leave room for the Menu tab above the round badge. */
+/* Leave room for the shell's Desk pull tab (app/shell.css) above the round badge. */
 .playtest-shell.mat-v3 .versus-center { margin-top: 26px !important; }
 @media (max-width: 760px) { .playtest-shell.mat-v3 .versus-center { margin-top: 18px !important; } }
 
@@ -5757,7 +5649,6 @@ body:has(> .scene-reveal) .playtest-shell--live > .playtest-vfx-layer { display:
    the Market cards stand on. Light uses the navy stage, dark the charcoal one.
    ========================================================================== */
 .playtest-shell.mat-v3 { z-index: 2; }
-.site-frame:has(.ascend-desk-backdrop, .playtest-inspector-backdrop, .match-result) .gameplay-menu-tab { display: none !important; }
 
 .playtest-shell.mat-v3 .ascend-desk-backdrop {
   background:

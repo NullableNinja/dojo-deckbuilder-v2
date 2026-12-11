@@ -26,3 +26,9 @@ export function ShellHold({ reason }: { reason: ShellHoldReason }) {
   useShellHold(reason);
   return null;
 }
+
+/** True while a live mat holds the shell: the top bar folds to its pull tab and the bar steps away. */
+export function useShellMatch(): boolean {
+  useShellVersion();
+  return shellHolds().includes("match");
+}

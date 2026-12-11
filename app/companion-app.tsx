@@ -32,6 +32,7 @@ import { QuickstartSetup } from "./quickstart-setup";
 import { StoryPage } from "./story-page";
 import { TodayChecklist } from "./today-checklist";
 import "./rulings-docket.css";
+import "./shell.css";
 import SearchPage from "./search-page";
 import SettingsPage from "./settings-page";
 import CollectionPage from "./collection-page";
@@ -42,12 +43,12 @@ import { BulletinBoard } from "./bulletin-board";
 import { applyCosmetics, equipped } from "./cosmetics";
 import "./cosmetics.css";
 import { launchOrientation, orientationStatus, skipOrientation } from "./orientation-launch";
-import { CareerBand, CareerPanel, CareerRing, useCareerSummary } from "./career-ui";
+import { CareerBand, CareerPanel, useCareerSummary } from "./career-ui";
 import { SeriesCelebrationHost } from "./series-celebration-host";
 import { ModeCard } from "./mode-card";
 import { classicPage, isClassicStory, navigate, readRoute, replaceRoute, subscribeToRoute, topLevelRoute, type RulingsTab, type SitePage, type SiteRoute, type StoryActId } from "./routing";
 import { SEARCH_GROUP_LABELS, groupSearchResults, normalizeSearchQuery, searchDojo, type CardEntry, type SearchResult } from "./search";
-import { DESK_DRAWERS, SHELL_TABS, drawerPlaces, pageLabel, placeRoute, tabCurrent, type ShellTab } from "./site-navigation";
+import { DESK_DRAWERS, drawerPlaces, pageLabel, placeRoute } from "./site-navigation";
 import { AVATAR_OPTIONS, applyThemeToDocument, readThemeChoice, readUserPreferences, resolveTheme, saveThemeChoice, updateUserPreferences, type AccentKey, type AvatarKey, type PresentationPreferences, type ThemeChoice } from "./user-preferences";
 import { useMediaQuery } from "./use-media-query";
 import { saveStorage, visitStorage } from "./save-store.ts";
@@ -57,7 +58,10 @@ import { readSavedMatch } from "./saved-match.ts";
 import { startCloud } from "./cloud-runtime.ts";
 import { promptInstall, useInstallOffer } from "./install-app.ts";
 import { AutoFinishedLane } from "./auto-finished-card";
-import { useShellHold, useShellOverlay } from "./shell-busy-hooks";
+import { useShellHold, useShellMatch, useShellOverlay } from "./shell-busy-hooks";
+import { ShellBar } from "./shell-bar";
+import { ShellTop } from "./shell-top";
+import { AgentBadge } from "./agent-badge-button";
 
 // The game client is the largest chunk; load it only when someone opens the mat.
 const PlaytestView = lazyWithRetry(() => import("./playtest"));
@@ -576,25 +580,6 @@ function RulingsView({ initialTab = "official", initialQuery = "" }: { initialTa
   </main>;
 }
 
-const THUMB_BAR_ICON_PATHS: Record<Exclude<ShellTab, "desk">, string> = {
-  home: "M4 11 12 4l8 7v9h-5v-6H9v6H4Z",
-  story: "M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1ZM12 6v14",
-  play: "M7 4v16l13-8Z",
-  cards: "M4 6h12v15H4ZM8 3h12v14",
-};
-
-function ThumbBar({ route, onNavigate }: { route: SiteRoute; onNavigate: (page: ViewId) => void }) {
-  return <nav className="thumb-bar" aria-label="Quick navigation">
-    {SHELL_TABS.flatMap((tab) => tab.id === "desk" || !tab.page ? [] : [{ ...tab, id: tab.id, page: tab.page }]).map((tab) => {
-      const current = tabCurrent(tab.id, route);
-      return <button type="button" key={tab.id} className="thumb-bar-item" aria-current={current} aria-label={`${tab.label}: ${pageLabel(tab.page)}`} title={pageLabel(tab.page)} onClick={() => onNavigate(tab.page as ViewId)}>
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={THUMB_BAR_ICON_PATHS[tab.id]} /></svg>
-        <b>{tab.label}</b>
-      </button>;
-    })}
-  </nav>;
-}
-
 /** "Install the app" in the Field Agent menu: the browser's prompt where there is one, the Home Screen steps on iOS. */
 function InstallAppRow() {
   const offer = useInstallOffer();
@@ -641,6 +626,7 @@ export default function CompanionApp() {
   useShellHold("desk", menuOpen);
   useShellHold("search", searchOpen);
   useShellHold("agent-card", userMenuOpen);
+  const shellMatch = useShellMatch();
 
   const pushToast = useCallback((input: ToastInput) => {
     toastSequence += 1;
@@ -904,14 +890,15 @@ export default function CompanionApp() {
     return () => { document.body.style.overflow = previous; window.removeEventListener("keydown", trap); };
   }, [closeSearch, searchOpen]);
 
-  const goTo = (next: ViewId) => {
+  const goRoute = (next: SiteRoute) => {
     closeMenu(false, true);
     closeUserMenu();
     setGlobalSearch("");
     setSelectionIntent(false);
-    navigate(topLevelRoute(next));
+    navigate(next);
     window.scrollTo({ top: 0, behavior: paperScrollBehavior() });
   };
+  const goTo = (next: ViewId) => goRoute(topLevelRoute(next));
 
   const globalResults = useMemo(() => searchDojo(globalSearch).slice(0, 14), [globalSearch]);
   const groupedGlobalResults = useMemo(() => groupSearchResults(globalResults), [globalResults]);
@@ -986,17 +973,9 @@ export default function CompanionApp() {
   // A page listed on two floors (Story Mode is in Play and Story) is "here" only on the first, so the Index has one
   // aria-current="page" and one "You are here".
 
-  return <ToastContext.Provider value={pushToast}><div className="site-frame">
-    <header className={`site-header${route.page === "playtest" ? " site-header--gameplay" : ""}`}><div className="header-inner shell">
-      <button className="brand" onClick={() => goTo("home")} aria-label="Dojo Deckbuilder home"><BrandMark /><span><b>DOJO</b><em>DECKBUILDER</em></span></button>
-      {view !== "home" && <span className="page-tab" aria-hidden="true"><small>Filed under</small><b>{pageLabel(view)}</b></span>}
-      <div className="header-actions">
-        <button type="button" className="header-tool search-trigger" onClick={openSearchPalette} aria-label="Search the dojo" aria-keyshortcuts="/ Control+K Meta+K" aria-haspopup="dialog" aria-expanded={searchOpen}><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><kbd aria-hidden="true">/</kbd></button>
-        {view !== "playtest" && <button type="button" className="header-play" onClick={() => goTo("playtest")}><span aria-hidden="true">✦</span>Play</button>}
-        <div className="user-menu-wrap" data-user-menu><button ref={userMenuButtonRef} type="button" className={`profile-menu-button${userMenuOpen ? " is-open" : ""}`} onClick={() => setUserMenuOpen((current) => !current)} aria-haspopup="dialog" aria-expanded={userMenuOpen} aria-label={`Open personal menu for ${displayName || "Dojo Agent"}${careerSummary ? `. Clearance Level ${careerSummary.level}${careerSummary.tickets ? `, ${careerSummary.tickets} Booster ${careerSummary.tickets === 1 ? "Ticket" : "Tickets"} ready` : ""}` : ""}`}>{careerSummary ? <CareerRing fraction={careerSummary.fraction} size={48} stroke={3} className="header-career-ring"><img src={AVATAR_IMAGES[avatar]} alt="" /><data className="header-career-level" value={careerSummary.level} aria-hidden="true">{careerSummary.level}</data>{careerSummary.tickets > 0 && <i className="header-career-dot" aria-hidden="true" />}</CareerRing> : <img src={AVATAR_IMAGES[avatar]} alt="" />}<span><b>{displayName || "Dojo Agent"}</b><small>FIELD AGENT</small></span><strong aria-hidden="true">⌄</strong></button>{userMenuOpen && <aside className="user-menu-panel" role="dialog" aria-label="Personal dojo menu"><header><img src={AVATAR_IMAGES[avatar]} alt="" /><div><span>Current filing</span><strong>{displayName || "Dojo Agent"}</strong><small>{AVATAR_OPTIONS.find((option) => option.id === avatar)?.quip}</small></div></header>{careerSummary && <CareerPanel summary={careerSummary} onGo={(page) => { setUserMenuOpen(false); goTo(page); }} />}<div className="user-menu-links"><button type="button" className="user-menu-settings" onClick={() => goTo("replay")}>Your replays <span>→</span></button><button type="button" className="user-menu-settings" onClick={() => goTo("personnel")}>Personnel Files <span>→</span></button><button type="button" className="user-menu-settings" onClick={() => goTo("save")}>Your saves <span>→</span></button><button type="button" className="user-menu-settings" onClick={() => goTo("settings")}>Personal settings <span>→</span></button><InstallAppRow /></div><div className="user-menu-lighting"><span>Lighting</span><ThemeToggle theme={theme} onToggle={toggleTheme} full /></div><div className="user-menu-accent"><span>Accent</span><b>{accent.toLocaleUpperCase()}</b></div></aside>}</div>
-        <button type="button" className={`index-button${menuOpen ? " is-open" : ""}`} onClick={toggleMenu} aria-controls="mobile-menu" aria-expanded={menuOpen} aria-haspopup="dialog"><span className="index-button-drawer" aria-hidden="true"><i /><i /><i /></span><b>{menuOpen ? "Close" : "Index"}</b></button>
-      </div>
-    </div><div className="reading-progress" role="progressbar" aria-label={`${pageLabel(view)} reading progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(scrollProgress * 100)}><span style={{ width: `${scrollProgress * 100}%` }} /><b>{pageLabel(view)}</b></div>{(route.page === "playtest") && <button type="button" className="gameplay-menu-tab" onClick={toggleMenu} aria-controls="mobile-menu" aria-expanded={menuOpen} aria-haspopup="dialog"><span aria-hidden="true">☰</span> Menu <span aria-hidden="true">▾</span></button>}</header>
+  return <ToastContext.Provider value={pushToast}><div className={`site-frame${shellMatch ? " site-frame--match" : ""}`}>
+    <ShellTop route={route} match={shellMatch} deskOpen={menuOpen} brand={<BrandMark />} onNavigate={goRoute} onDesk={toggleMenu} onSearch={openSearchPalette}
+      badge={<div className="user-menu-wrap" data-user-menu><AgentBadge ref={userMenuButtonRef} name={displayName || "Dojo Agent"} avatarSrc={AVATAR_IMAGES[avatar]} level={careerSummary?.level ?? null} open={userMenuOpen} controls="agent-card" onToggle={() => setUserMenuOpen((current) => !current)} />{userMenuOpen && <aside id="agent-card" className="user-menu-panel" role="dialog" aria-label="Your Field Agent ID card"><header><img src={AVATAR_IMAGES[avatar]} alt="" /><div><span>Current filing</span><strong>{displayName || "Dojo Agent"}</strong><small>{AVATAR_OPTIONS.find((option) => option.id === avatar)?.quip}</small></div></header>{careerSummary && <CareerPanel summary={careerSummary} onGo={(page) => { setUserMenuOpen(false); goTo(page); }} />}<div className="user-menu-links"><button type="button" className="user-menu-settings" onClick={() => goTo("settings")}>Settings <span>→</span></button><button type="button" className="user-menu-settings" onClick={() => goTo("save")}>Your saves <span>→</span></button><InstallAppRow /></div><div className="user-menu-lighting"><span>Lighting</span><ThemeToggle theme={theme} onToggle={toggleTheme} full /></div></aside>}</div>} />
     {/* A bout Auto finished while you were away waits here, on whatever page you are on (docs/auto-battle-plan.md §3.7). */}
     <AutoFinishedLane finishHere={route.page !== "playtest"} />
     {menuOpen && <><button className="menu-scrim" onClick={() => closeMenu()} aria-label="Close the Dojo Index" tabIndex={-1} /><aside className="dojo-index" id="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="dojo-index-title">
@@ -1021,7 +1000,7 @@ export default function CompanionApp() {
       <footer className="search-palette-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></footer>
     </div></div>}
     <div key={routeKey} className="view-stage">{route.page === "home" && <HomeView goTo={goTo} displayName={displayName} avatar={avatar} />}{route.page === "playtest" && <Suspense fallback={<MatLoading />}><PlaytestView goTo={goTo} /></Suspense>}{route.page === "quickstart" && <QuickStartView goTo={goTo} />}{route.page === "story" && <StoryPage art={headerBackstoryUrl} goldenRule={GOLDEN_RULE} onPlay={() => goTo("quickstart")} />}{route.page === "rules" && <RulesReader initialChapterId={route.chapterId ?? ""} initialSectionId={route.sectionId ?? ""} headerArt={headerRulesUrl} />}{route.page === "cards" && <CardLibrary cardId={route.cardId} edition={libraryEditionFor(route)} headerArt={headerCardsUrl} imageUrlFor={cardImageUrl} hasArt={hasCardArt} />}{route.page === "collection" && <CollectionPage art={COLLECTION_ART} />}{route.page === "daily" && <Suspense fallback={<MatLoading />}><DailyBoutPage /></Suspense>}{route.page === "replay" && <Suspense fallback={<MatLoading />}><ReplayPage code={route.code} /></Suspense>}{route.page === "duel" && <Suspense fallback={<MatLoading />}><FriendsPage code={route.code} /></Suspense>}{route.page === "kata" && <Suspense fallback={<MatLoading />}><KataPage edition={route.edition} /></Suspense>}{route.page === "fieldtest" && <Suspense fallback={<MatLoading />}><FieldTestPage /></Suspense>}{route.page === "forge" && <Suspense fallback={<MatLoading />}><CardForgePage code={route.code} tab={route.tab} fighterId={route.fighterId} /></Suspense>}{route.page === "personnel" && <Suspense fallback={<MatLoading />}><PersonnelPage fighterId={route.fighterId} /></Suspense>}{route.page === "campaigns" && <Suspense fallback={<MatLoading />}>{isClassicStory(route.story) ? <StoryModePage act={route.story.act} view={classicPage(route.story.view)} fighter={route.story.fighter} /> : <SagaHome board={route.story.view === "board"} />}</Suspense>}{route.page === "cases" && <Suspense fallback={<MatLoading />}><CasesPage /></Suspense>}{route.page === "jobs" && <Suspense fallback={<MatLoading />}><JobBoardPage /></Suspense>}{route.page === "fundamentals" && <Suspense fallback={<MatLoading />}><FundamentalsPage /></Suspense>}{route.page === "review" && <Suspense fallback={<MatLoading />}><ReviewPage /></Suspense>}{route.page === "rulings" && <RulingsView initialTab={route.tab ?? "official"} initialQuery={route.query ?? ""} />}{route.page === "glossary" && <GlossaryPage initialQuery={route.term ?? ""} headerArt={headerGlossaryUrl} />}{route.page === "lab" && DesignLab && <Suspense fallback={null}><DesignLab theme={theme} onToggleTheme={toggleTheme} onToast={pushToast} /></Suspense>}{(route.page === "settings" || route.page === "save") && <SettingsPage saveCode={route.page === "save" ? route.code : undefined} openSaves={route.page === "save"} theme={theme} themeChoice={themeChoice} onThemeChoice={chooseTheme} accent={accent} displayName={displayName} avatar={avatar} presentationPreferences={presentationPreferences} onPresentationPreferencesChange={changePresentationPreferences} onAccentChange={(next) => { setAccent(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: `${next.toLocaleUpperCase()} accent filed`, message: "The whole website has received the memo.", duration: 2800 }); }} onNameChange={(next) => setDisplayName(next)} onAvatarChange={(next) => { setAvatar(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: "Avatar filed", message: "The new field agent has been cleared for the dojo.", duration: 2800 }); }} onToast={pushToast} />}{route.page === "search" && <SearchPage query={route.query ?? ""} />}</div>
-    <ThumbBar route={route} onNavigate={goTo} />
+    {!shellMatch && <ShellBar route={route} deskOpen={menuOpen} brand={<BrandMark />} summary={careerSummary} onNavigate={goRoute} onDesk={toggleMenu} onSearch={openSearchPalette} />}
     <footer className="site-footer"><div className="shell footer-inner"><div className="brand footer-brand"><BrandMark /><span><b>DOJO</b><em>PAPER-FU // DECKBUILDER</em></span></div><p>Build your deck. Earn your belt. File the incident.</p><span>Filed with the Department. Probably correctly.</span></div></footer>
     {scrollProgress > .2 && <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: paperScrollBehavior() })} aria-label="Back to top"><span aria-hidden="true">↑</span><b>Top</b></button>}
     <PaperToastStack toasts={toasts} onDismiss={dismissToast} />

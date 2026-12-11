@@ -9,7 +9,7 @@
 //   mode    the mode id in content/modes.json, for places the Clearance Level can seal. The level itself is NOT here:
 //           it lives on the level track (content/packs.json) and app/mode-unlocks.ts reads it, so nothing is copied.
 //   reference  rules and reading: never sealed.
-import type { SitePage, SiteRoute } from "./routing";
+import { topLevelRoute, type SitePage, type SiteRoute } from "./routing.ts";
 import { fieldTestSummary } from "./field-test-pitch.ts";
 
 export type ShellTab = "home" | "story" | "play" | "cards" | "desk";
@@ -91,7 +91,7 @@ export const ownerOfPage = (page: SitePage): PlaceOwner => BY_PAGE.get(page)?.ow
 export const drawerPlaces = (drawer: DeskDrawer) => PLACES.filter((place) => place.drawer === drawer);
 /** A page's one name: its place's label. */
 export const pageLabel = (page: SitePage) => BY_PAGE.get(page)?.label ?? (page === "lab" ? "Design Lab" : "Home");
-export const placeRoute = (place: Place): SiteRoute => place.route ?? ({ page: place.page } as SiteRoute);
+export const placeRoute = (place: Place): SiteRoute => place.route ?? topLevelRoute(place.page);
 
 /**
  * A tab's aria-current on a route: "page" when the route is the tab's own page, "true" when the route is a deeper page
@@ -102,3 +102,12 @@ export function tabCurrent(tab: ShellTab, route: SiteRoute): "page" | "true" | u
   if (own && route.page === own) return "page";
   return ownerOfPage(route.page) === tab ? "true" : undefined;
 }
+
+/** Where the top bar's back arrow goes: the owner tab's own page (the ID card's and the Desk's pages go Home). */
+export function backRoute(route: SiteRoute): SiteRoute {
+  const page = SHELL_TABS.find((tab) => tab.id === ownerOfPage(route.page))?.page ?? "home";
+  return topLevelRoute(page);
+}
+
+/** A tab's own page shows the brand in the top bar; anything deeper shows the way back. */
+export const isTabRoot = (route: SiteRoute) => SHELL_TABS.some((tab) => tab.page === route.page);

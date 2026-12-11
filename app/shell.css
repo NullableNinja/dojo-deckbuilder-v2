@@ -1,0 +1,218 @@
+/* The app shell (docs/design/nav-shell/plan.md, M3): the top bar, the Thumb Tabs bar (phones and tablets) or the
+   left rail (1100px and up), the Field Agent badge, and the in-match pull tab. Tokens only, one layer, one z-index
+   scale, light and dark designed together. Pages size themselves from the --pf-* space variables set here.
+
+   z-index: page 0 < top bar 50 < bar / rail 60 < toasts 62 < reminder 64 < Desk 90 < modals (top layer). */
+@layer shell {
+  :root {
+    --pf-shell-top: 56px;
+    --pf-shell-bar: 64px;
+    --pf-shell-rail: 0px;
+    --pf-shell-gutter: 16px;
+    --pf-z-top: 50;
+    --pf-z-bar: 60;
+    --pf-z-toasts: 62;
+    --pf-z-reminder: 64;
+    --pf-z-desk: 90;
+    /* Paper-white lettering on the stage (ink in both themes), as the mat's own labels use. */
+    --pf-shell-on-stage: #fffaf0;
+    --pf-shell-clip: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+    /* The names older page styles read (sticky tabs, pinned buttons, the Forge dock). */
+    --pf-thumb-bar-height: var(--pf-shell-bar);
+    --pf-thumb-bar-space: calc(var(--pf-shell-bar) + env(safe-area-inset-bottom, 0px));
+    --pf-mobile-header-space: calc(var(--pf-shell-top) + env(safe-area-inset-top, 0px));
+    scroll-padding-top: calc(var(--pf-mobile-header-space) + 8px);
+    scroll-padding-bottom: calc(var(--pf-thumb-bar-space) + 8px);
+  }
+  /* A live match owns the whole screen: no bar, no rail, and the top bar folds to its pull tab. */
+  :root:has(.site-frame--match) { --pf-shell-bar: 0px; --pf-shell-rail: 0px; --pf-mobile-header-space: 0px; }
+
+  .site-frame { padding-bottom: var(--pf-thumb-bar-space); }
+
+  /* ---------- Top bar: brand or back · title · search · badge ---------- */
+  .shell-top {
+    position: sticky; top: 0; z-index: var(--pf-z-top);
+    min-height: var(--pf-mobile-header-space);
+    display: flex; align-items: center; gap: 6px;
+    padding: env(safe-area-inset-top, 0px) max(8px, env(safe-area-inset-right, 0px)) 0 max(6px, env(safe-area-inset-left, 0px));
+    color: var(--pf-ink); background: var(--pf-surface-raised);
+    border-bottom: 2px solid var(--pf-blue);
+  }
+  :root[data-theme="dark"] .shell-top { background: var(--pf-surface); border-bottom-color: var(--pf-line-strong); }
+  .shell-brand, .shell-back, .shell-search {
+    flex: none; min-width: 44px; min-height: 44px; display: grid; place-items: center;
+    border: 0; border-radius: 50%; color: var(--pf-ink); background: transparent; text-decoration: none; cursor: pointer;
+  }
+  .shell-brand { border-radius: var(--pf-radius-small); }
+  .shell-brand .brand-mark { width: 36px; height: 36px; }
+  .shell-brand .brand-mark svg { width: 100%; height: 100%; filter: none; }
+  .shell-back:hover, .shell-search:hover { background: var(--pf-surface); }
+  :root[data-theme="dark"] :is(.shell-back, .shell-search):hover { background: var(--pf-surface-raised); }
+  .shell-title { min-width: 0; flex: 1; display: grid; line-height: 1.05; }
+  .shell-title small { overflow: hidden; color: var(--pf-muted); font: 700 12px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+  .shell-title b { overflow: hidden; font: 400 21px/1.05 var(--pf-display); text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+
+  /* The Field Agent badge: a clipped mini ID that says where the file lives, in words. */
+  .user-menu-wrap { position: relative; flex: none; }
+  .agent-badge {
+    position: relative; min-height: 46px; display: flex; align-items: center; gap: 8px; padding: 3px 12px 3px 4px;
+    border: 1.5px solid var(--pf-line-strong); border-radius: 4px; color: var(--pf-ink); background: var(--pf-surface);
+    clip-path: var(--pf-shell-clip); text-align: left; cursor: pointer;
+  }
+  :root[data-theme="dark"] .agent-badge { background: var(--pf-surface-raised); }
+  .agent-badge[aria-expanded="true"] { border-color: var(--pf-blue); box-shadow: inset 0 0 0 1.5px var(--pf-blue); }
+  .agent-badge:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: -3px; }
+  .agent-badge-photo { position: relative; flex: none; width: 38px; height: 38px; }
+  .agent-badge-photo img { width: 38px; height: 38px; border-radius: 3px; object-fit: cover; object-position: top; background: var(--pf-manila); }
+  .agent-badge-photo::after { content: ""; position: absolute; inset: -3px; border: 2px solid var(--pf-brass); border-radius: 5px; }
+  .agent-badge[data-account="out"] .agent-badge-photo::after { border-style: dashed; }
+  .agent-badge[data-account="attention"] .agent-badge-photo::after { border-color: var(--pf-action); }
+  .agent-badge-text { display: grid; gap: 1px; line-height: 1; }
+  .agent-badge-text b { font: 400 17px/1 var(--pf-display); }
+  .agent-badge-text small { color: var(--pf-brass-text); font: 700 12px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .agent-badge:is([data-account="in"], [data-account="local"]) .agent-badge-text small { color: var(--pf-ink-soft); }
+  .agent-badge[data-account="attention"] .agent-badge-text small { color: var(--pf-action-text); }
+  .agent-badge-name { display: none; }
+
+  /* The Field Agent menu until the ID card replaces it (M5): a paper sheet under the badge. */
+  .user-menu-panel {
+    position: absolute; top: calc(100% + 10px); right: 0; z-index: 100; width: min(360px, calc(100vw - 16px));
+    max-height: calc(100dvh - var(--pf-mobile-header-space) - var(--pf-thumb-bar-space) - 16px); overflow-y: auto;
+    display: grid; gap: 12px; padding: 14px; color: var(--pf-ink); background: var(--pf-surface-raised);
+    border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: 4px 5px 0 var(--pf-shadow-ink-color);
+  }
+  .user-menu-panel > header { display: flex; align-items: center; gap: 12px; }
+  .user-menu-panel > header img { width: 56px; height: 56px; border-radius: 4px; object-fit: cover; object-position: top; background: var(--pf-manila); border: 2px solid var(--pf-brass); }
+  .user-menu-panel > header div { display: grid; gap: 2px; min-width: 0; }
+  .user-menu-panel > header span { color: var(--pf-muted); font: 700 11px/1.2 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
+  .user-menu-panel > header strong { font: 400 22px/1 var(--pf-display); text-transform: uppercase; overflow-wrap: anywhere; }
+  .user-menu-panel > header small { color: var(--pf-ink-soft); font-size: 13px; }
+  .user-menu-links { display: grid; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: var(--pf-surface); }
+  .user-menu-settings { min-height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border: 0; border-bottom: 1px solid var(--pf-line); color: var(--pf-ink); background: transparent; font: 700 15px/1 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; text-align: left; cursor: pointer; }
+  .user-menu-settings:last-child { border-bottom: 0; }
+  .user-menu-settings:hover { background: var(--pf-surface-raised); }
+  .user-menu-settings span { color: var(--pf-muted); }
+  .user-menu-install-note { margin: 0; padding: 10px 12px; color: var(--pf-ink-soft); font-size: 13px; }
+  .user-menu-lighting { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .user-menu-lighting > span { font: 700 13px/1 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
+  .theme-toggle { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); color: var(--pf-ink); background: var(--pf-surface); font: 700 14px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+
+  /* ---------- Thumb Tabs bar: Home · Story · PLAY · Cards · Desk ---------- */
+  .shell-bar {
+    position: fixed; inset: auto 0 0; z-index: var(--pf-z-bar);
+    height: var(--pf-thumb-bar-space);
+    padding: 0 max(4px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(4px, env(safe-area-inset-left, 0px));
+    color: var(--pf-ink); background: var(--pf-surface-raised); border-top: 2px solid var(--pf-blue);
+  }
+  :root[data-theme="dark"] .shell-bar { background: var(--pf-surface); border-top-color: var(--pf-line-strong); }
+  .shell-rail-brand, .shell-rail-search, .shell-rail-foot { display: none; }
+  .shell-tabs { height: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; }
+  .shell-tab {
+    position: relative; min-width: 44px; height: calc(var(--pf-shell-bar) - 6px); margin: 0 2px 4px;
+    display: grid; place-items: center; align-content: center; gap: 3px;
+    border: 1.5px solid transparent; border-radius: 4px; color: var(--pf-ink-soft); background: transparent;
+    clip-path: var(--pf-shell-clip); font: inherit; text-decoration: none; cursor: pointer;
+  }
+  .shell-tab b { font: 700 13px/1 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
+  .shell-tab:hover { color: var(--pf-ink); }
+  .shell-tab:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: -3px; }
+  /* Its own page: filled ink-blue with a brass tick. A deeper page it owns: outlined. */
+  .shell-tab[aria-current="page"] { color: var(--pf-on-blue); background: var(--pf-blue); }
+  .shell-tab[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 50%; width: 18px; height: 4px; background: var(--pf-brass); transform: translateX(-50%); }
+  .shell-tab[aria-current="true"] { color: var(--pf-ink); border-color: var(--pf-blue); }
+  :root[data-theme="dark"] .shell-tab[aria-current="true"] { border-color: var(--pf-line-strong); }
+  .shell-tab[aria-expanded="true"] { color: var(--pf-on-blue); background: var(--pf-ink-panel); border-color: var(--pf-ink-panel); }
+  .shell-tab[aria-current="page"]:focus-visible, .shell-tab[aria-expanded="true"]:focus-visible { outline-color: var(--pf-focus-on-stage); }
+  /* PLAY: the only ember control in the chrome, a stamped tab raised above the bar. */
+  .shell-tab--play {
+    height: calc(var(--pf-shell-bar) - 4px); transform: translateY(-12px);
+    color: var(--pf-on-action); background: var(--pf-action); border-color: var(--pf-action-deep);
+    clip-path: none; border-radius: 3px 14px 3px 3px; box-shadow: 3px 4px 0 var(--pf-action-deep);
+  }
+  .shell-tab--play b { font: 400 17px/1 var(--pf-display); letter-spacing: .06em; }
+  .shell-tab--play:hover { color: var(--pf-on-action); }
+  .shell-tab--play:is([aria-current="page"], [aria-current="true"]) { color: var(--pf-on-action); background: var(--pf-action); border-color: var(--pf-ink); box-shadow: 3px 4px 0 var(--pf-action-deep), inset 0 0 0 2px var(--pf-on-action); }
+  .shell-tab--play[aria-current="page"]::before { top: -8px; }
+  .shell-tab--play:active { transform: translateY(-10px); box-shadow: 1px 2px 0 var(--pf-action-deep); }
+
+  /* ---------- In a live match: one pull tab hanging from the top edge ---------- */
+  .shell-top--match { min-height: 0; height: 10px; padding: 0; justify-content: center; background: var(--pf-stage); border-bottom: 0; }
+  :root[data-theme="dark"] .shell-top--match { background: var(--pf-stage); }
+  .shell-match-tab {
+    position: absolute; top: 0; left: 50%; translate: -50% 0; min-width: 96px; min-height: 44px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 18px;
+    border: 2px solid var(--pf-stage-edge); border-top: 0; border-radius: 0 0 12px 12px;
+    color: var(--pf-shell-on-stage); background: var(--pf-stage); box-shadow: 0 4px 0 var(--pf-stage-edge);
+    font: 400 15px/1 var(--pf-display); letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+  }
+  .shell-match-tab:hover, .shell-match-tab[aria-expanded="true"] { background: var(--pf-action); color: var(--pf-on-action); }
+  .shell-match-tab:focus-visible { outline: 3px solid var(--pf-focus-on-stage); outline-offset: 2px; }
+
+  /* ---------- Tablet (700–1099): more room; the badge says the agent's name ---------- */
+  @media (min-width: 700px) {
+    :root { --pf-shell-top: 64px; --pf-shell-bar: 70px; --pf-shell-gutter: 28px; }
+    .shell-top { padding-inline: 16px; gap: 10px; }
+    .agent-badge-name { display: block; max-width: 170px; overflow: hidden; color: var(--pf-ink); font: 700 14px/1 var(--pf-label); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+    .agent-badge-text { gap: 3px; }
+    .shell-bar { padding-inline: max(8px, calc(50vw - 360px)); }
+    .shell-tab b { font-size: 14px; }
+    .shell-title b { font-size: 24px; }
+  }
+
+  /* ---------- Short landscape phones: a slimmer bar and top ---------- */
+  @media (max-width: 1099px) and (max-height: 500px) and (orientation: landscape) {
+    :root { --pf-shell-top: 48px; --pf-shell-bar: 52px; }
+    .shell-tab { display: flex; gap: 8px; }
+    .shell-tab--play { transform: translateY(-4px); }
+  }
+
+  /* ---------- Desktop (1100+): the same five tabs become a left rail ---------- */
+  @media (min-width: 1100px) {
+    :root { --pf-shell-top: 68px; --pf-shell-bar: 0px; --pf-shell-rail: 236px; }
+    :root:has(.site-frame--match) { --pf-shell-rail: 0px; }
+    .site-frame { padding-left: var(--pf-shell-rail); }
+    .shell-bar {
+      inset: 0 auto 0 0; width: var(--pf-shell-rail); height: auto; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 12px; padding: 14px 12px 16px;
+      border-top: 0; border-right: 2px solid var(--pf-blue);
+    }
+    :root[data-theme="dark"] .shell-bar { border-right-color: var(--pf-line-strong); }
+    .shell-rail-brand { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 4px; color: var(--pf-ink); text-decoration: none; border-radius: var(--pf-radius-small); }
+    .shell-rail-brand .brand-mark { width: 40px; height: 40px; }
+    .shell-rail-brand .brand-mark svg { width: 100%; height: 100%; filter: none; }
+    .shell-rail-brand > span:last-child { display: grid; gap: 2px; line-height: 1; }
+    .shell-rail-brand b { font: 400 20px/1 var(--pf-display); letter-spacing: .04em; }
+    .shell-rail-brand em { color: var(--pf-action-text); font: 900 10px/1.3 var(--pf-sans); font-style: normal; letter-spacing: .16em; }
+    .shell-rail-search {
+      display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 10px;
+      border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); color: var(--pf-muted); background: var(--pf-surface);
+      font: 14px/1.2 var(--pf-sans); text-align: left; cursor: text;
+    }
+    :root[data-theme="dark"] .shell-rail-search { background: var(--pf-surface-raised); }
+    .shell-rail-search span { flex: 1; }
+    .shell-rail-search kbd { padding: 2px 6px; border: 1px solid var(--pf-line-strong); border-bottom-width: 3px; border-radius: 3px; font: 700 12px/1 var(--pf-mono); }
+    .shell-rail-search:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+    .shell-tabs { height: auto; display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+    .shell-tab { height: 48px; margin: 0; display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 0 12px; }
+    .shell-tab b { font-size: 16px; }
+    .shell-tab[aria-current="page"]::before { top: 50%; left: 0; width: 4px; height: 20px; transform: translateY(-50%); }
+    .shell-tab--play { order: -1; height: 52px; margin-bottom: 4px; transform: none; }
+    .shell-tab--play b { font-size: 19px; }
+    .shell-tab--play:active { transform: translate(2px, 2px); }
+    .shell-tab--play[aria-current="page"]::before { top: 50%; }
+    .shell-tab--desk { border-color: var(--pf-line-strong); border-style: dashed; }
+    .shell-rail-foot { display: flex; gap: 10px; align-items: center; margin-top: auto; padding: 12px 10px; border: 1.5px solid var(--pf-line-strong); background: var(--pf-surface); }
+    :root[data-theme="dark"] .shell-rail-foot { background: var(--pf-surface-raised); }
+    .shell-rail-foot > span:last-child { display: grid; gap: 4px; min-width: 0; }
+    .shell-rail-foot b { font: 700 13px/1.1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+    .shell-rail-foot small { color: var(--pf-muted); font-size: 12px; line-height: 1.2; }
+    .shell-level-seal { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--pf-brass-text); border-radius: 50%; color: var(--pf-brass-text); font: 400 15px/1 var(--pf-display); }
+    .shell-meter { display: block; height: 8px; border: 1px solid var(--pf-ink); background: var(--pf-surface-raised); }
+    .shell-meter i { display: block; height: 100%; background: var(--pf-brass); }
+    .shell-top { padding: 0 20px 0 28px; gap: 12px; }
+    .shell-top:not(.shell-top--match) :is(.shell-brand, .shell-back, .shell-search) { display: none; }
+    .shell-title b { font-size: 26px; }
+    /* Notes land beside the rail, never over it (the toast lane moves under the top bar in M8). */
+    .paper-toast-stack { left: calc(var(--pf-shell-rail) + 22px); }
+  }
+}
