@@ -1,6 +1,6 @@
 /* "Your fighter finished the bout" (app/auto-finished-card.tsx, docs/auto-battle-plan.md §3.7): the paper card that waits
-   on the mat, or under the header of whatever page you are on, after Auto finished a bout while you were away; and the
-   ember / quiet button pair that every Auto sheet shares. Loaded by the app shell on its own, without the mat. Paper-Fu
+   on the mat, or in the live bout pop-up on any other page, after Auto finished a bout while you were away; and the
+   ember / quiet button pair that every Auto sheet shares. Paper-Fu
    tokens only, light and dark designed together; the Auto tape is ink-blue, the action ember, never green. */
 
 /* The two kinds of sheet button: Start / See (ember) and the quiet one beside it. */
@@ -22,7 +22,12 @@
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
 }
 .auto-finished--mat { position: absolute; z-index: 70; left: 50%; top: 50%; translate: -50% -50%; animation: auto-card-in .32s cubic-bezier(.2, .9, .3, 1.05) both; }
-.auto-finished--page { margin: 10px auto; animation: auto-card-in .32s cubic-bezier(.2, .9, .3, 1.05) both; }
+/* In the live bout pop-up (app/live-bout.css): the pop-up is the paper; the card is its result face. */
+.auto-finished--reel { width: auto; padding: 4px 0 0; background: none; border: 0; box-shadow: none; clip-path: none; }
+.auto-finished--reel .eyebrow { margin: 0; }
+.auto-finished--reel h2 { font-size: 21px; }
+.auto-finished--reel .auto-finished-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.auto-finished--reel .auto-finished-actions > .auto-start:first-child { grid-column: 1 / -1; }
 .auto-finished-tape {
   position: absolute; top: -2px; left: 18px; padding: 3px 12px; color: var(--pf-auto-tape-ink); background: var(--pf-auto-tape);
   font: 800 10px/1.2 var(--pf-mono); letter-spacing: .16em; text-transform: uppercase; transform: rotate(-3deg);
@@ -49,10 +54,6 @@
   position: absolute; top: 4px; right: 18px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
   color: var(--pf-ink-soft); background: none; border: 0; font-size: 24px; line-height: 1; cursor: pointer;
 }
-
-/* The card under the header: in the toasts' lane, above the page, never covering the header. */
-.auto-finished-lane { position: relative; z-index: 40; display: grid; justify-items: center; padding: 0 16px; }
-.auto-finished--page { width: min(460px, 100%); }
 
 @keyframes auto-card-in { from { transform: translateY(14px) rotate(-1.5deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {

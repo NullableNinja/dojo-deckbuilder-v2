@@ -463,6 +463,10 @@ so the cost of `peeksAtHand: false` is on record.
 
 ### 3.7 Background play
 
+> **Since Dec 11 (`docs/auto-battle-reel-plan.md`):** a bout handed to Auto as the player leaves the mat no longer
+> finishes at once. It plays on in a floating bout-reel pop-up above every page, and its result waits there instead of
+> under the header. The hidden-tab and closed-app finish below is unchanged.
+
 **One runner, framework-free: `app/auto-runner.ts`.** `finishUnattended(saved)` restores a saved session, checks that
 every owned seat is on Auto, calls `runToEnd()`, and passes the finished session to `fileFinishedMatch` (below). It
 returns the finished save and what was filed.

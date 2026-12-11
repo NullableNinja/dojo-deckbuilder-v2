@@ -22,28 +22,50 @@ const MODE_LABELS: Record<string, string> = {
   "quick-duel": "Quick Duel", "tag-team": "Tag Team", "standard-clash": "Free-for-All", "dojo-drama": "Boss Fight",
 };
 
-type StoredSession = { format?: unknown; unattended?: unknown; setup?: { fighters?: unknown; mode?: unknown; rulesVersion?: unknown; event?: { kind?: unknown } }; decisions?: unknown };
+/** What a match is called: the event's name (Daily Bout, Job Board...) or the mode's. */
+export const matchLabelOf = (kind: string | undefined, mode: unknown) => eventLabel(kind) ?? MODE_LABELS[String(mode)] ?? "Quick Duel";
+
+type StoredSession = { format?: unknown; unattended?: unknown; reel?: unknown; setup?: { fighters?: unknown; mode?: unknown; rulesVersion?: unknown; event?: { kind?: unknown } }; decisions?: unknown };
 
 /**
  * The kept match in a stored save, or null when there is none or the mat would not resume it: unreadable, or saved
  * under another rules revision (the mat discards those, so Home must not offer them), or handed to Auto (marked
- * unattended: Auto finishes and files it, and its card waits under the header instead).
+ * unattended: Auto finishes and files it, and its result waits in the pop-up instead; or marked reel: it is playing in
+ * the pop-up, docs/auto-battle-reel-plan.md §3.6).
  */
 export function savedMatchFrom(raw: string | null, rulesVersion: string): SavedMatch | null {
   if (!raw) return null;
   let saved: StoredSession | null;
   try { saved = JSON.parse(raw) as StoredSession | null; } catch { return null; }
   const setup = saved?.setup;
-  if (saved?.format !== 1 || saved.unattended === true || !setup || setup.rulesVersion !== rulesVersion || !Array.isArray(setup.fighters)) return null;
+  if (saved?.format !== 1 || saved.unattended === true || saved.reel === true || !setup || setup.rulesVersion !== rulesVersion || !Array.isArray(setup.fighters)) return null;
   const [fighterId, opponentId] = setup.fighters as unknown[];
   if (typeof fighterId !== "string") return null;
   const kind = typeof setup.event?.kind === "string" ? setup.event.kind : undefined;
   return {
     fighterId,
     opponentId: typeof opponentId === "string" ? opponentId : null,
-    label: eventLabel(kind) ?? MODE_LABELS[String(setup.mode)] ?? "Quick Duel",
+    label: matchLabelOf(kind, setup.mode),
     moves: Array.isArray(saved.decisions) ? saved.decisions.length : 0,
   };
+}
+
+/**
+ * Whether Play should open the mat on the saved duel: there is one, and it is not playing in the pop-up (a save marked
+ * `reel` and not left unattended belongs to the pop-up; Play opens its setup instead, §3.6). A save left unattended is
+ * still opened, so the mat can show its result as before.
+ */
+export function duelSaveToResume(raw: string | null): boolean {
+  if (!raw) return false;
+  try {
+    const saved = JSON.parse(raw) as StoredSession | null;
+    return !(saved?.reel === true && saved.unattended !== true);
+  } catch { return true; }
+}
+
+/** Whether the duel saved on this device is one Play should resume (see duelSaveToResume). */
+export function storedDuelToResume(): boolean {
+  try { return duelSaveToResume(saveStorage.getItem(saveKey(SAVED_MATCH_RECORD))); } catch { return false; }
 }
 
 /** The match kept on this device, if the mat would resume it. */

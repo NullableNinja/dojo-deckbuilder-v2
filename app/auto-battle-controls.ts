@@ -173,7 +173,7 @@ export const AUTO_WORDS = {
   restarted: "Bout restarted from the first bell.",
   skipping: "Skipping to the result.",
   leaveEyebrow: "Hand it to Auto and go",
-  leaveNote: "Auto finishes the bout from exactly where you are and files the result. It will be waiting for you.",
+  leaveNote: "Auto plays on from exactly where you are in a pop-up you can take anywhere. Take over from it at any time.",
   handOff: "Hand it over and go",
   leaveTitle: "Leave the mat?",
   leaveHandOff: "Hand it to Auto and go",
@@ -184,10 +184,13 @@ export const AUTO_WORDS = {
   leaveStay: "Stay on the mat",
 } as const;
 
-/** The Leave sheet's note under "Hand it to Auto and go": Auto plays on, or picks up in a style chosen next. */
+/**
+ * The Leave sheet's note under "Hand it to Auto and go": Auto plays on in the pop-up (docs/auto-battle-reel-plan.md), or
+ * picks up there in a style chosen next.
+ */
 export const handOffNote = (style: AutoStyle | null) => style
-  ? `Auto plays on in ${style.name} style, finishes the bout and files the result.`
-  : "Pick a style; Auto finishes the bout from here and files the result.";
+  ? `Auto plays on in ${style.name} style in a pop-up while you do other things. Take over from it at any time.`
+  : "Pick a style; Auto plays on from here in a pop-up while you do other things.";
 
 export const autoHasSeat = (style: AutoStyle) => `Auto has your seat: ${style.name} style.`;
 export const speedWords = (speed: AutoSpeed) => `Speed ${speed}×.`;
