@@ -16,7 +16,7 @@ import { matTourFacts } from "../app/tour/mat-tour-facts.ts";
 import { TourRunner } from "../app/tour/tour-runner.ts";
 import { fileTour, readTours } from "../app/tour/tour-progress.ts";
 import { FIRST_MATCH_TOUR } from "../app/tour/tours.ts";
-import { placeholders, tourCards, tourHooks } from "../app/tour/tour-script.ts";
+import { litTargets, placeholders, tourCards, tourHooks } from "../app/tour/tour-script.ts";
 import { editionFor } from "../app/edition-policy.ts";
 import cardsJson from "../app/data/cards.json" with { type: "json" };
 
@@ -184,10 +184,27 @@ test("off-script: taking the hit costs what the copy says, and step 14 finishes 
   assert.equal(runner.outcome, "completed");
 });
 
+test("finish it lights Proceed in Initiate and only Attacks once Yell starts, never a card that cannot be played yet", () => {
+  const table = tutorialTable();
+  const step = FIRST_MATCH_TOUR.steps.find((entry) => entry.id === "finish-it");
+  const lit = (facts) => litTargets(step, facts).map((target) => target.tour);
+  assert.deepEqual(lit({ ...table.facts(), phase: "player-initiate" }), ["dock-to-yell", "choice-attack-zone"]);
+  assert.deepEqual(lit({ ...table.facts(), phase: "player-yell" }), ["hand-card", "standing-card", "dock-use", "choice-attack-zone"]);
+});
+
+test("every line reads Step n of 13 to its last step, whichever ending the player takes", () => {
+  for (const prefer of [{}, { defend: "dock-decline" }]) {
+    const { seen } = playTour(tutorialTable(), { prefer });
+    assert.ok(seen.every((step) => step.total === 13), `totals ${seen.map((step) => step.total).join(",")}`);
+    assert.deepEqual(seen.map((step) => step.number), seen.map((_, index) => index + 1));
+  }
+});
+
 test("off-script: declining the Reversal moves on to finishing the match", () => {
   const table = tutorialTable();
   const { seen, runner } = playTour(table, { prefer: { counter: "dock-decline" } });
   assert.deepEqual(seen.slice(-3).map((step) => step.id), ["defend", "counter", "finish-it"]);
+  assert.deepEqual(seen.slice(-2).map((step) => `${step.number} of ${step.total}`), ["13 of 13", "13 of 13"], "both endings share the last slot");
   assert.equal(table.game.winner, 0);
   assert.equal(runner.outcome, "completed");
 });
@@ -301,4 +318,10 @@ test("every control the tour lights has its data-tour hook on the mat (phone and
   const families = [...dockIds, "desk-tab-market", "desk-tab-combo", "desk-tab-belt", "choice-attack-zone"];
   const known = new Set([...literal, ...families]);
   for (const hook of tourHooks(FIRST_MATCH_TOUR)) assert.ok(known.has(hook), `the mat renders data-tour="${hook}"`);
+});
+
+test("every step that lights a standing card has a brief, so a note folded beside the card still says what to press", () => {
+  const lightsStanding = FIRST_MATCH_TOUR.steps.filter((step) => step.targets.some((target) => target.tour === "standing-card"));
+  assert.ok(lightsStanding.length >= 5);
+  for (const step of lightsStanding) assert.ok(step.brief && step.brief.length <= 60, `${step.id}: a brief of one short line`);
 });

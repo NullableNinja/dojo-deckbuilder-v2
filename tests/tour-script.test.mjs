@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
-import { afterNext, fillText, holds, parseTour, tourErrors, tourPosition, tourProgress } from "../app/tour/tour-script.ts";
+import { afterNext, fillText, holds, litTargets, parseTour, tourErrors, tourPosition, tourProgress } from "../app/tour/tour-script.ts";
 import { fileTour, parseTours, readTours } from "../app/tour/tour-progress.ts";
 import { GUTTER, holePath, placeNote, targetSelector, unionBox } from "../app/tour/spotlight-geometry.ts";
 import { TOURS } from "../app/tour/tours.ts";
@@ -30,7 +30,7 @@ test("the JSON schema and the loader agree on what a tour and a step require", (
   const schema = read("tour.schema.json");
   assert.deepEqual([...schema.required].sort(), ["guide", "id", "outro", "steps", "summary", "surface", "title", "version"]);
   assert.deepEqual([...schema.definitions.step.required].sort(), ["advance", "id", "text", "title"]);
-  assert.deepEqual(Object.keys(schema.definitions.target.properties).sort(), ["card", "kind", "look", "tour"]);
+  assert.deepEqual(Object.keys(schema.definitions.target.properties).sort(), ["card", "kind", "look", "tour", "when"]);
 });
 
 const minimal = (steps) => ({ id: "t", version: 1, surface: "mat", title: "T", summary: "S", guide: { name: "G" }, outro: "O", steps });
@@ -42,6 +42,7 @@ test("the loader lists every problem in a broken tour", () => {
     step("a", { target: { tour: "Bad Hook" } }),
     step("c", { waitFor: { fact: "x", is: 1 } }),
     step("d", { colour: "red", showIf: { all: [] } }),
+    step("e", { brief: "" }),
   ]));
   assert.ok(errors.some((line) => line.includes('unknown test "near"')));
   assert.ok(errors.some((line) => line.includes('"a" is used twice')));
@@ -49,6 +50,7 @@ test("the loader lists every problem in a broken tour", () => {
   assert.ok(errors.some((line) => line.includes("waitText")));
   assert.ok(errors.some((line) => line.includes('unknown field "colour"')));
   assert.ok(errors.some((line) => line.includes("non-empty list")));
+  assert.ok(errors.some((line) => line.includes("steps[4].brief")));
   assert.throws(() => parseTour(minimal([])), /steps: a non-empty list/);
 });
 
@@ -97,6 +99,27 @@ test("progress counts the steps every player sees, plus the optional ones this p
   assert.deepEqual(tourProgress(sample, ["hello"], 0), { number: 1, total: 3 });
   assert.deepEqual(tourProgress(sample, ["hello", "press", "branch"], 2), { number: 3, total: 4 });
   assert.deepEqual(tourProgress(sample, ["hello", "press", "wait"], 3), { number: 3, total: 3 }, "a branch not taken is not counted");
+  assert.deepEqual(tourProgress(sample, ["wait"], 3), { number: 3, total: 3 }, "after a reload nothing is reached yet, and the step keeps its place");
+});
+
+test("alternative endings share a branch: one slot, whichever of its steps the player sees and however many", () => {
+  const endings = parseTour(minimal([
+    step("hello"),
+    step("counter", { branch: "ending", optional: true, advance: { when: { fact: "countered", is: true } } }),
+    step("finish", { branch: "ending", optional: true, advance: { when: { fact: "over", is: true } } }),
+  ]));
+  assert.deepEqual(tourProgress(endings, ["hello"], 0), { number: 1, total: 2 });
+  assert.deepEqual(tourProgress(endings, ["hello", "counter"], 1), { number: 2, total: 2 });
+  assert.deepEqual(tourProgress(endings, ["hello", "finish"], 2), { number: 2, total: 2 });
+  assert.deepEqual(tourProgress(endings, ["hello", "counter", "finish"], 2), { number: 2, total: 2 }, "a second ending keeps the slot: the count never jumps");
+});
+
+test("a target can be lit only while a condition holds", () => {
+  const two = parseTour(minimal([step("go", { target: [{ tour: "proceed", when: { fact: "phase", is: "start" } }, { tour: "card", when: { fact: "phase", is: "play" } }, { tour: "help" }], advance: { when: { fact: "over", is: true } } })]));
+  assert.deepEqual(litTargets(two.steps[0], { phase: "start" }).map((target) => target.tour), ["proceed", "help"]);
+  assert.deepEqual(litTargets(two.steps[0], { phase: "play" }).map((target) => target.tour), ["card", "help"]);
+  assert.match(tourErrors(minimal([step("bad", { target: { tour: "x", when: { fact: "a", near: 1 } } })])).join(), /when: unknown test/);
+  assert.match(tourErrors(minimal([step("bad", { branch: "Not An Id" })])).join(), /branch/);
 });
 
 test("saved progress is data: malformed entries read as unseen, and only the listed statuses survive", () => {
@@ -151,6 +174,16 @@ test("on a short phone a tall target folds the note to a strip at the far edge",
   assert.equal(placeNote(short, [low], { width: 440, height: 220 }).side, "strip-top", "a target low on the screen: the strip goes to the top");
   const high = { left: 40, top: 100, width: 280, height: 560 };
   assert.equal(placeNote(short, [high], { width: 440, height: 220 }).side, "strip-bottom");
+});
+
+test("a phone on its side: no band is tall enough, so the note narrows into the free column beside the card", () => {
+  const landscape = { width: 844, height: 390 };
+  const card = { left: 433, top: 12, width: 216, height: 290 };
+  const dock = { left: 357, top: 321, width: 234, height: 66 };
+  const place = placeNote(landscape, [card, dock], { width: 440, height: 160 });
+  assert.equal(place.side, "left");
+  assert.ok(place.left >= GUTTER && place.left + place.width <= dock.left, "inside the screen, clear of the targets");
+  assert.ok(place.width >= 280 && place.width < 440);
 });
 
 test("on a wide screen the note sits beside its target when there is room, inside the viewport", () => {

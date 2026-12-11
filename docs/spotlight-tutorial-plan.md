@@ -211,10 +211,12 @@ A step has:
 | Field | Meaning |
 |---|---|
 | `id`, `title`, `text` | Short copy. `{fact.path}` placeholders are filled from live facts, so numbers are the match's real numbers. |
-| `target` | One or more `{ "tour": "<data-tour id>" }`, optionally narrowed by `"card": "<catalog id>"`. Several targets mean "any of these". No target means a centred note. |
+| `brief` | Optional: the step's action in one short line, shown when the note has to fold to a strip (a card standing up on a phone). |
+| `target` | One or more `{ "tour": "<data-tour id>" }`, optionally narrowed by `"card": "<catalog id>"`, and lit only while its `"when"` condition holds. Several targets mean "any of these". No target means a centred note. |
 | `advance` | `"next"` (an explain step: a Next button) or `{ "when": <condition> }` (a do step: moves on when the condition holds). |
 | `waitFor` | Optional condition the step waits for before it appears (for example "the Dummy's Attack is on the mat"). While waiting, the overlay steps aside and shows only a small "Watch the Dummy…" chip. |
 | `showIf` | Optional: the step is skipped when this does not hold (branches such as step 13). |
+| `optional`, `branch` | An optional step is counted only once reached. Steps sharing a `branch` (the two endings) take one slot in "Step n of m". |
 
 Conditions are a tiny, closed vocabulary: `{ "fact": f, "is": v }`, `{ "fact": f, "atLeast": n }`,
 `{ "all": [...] }`, `{ "any": [...] }`, `{ "not": c }`. Facts come from a **fact provider** for the tour's surface. The
@@ -460,8 +462,10 @@ What shipped on the branch, and where it differs from the draft above.
    modal dialog is open (the phone's Ascend desk) only targets inside it are lit, and the overlay lives inside it.
 6. **Placement** looks for the roomiest free band above, between or below the lit controls, so step 12 (the incoming
    strike at the top, the answers at the bottom) puts the note over the arena between them, as in the wireframe.
-7. **Progress** reads "Step n of 12" until an optional branch (13, 14) is reached, then counts it: a player who blocks
-   sees 13 of 13, one who takes the hit sees 13 of 13 with "Finish it" as the last.
+7. **Progress** reads "Step n of 13": the two endings ("Strike back", "Finish it") share one slot, so a player who blocks
+   sees 13 of 13 at the counter, one who takes the hit sees 13 of 13 at "Finish it", and one who declines the counter
+   sees 13 of 13 twice rather than a jump to 14. Every step every player sees counts before the current one, reached or
+   not, so a reloaded tour keeps its number.
 8. **Every Orientation Day launch is guided.** Home's band, Quick Start and "Show me again" all start the tour from step 1;
    a rematch from the result screen plays without it. Skipping files Orientation Day like "I know the drill".
 9. **Look-only targets are found as the player sees them.** `inert` also takes an element out of hit testing, so a
@@ -471,6 +475,19 @@ What shipped on the branch, and where it differs from the draft above.
 10. **The rings follow moving controls.** Besides the resize, scroll, mutation and transition events, a 250 ms heartbeat
    re-measures, because a fanned card can settle (its `:has()` lift) without any event the page reports. An unchanged
    measurement renders nothing.
+
+### Review fixes (Dec 11, a new player's pass)
+
+11. **A folded note still says what to press.** On a 390 × 844 phone every "tap it again" step (throw, Wild Swing,
+   Practice, block, counter, finish) has no band tall enough beside the standing card, so the note folds to a strip,
+   which used to hide the very instruction the step exists to teach behind "More". Each such step now has a `brief`
+   shown in the strip; a test fails if a step that lights a standing card has none.
+12. **No ring on an empty slot.** A card that stands up leaves its hand slot at opacity 0; the tour no longer lights (or
+   keeps focus on) a see-through control, so focus moves to the standing card and Enter throws it.
+13. **Phone on its side.** With no tall band but a free column beside the targets (844 × 390), the note narrows into
+   that column with its full words instead of folding over the card's name.
+14. **Step targets can wait for their moment** (`when`): "Finish it" lights Proceed in Initiate and the Attacks only
+   once Yell starts, never a card that cannot be played yet.
 
 ### Browser checks (Dec 11)
 
@@ -484,9 +501,10 @@ playing on and resuming catches up, a reload mid-tour resumes at the saved step,
 and leaves no Auto button, Settings → Play → Guided tours shows the status and "Show me again" restarts at step 1, and
 the Play page's one-time offer appears once and is remembered after "Play normally".
 
-**For the platform team (not changed here):** the production service worker reloads the page on its first
+**Fixed here, for the platform team to keep:** the production service worker reloads the page on its first
 `controllerchange` (src/main.tsx). A brand-new player who presses Start Orientation Day within the first second or so
 loses the launch: the reload lands on the Play setup because the launch was already taken and the duel not yet saved.
 The browser checks above ran with service workers blocked for that reason. Any first-visit launch is affected, not only
-the tutorial.
+the tutorial. src/main.tsx now reloads for a new worker only when an older worker already served the page, so a
+first visit keeps what the player just started.
 

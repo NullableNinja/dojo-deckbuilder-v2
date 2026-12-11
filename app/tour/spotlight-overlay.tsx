@@ -85,7 +85,19 @@ function Ring({ box }: { box: Box }) {
   return <svg className="tour-ring" style={{ left: box.left, top: box.top, width: w, height: h }} viewBox={`0 0 ${w} ${h}`} aria-hidden="true"><polygon points={points} /></svg>;
 }
 
-const visible = (element: Element) => element.getClientRects().length > 0 && !element.closest("[hidden]");
+/**
+ * Whether the player can see the element. A see-through one counts as hidden: on the phone mat a card that stands up
+ * leaves its hand slot at opacity 0, and a ring (or focus) on that empty slot would point at nothing.
+ */
+function visible(element: Element) {
+  if (element.getClientRects().length === 0 || element.closest("[hidden]")) return false;
+  if (typeof element.checkVisibility === "function") return element.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  for (let node: Element | null = element; node; node = node.parentElement) {
+    const style = window.getComputedStyle(node);
+    if (style.opacity === "0" || style.visibility === "hidden") return false;
+  }
+  return true;
+}
 
 /**
  * Whether a tap could reach the element: at a few points across it, the topmost thing under the finger (the tour's
@@ -122,6 +134,13 @@ function findTargets(step: StepView): Found[] {
   return [...found].map(([element, live]) => ({ element, live }));
 }
 
+/** Whether focus is on something the tour keeps reachable: a lit control or the note. */
+function focusIsHeld(live: readonly Element[], note: Element | null) {
+  const active = document.activeElement;
+  if (!active || active === document.body) return false;
+  return Boolean(note?.contains(active)) || live.some((element) => element.contains(active));
+}
+
 const sameGeometry = (a: Geometry | null, b: Geometry) => JSON.stringify(a) === JSON.stringify(b);
 const sameElements = (a: readonly Element[], b: readonly Element[]) => a.length === b.length && a.every((element, index) => element === b[index]);
 
@@ -156,7 +175,9 @@ function SpotlightStep({ step, outro, title, guide, still, onNext, onPause, onSk
       const found = current ? findTargets(current) : [];
       const boxes = found.map(({ element }) => { const box = element.getBoundingClientRect(); return padBox({ left: box.left - origin.left, top: box.top - origin.top, width: box.width, height: box.height }, RING_PAD); });
       const size = note.getBoundingClientRect();
-      if (!note.classList.contains("is-folded")) fullSize.current = { width: Math.max(size.width, Math.min(440, origin.width - 32)), height: size.height };
+      // The note's full size is read only while it is shown whole: not folded to a strip, not narrowed beside a target.
+      const fullWidth = Math.min(440, origin.width - 32);
+      if (!note.classList.contains("is-folded") && size.width >= fullWidth - 1) fullSize.current = { width: fullWidth, height: size.height };
       const layerSize = { width: origin.width, height: origin.height };
       const next = { layer: layerSize, boxes, place: placeNote(layerSize, boxes, fullSize.current ?? { width: 440, height: size.height }) };
       setGeometry((current) => (sameGeometry(current, next) ? current : next));
@@ -207,10 +228,12 @@ function SpotlightStep({ step, outro, title, guide, still, onNext, onPause, onSk
   }, [live, blocking, textId]);
 
   // Focus: the lit control on a do step, the note's heading on an explain step (Tab then reaches Next). A control off
-  // screen is brought into view first, at once under reduced motion.
+  // screen is brought into view first, at once under reduced motion. Within a step, focus follows the lit controls when
+  // the one it was on goes away (Proceed pressed, the hand card now lit), and is otherwise left where the player put it.
   const focused = useRef(false);
   useEffect(() => {
-    if (focused.current || !geometry) return;
+    if (!geometry) return;
+    if (focused.current && focusIsHeld(live, noteRef.current)) return;
     const control = live.map(focusableIn).find(Boolean);
     if (latest.current.step?.kind === "do" && !control) return;
     focused.current = true;
@@ -254,11 +277,12 @@ function SpotlightStep({ step, outro, title, guide, still, onNext, onPause, onSk
         <span className="tour-eyebrow">{title}{step ? ` · Step ${step.number} of ${step.total}` : ""}</span>
         <h2 id={titleId} ref={headingRef} tabIndex={-1}>{step?.title ?? "All yours"}</h2>
         <p id={textId} className={folded ? "sr-only" : undefined}>{step?.text ?? outro}</p>
+        {folded && step?.brief && <p className="tour-brief" aria-hidden="true">{step.brief}</p>}
         {step && <ol className="tour-dots" aria-hidden="true">{Array.from({ length: step.total }, (_, index) => <li key={index} className={index + 1 < step.number ? "is-done" : index + 1 === step.number ? "is-current" : undefined} />)}</ol>}
         <div className="tour-actions">
           {!step && <button type="button" className="tour-next" onClick={onFinish}>Finish tour</button>}
           {step?.kind === "explain" && <button type="button" className="tour-next" onClick={onNext}>Next</button>}
-          {step?.kind === "do" && <span className="tour-do-hint">{live.length ? "Use the lit control" : "Getting it ready…"}</span>}
+          {step?.kind === "do" && !(folded && step.brief) && <span className="tour-do-hint">{live.length ? "Use the lit control" : "Getting it ready…"}</span>}
           {strip && <button type="button" className="tour-quiet" aria-expanded={expanded} aria-controls={textId} onClick={() => setExpanded((open) => !open)}>{expanded ? "Less" : "More"}</button>}
           {step && <button type="button" className="tour-quiet" onClick={onPause} aria-keyshortcuts="Escape">Pause</button>}
           {step && <button type="button" className="tour-quiet" onClick={onSkip}>Skip tour</button>}

@@ -52,8 +52,12 @@ if (import.meta.env.DEV && "serviceWorker" in navigator) {
 if (import.meta.env.PROD && import.meta.env.MODE !== "offline" && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     let refreshingForWorker = false;
+    // Only a page an older worker already served reloads for the new one. On a first visit the worker installs and
+    // claims the page with nothing to replace: reloading then would throw away what the player just started (a match
+    // launched in the first seconds, such as Orientation Day).
+    const servedByWorker = Boolean(navigator.serviceWorker.controller);
     navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (refreshingForWorker) return;
+      if (!servedByWorker || refreshingForWorker) return;
       refreshingForWorker = true;
       window.location.reload();
     });

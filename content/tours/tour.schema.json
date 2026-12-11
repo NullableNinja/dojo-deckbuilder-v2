@@ -28,7 +28,8 @@
         "tour": { "$ref": "#/definitions/id", "description": "The control's data-tour hook." },
         "card": { "type": "string", "minLength": 1, "description": "Only the card with this catalog id (data-tour-card)." },
         "kind": { "type": "string", "minLength": 1, "description": "Only cards of this kind (data-tour-kind: attack, defense, ...)." },
-        "look": { "type": "boolean", "description": "Lit to read, not to press." }
+        "look": { "type": "boolean", "description": "Lit to read, not to press." },
+        "when": { "$ref": "#/definitions/condition", "description": "Lit only while this holds (a step that spans Proceed and then a throw)." }
       }
     },
     "condition": {
@@ -50,12 +51,14 @@
         "id": { "$ref": "#/definitions/id" },
         "title": { "type": "string", "minLength": 1 },
         "text": { "type": "string", "minLength": 1, "description": "One or two short sentences. {fact.path} placeholders are filled from live facts." },
+        "brief": { "type": "string", "minLength": 1, "description": "The action in one short line, shown when the note folds to a strip (no room beside a standing card)." },
         "target": { "oneOf": [{ "$ref": "#/definitions/target" }, { "type": "array", "items": { "$ref": "#/definitions/target" } }] },
         "advance": { "oneOf": [{ "const": "next" }, { "type": "object", "required": ["when"], "additionalProperties": false, "properties": { "when": { "$ref": "#/definitions/condition" } } }] },
         "waitFor": { "$ref": "#/definitions/condition" },
         "waitText": { "type": "string", "minLength": 1 },
         "showIf": { "$ref": "#/definitions/condition" },
-        "optional": { "type": "boolean" }
+        "optional": { "type": "boolean" },
+        "branch": { "$ref": "#/definitions/id", "description": "Alternative endings share a branch: \"Step n of m\" gives the branch one slot, whichever of its steps the player sees." }
       },
       "dependencies": { "waitFor": ["waitText"] }
     }

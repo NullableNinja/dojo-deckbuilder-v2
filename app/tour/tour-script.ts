@@ -20,14 +20,21 @@ export type Condition =
 
 /**
  * A control a step lights, by its `data-tour` hook. `card` narrows it to one catalog card, `kind` to one kind of card
- * (attack, defense, ...). `look` lights it without letting it be pressed (something to read, not to tap).
+ * (attack, defense, ...). `look` lights it without letting it be pressed (something to read, not to tap). `when` lights
+ * it only while a condition holds, so a step that spans two moments (Proceed, then throw) never lights a control the
+ * player cannot use yet.
  */
-export type TourTarget = { tour: string; card?: string; kind?: string; look?: boolean };
+export type TourTarget = { tour: string; card?: string; kind?: string; look?: boolean; when?: Condition };
 
 export type TourStep = {
   id: string;
   title: string;
   text: string;
+  /**
+   * The step's action in one short line, shown when the note has to fold to a strip (a card standing up on a phone
+   * leaves no room for the full note), so the player never has to open "More" to learn what to press.
+   */
+  brief?: string;
   /** No targets: a centred note. Several: any of them. */
   targets: TourTarget[];
   /** "next": an explain step (a Next button). A condition: a do step, which moves on when the condition holds. */
@@ -39,6 +46,11 @@ export type TourStep = {
   showIf?: Condition;
   /** An optional branch: not counted in "Step n of m" until the player reaches it. */
   optional?: boolean;
+  /**
+   * Alternative endings share a branch name: "Step n of m" gives the branch one slot, whichever of its steps the player
+   * sees, and however many. A step with a branch is optional.
+   */
+  branch?: string;
 };
 
 export type Tour = {
@@ -57,10 +69,10 @@ export type Tour = {
 
 // ---------- Checking a tour file ----------
 
-const STEP_KEYS = new Set(["id", "title", "text", "target", "advance", "waitFor", "waitText", "showIf", "optional"]);
+const STEP_KEYS = new Set(["id", "title", "text", "brief", "target", "advance", "waitFor", "waitText", "showIf", "optional", "branch"]);
 /** `match`: the surface's own data (the first match's table), carried in `extra` and never read here. */
 const TOUR_KEYS = new Set(["$comment", "id", "version", "surface", "title", "summary", "guide", "outro", "steps", "match"]);
-const TARGET_KEYS = new Set(["tour", "card", "kind", "look"]);
+const TARGET_KEYS = new Set(["tour", "card", "kind", "look", "when"]);
 const ID = /^[a-z][a-z0-9-]*$/;
 
 type Json = unknown;
@@ -94,6 +106,7 @@ function targetErrors(value: Json, path: string): string[] {
   if (value.card !== undefined && !isText(value.card)) errors.push(`${path}.card: a catalog id`);
   if (value.kind !== undefined && !isText(value.kind)) errors.push(`${path}.kind: a card kind`);
   if (value.look !== undefined && typeof value.look !== "boolean") errors.push(`${path}.look: true or false`);
+  if (value.when !== undefined) errors.push(...conditionErrors(value.when, `${path}.when`));
   return errors;
 }
 
@@ -103,6 +116,7 @@ function stepErrors(value: Json, path: string): string[] {
   if (!isText(value.id) || !ID.test(value.id)) errors.push(`${path}.id: lower-case words and dashes`);
   if (!isText(value.title)) errors.push(`${path}.title: required`);
   if (!isText(value.text)) errors.push(`${path}.text: required`);
+  if (value.brief !== undefined && !isText(value.brief)) errors.push(`${path}.brief: a short line`);
   if (value.target !== undefined) {
     const targets = Array.isArray(value.target) ? value.target : [value.target];
     errors.push(...targets.flatMap((target, index) => targetErrors(target, `${path}.target[${index}]`)));
@@ -115,6 +129,7 @@ function stepErrors(value: Json, path: string): string[] {
   if (value.waitFor !== undefined && !isText(value.waitText)) errors.push(`${path}.waitText: a step that waits says what it waits for`);
   if (value.showIf !== undefined) errors.push(...conditionErrors(value.showIf, `${path}.showIf`));
   if (value.optional !== undefined && typeof value.optional !== "boolean") errors.push(`${path}.optional: true or false`);
+  if (value.branch !== undefined && (!isText(value.branch) || !ID.test(value.branch))) errors.push(`${path}.branch: lower-case words and dashes`);
   return errors;
 }
 
@@ -210,15 +225,24 @@ export const afterNext = (tour: Tour, facts: Facts, index: number) => tourPositi
 export const stepIndex = (tour: Tour, id: string | null | undefined) => Math.max(0, tour.steps.findIndex((step) => step.id === id));
 
 /**
- * "Step 3 of 13": the step's place among the steps the player has reached, out of the steps every player sees plus
- * the optional ones this player reached. `reached` lists the ids reached so far (this one included).
+ * "Step 3 of 13": the step's place in the tour, out of the steps every player sees, plus one slot per branch of
+ * alternative endings (the player sees one ending, and a second one that follows it keeps the same slot, so the count
+ * never jumps), plus the other optional steps this player reached. `reached` lists the ids reached so far (this one
+ * included). Every step every player sees counts before this one, reached or not, so a reloaded tour (which has reached
+ * nothing yet) or one that caught up with the player still reads "Step 9 of 13", never "Step 1".
  */
 export function tourProgress(tour: Tour, reached: readonly string[], index: number) {
   const seen = new Set(reached);
-  const number = tour.steps.slice(0, index + 1).filter((step, at) => at === index || seen.has(step.id)).length;
-  const total = tour.steps.filter((step) => !step.optional || seen.has(step.id)).length;
-  return { number, total: Math.max(number, total) };
+  const counted = (step: TourStep) => (step.branch ? false : !step.optional || seen.has(step.id));
+  const slots = (steps: readonly TourStep[]) => steps.filter(counted).length + new Set(steps.flatMap((step) => (step.branch ? [step.branch] : []))).size;
+  const current = tour.steps[index];
+  const before = tour.steps.slice(0, index).filter((step) => !current?.branch || step.branch !== current.branch);
+  const number = slots(before) + 1;
+  return { number, total: Math.max(number, slots(tour.steps)) };
 }
+
+/** The targets a step lights now: those without a `when`, and those whose `when` holds. */
+export const litTargets = (step: TourStep, facts: Facts) => step.targets.filter((target) => !target.when || holds(target.when, facts));
 
 /** Every data-tour hook a tour lights, so a test can check the surface renders each one. */
 export const tourHooks = (tour: Tour) => [...new Set(tour.steps.flatMap((step) => step.targets.map((target) => target.tour)))];

@@ -1,7 +1,7 @@
 // One run of a spotlight tour (docs/spotlight-tutorial-plan.md §3.3): where it stands, what Next, Pause, Resume and Skip
 // do, and what is saved. Framework-free, so Node tests drive it with real match facts; app/tour/use-tour.ts wraps it
 // for React. Saved progress goes through app/tour/tour-progress.ts and is written only when it changes.
-import { afterNext, fillText, isDoStep, stepIndex, tourPosition, tourProgress, type Facts, type Tour, type TourStep, type TourTarget } from "./tour-script.ts";
+import { afterNext, fillText, isDoStep, litTargets, stepIndex, tourPosition, tourProgress, type Facts, type Tour, type TourStep, type TourTarget } from "./tour-script.ts";
 import { fileTour, tourEntry, type TourStatus } from "./tour-progress.ts";
 import type { StorageBackend } from "../save-store.ts";
 
@@ -13,6 +13,8 @@ export type StepView = {
   id: string;
   title: string;
   text: string;
+  /** The action in one line, for a note folded to a strip; null when the step has none. */
+  brief: string | null;
   kind: "do" | "explain";
   targets: TourTarget[];
   number: number;
@@ -99,7 +101,7 @@ export class TourRunner {
     const reached = this.reached.includes(step.id) ? this.reached : [...this.reached, step.id];
     const { number, total } = tourProgress(this.tour, reached, index);
     return {
-      id: step.id, title: step.title, text: fillText(step.text, facts), kind: isDoStep(step) ? "do" : "explain", targets: step.targets,
+      id: step.id, title: step.title, text: fillText(step.text, facts), brief: step.brief ? fillText(step.brief, facts) : null, kind: isDoStep(step) ? "do" : "explain", targets: litTargets(step, facts),
       number, total, waiting: waiting ? fillText(step.waitText ?? "", facts) : null,
     };
   }

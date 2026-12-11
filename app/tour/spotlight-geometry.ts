@@ -13,6 +13,8 @@ export const GAP = 14;
 export const RING_PAD = 6;
 /** From this width the note may sit beside its target (tablet landscape and desktop). */
 export const WIDE = 900;
+/** Narrower than this, a note beside its target reads badly; below it the note folds to a strip instead. */
+export const NARROW_NOTE = 280;
 
 export const padBox = (box: Box, pad: number): Box => ({ left: box.left - pad, top: box.top - pad, width: box.width + 2 * pad, height: box.height + 2 * pad });
 
@@ -102,8 +104,27 @@ export function placeNote(layer: Size, boxes: readonly Box[], note: Size): NoteP
   if (roomiest?.side === "above") return { side: "above", left: noteLeft, top: roomiest.bottom - note.height, width, pointer };
   if (roomiest?.side === "below") return { side: "below", left: noteLeft, top: roomiest.top, width, pointer };
   if (roomiest) return { side: "between", left: centreLeft, top: roomiest.top + (roomiest.bottom - roomiest.top - note.height) / 2, width, pointer: null };
+  // No band is tall enough, but a short wide screen (a phone on its side) may have a column beside the targets: a
+  // narrower note there keeps its words in view instead of folding over the card it points at.
+  const narrow = besideNarrow(layer, target, note, width);
+  if (narrow) return narrow;
   // Nothing fits on either side (a tall card on a short phone): a one-line strip at the far edge, with "More".
   return middleY > layer.height / 2 ? { side: "strip-top", left: centreLeft, top: GUTTER, width, pointer: null } : { side: "strip-bottom", left: centreLeft, top: layer.height - GUTTER, width, pointer: null };
+}
+
+/** A note narrowed to the free column beside the targets, when that column is wide enough and the taller note fits. */
+function besideNarrow(layer: Size, target: Box, note: Size, width: number): NotePlace | null {
+  const rightRoom = layer.width - (target.left + target.width) - GAP - GUTTER;
+  const leftRoom = target.left - GAP - GUTTER;
+  const room = Math.max(rightRoom, leftRoom);
+  if (room < NARROW_NOTE) return null;
+  const narrowWidth = Math.min(width, room);
+  const height = note.height * (width / narrowWidth); // the same words, wrapped into a narrower column
+  if (height > layer.height - 2 * GUTTER) return null;
+  const top = clamp(target.top + target.height / 2 - height / 2, GUTTER, layer.height - GUTTER - height);
+  return rightRoom >= leftRoom
+    ? { side: "right", left: target.left + target.width + GAP, top, width: narrowWidth, pointer: null }
+    : { side: "left", left: target.left - GAP - narrowWidth, top, width: narrowWidth, pointer: null };
 }
 
 /** The selector for a tour target: its data-tour hook, narrowed by catalog card and card kind. */
