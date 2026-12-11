@@ -13,7 +13,7 @@ content/story/packages/<packageId>/
   chapters/<chapterId>/
     chapter.json             title, livingDojoNode, objective, laps, storyStops, bouts, rewards.firstClear, retells,
                              consolation.tornPage ({ id, title, text }: what a lost run still files on the Corkboard)
-    script.json              scenes of beats (third person; lines and captions at most 140 characters)
+    script.json              scenes of beats (third person; a line or caption over 140 characters plays as continuation beats)
     board.json               spaces (x, y as % of a portrait board), edges, start, bossGate, wings
     events.json              the chapter's own events: at least 12 a first run can meet, plus 6 marked replayOnly
   events/act-<n>.json        the act's pool
@@ -37,6 +37,11 @@ The JSON Schema for every file is `content/story/schema/story-package.schema.jso
 - A board has 24 to 40 spaces, every space has a way forward, and the start can be reached again from every space.
   Story stops and the boss gate sit on every way round the board. Where the path splits, the branches must differ by
   wing theme or by what is on them, never only by length or cost.
+- A speech line, caption or stage direction over 140 characters still works: it plays as continuation beats, split at
+  sentence breaks (story:check warns, so you can split it yourself where you want the pause). An event's text has a hard
+  140-character limit per paragraph.
+- A chapter lost and tried again keeps the story already seen: its story stops do not halt the peg again, except a stop
+  whose scene asks a choice, which plays again so the choice is made on this try too.
 - Voices: an event's `delivery` is `night_book`, `memo`, `sticky_note`, `overheard`, `cast` (a character speaks),
   `minutes`, `bulletin`, `narrator_caption` or `receipt` (the slip itself). No voice may be more than 40% of a chapter's
   own events; mix them.

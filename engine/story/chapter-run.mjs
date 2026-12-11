@@ -44,7 +44,7 @@ export function createChapterRun(env, { arcId, chapterId, seed, replay = false, 
     modifiers: { xpBonus: 0, receiptBonus: 0, healOnWin: 0, shopDiscount: 0, nextMovePips: 0, lapBonus: 0, boutFocus: 0, opponentHp: 0 },
     flags: [...(carry.arcFlags ?? [])], worldFlags: [...(carry.worldFlags ?? [])], protagonistTags: [...(protagonistTags ?? arc.protagonistTags ?? [])],
     chaptersWon: [...(carry.chaptersWon ?? [])], arcsComplete: [...(carry.arcsComplete ?? [])], arcDrawn: [...(carry.arcDrawn ?? [])],
-    seenScenes: [], visited: { [chapter.board.start]: 1 }, passed: {}, tiles: {}, docket: { fights: 0, elites: 0 },
+    seenScenes: [...(carry.seenScenes ?? [])], visited: { [chapter.board.start]: 1 }, passed: {}, tiles: {}, docket: { fights: 0, elites: 0 },
     objective: { progress: 0, done: false }, eventsSeen: [], lapEvents: { drawn: 0, rareSeen: false }, scheduled: [], ious: [], curses: [],
     boutNext: emptyBoutNext(), bouts: [], choices: [], queue: [], move: null, thrown: null, status: "active", consolation: null, headStart: 0,
   };

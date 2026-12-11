@@ -2453,12 +2453,11 @@
       "baselineSource": "app/story-mode.ts",
       "target": "0",
       "milestone": "M2a",
-      "verify": "tests/story-saga.test.mjs (a lost run's consolation becomes the next try's head start)",
+      "verify": "tests/story-v2-next.test.mjs (a retry after a loss does not re-lock the story stops already seen, unless the stop asks a choice); tests/story-saga.test.mjs (a lost run's consolation becomes the next try's head start)",
       "scorecard": [
         1
       ],
-      "status": "partial",
-      "statusNote": "A lost chapter is retried from a new seed with its consolation (head start, Spare Uniform, shard, Torn Page), and the scenes seen are now filed on the Saga; the story stops seen in the lost try still halt the peg again on the retry."
+      "status": "delivered"
     },
     {
       "id": "SM2-156",
@@ -3814,13 +3813,12 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §2.7",
       "target": "0",
       "milestone": "M2a",
-      "verify": "npm run story:check (line length); npm run audit:story (360 x 780 scene pass)",
+      "verify": "npm run story:check (a line over 140 characters is a warning naming how many beats it plays as); tests/story-v2-next.test.mjs (an over-long speech line plays as continuation beats); M2b browser audit: a scene at 360 x 780 with no overflow",
       "scorecard": [
         10,
         12
       ],
-      "status": "partial",
-      "statusNote": "The 140-character limit is an error in story:check; automatic continuation beats are not generated yet."
+      "status": "delivered"
     },
     {
       "id": "SM2-244",

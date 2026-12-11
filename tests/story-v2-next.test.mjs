@@ -4,6 +4,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { demoEnv, demoRaw } from "./story-fixtures.mjs";
 import { checkPackage } from "../engine/story/package-check.mjs";
+import { indexPackage } from "../engine/story/package.mjs";
+import { LINE_LIMIT, withContinuations } from "../engine/story/lines.mjs";
+import { carryFor, emptySaga, recordChapterResult } from "../engine/story/saga.mjs";
+import { storyStopWaiting } from "../engine/story/board.mjs";
 import { loadRefs } from "../scripts/story-package-fs.mjs";
 import { createChapterRun, describe, step, winPreview } from "../engine/story/chapter-run.mjs";
 import { runDeck } from "../engine/story/run-state.mjs";
@@ -121,4 +125,48 @@ test("every lap of every demo chapter deals something uncommon or better", () =>
     assert.equal(summary.plainLaps, 0, `${chapter.id}: ${summary.plainLaps} of ${summary.lapsPlayed} laps`);
     assert.deepEqual(bandFailures(summary).filter((line) => /uncommon/.test(line)), []);
   }
+});
+
+// SM2-155: a lost chapter keeps the story you saw: the retry's story stops already seen do not halt the peg again.
+test("a retry after a loss does not re-lock the story stops already seen, unless the stop asks a choice", () => {
+  const chapter = ENV.pkg.chapters.get("parry-2");
+  const stops = chapter.storyStops.map((stop) => stop.scene);
+  const seen = stops.slice(0, 2);
+  let saga = emptySaga(ENV.pkg);
+  saga = recordChapterResult(ENV.pkg, saga, { arcId: "arc-parry", chapterId: "parry-2", won: false, consolation: { run: "t1", xp: 3, spareUniforms: 1 }, carry: { scenes: seen } }).saga;
+  const carry = carryFor(ENV.pkg, saga, "arc-parry", [], "parry-2");
+  const asks = (scene) => (chapter.script.scenes[scene]?.beats ?? []).some((beat) => beat.kind === "choice");
+  assert.deepEqual(carry.seenScenes ?? [], seen.filter((scene) => !asks(scene)));
+  assert.ok(carry.seenScenes?.length, "at least one seen stop is kept");
+  const retry = createChapterRun(ENV, { arcId: "arc-parry", chapterId: "parry-2", seed: 4, carry });
+  const tiles = [...chapter.board.tiles.values()].filter((tile) => tile.kind === "story" && tile.scene);
+  for (const tile of tiles) {
+    const kept = (carry.seenScenes ?? []).includes(tile.scene);
+    const opens = (chapter.storyStops.find((stop) => stop.scene === tile.scene)?.opensOnLap ?? 1) <= 1;
+    if (kept) assert.equal(storyStopWaiting(ENV, retry, tile.id), false, `${tile.scene} was seen`);
+    else if (opens) assert.equal(storyStopWaiting(ENV, retry, tile.id), true, `${tile.scene} was not seen`);
+  }
+  const fresh = carryFor(ENV.pkg, emptySaga(ENV.pkg), "arc-parry", [], "parry-2");
+  assert.equal(fresh.seenScenes, undefined, "a first try keeps nothing");
+});
+
+// SM2-243: speech lines fit a 360 px phone: an over-long line plays as continuation beats.
+test("an over-long speech line plays as continuation beats that keep its speaker and voice", () => {
+  const long = "First, the ladle. Then the second ladle, which nobody ordered. Then a third ladle, because the form had a box for it and the box was empty. Steve signed for all three.";
+  const beats = withContinuations([{ id: "b1", kind: "line", speaker: "PARRY", pose: "thinking", text: long }, { id: "b2", kind: "choice", prompt: "x".repeat(200), options: [] }]);
+  const pieces = beats.filter((beat) => beat.kind === "line");
+  assert.ok(pieces.length >= 2);
+  assert.ok(pieces.every((beat) => beat.text.length <= LINE_LIMIT && beat.speaker === "PARRY" && beat.pose === "thinking"));
+  assert.equal(pieces.map((beat) => beat.text).join(" "), long);
+  assert.deepEqual(pieces.map((beat) => beat.id), ["b1", ...pieces.slice(1).map((_, index) => `b1~${index + 2}`)]);
+  assert.ok(pieces.slice(1).every((beat) => beat.continues));
+  assert.equal(beats.at(-1).kind, "choice", "a choice is never split");
+  const raw = demoRaw();
+  const chapter = Object.values(raw.chapters)[0];
+  const [sceneId, scene] = Object.entries(chapter.script.scenes)[0];
+  scene.beats[0] = { ...scene.beats[0], text: long };
+  const pkg = indexPackage(raw);
+  const played = pkg.chapters.get(chapter.chapter.id).script.scenes[sceneId].beats;
+  assert.ok(played.every((beat) => !beat.text || beat.text.length <= LINE_LIMIT), "the loader splits it");
+  assert.deepEqual(checkPackage(raw, loadRefs(".")).errors, [], "a long line is a warning, not an error");
 });

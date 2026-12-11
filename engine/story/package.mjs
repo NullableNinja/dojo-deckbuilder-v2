@@ -2,6 +2,7 @@
 // chapter run reads. The raw shape is what scripts/story-package-fs.mjs (Node) or the app's loader assembles from a
 // package folder: { package, arcs[], chapters[{ chapter, script, board, events }], events: { acts, global }, perks,
 // deskItems, dice, curses }. Framework-free; names no story ID.
+import { scriptWithContinuations } from "./lines.mjs";
 
 /** Landings that may deal an event instead of a small flat payout, so no space is dull (spaces.mjs). */
 export const QUIET_LANDINGS = Object.freeze(["storySeen", "storyLocked", "gateClosed", "witness", "door"]);
@@ -72,7 +73,7 @@ export function indexPackage(raw) {
   for (const entry of raw.chapters ?? []) {
     const { chapter } = entry;
     if (chapters.has(chapter.id)) throw new Error(`Duplicate chapter ${chapter.id}`);
-    chapters.set(chapter.id, { ...chapter, script: entry.script ?? { scenes: {} }, board: entry.board ? indexBoard(entry.board) : null, ownEvents: (entry.events ?? []).map((event) => event.id) });
+    chapters.set(chapter.id, { ...chapter, script: scriptWithContinuations(entry.script ?? { scenes: {} }), board: entry.board ? indexBoard(entry.board) : null, ownEvents: (entry.events ?? []).map((event) => event.id) });
   }
   const events = new Map();
   const pools = new Map();

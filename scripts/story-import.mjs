@@ -9,39 +9,18 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { DEMO } from "./story-demo-plan.mjs";
+import { splitLine } from "../engine/story/lines.mjs";
+export { splitLine };
 
 const ROOT = process.cwd();
 const OUT = join(ROOT, "content/story/packages", DEMO.package.id);
 const STORY = JSON.parse(readFileSync(join(ROOT, "content/story/story-mode.json"), "utf8"));
-const LINE_LIMIT = 140;
 
 const campaign = (id) => JSON.parse(readFileSync(join(ROOT, "content/story/campaigns", `${id}.json`), "utf8"));
 
 // ---------- Script: v1 boxes into beats ----------
 
 /** Splits text into pieces of at most `limit` characters, at sentence breaks first, then at word breaks. */
-export function splitLine(text, limit = LINE_LIMIT) {
-  if (text.length <= limit) return [text];
-  const sentences = text.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g)?.map((part) => part.trim()).filter(Boolean) ?? [text];
-  const pieces = [];
-  let current = "";
-  for (const sentence of sentences.flatMap((entry) => (entry.length <= limit ? [entry] : wordChunks(entry, limit)))) {
-    if (current && `${current} ${sentence}`.length > limit) { pieces.push(current); current = sentence; } else current = current ? `${current} ${sentence}` : sentence;
-  }
-  if (current) pieces.push(current);
-  return pieces;
-}
-
-function wordChunks(text, limit) {
-  const chunks = [];
-  let current = "";
-  for (const word of text.split(" ")) {
-    if (current && `${current} ${word}`.length > limit) { chunks.push(current); current = word; } else current = current ? `${current} ${word}` : word;
-  }
-  if (current) chunks.push(current);
-  return chunks;
-}
-
 const BEAT_KIND = { narration: "caption", dialogue: "line", action: "action" };
 
 /** v1 boxes as beats: narration a caption, dialogue a line, action a stage direction; long text continues in more beats. */

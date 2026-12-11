@@ -202,8 +202,16 @@ export function recordChapterResult(pkg, saga, { arcId, chapterId, won, receipt 
  */
 export function carryFor(pkg, saga, arcId, worldFlags = [], chapterId = null) {
   const arcSave = saga.arcs[arcId];
+  const retry = (chapterId && arcSave?.chapters[chapterId]?.retry) || null;
+  // A retry after a loss keeps the story already seen (SM2-155): its story stops do not halt the peg again. A stop whose
+  // scene asks a choice plays again, so whatever its choice sets is set on this try too.
+  const chapter = pkg.chapters.get(chapterId);
+  const asks = (scene) => (chapter?.script?.scenes?.[scene]?.beats ?? []).some((beat) => beat.kind === "choice");
+  const stops = new Set((chapter?.storyStops ?? []).map((stop) => stop.scene).filter((scene) => !asks(scene)));
+  const seenStops = retry ? (saga.seen?.scenes ?? []).filter((scene) => stops.has(scene)) : [];
   return {
-    retry: (chapterId && arcSave?.chapters[chapterId]?.retry) || null,
+    retry,
+    ...(seenStops.length ? { seenScenes: seenStops } : {}),
     arcFlags: arcSave?.flags ?? [], arcDrawn: saga.arcRun[arcId]?.drawn ?? [], keepsake: arcSave?.keepsake ?? null, card: arcSave?.card ?? null,
     worldFlags, chaptersWon: Object.entries(saga.arcs).flatMap(([, entry]) => Object.entries(entry.chapters).filter(([, chapter]) => chapter.won).map(([id]) => id)),
     arcsComplete: Object.entries(saga.arcs).filter(([, entry]) => entry.complete).map(([id]) => id),

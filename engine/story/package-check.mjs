@@ -9,6 +9,7 @@ import { PERK_RARITIES } from "./growth.mjs";
 import { REWARD_KINDS } from "./saga.mjs";
 import { BOUT_KINDS } from "./bouts.mjs";
 import { QUIET_LANDINGS, packageEvents } from "./package.mjs";
+import { splitLine } from "./lines.mjs";
 
 export const LIMITS = Object.freeze({ passingShare: 0.15, shortcuts: 1, topologies: 4, line: 140, arcChapters: [4, 6], boardTiles: [24, 40], chapterEvents: 12, replayOnly: 6, deliveryShare: 0.4, nonNumericShare: 0.5, gambleHp: -6, gambleReceipts: -5, junctionLook: 12, perks: 40 });
 export const BEAT_KINDS = Object.freeze(["caption", "line", "action", "choice", "cut", "illustration"]);
@@ -298,7 +299,7 @@ function checkScript(report, context, file, script, chapter) {
     for (const [index, beat] of (scene.beats ?? []).entries()) {
       const at = `scenes.${id}.beats[${index}]`;
       if (!BEAT_KINDS.includes(beat.kind)) report.error(file, `${at}.kind`, suggest(beat.kind, BEAT_KINDS, "a beat kind"));
-      if (beat.text && beat.text.length > LIMITS.line) report.error(file, `${at}.text`, `the line is ${beat.text.length} characters; the limit is ${LIMITS.line}. Split it at a sentence break.`);
+      if (beat.text && beat.text.length > LIMITS.line) report.warn(file, `${at}.text`, `the line is ${beat.text.length} characters; it plays as ${splitLine(beat.text, LIMITS.line).length} beats of at most ${LIMITS.line} (split it yourself at a sentence break to choose where).`);
       if (beat.delivery && !BEAT_DELIVERIES.includes(beat.delivery)) report.error(file, `${at}.delivery`, suggest(beat.delivery, BEAT_DELIVERIES, "a caption delivery"));
       if (beat.speaker && !context.speakerIds.has(beat.speaker)) report.error(file, `${at}.speaker`, `"${beat.speaker}" is not a fighter, a speaker in content/story/speakers.json or a package alias. Did you mean "${closest(beat.speaker, context.speakerIds)}"?`);
       checkCondition(report, file, `${at}.when`, beat.when);
