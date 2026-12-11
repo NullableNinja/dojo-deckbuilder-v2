@@ -47,7 +47,7 @@ import { SeriesCelebrationHost } from "./series-celebration-host";
 import { ModeCard } from "./mode-card";
 import { classicPage, isClassicStory, navigate, readRoute, replaceRoute, subscribeToRoute, topLevelRoute, type RulingsTab, type SitePage, type SiteRoute, type StoryActId } from "./routing";
 import { SEARCH_GROUP_LABELS, groupSearchResults, normalizeSearchQuery, searchDojo, type CardEntry, type SearchResult } from "./search";
-import { hubItems, MOBILE_BOTTOM_NAVIGATION, NAVIGATION_HUBS, mobileNavigationCurrent, navigationItemIsActive, type MobileNavigationIcon } from "./site-navigation";
+import { DESK_DRAWERS, SHELL_TABS, drawerPlaces, pageLabel, placeRoute, tabCurrent, type ShellTab } from "./site-navigation";
 import { AVATAR_OPTIONS, applyThemeToDocument, readThemeChoice, readUserPreferences, resolveTheme, saveThemeChoice, updateUserPreferences, type AccentKey, type AvatarKey, type PresentationPreferences, type ThemeChoice } from "./user-preferences";
 import { useMediaQuery } from "./use-media-query";
 import { saveStorage, visitStorage } from "./save-store.ts";
@@ -219,33 +219,6 @@ const ruleChapters = rulesData.chapters.filter((chapter) => chapter.number >= 1 
 // Development only: in a production build the import is dead code, so neither the Lab's script nor its CSS ships.
 const DesignLab = import.meta.env.DEV ? lazyWithRetry(() => import("./design-lab")) : null;
 const publicRoute = (route: SiteRoute): SiteRoute => (route.page === "lab" && !import.meta.env.DEV ? { page: "home" } : route);
-const VIEW_LABELS: Record<SitePage, string> = {
-  home: "Dojo Desk",
-  playtest: "Play the Game",
-  quickstart: "Quick Start",
-  campaigns: "Story Mode",
-  story: "Backstory",
-  rules: "Full Rules",
-  cards: "Card Library",
-  rulings: "Rulings & Variants",
-  glossary: "Glossary",
-  lab: "Design Lab",
-  settings: "Settings",
-  collection: "Collection",
-  cases: "Case Files",
-  personnel: "Personnel Files",
-  kata: "Kata Problems",
-  fieldtest: "The Corporate Ladder",
-  jobs: "The Job Board",
-  fundamentals: "The Fundamentals",
-  review: "The Quarterly Review",
-  forge: "Card Forge",
-  save: "Load a save",
-  duel: "Fight a Friend",
-  replay: "Instant Replay",
-  search: "Search",
-  daily: "Daily Bout",
-};
 const CARD_IMAGE_URLS: Record<string, string> = {
   ...CHARACTER_CARD_URLS,
   ...BOSS_CARD_URLS,
@@ -603,21 +576,20 @@ function RulingsView({ initialTab = "official", initialQuery = "" }: { initialTa
   </main>;
 }
 
-const THUMB_BAR_ICON_PATHS: Record<MobileNavigationIcon, string> = {
-  home: "M3 11 12 3l9 8v10H3Zm6 10v-7h6v7",
-  run: "M12 2c0 5-5 10-10 10 5 0 10 5 10 10 0-5 5-10 10-10-5 0-10-5-10-10Z",
-  cards: "M5 3h14v18H5ZM5 9h14M5 15h14",
-  forge: "m3 18 8-8 3 3-8 8ZM9 7l3-4h5l5 5-3 3-2-2-3 4Z",
+const THUMB_BAR_ICON_PATHS: Record<Exclude<ShellTab, "desk">, string> = {
+  home: "M4 11 12 4l8 7v9h-5v-6H9v6H4Z",
+  story: "M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1ZM12 6v14",
+  play: "M7 4v16l13-8Z",
+  cards: "M4 6h12v15H4ZM8 3h12v14",
 };
 
 function ThumbBar({ route, onNavigate }: { route: SiteRoute; onNavigate: (page: ViewId) => void }) {
   return <nav className="thumb-bar" aria-label="Quick navigation">
-    {MOBILE_BOTTOM_NAVIGATION.map((item) => {
-      const current = mobileNavigationCurrent(item, route);
-      // The short word stays first in the name; the full page name says where it goes ("Run: The Corporate Ladder").
-      return <button type="button" key={item.page} className="thumb-bar-item" aria-current={current} aria-label={`${item.shortLabel}: ${item.label}`} title={item.label} onClick={() => onNavigate(item.page)}>
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={THUMB_BAR_ICON_PATHS[item.mobileBottomIcon]} /></svg>
-        <b>{item.shortLabel}</b>
+    {SHELL_TABS.flatMap((tab) => tab.id === "desk" || !tab.page ? [] : [{ ...tab, id: tab.id, page: tab.page }]).map((tab) => {
+      const current = tabCurrent(tab.id, route);
+      return <button type="button" key={tab.id} className="thumb-bar-item" aria-current={current} aria-label={`${tab.label}: ${pageLabel(tab.page)}`} title={pageLabel(tab.page)} onClick={() => onNavigate(tab.page as ViewId)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={THUMB_BAR_ICON_PATHS[tab.id]} /></svg>
+        <b>{tab.label}</b>
       </button>;
     })}
   </nav>;
@@ -814,7 +786,7 @@ export default function CompanionApp() {
   }, [menuClosing, menuOpen, presentationPreferences, view]);
 
   useEffect(() => {
-    document.title = view === "home" ? "Dojo Deckbuilder — Paper. Fists. Filing." : `${VIEW_LABELS[view]} · Dojo Deckbuilder`;
+    document.title = view === "home" ? "Dojo Deckbuilder — Paper. Fists. Filing." : `${pageLabel(view)} · Dojo Deckbuilder`;
   }, [view]);
 
   const changePresentationPreferences = useCallback((update: Partial<PresentationPreferences>) => {
@@ -1013,19 +985,18 @@ export default function CompanionApp() {
   const routeKey = view;
   // A page listed on two floors (Story Mode is in Play and Story) is "here" only on the first, so the Index has one
   // aria-current="page" and one "You are here".
-  const hereHub = NAVIGATION_HUBS.find((hub) => hubItems(hub).some((item) => navigationItemIsActive(item, route)))?.id;
 
   return <ToastContext.Provider value={pushToast}><div className="site-frame">
     <header className={`site-header${route.page === "playtest" ? " site-header--gameplay" : ""}`}><div className="header-inner shell">
       <button className="brand" onClick={() => goTo("home")} aria-label="Dojo Deckbuilder home"><BrandMark /><span><b>DOJO</b><em>DECKBUILDER</em></span></button>
-      {view !== "home" && <span className="page-tab" aria-hidden="true"><small>Filed under</small><b>{VIEW_LABELS[view]}</b></span>}
+      {view !== "home" && <span className="page-tab" aria-hidden="true"><small>Filed under</small><b>{pageLabel(view)}</b></span>}
       <div className="header-actions">
         <button type="button" className="header-tool search-trigger" onClick={openSearchPalette} aria-label="Search the dojo" aria-keyshortcuts="/ Control+K Meta+K" aria-haspopup="dialog" aria-expanded={searchOpen}><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><kbd aria-hidden="true">/</kbd></button>
         {view !== "playtest" && <button type="button" className="header-play" onClick={() => goTo("playtest")}><span aria-hidden="true">✦</span>Play</button>}
         <div className="user-menu-wrap" data-user-menu><button ref={userMenuButtonRef} type="button" className={`profile-menu-button${userMenuOpen ? " is-open" : ""}`} onClick={() => setUserMenuOpen((current) => !current)} aria-haspopup="dialog" aria-expanded={userMenuOpen} aria-label={`Open personal menu for ${displayName || "Dojo Agent"}${careerSummary ? `. Clearance Level ${careerSummary.level}${careerSummary.tickets ? `, ${careerSummary.tickets} Booster ${careerSummary.tickets === 1 ? "Ticket" : "Tickets"} ready` : ""}` : ""}`}>{careerSummary ? <CareerRing fraction={careerSummary.fraction} size={48} stroke={3} className="header-career-ring"><img src={AVATAR_IMAGES[avatar]} alt="" /><data className="header-career-level" value={careerSummary.level} aria-hidden="true">{careerSummary.level}</data>{careerSummary.tickets > 0 && <i className="header-career-dot" aria-hidden="true" />}</CareerRing> : <img src={AVATAR_IMAGES[avatar]} alt="" />}<span><b>{displayName || "Dojo Agent"}</b><small>FIELD AGENT</small></span><strong aria-hidden="true">⌄</strong></button>{userMenuOpen && <aside className="user-menu-panel" role="dialog" aria-label="Personal dojo menu"><header><img src={AVATAR_IMAGES[avatar]} alt="" /><div><span>Current filing</span><strong>{displayName || "Dojo Agent"}</strong><small>{AVATAR_OPTIONS.find((option) => option.id === avatar)?.quip}</small></div></header>{careerSummary && <CareerPanel summary={careerSummary} onGo={(page) => { setUserMenuOpen(false); goTo(page); }} />}<div className="user-menu-links"><button type="button" className="user-menu-settings" onClick={() => goTo("replay")}>Your replays <span>→</span></button><button type="button" className="user-menu-settings" onClick={() => goTo("personnel")}>Personnel Files <span>→</span></button><button type="button" className="user-menu-settings" onClick={() => goTo("save")}>Your saves <span>→</span></button><button type="button" className="user-menu-settings" onClick={() => goTo("settings")}>Personal settings <span>→</span></button><InstallAppRow /></div><div className="user-menu-lighting"><span>Lighting</span><ThemeToggle theme={theme} onToggle={toggleTheme} full /></div><div className="user-menu-accent"><span>Accent</span><b>{accent.toLocaleUpperCase()}</b></div></aside>}</div>
         <button type="button" className={`index-button${menuOpen ? " is-open" : ""}`} onClick={toggleMenu} aria-controls="mobile-menu" aria-expanded={menuOpen} aria-haspopup="dialog"><span className="index-button-drawer" aria-hidden="true"><i /><i /><i /></span><b>{menuOpen ? "Close" : "Index"}</b></button>
       </div>
-    </div><div className="reading-progress" role="progressbar" aria-label={`${VIEW_LABELS[view]} reading progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(scrollProgress * 100)}><span style={{ width: `${scrollProgress * 100}%` }} /><b>{VIEW_LABELS[view]}</b></div>{(route.page === "playtest") && <button type="button" className="gameplay-menu-tab" onClick={toggleMenu} aria-controls="mobile-menu" aria-expanded={menuOpen} aria-haspopup="dialog"><span aria-hidden="true">☰</span> Menu <span aria-hidden="true">▾</span></button>}</header>
+    </div><div className="reading-progress" role="progressbar" aria-label={`${pageLabel(view)} reading progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(scrollProgress * 100)}><span style={{ width: `${scrollProgress * 100}%` }} /><b>{pageLabel(view)}</b></div>{(route.page === "playtest") && <button type="button" className="gameplay-menu-tab" onClick={toggleMenu} aria-controls="mobile-menu" aria-expanded={menuOpen} aria-haspopup="dialog"><span aria-hidden="true">☰</span> Menu <span aria-hidden="true">▾</span></button>}</header>
     {/* A bout Auto finished while you were away waits here, on whatever page you are on (docs/auto-battle-plan.md §3.7). */}
     <AutoFinishedLane finishHere={route.page !== "playtest"} />
     {menuOpen && <><button className="menu-scrim" onClick={() => closeMenu()} aria-label="Close the Dojo Index" tabIndex={-1} /><aside className="dojo-index" id="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="dojo-index-title">
@@ -1033,10 +1004,10 @@ export default function CompanionApp() {
         <div className="dojo-index-heading"><div><span className="eyebrow">Dojo Index · drawer 01</span><h2 id="dojo-index-title">Where to, Agent?</h2></div><button className="mobile-menu-close" onClick={() => closeMenu()} aria-label="Close the Dojo Index">×</button></div>
         <nav className="dojo-directory" aria-label="All site pages">
           <p className="dojo-directory-title" aria-hidden="true"><span>Department of Competitive Safety</span><b>Directory</b></p>
-          <div className="dojo-directory-floors">{NAVIGATION_HUBS.map((hub, index) => { const items = hubItems(hub); const here = hub.id === hereHub; return <section key={hub.id} className={`dojo-floor${here ? " is-here" : ""}`} aria-labelledby={`dojo-floor-${hub.id}`}>
-            <h3 id={`dojo-floor-${hub.id}`}><span aria-hidden="true">FL {index + 1}</span>{hub.label}</h3>
-            <ul>{items.map((item) => { const active = here && navigationItemIsActive(item, route); return <li key={item.page}><button type="button" className={active ? "is-active" : ""} aria-current={active ? "page" : undefined} onClick={() => goTo(item.page)}>
-              <b>{item.label}</b><i aria-hidden="true" /><small>{active ? "You are here" : item.description}</small>
+          <div className="dojo-directory-floors">{DESK_DRAWERS.map((drawer, index) => { const items = drawerPlaces(drawer.id); const hereIndex = items.findIndex((item) => item.page === route.page); return <section key={drawer.id} className={`dojo-floor${hereIndex >= 0 ? " is-here" : ""}`} aria-labelledby={`dojo-floor-${drawer.id}`}>
+            <h3 id={`dojo-floor-${drawer.id}`}><span aria-hidden="true">FL {index + 1}</span>{drawer.label}</h3>
+            <ul>{items.map((item, itemIndex) => { const active = itemIndex === hereIndex; return <li key={item.id}><button type="button" className={active ? "is-active" : ""} aria-current={active ? "page" : undefined} onClick={() => { closeMenu(false, true); navigate(placeRoute(item)); window.scrollTo({ top: 0, behavior: paperScrollBehavior() }); }}>
+              <b>{item.label}</b><i aria-hidden="true" /><small>{active ? "You are here" : item.note}</small>
             </button></li>; })}</ul>
           </section>; })}</div>
         </nav>
