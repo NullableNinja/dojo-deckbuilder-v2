@@ -195,4 +195,24 @@ test("runToEnd stops for a person and finishes an Auto match; the turn split cou
   const split = session.turnSplit();
   assert.ok(split.turns > 0 && split.autoTurns === split.turns);
   assert.deepEqual(turnSplit([{ seat: 0, own: false, turn: 0, auto: false }, { seat: 0, own: true, turn: 1, auto: false }, { seat: 0, own: true, turn: 3, auto: true }, { seat: 0, own: false, turn: 4, auto: false }, { seat: 0, own: true, turn: 5, auto: false }], 0), { turns: 3, autoTurns: 1 }, "a window before the first turn joins it");
+  // Handed to Auto as turn 3 opens, with an upkeep choice waiting: that choice is turn 3's, not turn 1's.
+  const upkeep = [{ seat: 0, own: true, turn: 1, auto: false }, { seat: 0, own: false, turn: 2, auto: false }, { seat: 0, own: false, turn: 3, auto: true }, { seat: 0, own: true, turn: 3, auto: true }];
+  assert.deepEqual(turnSplit(upkeep, 0), { turns: 2, autoTurns: 1 }, "a choice as the seat's own turn opens belongs to that turn");
+});
+
+test("a saved log keeps only hand-offs the match could have made: no person in the computer's chair, no computer in the person's", () => {
+  const start = new EngineSession(setup(73));
+  const base = JSON.parse(JSON.stringify(start.save()));
+  const restoreWith = (control, extra = {}) => EngineSession.restore({ ...base, setup: { ...base.setup, ...extra }, control });
+  const computerPlays = restoreWith([{ at: 0, seat: 0, controller: { kind: "computer" } }]);
+  assert.deepEqual(computerPlays.controllerOf(0), PERSON, "the computer never plays the person's seat at the person's rate");
+  const personSits = restoreWith([{ at: 0, seat: 1, controller: PERSON }]);
+  assert.deepEqual(personSits.controllerOf(1), { kind: "computer" }, "a person never takes the computer's seat");
+  const kata = restoreWith([{ at: 0, seat: 0, controller: AUTO() }], { event: { kind: "kata", id: "probe" } });
+  assert.deepEqual(kata.controllerOf(0), PERSON, "a puzzle that needs its player stays theirs");
+  const ahead = restoreWith([{ at: 5, seat: 0, controller: AUTO() }]);
+  assert.equal(ahead.control.length, 0, "no hand-off after the save's last decision");
+  const retired = restoreWith([{ at: 0, seat: 0, controller: AUTO("a-retired-style") }]);
+  assert.deepEqual(retired.controllerOf(0), AUTO(AUTO_STYLES.default), "a style no longer on file plays the default");
+  assert.ok(retired.runToEnd(), "and the match plays on instead of throwing");
 });

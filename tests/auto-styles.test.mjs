@@ -58,7 +58,7 @@ test("every habit's default is the level's own judgement, decision for decision"
 test("on the same seeds the styles play measurably differently from Balanced", () => {
   const rows = measureStyles({ seeds: 12, levels: ["certified"] });
   // A small sample asks only for the direction of each signature; the margins and win rates are the report's job.
-  const checks = signatureChecks(rows, { winBand: false, margins: false }).filter((check) => !/attacks per turn|Defense use at least/.test(check.check));
+  const checks = signatureChecks(rows, { winBand: false, margins: false });
   for (const check of checks) assert.ok(check.pass, `${check.check} (${check.detail})`);
   const pooled = (style) => rows.filter((row) => row.style === style).reduce((total, row) => total + row.attacksPerTurn, 0);
   assert.ok(pooled("offensive") > pooled("balanced"), "Offensive attacks more often than Balanced");

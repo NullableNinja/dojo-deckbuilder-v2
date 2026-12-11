@@ -134,3 +134,24 @@ test("a glance away carries on; three seconds or more counts as away", () => {
   assert.equal(clock.shown(5000 + AWAY_GRACE_MS), "finish");
   assert.equal(clock.due(99999), false, "shown again: the clock stops");
 });
+
+test("a save that cannot be played on is left alone, never a crash at launch", () => {
+  const saved = markUnattended(handedToAuto(undefined, 89).save());
+  const broken = { ...saved, decisions: [...saved.decisions, { kind: "choice", optionId: "no-such-option" }] };
+  assert.equal(finishUnattended(broken), null, "a save that no longer replays");
+  const storage = memoryStorage();
+  storage.setItem(DUEL_SAVE_KEY, "{not json");
+  assert.equal(finishSavedDuel(storage), null, "an unreadable save");
+});
+
+test("a save made under other rules is left for the mat to discard, never finished and filed", () => {
+  const storage = memoryStorage();
+  const saved = markUnattended(handedToAuto(undefined, 107).save());
+  storage.setItem(DUEL_SAVE_KEY, JSON.stringify(saved));
+  const { calls, deps } = countingDeps(storage);
+  const file = (finished) => fileFinishedMatch(finished, deps);
+  assert.equal(finishSavedDuel(storage, file, { rulesVersion: `${saved.setup.rulesVersion}-next` }), null);
+  assert.equal(calls.result, 0);
+  assert.ok(storage.getItem(DUEL_SAVE_KEY), "the save is left where it was");
+  assert.ok(finishSavedDuel(storage, file, { rulesVersion: saved.setup.rulesVersion })?.filed, "the same rules finish it");
+});

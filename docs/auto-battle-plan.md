@@ -236,6 +236,8 @@ share:
   auto → the style's policy from §3.3). Cached per controller, so a switch back and forth does not rebuild anything.
 - `turnLedger`: per owned seat, each of the seat's turns with who decided in it (§3.8). A seat's turn is its own turn
   (from the engine's `turns` counter when it became the active player) plus every window it answers before its next turn.
+  A choice the seat answers as its own turn opens, before its first action (a Second Printing upkeep program), is that
+  turn's (review, Dec 11: it had been counted with the turn before, so handing over as a turn opened charged both).
 
 `EngineSession` (`app/engine-session.ts`) changes:
 
@@ -323,8 +325,10 @@ subtypes and structured effects only; the Quarterly Review's coaching plans can 
 **Not peeking reaches the look-ahead.** Master's look-ahead plays each option forward on a copy of the table, and a
 plain copy holds the opponent's real hand, so `peeksAtHand: false` alone changed nothing. A policy that does not peek
 now looks ahead on a copy where each opponent's hidden hand is dealt again from the cards it could be (its hand and
-deck together), in an order seeded from the table that never advances the game's RNG, and every option is weighed on
-the same deal. Master (which peeks, decision 48) is unchanged to the decision.
+deck together), and its own deck is put in an order it cannot know either (review, Dec 11: the copy had kept the real
+next draws, so a card that draws was weighed on cards no player could see), both seeded from the table without
+advancing the game's RNG, and every option is weighed on the same deal. Master (which peeks, decision 48) is unchanged
+to the decision.
 
 Every habit's default reproduces today's behaviour, so `balanced` with `{}` is today's Master minus peeking, and the
 existing Certified, Master and Quarterly Review games do not move.
@@ -377,21 +381,22 @@ the default Quick Duel table with Tempo, Locations and the balanced Market) and 
 | Combo-hunter | First Printing: at least 1 Combo learned per game (Balanced: about 0); Second Printing: Combos used at least 5% more often |
 | Every style | win rate within [Balanced − 15, Balanced + 5] points against each opponent level, and at least 25% against Certified |
 
-**Final table** (60 seeds per cell, `content/auto-styles.json` as committed; win rate against Student / Certified /
-Master; the other columns averaged over the three opponents):
+**Final table** (60 seeds per cell, `content/auto-styles.json` as committed, re-measured in review on Dec 11 after the
+blind look-ahead stopped reading its own next draws; win rate against Student / Certified / Master; the other columns
+averaged over the three opponents):
 
 | Printing | Style | Win S / C / M | Attacks / turn | Defended | Guard bought | Buys / turn | Combos / game |
 |---|---|---|---|---|---|---|---|
-| First | Balanced | 80 / 52 / 37% | 1.57 | 92% | 42% | 1.20 | 0.00 |
-| First | Offensive | 75 / 55 / 45% | 1.91 | 62% | 26% | 1.19 | 0.00 |
+| First | Balanced | 80 / 52 / 37% | 1.56 | 92% | 41% | 1.21 | 0.00 |
+| First | Offensive | 75 / 53 / 47% | 1.91 | 62% | 26% | 1.20 | 0.00 |
 | First | Defensive | 63 / 38 / 33% | 1.44 | 94% | 53% | 1.16 | 0.01 |
 | First | Tempo | 77 / 37 / 33% | 1.56 | 92% | 40% | 1.28 | 0.02 |
-| First | Combo-hunter | 57 / 23 / 33% | 1.65 | 97% | 39% | 0.80 | 1.99 |
-| Second | Balanced | 63 / 62 / 48% | 1.80 | 90% | 32% | 1.40 | 1.85 |
-| Second | Offensive | 65 / 48 / 42% | 2.02 | 61% | 23% | 1.47 | 1.52 |
-| Second | Defensive | 57 / 53 / 43% | 1.69 | 98% | 43% | 1.33 | 1.82 |
-| Second | Tempo | 57 / 45 / 52% | 1.77 | 89% | 24% | 1.60 | 1.75 |
-| Second | Combo-hunter | 67 / 53 / 55% | 1.95 | 98% | 27% | 1.45 | 2.02 |
+| First | Combo-hunter | 57 / 23 / 35% | 1.65 | 97% | 39% | 0.80 | 1.99 |
+| Second | Balanced | 63 / 63 / 45% | 1.81 | 90% | 32% | 1.41 | 1.85 |
+| Second | Offensive | 62 / 48 / 42% | 2.02 | 62% | 23% | 1.46 | 1.51 |
+| Second | Defensive | 57 / 53 / 43% | 1.70 | 98% | 42% | 1.33 | 1.81 |
+| Second | Tempo | 55 / 43 / 50% | 1.78 | 89% | 24% | 1.61 | 1.74 |
+| Second | Combo-hunter | 65 / 52 / 57% | 1.95 | 98% | 27% | 1.45 | 2.01 |
 
 Every signature row passes. **37 of 44 checks pass**; the seven misses are win-rate cells. A cell's 60-seed win rate
 is good to about ±6 points, so the two above the band are within noise; the others are real:
@@ -399,13 +404,13 @@ is good to about ±6 points, so the two above the band are within noise; the oth
 - **Combo-hunter on the First Printing** loses 23 to 29 points against Student and Certified and wins **23%** against
   Certified (under the 25% floor): learning two Combos with Focus costs it about a third of its purchases. (Against
   Master it is within the band.)
-- **Defensive against Student** on the First Printing (−17) and **Tempo against Certified** on the Second (−17) sit
-  just outside the band.
-- Above the band: **Offensive against Master** on the First Printing (+8) and **Combo-hunter against Master** on the
-  Second (+7).
+- **Defensive against Student** on the First Printing (−17) and **Tempo against Certified** on the Second (−20) sit
+  outside the band.
+- Above the band: **Offensive against Master** on the First Printing (+10) and **Combo-hunter against Master** on the
+  Second (+12). Both beat a Balanced that is weakest against Master, where blind play costs most (below).
 
 Peeking, for the record: Balanced with peeking (Master) wins 50% against Master on the First Printing and 53% on the
-Second; blind, 37% and 48%.
+Second; blind, 37% and 45%.
 
 **Today's knobs are not enough**, which is why the new habits exist. A probe on Dec 11 (60 seeds per row, the existing
 habits on a Certified base against Certified):

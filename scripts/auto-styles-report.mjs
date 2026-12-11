@@ -85,6 +85,8 @@ export function matchFacts({ session, watch }) {
 }
 
 const ratio = (top, bottom) => (bottom ? top / bottom : 0);
+/** Win rates are whole games over seeds, so a gap of exactly 15 points can land a hair outside in floating point. */
+const ROUNDING = 1e-9;
 
 /** One row per style, printing and opponent level: the averages the acceptance table reads. */
 export function measureStyles({ seeds = 60, printings = PRINTINGS, levels = LEVELS, styles = AUTO_STYLES.styles.map((style) => style.id) } = {}) {
@@ -145,7 +147,8 @@ export function signatureChecks(rows, { winBand = true, margins = true } = {}) {
       const balanced = rows.find((row) => row.printing === printing && row.level === level && row.style === "balanced");
       if (!balanced) continue;
       for (const row of rows.filter((entry) => entry.printing === printing && entry.level === level && entry.style !== "balanced")) {
-        add(`${printing} vs ${level}: ${row.style} win rate within [Balanced − 15, Balanced + 5]`, row.win >= balanced.win - 0.15 && row.win <= balanced.win + 0.05, `${pct(row.win)} vs ${pct(balanced.win)}`);
+        const gap = row.win - balanced.win;
+        add(`${printing} vs ${level}: ${row.style} win rate within [Balanced − 15, Balanced + 5]`, gap >= -0.15 - ROUNDING && gap <= 0.05 + ROUNDING, `${pct(row.win)} vs ${pct(balanced.win)}`);
         if (level === "certified") add(`${printing} vs certified: ${row.style} wins at least 25%`, row.win >= 0.25, pct(row.win));
       }
     }

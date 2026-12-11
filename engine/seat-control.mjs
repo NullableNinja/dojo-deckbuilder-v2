@@ -89,18 +89,21 @@ export function controllerPolicies({ computer, styles }) {
 /**
  * Group one seat's decisions into its turns and say who decided in each (docs/auto-battle-plan.md §3.8). A seat's
  * turn is its own turn plus every window it answers before its next one; windows before its first turn join the first.
- * `marks`: one `{ seat, own, turn, auto }` per decision, in order. Returns `{ turns, autoTurns }`: turns with any
- * decision, and those in which Auto made at least one.
+ * A choice the seat answers as its own turn opens, before its first action (an upkeep program), belongs to that turn:
+ * the engine's turn counter (`turn`) has already moved on to it. `marks`: one `{ seat, own, turn, auto }` per decision,
+ * in order. Returns `{ turns, autoTurns }`: turns with any decision, and those in which Auto made at least one.
  */
 export function turnSplit(marks, seat) {
+  const mine = marks.filter((mark) => mark.seat === seat);
+  const ownTurns = new Set(mine.filter((mark) => mark.own).map((mark) => mark.turn));
   const groups = [];
-  let lastOwnTurn = null;
-  for (const mark of marks) {
-    if (mark.seat !== seat) continue;
-    if (mark.own && mark.turn !== lastOwnTurn) {
+  let openTurn = null;
+  for (const mark of mine) {
+    const turn = ownTurns.has(mark.turn) ? mark.turn : openTurn;
+    if (turn !== openTurn) {
       // The first own turn absorbs any windows answered before it.
-      if (lastOwnTurn !== null || !groups.length) groups.push({ auto: false });
-      lastOwnTurn = mark.turn;
+      if (openTurn !== null || !groups.length) groups.push({ auto: false });
+      openTurn = turn;
     }
     if (!groups.length) groups.push({ auto: false });
     if (mark.auto) groups.at(-1).auto = true;

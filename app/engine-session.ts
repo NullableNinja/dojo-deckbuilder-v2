@@ -276,7 +276,7 @@ export class EngineSession {
       const setup = currentSetup(saved.setup);
       const session = new EngineSession({ ...setup, table: { cardPool: null, ...setup.table } }, policy);
       // The log is keyed by decision number, so replaying under it gives every decision its maker back.
-      session.control.push(...savedControl(saved));
+      session.control.push(...session.savedControl(saved));
       for (const decision of saved.decisions) if (!session.apply(decision)) return null;
       return session;
     } catch {
@@ -440,6 +440,21 @@ export class EngineSession {
     return true;
   }
 
+  /**
+   * A save's control log, keeping only the hand-offs setController could have made (a save is data from storage): in
+   * decision order, no later than the save's last decision, on a seat its person owns, to that person or to Auto where
+   * this match allows Auto. A style no longer on file plays the default, as setController does. Anything else would
+   * let a save seat a person in the computer's chair, or pay a person's rate for the computer's play.
+   */
+  private savedControl(saved: SavedSession): ControlEntry[] {
+    const entries = Array.isArray(saved.control) ? saved.control.filter(validEntry) as ControlEntry[] : [];
+    const ordered = entries.every((entry, index) => index === 0 || entries[index - 1].at <= entry.at);
+    const fits = (entry: ControlEntry) => entry.at <= saved.decisions.length && this.isHuman(entry.seat)
+      && (isPerson(entry.controller) || (isAuto(entry.controller) && this.canAuto(entry.seat)));
+    if (!ordered || !entries.every(fits)) return [];
+    return entries.map(({ at, seat, controller }) => ({ at, seat, controller: (isAuto(controller) ? autoController(autoStyleById((controller as { style: string }).style).id) : PERSON) as Controller }));
+  }
+
   /** Who is about to make `decision`, read before it is applied. */
   private markFor(decision: Decision): DecisionMark {
     const { game } = this;
@@ -449,8 +464,3 @@ export class EngineSession {
   }
 }
 
-/** A save's control log, keeping only well-formed entries in decision order (a save is data from storage). */
-function savedControl(saved: SavedSession): ControlEntry[] {
-  const entries = Array.isArray(saved.control) ? saved.control.filter(validEntry) as ControlEntry[] : [];
-  return entries.every((entry, index) => index === 0 || entries[index - 1].at <= entry.at) ? entries : [];
-}

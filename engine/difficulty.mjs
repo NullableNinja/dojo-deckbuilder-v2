@@ -328,23 +328,31 @@ function evaluate(sim, seat, weights = DEFAULT_EVALUATION) {
   return fighterValue(sim, me, weights, weights.ownHp) - sum(foes.map((foe) => fighterValue(sim, foe, weights, weights.foeHp))) / Math.max(1, foes.length);
 }
 
+/** Shuffle `cards` in place, in an order seeded from the table (`salt`) that never advances the game's RNG. */
+function blindShuffle(game, cards, salt) {
+  let state = Math.floor(chance(game, salt) * 2 ** 32) >>> 0;
+  for (let index = cards.length - 1; index > 0; index -= 1) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    const other = state % (index + 1);
+    [cards[index], cards[other]] = [cards[other], cards[index]];
+  }
+  return cards;
+}
+
 /**
  * A copy of the table as a player who does not peek can know it: each opponent's hidden hand is dealt again from the
- * cards it could be (its hand and deck together), in an order seeded from the table that never advances the game's
- * RNG. Every option is weighed on the same deal, so the look-ahead plays the odds instead of reading the hand.
+ * cards it could be (its hand and deck together), and the player's own deck is in an order it cannot know either, both
+ * seeded from the table without advancing the game's RNG. Every option is weighed on the same deal, so the look-ahead
+ * plays the odds instead of reading a hand or the next draw.
  */
 function blindCopy(game, seat) {
   const sim = cloneGame(game);
   const me = sim.players[seat];
+  if (!me) return sim;
+  blindShuffle(game, me.deck ?? [], `blind-deck:${seat}`);
   for (const foe of sim.players) {
-    if (!me || foe.id === seat || sameSide(sim, me, foe) || !foe.hand?.length || !foe.deck?.length) continue;
-    const unseen = [...foe.hand, ...foe.deck];
-    let state = Math.floor(chance(game, `blind:${foe.id}`) * 2 ** 32) >>> 0;
-    for (let index = unseen.length - 1; index > 0; index -= 1) {
-      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-      const other = state % (index + 1);
-      [unseen[index], unseen[other]] = [unseen[other], unseen[index]];
-    }
+    if (foe.id === seat || sameSide(sim, me, foe) || !foe.hand?.length || !foe.deck?.length) continue;
+    const unseen = blindShuffle(game, [...foe.hand, ...foe.deck], `blind:${foe.id}`);
     foe.hand.splice(0, foe.hand.length, ...unseen.slice(0, foe.hand.length));
     foe.deck.splice(0, foe.deck.length, ...unseen.slice(foe.hand.length));
   }
