@@ -2,6 +2,10 @@
 
 <!-- Rendered from docs/story-mode-v2-changes.json by `node scripts/story-mode-v2-ledger.mjs --write`. Edit the JSON, not this file. -->
 
+## Where it stands
+
+- Dec 11, story-v2-next: main merged in (auto battle and match filing keep the Saga's one-tap return). Tapping any board space opens its info sheet (SM2-046, SM2-124 delivered). Next: card faces in offers and the opponent's deck on the bout card, then the rest of the M2a rows, M2b phone polish and M3.
+
 Owner (Tommy), Dec 7: "For story mode v2, I want to see at least a hundred measurable changes. This is not a
 fix or an update; this is a true v2. It needs to have dramatically improved performance. It needs to be significantly
 better in every aspect that's measurable."

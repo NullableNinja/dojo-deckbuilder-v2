@@ -3,6 +3,9 @@
   "version": 3,
   "plan": "docs/story-mode-v2-framework.md",
   "supersedes": "version 1 (Dec 7, docs/story-mode-v2-plan.md, milestones M1a-M4)",
+  "status": [
+    "Dec 11, story-v2-next: main merged in (auto battle and match filing keep the Saga's one-tap return). Tapping any board space opens its info sheet (SM2-046, SM2-124 delivered). Next: card faces in offers and the opponent's deck on the bout card, then the rest of the M2a rows, M2b phone polish and M3."
+  ],
   "areas": [
     "Performance",
     "Pacing",
