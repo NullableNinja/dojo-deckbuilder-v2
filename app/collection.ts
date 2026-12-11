@@ -27,6 +27,12 @@ export type UnlockSource = {
   catalogIds: string[];
 };
 export type CollectionView = "career" | "open-dojo";
+/**
+ * How a card looks in the Collection and the Card Library (never in a match, a preview or the dossier's large face):
+ * "filed" (you own it: full colour and a FILED stamp), "unfiled" (not yet: muted art, a dashed outline and a tab),
+ * "issued" (everyone owns it from day one: no mark) or "loan" (Open Dojo: no mark).
+ */
+export type OwnershipLook = "filed" | "unfiled" | "issued" | "loan";
 /** "career": a saved collection. "preview": a new recruit's collection, nothing saved. "open-dojo": everything. */
 export type CollectionMode = "career" | "preview" | "open-dojo";
 export type CollectionSnapshot = {
@@ -37,6 +43,8 @@ export type CollectionSnapshot = {
   owns: (catalogId: string) => boolean;
   /** Held in foil (career collections only). */
   foil: (catalogId: string) => boolean;
+  /** The ownership look for any collection key (First Printing IDs and Second Printing "SP:" keys). */
+  look: (key: string) => OwnershipLook;
   /** The career behind the view (a throwaway recruit in preview, null in Open Dojo). */
   career: CareerState | null;
   /** Per-series state for the career or preview profile. */
@@ -102,6 +110,16 @@ function ownership(state: CareerState) {
   return (catalogId: string) => !SOURCE_BY_CARD.has(catalogId) || owned.has(catalogId) || roster.characters.has(catalogId) || roster.bosses.has(catalogId);
 }
 
+const ISSUED_SOURCES = new Set(["starting", "standard", "every-profile"]);
+function looksOf(state: CareerState) {
+  const owned = economy.ownedCards(state);
+  const roster = economy.unlockedRoster(state);
+  return (key: string): OwnershipLook => {
+    if (ISSUED_SOURCES.has(economy.unlockSource(key).kind)) return "issued";
+    return owned.has(key) || roster.characters.has(key) || roster.bosses.has(key) ? "filed" : "unfiled";
+  };
+}
+
 const foilsOf = (state: CareerState) => { const foils = economy.ownedFoils(state); return (catalogId: string) => foils.has(catalogId); };
 const seriesMap = (state: CareerState) => new Map(economy.seriesStatus(state).map((series) => [series.id, series]));
 
@@ -112,6 +130,7 @@ const OPEN_DOJO: CollectionSnapshot = {
   summary: "The full catalog is on loan: every card, fighter and Boss. Matches played in Open Dojo use everything and earn nothing.",
   owns: () => true,
   foil: () => false,
+  look: () => "loan",
   career: null,
   series: new Map(),
 };
@@ -131,6 +150,7 @@ export function readCollection(view: CollectionView, career: CareerSnapshot): Co
       summary: "Every card is playable in every match. Your collection, kept in this browser, is the record of the cards you have filed from packs, the stamps each card earns as you play it, and your foils. Matches pay Merit and Booster Tickets; rip packs to file cards you have not collected yet.",
       owns: ownership(career.state),
       foil: foilsOf(career.state),
+      look: looksOf(career.state),
       career: career.state,
       series: seriesMap(career.state),
     };
@@ -147,6 +167,7 @@ export function readCollection(view: CollectionView, career: CareerSnapshot): Co
       : `This browser is not keeping records, so this is a preview of a brand-new profile: the Starter Deck, the Orientation Kit, ${characters.starting.length} fighters and ${bosses.starting.length} Bosses. Packs opened here are free and nothing is saved.`,
     owns: ownership(state),
     foil: foilsOf(state),
+    look: looksOf(state),
     career: state,
     series: seriesMap(state),
   };
@@ -167,7 +188,7 @@ export function unlockHint(catalogId: string, snapshot: CollectionSnapshot): str
   const source = economy.unlockSource(catalogId);
   if (source.kind === "booster") {
     const series = snapshot.series.get(source.series);
-    return series && !series.unlocked ? `${source.seriesName} series · opens at Clearance Level ${source.level}` : `${source.seriesName} series · Rip a pack`;
+    return series && !series.unlocked ? `${source.seriesName} series · opens at Clearance Level ${source.level}` : `${source.seriesName} series · Open a pack at the Pack Counter`;
   }
   if (source.kind === "level") return `Unlocks at Clearance Level ${source.level}`;
   if (source.kind === "series") return `Complete ${source.seriesName} to unlock`;

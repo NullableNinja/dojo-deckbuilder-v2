@@ -1,19 +1,18 @@
 // The Second Printing in the Card Library: every card of the redesigned edition as a digital card (app/card-face.tsx),
-// with a family filter, a search and a detail view with rulings; which ones you have collected; and the Second Printing
-// booster series (the mirrors of each First Printing series, engine/collection.mjs) to open with Booster Tickets.
-// Collecting, not gating. Cards the Second Printing engine does not run yet are marked "Not in play yet"; the runtime pack
+// with a family filter, a search and a detail view with rulings, and which ones you have filed (the filed/unfiled look of
+// docs/collection-packs-plan.md, section 4). Packs are opened at the Collection's Pack Counter. Collecting, not gating. Cards the Second Printing engine does not run yet are marked "Not in play yet"; the runtime pack
 // (content/editions/second-printing/runtime.json, written by the build) is the list of cards that run.
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { PrintingBadge } from "./printing-choice";
 import { lazyWithRetry } from "./lazy-with-retry";
 import { CardFace, familyOf, hasFinishedArt, type FaceCard } from "./card-face";
-import { careerStore, economy, TICKET } from "./career";
+import { economy } from "./career";
 import { useCareer } from "./use-career";
-import { PackCeremony } from "./pack-ceremony";
-import { usePaperToast } from "./paper-toast-context";
 import { FoilOrder } from "./foil-order";
-import type { CardEntry } from "./search";
-import type { UnlockSource } from "./collection";
+import { readCollection } from "./collection";
+import { passesFilter, useOwnershipFilter } from "./collection-filter";
+import { OwnershipFilterChips } from "./ownership-filter-chips";
+import { OwnershipMark, ownershipClass, ownershipLabel } from "./ownership-mark";
 import { CARD_PRINTS, pickCardPrint, printOf, useCardLook, type CardPrint } from "./card-style";
 import { navigate, replaceRoute } from "./routing";
 import { EDITION_POLICY } from "./edition-policy";
@@ -121,29 +120,6 @@ function CardStylePicker({ stampKey }: { stampKey: string }) {
 }
 
 const KEY = (catalogId: string) => `SP:${catalogId}`;
-const PACK_REFUSAL: Record<string, string> = { "no-ticket": "No Booster Ticket to spend. Finish matches to earn one.", locked: "This series opens at a later Clearance Level.", complete: "You already hold every card in this series.", "no-career": "Start a Dojo Record to collect cards." };
-
-/** The Second Printing booster series and your progress in each (career only). */
-function SecondPrintingPacks({ onOpen }: { onOpen: (seriesId: string) => void }) {
-  const career = useCareer();
-  const state = career.state;
-  if (!state) return null;
-  const series = economy.seriesStatus(state).filter((entry) => economy.boosters.find((pack) => pack.id === entry.id)?.edition === "second-printing");
-  const tickets = state.wallet?.[TICKET] ?? 0;
-  return <section className="sp-packs" aria-labelledby="sp-packs-title">
-    <header><div><span className="eyebrow">Second Printing · packs</span><h2 id="sp-packs-title">Collect the redesigned cards</h2></div><b className="sp-packs-tickets">{tickets} <small>{tickets === 1 ? "ticket" : "tickets"}</small></b></header>
-    <ul>{series.map((entry) => <li key={entry.id} className={`${entry.unlocked ? "" : "is-locked"}${entry.complete ? " is-complete" : ""}`}>
-      <span className="sp-pack-name"><b>{entry.name.replace(" · Second Printing", "")}</b><small>{entry.gilded ? "Gilded: every card in foil" : entry.complete ? `Complete · ${entry.foils} of ${entry.total} in foil` : entry.unlocked ? `${entry.owned} of ${entry.total} collected` : `Opens at Clearance Level ${entry.unlockLevel}`}</small></span>
-      <i className={`sp-pack-meter${entry.complete ? " is-foil" : ""}`} aria-hidden="true"><em style={{ width: `${((entry.complete ? entry.foils : entry.owned) / Math.max(1, entry.total)) * 100}%` }} /></i>
-      {!entry.unlocked ? <span className="sp-pack-state">Locked</span>
-        : entry.gilded ? <span className="sp-pack-state is-gilded">Gilded</span>
-        : entry.complete ? (() => { const size = economy.foilPackSize(state, entry.id); return <button type="button" className={`button ${size ? "primary" : "ghost"}`} disabled={!size} onClick={() => onOpen(entry.id)}>{size ? `Foil pack · ${size} ${size === 1 ? "ticket" : "tickets"}` : "Foil pack · no ticket"}</button>; })()
-        : <button type="button" className={`button ${tickets ? "primary" : "ghost"}`} disabled={tickets < 1} onClick={() => onOpen(entry.id)}>{tickets ? "Open a pack" : "No ticket"}</button>}
-    </li>)}</ul>
-  </section>;
-}
-
-/** `tab` (inside the Card Library's tabs): "browse" shows the search and the cards, "packs" the pack shelf; without it, both. */
 /** Where these cards play today, from the edition policy (it must agree with the printing explainer above the page). */
 function whereItPlays(): string {
   if (EDITION_POLICY.secondPrintingPlayable) return "Quick Duel deals every card that runs; collecting them earns stamps, styles and foils.";
@@ -151,27 +127,16 @@ function whereItPlays(): string {
   return "Matches deal the First Printing until the rewritten cards are cleared for play; collecting them already earns their series.";
 }
 
-export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { embedded?: boolean; cardId?: string; tab?: "browse" | "packs"; binder?: Binder }) {
+export function SecondPrintingPage({ embedded = false, cardId, binder }: { embedded?: boolean; cardId?: string; binder?: Binder }) {
   const cards = useProofs();
   const running = useRunning();
   const career = useCareer();
-  const owned = useMemo(() => (career.state ? economy.ownedCards(career.state) : null), [career.state]);
+  const owned = useMemo(() => (career.state && !career.state.openDojo ? economy.ownedCards(career.state) : null), [career.state]);
   const foils = useMemo(() => (career.state ? economy.ownedFoils(career.state) : null), [career.state]);
+  const collection = readCollection(career.state && !career.state.openDojo ? "career" : "open-dojo", career);
+  const [ownershipFilter, setOwnershipFilter] = useOwnershipFilter();
   const byId = useMemo(() => new Map((cards ?? []).map((card) => [card.catalogId, card])), [cards]);
   const seriesOf = useMemo(() => new Map(economy.boosters.filter((pack) => pack.edition === "second-printing").flatMap((pack) => pack.cards.map((entry) => [entry.catalogId, pack.name.replace(" · Second Printing", "")]))), []);
-  const toast = usePaperToast();
-  const [ceremony, setCeremony] = useState<{ source: UnlockSource; ids: string[]; foils: string[]; number: number } | null>(null);
-  const [reprint, setReprint] = useState(false);
-  const openPack = (seriesId: string) => {
-    // A completed series opens foil packs: up to five new foils, one ticket each.
-    const foilPack = Boolean(career.state && economy.seriesStatus(career.state).find((entry) => entry.id === seriesId)?.complete && economy.foilRules);
-    setReprint(foilPack);
-    const opened = foilPack ? careerStore.openFoilReprint(seriesId) : careerStore.openBooster(seriesId);
-    if (opened.error) { toast({ kind: "note", eyebrow: "Second Printing", title: "That pack stays sealed", message: PACK_REFUSAL[opened.error] ?? "Try again later.", duration: 3600 }); return; }
-    const pack = economy.boosters.find((entry) => entry.id === seriesId)!;
-    setCeremony((current) => ({ source: { id: pack.id, kind: "booster", name: pack.name, tagline: pack.tagline, catalogIds: pack.cards.map((entry) => entry.catalogId) }, ids: opened.cards, foils: opened.foils, number: current?.source.id === seriesId ? current.number + 1 : 1 }));
-  };
-  const ceremonyCards = (ceremony?.ids ?? []).map((key) => { const card = byId.get(key.replace(/^SP:/, "")); return { id: key, catalogId: key, name: card?.name ?? key } as unknown as CardEntry; });
   const [family, setFamily] = useState("all");
   const [query, setQuery] = useState("");
   // "Playable in matches" (outside UX review, point 5): only the cards the Second Printing engine runs today.
@@ -183,9 +148,12 @@ export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { 
   const runs = (card: ProofCard) => running ? running.has(card.catalogId) : null;
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return (cards ?? []).filter((card) => (family === "all" || familyOf(card.designType) === family) && (!playableOnly || running?.has(card.catalogId)) && (!needle || `${card.name} ${card.rulesText} ${(card.tags ?? []).join(" ")}`.toLowerCase().includes(needle)));
-  }, [cards, family, query, playableOnly, running]);
-  useEffect(() => { setShown(PAGE); }, [family, query, playableOnly]);
+    return (cards ?? []).filter((card) => (family === "all" || familyOf(card.designType) === family)
+      && (!playableOnly || running?.has(card.catalogId))
+      && passesFilter(ownershipFilter, collection.look(KEY(card.catalogId)), Boolean(foils?.has(KEY(card.catalogId))))
+      && (!needle || `${card.name} ${card.rulesText} ${(card.tags ?? []).join(" ")}`.toLowerCase().includes(needle)));
+  }, [cards, family, query, playableOnly, running, ownershipFilter, collection, foils]);
+  useEffect(() => { setShown(PAGE); }, [family, query, playableOnly, ownershipFilter]);
   const finished = cards ? cards.filter(hasFinishedArt).length : 0;
   const collected = owned ? (cards ?? []).filter((card) => owned.has(KEY(card.catalogId))).length : null;
   const Title = embedded ? "h2" : "h1";
@@ -196,36 +164,28 @@ export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { 
       <p>Every redesigned card as a digital card. {cards ? `${cards.length} cards${collected !== null ? `, ${collected} collected` : ""}${running ? `; ${cards.filter((card) => running.has(card.catalogId)).length} run on the engine, the rest are marked Not in play yet` : ""}; ${finished} with finished illustrations, the rest wait under a cast sketch.` : "Loading the cards…"} {whereItPlays()}</p>
       <p className="sp-two-prices"><WearGlyph />Weapons and Armor print two prices: the coin is the normal price, for an item that lasts the whole match; the small <b>Wear</b> tag is the cheaper price it costs with the Durability house rule, when it can break. Open a card to see both explained.</p>
     </header>
-    {tab !== "browse" && <SecondPrintingPacks onOpen={openPack} />}
-    {tab !== "packs" && <>
     <div className="sp-filters">
       <label className="sp-search"><span>Search the proofs</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name, rules or tag" /></label>
       <div className="sp-families" role="group" aria-label="Card family">
         {FAMILIES.map(([id, label]) => <button key={id} type="button" className={family === id ? "is-active" : ""} aria-pressed={family === id} onClick={() => setFamily(id)}>{label}</button>)}
       </div>
       <button type="button" className={`sp-playable${playableOnly ? " is-active" : ""}`} aria-pressed={playableOnly} disabled={!running} onClick={() => setPlayableOnly((value) => !value)}>Playable in matches</button>
+      <OwnershipFilterChips value={ownershipFilter} onChange={setOwnershipFilter} />
     </div>
     {cards && <p className="sp-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? "card" : "cards"}</p>}
     <ul className="sp-grid">
-      {filtered.slice(0, shown).map((card) => <li key={card.catalogId}>
-        <button type="button" className={`sp-tile${owned && !owned.has(KEY(card.catalogId)) ? " is-uncollected" : ""}`} onClick={() => setOpen(card)} aria-label={`Open ${card.name}, Second Printing${owned ? (owned.has(KEY(card.catalogId)) ? ", collected" : ", not collected yet") : ""}${runs(card) === false ? ", not in play yet" : ""}`}>
-          <CardFace card={card} stampKey={stampKeyOf(card)} finish={foils?.has(KEY(card.catalogId)) ? "foil" : undefined} price />
+      {filtered.slice(0, shown).map((card) => { const look = collection.look(KEY(card.catalogId)); const series = seriesOf.get(KEY(card.catalogId)); return <li key={card.catalogId}>
+        <button type="button" className={`sp-tile ${ownershipClass(look)}`} onClick={() => setOpen(card)} aria-label={`Open ${card.name}, Second Printing. ${ownershipLabel(look, series)}${runs(card) === false ? " Not in play yet." : ""}`}>
+          <CardFace card={card} stampKey={stampKeyOf(card)} finish={look === "unfiled" ? "plain" : foils?.has(KEY(card.catalogId)) ? "foil" : undefined} price />
+          <OwnershipMark look={look} seriesName={series} />
           <PrintingBadge edition="second-printing" onCard />
-          {owned && !owned.has(KEY(card.catalogId)) && seriesOf.get(KEY(card.catalogId)) && <span className="sp-tile-source">In {seriesOf.get(KEY(card.catalogId))} packs</span>}
           {runs(card) === false && <span className="sp-tile-pending">Not in play yet</span>}
         </button>
-      </li>)}
+      </li>; })}
     </ul>
     {filtered.length > shown && <div className="sp-more"><button type="button" className="button ghost" onClick={() => setShown(shown + PAGE)}>Show {Math.min(PAGE, filtered.length - shown)} more</button></div>}
-    </>}
     {open && <Dossier card={open} cards={filtered.some((card) => card.catalogId === open.catalogId) ? filtered : cards ?? [open]} runs={runs(open)} series={seriesOf.get(KEY(open.catalogId))}
       owned={owned ? owned.has(KEY(open.catalogId)) : null} foil={Boolean(foils?.has(KEY(open.catalogId)))} binder={binder} onOpen={setOpen} onClose={() => setOpen(null)} />}
-    {ceremony && <PackCeremony source={ceremony.source} cards={ceremonyCards} packNumber={ceremony.number} mode="career" foils={ceremony.foils}
-      reprint={reprint}
-      remaining={(() => { const series = economy.seriesStatus(careerStore.get().state!).find((entry) => entry.id === ceremony.source.id); return series ? series.total - (reprint ? series.foils : series.owned) : 0; })()}
-      tickets={careerStore.get().state?.wallet?.[TICKET] ?? 0} imageUrlFor={() => ""}
-      faceFor={(card) => { const face = byId.get(card.catalogId.replace(/^SP:/, "")); return face ? <CardFace card={face} /> : null; }}
-      onKeepGoing={() => openPack(ceremony.source.id)} onDone={() => setCeremony(null)} />}
   </section>;
 }
 

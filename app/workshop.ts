@@ -146,6 +146,13 @@ export function levelStamps(state: CareerState | null): { level: number; count: 
   return economy.levels.filter((entry) => entry.level <= level).flatMap((entry) => entry.rewards.filter((reward) => reward.kind === STAMP_REWARD).map((reward) => ({ level: entry.level, count: reward.count ?? 1 })));
 }
 
+/** Gold Stars completed booster series have granted this career: their `gold-star` completion rewards. */
+export function seriesStamps(state: CareerState | null): { series: string; name: string; count: number }[] {
+  if (!state) return [];
+  return economy.seriesStatus(state).filter((series) => series.complete).flatMap((series) => series.rewards
+    .filter((reward) => reward.kind === STAMP_REWARD).map((reward) => ({ series: series.id, name: series.name, count: reward.count ?? 1 })));
+}
+
 /** The Clearance Levels that grant a Gold Star, in order. */
 export const stampLevels = () => economy.levels.flatMap((entry) => entry.rewards.some((reward) => reward.kind === STAMP_REWARD) ? [entry.level] : []);
 
@@ -162,7 +169,7 @@ export type StampWallet = { earned: number; spent: number; refunded: number; unp
 
 const priceOf = (spend: StampSpend) => spend.kind === "commendation" ? UPGRADE_RULES.fighterCommendation.price : UPGRADE_RULES.cardRefinement.price;
 const earnedStamps = (workshop: Workshop, state: CareerState | null) =>
-  levelStamps(state).reduce((sum, entry) => sum + entry.count, 0) + workshop.grants.reduce((sum, grant) => sum + grant.count, 0);
+  [...levelStamps(state), ...seriesStamps(state)].reduce((sum, entry) => sum + entry.count, 0) + workshop.grants.reduce((sum, grant) => sum + grant.count, 0);
 
 /** The standing spends the Gold Stars earned pay for, oldest first: a spend past what was earned pays for nothing. */
 function paidSpends(workshop: Workshop, earned: number) {
@@ -203,6 +210,7 @@ export function stampWallet(workshop: Workshop, state: CareerState | null): Stam
   const unpaid = standing.length - paidSpends(workshop, earned).length;
   const receipts: Receipt[] = [
     ...levels.map((entry) => ({ label: `Clearance Level ${entry.level}`, change: entry.count, at: null })),
+    ...seriesStamps(state).map((entry) => ({ label: `Series complete: ${entry.name}`, change: entry.count, at: null })),
     ...workshop.grants.map((grant) => ({ label: grantLabel(grant.source), change: grant.count, at: grant.at })),
     ...workshop.spends.map((spend) => ({
       label: `${spend.kind === "commendation" ? `Field Commendation: ${fighterName(spend.target)}` : `Refined: ${cardName(spend.target)}`}${spendStands(spend) ? "" : " (retired, refunded)"}`,

@@ -69,6 +69,7 @@ import { economy, playableBosses, playableCharacters } from "./career";
 import { useCareer } from "./use-career";
 import { SetupPayroll } from "./career-ui";
 import { VictoryTape } from "./victory-tape";
+import { FirstMatchOffer } from "./tour/guided-tours";
 import { ChoiceCards, FighterStats, FighterTile, MysteryTile, RandomButton, SavedTeams, Segmented, SettingsTabs, SignatureAbility, Switch, fighterArt } from "./play-setup-parts";
 import { loadExperimentSettings, saveExperimentSettings, visualOn } from "./experiment-settings";
 import { fieldTestPitch } from "./field-test-pitch";
@@ -3069,6 +3070,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
   const modeName = plainModeName(mode, selectedMode.title);
   const readySummary = `${modeName} · ${fighterSummary}${edition === matchDefault ? "" : ` · ${EDITIONS[edition].name}`}`;
   return <main className="playtest-shell playtest-shell--setup shell play-desk play-desk--steps">
+    <FirstMatchOffer />
     <header className="play-desk__bar">
       <div className="play-desk__title"><span className="play-label">Play · {characters.length} fighters on file</span><h1>Choose your fight</h1><p className="play-desk__lede">Pick a game, pick a fighter, and go. The rules are already set.</p></div>
     </header>

@@ -4,7 +4,7 @@
 // name built by faceSpeech. A First Printing card keeps its printed raster and today's corner index chip.
 import type { CSSProperties } from "react";
 import type { EngineCard } from "./clash-engine.ts";
-import { CardPicture, cardKind, isAttackCard, isDefenseCard, isDigitalCard, num, previewSentence, type MatCard } from "./mat-parts";
+import { CardPicture, cardKind, isAttackCard, isDefenseCard, isDigitalCard, num, previewSentence, tourCard, type MatCard } from "./mat-parts";
 import { faceModel, faceSpeech, type FaceCard } from "./card-face-model.ts";
 import { useCardProgram } from "./card-programs";
 import { whySentence, type PlayState, type WhyReason } from "./why-chip.ts";
@@ -78,7 +78,7 @@ export function PhoneHandCard({ card, index, count, slot, playable, why, answeri
   const zone = zoneMark(card);
   return <li className={`pm-slot${playable ? " is-playable" : " is-unplayable"}${answering && playable ? " is-answer" : ""}${selected ? " is-selected" : ""}${autoPick ? " is-auto-pick" : ""}${badged ? " is-digital" : ""}`}
     style={{ "--x": `${slot.x}px`, "--r": `${slot.rotate}deg`, "--drop": `${slot.drop}px`, zIndex: autoPick ? count + 1 : index + 1 } as CSSProperties}>
-    <button type="button" className={`pm-card pm-card--${cardKind(card)}`} data-card-id={card.id} aria-pressed={auto ? undefined : selected} aria-label={label} onClick={onPress}>
+    <button type="button" className={`pm-card pm-card--${cardKind(card)}`} data-card-id={card.id} {...tourCard("hand-card", card)} aria-pressed={auto ? undefined : selected} aria-label={label} onClick={onPress}>
       {/* The hand is always on screen: lazy pictures inside its rotated, fixed fan were never painted on tablet widths. */}
       <CardPicture card={card} lazy={false} state={state} />
       {mark && <span className="pm-card-index" aria-hidden="true"><i>{mark.glyph}</i>{mark.value !== null && <b>{mark.value}</b>}{zone && <small>{zone === "Any" ? "ANY" : zone.slice(0, 1)}</small>}</span>}
