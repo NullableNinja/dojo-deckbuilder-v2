@@ -11,7 +11,7 @@ import { createModeGame } from "../engine/game-factory.mjs";
 import { createSecondPrintingData, SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { Rng } from "../engine/rng.mjs";
-import { carryFirst, chooseCommendation, cleanWorkshop, commendationOptions, emptyWorkshop, forStorage, grantStamps, hasBeltAbility, levelStamps, openCommendation, refinableCards, refineCard, returnSpend, stampLevels, stampWallet, UPGRADE_RULES } from "../app/workshop.ts";
+import { carryFirst, chooseCommendation, cleanWorkshop, commendationOptions, emptyWorkshop, forStorage, grantStamps, hasBeltAbility, levelStamps, openCommendation, paidUpgrades, refinableCards, refineCard, returnSpend, stampLevels, stampWallet, UPGRADE_RULES } from "../app/workshop.ts";
 import { carriedUpgrades, commendationLoadout, playerSeatUpgrades, refinementRoom, upgradesSitOut, withUpgrades, withUpgradesOnMat } from "../app/workshop-table.ts";
 import { FORGE_FIVE_POLICY } from "../app/forge-five.ts";
 import { MATCH_EVENTS } from "../app/match-events.ts";
@@ -278,6 +278,19 @@ test("a stored upgrade without the Stamp spent on it is dropped, never granted",
   assert.deepEqual([unpaid.commendations, unpaid.refinements], [{}, []]);
   const paid = cleanWorkshop({ commendations: { [FIGHTERS[0].catalogId]: "conditioning" }, spends: [{ kind: "commendation", target: FIGHTERS[0].catalogId, option: "conditioning", at: "x" }] });
   assert.equal(paid.commendations[FIGHTERS[0].catalogId], "conditioning");
+});
+
+test("spends past the Stamps a career earned pay for nothing: those upgrades sit out of matches until Stamps cover them", () => {
+  const spend = (fighter, at) => ({ kind: "commendation", target: fighter.catalogId, option: "conditioning", at });
+  const record = cleanWorkshop({
+    spends: [spend(FIGHTERS[0], "2026-12-01T00:00:00.000Z"), spend(FIGHTERS[1], "2026-12-02T00:00:00.000Z"), spend(FIGHTERS[2], "2026-12-03T00:00:00.000Z")],
+    commendations: Object.fromEntries(FIGHTERS.slice(0, 3).map((fighter) => [fighter.catalogId, "conditioning"])),
+  });
+  const atEight = careerAt(meritFor(8));
+  assert.deepEqual(Object.keys(paidUpgrades(record, atEight).commendations), [FIGHTERS[0].catalogId], "one Stamp earned pays for the oldest spend only");
+  assert.deepEqual([stampWallet(record, atEight).unpaid, stampWallet(record, atEight).balance], [2, 0]);
+  assert.equal(Object.keys(paidUpgrades(record, careerAt(meritFor(16))).commendations).length, 3, "every spend plays once the Stamps cover it");
+  assert.equal(stampWallet(record, careerAt(meritFor(16))).unpaid, 0);
 });
 
 test("a spend on an upgrade the rules retired is refunded on read", () => {

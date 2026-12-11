@@ -32,6 +32,7 @@ function StampCounter({ workshop }: { workshop: Workshop }) {
       <h2 id="workshop-counter-title">{UPGRADE_RULES.material.plural}</h2>
       <p className="workshop-line">{UPGRADE_RULES.material.summary}</p>
       <p className="workshop-note">{wallet.earned} earned · {wallet.spent} spent{wallet.refunded ? ` · ${wallet.refunded} refunded` : ""}. {nextStampLine(level)}</p>
+      {wallet.unpaid > 0 && <p className="workshop-note" role="note">{plural(wallet.unpaid, "upgrade")} {wallet.unpaid === 1 ? "sits" : "sit"} out of your matches: this career has not earned the Stamps {wallet.unpaid === 1 ? "it was" : "they were"} filed with. {wallet.unpaid === 1 ? "It plays" : "They play"} again as Stamps are earned.</p>}
       {wallet.receipts.length > 0 && <details className="workshop-receipts">
         <summary>Receipts ({wallet.receipts.length})</summary>
         <ul>{wallet.receipts.map((receipt, index) => <li key={`${receipt.label}-${index}`}><span>{receipt.label}</span><b>{receipt.change > 0 ? `+${receipt.change}` : receipt.change < 0 ? `−${-receipt.change}` : "±0"}</b></li>)}</ul>
@@ -83,8 +84,8 @@ function RefineDesk({ workshop, onChange }: { workshop: Workshop; onChange: (res
   const words = query.trim().toLowerCase();
   const matching = words ? candidates.filter((entry) => `${entry.card.name} ${entry.card.subtype}`.toLowerCase().includes(words)) : candidates;
   const cap = UPGRADE_RULES.cardRefinement.maxPerMatch;
+  // With no Stamp the button stays pressable (aria-disabled), so refineCard's refusal is announced instead of silence.
   const refine = (entry: RefinableCard) => {
-    if (wallet.balance < UPGRADE_RULES.cardRefinement.price) return;
     onChange(refineCard(workshop, wallet, entry.card.catalogId, owns, new Date().toISOString(), WORKSHOP_VISIT), `${entry.card.name} refined: ${entry.option.stat} ${entry.stat} → ${entry.stat + entry.option.amount} on your copies. One Stamp spent.`);
   };
   const lead = (entry: RefinableCard) => onChange(carryFirst(workshop, entry.card.catalogId), `${entry.card.name} now plays in your matches. The other refined cards wait.`);
@@ -125,6 +126,6 @@ export function ForgeWorkshopPanel({ fighterId, say }: { fighterId?: string; say
     <StampCounter workshop={workshop} />
     <FighterDesk workshop={workshop} fighterId={fighterId} onChange={keep} />
     <RefineDesk workshop={workshop} onChange={keep} />
-    <p className="workshop-note">Upgrades never count in the Daily Bout, the Weekly Incident, the Quarterly Review, Case Files, Kata Problems, Orientation Day, The Fundamentals, the Forge's test bench, or friend and online duels, and the computer never carries one. Switch them off for a printed-stat match with "My upgrades" on the Play setup.</p>
+    <p className="workshop-note">Upgrades never count in the Daily Bout, the Weekly Incident, the Quarterly Review, Case Files, Kata Problems, Orientation Day, Story Mode's board bouts, The Fundamentals, the Forge's test bench, or friend and online duels, and the computer never carries one. Switch them off for a printed-stat match with "My upgrades" on the Play setup.</p>
   </div>;
 }

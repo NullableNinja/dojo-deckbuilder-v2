@@ -30,7 +30,8 @@ export function FighterUpgrades({ fighter, workshop, wallet, onChange }: Props) 
   const chosen = options.find((option) => option.id === choice);
 
   const file = () => {
-    if (short || unchanged) return;
+    // With no Stamp, openCommendation's refusal is announced; an unchanged pick has nothing to file.
+    if (unchanged) return;
     const at = new Date().toISOString();
     const result = open ? chooseCommendation(workshop, fighter.catalogId, choice) : openCommendation(workshop, wallet, fighter.catalogId, choice, at, WORKSHOP_VISIT);
     onChange(result, open ? `${fighter.name}'s Field Commendation is now ${chosen?.label}.` : `Field Commendation filed: ${fighter.name}, ${chosen?.label}. One Stamp spent.`);

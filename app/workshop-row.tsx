@@ -3,16 +3,19 @@
 // fighter carries and a link to the Forge's Workshop. The switch lives in the Workshop record, never in Settings.
 import { Switch } from "./play-setup-parts";
 import { navigate } from "./routing";
-import { fighterCommendation, setUpgradesOn } from "./workshop";
+import { fighterCommendation, paidUpgrades, setUpgradesOn } from "./workshop";
+import { useCareer } from "./use-career";
 import { commitWorkshop, useWorkshop } from "./workshop-store";
 import { upgradesSitOut } from "./workshop-table";
 import type { Edition } from "./editions";
 
 export function UpgradesRow({ fighterId, edition }: { fighterId: string; edition: Edition }) {
   const workshop = useWorkshop();
-  const commendation = fighterCommendation(workshop, fighterId);
-  const refined = workshop.refinements.length;
-  const reason = upgradesSitOut("play", { ...workshop, upgradesOn: true });
+  // What a match carries: only the upgrades this career's Stamps paid for (app/workshop.ts paidUpgrades).
+  const paid = { ...workshop, ...paidUpgrades(workshop, useCareer().state) };
+  const commendation = fighterCommendation(paid, fighterId);
+  const refined = paid.refinements.length;
+  const reason = upgradesSitOut("play", { ...paid, upgradesOn: true });
   const carried = [commendation ? `Field Commendation: ${commendation.label}` : "No Field Commendation for this fighter", refined ? `${refined} refined ${refined === 1 ? "card" : "cards"}${edition === "second-printing" ? " (First Printing matches only)" : ""}` : null].filter(Boolean).join(" · ");
   const description = reason === "none" ? "Spend Commendation Stamps in the Card Forge's Workshop: a fighter upgrade or a refined card." : `${carried}. Off: a printed-stat match.`;
   return <div className="play-forge-five">

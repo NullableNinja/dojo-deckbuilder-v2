@@ -157,7 +157,37 @@ function spendStands(spend: StampSpend) {
 }
 
 export type Receipt = { label: string; change: number; at: string | null };
-export type StampWallet = { earned: number; spent: number; refunded: number; balance: number; receipts: Receipt[] };
+/** `unpaid`: spends the Stamps earned do not cover (a hand-edited save, or a career with fewer levels than before). */
+export type StampWallet = { earned: number; spent: number; refunded: number; unpaid: number; balance: number; receipts: Receipt[] };
+
+const priceOf = (spend: StampSpend) => spend.kind === "commendation" ? UPGRADE_RULES.fighterCommendation.price : UPGRADE_RULES.cardRefinement.price;
+const earnedStamps = (workshop: Workshop, state: CareerState | null) =>
+  levelStamps(state).reduce((sum, entry) => sum + entry.count, 0) + workshop.grants.reduce((sum, grant) => sum + grant.count, 0);
+
+/** The standing spends the Stamps earned pay for, oldest first: a spend past what was earned pays for nothing. */
+function paidSpends(workshop: Workshop, earned: number) {
+  let left = earned;
+  return workshop.spends.filter(spendStands).filter((spend) => {
+    if (priceOf(spend) > left) return false;
+    left -= priceOf(spend);
+    return true;
+  });
+}
+
+/**
+ * What the player's matches carry: only the upgrades a Stamp the career earned paid for. An upgrade whose spend the
+ * Stamps do not cover sits out (it is kept, and plays again once enough Stamps are earned), so a record can never
+ * carry more than its Stamps bought.
+ */
+export function paidUpgrades(workshop: Workshop, state: CareerState | null): Pick<Workshop, "commendations" | "refinements" | "upgradesOn"> {
+  const paid = paidSpends(workshop, earnedStamps(workshop, state));
+  const covered = (kind: StampSpend["kind"], target: string) => paid.some((spend) => spend.kind === kind && spend.target === target);
+  return {
+    commendations: Object.fromEntries(Object.entries(workshop.commendations).filter(([fighter]) => covered("commendation", fighter))),
+    refinements: workshop.refinements.filter((entry) => covered("refinement", entry.catalogId)),
+    upgradesOn: workshop.upgradesOn,
+  };
+}
 
 const fighterName = (fighterId: string) => CARDS.find((card) => card.catalogId === fighterId)?.name ?? fighterId;
 const cardName = (catalogId: string) => CARDS.find((card) => card.catalogId === catalogId)?.name ?? catalogId;
@@ -166,21 +196,21 @@ const grantLabel = (source: string) => source.startsWith("story:") ? `Story Mode
 /** The Stamps this career has: earned, spent, what was refunded, the balance, and one receipt per change (newest first). */
 export function stampWallet(workshop: Workshop, state: CareerState | null): StampWallet {
   const levels = levelStamps(state);
-  const earned = levels.reduce((sum, entry) => sum + entry.count, 0) + workshop.grants.reduce((sum, grant) => sum + grant.count, 0);
+  const earned = earnedStamps(workshop, state);
   const standing = workshop.spends.filter(spendStands);
   const refunded = workshop.spends.length - standing.length;
-  const price = (spend: StampSpend) => spend.kind === "commendation" ? UPGRADE_RULES.fighterCommendation.price : UPGRADE_RULES.cardRefinement.price;
-  const spent = standing.reduce((sum, spend) => sum + price(spend), 0);
+  const spent = standing.reduce((sum, spend) => sum + priceOf(spend), 0);
+  const unpaid = standing.length - paidSpends(workshop, earned).length;
   const receipts: Receipt[] = [
     ...levels.map((entry) => ({ label: `Clearance Level ${entry.level}`, change: entry.count, at: null })),
     ...workshop.grants.map((grant) => ({ label: grantLabel(grant.source), change: grant.count, at: grant.at })),
     ...workshop.spends.map((spend) => ({
       label: `${spend.kind === "commendation" ? `Field Commendation: ${fighterName(spend.target)}` : `Refined: ${cardName(spend.target)}`}${spendStands(spend) ? "" : " (retired, refunded)"}`,
-      change: spendStands(spend) ? -price(spend) : 0, at: spend.at,
+      change: spendStands(spend) ? -priceOf(spend) : 0, at: spend.at,
     })),
   ];
   const when = (receipt: Receipt) => receipt.at ?? "";
-  return { earned, spent, refunded, balance: Math.max(0, earned - spent), receipts: receipts.sort((left, right) => when(right).localeCompare(when(left))) };
+  return { earned, spent, refunded, unpaid, balance: Math.max(0, earned - spent), receipts: receipts.sort((left, right) => when(right).localeCompare(when(left))) };
 }
 
 // ---------- Changes ----------

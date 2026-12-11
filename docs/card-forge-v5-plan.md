@@ -431,3 +431,14 @@ duels a printing through the real table option, to catch an upgrade dealt far bi
   `app/refined-mark.tsx`.
 - For Story Mode v2: call `grantCommendationStamps("story:<chapter or arc id>", count)` when a chapter or arc is
   completed. Each source pays once, however often it is reported.
+
+### Part B review (2026-12-11)
+
+Checked in the browser (light and dark; 390, 360 and 430 px phones and desktop): Stamps earned from the Clearance
+Level track, a commendation filed and a card refined in the Workshop, an own Quick Duel on 26/26 HP with the fighter
+plate's Field Commendation line, and a Daily Bout and a pass-and-play duel on 25/25 with no upgrade. One fix: a stored
+spend now counts only while the Stamps the career earned cover it (`paidUpgrades`, oldest spends first). Before, a
+hand-edited record could list spends it never earned, and a career with fewer levels than the record kept every
+upgrade. Uncovered upgrades are kept but sit out of matches, the Workshop says how many, and they play again once
+enough Stamps are earned. The Refine and File buttons now announce "You have no Commendation Stamp to spend" when there
+is none, where before a press did nothing.

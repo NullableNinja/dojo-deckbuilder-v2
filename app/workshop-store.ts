@@ -3,7 +3,8 @@
 // another tab's change picked up through the storage event. Every read and write is wrapped: blocked storage means an
 // empty workshop and a refused write, never a crash.
 import { useSyncExternalStore } from "react";
-import { cleanWorkshop, emptyWorkshop, forStorage, grantStamps, type Workshop } from "./workshop";
+import { careerStore } from "./career";
+import { cleanWorkshop, emptyWorkshop, forStorage, grantStamps, paidUpgrades, type Workshop } from "./workshop";
 import { NO_UPGRADES, type UpgradeProfile } from "./workshop-table";
 
 export const WORKSHOP_KEY = "dojo-deckbuilder-v2:paper-fu-forge-workshop-v1";
@@ -49,9 +50,9 @@ export function grantCommendationStamps(source: string, count = 1): boolean {
   return !result.error && commitWorkshop(result.workshop).ok;
 }
 
-/** What the player's own matches carry on this device right now (app/workshop-table.ts). Never throws. */
+/** What the player's own matches carry on this device right now: the upgrades the career's Stamps paid for (app/workshop-table.ts). Never throws. */
 export function currentUpgrades(): UpgradeProfile {
-  try { return workshopNow(); } catch { return NO_UPGRADES; }
+  try { return paidUpgrades(workshopNow(), careerStore.get().state); } catch { return NO_UPGRADES; }
 }
 
 function subscribe(listener: () => void) {
