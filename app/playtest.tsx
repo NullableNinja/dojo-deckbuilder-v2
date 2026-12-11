@@ -9,6 +9,7 @@ import { navigate, type StoryActId } from "./routing";
 import { useCardMotion } from "./use-card-motion";
 import { cardMotionDisabled } from "./card-motion";
 import { SceneReveal } from "./scene-reveal";
+import { saveStorage } from "./save-store.ts";
 const ClashTable = lazyWithRetry(() => import("./clash-table.tsx"));
 const QuickDuelMat = lazyWithRetry(() => import("./quick-duel-table.tsx"));
 const FriendMat = lazyWithRetry(() => import("./friend-table.tsx"));
@@ -358,7 +359,7 @@ const BINDER_STORAGE_KEY = "dojo-deckbuilder-v2:dojo-binder-v1";
 function readBinderIds() {
   if (typeof window === "undefined") return new Set<string>();
   try {
-    const raw = JSON.parse(window.localStorage.getItem(BINDER_STORAGE_KEY) ?? "[]");
+    const raw = JSON.parse(saveStorage.getItem(BINDER_STORAGE_KEY) ?? "[]");
     return new Set<string>(Array.isArray(raw) ? raw.filter((entry): entry is string => typeof entry === "string") : []);
   } catch {
     return new Set<string>();
@@ -3211,13 +3212,13 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
   });
   const [mode, setMode] = useState<GameModeId>(() => {
     let saved: string | null = null;
-    try { saved = window.localStorage.getItem("dojo-deckbuilder-v2:ddb-selected-game-mode"); } catch { /* storage blocked: default mode */ }
+    try { saved = saveStorage.getItem("dojo-deckbuilder-v2:ddb-selected-game-mode"); } catch { /* storage blocked: default mode */ }
     return CANONICAL_GAME_MODES.some((entry) => entry.id === saved) ? saved as GameModeId : "quick-duel";
   });
   const [settings, setSettings] = useState<HouseSettings>(() => {
     try {
-      const saved = JSON.parse(window.localStorage.getItem("dojo-deckbuilder-v2:ddb-field-settings") ?? "null") as Partial<HouseSettings> | null;
-      const storedMotion = window.localStorage.getItem("dojo-deckbuilder-v2:ddb-vfx-mode");
+      const saved = JSON.parse(saveStorage.getItem("dojo-deckbuilder-v2:ddb-field-settings") ?? "null") as Partial<HouseSettings> | null;
+      const storedMotion = saveStorage.getItem("dojo-deckbuilder-v2:ddb-vfx-mode");
       const motion = saved?.motion ?? (storedMotion === "reduced" || storedMotion === "off" ? storedMotion : "full");
       return { tempo: saved?.tempo ?? true, locations: saved?.locations ?? true, openMarket: saved?.openMarket ?? true, guided: saved?.guided ?? true, autoAi: saved?.autoAi ?? true, balancedMarket: saved?.balancedMarket ?? true, difficulty: saved?.difficulty && DIFFICULTIES[saved.difficulty] ? saved.difficulty : "certified", motion, houseRuleIds: sanitizeQuickDuelHouseRuleIds(saved?.houseRuleIds), rulesEngine: saved?.rulesEngine === "classic" ? "classic" : "shared" };
     } catch { return { tempo: true, locations: true, openMarket: true, guided: true, autoAi: true, balancedMarket: true, difficulty: "certified", motion: "full", houseRuleIds: [], rulesEngine: "shared" }; }
@@ -3231,7 +3232,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
     // A special match queued by another page (the Daily Bout, Orientation Day, a puzzle, a Case File) starts first.
     const launch = peekLaunch();
     if (launch) return { start: launch, key: Date.now() };
-    try { return window.localStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ? { start: "resume", key: 0 } : null; } catch { return null; }
+    try { return saveStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ? { start: "resume", key: 0 } : null; } catch { return null; }
   });
   // A launch queued while #play is already open (a "next bout" button on a result) starts at once.
   useEffect(() => {
@@ -3243,7 +3244,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
   const [match, setRawMatch] = useState<Match | null>(() => {
     // The shared engine is the default game; an old saved Classic-mat game resumes only for players who chose Classic.
     if (settings.rulesEngine === "classic") try {
-      const saved = JSON.parse(window.localStorage.getItem("dojo-deckbuilder-v2:ddb-field-match") ?? "null") as Match | null;
+      const saved = JSON.parse(saveStorage.getItem("dojo-deckbuilder-v2:ddb-field-match") ?? "null") as Match | null;
       const validSavedMatch = saved?.schema === 8 && saved?.player?.fighterId && saved?.ai?.fighterId && saved.turnOrder?.length === 2 && cardFor(saved.player.fighterId) && cardFor(saved.ai.fighterId) ? saved : null;
       if (!validSavedMatch) return null;
       const normalized = normalizePendingDamageChoice(validSavedMatch);
@@ -3289,7 +3290,7 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
   const [coachOpen, setCoachOpen] = useState(false);
   const [deskView, setDeskView] = useState<DeskView | null>(() => {
     try {
-      const saved = JSON.parse(window.localStorage.getItem("dojo-deckbuilder-v2:ddb-field-match") ?? "null") as Match | null;
+      const saved = JSON.parse(saveStorage.getItem("dojo-deckbuilder-v2:ddb-field-match") ?? "null") as Match | null;
       return saved?.phase === "player-ascend" ? "market" : null;
     } catch { return null; }
   });
@@ -3393,23 +3394,23 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
 
   useEffect(() => {
     try {
-      window.localStorage.setItem("dojo-deckbuilder-v2:ddb-field-settings", JSON.stringify(settings));
-      window.localStorage.setItem("dojo-deckbuilder-v2:ddb-vfx-mode", settings.motion);
+      saveStorage.setItem("dojo-deckbuilder-v2:ddb-field-settings", JSON.stringify(settings));
+      saveStorage.setItem("dojo-deckbuilder-v2:ddb-vfx-mode", settings.motion);
     } catch { /* storage blocked or full: settings last this visit */ }
   }, [settings]);
   useEffect(() => {
-    try { window.localStorage.setItem("dojo-deckbuilder-v2:ddb-selected-game-mode", mode); } catch { /* storage blocked: the mode lasts this visit */ }
+    try { saveStorage.setItem("dojo-deckbuilder-v2:ddb-selected-game-mode", mode); } catch { /* storage blocked: the mode lasts this visit */ }
   }, [mode]);
   useEffect(() => {
     try {
-      if (match) window.localStorage.setItem("dojo-deckbuilder-v2:ddb-field-match", JSON.stringify(match));
-      else window.localStorage.removeItem("dojo-deckbuilder-v2:ddb-field-match");
+      if (match) saveStorage.setItem("dojo-deckbuilder-v2:ddb-field-match", JSON.stringify(match));
+      else saveStorage.removeItem("dojo-deckbuilder-v2:ddb-field-match");
     } catch {
-      try { window.localStorage.removeItem("dojo-deckbuilder-v2:ddb-field-match"); } catch { /* storage blocked: the match is not saved */ }
+      try { saveStorage.removeItem("dojo-deckbuilder-v2:ddb-field-match"); } catch { /* storage blocked: the match is not saved */ }
     }
   }, [match]);
   useEffect(() => {
-    try { window.localStorage.setItem(BINDER_STORAGE_KEY, JSON.stringify([...savedCardIds])); } catch { /* storage blocked: the binder lasts this visit */ }
+    try { saveStorage.setItem(BINDER_STORAGE_KEY, JSON.stringify([...savedCardIds])); } catch { /* storage blocked: the binder lasts this visit */ }
   }, [savedCardIds]);
   useEffect(() => {
     const controller = new AbortController();

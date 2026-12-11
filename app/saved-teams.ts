@@ -1,6 +1,7 @@
 // Saved fighter teams for the team formats (Tag Team, Boss Blitz), remembered on this device.
 // Pure list helpers plus guarded storage; a team is always three distinct Character ids.
 
+import { saveStorage } from "./save-store.ts";
 export type SavedTeam = { id: string; name: string; fighters: string[] };
 
 export const SAVED_TEAMS_KEY = "dojo-deckbuilder-v2:ddb-saved-teams";
@@ -30,9 +31,9 @@ export function removeSavedTeam(list: SavedTeam[], id: string): SavedTeam[] {
 }
 
 export function loadSavedTeams(): SavedTeam[] {
-  try { return sanitizeSavedTeams(JSON.parse(window.localStorage.getItem(SAVED_TEAMS_KEY) ?? "[]")); } catch { return []; }
+  try { return sanitizeSavedTeams(JSON.parse(saveStorage.getItem(SAVED_TEAMS_KEY) ?? "[]")); } catch { return []; }
 }
 
 export function storeSavedTeams(list: SavedTeam[]) {
-  try { window.localStorage.setItem(SAVED_TEAMS_KEY, JSON.stringify(list)); } catch { /* storage blocked: teams last for this visit */ }
+  try { saveStorage.setItem(SAVED_TEAMS_KEY, JSON.stringify(list)); } catch { /* storage blocked: teams last for this visit */ }
 }

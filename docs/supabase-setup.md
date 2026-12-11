@@ -1,0 +1,267 @@
+# Sign-in and cloud saves: Supabase setup
+
+This turns on "Keep my progress everywhere" in **Field Agent menu, Your saves**: sign in with Google, Discord or an
+e-mail link, and the save follows the player to every device. It is free (Supabase free plan, Google and Discord
+sign-in at no cost) and takes about 45 minutes, once. **Nothing breaks before you do it:** without the two settings in
+step 8 the sign-in never appears, the site makes no request to any service, and saves stay on the device exactly as
+today.
+
+Background and design: `docs/platform-plan.md` (section 2). Code: `app/cloud-config.ts` (reads the settings),
+`app/cloud-supabase.ts` (the service, about 200 lines, no SDK), `app/cloud-sync.ts` (the merge rules, unit-tested),
+`app/cloud-runtime.ts` (when to sync), `app/cloud-account.tsx` (the panel).
+
+## What is stored, and what protects it
+
+| | |
+|---|---|
+| Stored in the cloud | One row per player: the sign-in id (a random UUID), the save (the same records as a save file, minus device-only ones and heavy replays), a revision number, and two timestamps. No e-mail, name, avatar or profile data is copied into our table. |
+| Stored by Supabase Auth | The sign-in account itself (e-mail address and the provider's id). That is Supabase's `auth.users`, which our site never reads back except as "Signed in as" on the player's own device. |
+| Stored on the device | The session tokens, in the storage adapter under a private record (`cloud-session-v1`). They are never put in a save file, the device mirror or the cloud, and signing out revokes the session and deletes them. |
+| Sent before sign-in | Nothing. No analytics, no anonymous sessions, no request at all. |
+| Who can read a save | Only its owner. Row-level security is on and forced; there is no policy for signed-out visitors, so the public key alone reads nothing. |
+| What the database checks on every write | It is the owner's row; the save is a Paper-Fu save (format, version, only known fields, at most 200 records, record names in the site's pattern, every record text); at most 1 MB; at most one write every 5 seconds; the revision moves forward by exactly one (two devices cannot silently overwrite each other); `created_at`, `updated_at` and the owner are set by the database, not the browser. |
+| Delete | "Delete my account and cloud save" calls `delete_my_account()`, which deletes only the caller's row and sign-in account. |
+| Keys | The site uses only the project URL and the publishable (anon) key, which are public by design. The secret / `service_role` key is never used by the site and must never be put in the repository, the site, a chat or an issue. The site refuses to start sign-in if it is given a secret key by mistake. |
+| Browser policy | Every page carries a Content-Security-Policy: scripts only from the site, network connections only to the site and the one Supabase project host. |
+| Sign-in flow | OAuth 2.0 with PKCE. A random verifier stays in the browser; a sign-in code returned to the site is useless without it, and the site only exchanges a code it asked for in the last 15 minutes. Return addresses are pinned in Supabase to the Pages site. |
+
+## Steps
+
+### 1. Create the project
+
+1. Go to <https://supabase.com>, sign up (use a project e-mail, and turn on two-factor authentication for the
+   account: **Account, Security**).
+2. **New project**: name `paper-fu`, a strong database password (save it in your password manager; the site never
+   needs it), the region nearest your players. Free plan.
+
+### 2. Create the table and its protections
+
+**SQL Editor, New query**, paste everything below, **Run**. It is safe to run again later.
+
+```sql
+-- Paper-Fu cloud saves (docs/supabase-setup.md). One row per signed-in player.
+create table if not exists public.player_saves (
+  user_id    uuid primary key references auth.users (id) on delete cascade,
+  save       jsonb not null,
+  revision   bigint not null default 1 check (revision >= 1),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- Shape and size, as a constraint as well as in the trigger below (defence in depth).
+alter table public.player_saves drop constraint if exists player_saves_save_shape;
+alter table public.player_saves add constraint player_saves_save_shape check (
+  jsonb_typeof(save) = 'object'
+  and save ->> 'format' = 'paper-fu-profile'
+  and save -> 'version' = '1'::jsonb
+  and jsonb_typeof(save -> 'keys') = 'object'
+  and octet_length(save::text) <= 1000000
+);
+
+-- Deny by default. Supabase grants new tables to the API roles automatically, so take everything back first and give
+-- signed-in players only what the game needs. Signed-out visitors (anon) get nothing.
+alter table public.player_saves enable row level security;
+alter table public.player_saves force row level security;
+revoke all on table public.player_saves from public, anon, authenticated;
+grant select, insert, delete on table public.player_saves to authenticated;
+grant update (save, revision) on table public.player_saves to authenticated;
+
+-- Each player reads and writes only their own row.
+drop policy if exists "players read their own save" on public.player_saves;
+drop policy if exists "players create their own save" on public.player_saves;
+drop policy if exists "players update their own save" on public.player_saves;
+drop policy if exists "players delete their own save" on public.player_saves;
+create policy "players read their own save" on public.player_saves
+  for select to authenticated using ((select auth.uid()) = user_id);
+create policy "players create their own save" on public.player_saves
+  for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "players update their own save" on public.player_saves
+  for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+create policy "players delete their own save" on public.player_saves
+  for delete to authenticated using ((select auth.uid()) = user_id);
+
+-- Every write is checked by the database: owner, shape, size, rate, revision. The error names are what the site reads.
+create or replace function public.check_player_save() returns trigger
+language plpgsql security invoker set search_path = '' as $$
+declare
+  me uuid := (select auth.uid());
+begin
+  if me is null or new.user_id is distinct from me then
+    raise exception 'paper_fu_save_not_yours' using errcode = '42501';
+  end if;
+  if octet_length(new.save::text) > 1000000 then
+    raise exception 'paper_fu_save_too_large' using errcode = '22023';
+  end if;
+  if jsonb_typeof(new.save) <> 'object'
+     or new.save ->> 'format' is distinct from 'paper-fu-profile'
+     or new.save -> 'version' is distinct from '1'::jsonb
+     or jsonb_typeof(new.save -> 'keys') is distinct from 'object'
+     or (new.save ? 'stamps' and jsonb_typeof(new.save -> 'stamps') <> 'object')
+     or exists (select 1 from jsonb_object_keys(new.save) as field where field not in ('format', 'version', 'savedAt', 'keys', 'stamps'))
+     or (select count(*) from jsonb_object_keys(new.save -> 'keys')) > 200
+     or exists (select 1 from jsonb_each(new.save -> 'keys') as rec where jsonb_typeof(rec.value) <> 'string' or rec.key !~ '^[a-z0-9][a-z0-9._-]{0,79}$')
+     or exists (select 1 from jsonb_each(coalesce(new.save -> 'stamps', '{}'::jsonb)) as stamp where jsonb_typeof(stamp.value) <> 'string')
+  then
+    raise exception 'paper_fu_save_invalid' using errcode = '22023';
+  end if;
+  if tg_op = 'INSERT' then
+    new.revision := 1;
+    new.created_at := now();
+  else
+    if old.updated_at > now() - interval '5 seconds' then
+      raise exception 'paper_fu_save_rate_limited' using errcode = 'P0001';
+    end if;
+    if new.revision is distinct from old.revision + 1 then
+      raise exception 'paper_fu_save_conflict' using errcode = 'P0001';
+    end if;
+    new.user_id := old.user_id;
+    new.created_at := old.created_at;
+  end if;
+  new.updated_at := now();
+  return new;
+end $$;
+revoke all on function public.check_player_save() from public, anon, authenticated;
+
+drop trigger if exists player_saves_check on public.player_saves;
+create trigger player_saves_check before insert or update on public.player_saves
+  for each row execute function public.check_player_save();
+
+-- "Delete my account and cloud save": only ever the caller's own row and sign-in.
+create or replace function public.delete_my_account() returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  me uuid := (select auth.uid());
+begin
+  if me is null then
+    raise exception 'not signed in' using errcode = '42501';
+  end if;
+  delete from public.player_saves where user_id = me;
+  delete from auth.users where id = me;
+end $$;
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;
+```
+
+Then **Database, Advisors, Security Advisor, Rerun**: it should list no warning for `player_saves` or the two
+functions.
+
+### 3. Lock down the API surface
+
+1. **Project Settings, Data API**: *Exposed schemas* only `public`. Leave *Extra search path* as is.
+2. **Database, Extensions**: if `pg_graphql` is on and you do not use GraphQL, turn it off (one less way in; row-level
+   security would still apply).
+3. **Project Settings, API Keys**: use the **publishable** key (`sb_publishable_...`), or the legacy **anon** key if
+   that is all the page shows. Never copy the **secret** (`sb_secret_...`) or legacy **service_role** key anywhere.
+
+### 4. E-mail sign-in links
+
+1. **Authentication, Sign In / Providers, Email**: on. *Confirm email*: on. *Secure email change*: on.
+2. **Authentication, Emails, Templates, Magic Link**: the default template is fine (it uses `{{ .ConfirmationURL }}`).
+3. Before many players: the built-in mailer sends only a few e-mails an hour. Connect a free sender (for example
+   Resend's free tier) under **Authentication, Emails, SMTP Settings** when you need more.
+
+The link must be opened in the same browser that asked for it (that is where the PKCE verifier waits). The panel says
+so.
+
+### 5. Google
+
+1. <https://console.cloud.google.com>: create a project `Paper-Fu`.
+2. **APIs and Services, OAuth consent screen** (Google Auth Platform): *External*; app name `Paper-Fu`; your support
+   e-mail; app domain and privacy-policy link when you have them; scopes: only `openid`, `email`, `profile` (the
+   defaults). Publish the app when you are ready for everyone (until then only listed test users can sign in).
+3. **Credentials, Create credentials, OAuth client ID, Web application**, name `Paper-Fu Supabase`.
+   - *Authorised JavaScript origins*: `https://nullableninja.github.io`
+   - *Authorised redirect URIs*: the **Callback URL** shown on Supabase's Google provider page
+     (`https://<project-ref>.supabase.co/auth/v1/callback`).
+4. Copy the **Client ID** and **Client secret** into **Supabase, Authentication, Sign In / Providers, Google**, save.
+   The secret stays in Supabase, never in the repository.
+
+### 6. Discord
+
+1. <https://discord.com/developers/applications>, **New Application**, name `Paper-Fu`.
+2. **OAuth2**: *Redirects*, **Add Redirect**: the **Callback URL** shown on Supabase's Discord provider page
+   (`https://<project-ref>.supabase.co/auth/v1/callback`). Save.
+3. Copy the **Client ID**, press **Reset Secret** and copy the **Client Secret** (shown once).
+4. **Supabase, Authentication, Sign In / Providers, Discord**: on, paste both, save. Supabase asks Discord only for
+   `identify` and `email`.
+
+### 7. Pin the return addresses
+
+**Authentication, URL Configuration**:
+
+- *Site URL*: `https://nullableninja.github.io/dojo-deckbuilder-v2/`
+- *Redirect URLs*: exactly `https://nullableninja.github.io/dojo-deckbuilder-v2/` (no wildcards). For testing a
+  local build you may add `http://localhost:4173/dojo-deckbuilder-v2/` and remove it again afterwards.
+- Later, the Android app (Capacitor) adds its own address here, for example `com.nullableninja.dojo://auth-callback`,
+  and the build sets `VITE_SUPABASE_REDIRECT_URL` to it.
+
+Supabase refuses to return a sign-in to any address that is not on this list.
+
+### 8. Give the site the two public values
+
+**Project Settings, API Keys** (and **Data API** for the URL): copy the **Project URL** and the **publishable**
+key. In GitHub: the repository, **Settings, Secrets and variables, Actions, Variables** tab (variables, not secrets:
+these values are public and end up in the page), **New repository variable**:
+
+| Name | Value |
+|---|---|
+| `VITE_SUPABASE_URL` | `https://<project-ref>.supabase.co` |
+| `VITE_SUPABASE_ANON_KEY` | the publishable (or anon) key |
+| `VITE_SUPABASE_REDIRECT_URL` | optional; leave it out for the website |
+
+The deploy workflow passes them to the build. The next deploy shows "Keep my progress everywhere" in Your saves, and
+the page's Content-Security-Policy allows exactly that project host.
+
+### 9. Check it
+
+1. Open the site, sign in with Google, play a match, open Your saves: "Last synced" shows a time.
+2. Open the site in another browser, sign in with the same account: the career arrives (the page reloads once after
+   the first sync).
+3. **Table Editor, player_saves**: one row per account, holding only the id, the save, the revision and two times.
+4. Without signing in, run this from any terminal (it must print `[]`):
+   `curl 'https://<project-ref>.supabase.co/rest/v1/player_saves?select=user_id' -H 'apikey: <publishable key>'`
+5. Your saves, **Delete my account and cloud save**: the row and the account disappear from the dashboard.
+
+## Security checklist (dashboard)
+
+- [ ] Two-factor authentication on the Supabase, GitHub, Google Cloud and Discord developer accounts.
+- [ ] Row-level security **enabled and forced** on `player_saves`; Security Advisor shows no warnings.
+- [ ] `anon` has no privileges on `player_saves` (step 2 revokes them); `delete_my_account` not executable by `anon`.
+- [ ] Exposed schemas: only `public`; `pg_graphql` off if unused.
+- [ ] Email provider: *Confirm email* on, *Secure email change* on.
+- [ ] Redirect URLs: only the Pages address (plus localhost while testing, removed afterwards). No wildcards.
+- [ ] **Authentication, Rate Limits**: keep the defaults or lower them (e-mails sent per hour, sign-ups and sign-ins
+      per 5 minutes per IP, token refreshes, OTP verifications). The database adds its own limit: one save write per
+      player every 5 seconds.
+- [ ] **Authentication, Sessions**: refresh-token rotation on (default) with reuse detection; access tokens expire
+      after one hour (default 3600 seconds).
+- [ ] Google OAuth client: only the Supabase callback as redirect URI; consent screen scopes only openid, email,
+      profile.
+- [ ] Discord application: only the Supabase callback as redirect; the bot is not needed and stays off.
+- [ ] Only the publishable / anon key is in GitHub variables. The secret / service_role key is nowhere outside the
+      Supabase dashboard.
+- [ ] A free project pauses after about a week with no activity; any visit to the dashboard wakes it. Saves stay on
+      each device meanwhile, and sync resumes.
+
+## Key rotation
+
+Do this on a schedule (for example twice a year) and immediately if a key might have leaked.
+
+- **Publishable key**: **Project Settings, API Keys**, create a new publishable key; update `VITE_SUPABASE_ANON_KEY`
+  in GitHub; redeploy (re-run the workflow); once the new deploy is live, delete the old key. Players stay signed in.
+- **Secret key** (never used by the site): if one ever leaks, revoke it at once on the same page and create a new one.
+- **Legacy JWT keys** (older projects): **Project Settings, JWT Keys**, move to the new signing keys and the
+  publishable key, then follow the publishable-key steps. Rotating the legacy JWT secret signs everyone out.
+- **Google / Discord client secrets**: create a new secret in the Google Cloud console (Credentials, the client, Add
+  secret) or Discord (OAuth2, Reset Secret), paste it into the Supabase provider, then delete the old one.
+- **Database password**: **Project Settings, Database, Reset database password** (the site never uses it).
+
+## Limits worth knowing
+
+- Merging keeps the larger of every counter and the union of cards, so spending a Booster Ticket on one phone while
+  another phone is offline can give the ticket back after the next sync. Nothing earned is ever lost.
+- Settings and mode progress use "the copy changed most recently wins", per record. Two devices playing the same mode
+  at the same time keep the later one's run; the career (Merit, cards, wins) keeps both.
+- Replays and postcards stay in the save file and on the device; they are not uploaded, which keeps the cloud copy
+  small (the cap is 1 MB).
+- Matches in progress, the mat layout and sign-in tokens never leave the device.

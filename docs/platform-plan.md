@@ -162,6 +162,10 @@ keeps its own pure reducer; only the read/write lines change).
 
 ### 2.3 Database (paste into Supabase, SQL Editor, once)
 
+> **Superseded by `docs/supabase-setup.md`** (built Dec 11 with the owner's security update: Google, e-mail link and
+> Discord; only the user id, the save and timestamps stored; database-side checks on owner, shape, size, write rate
+> and revision; `delete_my_account()`; a Content-Security-Policy). The sketch below is kept for the record.
+
 ```sql
 -- One cloud save per signed-in player.
 create table public.player_saves (
@@ -343,6 +347,10 @@ touched; the gate wraps routes from the outside.
 ---
 
 ## 7. Build order (each step: tests, build, both themes, three phone sizes, then a commit)
+
+Status (Dec 11): steps 2, 3 and 4 are built, with the pre-Dec-3 rescue and the protection request from step 1
+(modules `app/save-*.ts`, `app/cloud-*.ts`, `app/install-app.ts`, `scripts/app-shell.mjs`). Still open from step 1:
+"Leave the mat" keeping the match behind a confirm sheet (with the UX review fixes, step 6).
 
 1. **Save rescue**: pre-Dec-3 rescue card; "Leave the mat" keeps the match with a confirm sheet; `persist()` and
    the protection line in Settings; the storage-name manifest test.

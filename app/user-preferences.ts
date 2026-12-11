@@ -1,4 +1,5 @@
 import { AVATAR_OPTIONS } from "./avatar-catalog";
+import { saveStorage } from "./save-store.ts";
 
 export type AccentKey = "ember" | "crimson" | "hot-pink" | "cobalt" | "brass" | "plum" | "guard";
 export type Theme = "light" | "dark";
@@ -43,7 +44,7 @@ export const readInitialTheme = (): Theme => {
   if (typeof window === "undefined") return "light";
   // Blocked site storage throws on access; fall back to the system theme instead of a blank page.
   let saved: string | null = null;
-  try { saved = window.localStorage.getItem(THEME_STORAGE_KEY); } catch { /* storage blocked: use the system theme */ }
+  try { saved = saveStorage.getItem(THEME_STORAGE_KEY); } catch { /* storage blocked: use the system theme */ }
   if (saved === "light" || saved === "dark") return saved;
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 };
@@ -52,8 +53,8 @@ export const applyThemeToDocument = (theme: Theme) => {
   if (typeof document === "undefined") return;
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
-  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (themeColor) themeColor.content = THEME_COLORS[theme];
+  // Both per-scheme tags follow the theme the player picked (index.html sets them the same way before first paint).
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => { meta.content = THEME_COLORS[theme]; });
 };
 
 export const ACCENT_OPTIONS: Array<{ id: AccentKey; label: string; shortLabel: string; description: string }> = [
@@ -93,7 +94,7 @@ const recordStrings = (value: unknown) => typeof value === "object" && value !==
 const readJson = (key: string): Record<string, unknown> => {
   if (typeof window === "undefined") return {};
   try {
-    const parsed: unknown = JSON.parse(window.localStorage.getItem(key) ?? "{}");
+    const parsed: unknown = JSON.parse(saveStorage.getItem(key) ?? "{}");
     return typeof parsed === "object" && parsed !== null ? parsed as Record<string, unknown> : {};
   } catch {
     return {};
@@ -125,7 +126,7 @@ export const readUserPreferences = (): UserPreferences => {
 
 export const writeUserPreferences = (preferences: UserPreferences) => {
   if (typeof window === "undefined") return;
-  try { window.localStorage.setItem(USER_PREFERENCES_STORAGE_KEY, JSON.stringify(preferences)); } catch { /* storage blocked or full: preferences last this visit */ }
+  try { saveStorage.setItem(USER_PREFERENCES_STORAGE_KEY, JSON.stringify(preferences)); } catch { /* storage blocked or full: preferences last this visit */ }
 };
 
 export const updateUserPreferences = (update: Partial<Omit<UserPreferences, "lab">> & { lab?: Partial<LabProfile> }) => {

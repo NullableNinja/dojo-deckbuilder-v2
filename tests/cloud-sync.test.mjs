@@ -1,0 +1,267 @@
+// Cloud sync (app/cloud-sync.ts) against a fake backend that behaves like the database: one row, a revision that must
+// move forward by one, and the shape checks. Also the build settings (app/cloud-config.ts) and the Supabase client's
+// sign-in and storage rules (app/cloud-supabase.ts) with a fake network.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { crc32, economy, parseStoredRecord } from "../app/career.ts";
+import { CLOUD_SAVE_LIMIT, cloudSaveOf, isCloudSave, mergeSaves, syncOnce } from "../app/cloud-sync.ts";
+import { readCloudConfig } from "../app/cloud-config.ts";
+import { createSupabaseCloud } from "../app/cloud-supabase.ts";
+import { exportableRecords, saveKey } from "../app/save-store.ts";
+
+const careerState = ({ merit = 0, wins = 0, opened = [], profileId = "p1", tickets = 0 } = {}) => {
+  const base = economy.newCareer({ profileId, createdAt: "2026-12-01T00:00:00Z", rngSeed: 5 });
+  return { ...base, merit, opened: [...new Set([...base.opened, ...opened])], wallet: { ...base.wallet, "booster-ticket": tickets }, stats: { wins, losses: 0, byMode: {} } };
+};
+const careerRecord = (state) => JSON.stringify({ checksum: crc32(JSON.stringify(state)), data: state });
+
+/** A device: its records and change times, written the way app/cloud-runtime.ts writes them. */
+function device(records = {}, stamps = {}) {
+  const state = { records: { ...records }, stamps: { ...stamps } };
+  return { state, read: () => ({ records: { ...state.records }, stamps: { ...state.stamps } }), apply(changes, merged) { Object.assign(state.records, changes); for (const name of Object.keys(changes)) if (merged[name]) state.stamps[name] = merged[name]; } };
+}
+
+/** The database, as far as sync can tell: one row, revision checks, size and shape checks. */
+function fakeBackend({ failNext = [] } = {}) {
+  const db = { row: null, writes: 0 };
+  return {
+    db,
+    async load() { return db.row && structuredClone(db.row); },
+    async store(save, expected) {
+      const failure = failNext.shift();
+      if (failure) return { ok: false, reason: failure };
+      if (!isCloudSave(save)) return { ok: false, reason: "refused" };
+      if (JSON.stringify(save).length > CLOUD_SAVE_LIMIT) return { ok: false, reason: "too-large" };
+      if ((db.row?.revision ?? 0) !== expected) return { ok: false, reason: "conflict" };
+      db.writes += 1;
+      db.row = { save: structuredClone(save), revision: expected + 1, updatedAt: new Date().toISOString() };
+      return { ok: true, row: structuredClone(db.row) };
+    },
+  };
+}
+const careerOf = (records) => parseStoredRecord(records["paper-fu-career-v1"]);
+
+test("the first sign-in uploads this device's progress and leaves device-only records and secrets at home", async () => {
+  const backend = fakeBackend();
+  const phone = device({ "paper-fu-career-v1": careerRecord(careerState({ merit: 900, wins: 3 })), "paper-fu-kata-v1": "{}", "ddb-engine-duel": "{\"match\":1}", "paper-fu-replays-v1": "[1]", "cloud-session-v1": "token", "paper-fu-mat-layout": "table" });
+  const result = await syncOnce(backend, phone);
+  assert.equal(result.status, "synced");
+  assert.deepEqual(Object.keys(backend.db.row.save.keys).sort(), ["paper-fu-career-v1", "paper-fu-kata-v1"]);
+});
+
+test("a second device signing in keeps both devices' wins, cards and Merit", async () => {
+  const backend = fakeBackend();
+  const phone = device({ "paper-fu-career-v1": careerRecord(careerState({ merit: 900, wins: 3, opened: ["DDB-ATK-CORE-001"] })) });
+  const laptop = device({ "paper-fu-career-v1": careerRecord(careerState({ merit: 400, wins: 5, opened: ["DDB-ATK-CORE-002"], profileId: "p2" })) });
+  await syncOnce(backend, phone);
+  await syncOnce(backend, laptop);
+  await syncOnce(backend, phone);
+  for (const records of [phone.state.records, laptop.state.records, backend.db.row.save.keys]) {
+    const career = careerOf(records);
+    assert.equal(career.merit, 900);
+    assert.equal(career.stats.wins, 5);
+    assert.ok(career.opened.includes("DDB-ATK-CORE-001") && career.opened.includes("DDB-ATK-CORE-002"));
+    assert.equal(career.profileId, "p1", "every device ends up with the cloud's career id");
+  }
+});
+
+test("syncing again changes nothing and uploads nothing (no wallet counted twice)", async () => {
+  const backend = fakeBackend();
+  const phone = device({ "paper-fu-career-v1": careerRecord(careerState({ tickets: 2 })) });
+  const laptop = device({ "paper-fu-career-v1": careerRecord(careerState({ tickets: 1, profileId: "p2" })) });
+  await syncOnce(backend, phone);
+  await syncOnce(backend, laptop);
+  const tickets = careerOf(laptop.state.records).wallet["booster-ticket"];
+  assert.equal(tickets, 3, "two different careers joining add their wallets once");
+  const writes = backend.db.writes;
+  for (let round = 0; round < 3; round += 1) { await syncOnce(backend, laptop); await syncOnce(backend, phone); }
+  assert.equal(careerOf(laptop.state.records).wallet["booster-ticket"], tickets);
+  assert.equal(careerOf(phone.state.records).wallet["booster-ticket"], tickets);
+  assert.equal(backend.db.writes, writes, "catching up downloads; nothing new is uploaded");
+  assert.equal((await syncOnce(backend, phone)).status, "up-to-date");
+});
+
+test("settings and mode progress: the copy changed most recently wins, record by record", async () => {
+  const backend = fakeBackend();
+  const phone = device({ "paper-fu-theme": "dark", "paper-fu-kata-v1": "phone kata" }, { "paper-fu-theme": "2026-12-10T10:00:00Z", "paper-fu-kata-v1": "2026-12-01T00:00:00Z" });
+  const laptop = device({ "paper-fu-theme": "light", "paper-fu-kata-v1": "laptop kata" }, { "paper-fu-theme": "2026-12-09T10:00:00Z", "paper-fu-kata-v1": "2026-12-05T00:00:00Z" });
+  await syncOnce(backend, phone);
+  await syncOnce(backend, laptop);
+  assert.equal(laptop.state.records["paper-fu-theme"], "dark", "the phone's newer theme wins");
+  assert.equal(laptop.state.records["paper-fu-kata-v1"], "laptop kata", "the laptop's newer Kata progress wins");
+  assert.equal(backend.db.row.save.keys["paper-fu-kata-v1"], "laptop kata");
+  assert.equal(backend.db.row.save.stamps["paper-fu-theme"], "2026-12-10T10:00:00Z");
+});
+
+test("a record only one side has is kept: a sync never removes anything", () => {
+  const local = cloudSaveOf({ "paper-fu-cases-v1": "cases" }, {});
+  const remote = cloudSaveOf({ "paper-fu-daily-v1": "daily" }, {});
+  assert.deepEqual(Object.keys(mergeSaves(local, remote).keys).sort(), ["paper-fu-cases-v1", "paper-fu-daily-v1"]);
+});
+
+test("another device writing in between is a conflict: download, merge and try again", async () => {
+  const backend = fakeBackend();
+  const laptop = device({ "paper-fu-career-v1": careerRecord(careerState({ merit: 300, wins: 2 })) });
+  await syncOnce(backend, laptop);
+  const phone = device({ "paper-fu-career-v1": careerRecord(careerState({ merit: 800, wins: 1 })) });
+  const realLoad = backend.load;
+  let raced = false;
+  backend.load = async () => {
+    const row = await realLoad();
+    if (!raced) { raced = true; await syncOnce({ ...backend, load: realLoad }, device({ "paper-fu-career-v1": careerRecord(careerState({ merit: 300, wins: 9 })) })); }
+    return row;
+  };
+  const result = await syncOnce(backend, phone);
+  assert.equal(result.status, "synced");
+  const career = careerOf(backend.db.row.save.keys);
+  assert.equal(career.merit, 800);
+  assert.equal(career.stats.wins, 9, "the racing device's wins survive");
+});
+
+test("service refusals are reported, not retried in a loop; offline keeps the device as it is", async () => {
+  const records = { "paper-fu-theme": "dark" };
+  assert.equal((await syncOnce(fakeBackend({ failNext: ["rate-limited"] }), device(records))).status, "rate-limited");
+  assert.equal((await syncOnce(fakeBackend({ failNext: ["conflict", "conflict", "conflict"] }), device(records))).status, "conflict");
+  const offline = { load: async () => { throw new Error("network"); }, store: async () => assert.fail("no upload while offline") };
+  const phone = device(records);
+  assert.equal((await syncOnce(offline, phone)).status, "offline");
+  assert.deepEqual(phone.state.records, records);
+});
+
+test("a save over the cloud limit is not sent", async () => {
+  const backend = fakeBackend();
+  const result = await syncOnce(backend, device({ "paper-fu-living-dojo-v1": "x".repeat(CLOUD_SAVE_LIMIT) }));
+  assert.equal(result.status, "too-large");
+  assert.equal(backend.db.row, null);
+});
+
+test("a cloud row that is not a Paper-Fu save is ignored, never written to the device", async () => {
+  const backend = fakeBackend();
+  backend.db.row = { save: { format: "other", keys: { "paper-fu-theme": "evil" } }, revision: 1, updatedAt: "" };
+  const phone = device({ "paper-fu-theme": "dark" });
+  await syncOnce(backend, phone);
+  assert.equal(phone.state.records["paper-fu-theme"], "dark");
+  for (const junk of [null, [], { format: "paper-fu-profile", version: 1, savedAt: "x", keys: { a: 1 } }, { format: "paper-fu-profile", version: 2, savedAt: "x", keys: {} }, { format: "paper-fu-profile", version: 1, savedAt: "x", keys: {}, stamps: [] }]) assert.ok(!isCloudSave(junk));
+});
+
+// ---------- Build settings ----------
+
+test("sign-in stays off without settings, and refuses anything unsafe", () => {
+  const anon = "sb_publishable_abcdefghijklmnopqrstuvwxyz";
+  assert.equal(readCloudConfig({}), null);
+  assert.equal(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co" }), null, "no key");
+  assert.equal(readCloudConfig({ VITE_SUPABASE_URL: "http://abc.supabase.co", VITE_SUPABASE_ANON_KEY: anon }), null, "not https");
+  assert.equal(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co", VITE_SUPABASE_ANON_KEY: "sb_secret_abcdefghijklmnopqrstuvwxyz" }), null, "a secret key");
+  const serviceRole = `x.${btoa(JSON.stringify({ role: "service_role" })).replace(/=+$/, "")}.signature-part`;
+  assert.equal(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co", VITE_SUPABASE_ANON_KEY: serviceRole }), null, "a service_role JWT");
+  assert.deepEqual(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co/", VITE_SUPABASE_ANON_KEY: anon }), { url: "https://abc.supabase.co", anonKey: anon, host: "abc.supabase.co", redirectUrl: null });
+});
+
+// ---------- The Supabase client, with a fake network ----------
+
+const CONFIG = { url: "https://abc.supabase.co", anonKey: "sb_publishable_abcdefghijklmnopqrstuvwxyz", host: "abc.supabase.co", redirectUrl: "https://example.test/game/" };
+const USER = "1b4e28ba-2fa1-11d2-883f-0016d3cca427";
+function client(routes = {}) {
+  const storage = new Map();
+  const calls = [];
+  let now = 1_000_000;
+  const deps = {
+    storage: { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value), removeItem: (key) => storage.delete(key) },
+    crypto: globalThis.crypto,
+    navigate: (url) => calls.push({ navigate: url }),
+    now: () => now,
+    fetch: async (url, init) => {
+      calls.push({ url, init });
+      const route = Object.keys(routes).find((path) => url.includes(path));
+      const answer = route ? routes[route](url, init) : { status: 404, body: {} };
+      return new Response(JSON.stringify(answer.body), { status: answer.status });
+    },
+  };
+  return { cloud: createSupabaseCloud(CONFIG, deps), storage, calls, advance: (ms) => { now += ms; } };
+}
+const tokenAnswer = { status: 200, body: { access_token: "access", refresh_token: "refresh", expires_in: 3600, user: { id: USER, email: "player@example.test", app_metadata: { provider: "google" } } } };
+
+test("sign-in uses PKCE: only the SHA-256 of a random verifier leaves the device, and the return address is pinned", async () => {
+  const { cloud, storage, calls } = client();
+  await cloud.signInWith("google", "#save");
+  const target = new URL(calls[0].navigate);
+  assert.equal(target.origin + target.pathname, "https://abc.supabase.co/auth/v1/authorize");
+  assert.equal(target.searchParams.get("provider"), "google");
+  assert.equal(target.searchParams.get("redirect_to"), "https://example.test/game/");
+  assert.equal(target.searchParams.get("code_challenge_method"), "s256");
+  const { verifier } = JSON.parse(storage.get(saveKey("cloud-pkce-v1")));
+  assert.ok(verifier.length >= 43, "a long random verifier");
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
+  assert.equal(target.searchParams.get("code_challenge"), Buffer.from(digest).toString("base64url"));
+  assert.ok(!calls[0].navigate.includes(verifier));
+});
+
+test("a returned code is exchanged only with this device's fresh verifier; the address is cleaned up", async () => {
+  const exchanges = [];
+  const { cloud, storage, advance } = client({ "/auth/v1/token?grant_type=pkce": (_url, init) => { exchanges.push(JSON.parse(init.body)); return tokenAnswer; } });
+  const stray = await cloud.completeSignIn("https://example.test/game/?code=abc#home");
+  assert.equal(stray.session, null, "a code this device never asked for is refused");
+  assert.equal(exchanges.length, 0);
+
+  await cloud.signInWith("discord", "#save");
+  advance(16 * 60_000);
+  assert.equal((await cloud.completeSignIn("https://example.test/game/?code=abc")).session, null, "an expired request is refused");
+
+  await cloud.signInWith("discord", "#save");
+  const { verifier } = JSON.parse(storage.get(saveKey("cloud-pkce-v1")));
+  const done = await cloud.completeSignIn("https://example.test/game/?code=abc");
+  assert.deepEqual(exchanges, [{ auth_code: "abc", code_verifier: verifier }]);
+  assert.equal(done.next, "https://example.test/game/#save", "the code leaves the address; the page the player started from returns");
+  assert.equal(done.session.userId, USER);
+  assert.equal(storage.has(saveKey("cloud-pkce-v1")), false, "the verifier is used once");
+  const kept = JSON.parse(storage.get(saveKey("cloud-session-v1")));
+  assert.deepEqual(Object.keys(kept).sort(), ["accessToken", "email", "expiresAt", "provider", "refreshToken", "userId"]);
+});
+
+test("signing out revokes the session and removes every token from the device", async () => {
+  const { cloud, storage, calls } = client({ "/auth/v1/token": () => tokenAnswer, "/auth/v1/logout": () => ({ status: 204, body: {} }) });
+  await cloud.signInWith("google", "#save");
+  await cloud.completeSignIn("https://example.test/game/?code=abc");
+  await cloud.signOut();
+  assert.equal(storage.has(saveKey("cloud-session-v1")), false);
+  assert.ok(calls.some((call) => call.url?.endsWith("/auth/v1/logout?scope=local") && call.init.headers.Authorization === "Bearer access"));
+});
+
+test("the sign-in tokens are never part of a save file or the device mirror", () => {
+  const records = { [saveKey("cloud-session-v1")]: "{\"accessToken\":\"x\"}", [saveKey("cloud-pkce-v1")]: "{}", [saveKey("paper-fu-theme")]: "dark" };
+  const storage = { get length() { return Object.keys(records).length; }, key: (index) => Object.keys(records)[index], getItem: (key) => records[key] ?? null };
+  assert.deepEqual(Object.keys(exportableRecords(storage)), ["paper-fu-theme"]);
+});
+
+test("the client reads and writes only the signed-in player's row and maps the database's refusals", async () => {
+  const writes = [];
+  let answer = { status: 200, body: [{ save: cloudSaveOf({}, {}), revision: 4, updated_at: "now" }] };
+  const { cloud } = client({ "/auth/v1/token": () => tokenAnswer, "/rest/v1/player_saves": (url, init) => { writes.push({ url, method: init.method, body: init.body && JSON.parse(init.body) }); return answer; } });
+  await cloud.signInWith("google", "#save");
+  await cloud.completeSignIn("https://example.test/game/?code=abc");
+  const row = await cloud.backend.load();
+  assert.equal(row.revision, 4);
+  assert.ok(writes[0].url.includes(`user_id=eq.${USER}`));
+  const save = cloudSaveOf({ "paper-fu-theme": "dark" }, {});
+  assert.equal((await cloud.backend.store(save, 4)).ok, true);
+  assert.equal(writes[1].method, "PATCH");
+  assert.ok(writes[1].url.includes("revision=eq.4"));
+  assert.deepEqual(writes[1].body, { save, revision: 5 });
+  answer = { status: 200, body: [] };
+  assert.deepEqual(await cloud.backend.store(save, 4), { ok: false, reason: "conflict" });
+  answer = { status: 400, body: { code: "P0001", message: "paper_fu_save_rate_limited" } };
+  assert.deepEqual(await cloud.backend.store(save, 4), { ok: false, reason: "rate-limited" });
+  answer = { status: 409, body: { message: "duplicate key value" } };
+  assert.deepEqual(await cloud.backend.store(save, 0), { ok: false, reason: "conflict" });
+  assert.equal(writes.at(-1).method, "POST");
+  assert.equal(writes.at(-1).body.user_id, USER);
+});
+
+test("a revoked session signs the player out instead of retrying", async () => {
+  const { cloud, storage, advance } = client({ "/auth/v1/token?grant_type=pkce": () => tokenAnswer, "/auth/v1/token?grant_type=refresh_token": () => ({ status: 400, body: { error: "invalid_grant" } }) });
+  await cloud.signInWith("google", "#save");
+  await cloud.completeSignIn("https://example.test/game/?code=abc");
+  advance(2 * 3600_000);
+  assert.equal(await cloud.session(), null);
+  assert.equal(storage.has(saveKey("cloud-session-v1")), false);
+});

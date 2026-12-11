@@ -3,13 +3,14 @@ import { ORIENTATION } from "./orientation.ts";
 import { queueLaunch } from "./launch-queue.ts";
 import { matchTable } from "./match-edition";
 import { navigate } from "./routing";
+import { saveStorage } from "./save-store.ts";
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-orientation-v1";
 export type OrientationStatus = { completed: boolean; won: boolean };
 
 export function orientationStatus(): OrientationStatus {
   try {
-    const saved = JSON.parse(window.localStorage.getItem(KEY) ?? "null") as Partial<OrientationStatus> | null;
+    const saved = JSON.parse(saveStorage.getItem(KEY) ?? "null") as Partial<OrientationStatus> | null;
     return { completed: Boolean(saved?.completed), won: Boolean(saved?.won) };
   } catch {
     return { completed: false, won: false };
@@ -18,7 +19,7 @@ export function orientationStatus(): OrientationStatus {
 
 export function completeOrientation(won: boolean) {
   const before = orientationStatus();
-  try { window.localStorage.setItem(KEY, JSON.stringify({ completed: true, won: before.won || won })); } catch { /* storage blocked */ }
+  try { saveStorage.setItem(KEY, JSON.stringify({ completed: true, won: before.won || won })); } catch { /* storage blocked */ }
 }
 
 export function launchOrientation() {
@@ -30,5 +31,5 @@ export function launchOrientation() {
 export function skipOrientation() {
   const before = orientationStatus();
   if (before.completed) return;
-  try { window.localStorage.setItem(KEY, JSON.stringify({ completed: true, won: false })); } catch { /* storage blocked */ }
+  try { saveStorage.setItem(KEY, JSON.stringify({ completed: true, won: false })); } catch { /* storage blocked */ }
 }

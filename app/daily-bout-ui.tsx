@@ -12,6 +12,7 @@ import { faceOff } from "./fighter-voices.ts";
 import { playFoley } from "./paper-foley";
 import type { EngineGame, SessionSetup } from "./engine-session.ts";
 import "./daily-bout.css";
+import { saveStorage } from "./save-store.ts";
 
 /** The Daily Bout result of a finished game, or null for any other match. */
 export function dailyResultOf(game: EngineGame, setup: SessionSetup, human = 0): DailyResult | null {
@@ -130,7 +131,7 @@ export default function DailyBoutPage() {
   const streak = streaks(record, today);
   const history = Array.from({ length: 14 }, (_, index) => today - 13 + index);
   let savedGame = false;
-  try { savedGame = Boolean(window.localStorage.getItem("dojo-deckbuilder-v2:ddb-engine-duel")); } catch { /* storage blocked */ }
+  try { savedGame = Boolean(saveStorage.getItem("dojo-deckbuilder-v2:ddb-engine-duel")); } catch { /* storage blocked */ }
   return <main className="page-shell shell daily-page" aria-labelledby="daily-title">
     <section className="daily-hero" aria-labelledby="daily-title">
       <header className="daily-hero-heading">

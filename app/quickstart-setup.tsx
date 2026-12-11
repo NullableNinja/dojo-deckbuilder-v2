@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { prefersReducedMotion, usePaperToast } from "./paper-toast-context";
 import "./quickstart-setup.css";
+import { visitStorage } from "./save-store.ts";
 
 // Setup is for tonight's game, so ticks last for this browser session only.
 const SETUP_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-quickstart-setup";
 
 function readTicks(count: number) {
   try {
-    const parsed = JSON.parse(window.sessionStorage.getItem(SETUP_STORAGE_KEY) ?? "[]");
+    const parsed = JSON.parse(visitStorage.getItem(SETUP_STORAGE_KEY) ?? "[]");
     return new Set<number>(Array.isArray(parsed) ? parsed.filter((value): value is number => Number.isInteger(value) && value >= 0 && value < count) : []);
   } catch {
     return new Set<number>();
@@ -23,7 +24,7 @@ export function QuickstartSetup({ steps, onPlay, children }: { steps: string[]; 
   const ready = ticked.size === steps.length;
   const wasReady = useRef(ready);
   useEffect(() => {
-    try { window.sessionStorage.setItem(SETUP_STORAGE_KEY, JSON.stringify([...ticked])); } catch { /* storage blocked: ticks last this visit */ }
+    try { visitStorage.setItem(SETUP_STORAGE_KEY, JSON.stringify([...ticked])); } catch { /* storage blocked: ticks last this visit */ }
     if (ready && !wasReady.current) {
       setFreshlyReady(!prefersReducedMotion());
       pushToast({ kind: "stamp", eyebrow: "Setup complete", title: "Table ready", message: "Every item filed. Somebody say HIYAH.", duration: 3200 });

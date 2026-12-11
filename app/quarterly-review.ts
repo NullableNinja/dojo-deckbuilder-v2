@@ -9,6 +9,7 @@ import cardsJson from "./data/cards.json" with { type: "json" };
 import secondPrintingPack from "../content/editions/second-printing/runtime.json" with { type: "json" };
 import { Rng } from "../engine/rng.mjs";
 import type { Edition } from "./editions.ts";
+import { saveStorage } from "./save-store.ts";
 
 type Card = { catalogId: string; name: string; cardType: string; subtype: string };
 const FIRST_CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -66,13 +67,13 @@ const blank = (week: string): ReviewRecord => ({ week, best: 0, bestFighter: nul
 /** The record for `week`: a new week starts fresh and keeps the previous week's best as last week's. */
 export function readReview(week = weekKey()): ReviewRecord {
   try {
-    const saved = JSON.parse(window.localStorage.getItem(KEY) ?? "null") as ReviewRecord | null;
+    const saved = JSON.parse(saveStorage.getItem(KEY) ?? "null") as ReviewRecord | null;
     if (saved && saved.week === week) return { ...blank(week), ...saved };
     if (saved && typeof saved.week === "string") return { ...blank(week), lastWeek: { week: saved.week, best: saved.best } };
   } catch { /* unreadable: start the week fresh */ }
   return blank(week);
 }
-const writeReview = (record: ReviewRecord) => { try { window.localStorage.setItem(KEY, JSON.stringify(record)); } catch { /* storage blocked: lasts this visit */ } return record; };
+const writeReview = (record: ReviewRecord) => { try { saveStorage.setItem(KEY, JSON.stringify(record)); } catch { /* storage blocked: lasts this visit */ } return record; };
 
 export const attemptsLeft = (record: ReviewRecord, today = dayKey()) => Math.max(0, config.attemptsPerDay - (record.attempts[today] ?? 0));
 

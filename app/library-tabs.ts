@@ -2,6 +2,7 @@
 // (today's filing, the collection ledger, the starter kit and the pack shelf). Every "open packs" link asks for the
 // Packs tab first, so it lands where the packs are instead of at the top of the card grid.
 import type { PageTab } from "./page-tabs";
+import { visitStorage } from "./save-store.ts";
 
 export type LibraryTab = "browse" | "packs";
 export const LIBRARY_TAB_KEY = "dojo-deckbuilder-v2:paper-fu-library-tab";
@@ -13,7 +14,7 @@ const EVENT = "dojo:library-tab";
 
 /** Remember the requested tab and tell an already-open Card Library immediately. */
 function preferLibraryTab(tab: LibraryTab) {
-  try { window.sessionStorage.setItem(LIBRARY_TAB_KEY, tab); } catch { /* The event still reaches an open library. */ }
+  try { visitStorage.setItem(LIBRARY_TAB_KEY, tab); } catch { /* The event still reaches an open library. */ }
   window.dispatchEvent(new CustomEvent(EVENT, { detail: tab }));
 }
 

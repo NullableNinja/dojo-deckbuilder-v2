@@ -3,6 +3,7 @@
 import { useSyncExternalStore, useSyncExternalStore as useStore } from "react";
 import { careerStore, economy, type StampRung } from "./career";
 import { nextStamp, stampOf, stampsOf } from "../engine/card-stamps.mjs";
+import { saveStorage } from "./save-store.ts";
 
 export type CardLayout = "proof" | "poster" | "index" | "comic";
 export const CARD_LAYOUTS: { id: CardLayout; name: string; blurb: string }[] = [
@@ -18,12 +19,12 @@ const listeners = new Set<() => void>();
 let cached: CardLayout | null = null;
 export function readCardLayout(): CardLayout {
   if (cached) return cached;
-  try { const saved = window.localStorage.getItem(KEY); cached = isCardLayout(saved) ? saved : "proof"; } catch { cached = "proof"; }
+  try { const saved = saveStorage.getItem(KEY); cached = isCardLayout(saved) ? saved : "proof"; } catch { cached = "proof"; }
   return cached;
 }
 export function saveCardLayout(layout: CardLayout) {
   cached = layout;
-  try { window.localStorage.setItem(KEY, layout); } catch { /* storage blocked: lasts this visit */ }
+  try { saveStorage.setItem(KEY, layout); } catch { /* storage blocked: lasts this visit */ }
   for (const listener of listeners) listener();
 }
 export function useCardLayout(): CardLayout {
@@ -38,11 +39,11 @@ export const SAMPLE_CARD = {"catalogId":"DDB-ATK-CORE-008","id":"PF-A008","name"
 
 const PICK_KEY = "dojo-deckbuilder-v2:paper-fu-card-picks-v1";
 let picks: Record<string, CardLayout> | null = null;
-const readPicks = () => { if (picks) return picks; try { const saved = JSON.parse(window.localStorage.getItem(PICK_KEY) ?? "{}"); picks = Object.fromEntries(Object.entries(saved).filter(([, value]) => isCardLayout(value))) as Record<string, CardLayout>; } catch { picks = {}; } return picks; };
+const readPicks = () => { if (picks) return picks; try { const saved = JSON.parse(saveStorage.getItem(PICK_KEY) ?? "{}"); picks = Object.fromEntries(Object.entries(saved).filter(([, value]) => isCardLayout(value))) as Record<string, CardLayout>; } catch { picks = {}; } return picks; };
 /** Choose the style for one card (by stamp key). */
 export function pickCardLayout(key: string, layout: CardLayout) {
   picks = { ...readPicks(), [key]: layout };
-  try { window.localStorage.setItem(PICK_KEY, JSON.stringify(picks)); } catch { /* storage blocked: lasts this visit */ }
+  try { saveStorage.setItem(PICK_KEY, JSON.stringify(picks)); } catch { /* storage blocked: lasts this visit */ }
   for (const listener of listeners) listener();
 }
 

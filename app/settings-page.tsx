@@ -12,7 +12,7 @@ const SETTINGS_TABS: PageTab<SettingsTab>[] = [
   { id: "you", label: "You", hint: "Name, avatar, record" },
   { id: "look", label: "Look", hint: "Cards, colour, light" },
   { id: "play", label: "Play", hint: "Printing, motion, sound" },
-  { id: "save", label: "Your save", hint: "Back up and move" },
+  { id: "save", label: "Your saves", hint: "Protect, back up, move" },
 ];
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import { economy, walletOf } from "./career";
@@ -30,7 +30,7 @@ import { ACCENT_OPTIONS, AVATAR_OPTIONS, DEFAULT_USER_PREFERENCES, type AccentKe
 
 type Theme = "light" | "dark";
 
-type SettingsPageProps = { /** A transfer code from a #save/<code> link, ready to load. */ saveCode?: string;
+type SettingsPageProps = { /** A transfer code from a #save/<code> link, ready to load. */ saveCode?: string; /** Opened as #save ("Your saves" in the Field Agent menu): start on that tab. */ openSaves?: boolean;
   theme: Theme;
   accent: AccentKey;
   displayName: string;
@@ -57,10 +57,11 @@ function SettingChoice({ label, detail, selected, onClick }: { label: string; de
   return <button type="button" className={`settings-choice${selected ? " is-selected" : ""}`} aria-pressed={selected} onClick={onClick}><strong>{label}</strong><span>{detail}</span>{selected && <b aria-hidden="true">✓</b>}</button>;
 }
 
-export default function SettingsPage({ theme, accent, displayName, avatar, presentationPreferences, onToggleTheme, onAccentChange, onNameChange, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode }: SettingsPageProps) {
+export default function SettingsPage({ theme, accent, displayName, avatar, presentationPreferences, onToggleTheme, onAccentChange, onNameChange, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode, openSaves }: SettingsPageProps) {
   const [savedNotice, setSavedNotice] = useState("Profile loaded from this browser.");
-  // One tab at a time instead of eight sections in a row; a #save link opens on "Your save". Remembered for the visit.
-  const [tab, chooseTab] = usePageTab(SETTINGS_TABS, "dojo-deckbuilder-v2:paper-fu-settings-tab", saveCode ? "save" : undefined);
+  // One tab at a time instead of eight sections in a row; #save (and a #save/<code> link) opens on "Your saves".
+  // Remembered for the visit.
+  const [tab, chooseTab] = usePageTab(SETTINGS_TABS, "dojo-deckbuilder-v2:paper-fu-settings-tab", saveCode || openSaves ? "save" : undefined);
   const selectedAccent = useMemo(() => ACCENT_OPTIONS.find((option) => option.id === accent) ?? ACCENT_OPTIONS[0], [accent]);
 
   useEffect(() => setSavedNotice("Saved locally · this dojo remembers"), [presentationPreferences]);

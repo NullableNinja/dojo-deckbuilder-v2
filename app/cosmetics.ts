@@ -6,6 +6,7 @@ import catalog from "../content/cosmetics.json" with { type: "json" };
 import { kataTally, type KataTally } from "./kata-progress.ts";
 import { jobTally, type JobTally } from "./job-progress.ts";
 import { examsPassed } from "./fundamentals-progress.ts";
+import { saveStorage } from "./save-store.ts";
 
 /** An item is paid by one of: a Clearance Level, Kata Problems solved, clean solves, or different Job Board contracts completed. */
 export type Cosmetic = { id: string; name: string; level?: number; kata?: number; clean?: number; contracts?: number; exams?: number; blurb?: string };
@@ -64,7 +65,7 @@ let cached: Equipped | null = null;
 
 export function equipped(): Equipped {
   if (cached) return cached;
-  try { cached = { ...DEFAULTS, ...JSON.parse(window.localStorage.getItem(KEY) ?? "{}") }; } catch { cached = { ...DEFAULTS }; }
+  try { cached = { ...DEFAULTS, ...JSON.parse(saveStorage.getItem(KEY) ?? "{}") }; } catch { cached = { ...DEFAULTS }; }
   return cached!;
 }
 
@@ -73,7 +74,7 @@ export function equip(slot: Slot, id: string, level: number) {
   const item = COSMETICS[slot].find((entry) => entry.id === id);
   if (!item || !isUnlocked(item, level)) return false;
   cached = { ...equipped(), [slot]: id };
-  try { window.localStorage.setItem(KEY, JSON.stringify(cached)); } catch { /* storage blocked */ }
+  try { saveStorage.setItem(KEY, JSON.stringify(cached)); } catch { /* storage blocked */ }
   applyCosmetics(cached, level);
   for (const listener of listeners) listener();
   return true;
