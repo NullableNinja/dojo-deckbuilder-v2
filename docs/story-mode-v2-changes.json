@@ -1113,13 +1113,12 @@
       "baselineSource": "content/story/story-mode.json",
       "target": "4 / 0",
       "milestone": "M2a",
-      "verify": "npm run story:check -- --sim 200 (rarity tiers in data); laps without an uncommon measured by simulating every demo chapter from 200 seeds",
+      "verify": "npm run story:check -- --sim 200 (prints laps with nothing uncommon; a lap without one fails the sim); tests/story-v2-next.test.mjs (every lap of every demo chapter deals something uncommon or better)",
       "scorecard": [
         7,
         1
       ],
-      "status": "partial",
-      "statusNote": "Four rarity tiers and a pity rule (an uncommon or better after two commons in a lap) are built, but the simulator still finds 35 of 2,000 laps (1.8%) with no uncommon, so the per-lap guarantee is not met yet."
+      "status": "delivered"
     },
     {
       "id": "SM2-071",
@@ -1783,10 +1782,9 @@
       "baselineSource": "scripts/story-mode-check.mjs",
       "target": "0",
       "milestone": "M2a",
-      "verify": "npm run story:check",
+      "verify": "npm run story:check (a pose the sprite packs do not have is an error, missing art a warning); tests/story-v2-next.test.mjs (a scene's pose must be one the sprite packs know)",
       "scorecard": [],
-      "status": "partial",
-      "statusNote": "Missing art files are warnings; pose names in scripts are not yet checked against the sprite packs."
+      "status": "delivered"
     },
     {
       "id": "SM2-114",

@@ -145,7 +145,8 @@ export const DEMO = {
       rude: { label: "Rude", text: "Word gets around: opponents start with 1 more HP until a rest.", bout: { seat: "opponent", hp: 1 } },
       caught: { label: "Caught", text: "The Sensei saw: opponents start with 2 more HP until a rest.", bout: { seat: "opponent", hp: 2 } },
     },
-    rules: { levels: [6, 14, 24, 36, 50, 66, 84], xp: { lapBonus: 5 } },
+    rules: { levels: [6, 14, 24, 36, 50, 66, 84], xp: { lapBonus: 5 }, // Each lap's first dealt event is uncommon or better (SM2-070: no lap without one).
+      pityAfter: 0 },
   },
   acts: ["I"],
   arcs: [parry, bento],

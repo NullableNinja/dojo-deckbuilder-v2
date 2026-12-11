@@ -30,6 +30,13 @@ export function closest(word, options) {
 
 const suggest = (word, options, noun) => `"${word}" is not ${noun}. Did you mean "${closest(word, options)}"? ${noun[0].toUpperCase()}${noun.slice(1).replace(/^an? /, "")}s: ${[...options].join(", ")}.`;
 
+/** A pose must be one the fighter sprite packs know (an error: the screen would fall back without saying so). */
+function checkPose(report, file, path, pose, context) {
+  const poses = context.refs.poses;
+  if (pose === undefined || !poses?.size || poses.has(pose)) return;
+  report.error(file, path, `"${pose}" is not a sprite pose. Did you mean "${closest(pose, poses)}"? (The poses are listed in app/fighter-sprites.ts.)`);
+}
+
 /** A problem collector: `error(file, path, message)` and `warn(...)`, each printed as one sentence. */
 function collector(packageId) {
   const errors = [];
@@ -287,6 +294,7 @@ function checkScript(report, context, file, script, chapter) {
   for (const [id, scene] of Object.entries(scenes)) {
     for (const variant of scene.variants ?? []) { reached.add(variant.scene); if (!scenes[variant.scene]) report.error(file, `scenes.${id}.variants`, `"${variant.scene}" is not a scene in this script.`); checkCondition(report, file, `scenes.${id}.variants.when`, variant.when); }
     if (scene.backdrop && !context.refs.art.has(scene.backdrop)) report.warn(file, `scenes.${id}.backdrop`, `no art for "${scene.backdrop}" yet; the paper placeholder will show (asset request).`);
+    for (const [index, member] of (scene.cast ?? []).entries()) checkPose(report, file, `scenes.${id}.cast[${index}].pose`, member.pose, context);
     for (const [index, beat] of (scene.beats ?? []).entries()) {
       const at = `scenes.${id}.beats[${index}]`;
       if (!BEAT_KINDS.includes(beat.kind)) report.error(file, `${at}.kind`, suggest(beat.kind, BEAT_KINDS, "a beat kind"));
@@ -294,6 +302,7 @@ function checkScript(report, context, file, script, chapter) {
       if (beat.delivery && !BEAT_DELIVERIES.includes(beat.delivery)) report.error(file, `${at}.delivery`, suggest(beat.delivery, BEAT_DELIVERIES, "a caption delivery"));
       if (beat.speaker && !context.speakerIds.has(beat.speaker)) report.error(file, `${at}.speaker`, `"${beat.speaker}" is not a fighter, a speaker in content/story/speakers.json or a package alias. Did you mean "${closest(beat.speaker, context.speakerIds)}"?`);
       checkCondition(report, file, `${at}.when`, beat.when);
+      checkPose(report, file, `${at}.pose`, beat.pose, context);
       if (beat.reveals && !context.refs.canonEvents.has(beat.reveals)) report.error(file, `${at}.reveals`, `"${beat.reveals}" is not a canon event in docs/story/events.json.`);
       if (beat.kind === "choice") {
         const options = beat.options ?? [];

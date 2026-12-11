@@ -67,7 +67,9 @@ The JSON Schema for every file is `content/story/schema/story-package.schema.jso
   `rules.quickFile.minOdds` (default 75%) for `rules.quickFile.xpShare` of its XP (default half). Elites and the boss
   are always fought on the mat or watched.
 
-Missing art is a warning, never an error: every screen has a paper placeholder.
+Missing art is a warning, never an error: every screen has a paper placeholder. A sprite pose is different: a beat's
+`pose` and a cast member's `pose` must be one of the poses in `app/fighter-sprites.ts` (`ready-stance`, `strike-high`,
+`taunt`, `victory`, `thinking`, …); a misspelt pose is an error, with the closest real pose suggested.
 
 `npm run story:check -- --sim 200` also plays every chapter 200 times from seeds and checks the bands: 14-20 rolls,
 2 laps, 3-4 bouts, 5-7 level-ups, 8-12 events met, at least 85% of runs reaching the boss gate, no voice over 40% of the
@@ -82,6 +84,13 @@ stronger version names what opens it with `unlock`: `{ "perks": ["<id>"] }` (an 
 (a synergy) or `{ "tag": "guard", "picks": 2 }` (a Mastery); it is offered as an extra fourth option once open.
 
 ## Lots of events
+
+Events come in four rarities: `common`, `uncommon`, `rare`, `legendary`. No lap goes by without something uncommon or
+better: once a lap has dealt `rules.pityAfter` events with nothing uncommon, the next one is drawn from the uncommon and
+rarer events (the demo sets `pityAfter: 0`, so each lap's first dealt event is the special one). A chain's follow-up
+(`next`) counts as special too. Give every chapter pool a few uncommon events so the floor has something to draw;
+`npm run story:check -- --sim 200` prints "laps with nothing uncommon" and fails above 0.
+
 
 Quiet landings deal an event (`rules.eventLandings`, by default `storySeen`, `storyLocked`, `gateClosed`, `witness`,
 `door`), and a space with `"passing": [{ "kind": "event.draw" }]` (a noticeboard; give it a `label`) deals one as the

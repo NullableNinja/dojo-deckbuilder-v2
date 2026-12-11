@@ -2,10 +2,13 @@
 // connected Saga. Each block names the ledger rows it checks.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { demoEnv } from "./story-fixtures.mjs";
+import { demoEnv, demoRaw } from "./story-fixtures.mjs";
+import { checkPackage } from "../engine/story/package-check.mjs";
+import { loadRefs } from "../scripts/story-package-fs.mjs";
 import { createChapterRun, describe, step, winPreview } from "../engine/story/chapter-run.mjs";
 import { runDeck } from "../engine/story/run-state.mjs";
 import { spaceInfo } from "../engine/story/spaces.mjs";
+import { bandFailures, simulateMany } from "../engine/story/sim.mjs";
 import { SPACE_KINDS } from "../engine/story/board.mjs";
 import { deckRows, namedPrizes, spaceRows, starterDeckOf } from "../app/saga-view.ts";
 
@@ -91,4 +94,31 @@ test("a bout's setup lists both decks: the run's deck and the opponent's starter
   const theirs = deckRows(bout.decks[1]);
   assert.ok(theirs.every((row, at) => at === 0 || theirs[at - 1].copies <= row.copies), "the rarest cards first");
   assert.equal(theirs.reduce((sum, row) => sum + row.copies, 0), bout.decks[1].length);
+});
+
+// SM2-113: art references are checked: a pose the sprite packs do not have is an error, missing art a warning.
+test("a scene's pose must be one the sprite packs know", () => {
+  const refs = loadRefs(".");
+  assert.ok(refs.poses.has("ready-stance") && refs.poses.has("taunt"), "both pose lists are read");
+  const raw = demoRaw();
+  assert.deepEqual(checkPackage(raw, refs).errors, []);
+  const chapter = Object.values(raw.chapters)[0];
+  const [sceneId, scene] = Object.entries(chapter.script.scenes)[0];
+  scene.beats[0].pose = "strike-hihg";
+  scene.cast[0].pose = "victory";
+  scene.cast[1].pose = "dancing";
+  const errors = checkPackage(raw, refs).errors.filter((line) => /sprite pose/.test(line));
+  assert.equal(errors.length, 2, errors.join("\n"));
+  assert.ok(errors.some((line) => line.includes(`scenes.${sceneId}.beats[0].pose`) && line.includes('"strike-high"')));
+  assert.ok(errors.some((line) => line.includes("cast[1].pose")));
+});
+
+// SM2-070: four rarity tiers, and no lap without something uncommon or better (or a chain's payoff).
+test("every lap of every demo chapter deals something uncommon or better", () => {
+  for (const chapter of playableChapters()) {
+    const arc = [...ENV.pkg.arcs.values()].find((entry) => entry.chapters.includes(chapter.id));
+    const summary = simulateMany(ENV, { arcId: arc.id, chapterId: chapter.id }, 60);
+    assert.equal(summary.plainLaps, 0, `${chapter.id}: ${summary.plainLaps} of ${summary.lapsPlayed} laps`);
+    assert.deepEqual(bandFailures(summary).filter((line) => /uncommon/.test(line)), []);
+  }
 });

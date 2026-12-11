@@ -55,6 +55,17 @@ function artIds(root) {
   return ids;
 }
 
+/**
+ * The pose names the fighter sprite packs know (app/fighter-sprites.ts POSES and V2_POSES): a scene's beat or cast
+ * member may name only these. Read from the source so the list is never copied.
+ */
+export function poseIds(root = ".") {
+  const source = readFileSync(join(root, "app/fighter-sprites.ts"), "utf8");
+  const named = [...(source.match(/export const POSES = \[([\s\S]*?)\] as const/)?.[1] ?? "").matchAll(/id: "([a-z0-9-]+)"/g)].map((match) => match[1]);
+  const v2 = [...(source.match(/const V2_POSES = \[([\s\S]*?)\] as const/)?.[1] ?? "").matchAll(/"([a-z0-9-]+)"/g)].map((match) => match[1]);
+  return new Set([...named, ...v2]);
+}
+
 /** What package references are checked against: fighters, speakers, cards (both printings), canon events, art. */
 export function loadRefs(root = ".") {
   const cards = readJson(join(root, "app/data/cards.json")).cards;
@@ -68,6 +79,7 @@ export function loadRefs(root = ".") {
     canonEvents: new Map((canon.events ?? []).map((event) => [event.id, new Set([...(event.participants ?? []), ...(event.knownBy ?? [])])])),
     art: artIds(root),
     cardPools: new Set(Object.keys(loadCatalog(root).pools)),
+    poses: poseIds(root),
   };
 }
 
