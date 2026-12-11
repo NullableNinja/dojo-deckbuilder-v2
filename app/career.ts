@@ -61,6 +61,8 @@ export type TurnControl = { turns: number; autoTurns: number; unwatchedTurns?: n
 /** Where unattended Merit came from (content/packs.json earnRules.timesheet.sources). */
 export type TimesheetSource = "ladder-auto" | "auto-continue" | "offline" | "unwatched";
 export type TimesheetLedger = { day: string | null; used: number; carried: number; bySource: Partial<Record<TimesheetSource, number>> };
+/** A sheet of offline sparring reports to file (engine/away.mjs): its id, and each report's result. */
+export type SparringSheetFiling = { sheetId: string; reports: { won: boolean }[]; difficulty?: string };
 /** The Paid Time Off bank: what is banked, the cap, what an hour away adds, and the bonus on hand-played Merit. */
 export type PaidTimeOffStatus = { bank: number; cap: number; perHour: number; bonus: number };
 /** The brass meter's numbers: "Timesheet 310 / 750 today (+2 days banked)". */
@@ -72,7 +74,7 @@ export type Reward = { kind: string; count?: number; pack?: string; catalogId?: 
  * "timesheet" line, what was charged to the Timesheet, what did not fit, and the meter after it. `bank`: the
  * "paid-time-off" line, what Paid Time Off is left after this match drew its bonus.
  */
-export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null; turns?: number; autoTurns?: number; unwatchedTurns?: number; rate?: number; source?: TimesheetSource; charged?: number; asked?: number; short?: number; unpaid?: boolean; used?: number; allowance?: number; carried?: number; bank?: number };
+export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null; turns?: number; autoTurns?: number; unwatchedTurns?: number; rate?: number; source?: TimesheetSource; charged?: number; asked?: number; short?: number; unpaid?: boolean; used?: number; allowance?: number; carried?: number; bank?: number; wins?: number };
 export type StampEarned = { key: string; stamp: string; unlocks: string };
 export type StampRung = { id: string; name: string; plays: number; wins: number; unlocks: string };
 export type Payroll = {
@@ -161,6 +163,8 @@ export type Economy = {
   paidTimeOff(state: CareerState): PaidTimeOffStatus | null;
   /** Bank whole hours away as Paid Time Off, up to the cap. */
   applyPaidTimeOffHours(state: CareerState, hours: number): { state: CareerState; credited: number };
+  /** File a sheet of offline sparring reports once, charged to the Timesheet's offline share. */
+  applySparringSheet(state: CareerState, sheet: SparringSheetFiling & { day?: string | null; at?: string | null }): { state: CareerState; payroll: Payroll; perReport: number[] };
   manifest(state: CareerState): Manifest;
   poolIsPlayable(catalogIds: string[]): boolean;
   resolveMatchPool(manifests: Manifest[]): string[] | null;
@@ -501,6 +505,20 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
         return banked.state;
       });
       return credited;
+    },
+    /** File a sheet of offline sparring reports once (app/away.ts). `perReport`: what each report was paid. */
+    recordSparringSheet(sheet: SparringSheetFiling): { payroll: Payroll; perReport: number[] } {
+      const current = get();
+      const none = (reason: Payroll["reason"]) => ({ payroll: emptyPayroll(reason), perReport: sheet.reports.map(() => 0) });
+      if (current.status !== "career" || !current.state) return none(current.status === "everything" ? "unlock-everything" : "no-career");
+      let filed = none("no-career");
+      update((state) => {
+        const date = now();
+        const paid = economy.applySparringSheet(state, { ...sheet, day: localDay(date), at: date.toISOString() });
+        filed = { payroll: paid.payroll, perReport: paid.perReport };
+        return paid.state;
+      });
+      return filed;
     },
     /** File the Quarterly Review milestones this week's damage reaches, once each (packs.json earnRules.weeklyBoss). */
     recordWeeklyBoss(result: { week: string; damage: number }): Payroll {

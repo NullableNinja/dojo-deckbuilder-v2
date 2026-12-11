@@ -46,6 +46,7 @@ function lineLabel(line: PayrollLine) {
   if (line.id === "weekly-milestone") return `Quarterly Review: ${line.times ?? 0} damage`;
   if (line.id === "timesheet") return timesheetLineWords(line);
   if (line.id === "paid-time-off") return paidTimeOffLineWords(line);
+  if (line.id === "sparring-reports") return `Sparring reports ×${line.times ?? 0} · ${line.wins ?? 0} won`;
   // Slips filed before the Timesheet carried the old per-table cap.
   if (line.id === "daily-cap") return `Daily auto-battle limit reached (${line.cap ?? 0} Merit)`;
   if (line.id === "auto-share") return payrollSplitWords([line]) ?? "Auto played none of your turns";

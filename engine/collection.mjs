@@ -20,6 +20,17 @@ const ZONES = ["High", "Mid", "Low"];
 const cardZones = (card) => (String(card.zone ?? "").trim() === "Any" ? ZONES : String(card.zone ?? "").split(/,\s*/).filter((zone) => ZONES.includes(zone)));
 const sortedUnique = (values) => [...new Set(values)].sort();
 const wholeMerit = (value) => Math.round(value);
+/** `total` split over `weights` in proportion, in whole numbers that add up to it (largest remainder, ties to the earlier). */
+export function shareOut(total, weights) {
+  const sum = weights.reduce((acc, weight) => acc + weight, 0);
+  if (sum <= 0 || total <= 0) return weights.map(() => 0);
+  const exact = weights.map((weight) => (total * weight) / sum);
+  const parts = exact.map(Math.floor);
+  let left = total - parts.reduce((acc, part) => acc + part, 0);
+  const order = exact.map((value, index) => [value - Math.floor(value), index]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  for (const [, index] of order) { if (left <= 0) break; parts[index] += 1; left -= 1; }
+  return parts;
+}
 
 /**
  * Bind the economy to one packs.json and one card catalog. Everything is precomputed once, so the
@@ -606,6 +617,43 @@ export function createEconomy(packs, cards, stamps = null) {
   }
 
   /**
+   * A sheet of offline sparring reports (docs/proposals/progression-plan.md §3.2, engine/away.mjs), filed once as
+   * `away:<sheetId>`. Each report pays its result at the auto-battle table's rate and difficulty, with no bonuses, and
+   * the sheet is charged to the Timesheet's "offline" source, so time away never pays past that source's share of the
+   * day. Merit only: no Booster Tickets, Ticket Stubs, card stamps, streak or match record. `perReport` spreads what was
+   * paid over the reports in proportion to what each earned (largest remainder), for the "While you were out" sheet.
+   */
+  function applySparringSheet(state, { sheetId, reports, difficulty = "certified", day = null, at = null }) {
+    const receiptId = `away:${sheetId}`;
+    const none = (reason) => ({ ...noGrant(state, reason), perReport: reports.map(() => 0) });
+    if (unlockEverything) return none("unlock-everything");
+    if (!reports.length) return none("too-short");
+    if (state.receipts.some((entry) => entry.matchId === receiptId)) return none("already-paid");
+    const rate = (earn.difficultyMeritMultipliers[difficulty] ?? 1) * tableShare("auto-battle");
+    const earned = reports.map((report) => wholeMerit((earn.matchResults[report.won ? "win" : "loss"].merit ?? 0) * rate));
+    const wins = reports.filter((report) => report.won).length;
+    const lines = [{ id: "sparring-reports", merit: earned.reduce((sum, merit) => sum + merit, 0), tickets: 0, stubs: 0, times: reports.length, wins }];
+    const charged = chargeLines(state, lines, [lines[0].merit], { day, source: "offline" });
+    if (charged.line) lines.push(charged.line);
+    const merit = lines[0].merit;
+    const before = unlockedRoster(state);
+    const settled = settle({
+      ...state,
+      merit: state.merit + merit,
+      receipts: [...state.receipts, { matchId: receiptId, mode: "sparring", result: `${wins}-${reports.length - wins}`, merit, tickets: 0, stubs: 0, at, ...(charged.line ? { source: "offline" } : {}) }].slice(-100),
+      ...charged.fields,
+    });
+    const after = unlockedRoster(settled.state);
+    const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
+    const level = levelFor(state.merit);
+    return {
+      state: settled.state,
+      perReport: shareOut(merit, earned),
+      payroll: { eligible: true, reason: null, stamps: [], lines, merit, tickets: 0, stubs: 0, levelBefore: level, levelAfter: levelFor(settled.state.merit), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
+    };
+  }
+
+  /**
    * The Quarterly Review (packs.json earnRules.weeklyBoss): every milestone this week's best damage reaches pays once.
    * Each milestone is its own receipt, `weekly:<week>:<damage>`, so a second attempt pays only milestones it newly
    * reaches.
@@ -760,7 +808,7 @@ export function createEconomy(packs, cards, stamps = null) {
   return {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
     stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, forgeSlotLevels, forgeSlotsOpen, unlockSource,
-    collectionComplete, foilRules, ownedFoils, foilsComplete, nothingLeftToCollect, foilReprintBlocker, foilPackSize, openFoilReprint, foilOrderCost, foilOrderBlocker, orderFoil, ticketUse, foilTally, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard, timesheet, timesheetRules, paidTimeOff, applyPaidTimeOffHours,
+    collectionComplete, foilRules, ownedFoils, foilsComplete, nothingLeftToCollect, foilReprintBlocker, foilPackSize, openFoilReprint, foilOrderCost, foilOrderBlocker, orderFoil, ticketUse, foilTally, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard, timesheet, timesheetRules, paidTimeOff, applyPaidTimeOffHours, applySparringSheet,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };
 }
