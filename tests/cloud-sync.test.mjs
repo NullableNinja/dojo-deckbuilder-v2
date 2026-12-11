@@ -158,7 +158,8 @@ test("sign-in stays off without settings, and refuses anything unsafe", () => {
   assert.equal(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co", VITE_SUPABASE_ANON_KEY: jwt({ role: "supabase_admin" }) }), null, "a JWT for any role but anon");
   assert.equal(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co", VITE_SUPABASE_ANON_KEY: "x.not-base64-json!.signature-part" }), null, "a JWT that cannot be read");
   assert.notEqual(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co", VITE_SUPABASE_ANON_KEY: jwt({ role: "anon", iss: "supabase" }) }), null, "a legacy anon key");
-  assert.deepEqual(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co/", VITE_SUPABASE_ANON_KEY: anon }), { url: "https://abc.supabase.co", anonKey: anon, host: "abc.supabase.co", redirectUrl: null });
+  assert.deepEqual(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co/", VITE_SUPABASE_ANON_KEY: anon }), { url: "https://abc.supabase.co", anonKey: anon, host: "abc.supabase.co", redirectUrl: null, providers: [] });
+  assert.deepEqual(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co", VITE_SUPABASE_ANON_KEY: anon, VITE_AUTH_PROVIDERS: " Discord, google ,myspace" }).providers, ["google", "discord"], "only known social providers, e-mail always on");
 });
 
 test("the offline package never signs in (file pages have no return address and no browser policy)", () => {
