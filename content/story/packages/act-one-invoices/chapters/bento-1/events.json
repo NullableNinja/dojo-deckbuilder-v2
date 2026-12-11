@@ -1,0 +1,388 @@
+[
+  {
+    "id": "bento-1-e01-lunch-rush",
+    "title": "The Lunch Rush",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "bento-1"
+    ],
+    "delivery": "cast",
+    "text": [
+      {
+        "delivery": "cast",
+        "text": "Forty people, one hatch, and the terminal is beeping."
+      }
+    ],
+    "options": [
+      {
+        "label": "Serve faster",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": -2
+          },
+          {
+            "kind": "xp",
+            "amount": 5
+          }
+        ]
+      },
+      {
+        "label": "Serve kinder",
+        "effects": [
+          {
+            "kind": "focus",
+            "amount": 1
+          },
+          {
+            "kind": "xp",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "bento-1-e02-parry-at-the-hatch",
+    "title": "Parry at the Hatch",
+    "rarity": "uncommon",
+    "kind": "choice",
+    "tags": [
+      "bento-1",
+      "crossed-paths"
+    ],
+    "delivery": "cast",
+    "text": [
+      {
+        "delivery": "cast",
+        "text": "Parry is at the hatch with a casserole dish and a stack of invoices."
+      }
+    ],
+    "options": [
+      {
+        "label": "Let her serve",
+        "effects": [
+          {
+            "kind": "flag.set",
+            "flag": "arc.bento-shared-hatch"
+          },
+          {
+            "kind": "xp",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "Guard the pot",
+        "effects": [
+          {
+            "kind": "bout.next",
+            "seat": "opponent",
+            "hp": -2
+          },
+          {
+            "kind": "hp",
+            "amount": -1
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "bento-1-e03-combat-buff",
+    "title": "A Free Meal Is a Combat Buff",
+    "rarity": "uncommon",
+    "kind": "choice",
+    "tags": [
+      "bento-1"
+    ],
+    "delivery": "memo",
+    "text": [
+      {
+        "delivery": "memo",
+        "text": "Memo: Free meals are now classed as paid combat buffs. Pricing to follow."
+      }
+    ],
+    "options": [
+      {
+        "label": "Price it at zero",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 4
+          },
+          {
+            "kind": "flag.set",
+            "flag": "run.priced-at-zero"
+          }
+        ]
+      },
+      {
+        "label": "Hide the menu",
+        "effects": [
+          {
+            "kind": "board.state",
+            "nearest": "shop",
+            "state": "closed"
+          },
+          {
+            "kind": "receipts",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "bento-1-e04-dumpling-count",
+    "title": "Counting Dumplings",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "bento-1"
+    ],
+    "delivery": "night_book",
+    "text": [
+      {
+        "delivery": "night_book",
+        "text": "Entry. Mr. Bento has counted the dumplings three times. The number changes each time."
+      }
+    ],
+    "options": [
+      {
+        "label": "Eat the evidence",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": 5
+          }
+        ]
+      },
+      {
+        "label": "Write the number down",
+        "effects": [
+          {
+            "kind": "board.reveal",
+            "ahead": 6
+          },
+          {
+            "kind": "xp",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "bento-1-e05-spare-container",
+    "title": "A Spare Empty Container",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "bento-1"
+    ],
+    "delivery": "sticky_note",
+    "text": [
+      {
+        "delivery": "sticky_note",
+        "text": "SPARE CONTAINER. FOR WHOEVER NEEDS IT. NO RECEIPT."
+      }
+    ],
+    "replayOnly": true,
+    "options": [
+      {
+        "label": "Fill it for someone",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 3
+          },
+          {
+            "kind": "focus",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "label": "Keep it",
+        "effects": [
+          {
+            "kind": "deskItem.add"
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "bento-1-e06-terminal-beeps",
+    "title": "The Terminal Beeps at Bento",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "bento-1"
+    ],
+    "delivery": "overheard",
+    "text": [
+      {
+        "delivery": "overheard",
+        "text": "\"Did it just beep at you?\" \"It beeps at everyone.\" \"It beeped louder at you.\""
+      }
+    ],
+    "replayOnly": true,
+    "options": [
+      {
+        "label": "Beep back",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "Unplug it",
+        "effects": [
+          {
+            "kind": "board.door",
+            "state": "open"
+          },
+          {
+            "kind": "hp",
+            "amount": -1
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "bento-1-e07-same-afternoon",
+    "title": "The Same Afternoon",
+    "rarity": "rare",
+    "kind": "choice",
+    "tags": [
+      "bento-1",
+      "crossed-paths"
+    ],
+    "delivery": "night_book",
+    "text": [
+      {
+        "delivery": "night_book",
+        "text": "Entry. The same afternoon, from the other side of the counter. The invoices look different from here."
+      }
+    ],
+    "replayOnly": true,
+    "options": [
+      {
+        "label": "Read Parry's invoices",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 6
+          },
+          {
+            "kind": "flag.set",
+            "flag": "arc.read-parry-invoices"
+          }
+        ]
+      },
+      {
+        "label": "Read your own",
+        "effects": [
+          {
+            "kind": "maxHp",
+            "amount": 2
+          },
+          {
+            "kind": "focus",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "bento-1-e08-pay-what-you-can",
+    "title": "A Pay-What-You-Can Jar",
+    "rarity": "uncommon",
+    "kind": "choice",
+    "tags": [
+      "bento-1"
+    ],
+    "delivery": "night_book",
+    "text": [
+      {
+        "delivery": "night_book",
+        "text": "Entry. A pay-what-you-can jar by the door, nowhere near the queue."
+      }
+    ],
+    "replayOnly": true,
+    "options": [
+      {
+        "label": "Put something in",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": -2
+          },
+          {
+            "kind": "maxHp",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Take something out",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": 4
+          },
+          {
+            "kind": "iou",
+            "dueAt": "chapterEnd",
+            "label": "Conscience: 2 HP",
+            "effects": [
+              {
+                "kind": "hp",
+                "amount": -2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  }
+]

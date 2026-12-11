@@ -35,6 +35,8 @@
     "editions:build": "node scripts/build-second-printing.mjs",
     "cards:trial": "node scripts/card-trials.mjs",
     "story:check": "node scripts/check-story-mode.mjs",
+    "story:import": "node scripts/story-import.mjs",
+    "story:schema": "node scripts/story-schema.mjs",
     "story:assets": "node scripts/story-asset-inventory.mjs --check",
     "measure:story": "node scripts/measure-story-mode.mjs"
   },

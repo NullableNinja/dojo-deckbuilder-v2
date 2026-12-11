@@ -1,11 +1,44 @@
-// Checks content/story/story-mode.json (scripts/story-mode-check.mjs). Prints one line per problem; exits 1 on errors.
-//   npm run story:check
+// Checks Story Mode's data. Prints one line per problem; exits 1 on errors.
+//   npm run story:check                 story-mode.json (v1) and every Story Package under content/story/packages
+//   npm run story:check -- --sim 200    also plays every playable chapter from 200 seeds and checks the sim bands
 import { readFileSync } from "node:fs";
 import { loadStoryModeContext, storyModeProblems } from "./story-mode-check.mjs";
+import { loadCatalog, loadPackage, loadRefs, packageIds } from "./story-package-fs.mjs";
+import { checkPackage } from "../engine/story/package-check.mjs";
+import { indexPackage } from "../engine/story/package.mjs";
+import { bandFailures, simulateMany } from "../engine/story/sim.mjs";
+
+const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
+let failed = false;
 
 const data = JSON.parse(readFileSync("content/story/story-mode.json", "utf8"));
-const { errors, warnings } = storyModeProblems(data, loadStoryModeContext("."));
-for (const line of errors) console.log(`error ${line}`);
-for (const line of warnings) console.log(`warning ${line}`);
-console.log(`Story Mode data: ${data.campaigns.length} campaigns, ${data.encounters.length} encounters, ${data.specialEvents.length} special events; ${errors.length} error${errors.length === 1 ? "" : "s"}, ${warnings.length} warning${warnings.length === 1 ? "" : "s"}.`);
-process.exitCode = errors.length ? 1 : 0;
+const v1 = storyModeProblems(data, loadStoryModeContext("."));
+for (const line of v1.errors) console.log(`error ${line}`);
+for (const line of v1.warnings) console.log(`warning ${line}`);
+console.log(`Story Mode data: ${data.campaigns.length} campaigns, ${data.encounters.length} encounters, ${data.specialEvents.length} special events; ${plural(v1.errors.length, "error")}, ${plural(v1.warnings.length, "warning")}.`);
+failed ||= v1.errors.length > 0;
+
+const refs = loadRefs(".");
+const simAt = process.argv.indexOf("--sim");
+const simRuns = simAt >= 0 ? Number(process.argv[simAt + 1]) || 200 : 0;
+for (const id of packageIds(".")) {
+  const raw = loadPackage(id, ".");
+  const { errors, warnings } = checkPackage(raw, refs);
+  for (const line of errors) console.log(`error ${line}`);
+  for (const line of warnings) console.log(`warning ${line}`);
+  const events = (raw.events.global?.length ?? 0) + Object.values(raw.events.acts).flat().length + raw.chapters.reduce((sum, entry) => sum + (entry.events?.length ?? 0), 0);
+  console.log(`Story Package ${id}: ${plural(raw.arcs.length, "arc")}, ${plural(raw.chapters.length, "chapter")}, ${plural(events, "event")}; ${plural(errors.length, "error")}, ${plural(warnings.length, "warning")}.`);
+  failed ||= errors.length > 0;
+  if (!simRuns || errors.length) continue;
+  const env = { pkg: indexPackage(raw), catalog: loadCatalog(".") };
+  for (const arc of env.pkg.arcs.values()) for (const chapterId of arc.chapters) {
+    if (!env.pkg.chapters.get(chapterId)?.board) continue;
+    const summary = simulateMany(env, { arcId: arc.id, chapterId }, simRuns);
+    const failures = bandFailures(summary);
+    const median = (key) => summary[key].median;
+    console.log(`sim ${id}/${chapterId}: ${summary.runs} seeds, ${summary.reachedGate} reached the gate; median rolls ${median("rolls")}, laps ${median("laps")}, bouts ${median("bouts")}, level-ups ${median("levelUps")}, events ${median("events")}; win rate ${Math.round(summary.winRate * 100)}%.`);
+    for (const failure of failures) console.log(`error sim ${id}/${chapterId}: ${failure}.`);
+    failed ||= failures.length > 0;
+  }
+}
+process.exitCode = failed ? 1 : 0;

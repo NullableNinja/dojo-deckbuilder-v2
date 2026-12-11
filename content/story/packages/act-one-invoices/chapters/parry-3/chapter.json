@@ -1,0 +1,112 @@
+{
+  "id": "parry-3",
+  "title": "Falling Class",
+  "livingDojoNode": "001-chapter-3",
+  "canonId": "parry-3",
+  "location": "first-aid-certification-classroom",
+  "titleCard": "campaigns/001/001-chapter-3",
+  "board": {
+    "topology": "hand",
+    "file": "board.json"
+  },
+  "objective": {
+    "kind": "collect",
+    "count": 3,
+    "label": "Find three dropped lanyards",
+    "reward": [
+      {
+        "kind": "card.add",
+        "pool": "market",
+        "offer": 3
+      }
+    ]
+  },
+  "laps": {
+    "max": 3,
+    "gateOpens": {
+      "allOf": [
+        {
+          "storyStopsSeen": "all"
+        },
+        {
+          "lapsDone": 2
+        }
+      ]
+    },
+    "mutations": [
+      {
+        "onLap": 2,
+        "label": "The mats are rolled out again",
+        "effects": [
+          {
+            "kind": "board.plant",
+            "tileKind": "training",
+            "ahead": [
+              2,
+              6
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "storyStops": [
+    {
+      "scene": "parry-3.open",
+      "opensOnLap": 1
+    },
+    {
+      "scene": "parry-3.mid",
+      "opensOnLap": 1
+    },
+    {
+      "scene": "parry-3.pre-boss",
+      "opensOnLap": 2
+    }
+  ],
+  "bouts": {
+    "fights": {
+      "count": 2,
+      "opponents": [
+        "DDB-CHR-CORE-012",
+        "DDB-CHR-CORE-005"
+      ],
+      "difficulty": "student"
+    },
+    "elite": {
+      "opponentId": "DDB-CHR-CORE-023",
+      "difficultySteps": 1
+    },
+    "boss": {
+      "opponentId": "DDB-CHR-CORE-033",
+      "scene": "parry-3.vs",
+      "onWin": "parry-3.won",
+      "onLoss": "parry-3.lost"
+    },
+    "carbons": [
+      "DDB-CHR-CORE-012",
+      "DDB-CHR-CORE-005"
+    ]
+  },
+  "events": {
+    "file": "events.json",
+    "act": "I",
+    "mix": {
+      "chapter": 0.5,
+      "act": 0.2,
+      "global": 0.3
+    }
+  },
+  "rewards": {
+    "firstClear": [
+      {
+        "kind": "forgeMaterial",
+        "id": "commendation-stamp",
+        "amount": 2,
+        "for": "protagonist"
+      }
+    ]
+  },
+  "worldChanges": [],
+  "retells": []
+}

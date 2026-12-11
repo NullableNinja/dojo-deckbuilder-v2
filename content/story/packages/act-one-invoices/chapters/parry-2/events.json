@@ -1,0 +1,382 @@
+[
+  {
+    "id": "parry-2-e01-payment-terminal",
+    "title": "A Payment Terminal on the Hatch",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "night_book",
+    "text": [
+      {
+        "delivery": "night_book",
+        "text": "Entry. A payment terminal has been installed on the serving hatch. It beeps when anyone looks hungry."
+      }
+    ],
+    "options": [
+      {
+        "label": "Cover it with a tea towel",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "Pay for someone's lunch",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": -2
+          },
+          {
+            "kind": "hp",
+            "amount": 5
+          },
+          {
+            "kind": "focus",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-2-e02-paid-instruction",
+    "title": "Paid Instruction",
+    "rarity": "uncommon",
+    "kind": "bout",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "memo",
+    "text": [
+      {
+        "delivery": "memo",
+        "text": "Memo: Free lunches are now classed as paid instruction. Please queue accordingly."
+      }
+    ],
+    "options": [
+      {
+        "label": "Queue accordingly",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 4
+          },
+          {
+            "kind": "modifier",
+            "stat": "nextMovePips",
+            "amount": -1
+          }
+        ]
+      },
+      {
+        "label": "File a Demonstration Notice",
+        "effects": [
+          {
+            "kind": "flag.set",
+            "flag": "run.notice-filed"
+          },
+          {
+            "kind": "bout.now",
+            "bout": "carbon"
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-2-e03-bento-ladle",
+    "title": "Bento's Ladle",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "cast",
+    "text": [
+      {
+        "delivery": "cast",
+        "text": "\"Not your ladle. Not your pot. Not your kitchen.\""
+      }
+    ],
+    "options": [
+      {
+        "label": "Wash it for him",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 3
+          },
+          {
+            "kind": "flag.set",
+            "flag": "arc.washed-ladle"
+          }
+        ]
+      },
+      {
+        "label": "Borrow it",
+        "effects": [
+          {
+            "kind": "card.add",
+            "pool": "equipment",
+            "to": "equipment"
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-2-e04-cheerful-auditor",
+    "title": "The Cheerful Auditor",
+    "rarity": "uncommon",
+    "kind": "choice",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "cast",
+    "text": [
+      {
+        "delivery": "cast",
+        "text": "\"Just reconciling! Is the complimentary biscuit a benefit in kind?\""
+      }
+    ],
+    "options": [
+      {
+        "label": "Hand over the biscuit",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": -1
+          },
+          {
+            "kind": "receipts",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "label": "Eat the biscuit",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": 3
+          },
+          {
+            "kind": "iou",
+            "dueAt": "chapterEnd",
+            "label": "Benefit in kind: 3 Receipts",
+            "effects": [
+              {
+                "kind": "receipts",
+                "amount": -3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-2-e05-queue-jump",
+    "title": "Somebody Jumps the Queue",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "overheard",
+    "text": [
+      {
+        "delivery": "overheard",
+        "text": "\"Excuse me, the queue starts back there.\" \"I'm with the terminal.\""
+      }
+    ],
+    "replayOnly": true,
+    "options": [
+      {
+        "label": "Escort them back",
+        "effects": [
+          {
+            "kind": "bout.next",
+            "seat": "opponent",
+            "hp": -2
+          }
+        ]
+      },
+      {
+        "label": "Let it go",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-2-e06-receipt-roll-out",
+    "title": "The Terminal Runs Out of Paper",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "sticky_note",
+    "text": [
+      {
+        "delivery": "sticky_note",
+        "text": "TERMINAL OUT OF PAPER. MEALS NOW FREE UNTIL FURTHER NOTICE."
+      }
+    ],
+    "replayOnly": true,
+    "options": [
+      {
+        "label": "Eat while you can",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": 6
+          }
+        ]
+      },
+      {
+        "label": "Hide the spare roll",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": 3
+          },
+          {
+            "kind": "board.state",
+            "nearest": "shop",
+            "state": "closed"
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-2-e07-dumpling-receipt",
+    "title": "A Receipt for a Dumpling",
+    "rarity": "uncommon",
+    "kind": "choice",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "night_book",
+    "text": [
+      {
+        "delivery": "night_book",
+        "text": "Entry. Mr. Bento has asked me for a receipt for a single dumpling. I do not have a form for that."
+      }
+    ],
+    "replayOnly": true,
+    "options": [
+      {
+        "label": "Write one by hand",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 4
+          },
+          {
+            "kind": "flag.set",
+            "flag": "arc.dumpling-receipt"
+          }
+        ]
+      },
+      {
+        "label": "Make a form",
+        "effects": [
+          {
+            "kind": "card.add",
+            "pool": "market",
+            "offer": 2
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "parry-2-e08-archive-key-found",
+    "title": "A Key in the Soup",
+    "rarity": "rare",
+    "kind": "board",
+    "tags": [
+      "parry-2"
+    ],
+    "delivery": "minutes",
+    "text": [
+      {
+        "delivery": "minutes",
+        "text": "Minutes: A key was found in the soup of the day. It is labelled RECORDS."
+      }
+    ],
+    "replayOnly": true,
+    "options": [
+      {
+        "label": "Keep the key",
+        "effects": [
+          {
+            "kind": "flag.set",
+            "flag": "run.archive-key"
+          },
+          {
+            "kind": "xp",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Hand it in",
+        "effects": [
+          {
+            "kind": "receipts",
+            "amount": 5
+          },
+          {
+            "kind": "xp",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  }
+]
