@@ -30,28 +30,30 @@ export type Place = {
   reference?: boolean;
   /** Other words players use for it, for search. */
   aliases?: readonly string[];
+  /** The fighter on its Desk tile (a folder in app/assets/fighters). */
+  art?: string;
   /** Where it opens, when that is not the page's own top. */
   route?: SiteRoute;
 };
 
 export const PLACES: readonly Place[] = [
   { id: "home", page: "home", label: "Home", note: "Today's desk: your next fight and what is new.", owner: "home", aliases: ["dojo", "dojo desk", "start"] },
-  { id: "playtest", page: "playtest", label: "Quick Duel", note: "You against the computer: one fight, the core game.", owner: "play", drawer: "play", mode: "quick-duel", aliases: ["play", "play the game", "fight the computer", "match", "fight"] },
-  { id: "campaigns", page: "campaigns", label: "Story Mode", note: "Every fighter's testimony: six acts on one board.", owner: "story", drawer: "play", mode: "story-mode", aliases: ["story", "acts", "testimony", "board", "saga"] },
-  { id: "fieldtest", page: "fieldtest", label: "Corporate Ladder", note: fieldTestSummary, owner: "play", drawer: "play", mode: "corporate-ladder", aliases: ["the corporate ladder", "ladder", "run", "roguelike", "roguelite", "field test"] },
-  { id: "boss-blitz", page: "playtest", label: "Boss Blitz", note: "Your three-fighter team climbs a Boss ladder: Rival, Mini-Boss, Final Boss.", owner: "play", drawer: "play", mode: "boss-blitz", aliases: ["boss fight", "bosses", "blitz"] },
-  { id: "cases", page: "cases", label: "Case Files", note: "A Boss Fight series: four cases, every Boss on file.", owner: "play", drawer: "play", mode: "case-files", aliases: ["cases", "boss fight series"] },
-  { id: "duel", page: "duel", label: "Fight a Friend", note: "Pass and play, or a postcard duel by link.", owner: "play", drawer: "play", mode: "friend-duels", aliases: ["friend", "friends", "friend duels", "pass and play", "postcard", "two player"] },
-  { id: "daily", page: "daily", label: "Daily Bout", note: "One seeded fight a day, the same for everyone.", owner: "home", drawer: "today", mode: "daily-bout", aliases: ["daily", "bout of the day", "streak"] },
-  { id: "jobs", page: "jobs", label: "Job Board", note: "Three to five contracts a day, each ending in a fight with a fee.", owner: "home", drawer: "today", mode: "job-board", aliases: ["the job board", "contracts", "job", "jobs"] },
-  { id: "review", page: "review", label: "Quarterly Review", note: "The weekly boss: coach your agent from the corner.", owner: "home", drawer: "today", mode: "quarterly-review", aliases: ["the quarterly review", "weekly boss", "quarterly", "review"] },
-  { id: "cards", page: "cards", label: "Card Library", note: "Every card in both printings; open your boosters here.", owner: "cards", drawer: "collect", mode: "card-library", aliases: ["library", "cards", "catalog", "boosters"] },
-  { id: "collection", page: "collection", label: "Collection", note: "Your series, tickets, foils and the Clearance Level track.", owner: "cards", drawer: "collect", mode: "collection", aliases: ["my cards", "packs", "booster", "series", "foils"] },
-  { id: "forge", page: "forge", label: "Card Forge", note: "Design your own card in the Paper-Fu frame and share it.", owner: "cards", drawer: "collect", mode: "forge", aliases: ["forge", "custom card", "make a card", "create a card", "forge five", "binder", "forged cards"] },
-  { id: "personnel", page: "personnel", label: "Personnel Files", note: "Every fighter's record, seals and favourite cards.", owner: "story", drawer: "collect", mode: "personnel", aliases: ["fighters", "fighter files", "dossier", "roster", "personnel"] },
-  { id: "replay", page: "replay", label: "Instant Replay", note: "Watch your recent matches again, or a shared one.", owner: "play", drawer: "collect", mode: "replays", aliases: ["replays", "your replays", "watch again"] },
-  { id: "fundamentals", page: "fundamentals", label: "The Fundamentals", note: "Four examiners, from the Dummy to Formless: learn by passing their exams.", owner: "play", drawer: "learn", mode: "fundamentals", aliases: ["fundamentals", "exam", "exams", "examiners", "tutorial", "training"] },
-  { id: "kata", page: "kata", label: "Kata Problems", note: "Find the knockout: puzzles on the real engine.", owner: "play", drawer: "learn", mode: "kata", aliases: ["puzzle", "puzzles", "kata"] },
+  { id: "playtest", page: "playtest", label: "Quick Duel", note: "You against the computer: one fight, the core game.", owner: "play", drawer: "play", mode: "quick-duel", aliases: ["play", "play the game", "fight the computer", "match", "fight"], art: "gramma-uppercut" },
+  { id: "campaigns", page: "campaigns", label: "Story Mode", note: "Every fighter's testimony: six acts on one board.", owner: "story", drawer: "play", mode: "story-mode", aliases: ["story", "acts", "testimony", "board", "saga"], art: "paper-crane" },
+  { id: "fieldtest", page: "fieldtest", label: "Corporate Ladder", note: fieldTestSummary, owner: "play", drawer: "play", mode: "corporate-ladder", aliases: ["the corporate ladder", "ladder", "run", "roguelike", "roguelite", "field test"], art: "sensei-ducktape" },
+  { id: "boss-blitz", page: "playtest", label: "Boss Blitz", note: "Your three-fighter team climbs a Boss ladder: Rival, Mini-Boss, Final Boss.", owner: "play", drawer: "play", mode: "boss-blitz", aliases: ["boss fight", "bosses", "blitz"], art: "chairman-foldwell-supreme-director-of-seating" },
+  { id: "cases", page: "cases", label: "Case Files", note: "A Boss Fight series: four cases, every Boss on file.", owner: "play", drawer: "play", mode: "case-files", aliases: ["cases", "boss cases", "boss series"], art: "lord-leasehold-parking-lot-dragon-and-commercial-landlord" },
+  { id: "duel", page: "duel", label: "Fight a Friend", note: "Pass and play, or a postcard duel by link.", owner: "play", drawer: "play", mode: "friend-duels", aliases: ["friend", "friends", "friend duels", "pass and play", "postcard", "two player"], art: "coach-karen" },
+  { id: "daily", page: "daily", label: "Daily Bout", note: "One seeded fight a day, the same for everyone.", owner: "home", drawer: "today", mode: "daily-bout", aliases: ["daily", "bout of the day", "streak"], art: "karatesaurus" },
+  { id: "jobs", page: "jobs", label: "Job Board", note: "Three to five contracts a day, each ending in a fight with a fee.", owner: "home", drawer: "today", mode: "job-board", aliases: ["the job board", "contracts", "job", "jobs"], art: "custodian-kwon" },
+  { id: "review", page: "review", label: "Quarterly Review", note: "The weekly boss: coach your agent from the corner.", owner: "home", drawer: "today", mode: "quarterly-review", aliases: ["the quarterly review", "weekly boss", "quarterly", "review"], art: "ronin-reroll" },
+  { id: "cards", page: "cards", label: "Card Library", note: "Every card in both printings; open your boosters here.", owner: "cards", drawer: "collect", mode: "card-library", aliases: ["library", "cards", "catalog", "boosters"], art: "librarian-lin" },
+  { id: "collection", page: "collection", label: "Collection", note: "Your series, tickets, foils and the Clearance Level track.", owner: "cards", drawer: "collect", mode: "collection", aliases: ["my cards", "packs", "booster", "series", "foils"], art: "the-belt-collector" },
+  { id: "forge", page: "forge", label: "Card Forge", note: "Design your own card in the Paper-Fu frame and share it.", owner: "cards", drawer: "collect", mode: "forge", aliases: ["forge", "custom card", "make a card", "create a card", "forge five", "binder", "forged cards"], art: "janitor-joe" },
+  { id: "personnel", page: "personnel", label: "Personnel Files", note: "Every fighter's record, seals and favourite cards.", owner: "story", drawer: "collect", mode: "personnel", aliases: ["fighters", "fighter files", "dossier", "roster", "personnel"], art: "auntie-parry" },
+  { id: "replay", page: "replay", label: "Instant Replay", note: "Watch your recent matches again, or a shared one.", owner: "play", drawer: "collect", mode: "replays", aliases: ["replays", "your replays", "watch again"], art: "honorable-trash-panda" },
+  { id: "fundamentals", page: "fundamentals", label: "The Fundamentals", note: "Four examiners, from the Dummy to Formless: learn by passing their exams.", owner: "play", drawer: "learn", mode: "fundamentals", aliases: ["fundamentals", "exam", "exams", "examiners", "tutorial", "training"], art: "crash-test-dummy" },
+  { id: "kata", page: "kata", label: "Kata Problems", note: "Find the knockout: puzzles on the real engine.", owner: "play", drawer: "learn", mode: "kata", aliases: ["puzzle", "puzzles", "kata"], art: "master-mimen" },
   { id: "quickstart", page: "quickstart", label: "Quick Start", note: "Set up and play the first round.", owner: "desk", drawer: "learn", reference: true, aliases: ["setup", "first round", "learn to play"] },
   { id: "rules", page: "rules", label: "Full Rules", note: "Every official procedure.", owner: "desk", drawer: "learn", reference: true, aliases: ["rules", "rulebook"] },
   { id: "rulings", page: "rulings", label: "Rulings & Variants", note: "Official clarifications and optional table variants.", owner: "desk", drawer: "learn", reference: true, aliases: ["rulings", "variants", "house rules"] },

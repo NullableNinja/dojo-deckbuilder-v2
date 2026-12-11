@@ -203,7 +203,7 @@
 
 @layer base {
   /* Surfaces that stay ink or stage in both themes: the focus ring turns light so it still reads on them. */
-  :where(.site-footer, .bout, .home-final, .daily-hero, .dojo-directory, .face-off, .qr-panel, .pf-mode-card.is-live, .starter-lesson, .combat-primer, .daily-filing, .field-briefing, .replay-stage, .bout-reel__stage) { --pf-focus: var(--pf-focus-on-stage); }
+  :where(.site-footer, .bout, .home-final, .daily-hero, .face-off, .qr-panel, .pf-mode-card.is-live, .starter-lesson, .combat-primer, .daily-filing, .field-briefing, .replay-stage, .bout-reel__stage) { --pf-focus: var(--pf-focus-on-stage); }
   /* Fighter art drawn facing left (app/assets/fighters/facing.json) is turned to face right first, so each page's
      own mirroring of the right-hand fighter leaves both facing each other. The scale property composes with any
      transform a page sets. */
@@ -263,16 +263,6 @@
   .brand > span:last-child { display: grid; gap: 2px; line-height: .9; }
   .brand b { color: #f7f0df; font-family: var(--pf-display); font-size: 21px; letter-spacing: .08em; }
   .brand em { color: var(--pf-brass-on-ink); font-size: 8px; font-style: normal; font-weight: 850; letter-spacing: .2em; }
-  /* Phones, tablets in portrait and short landscape screens: a fixed sheet under the header that scrolls inside
-     itself and stops above the thumb bar, so every item (Settings, Light mode) can be reached. */
-  .global-results{ position: absolute; top: 46px; right: 0; width: 370px; max-height: 480px; overflow: auto; border: 1px solid var(--pf-line-strong); border-radius: 3px; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-lifted); }
-  .global-result-group > strong { display: block; padding: 10px 14px 7px; color: var(--pf-action-text); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
-  .global-results button{ width: 100%; display: grid; gap: 3px; border: 0; border-top: 1px solid var(--pf-line); padding: 11px 14px; color: var(--pf-ink); background: transparent; text-align: left; cursor: pointer; }
-  .global-results button:hover{ background: var(--pf-surface); }
-  .global-results button.is-selected{ background: var(--pf-surface-dim); box-shadow: inset 5px 0 0 var(--pf-action); }
-  .global-results button span{ color: var(--pf-brass-text); font-size: 8px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
-  .global-results button b{ font-size: 12px; }
-  .global-results button small{ overflow: hidden; color: var(--pf-muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
   .site-footer { border-top: 1px solid rgba(247,240,223,.18); color: #c6d0dc; background: var(--pf-blue-deep); }
   .footer-inner { min-height: 154px; display: flex; align-items: center; gap: 32px; }
   .footer-brand { opacity: .9; }
@@ -540,11 +530,7 @@
   .modal-rule p, .modal-design-note p { margin: 7px 0 0; }
   .modal-list { color: var(--pf-ink-soft); font-size: 12px; line-height: 1.65; }
   .revision-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-
-  .menu-scrim { position: fixed; inset: 0; z-index: 80; border: 0; background: rgba(7,16,27,.62); backdrop-filter: blur(3px); }
-
-  .mobile-menu-close { width: 42px; height: 42px; border: 1px solid rgba(247,240,223,.25); color: #fffaf0; background: transparent; font-size: 24px; cursor: pointer; }
-  /* Bottom-left (Material snackbar placement): clear of the header search/profile dropdowns and the bottom-right back-to-top control. */
+  /* Bottom-left on wide screens, clear of the rail and the bottom-right back-to-top control (app/shell.css places it). */
   .paper-toast-stack { position: fixed; bottom: 22px; left: 22px; z-index: 1100; width: min(355px, calc(100vw - 44px)); display: grid; gap: 10px; pointer-events: none; }
   .paper-toast { position: relative; display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: start; overflow: hidden; border: 1px solid var(--pf-line-strong); border-left: 5px solid var(--pf-action); padding: 13px 11px 16px; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-lifted); pointer-events: auto; animation: pf-toast-in .28s ease both; }
   .paper-toast--note { border-left-color: var(--pf-blue); }
@@ -949,15 +935,13 @@
   .paper-toast { animation-name: pf-toast-in; }
   .paper-toast.paper-toast--critical { animation-name: pf-toast-slam; animation-duration: .42s; animation-timing-function: cubic-bezier(.2, 1.4, .4, 1); }
   :root[data-motion="reduced"] .paper-toast { animation: none; }
-  .global-results{ animation: pf-search-in .14s ease-out both; transform-origin: top right; }
   .starter-group-detail { animation: pf-tab-panel-in .2s ease-out both; }
 
   .detail-modal { overflow-x: hidden; overflow-y: auto; }
 
   .card-library-page .section-header h1 { max-width: 760px; font-size: clamp(34px, 3.4vw, 46px); line-height: .98; text-wrap: balance; }
   .chapter-nav > span, .chapter-nav button b { font-size: 10px; }
-  .global-results button span{ font-size: 9px; }
-  .mobile-menu-close, .modal-close { width: 44px; height: 44px; }
+  .modal-close { width: 44px; height: 44px; }
   .rulings-variant-tabs button { min-width: 160px; min-height: 52px; display: flex; align-items: flex-start; flex-direction: column; justify-content: center; gap: 4px; font-size: 10px; text-align: left; }
   .rulings-variant-tabs button span { font-size: 9px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
   .rulings-variant-tabs button b { font-family: var(--pf-sans); font-size: 12px; letter-spacing: 0; }
@@ -968,10 +952,6 @@
   .chapter-subsection-nav button.active { font-weight: 850; }
   .rule-section-picker .rule-section-nav button { min-height: 44px; border: 0; border-left: 3px solid transparent; padding: 9px 12px; color: var(--pf-ink-soft); background: transparent; text-align: left; cursor: pointer; }
   .rule-section-picker .rule-section-nav button:hover, .rule-section-picker .rule-section-nav button.active { border-left-color: var(--pf-action); color: var(--pf-ink); background: var(--pf-surface-raised); }
-
-  :root[data-menu-state="open"] .menu-scrim { animation: pf-menu-scrim-in .2s ease-out both; }
-
-  :root[data-menu-state="closing"] .menu-scrim { animation: pf-menu-scrim-out .17s ease-in both; }
 
   @media (max-width: 600px) {
     .card-library-page .section-header h1 { font-size: clamp(30px, 8vw, 38px); }
@@ -1328,14 +1308,6 @@
 }
 
 
-/* Light mode uses a paper filing cover for the shell; blue remains a data accent. */
-@layer components {
-
-  :root:not([data-theme="dark"]) .mobile-menu-close{ border-color: var(--pf-line-strong); }
-  :root:not([data-theme="dark"]) .mobile-menu-close { color: var(--pf-ink); }
-
-}
-
 /* One shared split hero: Quick Start energy, archive-tab structure. */
 @layer components {
   .quickstart-v2 .quickstart-hero,
@@ -1444,72 +1416,6 @@
   .mat-loading span { color: var(--pf-muted); font-family: var(--pf-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
 }
 
-/* ========================================================================
-   SITE SHELL v3: slim header, folder-tab wayfinding, Dojo Index drawer,
-   command-palette search. One row, no tab strip.
-   ======================================================================== */
-@layer responsive {
-
-  /* Dojo Index: a drawer of index cards that drops from the header. */
-  .dojo-index { position: fixed; inset: 0 0 auto 0; z-index: 90; max-height: 100dvh; overflow-y: auto; border-bottom: 3px solid var(--pf-ink); padding: 84px 0 28px; color: var(--pf-ink); background: var(--pf-canvas); box-shadow: 0 18px 0 rgba(5, 12, 22, .18), 0 30px 60px rgba(5, 12, 22, .35); animation: pf-index-drop .28s cubic-bezier(.2, 1, .3, 1) both; }
-  :root[data-menu-state="closing"] .dojo-index { animation: pf-index-lift .17s ease-in both; }
-  .dojo-index-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
-  .dojo-index-heading h2 { margin: 0; font-family: var(--pf-display); font-size: clamp(34px, 5vw, 58px); font-weight: 400; line-height: .95; text-transform: uppercase; }
-  /* The Index as a lobby directory board: each hub a floor, each page a room with a dotted leader to what it is.
-     An ink board with brass trim and cream lettering in both themes, like the dark page banners. */
-  .dojo-directory { padding: 22px 26px 26px; color: var(--pf-brass-on-ink); background: radial-gradient(130% 100% at 50% 0%, var(--pf-stage-glow), var(--pf-stage-deep) 70%); border: 6px solid var(--pf-brass); border-radius: 6px; box-shadow: inset 0 0 0 2px var(--pf-stage-edge), 6px 8px 0 var(--pf-stage-edge); }
-  .dojo-directory-title { display: grid; justify-items: center; gap: 2px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 2px solid color-mix(in srgb, var(--pf-brass) 70%, transparent); text-align: center; }
-  .dojo-directory-title span { color: var(--pf-brass-on-ink); font: 700 10px/1.3 var(--pf-mono); letter-spacing: .22em; text-transform: uppercase; }
-  .dojo-directory-title b { font: 400 clamp(26px, 3vw, 34px)/1 var(--pf-display); letter-spacing: .14em; text-transform: uppercase; }
-  .dojo-directory-floors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 30px; }
-  .dojo-floor h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1px dashed color-mix(in srgb, #f3ead4 35%, transparent); color: #fffaf0; font: 400 20px/1.1 var(--pf-display); letter-spacing: .08em; text-transform: uppercase; }
-  .dojo-floor h3 span { min-width: 3.4em; color: var(--pf-brass-on-ink); font: 700 11px/1 var(--pf-mono); letter-spacing: .1em; }
-  .dojo-floor ul { display: grid; margin: 0; padding: 0; list-style: none; }
-  .dojo-floor button { display: grid; grid-template-columns: auto minmax(12px, 1fr); grid-template-rows: auto auto; column-gap: 8px; width: 100%; min-height: 44px; padding: 6px 4px; color: inherit; background: none; border: 0; border-radius: 3px; font: inherit; text-align: left; cursor: pointer; }
-  .dojo-floor button b { font: 700 14.5px/1.3 var(--pf-mono); letter-spacing: .02em; }
-  /* The dotted leader running from the room's name to the edge, like a directory board. */
-  .dojo-floor button i { align-self: center; height: 0; border-bottom: 2px dotted color-mix(in srgb, #f3ead4 35%, transparent); }
-  .dojo-floor button small { grid-column: 1 / -1; color: color-mix(in srgb, #f3ead4 72%, transparent); font: 500 12px/1.35 var(--pf-sans); }
-  .dojo-floor button:hover b, .dojo-floor button:focus-visible b { color: var(--pf-brass-on-ink); }
-  .dojo-floor button:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 1px; }
-  .dojo-floor button.is-active b { color: #ff8a73; }
-  .dojo-floor button.is-active small { color: #ff8a73; font: 800 10px/1.6 var(--pf-mono); letter-spacing: .12em; text-transform: uppercase; }
-  .dojo-floor button.is-active small::before { content: "◀ "; }
-  .dojo-index-search { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; margin-top: 22px; border: 2px dashed var(--pf-line-strong); border-radius: 6px; padding: 0 16px; color: var(--pf-muted); background: transparent; font-size: 15px; cursor: pointer; }
-  .dojo-index-search span { font-size: 20px; }
-  .dojo-index-search kbd { margin-left: auto; border: 1px solid var(--pf-line-strong); border-radius: 3px; padding: 1px 7px; font-family: var(--pf-mono); font-size: 11px; }
-  .dojo-index-search:hover { border-color: var(--pf-action); color: var(--pf-ink); }
-  @keyframes pf-index-drop { from { opacity: 0; transform: translateY(-36px); } to { opacity: 1; transform: none; } }
-  @keyframes pf-index-lift { to { opacity: 0; transform: translateY(-24px); } }
-
-  /* Search palette: hidden until "/" or Ctrl/Cmd+K. */
-  .search-palette-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; justify-items: center; align-items: start; padding: min(14vh, 120px) 16px 16px; background: var(--pf-scrim); backdrop-filter: blur(4px); }
-  .search-palette { position: relative; width: min(640px, 100%); overflow: hidden; border: 2px solid var(--pf-ink); border-radius: 8px 4px 8px 5px; color: var(--pf-ink); background: var(--pf-surface-raised); box-shadow: 8px 10px 0 var(--pf-action), 0 30px 60px rgba(0, 0, 0, .35); animation: pf-palette-in .2s cubic-bezier(.2, 1.2, .4, 1) both; }
-  .search-palette-field { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid var(--pf-line-strong); padding: 0 16px; }
-  .search-palette-field > span { color: var(--pf-action); font-size: 24px; }
-  .search-palette-field input { flex: 1; min-width: 0; min-height: 60px; border: 0; color: var(--pf-ink); background: transparent; font-size: 19px; outline: none; }
-  .search-palette-field kbd, .search-palette-foot kbd { border: 1px solid var(--pf-line-strong); border-radius: 3px; padding: 1px 6px; color: var(--pf-muted); font-family: var(--pf-mono); font-size: 10px; }
-  .search-palette .global-results { position: static; width: 100%; max-height: min(52vh, 460px); border: 0; border-radius: 0; box-shadow: none; animation: none; }
-  .search-palette-empty { display: grid; gap: 10px; padding: 18px 16px; color: var(--pf-muted); }
-  .search-palette-empty > span { font-family: var(--pf-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
-  .search-palette-empty p { margin: 0; }
-  .search-palette-empty div { display: flex; flex-wrap: wrap; gap: 8px; }
-  .search-palette-empty button { min-height: 44px; border: 1px solid var(--pf-line-strong); border-radius: 999px; padding: 0 16px; color: var(--pf-ink); background: var(--pf-surface); font-weight: 700; cursor: pointer; }
-  .search-palette-empty button:hover { border-color: var(--pf-action); }
-  .search-palette-foot { display: flex; gap: 18px; border-top: 1px solid var(--pf-line); padding: 10px 16px; color: var(--pf-muted); font-size: 11px; }
-  @keyframes pf-palette-in { from { opacity: 0; transform: translateY(-14px) scale(.98); } to { opacity: 1; transform: none; } }
-
-  @media (max-width: 1100px) and (min-width: 861px) { .dojo-directory-floors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 860px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
-    .dojo-index { padding-top: 74px; padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
-    .dojo-directory { padding: 16px 14px 18px; border-width: 4px; }
-    .dojo-directory-floors { grid-template-columns: 1fr; gap: 16px; }
-    .search-palette-backdrop { padding-top: 12px; }
-    .search-palette-foot { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { .dojo-index, .search-palette { animation: none !important; transition: none !important; } }
-  :root[data-motion="reduced"] .dojo-index, :root[data-motion="reduced"] .search-palette { animation: none !important; }
-}
 
 /* ========================================================================
    HOME v3: a fight night, not a brochure.
@@ -1693,11 +1599,6 @@
    HEADER v4: roomier. Only Play and Index carry frames; search and the
    profile are quiet; the accent colour runs along the bottom edge.
    ======================================================================== */
-@layer responsive {
-  @media (max-width: 860px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
-    .dojo-index { padding-top: calc(var(--pf-mobile-header-space) + 12px); padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
-  }
-}
 
 /* ==========================================================================
    SITE v4: FIGHT POSTERS

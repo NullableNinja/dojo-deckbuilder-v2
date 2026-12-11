@@ -4,7 +4,9 @@
 //   - exactly one bar tab carries aria-current, "page" on a tab's own page and "true" on a deeper page it owns
 //     (Play on #play lights Play, never the Ladder);
 //   - every shell control is at least 44 x 44 px;
-//   - no page scrolls sideways.
+//   - no page scrolls sideways;
+//   - the Desk opens from its tab with focus on the open drawer's tab (phones) or its title (desktop), shows one
+//     sealed tile per drawer for a new player, keeps its controls at 44px, and Escape closes it back to the Desk tab.
 //
 //   npm run build && npm run shell:check
 //   npm run shell:check -- --base http://localhost:4700/dojo-deckbuilder-v2/   (an already running server)
@@ -66,6 +68,29 @@ try {
       const expected = tab ? [[tab, current]] : [];
       if (JSON.stringify(found.current) !== JSON.stringify(expected)) failures.push(`${where}: aria-current ${JSON.stringify(found.current)}, expected ${JSON.stringify(expected)}`);
     }
+    await page.goto(server.base + "#home");
+    await page.waitForSelector(".shell-tab--desk");
+    await page.locator(".shell-tab--desk").click();
+    await page.waitForSelector(".desk");
+    await page.waitForTimeout(200);
+    const desk = await page.evaluate(() => ({
+      focus: document.activeElement?.id ?? "",
+      sealedTiles: document.querySelectorAll(".desk-tile--sealed").length,
+      small: [...document.querySelectorAll(".desk :is(a, button, input)")].filter((element) => { const box = element.getBoundingClientRect(); return box.width > 0 && (box.width < 44 || box.height < 44); }).map((element) => element.className),
+      sideways: document.documentElement.scrollWidth > window.innerWidth + 1,
+      inert: document.querySelector(".view-stage")?.inert === true,
+    }));
+    const where = `${width} ${theme} Desk`;
+    const wide = width >= 1100;
+    if (desk.focus !== (wide ? "desk-title" : "desk-drawers-tab-play")) failures.push(`${where}: focus on "${desk.focus}"`);
+    if (desk.sealedTiles !== (wide ? 4 : 1)) failures.push(`${where}: ${desk.sealedTiles} sealed tiles`);
+    if (desk.small.length) failures.push(`${where}: controls under 44px: ${desk.small.join(", ")}`);
+    if (desk.sideways) failures.push(`${where}: scrolls sideways`);
+    if (!desk.inert) failures.push(`${where}: the page behind is not inert`);
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(200);
+    const closed = await page.evaluate(() => ({ open: Boolean(document.querySelector(".desk")), focus: document.activeElement?.className ?? "" }));
+    if (closed.open || !closed.focus.includes("shell-tab--desk")) failures.push(`${where}: Escape left ${JSON.stringify(closed)}`);
     await context.close();
   }
 } finally {
@@ -73,4 +98,4 @@ try {
   server.stop();
 }
 if (failures.length) { console.error(failures.join("\n")); process.exit(1); }
-console.log(`shell check: ${SIZES.length * THEMES.length * PAGES.length} page views, all clear`);
+console.log(`shell check: ${SIZES.length * THEMES.length * PAGES.length} page views and ${SIZES.length * THEMES.length} Desk openings, all clear`);

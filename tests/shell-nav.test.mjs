@@ -37,9 +37,9 @@ test("the back arrow goes to the tab that owns the page; a tab's own page shows 
 });
 
 const CSS_FILES = [...readdirSync(new URL("../app", import.meta.url)).filter((name) => name.endsWith(".css")).map((name) => `app/${name}`)];
-const OLD_SHELL = /\.(site-header|header-inner|header-actions|header-tool|header-play|profile-menu-button|header-career-[\w-]+|index-button[\w-]*|reading-progress|gameplay-menu-tab|thumb-bar[\w-]*)(?![\w-])/;
+const OLD_SHELL = /\.(site-header|header-inner|header-actions|header-tool|header-play|profile-menu-button|header-career-[\w-]+|index-button[\w-]*|reading-progress|gameplay-menu-tab|thumb-bar[\w-]*|dojo-index[\w-]*|dojo-directory[\w-]*|dojo-floor[\w-]*|mobile-menu[\w-]*|menu-scrim|search-palette[\w-]*|global-results?)(?![\w-])|data-menu-state/;
 
-test("the old header, profile button and thumb bar styles are gone from every stylesheet", () => {
+test("the old header, profile button, thumb bar, Index drawer and search palette styles are gone from every stylesheet", () => {
   for (const file of CSS_FILES) {
     const hits = read(file).split("\n").filter((line) => OLD_SHELL.test(line));
     assert.deepEqual(hits, [], file);
@@ -56,7 +56,8 @@ test("the shell styles use tokens and one cascade layer", () => {
   const hex = css.split("\n").filter((line) => /#[0-9a-f]{3,8}\b/i.test(line));
   assert.deepEqual(hex.map((line) => line.trim().split(":")[0]), ["--pf-shell-on-stage"], "colours come from tokens");
   assert.doesNotMatch(css, /green|#0[0-9a-f]{2}[0-9a-f]0/i, "green stays a guard semantic, never chrome");
-  for (const value of css.matchAll(/z-index:\s*([^;]+);/g)) assert.match(value[1], /var\(--pf-z-|^100$/, value[0]);
+  // Layers on the page use the one scale; a single digit only orders the parts inside one component.
+  for (const value of css.matchAll(/z-index:\s*([^;]+);/g)) assert.match(value[1], /var\(--pf-z-|^\d$|^100$/, value[0]);
 });
 
 test("Settings stays behind the Field Agent badge: no standalone Settings control in the shell", () => {
