@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import "./design-lab.css";
 import type { ToastInput } from "./paper-toast-context";
 import { readUserPreferences, replaceUserLab, updateUserPreferences, type EffectIntensity, type PreferenceDensity, type ToastDuration } from "./user-preferences";
+import { saveStorage } from "./save-store.ts";
 
 type Theme = "light" | "dark";
 type LabDensity = PreferenceDensity;
@@ -272,7 +273,7 @@ function DesignLab({ theme, onToggleTheme, onToast }: DesignLabProps) {
     setToastDuration(DEFAULT_SETTINGS.toastDuration);
     setEffectIntensity(DEFAULT_SETTINGS.effectIntensity);
     setLastAction("Preferences reset. The clipboard is blank again.");
-    window.localStorage.removeItem("dojo-deckbuilder-v2:paper-fu-design-lab-v2");
+    saveStorage.removeItem("dojo-deckbuilder-v2:paper-fu-design-lab-v2");
     replaceUserLab({ selections: { ...DEFAULT_SELECTIONS }, shortlists: { ...DEFAULT_SHORTLISTS }, notes: {} });
     updateUserPreferences({ density: DEFAULT_SETTINGS.density, reducedMotion: DEFAULT_SETTINGS.reducedMotion, toastDuration: DEFAULT_SETTINGS.toastDuration, effectIntensity: DEFAULT_SETTINGS.effectIntensity });
   };

@@ -6,8 +6,11 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
+    <!-- No address (with a sign-in code in it, for a moment) is ever sent to another site. -->
+    <meta name="referrer" content="no-referrer" />
     <meta name="ddb-build" content="__DDB_BUILD__" />
-    <meta name="theme-color" content="#fffaf0" />
+    <meta name="theme-color" content="#fffaf0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#181a1e" media="(prefers-color-scheme: dark)" />
     <!-- Theme before first paint (the app module is deferred, so without this a dark-mode visitor first sees the light
          canvas). Mirrors readInitialTheme/applyThemeToDocument in app/user-preferences.ts; the two colours are the
          --pf-surface-raised (light header) and dark --pf-canvas-deep tokens, checked by tests/theme-tokens.test.mjs. -->
@@ -22,7 +25,8 @@
         root.dataset.theme = theme;
         root.style.colorScheme = theme;
         if (typeof accent === "string" && /^[a-z-]+$/.test(accent)) root.dataset.accent = accent;
-        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#181a1e" : "#fffaf0";
+        var chrome = theme === "dark" ? "#181a1e" : "#fffaf0";
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) { meta.content = chrome; });
       })();
     </script>
     <meta name="application-name" content="Dojo Deckbuilder" />
@@ -34,6 +38,11 @@
     <link rel="canonical" href="https://nullableninja.github.io/dojo-deckbuilder-v2/" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Dojo" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Dojo Deckbuilder" />
     <meta property="og:title" content="Dojo Deckbuilder — Paper. Fists. Filing." />

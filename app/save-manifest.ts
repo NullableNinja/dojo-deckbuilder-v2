@@ -1,0 +1,88 @@
+// Every record the site keeps in browser storage, in one list (docs/platform-plan.md, section 2.1).
+//
+// Each record has a name (stored as `dojo-deckbuilder-v2:<name>`), the area it lives in (`local` survives closing the
+// browser, `visit` is sessionStorage and ends with the tab), and a policy that says where a copy may travel:
+//
+//   career   - the career: merged with the career merge (largest of each counter, union of cards; nothing removed)
+//   progress - a mode's progress: travels in save files, the device mirror and the cloud; newest copy wins
+//   setting  - a preference: travels like progress; newest copy wins
+//   device   - this device only: the save file and the mirror carry it, the cloud never does (matches in progress)
+//   internal - bookkeeping: never exported, mirrored or synced (the career's own backup, format number, stamps, prints)
+//   private  - secrets: never exported, mirrored, synced or shown (sign-in tokens)
+//
+// tests/save-manifest.test.mjs fails when the code uses a record name that is not listed here, and when a name that
+// has shipped disappears without a `renamedFrom` entry. That stops a repeat of Dec 3, when every record was renamed and
+// nothing carried the old saves over.
+
+export const SAVE_PREFIX = "dojo-deckbuilder-v2:";
+
+export type SaveArea = "local" | "visit";
+export type SavePolicy = "career" | "progress" | "setting" | "device" | "internal" | "private";
+export type SaveRecordSpec = {
+  name: string;
+  area: SaveArea;
+  policy: SavePolicy;
+  /** Left out of the transfer code (kept in the save file): replays, postcards, matches in progress. */
+  heavy?: boolean;
+  /** Earlier names of this record under the prefix. Migrations copy them over (app/save-store.ts). */
+  renamedFrom?: string[];
+  /** A family of records that share a prefix (`ddb-reloaded-<build>`). */
+  family?: boolean;
+};
+
+const local = (policy: SavePolicy, names: string[], extra: Partial<SaveRecordSpec> = {}): SaveRecordSpec[] =>
+  names.map((name) => ({ name, area: "local", policy, ...extra }));
+const visit = (names: string[], extra: Partial<SaveRecordSpec> = {}): SaveRecordSpec[] =>
+  names.map((name) => ({ name, area: "visit", policy: "device", ...extra }));
+
+export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
+  ...local("career", ["paper-fu-career-v1"]),
+  ...local("progress", [
+    "paper-fu-field-test-v1", "paper-fu-cases-v1", "paper-fu-kata-v1", "paper-fu-daily-v1", "paper-fu-job-board-v1",
+    "paper-fu-quarterly-review-v1", "paper-fu-fundamentals-v1", "paper-fu-story-mode-v1", "paper-fu-personnel-v1",
+    "paper-fu-living-dojo-v1", "finished-bouts-v1", "paper-fu-banter-v1", "paper-fu-orientation-v1",
+    "paper-fu-cosmetics-v1", "paper-fu-card-picks-v1", "dojo-binder-v1", "paper-fu-forge-v3", "paper-fu-forge-v1",
+    "paper-fu-forge-field-v1", "paper-fu-rules-certified-v1", "ddb-saved-teams",
+  ]),
+  ...local("progress", ["paper-fu-postcards-v1", "paper-fu-replays-v1"], { heavy: true }),
+  ...local("setting", [
+    "paper-fu-theme", "paper-fu-user-profile-v1", "paper-fu-sound-v1", "paper-fu-edition-v1", "ddb-experiments",
+    "paper-fu-card-layout-v1", "paper-fu-commentary-v1", "paper-fu-field-test-watch", "ddb-field-settings",
+    "ddb-vfx-mode", "ddb-selected-game-mode",
+  ]),
+  ...local("device", ["paper-fu-mat-layout", "paper-fu-recent-searches-v1", "save-rescue-v1", "cloud-sync-v1"]),
+  ...local("device", ["ddb-engine-duel", "ddb-field-match"], { heavy: true }),
+  ...local("internal", ["paper-fu-career-v1-backup", "paper-fu-career-v1-probe", "paper-fu-design-lab-v2", "save-format", "save-stamps", "save-prints"]),
+  ...local("private", ["cloud-session-v1", "cloud-pkce-v1"]),
+  ...visit([
+    "paper-fu-launch-v1", "ddb-stale-build-retry-at", "ddb-ticket-toast", "fundamentals-file-seen",
+    "paper-fu-quickstart-setup", "paper-fu-quickstart-step", "paper-fu-library-tab", "paper-fu-settings-tab",
+    "paper-fu-collection-printing", "paper-fu-collection-tab", "paper-fu-forge-tab", "paper-fu-forge-draft",
+    "dojo-backstory-chapter", "ddb-dev-service-worker-cleared", "save-rescue-toast",
+  ]),
+  ...visit(["ddb-reloaded-"], { family: true }),
+];
+
+const byName = new Map(SAVE_RECORDS.filter((spec) => !spec.family).map((spec) => [`${spec.area}:${spec.name}`, spec]));
+const families = SAVE_RECORDS.filter((spec) => spec.family);
+
+/** The record a name belongs to in an area, or null for a name the manifest does not list. */
+export function recordSpec(name: string, area: SaveArea = "local"): SaveRecordSpec | null {
+  return byName.get(`${area}:${name}`) ?? families.find((spec) => spec.area === area && name.startsWith(spec.name)) ?? null;
+}
+
+/** The record name inside a full storage key, or null for a key outside the site's prefix. */
+export const recordName = (key: string) => (key.startsWith(SAVE_PREFIX) ? key.slice(SAVE_PREFIX.length) : null);
+
+/** Policies whose records carry a change time and travel between devices. */
+const SYNCED: ReadonlySet<SavePolicy> = new Set(["career", "progress", "setting"]);
+/** Policies a save file and the device mirror carry. Unknown names travel too, so nothing new is ever left behind. */
+const EXPORTED: ReadonlySet<SavePolicy> = new Set(["career", "progress", "setting", "device"]);
+
+export const isSynced = (name: string) => SYNCED.has(recordSpec(name)?.policy ?? "device");
+export function isExported(name: string) {
+  const spec = recordSpec(name);
+  if (spec) return EXPORTED.has(spec.policy);
+  return recordSpec(name, "visit") === null; // a visit record written to the device by an older build stays behind
+}
+export const isHeavy = (name: string) => Boolean(recordSpec(name)?.heavy);

@@ -57,6 +57,7 @@ import "./hp-bar.css";
 import "./ffa-ring.css";
 import "./choice-dialog.css";
 import "./tablet-mat.css";
+import { saveStorage } from "./save-store.ts";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
 
@@ -98,11 +99,11 @@ export type QuickDuelStart = { mode?: SessionMode; fighterId: string; opponentId
 export type QuickDuelMatProps = Omit<TableProps, "session" | "sessionKey" | "onSave"> & { start: QuickDuelStart; startKey: number; rulesVersion: string; table: TableOptions; difficulty: string };
 
 function readSaved(): SavedSession | null {
-  try { return JSON.parse(window.localStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ?? "null") as SavedSession | null; } catch { return null; }
+  try { return JSON.parse(saveStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ?? "null") as SavedSession | null; } catch { return null; }
 }
 
 function clearSaved() {
-  try { window.localStorage.removeItem(ENGINE_DUEL_STORAGE_KEY); } catch { /* storage blocked: nothing was saved */ }
+  try { saveStorage.removeItem(ENGINE_DUEL_STORAGE_KEY); } catch { /* storage blocked: nothing was saved */ }
 }
 
 /** Starts (or resumes) a Quick Duel session and keeps its save up to date. */
@@ -122,8 +123,8 @@ export default function QuickDuelMat({ start, startKey, rulesVersion, table, dif
   if (!session) return null;
   const save = (current: EngineSession) => {
     try {
-      if (current.over) window.localStorage.removeItem(ENGINE_DUEL_STORAGE_KEY);
-      else window.localStorage.setItem(ENGINE_DUEL_STORAGE_KEY, JSON.stringify(current.save()));
+      if (current.over) saveStorage.removeItem(ENGINE_DUEL_STORAGE_KEY);
+      else saveStorage.setItem(ENGINE_DUEL_STORAGE_KEY, JSON.stringify(current.save()));
     } catch { /* storage full or blocked: the duel continues unsaved */ }
   };
   return <QuickDuelTable {...props} session={session} sessionKey={startKey} onSave={save} onExit={() => { clearSaved(); onExit(); }} />;

@@ -15,6 +15,7 @@ import cardsJson from "./data/cards.json" with { type: "json" };
 import secondPrintingCollectible from "../content/editions/second-printing/collectible.json" with { type: "json" };
 import cardStamps from "../content/card-stamps.json" with { type: "json" };
 import { CAREER_SCHEMA, createEconomy } from "../engine/collection.mjs";
+import { saveStorage } from "./save-store.ts";
 
 export const CAREER_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1";
 export const CAREER_BACKUP_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-backup";
@@ -498,9 +499,8 @@ function emptyPayroll(reason: Payroll["reason"]): Payroll {
   return { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: 0, levelAfter: 0, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } };
 }
 
-const browserStorage = () => {
-  try { return typeof window === "undefined" ? null : window.localStorage; } catch { return null; }
-};
+/** The device's save store (app/save-store.ts), or null where storage is blocked or absent. */
+const browserStorage = () => (saveStorage.available ? saveStorage : null);
 
 /** The browser's career store. */
 export const careerStore = createCareerStore({ storage: browserStorage });

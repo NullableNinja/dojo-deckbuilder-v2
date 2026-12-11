@@ -32,6 +32,7 @@ import { IncidentChoices, OfferCard } from "./run-offers";
 import "./field-test.css";
 import { HeroIntro } from "./hero-intro";
 import { useMediaQuery } from "./use-media-query";
+import { saveStorage } from "./save-store.ts";
 
 type Card = { catalogId: string; name: string; cardType: string; stats?: Record<string, string> };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -51,8 +52,8 @@ const shortName = fighterShortName;
 type Reel = { beats: ReelBeat[]; start: [number, number]; maxHp: [number, number]; ids: [string, string]; place: string };
 const reelFighter = (reel: Reel, side: 0 | 1) => ({ card: BY_ID.get(reel.ids[side]) as unknown as ArtCard, name: shortName(reel.ids[side]), maxHp: reel.maxHp[side] });
 const WATCH_KEY = "dojo-deckbuilder-v2:paper-fu-field-test-watch";
-const readWatch = () => { try { return window.localStorage.getItem(WATCH_KEY) !== "off"; } catch { return true; } };
-const writeWatch = (on: boolean) => { try { window.localStorage.setItem(WATCH_KEY, on ? "on" : "off"); } catch { /* a per-browser convenience only */ } };
+const readWatch = () => { try { return saveStorage.getItem(WATCH_KEY) !== "off"; } catch { return true; } };
+const writeWatch = (on: boolean) => { try { saveStorage.setItem(WATCH_KEY, on ? "on" : "off"); } catch { /* a per-browser convenience only */ } };
 
 /** An auto-battled bout, already filed: what happened, the story, and what it paid. */
 type Report = { won: boolean; hpAfter: number; rounds: number; boss: boolean; opponentId: string; story: BoutStory; payroll: Payroll | null; forge: ForgeMatchRecord; outcome: "advanced" | "spare" | "over" | "lost" };

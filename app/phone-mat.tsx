@@ -26,6 +26,7 @@ import { DurabilityStamp, useWearTable, WearGlyph } from "./durability-parts";
 import { carePackageCardWords, carePackageOn } from "./care-package";
 import { CarePackageMark, CarePackageStamp } from "./care-package-parts";
 import "./phone-mat.css";
+import { saveStorage } from "./save-store.ts";
 
 // ---------- Which layout ----------
 
@@ -35,7 +36,7 @@ const PHONE_QUERY = "(max-width: 720px), (max-height: 520px) and (pointer: coars
 type MatLayout = "auto" | "table";
 
 function readLayout(): MatLayout {
-  try { return window.localStorage.getItem(LAYOUT_KEY) === "table" ? "table" : "auto"; } catch { return "auto"; }
+  try { return saveStorage.getItem(LAYOUT_KEY) === "table" ? "table" : "auto"; } catch { return "auto"; }
 }
 
 /** Whether the mat is drawn as the phone mat: on a phone-sized screen, unless the player chose the full table there. */
@@ -51,7 +52,7 @@ export function usePhoneMat() {
     return () => query.removeEventListener("change", update);
   }, []);
   const setLayout = (next: MatLayout) => {
-    try { window.localStorage.setItem(LAYOUT_KEY, next); } catch { /* storage blocked: the choice lasts this visit */ }
+    try { saveStorage.setItem(LAYOUT_KEY, next); } catch { /* storage blocked: the choice lasts this visit */ }
     setLayoutState(next);
   };
   return { phone: fits && layout === "auto", fits, setLayout };

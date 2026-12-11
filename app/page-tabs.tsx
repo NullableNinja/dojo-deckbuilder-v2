@@ -9,17 +9,20 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { keyedTab, NO_WHEEL_GESTURE, startsGesture, swipeDirection, turnPage, wheelPixels, wheelTurn } from "./pager-swipe";
 import { prefersReducedMotion } from "./paper-toast-context";
+import { SAVE_PREFIX, visitStorage } from "./save-store.ts";
 
 export type PageTab<T extends string> = { id: T; label: string; hint?: string };
 
 /** The tab the page shows, remembered in sessionStorage under `storageKey` (when given) for the rest of the visit. */
-export function usePageTab<T extends string>(tabs: PageTab<T>[], storageKey?: string, initial?: T) {
+export function usePageTab<T extends string>(tabs: PageTab<T>[], storageName?: string, initial?: T) {
+  // Every visit record lives under the site's prefix (app/save-manifest.ts lists them).
+  const storageKey = storageName && (storageName.startsWith(SAVE_PREFIX) ? storageName : `${SAVE_PREFIX}${storageName}`);
   const [tab, setTab] = useState<T>(() => {
     if (initial) return initial;
-    try { const saved = storageKey ? window.sessionStorage.getItem(storageKey) : null; if (tabs.some((entry) => entry.id === saved)) return saved as T; } catch { /* storage blocked */ }
+    try { const saved = storageKey ? visitStorage.getItem(storageKey) : null; if (tabs.some((entry) => entry.id === saved)) return saved as T; } catch { /* storage blocked */ }
     return tabs[0].id;
   });
-  const choose = (next: T) => { setTab(next); try { if (storageKey) window.sessionStorage.setItem(storageKey, next); } catch { /* storage blocked */ } };
+  const choose = (next: T) => { setTab(next); try { if (storageKey) visitStorage.setItem(storageKey, next); } catch { /* storage blocked */ } };
   return [tab, choose] as const;
 }
 

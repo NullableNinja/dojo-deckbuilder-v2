@@ -11,6 +11,7 @@
 import { useSyncExternalStore } from "react";
 import { STANDARD_EXPERIMENTS } from "./standard-features.ts";
 import { secondPrintingEngineRuns } from "../engine/second-printing-modes.mjs";
+import { saveStorage } from "./save-store.ts";
 
 export type Edition = "first-printing" | "second-printing";
 export const EDITION_IDS: Edition[] = ["first-printing", "second-printing"];
@@ -69,13 +70,13 @@ let cached: Edition | null | undefined;
 
 export function readEditionPick(): Edition | null {
   if (cached !== undefined) return cached;
-  try { const saved = window.localStorage.getItem(KEY); cached = isEdition(saved) ? saved : null; } catch { cached = null; }
+  try { const saved = saveStorage.getItem(KEY); cached = isEdition(saved) ? saved : null; } catch { cached = null; }
   return cached;
 }
 
 export function saveEdition(edition: Edition) {
   cached = edition;
-  try { window.localStorage.setItem(KEY, edition); } catch { /* storage blocked: the pick lasts this visit */ }
+  try { saveStorage.setItem(KEY, edition); } catch { /* storage blocked: the pick lasts this visit */ }
   for (const listener of listeners) listener();
 }
 

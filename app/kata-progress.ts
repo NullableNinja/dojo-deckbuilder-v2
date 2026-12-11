@@ -1,5 +1,6 @@
 // Kata Problems progress on this device: attempts, the first solve, and whether it was a clean solve (first try,
 // no hint). Kept apart from the solver so the Wardrobe can read the tally without loading the engine.
+import { saveStorage } from "./save-store.ts";
 const KEY = "dojo-deckbuilder-v2:paper-fu-kata-v1";
 
 export type KataEntry = { solvedAt: string; attempts: number; clean?: boolean };
@@ -7,7 +8,7 @@ export type KataProgress = Record<string, KataEntry>;
 export type KataTally = { solved: number; clean: number };
 
 export function readKataProgress(): KataProgress {
-  try { const parsed = JSON.parse(window.localStorage.getItem(KEY) ?? "{}"); return parsed && typeof parsed === "object" ? parsed : {}; } catch { return {}; }
+  try { const parsed = JSON.parse(saveStorage.getItem(KEY) ?? "{}"); return parsed && typeof parsed === "object" ? parsed : {}; } catch { return {}; }
 }
 
 /** Counts solves and clean solves. An entry from before clean solves were recorded counts if it took one attempt. */
@@ -31,6 +32,6 @@ export function nextKataProgress(progress: KataProgress, id: string, solved: boo
 
 export function recordAttempt(id: string, solved: boolean, hinted = false) {
   const next = nextKataProgress(readKataProgress(), id, solved, hinted, new Date().toISOString());
-  try { window.localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage blocked */ }
+  try { saveStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage blocked */ }
   return next;
 }

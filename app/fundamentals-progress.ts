@@ -1,5 +1,6 @@
 // The Fundamentals' exams passed on this device. Kept apart from the exams so the Wardrobe can read the tally without
 // loading the Kata Problems. The store is localStorage (inside the save prefix, so save files carry it).
+import { saveStorage } from "./save-store.ts";
 export type FundamentalsProgress = { version: 1; passed: Record<string, string>; attempts: Record<string, number> };
 const KEY = "dojo-deckbuilder-v2:paper-fu-fundamentals-v1";
 export const emptyFundamentals = (): FundamentalsProgress => ({ version: 1, passed: {}, attempts: {} });
@@ -9,13 +10,13 @@ export function parseFundamentals(raw: unknown): FundamentalsProgress {
   return { version: 1, passed: { ...value.passed }, attempts: typeof value.attempts === "object" && value.attempts ? { ...value.attempts } : {} };
 }
 export function readFundamentals(): FundamentalsProgress {
-  try { return parseFundamentals(JSON.parse(window.localStorage.getItem(KEY) ?? "null")); } catch { return emptyFundamentals(); }
+  try { return parseFundamentals(JSON.parse(saveStorage.getItem(KEY) ?? "null")); } catch { return emptyFundamentals(); }
 }
 /** Files an exam attempt; a win passes it (once). Returns the progress before and after. */
 export function fileExam(examinerId: string, won: boolean, now = new Date().toISOString()) {
   const before = readFundamentals();
   const after: FundamentalsProgress = { ...before, attempts: { ...before.attempts, [examinerId]: (before.attempts[examinerId] ?? 0) + 1 }, passed: won && !before.passed[examinerId] ? { ...before.passed, [examinerId]: now } : before.passed };
-  try { window.localStorage.setItem(KEY, JSON.stringify(after)); } catch { /* storage blocked: lasts this visit */ }
+  try { saveStorage.setItem(KEY, JSON.stringify(after)); } catch { /* storage blocked: lasts this visit */ }
   return { before, after };
 }
 

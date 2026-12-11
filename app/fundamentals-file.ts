@@ -3,6 +3,7 @@
 // turns from that exhibit to the next. Pure decisions plus the one note it keeps for the visit: which exams were
 // passed when the file was last open, so a new pass can be told apart from an old one.
 import { certified, EXAMINERS, examOpen, type FundamentalsProgress } from "./fundamentals.ts";
+import { visitStorage } from "./save-store.ts";
 
 /** Page ids, in order: the four examiners, then the certificate. */
 export const CERTIFICATE = "certificate";
@@ -57,11 +58,11 @@ const SEEN_KEY = "dojo-deckbuilder-v2:fundamentals-file-seen";
 /** The exams that were passed when the file was last open this visit, or null when it was not open yet. */
 export function readSeenPassed(): string[] | null {
   try {
-    const seen: unknown = JSON.parse(window.sessionStorage.getItem(SEEN_KEY) ?? "null");
+    const seen: unknown = JSON.parse(visitStorage.getItem(SEEN_KEY) ?? "null");
     return Array.isArray(seen) ? seen.filter((id): id is string => typeof id === "string") : null;
   } catch { return null; }
 }
 
 export function rememberSeenPassed(progress: FundamentalsProgress) {
-  try { window.sessionStorage.setItem(SEEN_KEY, JSON.stringify(Object.keys(progress.passed))); } catch { /* storage blocked: no turn next time */ }
+  try { visitStorage.setItem(SEEN_KEY, JSON.stringify(Object.keys(progress.passed))); } catch { /* storage blocked: no turn next time */ }
 }

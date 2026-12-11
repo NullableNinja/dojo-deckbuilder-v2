@@ -1,13 +1,37 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { defineConfig, loadEnv, type Plugin } from "vite";
+import { fillServiceWorker, shellAssets, supabaseHost, withContentSecurityPolicy } from "./scripts/app-shell.mjs";
+
+/**
+ * The installable app's build steps (scripts/app-shell.mjs): a Content-Security-Policy in every page, and the service
+ * worker's build id and offline file list. Web builds only: the offline package and Electron load from file:// and
+ * register no worker.
+ */
+function appShell(connectHost: string | null): Plugin {
+  let outDir = "dist";
+  return {
+    name: "paper-fu-app-shell",
+    apply: "build",
+    configResolved(config) { outDir = config.build.outDir; },
+    transformIndexHtml: { order: "post", handler: (html) => withContentSecurityPolicy(html, { connectHost }) },
+    async writeBundle(_options, bundle) {
+      const worker = join(outDir, "sw.js");
+      await writeFile(worker, fillServiceWorker(await readFile(worker, "utf8"), shellAssets(bundle)));
+    },
+  };
+}
 
 export default defineConfig(({ mode }) => {
   const repositoryName = process.env.GITHUB_REPOSITORY?.split("/").at(-1);
   const pagesBase = repositoryName ? `/${repositoryName}/` : "/dojo-deckbuilder-v2/";
+  // Public by design (docs/supabase-setup.md); absent by default, which leaves sign-in off.
+  const env = loadEnv(mode, process.cwd(), "VITE_");
 
   return {
     base: mode === "offline" ? "./" : pagesBase,
-    plugins: [react()],
+    plugins: [react(), ...(mode === "offline" ? [] : [appShell(supabaseHost(env.VITE_SUPABASE_URL))])],
     build: {
       outDir: "dist",
       emptyOutDir: true,

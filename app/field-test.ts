@@ -11,6 +11,7 @@ import config from "../content/field-test.json" with { type: "json" };
 import { FIELD_TEST_KEY } from "./field-test-status.ts";
 import type { ForgeFiveHand, ForgeSpec } from "./forge-five.ts";
 import { FIGHTERS, afterBout, applyEffects, canAfford as kitCanAfford, cardName, dealCardOffers, dealEffects, dealFinds, describeEffects, equipmentFor, grantReroll as kitGrantReroll, offerRng, rerollsAt, rerollsLeft as kitRerollsLeft, seatPosition, settleGamble, shreddable as kitShreddable, spendReroll, stepRng, stepUp, takeOfferInto, type Boon, type Dealt, type Effects, type Offer } from "./run-kit.ts";
+import { saveStorage } from "./save-store.ts";
 
 export type { Boon, Offer } from "./run-kit.ts";
 export { cardName } from "./run-kit.ts";
@@ -225,7 +226,7 @@ const blankFighter = (): FighterRuns => ({ runs: 0, bestFloor: 0, passed: 0, win
 
 export function readFieldTest(): Saved {
   try {
-    const saved = JSON.parse(window.localStorage.getItem(KEY) ?? "null");
+    const saved = JSON.parse(saveStorage.getItem(KEY) ?? "null");
     // A run still in progress on an older floor plan cannot continue: its stops no longer line up.
     const current = saved?.run?.version === 1 && (saved.run.status !== "active" || saved.run.plan === config.plan) ? saved.run : null;
     if (saved && typeof saved === "object") return { run: current, best: { ...emptyBest(), ...saved.best, byFighter: { ...(saved.best?.byFighter ?? {}) } } };
@@ -247,7 +248,7 @@ export function nextBest(best: FieldBest, previous: FieldRun | null, run: FieldR
 export function writeFieldTest(run: FieldRun | null) {
   const saved = readFieldTest();
   const best = nextBest(saved.best, saved.run, run);
-  try { window.localStorage.setItem(KEY, JSON.stringify({ run, best })); } catch { /* storage blocked: the run lasts this visit */ }
+  try { saveStorage.setItem(KEY, JSON.stringify({ run, best })); } catch { /* storage blocked: the run lasts this visit */ }
   return { run, best };
 }
 

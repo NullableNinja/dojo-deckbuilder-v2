@@ -21,3 +21,19 @@
 .save-confirm h3 { margin: 0 0 6px; font-family: var(--pf-display); }
 .save-confirm p { margin: 0 0 12px; line-height: 1.5; }
 .profile-save :is(button, textarea):focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+
+/* Your saves: device status, the older-save rescue and the account card (app/save-status.tsx, app/cloud-account.tsx). */
+.save-grid--status { margin-bottom: 16px; }
+.save-status-stamp { display: inline-block; padding: 2px 8px; margin-right: 4px; font: 700 11px/1.6 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--pf-ink); border: 2px solid currentColor; border-radius: 2px; transform: rotate(-2deg); }
+.save-status-stamp[data-state="protected"] { color: var(--pf-ink); background: color-mix(in srgb, var(--pf-brass) 22%, transparent); }
+.save-status-stamp[data-state="best-effort"] { color: var(--pf-action-text); }
+.save-card .save-status-line, .save-card .cloud-account-note { color: var(--pf-ink); }
+.save-rescue { position: relative; border-left: 5px solid var(--pf-brass); }
+.save-rescue h3 { padding-right: 76px; }
+.save-rescue-stamp { position: absolute; top: 10px; right: 12px; padding: 2px 8px; font: 700 11px/1.6 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--pf-ink); border: 2px solid var(--pf-brass); transform: rotate(4deg); }
+.cloud-email { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+.cloud-email-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.cloud-email-row input { flex: 1 1 180px; min-height: 44px; padding: 8px 10px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); font: inherit; font-weight: 400; }
+.cloud-email-row input:focus-visible, .save-confirm:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+.button.cloud-danger { color: var(--pf-action-text); border-color: currentColor; }
+.button.primary.cloud-danger { color: var(--pf-on-action); background: var(--pf-action); }
