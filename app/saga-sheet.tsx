@@ -70,6 +70,8 @@ export function LevelUpSheet({ decision, odds, onChoose }: { decision: Extract<D
       <h2 id={groupId}>{decision.pending.title} · pick one</h2>
     </header>
     <div className="saga-perks" role="radiogroup" aria-labelledby={groupId} onKeyDown={(event) => {
+      // Enter takes the perk under focus (a radio group's default action); Space and a tap only pick it.
+      if (event.key === "Enter") { event.preventDefault(); onChoose(picked); return; }
       const at = perks.findIndex((entry) => entry.index === picked);
       const move = ({ ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 } as Record<string, number>)[event.key];
       if (!move) return;
