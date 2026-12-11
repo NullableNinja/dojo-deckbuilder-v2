@@ -1,5 +1,12 @@
 # Story Mode v2: the plan
 
+> **Superseded where it differs (Dec 11).** The owner's Saga vision (third-person arcs, battling as the protagonist,
+> a real board per chapter with dice and a travelling peg, lots of events, growth inside a chapter, Commendation Stamps,
+> World Changes) is specified in `docs/story-mode-v2-framework.md`, which supersedes this plan wherever the two differ.
+> The ledger (`docs/story-mode-v2-changes.json`) is re-aimed there, and its milestone lines now live in the framework.
+> This plan remains the record of the performance study, the reference study and the critique; what carries forward
+> from it is listed in the framework's Appendix B.
+
 **Revision 2, Dec 7.** This revision folds in the owner's newest message, the completeness critique (46 items), the
 study of the two roguelikes the owner named, and the measured performance baseline
 (`docs/story-mode-v2-performance.md`). Appendix A shows the critique items one by one, Appendix B the points we did not

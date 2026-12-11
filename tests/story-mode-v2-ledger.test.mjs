@@ -1,5 +1,5 @@
-// The Story Mode v2 change ledger (docs/story-mode-v2-changes.json): at least 120 distinct, verifiable changes, every
-// area and scorecard measure covered, the owner-readable Markdown rendered from the JSON, and the plan's milestone
+// The Story Mode v2 change ledger (docs/story-mode-v2-changes.json, re-aimed Dec 11): at least 120 distinct, verifiable changes, every
+// area and scorecard measure covered, the owner-readable Markdown rendered from the JSON, and the framework's milestone
 // "**Ledger" lines listing every ID exactly once under the milestone the ledger gives it.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -13,7 +13,7 @@ test("the ledger holds at least 120 distinct, verifiable changes across every re
   assert.deepEqual(ledgerProblems(ledger), []);
 });
 
-test("the plan's milestones list every ledger ID once, under the ledger's milestone", () => {
+test("the framework's milestones list every ledger ID once, under the ledger's milestone", () => {
   assert.deepEqual(planProblems(ledger, readFileSync(PLAN_MD, "utf8")), []);
 });
 

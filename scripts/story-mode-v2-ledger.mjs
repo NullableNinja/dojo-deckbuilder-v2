@@ -1,6 +1,6 @@
 // The Story Mode v2 change ledger: docs/story-mode-v2-changes.json is the source of truth, and
-// docs/story-mode-v2-changes.md is rendered from it. The milestone sections of docs/story-mode-v2-plan.md list the
-// ledger IDs each milestone delivers.
+// docs/story-mode-v2-changes.md is rendered from it. The milestone sections of docs/story-mode-v2-framework.md (which
+// supersedes the Dec 7 plan) list the ledger IDs each milestone delivers.
 //
 //   node scripts/story-mode-v2-ledger.mjs           # validate the ledger and the plan's milestone lists
 //   node scripts/story-mode-v2-ledger.mjs --write   # validate, then re-render the Markdown table
@@ -12,16 +12,17 @@ import { fileURLToPath } from "node:url";
 const ROOT = new URL("../", import.meta.url);
 export const LEDGER_JSON = fileURLToPath(new URL("docs/story-mode-v2-changes.json", ROOT));
 export const LEDGER_MD = fileURLToPath(new URL("docs/story-mode-v2-changes.md", ROOT));
-export const PLAN_MD = fileURLToPath(new URL("docs/story-mode-v2-plan.md", ROOT));
+export const PLAN_MD = fileURLToPath(new URL("docs/story-mode-v2-framework.md", ROOT));
 
 export const MIN_CHANGES = 120;
-export const MILESTONES = ["M1a", "M1b", "M2", "M3", "M4"];
+export const MILESTONES = ["M1", "M2", "M3", "M4"];
 export const BASELINE_KINDS = ["measured", "counted from code", "absent"];
-/** Areas the owner's brief names; each must carry at least three changes. Other areas may be added. */
+/** Areas the owner's briefs name (Dec 7 and the Dec 11 Saga vision); each must carry at least three changes. */
 export const REQUIRED_AREAS = [
-  "Performance", "Pacing", "Map", "Pop-up cards", "Auto-battle and take-over", "Run depth", "Meta-progression",
-  "Card inspection", "Story delivery", "Animation and reduced motion", "Phone and tablet layout", "Accessibility",
-  "Save carry-over", "Second Printing",
+  "Performance", "Pacing", "Board and dice", "Events", "Growth", "Saga and perspective", "World Changes",
+  "Story Package", "Story delivery", "Pop-up cards", "Auto-battle and take-over", "Rewards and meta",
+  "Card inspection", "Animation and reduced motion", "Phone and tablet layout", "Accessibility", "Save carry-over",
+  "Determinism and fairness", "Second Printing",
 ];
 const FIELDS = ["id", "area", "change", "metric", "baseline", "baselineKind", "baselineSource", "target", "milestone", "verify"];
 const SCORECARD = ["Fun and pull", "The map", "Clarity", "Pop-up cards", "Auto-play and take-over", "Card inspection",
@@ -141,8 +142,13 @@ export function renderLedger(ledger) {
   out.push("Owner (Tommy), Dec 7: \"For story mode v2, I want to see at least a hundred measurable changes. This is not a",
     "fix or an update; this is a true v2. It needs to have dramatically improved performance. It needs to be significantly",
     "better in every aspect that's measurable.\"", "");
+  out.push("**Version 2, Dec 11: re-aimed at the owner's Saga vision** (third-person arcs, battling as the protagonist, a real",
+    "board per chapter with dice and a travelling peg, lots of events, growth inside a chapter, Commendation Stamps, World",
+    "Changes). The framework is `docs/story-mode-v2-framework.md`, which supersedes the Dec 7 plan where they differ. Rows",
+    "that still fit from version 1 are kept with their measured baselines; rows tied to the rejected risky/safe lanes,",
+    "Hall Passes and act sheets are gone.", "");
   out.push(`**${changes.length} changes**, each a distinct thing you will see or a number we measure, with today's value (v1), the`,
-    "v2 target, the build that delivers it and how we check it. The plan is `docs/story-mode-v2-plan.md`; each milestone",
+    "v2 target, the build that delivers it and how we check it. The plan is `docs/story-mode-v2-framework.md`; each milestone",
     "there lists its ledger IDs. The same data is in `docs/story-mode-v2-changes.json` for automated checks", "(`tests/story-mode-v2-ledger.test.mjs`).", "");
   out.push("## How to read it", "");
   out.push("- **v1** is today's Story Mode: **measured** with `npm run measure:story` ([perf] = `docs/story-mode-v2-performance.md`,",
@@ -150,9 +156,10 @@ export function renderLedger(ledger) {
     "  `docs/story-mode-v2-scorecard.md`); **counted** from the v1 code (the file is named); or **absent** when v1 has no such",
     "  feature.",
     "- **Target** is the v2 number. Where a performance budget tightens build by build, the staged budgets are in brackets;",
-    "  **M** is the build where the final target is met (M1a and M1b together are M1).",
+    "  **M** is the build where the final target is met (M1 engine and demo package, M2 phone UI end to end, M3 connected",
+    "  arcs and World Changes, M4 juice, auto-play and coming back).",
     "- **Checked by** names the test, the npm script or the browser audit. `npm run audit:story` is the scripted browser",
-    "  pass the plan adds in M1a: iPhone 13 portrait (390 x 664), phone landscape (664 x 390), tablet portrait (820 x 1180)",
+    "  pass added in M2: phones at 360 x 780, 390 x 844 and 430 x 932, phone landscape, tablet portrait (820 x 1180)",
     "  and desktop (1440 x 900), each in light **and** dark, plus phone dark with reduced motion. Test files that do not",
     "  exist yet are written in the build that delivers the change.",
     "- **No padding.** Two views of one change (raw and gzip bytes, open and close, taps and seconds on one path) are one",
