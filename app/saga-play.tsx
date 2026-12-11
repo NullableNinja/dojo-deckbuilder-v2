@@ -40,6 +40,8 @@ export type SagaPlayProps = {
   nextLabel?: string;
   /** The Gold Stars the Saga granted when it filed the finished run (null until it is filed). */
   granted?: number | null;
+  /** Whether filing a lost run added a Gold Star shard (null until it is filed). */
+  shardFiled?: boolean | null;
   /** Shown on the receipt under the paper (the Keepsake pick after a won chapter). */
   receiptExtra?: ReactNode;
   /** The hand-off stamp this chapter was opened with ("Crossed Paths"): the intro scene's title. */
@@ -51,7 +53,7 @@ export type SagaPlayProps = {
 
 type Anim = { from: string; path: string[]; at: number; tumbling: boolean } | null;
 
-export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedActions = [], carry, still, onChange, onBout, onExit, onNext, nextLabel, granted = null, receiptExtra, stamp = null, boutOnMat = false, onResumeBout }: SagaPlayProps) {
+export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedActions = [], carry, still, onChange, onBout, onExit, onNext, nextLabel, granted = null, shardFiled = null, receiptExtra, stamp = null, boutOnMat = false, onResumeBout }: SagaPlayProps) {
   const start = useMemo(() => createChapterRun(env, { arcId, chapterId, seed, carry }), [env, arcId, chapterId, seed]); // eslint-disable-line react-hooks/exhaustive-deps
   const [run, setRun] = useState<{ state: RunState; actions: RunAction[] }>(() => {
     try { return { state: replay(env, start, savedActions), actions: [...savedActions] }; } catch { return { state: start, actions: [] }; }
@@ -65,6 +67,8 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
   const [quickBusy, setQuickBusy] = useState(false);
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((timer) => window.clearTimeout(timer)), []);
+  // A chapter opens at the top of the page, never at the scroll the last receipt or arc screen left behind.
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const described = useMemo(() => describe(env, run.state), [env, run.state]);
   const decision = useMemo(() => decisionOf(env, run.state), [env, run.state]);
@@ -116,7 +120,7 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
 
   if (decision.kind === "over" && !busy) {
     return <main className={`saga-screen is-receipt${still ? " is-still" : ""}`}>
-      <SagaReceipt env={env} state={run.state} granted={granted} nextLabel={nextLabel ?? "Back to the chapters"} onNext={onNext ?? onExit} onBoard={onNext ? onExit : undefined} extra={receiptExtra} />
+      <SagaReceipt env={env} state={run.state} granted={granted} shardFiled={shardFiled} nextLabel={nextLabel ?? "Back to the chapters"} onNext={onNext ?? onExit} onBoard={onNext ? onExit : undefined} extra={receiptExtra} />
     </main>;
   }
 

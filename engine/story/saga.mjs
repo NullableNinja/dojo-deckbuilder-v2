@@ -290,6 +290,21 @@ export function takeHandoff(pkg, saga, arcId) {
   return { saga: { ...saga, stamps }, handoff, introScene: handoff.scene };
 }
 
+/**
+ * The complete arc whose hand-off leads to this chapter and has not been taken yet (its stamp is not filed), or null.
+ * Starting the chapter any other way (the Saga spine after leaving or reloading the arc complete screen) still takes
+ * the hand-off, so the perspective switch plays once and the stamp is filed whichever door the player used.
+ */
+export function pendingHandoff(pkg, saga, arcId, chapterId) {
+  const filed = (handoff) => (saga.stamps ?? []).some((entry) => entry.chapterId === handoff.chapterId && entry.stamp === handoff.stamp);
+  for (const [fromArcId, arcSave] of Object.entries(saga.arcs ?? {})) {
+    if (!arcSave?.complete) continue;
+    const handoff = arcHandoff(pkg, saga, fromArcId);
+    if (handoff && handoff.arcId === arcId && handoff.chapterId === chapterId && !filed(handoff)) return fromArcId;
+  }
+  return null;
+}
+
 /** The stamp a chapter was opened with by a hand-off (`Crossed Paths`), or null. */
 export const chapterStamp = (saga, chapterId) => (saga.stamps ?? []).find((entry) => entry.chapterId === chapterId)?.stamp ?? null;
 

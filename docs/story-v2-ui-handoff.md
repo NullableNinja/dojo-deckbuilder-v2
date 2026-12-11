@@ -87,7 +87,7 @@ Done, item by item against the list above:
 ## M2a (Dec 11): Arc 1 complete and the hand-off to Bento
 
 What the M2a step added on top of M1.5, file by file. The ledger's M2a rows now carry a status
-(`docs/story-mode-v2-changes.md`: 53 delivered, 8 partial, 4 open, each with what is left).
+(`docs/story-mode-v2-changes.md`: 49 delivered, 12 partial, 4 open, each with what is left).
 
 | File | What it does |
 |---|---|
@@ -109,3 +109,24 @@ Left for M2b and later: per-space info sheets, card faces in offers and the oppo
 Ringside status strip, the first-completion foil for a Story Mode v2 boss, pose-name checks, automatic continuation
 beats, `npm run story:art` derivatives (no board art exists yet), `npm run audit:story`, and the Second Printing switch
 for chapters (an owner decision in `content/edition-policy.json`).
+
+## M2a review (Dec 11): a phone player's fixes after Parry's whole arc
+
+Played on an iPhone 13 profile (390 x 844) in light and dark, with and without reduced motion, plus 360 x 780 and
+430 x 932: Parry's four chapters from a fresh save, chapter 4 from a seeded save (won, lost three times, won), the arc
+complete screen left by Meet, by Back to the Saga and by a reload, Bento's Crossed Paths chapter, and a v1 save opening
+in v2. Screenshots under `scratchpad/sm2-shots/m2a-review/`.
+
+| Found | Fix |
+|---|---|
+| Leaving or reloading the arc complete screen, then starting Bento's chapter from the spine, skipped the perspective switch and never filed the Crossed Paths stamp. | `engine/story/saga.mjs` `pendingHandoff` finds an untaken hand-off into a chapter; `app/saga-store.ts` `startChapter` takes it, so the switch plays once whichever door the player uses. |
+| After the first receipt, every next chapter (and Bento's board) opened scrolled down past the run strip, with the site footer on screen. | The board, the receipt and the arc complete screen open at the top of the page. |
+| A stale tab could write its action log over a run another tab had moved on, or onto a different chapter. | `withActions` refuses a log that does not continue the stored run of the same chapter and seed; the board reloads the stored run with an "Updated from another tab" toast (SM2-254). |
+| The receipt counted Quick-filed bouts as watched, and printed "Events 9 · 24 choices". | Bouts read "by hand, watched, quick-filed"; Events and Choices are separate rows. |
+| A lost run's receipt promised a Gold Star shard even when the chapter's shards were used up. | The receipt says so only when the Saga filed one. |
+| Arc complete said the Keepsake went "to the Corkboard" (no v2 screen shows it there); Bento's arc offered 6 Gold Stars for finishing an arc whose last three chapters are not written. | "Keepsake retired with the arc"; the arc screen says how many chapters are still being written. |
+| The site's Top button sat over the receipt's last button. | The receipt ends with room for it. |
+| A won run never filed the scenes it showed on the Saga. | `finishRun` passes the run's seen scenes. |
+| 43 delivered M2a ledger rows named test files or `npm run audit:story`, none of which exist; SM2-070, SM2-112, SM2-124 and SM2-155 did not meet their metric. | Each row now names the test that checks it or the M2a browser audit; those four are partial with what is left; `scripts/story-mode-v2-ledger.mjs` fails a delivered row whose check does not exist. |
+
+Ledger now: M2a 49 delivered, 12 partial, 4 open. Not changed here: M1 and M1.5 rows still carry no status at all.

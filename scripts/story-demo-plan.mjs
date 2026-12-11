@@ -4,7 +4,7 @@
 // passes it: a noticeboard), `story:<scene>`, `key:<flag>`, `door:<flag>`, `shortcut><tile>`. A chapter's `tornPage`
 // is what a lost run still files on the Corkboard (its consolation; first drafts for the owner).
 
-const STAMP = (amount) => [{ kind: "forgeMaterial", id: "gold-star", amount, for: "protagonist" }];
+const GOLD_STARS = (amount) => [{ kind: "forgeMaterial", id: "gold-star", amount, for: "protagonist" }];
 
 const parry = {
   id: "arc-parry", act: "I", difficulty: "student",
@@ -13,7 +13,7 @@ const parry = {
     cover: "covers/arc-parry", tease: "Mrs. Parry has come to collect her dish.", opensAfter: null, introducedIn: null,
     chapters: ["parry-1", "parry-2", "parry-3", "parry-4"],
     next: [{ arcId: "arc-bento", when: { arcComplete: "arc-parry" }, chapterId: "bento-1", scene: "bento-1.crossed", stamp: "Crossed Paths", tease: "Same lunch rush. His side of it." }],
-    keepsake: { offer: 3 }, rewards: { onComplete: STAMP(6) },
+    keepsake: { offer: 3 }, rewards: { onComplete: GOLD_STARS(6) },
   },
   chapters: [
     {
@@ -99,7 +99,7 @@ const bento = {
     id: "arc-bento", title: "The Lunch Rush of Doom", protagonistId: "DDB-CHR-CORE-023", protagonistTags: ["domestic", "kitchen"], act: "I",
     cover: "covers/arc-bento", tease: "Bento has asked for a receipt for a dumpling.", opensAfter: { arcComplete: "arc-parry" },
     introducedIn: { chapterId: "parry-2", scene: "parry-2.open" },
-    chapters: ["bento-1", "bento-2", "bento-3", "bento-4"], next: [], keepsake: { offer: 3 }, rewards: { onComplete: STAMP(6) },
+    chapters: ["bento-1", "bento-2", "bento-3", "bento-4"], next: [], keepsake: { offer: 3 }, rewards: { onComplete: GOLD_STARS(6) },
   },
   chapters: [
     {

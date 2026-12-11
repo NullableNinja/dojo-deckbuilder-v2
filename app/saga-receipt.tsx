@@ -9,18 +9,23 @@ import { receiptView, type RunEnv, type RunState } from "./saga-view.ts";
  * `granted`: the Gold Stars the Saga paid when it filed this run (a replay of a cleared chapter pays none); null shows
  * what a first clear pays.
  */
-export function SagaReceipt({ env, state, granted = null, onNext, nextLabel, onBoard, extra }: { env: RunEnv; state: RunState; granted?: number | null; onNext: () => void; nextLabel: string; onBoard?: () => void; extra?: ReactNode }) {
+export function SagaReceipt({ env, state, granted = null, shardFiled = null, onNext, nextLabel, onBoard, extra }: { env: RunEnv; state: RunState; granted?: number | null; shardFiled?: boolean | null; onNext: () => void; nextLabel: string; onBoard?: () => void; extra?: ReactNode }) {
   const receipt = receiptView(env, state, sagaNames);
   const stars = granted ?? receipt.goldStars;
+  // The shard the run proposed, said only when the Saga filed it (none once a chapter is cleared or its shards are in).
+  const shard = Boolean(receipt.consolation?.shard) && shardFiled !== false;
   const headingRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { headingRef.current?.focus({ preventScroll: true }); }, []);
+  // The paper reads from its top: the page scrolls there and focus moves to the heading.
+  useEffect(() => { window.scrollTo(0, 0); headingRef.current?.focus({ preventScroll: true }); }, []);
   const rows: [string, string][] = [
     ["Rolls", String(receipt.rolls)], ["Laps", String(receipt.laps)], ["Spaces", String(receipt.spacesVisited)],
     ["Bouts", receipt.boutsLine],
     ...(receipt.goal ? [["Goal", `${receipt.goal.done ? "Done" : `${receipt.goal.progress}${receipt.goal.count ? ` of ${receipt.goal.count}` : ""}`} · ${receipt.goal.label}`] as [string, string]] : []),
     ["Level", `${receipt.level} (${receipt.levelUps} level-up${receipt.levelUps === 1 ? "" : "s"})`],
     ["Perks", receipt.perkNames.join(", ") || "none"],
-    ["Events", `${receipt.events.length} · ${receipt.choices} choice${receipt.choices === 1 ? "" : "s"}`],
+    ["Events", String(receipt.events.length)],
+    // Every pick counts here (events, level-ups, shops, training, an elite's reward), so it is its own row.
+    ["Choices", String(receipt.choices)],
     ["Desk Items", receipt.deskItemNames.join(", ") || "none"],
     ["Deck", `+${receipt.cardsAdded.length} / −${receipt.cardsRemoved.length} cards`],
   ];
@@ -34,7 +39,7 @@ export function SagaReceipt({ env, state, granted = null, onNext, nextLabel, onB
       <p className="saga-receipt-route"><span>Route</span><span className="saga-receipt-dots" role="img" aria-label={`${receipt.route.length} spaces landed on`}>{receipt.route.map((id: string) => <i key={id} />)}</span></p>
       {receipt.won && stars > 0 && <p className="saga-receipt-stars"><b>+ {stars} Gold Star{stars === 1 ? "" : "s"}</b> for {receipt.protagonist}, for the Forge</p>}
       {receipt.won && stars === 0 && <p className="saga-receipt-stars is-none">Gold Stars for this chapter were paid on its first clear.</p>}
-      {!receipt.won && <p className="saga-receipt-stars is-none">No Gold Stars this time.{receipt.consolation ? ` Your next try starts with ${receipt.consolation.xp} XP${receipt.consolation.spareUniforms ? " and a spare uniform" : ""}${receipt.consolation.shard ? ", and a Gold Star shard is filed toward the next one" : ""}.` : ""}</p>}
+      {!receipt.won && <p className="saga-receipt-stars is-none">No Gold Stars this time.{receipt.consolation ? ` Your next try starts with ${receipt.consolation.xp} XP${receipt.consolation.spareUniforms ? " and a spare uniform" : ""}${shard ? ", and a Gold Star shard is filed toward the next one" : ""}.` : ""}</p>}
       <p className="saga-receipt-case">Case {receipt.caseLabel}</p>
     </div>
     {extra}

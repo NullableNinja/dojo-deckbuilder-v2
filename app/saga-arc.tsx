@@ -31,6 +31,7 @@ export function SagaArcPicker({ env, progress, shelf, onPlay, initialArc }: { en
   const chosen = chapters.find((chapter) => chapter.id === picked && playable(chapter)) ?? next;
   const lead = arc ? sagaSprite(arc.protagonistId, "ready-stance") : null;
   const stars = arc ? arcStars(arc) : 0;
+  const unwritten = chapters.filter((chapter) => !chapter.playable).length;
   const kept = arc ? shelf.keepsake(arc.id) : { deskItem: null, card: null };
   const listId = useId();
   if (!arc) return <section className="saga-arcs"><p>No story package is installed.</p></section>;
@@ -80,7 +81,8 @@ export function SagaArcPicker({ env, progress, shelf, onPlay, initialArc }: { en
         </li>;
       })}
     </ol>
-    {stars > 0 && <p className="saga-note saga-arc-pays">{spineArc?.complete ? `Arc complete: ${stars} Gold Stars paid to ${lead?.name}.` : `Finishing the arc pays ${stars} Gold Stars for ${lead?.name}, once.`}</p>}
+    {stars > 0 && <p className="saga-note saga-arc-pays">{spineArc?.complete ? `Arc complete: ${stars} Gold Stars paid to ${lead?.name}.`
+      : `${unwritten ? `${unwritten} of these chapters ${unwritten === 1 ? "is" : "are"} still being written. ` : ""}Finishing the arc pays ${stars} Gold Stars for ${lead?.name}, once.`}</p>}
     <div className="saga-sheet-actions is-docked">
       <button type="button" className="saga-primary" disabled={!chosen || locked} onClick={() => chosen && onPlay(arc.id, chosen.id)}>{locked ? "Locked" : chosen ? `${chosen.current ? "Continue" : chosen.won ? "Replay" : "Play"} chapter ${chosen.number}` : "No chapter is playable yet"}</button>
       {chosen && !locked && progress.current && !chosen.current && <p className="saga-note is-on-ink">This starts a new run and closes the one in progress.</p>}

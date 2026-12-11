@@ -6,7 +6,7 @@
 //   node scripts/story-mode-v2-ledger.mjs --write   # validate, then re-render the Markdown table
 //
 // tests/story-mode-v2-ledger.test.mjs runs the same checks and fails when the Markdown is out of date.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = new URL("../", import.meta.url);
@@ -32,10 +32,23 @@ const SCORECARD = ["Fun and pull", "The map", "Clarity", "Pop-up cards", "Auto-p
 
 export const loadLedger = () => JSON.parse(readFileSync(LEDGER_JSON, "utf8"));
 
+/** What a delivered row's check may name: the repository's test files and npm scripts as they are today. */
+export const repoChecks = () => ({
+  testExists: (file) => existsSync(fileURLToPath(new URL(file, ROOT))),
+  scripts: new Set(Object.keys(JSON.parse(readFileSync(fileURLToPath(new URL("package.json", ROOT)), "utf8")).scripts ?? {})),
+});
+
+/** The test files and npm scripts a delivered row names that do not exist (a check that has not been written). */
+function missingChecks(entry, { testExists, scripts }) {
+  const tests = (entry.verify.match(/tests\/[\w.-]+\.test\.mjs/g) ?? []).filter((file) => !testExists(file));
+  const npm = [...entry.verify.matchAll(/npm run ([\w:.-]*[\w])/g)].map((match) => match[1]).filter((name) => !scripts.has(name));
+  return [...tests, ...npm.map((name) => `npm run ${name}`)];
+}
+
 const normal = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 /** Every problem with the ledger, as plain sentences; an empty list means it is valid. */
-export function ledgerProblems(ledger) {
+export function ledgerProblems(ledger, checks = repoChecks()) {
   const problems = [];
   const changes = ledger.changes ?? [];
   if (changes.length < MIN_CHANGES) problems.push(`${changes.length} changes; at least ${MIN_CHANGES} are required`);
@@ -51,6 +64,7 @@ export function ledgerProblems(ledger) {
     if (!Array.isArray(entry.scorecard) || entry.scorecard.some((n) => !Number.isInteger(n) || n < 1 || n > 12)) problems.push(`${entry.id}: scorecard must list measures 1-12`);
     if (/^\s*(works|looks|is fine) in dark mode/i.test(entry.change ?? "")) problems.push(`${entry.id}: "works in dark mode" alone is not a change`);
     if (!/(tests\/|npm run|audit)/.test(entry.verify ?? "")) problems.push(`${entry.id}: verify must name a test, an npm script or an audit`);
+    if (entry.status === "delivered") for (const check of missingChecks(entry, checks)) problems.push(`${entry.id}: delivered, but its check ${check} does not exist`);
     for (const key of ["change", "metric"]) {
       const value = normal(entry[key] ?? "");
       if (seen[key].has(value)) problems.push(`${entry.id}: same ${key} as ${seen[key].get(value)}`);

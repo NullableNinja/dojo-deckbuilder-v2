@@ -250,7 +250,9 @@ export const sagaArcs = (env: RunEnv): any[] => (env.pkg.meta?.saga?.arcs ?? [..
 export function receiptView(env: RunEnv, state: RunState, names: Names) {
   const receipt = runReceipt(env, state) as any;
   const chapter = env.pkg.chapters.get(state.chapterId);
-  const watched = receipt.bouts.filter((bout: any) => bout.how && bout.how !== "hand").length;
+  const quick = receipt.bouts.filter((bout: any) => bout.how === "quick").length;
+  const watched = receipt.bouts.filter((bout: any) => bout.how && bout.how !== "hand" && bout.how !== "quick").length;
+  const ways = [`${receipt.bouts.length - watched - quick} by hand`, watched ? `${watched} watched` : "", quick ? `${quick} quick-filed` : ""].filter(Boolean).join(", ");
   return {
     ...receipt,
     won: receipt.status === "won",
@@ -262,7 +264,7 @@ export function receiptView(env: RunEnv, state: RunState, names: Names) {
     goal: chapter?.objective ? { label: chapter.objective.label ?? "Goal", progress: receipt.objective.progress ?? 0, count: chapter.objective.count ?? null, done: Boolean(receipt.objective.done) } : null,
     /** The case number as printed: the seed only (the package and chapter are on the receipt already). */
     caseLabel: `No. ${String(receipt.caseNumber).split("/").at(-1)}`,
-    boutsLine: `${receipt.bouts.length} bout${receipt.bouts.length === 1 ? "" : "s"}${receipt.bouts.length ? ` (${receipt.bouts.length - watched} by hand${watched ? `, ${watched} watched` : ""})` : ""}`,
+    boutsLine: `${receipt.bouts.length} bout${receipt.bouts.length === 1 ? "" : "s"}${receipt.bouts.length ? ` (${ways})` : ""}`,
     perkNames: receipt.perks.map((id: string) => env.pkg.perks.get(id)?.name ?? id),
     deskItemNames: receipt.deskItems.map((id: string) => env.pkg.deskItems.get(id)?.name ?? id),
   };

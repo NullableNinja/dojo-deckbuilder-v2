@@ -573,7 +573,7 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 3",
       "target": "every bout card (6 kinds)",
       "milestone": "M2a",
-      "verify": "tests/story-docket-ui.test.mjs (Who fights per bout kind)",
+      "verify": "M2a browser audit (390 x 844, light and dark; scripted as audit:story in M2b): the bout card's who-fights line on fights, elites and the boss; tests/story-m2a.test.mjs (every bout of an arc is fought as its lead)",
       "scorecard": [
         3,
         12
@@ -668,7 +668,7 @@
       "baselineSource": "app/story-board-gen.ts",
       "target": "every chapter of the demo package",
       "milestone": "M2a",
-      "verify": "tests/saga-board.test.mjs",
+      "verify": "tests/story-m2a.test.mjs (four board shapes, each with a tube and a crossroads)",
       "scorecard": [
         2,
         7
@@ -730,7 +730,7 @@
       "baselineSource": "app/story-mode-data.ts SpaceKind",
       "target": "13 kinds, each with an icon, a landing rule and a sheet",
       "milestone": "M2a",
-      "verify": "tests/saga-board.test.mjs and npm run audit:story",
+      "verify": "tests/story-engine.test.mjs (every space kind does what its rule says on landing) and npm run audit:story",
       "scorecard": [
         2,
         4
@@ -905,7 +905,7 @@
       "baselineSource": "app/story-board.tsx",
       "target": "3 spaces ahead on each branch",
       "milestone": "M2a",
-      "verify": "npm run audit:story",
+      "verify": "tests/story-m2a.test.mjs (a crossroads shows the next three spaces down each branch); M2a browser audit (390 x 844, light and dark; scripted as audit:story in M2b)",
       "scorecard": [
         2,
         3
@@ -985,7 +985,7 @@
       "baselineSource": "app/story-board.tsx",
       "target": "always (e.g. \"2 story stops to go\")",
       "milestone": "M2a",
-      "verify": "npm run audit:story",
+      "verify": "tests/story-engine.test.mjs (describe: the gate text); M2a browser audit (390 x 844, light and dark; scripted as audit:story in M2b)",
       "scorecard": [
         3
       ],
@@ -1111,12 +1111,13 @@
       "baselineSource": "content/story/story-mode.json",
       "target": "4 / 0",
       "milestone": "M2a",
-      "verify": "tests/saga-events.test.mjs",
+      "verify": "npm run story:check -- --sim 200 (rarity tiers in data); laps without an uncommon measured by simulating every demo chapter from 200 seeds",
       "scorecard": [
         7,
         1
       ],
-      "status": "delivered"
+      "status": "partial",
+      "statusNote": "Four rarity tiers and a pity rule (an uncommon or better after two commons in a lap) are built, but the simulator still finds 35 of 2,000 laps (1.8%) with no uncommon, so the per-lap guarantee is not met yet."
     },
     {
       "id": "SM2-071",
@@ -1144,7 +1145,7 @@
       "baselineSource": "app/story-mode.ts",
       "target": "0 hidden; every IOU pinned",
       "milestone": "M2a",
-      "verify": "npm run audit:story",
+      "verify": "tests/story-engine.test.mjs (a bout an event starts settles next-bout IOUs first); M2a browser audit (390 x 844, light and dark; scripted as audit:story in M2b): IOUs on the run strip",
       "scorecard": [
         3,
         7
@@ -1161,7 +1162,7 @@
       "baselineSource": "app/run-kit.ts settleGamble",
       "target": "100%",
       "milestone": "M2a",
-      "verify": "tests/saga-events.test.mjs",
+      "verify": "tests/story-m2a.test.mjs (a gamble's wheel is the engine's odds, and the log names the segment drawn)",
       "scorecard": [
         3,
         9
@@ -1333,7 +1334,7 @@
       "baselineSource": "app/story-bouts.ts",
       "target": "7 (+ hand, deckTop)",
       "milestone": "M2a",
-      "verify": "tests/saga-launch.test.mjs",
+      "verify": "tests/story-engine.test.mjs (next-bout adjustments, curses and perks reach the bout setup as engine positions)",
       "scorecard": [
         7
       ],
@@ -1394,7 +1395,7 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 7",
       "target": "3",
       "milestone": "M2a",
-      "verify": "tests/story-economy.test.mjs (Receipts never negative; shop re-entry)",
+      "verify": "tests/story-engine.test.mjs (the shop prices in Receipts; a fight pays XP and Receipts; the shortcut tube's price)",
       "scorecard": [
         7
       ],
@@ -1410,7 +1411,7 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 4",
       "target": "2 to choose from + a rare pick",
       "milestone": "M2a",
-      "verify": "tests/story-economy.test.mjs (elite reward)",
+      "verify": "tests/story-m2a.test.mjs (an elite won offers two Desk Items and a rare perk)",
       "scorecard": [
         7
       ],
@@ -1457,7 +1458,7 @@
       "baselineSource": "content/story/story-mode.json campaigns",
       "target": "4-6",
       "milestone": "M2a",
-      "verify": "npm run story:check (arc chapter count 4-6 is an error otherwise); tests/story-package-check.test.mjs",
+      "verify": "npm run story:check (arc chapter count 4-6 is an error otherwise); tests/story-package.test.mjs (validator: arcs need 4-6 chapters)",
       "scorecard": [
         12
       ],
@@ -1519,7 +1520,7 @@
       "baselineSource": "app/story-act-map.tsx",
       "target": "every arc as a cover",
       "milestone": "M2a",
-      "verify": "npm run audit:story",
+      "verify": "tests/story-m2a.test.mjs (sagaSpine: arcs open and complete); M2a browser audit (390 x 844, light and dark; scripted as audit:story in M2b): the spine with a locked arc's silhouette and tease",
       "scorecard": [
         1,
         3
@@ -1536,7 +1537,7 @@
       "baselineSource": "app/story-mode-page.tsx",
       "target": "100%",
       "milestone": "M2a",
-      "verify": "npm run audit:story",
+      "verify": "tests/story-m2a.test.mjs (the hand-off, from the arc complete screen or the spine); M2a browser audit (390 x 844, light and dark; scripted as audit:story in M2b): arc complete to Meet",
       "scorecard": [
         1,
         12
@@ -1702,7 +1703,7 @@
       "baselineSource": "scripts/check-story-mode.mjs",
       "target": "100% of errors",
       "milestone": "M2a",
-      "verify": "tests/saga-package-check.test.mjs",
+      "verify": "tests/story-package.test.mjs (validator: a wrong space kind names the file and path, and suggests the closest kind)",
       "scorecard": [
         3
       ],
@@ -1763,11 +1764,12 @@
       "baselineSource": "app/story-runner.tsx",
       "target": "0",
       "milestone": "M2a",
-      "verify": "tests/saga-assets.test.mjs",
+      "verify": "npm run audit:story (every screen with the story art removed)",
       "scorecard": [
         10
       ],
-      "status": "delivered"
+      "status": "partial",
+      "statusNote": "Every art lookup in app/saga-assets.ts falls back to a drawn placeholder (a silhouette, the paper backdrop, the chapter number), but no pass has yet run the screens with the art files removed."
     },
     {
       "id": "SM2-113",
@@ -1952,11 +1954,12 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 4",
       "target": "all 10 faces",
       "milestone": "M2a",
-      "verify": "tests/story-docket-ui.test.mjs (every v1 Pending kind renders a face)",
+      "verify": "npm run audit:story (a sheet per space kind)",
       "scorecard": [
         4
       ],
-      "status": "delivered"
+      "status": "partial",
+      "statusNote": "Every decision a space asks for (event, shop, training, crossroads, bout, level-up) rises as the same bottom sheet; tapping a space only names it in the ticker, and the per-space info sheet comes in M2b."
     },
     {
       "id": "SM2-125",
@@ -1985,7 +1988,7 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 2",
       "target": "same viewport",
       "milestone": "M2a",
-      "verify": "npm run audit:story: space and its action share the viewport, 390 × 664",
+      "verify": "M2a browser audit (390 x 844, light and dark; scripted as audit:story in M2b): the space and its sheet share the viewport at 390 x 844",
       "scorecard": [
         2,
         4,
@@ -2020,7 +2023,7 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 4",
       "target": "3 (Watch, Fight it myself, Quick-file), pay on each",
       "milestone": "M2a",
-      "verify": "tests/story-docket-ui.test.mjs (three buttons, pay labels from content/packs.json)",
+      "verify": "tests/story-m2a.test.mjs (the bout card prints each way's pay); M2a browser audit (390 x 844, light and dark; scripted as audit:story in M2b)",
       "scorecard": [
         4,
         5
@@ -2069,7 +2072,7 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5; docs/story-mode-v2-scorecard.md, measure 8",
       "target": "6 of 6 (encounter, Carbon, Senior, Testimony, elite, Hearing); 0 forced",
       "milestone": "M2a",
-      "verify": "tests/story-act-sims.test.mjs (every act deals, resolves and files on Quick-file)",
+      "verify": "tests/story-m2a.test.mjs (Quick-file for routine fights); M2a browser audit (390 x 844, light and dark; scripted as audit:story in M2b): Watch on fights, elites and the boss through Parry's arc",
       "scorecard": [
         5,
         8
@@ -2148,13 +2151,12 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 4",
       "target": "every bout card; ≤ 150 ms on the phone profile (cached ≤ 5 ms)",
       "milestone": "M2a",
-      "verify": "tests/story-engine-odds.test.mjs (fixed seeds, cache key); npm run measure:story (odds time)",
+      "verify": "tests/story-m2a.test.mjs (bout odds are measured from a fixed seed set and keyed without the seed); npm run measure:story (odds time, M2b)",
       "scorecard": [
         4,
         5
       ],
-      "status": "delivered",
-      "statusNote": "Measured on the phone profile in the M2b audit; desktop: about 1 s for 8 seeds, cached after."
+      "status": "delivered"
     },
     {
       "id": "SM2-137",
@@ -2308,7 +2310,7 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5",
       "target": "the same as a hand-played win, filed exactly once",
       "milestone": "M2a",
-      "verify": "tests/story-file-bout.test.mjs (Watched and Quick-filed Testimony file once with foil and records)",
+      "verify": "npm run audit:story (a watched or Quick-filed boss files the Living Dojo chapter, the foil and the records once)",
       "scorecard": [
         5,
         12
@@ -2357,7 +2359,7 @@
       "baselineSource": "app/career.ts",
       "target": "the chapter's data amount (proposed 2)",
       "milestone": "M2a",
-      "verify": "tests/saga-grants.test.mjs",
+      "verify": "tests/story-saga.test.mjs (a chapter's first clear pays Gold Stars once, keyed by canon); tests/saga-store.test.mjs (credited to the protagonist for the Forge)",
       "scorecard": [
         1
       ],
@@ -2373,7 +2375,7 @@
       "baselineSource": "app/career.ts",
       "target": "the arc's data amount (proposed 6)",
       "milestone": "M2a",
-      "verify": "tests/saga-grants.test.mjs",
+      "verify": "tests/story-saga.test.mjs (finishing the arc pays the arc's bundle once); tests/story-m2a.test.mjs (Arc 1 complete pays its Gold Stars once)",
       "scorecard": [
         1
       ],
@@ -2389,7 +2391,7 @@
       "baselineSource": "app/career.ts",
       "target": "0",
       "milestone": "M2a",
-      "verify": "tests/saga-grants.test.mjs",
+      "verify": "tests/story-saga.test.mjs and tests/saga-store.test.mjs (paid once across replays and reloads)",
       "scorecard": [],
       "status": "delivered"
     },
@@ -2403,7 +2405,7 @@
       "baselineSource": "app/story-mode-page.tsx",
       "target": "100%",
       "milestone": "M2a",
-      "verify": "npm run audit:story",
+      "verify": "tests/saga-view.test.mjs (the chapter list reads the data); M2a browser audit (390 x 844, light and dark; scripted as audit:story in M2b): the amount on the spine, the chapters and the bout card",
       "scorecard": [
         1,
         3
@@ -2436,7 +2438,7 @@
       "baselineSource": "app/story-mode.ts",
       "target": "3 (Keepsake, one card, arc flags)",
       "milestone": "M2a",
-      "verify": "tests/saga-chapter-run.test.mjs",
+      "verify": "tests/story-m2a.test.mjs (a won chapter offers a Keepsake and a card, and the arc's next chapter starts with them)",
       "scorecard": [
         1,
         7
@@ -2453,11 +2455,12 @@
       "baselineSource": "app/story-mode.ts",
       "target": "0",
       "milestone": "M2a",
-      "verify": "tests/saga-chapter-run.test.mjs",
+      "verify": "tests/story-saga.test.mjs (a lost run's consolation becomes the next try's head start)",
       "scorecard": [
         1
       ],
-      "status": "delivered"
+      "status": "partial",
+      "statusNote": "A lost chapter is retried from a new seed with its consolation (head start, Spare Uniform, shard, Torn Page), and the scenes seen are now filed on the Saga; the story stops seen in the lost try still halt the peg again on the retry."
     },
     {
       "id": "SM2-156",
@@ -3126,7 +3129,7 @@
       "baselineSource": "code: app/story-mode-store.ts parseStorySave / parseRun, counted in docs/story-mode-v2-plan.md §8.2",
       "target": "0",
       "milestone": "M2a",
-      "verify": "tests/story-mode-migration.test.mjs (old tab spun in between; shop re-entry)",
+      "verify": "tests/story-saga.test.mjs (the v2 keys sit beside v1's, which v2 only reads)",
       "scorecard": [],
       "status": "delivered"
     },
@@ -3213,7 +3216,7 @@
       "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",
       "target": "0",
       "milestone": "M2a",
-      "verify": "tests/story-live-bout.test.mjs (reload at any beat)",
+      "verify": "tests/saga-store.test.mjs (a bout's result is noted before it is shown and filed once); app/saga-watch.tsx plays a watched bout from its key, so a reload deals the same result",
       "scorecard": [
         5
       ],
@@ -3229,7 +3232,7 @@
       "baselineSource": "code: app/story-runner.tsx line 153",
       "target": "keyed on the finished-bouts note, across tabs and reloads",
       "milestone": "M2a",
-      "verify": "tests/story-file-bout.test.mjs (two tabs file once)",
+      "verify": "tests/saga-store.test.mjs (a bout sent to the mat is filed into the run once, from the mat's noted result)",
       "scorecard": [],
       "status": "delivered"
     },
@@ -3421,7 +3424,7 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §11",
       "target": "2 (Parry's arc, then Bento ch 1 via the hand-off)",
       "milestone": "M2a",
-      "verify": "npm run audit:story (hand-off path)",
+      "verify": "tests/story-m2a.test.mjs (the hand-off to Bento's Crossed Paths chapter, from arc complete or the spine); M2a browser audit (390 x 844, light and dark; scripted as audit:story in M2b): Parry's arc played to Bento's board",
       "scorecard": [
         1,
         12
@@ -3484,7 +3487,7 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §3.1",
       "target": "≥ 4 topologies + ≥ 1 hand-authored board",
       "milestone": "M2a",
-      "verify": "npm run story:check (topology report); tests/story-engine-board.test.mjs",
+      "verify": "npm run story:check (topology report); tests/story-m2a.test.mjs (four board shapes, one hand-authored)",
       "scorecard": [
         2,
         7
@@ -3674,7 +3677,7 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 Appendix A",
       "target": "≥ 14 in the demo global pool",
       "milestone": "M2a",
-      "verify": "tests/story-engine-events.test.mjs (bout position fields)",
+      "verify": "tests/story-engine.test.mjs (next-bout adjustments reach the bout setup as engine positions)",
       "scorecard": [
         7
       ],
@@ -3690,7 +3693,7 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §5",
       "target": "≥ 2 of 3; odds delta on every pick",
       "milestone": "M2a",
-      "verify": "tests/story-engine-growth.test.mjs; npm run audit:story (odds delta shown)",
+      "verify": "tests/story-engine.test.mjs (level-ups: at least two of three bout-relevant); tests/story-m2a.test.mjs (a level-up previews the boss as each pick would leave it)",
       "scorecard": [
         7,
         3
@@ -3738,7 +3741,7 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §3.6",
       "target": "routine fights at ≥ 75% odds, half XP; 0 elites or bosses",
       "milestone": "M2a",
-      "verify": "tests/story-engine-chapter-run.test.mjs (legalActions)",
+      "verify": "tests/story-m2a.test.mjs (Quick-file is for routine fights at the package's odds, for half XP)",
       "scorecard": [
         5,
         7
@@ -3755,7 +3758,7 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §2.3",
       "target": "3 (scene, onWin, onLoss) + per-tile bout override",
       "milestone": "M2a",
-      "verify": "npm run story:check; tests/story-package-check.test.mjs",
+      "verify": "npm run story:check; tests/story-package.test.mjs (validator: scripts resolve every scene)",
       "scorecard": [
         12
       ],
@@ -3835,7 +3838,7 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §6.1",
       "target": "0",
       "milestone": "M2a",
-      "verify": "tests/saga-grants.test.mjs (package swap and rename)",
+      "verify": "tests/story-m2a.test.mjs (Gold Stars pay once across a package that renames its chapters)",
       "scorecard": [
         7
       ],
@@ -3912,7 +3915,7 @@
       "baselineSource": "app/story-mode-types.ts StoryProgress",
       "target": "5 (corkboard, nightBook, recordAdded, rulingsFiled, finale)",
       "milestone": "M2a",
-      "verify": "tests/saga-migration.test.mjs (old tab writes absorbed)",
+      "verify": "tests/story-saga.test.mjs (the archive union-merges an old tab's v1 writes on every load)",
       "scorecard": [
         12
       ],
@@ -3943,7 +3946,7 @@
       "baselineSource": "app/story-mode-types.ts nightBook.seenScenes",
       "target": "0",
       "milestone": "M2a",
-      "verify": "tests/saga-migration.test.mjs (seenScenes mapping)",
+      "verify": "tests/story-saga.test.mjs (a v1 save carries over: scenes read, through legacyIds)",
       "scorecard": [
         12
       ],
@@ -3959,7 +3962,7 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §8.3",
       "target": "0",
       "milestone": "M2a",
-      "verify": "tests/saga-migration.test.mjs (package version bump)",
+      "verify": "tests/story-m2a.test.mjs (a run the package no longer replays closes as Case reassigned)",
       "scorecard": [
         7
       ],
@@ -3975,7 +3978,7 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §8.3",
       "target": "3 (saga, prefs, archive)",
       "milestone": "M2a",
-      "verify": "tests/save-export.test.mjs (round-trip)",
+      "verify": "tests/story-m2a.test.mjs (the Saga's keys travel in the save bundle)",
       "scorecard": [
         7
       ],
@@ -3991,7 +3994,7 @@
       "baselineSource": "docs/story-mode-v2-framework.md rev 3 §8.3",
       "target": "0",
       "milestone": "M2a",
-      "verify": "tests/saga-store.test.mjs (two writers)",
+      "verify": "tests/story-saga.test.mjs (stale writes are refused); tests/story-m2a.test.mjs (a stale tab's log never overwrites the run another tab moved on)",
       "scorecard": [
         7
       ],

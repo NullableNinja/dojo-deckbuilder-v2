@@ -15,12 +15,13 @@ import { SagaArcPicker, type SagaShelf, type SpineArc } from "./saga-arc";
 import { SagaArcComplete, type ArcCompleteView } from "./saga-arc-complete";
 import { KeepsakePicker } from "./saga-keepsake";
 import { recordChapterWin } from "./living-dojo";
-import { arcGrantKey, arcHandoff, chapterStamp, sagaSpine } from "../engine/story/saga.mjs";
+import { SAGA_KEY, arcGrantKey, arcHandoff, chapterStamp, sagaSpine } from "../engine/story/saga.mjs";
+import { usePaperToast } from "./paper-toast-context";
 import { SagaChapterPlay, type BoutResult } from "./saga-play";
 import { boutContext, boutOnMat, launchSagaBout, resumeSagaBout, sagaBoutResult, type SagaBout } from "./saga-launch";
 import {
-  absorbV1, boutKey, commitSaga, fileBoutResult, finishRun, forgeMaterialIn, pickKeepsake, readSaga, reconcileSaga, runState, sagaProgress, startHandoff,
-  startRun, withActions, withBoutOut, type Saga, type SagaRun,
+  absorbV1, boutKey, commitSaga, fileBoutResult, finishRun, forgeMaterialIn, holdsLog, pickKeepsake, readSaga, reconcileSaga, runState, sagaProgress,
+  startChapter, startHandoff, withActions, withBoutOut, type Saga, type SagaRun,
 } from "./saga-store";
 import type { RunAction, RunEnv, RunState } from "./saga-view.ts";
 import "./saga.css";
@@ -28,7 +29,7 @@ import "./saga.css";
 const SagaWatch = lazyWithRetry(() => import("./saga-watch"));
 
 /** A run that has just ended, kept on screen for its receipt after the Saga has filed it; `arcComplete` when it won the arc. */
-type Finished = { run: SagaRun; granted: number; won: boolean; arcComplete: ArcCompleteView | null };
+type Finished = { run: SagaRun; granted: number; won: boolean; arcComplete: ArcCompleteView | null; shardFiled: boolean };
 type Watching = { bout: SagaBout; key: string; file: (result: BoutResult) => void };
 
 /** Files whatever is waiting: a bout result the mat noted, then a run that has ended. Idempotent. */
@@ -53,8 +54,12 @@ function finishIfOver(env: RunEnv, saga: Saga, state: RunState | null = saga.run
   const arcKey = arcGrantKey(env.pkg, run.arcId);
   const arcGrants = result.grants.filter((grant) => grant.key === arcKey);
   const arcComplete = result.arcCompleted ? arcCompleteView(env, next ?? result.saga, run.arcId, forgeMaterialIn(arcGrants)) : null;
-  return { saga: next ?? result.saga, finished: { run, granted: forgeMaterialIn(result.grants.filter((grant) => grant.key !== arcKey)), won, arcComplete } };
+  const filed = next ?? result.saga;
+  return { saga: filed, finished: { run, granted: forgeMaterialIn(result.grants.filter((grant) => grant.key !== arcKey)), won, arcComplete, shardFiled: shardsOf(filed, run) > shardsOf(saga, run) } };
 }
+
+/** The Gold Star shards a chapter has filed so far (a lost run may add one; the receipt says so only when it did). */
+const shardsOf = (saga: Saga, run: SagaRun) => Number((saga.arcs as Record<string, { chapters?: Record<string, { shards?: number }> }>)[run.arcId]?.chapters?.[run.chapterId]?.shards ?? 0);
 
 /**
  * A won chapter files its Living Dojo chapter (SM2-146), however the boss was beaten (by hand, watched or quick-filed):
@@ -109,21 +114,31 @@ export default function SagaHome({ board }: { board: boolean }) {
   const [{ saga, finished }, setState] = useState(() => settle(env));
   const [watching, setWatching] = useState<Watching | null>(null);
   const [celebrating, setCelebrating] = useState<ArcCompleteView | null>(null);
+  // Bumped when another tab's save replaces this tab's view of the run, so the board replays from the stored log.
+  const [synced, setSynced] = useState(0);
+  const toast = usePaperToast();
   const still = cardMotionDisabled();
   const run = finished?.run ?? saga.run;
+
+  /** Takes the stored Saga in place of this tab's (another tab moved it on, SM2-254) and says so. */
+  const takeStored = useCallback(() => {
+    setState((now) => (now.finished ? now : settle(env)));
+    setSynced((count) => count + 1);
+    toast({ kind: "note", eyebrow: "Story Mode", title: "Updated from another tab", message: "The run continues where the other tab left it.", duration: 3600 });
+  }, [env, toast]);
 
   // A board address with no run (an old link, a run finished in another tab) shows the picker instead.
   useEffect(() => { if (board && !run && !celebrating) replaceRoute({ page: "campaigns", story: {} }); }, [board, run, celebrating]);
   // Another tab moved the Saga on: take its save.
   useEffect(() => {
-    const onStorage = () => setState((now) => (now.finished ? now : settle(env)));
+    const onStorage = (event: StorageEvent) => { if (event.key === SAGA_KEY) takeStored(); };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, [env]);
+  }, [takeStored]);
 
   const play = useCallback((arcId: string, chapterId: string) => {
     const current = saga.run;
-    const next = current?.arcId === arcId && current.chapterId === chapterId ? saga : commitSaga((stored) => startRun(env, stored, arcId, chapterId, newRunSeed()));
+    const next = current?.arcId === arcId && current.chapterId === chapterId ? saga : commitSaga((stored) => startChapter(env, stored, arcId, chapterId, newRunSeed()));
     if (next) setState({ saga: next, finished: null });
     setCelebrating(null);
     navigate({ page: "campaigns", story: { view: "board" } });
@@ -138,7 +153,9 @@ export default function SagaHome({ board }: { board: boolean }) {
   };
 
   const onChange = (actions: RunAction[], state: RunState) => {
-    const next = commitSaga((stored) => withActions(stored, actions, state)) ?? withActions(saga, actions, state);
+    const committed = commitSaga((stored) => withActions(stored, actions, state));
+    if (committed && !holdsLog(committed, actions)) { takeStored(); return; }
+    const next = committed ?? withActions(saga, actions, state);
     setState(finishIfOver(env, next, state));
   };
 
@@ -174,8 +191,8 @@ export default function SagaHome({ board }: { board: boolean }) {
     const keepsake = offer?.offer && after ? <KeepsakePicker env={env} offer={offer.offer} chosen={{ keepsake: offer.keepsake ?? null, card: offer.card ?? null }} nextChapter={after.label.replace(/^Play /, "")}
       onChoose={(pick) => { const next = commitSaga((stored) => pickKeepsake(stored, run.arcId, pick)); if (next) setState((now) => ({ ...now, saga: next })); }} /> : null;
     return <div className="saga-page is-board">
-      <SagaChapterPlay key={`${run.chapterId}:${run.seed}`} env={env} arcId={run.arcId} chapterId={run.chapterId} seed={run.seed} actions={run.actions} carry={run.carry}
-        still={still} granted={finished ? finished.granted : null} onChange={onChange} onBout={onBout} onExit={toChapters}
+      <SagaChapterPlay key={`${run.chapterId}:${run.seed}:${synced}`} env={env} arcId={run.arcId} chapterId={run.chapterId} seed={run.seed} actions={run.actions} carry={run.carry}
+        still={still} granted={finished ? finished.granted : null} shardFiled={finished ? finished.shardFiled : null} onChange={onChange} onBout={onBout} onExit={toChapters}
         stamp={run.carry?.introScene ? chapterStamp(saga, run.chapterId) : null} receiptExtra={keepsake}
         nextLabel={arcComplete ? "Arc complete" : after?.label} onNext={arcComplete ? () => setCelebrating(arcComplete) : after ? () => play(after.arcId, after.chapterId) : undefined}
         boutOnMat={Boolean(saga.run?.bout && boutOnMat(key))} onResumeBout={resumeSagaBout}

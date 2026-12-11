@@ -12,9 +12,9 @@ import { gambleShares } from "../engine/story/events.mjs";
 import { boutOdds, oddsKey, quickFileOpen } from "../engine/story/odds.mjs";
 import { topologyReport } from "../engine/story/package-check.mjs";
 import { indexPackage } from "../engine/story/package.mjs";
-import { ARCHIVE_KEY, SAGA_KEY, V1_KEY, arcHandoff, chapterStamp, emptySaga, recordChapterResult, sagaSpine, takeHandoff } from "../engine/story/saga.mjs";
+import { ARCHIVE_KEY, SAGA_KEY, V1_KEY, arcHandoff, chapterStamp, emptySaga, pendingHandoff, recordChapterResult, sagaSpine, takeHandoff } from "../engine/story/saga.mjs";
 import { autoAction } from "../engine/story/sim.mjs";
-import { absorbV1, finishRun, pickKeepsake, readSaga, reconcileSaga, runState, startHandoff, startRun } from "../app/saga-store.ts";
+import { absorbV1, commitSaga, finishRun, holdsLog, pickKeepsake, readSaga, reconcileSaga, runState, startChapter, startHandoff, startRun, withActions } from "../app/saga-store.ts";
 import { boutPay, decisionOf, levelUpPreviews } from "../app/saga-view.ts";
 import { collectBundle } from "../app/profile-bundle.ts";
 
@@ -168,6 +168,39 @@ test("Arc 1 complete pays its Gold Stars once and hands off to Bento's Crossed P
   const after = step(ENV, state, { type: "sceneDone", picks: [] }).state;
   assert.equal(decisionOf(ENV, after).kind, "roll", "the board opens after the switch");
   assert.equal(replay(ENV, createChapterRun(ENV, { arcId: "arc-bento", chapterId: "bento-1", seed: 77, carry: started.run.carry }), [{ type: "sceneDone", picks: [] }]).peg, after.peg);
+});
+
+test("leaving or reloading the arc complete screen still opens Bento's chapter with the perspective switch, once", () => {
+  const { saga } = sagaWithArcWon(ENV, PARRY);
+  assert.equal(pendingHandoff(ENV.pkg, saga, "arc-bento", "bento-1"), "arc-parry");
+  assert.equal(pendingHandoff(ENV.pkg, saga, "arc-parry", "parry-1"), null, "a chapter no hand-off leads to");
+  const fromSpine = startChapter(ENV, saga, "arc-bento", "bento-1", 77);
+  assert.equal(fromSpine.run.carry.introScene, "bento-1.crossed", "the switch plays before the first roll");
+  assert.equal(chapterStamp(fromSpine, "bento-1"), "Crossed Paths", "the stamp is filed");
+  assert.equal(decisionOf(ENV, runState(ENV, fromSpine.run)).intro, true);
+  assert.equal(pendingHandoff(ENV.pkg, fromSpine, "arc-bento", "bento-1"), null, "taken once");
+  const retry = startChapter(ENV, { ...fromSpine, run: null }, "arc-bento", "bento-1", 78);
+  assert.equal(retry.run.carry.introScene, undefined, "a second try starts on the board");
+  assert.equal(retry.stamps.length, 1);
+});
+
+test("a stale tab's log never overwrites the run another tab moved on (SM2-254)", () => {
+  const store = memoryStorage();
+  commitSaga((saga) => startRun(ENV, saga, "arc-parry", "parry-1", 9), store);
+  const start = runState(ENV, readSaga(store).run);
+  let state = start;
+  const actions = [];
+  for (let at = 0; at < 4; at += 1) { const action = autoAction(ENV, state); actions.push(action); state = step(ENV, state, action).state; }
+  const ahead = commitSaga((saga) => withActions(saga, actions, state), store);
+  assert.ok(holdsLog(ahead, actions), "the tab that is ahead writes");
+  const staleAction = autoAction(ENV, start);
+  const stale = commitSaga((saga) => withActions(saga, [staleAction], step(ENV, start, staleAction).state), store);
+  assert.equal(holdsLog(stale, [staleAction]), false, "the stale tab's write is refused");
+  assert.deepEqual(readSaga(store).run.actions, actions, "the newer log survives");
+  commitSaga((saga) => startRun(ENV, saga, "arc-parry", "parry-2", 5), store);
+  const other = commitSaga((saga) => withActions(saga, actions, state), store);
+  assert.equal(other.run.chapterId, "parry-2");
+  assert.deepEqual(other.run.actions, [], "a log from another chapter is never written onto this one");
 });
 
 test("Gold Stars pay once across a package that renames its chapters", () => {
