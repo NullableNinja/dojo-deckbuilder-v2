@@ -1,6 +1,6 @@
 # Auto battle in a floating bout-reel pop-up: plan
 
-Status: **plan** (Dec 11, branch `auto-reel`). Builds on decision 249 (Auto battle and Take over on the real mat,
+Status: **built** (Dec 11, branch `auto-reel`; see §10 for what changed while building). Builds on decision 249 (Auto battle and Take over on the real mat,
 `docs/auto-battle-plan.md`), decision 247 (every save through `app/save-store.ts`, listed in `app/save-manifest.ts`)
 and decision 250 (the Leave sheet, "Your match is waiting" on Home, HP words). The owner's request (Dec 11): *"I REALLY
 like that pop-up dialogue that you have for corporate ladder, and i'd love to see auto battle go out of the battle
@@ -477,3 +477,64 @@ Each ends with `npm test` and `npm run build` green and a commit.
 3. **Open or small.** Default: the pop-up opens expanded when you leave the mat. Would you rather it start as the chip?
 4. **Crowds.** For Free-for-All and Boss Blitz the stage shows your fighter against whoever you last traded blows with,
    plus a line of the others' HP. Good enough, or should those matches keep finishing instantly?
+
+---
+
+## 10. As built (Dec 11)
+
+Everything in §3 is on the branch, with these differences, each the simpler of two ways to the same result:
+
+- **Watch it back** opens the Ladder's own modal reel (`AutoReelLayer`, with banter and the announcers' calls), as the
+  finished card always did, instead of replaying on the pop-up's small stage. It is the dialog the owner asked for by
+  name, so the result face sends you to it.
+- **The stage's words and poses** (`posesFor`, `captionFor`) moved into `app/bout-reel.ts`, which is pure, so Node tests
+  read them; `app/bout-reel-stage.tsx` holds one side of the stage (`ReelSide`), used by the modal reel and the pop-up.
+  The modal reel looks exactly as before. The HP words (Steady, Hurt, Critical) moved from `app/mat-parts.tsx` to
+  `app/hp-words.ts` for the same reason; the mat re-exports them.
+- **The shell loads the pop-up lazily** through `app/live-bout-mount.tsx`, which reads only the duel save and the waiting
+  result (no engine). The engine-backed pop-up (`app/live-bout-dock.tsx`) loads when a bout moves in
+  (`LIVE_BOUT_EVENT`), when a save it was playing survives a reload, when a save left to Auto waits off Play, or when a
+  result waits.
+- **Any engine mat on screen hides the pop-up** (`liveBout().matShown`, counted by `QuickDuelTable`), not only Play's
+  Quick Duel mat: Kata Problems and friend matches too. The bout cannot be playing then anyway, because of One bout at a
+  time.
+- **One bout at a time** is `OneBoutGate` (`app/live-bout-gate.tsx`): the Quick Duel mat wraps itself in it, and Play
+  wraps the Kata and friend mats in it (two presentation-only lines in `app/playtest.tsx`).
+- **"Hand it to Auto and go"** goes to the mode's home when it has one (the Story Mode board, the Ladder), else Home
+  (question 2's default). The bout moves to the pop-up when the mat unmounts, the same path as Back or another page, so
+  the mat's own Auto timers are gone before the pop-up paces the session.
+- **Toasts** already sit at the top on phones, so only `.site-frame`'s padding, `.pf-pinned-cta` / `.play-ready` and the
+  Top button take `--pf-dock-space`.
+- **A step that cannot be played** (an engine fault) stops the pop-up's pacing with "Auto stopped here. Take over on the
+  mat to carry on."; Take over and Watch on the mat still work.
+
+- **Take over or Watch on the mat from Play's own setup page.** Play is already mounted there, and a navigation to the
+  same page does not remount it, so the pop-up fires `LIVE_RETURN_EVENT` instead and Play opens the mat on the bout (one
+  more presentation-only listener in `app/playtest.tsx`, beside the launch listener).
+- **`--pf-dock-space`** is measured from the dock's top down to the bottom bar's top (phones) or the window's bottom
+  (wider screens), so the end of every page scrolls clear of the chip on desktop too, where the chip floats 22 px up.
+- **The Top button steps aside on phones while the pop-up is open** (it would otherwise float over the page above it);
+  with the chip it rides above the chip as before.
+- **The Leave sheet's words** now say Auto plays on in a pop-up you can take over from, instead of "finishes the bout".
+
+Browser checks (Dec 11, `vite preview`, Playwright): at 390 × 844, 360 × 780, 430 × 932, 820 × 1180 and 1360 × 900 in
+light and dark, leaving the mat opens the pop-up with focus on its heading and the decision count keeps rising; no
+horizontal overflow; every control at least 44 × 44 px; the pop-up and the chip never cover the bottom bar or a pinned
+button; Escape gives focus to the chip and the chip gives it back to the heading; the end of the page scrolls clear of
+the chip; 4× and Skip reach the result face, the duel save is cleared and Done closes it. The Leave sheet's hand-off and
+the browser's Back both move the bout into the pop-up; Take over opens the mat at the same decision count with the seat
+the player's (one `person` control entry) and focus on what needs them; Watch on the mat (from Play's setup) keeps Auto
+playing with focus on Take over; the Daily Bout with a bout live asks One bout at a time (Back keeps it, Finish it now
+files it and starts the new match, Take it over brings the live bout to the mat); hidden under 3 s carries on, a reload
+picks the pop-up up on Auto, hidden 3 s or more finishes and files it and the result waits across a reload; with reduced
+motion the stage is still and no node in the pop-up animates, and the live region spoke 15 times over a six-round bout
+(moved in, speed, rounds, promotions, Critical, result).
+
+Tests: `tests/live-bout.test.mjs` (the same session decision for decision with speed changes, small / open and a
+hidden blip; Skip; the beats are the session's own events; Take over and Watch on the mat hand back the very object
+at the exact decision with one control entry; filing once against a second finish, a boot finish and the mat; hidden
+3 s finishes and files once; one bout at a time; a match a person must play is never adopted; reload picks a `reel` save
+up on Auto and shows the result of an unattended one; pace; crowds chosen from seats, never IDs) and
+`tests/live-reel.test.mjs` (every strike once, in order, with the game's damage; a step's last beat carries the real
+HP; key moments only, within rounds + promotions + 4 over whole bouts, in the third person; the chip's name).
+

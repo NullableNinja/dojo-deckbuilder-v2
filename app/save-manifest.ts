@@ -64,7 +64,7 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "paper-fu-quickstart-setup", "paper-fu-quickstart-step", "paper-fu-library-tab", "paper-fu-settings-tab",
     "paper-fu-collection-printing", "paper-fu-collection-tab", "paper-fu-forge-tab", "paper-fu-forge-draft",
     "paper-fu-forge-desk-v2",
-    "dojo-backstory-chapter", "ddb-dev-service-worker-cleared", "save-rescue-toast",
+    "dojo-backstory-chapter", "ddb-dev-service-worker-cleared", "save-rescue-toast", "live-bout-view",
   ]),
   ...visit(["ddb-reloaded-"], { family: true }),
 ];

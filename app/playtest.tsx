@@ -15,7 +15,6 @@ const QuickDuelMat = lazyWithRetry(() => import("./quick-duel-table.tsx"));
 const FriendMat = lazyWithRetry(() => import("./friend-table.tsx"));
 const KataMat = lazyWithRetry(() => import("./kata-mat.tsx"));
 /** Saved engine-driven Quick Duel (setup + decisions); see app/quick-duel-table.tsx. */
-const ENGINE_DUEL_STORAGE_KEY = "dojo-deckbuilder-v2:ddb-engine-duel";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import { artistUrl, fighterIllustrationUrl, locationTheme, presentationSlug } from "./card-art";
 export { artistUrl, fighterIllustrationUrl } from "./card-art";
@@ -52,6 +51,9 @@ import { applyQuickDuelPlaytestTransition, hostQuickDuelPlaytestCardEvent, prepa
 import type { PlaytestCombatExchange } from "../src/playtest-events";
 import { fetchRulesManifest, rulesSyncState, type RulesSyncState } from "./rules-client";
 import { clearLaunch, LAUNCH_EVENT, peekLaunch, takeLaunch } from "./launch-queue";
+import { storedDuelToResume } from "./saved-match";
+import { OneBoutGate } from "./live-bout-gate";
+import { LIVE_RETURN_EVENT } from "./auto-finished";
 import type { QuickDuelStart } from "./quick-duel-table";
 import { normalizePendingDamageChoice } from "./playtest-state-recovery";
 import { QUICK_DUEL_HOUSE_RULES, classicMatHouseRules, effectiveBeltThresholds, hasQuickDuelHouseRule, houseRuleFitsEdition, houseRulesForEdition, sanitizeQuickDuelHouseRuleIds, shouldRefreshMarketAtRoundEnd } from "./playtest-house-rules";
@@ -3236,14 +3238,18 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
     // A special match queued by another page (the Daily Bout, Orientation Day, a puzzle, a Case File) starts first.
     const launch = peekLaunch();
     if (launch) return { start: launch, key: Date.now() };
-    try { return saveStorage.getItem(ENGINE_DUEL_STORAGE_KEY) ? { start: "resume", key: 0 } : null; } catch { return null; }
+    // A duel playing in the live bout pop-up stays there: Play opens its setup (docs/auto-battle-reel-plan.md §3.6).
+    return storedDuelToResume() ? { start: "resume", key: 0 } : null;
   });
   // A launch queued while #play is already open (a "next bout" button on a result) starts at once.
   useEffect(() => {
     clearLaunch(); // the initializer only peeked, so a second StrictMode run still found it
     const onLaunch = () => { const launch = takeLaunch(); if (launch) setEngineDuel({ start: launch, key: Date.now() }); };
+    // The live bout pop-up handed its bout back while Play's setup was open (docs/auto-battle-reel-plan.md §3.4).
+    const onReturn = () => { if (storedDuelToResume()) setEngineDuel({ start: "resume", key: Date.now() }); };
     window.addEventListener(LAUNCH_EVENT, onLaunch);
-    return () => window.removeEventListener(LAUNCH_EVENT, onLaunch);
+    window.addEventListener(LIVE_RETURN_EVENT, onReturn);
+    return () => { window.removeEventListener(LAUNCH_EVENT, onLaunch); window.removeEventListener(LIVE_RETURN_EVENT, onReturn); };
   }, []);
   const [match, setRawMatch] = useState<Match | null>(() => {
     // The shared engine is the default game; an old saved Classic-mat game resumes only for players who chose Classic.
@@ -5056,11 +5062,13 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
     const table = duelTable(editionForMode(edition, mode));
     return withUpgradesOnMat(withForgeFiveOnMat(table, start, currentForgeFive()), start, currentUpgrades());
   };
+  /** One bout at a time: the bout taken over from the pop-up opens on the mat instead (app/live-bout-gate.tsx). */
+  const resumeDuel = () => setEngineDuel({ start: "resume", key: Date.now() });
   // The classic mat is the First Printing's retiring runtime.
   const classicHouseRuleIds = classicMatHouseRules(settings.houseRuleIds);
   useCardMotion(liveShellRef, match && player ? { deck: player.deck, hand: player.hand, discard: player.discard, playArea: player.playArea, market: match.market } : null, settings.motion, duelSerial.current);
-  if (engineDuel && engineDuel.start !== "resume" && engineDuel.start.event?.kind === "kata" && engineDuel.start.event.id) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><KataMat key={engineDuel.key} problemId={engineDuel.start.event.id} guided={settings.guided} motion={matMotion} /></Suspense>;
-  if (engineDuel && engineDuel.start !== "resume" && engineDuel.start.friends && engineDuel.start.restore) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><FriendMat key={engineDuel.key} saved={engineDuel.start.restore} meta={engineDuel.start.friends} viewSeat={engineDuel.start.viewSeat ?? 0} startKey={engineDuel.key} guided={settings.guided} motion={matMotion} sprites={visualOn(loadExperimentSettings(), "fighter-sprites") ? {} : undefined} /></Suspense>;
+  if (engineDuel && engineDuel.start !== "resume" && engineDuel.start.event?.kind === "kata" && engineDuel.start.event.id) return <OneBoutGate asks onTakeOver={resumeDuel} onBack={() => setEngineDuel(null)}><Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><KataMat key={engineDuel.key} problemId={engineDuel.start.event.id} guided={settings.guided} motion={matMotion} /></Suspense></OneBoutGate>;
+  if (engineDuel && engineDuel.start !== "resume" && engineDuel.start.friends && engineDuel.start.restore) return <OneBoutGate asks onTakeOver={resumeDuel} onBack={() => setEngineDuel(null)}><Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><FriendMat key={engineDuel.key} saved={engineDuel.start.restore} meta={engineDuel.start.friends} viewSeat={engineDuel.start.viewSeat ?? 0} startKey={engineDuel.key} guided={settings.guided} motion={matMotion} sprites={visualOn(loadExperimentSettings(), "fighter-sprites") ? {} : undefined} /></Suspense></OneBoutGate>;
   if (engineDuel) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the mat…</section>}><QuickDuelMat key={engineDuel.key} start={engineDuel.start} startKey={engineDuel.key} rulesVersion={activeRulesRevision} difficulty={settings.difficulty} table={matTable(engineDuel.start)} agentName={agentName} guided={settings.guided} motion={matMotion} sprites={visualOn(loadExperimentSettings(), "fighter-sprites") ? {} : undefined} onExit={() => setEngineDuel(null)} onRematch={() => engineDuel.start !== "resume" && engineDuel.start.event ? setEngineDuel({ start: { ...engineDuel.start, restore: undefined }, key: Date.now() }) : begin(engineDuel.start === "resume" ? { fighterId: selectedId } : { mode: engineDuel.start.mode === "dojo-drama" ? "boss-blitz" : engineDuel.start.mode ?? "quick-duel", fighterId: engineDuel.start.fighterId, team: engineDuel.start.team, opponents: engineDuel.start.opponents?.length })} /></Suspense>;
   if (clash) return <Suspense fallback={<section className="mat-loading paper-stack" aria-live="polite">Setting up the Clash table…</section>}><ClashTable key={clash.key} fighterId={clash.fighterId} opponents={clash.opponents} onExit={() => setClash(null)} onRematch={() => setClash({ ...clash, key: clash.key + 1 })} artFor={(card) => artistUrl(card as unknown as CardEntry)} fighterArtFor={(card) => fighterIllustrationUrl(card as unknown as CardEntry)} placeholder={cardPlaceholderUrl} reducedMotion={cardMotionDisabled(settings.motion)} difficulty={settings.difficulty} /></Suspense>;
   if (!match || !player || !ai || !playerFighter || !aiFighter) return <SetupView selectedId={selectedId} setSelectedId={setSelectedId} settings={settings} setSettings={setSettings} begin={begin} mode={mode} setMode={setMode} goTo={goTo} />;

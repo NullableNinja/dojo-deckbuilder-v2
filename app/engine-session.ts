@@ -110,9 +110,10 @@ export type DecisionMark = { seat: number; own: boolean; turn: number; window: s
 /**
  * A saved match: setup + decisions is the whole game. `control` (left out when a person played every decision, as in
  * every save made before Auto) says who played each owned seat when. `unattended`: Auto had the seat when the player
- * left, so the match is finished without them (app/auto-runner.ts).
+ * left, so the match is finished without them (app/auto-runner.ts). `reel`: the match is playing on Auto in the app
+ * shell's pop-up (app/live-bout.ts), not on the mat. The engine never reads either flag.
  */
-export type SavedSession = { format: 1; setup: SessionSetup; decisions: Decision[]; control?: ControlEntry[]; unattended?: true };
+export type SavedSession = { format: 1; setup: SessionSetup; decisions: Decision[]; control?: ControlEntry[]; unattended?: true; reel?: true };
 /** `pace: "decision"` stops after every decision an Auto seat makes, so the mat can show each Auto choice. */
 export type StepOptions = { maxSteps?: number; pace?: "beat" | "decision" };
 export type BotPolicy = { chooseAction(game: EngineGame, legal: EngineAction[]): EngineAction; chooseChoice(game: EngineGame, pending: EnginePending): { optionId: string } };
