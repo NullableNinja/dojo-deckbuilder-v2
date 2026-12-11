@@ -8,7 +8,9 @@ import menuJson from "../content/card-forge.json" with { type: "json" };
 import { customCardsNeedStatuses, marketRules } from "../engine/custom-cards.mjs";
 import { careerStore, economy, type CareerState } from "./career.ts";
 import { playsSecondPrintingPack } from "./editions.ts";
-import { fiveEntries, entrySpec, readBinderFrom, type Binder } from "./forge-binder.ts";
+import { activeFive, fiveEntries, entrySpec, readBinderFrom, type Binder } from "./forge-binder.ts";
+import type { ForgeDesign } from "./card-forge.ts";
+import { forgeReadiness } from "./forge-readiness.ts";
 
 type ForgePolicy = { activities: string[]; excluded: string[] };
 export const FORGE_FIVE_POLICY = (menuJson as unknown as { forgeFive: ForgePolicy }).forgeFive;
@@ -47,9 +49,12 @@ export const nextSlotLine = (slots: ForgeSlots) => slots.next ? `Slot ${slots.ne
 
 // ---------- Which matches get them ----------
 
-/** The Forge Five a binder puts on a table: the open slots' designs, as engine specs (catalog ID FORGE-<uid>). */
+/**
+ * The Forge Five a binder puts on a table: the open slots' designs that are ready (app/forge-readiness.ts), as engine
+ * specs (catalog ID FORGE-<uid>). A design that is not ready sits out; its binder card says why.
+ */
 export function forgeFiveHand(binder: Binder, slots: ForgeSlots): ForgeFiveHand {
-  return { specs: fiveEntries(binder, slots.open).map(entrySpec), on: binder.fiveOn };
+  return { specs: fiveEntries(binder, slots.open).filter((entry) => forgeReadiness(entry.design, entry.uid).ready).map(entrySpec), on: binder.fiveOn };
 }
 
 /** Why the Forge Five sit out a match, or null when they play. */
@@ -95,6 +100,28 @@ export function currentForgeFive(): ForgeFiveHand {
   catch { return NO_FORGE_FIVE; }
 }
 
+
+// ---------- What the Forge says before you save ----------
+
+/** The Market line under Save: brass when the card joins your Market, ink when it stays on the test bench, ember to fix. */
+export type MarketLine = { text: string; tone: "brass" | "ink" | "fix" };
+
+/**
+ * What saving this design means for the player's Market, said before they save: whether it can join (and how many
+ * Forge slots are used), the slot it holds once starred, that Second Printing matches leave forged cards out, or what
+ * to fix first. `uid` is the binder design the desk saves over (null for a new card); `secondPrinting` is whether the
+ * player's own matches deal the Second Printing.
+ */
+export function marketLine(design: ForgeDesign, uid: string | null, binder: Binder, slots: ForgeSlots, secondPrinting: boolean): MarketLine {
+  const readiness = forgeReadiness(design, uid ?? 1);
+  if (!readiness.ready) return { text: `Fix this first: ${readiness.reasons[0]}`, tone: "fix" };
+  if (secondPrinting) return { text: "Test bench only: Second Printing matches leave forged cards out", tone: "ink" };
+  const five = activeFive(binder, slots.open);
+  const slot = uid ? five.indexOf(uid) : -1;
+  const off = binder.fiveOn ? "" : " (switched off in Play)";
+  if (slot >= 0) return { text: `In your Market: Forge Five slot ${slot + 1}${off}`, tone: "brass" };
+  return { text: `This card can join your Market (${five.length} of ${slots.open} Forge ${slots.open === 1 ? "slot" : "slots"} used)${off}`, tone: "brass" };
+}
 
 // ---------- After the match ----------
 

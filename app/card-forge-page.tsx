@@ -2,7 +2,10 @@
 // where the type has them; up to two effects, status effects among them), stage its art from the cast and props, see
 // it on the live card with the cost the Forge sets and why, and test it on the mat. Four pages (Rules, Art, Play,
 // Binder) share one pager. The phone's Rules page compares the draft with its starting point, and a fixed dock keeps
-// Save in reach. Wider screens place a sticky preview next to the editor. Designs are kept in a binder on this device
+// Save in reach. Wider screens place a sticky preview next to the editor: the original and the forged preview side by
+// side with the change list, then Save and the Market line, so Save comes after the card it saves on every screen. The unsaved draft is kept on this
+// device as you work (app/forge-draft.ts) and offered back when you return ("Pick up where you left off"). Every path
+// that deals a forged card checks it first (app/forge-readiness.ts). Designs are kept in a binder on this device
 // without a limit (app/forge-binder.ts), and the starred ones, the Forge Five, join the Market in the player's own
 // matches (app/forge-five.ts): one slot from the start, more as Clearance Level rewards. What each one did in those
 // matches is kept in a ledger (app/forge-ledger.ts) and shown on its binder card. Designs are shared as a short link
@@ -11,14 +14,17 @@
 // says "Forged · Unofficial". #forge/binder opens the Binder page.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import cardsJson from "./data/cards.json";
-import { CardFace } from "./card-face";
-import { BINDER_MATCH, blankDesign, cleanDesign, costOf, encodeDesign, faceFor, needsStatuses, rulesOf, specOf, type ForgeDesign } from "./card-forge";
+import { BINDER_MATCH, blankDesign, cleanDesign, costOf, encodeDesign, needsStatuses, rulesOf, specOf, type ForgeDesign } from "./card-forge";
 import { decodeShared, shortCode } from "./forge-code";
-import { activeFive, binderFileName, exportBinder, importBinder, importMessage, isPictureRef, MAX_FILE_BYTES, moveFive, pictureRef, removeDesign, restoreDesign, saveDesign, serialLabel, setPicture, swapFive, toggleFive, type BinderEntry, type BinderOrigin, type Removal } from "./forge-binder";
+import { activeFive, binderFileName, clearNotice, exportBinder, importBinder, importMessage, isPictureRef, MAX_FILE_BYTES, moveFive, pictureRef, removeDesign, restoreDesign, saveDesign, serialLabel, setPicture, swapFive, toggleFive, type BinderEntry, type Removal } from "./forge-binder";
 import { binderNow, commitBinder, useForgeBinder } from "./forge-binder-store";
 import { forgetForgedCard, useForgeLedger } from "./forge-ledger-store";
-import { deletePicture, getPicture, putPicture } from "./forge-pictures";
-import { forgeSlots, nextSlotLine, slotsLine } from "./forge-five";
+import { deleteDraftPicture, deletePicture, getDraftPicture, getPicture, putDraftPicture, putPicture } from "./forge-pictures";
+import { forgeSlots, marketLine, nextSlotLine, slotsLine } from "./forge-five";
+import { clearDraftFrom, draftOffer, draftRecord, draftWorthKeeping, DRAFT_WRITE_MS, readDraftFrom, readLegacyVisitFrom, VISIT_KEY, writeDraftTo, type Desk, type DraftRecord } from "./forge-draft";
+import { forgeReadiness } from "./forge-readiness";
+import { useMatchEdition } from "./match-edition";
+import { ResumeBanner } from "./forge-resume-banner";
 import { ForgeFiveSwapSheet } from "./forge-binder-panel";
 import { useCareer } from "./use-career";
 import type { Scene } from "./forge-scene";
@@ -27,7 +33,7 @@ import { ForgeArtDesk } from "./forge-art-desk";
 import { ForgeRulesPanel } from "./forge-rules-panel";
 import { ForgePlayPanel } from "./forge-play-panel";
 import { ForgeBinderPanel, type BinderFocus } from "./forge-binder-panel";
-import { ForgeComparison, ForgeProofDock, type DockAction, type DockSlots } from "./forge-proof-dock";
+import { ForgeComparison, ForgeMarketLine, ForgeProofDock, type DockAction, type DockSlots } from "./forge-proof-dock";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
 import { careerStore } from "./career";
 import { readCollection } from "./collection";
@@ -45,8 +51,6 @@ import { ForgeSparring } from "./forge-sparring-panel";
 type ForgeTab = "rules" | "art" | "play" | "binder";
 const TABS: PageTab<ForgeTab>[] = [{ id: "rules", label: "Rules" }, { id: "art", label: "Art" }, { id: "play", label: "Play" }, { id: "binder", label: "Binder" }];
 const TAB_KEY = "dojo-deckbuilder-v2:paper-fu-forge-tab";
-/** The design on the desk, kept for this visit so a trip to the Card Library ("Priced like") loses nothing. */
-const DRAFT_KEY = "dojo-deckbuilder-v2:paper-fu-forge-draft";
 const ANNOUNCE_DELAY_MS = 400;
 /** How long the "FILED" stamp stays on the card after a first save. */
 const FILED_MS = 1800;
@@ -92,28 +96,42 @@ function launchForgeMatch(designs: ForgeDesign[], copies: number, fighterId: str
   navigate({ page: "playtest" });
 }
 
-/** The desk keeps the draft, its editable starting point, and the binder entry it saves over when present. */
-type Desk = { design: ForgeDesign; original: ForgeDesign; openUid: string | null; fromShare: boolean; origin?: BinderOrigin };
-/** What the desk opens with: a shared design from the link, else this visit's draft, else the blank design. */
-function openingDesk(code?: string): Desk {
+/** Browser storage, or null where reading it throws (blocked site data). */
+const storageOf = (kind: "local" | "session") => { try { return kind === "local" ? window.localStorage : window.sessionStorage; } catch { return null; } };
+const blankDesk = (): Desk => { const design = blankDesign(); return { design, original: design, openUid: null, fromShare: false }; };
+
+/**
+ * What the desk opens with: a shared design from the link, else this visit's desk (a trip to the Card Library and back
+ * opens straight onto it), else the blank design. `visitPicture`: this visit's desk had an uploaded picture, kept in
+ * IndexedDB, to put back once loaded.
+ */
+function openingDesk(code?: string): { desk: Desk; fromVisit: boolean; visitPicture: boolean } {
   const shared = code ? decodeShared(code) : null;
-  if (shared) return { design: shared, original: shared, openUid: null, fromShare: true, origin: "share" };
-  try {
-    const draft = JSON.parse(window.sessionStorage.getItem(DRAFT_KEY) ?? "null");
-    if (draft?.design) {
-      const design = cleanDesign(draft.design);
-      return { design, original: draft.original ? cleanDesign(draft.original) : design, openUid: typeof draft.openUid === "string" ? draft.openUid : null, fromShare: Boolean(draft.fromShare), ...(draft.origin ? { origin: draft.origin } : {}) };
-    }
-  } catch { /* storage blocked or a broken draft: start fresh */ }
-  const design = blankDesign();
-  return { design, original: design, openUid: null, fromShare: false };
+  if (shared) return { desk: { design: shared, original: shared, openUid: null, fromShare: true, origin: "share" }, fromVisit: false, visitPicture: false };
+  const session = storageOf("session");
+  const visit = readDraftFrom(session, VISIT_KEY) ?? readLegacyVisitFrom(session);
+  return visit ? { desk: visit.desk, fromVisit: true, visitPicture: visit.picture } : { desk: blankDesk(), fromVisit: false, visitPicture: false };
 }
+
+/** The draft to offer back on opening: none when this visit already has its desk open. */
+function draftToOffer(fromVisit: boolean): DraftRecord | null {
+  if (fromVisit) return null;
+  const record = readDraftFrom(storageOf("local"));
+  return record && draftOffer(record, binderNow()) ? record : null;
+}
+
 /** A crypto-backed number in [0, 1) for new uids (app/forge-binder.ts takes the generator, so tests can seed it). */
 const cryptoRandom = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
 /** How long a removed design waits for Undo. */
 const UNDO_MS = 6000;
-function keepDraft(desk: Desk) {
-  try { window.sessionStorage.setItem(DRAFT_KEY, JSON.stringify(desk)); } catch { /* storage blocked: the draft lives only on screen */ }
+
+/** The draft's uploaded picture in IndexedDB follows the desk: kept while it has one, removed when it is gone. */
+async function keepDraftPicture(picture: string | null | undefined, last: { current: string | null }) {
+  const inline = picture?.startsWith("data:") ? picture : null;
+  if (inline === last.current) return;
+  last.current = inline;
+  if (inline) await putDraftPicture(inline);
+  else await deleteDraftPicture();
 }
 
 function useDebounced<T>(value: T, delay: number) {
@@ -206,8 +224,11 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
     if (window.matchMedia(DOCK_MEDIA).matches) say(spoken(input));
     else toast(input);
   };
-  const [desk, setDesk] = useState<Desk>(() => openingDesk(code));
+  const [opening] = useState(() => openingDesk(code));
+  const [desk, setDesk] = useState<Desk>(opening.desk);
   const { design, openUid, fromShare } = desk;
+  /** The draft offered back by the Resume banner; while it waits, the desk does not overwrite it. */
+  const [pending, setPending] = useState<DraftRecord | null>(() => draftToOffer(opening.fromVisit));
   const binder = useForgeBinder();
   const ledger = useForgeLedger();
   const slots = forgeSlots(useCareer().state);
@@ -224,7 +245,6 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
   const nameRef = useRef<HTMLInputElement>(null);
   const phone = useMediaQuery(DOCK_MEDIA);
   const focusName = useRef(false);
-  useEffect(() => keepDraft(desk), [desk]);
   useMovePicturesOut();
 
   const update = (patch: Partial<ForgeDesign>) => setDesk((current) => ({ ...current, design: cleanDesign({ ...current.design, ...patch }) }));
@@ -235,7 +255,69 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
     setSelected(null);
     say(announcement);
   };
-  useEffect(() => { if (code) { const shared = decodeShared(code); if (shared) load(shared, { openUid: null, fromShare: true, origin: "share" }, `Opened ${shared.name}, a shared card. Keep it to add it to your binder.`); } }, [code]); // eslint-disable-line react-hooks/exhaustive-deps
+  // A share link opened while the Forge is already open (the first one opened the desk above).
+  const openedCode = useRef(code);
+  useEffect(() => {
+    if (!code || code === openedCode.current) return;
+    openedCode.current = code;
+    const shared = decodeShared(code);
+    if (shared) load(shared, { openUid: null, fromShare: true, origin: "share" }, `Opened ${shared.name}, a shared card. Keep it to add it to your binder.`);
+  }, [code]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The draft: this visit's desk in sessionStorage, and a draft worth offering back in localStorage, written at most
+  // every DRAFT_WRITE_MS while editing and again when the page is hidden. While the Resume banner waits, the offered
+  // draft is left as it is. `draftPicture` is the uploaded picture last kept in IndexedDB (undefined while this visit's
+  // picture is still loading, so nothing deletes it first).
+  const draftPicture = useRef<string | null | undefined>(opening.visitPicture ? undefined : null);
+  const warnedNotKept = useRef(false);
+  const writeDraft = useRef<() => void>(() => undefined);
+  writeDraft.current = () => {
+    const record = draftRecord(desk, new Date().toISOString());
+    writeDraftTo(storageOf("session"), record, VISIT_KEY);
+    if (pending || draftPicture.current === undefined) return;
+    void keepDraftPicture(desk.design.picture, draftPicture as { current: string | null });
+    if (!draftWorthKeeping(record, binderNow())) { clearDraftFrom(storageOf("local")); return; }
+    if (!writeDraftTo(storageOf("local"), record).ok && !warnedNotKept.current) {
+      warnedNotKept.current = true;
+      toast({ kind: "note", title: "Drafts are not kept in this window", message: "Save to your binder to keep a card: an unsaved card goes when this window closes.", duration: 5200 });
+    }
+  };
+  useEffect(() => { const timer = window.setTimeout(() => writeDraft.current(), DRAFT_WRITE_MS); return () => window.clearTimeout(timer); }, [desk, pending]);
+  useEffect(() => {
+    const flush = () => writeDraft.current();
+    const hidden = () => { if (document.visibilityState === "hidden") flush(); };
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", hidden);
+    return () => { window.removeEventListener("pagehide", flush); document.removeEventListener("visibilitychange", hidden); };
+  }, []);
+  // This visit's uploaded picture comes back from IndexedDB.
+  useEffect(() => {
+    if (!opening.visitPicture) return;
+    void getDraftPicture().then((url) => {
+      draftPicture.current = url;
+      if (url) setDesk((current) => current.design.picture ? current : { ...current, design: { ...current.design, picture: url } });
+    });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** Open a draft on the desk, with its picture (already loaded from IndexedDB, or none). */
+  const restoreDraft = (record: DraftRecord, picture: string | null) => {
+    setPending(null);
+    draftPicture.current = picture;
+    load(picture ? { ...record.desk.design, picture } : record.desk.design, { openUid: record.desk.openUid, fromShare: record.desk.fromShare, ...(record.desk.origin ? { origin: record.desk.origin } : {}) }, `Picked up ${record.desk.design.name} where you left off.`);
+    setDesk((current) => ({ ...current, original: record.desk.original }));
+    if (code) navigate({ page: "forge" });
+  };
+  const pictureOf = async (record: DraftRecord) => record.picture ? await getDraftPicture() : null;
+  const resumeDraft = async (record: DraftRecord) => restoreDraft(record, await pictureOf(record));
+  /** Start fresh: the offered draft is set aside, kept in memory for one Undo. */
+  const setAsideDraft = async (record: DraftRecord) => {
+    const picture = await pictureOf(record);
+    setPending(null);
+    toast({ kind: "note", title: "Draft set aside", message: `${record.desk.design.name} is set aside. Undo brings it back.`, duration: UNDO_MS, action: { label: "Undo", onAct: () => restoreDraft(record, picture) } });
+  };
+  // Editing while the banner waits is starting fresh.
+  const openedDesk = useRef(desk);
+  useEffect(() => { if (pending && desk !== openedDesk.current) void setAsideDraft(pending); }, [desk]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Opening a binder design lands on the Rules page with the Name field in view and focused.
   useEffect(() => {
@@ -299,6 +381,7 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
     const keepsPicture = !asCopy && savedEntry && design.picture === pictureRef(savedEntry.uid);
     const { binder: next, entry, created } = saveDesign(binder, { ...design, picture: keepsPicture ? design.picture : null }, { openUid, asCopy, origin: desk.origin, now: new Date().toISOString(), random: cryptoRandom });
     if (!persist(next)) return;
+    if (!pending) { clearDraftFrom(storageOf("local")); draftPicture.current = null; void deleteDraftPicture(); }
     setDesk((current) => ({ ...current, openUid: entry.uid, fromShare: false, origin: undefined }));
     const pictureResult = await storePicture(entry.uid);
     if (pictureResult === "kept") setDesk((current) => current.openUid === entry.uid ? { ...current, design: { ...current.design, picture: pictureRef(entry.uid) } } : current);
@@ -423,7 +506,12 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
   };
   const startOver = () => { load(blankDesign(), { openUid: null, fromShare: false }, "Started over with a fresh card."); if (code) navigate({ page: "forge" }); };
   const startFrom = (next: ForgeDesign, label: string) => load(next, { openUid: null, fromShare: false, origin: "template" }, `Started from ${label}: ${next.name}. Save it when you are ready.`);
-  const openSaved = (entry: BinderEntry) => { load(entry.design, { openUid: entry.uid, fromShare: false }, `Editing ${entry.design.name}, ${serialLabel(entry.serial)}.`); focusName.current = true; chooseTab("rules"); };
+  const openSaved = (entry: BinderEntry) => {
+    const notice = entry.notice?.length ? ` Updated by the Forge: ${entry.notice.join(", ")}.` : "";
+    if (notice) commitBinder(clearNotice(binderNow(), entry.uid));
+    load(entry.design, { openUid: entry.uid, fromShare: false }, `Editing ${entry.design.name}, ${serialLabel(entry.serial)}.${notice}`);
+    focusName.current = true; chooseTab("rules");
+  };
 
   const filled = activeFive(binder, slots.open).length;
   const inFive = Boolean(savedEntry && activeFive(binder, slots.open).includes(savedEntry.uid));
@@ -433,19 +521,31 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
     : inFive ? { label: "★ Forge Five ✓", done: true, onAct: () => say(`${design.name} is in your Forge Five. Unstar it on the Binder page.`) }
     : { label: `★ Forge Five (${filled}/${slots.open})`, onAct: starOpen };
   const dockSlots: DockSlots | null = savedEntry ? { line: slotsLine(filled, slots), next: nextSlotLine(slots) } : null;
+  const market = marketLine(design, savedEntry?.uid ?? null, binder, slots, useMatchEdition("play") === "second-printing");
+  const comparison = <ForgeComparison original={savedEntry?.design ?? desk.original} design={design} pictures={pictures} />;
   const cost = costOf(design);
   const rules = rulesOf(design);
   const { pulse, fresh } = useChangeFeedback(`${cost}|${rules}`);
   const announcement = useDebounced(`${design.name}: cost ${cost}. ${rules || "No effect yet."}`, ANNOUNCE_DELAY_MS);
 
-  const playBinder = () => launchForgeMatch(binder.designs.slice(0, BINDER_MATCH.designs).map((entry) => entry.design), BINDER_MATCH.copies, fighterId);
+  /** The test bench deals only designs that are ready; one that is not says what to fix instead. */
+  const testDesign = () => {
+    const readiness = forgeReadiness(design);
+    if (readiness.ready) launchForgeMatch([design], 3, fighterId);
+    else toast({ kind: "warning", title: "Fix this first", message: `${readiness.reasons.join(". ")}.`, duration: 4200 });
+  };
+  const playBinder = () => {
+    const ready = binder.designs.filter((entry) => forgeReadiness(entry.design, entry.uid).ready).slice(0, BINDER_MATCH.designs);
+    if (ready.length) launchForgeMatch(ready.map((entry) => entry.design), BINDER_MATCH.copies, fighterId);
+    else toast({ kind: "warning", title: "Nothing ready to play", message: "Every design in your binder needs fixing first: open one to see what.", duration: 4200 });
+  };
 
   const panels: Record<ForgeTab, () => ReactNode> = {
     rules: () => <ForgeRulesPanel design={design} nameRef={nameRef} onChange={update} onToggleEffect={toggleEffect} onAmount={setAmount} starters={binder.designs.length === 0} startersLast={phone} onStart={startFrom} say={say}
-      comparison={phone ? <ForgeComparison original={savedEntry?.design ?? desk.original} design={design} pictures={pictures} /> : undefined} />,
+      comparison={phone ? comparison : undefined} />,
     art: () => <ForgeArtDesk design={design} onScene={changeScene} onField={(key, value) => update({ [key]: value })} onUpload={upload} selected={selected} onSelect={setSelected}
       undo={{ can: history.past.length > 0, run: () => stepHistory(undoEdit) }} redo={{ can: history.future.length > 0, run: () => stepHistory(redoEdit) }} />,
-    play: () => <ForgePlayPanel roster={roster} fighterId={fighterId} onFighter={setFighterId} onTest={() => launchForgeMatch([design], 3, fighterId)} onStartOver={startOver}
+    play: () => <ForgePlayPanel roster={roster} fighterId={fighterId} onFighter={setFighterId} onTest={testDesign} onStartOver={startOver}
       share={{ onShare: () => void share(), onCopyLink: copyShare, onPostcard: () => void savePostcard() }}
       five={{ saved: Boolean(savedEntry), inFive, filled, slots, on: binder.fiveOn }} onToggleFive={starOpen} onSaveCopy={savedEntry ? () => void save(true) : null}
       sparring={<ForgeSparring design={design} />} />,
@@ -462,17 +562,16 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
         <HeroIntro>Build a card from the Forge's menu and it really plays: pick an Attack, a Defense or a Kata, add up to two effects, and the Forge sets a fair Focus cost, shows you why, and writes the rules. Keep as many as you like in your binder, and star your favourites into the Forge Five: they join the Market in your own matches. You start with one slot; your Clearance Level opens more. Forged cards are unofficial.</HeroIntro>
       </div>
     </header>
-    {/* Save comes early in the focus order (a few Tab presses from the top), and the pages follow: the preview column
-        is placed on the right by CSS, the dock is fixed above the thumb bar. */}
-    <ForgeProofDock design={design} pictures={pictures} action={action} pulse={pulse} fresh={fresh} slots={dockSlots} actionOnly={phone && tab === "rules"} filed={filed && <FiledStamp key={filed.at} serial={filed.serial} />} />
+    {pending && <ResumeBanner record={pending} shared={fromShare} onResume={() => void resumeDraft(pending)} onFresh={() => void setAsideDraft(pending)} />}
+    {/* On a phone the dock is fixed above the thumb bar: under the builder, in reach from every page. */}
+    <ForgeProofDock design={design} pictures={pictures} action={action} pulse={pulse} fresh={fresh} slots={dockSlots} actionOnly={phone && tab === "rules"} filed={filed && <FiledStamp key={filed.at} serial={filed.serial} />} market={market} />
     <div className="forge-desk">
       {!phone && <aside className="forge-preview" aria-label="Live preview" data-pulse={pulse} data-fresh={fresh || undefined}>
-        <button type="button" className={`button primary forge-preview-act${action.done ? " is-done" : ""}`} aria-disabled={action.done || undefined} onClick={action.onAct}>{action.label === "Save" ? "Save to my binder" : action.label}</button>
+        {/* The mockup's order: the original and the forged preview, what changed, then Save and what it means. */}
+        <ForgeComparison original={savedEntry?.design ?? desk.original} design={design} pictures={pictures} stamp={filed && <FiledStamp key={filed.at} serial={filed.serial} />} />
+        <button type="button" className={`button primary forge-preview-act${action.done ? " is-done" : ""}`} aria-disabled={action.done || undefined} aria-describedby="forge-market-line" onClick={action.onAct}>{action.label === "Save" ? "Save to my binder" : action.label}</button>
+        <ForgeMarketLine market={market} id="forge-market-line" />
         {dockSlots && <p className="forge-preview-slots">{dockSlots.line}{dockSlots.next ? <><br />{dockSlots.next}</> : null}</p>}
-        <div className="forge-preview-card">
-          <CardFace card={faceFor(design, pictures)} finish={design.foil ? "foil" : "plain"} size="lg" />
-          {filed && <FiledStamp key={filed.at} serial={filed.serial} />}
-        </div>
       </aside>}
       <PageTabs id="forge-pages" label="Card Forge pages" tabs={TABS} value={tab} onChange={chooseTab} className="forge-pages">{panels[tab]()}</PageTabs>
     </div>
