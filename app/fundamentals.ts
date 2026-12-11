@@ -7,6 +7,7 @@ import config from "../content/fundamentals.json" with { type: "json" };
 import cardsJson from "./data/cards.json" with { type: "json" };
 import secondPrintingCollectible from "../content/editions/second-printing/collectible.json" with { type: "json" };
 import type { EngineCard } from "./clash-engine.ts";
+import { plainFighterCard } from "./plain-fighter.ts";
 import type { Edition } from "./editions.ts";
 import { kataProblemById, type KataProblem } from "./kata-catalog.ts";
 
@@ -15,14 +16,11 @@ export const FUNDAMENTALS = config;
 export const EXAMINERS = config.examiners as Examiner[];
 type Card = { catalogId: string; name: string; cardType: string };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
-// A fighter card to copy the shape of (any catalog Character); the examiner replaces everything that matters.
-const TEMPLATE = CARDS.find((card) => card.cardType === "Character")! as unknown as Record<string, unknown>;
 
 export const examinerCardId = (examiner: Examiner) => `EXAM-${examiner.actor.toUpperCase()}`;
 /** The exam-only fighter for an examiner: their name, the exam's stats, and no rules text, so no powers. */
 export function examinerCard(examiner: Examiner): EngineCard {
-  const details = { ...(TEMPLATE.details as Record<string, unknown>), "Card Name": examiner.name, "Rules Text": "", "Flavor Text": examiner.bio };
-  return { ...TEMPLATE, id: examinerCardId(examiner).toLowerCase(), catalogId: examinerCardId(examiner), name: examiner.name, rulesText: "", flavorText: examiner.bio, tags: [], buildPaths: [], details, stats: { "Starting HP": String(examiner.hp), ...examiner.stats }, lineage: "The Fundamentals" } as unknown as EngineCard;
+  return plainFighterCard({ catalogId: examinerCardId(examiner), name: examiner.name, flavor: examiner.bio, hp: examiner.hp, stats: examiner.stats, lineage: "The Fundamentals" });
 }
 
 // ---------- Practice: the Kata Problems an examiner recommends, in the printing the exam is dealt in ----------

@@ -96,6 +96,8 @@
 /* Raised: the is-raised state, keyboard focus, or hover on fine pointers (so touch never sticks). */
 .qd-hand.is-raised .qd-hand-slot,
 .qd-hand:has(.qd-hand-card-face:focus-visible) .qd-hand-slot { --qd-lift: var(--qd-raise); }
+/* A spotlight tour lights a card in the fan (app/tour): it comes in front of its neighbours so all of it is in reach. */
+.qd-hand-slot:has([data-tour-lit]) { z-index: 60 !important; }
 .qd-hand.is-raised .qd-hand-slot.is-playable,
 .qd-hand:has(.qd-hand-card-face:focus-visible) .qd-hand-slot.is-playable { --qd-lift: calc(var(--qd-raise) + 10px); }
 .qd-hand.is-raised .qd-hand-slot.is-answer,

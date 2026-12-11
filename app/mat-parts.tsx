@@ -285,10 +285,16 @@ export function MomentumMeter({ game, seat, compact = false }: { game: EngineGam
   </p>;
 }
 
+/**
+ * A card's hooks for a spotlight tour (docs/spotlight-tutorial-plan.md §3.2): the control's role, its catalog card and
+ * its kind, so a tour file can light "the hand card Basic Shin Kick" or "any Attack in hand". Presentation only.
+ */
+export const tourCard = (role: string, card: EngineCard) => ({ "data-tour": role, "data-tour-card": card.catalogId, "data-tour-kind": cardKind(card) });
+
 /** A dock button; `prefix` names its classes (`qd-pill-primary` on the table, `pm-dock-primary` on the phone). */
 export function DockButton({ button, prefix }: { button: MatButton; prefix: string }) {
   const { preview } = button;
-  return <button type="button" className={`${prefix}-${button.tone}${button.className ? ` ${button.className}` : ""}`} onClick={button.run} aria-label={button.ariaLabel} title={button.title}>
+  return <button type="button" className={`${prefix}-${button.tone}${button.className ? ` ${button.className}` : ""}`} data-tour={`dock-${button.id}`} onClick={button.run} aria-label={button.ariaLabel} title={button.title}>
     {button.label}
     {preview && <small className={previewClass(preview)}><i aria-hidden="true">{PREVIEW_ICON[preview.tone]}</i>{preview.headline}{preview.hpAfter !== null ? ` → HP ${preview.hpAfter}` : ""}</small>}
   </button>;

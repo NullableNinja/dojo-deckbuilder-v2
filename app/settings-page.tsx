@@ -6,12 +6,13 @@ import { CardStyleSettings } from "./card-style-settings";
 import { ProfileSave } from "./profile-save";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
+import { GuidedToursSettings } from "./tour/guided-tours";
 
 type SettingsTab = "you" | "look" | "play" | "save";
 const SETTINGS_TABS: PageTab<SettingsTab>[] = [
   { id: "you", label: "You", hint: "Name, avatar, record" },
   { id: "look", label: "Look", hint: "Cards, colour, light" },
-  { id: "play", label: "Play", hint: "Printing, motion, sound" },
+  { id: "play", label: "Play", hint: "Printing, motion, sound, tours" },
   { id: "save", label: "Your saves", hint: "Protect, back up, move" },
 ];
 import { AVATAR_IMAGES } from "./avatar-catalog";
@@ -138,6 +139,7 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
       </section>
       <ComboOfferSettings />
       <SoundSettings />
+      <GuidedToursSettings />
       <section className="settings-section paper-stack" aria-labelledby="rhythm-title">
         <div className="settings-section-heading"><div><span className="eyebrow">Interface rhythm</span><h2 id="rhythm-title">Tune the tempo</h2><p>These preferences travel with your profile so the website keeps the same rhythm wherever you go.</p></div></div>
         <div className="settings-control-grid">
