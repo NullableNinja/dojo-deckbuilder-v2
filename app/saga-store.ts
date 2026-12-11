@@ -204,3 +204,29 @@ export function sagaProgress(saga: Saga): { won: string[]; current: string | nul
 /** The Forge material a set of grants pays, summed (the receipt's "+ N Gold Stars"). */
 export const forgeMaterialIn = (grants: Grant[]) =>
   grants.flatMap((grant) => grant.rewards).filter((reward) => reward.kind === "forgeMaterial").reduce((sum, reward) => sum + (reward.amount ?? 0), 0);
+
+/** What filing a won chapter in the Living Dojo needs: whether a fighter's campaign is done, the win, and the foil. */
+export type LivingDojoDeps = {
+  done: (fighterId: string) => boolean;
+  /** Files the chapter won; returns whether the fighter's campaign is now done. */
+  recordWin: (fighterId: string, nodeId: string, chapters: { id: string; requiresNode: string | null }[]) => boolean;
+  /** Grants the fighter's character-card foil; false when it was already held. */
+  awardFoil: (fighterId: string) => boolean;
+};
+
+/**
+ * A won chapter files its Living Dojo chapter (SM2-146), however the boss was beaten (by hand, watched or quick-filed):
+ * the arc's chapters with a Living Dojo node, in order, each needing the one before. The campaign's first completion
+ * pays a foil of the lead's character card, once, exactly as a hand-played v1 win did. Returns the fighter a foil was
+ * granted to, or null. Filing twice changes nothing.
+ */
+export function fileChapterWin(env: RunEnv, run: Pick<SagaRun, "arcId" | "chapterId">, deps: LivingDojoDeps): string | null {
+  const arc = env.pkg.arcs.get(run.arcId);
+  const node = env.pkg.chapters.get(run.chapterId)?.livingDojoNode;
+  if (!arc || !node) return null;
+  const nodes: string[] = arc.chapters.map((id: string) => env.pkg.chapters.get(id)?.livingDojoNode).filter(Boolean);
+  const wasDone = deps.done(arc.protagonistId);
+  const nowDone = deps.recordWin(arc.protagonistId, node, nodes.map((id, index) => ({ id, requiresNode: index ? nodes[index - 1] : null })));
+  if (wasDone || !nowDone) return null;
+  return deps.awardFoil(arc.protagonistId) ? arc.protagonistId : null;
+}

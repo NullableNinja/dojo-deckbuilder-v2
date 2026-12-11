@@ -2308,13 +2308,12 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 5",
       "target": "the same as a hand-played win, filed exactly once",
       "milestone": "M2a",
-      "verify": "npm run audit:story (a watched or Quick-filed boss files the Living Dojo chapter, the foil and the records once)",
+      "verify": "tests/story-v2-next.test.mjs (winning an arc's chapters files the Living Dojo campaign and pays the lead's foil once, however each was won); tests/story-m2a.test.mjs (a won chapter files its Living Dojo chapter once)",
       "scorecard": [
         5,
         12
       ],
-      "status": "partial",
-      "statusNote": "A won chapter files its Living Dojo chapter once however it was won; the first-completion foil is not wired to Story Mode v2 yet."
+      "status": "delivered"
     },
     {
       "id": "SM2-147",

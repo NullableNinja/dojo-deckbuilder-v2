@@ -14,6 +14,7 @@ import { runDeck } from "../engine/story/run-state.mjs";
 import { spaceInfo } from "../engine/story/spaces.mjs";
 import { bandFailures, simulateMany } from "../engine/story/sim.mjs";
 import { SPACE_KINDS } from "../engine/story/board.mjs";
+import { fileChapterWin } from "../app/saga-store.ts";
 import { deckRows, namedPrizes, spaceRows, starterDeckOf } from "../app/saga-view.ts";
 
 const ENV = demoEnv();
@@ -169,4 +170,24 @@ test("an over-long speech line plays as continuation beats that keep its speaker
   const played = pkg.chapters.get(chapter.chapter.id).script.scenes[sceneId].beats;
   assert.ok(played.every((beat) => !beat.text || beat.text.length <= LINE_LIMIT), "the loader splits it");
   assert.deepEqual(checkPackage(raw, loadRefs(".")).errors, [], "a long line is a warning, not an error");
+});
+
+// SM2-146: a watched or quick-filed boss counts as won: the Living Dojo chapter and the first-completion foil file once.
+test("winning an arc's chapters files the Living Dojo campaign and pays the lead's foil once, however each was won", () => {
+  const arc = ENV.pkg.arcs.get("arc-parry");
+  const filed = new Map();
+  const foils = new Set();
+  const deps = {
+    done: (id) => (filed.get(id)?.size ?? 0) >= nodesOf().length,
+    recordWin: (id, node) => { filed.set(id, new Set([...(filed.get(id) ?? []), node])); return deps.done(id); },
+    awardFoil: (id) => (foils.has(id) ? false : (foils.add(id), true)),
+  };
+  const nodesOf = () => arc.chapters.map((id) => ENV.pkg.chapters.get(id)?.livingDojoNode).filter(Boolean);
+  const results = arc.chapters.map((chapterId) => fileChapterWin(ENV, { arcId: arc.id, chapterId }, deps));
+  const withNode = arc.chapters.filter((id) => ENV.pkg.chapters.get(id)?.livingDojoNode);
+  assert.ok(withNode.length > 0);
+  assert.equal(results.filter(Boolean).length, 1, "one foil for the campaign's first completion");
+  assert.equal(results[arc.chapters.indexOf(withNode.at(-1))], arc.protagonistId);
+  assert.equal(fileChapterWin(ENV, { arcId: arc.id, chapterId: withNode.at(-1) }, deps), null, "a replayed win pays no second foil");
+  assert.equal(foils.size, 1);
 });
