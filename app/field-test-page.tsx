@@ -31,6 +31,8 @@ import { HeroIntro } from "./hero-intro";
 import { useMediaQuery } from "./use-media-query";
 import { saveStorage } from "./save-store.ts";
 import { TimesheetMeter } from "./timesheet-meter";
+import { useAutoContinue, type AutoContinue } from "./use-auto-continue";
+import { ChainTicker, handFloorNote, liveLine, OrdersLog, OrdersSheet, OrdersTally, StopCard } from "./ladder-orders-ui";
 
 type Card = { catalogId: string; name: string; cardType: string; stats?: Record<string, string> };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -174,7 +176,7 @@ function BoutReport({ report, fighterId, onContinue }: { report: Report; fighter
 }
 
 /** A finished run: its ending, what it achieved, the fighter's record, and the commendation it filed. */
-function RunReport({ run, best, commendation, onNew }: { run: FieldRun; best: FieldBest; commendation: Payroll | null; onNew: () => void }) {
+function RunReport({ run, best, commendation, onNew, onRunItBack }: { run: FieldRun; best: FieldBest; commendation: Payroll | null; onNew: () => void; onRunItBack: (() => void) | null }) {
   const won = run.status === "won";
   const wins = run.bouts.filter((bout) => bout.won).length;
   const record = best.byFighter[run.fighterId];
@@ -188,10 +190,12 @@ function RunReport({ run, best, commendation, onNew }: { run: FieldRun; best: Fi
       <div><dt>Finds taken</dt><dd>{run.picks.length}</dd></div>
       {record && <div><dt>{shortName(run.fighterId)}'s best</dt><dd>{record.passed ? `Passed ×${record.passed}` : `Floor ${record.bestFloor}`}</dd></div>}
     </dl>
+    <OrdersTally run={run} />
     {commendation ? <PayrollReceipt payroll={commendation} startDelay={300} /> : run.commended ? <p className="field-pay-note">This run's commendation is filed.</p> : null}
     <ReferencesNote best={best} />
     <div className="field-actions">
       <button type="button" className="button primary" onClick={onNew}>{won ? "Start a new run" : "Try again"}</button>
+      {onRunItBack && <button type="button" className="button ghost" onClick={onRunItBack}>Run it back on orders</button>}
       <button type="button" className="button ghost" onClick={() => navigate({ page: "personnel" })}>Personnel Files</button>
     </div>
   </div>;
@@ -211,6 +215,7 @@ export function FieldTestPage() {
   const run = saved.run;
   const save = (next: FieldRun | null) => setSaved(writeFieldTest(next));
   const stop = run ? currentStop(run) : null;
+  const chain: AutoContinue = useAutoContinue({ run, best: saved.best, save, table: TABLE, names: shortName });
 
   // A finished run files its commendation once, whether it ended here or on the mat. The ref keeps a re-run of the
   // effect (React's development double-run) from replacing the slip with "already paid".
@@ -225,9 +230,14 @@ export function FieldTestPage() {
     save({ ...run, commended: true });
   }, [run?.id, run?.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const freshRun = (fighterId: string) => newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive());
+  // Run it back: after a run on orders, the same fighter straight onto orders again, while the Timesheet has room.
+  const runItBack = run && run.status !== "active" && run.orderLog?.length && chain.handFloor >= 1 && !careerStore.timesheet()?.full
+    ? () => { setCommendation(null); chain.runItBack(freshRun(run.fighterId)); }
+    : null;
   const start = (fighterId: string) => {
     setCommendation(null);
-    save(newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive()));
+    save(freshRun(fighterId));
     if (compact) requestAnimationFrame(() => {
       title.current?.scrollIntoView({ block: "start", behavior: "instant" });
       title.current?.focus({ preventScroll: true });
@@ -281,11 +291,17 @@ export function FieldTestPage() {
       {compact && stop && run.status === "active" && <RunStatusStrip run={run} floor={stop.floor} />}
       <LadderMap run={run} portrait={portrait} />
       <Kit run={run} />
-      <section className="field-stage paper-stack" aria-live="polite">
+      <section className="field-stage paper-stack" aria-live={chain.running ? "off" : "polite"}>
+        {chain.running && <ChainTicker entries={run.orderLog ?? []} view={chain.view} handBack={chain.handBack} onStop={chain.stopNow} onHandBack={chain.toggleHandBack} />}
+        <p className="sr-only" aria-live="polite">{chain.running ? liveLine(run.orderLog?.at(-1)) : ""}</p>
+        {chain.stop && chain.stop !== "run-over" && run.status === "active" && !report && <StopCard reason={chain.stop} headingRef={chain.stopHeading} onResume={chain.resume} onUnpaid={chain.keepGoingUnpaid} onDismiss={chain.dismiss} />}
+        {chain.stop && chain.stop !== "run-over" && run.status === "active" && !report && <OrdersLog entries={run.orderLog ?? []} limit={5} label="Last steps on orders" />}
+        {chain.failed && <p className="field-auto-error" role="alert">Auto-continue could not finish that step. Nothing more was filed: try again, or take it from here.</p>}
+        {chain.reel && <BoutReelDialog beats={chain.reel.beats} start={chain.reel.start} place={chain.reel.place} cardName={cardName} fighters={[reelFighter(chain.reel, 0), reelFighter(chain.reel, 1)]} eyebrow={`Auto-continue · ${chain.reel.place}`} finishLabel="Carry on" onClose={chain.reelDone} />}
         {reel && <><p className="field-flavor">The bout is under way…</p><BoutReelDialog beats={reel.beats} start={reel.start} place={reel.place} cardName={cardName} fighters={[reelFighter(reel, 0), reelFighter(reel, 1)]} onClose={() => setReel(null)} /></>}
         {report && !reel && <BoutReport report={report} fighterId={run.fighterId} onContinue={() => setReport(null)} />}
-        {!report && run.status !== "active" && <RunReport run={run} best={saved.best} commendation={commendation} onNew={() => { setCommendation(null); save(null); }} />}
-        {!report && run.status === "active" && stop && <>
+        {!report && run.status !== "active" && <RunReport run={run} best={saved.best} commendation={commendation} onNew={() => { setCommendation(null); save(null); }} onRunItBack={runItBack} />}
+        {!report && !chain.running && run.status === "active" && stop && <>
           {stop.index === 0 ? <FloorBriefing floorIndex={stop.floor} compact={compact} /> : !compact && <span className="eyebrow">{FLOORS[stop.floor].name} · Floor {stop.floor + 1} of {FLOORS.length}</span>}
           <span className="field-stop-label">Stop {run.stop + 1} of {STOPS.length} · {STOP_LABEL[stop.kind]}</span>
           {run.notice?.at === run.stop && <p className="field-notice" role="status"><b>{run.notice.title}.</b> {run.notice.text}</p>}
@@ -302,8 +318,11 @@ export function FieldTestPage() {
               <div className="field-bout-controls pf-pinned-cta">
                 <button type="button" className="button primary" onClick={auto} disabled={battling}>{battling ? "Battling…" : "Auto-battle"}</button>
                 <button type="button" className="button ghost" onClick={fightYourself} disabled={battling}>Fight it yourself</button>
+                <button type="button" className="button ghost field-chain-start" onClick={chain.press} disabled={battling || chain.handFloor < stop.floor + 1} aria-describedby="field-chain-note">Auto-continue <span aria-hidden="true">⇥</span></button>
               </div>
               <div className="field-actions">
+                <p className="field-chain-note" id="field-chain-note">Auto-continue plays stop after stop on your Standing Orders and hands the run back when one of your stops comes up. {handFloorNote(shortName(run.fighterId), chain.handFloor)}</p>
+                <button type="button" className="button ghost field-orders-link" onClick={chain.editOrders} aria-haspopup="dialog">Standing Orders</button>
                 <label className="field-watch"><input type="checkbox" checked={watch} onChange={(event) => { setWatch(event.target.checked); writeWatch(event.target.checked); }} /> Watch auto-battles play out</label>
                 <small className="field-pay-note">Fighting it yourself pays full Merit and stamps the cards you play. An auto-battle pays {Math.round(AUTO_SHARE * 100)}% of the Merit, with no bonuses or tickets, charged to your Timesheet: {TIMESHEET_DAILY} Merit a day for everything that plays without you, and unused days bank for up to {TIMESHEET_CARRY} days. Both count as a match for {shortName(run.fighterId)}.</small>
                 {autoError && <p className="field-auto-error" role="alert">That auto-battle could not finish. Nothing was filed: try again, or fight it yourself.</p>}
@@ -327,8 +346,9 @@ export function FieldTestPage() {
           </div>}
         </>}
       </section>
-      {run.status === "active" && !report && <button type="button" className="button ghost field-abandon" onClick={() => { if (abandoning) { setAbandoning(false); save(null); } else setAbandoning(true); }} onBlur={() => setAbandoning(false)}>{abandoning ? "Press again to abandon the run" : "Abandon run"}</button>}
+      {run.status === "active" && !report && !chain.running && <button type="button" className="button ghost field-abandon" onClick={() => { if (abandoning) { setAbandoning(false); save(null); } else setAbandoning(true); }} onBlur={() => setAbandoning(false)}>{abandoning ? "Press again to abandon the run" : "Abandon run"}</button>}
     </div>}
+    <OrdersSheet open={chain.sheetOpen} orders={chain.orders} view={chain.view} fighterName={run ? shortName(run.fighterId) : "Your fighter"} handFloor={chain.handFloor} onStart={chain.startWith} onClose={chain.closeSheet} />
   </main>;
 }
 
