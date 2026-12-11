@@ -43,8 +43,9 @@ export function createChapterRun(env, { arcId, chapterId, seed, replay = false, 
     objective: { progress: 0, done: false }, eventsSeen: [], lapEvents: { drawn: 0, rareSeen: false }, scheduled: [], ious: [], curses: [],
     boutNext: emptyBoutNext(), bouts: [], choices: [], queue: [], move: null, thrown: null, status: "active", consolation: null, headStart: 0,
   };
-  if (carry.keepsake && pkg.deskItems.has(carry.keepsake)) applyEffects(env, state, [{ kind: "deskItem.add", id: carry.keepsake }], []);
+  // The head start first: it is the XP a lost try kept, so a Keepsake's XP bonus does not grow it.
   applyRetry(env, state, carry.retry);
+  if (carry.keepsake && pkg.deskItems.has(carry.keepsake)) applyEffects(env, state, [{ kind: "deskItem.add", id: carry.keepsake }], []);
   return state;
 }
 

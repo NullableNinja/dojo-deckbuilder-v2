@@ -67,7 +67,8 @@ stronger version names what opens it with `unlock`: `{ "perks": ["<id>"] }` (an 
 
 Quiet landings deal an event (`rules.eventLandings`, by default `storySeen`, `storyLocked`, `gateClosed`, `witness`,
 `door`), and a space with `"passing": [{ "kind": "event.draw" }]` (a noticeboard; give it a `label`) deals one as the
-peg passes it.
+peg passes it: the peg stops, the event plays, and the move carries on with the pips left (an option that moves the
+peg by steps adds to them).
 
 ## Space kinds
 

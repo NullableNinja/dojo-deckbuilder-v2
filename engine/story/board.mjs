@@ -82,17 +82,24 @@ export function routeToNearest(env, state, kind) {
   return null;
 }
 
-/** Starts a move of `steps`, or along the route to the nearest space of a kind (`to: { nearest }`). */
+/**
+ * Starts a move of `steps`, or along the route to the nearest space of a kind (`to: { nearest }`). A move of steps that
+ * starts while the peg is still walking (an event dealt as it passes a space) adds to the pips left, never drops them;
+ * a route to a space replaces the walk, since it names where the peg ends.
+ */
 export function startMove(env, state, { steps, to }, log) {
   if (to?.nearest) {
     const route = routeToNearest(env, state, to.nearest);
     if (!route) { log.push({ kind: "noRoute", to: to.nearest }); return; }
     state.move = { remaining: route.length, planned: route };
   } else {
-    state.move = { remaining: Math.max(0, steps), planned: [] };
+    state.move = { remaining: Math.max(0, steps) + pipsLeft(state), planned: [] };
   }
   log.push({ kind: "moveStart", steps: state.move.remaining, from: state.peg });
 }
+
+/** The pips a move in flight still has to walk (0 when the peg is standing). */
+const pipsLeft = (state) => state.move?.remaining ?? 0;
 
 /** Moves the peg straight to a space (a shortcut tube): no passing, then it lands. */
 export function jumpTo(env, state, id, log) {

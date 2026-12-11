@@ -7,15 +7,26 @@
 /** The Forge material a chapter pays on its first clear (content names it; the engine only reads the reward). */
 export const forgeMaterialOf = (chapter) => (chapter.rewards?.firstClear ?? []).find((reward) => reward.kind === "forgeMaterial")?.id ?? null;
 
+/** The XP this try earned itself: the head start a lost try carried in is not earned again (no compounding). */
+const xpEarned = (state) => Math.max(0, state.xp - (state.headStart ?? 0));
+
+/**
+ * Which run a consolation came from: its seed and how many actions it took. A reload that files the same lost run
+ * again carries the same identity, so the Saga pays its shard once; a new try differs.
+ */
+export const runIdentity = (state) => `${state.seed}:${state.actions}`;
+
 /** The consolation a lost run proposes: always the XP head start, and whatever else the run earned. */
 export function consolationFor(env, state) {
   const rules = env.pkg.rules.consolation;
   const chapter = env.pkg.chapters.get(state.chapterId);
   const reachedBoss = state.bouts.some((bout) => bout.kind === "boss");
+  const material = forgeMaterialOf(chapter);
   return {
-    xp: Math.max(1, Math.min(rules.xpMax, Math.floor(state.xp * rules.xpShare))),
+    run: runIdentity(state),
+    xp: Math.max(1, Math.min(rules.xpMax, Math.floor(xpEarned(state) * rules.xpShare))),
     spareUniforms: reachedBoss ? rules.retryAfterBoss : 0,
-    shard: forgeMaterialOf(chapter) ? { material: forgeMaterialOf(chapter), amount: 1 } : null,
+    shard: material ? { material, amount: 1 } : null,
     tornPage: chapter.consolation?.tornPage ?? null,
   };
 }

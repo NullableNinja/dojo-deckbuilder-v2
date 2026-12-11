@@ -339,7 +339,7 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC |
 |---|---|---|---|---|---|---|---|
 | SM2-149 | Completing a chapter grants Gold Stars, the Forge's upgrade material. | forgeMaterial gold-star grants per chapter first clear | 0 (absent; app/career.ts) | the chapter's data amount (proposed 2) | M2a | tests/saga-grants.test.mjs | 1 |
-| SM2-150 | Completing a character's arc grants a bigger stamp bundle. | Stamps per arc complete | 0 (absent; app/career.ts) | the arc's data amount (proposed 6) | M2a | tests/saga-grants.test.mjs | 1 |
+| SM2-150 | Completing a character's arc grants a bigger Gold Star bundle. | Gold Stars per arc complete | 0 (absent; app/career.ts) | the arc's data amount (proposed 6) | M2a | tests/saga-grants.test.mjs | 1 |
 | SM2-151 | Grants pay once, whatever you replay or reload. | Duplicate grants across replays and reloads (test) | n/a (absent; app/career.ts) | 0 | M2a | tests/saga-grants.test.mjs | - |
 | SM2-152 | The stamp amount is shown before you start. | Arc and chapter screens that show the reward | n/a (absent; app/story-mode-page.tsx) | 100% | M2a | npm run audit:story | 1, 3 |
 | SM2-153 | A run receipt closes every chapter, win or loss. | Receipt facts | 0 (a verdict line) (counted from code; app/story-mode-verdict.tsx) | ≥ 10 (rolls, laps, route, fights, how played, levels, perks, events, IOUs, stamps) | M1.5 | npm run audit:story | 1, 9 |

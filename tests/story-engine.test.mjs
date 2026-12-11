@@ -347,6 +347,17 @@ test("a noticeboard deals an event as the peg passes it; the move resumes with e
   assert.equal(resumed.eventsSeen.length, 1);
 });
 
+test("an event dealt on passing that moves the peg adds its steps to the pips left, never drops them", () => {
+  const raw = testRaw();
+  raw.chapters[0].board.tiles.find((tile) => tile.id === "t05").passing = [{ kind: "event.draw" }];
+  const env = testEnv(raw);
+  const { state } = moveBy(env, at(createChapterRun(env, { arcId: "arc-test", chapterId: "c1", seed: 7 }), "t04"), 3);
+  const dealt = structuredClone(state);
+  dealt.queue[0] = { ...dealt.queue[0], options: [{ label: "Hurry on two spaces", effects: [{ kind: "move", steps: 2 }] }] };
+  const resumed = step(env, dealt, { type: "choose", option: 0 }).state;
+  assert.equal(resumed.peg, "t09", "2 pips left plus 2 more");
+});
+
 test("level-ups never offer a perk twice in a chapter, and open upgrades, synergies and Masteries as a fourth option", () => {
   const state = structuredClone(createChapterRun(DEMO, { ...PARRY_1, seed: 9 }));
   state.tokens.offerRerolls = 0;
@@ -384,7 +395,7 @@ test("a lost run ends with its consolation on the receipt: a head start, a shard
   state.queue = [{ kind: "bout", boutKind: "fight", tile: "t04", attempt: 0, opponentId: "DDB-CHR-CORE-012" }];
   const { state: lost, log } = step(DEMO, state, { type: "boutResult", won: false, hpAfter: 0 });
   assert.equal(lost.status, "lost");
-  assert.deepEqual(runReceipt(DEMO, lost).consolation, { xp: 10, spareUniforms: 0, shard: { material: "gold-star", amount: 1 }, tornPage: DEMO.pkg.chapters.get("parry-1").consolation.tornPage });
+  assert.deepEqual(runReceipt(DEMO, lost).consolation, { run: `${lost.seed}:${lost.actions}`, xp: 10, spareUniforms: 0, shard: { material: "gold-star", amount: 1 }, tornPage: DEMO.pkg.chapters.get("parry-1").consolation.tornPage });
   assert.ok(log.some((entry) => entry.kind === "consolation"));
 });
 

@@ -86,7 +86,7 @@ function scenesFromLegacy(pkg, seenLegacy) {
 /**
  * Carries a v1 save into the Saga (run once, on the first v2 load). `wonNodes` are the Living Dojo nodes won (v1's
  * chapter record); `campaigns` lists v1's campaigns as data ({ id, act, nodes }, from story-mode.json). Chapters won with the
- * same Living Dojo node are marked won (no stamps retroactively: owner question Q3); acts and pages beyond the package
+ * same Living Dojo node are marked won (no Gold Stars retroactively: owner question Q3); acts and pages beyond the package
  * go on the Archive shelf; a run in progress is closed with a "Case closed early" receipt and its Desk Items become the
  * next chapter's Keepsake offer.
  */
@@ -122,18 +122,22 @@ export function migrateV1(pkg, v1, { wonNodes = [], campaigns = [] } = {}) {
   return { saga, archive };
 }
 
+/** Whether this lost run (its `run` identity, consolation.mjs) already paid its shard: a reload filing it again. */
+const alreadyPaid = (chapterSave, consolation) => Boolean(consolation.run) && (chapterSave.shardRuns ?? []).includes(consolation.run);
+
 /**
  * Files a lost run's consolation: the next try's head start (kept on the chapter until it is won), a shard toward the
- * protagonist's next Forge material (at most `shardsPerChapter` from one chapter, and none once it is cleared; every
- * `shardsPerStar` shards pay one, once, through the grants ledger) and the chapter's Torn Page.
+ * protagonist's next Forge material (one per lost run, at most `shardsPerChapter` from one chapter, and none once it is
+ * cleared; every `shardsPerStar` shards pay one, once, through the grants ledger) and the chapter's Torn Page.
  */
 function fileConsolation(pkg, saga, arc, chapterSave, consolation, grant) {
   const rules = pkg.rules.consolation;
   chapterSave.retry = retryFrom(consolation);
   if (consolation.tornPage && !saga.tornPages.includes(consolation.tornPage.id)) saga.tornPages.push(consolation.tornPage.id);
   const shard = consolation.shard;
-  if (!shard || chapterSave.won || (chapterSave.shards ?? 0) >= rules.shardsPerChapter) return;
+  if (!shard || chapterSave.won || (chapterSave.shards ?? 0) >= rules.shardsPerChapter || alreadyPaid(chapterSave, consolation)) return;
   chapterSave.shards = (chapterSave.shards ?? 0) + shard.amount;
+  if (consolation.run) chapterSave.shardRuns = [...(chapterSave.shardRuns ?? []), consolation.run];
   const key = `${arc.protagonistId}:${shard.material}`;
   const pot = { pieces: 0, paid: 0, ...saga.shards[key] };
   pot.pieces += shard.amount;

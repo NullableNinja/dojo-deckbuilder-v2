@@ -2328,8 +2328,8 @@
     {
       "id": "SM2-150",
       "area": "Rewards and meta",
-      "change": "Completing a character's arc grants a bigger stamp bundle.",
-      "metric": "Stamps per arc complete",
+      "change": "Completing a character's arc grants a bigger Gold Star bundle.",
+      "metric": "Gold Stars per arc complete",
       "baseline": "0",
       "baselineKind": "absent",
       "baselineSource": "app/career.ts",

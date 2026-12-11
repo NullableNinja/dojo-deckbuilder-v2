@@ -129,11 +129,12 @@ test("a lost run is never wasted: its consolation becomes a head start, a Torn P
   const env = demoEnv();
   const lost = { ...createChapterRun(env, { arcId: "arc-parry", chapterId: "parry-2", seed: 3 }), xp: 30, bouts: [{ kind: "boss", won: false }] };
   const consolation = consolationFor(env, lost);
-  assert.deepEqual(consolation, { xp: 7, spareUniforms: 1, shard: { material: "gold-star", amount: 1 }, tornPage: PKG.chapters.get("parry-2").consolation.tornPage });
+  assert.deepEqual(consolation, { run: `${lost.seed}:${lost.actions}`, xp: 7, spareUniforms: 1, shard: { material: "gold-star", amount: 1 }, tornPage: PKG.chapters.get("parry-2").consolation.tornPage });
+  const tryNumber = (n) => ({ ...consolation, run: `try-${n}` });
   let saga = emptySaga(PKG);
   const grants = [];
-  for (const chapterId of ["parry-2", "parry-2", "parry-2", "parry-3"]) {
-    const result = recordChapterResult(PKG, saga, { arcId: "arc-parry", chapterId, won: false, consolation });
+  for (const [n, chapterId] of ["parry-2", "parry-2", "parry-2", "parry-3"].entries()) {
+    const result = recordChapterResult(PKG, saga, { arcId: "arc-parry", chapterId, won: false, consolation: tryNumber(n) });
     saga = result.saga;
     grants.push(...result.grants);
   }
@@ -154,6 +155,28 @@ test("a lost run is never wasted: its consolation becomes a head start, a Torn P
 
   const cleared = recordChapterResult(PKG, saga, { arcId: "arc-parry", chapterId: "parry-2", won: true }).saga;
   assert.equal(carryFor(PKG, cleared, "arc-parry", [], "parry-2").retry, null, "a win clears the head start");
-  const afterClear = recordChapterResult(PKG, cleared, { arcId: "arc-parry", chapterId: "parry-2", won: false, consolation }).saga;
+  const afterClear = recordChapterResult(PKG, cleared, { arcId: "arc-parry", chapterId: "parry-2", won: false, consolation: tryNumber(9) }).saga;
   assert.equal(afterClear.arcs["arc-parry"].chapters["parry-2"].shards, 2, "a cleared chapter pays no more shards");
+});
+
+test("one lost run pays its consolation once: filing it again (a reload) adds no shard", () => {
+  const env = demoEnv();
+  const lost = { ...createChapterRun(env, { arcId: "arc-parry", chapterId: "parry-1", seed: 11 }), xp: 12, actions: 40 };
+  const receipt = { chapterId: "parry-1", consolation: consolationFor(env, lost) };
+  const once = recordChapterResult(PKG, emptySaga(PKG), { arcId: "arc-parry", chapterId: "parry-1", won: false, receipt }).saga;
+  const twice = recordChapterResult(PKG, once, { arcId: "arc-parry", chapterId: "parry-1", won: false, receipt }).saga;
+  assert.equal(twice.arcs["arc-parry"].chapters["parry-1"].shards, 1);
+  assert.deepEqual(twice.shards, once.shards);
+  assert.deepEqual(carryFor(PKG, twice, "arc-parry", [], "parry-1").retry, carryFor(PKG, once, "arc-parry", [], "parry-1").retry);
+  const nextTry = { ...lost, seed: 12 };
+  const third = recordChapterResult(PKG, twice, { arcId: "arc-parry", chapterId: "parry-1", won: false, consolation: consolationFor(env, nextTry) }).saga;
+  assert.equal(third.arcs["arc-parry"].chapters["parry-1"].shards, 2, "a new try is a new run");
+});
+
+test("a head start is a share of the XP that try earned, never of the head start it began with", () => {
+  const env = demoEnv();
+  const carried = createChapterRun(env, { arcId: "arc-parry", chapterId: "parry-1", seed: 5, carry: { retry: { xp: 8, spareUniforms: 0 } } });
+  assert.equal(carried.headStart, 8);
+  assert.equal(consolationFor(env, { ...carried, xp: 8 + 20 }).xp, 5, "a quarter of the 20 earned");
+  assert.equal(consolationFor(env, carried).xp, 1, "a try that earned nothing still keeps 1");
 });

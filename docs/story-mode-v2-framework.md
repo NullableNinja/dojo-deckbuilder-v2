@@ -962,7 +962,8 @@ and the text is the game").
   **quiet landings deal an event** instead of a small flat payout (a story stop already seen or not open yet, a closed
   boss gate, a witness, a door: `rules.eventLandings`); and **noticeboards** (a space whose `passing` holds
   `{ "kind": "event.draw" }`) deal one as the peg goes by, halting it like a story stop and resuming with the pips
-  left. The sim band is `events: [8, 12]` on the median.
+  left (an event there that moves the peg by steps adds them to the pips left; one that sends it to a space replaces
+  the walk). The sim band is `events: [8, 12]` on the median.
 
 ### 4.3 Chains and later consequences
 
@@ -1069,12 +1070,13 @@ engine rule. This keeps the mat's contract untouched in Phase 1.
 Every lost run ends with a consolation (`engine/story/consolation.mjs`, numbers in `rules.consolation`), shown on the
 receipt and filed by the Saga:
 
-- **Head start:** a quarter of the XP earned (at least 1, at most 24) is kept on the chapter; the next try starts with
-  it, so it can level up before the first roll.
+- **Head start:** a quarter of the XP earned in that try (at least 1, at most 24; the head start it began with is not
+  counted again) is kept on the chapter; the next try starts with it, so it can level up before the first roll.
 - **Retry token:** a run that reached the boss earns one extra Spare Uniform for the next try.
 - **Gold Star shard:** one shard toward the protagonist's next Gold Star (the chapter's own first-clear material), at
   most 2 from one chapter and none once it is cleared; 3 shards pay one Gold Star through the career pipeline, keyed
-  `saga:shards:<protagonistId>:<material>:<n>` so it pays once.
+  `saga:shards:<protagonistId>:<material>:<n>` so it pays once. A lost run carries its identity (seed and action
+  count), so filing the same run twice (a reload) pays one shard, not two.
 - **Torn Page:** the chapter's `consolation.tornPage` (`{ id, title, text }`, written with the chapter) goes on the
   Corkboard.
 
