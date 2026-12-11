@@ -7,19 +7,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import cardsJson from "./data/cards.json";
 import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
-import { careerStore, economy, matchIdFor, type MatchReceipt, type Payroll } from "./career";
-import { matchReceipt } from "./career-match";
+import { careerStore, economy, matchIdFor, type Payroll } from "./career";
 import { ForgeFiveReceipt, PayrollReceipt } from "./career-payroll";
 import { recordForgeMatch, type ForgeMatchRecord } from "./forge-ledger-record";
 import { useFaceOffBanter } from "./banter-runtime";
 import { fighterShortName, ownedFighters } from "./fighter-roster";
 import { matchTable } from "./match-edition";
-import { EngineSession, type BotPolicy } from "./engine-session";
-import { difficultyPolicy } from "../engine/difficulty.mjs";
 import { boutSetup, canAfford, eliteReward, cardName, chooseIncident, currentStop, endingFor, incidentFor, isFight, rerollOffers, rerollsLeft, flavorFor, floorsCleared, FLOORS, INFIRMARY_HEAL, newRun, offersFor, passStop, readFieldTest, recordBout, references, runForgeFive, STOPS, takeOffer, writeFieldTest, type FieldBest, type FieldRun } from "./field-test";
 import { currentForgeFive } from "./forge-five";
-import { boutStory, type BoutStory, type StoryEvent } from "./field-test-story";
-import { reelBeats, type HpSnapshot, type ReelBeat, type ReelEvent } from "./bout-reel";
+import type { BoutStory } from "./field-test-story";
+import { autoBattle, type Reel } from "./ladder-bout";
 import { BoutReelDialog } from "./bout-reel-dialog";
 import type { ArtCard } from "./card-art";
 import { OFFERS_AUTO, queueLaunch } from "./launch-queue";
@@ -50,8 +47,6 @@ const TIMESHEET_DAILY = economy.timesheetRules?.dailyMerit ?? 0;
 const TIMESHEET_CARRY = economy.timesheetRules?.carryDays ?? 0;
 const shortName = fighterShortName;
 
-/** What the bout reel plays back. */
-type Reel = { beats: ReelBeat[]; start: [number, number]; maxHp: [number, number]; ids: [string, string]; place: string };
 const reelFighter = (reel: Reel, side: 0 | 1) => ({ card: BY_ID.get(reel.ids[side]) as unknown as ArtCard, name: shortName(reel.ids[side]), maxHp: reel.maxHp[side] });
 const WATCH_KEY = "dojo-deckbuilder-v2:paper-fu-field-test-watch";
 const readWatch = () => { try { return saveStorage.getItem(WATCH_KEY) !== "off"; } catch { return true; } };
@@ -59,35 +54,6 @@ const writeWatch = (on: boolean) => { try { saveStorage.setItem(WATCH_KEY, on ? 
 
 /** An auto-battled bout, already filed: what happened, the story, and what it paid. */
 type Report = { won: boolean; hpAfter: number; rounds: number; boss: boolean; opponentId: string; story: BoutStory; payroll: Payroll | null; forge: ForgeMatchRecord; outcome: "advanced" | "spare" | "over" | "lost" };
-
-/** Your agent plays its best on auto ("master"); the opponent plays at its floor's difficulty. */
-function seatPolicy(mine: BotPolicy, theirs: BotPolicy): BotPolicy {
-  const seatOf = (game: { pendingChoice?: { playerId: number } | null; activePlayer: number }) => game.pendingChoice ? game.pendingChoice.playerId : game.activePlayer;
-  return {
-    chooseAction: (game, legal) => (seatOf(game as never) === 0 ? mine : theirs).chooseAction(game, legal),
-    chooseChoice: (game, pending) => ((pending as { playerId: number }).playerId === 0 ? mine : theirs).chooseChoice(game, pending),
-  };
-}
-
-/** Play a whole bout on the engine with the computer on both seats, and tell it as a story. */
-function autoBattle(run: FieldRun) {
-  const setup = boutSetup(run);
-  const policy = seatPolicy(difficultyPolicy("master") as BotPolicy, difficultyPolicy(setup.difficulty) as BotPolicy);
-  const session = new EngineSession({ mode: "quick-duel", seed: setup.seed, fighters: [setup.fighterId, setup.opponentId], humanSeats: [], rulesVersion: "field-test", table: TABLE(run), difficulty: setup.difficulty, position: setup.position, event: setup.event }, policy);
-  const game = session.game as unknown as { winner: number | null; reason: string; round: number; players: { hp: number; maxHp: number }[]; events: StoryEvent[] & ReelEvent[] };
-  // HP after every step (a step stops at each visible beat), so the reel can show HP as the bout unfolds.
-  const hpNow = (): [number, number] => [game.players[0].hp, game.players[1].hp];
-  const start = hpNow();
-  const snapshots: HpSnapshot[] = [];
-  for (let guard = 0; guard < 3000 && session.game.winner === null; guard += 1) { session.stepBots(200); snapshots.push({ events: game.events.length, hp: hpNow() }); }
-  const ids: [string, string] = [setup.fighterId, setup.opponentId];
-  // A forged card in the Market is named from the run's Forge Five; every other card from the catalog.
-  const forgedName = new Map((run.forge?.specs ?? []).map((spec) => [spec.catalogId, spec.name]));
-  const nameOf = (catalogId: string) => forgedName.get(catalogId) ?? cardName(catalogId);
-  const story = boutStory({ events: game.events, ids, names: [shortName(ids[0]), shortName(ids[1])], cardName: nameOf, place: FLOORS[currentStop(run)!.floor].name, winner: game.winner, reason: game.reason, seed: setup.seed });
-  const reel: Reel = { beats: reelBeats({ events: game.events, snapshots, start, winner: game.winner, reason: game.reason }), start, maxHp: [game.players[0].maxHp, game.players[1].maxHp], ids, place: FLOORS[currentStop(run)!.floor].name };
-  return { session, setup, won: game.winner === 0, hpAfter: game.players[0].hp, rounds: game.round, story, reel, receipt: matchReceipt(session, { auto: true }) as Omit<MatchReceipt, "day" | "at"> | null };
-}
 
 function Kit({ run }: { run: FieldRun }) {
   const forge = run.forge?.specs.length ? [{ term: "Forge Five", text: `Forge Five on this run: ${run.forge.specs.length} (${run.forge.specs.map((spec) => spec.name).join(", ")}), in every bout's Market` }] : [];
@@ -255,7 +221,7 @@ export function FieldTestPage() {
     const passed = run.status === "won";
     const firstPassWithFighter = passed && saved.best.byFighter[run.fighterId]?.passed === 1;
     const foughtShare = run.bouts.length ? run.bouts.filter((bout) => !bout.auto).length / run.bouts.length : 0;
-    setCommendation(careerStore.get().status === "career" ? careerStore.recordFieldTestRun({ runId: run.id, floorsCleared: floorsCleared(run), passed, firstPassWithFighter, foughtShare }) : null);
+    setCommendation(careerStore.get().status === "career" ? careerStore.recordFieldTestRun({ runId: run.id, floorsCleared: floorsCleared(run), passed, firstPassWithFighter, foughtShare, timesheetSource: run.orders ? "auto-continue" : "ladder-auto" }) : null);
     save({ ...run, commended: true });
   }, [run?.id, run?.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -279,7 +245,7 @@ export function FieldTestPage() {
     // Let the "battling" stamp paint before the engine runs the bout.
     window.setTimeout(() => {
       try {
-        const bout = autoBattle(run);
+        const bout = autoBattle(run, { table: TABLE(run), names: shortName });
         // File at once: the run moves on, the bout counts for the fighter, and the payroll lands with the story.
         const next = recordBout(run, { stop: run.stop, won: bout.won, hpAfter: bout.hpAfter, opponentId: bout.setup.opponentId, auto: true });
         const finished = bout.session.save();

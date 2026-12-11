@@ -1,0 +1,264 @@
+// Standing Orders and auto-continue on the Corporate Ladder (docs/proposals/progression-plan.md §3.3, milestone M4):
+// a run on orders equals the same choices made by hand, every stop fires, the orders keep their own rules, the
+// Timesheet is never exceeded, and bouts played unpaid pay no Merit and earn no Seniority.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { BOONS, boutSetup, canAfford, readFieldTest, chooseIncident, currentStop, FLOORS, handFloorOf, handShare, incidentFor, isFight, newRun, nextBest, offersFor, passStop, recordBout, rerollOffers, STOPS, takeOffer } from "../app/field-test.ts";
+import { AUTO_CONTINUE, decide, defaultOrders, readOrders, readOrdersPreference, validateAutoContinue, writeOrdersPreference, ORDERS_KEY } from "../app/ladder-orders.ts";
+import { chainStep, chainTally, fileChainBout, startChain, stopChain } from "../app/auto-continue.ts";
+import { autoBattle } from "../app/ladder-bout.ts";
+import { withEdition } from "../app/editions.ts";
+import { createEconomy } from "../engine/collection.mjs";
+import { applyEffects, settleGamble, takeOfferInto } from "../app/run-kit.ts";
+import { FIELD_TEST_KEY } from "../app/field-test-status.ts";
+import { resetSaveBackends, saveStorage, setSaveBackend } from "../app/save-store.ts";
+
+const FIGHTER = "DDB-CHR-CORE-001";
+const ALL_FLOORS = FLOORS.length;
+const TABLE = withEdition({ tempo: true, locations: false, balancedMarket: true, houseRules: [] }, "first-printing");
+const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+const packs = readJson("../content/packs.json");
+const economy = createEconomy(packs, readJson("../app/data/cards.json").cards);
+const DAY = "2026-12-11";
+const AT = `${DAY}T08:00:00Z`;
+
+/** A seeded stand-in for a bout, so 200 whole runs stay fast: the same run and stop always give the same result. */
+function fakeBout(run) {
+  const { seed, opponentId } = boutSetup(run);
+  const won = seed % 5 !== 0;
+  return { won, hpAfter: won ? Math.max(1, run.hp - (seed % 9)) : 0, opponentId };
+}
+const fakeDeps = (overrides = {}) => ({ timesheetFull: () => false, fight: (run) => ({ ...fakeBout(run), text: "bout", merit: null, unpaid: false }), ...overrides });
+const CONTEXT = { handFloor: ALL_FLOORS, unpaid: false, ack: null };
+
+/** Run auto-continue until it stops (carrying on after a Spare Uniform, as pressing Auto-continue again does). */
+function runChain(run, { context = CONTEXT, deps = fakeDeps(), limit = 400 } = {}) {
+  let reason = null;
+  for (let step = 0; step < limit && (!reason || reason === "spare-used"); step += 1) ({ run, stop: reason } = chainStep(run, context, deps));
+  return { run, reason };
+}
+const strip = ({ orders, orderLog, autoContinue, ...rest }) => rest;
+/** The orders' own choices, varied by seed so every option is walked. */
+function ordersFor(seed) {
+  const orders = defaultOrders();
+  for (const row of AUTO_CONTINUE.orders) orders.choices[row.id] = row.options[seed % row.options.length].id;
+  if (orders.choices.incident === "ask") orders.choices.incident = "safe";
+  orders.stops = Object.fromEntries(Object.keys(orders.stops).map((id) => [id, false]));
+  orders.style = ["balanced", "offensive", "defensive", "tempo", "combo-hunter"][seed % 5];
+  return orders;
+}
+
+test("the orders are data: every row has its default among its options, and a stored set falls back row by row", () => {
+  assert.deepEqual(validateAutoContinue(), []);
+  const orders = defaultOrders();
+  assert.equal(orders.choices.find, "heal-below-line");
+  assert.equal(orders.choices.incident, "safe");
+  assert.equal(orders.stops["hp-line"], true);
+  assert.equal(orders.stops["spare-used"], true);
+  assert.equal(orders.stops["before-boss"], false);
+  assert.equal(AUTO_CONTINUE.hpLine, 0.4);
+  assert.deepEqual(readOrders({ style: "nope", choices: { find: "cards", supply: "steal" }, stops: { "before-boss": true, "rare-find": "yes" } }), { ...orders, choices: { ...orders.choices, find: "cards" }, stops: { ...orders.stops, "before-boss": true } });
+  assert.ok(validateAutoContinue({ ...AUTO_CONTINUE, hpLine: 2, orders: AUTO_CONTINUE.orders.filter((row) => row.id !== "reroll") }).length >= 2);
+  const store = new Map();
+  const storage = { getItem: (key) => store.get(key) ?? null, setItem: (key, value) => store.set(key, value) };
+  assert.equal(readOrdersPreference(storage).view, "watch");
+  writeOrdersPreference(storage, { orders: { ...orders, style: "tempo" }, view: "brief" });
+  assert.ok(store.has(ORDERS_KEY));
+  assert.deepEqual(readOrdersPreference(storage), { orders: { ...orders, style: "tempo" }, view: "brief" });
+});
+
+test("200 seeds: a run on orders equals the same choices made by hand, and every choice is a pure function of the run and orders", () => {
+  for (let seed = 1; seed <= 200; seed += 1) {
+    const orders = ordersFor(seed);
+    const { run: auto, reason } = runChain(startChain(newRun(FIGHTER, seed * 7919, AT), orders));
+    assert.equal(reason, "run-over", `seed ${seed} runs to the end`);
+    assert.notEqual(auto.status, "active");
+    // By hand: the same taps, read from the log, through the calls the page's buttons make.
+    let hand = newRun(FIGHTER, seed * 7919, AT);
+    for (const entry of auto.orderLog) {
+      assert.equal(entry.stop, hand.stop, `seed ${seed}: the log follows the run stop by stop`);
+      const kind = currentStop(hand).kind;
+      if (entry.kind === "fight") { assert.ok(isFight(kind)); hand = recordBout(hand, { stop: hand.stop, auto: true, ...fakeBout(hand) }); }
+      else if (entry.kind === "take") hand = takeOffer(hand, offersFor(hand)[entry.index]);
+      else if (entry.kind === "incident") hand = chooseIncident(hand, entry.index);
+      else if (entry.kind === "reroll") hand = rerollOffers(hand);
+      else if (entry.kind === "pass") hand = passStop(hand);
+    }
+    assert.deepEqual(strip(auto), strip(hand), `seed ${seed}`);
+    assert.equal(auto.orderLog.filter((entry) => entry.kind === "fight").length, auto.bouts.length);
+  }
+  // Pure: the same run and orders decide the same step, however often and on a copy.
+  const run = startChain({ ...newRun(FIGHTER, 77, AT), stop: STOPS.findIndex((stop) => stop.kind === "boon") }, defaultOrders("offensive"));
+  assert.deepEqual(decide(run, run.orders, { ...CONTEXT, timesheetFull: false }), decide(structuredClone(run), structuredClone(run.orders), { ...CONTEXT, timesheetFull: false }));
+});
+
+test("on the real engine, a run on orders equals the same bouts and choices by hand (two floors)", () => {
+  for (const seed of [5]) {
+    const orders = defaultOrders("defensive");
+    const fight = (run, { style }) => { const bout = autoBattle(run, { table: TABLE, style, names: String }); return { won: bout.won, hpAfter: bout.hpAfter, opponentId: bout.setup.opponentId, text: "bout", merit: null, unpaid: false }; };
+    const { run: auto } = runChain(startChain(newRun(FIGHTER, seed, AT), orders), { deps: fakeDeps({ fight }), limit: 15 });
+    assert.ok(auto.orderLog.filter((entry) => entry.kind === "fight").length >= 5);
+    let hand = newRun(FIGHTER, seed, AT);
+    for (const entry of auto.orderLog) {
+      if (entry.kind === "fight") { const bout = autoBattle(hand, { table: TABLE, style: "defensive", names: String }); hand = recordBout(hand, { stop: hand.stop, won: bout.won, hpAfter: bout.hpAfter, opponentId: bout.setup.opponentId, auto: true }); }
+      else if (entry.kind === "take") hand = takeOffer(hand, offersFor(hand)[entry.index]);
+      else if (entry.kind === "incident") hand = chooseIncident(hand, entry.index);
+      else if (entry.kind === "reroll") hand = rerollOffers(hand);
+      else hand = passStop(hand);
+    }
+    assert.deepEqual(strip(auto), strip(hand));
+  }
+});
+
+test("the orders keep their rules on 200 seeds: vending above the line, a skipped closet, safe incidents, healing below the line", () => {
+  for (let seed = 1; seed <= 200; seed += 1) {
+    const orders = ordersFor(seed);
+    let run = startChain(newRun(FIGHTER, seed * 104729, AT), orders);
+    for (let step = 0; step < 400 && run.status === "active"; step += 1) {
+      const stop = currentStop(run);
+      const decision = decide(run, orders, { ...CONTEXT, timesheetFull: false });
+      if (stop.kind === "vending" && decision.kind === "take") {
+        assert.equal(orders.choices.vending, "above");
+        const after = takeOfferInto(run, offersFor(run)[decision.index]);
+        assert.ok(after.hp >= AUTO_CONTINUE.vendingAbove * run.maxHp, `seed ${seed}: vending keeps HP at or above the line`);
+      }
+      if (stop.kind === "supply" && orders.choices.supply === "skip") assert.notEqual(decision.kind, "take");
+      if (decision.kind === "take") assert.ok(canAfford(run, offersFor(run)[decision.index]));
+      if (stop.kind === "event" && orders.choices.incident === "safe") {
+        const worstHp = (effects) => Math.min(...[true, false].map((lucky) => applyEffects(run, settleGamble(effects, lucky).effects).hp));
+        const choices = incidentFor(run).choices;
+        assert.equal(worstHp(choices[decision.index].effects), Math.max(...choices.map((choice) => worstHp(choice.effects))), `seed ${seed}: a safe incident takes the best worst case`);
+      }
+      if (stop.kind === "boon" && orders.choices.find === "heal-below-line" && run.hp < AUTO_CONTINUE.hpLine * run.maxHp && decision.kind === "take") {
+        const heals = offersFor(run).map((offer) => takeOfferInto(run, offer).hp - run.hp);
+        assert.equal(heals[decision.index], Math.max(...heals), `seed ${seed}: below the line the find heals first`);
+      }
+      ({ run } = chainStep(run, CONTEXT, fakeDeps()));
+    }
+  }
+});
+
+test("every stop fires: run over, new ground, Timesheet full, an incident to ask, HP below the line, a Spare Uniform, before a boss or an elite, a rare find", () => {
+  const orders = defaultOrders();
+  const at = (kind, extra = {}) => startChain({ ...newRun(FIGHTER, 404, AT), stop: STOPS.findIndex((stop) => stop.kind === kind), ...extra }, orders);
+  const step = (run, context = {}, deps = fakeDeps()) => chainStep(run, { ...CONTEXT, ...context }, deps).stop;
+
+  assert.equal(step({ ...at("bout"), status: "won" }), "run-over");
+  assert.equal(step(at("bout"), { handFloor: 0 }), "new-ground", "a floor never reached by hand stops the chain");
+  const secondFloor = startChain({ ...newRun(FIGHTER, 404, AT), stop: STOPS.findIndex((stop) => stop.floor === 1) }, orders);
+  assert.equal(step(secondFloor, { handFloor: 1 }), "new-ground");
+  assert.equal(step(at("bout"), {}, fakeDeps({ timesheetFull: () => true })), "timesheet-full");
+  assert.notEqual(step(at("bout"), { unpaid: true }, fakeDeps({ timesheetFull: () => true })), "timesheet-full", "Keep going unpaid carries on");
+  assert.equal(step(startChain(at("event"), { ...orders, choices: { ...orders.choices, incident: "ask" } })), "ask");
+  const low = at("bout", { hp: 5, maxHp: 25 });
+  assert.equal(step(low), "hp-line");
+  assert.equal(chainStep(low, { ...CONTEXT, ack: low.stop }, fakeDeps()).step.kind, "fight", "pressing Auto-continue again carries on through the stop");
+  assert.equal(chainStep(startChain(low, { ...orders, stops: { ...orders.stops, "hp-line": false } }), CONTEXT, fakeDeps()).step.kind, "fight");
+  // A lost bout with a Spare Uniform left keeps the run on the same stop.
+  const lose = fakeDeps({ fight: (run) => ({ won: false, hpAfter: 0, opponentId: boutSetup(run).opponentId, text: "lost", merit: null, unpaid: false }) });
+  assert.equal(step(at("bout"), {}, lose), "spare-used");
+  assert.equal(step(at("bout", { spares: 0 }), {}, lose), "run-over");
+  const stopsOn = { ...orders, stops: { ...orders.stops, "before-boss": true, "before-elite": true, "rare-find": true } };
+  assert.equal(step(startChain(at("boss"), stopsOn)), "before-boss");
+  assert.equal(step(startChain(at("elite"), stopsOn)), "before-elite");
+  assert.equal(step(at("boss")), null, "boss and elite stops are off by default");
+  const rareKinds = new Set(BOONS.filter((boon) => boon.weight <= AUTO_CONTINUE.rareWeight).map((boon) => boon.id));
+  assert.ok(rareKinds.size > 0);
+  let rare = null;
+  for (let seed = 1; seed < 400 && !rare; seed += 1) {
+    const run = startChain({ ...newRun(FIGHTER, seed, AT), stop: STOPS.findIndex((stop) => stop.kind === "boon") }, stopsOn);
+    if (offersFor(run).some((offer) => rareKinds.has(offer.boon))) rare = run;
+  }
+  assert.ok(rare, "some seed deals a rare find");
+  assert.equal(step(rare), "rare-find");
+  // Stop (the player's button) switches the chain off and keeps the orders and the log.
+  const stopped = stopChain({ ...at("bout"), orderLog: [{ stop: 0, kind: "pass", text: "x" }] });
+  assert.equal(stopped.autoContinue.on, false);
+  assert.ok(stopped.orders && stopped.orderLog.length === 1);
+});
+
+test("handFloor: auto-continue climbs only floors this fighter reached in a run fought at least half by hand; old records are grandfathered", () => {
+  const empty = { floors: 0, wins: 0, runsWon: 0, byFighter: {} };
+  const onFloor = (floor, bouts) => ({ ...newRun(FIGHTER, 3, AT), stop: STOPS.findIndex((stop) => stop.floor === floor - 1), bouts });
+  const byHand = [{ stop: 0, won: true, auto: false }, { stop: 1, won: true, auto: true }];
+  const mostlyAuto = [{ stop: 0, won: true, auto: false }, { stop: 1, won: true, auto: true }, { stop: 2, won: true, auto: true }];
+  assert.equal(handShare({ bouts: byHand }), 0.5);
+  assert.equal(handShare({ bouts: [] }), 0);
+  assert.equal(handFloorOf(nextBest(empty, null, onFloor(3, byHand)), FIGHTER), 3);
+  assert.equal(handFloorOf(nextBest(empty, null, onFloor(3, mostlyAuto)), FIGHTER), 0, "a run fought mostly on Auto opens nothing");
+  const raised = nextBest(nextBest(empty, null, onFloor(2, byHand)), null, onFloor(5, mostlyAuto));
+  assert.equal(handFloorOf(raised, FIGHTER), 2, "never lowered, never raised by Auto");
+  assert.equal(raised.byFighter[FIGHTER].bestFloor, 5);
+});
+
+test("an old Ladder record is grandfathered: its best floor counts as reached by hand", () => {
+  const store = new Map();
+  setSaveBackend("local", () => ({ getItem: (key) => store.get(key) ?? null, setItem: (key, value) => store.set(key, String(value)), removeItem: (key) => store.delete(key), key: (i) => [...store.keys()][i] ?? null, get length() { return store.size; } }));
+  try {
+    saveStorage.setItem(FIELD_TEST_KEY, JSON.stringify({ run: null, best: { floors: 4, wins: 9, runsWon: 0, byFighter: { [FIGHTER]: { runs: 2, bestFloor: 4, passed: 0, wins: 9 }, other: { runs: 1, bestFloor: 6, passed: 0, wins: 3, handFloor: 2 } } } }));
+    assert.equal(handFloorOf(readFieldTest().best, FIGHTER), 4);
+    assert.equal(handFloorOf(readFieldTest().best, "other"), 2, "a record that has its handFloor keeps it");
+  } finally { resetSaveBackends(); }
+});
+
+/** A receipt for a bout played on orders, as the page files it. */
+const receiptFor = (run, n) => ({ matchId: `orders-${run.id}-${n}`, mode: "quick-duel", table: "auto-battle", result: "win", rounds: 6, difficulty: "master", promotions: 0, opponents: 1, played: {} });
+
+test("the Timesheet is never exceeded: orders runs on one day pay at most the allowance, then stop or keep going unpaid", () => {
+  const allowance = packs.earnRules.timesheet.dailyMerit;
+  let state = economy.newCareer({ profileId: "orders", createdAt: `${DAY}T09:00:00Z`, rngSeed: 3 });
+  const merit = () => state.merit;
+  const start = merit();
+  const full = () => economy.timesheet(state, DAY).full;
+  let filed = 0;
+  const deps = (unpaid) => fakeDeps({
+    timesheetFull: full,
+    fight: (run, options) => {
+      const bout = fakeBout(run);
+      filed += 1;
+      const paid = economy.applyMatchResult(state, { ...receiptFor(run, filed), result: bout.won ? "win" : "loss", day: DAY, at: `${DAY}T10:00:00Z`, timesheet: { source: "auto-continue", ...(options.unpaid ? { unpaid: true } : {}) } });
+      state = paid.state;
+      if (!unpaid) assert.equal(options.unpaid, false, "without Keep going unpaid nothing files unpaid");
+      return { ...bout, text: "bout", merit: paid.payroll.merit, unpaid: options.unpaid };
+    },
+  });
+  let stoppedFull = false;
+  for (let seed = 1; seed <= 40 && !stoppedFull; seed += 1) stoppedFull = runChain(startChain(newRun(FIGHTER, seed, AT), defaultOrders()), { deps: deps(false) }).reason === "timesheet-full";
+  assert.ok(stoppedFull, "the chain stops when the Timesheet fills");
+  assert.ok(merit() - start <= allowance, `paid ${merit() - start} of ${allowance}`);
+  assert.equal(economy.timesheet(state, DAY).used, allowance);
+  // Keep going unpaid: the run goes on, every bout files 0 Merit.
+  const before = merit();
+  const { run, reason } = runChain(startChain(newRun(FIGHTER, 99, AT), defaultOrders(), true), { context: { ...CONTEXT, unpaid: true }, deps: deps(true) });
+  assert.equal(reason, "run-over");
+  assert.equal(merit(), before);
+  const tally = chainTally(run);
+  assert.ok(tally.bouts > 0 && tally.unpaid === tally.bouts && tally.merit === 0);
+});
+
+test("a bout played unpaid pays 0 Merit and earns 0 Seniority (no Personnel filing); a paid one files both", () => {
+  const run = newRun(FIGHTER, 12, AT);
+  const bout = autoBattle(run, { table: TABLE, style: "balanced", names: String });
+  for (const unpaid of [true, false]) {
+    let state = economy.newCareer({ profileId: "unpaid", createdAt: `${DAY}T09:00:00Z`, rngSeed: 4 });
+    const personnel = [];
+    let receipt = null;
+    const merit = fileChainBout(bout, unpaid, {
+      recordMatch: (filed) => { receipt = filed; const paid = economy.applyMatchResult(state, { ...filed, day: DAY, at: `${DAY}T10:00:00Z` }); state = paid.state; return paid.payroll; },
+      recordPersonnel: (entry) => personnel.push(entry),
+    }, `${DAY}T10:00:00Z`);
+    assert.equal(receipt.timesheet.source, "auto-continue");
+    assert.equal(receipt.table, "auto-battle");
+    if (unpaid) {
+      assert.equal(merit, 0);
+      assert.equal(state.merit, 0);
+      assert.equal(personnel.length, 0, "no Personnel filing, so no Seniority");
+      assert.equal(state.receipts.at(-1).source, "auto-continue");
+    } else {
+      assert.ok(merit > 0);
+      assert.equal(personnel.length, 1);
+      assert.deepEqual(state.wallet, economy.newCareer({ profileId: "unpaid", createdAt: `${DAY}T09:00:00Z`, rngSeed: 4 }).wallet, "never tickets or stubs");
+    }
+  }
+});

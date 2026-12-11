@@ -53,6 +53,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
   // Auto battle (docs/auto-battle-plan.md): the watch speed, and the style each career profile used last (`auto-style:<profile>`).
   ...local("setting", ["auto-speed"]),
   ...local("setting", ["auto-style"], { family: true }),
+  // Standing Orders for auto-continue on the Corporate Ladder, and the Watch or Brief view (app/ladder-orders.ts).
+  ...local("setting", ["paper-fu-ladder-orders-v1"]),
   ...local("device", ["paper-fu-mat-layout", "paper-fu-recent-searches-v1", "save-rescue-v1", "cloud-sync-v1"]),
   ...local("device", ["ddb-engine-duel", "ddb-field-match", "paper-fu-forge-draft-v2"], { heavy: true }),
   // A bout Auto finished while its player was away (its card waits), and the ledger that files each result once.
