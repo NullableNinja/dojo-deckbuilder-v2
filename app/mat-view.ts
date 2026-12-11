@@ -8,6 +8,9 @@ import { previewAttack, previewDefense } from "../engine/preview.mjs";
 import { cloneGame } from "../engine/game-clone.mjs";
 const ARENA_EFFECTS = arenaEffectsJson.effects as { id: string; name: string; durationUnit?: string }[];
 
+/** A step of the Ascend desk: the Market, the Combo offer (First Printing) and the Belt Check. */
+export type DeskView = "market" | "combo" | "belt";
+
 export type MatPhase = "player-initiate" | "player-yell" | "player-ascend" | "defense-window" | "reversal-window" | "ai-ready";
 
 export type Exchange = {
@@ -372,6 +375,20 @@ export function standingOfferSheet(game: EngineGame, legal: EngineAction[]): Com
 /** The Combos a fighter knows: a Second Printing player's known Learned Combos, else the First Printing's learned ones. */
 export function knownCombos(game: EngineGame, seat: EngineSeat): EngineCard[] {
   return game.knownCombos?.(seat) ?? seat.learnedCombos;
+}
+
+/**
+ * Whether Combos are offered during Ascend: the First Printing's Combo Deck turns one face up each Ascend, learned for
+ * Focus. A table without a Combo Deck (the Second Printing teaches Learned Combos at Belt promotions and by
+ * Breakthrough) has no Combo step at Ascend.
+ */
+export function offersCombosAtAscend(game: EngineGame): boolean {
+  return Boolean(game.comboDeck?.length) || game.players.some((seat) => Boolean(seat.comboOffered) || seat.learnedCombos.length > 0);
+}
+
+/** The Ascend desk's steps, in order: Buy, the Combo offer where the table deals one, then Belt. */
+export function ascendStations(game: EngineGame): DeskView[] {
+  return offersCombosAtAscend(game) ? ["market", "combo", "belt"] : ["market", "belt"];
 }
 
 /** How many Combos a fighter may know at once (the Second Printing's rules, else the First Printing's two). */

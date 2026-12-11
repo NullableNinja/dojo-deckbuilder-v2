@@ -13,7 +13,7 @@ import { useCardMotion } from "./use-card-motion";
 import type { EngineCard } from "./clash-engine.ts";
 import { sessionCardName, tableCardName, type CardNameSource } from "./session-card-name.ts";
 import { EngineSession, newSeed, type SessionMode, type SessionSetup, type TableOptions, type EngineAction, type EngineGame, type EnginePending, type EngineSeat, type SavedSession } from "./engine-session.ts";
-import { choicePrompt, choiceTitle, comboLimit, draftSheet, standingOfferSheet, fightLog, findInstance, knownCombos, incomingAttack, latestExchange, livePreviews, matPhase, reasonLabel, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
+import { ascendStations, choicePrompt, choiceTitle, comboLimit, draftSheet, offersCombosAtAscend, standingOfferSheet, fightLog, findInstance, knownCombos, incomingAttack, latestExchange, livePreviews, matPhase, reasonLabel, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import { PayrollDialog, PayrollSlip } from "./career-payroll";
 import { LoadoutPanel } from "./loadout-panel";
@@ -45,7 +45,7 @@ import { EventVerdict } from "./match-verdicts";
 import { finishedBoutOf, noteFinishedBout } from "./finished-bouts";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
 import { BossTelegraphStrip } from "./boss-telegraph";
-import { CardPicture, isDigitalCard, DockButton, MomentumMeter, num, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard, OfferChip } from "./mat-parts";
+import { CardPicture, isDigitalCard, DockButton, MomentumMeter, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard, OfferChip } from "./mat-parts";
 import { PhoneDesk, PhoneMat, usePhoneMat, type PhoneDeskProps, type PhoneMatProps } from "./phone-mat";
 import { brokenItems, buyLabel, durabilityOn, wearPrice, wearTableOf } from "./durability";
 import { DurabilityStamp, useWearTable, WearGlyph, WearTableContext } from "./durability-parts";
@@ -427,7 +427,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     const req = beltRequirements(game, human);
     const live = game.activePlayer === HUMAN && game.phase === "Ascend";
     return {
-      view, live, focus: human.focus,
+      view, stations: ascendStations(game), live, focus: human.focus,
       market: game.market.map((card) => ({ card, price: game.purchaseCost(human, card), buy: legal.find((action) => action.type === "purchase" && action.cardId === card.instanceId) ?? null })),
       combo: <ComboStation game={game} offer={human.comboOffered as MatCard | null} learn={legal.find((action) => action.type === "learn-combo")} decline={legal.find((action) => action.type === "decline-combo")} onAct={deskAct} onInspect={setInspected} />,
       belt: <BeltCheck game={game} seat={human} req={req} live={live} promote={promote} recover={recover} onAct={deskAct} />,
@@ -497,7 +497,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
         </>}
       </div>
       <section className="playtest-table">
-        <div className="fighter-column fighter-column--player">{human.roster && <EngineRosterRail seat={human} tags={legal.filter((action) => action.type === "tag")} onTag={act} />}<SeatPanel game={game} seat={human} sprites={sprites} moment={vfx ? { id: vfx.id, zone: vfx.impact?.zone ?? null, damage: vfx.impact?.damage ?? 0, reversal: vfx.impact?.reversal ?? false } : null} impact={vfx?.impact?.side === "human" ? vfx.impact : null} impactKey={vfx?.id} still={reducedMotion} onLoadout={() => setLoadoutSeat(human.id)} overlay={seatOverlay?.(human)} decor={seatDecor?.(human)} label="You" vfx={vfx?.human} vfxVariant={vfx ? vfx.id % 5 : undefined} onInspect={setInspected} onOpenCombo={() => setDeskView("combo")} /></div>
+        <div className="fighter-column fighter-column--player">{human.roster && <EngineRosterRail seat={human} tags={legal.filter((action) => action.type === "tag")} onTag={act} />}<SeatPanel game={game} seat={human} sprites={sprites} moment={vfx ? { id: vfx.id, zone: vfx.impact?.zone ?? null, damage: vfx.impact?.damage ?? 0, reversal: vfx.impact?.reversal ?? false } : null} impact={vfx?.impact?.side === "human" ? vfx.impact : null} impactKey={vfx?.id} still={reducedMotion} onLoadout={() => setLoadoutSeat(human.id)} overlay={seatOverlay?.(human)} decor={seatDecor?.(human)} label="You" vfx={vfx?.human} vfxVariant={vfx ? vfx.id % 5 : undefined} onInspect={setInspected} onOpenCombo={offersCombosAtAscend(game) ? () => setDeskView("combo") : undefined} /></div>
         <div className={`combat-stage-column${crowd ? " has-ffa-ring" : ""}`}>
           {computer.isBoss && !over && <BossTelegraphStrip game={game} tick={tick} still={reducedMotion} />}
           <CombatStage game={game} phase={phase} location={currentLocation} selected={selected} incoming={incoming} exchange={exchange} log={log} coach={guided ? coach : null} preview={selectedPreview} takeTheHit={previews.takeTheHit} onInspect={setInspected} onDropCard={(instanceId) => { const card = human.hand.find((entry) => entry.instanceId === instanceId); if (card) commitHandCard(card); }} />
@@ -783,6 +783,8 @@ function SeatPanel({ game, seat, label, enemy, vfx, vfxVariant, onInspect, onOpe
   const hpProgress = Math.max(0, Math.min(100, seat.hp / Math.max(1, seat.maxHp) * 100));
   const stats = seatStats(game, seat);
   const statuses = statusLabels(seat);
+  // Where the table has no Combo step at Ascend, the Combos a fighter knows are looked up in their loadout.
+  const combosInLoadout = Boolean(game.comboRules) && !offersCombosAtAscend(game);
   const pose = useFighterPose({ game, seat, vfx: vfx === "attack" || vfx === "hit" || vfx === "block" || vfx === "ko" || vfx === "promotion" ? vfx : undefined, vfxId: moment?.id, zone: moment?.zone, damage: moment?.damage, reversal: moment?.reversal, pinned: sprites?.pinned?.[seat.id] ?? null, still });
   return <section className={`fighter-panel fighter-dossier living-fighter-card paper-stack hp-tier-${healthTier(seat.hp, seat.maxHp)} ${enemy ? "is-enemy" : ""}${seat.isBoss ? " is-boss" : ""}${decor?.className ? ` ${decor.className}` : ""}${vfx ? ` ddb-vfx-${vfx} ddb-vfx-v${vfxVariant ?? 0}` : ""}`} data-side={enemy ? "ai" : "player"} data-fighter={presentationSlug(fighter.name)}>
     <i className="fighter-paperclip" aria-hidden="true" />
@@ -801,10 +803,10 @@ function SeatPanel({ game, seat, label, enemy, vfx, vfxVariant, onInspect, onOpe
     </div>
     <div className="fighter-status-tray" aria-label={`${fighter.name} current statuses`}>{statuses.map((status) => <span key={status}>{status}</span>)}</div>
     <p className="fighter-ability"><b>Registered ability</b><span>{fighter.rulesText ?? "No additional ability."}</span></p>
-    <button type="button" className="fighter-loadout" onClick={onLoadout} aria-haspopup="dialog" aria-label={`${fighter.name} loadout: ${seat.equipment.length} Equipment, see every stat source`}>
+    <button type="button" className="fighter-loadout" onClick={onLoadout} aria-haspopup="dialog" aria-label={`${fighter.name} loadout: ${seat.equipment.length} Equipment${combosInLoadout ? `, ${knownCombos(game, seat).length} Combos known` : ""}, see every stat source`}>
       <span className="fighter-loadout__label">Loadout</span>
       <span className="fighter-loadout__gear" aria-hidden="true">{seat.equipment.slice(0, 4).map((item) => <i key={item.instanceId} className={seat.exhaustedEquipment.includes(item.instanceId ?? "") ? "is-exhausted" : ""}>{(item.subtype ?? "E").slice(0, 1)}</i>)}{seat.equipment.length > 4 && <i>+{seat.equipment.length - 4}</i>}</span>
-      <small>{seat.equipment.length ? `${seat.equipment.length} equipped` : "Stats"}</small>
+      <small>{seat.equipment.length ? `${seat.equipment.length} equipped` : "Stats"}{combosInLoadout ? ` · ${knownCombos(game, seat).length}/${comboLimit(game)} Combos` : ""}</small>
     </button>
     {onOpenCombo && <button type="button" className="fighter-combo-launch" onClick={onOpenCombo} aria-label={`Open Combo docket, ${knownCombos(game, seat).length} of ${comboLimit(game)} learned`}><span>∞ COMBOS</span><b>{knownCombos(game, seat).length}/{comboLimit(game)}</b><small>Open docket</small></button>}
     {decor?.panel}
@@ -884,16 +886,16 @@ function Lane({ label, cards, onInspect }: { label: string; cards: EngineCard[];
   </section>;
 }
 
-const STATION_ORDER = ["market", "combo", "belt"] as const;
 const STATION_NAME: Record<DeskView, string> = { market: "Buy", combo: "Combo", belt: "Belt" };
 const STATION_TITLE: Record<DeskView, string> = { market: "Acquisition Desk", combo: "Combo Docket", belt: "Belt Check" };
 
-/** What the player should do at this station, in one sentence (live Ascend only). */
-function stationCoach(view: DeskView, req: BeltRequirements, offerName: string | null, canLearn: boolean, affordable: number, healHp: number | null): string {
+/** What the player should do at this station, in one sentence (live Ascend only). `following` is the next step, if any. */
+function stationCoach(view: DeskView, following: DeskView | undefined, req: BeltRequirements, offer: { name: string; canLearn: boolean } | null, affordable: number, healHp: number | null): string {
   if (req.ready && view !== "belt") return `You qualify for ${req.next?.name} Belt. Open the Belt step to promote.`;
   if (healHp !== null && view !== "belt") return `You hold a Training Stripe: spend it in the Belt step to recover ${healHp} HP.`;
-  if (view === "market") return affordable ? `Optional: buy up to what your Focus allows (${affordable} card${affordable === 1 ? "" : "s"} in reach). Then go on to the Combo step.` : "Nothing in the Market is in reach with your Focus. Go on to the Combo step.";
-  if (view === "combo") return offerName ? (canLearn ? `Optional: learn ${offerName} now, or pass on it. Then go on to the Belt step.` : `${offerName} is on offer but you cannot learn it right now. Go on to the Belt step.`) : "No Combo is on offer. Go on to the Belt step.";
+  const onward = following ? `go on to the ${STATION_NAME[following]} step.` : "finish your turn.";
+  if (view === "market") return affordable ? `Optional: buy up to what your Focus allows (${affordable} card${affordable === 1 ? "" : "s"} in reach). Then ${onward}` : `Nothing in the Market is in reach with your Focus. ${onward.replace(/^./, (letter) => letter.toUpperCase())}`;
+  if (view === "combo") return offer ? (offer.canLearn ? `Optional: learn ${offer.name} now, or pass on it. Then go on to the Belt step.` : `${offer.name} is on offer but you cannot learn it right now. Go on to the Belt step.`) : "No Combo is on offer. Go on to the Belt step.";
   if (healHp !== null && !req.ready) return `Spend a Training Stripe to recover ${healHp} HP, or work toward ${req.next?.name ?? "the next"} Belt. Then finish your turn.`;
   return req.ready ? `Promote to ${req.next?.name} Belt, then finish your turn.` : `${req.nextStep} Then finish your turn.`;
 }
@@ -952,7 +954,11 @@ function BeltPayout({ stop, fighter, gained = false, compact = false }: { stop: 
   </div>;
 }
 
-/** The Combo step: the offered Combo as its printed card, what it needs and what it pays, why you cannot learn it, and the Combos you know. */
+/**
+ * The Combo step (First Printing): the Combo Deck's face-up offer as its printed card, what it needs and what it pays,
+ * why you cannot learn it, and the Combos you know. The Second Printing has no Combo step: Combos are learned at Belt
+ * promotions and by Breakthrough, and the ones you know show in your loadout.
+ */
 function ComboStation({ game, offer, learn, decline, onAct, onInspect }: { game: EngineGame; offer: MatCard | null; learn?: EngineAction; decline?: EngineAction; onAct: (action: EngineAction) => void; onInspect: (card: MatCard) => void }) {
   const { me: HUMAN } = useSeats();
   const human = game.players[HUMAN];
@@ -963,12 +969,6 @@ function ComboStation({ game, offer, learn, decline, onAct, onInspect }: { game:
     : price > human.focus ? `It costs ${price} Focus and you have ${human.focus}. Earn Focus in a Yell or from the Market and try again next turn.`
     : "You cannot learn it right now.";
   const art = (card: MatCard) => artistUrl(card) ?? cardPlaceholderUrl;
-  // Second Printing: Combos are learned at Belt promotions and by Breakthrough, never bought, and used with Momentum.
-  if (game.comboRules) return <section className="ascend-combo combo-station" aria-label="Learned Combos">
-    <header><div><span className="eyebrow">Learned at each Belt promotion · or by Breakthrough</span><h3>{knownCombos(game, human).length} of {comboLimit(game)} Combos known</h3></div><MomentumMeter game={game} seat={human} /></header>
-    <p className="combo-station-empty">Each Belt promotion offers three Combos: learn one free. Perform the pattern of a Combo nobody knows and it is offered at once. Your own Hits and Blocks fill Momentum; in your Yell, a Combo you know costs its printed Momentum.</p>
-    {knownCombos(game, human).length > 0 && <div className="combo-station-known"><h4>Combos you know</h4><ul>{knownCombos(game, human).map((combo) => <li key={combo.instanceId}><button type="button" onClick={() => onInspect(combo as MatCard)}>{isDigitalCard(combo) ? <span className="combo-station-face"><CardPicture card={combo} /></span> : <img src={art(combo as MatCard)} alt="" decoding="async" />}<span><b>{combo.name}</b><small>{num((combo as MatCard).stats?.Momentum)} Momentum · {combo.rulesText}</small></span></button></li>)}</ul></div>}
-  </section>;
   return <section className="ascend-combo combo-station" aria-label="Combo offer">
     <header><div><span className="eyebrow">One face-up offer · one attempt per turn</span><h3>{knownCombos(game, human).length} of {comboLimit(game)} Combos learned</h3></div><span className="combo-limit">{human.comboAttemptedThisTurn ? "Attempt filed" : "Ready"}</span></header>
     {offer ? <div className="combo-station-offer">
@@ -1005,8 +1005,9 @@ function AscendDesk({ game, view, legal, note, onView, onAct, onInspect, onClose
   const stripes = stripeStatus(game, human, Boolean(recover));
   const affordable = legal.filter((action) => action.type === "purchase").length;
   const [confirmFinish, setConfirmFinish] = useState(false);
-  const stationIndex = STATION_ORDER.indexOf(view);
-  const following = STATION_ORDER[stationIndex + 1] as DeskView | undefined;
+  const stations = ascendStations(game);
+  const stationIndex = stations.indexOf(view);
+  const following = stations[stationIndex + 1];
   const dialogRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
@@ -1021,11 +1022,11 @@ function AscendDesk({ game, view, legal, note, onView, onAct, onInspect, onClose
   return <div className="ascend-desk-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
     <section ref={dialogRef} tabIndex={-1} className={`ascend-desk paper-stack ${live ? "ascend-desk--functional" : ""}`} role="dialog" aria-modal="true" aria-labelledby="ascend-desk-title">
       <header className="ascend-desk-header">
-        <div><span className="eyebrow">{live ? `Ascend review · step ${stationIndex + 1} of 3` : "Reference desk · inspection only"}</span><h2 id="ascend-desk-title">{STATION_TITLE[view]}</h2><p>{live ? stationCoach(view, req, offer?.name ?? null, Boolean(learn), affordable, recover ? stripes.healHp : null) : "Inspect this station without advancing the turn."}</p></div>
+        <div><span className="eyebrow">{live ? `Ascend review · step ${stationIndex + 1} of ${stations.length}` : "Reference desk · inspection only"}</span><h2 id="ascend-desk-title">{STATION_TITLE[view]}</h2><p>{live ? stationCoach(view, following, req, offer ? { name: offer.name, canLearn: Boolean(learn) } : null, affordable, recover ? stripes.healHp : null) : "Inspect this station without advancing the turn."}</p></div>
         <div className="ascend-desk-balance"><span>Available Focus</span><b>{human.focus}</b><small>{affordable} of {game.market.length} Market cards in reach</small></div>
         <button className="modal-close" onClick={onClose} aria-label="Close Ascend Desk">×</button>
       </header>
-      <nav className="ascend-desk-stations" aria-label="Ascend steps">{STATION_ORDER.map((station, index) => <button type="button" key={station} className={`button ${view === station ? "primary" : "ghost"}${station === "belt" && req.ready ? " is-ready" : ""}`} aria-current={view === station ? "step" : undefined} onClick={() => onView(station)}><b aria-hidden="true">{index + 1}</b><span>{STATION_NAME[station]}</span><small>{stationNote(station)}</small></button>)}</nav>
+      <nav className="ascend-desk-stations" aria-label="Ascend steps">{stations.map((station, index) => <button type="button" key={station} className={`button ${view === station ? "primary" : "ghost"}${station === "belt" && req.ready ? " is-ready" : ""}`} aria-current={view === station ? "step" : undefined} onClick={() => onView(station)}><b aria-hidden="true">{index + 1}</b><span>{STATION_NAME[station]}</span><small>{stationNote(station)}</small></button>)}</nav>
       <div className="ascend-desk-body">
         {note}
         {live && !req.ready && recover && view !== "belt" && <div className="ascend-promo-banner" role="status"><span><b>Training Stripe ready.</b> Spend it to recover {stripes.healHp} HP ({human.hp}/{human.maxHp}).</span><button type="button" className="button primary" onClick={() => onView("belt")}>Open Belt Check →</button></div>}

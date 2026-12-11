@@ -27,7 +27,6 @@
 .phone-mat .pm-chips button.is-combo span { color: var(--pf-action-text); }
 .qd-action-pill-extras button.is-combo:focus-visible,
 .phone-mat .pm-chips button.is-combo:focus-visible { outline: 3px solid var(--pf-brass); outline-offset: 2px; }
-.combo-station .combo-station-face { display: block; width: 64px; flex: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .mat-momentum__fill { transition: none; }

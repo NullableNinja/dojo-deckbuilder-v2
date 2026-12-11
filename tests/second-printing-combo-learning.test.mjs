@@ -333,6 +333,34 @@ test("The mat reads Combo learning from the engine: Momentum meter, known Combos
   assert.equal(momentumMeter(off, off.players[0]), null, "no meter at a table without Combo learning");
 });
 
+test("Ascend has no Combo step in the Second Printing: Combos come by Belt draft and Breakthrough, and the loadout lists them", async () => {
+  const { ascendStations, offersCombosAtAscend } = await import("../app/mat-view.ts");
+  const { Game } = await import("../engine/core.mjs");
+  for (const table of [{}, { learnedCombos: "v1" }, { learnedCombos: "off" }]) {
+    const game = newGame(13, table);
+    game.slotLearnedCombo(0, data.byId.get(PERMIT_AND_ROUNDHOUSE));
+    assert.equal(offersCombosAtAscend(game), false, `no Combo Deck at a Second Printing table (${JSON.stringify(table)})`);
+    assert.deepEqual(ascendStations(game), ["market", "belt"], "the Ascend desk is Buy, then Belt");
+    const seat = toPhase(game, "Ascend");
+    assert.equal(game.getLegalActions(seat.id).some((action) => ["learn-combo", "decline-combo"].includes(action.type)), false, "nothing to learn or pass on at Ascend");
+  }
+  // The First Printing keeps its Combo Deck: one face-up offer each Ascend, learned for Focus, on the desk's Combo step.
+  const first = new Game(base, { seed: 1203 });
+  assert.equal(offersCombosAtAscend(first), true);
+  assert.deepEqual(ascendStations(first), ["market", "combo", "belt"]);
+
+  const source = (file) => readFileSync(new URL(`../app/${file}`, import.meta.url), "utf8");
+  const table = source("quick-duel-table.tsx");
+  assert.doesNotMatch(table, /STATION_ORDER/, "the desk's steps come from the table, not a fixed list of three");
+  assert.match(table, /onOpenCombo=\{offersCombosAtAscend\(game\) \?/, "the table's Combos button only where Ascend has a Combo step");
+  assert.doesNotMatch(table.slice(table.indexOf("function ComboStation")), /if \(game\.comboRules\) return/, "the Combo step has no Second Printing page left");
+  const phone = source("phone-mat.tsx");
+  assert.match(phone, /const combosChip = comboDesk \? \{ open: \(\) => props\.open\.desk\("combo"\)[^\n]*\n[^\n]*game\.comboRules \? \{ open: \(\) => props\.open\.loadout\(me\.id\)/, "the phone strip's Combos chip opens the docket only where Ascend has one, else the loadout");
+  assert.match(phone, /\{comboDesk && <button[^\n]*desk\("combo"\)/, "the phone menu's Combos entry likewise");
+  assert.match(phone, /stations\.map\(/, "the phone desk's tabs are the table's steps");
+  assert.match(source("loadout-panel.tsx"), /<KnownCombos game=\{game\} seat=\{seat\}/, "the loadout shows the Combos a fighter knows");
+});
+
 test("The Momentum meter keeps out of the life bar's way on both mats", () => {
   const source = (file) => readFileSync(new URL(`../app/${file}`, import.meta.url), "utf8");
   // The table's score bar styles its life bar as ".battle-hud-fighter > div", "i" and "i em" (app/playtest.css): a meter

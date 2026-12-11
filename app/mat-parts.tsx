@@ -10,7 +10,7 @@ import { CardFace, type FaceCard } from "./card-face";
 import "./mat-momentum.css";
 import type { EngineCard } from "./clash-engine.ts";
 import type { EngineAction, EngineGame, EnginePending, EngineSeat } from "./engine-session.ts";
-import { momentumMeter, standingOfferSheet, statusLabels, windowAnswers, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
+import { momentumMeter, offersCombosAtAscend, standingOfferSheet, statusLabels, windowAnswers, type MatPhase, type PreviewLine, type PreviewTone } from "./mat-view.ts";
 
 export type MatCard = EngineCard & { timing?: string | null; flavorText?: string | null; details?: Record<string, string | number> };
 /**
@@ -95,7 +95,7 @@ export function coachLine(game: EngineGame, phase: MatPhase, legal: EngineAction
   if (handChoice?.kind === "reversal") return "You blocked with a Defense. Choose an Attack for a counter, or decline.";
   if (phase === "player-initiate") return legal.some((action) => action.type === "play-card") ? "Equip any Equipment you want before Yell. Each Equip generates its printed Focus." : "Nothing to equip. Proceed to Yell.";
   if (phase === "player-yell") return selected ? `Declare ${selected.name}, or pick another card.` : legal.some((action) => action.type === "play-attack") ? "Pick an Attack, practice a Defense for Focus, or play a Kata or Consumable." : "No legal Attacks. Play support cards or proceed to Ascend.";
-  if (phase === "player-ascend") return "Buy from the Market, decide the Combo offer, and promote if your Belt is ready. Then finish the turn.";
+  if (phase === "player-ascend") return offersCombosAtAscend(game) ? "Buy from the Market, decide the Combo offer, and promote if your Belt is ready. Then finish the turn." : "Buy from the Market and promote if your Belt is ready. Then finish the turn.";
   return "The computer is taking its turn.";
 }
 
@@ -266,7 +266,7 @@ export function DockButton({ button, prefix }: { button: MatButton; prefix: stri
 
 export type VfxKind = "attack" | "hit" | "block" | "ko" | "certified" | "promotion";
 export type Vfx = { id: number; /** How long the moment holds on screen. */ ms?: number; accent?: string; human?: VfxKind; computer?: VfxKind; screen?: "impact" | "scene"; cue: string; cueScale?: number; tone: "attack" | "damage" | "block" | "certified" | "promotion" | "summary"; announcement: string; promotion?: { side: "human" | "computer"; belt: string; previous: string }; impact?: Impact };
-export type DeskView = "market" | "combo" | "belt";
+export type { DeskView } from "./mat-view.ts";
 
 /** The HP bar's chip trail: after a Hit the lost chunk shows in cream, then drains away; a heal flashes the bar. */
 export function useHpTrail(percent: number) {
