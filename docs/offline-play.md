@@ -26,9 +26,15 @@ match record or the win streak. Sparring never spends Paid Time Off; only hand-p
 ## How it works
 
 - **The away clock** (`engine/away.mjs`) counts whole hours with the app closed or hidden. While the app is on screen
-  it stamps "here" every minute and as it hides, so time spent playing is not time away. A clock set back accrues
-  nothing and moves the baseline to now; a clock jumped forward gains at most one window (24 reports, 72 hours of Paid
-  Time Off), and the Timesheet still caps what reports pay.
+  it stamps "here" every minute and as it hides (whatever the career is doing, Open Dojo included), so time spent
+  playing is not time away. The part of an hour already away is kept across a visit, so 90 minutes away, a visit, and
+  30 more minutes away make two reports.
+- **Clock honesty.** The away clock only moves forward. A clock set back accrues nothing and the clock keeps the latest
+  moment it has seen (at most one window ahead of now), so time "spent" in a borrowed future is waited out before
+  anything accrues again. A clock jumped forward gains at most one window (24 reports, 72 hours of Paid Time Off), once:
+  jumping forward and back again does not refill it. (The plan said "the baseline resets"; resetting it to now let
+  forward-back-forward cycles refill Paid Time Off without limit, so the baseline stays put instead.) The Timesheet
+  still caps what reports pay. A slip or sheet read from a save is checked field by field and capped at 24 reports.
 - **Seeds, not clocks.** Each report is a seeded Quick Duel, `away:<sheetId>:<n>`. The sheet fixes the fighter, Auto
   style and printing when it starts, so a report always replays as the same bout, in the sheet and in the bout reel.
   The wall clock only decides how many reports there are.

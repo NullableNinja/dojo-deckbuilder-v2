@@ -9,7 +9,7 @@ import { creditPaidTimeOff, fillHours, mergePaidTimeOff, readPaidTimeOff, spendP
 import { accrueAway, emptyAway, HOUR_MS, hoursAway, markPresent, readAway, validateAwayRules } from "../engine/away.mjs";
 import { createEconomy } from "../engine/collection.mjs";
 import { Rng } from "../engine/rng.mjs";
-import { paidTimeOffLineWords, paidTimeOffWords } from "../app/timesheet-words.ts";
+import { offlineShareWords, paidTimeOffLineWords, paidTimeOffWords } from "../app/timesheet-words.ts";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const packs = readJson("../content/packs.json");
@@ -113,21 +113,64 @@ test("spending never draws more than the bank holds, whatever the match paid (pr
 // ---- The away clock ------------------------------------------------------------------------------------------------
 
 test("the clock counts whole hours away and keeps the part-hour left over", () => {
-  assert.deepEqual(hoursAway(null, NOW, 72), { hours: 0, clock: NOW }, "the first stamp accrues nothing");
-  assert.deepEqual(hoursAway(NOW, NOW + 90 * 60_000, 72), { hours: 1, clock: NOW + HOUR_MS });
-  assert.deepEqual(hoursAway(NOW + HOUR_MS, NOW + 2 * HOUR_MS, 72), { hours: 1, clock: NOW + 2 * HOUR_MS });
+  assert.deepEqual(hoursAway(null, NOW, 72), { hours: 0, clock: NOW, spare: 0 }, "the first stamp accrues nothing");
+  assert.deepEqual(hoursAway(NOW, NOW + 90 * 60_000, 72), { hours: 1, clock: NOW + 90 * 60_000, spare: 30 * 60_000 });
+  assert.deepEqual(hoursAway(NOW, NOW + 30 * 60_000, 72, 30 * 60_000), { hours: 1, clock: NOW + 30 * 60_000, spare: 0 });
 });
 
-test("a clock moved backwards accrues nothing, and the baseline moves to now", () => {
+test("90 minutes away, a visit, then 30 more minutes away make two reports: the part-hour survives the visit", () => {
+  let record = markPresent(emptyAway(), NOW);
+  let gained = accrueAway(record, awayRules, NOW + 90 * 60_000);
+  assert.equal(gained.reports, 1);
+  // Here for two hours: none of it is time away, and the half-hour already away is kept.
+  record = markPresent(gained.record, NOW + 90 * 60_000);
+  record = markPresent(record, NOW + 210 * 60_000);
+  gained = accrueAway(record, awayRules, NOW + 240 * 60_000);
+  assert.equal(gained.reports, 1);
+  assert.equal(gained.record.spare, 0);
+});
+
+test("a clock moved backwards accrues nothing, and the clock keeps the latest moment seen", () => {
   const record = { ...emptyAway(), clock: NOW };
   const back = accrueAway(record, awayRules, NOW - 30 * HOUR_MS, { ptoHours: fillHours(rules) });
   assert.equal(back.hours, 0);
   assert.equal(back.reports, 0);
   assert.equal(back.ptoHours, 0);
-  assert.equal(back.record.clock, NOW - 30 * HOUR_MS);
-  // Setting it right again only counts real time from the reset.
-  const right = accrueAway(back.record, awayRules, NOW, { ptoHours: fillHours(rules) });
-  assert.equal(right.hours, 30);
+  assert.equal(back.record.clock, NOW);
+  assert.equal(markPresent(back.record, NOW - 29 * HOUR_MS).clock, NOW, "being here with the clock set back never moves it back");
+  // Setting it right again counts only real time away since the latest moment seen.
+  const right = accrueAway(back.record, awayRules, NOW + 2 * HOUR_MS, { ptoHours: fillHours(rules) });
+  assert.equal(right.hours, 2);
+});
+
+test("exploit: jumping the clock forward and back again pays one window once, not once per cycle", () => {
+  let record = markPresent(emptyAway(), NOW);
+  let state = fresh();
+  let reports = 0;
+  for (let cycle = 0; cycle < 5; cycle += 1) {
+    const ahead = accrueAway(record, awayRules, NOW + 72 * HOUR_MS, { ptoHours: fillHours(rules) });
+    reports += ahead.reports;
+    state = economy.applyPaidTimeOffHours(state, ahead.ptoHours).state;
+    record = markPresent({ ...ahead.record, pending: 0 }, NOW + 72 * HOUR_MS);
+    // Spend the bank by hand, then set the clock back to the real time and play on.
+    state = { ...state, pto: { bank: 0 } };
+    const back = accrueAway(record, awayRules, NOW + cycle * 60_000, { ptoHours: fillHours(rules) });
+    assert.equal(back.hours, 0);
+    record = markPresent(back.record, NOW + cycle * 60_000);
+  }
+  assert.equal(reports, 24, "the first jump earns one window; every later cycle earns nothing");
+  assert.equal(economy.paidTimeOff(state).bank, 0, "no Paid Time Off after the first cycle");
+  // Real time has to pass the borrowed future before anything accrues again.
+  assert.equal(accrueAway(record, awayRules, NOW + 71 * HOUR_MS).hours, 0);
+  assert.equal(accrueAway(record, awayRules, NOW + 75 * HOUR_MS).hours, 3);
+});
+
+test("a clock set far ahead and corrected is waited out for at most one window", () => {
+  const record = markPresent(emptyAway(), NOW + 10 * 365 * 24 * HOUR_MS);
+  const corrected = accrueAway(record, awayRules, NOW, { ptoHours: fillHours(rules) });
+  assert.equal(corrected.hours, 0);
+  assert.equal(corrected.record.clock, NOW + 72 * HOUR_MS);
+  assert.equal(accrueAway(corrected.record, awayRules, NOW + 80 * HOUR_MS, { ptoHours: fillHours(rules) }).hours, 8);
 });
 
 test("a clock jumped far forward is capped: at most 24 reports and one Paid Time Off window", () => {
@@ -146,8 +189,10 @@ test("one report per whole hour away; time spent here is not time away", () => {
   let record = markPresent(emptyAway(), NOW);
   const back = accrueAway(record, awayRules, NOW + 5 * HOUR_MS + 59 * 60_000);
   assert.equal(back.reports, 5);
-  record = markPresent(back.record, NOW + 9 * HOUR_MS);
-  assert.equal(accrueAway(record, awayRules, NOW + 9 * HOUR_MS + 59 * 60_000).reports, 0);
+  record = markPresent(back.record, NOW + 5 * HOUR_MS + 59 * 60_000);
+  record = markPresent(record, NOW + 9 * HOUR_MS);
+  assert.equal(accrueAway(record, awayRules, NOW + 9 * HOUR_MS).reports, 0, "three hours here count for nothing");
+  assert.equal(accrueAway(record, awayRules, NOW + 9 * HOUR_MS + 60_000).reports, 1, "59 minutes kept from before, one more away");
 });
 
 test("property: whatever the clock does, pending reports never pass the cap and Paid Time Off never passes the bank", () => {
@@ -172,6 +217,10 @@ test("property: whatever the clock does, pending reports never pass the cap and 
 
 test("an away record read from storage is checked field by field", () => {
   assert.deepEqual(readAway(null), emptyAway());
+  const edited = readAway({ clock: NOW, spare: 9 * HOUR_MS, pending: 5000, sheet: { id: "p:1", fighterId: "F", count: 9999 } }, awayRules.maxReports);
+  assert.equal(edited.sheet.count, awayRules.maxReports, "an edited save cannot ask for thousands of bouts");
+  assert.equal(edited.pending, 0);
+  assert.ok(edited.spare < HOUR_MS);
   assert.deepEqual(readAway({ clock: "x", pending: -3, sheet: { id: 4 } }), emptyAway());
 });
 
@@ -179,4 +228,9 @@ test("payroll and Home words for Paid Time Off", () => {
   assert.equal(paidTimeOffLineWords({ bank: 40 }), "Paid Time Off bonus · 40 left in the bank");
   assert.match(paidTimeOffWords({ bank: 240, cap: 720, bonus: 0.5 }), /^Paid Time Off 240 \/ 720: .*\+50% Merit/);
   assert.match(paidTimeOffWords({ bank: 720, cap: 720, bonus: 0.5 }), /\(full\)/);
+});
+
+test("the sheet says what sparring can pay in a day, and plainly why a full day's bouts paid less", () => {
+  assert.equal(offlineShareWords({ share: 250, short: 0 }), "Sparring pays up to 250 Merit a day.");
+  assert.match(offlineShareWords({ share: 250, short: 734 }), /^Sparring pays up to 250 Merit a day\. That day's share filled up, so the other 734 Merit these bouts earned was not paid\. The next day starts fresh/);
 });

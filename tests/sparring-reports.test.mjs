@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { accrueAway, emptyAway, HOUR_MS, reportSeed, sheetReports, sparringPartner, startSheet } from "../engine/away.mjs";
+import { accrueAway, emptyAway, HOUR_MS, readAway, readSlip, reportSeed, sheetReports, sparringPartner, startSheet } from "../engine/away.mjs";
 import { createEconomy, shareOut } from "../engine/collection.mjs";
 import { EngineSession } from "../app/engine-session.ts";
 import { clashData } from "../app/clash-engine.ts";
@@ -207,4 +207,16 @@ test("many reports read as one sheet: a headline, totals, at most three best mom
   assert.match(summary.lines[4].text, /^Lost to/);
   assert.equal(bestMoment(report(9, {}), names), null, "a plain bout has no moment");
   assert.match(summariseSheet({ fighterName: "Dan", reports: [report(1, {})], merit: 0, paid: {}, names }).headline, /won every one/);
+});
+
+test("a damaged slip in a save never reaches the sheet: every report it shows is checked", () => {
+  assert.equal(readSlip({ id: "p:1", reports: [] }), null, "a slip without its fighter is dropped");
+  const slip = readSlip({ id: "p:1", fighterId: ROSTER[3], reports: [null, { n: 2 }, { n: 3, opponentId: ROSTER[1], won: true, hp: "x", bigHit: { damage: 7 } }], paid: { 3: 12, 9: 400 }, merit: -5 });
+  assert.equal(slip.reports.length, 1);
+  assert.deepEqual(slip.reports[0], { n: 3, opponentId: ROSTER[1], won: true, rounds: 0, hp: 0, maxHp: 0, foeHp: 0, foeMaxHp: 0, bigHit: { damage: 7, card: "" }, promotions: 0, reversals: 0 });
+  assert.deepEqual(slip.paid, { 3: 12 });
+  assert.equal(slip.merit, 0);
+  assert.equal(readAway({ slip: { id: "p:1", reports: "no" } }).slip, null);
+  const names = { fighter: (id) => id.split(",")[0], card: (id) => id };
+  assert.doesNotThrow(() => summariseSheet({ fighterName: "Dan", reports: slip.reports, merit: slip.merit, paid: slip.paid, names }));
 });
