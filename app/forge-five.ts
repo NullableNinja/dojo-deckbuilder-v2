@@ -120,7 +120,8 @@ export function marketLine(design: ForgeDesign, uid: string | null, binder: Bind
   const slot = uid ? five.indexOf(uid) : -1;
   const off = binder.fiveOn ? "" : " (switched off in Play)";
   if (slot >= 0) return { text: `In your Market: Forge Five slot ${slot + 1}${off}`, tone: "brass" };
-  return { text: `This card can join your Market (${five.length} of ${slots.open} Forge ${slots.open === 1 ? "slot" : "slots"} used)${off}`, tone: "brass" };
+  const swap = five.length >= slots.open ? " in place of a starred card" : "";
+  return { text: `This card can join your Market${swap} (${five.length} of ${slots.open} Forge ${slots.open === 1 ? "slot" : "slots"} used)${off}`, tone: "brass" };
 }
 
 // ---------- After the match ----------

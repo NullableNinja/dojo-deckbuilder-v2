@@ -46,7 +46,7 @@ function PoseSheet({ member, current, onPick, onClose }: SheetProps) {
   const filter = (next: FamilyFilter) => { setFamily(next); setActive(0); };
   const familyLabel = (id: FamilyFilter) => id === ALL_FAMILIES ? "All" : families.find((entry) => entry.id === id)?.label ?? id;
 
-  return <DetailModal eyebrow={`${member.name} · ${member.poses.length} poses`} title="Pick a pose" accent="gold" variant="sheet" onClose={onClose}>
+  return <DetailModal eyebrow={`${member.name} · ${member.poses.length} poses`} title="Pick a pose" accent="gold" variant="sheet" closeLabel="Close the pose picker" onClose={onClose}>
     <div className="forge-pose-sheet">
       <label className="forge-pose-search"><span>Search poses</span>
         <input type="search" value={query} placeholder="kick, block, fallen…" aria-describedby={countId} onChange={(event) => { setQuery(event.target.value); setActive(0); }} />

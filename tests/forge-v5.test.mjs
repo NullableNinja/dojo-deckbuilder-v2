@@ -261,7 +261,7 @@ test("the Market line says what saving means: can join, the slot it holds, test 
   const starred = binder.designs[0];
   assert.deepEqual(marketLine(design("New"), null, binder, slots, false), { text: "This card can join your Market (0 of 1 Forge slot used)", tone: "brass" });
   binder = toggleFive(binder, starred.uid, 1).binder;
-  assert.equal(marketLine(design("New"), null, binder, slots, false).text, "This card can join your Market (1 of 1 Forge slot used)");
+  assert.equal(marketLine(design("New"), null, binder, slots, false).text, "This card can join your Market in place of a starred card (1 of 1 Forge slot used)");
   assert.equal(marketLine(starred.design, starred.uid, binder, slots, false).text, "In your Market: Forge Five slot 1");
   assert.equal(marketLine(starred.design, starred.uid, { ...binder, fiveOn: false }, slots, false).text, "In your Market: Forge Five slot 1 (switched off in Play)");
   assert.deepEqual(marketLine(design("New"), null, binder, { ...slots, open: 3 }, true), { text: "Test bench only: Second Printing matches leave forged cards out", tone: "ink" });

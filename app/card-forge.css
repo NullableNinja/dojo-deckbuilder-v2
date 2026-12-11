@@ -272,6 +272,8 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
 /* The pose sheet opens over the whole editor: a plain scrim, without the shared modal's blur, which repaints the page
    under it and costs a mid phone a few frames before the first thumbnails show. */
 .modal-backdrop--sheet { backdrop-filter: none; }
+/* The shared modal's red "!" stamp reads as a warning; a pose picker has nothing to warn about. */
+.detail-modal--sheet > .modal-burst { display: none; }
 @media (max-width: 860px) {
   /* The pose sheet rises from the bottom edge on phones. */
   .modal-backdrop--sheet { place-items: end stretch; padding: 0; }
