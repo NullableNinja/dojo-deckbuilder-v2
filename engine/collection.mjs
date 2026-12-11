@@ -13,6 +13,7 @@ export const CAREER_SCHEMA = 1;
 import { mergeUsage, recordPlays, stampLadder, stampsOf } from "./card-stamps.mjs";
 const TICKET = "booster-ticket";
 const STUB = "ticket-stub";
+const QUARTERS = [25, 50, 75];
 const ZONES = ["High", "Mid", "Low"];
 
 const cardZones = (card) => (String(card.zone ?? "").trim() === "Any" ? ZONES : String(card.zone ?? "").split(/,\s*/).filter((zone) => ZONES.includes(zone)));
@@ -41,7 +42,10 @@ export function createEconomy(packs, cards, stamps = null) {
   const boosters = allPacks.filter((pack) => pack.kind === "booster");
   const everyProfile = packs.packs.filter((pack) => pack.grant === "every-profile");
   const kits = packs.packs.filter((pack) => pack.grant === "choose-one");
-  const levels = [...packs.levelTrack.levels].sort((left, right) => left.level - right.level);
+  // A fighter reserved on the track before its card is written carries `comingSoon`; once the card exists it is an
+  // ordinary unlock, so the flag is dropped here and every screen shows the real fighter.
+  const arrived = (reward) => (reward.comingSoon && cardsById.has(reward.catalogId) ? (({ comingSoon, ...rest }) => rest)(reward) : reward);
+  const levels = [...packs.levelTrack.levels].sort((left, right) => left.level - right.level).map((entry) => ({ ...entry, rewards: entry.rewards.map(arrived) }));
   const finalLevel = levels[levels.length - 1];
   const unlockEverything = Boolean(packs.unlockEverything);
   const { characters, bosses } = packs.unlockables;
@@ -53,6 +57,15 @@ export function createEconomy(packs, cards, stamps = null) {
   const earn = packs.earnRules;
   const stubRate = earn.currencies.find((currency) => currency.id === STUB)?.exchangeRate ?? 3;
   const foilRules = packs.boosterRules.foil ?? null;
+  const foilDraw = foilRules?.draw ?? null;
+  // Every earn-rule currency is a wallet balance: a track reward of that kind adds its count to the wallet.
+  const walletCurrencies = new Set(earn.currencies.map((currency) => currency.id).filter((id) => id !== packs.levelTrack.currency));
+  const levelByNumber = new Map(levels.map((entry) => [entry.level, entry]));
+  const curveRevision = packs.levelTrack.curveRevision ?? 1;
+  const previousRevisions = new Map((packs.levelTrack.previousRevisions ?? []).map((entry) => [entry.revision, entry]));
+  // Modes open by Clearance Level (an "unlock-mode" reward; Level 1 means open from the start). Not in the table: open.
+  const modeLevel = new Map();
+  for (const { level, rewards } of levels) for (const reward of rewards) if (reward.kind === "unlock-mode" && !modeLevel.has(reward.mode)) modeLevel.set(reward.mode, level);
 
   // Where each Character or Boss Profile comes from: starting, a Clearance Level, or a series.
   const rosterSource = new Map();
@@ -75,6 +88,66 @@ export function createEconomy(packs, cards, stamps = null) {
     return levels.reduce((reached, entry) => (merit >= entry.meritTotal ? entry.level : reached), levels[0].level);
   }
 
+  /**
+   * A career's Clearance Level: the level its Merit reaches, never below the highest level it has held (`levelFloor`).
+   * Nobody is ever demoted: a retuned curve or a Merit total that goes down keeps the level the player had.
+   */
+  function levelOf(state) {
+    if (!state) return levels[0].level;
+    return Math.max(levelFor(state.merit), Math.min(finalLevel.level, Number(state.levelFloor) || levels[0].level));
+  }
+
+  /** The Merit at which a level's quarter milestone pays (25, 50 or 75 per cent of the way to the next level). */
+  function quarterThreshold(level, quarter) {
+    const entry = levelByNumber.get(level);
+    const next = levelByNumber.get(level + 1);
+    if (!entry || !next) return null;
+    return entry.meritTotal + Math.ceil(((next.meritTotal - entry.meritTotal) * quarter) / 100);
+  }
+
+  /** Every milestone on the track in Merit order: each level-up, and each quarter that has rewards. */
+  const milestones = levels.flatMap((entry) => [
+    { key: `level:${entry.level}`, level: entry.level, quarter: null, merit: entry.meritTotal, rewards: entry.rewards },
+    ...QUARTERS.filter((quarter) => entry.quarters?.[quarter]?.length && levelByNumber.has(entry.level + 1))
+      .map((quarter) => ({ key: `${entry.level}:${quarter}`, level: entry.level, quarter, merit: quarterThreshold(entry.level, quarter), rewards: entry.quarters[quarter] })),
+  ]).sort((left, right) => left.merit - right.merit || (left.quarter ?? 0) - (right.quarter ?? 0));
+
+  /**
+   * Where a career stands on the track for collectibles: its level plus the quarters of that level it has claimed
+   * (7.75 = Level 7 and its 75% milestone). Cosmetics on a quarter carry that position as their `level`.
+   */
+  function trackPosition(state) {
+    if (unlockEverything) return Infinity;
+    const level = levelOf(state);
+    const reached = QUARTERS.filter((quarter) => quarterReached(state, level, quarter));
+    return level + Math.max(0, ...reached) / 100;
+  }
+
+  /** A quarter milestone is held once claimed, or once the Merit reaches it (derived, like a level: a career past it has it). */
+  function quarterReached(state, level, quarter) {
+    if (!state) return false;
+    if ((state.claimedQuarters ?? []).includes(`${level}:${quarter}`)) return true;
+    const threshold = quarterThreshold(level, quarter);
+    return threshold !== null && (state.merit >= threshold || levelOf(state) > level);
+  }
+
+  /** Every track reward this career has earned: the level-ups it holds and the quarter milestones it has reached. */
+  function earnedTrackRewards(state) {
+    const level = unlockEverything ? Infinity : levelOf(state);
+    return milestones.filter((entry) => (entry.quarter === null ? entry.level <= level : unlockEverything || quarterReached(state, entry.level, entry.quarter)))
+      .flatMap((entry) => entry.rewards.map((reward) => ({ ...reward, level: entry.level, quarter: entry.quarter })));
+  }
+
+  /** The milestones still ahead of a career, nearest first (for "next reward" lines). */
+  function upcomingMilestones(state, count = 3) {
+    const quarters = new Set(state?.claimedQuarters ?? []);
+    const level = levelOf(state);
+    return milestones.filter((entry) => (entry.quarter === null ? entry.level > level : !quarters.has(entry.key) && entry.level >= level)).slice(0, count);
+  }
+
+  /** The Clearance Level a mode opens at (1: from the start), or null for a mode the track does not gate. */
+  const modeUnlockLevel = (mode) => modeLevel.get(mode) ?? null;
+
   /** Progress inside the current level, for meters. After the last level it counts toward the next bonus reward. */
   function levelProgress(merit) {
     const level = levelFor(merit);
@@ -86,6 +159,20 @@ export function createEconomy(packs, cards, stamps = null) {
     const span = packs.levelTrack.afterFinalLevel?.meritPerReward ?? 0;
     const into = span ? (merit - finalLevel.meritTotal) % span : 0;
     return { level, maxed: true, floor: merit - into, next: span ? merit - into + span : null, into, span };
+  }
+
+  /**
+   * levelProgress for a career, with its quarter milestones: a level held by the floor (above what its Merit reaches)
+   * shows that level with nothing into it yet.
+   */
+  function progressOf(state) {
+    const level = levelOf(state);
+    const merit = Math.max(state?.merit ?? 0, levelByNumber.get(level)?.meritTotal ?? 0);
+    const progress = levelProgress(merit);
+    const claimed = new Set(state?.claimedQuarters ?? []);
+    const entry = levelByNumber.get(progress.level);
+    const quarters = progress.maxed || !entry ? [] : QUARTERS.filter((quarter) => entry.quarters?.[quarter]?.length).map((quarter) => ({ quarter, merit: quarterThreshold(progress.level, quarter), claimed: claimed.has(`${progress.level}:${quarter}`), rewards: entry.quarters[quarter] }));
+    return { ...progress, quarters };
   }
 
   /** The diploma for a level (diplomas borrow the Belt colours). */
@@ -108,7 +195,7 @@ export function createEconomy(packs, cards, stamps = null) {
   }
 
   function seriesStatus(state, owned = ownedCards(state)) {
-    const level = levelFor(state.merit);
+    const level = levelOf(state);
     return boosters.map((pack) => {
       const ids = packIds(pack);
       const have = ids.filter((id) => owned.has(id)).length;
@@ -120,11 +207,13 @@ export function createEconomy(packs, cards, stamps = null) {
   function unlockedRoster(state, owned = ownedCards(state)) {
     const all = (deck) => cards.filter((card) => card.deck === deck).map((card) => card.catalogId);
     if (unlockEverything) return { characters: new Set(all(characters.deck)), bosses: new Set(all(bosses.deck)) };
-    const level = levelFor(state.merit);
+    const level = levelOf(state);
     const completed = new Set(seriesStatus(state, owned).filter((series) => series.complete).map((series) => series.id));
+    // Fighters and Bosses a career held under an earlier track stay unlocked (a retuned table never takes one away).
+    const kept = new Set(state.keptRoster ?? []);
     const unlocked = (catalogId) => {
       const source = rosterSource.get(catalogId);
-      return source?.kind === "starting" || (source?.kind === "level" && level >= source.level) || (source?.kind === "series" && completed.has(source.series));
+      return kept.has(catalogId) || source?.kind === "starting" || (source?.kind === "level" && level >= source.level) || (source?.kind === "series" && completed.has(source.series));
     };
     return { characters: new Set(all(characters.deck).filter(unlocked)), bosses: new Set(all(bosses.deck).filter(unlocked)) };
   }
@@ -135,7 +224,7 @@ export function createEconomy(packs, cards, stamps = null) {
   /** Whether this profile has cleared a printing for play. Derived from Merit, so a career past the level has it at once. */
   function editionUnlocked(state, edition) {
     if (unlockEverything || !editionLevel.has(edition)) return true;
-    return levelFor(state.merit) >= editionLevel.get(edition);
+    return levelOf(state) >= editionLevel.get(edition);
   }
 
   /**
@@ -144,7 +233,7 @@ export function createEconomy(packs, cards, stamps = null) {
    */
   function forgeSlotsOpen(state) {
     if (unlockEverything) return forgeSlotLevels.length;
-    const level = state ? levelFor(state.merit) : levels[0].level;
+    const level = levelOf(state);
     return forgeSlotLevels.filter((opensAt) => opensAt <= level).length;
   }
 
@@ -169,34 +258,92 @@ export function createEconomy(packs, cards, stamps = null) {
   const ownedFoils = (state) => new Set(state.foils ?? []);
   /** Every booster card is held in foil (always true when the packs have no foil rules). */
   const foilsComplete = (state) => { if (!foilRules) return true; const foils = ownedFoils(state); return boosterIds.every((id) => foils.has(id)); };
-  /** Done collecting: every booster card owned, and in foil too when foils exist. Tickets then turn into Merit. */
-  const nothingLeftToCollect = (state) => collectionComplete(state) && foilsComplete(state);
+  /** Done collecting: every booster card owned. Tickets then turn into Merit (foils come from Foil Sheets, not tickets). */
+  const nothingLeftToCollect = (state) => collectionComplete(state);
 
   // ---- Rewards ------------------------------------------------------------------------------
   const addWallet = (wallet, currency, amount) => ({ ...wallet, [currency]: Math.max(0, (wallet[currency] ?? 0) + amount) });
 
-  /** Claim every level the Merit total has reached (once each), plus bonus rewards after the last level. */
+  /** A reward's wallet effect: every earn-rule currency (Booster Tickets, Ticket Stubs, Foil Sheets) adds its count. */
+  const payRewards = (wallet, rewards) => rewards.reduce((next, reward) => (walletCurrencies.has(reward.kind) ? addWallet(next, reward.kind, reward.count ?? 1) : next), wallet);
+
+  /**
+   * Claim every milestone the Merit total has reached, once each, in Merit order: each level-up and each quarter
+   * milestone (25, 50 and 75 per cent of the way to the next level), plus bonus rewards after the last level.
+   */
   function claimLevels(state) {
     let next = state;
     const claimed = [];
-    for (const entry of levels) {
-      if (entry.meritTotal > next.merit || next.claimedLevels.includes(entry.level)) continue;
-      let wallet = next.wallet;
-      for (const reward of entry.rewards) if (reward.kind === TICKET) wallet = addWallet(wallet, TICKET, reward.count ?? 1);
-      next = { ...next, wallet, claimedLevels: [...next.claimedLevels, entry.level].sort((left, right) => left - right) };
-      claimed.push({ level: entry.level, rewards: entry.rewards });
+    for (const milestone of milestones) {
+      if (milestone.merit > next.merit) break;
+      if (milestone.quarter === null) {
+        if (next.claimedLevels.includes(milestone.level)) continue;
+        next = { ...next, wallet: payRewards(next.wallet, milestone.rewards), claimedLevels: [...next.claimedLevels, milestone.level].sort((left, right) => left - right) };
+        claimed.push({ level: milestone.level, rewards: milestone.rewards });
+      } else {
+        if ((next.claimedQuarters ?? []).includes(milestone.key)) continue;
+        next = { ...next, wallet: payRewards(next.wallet, milestone.rewards), claimedQuarters: [...(next.claimedQuarters ?? []), milestone.key] };
+        claimed.push({ level: milestone.level, quarter: milestone.quarter, rewards: milestone.rewards });
+      }
     }
     const after = packs.levelTrack.afterFinalLevel;
     if (after?.meritPerReward && next.merit >= finalLevel.meritTotal) {
       const earned = Math.floor((next.merit - finalLevel.meritTotal) / after.meritPerReward);
       for (let bonus = next.bonusRewards; bonus < earned; bonus += 1) {
-        let wallet = next.wallet;
-        for (const reward of after.rewards) if (reward.kind === TICKET) wallet = addWallet(wallet, TICKET, reward.count ?? 1);
-        next = { ...next, wallet, bonusRewards: bonus + 1 };
+        next = { ...next, wallet: payRewards(next.wallet, after.rewards), bonusRewards: bonus + 1 };
         claimed.push({ level: finalLevel.level, bonus: bonus + 1, rewards: after.rewards });
       }
     }
+    const floor = Math.max(Number(next.levelFloor) || levels[0].level, levelFor(next.merit));
+    if (floor !== next.levelFloor) next = { ...next, levelFloor: floor };
     return { state: next, claimed };
+  }
+
+  // ---- A retuned track: move a career saved under an earlier one --------------------------------
+  /**
+   * A career saved under an earlier revision of the track (content/packs.json levelTrack.previousRevisions) moves to
+   * this one once: the same level and the same share of the way to the next (so nobody is demoted and nobody loses
+   * progress), every fighter and Boss it had unlocked kept, the new table's `backPay` rewards paid for the levels it
+   * already held, and its foil-order progress (cards stamped to the cheap order price, in completed series, not yet
+   * foil) converted into Foil Sheets. A revision the data does not describe keeps its Merit as it is.
+   */
+  function migrateCurve(state) {
+    const from = Number(state.curveRevision) || 1;
+    if (from >= curveRevision) return state.claimedQuarters ? state : { ...state, claimedQuarters: [] };
+    const old = previousRevisions.get(from);
+    const base = { ...state, curveRevision, claimedQuarters: state.claimedQuarters ?? [], keptRoster: state.keptRoster ?? [] };
+    if (!old) return base;
+    const totals = old.meritTotals;
+    const oldLevel = totals.reduce((reached, total, index) => (state.merit >= total ? index + 1 : reached), 1);
+    let merit;
+    if (oldLevel >= totals.length) {
+      const span = packs.levelTrack.afterFinalLevel?.meritPerReward ?? 0;
+      merit = finalLevel.meritTotal + Math.round(((state.merit - totals.at(-1)) * span) / Math.max(1, old.afterFinalMeritPerReward ?? span));
+    } else {
+      const share = (state.merit - totals[oldLevel - 1]) / Math.max(1, totals[oldLevel] - totals[oldLevel - 1]);
+      const low = levelByNumber.get(oldLevel)?.meritTotal ?? 0;
+      const high = levelByNumber.get(oldLevel + 1)?.meritTotal ?? low;
+      merit = Math.round(low + share * (high - low));
+    }
+    const kept = [
+      ...(old.startingCharacters ?? []),
+      ...Object.entries(old.characterLevels ?? {}).filter(([, level]) => level <= oldLevel).map(([id]) => id),
+      ...Object.entries(old.bossLevels ?? {}).filter(([, level]) => level <= oldLevel).map(([id]) => id),
+    ];
+    let wallet = state.wallet;
+    for (const level of state.claimedLevels ?? []) {
+      const rewards = (levelByNumber.get(level)?.rewards ?? []).filter((reward) => (old.backPay ?? []).includes(reward.kind));
+      wallet = payRewards(wallet, rewards);
+    }
+    const conversion = old.foilOrderConversion;
+    if (conversion && foilDraw && ladder) {
+      const foils = ownedFoils(state);
+      const complete = new Set(seriesStatus(state).filter((series) => series.complete).map((series) => series.id));
+      const progressed = boosters.filter((pack) => complete.has(pack.id)).flatMap(packIds)
+        .filter((key) => !foils.has(key) && stampsOf(state.usage?.[key], ladder).some((rung) => rung.id === conversion.stampedFrom)).length;
+      wallet = addWallet(wallet, foilDraw.currency, Math.ceil(progressed / Math.max(1, conversion.cardsPerSheet ?? 1)));
+    }
+    return { ...base, merit: Math.max(state.merit, merit), wallet, levelFloor: Math.max(Number(state.levelFloor) || 1, oldLevel), keptRoster: [...new Set([...base.keptRoster, ...kept])].sort() };
   }
 
   /**
@@ -204,7 +351,7 @@ export function createEconomy(packs, cards, stamps = null) {
    * whole collection is owned every ticket turns into Merit (which can reach a level, and so on).
    */
   function settle(state) {
-    let next = state;
+    let next = migrateCurve(state);
     const report = { stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, levels: [] };
     for (let guard = 0; guard < 1000; guard += 1) {
       const exchanged = Math.floor((next.wallet[STUB] ?? 0) / stubRate);
@@ -226,7 +373,7 @@ export function createEconomy(packs, cards, stamps = null) {
     const blank = {
       schema: CAREER_SCHEMA, profileId, createdAt, packsRevision: packs.packsRevision, rngSeed: Number(rngSeed) >>> 0 || 1,
       packSerial: 0, starterKits: [], opened: [], packHistory: [], wallet: { [TICKET]: 0, [STUB]: 0 }, merit: 0,
-      claimedLevels: [], bonusRewards: 0, streak: { current: 0, best: 0, lastWinDay: null },
+      claimedLevels: [], claimedQuarters: [], curveRevision, levelFloor: levels[0].level, keptRoster: [], modesUsed: [], bonusRewards: 0, streak: { current: 0, best: 0, lastWinDay: null },
       stats: { wins: 0, losses: 0, byMode: {} }, receipts: [], openDojo: false,
     };
     return settle(blank).state;
@@ -278,77 +425,46 @@ export function createEconomy(packs, cards, stamps = null) {
     return { state: settled.state, cards: pack, foils, error: null, report: settled.report };
   }
 
-  /** Why a completed series cannot be reprinted in foil right now, or null when it can. */
-  function foilReprintBlocker(state, seriesId) {
-    if (!foilRules) return "no-foils";
-    const series = seriesStatus(state).find((entry) => entry.id === seriesId);
-    if (!series) return "unknown-series";
-    if (!series.complete) return "incomplete";
-    const foils = ownedFoils(state);
-    if (packIds(packById.get(seriesId)).every((id) => foils.has(id))) return "all-foil";
-    if ((state.wallet[TICKET] ?? 0) < foilRules.reprintCost) return "no-ticket";
+  // ---- Foil Sheets: one sheet draws one foil (content/packs.json boosterRules.foil.draw) ---------
+  const foilCurrency = foilDraw?.currency ?? null;
+  /** Every collectible card of both printings this career does not hold in foil yet: the one pool foils are drawn from. */
+  const foilPool = (state) => { const foils = ownedFoils(state); return collectibleIds.filter((key) => !foils.has(key)); };
+  /** How likely each card is to be drawn: more for cards the career owns, more again for cards it has played. */
+  function foilWeight(state, owned, key) {
+    const weights = foilDraw?.weights ?? {};
+    return (weights.base ?? 1) + (owned.has(key) ? weights.owned ?? 0 : 0) + ((state.usage?.[key]?.plays ?? 0) > 0 ? weights.played ?? 0 : 0);
+  }
+  /** Why a foil cannot be drawn right now, or null when it can. */
+  function foilDrawBlocker(state) {
+    if (!foilDraw) return "no-foils";
+    if ((state.wallet[foilCurrency] ?? 0) < (foilDraw.cost ?? 1)) return "no-sheet";
+    if (!foilPool(state).length) return "all-foil";
     return null;
   }
-
-  /** How many foils a foil pack from `seriesId` holds right now: the pack size, limited by what is left and the tickets. */
-  function foilPackSize(state, seriesId, count = foilRules?.reprintPackSize ?? 1) {
-    if (!foilRules || !packById.has(seriesId)) return 0;
-    const foils = ownedFoils(state);
-    const left = packIds(packById.get(seriesId)).filter((id) => !foils.has(id)).length;
-    return Math.max(0, Math.min(count, left, Math.floor((state.wallet[TICKET] ?? 0) / foilRules.reprintCost)));
-  }
-
-  /** Spend tickets on a foil pack from a completed series: up to `count` cards not yet held in foil (one ticket each),
-   *  never a repeat, seeded like a pack. Results are stored in the save, so they are never re-derived. */
-  function openFoilReprint(state, seriesId, at = null, count = foilRules?.reprintPackSize ?? 1) {
-    const blocker = foilReprintBlocker(state, seriesId);
+  /**
+   * Spend a Foil Sheet on one foil: a card from the whole catalog not yet held in foil, weighted toward the cards the
+   * career owns or has played, rolled from (profile seed, pack serial) so it is never a repeat and the same save always
+   * draws the same card. Recorded in the pack history so merges keep it.
+   */
+  function drawFoil(state, at = null) {
+    const blocker = foilDrawBlocker(state);
     if (blocker) return { state, cards: [], foils: [], error: blocker };
-    const foils = ownedFoils(state);
-    const candidates = packIds(packById.get(seriesId)).filter((id) => !foils.has(id));
-    const size = foilPackSize(state, seriesId, count);
-    const picked = packRng(state.rngSeed, state.packSerial).shuffle([...candidates]).slice(0, size);
+    const owned = ownedCards(state);
+    const pool = foilPool(state);
+    const weights = pool.map((key) => foilWeight(state, owned, key));
+    let roll = packRng(state.rngSeed, state.packSerial).next() * weights.reduce((sum, weight) => sum + weight, 0);
+    const index = Math.max(0, weights.findIndex((weight) => (roll -= weight) < 0));
+    const key = pool[index === -1 ? pool.length - 1 : index];
     const serial = state.packSerial + 1;
-    const next = { ...state, packSerial: serial, foils: [...(state.foils ?? []), ...picked], wallet: addWallet(state.wallet, TICKET, -foilRules.reprintCost * picked.length), packHistory: [...state.packHistory, { serial, series: seriesId, cards: picked, foils: picked, kind: "foil-reprint", at }] };
-    const settled = settle(next);
-    return { state: settled.state, cards: picked, foils: picked, error: null, report: settled.report };
-  }
-
-  // ---- Foil orders: pick the card (content/packs.json boosterRules.foil.order) ----------------
-  const orderRules = foilRules?.order ?? null;
-  const seriesOfCard = new Map(boosters.flatMap((pack) => packIds(pack).map((id) => [id, pack.id])));
-  /** What ordering this card's foil costs: the full price, or the stamped price once the card has reached the rung. */
-  function foilOrderCost(state, key) {
-    if (!orderRules) return null;
-    const reached = ladder && orderRules.stampedFrom ? stampsOf(state.usage?.[key], ladder).some((rung) => rung.id === orderRules.stampedFrom) : false;
-    return reached ? orderRules.stampedCost : orderRules.cost;
-  }
-  /** Why this card's foil cannot be ordered right now, or null when it can. */
-  function foilOrderBlocker(state, key) {
-    if (!foilRules || !orderRules) return "no-foils";
-    const seriesId = seriesOfCard.get(key);
-    if (!seriesId) return "not-booster";
-    if (!seriesStatus(state).find((entry) => entry.id === seriesId)?.complete) return "incomplete";
-    if (ownedFoils(state).has(key)) return "already-foil";
-    if ((state.wallet[TICKET] ?? 0) < foilOrderCost(state, key)) return "no-ticket";
-    return null;
-  }
-  /** Order one card's foil: no randomness, a fixed price in tickets, recorded like a pack so merges keep it. */
-  function orderFoil(state, key, at = null) {
-    const blocker = foilOrderBlocker(state, key);
-    if (blocker) return { state, cards: [], foils: [], error: blocker };
-    const serial = state.packSerial + 1;
-    const next = { ...state, packSerial: serial, foils: [...(state.foils ?? []), key], wallet: addWallet(state.wallet, TICKET, -foilOrderCost(state, key)), packHistory: [...state.packHistory, { serial, series: seriesOfCard.get(key), cards: [key], foils: [key], kind: "foil-order", at }] };
+    const next = { ...state, packSerial: serial, foils: [...(state.foils ?? []), key], wallet: addWallet(state.wallet, foilCurrency, -(foilDraw.cost ?? 1)), packHistory: [...state.packHistory, { serial, series: packOfCard.get(key)?.id ?? "catalog", cards: [key], foils: [key], kind: "foil-draw", at }] };
     const settled = settle(next);
     return { state: settled.state, cards: [key], foils: [key], error: null, report: settled.report };
   }
 
-  /** What a Booster Ticket does now: open a pack, print foils, wait for the next series, or file as Merit. */
+  /** What a Booster Ticket does now: open a pack, wait for the next series, or file as Merit. */
   function ticketUse(state) {
     if (nothingLeftToCollect(state)) return "merit";
-    const series = seriesStatus(state);
-    if (series.some((entry) => entry.unlocked && !entry.complete)) return "packs";
-    if (foilRules && series.some((entry) => entry.complete && !entry.gilded)) return "foils";
-    return "wait";
+    return seriesStatus(state).some((entry) => entry.unlocked && !entry.complete) ? "packs" : "wait";
   }
   /** Foils held against every booster card, and how many series are gilded. */
   function foilTally(state) {
@@ -420,7 +536,7 @@ export function createEconomy(packs, cards, stamps = null) {
 
   function applyMatchResult(state, receipt) {
     const tableRewards = tableRule(receipt.table);
-    const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: levelFor(state.merit), levelAfter: levelFor(state.merit), levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
+    const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: levelOf(state), levelAfter: levelOf(state), levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
     if (unlockEverything) return none("unlock-everything");
     if (tableRewards === "none") return none("open-dojo");
     if ((Number(receipt.rounds) || 0) < earn.eligibility.minimumCompletedRounds) return none("too-short");
@@ -492,7 +608,7 @@ export function createEconomy(packs, cards, stamps = null) {
     const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
     return {
       state: settled.state,
-      payroll: { eligible: true, reason: null, stamps: stamped.earned, lines, merit, tickets, stubs, levelBefore: levelFor(state.merit), levelAfter: levelFor(settled.state.merit), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
+      payroll: { eligible: true, reason: null, stamps: stamped.earned, lines, merit, tickets, stubs, levelBefore: levelOf(state), levelAfter: levelOf(settled.state), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
     };
   }
 
@@ -503,7 +619,7 @@ export function createEconomy(packs, cards, stamps = null) {
    */
   function applyFieldTestRun(state, { runId, floorsCleared, passed, firstPassWithFighter = false, foughtShare = 1, day = null, at = null }) {
     const rules = earn.fieldTestRun;
-    const level = levelFor(state.merit);
+    const level = levelOf(state);
     const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
     if (unlockEverything) return none("unlock-everything");
     const matchId = `field-run:${runId}`;
@@ -546,7 +662,7 @@ export function createEconomy(packs, cards, stamps = null) {
     const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
     return {
       state: settled.state,
-      payroll: { eligible: true, reason: null, stamps: [], lines, merit, tickets, stubs, levelBefore: level, levelAfter: levelFor(settled.state.merit), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
+      payroll: { eligible: true, reason: null, stamps: [], lines, merit, tickets, stubs, levelBefore: level, levelAfter: levelOf(settled.state), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
     };
   }
 
@@ -556,7 +672,7 @@ export function createEconomy(packs, cards, stamps = null) {
    * reaches.
    */
   function applyWeeklyBoss(state, { week, damage, at = null }) {
-    const level = levelFor(state.merit);
+    const level = levelOf(state);
     const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
     if (unlockEverything) return none("unlock-everything");
     const milestones = earn.weeklyBoss?.milestones ?? [];
@@ -578,7 +694,7 @@ export function createEconomy(packs, cards, stamps = null) {
     const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
     return {
       state: settled.state,
-      payroll: { eligible: true, reason: null, stamps: [], lines, merit, tickets, stubs, levelBefore: level, levelAfter: levelFor(settled.state.merit), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
+      payroll: { eligible: true, reason: null, stamps: [], lines, merit, tickets, stubs, levelBefore: level, levelAfter: levelOf(settled.state), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
     };
   }
 
@@ -587,11 +703,11 @@ export function createEconomy(packs, cards, stamps = null) {
    * `line` is the payroll line (its merit, tickets and stubs are what is paid).
    */
   function noGrant(state, reason) {
-    const level = levelFor(state.merit);
+    const level = levelOf(state);
     return { state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: level, levelAfter: level, levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } };
   }
   function grantOnce(state, { receiptId, mode, line, at = null }) {
-    const level = levelFor(state.merit);
+    const level = levelOf(state);
     if (unlockEverything) return noGrant(state, "unlock-everything");
     if (state.receipts.some((entry) => entry.matchId === receiptId)) return noGrant(state, "already-paid");
     const before = unlockedRoster(state);
@@ -605,10 +721,23 @@ export function createEconomy(packs, cards, stamps = null) {
     const fresh = (key) => [...after[key]].filter((id) => !before[key].has(id));
     return {
       state: settled.state,
-      payroll: { eligible: true, reason: null, stamps: [], lines: [line], merit: line.merit, tickets: line.tickets, stubs: line.stubs, levelBefore: level, levelAfter: levelFor(settled.state.merit), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
+      payroll: { eligible: true, reason: null, stamps: [], lines: [line], merit: line.merit, tickets: line.tickets, stubs: line.stubs, levelBefore: level, levelAfter: levelOf(settled.state), levels: settled.report.levels, stubsExchanged: settled.report.stubsExchanged, ticketsConverted: settled.report.ticketsConverted, meritFromTickets: settled.report.meritFromTickets, unlocked: { characters: fresh("characters"), bosses: fresh("bosses") } },
     };
   }
   const grantLine = (id, grant, extra = {}) => ({ id, merit: grant.merit ?? 0, tickets: grant[TICKET] ?? 0, stubs: grant[STUB] ?? 0, ...extra });
+
+  /**
+   * An event's rewards, paid once (Story Mode, the Ladder and other modes grant through their own data): `rewards` are
+   * track-style rewards ({ kind: "foil-sheet", count }, a Booster Ticket, Merit as { kind: "merit", count }). Wallet
+   * currencies are added; anything else is ignored here (the granting mode keeps its own record of it).
+   */
+  function grantRewards(state, { receiptId, mode, rewards, at = null }) {
+    if (unlockEverything) return noGrant(state, "unlock-everything");
+    if (state.receipts.some((entry) => entry.matchId === receiptId)) return noGrant(state, "already-paid");
+    const merit = rewards.filter((reward) => reward.kind === packs.levelTrack.currency).reduce((sum, reward) => sum + (reward.count ?? 0), 0);
+    const paid = grantOnce({ ...state, wallet: payRewards(state.wallet, rewards.filter((reward) => ![TICKET, STUB].includes(reward.kind))) }, { receiptId, mode, at, line: { id: "event-grant", merit, tickets: rewards.filter((reward) => reward.kind === TICKET).reduce((sum, reward) => sum + (reward.count ?? 1), 0), stubs: rewards.filter((reward) => reward.kind === STUB).reduce((sum, reward) => sum + (reward.count ?? 1), 0) } });
+    return paid;
+  }
 
   /**
    * The Job Board (packs.json earnRules.jobBoard): a contract won pays its tier's fee once per contract per day, as the
@@ -678,7 +807,10 @@ export function createEconomy(packs, cards, stamps = null) {
     }));
   }
 
-  function mergeCareers(local, imported) {
+  function mergeCareers(localState, importedState) {
+    // Both copies move to this track first, so Merit is compared on one curve.
+    const local = migrateCurve(localState);
+    const imported = migrateCurve(importedState);
     const sameProfile = local.profileId === imported.profileId;
     const currencies = new Set([...Object.keys(local.wallet), ...Object.keys(imported.wallet)]);
     const wallet = Object.fromEntries([...currencies].map((currency) => {
@@ -700,6 +832,10 @@ export function createEconomy(packs, cards, stamps = null) {
       wallet,
       merit: Math.max(local.merit, imported.merit),
       claimedLevels: [...new Set([...local.claimedLevels, ...imported.claimedLevels].map(Number))].sort((left, right) => left - right),
+      claimedQuarters: [...new Set([...(local.claimedQuarters ?? []), ...(imported.claimedQuarters ?? [])])],
+      levelFloor: Math.max(Number(local.levelFloor) || 1, Number(imported.levelFloor) || 1),
+      keptRoster: [...new Set([...(local.keptRoster ?? []), ...(imported.keptRoster ?? [])])].sort(),
+      modesUsed: [...new Set([...(local.modesUsed ?? []), ...(imported.modesUsed ?? [])])].sort(),
       bonusRewards: Math.max(local.bonusRewards, imported.bonusRewards),
       streak: { current: Math.max(local.streak.current, imported.streak.current), best: Math.max(local.streak.best, imported.streak.best), lastWinDay: [local.streak.lastWinDay, imported.streak.lastWinDay].filter(Boolean).sort().pop() ?? null },
       stats: { wins: Math.max(local.stats.wins, imported.stats.wins), losses: Math.max(local.stats.losses, imported.stats.losses), byMode: Object.fromEntries([...modes].map((mode) => [mode, maxStats(local.stats.byMode[mode], imported.stats.byMode[mode])])) },
@@ -711,8 +847,8 @@ export function createEconomy(packs, cards, stamps = null) {
 
   return {
     packs, unlockEverything, cardsPerPack, boosters, kits, everyProfile, levels,
-    stampLadder: ladder, levelFor, levelProgress, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, forgeSlotLevels, forgeSlotsOpen, unlockSource,
-    collectionComplete, foilRules, ownedFoils, foilsComplete, nothingLeftToCollect, foilReprintBlocker, foilPackSize, openFoilReprint, foilOrderCost, foilOrderBlocker, orderFoil, ticketUse, foilTally, settle, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard,
+    stampLadder: ladder, levelFor, levelOf, levelProgress, progressOf, quarterThreshold, trackPosition, earnedTrackRewards, upcomingMilestones, modeUnlockLevel, curveRevision, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, forgeSlotLevels, forgeSlotsOpen, unlockSource,
+    collectionComplete, foilRules, foilCurrency, ownedFoils, foilsComplete, nothingLeftToCollect, foilPool, foilDrawBlocker, drawFoil, ticketUse, foilTally, settle, migrateCurve, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard, grantRewards,
     manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
   };
 }

@@ -88,7 +88,7 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
 
   const record = useMemo(readPersonalRecord, []);
   const career = useCareer();
-  const level = useCareerSummary()?.level ?? 1;
+  const position = useCareerSummary()?.position ?? 1;
   return <main className="page-shell shell settings-page" aria-labelledby="settings-title">
     <header className="settings-hero paper-stack">
       <div className="settings-hero-copy"><span className="eyebrow">Personal filing</span><h1 id="settings-title">Settings</h1><p>Manage your Field Agent, appearance, play preferences, and save data.</p><span className="settings-saved" role="status"><i aria-hidden="true" />{savedNotice}</span></div>
@@ -103,13 +103,13 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
         <details className="reference-disclosure settings-avatar-picker"><summary>Choose an avatar</summary>
           <div className="settings-avatar-grid" role="radiogroup" aria-label="Choose your Paper-Fu avatar">{AVATAR_OPTIONS.map((option) => <button key={option.id} type="button" className={`settings-avatar-choice${avatar === option.id ? " is-selected" : ""}`} role="radio" aria-checked={avatar === option.id} onClick={() => onAvatarChange(option.id)}><img src={AVATAR_IMAGES[option.id]} alt="" loading="lazy" /><span><strong>{option.label}</strong><small>{option.quip}</small></span>{avatar === option.id && <b aria-hidden="true">✓</b>}</button>)}</div>
         </details>
-        <div className="settings-token-row"><WardrobeRow slot="boardToken" level={level} /><p>Your board token is the piece that hops along Story Mode's board and the Corporate Ladder. More are paid on the Clearance Level track.</p></div>
+        <div className="settings-token-row"><WardrobeRow slot="boardToken" level={position} /><p>Your board token is the piece that hops along Story Mode's board and the Corporate Ladder. More are paid on the Clearance Level track.</p></div>
       </section>
       <section className="settings-profile paper-stack" aria-labelledby="profile-title"><div><span className="eyebrow">Personal record</span><h2 id="profile-title">Your Paper-Fu profile</h2><p>Your record stays in this browser. No account. No backend. No committee minutes.</p></div><div className="settings-profile-stats settings-record">
         <button type="button" onClick={() => navigate({ page: "rules" })}><strong>{record.certifiedChapters}<small> / {RULE_CHAPTERS.length}</small></strong><span>rule chapters certified</span><i aria-hidden="true">→</i></button>
         <button type="button" onClick={() => navigate({ page: "cards", edition: "first-printing" })}><strong>{record.binderCards}</strong><span>cards in the Dojo Binder</span><i aria-hidden="true">→</i></button>
         <button type="button" onClick={() => navigate({ page: "search" })}><strong>{record.recentSearches}</strong><span>searches on file</span><i aria-hidden="true">→</i></button>
-        {career.state && career.status !== "unavailable" ? <button type="button" onClick={() => navigate({ page: "cards" })}><strong>{economy.levelFor(career.state.merit)}<small> CL · {walletOf(career.state).tickets} tickets</small></strong><span>Clearance Level · {career.state.merit.toLocaleString()} Merit</span><i aria-hidden="true">→</i></button> : <div><strong>OPEN</strong><span>Dojo: the full catalog is on loan</span></div>}
+        {career.state && career.status !== "unavailable" ? <button type="button" onClick={() => navigate({ page: "cards" })}><strong>{economy.levelOf(career.state)}<small> CL · {walletOf(career.state).tickets} tickets</small></strong><span>Clearance Level · {career.state.merit.toLocaleString()} Merit</span><i aria-hidden="true">→</i></button> : <div><strong>OPEN</strong><span>Dojo: the full catalog is on loan</span></div>}
       </div></section>
     </>}
     {tab === "look" && <>

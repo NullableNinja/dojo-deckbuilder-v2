@@ -23,6 +23,7 @@ import { libraryEditionFor } from "./edition-policy";
 import { HomeCardOfTheDay } from "./home-card-of-the-day";
 import { HomeForgeFive } from "./forge-showcase";
 import { MobileDojoHome } from "./mobile-dojo-home";
+import { LockSeal, ModeGate, packsLockedAt, useModeAccess } from "./mode-gate";
 import { facingProps } from "./card-art";
 import { RulesReader } from "./rules-reader";
 import { DetailModal } from "./detail-modal";
@@ -600,13 +601,17 @@ const THUMB_BAR_ICON_PATHS: Record<MobileNavigationIcon, string> = {
 };
 
 function ThumbBar({ route, onNavigate }: { route: SiteRoute; onNavigate: (page: ViewId) => void }) {
+  const access = useModeAccess();
   return <nav className="thumb-bar" aria-label="Quick navigation">
     {MOBILE_BOTTOM_NAVIGATION.map((item) => {
       const current = mobileNavigationCurrent(item, route);
+      const lock = access.forPage(item.page);
+      const sealed = lock && !lock.open ? `, locked: unlocks at Clearance Level ${lock.level}` : "";
       // The short word stays first in the name; the full page name says where it goes ("Run: The Corporate Ladder").
-      return <button type="button" key={item.page} className="thumb-bar-item" aria-current={current} aria-label={`${item.shortLabel}: ${item.label}`} title={item.label} onClick={() => onNavigate(item.page)}>
+      return <button type="button" key={item.page} className={`thumb-bar-item${sealed ? " is-mode-locked" : ""}`} aria-current={current} aria-label={`${item.shortLabel}: ${item.label}${sealed}`} title={item.label} onClick={() => onNavigate(item.page)}>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={THUMB_BAR_ICON_PATHS[item.mobileBottomIcon]} /></svg>
         <b>{item.shortLabel}</b>
+        {sealed && <span className="thumb-bar-seal" aria-hidden="true">Lv {lock!.level}</span>}
       </button>;
     })}
   </nav>;
@@ -642,7 +647,7 @@ export default function CompanionApp() {
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const careerSummary = useCareerSummary();
   // Worn cosmetics (card back, mat frame) follow the Clearance Level as it changes.
-  useEffect(() => { applyCosmetics(equipped(), careerSummary?.level ?? 1); }, [careerSummary?.level]);
+  useEffect(() => { applyCosmetics(equipped(), careerSummary?.position ?? 1); }, [careerSummary?.position]);
   const [globalSearch, setGlobalSearch] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const searchRestoreRef = useRef<HTMLElement | null>(null);
@@ -671,7 +676,7 @@ export default function CompanionApp() {
       if (visitStorage.getItem("dojo-deckbuilder-v2:ddb-ticket-toast")) return;
       visitStorage.setItem("dojo-deckbuilder-v2:ddb-ticket-toast", "1");
     } catch { /* storage blocked: the reminder simply shows on each visit */ }
-    pushToast({ kind: "note", eyebrow: "Dojo record", title: `${ticketsWaiting} Booster ${ticketsWaiting === 1 ? "Ticket" : "Tickets"} waiting`, message: "Open packs from your Field Agent menu or the Card Library.", duration: 5200 });
+    pushToast({ kind: "note", eyebrow: "Dojo record", title: `${ticketsWaiting} Booster ${ticketsWaiting === 1 ? "Ticket" : "Tickets"} waiting`, message: packsLockedAt() ? `Packs open with the Card Library at Clearance Level ${packsLockedAt()}: finish a match or two and they are yours.` : "Open packs from your Field Agent menu or the Card Library.", duration: 5200 });
   }, [ticketsWaiting, route.page]); // eslint-disable-line react-hooks/exhaustive-deps
   // Saves (app/save-startup.ts): say when the device copy brought a cleared save back, point once per visit to an
   // older save from before the Dec 3 update, and start cloud sync (inert unless this build has sign-in settings).
@@ -997,6 +1002,7 @@ export default function CompanionApp() {
   // A page listed on two floors (Story Mode is in Play and Story) is "here" only on the first, so the Index has one
   // aria-current="page" and one "You are here".
   const hereHub = NAVIGATION_HUBS.find((hub) => hubItems(hub).some((item) => navigationItemIsActive(item, route)))?.id;
+  const modeAccessNow = useModeAccess();
 
   return <ToastContext.Provider value={pushToast}><div className="site-frame">
     <header className={`site-header${route.page === "playtest" ? " site-header--gameplay" : ""}`}><div className="header-inner shell">
@@ -1018,8 +1024,8 @@ export default function CompanionApp() {
           <p className="dojo-directory-title" aria-hidden="true"><span>Department of Competitive Safety</span><b>Directory</b></p>
           <div className="dojo-directory-floors">{NAVIGATION_HUBS.map((hub, index) => { const items = hubItems(hub); const here = hub.id === hereHub; return <section key={hub.id} className={`dojo-floor${here ? " is-here" : ""}`} aria-labelledby={`dojo-floor-${hub.id}`}>
             <h3 id={`dojo-floor-${hub.id}`}><span aria-hidden="true">FL {index + 1}</span>{hub.label}</h3>
-            <ul>{items.map((item) => { const active = here && navigationItemIsActive(item, route); return <li key={item.page}><button type="button" className={active ? "is-active" : ""} aria-current={active ? "page" : undefined} onClick={() => goTo(item.page)}>
-              <b>{item.label}</b><i aria-hidden="true" /><small>{active ? "You are here" : item.description}</small>
+            <ul>{items.map((item) => { const active = here && navigationItemIsActive(item, route); const lock = modeAccessNow.forPage(item.page); const sealed = Boolean(lock && !lock.open); return <li key={item.page}><button type="button" className={`${active ? "is-active" : ""}${sealed ? " is-mode-locked" : ""}`} aria-current={active ? "page" : undefined} onClick={() => goTo(item.page)}>
+              <b>{item.label}<LockSeal access={lock} /></b><i aria-hidden="true" /><small>{active ? "You are here" : sealed ? `Unlocks at Clearance Level ${lock!.level}: ${item.description}` : item.description}</small>
             </button></li>; })}</ul>
           </section>; })}</div>
         </nav>
@@ -1032,7 +1038,7 @@ export default function CompanionApp() {
       {globalResults.length > 0 ? renderGlobalResults("global-results", "dojo-global-results") : <div className="search-palette-empty">{globalSearch.trim().length >= 2 ? <p>No matching filing number. Try a shorter search.</p> : <><span>Try a filing</span><div>{["Basic Jab", "Tempo", "Combo", "Belt", "Reaction"].map((hint) => <button type="button" key={hint} onClick={() => { setGlobalSearch(hint); searchInputRef.current?.focus(); }}>{hint}</button>)}</div></>}</div>}
       <footer className="search-palette-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></footer>
     </div></div>}
-    <div key={routeKey} className="view-stage">{route.page === "home" && <HomeView goTo={goTo} displayName={displayName} avatar={avatar} />}{route.page === "playtest" && <Suspense fallback={<MatLoading />}><PlaytestView goTo={goTo} /></Suspense>}{route.page === "quickstart" && <QuickStartView goTo={goTo} />}{route.page === "story" && <StoryPage art={headerBackstoryUrl} goldenRule={GOLDEN_RULE} onPlay={() => goTo("quickstart")} />}{route.page === "rules" && <RulesReader initialChapterId={route.chapterId ?? ""} initialSectionId={route.sectionId ?? ""} headerArt={headerRulesUrl} />}{route.page === "cards" && <CardLibrary cardId={route.cardId} edition={libraryEditionFor(route)} headerArt={headerCardsUrl} imageUrlFor={cardImageUrl} hasArt={hasCardArt} />}{route.page === "collection" && <CollectionPage />}{route.page === "daily" && <Suspense fallback={<MatLoading />}><DailyBoutPage /></Suspense>}{route.page === "replay" && <Suspense fallback={<MatLoading />}><ReplayPage code={route.code} /></Suspense>}{route.page === "duel" && <Suspense fallback={<MatLoading />}><FriendsPage code={route.code} /></Suspense>}{route.page === "kata" && <Suspense fallback={<MatLoading />}><KataPage edition={route.edition} /></Suspense>}{route.page === "fieldtest" && <Suspense fallback={<MatLoading />}><FieldTestPage /></Suspense>}{route.page === "forge" && <Suspense fallback={<MatLoading />}><CardForgePage code={route.code} tab={route.tab} fighterId={route.fighterId} /></Suspense>}{route.page === "personnel" && <Suspense fallback={<MatLoading />}><PersonnelPage fighterId={route.fighterId} /></Suspense>}{route.page === "campaigns" && <Suspense fallback={<MatLoading />}><StoryModePage act={route.story.act} view={route.story.view} fighter={route.story.fighter} /></Suspense>}{route.page === "cases" && <Suspense fallback={<MatLoading />}><CasesPage /></Suspense>}{route.page === "jobs" && <Suspense fallback={<MatLoading />}><JobBoardPage /></Suspense>}{route.page === "fundamentals" && <Suspense fallback={<MatLoading />}><FundamentalsPage /></Suspense>}{route.page === "review" && <Suspense fallback={<MatLoading />}><ReviewPage /></Suspense>}{route.page === "rulings" && <RulingsView initialTab={route.tab ?? "official"} initialQuery={route.query ?? ""} />}{route.page === "glossary" && <GlossaryPage initialQuery={route.term ?? ""} headerArt={headerGlossaryUrl} />}{route.page === "lab" && DesignLab && <Suspense fallback={null}><DesignLab theme={theme} onToggleTheme={toggleTheme} onToast={pushToast} /></Suspense>}{(route.page === "settings" || route.page === "save") && <SettingsPage saveCode={route.page === "save" ? route.code : undefined} openSaves={route.page === "save"} theme={theme} themeChoice={themeChoice} onThemeChoice={chooseTheme} accent={accent} displayName={displayName} avatar={avatar} presentationPreferences={presentationPreferences} onPresentationPreferencesChange={changePresentationPreferences} onAccentChange={(next) => { setAccent(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: `${next.toLocaleUpperCase()} accent filed`, message: "The whole website has received the memo.", duration: 2800 }); }} onNameChange={(next) => setDisplayName(next)} onAvatarChange={(next) => { setAvatar(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: "Avatar filed", message: "The new field agent has been cleared for the dojo.", duration: 2800 }); }} onToast={pushToast} />}{route.page === "search" && <SearchPage query={route.query ?? ""} />}</div>
+    <div key={routeKey} className="view-stage"><ModeGate route={route}>{route.page === "home" && <HomeView goTo={goTo} displayName={displayName} avatar={avatar} />}{route.page === "playtest" && <Suspense fallback={<MatLoading />}><PlaytestView goTo={goTo} /></Suspense>}{route.page === "quickstart" && <QuickStartView goTo={goTo} />}{route.page === "story" && <StoryPage art={headerBackstoryUrl} goldenRule={GOLDEN_RULE} onPlay={() => goTo("quickstart")} />}{route.page === "rules" && <RulesReader initialChapterId={route.chapterId ?? ""} initialSectionId={route.sectionId ?? ""} headerArt={headerRulesUrl} />}{route.page === "cards" && <CardLibrary cardId={route.cardId} edition={libraryEditionFor(route)} headerArt={headerCardsUrl} imageUrlFor={cardImageUrl} hasArt={hasCardArt} />}{route.page === "collection" && <CollectionPage />}{route.page === "daily" && <Suspense fallback={<MatLoading />}><DailyBoutPage /></Suspense>}{route.page === "replay" && <Suspense fallback={<MatLoading />}><ReplayPage code={route.code} /></Suspense>}{route.page === "duel" && <Suspense fallback={<MatLoading />}><FriendsPage code={route.code} /></Suspense>}{route.page === "kata" && <Suspense fallback={<MatLoading />}><KataPage edition={route.edition} /></Suspense>}{route.page === "fieldtest" && <Suspense fallback={<MatLoading />}><FieldTestPage /></Suspense>}{route.page === "forge" && <Suspense fallback={<MatLoading />}><CardForgePage code={route.code} tab={route.tab} fighterId={route.fighterId} /></Suspense>}{route.page === "personnel" && <Suspense fallback={<MatLoading />}><PersonnelPage fighterId={route.fighterId} /></Suspense>}{route.page === "campaigns" && <Suspense fallback={<MatLoading />}><StoryModePage act={route.story.act} view={route.story.view} fighter={route.story.fighter} /></Suspense>}{route.page === "cases" && <Suspense fallback={<MatLoading />}><CasesPage /></Suspense>}{route.page === "jobs" && <Suspense fallback={<MatLoading />}><JobBoardPage /></Suspense>}{route.page === "fundamentals" && <Suspense fallback={<MatLoading />}><FundamentalsPage /></Suspense>}{route.page === "review" && <Suspense fallback={<MatLoading />}><ReviewPage /></Suspense>}{route.page === "rulings" && <RulingsView initialTab={route.tab ?? "official"} initialQuery={route.query ?? ""} />}{route.page === "glossary" && <GlossaryPage initialQuery={route.term ?? ""} headerArt={headerGlossaryUrl} />}{route.page === "lab" && DesignLab && <Suspense fallback={null}><DesignLab theme={theme} onToggleTheme={toggleTheme} onToast={pushToast} /></Suspense>}{(route.page === "settings" || route.page === "save") && <SettingsPage saveCode={route.page === "save" ? route.code : undefined} openSaves={route.page === "save"} theme={theme} themeChoice={themeChoice} onThemeChoice={chooseTheme} accent={accent} displayName={displayName} avatar={avatar} presentationPreferences={presentationPreferences} onPresentationPreferencesChange={changePresentationPreferences} onAccentChange={(next) => { setAccent(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: `${next.toLocaleUpperCase()} accent filed`, message: "The whole website has received the memo.", duration: 2800 }); }} onNameChange={(next) => setDisplayName(next)} onAvatarChange={(next) => { setAvatar(next); pushToast({ kind: "stamp", eyebrow: "Personal settings", title: "Avatar filed", message: "The new field agent has been cleared for the dojo.", duration: 2800 }); }} onToast={pushToast} />}{route.page === "search" && <SearchPage query={route.query ?? ""} />}</ModeGate></div>
     <ThumbBar route={route} onNavigate={goTo} />
     <footer className="site-footer"><div className="shell footer-inner"><div className="brand footer-brand"><BrandMark /><span><b>DOJO</b><em>PAPER-FU // DECKBUILDER</em></span></div><p>Build your deck. Earn your belt. File the incident.</p><span>Filed with the Department. Probably correctly.</span></div></footer>
     {scrollProgress > .2 && <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: paperScrollBehavior() })} aria-label="Back to top"><span aria-hidden="true">↑</span><b>Top</b></button>}

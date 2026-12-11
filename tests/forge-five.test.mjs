@@ -65,18 +65,18 @@ test("a forged card with a status turns the status layer on, keeping any experim
   assert.equal("experiments" in withForgeFive("play", TABLE, THREE), false, "no status, no experiment");
 });
 
-test("slots open on the Clearance Level track: 1 at Level 1, then levels 5, 10, 15 and 20, as forge-slot rewards in the data", () => {
+test("slots open on the Clearance Level track with the Forge at Level 7, then 12, 17, 22 and 27, as forge-slot rewards in the data", () => {
   const rewards = packs.levelTrack.levels.flatMap((level) => level.rewards.filter((reward) => reward.kind === "forge-slot").map((reward) => [level.level, reward.slot]));
-  assert.deepEqual(rewards, [[1, 1], [5, 2], [10, 3], [15, 4], [20, 5]]);
-  assert.deepEqual(forgeSlots(null), { open: 1, total: 5, next: { slot: 2, level: 5 }, levels: [1, 5, 10, 15, 20] });
+  assert.deepEqual(rewards, [[7, 1], [12, 2], [17, 3], [22, 4], [27, 5]]);
+  assert.deepEqual(forgeSlots(null), { open: 1, total: 5, next: { slot: 2, level: 12 }, levels: [7, 12, 17, 22, 27] });
   const levelMerit = (level) => packs.levelTrack.levels.find((entry) => entry.level === level).meritTotal;
-  assert.equal(forgeSlots(career(levelMerit(5) - 1)).open, 1);
-  assert.equal(forgeSlots(career(levelMerit(5))).open, 2);
-  assert.equal(forgeSlots(career(levelMerit(19))).open, 4);
-  assert.equal(forgeSlots(career(levelMerit(20))).next, null);
+  assert.equal(forgeSlots(career(levelMerit(12) - 1)).open, 1);
+  assert.equal(forgeSlots(career(levelMerit(12))).open, 2);
+  assert.equal(forgeSlots(career(levelMerit(26))).open, 4);
+  assert.equal(forgeSlots(career(levelMerit(27))).next, null);
   assert.equal(slotsLine(1, forgeSlots(null)), "Forge slots 1 of 1");
-  assert.equal(nextSlotLine(forgeSlots(null)), "Slot 2 at Clearance Level 5");
-  assert.equal(nextSlotLine(forgeSlots(career(levelMerit(20)))), null);
+  assert.equal(nextSlotLine(forgeSlots(null)), "Slot 2 at Clearance Level 12");
+  assert.equal(nextSlotLine(forgeSlots(career(levelMerit(27)))), null);
 });
 
 test("only the open slots reach the Market: one slot, one card, however many are starred", () => {

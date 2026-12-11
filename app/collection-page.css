@@ -138,3 +138,14 @@
     .series-grid, .collection-earn dl { grid-template-columns: minmax(0, 1fr); }
   }
 }
+
+/* Quarter milestones under each level on the track (docs/progression.md), and a fighter still being written. */
+@layer components {
+  .level-node-quarters { display: grid; gap: 3px; margin: 6px 0 0; padding: 6px 0 0; border-top: 1px dashed var(--pf-line-strong); list-style: none; color: var(--pf-ink-soft); font-size: 12px; line-height: 1.35; }
+  .level-node-quarters li { display: flex; gap: 6px; align-items: baseline; }
+  .level-node-quarters b { flex: 0 0 auto; min-width: 34px; color: var(--pf-brass-text); font: 800 11px/1.3 var(--pf-mono); }
+  .level-node-quarters li.is-paid { color: var(--pf-ink); }
+  .level-node-quarters li.is-paid b::after { content: " ✓"; }
+  .unlock-art.is-silhouette em { color: var(--pf-ink-soft); font-size: 34px; }
+  .unlock-art.is-silhouette { filter: grayscale(1); }
+}

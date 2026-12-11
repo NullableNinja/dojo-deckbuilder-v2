@@ -33,7 +33,6 @@
   .sp-families button { flex: 0 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) { .sp-tile { transition: none; } .sp-tile:hover { transform: none; } }
-.sp-foil-toggle { min-height: 44px; justify-self: center; }
 .sp-style-pick { margin: 0 0 18px; padding: 12px 14px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); }
 .sp-style-pick-title { display: block; margin-bottom: 8px; color: var(--pf-muted); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .sp-style-pick [role="radiogroup"] { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px; }
@@ -99,7 +98,6 @@
 .sp-dossier-notes dl { display: grid; gap: 10px; margin: 0; }
 .sp-dossier-notes dt { color: var(--pf-ink-soft); font: 700 11px/1.2 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
 .sp-dossier-notes dd { margin: 3px 0 0; color: var(--pf-ink); line-height: 1.5; }
-.dossier-provenance .sp-foil-toggle { min-height: 44px; margin-top: 8px; }
 .universal-card-inspector .sp-detail-face { width: 100%; max-width: 360px; margin: 0 auto; }
 .sp-pack-meter.is-foil em { background: linear-gradient(90deg, var(--pf-brass), var(--pf-brass-soft) 50%, var(--pf-brass)); }
 .sp-packs li .sp-pack-state.is-gilded { color: var(--pf-brass-text); border-style: double; border-width: 3px; border-color: var(--pf-brass); }

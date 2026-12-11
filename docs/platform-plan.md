@@ -264,6 +264,11 @@ safe-area padding (already on), and sign-in through one module whose return addr
 
 ## 5. Mode unlocks
 
+> **Superseded (Dec 11):** the owner set a different unlock table, a longer curve, quarter milestones and Foil Sheets.
+> What was built is in `docs/progression.md`; the levels are `unlock-mode` rewards in `content/packs.json` and the
+> modes are `content/modes.json` (not `content/mode-unlocks.json`), and grandfathering is `modesUsed` on the career
+> (not a separate record). The proposal below is kept for its reasoning.
+
 ### Rules
 - Quick Duel and Story Mode are open from the very first visit. The Fundamentals (the tutorial) are open too, since
   they teach the game.

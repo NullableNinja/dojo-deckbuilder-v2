@@ -5,7 +5,7 @@
 // binder travels as text (store v3; an older bundle's v1 binder is migrated as it loads). Pictures uploaded to forged
 // cards stay on the device they were made on (IndexedDB), so a loaded binder shows their scenes instead.
 // No account and no server: cloud sync can later upload exactly this package.
-import { CAREER_KEY, careerStore, crc32, economy, parseStoredRecord } from "./career.ts";
+import { CAREER_KEY, careerLevel, careerStore, crc32, parseStoredRecord } from "./career.ts";
 import { withBinderV3 } from "./forge-binder.ts";
 import { exportableRecords, saveStorage } from "./save-store.ts";
 import { isExported, SAVE_PREFIX } from "./save-manifest.ts";
@@ -46,7 +46,7 @@ export function isBundle(value: unknown): value is ProfileBundle {
 /** What a bundle holds, in words, for the confirmation before loading it. */
 export function describeBundle(bundle: ProfileBundle) {
   const career = parseStoredRecord(bundle.keys[CAREER]);
-  return { savedAt: bundle.savedAt, items: Object.keys(bundle.keys).length, level: career ? economy.levelFor(career.merit) : null, merit: career?.merit ?? null, wins: career?.stats.wins ?? null };
+  return { savedAt: bundle.savedAt, items: Object.keys(bundle.keys).length, level: career ? careerLevel(career) : null, merit: career?.merit ?? null, wins: career?.stats.wins ?? null };
 }
 
 // ---------- Save file ----------

@@ -66,7 +66,9 @@ test("every Character and Boss Profile starts available or is unlocked exactly o
   const rewards = [...packs.levelTrack.levels.flatMap((level) => level.rewards), ...packs.packs.map((candidate) => candidate.completionReward).filter(Boolean)];
   for (const [kind, rewardKind] of [["characters", "unlock-character"], ["bosses", "unlock-boss"]]) {
     const { deck, starting } = packs.unlockables[kind];
-    const available = [...starting.map((ref) => ref.catalogId), ...rewards.filter((reward) => reward.kind === rewardKind).map((reward) => reward.catalogId)].sort();
+    // A fighter marked comingSoon reserves its ID before its card exists (the level-30 examiners): counted once it exists.
+    const exists = new Set(cards.map((card) => card.catalogId));
+    const available = [...starting.map((ref) => ref.catalogId), ...rewards.filter((reward) => reward.kind === rewardKind && (!reward.comingSoon || exists.has(reward.catalogId))).map((reward) => reward.catalogId)].sort();
     assert.deepEqual(available, cards.filter((card) => card.deck === deck).map((card) => card.catalogId).sort(), kind);
   }
 

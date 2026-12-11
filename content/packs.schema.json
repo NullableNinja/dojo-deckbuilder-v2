@@ -145,22 +145,25 @@
         "randomness": { "enum": ["seeded-per-profile"] },
         "foil": {
           "type": "object",
-          "description": "Foil printings: a booster card may arrive foil, and a completed series prints foil packs (one ticket a card) and takes foil orders for a chosen card. Tickets turn into Merit only once every booster card is also owned in foil.",
-          "required": ["chance", "reprintCost"],
+          "description": "Foil printings (owner, Dec 11): a booster card may arrive foil (a small chance), a card's Gold Seal stamp files its foil, and a Foil Sheet draws one foil from one pool: every collectible card of both printings not yet held in foil, never a repeat. Booster Tickets never buy foils.",
+          "required": ["chance", "draw"],
           "additionalProperties": false,
           "properties": {
             "chance": { "type": "number", "minimum": 0, "maximum": 1, "description": "Chance that each card in a booster arrives foil, rolled from the pack's own seed." },
-            "reprintCost": { "$ref": "#/$defs/positiveInteger", "description": "Booster Tickets for each card in a foil pack from a completed series." },
-            "reprintPackSize": { "$ref": "#/$defs/positiveInteger", "description": "Most cards in one foil pack (never a repeat; limited by the cards left and the tickets held)." },
-            "order": {
+            "draw": {
               "type": "object",
-              "description": "Order one chosen card's foil from a completed series: a fixed price, or a lower one once that card has reached a stamp rung.",
-              "required": ["cost", "stampedCost", "stampedFrom"],
+              "description": "Drawing a foil: which wallet currency pays (an earnRules currency), how many, and how strongly the draw leans toward cards the player owns or has played (a card's weight is base, plus owned if owned, plus played if played).",
+              "required": ["currency", "cost", "weights"],
               "additionalProperties": false,
               "properties": {
+                "currency": { "$ref": "#/$defs/id" },
                 "cost": { "$ref": "#/$defs/positiveInteger" },
-                "stampedCost": { "$ref": "#/$defs/positiveInteger" },
-                "stampedFrom": { "type": "string", "description": "A rung id from content/card-stamps.json." }
+                "weights": {
+                  "type": "object",
+                  "required": ["base", "owned", "played"],
+                  "additionalProperties": false,
+                  "properties": { "base": { "type": "number", "exclusiveMinimum": 0 }, "owned": { "type": "number", "minimum": 0 }, "played": { "type": "number", "minimum": 0 } }
+                }
               }
             }
           }
@@ -183,6 +186,7 @@
               "id": { "$ref": "#/$defs/id" },
               "name": { "type": "string", "minLength": 1 },
               "summary": { "type": "string" },
+              "plural": { "type": "string", "minLength": 1, "description": "The name of more than one (\"Foil Sheets\"); without it, the name plus s." },
               "exchangeRate": { "$ref": "#/$defs/positiveInteger" },
               "exchangesFor": { "$ref": "#/$defs/id" }
             }
@@ -303,8 +307,10 @@
       "required": ["kind"],
       "additionalProperties": false,
       "properties": {
-        "kind": { "enum": ["booster-ticket", "unlock-booster", "starter-kit-choice", "unlock-character", "unlock-boss", "cosmetic", "title", "unlock-edition", "forge-slot", "gold-star"] },
-        "slot": { "$ref": "#/$defs/positiveInteger", "description": "forge-slot: the Forge Five slot this Clearance Level opens (app/forge-five.ts). Slot 1 opens at Level 1; a slot past content/card-forge.json market.maxCards adds nothing." },
+        "kind": { "enum": ["booster-ticket", "unlock-booster", "starter-kit-choice", "unlock-character", "unlock-boss", "cosmetic", "title", "unlock-edition", "forge-slot", "gold-star", "foil-sheet", "unlock-mode"] },
+        "mode": { "$ref": "#/$defs/id", "description": "unlock-mode: a mode in content/modes.json that this Clearance Level opens (Level 1: open from the start)." },
+        "comingSoon": { "const": true, "description": "unlock-character: a fighter whose card is still being written. Its ID is reserved; until the card exists the reward shows a silhouette and unlocks nothing." },
+        "slot": { "$ref": "#/$defs/positiveInteger", "description": "forge-slot: the Forge Five slot this Clearance Level opens (app/forge-five.ts), in order, slot 1 with the Card Forge itself; a slot past content/card-forge.json market.maxCards adds nothing." },
         "edition": { "enum": ["first-printing", "second-printing"], "description": "unlock-edition: the printing a Clearance Level clears for play (app/edition-policy.ts enforces it once the Second Printing is playable)." },
         "count": { "$ref": "#/$defs/positiveInteger" },
         "pack": { "$ref": "#/$defs/id" },
@@ -321,6 +327,7 @@
       "properties": {
         "name": { "type": "string", "minLength": 1 },
         "currency": { "$ref": "#/$defs/id" },
+        "curveRevision": { "$ref": "#/$defs/positiveInteger", "description": "Which revision of the Merit curve and reward table this is. A career saved under an earlier one moves to it once (previousRevisions)." },
         "summary": { "type": "string" },
         "diplomas": {
           "type": "array",
@@ -347,7 +354,43 @@
             "properties": {
               "level": { "$ref": "#/$defs/positiveInteger" },
               "meritTotal": { "$ref": "#/$defs/nonNegativeInteger" },
-              "rewards": { "type": "array", "items": { "$ref": "#/$defs/reward" } }
+              "rewards": { "type": "array", "items": { "$ref": "#/$defs/reward" } },
+              "quarters": {
+                "type": "object",
+                "description": "Milestones on the way to the next level, paid once each at 25, 50 and 75 per cent of its Merit (docs/progression.md).",
+                "additionalProperties": false,
+                "properties": {
+                  "25": { "type": "array", "items": { "$ref": "#/$defs/reward" } },
+                  "50": { "type": "array", "items": { "$ref": "#/$defs/reward" } },
+                  "75": { "type": "array", "items": { "$ref": "#/$defs/reward" } }
+                }
+              }
+            }
+          }
+        },
+        "previousRevisions": {
+          "type": "array",
+          "description": "Earlier tracks, so a career saved under one moves to this track at the same level and share of the way to the next, keeping every fighter and Boss it had (engine/collection.mjs migrateCurve).",
+          "items": {
+            "type": "object",
+            "required": ["revision", "meritTotals"],
+            "additionalProperties": false,
+            "properties": {
+              "revision": { "$ref": "#/$defs/positiveInteger" },
+              "note": { "type": "string" },
+              "meritTotals": { "type": "array", "items": { "$ref": "#/$defs/nonNegativeInteger" } },
+              "afterFinalMeritPerReward": { "$ref": "#/$defs/positiveInteger" },
+              "startingCharacters": { "type": "array", "items": { "$ref": "#/$defs/catalogId" } },
+              "characterLevels": { "type": "object", "additionalProperties": { "$ref": "#/$defs/positiveInteger" } },
+              "bossLevels": { "type": "object", "additionalProperties": { "$ref": "#/$defs/positiveInteger" } },
+              "backPay": { "type": "array", "description": "Reward kinds this track added: paid once for the levels a moved career already held.", "items": { "$ref": "#/$defs/id" } },
+              "foilOrderConversion": {
+                "type": "object",
+                "description": "Foil-order progress under the old rules (a card stamped to the cheap order price, in a completed series, not yet foil) becomes Foil Sheets: one per cardsPerSheet such cards, rounded up.",
+                "required": ["stampedFrom", "cardsPerSheet"],
+                "additionalProperties": false,
+                "properties": { "stampedFrom": { "type": "string" }, "cardsPerSheet": { "$ref": "#/$defs/positiveInteger" } }
+              }
             }
           }
         },

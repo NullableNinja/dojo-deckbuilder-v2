@@ -4,12 +4,13 @@
 // career store (app/career.ts) and the level track in content/packs.json.
 import { preferLibraryPacks } from "./library-tabs";
 import { useMemo, type ReactNode } from "react";
-import { economy } from "./career";
+import { careerStore, currencyName, economy } from "./career";
 import { summarizeCareer, type CareerSummary } from "./career-summary";
 import { useCareer } from "./use-career";
 import "./career-ui.css";
 import { plural, rewardLabel, ticketActionLabel } from "./career-labels";
-import { careerStore } from "./career";
+import { LevelMeter, milestoneLine } from "./level-meter";
+import { packsLockedAt } from "./mode-gate";
 
 export function useCareerSummary(): CareerSummary | null {
   const snapshot = useCareer();
@@ -43,23 +44,27 @@ export function holdingsText(summary: CareerSummary) {
 /** The career card inside the Field Agent menu: level, Merit, what is next, tickets, and the way to the Collection. */
 export function CareerPanel({ summary, onGo }: { summary: CareerSummary; onGo: (page: "collection" | "cards") => void }) {
   const next = summary.nextLevel;
+  const state = careerStore.get().state;
   return <section className="user-menu-career" aria-label="Clearance Level">
     <div className="user-menu-career-head"><b>Clearance Level {summary.level}</b><span>{summary.diploma}</span></div>
-    <div className="career-bar" role="progressbar" aria-label="Merit toward the next level" aria-valuemin={0} aria-valuemax={summary.progress.span || 1} aria-valuenow={summary.progress.into}><i style={{ width: `${Math.round(summary.fraction * 100)}%` }} /></div>
-    <p>{meritText(summary)}{next && <> · Level {next.level} pays {next.rewards.map((reward) => rewardLabel(reward)).slice(0, 2).join(", ")}{next.rewards.length > 2 ? "…" : ""}</>}</p>
-    <p className="user-menu-career-wallet"><b>{summary.tickets}</b> Booster {summary.tickets === 1 ? "Ticket" : "Tickets"} · {summary.stubs}/{summary.stubRate} stubs · {summary.owned}/{summary.total} cards</p>
+    {state ? <LevelMeter state={state} compact /> : <p>{meritText(summary)}{next && <> · Level {next.level} pays {next.rewards.map((reward) => rewardLabel(reward)).slice(0, 2).join(", ")}{next.rewards.length > 2 ? "…" : ""}</>}</p>}
+    <p className="user-menu-career-wallet"><b>{summary.tickets}</b> Booster {summary.tickets === 1 ? "Ticket" : "Tickets"} · {summary.stubs}/{summary.stubRate} stubs · {summary.sheets} {currencyName("foil-sheet", summary.sheets)} · {summary.owned}/{summary.total} cards</p>
     <div className="user-menu-career-actions">
       <button type="button" onClick={() => onGo("collection")}>Collection <span aria-hidden="true">→</span></button>
-      {summary.tickets > 0 && <button type="button" className="is-ticket" onClick={() => { preferLibraryPacks(); onGo("cards"); }}>{ticketActionLabel(careerStore.get().state, summary.tickets)} <span aria-hidden="true">→</span></button>}
+      {summary.tickets > 0 && packsLockedAt() === null && <button type="button" className="is-ticket" onClick={() => { preferLibraryPacks(); onGo("cards"); }}>{ticketActionLabel(careerStore.get().state, summary.tickets)} <span aria-hidden="true">→</span></button>}
     </div>
   </section>;
 }
 
 /** Home: the career as a call to action: where you stand, the next three levels, tickets ready to open. */
 export function CareerBand({ summary, onGo }: { summary: CareerSummary; onGo: (page: "collection" | "cards" | "playtest") => void }) {
-  const upcoming = economy.levels.filter((entry) => entry.level > summary.level).slice(0, 3);
+  const state = careerStore.get().state;
+  const upcoming = state ? economy.upcomingMilestones(state, 3) : [];
+  // A player below the Card Library's level keeps their tickets for later: no button that leads to a locked page.
+  const packsAt = packsLockedAt();
+  const canOpen = summary.tickets > 0 && packsAt === null;
   const headline = summary.tickets > 0
-    ? `${summary.tickets} Booster ${summary.tickets === 1 ? "Ticket is" : "Tickets are"} waiting to be opened.`
+    ? `${summary.tickets} Booster ${summary.tickets === 1 ? "Ticket is" : "Tickets are"} ${packsAt ? `saved: packs open at Clearance Level ${packsAt}.` : "waiting to be opened."}`
     : summary.level === 1 && summary.merit === 0 ? "Win or finish a match to start your record." : `${summary.nextLevel ? summary.progress.next! - summary.merit : 0} Merit to Level ${summary.nextLevel?.level ?? summary.level}.`;
   return <section className="shell home-block career-band" aria-labelledby="career-band-title">
     <header className="home-block-head"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="career-band-title">Your dojo record.</h2><p>{headline}</p></div></header>
@@ -67,14 +72,14 @@ export function CareerBand({ summary, onGo }: { summary: CareerSummary; onGo: (p
       <CareerRing fraction={summary.fraction} size={104} stroke={8} className="career-band-ring"><b>{summary.level}</b><small>Level</small></CareerRing>
       <div className="career-band-main">
         <b className="career-band-title">Clearance Level {summary.level} · {summary.diploma}</b>
-        <div className="career-bar" role="progressbar" aria-label="Merit toward the next level" aria-valuemin={0} aria-valuemax={summary.progress.span || 1} aria-valuenow={summary.progress.into}><i style={{ width: `${Math.round(summary.fraction * 100)}%` }} /></div>
-        <span className="career-band-merit">{meritText(summary)} · {summary.stubs}/{summary.stubRate} stubs · {summary.owned}/{summary.total} cards collected</span>
-        <ul className="career-band-next" aria-label="Coming up">{upcoming.map((entry) => <li key={entry.level}><b>Lv {entry.level}</b><span>{entry.rewards.slice(0, 3).map((reward) => rewardLabel(reward)).join(" · ")}</span></li>)}</ul>
+        {state && <LevelMeter state={state} compact />}
+        <span className="career-band-merit">{summary.stubs}/{summary.stubRate} stubs · {summary.sheets} {currencyName("foil-sheet", summary.sheets)} · {summary.owned}/{summary.total} cards collected</span>
+        <ul className="career-band-next" aria-label="Coming up">{upcoming.map((entry) => <li key={entry.key}><b>{entry.quarter === null ? `Lv ${entry.level}` : `${entry.quarter}%`}</b><span>{milestoneLine(entry).replace(/^[^:]*: /, "")}</span></li>)}</ul>
       </div>
       <div className="career-band-actions">
-        {summary.tickets > 0 && <button type="button" className="button primary" onClick={() => { preferLibraryPacks(); onGo("cards"); }}>{ticketActionLabel(careerStore.get().state, summary.tickets)} →</button>}
-        <button type="button" className={`button ${summary.tickets > 0 ? "ghost" : "primary"}`} onClick={() => onGo("collection")}>See the Collection →</button>
-        {summary.tickets === 0 && <button type="button" className="button ghost" onClick={() => onGo("playtest")}>Earn Merit: play</button>}
+        {canOpen && <button type="button" className="button primary" onClick={() => { preferLibraryPacks(); onGo("cards"); }}>{ticketActionLabel(careerStore.get().state, summary.tickets)} →</button>}
+        <button type="button" className={`button ${canOpen ? "ghost" : "primary"}`} onClick={() => onGo(packsAt ? "playtest" : "collection")}>{packsAt ? "Earn Merit: play" : "See the Collection"} →</button>
+        {!canOpen && !packsAt && <button type="button" className="button ghost" onClick={() => onGo("playtest")}>Earn Merit: play</button>}
       </div>
     </div>
   </section>;
@@ -94,7 +99,7 @@ export function SetupPayroll({ mode, difficulty }: { mode: string; difficulty: s
   const lossMerit = whole((loss.merit ?? 0) * multiplier);
   if (summary.openDojo) return <div className="setup-payroll is-off"><b>Open Dojo is on</b><p>The full catalog is on loan, so this match pays nothing. Switch back to My Collection in the Collection to earn Merit.</p></div>;
   const afterWin = summary.merit + winMerit;
-  const winLevel = economy.levelFor(afterWin);
+  const winLevel = Math.max(summary.level, economy.levelFor(afterWin));
   return <div className="setup-payroll">
     <div className="setup-payroll-head"><b>Payroll for this match</b><span>Clearance Level {summary.level}</span></div>
     <ul>

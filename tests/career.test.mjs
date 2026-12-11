@@ -114,12 +114,9 @@ test("a booster needs a ticket and an unlocked, unfinished series", () => {
   assert.equal(economy.openBooster(promoted, lockedBooster.id).error, null);
 });
 
-test("once the whole collection is owned, in foil too, tickets turn into Merit", () => {
+test("once every booster card is owned, tickets turn into Merit (foils come from Foil Sheets, never tickets)", () => {
   const boosterIds = packs.packs.filter((pack) => pack.kind === "booster").flatMap((pack) => pack.cards.map((card) => card.catalogId));
-  const plainOnly = economy.settle({ ...fresh(), opened: boosterIds, wallet: { [TICKET]: 2, [STUB]: 0 } });
-  assert.equal(plainOnly.state.wallet[TICKET], 2, "tickets still buy foil reprints");
-  const complete = { ...fresh(), opened: boosterIds, foils: boosterIds, wallet: { [TICKET]: 2, [STUB]: 0 } };
-  const settled = economy.settle(complete);
+  const settled = economy.settle({ ...fresh(), opened: boosterIds, wallet: { [TICKET]: 2, [STUB]: 0 } });
   assert.equal(settled.state.wallet[TICKET], 0);
   assert.ok(settled.report.ticketsConverted >= 2);
   assert.equal(settled.report.meritFromTickets, settled.report.ticketsConverted * packs.boosterRules.completedCollection.ticketConvertsToMerit);
@@ -189,13 +186,15 @@ test("rewards by table and mode: Clash losers, Boss Blitz stages, Open Dojo, sho
 
 test("Merit raises the Clearance Level once per level, paying its tickets and unlocks exactly once", () => {
   const state = { ...fresh(), merit: level(2).meritTotal - 1 };
+  const quarterTickets = (n) => Object.values(level(n).quarters ?? {}).flat().filter((reward) => reward.kind === TICKET).reduce((sum, reward) => sum + (reward.count ?? 1), 0);
   const paid = economy.applyMatchResult(state, receipt({ result: "loss" }));
   assert.equal(paid.payroll.levelBefore, 1);
   assert.equal(paid.payroll.levelAfter, 2);
-  assert.deepEqual(paid.payroll.levels.map((entry) => entry.level), [2]);
+  assert.deepEqual(paid.payroll.levels.filter((entry) => !entry.quarter).map((entry) => entry.level), [2]);
+  assert.deepEqual(paid.payroll.levels.filter((entry) => entry.quarter).map((entry) => `${entry.level}:${entry.quarter}`), ["1:25", "1:50", "1:75"], "the quarters on the way pay too, in order");
   const unlock = level(2).rewards.find((reward) => reward.kind === "unlock-character");
   assert.deepEqual(paid.payroll.unlocked.characters, [unlock.catalogId]);
-  assert.equal(paid.state.wallet[TICKET], ticketsAt(1) + ticketsAt(2));
+  assert.equal(paid.state.wallet[TICKET], ticketsAt(1) + quarterTickets(1) + ticketsAt(2));
   assert.deepEqual(economy.settle(paid.state).state.wallet, paid.state.wallet, "settling again pays nothing new");
   const progress = economy.levelProgress(paid.state.merit);
   assert.equal(progress.level, 2);
@@ -453,68 +452,14 @@ test("booster cards can arrive foil, from the pack's own seed, without changing 
   assert.ok(foils <= cards);
 });
 
-test("a completed series can be reprinted in foil, one new foil per ticket, until every card is foil", () => {
-  const booster = packs.packs.find((pack) => pack.kind === "booster");
-  const ids = booster.cards.map((card) => card.catalogId);
-  assert.equal(economy.foilReprintBlocker(withTickets(fresh(), 1), booster.id), "incomplete");
-  let state = { ...withTickets(fresh(), ids.length + 1), opened: ids };
-  const seen = new Set();
-  for (const _ of ids) {
-    const reprint = economy.openFoilReprint(state, booster.id, null, 1);
-    assert.equal(reprint.error, null);
-    assert.equal(seen.has(reprint.cards[0]), false, "never a foil you already hold");
-    seen.add(reprint.cards[0]); state = reprint.state;
-  }
-  assert.equal(economy.foilReprintBlocker(state, booster.id), "all-foil");
-  assert.equal(economy.foilReprintBlocker({ ...state, foils: [] , wallet: { [TICKET]: 0, [STUB]: 0 } }, booster.id), "no-ticket");
-});
-
-test("a foil pack prints up to five new foils from a finished series, one ticket each, seeded and never a repeat", () => {
-  const booster = packs.packs.find((pack) => pack.kind === "booster");
-  const ids = booster.cards.map((card) => card.catalogId);
-  const size = packs.boosterRules.foil.reprintPackSize;
-  const start = { ...withTickets(fresh(), 3), opened: ids };
-  assert.equal(economy.foilPackSize(start, booster.id), Math.min(size, 3), "limited by the tickets held");
-  const pack = economy.openFoilReprint(start, booster.id);
-  assert.equal(pack.cards.length, 3);
-  assert.equal(new Set(pack.cards).size, 3);
-  assert.equal(pack.state.wallet[TICKET], 0, "one ticket a card");
-  assert.deepEqual(economy.openFoilReprint(start, booster.id).cards, pack.cards, "same seed and serial, same foils");
-  let state = { ...withTickets(fresh(), ids.length * 2), opened: ids };
-  while (!economy.foilReprintBlocker(state, booster.id)) state = economy.openFoilReprint(state, booster.id).state;
-  assert.equal(economy.foilReprintBlocker(state, booster.id), "all-foil");
-  assert.equal(new Set(state.foils).size, state.foils.length, "never a repeat");
-  assert.equal(economy.seriesStatus(state).find((series) => series.id === booster.id).gilded, true, "a series held entirely in foil is gilded");
-});
-
-test("a foil order picks the card: full price, or the stamped price once the card has been used in a match that pays", () => {
-  const booster = packs.packs.find((pack) => pack.kind === "booster");
-  const ids = booster.cards.map((card) => card.catalogId);
-  const { cost, stampedCost } = packs.boosterRules.foil.order;
-  const key = ids[0];
-  assert.equal(economy.foilOrderBlocker(withTickets(fresh(), 9), key), "incomplete", "only from a finished series");
-  assert.equal(economy.foilOrderBlocker(withTickets(fresh(), 9), "NOT-A-CARD"), "not-booster");
-  const finished = { ...withTickets(fresh(), cost), opened: ids };
-  assert.equal(economy.foilOrderCost(finished, key), cost);
-  const ordered = economy.orderFoil(finished, key, "2026-12-06T10:00:00Z");
-  assert.equal(ordered.error, null);
-  assert.deepEqual(ordered.foils, [key]);
-  assert.equal(ordered.state.wallet[TICKET], 0);
-  assert.equal(ordered.state.packHistory.at(-1).kind, "foil-order");
-  assert.equal(economy.foilOrderBlocker(ordered.state, key), "already-foil");
-  const stamped = createEconomy(packs, cards, readJson("../content/card-stamps.json"));
-  const used = { ...finished, usage: { [key]: { plays: 1, wins: 0 } } };
-  assert.equal(stamped.foilOrderCost(used, key), stampedCost, "cheaper once used");
-  assert.equal(economy.foilOrderBlocker({ ...finished, wallet: { [TICKET]: cost - 1, [STUB]: 0 } }, key), "no-ticket");
-});
-
-test("ticket use: packs while a series is open, foils once they are finished, Merit only when every card is foil", () => {
+test("ticket use: packs while a series is open, wait once they are all finished, Merit when every card is owned", () => {
   assert.equal(economy.ticketUse(fresh()), "packs");
   const boosterIds = packs.packs.filter((pack) => pack.kind === "booster").flatMap((pack) => pack.cards.map((card) => card.catalogId));
-  const allOwned = { ...fresh(), merit: 10 ** 7, opened: boosterIds };
-  assert.equal(economy.ticketUse(allOwned), "foils");
-  assert.equal(economy.ticketUse({ ...allOwned, foils: boosterIds }), "merit");
-  const tally = economy.foilTally({ ...allOwned, foils: boosterIds });
+  const firstSeries = economy.seriesStatus(fresh()).filter((entry) => entry.unlocked).map((entry) => entry.id);
+  const openIds = packs.packs.filter((pack) => firstSeries.includes(pack.id)).flatMap((pack) => pack.cards.map((card) => card.catalogId));
+  assert.equal(economy.ticketUse({ ...fresh(), opened: openIds }), "wait");
+  assert.equal(economy.ticketUse({ ...fresh(), opened: boosterIds }), "merit");
+  const tally = economy.foilTally({ ...fresh(), opened: boosterIds, foils: boosterIds });
   assert.equal(tally.held, tally.total);
   assert.equal(tally.gilded, tally.series);
 });

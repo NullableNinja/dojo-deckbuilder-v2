@@ -27,12 +27,14 @@ export function seriesForPrinting(series: SeriesStatus[], edition: Edition) {
   return series.filter((entry) => (BOOSTERS.get(entry.id)?.edition ?? "first-printing") === edition);
 }
 
-const cardPrinting = (key: string): Edition => key.startsWith(SECOND_PREFIX) ? "second-printing" : "first-printing";
-const cardId = (key: string) => key.startsWith(SECOND_PREFIX) ? key.slice(SECOND_PREFIX.length) : key;
-const cardName = (key: string) => (SECOND_CARDS.get(key) ?? FIRST_CARDS.get(key))?.name ?? key;
-const imageFor = (key: string) => artistUrl({ catalogId: cardId(key), edition: cardPrinting(key), name: cardName(key), image: FIRST_CARDS.get(key)?.image }) ?? placeholderArt;
+/** A collection key's printing, catalog ID, name and picture ("SP:" + catalog ID is the Second Printing). */
+export const cardPrinting = (key: string): Edition => key.startsWith(SECOND_PREFIX) ? "second-printing" : "first-printing";
+export const cardId = (key: string) => key.startsWith(SECOND_PREFIX) ? key.slice(SECOND_PREFIX.length) : key;
+export const cardName = (key: string) => (SECOND_CARDS.get(key) ?? FIRST_CARDS.get(key))?.name ?? key;
+export const imageFor = (key: string) => artistUrl({ catalogId: cardId(key), edition: cardPrinting(key), name: cardName(key), image: FIRST_CARDS.get(key)?.image }) ?? placeholderArt;
 
-function useCollectionFaces(edition: Edition) {
+/** The Second Printing's digital card faces, loaded on first need (the First Printing shows its illustration). */
+export function useCollectionFaces(edition: Edition) {
   const [faces, setFaces] = useState<Map<string, FaceCard>>();
   useEffect(() => {
     if (edition !== "second-printing" || faces) return;

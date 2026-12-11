@@ -4,6 +4,9 @@
 import { preferLibraryPacks } from "./library-tabs";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { LevelUpCeremony } from "./level-up-ceremony";
+import { quarterWhere } from "./level-meter";
+import { packsLockedAt } from "./mode-gate";
 import { UnlockReveal, type Unlock } from "./unlock-reveal";
 import { careerStore, economy, walletOf, type Payroll, type PayrollLine } from "./career";
 import { isTestBench, recordSessionResult } from "./career-match";
@@ -189,6 +192,12 @@ function FiledSlip({ payroll, motion, startDelay }: { payroll: Payroll; motion?:
   // New fighters and Bosses are unmasked on their own stage once the slip has filed.
   const unlocks = useMemo<Unlock[]>(() => [...payroll.unlocked.characters.map((catalogId) => ({ catalogId, kind: "fighter" as const })), ...payroll.unlocked.bosses.map((catalogId) => ({ catalogId, kind: "boss" as const }))], [payroll]);
   const [revealDone, setRevealDone] = useState(false);
+  const [ceremonyDone, setCeremonyDone] = useState(false);
+  // Quarter milestones (25, 50, 75% of the way to a level) are listed on the slip; level-ups get their own ceremony.
+  const quarters = payroll.levels.filter((entry) => entry.quarter);
+  const levelUps = payroll.levels.filter((entry) => !entry.quarter);
+  const levelRewards = levelUps.flatMap((entry) => entry.rewards);
+  const marks = state && shown.meter.level === payroll.levelAfter ? economy.progressOf(state).quarters : [];
 
   return <section className={`payroll-slip${still ? " is-still" : ""}${levelled ? " has-level-up" : ""}${finished ? " is-filed" : " is-filing"}${shown.levelUpShown && !finished ? " is-flash" : ""}`} aria-labelledby="payroll-title" onClick={finished ? undefined : skipNow}>
     <span className={`payroll-stamp${shown.stamped ? " is-stamped" : ""}`} aria-hidden="true">{levelled ? "Promoted" : "Paid"}</span>
@@ -201,7 +210,11 @@ function FiledSlip({ payroll, motion, startDelay }: { payroll: Payroll; motion?:
     </dl>
     {levelled && <div className={`payroll-level-up${shown.levelUpShown ? (finished ? " is-filed" : " is-burst") : " is-pending"}`} role="status">
       <b>Clearance Level {payroll.levelAfter}</b>
-      <ul>{payroll.levels.flatMap((entry) => entry.rewards.map((reward, index) => <li key={`${entry.level}-${entry.bonus ?? 0}-${index}`} style={{ "--reward-index": index } as React.CSSProperties}>{rewardLabel(reward)}</li>))}</ul>
+      <ul>{levelUps.flatMap((entry) => entry.rewards.map((reward, index) => <li key={`${entry.level}-${entry.bonus ?? 0}-${index}`} style={{ "--reward-index": index } as React.CSSProperties}>{rewardLabel(reward)}</li>))}</ul>
+    </div>}
+    {quarters.length > 0 && <div className="payroll-milestones" role="status">
+      <b>Milestones</b>
+      <ul>{quarters.map((entry) => <li key={`${entry.level}-${entry.quarter}`}><span>{quarterWhere(entry.level, entry.quarter!)}</span><em>{entry.rewards.map(rewardLabel).join(", ")}</em></li>)}</ul>
     </div>}
     {(payroll.stamps?.length ?? 0) > 0 && <div className="payroll-stamps" role="status">
       <b>Card stamps</b>
@@ -215,12 +228,13 @@ function FiledSlip({ payroll, motion, startDelay }: { payroll: Payroll; motion?:
         <small aria-hidden="true">{held}/{rate} stubs</small>
       </span>
       <span className="payroll-level">Clearance Level {shown.meter.level}{meterNext !== null && <> · {meterMerit.toLocaleString()} / {meterNext.toLocaleString()} Merit</>}</span>
-      <span className="payroll-meter" aria-hidden="true"><i className={shown.meter.reset ? "is-reset" : ""} style={{ width: `${shown.meter.pct}%` }} /></span>
+      <span className="payroll-meter" aria-hidden="true"><i className={shown.meter.reset ? "is-reset" : ""} style={{ width: `${shown.meter.pct}%` }} />{marks.map((mark) => <span key={mark.quarter} className={`payroll-meter-mark${mark.claimed ? " is-paid" : ""}`} style={{ left: `${mark.quarter}%` }} />)}</span>
     </div>
     {!finished && <button type="button" className="button ghost payroll-skip" onClick={(event) => { event.stopPropagation(); skipNow(); }}>Skip</button>}
-    {finished && unlocks.length > 0 && !revealDone && <UnlockReveal unlocks={unlocks} level={payroll.levelAfter} motion={motion} onDone={() => { setRevealDone(true); headingRef.current?.focus(); }} />}
+    {finished && levelled && !ceremonyDone && <LevelUpCeremony level={payroll.levelAfter} rewards={levelRewards} motion={motion} onDone={() => { setCeremonyDone(true); if (!unlocks.length) headingRef.current?.focus(); }} />}
+    {finished && (ceremonyDone || !levelled) && unlocks.length > 0 && !revealDone && <UnlockReveal unlocks={unlocks} level={payroll.levelAfter} motion={motion} onDone={() => { setRevealDone(true); headingRef.current?.focus(); }} />}
     {finished && <div className="payroll-links">
-      {wallet.tickets > 0 && <button type="button" className="button ghost payroll-open" onClick={() => { preferLibraryPacks(); navigate({ page: "cards" }); }}>{ticketActionLabel(state, wallet.tickets)} in the Card Library <span aria-hidden="true">→</span></button>}
+      {wallet.tickets > 0 && packsLockedAt() === null && <button type="button" className="button ghost payroll-open" onClick={() => { preferLibraryPacks(); navigate({ page: "cards" }); }}>{ticketActionLabel(state, wallet.tickets)} in the Card Library <span aria-hidden="true">→</span></button>}
       <button type="button" className="button ghost payroll-open" onClick={() => navigate({ page: "collection" })}>See your Collection <span aria-hidden="true">→</span></button>
     </div>}
   </section>;
@@ -239,8 +253,9 @@ export function PayrollDialog({ open, onClose, delay, children }: { open: boolea
   useLayoutEffect(() => { if (ready && open && bodyRef.current && !bodyRef.current.querySelector(".payroll-slip")) onClose(); });
   useEffect(() => {
     if (!ready || !open) return;
-    closeRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape" && !document.querySelector(".unlock-reveal")) { event.preventDefault(); onClose(); } };
+    // A celebration already on screen (a level-up, a fighter unmasked) keeps the focus it took.
+    if (!document.querySelector(".unlock-reveal, .level-up")) closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape" && !document.querySelector(".unlock-reveal, .level-up")) { event.preventDefault(); onClose(); } };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [ready, open]); // eslint-disable-line react-hooks/exhaustive-deps

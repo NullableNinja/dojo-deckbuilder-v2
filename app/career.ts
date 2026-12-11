@@ -16,13 +16,16 @@ import secondPrintingCollectible from "../content/editions/second-printing/colle
 import cardStamps from "../content/card-stamps.json" with { type: "json" };
 import { CAREER_SCHEMA, createEconomy } from "../engine/collection.mjs";
 import { saveStorage } from "./save-store.ts";
+import { SAVE_PREFIX } from "./save-manifest.ts";
+import { modesEvidenced } from "./mode-unlocks.ts";
 
 export const CAREER_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1";
 export const CAREER_BACKUP_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-backup";
 const CODE_PREFIX = "PFC1";
 
 export type Wallet = Record<string, number>;
-export type PackRecord = { serial: number; series: string; cards: string[]; foils?: string[]; kind?: "foil-reprint" | "foil-order"; at: string | null };
+/** `kind`: a foil drawn with a Foil Sheet ("foil-draw"); the retired foil packs and orders ("foil-reprint", "foil-order") stay in old histories. */
+export type PackRecord = { serial: number; series: string; cards: string[]; foils?: string[]; kind?: "foil-draw" | "foil-reprint" | "foil-order"; at: string | null };
 export type CareerState = {
   schema: number;
   profileId: string;
@@ -40,6 +43,16 @@ export type CareerState = {
   wallet: Wallet;
   merit: number;
   claimedLevels: number[];
+  /** Quarter milestones paid, as "<level>:<25|50|75>" (content/packs.json levelTrack quarters). */
+  claimedQuarters?: string[];
+  /** The track revision this career's Merit is on (levelTrack.curveRevision); an older one moves once (engine migrateCurve). */
+  curveRevision?: number;
+  /** The highest Clearance Level held: the level never drops below it (no demotion). */
+  levelFloor?: number;
+  /** Fighters and Bosses kept from an earlier track (a retuned table never takes one away). */
+  keptRoster?: string[];
+  /** Modes this career has played: they stay open whatever the table says (content/modes.json, app/mode-unlocks.ts). */
+  modesUsed?: string[];
   bonusRewards: number;
   streak: { current: number; best: number; lastWinDay: string | null };
   stats: { wins: number; losses: number; byMode: Record<string, { wins: number; losses: number }> };
@@ -49,7 +62,10 @@ export type CareerState = {
   /** Merit paid today by tables with a daily cap (packs.json earnRules.tables dailyMeritCap), by table id. */
   capped?: Record<string, { day: string | null; merit: number }>;
 };
-export type Reward = { kind: string; count?: number; pack?: string; catalogId?: string; name?: string; id?: string; choiceGroup?: string; edition?: string; slot?: number };
+export type Reward = { kind: string; count?: number; pack?: string; catalogId?: string; name?: string; id?: string; choiceGroup?: string; edition?: string; slot?: number; mode?: string; comingSoon?: boolean };
+/** A track milestone: a level-up (`quarter` null) or a quarter of the way to the next level. */
+export type Milestone = { key: string; level: number; quarter: number | null; merit: number; rewards: Reward[] };
+export type QuarterMark = { quarter: number; merit: number; claimed: boolean; rewards: Reward[] };
 /** `turns`, `autoTurns` and `rate`: the "auto-share" line, how much of the match Auto played and the Merit rate it set. */
 export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null; turns?: number; autoTurns?: number; rate?: number };
 export type StampEarned = { key: string; stamp: string; unlocks: string };
@@ -62,7 +78,7 @@ export type Payroll = {
   lines: PayrollLine[];
   merit: number; tickets: number; stubs: number;
   levelBefore: number; levelAfter: number;
-  levels: { level: number; bonus?: number; rewards: Reward[] }[];
+  levels: { level: number; bonus?: number; quarter?: number; rewards: Reward[] }[];
   stubsExchanged: number; ticketsConverted: number; meritFromTickets: number;
   unlocked: { characters: string[]; bosses: string[] };
 };
@@ -76,6 +92,7 @@ export type UnlockSourceInfo =
   | { kind: "booster"; series: string; seriesName: string; level: number | null }
   | { kind: "every-profile" | "starter-kit"; pack: string; packName: string };
 export type LevelProgress = { level: number; maxed: boolean; floor: number; next: number | null; into: number; span: number };
+export type CareerProgress = LevelProgress & { quarters: QuarterMark[] };
 type Manifest = { cards: string[]; bosses: string[] };
 type Diploma = { id: string; name: string; belt: string; fromLevel: number };
 type PackDefinition = { id: string; kind: string; name: string; tagline: string; grant?: string; themeBuildPaths: string[]; cards: { catalogId: string; name: string }[]; completionReward?: Reward; edition?: string; mirrorOf?: string };
@@ -89,9 +106,19 @@ export type Economy = {
   boosters: PackDefinition[];
   kits: PackDefinition[];
   everyProfile: PackDefinition[];
-  levels: { level: number; meritTotal: number; rewards: Reward[] }[];
+  levels: { level: number; meritTotal: number; rewards: Reward[]; quarters?: Partial<Record<"25" | "50" | "75", Reward[]>> }[];
   levelFor(merit: number): number;
+  /** A career's level: what its Merit reaches, never below its floor (nobody is demoted). */
+  levelOf(state: CareerState | null): number;
   levelProgress(merit: number): LevelProgress;
+  progressOf(state: CareerState | null): CareerProgress;
+  quarterThreshold(level: number, quarter: number): number | null;
+  /** Level plus the claimed quarters of it (7.75), for collectibles placed on a quarter. */
+  trackPosition(state: CareerState | null): number;
+  earnedTrackRewards(state: CareerState | null): (Reward & { level: number; quarter: number | null })[];
+  upcomingMilestones(state: CareerState | null, count?: number): Milestone[];
+  modeUnlockLevel(mode: string): number | null;
+  curveRevision: number;
   diplomaFor(level: number): Diploma;
   pendingKitChoices(state: CareerState): number;
   ownedCards(state: CareerState): Set<string>;
@@ -109,24 +136,25 @@ export type Economy = {
   chooseStarterKit(state: CareerState, kitId: string): CareerState;
   boosterBlocker(state: CareerState, seriesId: string): "unknown-series" | "locked" | "complete" | "no-ticket" | null;
   openBooster(state: CareerState, seriesId: string, at?: string | null): { state: CareerState; cards: string[]; foils: string[]; error: string | null };
-  foilRules: { chance: number; reprintCost: number; reprintPackSize?: number; order?: { cost: number; stampedCost: number; stampedFrom: string } } | null;
-  foilPackSize(state: CareerState, seriesId: string, count?: number): number;
-  foilOrderCost(state: CareerState, key: string): number | null;
-  foilOrderBlocker(state: CareerState, key: string): "no-foils" | "not-booster" | "incomplete" | "already-foil" | "no-ticket" | null;
-  orderFoil(state: CareerState, key: string, at?: string | null): { state: CareerState; foils: string[]; error: string | null };
-  ticketUse(state: CareerState): "merit" | "packs" | "foils" | "wait";
+  foilRules: { chance: number; draw?: { currency: string; cost: number; weights: { base: number; owned: number; played: number } } } | null;
+  /** The wallet currency a foil draw spends (Foil Sheets), or null without foil rules. */
+  foilCurrency: string | null;
+  foilPool(state: CareerState): string[];
+  foilDrawBlocker(state: CareerState): "no-foils" | "no-sheet" | "all-foil" | null;
+  drawFoil(state: CareerState, at?: string | null): { state: CareerState; cards: string[]; foils: string[]; error: string | null };
+  ticketUse(state: CareerState): "merit" | "packs" | "wait";
   foilTally(state: CareerState): { held: number; total: number; gilded: number; series: number };
   nothingLeftToCollect(state: CareerState): boolean;
   ownedFoils(state: CareerState): Set<string>;
   foilsComplete(state: CareerState): boolean;
-  foilReprintBlocker(state: CareerState, seriesId: string): "no-foils" | "unknown-series" | "incomplete" | "all-foil" | "no-ticket" | null;
-  openFoilReprint(state: CareerState, seriesId: string, at?: string | null, count?: number): { state: CareerState; cards: string[]; foils: string[]; error: string | null };
+  migrateCurve(state: CareerState): CareerState;
   isCollectible(catalogId: string): boolean;
   claimCard(state: CareerState, catalogId: string): { state: CareerState; cards: string[]; error: "not-collectible" | "owned" | null };
   applyMatchResult(state: CareerState, receipt: MatchReceipt): { state: CareerState; payroll: Payroll };
   applyWeeklyBoss(state: CareerState, result: { week: string; damage: number; at?: string | null }): { state: CareerState; payroll: Payroll };
   applyJobBoard(state: CareerState, result: { day: string; contractId: string; tier: string; dispatched?: boolean; at?: string | null }): { state: CareerState; payroll: Payroll };
   applyPunchCard(state: CareerState, result: { card: number; at?: string | null }): { state: CareerState; payroll: Payroll };
+  grantRewards(state: CareerState, grant: { receiptId: string; mode: string; rewards: Reward[]; at?: string | null }): { state: CareerState; payroll: Payroll };
   applyFieldTestRun(state: CareerState, run: { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; foughtShare?: number; day?: string | null; at?: string | null }): { state: CareerState; payroll: Payroll };
   manifest(state: CareerState): Manifest;
   poolIsPlayable(catalogIds: string[]): boolean;
@@ -198,6 +226,8 @@ export async function exportCode(state: CareerState) {
     k: state.starterKits, o: encodeCardSet(state.opened), w: state.wallet, m: state.merit, l: state.claimedLevels,
     b: state.bonusRewards, st: state.streak, x: state.stats,
     ...(state.foils?.length ? { f: state.foils } : {}), ...(state.usage && Object.keys(state.usage).length ? { u: state.usage } : {}),
+    ...(state.claimedQuarters?.length ? { q: state.claimedQuarters } : {}), ...(state.curveRevision ? { cv: state.curveRevision } : {}),
+    ...(state.levelFloor ? { lf: state.levelFloor } : {}), ...(state.keptRoster?.length ? { kr: state.keptRoster } : {}), ...(state.modesUsed?.length ? { mu: state.modesUsed } : {}),
   });
   const bytes = new TextEncoder().encode(payload);
   const [mode, body] = canCompress() ? ["z", await pipeBytes(bytes, new CompressionStream("deflate-raw"))] : ["j", bytes];
@@ -235,6 +265,7 @@ export async function parseCode(code: string): Promise<CareerState> {
     schema: CAREER_SCHEMA, profileId: data.id, createdAt: data.c, packsRevision: data.r, rngSeed: data.s, packSerial: data.n,
     starterKits: data.k, opened: decodeCardSet((data.o ?? {}) as { bits?: Record<string, string>; loose?: string[] }), wallet: data.w,
     merit: data.m, claimedLevels: data.l, bonusRewards: data.b, streak: data.st, stats: data.x, foils: data.f, usage: data.u,
+    claimedQuarters: data.q, curveRevision: data.cv, levelFloor: data.lf, keptRoster: data.kr, modesUsed: data.mu,
   });
 }
 
@@ -257,6 +288,12 @@ export function normalizeState(raw: Record<string, unknown>): CareerState {
     wallet: Object.fromEntries(Object.entries(wallet).map(([currency, amount]) => [currency, Math.max(0, Math.floor(asNumber(amount)))])),
     merit: Math.max(0, Math.floor(asNumber(raw.merit))),
     claimedLevels: Array.isArray(raw.claimedLevels) ? raw.claimedLevels.filter((level): level is number => Number.isInteger(level)) : [],
+    claimedQuarters: [...new Set(asStrings(raw.claimedQuarters).filter((key) => /^\d+:(25|50|75)$/.test(key)))],
+    // A record without a revision was saved before the track had one: revision 1, which moves once on load.
+    curveRevision: Math.max(1, Math.floor(asNumber(raw.curveRevision, 1))),
+    levelFloor: Math.max(1, Math.floor(asNumber(raw.levelFloor, 1))),
+    keptRoster: [...new Set(asStrings(raw.keptRoster))],
+    modesUsed: [...new Set(asStrings(raw.modesUsed))],
     bonusRewards: Math.max(0, Math.floor(asNumber(raw.bonusRewards))),
     streak: { current: Math.max(0, asNumber(streak.current)), best: Math.max(0, asNumber(streak.best)), lastWinDay: typeof streak.lastWinDay === "string" ? streak.lastWinDay : null },
     stats: { wins: Math.max(0, asNumber(stats.wins)), losses: Math.max(0, asNumber(stats.losses)), byMode: Object.fromEntries(Object.entries(byMode).map(([mode, entry]) => [mode, { wins: asNumber(entry?.wins), losses: asNumber(entry?.losses) }])) },
@@ -323,17 +360,40 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
     }
   };
 
+  /**
+   * A career from before mode unlocks (an older track revision) had every mode open: the modes its saves show it has
+   * played stay open for good. Runs once, as the career moves to this track.
+   */
+  const withModeHistory = (state: CareerState): CareerState => {
+    if ((state.curveRevision ?? 1) >= economy.curveRevision) return state;
+    const hasRecord = (name: string) => { try { return storage()?.getItem(`${SAVE_PREFIX}${name}`) != null; } catch { return false; } };
+    const played = modesEvidenced(state, hasRecord);
+    return { ...state, modesUsed: [...new Set([...(state.modesUsed ?? []), ...played])].sort() };
+  };
+
+  /**
+   * A stored career brought to rest on today's track. A career moved from an older track is written back at once, so
+   * the move (and what it paid) happens only once.
+   */
+  function settleStored(stored: CareerState): CareerState {
+    const moved = (stored.curveRevision ?? 1) < economy.curveRevision;
+    const state = economy.settle(withModeHistory(stored)).state;
+    if (moved) writeRecord(state);
+    return state;
+  }
+
   function load(): CareerSnapshot {
     if (economy.unlockEverything) return { status: "everything", state: null, restoredFromBackup: false };
     const primary = readRecord(CAREER_KEY);
     if (primary.future) return { status: "read-only", state: primary.state, restoredFromBackup: false };
-    if (primary.state) return { status: "career", state: economy.settle(primary.state).state, restoredFromBackup: false };
+    if (primary.state) return { status: "career", state: settleStored(primary.state), restoredFromBackup: false };
     if (!storageWorks()) return { status: "unavailable", state: null, restoredFromBackup: false };
     const hadPrimary = (() => { try { return Boolean(storage()?.getItem(CAREER_KEY)); } catch { return false; } })();
     const backup = readRecord(CAREER_BACKUP_KEY);
     if (hadPrimary && backup.state && !backup.future) {
-      writeRecord(backup.state);
-      return { status: "career", state: backup.state, restoredFromBackup: true };
+      const restored = settleStored(backup.state);
+      writeRecord(restored);
+      return { status: "career", state: restored, restoredFromBackup: true };
     }
     const created = economy.newCareer({ profileId: Array.from({ length: 4 }, () => Math.floor(random() * 2 ** 32).toString(16).padStart(8, "0")).join(""), createdAt: now().toISOString(), rngSeed: Math.floor(random() * 2 ** 32) || 1 });
     writeRecord(created);
@@ -388,25 +448,34 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       });
       return awarded;
     },
-    /** A foil pack from a completed series: up to reprintPackSize new foils, one ticket each. */
-    openFoilReprint(seriesId: string, count?: number) {
-      let result: { cards: string[]; foils: string[]; error: string | null } = { cards: [], foils: [], error: get().status === "career" ? null : "no-career" };
+    /** Spend a Foil Sheet: one foil from every card not yet held in foil, seeded, never a repeat. */
+    drawFoil() {
+      let result: { foils: string[]; error: string | null } = { foils: [], error: get().status === "career" ? null : "no-career" };
       update((state) => {
-        const opened = economy.openFoilReprint(state, seriesId, now().toISOString(), count);
-        result = { cards: opened.cards, foils: opened.foils, error: opened.error };
-        return opened.error ? state : opened.state;
+        const drawn = economy.drawFoil(state, now().toISOString());
+        result = { foils: drawn.foils, error: drawn.error };
+        return drawn.error ? state : drawn.state;
       });
       return result;
     },
-    /** Order one chosen card's foil from a completed series (cheaper once the card has earned its stamp). */
-    orderFoil(key: string) {
-      let result: { foils: string[]; error: string | null } = { foils: [], error: get().status === "career" ? null : "no-career" };
+    /** An event's rewards (Story Mode, the Ladder, ...), paid once per receipt id: Foil Sheets, tickets, Merit. */
+    grantRewards(grant: { receiptId: string; mode: string; rewards: Reward[] }): Payroll {
+      const current = get();
+      if (current.status !== "career" || !current.state) return emptyPayroll(current.status === "everything" ? "unlock-everything" : "no-career");
+      let payroll = emptyPayroll("no-career");
       update((state) => {
-        const ordered = economy.orderFoil(state, key, now().toISOString());
-        result = { foils: ordered.foils, error: ordered.error };
-        return ordered.error ? state : ordered.state;
+        const paid = economy.grantRewards(state, { ...grant, at: now().toISOString() });
+        payroll = paid.payroll;
+        return paid.state;
       });
-      return result;
+      return payroll;
+    },
+    /** Note that the player has played a mode, so it stays open for them whatever the table says later. */
+    noteModesUsed(modes: string[]) {
+      return update((state) => {
+        const fresh = modes.filter((mode) => !(state.modesUsed ?? []).includes(mode));
+        return fresh.length ? { ...state, modesUsed: [...(state.modesUsed ?? []), ...fresh].sort() } : state;
+      });
     },
     /** File one card outside a booster (the Card of the Day). */
     claimCard(catalogId: string) {
@@ -483,13 +552,13 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
     /** Merge another copy of a career (a profile bundle) into this one: nothing is ever removed. */
     importState(imported: CareerState) {
       const before = get().state;
-      const merged = update((state) => economy.mergeCareers(state, imported));
+      const merged = update((state) => economy.mergeCareers(state, withModeHistory(imported)));
       return { before, after: merged };
     },
     async importCode(code: string) {
       const imported = await parseCode(code);
       const before = get().state;
-      const merged = update((state) => economy.mergeCareers(state, imported));
+      const merged = update((state) => economy.mergeCareers(state, withModeHistory(imported)));
       return { before, after: merged };
     },
   };
@@ -543,9 +612,20 @@ export function editionCleared(edition: string, snapshot: CareerSnapshot = caree
   return !collectionActive(snapshot) || economy.editionUnlocked(snapshot.state!, edition);
 }
 
-/** Ticket count, with Ticket Stubs as the partial ticket. */
+/** A stored career's Clearance Level as it stands on today's track (an older save moves to it first, never demoted). */
+export const careerLevel = (state: CareerState) => economy.levelOf(economy.migrateCurve(state));
+
+/** Ticket count, with Ticket Stubs as the partial ticket, and the Foil Sheets held. */
 export function walletOf(state: CareerState | null) {
-  return { tickets: state?.wallet[TICKET] ?? 0, stubs: state?.wallet[STUB] ?? 0, stubRate: economy.packs.earnRules.currencies.find((currency) => currency.id === STUB)?.exchangeRate ?? 3 };
+  return { tickets: state?.wallet[TICKET] ?? 0, stubs: state?.wallet[STUB] ?? 0, stubRate: economy.packs.earnRules.currencies.find((currency) => currency.id === STUB)?.exchangeRate ?? 3, sheets: economy.foilCurrency ? state?.wallet[economy.foilCurrency] ?? 0 : 0 };
+}
+
+type Currency = { id: string; name: string; plural?: string };
+/** A wallet currency's name from data, singular or plural for `count` ("1 Foil Sheet", "3 Foil Sheets"). */
+export function currencyName(id: string, count = 1) {
+  const currency = (economy.packs.earnRules.currencies as Currency[]).find((entry) => entry.id === id);
+  const name = currency?.name ?? id;
+  return count === 1 ? name : currency?.plural ?? `${name}s`;
 }
 
 /** A stable id for a match, so each match pays once even if its result is shown twice. */

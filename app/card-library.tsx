@@ -24,7 +24,7 @@ import { LIBRARY_TAB_KEY, LIBRARY_TABS, onLibraryTabRequest } from "./library-ta
 import { useCareer } from "./use-career";
 import { useMediaQuery } from "./use-media-query";
 import "./foil.css";
-import { FoilOrder } from "./foil-order";
+import { FoilStatus } from "./foil-draw";
 import "./card-library.css";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
@@ -164,17 +164,16 @@ type LedgerActions = {
 /** The career's wallet and Clearance Level, shown at the top of My Collection. */
 function CareerWallet({ career }: { career: NonNullable<CollectionSnapshot["career"]> }) {
   const { tickets, stubs, stubRate } = walletOf(career);
-  const progress = economy.levelProgress(career.merit);
+  const progress = economy.progressOf(career);
   const use = economy.ticketUse(career);
-  const foils = economy.foilTally(career);
   return <div className="career-wallet">
     <div className="career-wallet-ticket" aria-label={`${tickets} Booster ${tickets === 1 ? "Ticket" : "Tickets"}`}><b>{tickets}</b><span>Booster {tickets === 1 ? "Ticket" : "Tickets"}</span></div>
     <div className="career-wallet-facts">
       <span><b>{stubs}/{stubRate}</b> Ticket Stubs</span>
       <span><b>Clearance Level {progress.level}</b> · {career.merit.toLocaleString()} Merit</span>
     </div>
-    <p className="career-wallet-note">{use === "merit" ? `Every card is filed, every foil too. Each new ticket files as ${economy.packs.boosterRules.completedCollection.ticketConvertsToMerit} Merit.`
-      : use === "foils" ? `Every open series is complete: tickets now print foils. ${foils.held} of ${foils.total} foils on file${foils.gilded ? `, ${foils.gilded} ${foils.gilded === 1 ? "series" : "series"} gilded` : ""}. Open a foil pack below, or order a single foil from its card.`
+    <p className="career-wallet-note">{use === "merit" ? `Every card is filed. Each new ticket files as ${economy.packs.boosterRules.completedCollection.ticketConvertsToMerit} Merit.`
+      : use === "wait" ? "Every open series is complete. The next series opens at a higher Clearance Level; foils come from Foil Sheets in the Collection."
       : tickets ? "Pick any open series below and rip a pack: five cards you do not own yet." : "Win a match for a Booster Ticket. A loss earns a Ticket Stub; three stubs make a ticket."}</p>
     <button type="button" className="button ghost career-wallet-link" onClick={() => navigate({ page: "collection" })}>Level track and unlocks <span aria-hidden="true">→</span></button>
   </div>;
@@ -182,15 +181,6 @@ function CareerWallet({ career }: { career: NonNullable<CollectionSnapshot["care
 
 function ripLabel(snapshot: CollectionSnapshot, source: UnlockSource, sealed: number, locked: boolean) {
   if (locked) return { text: `CL ${source.unlockLevel}`, label: `${source.name} opens at Clearance Level ${source.unlockLevel}`, enabled: false };
-  if (!sealed && snapshot.mode === "career" && snapshot.career && economy.foilRules) {
-    const blocker = economy.foilReprintBlocker(snapshot.career, source.id);
-    if (blocker === "all-foil") return { text: "Gilded", label: `${source.name} is gilded: every card is foil`, enabled: false };
-    if (blocker === "no-ticket") return { text: "Foil pack · no ticket", label: `Open a ${source.name} foil pack: you need a Booster Ticket`, enabled: false };
-    if (!blocker) {
-      const size = economy.foilPackSize(snapshot.career, source.id);
-      return { text: `Foil pack · ${size} ${size === 1 ? "ticket" : "tickets"}`, label: `Spend ${size} Booster ${size === 1 ? "Ticket" : "Tickets"} on a ${source.name} foil pack: ${size} new ${size === 1 ? "foil" : "foils"}`, enabled: true };
-    }
-  }
   if (!sealed) return { text: "Done", label: `${source.name} is complete`, enabled: false };
   if (snapshot.mode === "career" && !walletOf(snapshot.career).tickets) return { text: "No ticket", label: `Rip a ${source.name} pack: you need a Booster Ticket`, enabled: false };
   return { text: "Rip a pack", label: snapshot.mode === "career" ? `Spend a Booster Ticket on a ${source.name} pack` : `Rip open a free preview ${source.name} pack`, enabled: true };
@@ -246,7 +236,7 @@ function StarterKitRequisition({ career, art, onChoose, onBrowse, onLater }: { c
   return <section className="kit-requisition paper-stack" aria-labelledby="kit-requisition-title">
     <header className="kit-requisition-head">
       <div>
-        <span className="eyebrow">Requisition form · {first ? "day one" : `Clearance Level ${economy.levelFor(career.merit)}`}</span>
+        <span className="eyebrow">Requisition form · {first ? "day one" : `Clearance Level ${economy.levelOf(career)}`}</span>
         <h2 id="kit-requisition-title">{first ? "Choose your Starter Kit" : "Choose another Starter Kit"}</h2>
         <p>{first ? `Your Orientation Kit is already filed. Sign for one of these ${economy.kits[0]?.cards.length ?? 20}-card kits to add a fighting style; the others unlock at later Clearance Levels.` : "A new Clearance Level cleared another kit for you. Sign for the style you want next."}</p>
       </div>
@@ -279,7 +269,7 @@ function DossierProvenance({ card, sealed, ownership }: { card: CardEntry; seale
   return <div className={`dossier-provenance${sealed ? " is-sealed" : ""}`}>
     <OriginTag card={card} />
     <p><b>{where}</b> {source.tagline} <span className="dossier-provenance-status">{ownership}</span></p>
-    {source.kind === "booster" && <FoilOrder cardKey={card.catalogId} name={card.name} />}
+    {source.kind === "booster" && <FoilStatus cardKey={card.catalogId} />}
   </div>;
 }
 
@@ -343,7 +333,7 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
   const [unsealed, setUnsealed] = useState<Set<string>>(() => new Set());
   const [unsealing, setUnsealing] = useState(false);
   const [kitDeferred, setKitDeferred] = useState(false);
-  const [ceremony, setCeremony] = useState<{ source: UnlockSource; catalogIds: string[]; foils?: string[]; reprint?: boolean; number: number; mode: "career" | "preview" } | null>(null);
+  const [ceremony, setCeremony] = useState<{ source: UnlockSource; catalogIds: string[]; foils?: string[]; number: number; mode: "career" | "preview" } | null>(null);
   const { savedIds, toggle } = useBinder();
   const pushToast = usePaperToast();
   const gridRef = useRef<HTMLElement>(null);
@@ -441,12 +431,10 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
     const nextNumber = (current: typeof ceremony) => current?.source.id === source.id ? current.number + 1 : 1;
     if (realPacks) {
       const firstPack = (snapshot.career?.packSerial ?? 0) === 0;
-      // A completed series opens foil packs instead: up to five new foils, one ticket each.
-      const reprint = Boolean(snapshot.career && snapshot.series.get(source.id)?.complete && economy.foilRules);
-      const opened = reprint ? careerStore.openFoilReprint(source.id) : careerStore.openBooster(source.id);
+      const opened = careerStore.openBooster(source.id);
       if (opened.error) { pushToast(PACK_REFUSALS[opened.error] ?? PACK_REFUSALS.locked); return; }
       if (firstPack) requestPersistentStorage();
-      setCeremony((current) => ({ source, catalogIds: opened.cards, foils: opened.foils, reprint, number: nextNumber(current), mode: "career" }));
+      setCeremony((current) => ({ source, catalogIds: opened.cards, foils: opened.foils, number: nextNumber(current), mode: "career" }));
       return;
     }
     const catalogIds = drawPreviewPack(source, isSealedId, mustInclude);
@@ -487,7 +475,7 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
   };
   // The preview ledger counts cards unsealed this visit as held, so the meters fill as packs are opened.
   const ledgerSnapshot: CollectionSnapshot = snapshot.mode === "preview" ? { ...snapshot, owns: (catalogId) => snapshot.owns(catalogId) || unsealed.has(catalogId) } : snapshot;
-  const ceremonyRemaining = !ceremony ? 0 : ceremony.reprint ? ceremony.source.catalogIds.filter((catalogId) => !snapshot.foil(catalogId)).length : ceremony.source.catalogIds.filter(isSealedId).length;
+  const ceremonyRemaining = !ceremony ? 0 : ceremony.source.catalogIds.filter(isSealedId).length;
 
   const [libraryTab, setLibraryTab] = usePageTab(LIBRARY_TABS, LIBRARY_TAB_KEY);
   useEffect(() => onLibraryTabRequest(setLibraryTab), []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -555,7 +543,6 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
       tickets={tickets}
       imageUrlFor={imageUrlFor}
       foils={ceremony.foils}
-      reprint={ceremony.reprint}
       onKeepGoing={() => ripPack(ceremony.source)}
       onDone={() => setCeremony(null)}
     />}
@@ -569,8 +556,6 @@ const PACK_REFUSALS: Record<string, ToastInput> = {
   locked: { kind: "warning", eyebrow: "Booster series", title: "Series not open yet", message: "This series opens at a higher Clearance Level.", duration: 3600 },
   complete: { kind: "note", eyebrow: "Booster series", title: "Series complete", message: "You own every card in this series.", duration: 3200 },
   "no-career": { kind: "warning", eyebrow: "Records office", title: "Nothing was saved", message: "This browser is not keeping records right now.", duration: 3600 },
-  "all-foil": { kind: "note", eyebrow: "Foil reprints", title: "Every card is foil", message: "You hold this whole series in foil.", duration: 3200 },
-  incomplete: { kind: "note", eyebrow: "Foil reprints", title: "Finish the series first", message: "Foil reprints open once you own every card in the series.", duration: 3600 },
 };
 
 /** Ask the browser to keep the career (Safari otherwise clears script storage after a week away). */

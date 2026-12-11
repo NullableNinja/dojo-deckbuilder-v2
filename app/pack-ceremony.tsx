@@ -33,8 +33,6 @@ type PackCeremonyProps = {
   daily?: boolean;
   /** Cards in this pack that arrived foil. */
   foils?: string[];
-  /** A foil reprint of a completed series: every card shown is a new foil, not a new card. */
-  reprint?: boolean;
   /** The caller's own motion setting asks for stillness (a match's Combat motion): cards at once, as with reduced motion. */
   still?: boolean;
 };
@@ -44,14 +42,13 @@ const FOCUSABLE = "button:not([disabled]), [href], [tabindex]:not([tabindex='-1'
 const landedMs = (count: number) => 600 + Math.max(0, count - 1) * 120 + 500;
 
 /** The ceremony's header line: what kind of pack this is and where its cards go. */
-function eyebrowFor({ mode, daily, reprint, packNumber }: Pick<PackCeremonyProps, "mode" | "daily" | "reprint" | "packNumber">) {
+function eyebrowFor({ mode, daily, packNumber }: Pick<PackCeremonyProps, "mode" | "daily" | "packNumber">) {
   if (daily) return "Card of the day · filed to your collection";
   if (mode === "loan") return "For this bout only · not filed to your collection";
-  if (reprint) return `Foil reprint ${packNumber} · filed to your collection`;
   return mode === "career" ? `Pack ${packNumber} · filed to your collection` : `Preview only · pack ${packNumber}`;
 }
 
-export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], reprint = false, still = false }: PackCeremonyProps) {
+export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], still = false }: PackCeremonyProps) {
   const career = mode === "career";
   const loan = mode === "loan";
   const canKeepGoing = !daily && !loan && remaining > 0 && (!career || tickets > 0);
@@ -107,7 +104,7 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
   return createPortal(<div className="pack-ceremony-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onDone()}>
     <div ref={dialogRef} className={`pack-ceremony${daily ? " pack-ceremony--daily" : ""}${still ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-labelledby="pack-ceremony-title" aria-describedby="pack-ceremony-reveal">
       <header className="pack-ceremony-head">
-        <span className="eyebrow">{eyebrowFor({ mode, daily, reprint, packNumber })}</span>
+        <span className="eyebrow">{eyebrowFor({ mode, daily, packNumber })}</span>
         <h2 id="pack-ceremony-title">{source.name}</h2>
         <p>{source.tagline}</p>
       </header>
@@ -132,7 +129,7 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
             <span className="pack-wrapper-body"><b>{source.name}</b></span>
           </div>
         </>}
-        {opened && bigMoment && <span className={`pack-celebrate-stamp${foilCount ? " is-foil" : ""}`} style={{ ["--wait" as string]: `${landedMs(cards.length) / 1000}s` }} aria-hidden="true">{completed ? (reprint ? "Series gilded!" : "Series complete!") : foilCount > 1 ? `${foilCount} foils!` : "Foil pull!"}</span>}
+        {opened && bigMoment && <span className={`pack-celebrate-stamp${foilCount ? " is-foil" : ""}`} style={{ ["--wait" as string]: `${landedMs(cards.length) / 1000}s` }} aria-hidden="true">{completed ? "Series complete!" : foilCount > 1 ? `${foilCount} foils!` : "Foil pull!"}</span>}
         {opened && <ol className="pack-fan" style={{ ["--count" as string]: cards.length }}>
           {cards.map((card, index) => <li key={card.id} className={`pack-card${foils.includes(card.catalogId) ? " is-foil" : ""}`} style={{ ["--i" as string]: index, ["--offset" as string]: index - (cards.length - 1) / 2 }}>
             <span className="pack-card-inner">
@@ -141,14 +138,14 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
               {foils.includes(card.catalogId) && <span className="foil-sheen pack-card-foil" aria-hidden="true" />}
             </span>
             <span className="pack-card-name">{card.name}</span>
-            {career && !reprint && <span className="pack-card-new" aria-hidden="true">New</span>}
+            {career && <span className="pack-card-new" aria-hidden="true">New</span>}
             {foils.includes(card.catalogId) && <span className="foil-badge pack-card-foil-badge" aria-hidden="true">Foil</span>}
           </li>)}
         </ol>}
       </div>
-      <p className="sr-only" id="pack-ceremony-reveal" aria-live="polite">{opened ? `Revealed${career ? " and added to your collection" : ""}: ${cards.map((card) => `${card.name}${foils.includes(card.catalogId) ? " (foil)" : ""}`).join(", ")}.${completed ? ` ${source.name} is ${reprint ? "gilded" : "complete"}.` : ""}` : `${source.name}: a sealed pack. Tear it open to see the cards.`}</p>
+      <p className="sr-only" id="pack-ceremony-reveal" aria-live="polite">{opened ? `Revealed${career ? " and added to your collection" : ""}: ${cards.map((card) => `${card.name}${foils.includes(card.catalogId) ? " (foil)" : ""}`).join(", ")}.${completed ? ` ${source.name} is complete.` : ""}` : `${source.name}: a sealed pack. Tear it open to see the cards.`}</p>
       <footer className="pack-ceremony-actions">
-        <span>{loan ? "Shuffled into your deck for this bout. Gone when it ends." : daily ? "Yours to keep. It is in your collection now." : reprint ? (remaining ? `${remaining} still to find in foil` : `${source.name} is gilded: every card in foil`) : remaining ? `${remaining} still sealed in ${source.name}` : `${source.name} is complete`}{career && !daily && <> · <b className="pack-ceremony-tickets">{tickets} {tickets === 1 ? "ticket" : "tickets"} left</b></>}</span>
+        <span>{loan ? "Shuffled into your deck for this bout. Gone when it ends." : daily ? "Yours to keep. It is in your collection now." : remaining ? `${remaining} still sealed in ${source.name}` : `${source.name} is complete`}{career && !daily && <> · <b className="pack-ceremony-tickets">{tickets} {tickets === 1 ? "ticket" : "tickets"} left</b></>}</span>
         <div>
           {opened && canKeepGoing && <button type="button" className="button primary" onClick={onKeepGoing}>{career ? "Spend a ticket" : "Keep going"} <span aria-hidden="true">→</span></button>}
           <button type="button" className={`button ${opened && canKeepGoing ? "ghost" : opened ? "primary" : "ghost"}`} onClick={onDone}>{opened ? (loan ? "To the mat" : "Done") : (loan ? "Skip" : "Later")}</button>
