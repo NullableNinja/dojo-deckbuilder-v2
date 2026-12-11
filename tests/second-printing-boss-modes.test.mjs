@@ -158,7 +158,7 @@ test("once the ladder runs, Boss Blitz, Story Mode and the Case Files follow the
   }
   assert.equal(runEdition(newcomer, ready(ON)), "second-printing");
   assert.equal(editionForMode("second-printing", "dojo-drama", ready(ON)), "second-printing");
-  assert.equal(editionForMode("second-printing", "tag-team", ready(ON)), "first-printing", "a mode the engine does not play still falls back");
+  assert.equal(editionForMode("second-printing", "dojo-war", ready(ON)), "first-printing", "a mode the engine does not play still falls back");
   const unlisted = { ...ready(ON), secondPrintingModes: ["quick-duel"] };
   assert.equal(editionFor("case", newcomer, unlisted, "dojo-drama"), "first-printing", "the policy still decides what new matches deal");
 });

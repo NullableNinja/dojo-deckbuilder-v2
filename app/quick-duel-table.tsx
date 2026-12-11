@@ -365,7 +365,14 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   /** "Leave the mat": with the match still on and a save to keep, ask first (hand it to Auto, keep it, abandon). */
   const requestLeave = () => { if (onKeep && !over) setLeaveOpen(true); else onExit(); };
   useEffect(() => { if (autoOn) setSelectedId(null); }, [autoOn]);
-  const act = (action: EngineAction) => { if (session.act(crowd && action.type === "play-attack" ? { ...action, targetId: COMPUTER } : action)) { setSelectedId(null); afterMove(); } };
+  // Free-for-All: the fighter you target is also the one your untargeted effects name (the engine's recorded
+  // "set-target" decision), so the pick is told to the engine before each of your own moves. An engine without that
+  // decision refuses it and nothing changes.
+  const aim = () => {
+    const me = game.players[HUMAN];
+    if (crowd && game.activePlayer === HUMAN && !game.pendingChoice && game.winner === null && me.targetId !== COMPUTER) session.act({ type: "set-target", playerId: HUMAN, targetId: COMPUTER });
+  };
+  const act = (action: EngineAction) => { if (action.playerId === HUMAN) aim(); if (session.act(crowd && action.type === "play-attack" ? { ...action, targetId: COMPUTER } : action)) { setSelectedId(null); afterMove(); } };
   // A promotion is a moment: the desk steps aside so the mat's promotion (and the fighter's Belt Up pose) is seen,
   // then the desk returns to the step you promoted from, where a receipt shows what the new Belt gave you, so the
   // rest of Ascend (and any Focus the Belt granted) is still spent without starting the review over. A question the
