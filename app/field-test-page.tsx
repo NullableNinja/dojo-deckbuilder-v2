@@ -33,6 +33,7 @@ import "./field-test.css";
 import { HeroIntro } from "./hero-intro";
 import { useMediaQuery } from "./use-media-query";
 import { saveStorage } from "./save-store.ts";
+import { TimesheetMeter } from "./timesheet-meter";
 
 type Card = { catalogId: string; name: string; cardType: string; stats?: Record<string, string> };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -303,6 +304,7 @@ export function FieldTestPage() {
         <h1 ref={title} id="field-title" tabIndex={-1}>The Corporate Ladder</h1>
         <HeroIntro>Climb seven floors of office trouble, one stop at a time: fight or auto-battle each bout, pick finds between them, and beat each floor's boss. Your HP and deck carry; one Spare Uniform buys a second chance. Every run pays a commendation.</HeroIntro>
       </div>
+      <TimesheetMeter className="field-timesheet" />
       <dl className="page-hero-tally"><div><dt>Furthest floor</dt><dd>{saved.best.floors}/{FLOORS.length}</dd></div><div><dt>Most bouts won</dt><dd>{saved.best.wins}</dd></div><div><dt>Runs passed</dt><dd>{saved.best.runsWon}</dd></div></dl>
     </header>
 
