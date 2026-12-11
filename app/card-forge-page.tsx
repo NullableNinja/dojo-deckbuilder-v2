@@ -47,9 +47,10 @@ import { HeroIntro } from "./hero-intro";
 import { useMediaQuery } from "./use-media-query";
 import { drawPostcard } from "./forge-postcard";
 import { ForgeSparring } from "./forge-sparring-panel";
+import { ForgeWorkshopPanel } from "./forge-workshop-panel";
 
-type ForgeTab = "rules" | "art" | "play" | "binder";
-const TABS: PageTab<ForgeTab>[] = [{ id: "rules", label: "Rules" }, { id: "art", label: "Art" }, { id: "play", label: "Play" }, { id: "binder", label: "Binder" }];
+type ForgeTab = "rules" | "art" | "play" | "binder" | "workshop";
+const TABS: PageTab<ForgeTab>[] = [{ id: "rules", label: "Rules" }, { id: "art", label: "Art" }, { id: "play", label: "Play" }, { id: "binder", label: "Binder" }, { id: "workshop", label: "Workshop" }];
 const TAB_KEY = "dojo-deckbuilder-v2:paper-fu-forge-tab";
 const ANNOUNCE_DELAY_MS = 400;
 /** How long the "FILED" stamp stays on the card after a first save. */
@@ -206,7 +207,7 @@ function useMovePicturesOut() {
 /** The rubber stamp a design's first save lands on its card. Decoration: the status region says the same. */
 const FiledStamp = ({ serial }: { serial: string }) => <span className="forge-filed-stamp" aria-hidden="true">Filed · {serial}</span>;
 
-export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "binder" }) {
+export function CardForgePage({ code, tab: routeTab, fighterId: routeFighter }: { code?: string; tab?: "binder" | "workshop"; fighterId?: string }) {
   const pushToast = usePaperToast();
   const [message, setMessage] = useState("");
   // A repeated message gets a trailing no-break space, so the status region still announces it.
@@ -552,7 +553,10 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
     binder: () => <ForgeBinderPanel binder={binder} slots={slots} openUid={openUid} pictures={pictures} ledger={ledger} removal={removal} focus={binderFocus} onFocused={() => setBinderFocus(null)} storedBytes={JSON.stringify(binder).length}
       onOpen={openSaved} onRemove={removeSaved} onUndo={() => { if (removal) undo(removal); }} onToggleFive={toggleStar} onMoveFive={moveStar} onPlay={playBinder}
       onStart={(start, label) => { startFrom(start, label); chooseTab("rules"); }} onExport={exportNow} onImport={(file) => void importFile(file)} />,
+    workshop: () => <ForgeWorkshopPanel fighterId={routeFighter} say={say} />,
   };
+  // The Workshop spends Commendation Stamps, not this design: it takes the full width, without the card's preview or dock.
+  const designing = tab !== "workshop";
 
   return <main className="page-shell shell forge-page" aria-labelledby="forge-title">
     <header className="page-hero forge-hero">
@@ -564,9 +568,9 @@ export function CardForgePage({ code, tab: routeTab }: { code?: string; tab?: "b
     </header>
     {pending && <ResumeBanner record={pending} shared={fromShare} onResume={() => void resumeDraft(pending)} onFresh={() => void setAsideDraft(pending)} />}
     {/* On a phone the dock is fixed above the thumb bar: under the builder, in reach from every page. */}
-    <ForgeProofDock design={design} pictures={pictures} action={action} pulse={pulse} fresh={fresh} slots={dockSlots} actionOnly={phone && tab === "rules"} filed={filed && <FiledStamp key={filed.at} serial={filed.serial} />} market={market} />
-    <div className="forge-desk">
-      {!phone && <aside className="forge-preview" aria-label="Live preview" data-pulse={pulse} data-fresh={fresh || undefined}>
+    {designing && <ForgeProofDock design={design} pictures={pictures} action={action} pulse={pulse} fresh={fresh} slots={dockSlots} actionOnly={phone && tab === "rules"} filed={filed && <FiledStamp key={filed.at} serial={filed.serial} />} market={market} />}
+    <div className={`forge-desk${designing ? "" : " is-workshop"}`}>
+      {!phone && designing && <aside className="forge-preview" aria-label="Live preview" data-pulse={pulse} data-fresh={fresh || undefined}>
         {/* The mockup's order: the original and the forged preview, what changed, then Save and what it means. */}
         <ForgeComparison original={savedEntry?.design ?? desk.original} design={design} pictures={pictures} stamp={filed && <FiledStamp key={filed.at} serial={filed.serial} />} />
         <button type="button" className={`button primary forge-preview-act${action.done ? " is-done" : ""}`} aria-disabled={action.done || undefined} aria-describedby="forge-market-line" onClick={action.onAct}>{action.label === "Save" ? "Save to my binder" : action.label}</button>

@@ -279,7 +279,7 @@ const allRewards = (packs) => [
 const REWARD_FIELDS = {
   "booster-ticket": ["count"], "unlock-booster": ["pack"], "starter-kit-choice": ["choiceGroup"],
   "unlock-character": ["catalogId", "name"], "unlock-boss": ["catalogId", "name"], cosmetic: ["id"], title: ["id"],
-  "unlock-edition": ["edition", "name"], "forge-slot": ["slot"],
+  "unlock-edition": ["edition", "name"], "forge-slot": ["slot"], "commendation-stamp": ["count"],
 };
 const EDITION_IDS = new Set(["first-printing", "second-printing"]);
 const UNLOCK_KINDS = { "unlock-character": "characters", "unlock-boss": "bosses" };

@@ -1,5 +1,6 @@
 /* The Card Forge (#forge). Paper-Fu tokens only, so light and dark are both covered. */
 .forge-desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); gap: 28px; align-items: start; }
+.forge-desk.is-workshop { grid-template-columns: minmax(0, 1fr); }
 .forge-pages .page-tabpanel { gap: 16px; }
 .forge-form, .forge-art { display: grid; gap: 16px; min-width: 0; }
 .forge-page fieldset { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; min-width: 0; margin: 0; padding: 14px; border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); }

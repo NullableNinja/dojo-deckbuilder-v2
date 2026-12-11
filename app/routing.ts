@@ -83,7 +83,7 @@ export type SiteRoute =
   /** Kata Problems. `edition` picks the printing's set (a tab); without it the page opens on the printing matches deal. */
   | { page: "kata"; edition?: Edition }
   | { page: "fieldtest" }
-  | { page: "forge"; code?: string; tab?: "binder" }
+  | { page: "forge"; code?: string; tab?: "binder" | "workshop"; fighterId?: string }
   | { page: "save"; code?: string }
   | { page: "duel"; code?: string }
   | { page: "replay"; code?: string }
@@ -218,8 +218,9 @@ export function parseRoute(location: string): SiteRoute {
     case "campaigns": return { page: "campaigns", story: campaignsRoute(parts) };
     case "kata": return isEdition(parts[0]) ? { page: "kata", edition: parts[0] } : { page: "kata" };
     case "fieldtest": return { page: "fieldtest" };
-    // #forge/binder opens the binder; #forge/c/<code> is a short share link, #forge/<code> a full one.
-    case "forge": { if (parts[0] === "binder") return { page: "forge", tab: "binder" }; const code = nonEmpty(parts.join("/")); return code ? { page: "forge", code } : { page: "forge" }; }
+    // #forge/binder opens the binder; #forge/workshop[/<fighter>] the Workshop (Commendation Stamps and Fighter
+    // Upgrades); #forge/c/<code> is a short share link, #forge/<code> a full one.
+    case "forge": { if (parts[0] === "binder") return { page: "forge", tab: "binder" }; if (parts[0] === "workshop") { const fighterId = nonEmpty(parts[1] ?? ""); return fighterId ? { page: "forge", tab: "workshop", fighterId } : { page: "forge", tab: "workshop" }; } const code = nonEmpty(parts.join("/")); return code ? { page: "forge", code } : { page: "forge" }; }
     case "save": { const code = nonEmpty(parts.join("/")); return code ? { page: "save", code } : { page: "save" }; }
     case "duel": { const code = nonEmpty(parts.join("/")); return code ? { page: "duel", code } : { page: "duel" }; }
     case "replay": { const code = nonEmpty(parts.join("/")); return code ? { page: "replay", code } : { page: "replay" }; }
@@ -259,7 +260,7 @@ export function serializeRoute(route: SiteRoute): string {
     case "campaigns": return `#campaigns/story${storyPath(route.story)}`;
     case "kata": return `#kata${route.edition ? `/${route.edition}` : ""}`;
     case "fieldtest": return "#ladder";
-    case "forge": return route.tab ? `#forge/${route.tab}` : `#forge${route.code ? `/${route.code.split("/").map(encodePart).join("/")}` : ""}`;
+    case "forge": return route.tab ? `#forge/${route.tab}${route.tab === "workshop" && route.fighterId ? `/${encodePart(route.fighterId)}` : ""}` : `#forge${route.code ? `/${route.code.split("/").map(encodePart).join("/")}` : ""}`;
     case "save": return `#save${route.code ? `/${encodePart(route.code)}` : ""}`;
     case "duel": return `#duel${route.code ? `/${encodePart(route.code)}` : ""}`;
     case "replay": return `#replay${route.code ? `/${encodePart(route.code)}` : ""}`;

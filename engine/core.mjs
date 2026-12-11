@@ -6,6 +6,7 @@ import { applyExperiments } from "./experiments.mjs";
 import { guaranteePriceCap } from "./market-guarantees.mjs";
 import { applyCustomCards, marketRules } from "./custom-cards.mjs";
 import { openingPacks } from "./opening-pack.mjs";
+import { commendationMaxHp, commendationOpensBeltAbility, refineInstance, refinedOpeningRow, runCommendationAbility, seatUpgradeCardProblems, seatUpgradesFor } from "./seat-upgrades.mjs";
 
 import { Rng } from "./rng.mjs";
 
@@ -220,12 +221,15 @@ export class Game {
     // Table options (definition.tableOptions) are resolved first: house rules can change the definition,
     // and experiments (engine/experiments.mjs) can add or retune cards. A house rule may also set the price a card
     // is bought at (its fpCostByHouseRule), so every later reader of fpCost (Market, discounts, bots) sees that price.
-    this.tableOptions = resolveTableOptions(data.definition, table, data.edition, data.forge);
+    this.tableOptions = resolveTableOptions(data.definition, table, data.edition, data.forge, data.upgrades);
     const printing = data;
     data = applyExperiments(data, this.tableOptions.experiments);
     data = applyCustomCards(data, this.tableOptions.customCards);
     data = applyHouseRuleCosts(data, this.tableOptions.houseRules);
     this.data = data;
+    // Seat upgrades (engine/seat-upgrades.mjs) may refine only Market cards of a refinable kind at this table.
+    const upgradeProblems = seatUpgradeCardProblems(data, this.tableOptions.seatUpgrades);
+    if (upgradeProblems.length) throw new Error(`Table option seatUpgrades: ${upgradeProblems.join("; ")}`);
     this.definition = effectiveDefinition(data.definition, this.tableOptions);
     this.cardPool = this.resolveCardPool(this.tableOptions.cardPool);
     this.mode = resolveMode(this.definition, mode);
@@ -337,7 +341,8 @@ export class Game {
       return (card) => cardIsKind(card, guarantee.kind) && cost(card) <= priceCap;
     });
     const custom = this.customCardsInMarket() ? Array.from({ length: marketRules(this.data.forge).openingRow }, () => (card) => card.custom === true) : [];
-    return [...kinds, ...custom];
+    const refined = refinedOpeningRow(this.tableOptions.seatUpgrades, this.data.upgrades).map((catalogId) => (card) => card.catalogId === catalogId);
+    return [...kinds, ...custom, ...refined];
   }
 
   /** The opening row: each guarantee pulls the first matching card in draw order (no extra random draws), then it fills. */
@@ -374,7 +379,8 @@ export class Game {
     for (const entry of this.definition.starterDeck) for (let copy = 0; copy < entry.copies; copy += 1) deck.push(this.cardInstance(this.data.byId.get(entry.catalogId)));
     deck.push(...this.openingPackCards(id));
     this.rng.shuffle(deck);
-    const player = { id, name: `Player ${id + 1}`, character, strategy, hp: this.mode.startingHp, maxHp: this.mode.startingHp, atk: num(character?.stats?.ATK), def: num(character?.stats?.DEF), speed: num(character?.stats?.Speed), deck, hand: [], discard: [], destroyed: [], box: [], played: [], equipment: [], exhaustedEquipment: [], statuses: [], revealed: [], learnedCombos: [], comboOffered: null, comboAttemptedThisTurn: false, comboTriggeredTurn: [], comboTriggeredRound: [], comboTriggeredThisGame: false, comboFacts: this.emptyComboFacts(), examProgress: { zones: [], purchasedTypes: [], koWhileBrown: false }, honorStats: { attacked: false, blocked: false }, completedTasks: [], trainingStripes: { held: 0, awarded: 0, provisional: false, spentTurnKey: null, spendsThisTurn: 0 }, beltCheckActionUsed: false, effectUsage: { turn: {}, round: {}, game: {} }, lastTurnWasHit: false, lastTurnWasBlocked: false, lastTurnAttacked: false, dealtCombatDamageLastTurn: true, characterMarks: {}, anyZoneGrant: null, focus: 0, xp: 0, beltIndex: 0, tempo: true, purchases: 0, plays: 0, openingPurchase: false, firstMarketPurchaseRound: null, firstNonStarterCardPlayedRound: null, marketPurchasesThisAscend: 0, badHabitFocusUsed: false, practiceUsed: false, attackCount: 0, nextAttackPower: 0, nextAttackFlow: false, tempSpeed: 0, turnStats: { zones: new Set(), attacked: false, hit: false, blocked: false, damageTaken: 0, hitCount: 0, incomingAttackCount: 0, kataCount: 0, focusGenerated: 0, playedDefenseSinceLastTurn: false, previousAttackHit: false, previousAttackBlocked: false, previousCardType: null, previousZone: null, flowDrawUsed: false, boughtCardThisTurn: false, boughtCardThisAscend: false, usedConsumableThisRound: false, consumableCount: 0, completedBeltExamThisRound: false, playsThisTurn: 0, attacksThisTurn: 0, beltCheckActionUsed: false } };
+    const startingHp = this.seatStartingHp(id, character);
+    const player = { id, name: `Player ${id + 1}`, character, strategy, hp: startingHp, maxHp: startingHp, atk: num(character?.stats?.ATK), def: num(character?.stats?.DEF), speed: num(character?.stats?.Speed), deck, hand: [], discard: [], destroyed: [], box: [], played: [], equipment: [], exhaustedEquipment: [], statuses: [], revealed: [], learnedCombos: [], comboOffered: null, comboAttemptedThisTurn: false, comboTriggeredTurn: [], comboTriggeredRound: [], comboTriggeredThisGame: false, comboFacts: this.emptyComboFacts(), examProgress: { zones: [], purchasedTypes: [], koWhileBrown: false }, honorStats: { attacked: false, blocked: false }, completedTasks: [], trainingStripes: { held: 0, awarded: 0, provisional: false, spentTurnKey: null, spendsThisTurn: 0 }, beltCheckActionUsed: false, effectUsage: { turn: {}, round: {}, game: {} }, lastTurnWasHit: false, lastTurnWasBlocked: false, lastTurnAttacked: false, dealtCombatDamageLastTurn: true, characterMarks: {}, anyZoneGrant: null, focus: 0, xp: 0, beltIndex: 0, tempo: true, purchases: 0, plays: 0, openingPurchase: false, firstMarketPurchaseRound: null, firstNonStarterCardPlayedRound: null, marketPurchasesThisAscend: 0, badHabitFocusUsed: false, practiceUsed: false, attackCount: 0, nextAttackPower: 0, nextAttackFlow: false, tempSpeed: 0, turnStats: { zones: new Set(), attacked: false, hit: false, blocked: false, damageTaken: 0, hitCount: 0, incomingAttackCount: 0, kataCount: 0, focusGenerated: 0, playedDefenseSinceLastTurn: false, previousAttackHit: false, previousAttackBlocked: false, previousCardType: null, previousZone: null, flowDrawUsed: false, boughtCardThisTurn: false, boughtCardThisAscend: false, usedConsumableThisRound: false, consumableCount: 0, completedBeltExamThisRound: false, playsThisTurn: 0, attacksThisTurn: 0, beltCheckActionUsed: false } };
     this.draw(player, this.definition.turn.handSize);
     player.promotionHistory = [];
     player.reversalUsedThisRound = false;
@@ -490,6 +496,26 @@ export class Game {
   startTurn(player) {
     this.startTurnStatuses(player);
     if (this.equipmentReadyMoment() === "own-initiate") this.readyExhaustedEquipment(player);
+    this.runCommendation(player, "startOfTurn");
+  }
+
+  // ---- Seat upgrades (engine/seat-upgrades.mjs): what Commendation Stamps bought ----------
+  /** The Field Commendation the fighter a seat plays carries, or null. */
+  commendationOf(player) { return seatUpgradesFor(this.tableOptions.seatUpgrades, player?.id, player?.character).commendation; }
+
+  /** A seat's starting HP for a fighter: the mode's, plus what a Conditioning commendation adds. */
+  seatStartingHp(seat, character) { return this.mode.startingHp + commendationMaxHp(seatUpgradesFor(this.tableOptions.seatUpgrades, seat, character).commendation); }
+
+  /** Run a commendation ability that listens to this moment (Second Wind at the start of a turn). */
+  runCommendation(player, moment) {
+    const done = runCommendationAbility(this.commendationOf(player), moment, player, player.effectUsage.game);
+    if (done) this.emit({ type: "commendation", player: player.id, moment, ...done });
+  }
+
+  /** A seat that refined a card gets the refinement on the copy it buys. */
+  refineBought(player, card) {
+    const refinement = seatUpgradesFor(this.tableOptions.seatUpgrades, player.id, player.character).refinements.get(card.catalogId);
+    if (refineInstance(card, refinement)) this.emit({ type: "refined", player: player.id, card: card.catalogId, stat: refinement.stat, amount: refinement.amount });
   }
 
   setEquipmentReady(player, card, ready) {
@@ -967,6 +993,8 @@ export class Game {
 
   /** Green abilities unlock at the Belt named in definition.progression.greenAbility (rules: Character Card Information). */
   characterAbilityUnlocked(player, resolver) {
+    // A Fast-tracked Field Commendation registers the Belt-gated ability from the first turn.
+    if (commendationOpensBeltAbility(this.commendationOf(player))) return true;
     const rule = this.definition.progression.greenAbility;
     if (!rule || !resolver.startsWith(rule.resolverNamespace)) return true;
     const unlockIndex = this.definition.progression.belts.findIndex((belt) => belt.id === rule.unlockBelt);
@@ -2573,7 +2601,7 @@ export class Game {
     this.applyCardEffects(player, card, "onPurchase", { opponent: this.opponentOf(player), purchaseCost: finalCost, purchaseCompleted: true }); for (const equipment of player.equipment) this.applyCardEffects(player, equipment, "onPurchase", { opponent: this.opponentOf(player), sourceCard: equipment, purchasedCard: card, purchaseCost: finalCost, purchaseCompleted: true });
     const completed = this.checkBeltExam(player);
     if (!completed && newType && this.definition.progression.belts[player.beltIndex + 1]?.exam?.kind === "market-types") this.characterEvent(player, "examRequirement", { exam: "market-types" });
-    this.refillMarketSlot(slot); this.emit({ type: "purchase", player: player.id, card: card.catalogId, cost: finalCost, printedCost: cost(card), focusRemaining: player.focus }); return true;
+    this.refineBought(player, card); this.refillMarketSlot(slot); this.emit({ type: "purchase", player: player.id, card: card.catalogId, cost: finalCost, printedCost: cost(card), focusRemaining: player.focus }); return true;
   }
 
   canPlayCard(player, card) {
@@ -3247,7 +3275,7 @@ export class Game {
   initRoster(player, cards) {
     if (this.rosterSize === 1) { player.roster = null; player.activeIndex = 0; return; }
     player.activeIndex = 0;
-    player.roster = cards.map((character, index) => index === 0 ? { character, knockedOut: false, passivesApplied: false } : { character, hp: this.mode.startingHp, maxHp: this.mode.startingHp, atkBase: num(character?.stats?.ATK), defBase: num(character?.stats?.DEF), speedBase: num(character?.stats?.Speed), tempSpeed: 0, equipment: [], exhaustedEquipment: [], statuses: [], knockedOut: false, passivesApplied: false });
+    player.roster = cards.map((character, index) => index === 0 ? { character, knockedOut: false, passivesApplied: false } : { character, hp: this.seatStartingHp(player.id, character), maxHp: this.seatStartingHp(player.id, character), atkBase: num(character?.stats?.ATK), defBase: num(character?.stats?.DEF), speedBase: num(character?.stats?.Speed), tempSpeed: 0, equipment: [], exhaustedEquipment: [], statuses: [], knockedOut: false, passivesApplied: false });
     this.stashActive(player);
   }
 

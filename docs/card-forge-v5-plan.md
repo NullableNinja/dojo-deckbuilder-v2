@@ -380,3 +380,54 @@ desktop, keyboard and focus, reduced motion (the Stamp press simply appears), an
    out today?
 7. **Second Wind:** the proposal's "heal 2" measured about +5 points, over the limit. Is "heal 1" right, or would you
    rather keep heal 2 with a stricter trigger (a third of HP or less, not yet measured)?
+
+## Part B as built (2026-12-11)
+
+**In plain English.** Commendation Stamps work. The Forge has a fifth page, **Workshop**, with a brass Stamp counter
+and its receipts, **Fighter Upgrades** for any fighter (also reached from the fighter's Personnel File), and **Refine
+a card**. A filed upgrade shows on the mat: 26/26 HP with Conditioning, the fighter plate's "Field Commendation" line,
+the Loadout's "Max HP 26: Fighter 25, Field Commendation · Conditioning +1", a "Field Commendation: … heals 1" line in
+the log when Second Wind fires, and a brass "Ref +1" mark on a refined card in hand. The Play setup's Table tab has a
+"My upgrades" switch for a printed-stat match. Two changes from the plan, both from the measurements: **one refined
+card a match**, not two, and refinement is **First Printing cards only** for now.
+
+### What changed from the plan, and why
+
+| Plan | Built | Why |
+|---|---|---|
+| Refined cards per match: start at two | **One** (`cardRefinement.maxPerMatch: 1`); the player picks which ("Play this one instead") | Conditioning and two placed refinements measured +6.5 on both printings (6,000 seeds), +3.9 over Conditioning alone: over the +3.5 rule. With one: +3.4 (First) and +2.8 (Second) over Conditioning alone, within the rule; the First Printing is close to it. |
+| Refinement re-run at 6,000 seeds before shipping | Done | +1 Attack Power placed: +2.1 ± 1.3 (First) and +2.0 ± 1.3 (Second). The earlier +3.5 was noise (±2.3). No fallback needed. |
+| +1 Guard on a Defense | Measured | +1.8 ± 1.4 (First), +1.0 ± 1.3 (Second). |
+| Refine cards "in either printing" | First Printing cards only | The Workshop cannot yet tell which Second Printing cards run on the mat. A Second Printing table carries the commendation but no refinements; the Play setup and the Workshop both say so. |
+| Second Wind "through the existing effect-program vocabulary" | A small data vocabulary in `engine/seat-upgrades.mjs` (`startOfTurn`, `hpAtOrBelowHalfMax`, `heal`, per-game limit) | The First Printing engine has no effect-program runtime for fighters; the vocabulary is data-driven and refuses anything it does not know. |
+| `stamps: { earned, spent }` in the career state | A separate Workshop record (`paper-fu-forge-workshop-v1`): grants and spends as a ledger | Saves and accounts belong to another team. The record sits under the same storage prefix, so the profile bundle and save codes carry it with no change to their code. |
+
+### Measured (as shipped, `content/fighter-upgrades.json` `measured`)
+
+| Upgrade | First Printing | Second Printing | Seeds |
+|---|---|---|---|
+| Conditioning (+1 max HP) | +2.6 ± 0.7 | +2.7 ± 0.7 | 2,000 |
+| Fast-tracked | +2.0 ± 1.6 | +0.8 ± 1.7 | 2,000 (fighters with a Belt ability) |
+| Second Wind (heal 1) | +2.2 ± 0.6 | +2.4 ± 0.7 | 2,000 |
+| Refined Attack, +1 Attack Power, placed | +2.1 ± 1.3 | +2.0 ± 1.3 | 6,000 |
+| Refined Defense, +1 Guard, placed | +1.8 ± 1.4 | +1.0 ± 1.3 | 6,000 |
+| Stack: Conditioning and one refined Attack, placed | +5.9 ± 1.6 (Conditioning alone +2.5: the refinement adds +3.4) | +5.5 ± 1.6 (+2.7 alone: adds +2.8) | 4,000 |
+
+`tests/fighter-upgrades.test.mjs` fails if any shipped option is unmeasured, measured on fewer than 2,000 seeds, over
++3.5 on either printing, or if the stack adds more than +3.5 over the commendation alone. It also replays 40 seeded
+duels a printing through the real table option, to catch an upgrade dealt far bigger than measured.
+
+### Where it lives
+
+- Data: `content/fighter-upgrades.json` (material, options, size limit, measurements); `content/packs.json`
+  `commendation-stamp` rewards at Levels 8, 12, 16, 22, 26 and 30.
+- Engine: `engine/seat-upgrades.mjs`, the `seatUpgrades` table option (`engine/table-options.mjs`), and small hooks in
+  `engine/core.mjs` (the table check, starting HP, the Belt ability unlock, the start of a turn, the opening Market
+  row, a bought card). A table without the option deals
+  exactly as before (golden digests in the test).
+- App: `app/workshop.ts` (wallet, receipts, spends, refunds), `app/workshop-store.ts` (storage, and
+  `grantCommendationStamps(source, count)` for Story Mode v2), `app/workshop-table.ts` (the fairness rule, read from
+  the Forge Five's activity lists), `app/forge-workshop-panel.tsx`, `app/fighter-upgrades-panel.tsx`,
+  `app/refined-mark.tsx`.
+- For Story Mode v2: call `grantCommendationStamps("story:<chapter or arc id>", count)` when a chapter or arc is
+  completed. Each source pays once, however often it is reported.

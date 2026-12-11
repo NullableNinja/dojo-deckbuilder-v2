@@ -578,6 +578,10 @@
             "kind": "unlock-character",
             "catalogId": "DDB-CHR-CORE-002",
             "name": "Baron von Backflip"
+          },
+          {
+            "kind": "commendation-stamp",
+            "count": 1
           }
         ]
       },
@@ -663,6 +667,10 @@
             "kind": "unlock-character",
             "catalogId": "DDB-CHR-CORE-030",
             "name": "Sensei Ducktape"
+          },
+          {
+            "kind": "commendation-stamp",
+            "count": 1
           }
         ]
       },
@@ -736,6 +744,10 @@
             "kind": "unlock-character",
             "catalogId": "DDB-CHR-CORE-021",
             "name": "Librarian Lin"
+          },
+          {
+            "kind": "commendation-stamp",
+            "count": 1
           }
         ]
       },
@@ -843,6 +855,10 @@
             "kind": "unlock-character",
             "catalogId": "DDB-CHR-CORE-024",
             "name": "Master Mimen"
+          },
+          {
+            "kind": "commendation-stamp",
+            "count": 1
           }
         ]
       },
@@ -890,6 +906,10 @@
         "rewards": [
           {
             "kind": "booster-ticket",
+            "count": 1
+          },
+          {
+            "kind": "commendation-stamp",
             "count": 1
           }
         ]
@@ -939,6 +959,10 @@
           {
             "kind": "cosmetic",
             "id": "mat-frame:black-diploma"
+          },
+          {
+            "kind": "commendation-stamp",
+            "count": 1
           }
         ]
       }

@@ -25,6 +25,7 @@ import { buyLabel, wearPrice } from "./durability";
 import { DurabilityStamp, useWearTable, WearGlyph } from "./durability-parts";
 import { carePackageCardWords, carePackageOn } from "./care-package";
 import { CarePackageMark, CarePackageStamp } from "./care-package-parts";
+import { RefinedMark, refinedCardWords } from "./refined-mark";
 import "./phone-mat.css";
 
 // ---------- Which layout ----------
@@ -358,7 +359,7 @@ function PhoneHandFan({ hand, still, deck, discard, onInspect }: { hand: PhoneHa
         const zone = zoneMark(card);
         const isSelected = card.instanceId === selectedId;
         const line = playable ? preview(card) : null;
-        const label = `${card.name}, ${card.subtype ?? card.cardType}${zone ? `, ${zone}` : ""}${mark.value !== null ? `, ${mark.label} ${mark.value}` : ""}${carePackageCardWords(card)}. ${isSelected ? (action ? `Standing up. Press again to ${action}.` : "Standing up. Not playable right now.") : action ? `Playable: ${action}.` : "Not playable right now."}${line ? ` ${previewSentence(line)}` : ""}`;
+        const label = `${card.name}, ${card.subtype ?? card.cardType}${zone ? `, ${zone}` : ""}${mark.value !== null ? `, ${mark.label} ${mark.value}` : ""}${refinedCardWords(card)}${carePackageCardWords(card)}. ${isSelected ? (action ? `Standing up. Press again to ${action}.` : "Standing up. Not playable right now.") : action ? `Playable: ${action}.` : "Not playable right now."}${line ? ` ${previewSentence(line)}` : ""}`;
         const slot = slots[index];
         return <li key={card.instanceId} className={`pm-slot${playable ? " is-playable" : " is-unplayable"}${hand.answering && playable ? " is-answer" : ""}${isSelected ? " is-selected" : ""}`} style={{ "--x": `${slot.x}px`, "--r": `${slot.rotate}deg`, "--drop": `${slot.drop}px`, zIndex: index + 1 } as CSSProperties}>
           <button type="button" className={`pm-card pm-card--${cardKind(card)}`} data-card-id={card.id} aria-pressed={isSelected} aria-label={label}
@@ -366,6 +367,7 @@ function PhoneHandFan({ hand, still, deck, discard, onInspect }: { hand: PhoneHa
             {/* The hand is always on screen: lazy pictures inside its rotated, fixed fan were never painted on tablet widths. */}<CardPicture card={card} lazy={false} />
             <span className="pm-card-index" aria-hidden="true"><i>{mark.glyph}</i>{mark.value !== null && <b>{mark.value}</b>}{zone && <small>{zone === "Any" ? "ANY" : zone.slice(0, 1)}</small>}</span>
             <CarePackageMark card={card} />
+            <RefinedMark card={card} />
             {action && <span className="pm-card-hint" aria-hidden="true">{action}</span>}
           </button>
         </li>;
@@ -416,9 +418,10 @@ function StandingCard({ card, playable, action, preview, answering, still, onPla
     {preview && <p className={`pm-stand-preview ${previewClass(preview)}`} aria-hidden="true"><i>{PREVIEW_ICON[preview.tone]}</i>{hpText(preview) ?? preview.headline}</p>}
     <button type="button" className={`pm-stand-card pm-card--${cardKind(card)}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { start.current = null; setDrag({ x: 0, y: 0 }); }}
       onClick={() => { if (moved.current || pressed.current) return; if (playable) { setLeaving(true); window.setTimeout(onPlay, still ? 0 : 140); } else onInspect(); }}
-      aria-label={`${card.name}${carePackageCardWords(card)}. ${playable ? `Tap again to ${(action ?? "play").toLowerCase()}, or swipe up` : "Not playable right now; tap to read it"}`}>
+      aria-label={`${card.name}${refinedCardWords(card)}${carePackageCardWords(card)}. ${playable ? `Tap again to ${(action ?? "play").toLowerCase()}, or swipe up` : "Not playable right now; tap to read it"}`}>
       <CardPicture card={card} lazy={false} />
       <CarePackageMark card={card} />
+      <RefinedMark card={card} />
     </button>
     <p className="pm-stand-hint" aria-hidden="true">{playable ? <><span className="pm-swipe-arrow">↑</span> Tap again or swipe up to {(action ?? (answering ? "answer" : "play")).toLowerCase()}</> : "Not playable right now"}</p>
     <button type="button" className="pm-stand-close" onClick={onClose} aria-label={`Put ${card.name} back in your hand`}>×</button>
