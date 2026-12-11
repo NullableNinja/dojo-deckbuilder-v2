@@ -1,32 +1,26 @@
-// The Card Forge's price, explained: the requisition slip (the cost part by part, as a receipt) and the printed cards
-// the design is "priced like", each a link into the Card Library. Shown on the Rules page and in the proof preview.
+// The Card Forge's price, explained: the price slip (the cost part by part, as a receipt, each part in plain words)
+// and the printed cards at the same price, each a link into the Card Library. Every number comes from the engine's one
+// cost formula (app/forge-pricing.ts), so the slip always adds up to the card's cost. Shown on the Power step and
+// behind "Why this price?".
 import { useMemo } from "react";
-import { costOf, type ForgeDesign } from "./card-forge";
+import { costOf, FORGE_MENU, type ForgeDesign } from "./card-forge";
 import { costPartsOf, formatFocus, pricedLike } from "./forge-pricing";
+import { ForgeTerm } from "./forge-words";
 import { serializeRoute } from "./routing";
 
-export function RequisitionSlip({ design }: { design: ForgeDesign }) {
-  const parts = costPartsOf(design);
-  return <figure className="forge-slip" aria-label="Requisition slip: how the Forge set the Focus cost">
-    <figcaption className="forge-slip-head"><span>Requisition · Focus</span></figcaption>
-    <ol className="forge-slip-lines">{parts.map((part, index) => <li key={part.label}>
-      <span>{part.label}</span><i aria-hidden="true" /><b>{formatFocus(part.value, index > 0)}</b>
-    </li>)}</ol>
-    <p className="forge-slip-total"><span>Focus cost</span><i aria-hidden="true" /><b>{costOf(design)}</b></p>
-    <p className="forge-slip-note">Printed cards are priced the same way.</p>
-  </figure>;
-}
+/** A cost part as the slip says it: the type's own part reads "Every Attack adds". */
+const partLabel = (design: ForgeDesign, label: string) => (label === design.kind ? `Every ${design.kind} adds` : label);
 
-export function PricedLike({ design }: { design: ForgeDesign }) {
-  const cards = useMemo(() => pricedLike(design), [design]);
-  if (!cards.length) return null;
-  return <div className="forge-priced-like">
-    <h3 className="forge-group-title">Priced like</h3>
-    <ul>{cards.map((card) => <li key={card.catalogId}>
-      <a href={serializeRoute({ page: "cards", cardId: card.catalogId })}>
-        <b>{card.name}</b>
-        <small>Cost {card.fpCost}{card.power !== null ? ` · ${design.kind === "Defense" ? "Guard" : "Power"} ${card.power}` : ""}{card.shared ? ` · ${card.shared === 1 ? "a shared effect" : `${card.shared} shared effects`}` : ""}</small>
-      </a>
-    </li>)}</ul>
-  </div>;
+export function PriceSlip({ design, tour }: { design: ForgeDesign; tour?: string }) {
+  const parts = costPartsOf(design);
+  const cost = costOf(design);
+  const alike = useMemo(() => pricedLike(design).filter((card) => card.fpCost === cost), [design, cost]);
+  return <figure className="forge-slip" data-tour={tour} aria-label={`Price to buy: ${cost} Focus, part by part`}>
+    <figcaption className="forge-slip-head"><span>Price to buy: {cost} Focus</span><span className="forge-fair">Fair price</span></figcaption>
+    <ol className="forge-slip-lines">{parts.map((part, index) => <li key={part.label}>
+      <span>{partLabel(design, part.label)}</span><b>{formatFocus(part.value, index > 0)}</b>
+    </li>)}</ol>
+    <p className="forge-slip-total"><span>Total</span><b>{cost}</b></p>
+    <p className="forge-slip-note">You pay this in <ForgeTerm word="Focus" /> to buy it from the <ForgeTerm word="Market" /> in a match. Halves add up, and the total rounds up{cost >= FORGE_MENU.maxCost ? `; no card costs more than ${FORGE_MENU.maxCost}` : ""}.{alike.length ? <> Printed cards at {cost}: {alike.map((card, index) => <span key={card.catalogId}>{index ? ", " : ""}<a href={serializeRoute({ page: "cards", cardId: card.catalogId })}>{card.name}</a></span>)}.</> : null}</p>
+  </figure>;
 }

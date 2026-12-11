@@ -1,4 +1,4 @@
-/* The Forge's Workshop (#forge/workshop) and the Fighter Upgrades screen (also in the Personnel File). Paper surfaces,
+/* The Forge's Gold Star screens (#forge/improve, #forge/fighter) and the Fighter Upgrades screen (also in the Personnel File). Paper surfaces,
    ink structure, brass certification for Gold Stars and commendations; never green. Tokens only, so light and dark are
    designed together: brass on paper in light mode, brass on ink in dark mode. */
 .workshop { display: grid; gap: 18px; min-width: 0; }
@@ -42,7 +42,7 @@
 
 .workshop-fighter__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .workshop-fighter[data-open] { border-color: var(--pf-brass); }
-/* Scoped twice so the Forge page's own fieldset, legend and input rules (app/card-forge.css) never reach the Workshop. */
+/* Scoped twice so the Forge page's own fieldset, legend and input rules (app/card-forge.css) never reach these screens. */
 .workshop-fighter .workshop-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .workshop-fighter .workshop-legend { padding: 0; margin-bottom: 4px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--pf-ink-soft); }
 .workshop-fighter .workshop-option {

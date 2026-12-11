@@ -1,0 +1,98 @@
+# Card Forge v6: a layout you can follow
+
+Dec 11, 2026. Built on branch `forge-layout` (from `spotlight-tutorial`). The design study that led here, its audit
+and its prototype shots were reviewed by the owner the same day.
+
+## The owner's answers (Dec 11, binding)
+
+1. The recommended layout is approved: Guided Steps, plus Workbench's tappable card and Hub and Recipes' recipes and
+   Gold Star screen.
+2. **Save and add to my Market** is the default end of making a card.
+3. Gold Stars (Improve a card, Upgrade a fighter) sit on the Forge's home.
+4. The how-to's guide is not Coach Karen. It is one of the trainers Alice, Bob, Dummy or Formless, rotating between them
+   deterministically (for example by how many times the tour has run). The rotation is data in the tour file, never
+   code that branches on a name. (This lands with the tour file; see "Next".)
+
+Nothing in the rules changed. Prices come from the engine's one formula (`engine/custom-cards.mjs`), and the Forge Five,
+Gold Stars and match rules are exactly as decisions 235 and 248 left them. Saved cards, the Forge Five, drafts and
+share links keep working: the binder (`paper-fu-forge-v3`) and draft (`paper-fu-forge-draft-v2`) records are
+unchanged; a draft now also remembers the builder step it was on, and older drafts open on step 1.
+
+## Screens and addresses
+
+Every screen has its own address (`app/routing.ts`), so Back works and the how-to can point at each one.
+
+| Address | Screen | File |
+|---|---|---|
+| `#forge` | The Forge's home: "Make a card that plays in your matches" (or "+ New card", My cards and Continue for a returning player), three recipes, the Forge Five slots, Gold Stars | `app/forge-home.tsx` |
+| `#forge/build/<step>` | The builder: Type, Power, Effect, Look, Finish | `app/forge-builder.tsx`, `app/forge-steps.tsx` |
+| `#forge/card/<uid>` | A saved card: "… is in your Market", Play a Quick Duel with it, the practice mat, edit, share, sparring report | `app/forge-card-screen.tsx` |
+| `#forge/binder` | My cards: the Forge Five slots, the grid, binder tools | `app/forge-binder-panel.tsx` |
+| `#forge/recipes` | All six recipes | `app/forge-home.tsx` (`RecipeRow`) |
+| `#forge/improve` | Improve a card: pick, then Original / Improved, one brass button | `app/forge-gold-stars.tsx` |
+| `#forge/fighter[/<id>]` | Upgrade a fighter | `app/forge-gold-stars.tsx` |
+| `#forge/c/<code>`, `#forge/f2.<code>` | A share link: opens the builder on Finish, ready to keep | `app/card-forge-page.tsx` |
+
+The old five-tab page (Rules, Art, Play, Binder, Workshop), its proof dock, the Original / Forged preview comparison,
+the Resume banner and `#forge/workshop` are gone, with their CSS. The visit record that remembered the open tab
+(`paper-fu-forge-tab`) is no longer written.
+
+## The builder
+
+- **One decision per screen on a phone**, with Back and Next in a dock fixed to the bottom (the site's bottom bar steps
+  aside while the builder is open, decision 235). The card being made sits on a bench above the question, and the
+  dock's top line is the **price meter**: the coin, "Costs 4 to buy", the Fair price tag and a pip for each Focus up to
+  the Forge's top price. Both stay on screen on every step.
+- **From 861 px**: the steps on the left (each with what it holds so far), the question in the middle with Back and
+  Next under it, and the live card with the price meter on the right, sticky. Between 861 and 1180 px the step list
+  becomes a row over the question.
+- **One page** (the switch in the builder's header) stacks all five steps with Save at the bottom. It is a setting on
+  this device, `paper-fu-forge-layout-v1` (`"page"` or `"steps"`), kept through the storage adapter.
+- **Tap the card**: it opens big, and tapping its name or picture, price, power, zone or rules goes to the step that
+  changes it (buttons under the card do the same for the keyboard).
+- **A new card** starts as an Attack to the Mid, power 2, no effect, with a fresh name no card in the binder has and a
+  picture that fits its type and zone. Until the player types a name or changes the picture, changing the type renames
+  the card and changing the type or zone redraws the picture (`app/forge-flow.ts` `withChange`).
+- **Effects**: four good first picks per type, then More effects grouped On your opponent / On you (read from each
+  effect's own `record.target`), each with "+1 to price" or "+½ to price".
+- **Finish**: a checklist, then where it goes. **Save and add to my Market** is picked; one tap saves the card and puts
+  it in a free Forge Five slot. When every slot is full the step lists the starred cards and Save waits until one is
+  picked to swap out (it stays in My cards). "Just save it to My cards" is the second choice. A card that cannot join
+  the Market (not ready, or the player's matches deal the Second Printing) says why and saves to My cards.
+- **Keys**: 1 to 5 jump to a step already reached, Enter in the name field is Next, Escape closes a sheet.
+- Game words (Market, Focus, Forge Five, Gold Stars) are buttons that open a one-line definition with the Glossary behind it.
+
+## Data
+
+- `content/forge-recipes.json`: the six recipes (Slippery Sweep, Quick Jab, Brace, Inkwell Elbow, Paper Shield,
+  Breathe), each a design and one line. They replace the menu's `templates` (Jab, Brace, Breathe) and "Surprise me".
+- `content/forge-guide.json`: the first picks per type, the picture for each type and zone, and the game words.
+
+## Spotlight hooks for the Forge's how-to
+
+The same on phone and desktop. `tests/forge-flow.test.mjs` checks that the Forge renders each one.
+
+| Hook | Where |
+|---|---|
+| `forge-start` | Start my first card / + New card, on the home |
+| `forge-show-me-how` | Show me how, on the home (rendered once a tour file for the `forge` surface is registered) |
+| `forge-type` + `data-tour-value` Attack / Defense / Kata | The type choices |
+| `forge-zone` + value High / Mid / Low / Any | The zone choices |
+| `forge-power-plus`, `forge-power-minus` | The power stepper |
+| `forge-price` | The price slip on the Power step |
+| `forge-effect` + value (effect id) | Each effect |
+| `forge-card` | The live card (the bench on a phone, the right-hand column on desktop) |
+| `forge-name` | The name field |
+| `forge-pose` | Change pose, for the first character on the card |
+| `forge-dest` + value market / binder | Where it goes |
+| `forge-swap` | The swap list when the Market is full |
+| `forge-next`, `forge-save` | The dock's Next, and Save on Finish |
+| `forge-play` | Play a Quick Duel with it, on the saved card's screen |
+| `forge-recipe` + value (recipe id) | Each recipe row |
+
+## Next
+
+- The tour itself: `content/tours/forge-first-card.json` from the study's script, a `forge` facts provider
+  (`screen`, `step` and the draft's facts, read from this page), its starter in `app/tour/tour-starters.ts` (which makes
+  Show me how appear), the `forge-resume` "Pick up the how-to" row, and the guide rotating between Alice, Bob, Dummy
+  and Formless as data (owner answer 4).

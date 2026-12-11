@@ -1,4 +1,4 @@
-// The Card Forge's Art page: stage presets, the backdrop, the scene editor at the card's true proportions, the selected
+// The Card Forge's art desk (the Look step's "Art desk"): stage presets, the backdrop, the scene editor at the card's true proportions, the selected
 // layer's tools (the pose sheet for a character, app/forge-pose-sheet.tsx), the cast and props, your own picture, foil and flavor. Undo and Redo (buttons, Ctrl+Z and
 // Ctrl+Shift+Z) take back scene edits; the history itself lives in the page (app/forge-history.ts).
 import type { KeyboardEvent } from "react";
@@ -77,7 +77,7 @@ export function ForgeArtDesk({ design, onScene, onField, onUpload, selected, onS
       </div>
       <div className="forge-wide">
         <h3 className="forge-group-title">Add a character <small>{layers.length}/{MAX_LAYERS} layers</small></h3>
-        <div className="forge-chips" role="group" aria-label="Add a character">{CAST_MEMBERS.map((entry) => <button type="button" key={entry.id} onClick={() => addLayer("cast", entry.id)} disabled={full}>{entry.name}{entry.poses.length > 1 ? ` · ${entry.poses.length} poses` : ""}</button>)}</div>
+        <div className="forge-chips" role="group" aria-label="Add a character">{CAST_MEMBERS.map((entry) => <button type="button" key={entry.id} onClick={() => addLayer("cast", entry.id)} disabled={full}>+ Add {entry.name}</button>)}</div>
       </div>
       {/* Tucked away by default: props are an extra, so the shelf of pictures does not take over the editor. */}
       <details className="forge-wide forge-prop-shelf">

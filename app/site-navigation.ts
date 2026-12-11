@@ -145,7 +145,7 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     page: "forge",
     label: "Card Forge",
     shortLabel: "Forge",
-    description: "Design your own card in the Paper-Fu frame and share it.",
+    description: "Make a card that plays in your matches.",
     mobileBottom: true,
     mobileBottomIcon: "forge",
     order: 56.7,

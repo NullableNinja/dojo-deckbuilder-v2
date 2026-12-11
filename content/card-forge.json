@@ -1,5 +1,5 @@
 {
-  "description": "The Card Forge's menu: what a forged card may be, and how its Focus cost is set. A forged card is built from these pieces only, so the engine can play it (engine/custom-cards.mjs). Effects are the exact records printed cards (and, for statuses, the status-effects experiment's cards) already use with no conditions. Cost = power + the kind's baseCost + the zone's cost (Any adds 0.5: printed Any cards cost about that much more) + each effect's weight x amount, rounded up, at most maxCost; printed cards price the same way on average. Status effects need the status layer on the table (the status-effects experiment), which the Forge's test bench turns on. Presentation only, and never read by the engine: `help` (what an effect does, shown before you choose it; status effects use their status summary), `templates` (starting designs for an empty binder), `backdrops` (papers behind the art, drawn by the app from its colour tokens) and `stagePresets` (one-tap compositions of the cast and props). `market` is read by the engine when a table places its custom cards in the Market (customCardPlacement \"market\", the Forge Five): copiesEach copies of each card join the Market Deck, openingRow of them are guaranteed in the opening row, and a market table brings at most maxCards. `forgeFive` is read by the app (app/forge-five.ts): the activities whose matches add the player's Forge Five to the Market, and the shared or competitive ones that never do.",
+  "description": "The Card Forge's menu: what a forged card may be, and how its Focus cost is set. A forged card is built from these pieces only, so the engine can play it (engine/custom-cards.mjs). Effects are the exact records printed cards (and, for statuses, the status-effects experiment's cards) already use with no conditions. Cost = power + the kind's baseCost + the zone's cost (Any adds 0.5: printed Any cards cost about that much more) + each effect's weight x amount, rounded up, at most maxCost; printed cards price the same way on average. Status effects need the status layer on the table (the status-effects experiment), which the Forge's test bench turns on. Presentation only, and never read by the engine: `help` (what an effect does, shown before you choose it; status effects use their status summary), `backdrops` (papers behind the art, drawn by the app from its colour tokens) and `stagePresets` (one-tap compositions of the cast and props). `market` is read by the engine when a table places its custom cards in the Market (customCardPlacement \"market\", the Forge Five): copiesEach copies of each card join the Market Deck, openingRow of them are guaranteed in the opening row, and a market table brings at most maxCards. `forgeFive` is read by the app (app/forge-five.ts): the activities whose matches add the player's Forge Five to the Market, and the shared or competitive ones that never do.",
   "kinds": {
     "Attack": {
       "stat": "Attack Power",
@@ -357,108 +357,6 @@
       "story-mode"
     ]
   },
-  "templates": [
-    {
-      "id": "jab",
-      "name": "Jab",
-      "kind": "Attack",
-      "zone": "High",
-      "power": 2,
-      "effects": [
-        {
-          "id": "draw",
-          "amount": 1
-        }
-      ],
-      "flavor": "Quick, quiet, and filed before lunch.",
-      "scene": {
-        "layers": [
-          {
-            "kind": "cast",
-            "id": "alice",
-            "pose": "punch-high",
-            "x": 0.36,
-            "y": 1,
-            "scale": 1,
-            "flip": false
-          },
-          {
-            "kind": "cast",
-            "id": "dummy",
-            "pose": "hit-high",
-            "x": 0.7,
-            "y": 1,
-            "scale": 0.9,
-            "flip": true
-          }
-        ]
-      }
-    },
-    {
-      "id": "brace",
-      "name": "Brace",
-      "kind": "Defense",
-      "zone": "Mid",
-      "power": 3,
-      "effects": [
-        {
-          "id": "counter",
-          "amount": 1
-        }
-      ],
-      "flavor": "Feet planted. Elbows in. Stapler ready.",
-      "scene": {
-        "layers": [
-          {
-            "kind": "cast",
-            "id": "bob",
-            "pose": "block-mid",
-            "x": 0.5,
-            "y": 1,
-            "scale": 1.05,
-            "flip": false
-          }
-        ]
-      }
-    },
-    {
-      "id": "breathe",
-      "name": "Breathe",
-      "kind": "Kata",
-      "effects": [
-        {
-          "id": "focus",
-          "amount": 1
-        },
-        {
-          "id": "power",
-          "amount": 1
-        }
-      ],
-      "flavor": "In through the nose. Out through the inbox.",
-      "scene": {
-        "layers": [
-          {
-            "kind": "cast",
-            "id": "form",
-            "pose": "focus",
-            "x": 0.5,
-            "y": 1,
-            "scale": 1,
-            "flip": false
-          },
-          {
-            "kind": "prop",
-            "id": "coffee-mug",
-            "x": 0.82,
-            "y": 0.98,
-            "scale": 0.6,
-            "flip": false
-          }
-        ]
-      }
-    }
-  ],
   "backdrops": [
     {
       "id": "plain",
