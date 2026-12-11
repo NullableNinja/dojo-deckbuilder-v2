@@ -194,6 +194,14 @@
 .saga-option-terms i.is-none { opacity: .7; }
 .saga-sheet-actions { display: grid; gap: 8px; }
 .saga-sheet-actions .saga-ghost { color: var(--pf-ink); }
+/* A space's info sheet: the space's glyph as a stamp beside its name, then what it does, row by row. */
+.saga-space-head { display: grid; grid-template-columns: 48px 1fr; column-gap: 10px; align-items: center; }
+.saga-space-head > .saga-space-badge { grid-row: span 2; display: grid; place-items: center; width: 48px; height: 48px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); box-shadow: var(--pf-stack-sheets); }
+.saga-space-head > .saga-space-badge .saga-glyph { width: 28px; height: 28px; }
+.saga-space-rows { display: grid; gap: 10px; margin: 12px 0 14px; }
+.saga-space-rows > div { display: grid; gap: 2px; padding-top: 8px; border-top: 1.5px dashed var(--pf-line); }
+.saga-space-rows dt { color: var(--pf-muted); font: 800 11px/1.3 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
+.saga-space-rows dd { margin: 0; color: var(--pf-ink); font-size: 15px; line-height: 1.4; }
 .saga-note { margin: 0; color: var(--pf-ink-soft); font-size: 13px; line-height: 1.4; }
 /* Level up: three perks to pick from. */
 .saga-perks { display: grid; gap: 8px; }

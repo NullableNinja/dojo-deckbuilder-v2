@@ -83,7 +83,7 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 |---|---:|---:|---:|---:|
 | M1 | 0 | 0 | 0 | 38 |
 | M1.5 | 0 | 0 | 0 | 28 |
-| M2a | 49 | 12 | 4 | 0 |
+| M2a | 51 | 10 | 4 | 0 |
 | M2b | 0 | 0 | 0 | 34 |
 | M3 | 0 | 0 | 0 | 47 |
 | M4 | 0 | 0 | 0 | 44 |
@@ -170,7 +170,7 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 | SM2-043 | Boards are sized for laps. | Spaces per board | 4 stretches of 4-6 spaces, no loop (counted from code; content/story/story-mode.json board) | 24-40 | M1 | npm run story:check | 2 | - |
 | SM2-044 | "Short and risky or long and safe" is gone as the movement model. | Two-lane risky/safe forks per board | 4 per act board (counted from code; app/story-board-stretches.ts) | 0 | M1 | tests/saga-board.test.mjs | 7 | - |
 | SM2-045 | A board can be drawn by the writer in JSON or generated from a seeded template. | Board sources supported | 1 (generator only) (counted from code; app/story-board-gen.ts) | 2 (data, template) | M1 | tests/saga-board.test.mjs | 7 | - |
-| SM2-046 | Twelve space kinds plus the Front Desk, each with its own icon and rule. | Distinct space kinds on chapter boards | 21 v1 kinds, most of them text-only screens (counted from code; app/story-mode-data.ts SpaceKind) | 13 kinds, each with an icon, a landing rule and a sheet | M2a | tests/story-engine.test.mjs (every space kind does what its rule says on landing) and npm run audit:story | 2, 4 | partial: Every kind has its glyph and landing rule; tapping a space shows a ticker line, the per-space sheet comes in M2b. |
+| SM2-046 | Twelve space kinds plus the Front Desk, each with its own icon and rule. | Distinct space kinds on chapter boards | 21 v1 kinds, most of them text-only screens (counted from code; app/story-mode-data.ts SpaceKind) | 13 kinds, each with an icon, a landing rule and a sheet | M2a | tests/story-engine.test.mjs (every space kind does what its rule says on landing); tests/story-v2-next.test.mjs (every space on every demo board has an info sheet); browser check at 390 x 844, light and dark | 2, 4 | delivered |
 | SM2-047 | No blank spaces: every space pays or costs something. | Spaces with no effect | v1 'pass' and filler spaces (counted from code; app/story-board-gen.ts) | 0 | M1 | npm run story:check | 7 | - |
 | SM2-048 | Roll two dice, keep one. | Dice choices per roll | 0 (one 1-3 spinner) (counted from code; content/story/story-mode.json board.spinner) | 2 (3 with the Third die perk) | M1 | tests/saga-dice.test.mjs | 7, 1 | - |
 | SM2-049 | Movement uses a real die range. | Pips per move | 1-3 (counted from code; content/story/story-mode.json board.spinner) | 1-6 (die faces from data) | M1 | tests/saga-dice.test.mjs | 7 | - |
@@ -313,7 +313,7 @@ v1 baselines: 61 measured, 97 counted from code, 98 absent in v1.
 
 | ID | Change | Metric | v1 | v2 target | M | Checked by | SC | Status |
 |---|---|---|---|---|---|---|---|---|
-| SM2-124 | Every space opens the same bottom-sheet card over the board. | Space kinds that open a pop-up | 0 (only story scenes open a dialog) (measured; [SC 4]) | all 10 faces | M2a | npm run audit:story (a sheet per space kind) | 4 | partial: Every decision a space asks for (event, shop, training, crossroads, bout, level-up) rises as the same bottom sheet; tapping a space only names it in the ticker, and the per-space info sheet comes in M2b. |
+| SM2-124 | Every space opens the same bottom-sheet card over the board. | Space kinds that open a pop-up | 0 (only story scenes open a dialog) (measured; [SC 4]) | all 10 faces | M2a | tests/story-v2-next.test.mjs (every space opens the same info sheet, read only); browser check at 390 x 844, light and dark (tap a space, Escape closes) | 4 | delivered |
 | SM2-125 | The Docket opens fast and unfolds with tape in a quarter of a second; any tap finishes it. | Docket first frame / fully unfolded / close | absent (no pop-up) (absent; [perf] ("A space's own panel: none in v1")) | ≤ 80 ms / ≤ 250 ms / ≤ 100 ms [M2b-M3 ≤ 100 ms first frame] | M4 | npm run measure:story, row "Docket first frame / unfolded / close" (new v2 row) | 4, 9 | - |
 | SM2-126 | On a phone a space's card rises as a bottom sheet over the board, with a strip of the board kept on top. | Distance from a space to its action on the phone | 1,489 px (2.2 screens below the board) (measured; [SC 2]) | same viewport | M2a | M2a browser audit (390 x 844, light and dark; scripted as audit:story in M2b): the space and its sheet share the viewport at 390 x 844 | 2, 4, 10 | delivered |
 | SM2-127 | Bout cards show prizes in concrete terms: the card pool to pick from, the named Desk Item and the Gold Stars. | Bout cards with concrete prizes | 0 (words only: "drops a Desk Item") (measured; [SC 4]) | every bout card | M2a | tests/story-docket-ui.test.mjs (prize strip) | 4 | partial: The prize strip prints XP, Receipts, the size of each pick and the boss's Gold Stars; naming the card pool and the Desk Item waits for card faces (M2b). |

@@ -5,7 +5,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useModalDialog } from "./modal-dialog";
 import { sagaNames, sagaPortrait, sagaSprite } from "./saga-assets";
-import { optionView, spaceName, type BoutPay, type Decision, type Option } from "./saga-view.ts";
+import { optionView, spaceName, spaceRows, type BoutPay, type Decision, type Option, type SpaceInfo } from "./saga-view.ts";
 import { useOddsList, type Odds } from "./saga-odds";
 import { sagaTable } from "./saga-launch";
 import { SpaceGlyph } from "./saga-board";
@@ -212,5 +212,19 @@ export function MenuSheet({ chapterTitle, onResume, onExit }: { chapterTitle: st
       <button type="button" className="saga-ghost" onClick={onExit}>Back to the chapters</button>
     </div>
     <p className="saga-note">Your run is saved after every move, so you can leave and pick it up again. Roll two dice, keep one: both landing spaces light up first. Story stops halt the peg; the boss gate opens after the laps and the story are done.</p>
+  </Sheet>;
+}
+
+/**
+ * A space's info sheet (SM2-046, SM2-124): tapping any space opens the same bottom sheet over the board with what it
+ * does on landing, on passing and on an exact landing, whether it counts toward the goal, and its record. Read only:
+ * it is not a decision, so Escape and Close dismiss it.
+ */
+export function SpaceSheet({ info, wingLabel, onClose }: { info: SpaceInfo; wingLabel?: string | null; onClose: () => void }) {
+  const name = info.label ?? spaceName(info.kind);
+  return <Sheet label={`${name}: what this space does`} onDismiss={onClose}>
+    <header className="saga-sheet-head saga-space-head"><span className="saga-space-badge" aria-hidden="true"><SpaceGlyph kind={info.kind} /></span><span className="saga-eyebrow">{spaceName(info.kind)}</span><h2>{name}</h2></header>
+    <dl className="saga-space-rows">{spaceRows(info, sagaNames, wingLabel).map((row) => <div key={row.heading}><dt>{row.heading}</dt>{row.lines.map((line) => <dd key={line}>{line}</dd>)}</div>)}</dl>
+    <div className="saga-sheet-actions"><button type="button" className="saga-ghost" data-autofocus="" onClick={onClose}>Close</button></div>
   </Sheet>;
 }

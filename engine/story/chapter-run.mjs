@@ -5,7 +5,7 @@
 //
 // env = { pkg: indexPackage(raw), catalog: { starterDeck: [cardId], pools: { market: [cardId], equipment: [cardId] } } }
 import { applyEffects, receiptCost, scheduleEvent } from "./effects.mjs";
-import { aheadOf, continueMove, gateOpen, jumpTo, kindOf, startMove, storyStopAt } from "./board.mjs";
+import { aheadOf, continueMove, gateOpen, gateText, jumpTo, kindOf, startMove, storyStopAt } from "./board.mjs";
 import { keepActions, keptMove, throwDice, throwablePairs, trivialThrow } from "./dice.mjs";
 import { gainXp, levelUpChoice, takePerk } from "./growth.mjs";
 import { emptyBoutNext, enqueue, enqueueFirst, idle, runFacts } from "./run-state.mjs";
@@ -182,21 +182,6 @@ export function step(env, state, action) {
 export function replay(env, start, actions) {
   return actions.reduce((state, action) => step(env, state, action).state, start);
 }
-
-/** The laps the gate waits for: the `lapsDone` its condition asks (read from the data), or every lap but the last. */
-function lapsForGate(laps) {
-  const asked = (condition) => (condition ? Math.max(condition.lapsDone ?? 0, ...(condition.allOf ?? []).map(asked)) : 0);
-  return asked(laps.gateOpens) || laps.max - 1;
-}
-
-const gateText = (env, state) => {
-  const chapter = env.pkg.chapters.get(state.chapterId);
-  if (gateOpen(env, state)) return "Gate open: the boss is waiting.";
-  const stopsLeft = (chapter.storyStops ?? []).filter((stop) => !state.seenScenes.includes(stop.scene)).length;
-  const lapsLeft = Math.max(0, lapsForGate({ ...env.pkg.rules.laps, ...chapter.laps }) - state.lapsDone);
-  const parts = [stopsLeft ? `${stopsLeft} story stop${stopsLeft === 1 ? "" : "s"}` : "", lapsLeft ? `${lapsLeft} lap${lapsLeft === 1 ? "" : "s"}` : ""].filter(Boolean);
-  return `Gate closed: ${parts.join(" and ") || "almost there"} to go.`;
-};
 
 /** Everything the app shows, computed by the rules: the run strip, the board's spaces as they stand, the decision waiting. */
 export function describe(env, state) {

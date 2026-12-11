@@ -730,13 +730,12 @@
       "baselineSource": "app/story-mode-data.ts SpaceKind",
       "target": "13 kinds, each with an icon, a landing rule and a sheet",
       "milestone": "M2a",
-      "verify": "tests/story-engine.test.mjs (every space kind does what its rule says on landing) and npm run audit:story",
+      "verify": "tests/story-engine.test.mjs (every space kind does what its rule says on landing); tests/story-v2-next.test.mjs (every space on every demo board has an info sheet); browser check at 390 x 844, light and dark",
       "scorecard": [
         2,
         4
       ],
-      "status": "partial",
-      "statusNote": "Every kind has its glyph and landing rule; tapping a space shows a ticker line, the per-space sheet comes in M2b."
+      "status": "delivered"
     },
     {
       "id": "SM2-047",
@@ -1954,12 +1953,11 @@
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 4",
       "target": "all 10 faces",
       "milestone": "M2a",
-      "verify": "npm run audit:story (a sheet per space kind)",
+      "verify": "tests/story-v2-next.test.mjs (every space opens the same info sheet, read only); browser check at 390 x 844, light and dark (tap a space, Escape closes)",
       "scorecard": [
         4
       ],
-      "status": "partial",
-      "statusNote": "Every decision a space asks for (event, shop, training, crossroads, bout, level-up) rises as the same bottom sheet; tapping a space only names it in the ticker, and the per-space info sheet comes in M2b."
+      "status": "delivered"
     },
     {
       "id": "SM2-125",
