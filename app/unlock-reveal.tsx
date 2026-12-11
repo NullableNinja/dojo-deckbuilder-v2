@@ -34,13 +34,15 @@ export function UnlockReveal({ unlocks, level, motion, onDone }: { unlocks: Unlo
     return () => { window.clearTimeout(shake); window.clearTimeout(reveal); };
   }, [index, still]);
   useEffect(() => {
-    if (stage !== "reveal") return;
     buttonRef.current?.focus();
+    if (stage !== "reveal") return;
     if (!still && typeof navigator.vibrate === "function") navigator.vibrate([18, 50, 30]);
   }, [stage, still]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") { event.preventDefault(); onDone(); }
+      // The sheet has one button: Tab keeps focus on it instead of slipping behind the celebration.
+      else if (event.key === "Tab") { event.preventDefault(); buttonRef.current?.focus(); }
       else if ((event.key === "Enter" || event.key === " ") && stage !== "reveal") { event.preventDefault(); setStage("reveal"); }
     };
     window.addEventListener("keydown", onKey);

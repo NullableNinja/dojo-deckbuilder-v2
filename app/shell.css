@@ -123,6 +123,7 @@
   :root[data-theme="dark"] .shell-tab[aria-current="true"] { border-color: var(--pf-line-strong); }
   .shell-tab[aria-expanded="true"] { color: var(--pf-on-blue); background: var(--pf-ink-panel); border-color: var(--pf-ink-panel); }
   .shell-tab[aria-current="page"]:focus-visible, .shell-tab[aria-expanded="true"]:focus-visible { outline-color: var(--pf-focus-on-stage); }
+  .shell-tab-seal { position: absolute; top: 3px; right: 3px; padding: 1px 4px; border: 1.5px solid var(--pf-brass-text); border-radius: 3px; color: var(--pf-brass-text); background: var(--pf-surface-raised); font: 700 11px/1 var(--pf-label); letter-spacing: .04em; }
   /* PLAY: the only ember control in the chrome, a stamped tab raised above the bar. */
   .shell-tab--play {
     height: calc(var(--pf-shell-bar) - 4px); transform: translateY(-12px);
@@ -195,6 +196,7 @@
     .shell-tabs { height: auto; display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
     .shell-tab { height: 48px; margin: 0; display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 0 12px; }
     .shell-tab b { font-size: 16px; }
+    .shell-tab-seal { position: static; margin-left: auto; }
     .shell-tab[aria-current="page"]::before { top: 50%; left: 0; width: 4px; height: 20px; transform: translateY(-50%); }
     .shell-tab--play { order: -1; height: 52px; margin-bottom: 4px; transform: none; }
     .shell-tab--play b { font-size: 19px; }

@@ -56,7 +56,7 @@ try {
         const controls = [...document.querySelectorAll(".shell-top :is(a, button), .shell-bar :is(a, button)")].filter(shown);
         return {
           small: controls.filter((element) => { const box = element.getBoundingClientRect(); return box.width < 44 || box.height < 44; }).map((element) => `${element.className} ${Math.round(element.getBoundingClientRect().width)}x${Math.round(element.getBoundingClientRect().height)}`),
-          current: [...document.querySelectorAll(".shell-bar .shell-tab[aria-current]")].map((element) => [element.textContent.trim(), element.getAttribute("aria-current")]),
+          current: [...document.querySelectorAll(".shell-bar .shell-tab[aria-current]")].map((element) => [element.querySelector("b")?.textContent.trim(), element.getAttribute("aria-current")]),
           sideways: document.documentElement.scrollWidth > window.innerWidth + 1,
         };
       });

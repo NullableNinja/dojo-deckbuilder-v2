@@ -43,8 +43,6 @@ type PackCeremonyProps = {
   daily?: boolean;
   /** Cards in this pack that arrived foil. */
   foils?: string[];
-  /** A foil reprint of a completed series: every card shown is a new foil, not a new card. */
-  reprint?: boolean;
   /** The caller's own motion setting asks for stillness (a match's Combat motion). */
   still?: boolean;
   /** The reveal order and teasers; without one, cards turn in the order given with no teasers. */
@@ -68,14 +66,13 @@ function slotsFor(cards: CardEntry[], plan: RevealPlan | undefined, foils: strin
   return ordered.map((slot) => ({ ...slot, foil: foils.includes(slot.card.catalogId) }));
 }
 
-function eyebrowFor({ mode, daily, reprint, packNumber }: Pick<PackCeremonyProps, "mode" | "daily" | "reprint" | "packNumber">) {
+function eyebrowFor({ mode, daily, packNumber }: Pick<PackCeremonyProps, "mode" | "daily" | "packNumber">) {
   if (daily) return "Card of the day · filed to your collection";
   if (mode === "loan") return "For this bout only · not filed to your collection";
-  if (reprint) return `Foil reprint ${packNumber} · filed to your collection`;
   return mode === "career" ? `Pack ${packNumber} · already filed` : `Preview only · pack ${packNumber}`;
 }
 
-export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], reprint = false, still = false, plan, completion = null, progress }: PackCeremonyProps) {
+export function PackCeremony({ source, cards, packNumber, remaining, mode, tickets = 0, imageUrlFor, faceFor, onKeepGoing, onDone, daily = false, foils = [], still = false, plan, completion = null, progress }: PackCeremonyProps) {
   useShellHold("pack");
   const career = mode === "career";
   const loan = mode === "loan";
@@ -195,22 +192,21 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
   const shown = spotlight !== null ? slots[spotlight] : null;
   const face = (card: CardEntry) => faceFor?.(card) ? <span className="pack-card-front pack-card-face">{faceFor(card)}</span> : <img className="pack-card-front" src={imageUrlFor(card)} alt="" decoding="async" />;
   const cardLabel = (slot: Slot, index: number) => flipped.has(index)
-    ? `${slot.card.name}.${career && !reprint && !daily ? " New." : ""}${slot.foil ? " Foil." : ""} Show it large.`
+    ? `${slot.card.name}.${career && !daily ? " New." : ""}${slot.foil ? " Foil." : ""} Show it large.`
     : `Card ${index + 1} of ${slots.length}, face down${slot.teaser ? ", something good" : ""}. Flip it.`;
   const summaryLine = loan ? "Shuffled into your deck for this bout. Gone when it ends."
     : daily ? "Yours to keep. It is in your collection now."
-      : reprint ? (remaining ? `${remaining} still to find in foil` : `${source.name} is gilded: every card in foil`)
-        : `${slots.length} filed${progress ? ` · ${source.name} ${progress.owned} / ${progress.total}` : ""}`;
+      : `${slots.length} filed${progress ? ` · ${source.name} ${progress.owned} / ${progress.total}` : ""}`;
   const turnedNames = slots.filter((_, index) => flipped.has(index)).map((slot) => `${slot.card.name}${slot.foil ? " (foil)" : ""}`);
   const announcement = phase === "sealed" ? `${source.name}: a sealed pack. Tear it open to deal the cards face down.`
     : phase === "dealt" ? (turnedNames.length ? `${turnedNames.join(", ")}.` : `${slots.length} cards face down.${slots.some((slot) => slot.teaser) ? " Something good is in there." : ""}`)
       : `${summaryLine}.${completion ? ` ${completionAnnouncement(completion.seriesName, completion.rewards)}` : ""}`;
-  const footNote = phase === "summary" ? summaryLine : phase === "dealt" ? `${faceDown.length} face down · tap a card or press Enter` : career && !daily && !reprint ? "Already filed: leaving early loses nothing" : "";
+  const footNote = phase === "summary" ? summaryLine : phase === "dealt" ? `${faceDown.length} face down · tap a card or press Enter` : career && !daily ? "Already filed: leaving early loses nothing" : "";
 
   return createPortal(<div className="pack-ceremony-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onDone()}>
     <div ref={dialogRef} className={`pack-ceremony is-${phase}${daily ? " pack-ceremony--daily" : ""}${reduced ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-labelledby="pack-ceremony-title" aria-describedby="pack-ceremony-reveal">
       <header className="pack-ceremony-head">
-        <span className="eyebrow">{eyebrowFor({ mode, daily, reprint, packNumber })}</span>
+        <span className="eyebrow">{eyebrowFor({ mode, daily, packNumber })}</span>
         <h2 id="pack-ceremony-title">{source.name}</h2>
         {phase === "sealed" && <p>{source.tagline}</p>}
       </header>
@@ -239,7 +235,7 @@ export function PackCeremony({ source, cards, packNumber, remaining, mode, ticke
                   </span>
                 </button>
                 {slot.teaser && !up && <span className="pack-card-tag" aria-hidden="true">Something good</span>}
-                {up && career && !reprint && !daily && <span className="pack-card-new" aria-hidden="true">New</span>}
+                {up && career && !daily && <span className="pack-card-new" aria-hidden="true">New</span>}
                 {up && slot.foil && <span className="foil-badge pack-card-foil-badge" aria-hidden="true">Foil</span>}
               </li>;
             })}

@@ -17,7 +17,8 @@ test("a new career starts at Level 1 with nothing earned", () => {
 });
 
 test("progress runs through the current level", () => {
-  const state = economy.settle({ ...fresh(), merit: 150 + 25 }).state;
+  const levelTwo = economy.levels.find((entry) => entry.level === 2).meritTotal;
+  const state = economy.settle({ ...fresh(), merit: levelTwo + 25 }).state;
   const summary = summarizeCareer(snapshot(state));
   assert.equal(summary.level, 2);
   assert.ok(summary.fraction > 0 && summary.fraction < 1);
