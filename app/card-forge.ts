@@ -29,6 +29,17 @@ export type ForgeMenu = {
   templates: MenuTemplate[]; backdrops: { id: string; label: string }[]; stagePresets: MenuStage[];
 };
 export const FORGE_MENU = menuJson as unknown as ForgeMenu;
+/** FNV-1a, 32 bits, as 8 hex digits: a short, stable fingerprint of a text. */
+function fingerprint(text: string) {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < text.length; index += 1) hash = Math.imul(hash ^ text.charCodeAt(index), 0x01000193) >>> 0;
+  return hash.toString(16).padStart(8, "0");
+}
+/**
+ * A fingerprint of everything the menu prices and allows. It changes whenever a menu update could re-price or clamp a
+ * saved card, so the binder can tell the player once ("Updated by the Forge", app/forge-binder.ts).
+ */
+export const MENU_REVISION = fingerprint(JSON.stringify((({ kinds, zones, zoneCost, maxEffects, maxCost, focusValue, effects }) => ({ kinds, zones, zoneCost, maxEffects, maxCost, focusValue, effects }))(FORGE_MENU)));
 export const FORGE_KINDS = Object.keys(FORGE_MENU.kinds) as ForgeKind[];
 export const effectsFor = (kind: ForgeKind) => FORGE_MENU.effects.filter((effect) => effect.kinds.includes(kind));
 
@@ -66,8 +77,10 @@ export function cleanDesign(raw: (Partial<ForgeDesign> & Legacy) | null | undefi
   const legacyKind = raw.designType === "Defense" ? "Defense" : raw.designType ? "Attack" : undefined;
   const kind: ForgeKind = FORGE_KINDS.includes(raw.kind as ForgeKind) ? raw.kind as ForgeKind : legacyKind ?? base.kind;
   const range = FORGE_MENU.kinds[kind];
-  const legacyZone = raw.rail?.find((entry) => /zone/i.test(entry.label ?? ""))?.value;
-  const legacyPower = raw.rail?.[0]?.value;
+  // Old saves and share codes are untrusted: a rail that is not a list of entries is ignored, never trusted to be one.
+  const rail = (Array.isArray(raw.rail) ? raw.rail : []).filter((entry) => entry && typeof entry === "object");
+  const legacyZone = rail.find((entry) => /zone/i.test(String(entry.label ?? "")))?.value;
+  const legacyPower = rail[0]?.value;
   const zone = FORGE_MENU.zones.find((entry) => entry === raw.zone) ?? FORGE_MENU.zones.find((entry) => entry === legacyZone) ?? base.zone;
   const offered = effectsFor(kind);
   const effects: ForgeEffect[] = [];

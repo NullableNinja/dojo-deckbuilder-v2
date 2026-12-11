@@ -214,6 +214,9 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
       case "scene-choices": return sceneChoicesLine(placeName(event), event.values, name);
       case "scene-collected": return Array.isArray(event.values) ? `${placeName(event)}: Hits so far in ${event.values.join(", ")}.` : null;
       case "purchase": return `${name(event.player)} ${verb(event.player, "buy", "buys")} ${cardName(event.card)} for ${event.cost} Focus.`;
+      // What Gold Stars bought (engine/seat-upgrades.mjs): a commendation ability firing, a refined copy bought.
+      case "commendation": return event.action === "heal" ? `Field Commendation: ${name(event.player)} ${verb(event.player, "heal", "heals")} ${event.amount}.` : null;
+      case "refined": return `${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.card)} is refined: +${event.amount} ${event.stat}.`;
       case "combo-learned": return `${name(event.player)} ${verb(event.player, "learn", "learns")} ${cardName(event.combo)}.`;
       case "combo-completed": return `Combo! ${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.combo)} fires.`;
       case "defense-practice": return `${name(event.player)} ${verb(event.player, "practice", "practices")} ${cardName(event.card)} for ${event.focus} Focus.`;

@@ -28,5 +28,6 @@ export async function loadGameData() {
   const experiments = { registry, cards: experimentalCards, retunes, statusEffects };
   // The Card Forge menu (engine/custom-cards.mjs) builds a table's custom cards when it brings some.
   const forge = await readJson("content/card-forge.json");
-  return { definition, cards: catalog.cards, rules, cardEffects, cardEffectById, comboRequirements, byId, experiments, forge };
+  const upgrades = await readJson("content/fighter-upgrades.json");
+  return { definition, cards: catalog.cards, rules, cardEffects, cardEffectById, comboRequirements, byId, experiments, forge, upgrades };
 }

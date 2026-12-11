@@ -21,6 +21,7 @@ import { navigate, replaceRoute } from "./routing";
 import { campaignDone, caseAccess, recordOpen, unlockHint, useLivingSave, type CaseFile, type Dossier, type Facts, type LivingSave } from "./living-dojo";
 import { livingEntry, useArchive, useDossier } from "./living-dojo-load";
 import { StoryPanel, storyPlace } from "./personnel-story";
+import { CommendationLine } from "./workshop-commendation-line";
 import "./personnel.css";
 import { HeroIntro } from "./hero-intro";
 
@@ -125,6 +126,7 @@ function RecordPanel({ fighter, record }: { fighter: Fighter; record: FighterRec
     <ol className="personnel-seal-list">{seals.map((seal) => <li key={seal.id} className={`is-${seal.id}${seal.earned ? " is-earned" : ""}`}><b>{seal.name}</b><span>{seal.need}</span><i role="meter" aria-label={`${seal.name} progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(seal.progress * 100)}><em style={{ width: `${seal.progress * 100}%` }} /></i></li>)}</ol>
     {favourites.length > 0 && <><h3>Favourite filings</h3><ul className="personnel-favourites">{favourites.map(([catalogId, count]) => { const card = clashCardByCatalogId(catalogId); return card ? <li key={catalogId}><button type="button" onClick={() => navigate({ page: "cards", cardId: catalogId })}><img src={artistUrl(card)} alt="" /><span>{card.name}</span><small>played {count}×</small></button></li> : null; })}</ul></>}
     {powers.length > 0 && <><h3>Registered abilities</h3><ul className="personnel-powers">{powers.map((power, index) => <li key={index}><b>{power.belt ? `${power.belt} Belt${power.name ? ` · ${power.name}` : ""}` : "Always on"}</b> {power.text}</li>)}</ul></>}
+    <CommendationLine fighterId={fighter.catalogId} />
   </div>;
 }
 

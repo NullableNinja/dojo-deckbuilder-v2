@@ -14,6 +14,7 @@ import "./forge-stamps.css";
 import "./forge-record.css";
 import { nextSlotLine, slotsLine, type ForgeSlots } from "./forge-five";
 import { ForgeStarters } from "./forge-rules-panel";
+import { forgeReadiness } from "./forge-readiness";
 
 type FiveSlotsProps = {
   binder: Binder;
@@ -91,6 +92,19 @@ function BinderTools({ empty, storedBytes, onExport, onImport }: { empty: boolea
   </details>;
 }
 
+/**
+ * What the player should know about a design before it plays: what a menu update changed on it (until it is opened),
+ * and, when it cannot be dealt, why it sits out of the Market (app/forge-readiness.ts).
+ */
+function BinderCardNotes({ entry, inFive }: { entry: BinderEntry; inFive: boolean }) {
+  const readiness = forgeReadiness(entry.design, entry.uid);
+  if (!entry.notice?.length && readiness.ready) return null;
+  return <>
+    {entry.notice?.length ? <p className="forge-binder-note" data-tone="ink"><b>Updated by the Forge:</b> {entry.notice.join(", ")}</p> : null}
+    {!readiness.ready && <p className="forge-binder-note" data-tone="fix"><b>{inFive ? "Sits out of your Market:" : "Not ready to play:"}</b> {readiness.reasons.join(". ")}</p>}
+  </>;
+}
+
 /** One design in the grid: open it, star it, remove it, and its record strip, which opens its Performance Review. */
 function BinderCard({ entry, open, inFive, pictures, ledger, onOpen, onToggleFive, onRemove, onReview }: { entry: BinderEntry; open: boolean; inFive: boolean; pictures: Record<string, string>; ledger: ForgeLedger; onReview: (entry: BinderEntry) => void; onRemove: (entry: BinderEntry) => void } & Pick<BinderPanelProps, "onOpen" | "onToggleFive">) {
   const name = entry.design.name;
@@ -99,6 +113,7 @@ function BinderCard({ entry, open, inFive, pictures, ledger, onOpen, onToggleFiv
   return <li className={open ? "is-open" : ""}>
     <button type="button" className="forge-binder-card" data-uid={entry.uid} onClick={() => onOpen(entry)} aria-label={`Open ${name}, ${serialLabel(entry.serial)}`}><CardFace card={faceFor(entry.design, pictures)} finish={entry.design.foil ? "foil" : "plain"} size="sm" /></button>
     <span className="forge-serial" aria-hidden="true">{serialLabel(entry.serial)}</span>
+    <BinderCardNotes entry={entry} inFive={inFive} />
     {stamps.length > 0 && <span className="forge-binder-stamps">{stamps.slice(-2).map((stamp) => <span key={stamp.id} className="forge-pride-stamp" data-ink={stamp.ink}>{stamp.label}</span>)}</span>}
     <button type="button" className={`forge-field-strip${field ? " has-record" : ""}`} onClick={() => onReview(entry)} aria-label={`Performance review of ${name}: ${fieldStrip(field)}`}>{fieldStrip(field)}</button>
     <span className="forge-binder-tools">

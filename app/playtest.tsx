@@ -80,7 +80,10 @@ import { useMatchEdition } from "./match-edition";
 import { defaultMatchEdition, editionForMode } from "./edition-policy";
 import { PrintingField } from "./printing-choice";
 import { ForgeFiveRow, forgeBadge, forgeKicker } from "./forge-five-row";
+import { UpgradesRow } from "./workshop-row";
 import { currentForgeFive, forgeSlots, withForgeFiveOnMat } from "./forge-five";
+import { withUpgradesOnMat } from "./workshop-table";
+import { currentUpgrades } from "./workshop-store";
 import { useForgeBinder } from "./forge-binder-store";
 
 /**
@@ -3118,6 +3121,7 @@ function SetupView({ selectedId, setSelectedId, settings, setSettings, begin, mo
               <Switch label="Balanced opening Market" description={tableDescription("balancedMarket")} checked={settings.balancedMarket} onChange={(value) => setSettings({ ...settings, balancedMarket: value })} />
             </div>
             <ForgeFiveRow edition={edition} mode={sessionMode} />
+            <UpgradesRow fighterId={selected.catalogId} edition={edition} />
             <h3 className="play-panel-title">Your experience</h3>
             <div className="play-switch-list"><Switch label="Decision Coach" description="Explains each phase and suggests a sensible move while you learn." checked={settings.guided} onChange={(value) => setSettings({ ...settings, guided: value })} /></div>
             <Segmented label="Combat motion" value={settings.motion} onChange={(value) => setSettings({ ...settings, motion: value as MotionMode })} options={[{ id: "full", label: "Full impact", hint: "Screen shake, impact words and card motion." }, { id: "reduced", label: "Reduced", hint: "Short cues without shake or travel." }, { id: "off", label: "Off", hint: "No combat animation at all." }]} />
@@ -5044,12 +5048,13 @@ export default function PlaytestView({ goTo }: { goTo: (view: "rules" | "cards" 
   const sceneRevealElement = sceneReveal && revealedScene && !match?.winner ? <SceneReveal key={sceneReveal.key} card={revealedScene} art={artistUrl(revealedScene)} previousName={sceneReveal.previousId ? cardFor(sceneReveal.previousId)?.name : null} round={sceneReveal.round} opening={sceneReveal.opening} targetSelector=".playtest-shell--live .combat-stage-heading > button" reducedMotion={cardMotionDisabled(settings.motion)} onDone={() => setSceneReveal(null)} /> : null;
   /** The player's table for an engine match in this printing: their switches, and only the house rules it plays. */
   const duelTable = (printing: Edition) => withEdition({ tempo: settings.tempo, locations: settings.locations, balancedMarket: settings.balancedMarket, houseRules: houseRulesForEdition(settings.houseRuleIds, printing) }, printing);
-  /** The table a new match on the mat starts from. The player's own match adds their Forge Five to the Market; an event
-   * (the Daily Bout, Orientation Day, the Fundamentals, a puzzle) never does, and a resumed match keeps its own table. */
+  /** The table a new match on the mat starts from. The player's own match adds their Forge Five to the Market and their
+   * upgrades to their seat; an event (the Daily Bout, Orientation Day, the Fundamentals, a puzzle) never does, and a
+   * resumed match keeps its own table. */
   const matTable = (start: QuickDuelStart) => {
     const mode = start === "resume" ? "quick-duel" : start.mode ?? "quick-duel";
     const table = duelTable(editionForMode(edition, mode));
-    return withForgeFiveOnMat(table, start, currentForgeFive());
+    return withUpgradesOnMat(withForgeFiveOnMat(table, start, currentForgeFive()), start, currentUpgrades());
   };
   // The classic mat is the First Printing's retiring runtime.
   const classicHouseRuleIds = classicMatHouseRules(settings.houseRuleIds);

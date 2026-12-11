@@ -4,7 +4,7 @@
 // Delete removes it), so every placement can be made without a mouse.
 import { useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { NATURAL_HEIGHT, SCALE_RANGE, type Scene, type SceneLayer } from "./forge-scene";
-import { CAST_MEMBERS, layerUrl, poseLabel, PROPS } from "./forge-assets";
+import { CAST_MEMBERS, layerUrl, poseLabel, poseRetired, PROPS } from "./forge-assets";
 import { layerSize, opaqueBox, visibleArea, WHOLE_CANVAS, type Box } from "./forge-layer-geometry";
 import "./forge-scene.css";
 
@@ -31,8 +31,9 @@ const handleStyle = (layer: SceneLayer): CSSProperties => {
   return { left: `clamp(22px, ${percent(area.right)}, calc(100% - 22px))`, top: `clamp(22px, ${percent(area.top)}, calc(100% - 22px))` };
 };
 
+/** A layer as the editor names it ("Alice, Front kick"); a pose the library no longer has says "pose retired". */
 export const layerName = (layer: SceneLayer) => layer.kind === "cast"
-  ? `${CAST_MEMBERS.find((member) => member.id === layer.id)?.name ?? layer.id}${layer.pose ? `, ${poseLabel(layer.pose, layer.id)}` : ""}`
+  ? `${CAST_MEMBERS.find((member) => member.id === layer.id)?.name ?? layer.id}${layer.pose ? `, ${poseRetired(layer) ? "pose retired" : poseLabel(layer.pose, layer.id)}` : ""}`
   : PROPS.find((prop) => prop.id === layer.id)?.name ?? layer.id;
 
 /** A scene as it prints on a card: the backdrop fills the art box, the layers stand on the fitted 4:3 stage. */

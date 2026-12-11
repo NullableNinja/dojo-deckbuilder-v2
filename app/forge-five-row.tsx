@@ -37,9 +37,11 @@ export function ForgeFiveRow({ edition, mode }: { edition: Edition; mode: string
   const reason = forgeFiveSitsOut("play", printing, { ...hand, on: true }, mode);
   const statuses = !reason && fiveNeedsStatuses(hand.specs);
   const next = nextSlotLine(slots);
+  const waiting = fiveEntries(binder, slots.open).length - hand.specs.length;
   const description = [
     `Either side may buy them at the Forge's price; the match pays as usual. ${slotsLine(hand.specs.length, slots)}${next ? ` · ${next}` : ""}.`,
     sitOutNote(reason, slots),
+    waiting ? `${plural(waiting)} starred ${waiting === 1 ? "sits" : "sit"} out until fixed in the Card Forge.` : null,
     statuses && binder.fiveOn ? "One of them uses a status, so status effects are on for this match." : null,
   ].filter(Boolean).join(" ");
   return <div className="play-forge-five">

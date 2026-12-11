@@ -1,10 +1,11 @@
 // The Card Forge's Art page: stage presets, the backdrop, the scene editor at the card's true proportions, the selected
-// layer's tools, the cast and props, your own picture, foil and flavor. Undo and Redo (buttons, Ctrl+Z and
+// layer's tools (the pose sheet for a character, app/forge-pose-sheet.tsx), the cast and props, your own picture, foil and flavor. Undo and Redo (buttons, Ctrl+Z and
 // Ctrl+Shift+Z) take back scene edits; the history itself lives in the page (app/forge-history.ts).
 import type { KeyboardEvent } from "react";
 import type { ForgeDesign } from "./card-forge";
 import { MAX_LAYERS, newLayer, SCALE_RANGE, type Scene, type SceneLayer } from "./forge-scene";
-import { CAST_MEMBERS, DEFAULT_POSE, poseLabel, PROPS } from "./forge-assets";
+import { CAST_MEMBERS, poseRetired, PROPS } from "./forge-assets";
+import { ForgePosePicker } from "./forge-pose-sheet";
 import { ForgeSceneEditor, layerName } from "./forge-scene-view";
 import { RadioSegment } from "./forge-segment";
 import { BACKDROPS, PLAIN_BACKDROP, STAGE_PRESETS, withBackdrop, withPreset } from "./forge-starters";
@@ -62,10 +63,7 @@ export function ForgeArtDesk({ design, onScene, onField, onUpload, selected, onS
       </div>
       {active && <div className="forge-wide forge-layer-tools" role="group" aria-label={`Selected: ${layerName(active)}`}>
         <b className="forge-layer-name">{layerName(active)}</b>
-        {member && <label><span>Pose</span><select value={active.pose ?? ""} onChange={(event) => editLayer({ pose: event.target.value || null })}>
-          <option value="">{poseLabel(null, member.id)}</option>
-          {member.poses.filter((pose) => pose.id !== DEFAULT_POSE).map((pose) => <option key={pose.id} value={pose.id}>{pose.name}</option>)}
-        </select></label>}
+        {member && <ForgePosePicker key={`${selected}-${member.id}`} member={member} pose={active.pose} retired={poseRetired(active)} onPick={(pose) => editLayer({ pose })} />}
         <button type="button" className="button ghost" aria-pressed={active.flip} onClick={() => editLayer({ flip: !active.flip })}>Facing {active.flip ? "left" : "right"} ⇄</button>
         <label className="forge-size"><span>Size</span><input type="range" min={SCALE_RANGE.min} max={SCALE_RANGE.max} step={0.05} value={active.scale} onChange={(event) => editLayer({ scale: Number(event.target.value) }, `size-${selected}`)} /></label>
         <button type="button" className="button ghost" onClick={() => moveLayer(1)} disabled={selected === layers.length - 1}>Bring forward</button>

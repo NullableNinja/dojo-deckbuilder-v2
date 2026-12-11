@@ -1,5 +1,6 @@
 /* The Card Forge (#forge). Paper-Fu tokens only, so light and dark are both covered. */
 .forge-desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); gap: 28px; align-items: start; }
+.forge-desk.is-workshop { grid-template-columns: minmax(0, 1fr); }
 .forge-pages .page-tabpanel { gap: 16px; }
 .forge-form, .forge-art { display: grid; gap: 16px; min-width: 0; }
 .forge-page fieldset { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; min-width: 0; margin: 0; padding: 14px; border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); }
@@ -23,7 +24,7 @@
 
 /* The sticky preview beside the pages (from 861 px), with the save action under the card. */
 .forge-pages { grid-column: 1; grid-row: 1; }
-.forge-preview { grid-column: 2; grid-row: 1; position: sticky; top: 96px; display: grid; gap: 12px; }
+.forge-preview { grid-column: 2; grid-row: 1; position: sticky; top: 96px; display: grid; gap: 12px; max-height: calc(100vh - 110px); overflow-y: auto; overscroll-behavior: contain; padding: 2px; }
 .forge-preview-act { width: 100%; }
 .is-done:is(.forge-preview-act, .forge-dock-act) { color: var(--pf-ink); background: var(--pf-surface); border-color: var(--pf-brass); box-shadow: none; cursor: default; }
 
@@ -175,8 +176,8 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
 @keyframes forge-tick-a { 40% { scale: 1.18; } }
 @keyframes forge-tick-b { 40% { scale: 1.18; } }
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="reduced"]) .forge-preview[data-pulse="a"] .pf-face { animation: forge-settle-a .16s ease-out; }
-  :root:not([data-motion="reduced"]) .forge-preview[data-pulse="b"] .pf-face { animation: forge-settle-b .16s ease-out; }
+  :root:not([data-motion="reduced"]) .forge-preview[data-pulse="a"] .forge-compare-cards > figure:last-child .pf-face { animation: forge-settle-a .16s ease-out; }
+  :root:not([data-motion="reduced"]) .forge-preview[data-pulse="b"] .forge-compare-cards > figure:last-child .pf-face { animation: forge-settle-b .16s ease-out; }
   :root:not([data-motion="reduced"]) [data-pulse="a"] :is(.pf-face-coin, .forge-dock-cost) { animation: forge-tick-a .24s ease-out; }
   :root:not([data-motion="reduced"]) [data-pulse="b"] :is(.pf-face-coin, .forge-dock-cost) { animation: forge-tick-b .24s ease-out; }
   :root:not([data-motion="reduced"]) .forge-prop-shelf > summary::before { transition: rotate .15s ease; }
@@ -184,7 +185,7 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
 .forge-preview .pf-face-rules p, .forge-dock-copy > span { transition: color .45s ease-out; }
 /* The filing ceremony: on a design's first save a rubber "FILED · No. 0042" stamp lands on the card (and on the dock on
    phones), in ember ink with an offset paper shadow, and lifts away. Under reduced motion it shows without landing. */
-.forge-preview-card { position: relative; }
+.forge-compare .forge-filed-stamp { padding: 5px 9px; border-width: 3px; font-size: 14px; }
 .forge-filed-stamp {
   position: absolute; z-index: 3; top: 42%; left: 50%; translate: -50% -50%; rotate: -8deg; padding: 8px 14px;
   color: var(--pf-action-text); background: color-mix(in srgb, var(--pf-surface) 82%, transparent); border: 4px solid var(--pf-action); border-radius: 4px;
@@ -198,8 +199,92 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
 
 [data-fresh] :is(.pf-face-rules p, .forge-dock-copy > span) { color: var(--pf-action-text); transition: none; }
 
+.forge-compare { min-width: 0; display: grid; gap: 10px; padding: 10px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
+.forge-compare-cards, .forge-changes { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); justify-content: center; gap: 10px; }
+.forge-compare-cards > figure { min-width: 0; display: grid; gap: 7px; margin: 0; }
+.forge-compare-cards figcaption { color: var(--pf-muted); font: 700 13px/1 var(--pf-label); letter-spacing: .09em; text-align: center; text-transform: uppercase; }
+.forge-compare-cards > figure:last-child figcaption { color: var(--pf-brass-text); }
+.forge-compare-face { position: relative; }
+.forge-compare-face > button { position: absolute; z-index: 2; inset: 0; width: 100%; padding: 0; border: 0; border-radius: var(--pf-radius-small); background: transparent; cursor: zoom-in; }
+/* The proofs read as printed cards under either lighting setting. */
+:root[data-theme="dark"] .forge-compare-face .pf-face {
+  --face-paper: var(--pf-cutout-paper);
+  --face-sheet: color-mix(in srgb, var(--pf-cutout-paper) 88%, var(--face-accent));
+  --face-ink: var(--pf-cutout-ink);
+  --pf-ink: var(--pf-cutout-ink);
+  --pf-muted: color-mix(in srgb, var(--pf-cutout-ink) 74%, var(--pf-cutout-paper));
+  --pf-danger: var(--pf-object-ember);
+  --pf-surface-raised: var(--pf-cutout-paper);
+}
+:root[data-theme="dark"] .forge-compare-face .pf-face-rules h4 { color: var(--face-ink); }
+.forge-changes { margin: 0; }
+.forge-changes > div { padding: 6px 8px; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: var(--pf-surface); }
+.forge-changes > div:only-child { grid-column: 1 / -1; }
+.forge-changes dt { color: var(--pf-muted); font: 700 12px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
+.forge-changes dd { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0; font: 400 clamp(16px, 6vw, 28px)/1.1 var(--pf-display); }
+.forge-change-arrow { color: var(--pf-brass-text); }
+.forge-changes dd b { color: var(--pf-action-text); font-weight: 400; }
+/* The change list: every change against the starting point, each with what it did to the cost. Arrows and signs carry
+   the direction; ember marks a rise and ink a fall, never colour alone. */
+.forge-change-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.35; }
+.forge-change-list li { display: flex; gap: 6px; align-items: baseline; padding: 4px 8px; border-left: 3px solid var(--pf-line-strong); background: var(--pf-surface); overflow-wrap: anywhere; }
+.forge-change-list li[data-direction="up"] { border-left-color: var(--pf-action); }
+.forge-change-list li[data-direction="up"] b { color: var(--pf-action-text); }
+.forge-change-list li[data-direction="down"] { border-left-color: var(--pf-blue); }
+.forge-change-list li[data-direction="down"] b { color: var(--pf-ink); }
+.forge-change-list li > span[aria-hidden] { flex: none; width: 1em; text-align: center; color: var(--pf-ink-soft); }
+.forge-change-list .is-quiet { color: var(--pf-muted); font-style: italic; }
+/* The Market line under Save: what saving means for the player's Market, said before they save. */
+.forge-market-line { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--pf-ink); font: 700 12.5px/1.35 var(--pf-mono); }
+.forge-market-line::before { content: ""; flex: none; width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 2px; transform: rotate(45deg); }
+.forge-market-line[data-tone="brass"] { color: var(--pf-brass-text); }
+.forge-market-line[data-tone="ink"] { color: var(--pf-ink-soft); }
+.forge-market-line[data-tone="fix"] { color: var(--pf-action-text); }
+.forge-preview .forge-compare { padding: 8px; }
+.forge-preview .forge-compare-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* The Resume banner: the draft left on this device, offered back before anything else. */
+.forge-resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 0 0 14px; padding: 10px 14px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1.5px solid var(--pf-line-strong); border-left: 5px solid var(--pf-brass); border-radius: var(--pf-radius-small); box-shadow: var(--pf-shadow-paper); }
+.forge-resume p { flex: 1 1 260px; margin: 0; overflow-wrap: anywhere; }
+.forge-resume-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.forge-resume-actions .button { min-height: 44px; }
+/* The selected character's Pose button: its current pose's thumbnail and name. */
+.forge-pose-button { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 4px 12px 4px 4px; text-align: left; }
+.forge-pose-button img { width: 64px; height: 48px; object-fit: contain; background: var(--pf-surface); border: 1px solid var(--pf-line); border-radius: 4px; }
+.forge-pose-button span { display: grid; gap: 1px; line-height: 1.2; }
+.forge-pose-button small { color: var(--pf-muted); font: 700 11px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
+/* The pose sheet: search, family chips and the thumbnail grid (3 across at 360 px, 4 at 430 px). */
+.forge-pose-sheet { display: grid; gap: 10px; }
+.forge-pose-search { display: grid; gap: 4px; font-weight: 700; color: var(--pf-muted); font-size: 12px; }
+.forge-pose-search input { min-height: 44px; padding: 0 12px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); font: inherit; font-size: 16px; font-weight: 500; }
+.forge-pose-families { display: flex; flex-wrap: wrap; gap: 6px; }
+.forge-pose-families button[aria-checked="true"] { color: var(--pf-on-blue); background: var(--pf-blue); border-color: var(--pf-blue); }
+.forge-pose-count { margin: 0; color: var(--pf-muted); font: 700 12px/1.2 var(--pf-mono); }
+.forge-pose-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.forge-pose-cell { display: grid; align-content: start; gap: 4px; min-height: 44px; padding: 4px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line); border-radius: var(--pf-radius-small); cursor: pointer; font-size: 12px; line-height: 1.2; text-align: center; }
+.forge-pose-cell img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+.forge-pose-cell[aria-selected="true"] { border-color: var(--pf-brass); box-shadow: inset 0 0 0 2px var(--pf-brass); background: var(--pf-surface-raised); }
+.forge-pose-cell:hover { border-color: var(--pf-line-strong); }
+.forge-pose-cell:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+.forge-pose-none { display: grid; gap: 8px; justify-items: start; }
+/* A binder card's notes: what a menu update changed, and why a design sits out. */
+.forge-binder-note { margin: 4px 0 0; padding: 4px 8px; font-size: 12px; line-height: 1.35; border-left: 3px solid var(--pf-line-strong); background: var(--pf-surface); color: var(--pf-ink); overflow-wrap: anywhere; }
+.forge-binder-note[data-tone="fix"] { border-left-color: var(--pf-action); }
+.forge-binder-note[data-tone="fix"] b { color: var(--pf-action-text); }
+/* The pose sheet opens over the whole editor: a plain scrim, without the shared modal's blur, which repaints the page
+   under it and costs a mid phone a few frames before the first thumbnails show. */
+.modal-backdrop--sheet { backdrop-filter: none; }
+/* The shared modal's red "!" stamp reads as a warning; a pose picker has nothing to warn about. */
+.detail-modal--sheet > .modal-burst { display: none; }
+@media (max-width: 860px) {
+  /* The pose sheet rises from the bottom edge on phones. */
+  .modal-backdrop--sheet { place-items: end stretch; padding: 0; }
+  .detail-modal--sheet { width: 100%; max-height: min(86vh, 720px); padding: 18px 14px calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 14px 14px 0 0; }
+  .detail-modal--sheet > h2 { font-size: 28px; margin-bottom: 10px; }
+  .forge-pose-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+}
+@media (min-width: 420px) and (max-width: 860px) { .forge-pose-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 860px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
-  main.forge-page { margin-top: 12px; padding: 0 0 96px; border: 0; background: transparent; }
+  main.forge-page { margin-top: 12px; padding: 0 0 124px; border: 0; background: transparent; }
   .forge-page .forge-hero { margin-bottom: 10px; padding: 3px 10px; border: 1px solid var(--pf-line-strong); border-left: 4px solid var(--pf-action); border-radius: var(--pf-radius-small); background: var(--pf-surface-raised); }
   .forge-hero > div { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; }
   .forge-hero .eyebrow { display: none; }
@@ -224,31 +309,6 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
   /* The Rules page stays short enough that Random, Mid, 4 and Weaken share one screen: the legend already says
      "Effects", and a chosen effect keeps its help for screen readers while its stepper sits beside its name. */
   .forge-form { gap: 8px; }
-  .forge-compare { min-width: 0; display: grid; gap: 10px; padding: 10px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
-  .forge-compare-cards, .forge-changes { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); justify-content: center; gap: 10px; }
-  .forge-compare-cards > figure { min-width: 0; display: grid; gap: 7px; margin: 0; }
-  .forge-compare-cards figcaption { color: var(--pf-muted); font: 700 13px/1 var(--pf-label); letter-spacing: .09em; text-align: center; text-transform: uppercase; }
-  .forge-compare-cards > figure:last-child figcaption { color: var(--pf-brass-text); }
-  .forge-compare-face { position: relative; }
-  .forge-compare-face > button { position: absolute; z-index: 2; inset: 0; width: 100%; padding: 0; border: 0; border-radius: var(--pf-radius-small); background: transparent; cursor: zoom-in; }
-  /* The proofs read as printed cards under either lighting setting. */
-  :root[data-theme="dark"] .forge-compare-face .pf-face {
-    --face-paper: var(--pf-cutout-paper);
-    --face-sheet: color-mix(in srgb, var(--pf-cutout-paper) 88%, var(--face-accent));
-    --face-ink: var(--pf-cutout-ink);
-    --pf-ink: var(--pf-cutout-ink);
-    --pf-muted: color-mix(in srgb, var(--pf-cutout-ink) 74%, var(--pf-cutout-paper));
-    --pf-danger: var(--pf-object-ember);
-    --pf-surface-raised: var(--pf-cutout-paper);
-  }
-  :root[data-theme="dark"] .forge-compare-face .pf-face-rules h4 { color: var(--face-ink); }
-  .forge-changes { margin: 0; }
-  .forge-changes > div { padding: 6px 8px; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: var(--pf-surface); }
-  .forge-changes > div:only-child { grid-column: 1 / -1; }
-  .forge-changes dt { color: var(--pf-muted); font: 700 12px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
-  .forge-changes dd { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0; font: 400 clamp(16px, 6vw, 28px)/1.1 var(--pf-display); }
-  .forge-change-arrow { color: var(--pf-brass-text); }
-  .forge-changes dd b { color: var(--pf-action-text); font-weight: 400; }
   .forge-quick-power { display: grid; gap: 8px; padding: 10px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
   .forge-quick-power > b { font: 700 15px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
   .forge-quick-power > span:last-child { min-width: 0; padding-top: 7px; border-top: 1px solid var(--pf-line); font-weight: 700; overflow-wrap: anywhere; }
@@ -281,8 +341,10 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
   .forge-five-slot.is-filled { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .forge-five-slot.is-filled b { grid-column: 1 / -1; }
   .forge-five-slot.is-filled .forge-five-tools { margin-top: 0; }
-  .forge-dock { position: fixed; z-index: 55; inset: auto 0 var(--pf-thumb-bar-space); display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 10px; height: 66px; padding: 5px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px)); background: var(--pf-surface-raised); border-top: 2px solid var(--pf-line-strong); box-shadow: var(--pf-shadow-lifted); }
+  .forge-dock { position: fixed; z-index: 55; inset: auto 0 var(--pf-thumb-bar-space); display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; min-height: 66px; padding: 5px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px)); background: var(--pf-surface-raised); border-top: 2px solid var(--pf-line-strong); box-shadow: var(--pf-shadow-lifted); }
   .forge-dock--action { grid-template-columns: minmax(0, 1fr); }
+  /* The Market line sits on its own row above the dock's action, said with the button. */
+  .forge-dock .forge-market-line { grid-row: 1; grid-column: 1 / -1; justify-content: center; font-size: 11.5px; }
   .forge-dock--action .forge-dock-act { justify-self: center; width: min(100%, 600px); font: 400 20px/1.1 var(--pf-display); text-transform: uppercase; }
   .forge-dock-thumb { width: 46px; min-height: 44px; padding: 0; background: none; border: 0; border-radius: 6px; cursor: zoom-in; }
   .forge-dock-thumb > .pf-face { width: 46px; }
@@ -295,8 +357,8 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
   .forge-dock-slots { color: var(--pf-brass-text); font-weight: 800; }
   .forge-dock-next { overflow: hidden; color: var(--pf-ink-soft); font-size: 11.5px; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
   body:has(.forge-page) .back-to-top { display: none; }
-  html:has(.forge-page) { scroll-padding-bottom: calc(96px + var(--pf-thumb-bar-space)); }
-  body:has(.forge-page) .paper-toast-stack { top: auto; right: auto; left: 14px; bottom: calc(88px + var(--pf-thumb-bar-space)); width: calc(100vw - 28px); }
+  html:has(.forge-page) { scroll-padding-bottom: calc(124px + var(--pf-thumb-bar-space)); }
+  body:has(.forge-page) .paper-toast-stack { top: auto; right: auto; left: 14px; bottom: calc(112px + var(--pf-thumb-bar-space)); width: calc(100vw - 28px); }
 }
 @media (max-width: 379px) {
   .forge-starters .forge-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
