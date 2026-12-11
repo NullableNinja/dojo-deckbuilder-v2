@@ -36,6 +36,8 @@ export type ActElite = { bossProfileId: string; stage: "rival" | "mini-boss" | "
 export type Act = {
   id: ActId; title: string; question: string; board: string; opener: Box; doorOpen: boolean;
   bouts: { difficulty: string; opponentHp: number };
+  /** The act's chapters: the computer's difficulty and the opponent's HP (app/story-mode-status.ts keeps a copy). */
+  chapters: { difficulty: string; opponentHp: number };
   elites: ActElite[];
   keyObject: { corkId: string; campaign: string; at: Placement; confirmed?: boolean };
   ruling: number;

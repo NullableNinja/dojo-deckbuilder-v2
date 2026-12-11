@@ -115,7 +115,11 @@
       "doorOpen": false,
       "bouts": {
         "difficulty": "student",
-        "opponentHp": 22
+        "opponentHp": 16
+      },
+      "chapters": {
+        "difficulty": "student",
+        "opponentHp": 14
       },
       "elites": [
         {
@@ -184,7 +188,11 @@
       "doorOpen": false,
       "bouts": {
         "difficulty": "student",
-        "opponentHp": 25
+        "opponentHp": 20
+      },
+      "chapters": {
+        "difficulty": "student",
+        "opponentHp": 18
       },
       "elites": [
         {
@@ -255,6 +263,10 @@
         "difficulty": "certified",
         "opponentHp": 25
       },
+      "chapters": {
+        "difficulty": "student",
+        "opponentHp": 22
+      },
       "elites": [
         {
           "bossProfileId": "DDB-BPR-CORE-002",
@@ -323,6 +335,10 @@
       "bouts": {
         "difficulty": "certified",
         "opponentHp": 28
+      },
+      "chapters": {
+        "difficulty": "certified",
+        "opponentHp": 22
       },
       "elites": [
         {
@@ -407,6 +423,10 @@
         "difficulty": "master",
         "opponentHp": 28
       },
+      "chapters": {
+        "difficulty": "certified",
+        "opponentHp": 25
+      },
       "elites": [
         {
           "bossProfileId": "DDB-BPR-CORE-001",
@@ -475,6 +495,10 @@
       "bouts": {
         "difficulty": "master",
         "opponentHp": 30
+      },
+      "chapters": {
+        "difficulty": "certified",
+        "opponentHp": 25
       },
       "elites": [
         {

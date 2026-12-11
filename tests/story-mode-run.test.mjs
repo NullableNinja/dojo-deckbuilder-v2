@@ -7,10 +7,11 @@ import { readFileSync } from "node:fs";
 import * as sm from "../app/story-mode.ts";
 import { CAMPAIGNS, STORY, campaignById } from "../app/story-mode-data.ts";
 import { parseStorySave } from "../app/story-mode-store.ts";
-import { STORY_MODE_PLAN, storyModeStatusFrom } from "../app/story-mode-status.ts";
+import { STORY_MODE_CHAPTER_BOUTS, STORY_MODE_PLAN, chapterBoutFor, chapterLaunchTerms, storyModeStatusFrom } from "../app/story-mode-status.ts";
 import { grantDeskItem } from "../app/story-run-state.ts";
 import { EDITION_POLICY, withSwitch } from "../app/edition-policy.ts";
 import { EngineSession } from "../app/engine-session.ts";
+import { difficultyPolicy } from "../engine/difficulty.mjs";
 
 const JUNIOR = STORY.carbons.neverFighters[0];
 const RUN_FIGHTER = "DDB-CHR-CORE-005";
@@ -681,6 +682,76 @@ test("the status reader knows the board plan without loading the data", () => {
   const run = newRun("I", { facts });
   const stale = JSON.stringify({ ...sm.emptyStorySave(), plan: STORY.plan + 1, run: { ...run, plan: STORY.plan + 1 } });
   assert.equal(storyModeStatusFrom(stale).active, null, "a run on another plan is not shown, whatever the save's own plan says");
+});
+
+// ---------- Difficulty: Act I is the on-ramp ----------
+
+const DIFFICULTY_RANK = ["student", "certified", "master"];
+const hardness = ({ difficulty, opponentHp }) => DIFFICULTY_RANK.indexOf(difficulty) * 100 + opponentHp;
+const PARRY = "DDB-CHR-CORE-001";
+
+test("Act I is a gentle on-ramp: Student bouts and chapters at low opponent HP, harder act by act, never past the original table", () => {
+  const [first] = STORY.acts;
+  assert.deepEqual(first.bouts, { difficulty: "student", opponentHp: 16 }, "Act I encounters: Student, 16 HP");
+  assert.deepEqual(first.chapters, { difficulty: "student", opponentHp: 14 }, "Act I chapters: Student, 14 HP");
+  for (const [index, act] of STORY.acts.entries()) {
+    assert.ok(DIFFICULTY_RANK.includes(act.chapters.difficulty) && act.chapters.opponentHp > 0, `act ${act.id}: chapter terms`);
+    // Chapters used to be Certified at 25 HP everywhere: easing them must never make one harder than that.
+    assert.ok(hardness(act.chapters) <= hardness({ difficulty: "certified", opponentHp: 25 }), `act ${act.id}: no chapter harder than the original table`);
+    if (!index) continue;
+    const before = STORY.acts[index - 1];
+    assert.ok(hardness(act.chapters) >= hardness(before.chapters), `act ${act.id}: chapters never ease off after act ${before.id}`);
+    assert.ok(hardness(act.bouts) >= hardness(before.bouts), `act ${act.id}: bouts never ease off after act ${before.id}`);
+  }
+  assert.deepEqual(STORY_MODE_CHAPTER_BOUTS, Object.fromEntries(STORY.acts.map((act) => [act.id, act.chapters])), "app/story-mode-status.ts copies acts[].chapters");
+  for (const campaign of CAMPAIGNS) assert.deepEqual(chapterBoutFor(campaign.id), STORY.acts.find((act) => act.id === campaign.act).chapters, `${campaign.id} plays its act's chapter terms`);
+});
+
+test("a chapter launches on its act's terms, and a lost chapter's retry can carry a Care Package", () => {
+  const runner = readFileSync(new URL("../app/story-runner.tsx", import.meta.url), "utf8");
+  assert.match(runner, /chapterLaunchTerms\(fighterId, \{ carePackage \}\)/, "launchChapter asks for the act's terms");
+  assert.doesNotMatch(runner, /difficulty: "(student|certified|master)"/, "no difficulty hard-coded for chapters");
+  assert.match(runner, /!won && <CarePackageAsk/, "a lost chapter offers the Care Package before the retry");
+
+  const plain = chapterLaunchTerms(PARRY);
+  assert.deepEqual(plain, { difficulty: "student", position: { seats: [{}, { hp: 14, maxHp: 14 }] }, houseRules: [] });
+  const retry = chapterLaunchTerms(PARRY, { carePackage: true });
+  assert.deepEqual(retry.houseRules, ["care-package"]);
+
+  const opponent = campaignById(PARRY).chapters[0].opponentId;
+  const session = (terms) => new EngineSession({
+    mode: "quick-duel", seed: 11, fighters: [PARRY, opponent], humanSeats: [0], rulesVersion: "test", event: { kind: "story", id: `${PARRY}/001-chapter-1` },
+    table: { tempo: true, locations: true, balancedMarket: true, houseRules: terms.houseRules, cardPool: null }, difficulty: terms.difficulty, position: terms.position,
+  });
+  const first = session(plain).game;
+  assert.deepEqual([first.players[0].hp, first.players[0].maxHp], [25, 25], "the page's fighter starts at full HP");
+  assert.deepEqual([first.players[1].hp, first.players[1].maxHp], [14, 14], "the chapter opponent at the act's HP");
+  assert.equal([...first.players[0].deck, ...first.players[0].hand].filter((card) => card.openingPack).length, 0, "no pack unless asked");
+  const boosted = session(retry).game;
+  assert.equal([...boosted.players[0].deck, ...boosted.players[0].hand].filter((card) => card.openingPack).length, 5, "the retry's Care Package reaches the engine");
+});
+
+test("the first chapter is winnable for a Student-level player: seeded sims through the engine", () => {
+  const opponent = campaignById(PARRY).chapters[0].opponentId;
+  const terms = chapterLaunchTerms(PARRY);
+  const player = difficultyPolicy("student");
+  const computer = difficultyPolicy(terms.difficulty);
+  const bySeat = {
+    chooseAction: (game, legal) => ((legal[0]?.playerId ?? game.activePlayer) === 0 ? player : computer).chooseAction(game, legal),
+    chooseChoice: (game, pending) => (pending.playerId === 0 ? player : computer).chooseChoice(game, pending),
+  };
+  const SEEDS = 40;
+  let won = 0;
+  for (let seed = 1; seed <= SEEDS; seed += 1) {
+    const duel = new EngineSession({
+      mode: "quick-duel", seed, fighters: [PARRY, opponent], humanSeats: [], rulesVersion: "test",
+      table: { tempo: true, locations: true, balancedMarket: true, houseRules: terms.houseRules, cardPool: null }, difficulty: terms.difficulty, position: terms.position,
+    }, bySeat);
+    duel.runToEnd(20000);
+    if (duel.game.winner === 0) won += 1;
+  }
+  // Measured over 200 seeds at these terms: about 80% (it was about 20% at the old Certified, 25 HP table).
+  assert.ok(won / SEEDS >= 0.6, `a Student stand-in wins the first chapter ${won} of ${SEEDS}`);
 });
 
 test("the run modules name no fighter, card or boss and never file a chapter", () => {

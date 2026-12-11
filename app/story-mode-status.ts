@@ -1,7 +1,9 @@
 // What the rest of the site shows about Story Mode (Home, Play, the chapter result) without loading its data or run
-// module: the active run's act, page, fighter and HP, the acts filed, the chapter the board is waiting on, and the
-// finale. Reads the same saved record as app/story-mode-store.ts (the pattern of app/field-test-status.ts). A run dealt
-// on another board plan is not shown: Story Mode will drop it when it opens.
+// module: the active run's act, page, fighter and HP, the acts filed, the chapter the board is waiting on, the
+// finale, and the terms a chapter is launched on. Reads the same saved record as app/story-mode-store.ts (the pattern
+// of app/field-test-status.ts). A run dealt on another board plan is not shown: Story Mode will drop it when it opens.
+import { CARE_PACKAGE } from "./care-package.ts";
+
 export const STORY_MODE_KEY = "dojo-deckbuilder-v2:paper-fu-story-mode-v1";
 /**
  * The board plan of content/story/story-mode.json, copied here so this reader stays free of the 125 KB data file.
@@ -32,6 +34,39 @@ export const storyModeOrder = () => Object.entries(STORY_MODE_ORDER).flatMap(([a
 
 /** Where a fighter's page sits in Story Mode: its act and whether it is a key or a side testimony (null: no page). */
 export const storyModeStop = (fighterId: string) => storyModeOrder().find((stop) => stop.id === fighterId) ?? null;
+
+export type ChapterBout = { difficulty: string; opponentHp: number };
+/**
+ * Each act's chapter bout (the data's `acts[].chapters`): the computer's difficulty and the chapter opponent's HP. Act I
+ * is the on-ramp; later acts climb back to the original table (Certified, 25 HP). Copied here so a chapter launches, and
+ * is retried from the mat, without the data file; tests/story-mode-run.test.mjs fails when the two differ.
+ */
+export const STORY_MODE_CHAPTER_BOUTS: Record<string, ChapterBout> = {
+  I: { difficulty: "student", opponentHp: 14 },
+  II: { difficulty: "student", opponentHp: 18 },
+  III: { difficulty: "student", opponentHp: 22 },
+  IV: { difficulty: "certified", opponentHp: 22 },
+  V: { difficulty: "certified", opponentHp: 25 },
+  VI: { difficulty: "certified", opponentHp: 25 },
+};
+/** The table a chapter outside Story Mode's order keeps: the original one. */
+const FALLBACK_CHAPTER_BOUT: ChapterBout = STORY_MODE_CHAPTER_BOUTS.VI;
+
+/** The chapter bout of a fighter's page: its act's terms (the original table for an id with no page). */
+export const chapterBoutFor = (fighterId: string): ChapterBout => STORY_MODE_CHAPTER_BOUTS[storyModeStop(fighterId)?.act ?? ""] ?? FALLBACK_CHAPTER_BOUT;
+
+/**
+ * What a chapter's Quick Duel is launched with: its act's difficulty, the opponent at the act's chapter HP (the page's
+ * fighter keeps the full starting HP), and the Care Package when the player took one for a retry after a loss.
+ */
+export function chapterLaunchTerms(fighterId: string, { carePackage = false }: { carePackage?: boolean } = {}) {
+  const { difficulty, opponentHp } = chapterBoutFor(fighterId);
+  return {
+    difficulty,
+    position: { seats: [{}, { hp: opponentHp, maxHp: opponentHp }] },
+    houseRules: carePackage ? [CARE_PACKAGE] : [],
+  };
+}
 
 /**
  * Whether an act can be opened (app/story-mode.ts actState is not "locked"): Act I always, a later act once the act
