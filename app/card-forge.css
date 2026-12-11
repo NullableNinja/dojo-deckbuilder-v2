@@ -178,11 +178,11 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="reduced"]) .forge-preview[data-pulse="a"] .forge-compare-cards > figure:last-child .pf-face { animation: forge-settle-a .16s ease-out; }
   :root:not([data-motion="reduced"]) .forge-preview[data-pulse="b"] .forge-compare-cards > figure:last-child .pf-face { animation: forge-settle-b .16s ease-out; }
-  :root:not([data-motion="reduced"]) [data-pulse="a"] :is(.pf-face-coin, .forge-dock-cost) { animation: forge-tick-a .24s ease-out; }
-  :root:not([data-motion="reduced"]) [data-pulse="b"] :is(.pf-face-coin, .forge-dock-cost) { animation: forge-tick-b .24s ease-out; }
+  :root:not([data-motion="reduced"]) [data-pulse="a"] :is(.pf-face-coin, .sf-price, .forge-dock-cost) { animation: forge-tick-a .24s ease-out; }
+  :root:not([data-motion="reduced"]) [data-pulse="b"] :is(.pf-face-coin, .sf-price, .forge-dock-cost) { animation: forge-tick-b .24s ease-out; }
   :root:not([data-motion="reduced"]) .forge-prop-shelf > summary::before { transition: rotate .15s ease; }
 }
-.forge-preview .pf-face-rules p, .forge-dock-copy > span { transition: color .45s ease-out; }
+.forge-preview :is(.pf-face-rules, .sf-rules) p, .forge-dock-copy > span { transition: color .45s ease-out; }
 /* The filing ceremony: on a design's first save a rubber "FILED · No. 0042" stamp lands on the card (and on the dock on
    phones), in ember ink with an offset paper shadow, and lifts away. Under reduced motion it shows without landing. */
 .forge-compare .forge-filed-stamp { padding: 5px 9px; border-width: 3px; font-size: 14px; }
@@ -197,7 +197,7 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
   :root:not([data-motion="reduced"]) .forge-filed-stamp { animation: forge-stamp-land .42s cubic-bezier(.2, 1.3, .4, 1) both; }
 }
 
-[data-fresh] :is(.pf-face-rules p, .forge-dock-copy > span) { color: var(--pf-action-text); transition: none; }
+[data-fresh] :is(.pf-face-rules p, .sf-rules p, .forge-dock-copy > span) { color: var(--pf-action-text); transition: none; }
 
 .forge-compare { min-width: 0; display: grid; gap: 10px; padding: 10px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
 .forge-compare-cards, .forge-changes { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); justify-content: center; gap: 10px; }

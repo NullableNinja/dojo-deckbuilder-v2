@@ -18,7 +18,7 @@ import { FighterSprite, useFighterPose } from "./fighter-sprite";
 import { resolveSprite } from "./fighter-sprites";
 import { useSpriteBounds } from "./sprite-frame";
 import { HitFeedback } from "./hit-feedback";
-import { CardPicture, DockButton, MomentumMeter, OpponentRing, PHASE_WORD, PREVIEW_ICON, StatGlyph, bossTitle, cardKind, healthTier, hpText, isAttackCard, isDefenseCard, num, previewClass, previewSentence, useHpTrail, type DeskView, type MatButton, type MatCard, type MatExtra, type Vfx } from "./mat-parts";
+import { CardPicture, DockButton, MomentumMeter, OpponentRing, PHASE_WORD, PREVIEW_ICON, StatGlyph, bossTitle, cardKind, healthTier, hpText, previewClass, previewSentence, useHpTrail, type DeskView, type MatButton, type MatCard, type MatExtra, type Vfx } from "./mat-parts";
 import { comboLimit, knownCombos, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import { buyLabel, wearPrice } from "./durability";
@@ -26,6 +26,8 @@ import { DurabilityStamp, useWearTable, WearGlyph } from "./durability-parts";
 import { carePackageCardWords, carePackageOn } from "./care-package";
 import { CarePackageMark, CarePackageStamp } from "./care-package-parts";
 import { RefinedMark, refinedCardWords } from "./refined-mark";
+import { hasDigitalFace, liftedWhy, PhoneHandCard, playStateOf, useHandCardSpeech } from "./phone-hand-card";
+import { handWhy, marketWhy, type WhyReason } from "./why-chip.ts";
 import "./phone-mat.css";
 import { saveStorage } from "./save-store.ts";
 
@@ -113,7 +115,7 @@ export function PhoneMat(props: PhoneMatProps) {
     <PhoneHud game={game} seat={them} side="ai" name={props.names.them} kicker={props.names.themKicker} onLoadout={() => props.open.loadout(them.id)} />
     <PhoneArena {...props.arena} game={game} me={me} them={them} selected={selected} selectedPreview={selected ? hand.preview(selected) : null} still={still} onInspect={props.open.inspect} />
     <PhoneHud game={game} seat={me} side="player" name={props.names.me} kicker={props.names.meKicker} onLoadout={() => props.open.loadout(me.id)} onCombos={() => props.open.desk("combo")} />
-    {!over && <PhoneHandFan hand={hand} still={still} deck={me.deck.length} discard={me.discard.length} onInspect={props.open.inspect} />}
+    {!over && <PhoneHandFan hand={hand} why={handWhy({ yourTurn: phase.startsWith("player-"), answering: Boolean(hand.answering), openChoice: Boolean(game.pendingChoice && game.pendingChoice.playerId === me.id && !hand.answering) })} still={still} deck={me.deck.length} discard={me.discard.length} onInspect={props.open.inspect} />}
     {!over && <PhoneDock {...props.dock} phase={phase} coach={selected || phase === "ai-ready" ? null : props.arena.coach} />}
     <PhoneMenu open={menuOpen} onClose={() => setMenuOpen(false)} {...props.open} sound={props.sound} wear={wearOn} assist={carePackageOn(game.definition)} meId={me.id} themId={them.id} canDesk={phase === "player-ascend"} />
   </div>;
@@ -270,15 +272,6 @@ function ClashCard({ card, ribbon, onInspect }: { card: EngineCard; ribbon: stri
 
 // ---------- Hand ----------
 
-/** The corner index a fanned card shows: what kind of card it is and its number that matters most. */
-function cardIndex(card: EngineCard) {
-  if (isAttackCard(card)) return { glyph: "✦", value: num(card.stats?.["Attack Power"]), label: "Attack Power" };
-  if (isDefenseCard(card)) return { glyph: "◆", value: num(card.stats?.Guard), label: "Guard" };
-  const focus = card.focusValue ?? (card as MatCard).details?.["Focus Value"];
-  return { glyph: "◎", value: focus === undefined || focus === null || focus === "—" ? null : focus, label: "Focus value" };
-}
-const zoneMark = (card: EngineCard) => card.zone && card.zone !== "—" ? card.zone : null;
-
 /** Measures an element's width and keeps it current. */
 function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -299,7 +292,8 @@ function useWidth<T extends HTMLElement>() {
 function fanSlots(count: number, width: number, cardWidth: number) {
   const middle = (count - 1) / 2;
   // The tilt swings a card's corners outwards, so the end cards keep a margin for it.
-  const tilt = Math.min(4, 26 / Math.max(1, count));
+  // A shallow tilt keeps every card's top-left strip (badge, number, word, zone) at least a badge wide.
+  const tilt = Math.min(3, 8.4 / Math.max(1, count - 1));
   const swing = cardWidth * 1.4 * Math.sin(tilt * middle * Math.PI / 180);
   const step = count > 1 ? Math.min(cardWidth * .74, Math.max(12, (width - cardWidth - 2 * swing - 8) / (count - 1))) : 0;
   return Array.from({ length: count }, (_, index) => {
@@ -312,10 +306,14 @@ const SWIPE_PLAY = 72;
 const LONG_PRESS_MS = 480;
 const SWIPE_BROWSE = 44;
 
-function PhoneHandFan({ hand, still, deck, discard, onInspect }: { hand: PhoneHand; still: boolean; deck: number; discard: number; onInspect: (card: MatCard) => void }) {
+/** Hand cards are a fixed width, so the badge and its word keep their size: 100 px, 92 px on a narrow phone or an
+ * 8-card hand, and a shelf-size card where the phone mat is wider than a phone. */
+const handCardWidth = (width: number, count: number) => width >= 560 ? 150 : width < 360 || count >= 8 ? 92 : 100;
+
+function PhoneHandFan({ hand, why, still, deck, discard, onInspect }: { hand: PhoneHand; why: WhyReason; still: boolean; deck: number; discard: number; onInspect: (card: MatCard) => void }) {
   const { cards, selectedId, select, enabled, hint, preview, play } = hand;
   const [fanRef, width] = useWidth<HTMLOListElement>();
-  const cardWidth = Math.round(Math.min(116, Math.max(78, width * .28)));
+  const cardWidth = handCardWidth(width, cards.length);
   const slots = fanSlots(cards.length, width, cardWidth);
   const selectedIndex = cards.findIndex((card) => card.instanceId === selectedId);
   const selected = selectedIndex >= 0 ? cards[selectedIndex] : null;
@@ -355,26 +353,13 @@ function PhoneHandFan({ hand, still, deck, discard, onInspect }: { hand: PhoneHa
     <ol ref={fanRef} className="pm-fan" data-pager-ignore="" aria-label={`Your hand, ${cards.length} card${cards.length === 1 ? "" : "s"}. ${hand.heading}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onKeyDown={onKey}>
       {cards.map((card, index) => {
         const playable = enabled(card);
-        const action = playable ? hint(card) : undefined;
-        const mark = cardIndex(card);
-        const zone = zoneMark(card);
         const isSelected = card.instanceId === selectedId;
-        const line = playable ? preview(card) : null;
-        const label = `${card.name}, ${card.subtype ?? card.cardType}${zone ? `, ${zone}` : ""}${mark.value !== null ? `, ${mark.label} ${mark.value}` : ""}${refinedCardWords(card)}${carePackageCardWords(card)}. ${isSelected ? (action ? `Standing up. Press again to ${action}.` : "Standing up. Not playable right now.") : action ? `Playable: ${action}.` : "Not playable right now."}${line ? ` ${previewSentence(line)}` : ""}`;
-        const slot = slots[index];
-        return <li key={card.instanceId} className={`pm-slot${playable ? " is-playable" : " is-unplayable"}${hand.answering && playable ? " is-answer" : ""}${isSelected ? " is-selected" : ""}`} style={{ "--x": `${slot.x}px`, "--r": `${slot.rotate}deg`, "--drop": `${slot.drop}px`, zIndex: index + 1 } as CSSProperties}>
-          <button type="button" className={`pm-card pm-card--${cardKind(card)}`} data-card-id={card.id} aria-pressed={isSelected} aria-label={label}
-            onClick={() => { if (isSelected && playable) play(card); else select(isSelected ? null : card.instanceId!); }}>
-            {/* The hand is always on screen: lazy pictures inside its rotated, fixed fan were never painted on tablet widths. */}<CardPicture card={card} lazy={false} />
-            <span className="pm-card-index" aria-hidden="true"><i>{mark.glyph}</i>{mark.value !== null && <b>{mark.value}</b>}{zone && <small>{zone === "Any" ? "ANY" : zone.slice(0, 1)}</small>}</span>
-            <CarePackageMark card={card} />
-            <RefinedMark card={card} />
-            {action && <span className="pm-card-hint" aria-hidden="true">{action}</span>}
-          </button>
-        </li>;
+        return <PhoneHandCard key={card.instanceId} card={card} index={index} slot={slots[index]} playable={playable} why={why} answering={Boolean(hand.answering)} selected={isSelected}
+          action={playable ? hint(card) : undefined} preview={playable ? preview(card) : null}
+          onPress={() => { if (isSelected && playable) play(card); else select(isSelected ? null : card.instanceId!); }} />;
       })}
     </ol>
-    {selected && <StandingCard key={selected.instanceId} card={selected} playable={enabled(selected)} action={hint(selected)} preview={enabled(selected) ? preview(selected) : null} answering={Boolean(hand.answering)} still={still}
+    {selected && <StandingCard key={selected.instanceId} card={selected} playable={enabled(selected)} why={why} action={hint(selected)} preview={enabled(selected) ? preview(selected) : null} answering={Boolean(hand.answering)} still={still}
       onPlay={() => { buzz(still, [6, 30, 12]); play(selected); }} onBrowse={(step) => pickAt(selectedIndex + step)} onInspect={() => onInspect(selected as MatCard)} onClose={() => select(null)} />}
   </section>;
 }
@@ -383,7 +368,7 @@ function PhoneHandFan({ hand, still, deck, discard, onInspect }: { hand: PhoneHa
  * The card you picked, stood up and enlarged above the fan so it can be read (the Design Lab's hand treatment).
  * Swipe it up to play it, sideways to flip to the next card, tap it to read every word in the inspector.
  */
-function StandingCard({ card, playable, action, preview, answering, still, onPlay, onBrowse, onInspect, onClose }: { card: EngineCard; playable: boolean; action?: string; preview: PreviewLine | null; answering: boolean; still: boolean; onPlay: () => void; onBrowse: (step: 1 | -1) => void; onInspect: () => void; onClose: () => void }) {
+function StandingCard({ card, playable, why, action, preview, answering, still, onPlay, onBrowse, onInspect, onClose }: { card: EngineCard; playable: boolean; why: WhyReason; action?: string; preview: PreviewLine | null; answering: boolean; still: boolean; onPlay: () => void; onBrowse: (step: 1 | -1) => void; onInspect: () => void; onClose: () => void }) {
   const [drag, setDrag] = useState({ x: 0, y: 0 });
   const [leaving, setLeaving] = useState(false);
   const start = useRef<{ id: number; x: number; y: number } | null>(null);
@@ -415,18 +400,24 @@ function StandingCard({ card, playable, action, preview, answering, still, onPla
     if (playable && now.y <= -SWIPE_PLAY) { setLeaving(true); window.setTimeout(onPlay, still ? 0 : 140); return; }
     if (Math.abs(now.x) >= SWIPE_BROWSE) onBrowse(now.x < 0 ? 1 : -1);
   };
-  return <div className={`pm-stand${ready ? " is-ready" : ""}${leaving ? " is-leaving" : ""}${playable ? " is-playable" : ""}`} style={{ "--dx": `${drag.x}px`, "--dy": `${drag.y}px`, "--tilt": `${drag.x / 24}deg` } as CSSProperties}>
+  const state = playStateOf(playable, why);
+  const speech = useHandCardSpeech(card, state);
+  const verb = (action ?? (answering ? "answer" : "play")).toLowerCase();
+  // Read and Back sit beside the card, never on it, so nothing covers its name, badge or price.
+  return <div className={`pm-stand${ready ? " is-ready" : ""}${leaving ? " is-leaving" : ""}${playable ? " is-playable" : ""}${hasDigitalFace(card) ? " is-digital" : ""}`} style={{ "--dx": `${drag.x}px`, "--dy": `${drag.y}px`, "--tilt": `${drag.x / 24}deg` } as CSSProperties}>
     {preview && <p className={`pm-stand-preview ${previewClass(preview)}`} aria-hidden="true"><i>{PREVIEW_ICON[preview.tone]}</i>{hpText(preview) ?? preview.headline}</p>}
-    <button type="button" className={`pm-stand-card pm-card--${cardKind(card)}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { start.current = null; setDrag({ x: 0, y: 0 }); }}
-      onClick={() => { if (moved.current || pressed.current) return; if (playable) { setLeaving(true); window.setTimeout(onPlay, still ? 0 : 140); } else onInspect(); }}
-      aria-label={`${card.name}${refinedCardWords(card)}${carePackageCardWords(card)}. ${playable ? `Tap again to ${(action ?? "play").toLowerCase()}, or swipe up` : "Not playable right now; tap to read it"}`}>
-      <CardPicture card={card} lazy={false} />
-      <CarePackageMark card={card} />
-      <RefinedMark card={card} />
-    </button>
-    <p className="pm-stand-hint" aria-hidden="true">{playable ? <><span className="pm-swipe-arrow">↑</span> Tap again or swipe up to {(action ?? (answering ? "answer" : "play")).toLowerCase()}</> : "Not playable right now"}</p>
-    <button type="button" className="pm-stand-close" onClick={onClose} aria-label={`Put ${card.name} back in your hand`}>×</button>
-    <button type="button" className="pm-stand-read" onClick={onInspect} aria-label={`Read all of ${card.name}`}>Read</button>
+    <div className="pm-stand-row">
+      <button type="button" className="pm-stand-side pm-stand-read" onClick={onInspect} aria-label={`Read all of ${card.name}`}><span aria-hidden="true">⤢</span>Read</button>
+      <button type="button" className={`pm-stand-card pm-card--${cardKind(card)}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { start.current = null; setDrag({ x: 0, y: 0 }); }}
+        onClick={() => { if (moved.current || pressed.current) return; if (playable) { setLeaving(true); window.setTimeout(onPlay, still ? 0 : 140); } else onInspect(); }}
+        aria-label={`${speech}${refinedCardWords(card)}${carePackageCardWords(card)}. ${playable ? `Tap again to ${verb}, or swipe up.` : `${liftedWhy(card, why)} Tap to read it.`}`}>
+        <CardPicture card={card} lazy={false} state={state} />
+        <CarePackageMark card={card} />
+        <RefinedMark card={card} />
+      </button>
+      <button type="button" className="pm-stand-side pm-stand-close" onClick={onClose} aria-label={`Put ${card.name} back in your hand`}><span aria-hidden="true">×</span>Back</button>
+    </div>
+    <p className={`pm-stand-hint${playable ? "" : " is-why"}`} aria-hidden="true">{playable ? <><span className="pm-swipe-arrow">↑</span> Swipe up or tap to {verb}</> : liftedWhy(card, why)}</p>
   </div>;
 }
 
@@ -520,7 +511,7 @@ export function PhoneDesk({ view, live, focus, market, combo, belt, comboNote, b
       {view === "market" && wearOn && <p className="market-wear-note pm-desk-wear"><WearGlyph />Durability: Weapons and Armor cost their Wear price.</p>}
       {view === "market" && <ul className="pm-desk-market" aria-label="Market">
         {market.map(({ card, price, buy }) => { const worn = wearOn && wearPrice(card) !== null; return <li key={card.instanceId} className={buy ? "is-affordable" : ""}>
-          <button type="button" className="pm-desk-card" onClick={() => onInspect(card as MatCard)} aria-label={`Read ${card.name}`}><CardPicture card={card} /></button>
+          <button type="button" className="pm-desk-card" onClick={() => onInspect(card as MatCard)} aria-label={`Read ${card.name}`}><CardPicture card={card} price state={buy || !live ? undefined : { playable: false, why: marketWhy(price, focus) }} /></button>
           <button type="button" className="pm-desk-buy" disabled={!buy || !live} onClick={() => buy && onBuy(buy)} aria-label={buy ? buyLabel(`Buy ${card.name}`, price, worn) : `${card.name} costs ${price} Focus${worn ? ", Durability price" : ""}`}>
             {worn && <WearGlyph />}{!live ? <>Costs <span>{price}</span></> : buy ? <>Buy <span>{price}</span></> : price > focus ? <>Need <span>{price - focus}</span> more</> : <>Costs <span>{price}</span></>}
           </button>

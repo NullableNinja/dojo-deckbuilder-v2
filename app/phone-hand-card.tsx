@@ -1,0 +1,71 @@
+// One card in the phone hand fan (docs/card-faces-plan.md, section 3, row 1), kept apart from app/phone-mat.tsx so
+// the mat file's merge surface stays small. A Second Printing (or forged) card is its Standard face: the badge, number,
+// word and zone in the strip the fan leaves visible, its playable state by height and a why-chip, and an accessible
+// name built by faceSpeech. A First Printing card keeps its printed raster and today's corner index chip.
+import type { CSSProperties } from "react";
+import type { EngineCard } from "./clash-engine.ts";
+import { CardPicture, cardKind, isAttackCard, isDefenseCard, isDigitalCard, num, previewSentence, type MatCard } from "./mat-parts";
+import { faceModel, faceSpeech, type FaceCard } from "./card-face-model.ts";
+import { useCardProgram } from "./card-programs";
+import { whySentence, type PlayState, type WhyReason } from "./why-chip.ts";
+import type { PreviewLine } from "./mat-view.ts";
+import { carePackageCardWords } from "./care-package";
+import { CarePackageMark } from "./care-package-parts";
+import { RefinedMark, refinedCardWords } from "./refined-mark";
+
+/** A Second Printing card or a forged one: drawn as a digital face, with the shape language. */
+export const hasDigitalFace = (card: EngineCard) => isDigitalCard(card) || Boolean((card as { custom?: boolean }).custom);
+
+/** The corner index a First Printing raster shows: what kind of card it is and its number that matters most. */
+function rasterIndex(card: EngineCard) {
+  if (isAttackCard(card)) return { glyph: "✦", value: num(card.stats?.["Attack Power"]), label: "Attack Power" };
+  if (isDefenseCard(card)) return { glyph: "◆", value: num(card.stats?.Guard), label: "Guard" };
+  const focus = card.focusValue ?? (card as MatCard).details?.["Focus Value"];
+  return { glyph: "◎", value: focus === undefined || focus === null || focus === "—" ? null : focus, label: "Focus value" };
+}
+const zoneMark = (card: EngineCard) => card.zone && card.zone !== "—" ? card.zone : null;
+
+/** What a hand card says about itself, without the closing full stop (marks such as "Refined" follow it). */
+export function useHandCardSpeech(card: EngineCard, state: PlayState) {
+  const program = useCardProgram(isDigitalCard(card) ? card.catalogId : undefined);
+  if (!hasDigitalFace(card)) {
+    const mark = rasterIndex(card);
+    const zone = zoneMark(card);
+    return `${card.name}, ${card.subtype ?? card.cardType}${zone ? `, ${zone}` : ""}${mark.value !== null ? `, ${mark.label} ${mark.value}` : ""}`;
+  }
+  const face = card as unknown as FaceCard;
+  // The play state is said by the caller, with what to do next.
+  return faceSpeech(face, faceModel(face, program)).replace(/\.$/, "");
+}
+
+/** The play state the face shows: playable, or not and why (the mat's own facts; NOT NOW otherwise). */
+export const playStateOf = (playable: boolean, why: WhyReason): PlayState => playable ? { playable: true } : { playable: false, why };
+
+/** The sentence the lifted card shows when it can't be played. */
+export const liftedWhy = (card: EngineCard, why: WhyReason) => whySentence(why, card as unknown as FaceCard);
+
+export type HandSlot = { x: number; rotate: number; drop: number };
+
+export function PhoneHandCard({ card, index, slot, playable, why, answering, selected, action, preview, onPress }: {
+  card: EngineCard; index: number; slot: HandSlot; playable: boolean; why: WhyReason; answering: boolean; selected: boolean;
+  action?: string; preview: PreviewLine | null; onPress: () => void;
+}) {
+  const digital = hasDigitalFace(card);
+  const state = playStateOf(playable, why);
+  const speech = useHandCardSpeech(card, state);
+  const now = selected ? (action ? `Standing up. Press again to ${action}.` : `Standing up. ${liftedWhy(card, why)}`) : action ? `Playable now: ${action}.` : `Not playable now. ${liftedWhy(card, why)}`;
+  const label = `${speech}${refinedCardWords(card)}${carePackageCardWords(card)}. ${now}${preview ? ` ${previewSentence(preview)}` : ""}`;
+  const mark = digital ? null : rasterIndex(card);
+  const zone = zoneMark(card);
+  return <li className={`pm-slot${playable ? " is-playable" : " is-unplayable"}${answering && playable ? " is-answer" : ""}${selected ? " is-selected" : ""}${digital ? " is-digital" : ""}`}
+    style={{ "--x": `${slot.x}px`, "--r": `${slot.rotate}deg`, "--drop": `${slot.drop}px`, zIndex: index + 1 } as CSSProperties}>
+    <button type="button" className={`pm-card pm-card--${cardKind(card)}`} data-card-id={card.id} aria-pressed={selected} aria-label={label} onClick={onPress}>
+      {/* The hand is always on screen: lazy pictures inside its rotated, fixed fan were never painted on tablet widths. */}
+      <CardPicture card={card} lazy={false} state={state} />
+      {mark && <span className="pm-card-index" aria-hidden="true"><i>{mark.glyph}</i>{mark.value !== null && <b>{mark.value}</b>}{zone && <small>{zone === "Any" ? "ANY" : zone.slice(0, 1)}</small>}</span>}
+      <CarePackageMark card={card} />
+      <RefinedMark card={card} />
+      {!digital && action && <span className="pm-card-hint" aria-hidden="true">{action}</span>}
+    </button>
+  </li>;
+}

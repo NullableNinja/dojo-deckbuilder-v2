@@ -792,3 +792,8 @@ body:has(.universal-card-inspector-backdrop) {
 .foil-order .button { min-height: 44px; }
 .foil-order-confirm { display: inline-flex; flex-wrap: wrap; gap: 8px; }
 .foil-order.is-held p { color: var(--pf-ink); }
+
+/* A digital card face keeps its own price tag and badge clear: the Dojo Binder star sits beside the card instead. */
+.card-inspector-save-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.card-inspector-save-row > .card-inspector-star { position: static; flex: none; width: 48px; height: 48px; }
+.card-inspector-save-row > p { max-width: 260px; margin: 0; color: var(--pf-muted); font-size: 12px; text-align: left; }

@@ -53,6 +53,8 @@ import { DurabilityStamp, useWearTable, WearGlyph, WearTableContext } from "./du
 import { carePackageCardWords, carePackageOf, carePackageOn } from "./care-package";
 import { CarePackageMark, CarePackageNote, CarePackageReveal, CarePackageStamp } from "./care-package-parts";
 import { RefinedMark, refinedCardWords } from "./refined-mark";
+import { hasDigitalFace, liftedWhy, playStateOf, useHandCardSpeech } from "./phone-hand-card";
+import { handWhy, type WhyReason } from "./why-chip.ts";
 import { usePaperToast } from "./paper-toast-context";
 import "./quick-duel-hand.css";
 import "./hp-bar.css";
@@ -482,7 +484,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     </section>
 
     <HandFan cards={human.hand} raised={handRaised} idle={phase === "player-initiate" && !human.hand.some(handCardEnabled)} answering={handChoice?.kind ?? null} heading={handHeading(game, phase, handChoice, human)} selectedId={selectedId} enabled={handCardEnabled} hintFor={(card) => handChoice ? answerHint(handChoice) : actionHint(primaryAction(legal, card))} previewFor={(card) => card.instanceId && handCardEnabled(card) ? previews.byCard[card.instanceId] ?? null : null} onPress={pressHandCard} onHover={hoverHand} onInspect={setInspected} onToggle={toggleHand}
-      pill={pill} />
+      why={handWhy({ yourTurn: phase.startsWith("player-"), answering: Boolean(handChoice), openChoice: Boolean(game.pendingChoice && game.pendingChoice.playerId === HUMAN && !handChoice) })} pill={pill} />
 
     {/* Mat utilities float as small chips beside the hand toggle (wide screens) or after the mat (phones). */}
     <footer className="qd-mat-utilities" aria-label="Quick Duel utilities">
@@ -506,7 +508,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {lesson && !modalOpen && <OrientationCoach key={lesson.id} lesson={lesson} progress={orientation.progress} onDismiss={() => orientation.dismiss(lesson.id)} onSkip={orientation.skip} />}
     {dialogChoice && <ChoiceDialog game={game} pending={dialogChoice} zones={zonePreview.current} onChoose={choose} />}
     {logOpen && <div className="playtest-inspector-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setLogOpen(false)}><section className="fight-log-dialog paper-stack" role="dialog" aria-modal="true" aria-labelledby="fight-log-title"><button className="modal-close" onClick={() => setLogOpen(false)} aria-label="Close fight log">×</button><span className="eyebrow">Department receipt</span><h2 id="fight-log-title">Fight log</h2><ol>{log.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</ol><CommentaryTranscript lines={commentary} /></section></div>}
-    {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} /> : undefined} edition={isDigitalCard(inspected) ? "second-printing" : undefined} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
+    {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} price /> : undefined} edition={isDigitalCard(inspected) ? "second-printing" : undefined} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
   </main></WearTableContext.Provider></SeatContext.Provider>;
 }
 
@@ -668,6 +670,8 @@ type HandFanProps = {
   onHover: (inside: boolean) => void;
   onInspect: (card: MatCard) => void;
   onToggle: () => void;
+  /** Why a card the engine did not offer can't be played now (app/why-chip.ts). */
+  why: WhyReason;
   pill: ReactNode;
 };
 
@@ -676,7 +680,7 @@ type HandFanProps = {
  * keyboard focus, a tap, a selection or an answer window raises them. The ledger (counters) and
  * the action pill sit in their own columns, so the fan can never cover them.
  */
-function HandFan({ cards, raised, idle, answering, heading, selectedId, enabled, hintFor, previewFor, onPress, onHover, onInspect, onToggle, pill }: HandFanProps) {
+function HandFan({ cards, raised, idle, answering, heading, selectedId, enabled, hintFor, previewFor, onPress, onHover, onInspect, onToggle, why, pill }: HandFanProps) {
   const moveFocus = (event: ReactKeyboardEvent<HTMLOListElement>) => {
     const faces = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>(".qd-hand-card-face"));
     const index = faces.findIndex((face) => face.parentElement?.contains(document.activeElement));
@@ -690,7 +694,7 @@ function HandFan({ cards, raised, idle, answering, heading, selectedId, enabled,
   return <section className={`qd-hand${raised ? " is-raised" : ""}${idle ? " is-idle" : ""}${answering ? ` is-answering is-answering--${answering}` : ""}${selectedId ? " has-selection" : ""}`} aria-label="Your hand">
     <div className="qd-hand-fan-zone" data-pager-ignore="" onPointerEnter={(event) => event.pointerType === "mouse" && onHover(true)} onPointerLeave={(event) => event.pointerType === "mouse" && onHover(false)}>
       <ol className="qd-hand-fan" id="qd-hand-fan" aria-label={`Your hand, ${cards.length} card${cards.length === 1 ? "" : "s"}. ${heading}`} onKeyDown={moveFocus}>
-        {cards.map((card, index) => <HandCard key={card.instanceId} card={card} offset={index - middle} total={cards.length} selected={selectedId === card.instanceId} playable={enabled(card)} answer={Boolean(answering) && enabled(card)} hint={hintFor(card)} preview={previewFor(card)}
+        {cards.map((card, index) => <HandCard key={card.instanceId} card={card} offset={index - middle} total={cards.length} selected={selectedId === card.instanceId} playable={enabled(card)} why={why} answer={Boolean(answering) && enabled(card)} hint={hintFor(card)} preview={previewFor(card)}
           onPress={() => onPress(card)} onInspect={() => onInspect(card)} />)}
       </ol>
     </div>
@@ -703,18 +707,22 @@ function HandFan({ cards, raised, idle, answering, heading, selectedId, enabled,
   </section>;
 }
 
-function HandCard({ card, offset, total, selected, playable, answer, hint, preview, onPress, onInspect }: { card: MatCard; offset: number; total: number; selected: boolean; playable: boolean; answer: boolean; hint?: string; preview: PreviewLine | null; onPress: () => void; onInspect: () => void }) {
+function HandCard({ card, offset, total, selected, playable, why, answer, hint, preview, onPress, onInspect }: { card: MatCard; offset: number; total: number; selected: boolean; playable: boolean; why: WhyReason; answer: boolean; hint?: string; preview: PreviewLine | null; onPress: () => void; onInspect: () => void }) {
   const kindLabel = String(card.details?.Type ?? card.subtype ?? card.cardType);
   const zone = card.zone && card.zone !== "—" ? card.zone : null;
   const focus = card.focusValue ?? card.details?.["Focus Value"];
   const action = playable && hint ? hint : null;
-  const label = `${card.name}, ${kindLabel}${zone ? `, ${zone}` : ""}${refinedCardWords(card)}${carePackageCardWords(card)}. ${selected ? (action ? `Selected. Press again to ${action}.` : "Selected. Not playable right now.") : action ? `Press to look closer, then again to ${action}.` : "Not playable right now. Press to look closer."}${preview ? ` ${previewSentence(preview)}` : ""}`;
+  // A digital face names its own type, number and zone (the shape language); the file tab is for First Printing rasters.
+  const digital = hasDigitalFace(card);
+  const state = playStateOf(playable, why);
+  const speech = useHandCardSpeech(card, state);
+  const label = `${digital ? speech : `${card.name}, ${kindLabel}${zone ? `, ${zone}` : ""}`}${refinedCardWords(card)}${carePackageCardWords(card)}. ${selected ? (action ? `Selected. Press again to ${action}.` : `Selected. ${liftedWhy(card, why)}`) : action ? `Press to look closer, then again to ${action}.` : `Not playable now. ${digital ? liftedWhy(card, why) : ""} Press to look closer.`}${preview ? ` ${previewSentence(preview)}` : ""}`;
   // The fan pose lives on the slot, so the card inside stays free for useCardMotion's draw animation.
-  return <li className={`qd-hand-slot${playable ? " is-playable" : " is-unplayable"}${answer ? " is-answer" : ""}${selected ? " is-selected" : ""}`} style={{ "--fan-offset": offset, "--fan-total": total } as CSSProperties}>
+  return <li className={`qd-hand-slot${playable ? " is-playable" : " is-unplayable"}${answer ? " is-answer" : ""}${selected ? " is-selected" : ""}${digital ? " is-digital" : ""}`} style={{ "--fan-offset": offset, "--fan-total": total } as CSSProperties}>
     <article className={`qd-hand-card qd-hand-card--${cardKind(card)}`} draggable={playable} onDragStart={(event) => beginCardDrag(event, card, playable)} data-card-id={card.id}>
       <button type="button" className="qd-hand-card-face" aria-disabled={!playable || undefined} aria-label={label} onClick={onPress}>
-        <span className="qd-hand-card-tab" aria-hidden="true"><b>{action ?? kindLabel}</b>{zone && <i>{zone}</i>}{focus !== undefined && focus !== null && focus !== "—" && <em title="Focus value">{focus}</em>}</span>
-        <span className="qd-hand-card-art"><CardPicture card={card} /></span>
+        {!digital && <span className="qd-hand-card-tab" aria-hidden="true"><b>{action ?? kindLabel}</b>{zone && <i>{zone}</i>}{focus !== undefined && focus !== null && focus !== "—" && <em title="Focus value">{focus}</em>}</span>}
+        <span className="qd-hand-card-art"><CardPicture card={card} state={state} /></span>
         <CarePackageMark card={card} />
         <RefinedMark card={card} />
         {preview && <span className={`qd-hand-card-preview ${previewClass(preview)}`} aria-hidden="true">
@@ -723,6 +731,8 @@ function HandCard({ card, offset, total, selected, playable, answer, hint, previ
           <span className="qd-hand-card-preview-more"><small>{preview.detail}</small>{preview.zones && preview.zones.length > 1 && <small>{zoneText(preview)}</small>}{preview.breakdown && <small>{preview.breakdown}</small>}</span>
         </span>}
       </button>
+      {/* The whole card at reading size, popped above a hovered, focused or selected digital card. */}
+      {digital && <span className="qd-hand-pop" aria-hidden="true"><CardPicture card={card} state={state} /></span>}
       <button type="button" className="qd-hand-card-inspect" onClick={onInspect} aria-label={`Inspect ${card.name}`}>Inspect</button>
     </article>
   </li>;
@@ -733,9 +743,11 @@ function PlayCard({ card, selected, disabled, hint, onClick, onInspect, price }:
   const wearTable = useWearTable();
   const worn = price !== undefined && wearTable === "on" && wearPrice(card) !== null;
   const canDrag = !disabled && Boolean(onClick);
-  return <article className={`play-card play-card--${kind} ${selected ? "is-selected" : ""} ${disabled ? "is-disabled" : ""}`} draggable={canDrag} onDragStart={(event) => beginCardDrag(event, card, canDrag)} data-card-id={card.id}>
+  // A digital card is its whole face, price tag included; the art-window crop and its meta line are for rasters.
+  const digital = hasDigitalFace(card);
+  return <article className={`play-card play-card--${kind} ${selected ? "is-selected" : ""} ${disabled ? "is-disabled" : ""}${digital ? " is-digital" : ""}`} draggable={canDrag} onDragStart={(event) => beginCardDrag(event, card, canDrag)} data-card-id={card.id}>
     <button className="play-card-main" disabled={disabled || !onClick} onClick={onClick} aria-label={price !== undefined ? buyLabel(`${hint ?? "Use"} ${card.name}`, Number(price), worn) : `${hint ?? "Use"} ${card.name}`}>
-      <span className="play-card-art-window"><CardPicture card={card} /></span>
+      {digital ? <span className="play-card-face"><CardPicture card={card} price={price !== undefined} /></span> : <span className="play-card-art-window"><CardPicture card={card} /></span>}
       <span className="play-card-kind">{hint && !disabled ? hint : card.subtype || card.cardType}</span>
       <span className="play-card-fallback"><b>{card.name}</b><small>{(card.rulesText ?? "No additional effect.").slice(0, 88)}</small><em>{card.catalogId}</em></span>
       <span className="play-card-meta"><b className={worn ? "is-worn" : undefined}>{worn && <WearGlyph />}{price ?? card.fpCost ?? "—"}<small> COST</small></b><strong>{card.focusValue ?? "—"}<small> FOCUS</small></strong><em>{card.zone ?? "—"} · {card.timing ?? "—"}</em></span>

@@ -1,5 +1,5 @@
 {
-  "$comment": "Cosmetics (card backs, mat frames, board tokens for the roguelike boards, titles) earned on the Clearance Level track (content/packs.json names them by id) on the Kata Problems ladder (kata: problems solved; clean: problems solved first try without a hint) on the Job Board ledger (contracts: different contracts completed) and in The Fundamentals (exams: exams passed). Presentation only: none changes a rule. Diplomas follow the plan in docs/packs-and-progression-plan.md.",
+  "$comment": "Cosmetics (card backs, mat frames, board tokens for the roguelike boards, titles) earned on the Clearance Level track (content/packs.json names them by id) on the Kata Problems ladder (kata: problems solved; clean: problems solved first try without a hint) on the Job Board ledger (contracts: different contracts completed) and in The Fundamentals (exams: exams passed). Presentation only: none changes a rule. Diplomas follow the plan in docs/packs-and-progression-plan.md. Card faces (cardFaces) are the account-wide reading systems a card is drawn in (docs/card-faces-plan.md): Standard Issue for everyone, the others opened by Clearance Level; the per-card prints stay on the card stamps.",
   "version": 1,
   "cardBacks": [
     {
@@ -191,6 +191,11 @@
       "name": "Certified Recruit",
       "exams": 4
     }
+  ],
+  "cardFaces": [
+    { "id": "card-face:standard", "name": "Standard Issue", "level": 1, "blurb": "The type is the badge: read any card from its corner, in the hand or across the table." },
+    { "id": "card-face:case-file", "name": "Case File", "level": 2, "blurb": "The original tabbed paper file, every print and all. It reads small in the hand." },
+    { "id": "card-face:two-faces", "name": "Two Faces", "level": 6, "blurb": "A compact face for choosing and a full one for reading, on a type-coloured spine." }
   ],
   "diplomas": [
     {

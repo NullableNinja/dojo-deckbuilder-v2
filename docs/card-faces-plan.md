@@ -1,6 +1,17 @@
 # Card faces: the shape language becomes the standard card
 
-Status: plan, not started. Presentation only. No card data, names, rules text, numbers, art or game rules change.
+Status: built (steps 1 to 5 and 7), Dec 11. Step 6 (engine "why not" query) waits on the owner; step 8 waits on ChatGPT's art. Presentation only. No card data, names, rules text, numbers, art or game rules change.
+
+### Build notes (what shipped, and where it differs from the plan below)
+
+- **Files.** `app/card-frame.ts` (families, placeholder badge and icon masks), `app/card-face-model.ts` (key number and word, zone word, series, summary, `faceSpeech`), `app/card-summary.ts`, `app/why-chip.ts`, `app/card-programs.ts` (effect programs loaded once on demand), `app/card-style-rules.ts` (faces, prints, migration) and `app/card-style.ts` (store and hooks). Faces: `app/card-face.tsx` (dispatcher), `card-face-standard.tsx/.css`, `card-face-case-file.tsx` (today's markup, CSS unchanged in `card-face.css`), `card-face-two-faces.tsx/.css`, shared parts in `card-face-parts.tsx`. Phone hand card: `app/phone-hand-card.tsx`. Tests: `tests/card-faces.test.mjs`.
+- **Dark Defense** is the hybrid's mid cobalt `#3a72b8` with cream text, not `#5b9be0` with ink: Defense against Kata under protanopia rises from 6.1 to 19.7 ΔE00. **Dark Combo brass** is `#a67a22` (Attack against Combo under deuteranopia 13.5; ink on it 4.60:1).
+- **Why-chips before step 6.** The mat already knows whose turn it is, whether an open choice waits and the Focus to spend, so `THEIR TURN`, `ANSWER FIRST` and the Market's `NEEDS FOCUS` are live; every reason that needs the rules says `NOT NOW`.
+- **Desktop hover pop** shows on screens 1100 px and wider only; the tablet hand strip clips it, and Inspect reads the whole card there.
+- **Unplayable drop.** 16 px in the phone fan; the table hand keeps its existing 10 px difference, since its raise states own that variable.
+- **Name fitting** uses presentation-only soft hyphens, a 3-line clamp and a 1 px step down for names over 24 characters, not a measured half-pixel fit.
+- **Forged cards** read their one-line effect from their own effect records (`faceOf` passes them as `program`); the dealt copy on the mat falls back to its trigger label.
+- **Measured.** Phone strips at the badge row: 43 to 45 px at 390, 39 to 41 at 360, 49 to 51 at 430. No visible text under 10 px on any Standard or Two Faces face in the phone hand, lifted card, Library grid and detail, Settings or the table, in both themes. Screenshots: the scratchpad's `cardface-shots/step5/`.
 
 Sources: the card readability study (gallery `https://claude.ai/artifact/JCDdGzok9YYtxZu7EjEuDC`), its audit and its four prototypes (shape language, two-level face, type frame and the recommended hybrid "two faces, one spine"), and the owner's answers to its questions.
 
@@ -424,6 +435,7 @@ Each step is a separate commit. Before each commit, `npm test` and `npm run buil
 | Step | What | Files | Days |
 |---|---|---|---|
 | 0 | **This plan.** | `docs/card-faces-plan.md` | done |
+| | *Steps 1 to 5 and 7 are built (see the build notes at the top).* | | |
 | 1 | **Foundations, no visible change.** `--pf-type-*` tokens in both themes, with a test. `app/card-frame.ts` with placeholder shapes. `app/card-face-model.ts` (family, key stat with its word, zone, focus, price, speech). `app/card-summary.ts` with tests over every hand-type card. `card-style.ts` face tier and migration with tests. `cardFaces` in `content/cosmetics.json`. New key in `save-manifest.ts`. | listed | 2 |
 | 2 | **Standard face plus prints.** `StandardFace` in pip, shelf and read via container queries. Today's markup moved verbatim into `CaseFileFace`. Index, Comic and Poster prints on the Standard read version. Foil and stamp marks repositioned. Settings with face and print choices. Library, inspector, Collection, Forge, pack reveal, Home and Settings now show the new face. Save star moved off the card. | `app/card-face*.tsx`, `card-face-standard.css`, `card-style-settings.tsx`, `card-inspector.*` | 3 |
 | 3 | **Phone hand and lifted card.** Fixed widths and the guaranteed strip. Index chip and pill removed for Second Printing. Height plus why-chip (`NOT NOW` for now). Read, Back and × in the dock tray. Typed dock button. Accessible names from `faceSpeech`. | `app/phone-hand-card.tsx`, `phone-mat.tsx`, `phone-mat.css` | 1.5 |
