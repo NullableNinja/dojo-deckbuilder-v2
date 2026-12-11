@@ -102,3 +102,10 @@ Notes for the design pass (Claude):
 - Monetization: if it is ever sold, sell time or cosmetics (the look of a refined card), not power that reaches other
   players; power stays earned in play. Decide before any store exists.
 - Fits after the Second Printing cut-over (Phase 3), alongside or after Story Mode v2, which can award the material.
+
+### Job Board rethink (Dec 11)
+Owner: "level 8 for job board (which will need some work... and some rethinking, please add this to our brainstorming
+list)". The Job Board unlocks at Clearance Level 8 in the new mode-unlock table, so it needs a rethink before then:
+what a contract is for once Story Mode v2, the Corporate Ladder and the Daily Bout cover short sessions; whether the
+"send a crew instead" timer belongs at all (no energy-timer patterns); contract terms restated at the moment you
+commit (outside UX review); and how its Merit fits the steeper level curve.
