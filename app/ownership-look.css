@@ -24,6 +24,10 @@
   }
 
   /* The All · Filed · Unfiled · Foil chips: 44px on every width. */
+  /* On digital faces (the binder, the Second Printing grid) the tab stands up above the card like a folder tab, so it
+     never covers the card's type line or name. Those grids leave a row gap tall enough for it. */
+  :is(.series-binder-card, .sp-grid .ownership) .ownership-tab { top: -3px; border-radius: 4px 4px 0 0; box-shadow: none; transform: translateY(-100%); }
+
   .ownership-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
   .ownership-filters button {
     min-height: 44px; min-width: 64px; padding: 0 14px; border: 1px solid var(--pf-line-strong); border-radius: 4px;

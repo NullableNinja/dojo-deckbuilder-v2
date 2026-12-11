@@ -76,6 +76,10 @@
     .pack-ceremony-stage { padding: 12px 12px 14px; gap: 12px; }
     .pack-spotlight { display: grid; }
     .pack-row, .pack-ceremony.is-summary .pack-row { grid-template-columns: repeat(var(--count, 5), minmax(0, 60px)); gap: 6px; }
+    /* Dealt and nothing turned yet: the face-down cards lie large, three and two, so the glow can be seen. Once a card
+       turns it takes the spotlight and the rest collect in the strip below. */
+    .pack-ceremony:not(.pack-ceremony--daily) .pack-ceremony-stage:not(.has-spotlight) .pack-row { grid-template-columns: repeat(auto-fit, minmax(84px, 96px)); gap: 14px 10px; }
+    .pack-ceremony:not(.pack-ceremony--daily) .pack-ceremony-stage:not(.has-spotlight) .pack-card-back b { font-size: 14px; }
     .pack-ceremony--daily .pack-row { grid-template-columns: minmax(0, 200px); }
     .pack-ceremony--daily .pack-spotlight { display: none; }
     /* The tag hangs under its 60px card without widening it: two whole words, never broken mid-word. */

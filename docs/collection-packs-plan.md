@@ -491,3 +491,26 @@ celebrated again. A Foil Sheet bought in the cabinet left Merit (and so the leve
 the checks: the "Something good" tag no longer widens its card on phones, and the binder's "Unfiled" tab stands above
 the card instead of covering its name.
 
+
+**Review pass (Dec 11, a collector on a phone).** Seeded collector save (25 tickets, 6,000 Merit, one First and one
+Second Printing series a card short) at 390x844 light, 360x780 light and dark, 390x844 dark with reduced motion and
+1366x900 dark. Five fixes came out of it:
+
+- Quick taps are never swallowed: a card can be flipped while another is still turning (before, a tap during a 450 ms
+  turn did nothing, so a fast collector had to tap twice). A pack with five quick taps now takes about 2.5 s.
+- On phones the five face-down cards lie large (three and two, about 96 px wide) until the first flip, instead of a
+  60 px strip under an empty stage; the summary shows the last card turned large (tap any card in the strip to see it),
+  instead of five thumbnails.
+- Leaving a pack that completes a series before its last beat (Escape or "Later" while cards are face down) no longer
+  loses the celebration: the completion counts as celebrated only once the pack opening shows it, otherwise the
+  page-wide celebration plays it as soon as the pack opening closes. Still exactly once, and not again after a reload.
+- A pending Starter Kit choice no longer pushes the Pack Counter below the fold: the requisition sits under it.
+- The Second Printing Library's "Unfiled" tab stands above the card like the binder's, so it no longer covers the
+  card's type line.
+
+Checked and fine: confetti only on the pack that completes a series (none with reduced motion), Foil Sheets paid once
+(4 after two Second Printing series, 6 after the First Printing one) and unchanged after a reload, buying a pack and a
+Foil Sheet leaves Merit at 6,000, no control under 44 px in the Collection, the pack opening, the cabinet, the binder or
+the celebration, no horizontal scroll, no console errors, and a Quick Duel mat shows no ownership marks at all.
+Still open for the owner: Second Printing series pay 1 Gold Star and 2 Foil Sheets but no title of their own (only
+First Printing series have titles in `content/cosmetics.json`).

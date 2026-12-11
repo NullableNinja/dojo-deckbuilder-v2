@@ -13,7 +13,7 @@
 .sp-families button.is-active { color: var(--pf-on-blue); background: var(--pf-blue); border-color: var(--pf-blue); }
 .sp-families button:focus-visible, .sp-tile:focus-visible, .sp-search input:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
 .sp-count { margin: 8px 0 16px; color: var(--pf-muted); font-size: 13px; }
-.sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 24px; margin: 0; padding: 0; list-style: none; }
+.sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 24px; margin: 0; padding: 16px 0 0; list-style: none; }
 .sp-tile { display: block; width: 100%; padding: 0; color: inherit; background: none; border: 0; border-radius: 12px; cursor: pointer; text-align: left; transition: transform .18s ease; }
 .sp-tile:hover { transform: translateY(-4px) rotate(-.4deg); }
 .sp-more { display: flex; justify-content: center; margin-top: 28px; }
@@ -22,7 +22,7 @@
 
 @media (max-width: 720px) {
   .sp-page { padding: 22px 16px 88px; }
-  .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 12px; }
   .sp-detail-face { max-width: 320px; margin: 0 auto; }
   .sp-families { flex: none; min-width: 0; max-width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
   .sp-families button { flex: 0 0 auto; }

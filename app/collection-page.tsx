@@ -120,8 +120,8 @@ export default function CollectionPage({ art }: { art: CardArt }) {
     </div>
 
     {state.openDojo && <aside className="collection-note" role="note"><p><b>Open Dojo is on.</b> The full catalog is on loan and matches pay nothing. Your record is safe.</p><button type="button" className="button ghost" onClick={() => careerStore.setOpenDojo(false)}>Back to My Collection</button></aside>}
-    <StarterKitBanner state={state} art={art} />
     <PackCounter edition={edition} series={editionSeries} state={state} readOnly={summary.readOnly} />
+    <StarterKitBanner state={state} art={art} />
     <RecentCards edition={edition} opened={state.opened} faces={faces} />
     <button type="button" className="button ghost collection-browse" onClick={() => navigate({ page: "cards", edition })}>Browse all cards <span aria-hidden="true">→</span></button>
     {!summary.readOnly && <SupplyCabinet state={state} />}

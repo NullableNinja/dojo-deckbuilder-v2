@@ -47,8 +47,6 @@
   .series-binder-head h2 { margin: 0; font: 400 clamp(24px, 5vw, 32px)/1 var(--pf-display); text-transform: uppercase; }
   .series-binder-head p { margin: 4px 0 0; color: var(--pf-ink-soft); }
   .series-binder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 26px 12px; margin: 0; padding: 22px 0 0; list-style: none; }
-  /* Binder cards are small, so the Unfiled tab stands up above the card like a folder tab instead of covering its name. */
-  .series-binder-card .ownership-tab { top: -3px; border-radius: 4px 4px 0 0; box-shadow: none; transform: translateY(-100%); }
   .series-binder-card { position: relative; display: block; min-height: 44px; border-radius: 8px; color: inherit; box-shadow: var(--pf-shadow-paper); }
   .series-binder-card .pf-face { width: 100%; }
   .series-binder-card > img { display: block; width: 100%; height: auto; border-radius: 8px; }
