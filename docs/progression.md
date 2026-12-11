@@ -112,6 +112,13 @@ finishes in the background in about half a minute, earns over 7,700 Merit an hou
 taps. The auto-battle rules have no daily cap by an earlier owner decision. If that is how background matches behave,
 the curve above only holds for players who play; see the decision paragraph for the options.
 
+**Warning: skipping the Ladder's bout reel.** Measured in the browser on a phone (review, Dec 11): a Corporate Ladder
+bout on Auto-battle is filed the moment it starts, and its reel has "Skip to the end", so a floor (bout, report, stop)
+takes about eight seconds of taps. Three bouts in 25 seconds paid 135 Merit: roughly 6,000 to 12,000 Merit an hour,
+Level 30 in 8 to 14 hours, without leaving the page. The measured table above assumes a Ladder bout takes as long as a
+match. Both holes are in the auto-battle and Ladder rules, not in the level track; they need an owner decision (Merit
+for a skipped or background bout, or a daily allowance of full-rate auto bouts) before the curve means what it says.
+
 ## Nobody is demoted: moving an older career
 
 `levelTrack.curveRevision` is 2; a career saved without it (revision 1) moves once, the first time it loads or is

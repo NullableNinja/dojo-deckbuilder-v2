@@ -31,6 +31,11 @@ export function useModeAccess() {
   return useMemo(() => modeAccessFor(career), [career]);
 }
 
+/** Whether this player can open a mode now (true for a mode the track does not gate), so links can skip a sealed page. */
+export function modeIsOpen(id: string, snapshot: CareerSnapshot = careerStore.get()) {
+  return modeAccessFor(snapshot).forMode(id)?.open ?? true;
+}
+
 /** The Clearance Level at which this player can open Booster packs (the Card Library), or null when they can now. */
 export function packsLockedAt(snapshot: CareerSnapshot = careerStore.get()) {
   const library = modeAccessFor(snapshot).forMode("card-library");

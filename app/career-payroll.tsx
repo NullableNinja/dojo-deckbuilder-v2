@@ -6,7 +6,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { createPortal } from "react-dom";
 import { LevelUpCeremony } from "./level-up-ceremony";
 import { quarterWhere } from "./level-meter";
-import { packsLockedAt } from "./mode-gate";
+import { modeIsOpen, packsLockedAt } from "./mode-gate";
 import { UnlockReveal, type Unlock } from "./unlock-reveal";
 import { careerStore, economy, walletOf, type Payroll, type PayrollLine } from "./career";
 import { isTestBench, recordSessionResult } from "./career-match";
@@ -235,7 +235,7 @@ function FiledSlip({ payroll, motion, startDelay }: { payroll: Payroll; motion?:
     {finished && (ceremonyDone || !levelled) && unlocks.length > 0 && !revealDone && <UnlockReveal unlocks={unlocks} level={payroll.levelAfter} motion={motion} onDone={() => { setRevealDone(true); headingRef.current?.focus(); }} />}
     {finished && <div className="payroll-links">
       {wallet.tickets > 0 && packsLockedAt() === null && <button type="button" className="button ghost payroll-open" onClick={() => { preferLibraryPacks(); navigate({ page: "cards" }); }}>{ticketActionLabel(state, wallet.tickets)} in the Card Library <span aria-hidden="true">→</span></button>}
-      <button type="button" className="button ghost payroll-open" onClick={() => navigate({ page: "collection" })}>See your Collection <span aria-hidden="true">→</span></button>
+      {modeIsOpen("collection") && <button type="button" className="button ghost payroll-open" onClick={() => navigate({ page: "collection" })}>See your Collection <span aria-hidden="true">→</span></button>}
     </div>}
   </section>;
 }

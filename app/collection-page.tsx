@@ -138,7 +138,7 @@ export default function CollectionPage() {
           <div className="collection-hero-copy">
             <span className="eyebrow">Dojo record · {summary.diploma}</span>
             <h2>Clearance Level {summary.level}</h2>
-            <LevelMeter state={state} />
+            <LevelMeter state={state} underHeading />
           </div>
           <div className="collection-wallet" aria-label="Booster Tickets and Ticket Stubs">
             <div className="collection-ticket"><b>{summary.tickets}</b><span>Booster {summary.tickets === 1 ? "Ticket" : "Tickets"}</span></div>

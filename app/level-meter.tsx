@@ -17,14 +17,15 @@ export function milestoneLine(milestone: Milestone) {
   return `${where}: ${rewards.join(", ")}`;
 }
 
-export function LevelMeter({ state, compact = false }: { state: CareerState; compact?: boolean }) {
+/** `underHeading`: the meter sits under a "Clearance Level N" heading of its own, so it names where the bar leads instead. */
+export function LevelMeter({ state, compact = false, underHeading = false }: { state: CareerState; compact?: boolean; underHeading?: boolean }) {
   const progress = economy.progressOf(state);
   const next = economy.upcomingMilestones(state, 1)[0] ?? null;
   const pct = progress.span ? Math.max(0, Math.min(100, (progress.into / progress.span) * 100)) : 100;
   const left = next ? Math.max(0, next.merit - Math.max(state.merit, progress.floor)) : null;
   return <div className={`level-meter${compact ? " is-compact" : ""}`}>
     <div className="level-meter-head">
-      <b>Clearance Level {progress.level}</b>
+      <b>{underHeading && !progress.maxed ? `Toward Level ${progress.level + 1}` : `Clearance Level ${progress.level}`}</b>
       {progress.next !== null && <span>{Math.max(state.merit, progress.floor).toLocaleString()} / {progress.next.toLocaleString()} Merit</span>}
     </div>
     <div className="level-meter-bar" role="progressbar" aria-label={`Merit toward Clearance Level ${progress.level + 1}`} aria-valuemin={0} aria-valuemax={progress.span || 1} aria-valuenow={Math.min(progress.into, progress.span || 1)} aria-valuetext={`${Math.round(pct)} per cent of the way to Level ${progress.level + 1}`}>

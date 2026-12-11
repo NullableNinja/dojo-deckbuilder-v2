@@ -336,3 +336,13 @@ test("the curve: typical play reaches each anchor level near the owner's targets
     assert.ok(step >= before, `Level ${index + 1} costs at least as much as the one before`);
   }
 });
+
+test("a player below a mode's level is never offered a plain link into it after a match, in the Field Agent menu or on Home", () => {
+  const source = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+  assert.match(source("../app/career-payroll.tsx"), /modeIsOpen\("collection"\) && <button[^>]*>[^]*?See your Collection/, "the payroll slip hides a sealed Collection");
+  assert.match(source("../app/career-ui.tsx"), /Collection<LockSeal access=\{collection\} \/>/, "the Field Agent menu seals the Collection");
+  const shell = source("../app/companion-app.tsx");
+  for (const page of ["replay", "personnel"]) assert.match(shell, new RegExp(`goTo\\("${page}"\\)\\}>[^<]*<LockSeal access=\\{modeAccessNow\\.forPage\\("${page}"\\)\\} />`), `the Field Agent menu seals ${page}`);
+  assert.match(shell, /Fight a friend<LockSeal access=\{access\.forPage\("duel"\)\} \/>/, "Home's Fight a friend wears its seal");
+  assert.match(source("../app/home-card-of-the-day.tsx"), /Browse the Card Library<LockSeal access=\{library\} \/>/, "the Card of the Day's Library link wears its seal");
+});

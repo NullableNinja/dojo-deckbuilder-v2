@@ -10,7 +10,7 @@ import { useCareer } from "./use-career";
 import "./career-ui.css";
 import { plural, rewardLabel, ticketActionLabel } from "./career-labels";
 import { LevelMeter, milestoneLine } from "./level-meter";
-import { packsLockedAt } from "./mode-gate";
+import { LockSeal, packsLockedAt, useModeAccess } from "./mode-gate";
 
 export function useCareerSummary(): CareerSummary | null {
   const snapshot = useCareer();
@@ -45,12 +45,13 @@ export function holdingsText(summary: CareerSummary) {
 export function CareerPanel({ summary, onGo }: { summary: CareerSummary; onGo: (page: "collection" | "cards") => void }) {
   const next = summary.nextLevel;
   const state = careerStore.get().state;
+  const collection = useModeAccess().forMode("collection");
   return <section className="user-menu-career" aria-label="Clearance Level">
     <div className="user-menu-career-head"><b>Clearance Level {summary.level}</b><span>{summary.diploma}</span></div>
-    {state ? <LevelMeter state={state} compact /> : <p>{meritText(summary)}{next && <> · Level {next.level} pays {next.rewards.map((reward) => rewardLabel(reward)).slice(0, 2).join(", ")}{next.rewards.length > 2 ? "…" : ""}</>}</p>}
+    {state ? <LevelMeter state={state} compact underHeading /> : <p>{meritText(summary)}{next && <> · Level {next.level} pays {next.rewards.map((reward) => rewardLabel(reward)).slice(0, 2).join(", ")}{next.rewards.length > 2 ? "…" : ""}</>}</p>}
     <p className="user-menu-career-wallet"><b>{summary.tickets}</b> Booster {summary.tickets === 1 ? "Ticket" : "Tickets"} · {summary.stubs}/{summary.stubRate} stubs · {summary.sheets} {currencyName("foil-sheet", summary.sheets)} · {summary.owned}/{summary.total} cards</p>
     <div className="user-menu-career-actions">
-      <button type="button" onClick={() => onGo("collection")}>Collection <span aria-hidden="true">→</span></button>
+      <button type="button" onClick={() => onGo("collection")}>Collection<LockSeal access={collection} /> <span aria-hidden="true">→</span></button>
       {summary.tickets > 0 && packsLockedAt() === null && <button type="button" className="is-ticket" onClick={() => { preferLibraryPacks(); onGo("cards"); }}>{ticketActionLabel(careerStore.get().state, summary.tickets)} <span aria-hidden="true">→</span></button>}
     </div>
   </section>;
@@ -72,7 +73,7 @@ export function CareerBand({ summary, onGo }: { summary: CareerSummary; onGo: (p
       <CareerRing fraction={summary.fraction} size={104} stroke={8} className="career-band-ring"><b>{summary.level}</b><small>Level</small></CareerRing>
       <div className="career-band-main">
         <b className="career-band-title">Clearance Level {summary.level} · {summary.diploma}</b>
-        {state && <LevelMeter state={state} compact />}
+        {state && <LevelMeter state={state} compact underHeading />}
         <span className="career-band-merit">{summary.stubs}/{summary.stubRate} stubs · {summary.sheets} {currencyName("foil-sheet", summary.sheets)} · {summary.owned}/{summary.total} cards collected</span>
         <ul className="career-band-next" aria-label="Coming up">{upcoming.map((entry) => <li key={entry.key}><b>{entry.quarter === null ? `Lv ${entry.level}` : `${entry.quarter}%`}</b><span>{milestoneLine(entry).replace(/^[^:]*: /, "")}</span></li>)}</ul>
       </div>
