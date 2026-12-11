@@ -3,7 +3,8 @@
 // Back; Skip), with chapter artwork or the speaker's portrait or sprite and a caption for narration. A chapter is a normal Quick Duel
 // against the chapter's opponent, dealt by the Story Mode board; the match result records the chapter once and leads
 // into the victory or defeat scene, and the ending and post-credits beat after the last one. The board deals the next
-// chapter. Presentation and save progress only: no new rules, effects or difficulty.
+// chapter. Presentation and save progress only: no new rules or effects. A chapter plays on its act's terms (data
+// `acts[].chapters`: difficulty and opponent HP), and a lost chapter's retry may carry the Care Package house rule.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { trapTab } from "./focus-trap";
@@ -16,7 +17,8 @@ import { queueLaunch } from "./launch-queue";
 import { matchTable } from "./match-edition";
 import { navigate, type StoryActId } from "./routing";
 import { careerStore } from "./career";
-import { storyModeStatus } from "./story-mode-status";
+import { chapterLaunchTerms, storyModeStatus } from "./story-mode-status";
+import { CarePackageAsk } from "./care-package-parts";
 import "./story-runner.css";
 
 type Card = { catalogId: string; name: string; cardType: string };
@@ -162,8 +164,13 @@ export function campaignOutro(dossier: Dossier): StoryScript[] {
   ];
 }
 
-export function launchChapter(fighterId: string, node: CampaignNode) {
-  queueLaunch({ mode: "quick-duel", fighterId, opponentId: node.opponentId, seed: Math.floor(Math.random() * 2 ** 31) || 1, table: matchTable("story", { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[] }), difficulty: "certified", event: { kind: "story", id: `${fighterId}/${node.id}` } });
+/**
+ * Start a chapter's Quick Duel on its act's terms (app/story-mode-status.ts chapterLaunchTerms): the act's difficulty and
+ * chapter opponent HP, and the Care Package when the player took one for a retry after a loss.
+ */
+export function launchChapter(fighterId: string, node: CampaignNode, { carePackage = false }: { carePackage?: boolean } = {}) {
+  const { difficulty, position, houseRules } = chapterLaunchTerms(fighterId, { carePackage });
+  queueLaunch({ mode: "quick-duel", fighterId, opponentId: node.opponentId, seed: Math.floor(Math.random() * 2 ** 31) || 1, table: matchTable("story", { tempo: true, locations: true, balancedMarket: true, houseRules }), difficulty, position, event: { kind: "story", id: `${fighterId}/${node.id}` } });
   navigate({ page: "playtest" });
 }
 
@@ -171,11 +178,12 @@ export function launchChapter(fighterId: string, node: CampaignNode) {
  * Plays a chapter's intro and then starts its match. Skipping the story starts the match too; Escape closes the intro
  * without starting it (back to the board or the result it was opened from).
  */
-export function ChapterLauncher({ dossier, node, withOpening, onClose }: { dossier: Dossier; node: CampaignNode; withOpening: boolean; onClose?: () => void }) {
-  return <StoryScene label={`${dossier.campaign!.title}: ${node.title}`} template={dossier.campaign!.template} scripts={chapterIntro(dossier, node, withOpening)} onDone={() => { onClose?.(); launchChapter(dossier.id, node); }} onCancel={onClose} />;
+export function ChapterLauncher({ dossier, node, withOpening, carePackage = false, onClose }: { dossier: Dossier; node: CampaignNode; withOpening: boolean; carePackage?: boolean; onClose?: () => void }) {
+  return <StoryScene label={`${dossier.campaign!.title}: ${node.title}`} template={dossier.campaign!.template} scripts={chapterIntro(dossier, node, withOpening)} onDone={() => { onClose?.(); launchChapter(dossier.id, node, { carePackage }); }} onCancel={onClose} />;
 }
 
 const filed = new WeakSet<object>();
+const CHAPTER_CARE_NOTE = "One Attack, Defense, Armor, Weapon and Consumable, all Common, shuffled into your deck for this retry only. The chapter files as usual, but a win with it never counts as clean.";
 
 /**
  * Under the result certificate of a story chapter: record the win once, then the scene, a retry or the ending. The
@@ -187,6 +195,8 @@ export function StoryVerdict({ game, eventId, won, held = false }: { game: objec
   const [scene, setScene] = useState<"result" | "retry" | "outro" | null>(null);
   const [save, setSave] = useState(readLivingSave);
   const [foil, setFoil] = useState(false);
+  // A lost chapter's retry may carry a Care Package (owner decision 222): no by default, one tap to take it.
+  const [carePackage, setCarePackage] = useState(false);
   // The scene a win plays by itself waits until nothing is on top of the result (the payroll pop-up).
   const [queued, setQueued] = useState<"result" | "outro" | null>(null);
   useEffect(() => { if (queued && !held) { setScene(queued); setQueued(null); } }, [queued, held]);
@@ -213,7 +223,8 @@ export function StoryVerdict({ game, eventId, won, held = false }: { game: objec
     <div>
       <span className="eyebrow">{dossier.name} · {campaign.title}</span>
       <h3 id="story-verdict-title">{chapterTitle(campaign, node)}</h3>
-      <p>{won ? complete ? `Every chapter is filed. Confidential records in the Personnel File are now open.${foil ? ` A foil ${dossier.name} card is in your collection.` : ""}` : "Chapter filed. The Story Mode board has the next one." : "Nothing is lost: chapters you have won stay won. Try this one again when you are ready."}</p>
+      <p>{won ? complete ? `Every chapter is filed. Confidential records in the Personnel File are now open.${foil ? ` A foil ${dossier.name} card is in your collection.` : ""}` : "Chapter filed. The Story Mode board has the next one." : "Nothing is lost: chapters you have won stay won. Try this one again when you are ready, with a Care Package if you like."}</p>
+      {!won && <CarePackageAsk accepted={carePackage} onAccept={() => setCarePackage(true)} onDecline={() => setCarePackage(false)} note={CHAPTER_CARE_NOTE} />}
       <div className="story-verdict-actions">
         <button type="button" className="button ghost" onClick={() => setScene("result")}>{won ? "Play the victory scene" : "Play the scene"}</button>
         {!won && <button type="button" className="button primary" onClick={() => setScene("retry")}>Retry the chapter</button>}
@@ -223,6 +234,6 @@ export function StoryVerdict({ game, eventId, won, held = false }: { game: objec
     </div>
     {scene === "result" && <StoryScene label={`${campaign.title}: ${won ? "victory" : "defeat"}`} template={campaign.template} scripts={[chapterResultScript(node, won)]} onDone={() => setScene(null)} />}
     {scene === "outro" && <StoryScene label={`${campaign.title}: ending`} template={campaign.template} scripts={[chapterResultScript(node, true), ...campaignOutro(dossier)]} onDone={() => { if (campaign.postCredits) markPostCreditsSeen(campaign.postCredits.id); setScene(null); }} />}
-    {scene === "retry" && <ChapterLauncher dossier={dossier} node={node} withOpening={false} onClose={() => setScene(null)} />}
+    {scene === "retry" && <ChapterLauncher dossier={dossier} node={node} withOpening={false} carePackage={carePackage} onClose={() => setScene(null)} />}
   </section>;
 }

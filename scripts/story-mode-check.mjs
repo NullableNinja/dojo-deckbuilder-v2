@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { validateEncounter } from "../engine/boss-encounter.mjs";
 
 const ACT_IDS = ["I", "II", "III", "IV", "V", "VI"];
+const DIFFICULTIES = new Set(["student", "certified", "master"]);
 const DELIVERIES = new Set(["night_book", "minutes", "transcript", "stage_direction", "spoken"]);
 const COND_KEYS = new Set(["nodeWon", "nodeNotWon", "campaignComplete", "flag", "firstPageOfAct", "pageIs", "runFighterJunior", "all", "any"]);
 const EFFECT_KEYS = new Set(["hp", "maxHp", "focus", "spare", "card", "equipment", "shred", "copy", "gamble", "move", "bout", "corkboard", "flag", "witnessGratitude", "deskItem", "loaner", "skip"]);
@@ -253,6 +254,13 @@ export function storyModeProblems(data, context) {
   }
   for (const id of data.finale?.cameos ?? []) if (!RESERVED_PROFILES.has(id)) error("bosses", `finale cameo ${id} is not one of the reserved Profiles`);
   for (const act of data.acts ?? []) if (!(act.elites?.length >= 1 && act.elites.length <= 2)) error("bosses", `act ${act.id}: one or two act elites`);
+  // The board's bouts and the chapters each play on the act's terms: a known difficulty and a positive opponent HP.
+  for (const act of data.acts ?? []) {
+    for (const field of ["bouts", "chapters"]) {
+      const terms = act[field];
+      if (!DIFFICULTIES.has(terms?.difficulty) || !(Number.isInteger(terms?.opponentHp) && terms.opponentHp > 0)) error("bosses", `act ${act.id}: ${field} needs a difficulty (${[...DIFFICULTIES].join(", ")}) and a positive whole opponentHp`);
+    }
+  }
 
   // 8. The writing budget (§8.1), and well-formed boxes.
   const allBoxes = boxesOf(data);

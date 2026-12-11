@@ -92,6 +92,8 @@ test("rule 7, bosses: Stage Fit, reserved Profiles, encounters that run", () => 
   expectError("bosses", (data) => { data.acts[0].elites[0].stage = "final-boss"; }, /does not fit Final Boss/);
   expectError("bosses", (data) => { data.acts[1].elites[0].bossProfileId = "DDB-BPR-CORE-005"; data.acts[1].elites[0].stage = "mini-boss"; }, /kept for the finale/);
   expectError("bosses", (data) => { data.acts[2].elites[0].encounter.phases[0].intents = []; }, /at least one intent/);
+  expectError("bosses", (data) => { delete data.acts[0].chapters; }, /act I: chapters needs a difficulty/);
+  expectError("bosses", (data) => { data.acts[1].bouts.difficulty = "easy"; }, /act II: bouts needs a difficulty/);
   expectError("bosses", (data) => { data.acts[0].elites[0].bossProfileId = "DDB-CHR-CORE-001"; }, /is not a Boss Profile/);
 });
 
