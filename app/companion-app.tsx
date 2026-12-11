@@ -1,5 +1,6 @@
 "use client";
 
+import { takeCaseFileNotice } from "./card-style";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
@@ -682,6 +683,9 @@ export default function CompanionApp() {
       pushToast({ kind: "note", eyebrow: "Your saves", title: "We found an older save", message: "From before the December 3 update. Nothing changes unless you say so.", action: { label: "Review", onAct: () => navigate({ page: "save" }) }, duration: 9000 });
     }
     startCloud(pushToast);
+    // The shape-language card face became standard (docs/card-faces-plan.md, 4.3): once, point players who had the
+    // old face to it. Settings keeps the way back; the toast is never the only route.
+    if (takeCaseFileNotice()) pushToast({ kind: "note", eyebrow: "Card faces", title: "New card faces", message: "Prefer the old look? Settings → Card style → Case File.", action: { label: "Settings", onAct: () => navigate({ page: "settings" }) }, duration: 9000 });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const handlePaperFuToast = (event: Event) => {

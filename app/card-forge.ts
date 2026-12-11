@@ -8,6 +8,7 @@ import menuJson from "../content/card-forge.json" with { type: "json" };
 import namesJson from "../content/forge-names.json" with { type: "json" };
 import { buildCustomCard, customCardCost, customCardsNeedStatuses, customCardText } from "../engine/custom-cards.mjs";
 import { cleanScene, sceneFromCast, type Scene } from "./forge-scene.ts";
+import type { ProgramStep } from "./card-summary.ts";
 
 export type ForgeKind = "Attack" | "Defense" | "Kata";
 export type ForgeEffect = { id: string; amount: number };
@@ -117,13 +118,15 @@ export const rulesOf = (design: ForgeDesign) => customCardText(FORGE_MENU, specO
 
 /** The design as a CardFace card: the very card the engine builds, with your art (`pictureUrl`: a stored picture, loaded). */
 export function faceOf(design: ForgeDesign, pictureUrl?: string | null) {
-  const { card } = buildCustomCard(FORGE_MENU, specOf(design)) as { card: { fpCost: number; focusValue: number; rulesText: string } };
+  const { card, effects } = buildCustomCard(FORGE_MENU, specOf(design)) as { card: { fpCost: number; focusValue: number; rulesText: string }; effects: ProgramStep[] };
   const kind = FORGE_MENU.kinds[design.kind];
   return {
     catalogId: "FORGE", name: design.name, designType: design.kind, fpCost: card.fpCost, focusValue: card.focusValue,
     rail: railOf(design.kind, String(design.power), design.zone),
     triggerLabel: design.effects.length ? kind.triggerLabel : null, limitLabel: null, rulesText: card.rulesText, flavorText: design.flavor || null,
     art: { scene: design.scene }, artUrl: pictureUrl ?? (design.picture?.startsWith("data:") ? design.picture : null), series: "Card Forge",
+    // Its own effects, so the compact face's one-line effect is read from the card itself (app/card-summary.ts).
+    program: effects,
   };
 }
 

@@ -7,6 +7,8 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { Impact } from "./hit-feedback";
 import { artistUrl, fighterIllustrationUrl } from "./card-art";
 import { CardFace, type FaceCard } from "./card-face";
+import type { PlayState } from "./why-chip.ts";
+import { faceModel } from "./card-face-model.ts";
 import "./mat-momentum.css";
 import type { EngineCard } from "./clash-engine.ts";
 import type { EngineAction, EngineGame, EnginePending, EngineSeat } from "./engine-session.ts";
@@ -57,8 +59,22 @@ export function answerHint(choice: EnginePending) {
   return choice.kind === "defense" ? "Block" : choice.kind === "reversal" ? "Counter" : "React";
 }
 
-/** The action pill's label for using the selected card. */
+const ANSWER_VERB: Record<string, string> = { defense: "Block with", reversal: "Counter with", reaction: "React with" };
+const titleCase = (word: string) => `${word.slice(0, 1)}${word.slice(1).toLowerCase()}`;
+
+/**
+ * The action pill's label for using the selected card. A digital card's label names its type and its labelled
+ * number and zone from the card's own data ("Play Attack · 3 Power · Low", "Block with Defense · 2 Guard · Any"),
+ * since its face no longer carries an action pill.
+ */
 export function playLabel(card: EngineCard, handChoice: EnginePending | null, action: EngineAction | null) {
+  if (isDigitalCard(card) && !action?.replaceCardIds?.length && action?.type !== "bad-habit-focus") {
+    const face = card as unknown as FaceCard;
+    const model = faceModel(face);
+    const verb = handChoice ? ANSWER_VERB[handChoice.kind] ?? "Answer with" : action?.type === "practice" ? "Practice" : "Play";
+    const facts = [model.key && `${model.key.value} ${titleCase(model.key.word)}`, model.zone && titleCase(model.zone)].filter(Boolean);
+    return [`${verb} ${face.designType}`, ...facts].join(" · ");
+  }
   if (handChoice) return `${answerHint(handChoice)} · ${card.name}`;
   if (action?.type === "play-attack") return "Declare Attack →";
   return `${actionHint(action) ?? "Play"} · ${card.name}`;
@@ -299,11 +315,14 @@ export function useHpTrail(percent: number) {
 /** A Second Printing card: drawn as its digital face (its art file is the illustration alone, not a printed card). */
 export const isDigitalCard = (card: EngineCard) => (card as { edition?: string }).edition === "second-printing" && Boolean((card as { designType?: string }).designType);
 
-/** A card as the mat shows it: the digital face for Second Printing, the printed card image for the First Printing. */
-export function CardPicture({ card, lazy = true }: { card: EngineCard; lazy?: boolean }) {
-  if (isDigitalCard(card)) return <CardFace card={card as unknown as FaceCard} size="sm" stampKey={`SP:${card.catalogId}`} />;
+/**
+ * A card as the mat shows it: the digital face for Second Printing, the printed card image for the First Printing.
+ * `price` shows the buy price (a Market, the inspector); `state` says whether a hand card can be played now, and why not.
+ */
+export function CardPicture({ card, lazy = true, price = false, state }: { card: EngineCard; lazy?: boolean; price?: boolean; state?: PlayState }) {
+  if (isDigitalCard(card)) return <CardFace card={card as unknown as FaceCard} size="sm" stampKey={`SP:${card.catalogId}`} price={price} state={state} />;
   // A forged card (the Card Forge's test bench) wears the same face it has in the Forge.
-  if ((card as { custom?: boolean }).custom) return <CardFace card={faceOfDealt(card as never) as unknown as FaceCard} size="sm" />;
+  if ((card as { custom?: boolean }).custom) return <CardFace card={faceOfDealt(card as never) as unknown as FaceCard} size="sm" price={price} state={state} />;
   const art = artistUrl(card as MatCard);
   return art ? <img src={art} alt="" loading={lazy ? "lazy" : undefined} decoding="async" draggable={false} /> : <NativeCardArt card={card as MatCard} />;
 }

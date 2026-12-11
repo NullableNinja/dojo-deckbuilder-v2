@@ -12,7 +12,7 @@
    and is left alone for useCardMotion's draw animation.
    ========================================================================== */
 .playtest-shell--engine {
-  --qd-card-w: clamp(108px, 9.2vw, 146px);
+  --qd-card-w: clamp(140px, 11.7vw, 168px);
   --qd-card-h: calc(var(--qd-card-w) * 15 / 11);
   --qd-peek: calc(var(--qd-card-h) * .36);
   --qd-tab-h: 22px;
@@ -158,7 +158,7 @@
 }
 .qd-hand-card-preview > b { overflow: hidden; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
 .qd-hand-card-preview-more { display: none; gap: 1px; }
-.qd-hand-card-preview-more small { color: var(--mat-ink-soft); font-size: 8px; font-weight: 700; letter-spacing: .01em; line-height: 1.2; }
+.qd-hand-card-preview-more small { color: var(--mat-ink-soft); font-size: 10px; font-weight: 700; letter-spacing: .01em; line-height: 1.2; }
 .qd-hand-card-preview.qd-preview--lethal .qd-hand-card-preview-more small { color: inherit; }
 /* Standing up (zoomed): the slip straightens and opens. */
 .qd-hand-slot:is(.is-selected, :has(.qd-hand-card-face:focus-visible)) .qd-hand-card-preview { max-width: calc(100% - 10px); transform: none; }
@@ -445,8 +445,8 @@
 .playtest-shell--engine .combo-station .combo-limit { padding: 4px 10px; border: 1.5px solid var(--pf-brass); border-radius: 3px; font: 700 11px/1 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; background: color-mix(in srgb, var(--pf-brass) 16%, transparent); }
 .playtest-shell--engine .combo-station-offer { display: grid; grid-template-columns: minmax(200px, 270px) minmax(0, 1fr); gap: 22px; align-items: start; padding: 16px; border: 2px solid var(--pf-brass); border-radius: 4px; background: var(--pf-surface-raised); box-shadow: 5px 6px 0 var(--pf-brass); }
 .playtest-shell--engine .combo-station-card { position: relative; padding: 0; border: 0; background: none; cursor: zoom-in; }
-.playtest-shell--engine .combo-station-card img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 4px 5px 0 var(--pf-stage-edge, rgba(0, 0, 0, .35)); transform: rotate(-1.5deg); transition: transform .2s ease; }
-.playtest-shell--engine .combo-station-card:hover img, .playtest-shell--engine .combo-station-card:focus-visible img { transform: rotate(0) scale(1.02); }
+.playtest-shell--engine .combo-station-card > img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 4px 5px 0 var(--pf-stage-edge, rgba(0, 0, 0, .35)); transform: rotate(-1.5deg); transition: transform .2s ease; }
+.playtest-shell--engine .combo-station-card:hover > img, .playtest-shell--engine .combo-station-card:focus-visible > img { transform: rotate(0) scale(1.02); }
 .playtest-shell--engine .combo-station-card span { position: absolute; right: 8px; bottom: 8px; padding: 4px 8px; border-radius: 3px; color: #fffaf0; background: rgba(23, 38, 58, .86); font: 700 11px/1 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
 .playtest-shell--engine .combo-station-info { display: grid; gap: 10px; min-width: 0; }
 .playtest-shell--engine .combo-station-info h3 { margin: 0; font: 400 clamp(24px, 2.4vw, 32px)/1.05 var(--pf-display); text-transform: uppercase; }
@@ -517,3 +517,33 @@
 .qd-mat-more__menu button { width: 100%; justify-content: flex-start; }
 .combat-zone-board.is-idle, .playtest-shell--live .combat-zone-board.is-idle { display: none; }
 .fighter-status-tray:empty { visibility: hidden; }
+
+/* ---------- Digital card faces in the table hand (docs/card-faces-plan.md, section 3, rows 5 and 6) ----------
+   A Second Printing or forged card is its shelf face: the type, number and zone are on the card, so the file tab
+   goes, and state is height plus a why-chip, never a filter over the art or a ring in a type colour. Hovering,
+   focusing or selecting it pops the whole card at reading size above the fan. */
+.qd-hand-slot.is-digital { --qd-zoom: 1.12; }
+.qd-hand-slot.is-digital .qd-hand-card-art { aspect-ratio: 5 / 7; overflow: visible; background: none; border-radius: 0; box-shadow: none; }
+.qd-hand .qd-hand-slot.is-digital.is-unplayable { filter: none; }
+.qd-hand-slot.is-digital.is-answer .qd-hand-card-art, .qd-hand-slot.is-digital.is-selected .qd-hand-card-art { box-shadow: none; }
+.qd-hand-slot.is-digital .qd-hand-card-face:focus-visible { outline-color: var(--pf-focus-on-stage); }
+.qd-hand-slot.is-digital .qd-hand-card-preview { left: auto; right: -6px; transform: rotate(3deg); }
+/* Over the card itself (the mat's score bar covers anything higher), nudged toward the middle of the fan so the
+   outer cards' pops stay on the table. */
+.qd-hand-pop { position: absolute; bottom: 24px; left: 50%; z-index: 8; display: none; width: 300px; translate: calc(-50% - var(--fan-offset) / var(--fan-total) * 100%) 0; pointer-events: none; filter: drop-shadow(6px 8px 0 var(--pf-shadow-ink-color)); }
+/* Only where the table fan has room above it (wide screens); a tablet's hand strip clips, and Inspect reads the card. */
+@media (min-width: 1100px) {
+  .qd-hand-slot.is-digital:is(.is-selected, :has(.qd-hand-card-face:focus-visible)) .qd-hand-pop { display: block; }
+}
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+  .qd-hand-fan:hover .qd-hand-slot.is-digital:hover .qd-hand-pop { display: block; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qd-hand-pop { animation: qd-hand-pop-in .16s var(--qd-ease) both; }
+}
+:root[data-motion="reduced"] .qd-hand-pop { animation: none; }
+@keyframes qd-hand-pop-in { from { opacity: 0; } }
+
+/* The Market row: a whole shelf face with its price tag instead of the art-window crop and its meta line. */
+.play-card.is-digital .play-card-face { display: block; width: 100%; }
+.play-card.is-digital :is(.play-card-kind, .play-card-fallback, .play-card-meta) { display: none; }

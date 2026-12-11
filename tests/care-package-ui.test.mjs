@@ -275,7 +275,8 @@ test("the five pack cards wear a parcel mark in hand on both mats, and their lab
   const table = read("quick-duel-table.tsx");
   assert.match(table, /<CarePackageMark card=\{card\} \/>/, "desktop hand");
   assert.match(table, /\$\{carePackageCardWords\(card\)\}\. \$\{state\}/, "desktop hand label");
-  const phone = read("phone-mat.tsx");
+  // The phone fan's card lives in its own file (app/phone-hand-card.tsx); the card stood up stays in the mat.
+  const phone = read("phone-mat.tsx") + read("phone-hand-card.tsx");
   assert.equal(phone.match(/<CarePackageMark card=\{(card|selected)\} \/>/g)?.length, 2, "phone fan and the card stood up");
   assert.equal(phone.match(/carePackageCardWords\(card\)/g)?.length, 2, "phone labels");
   // A shape, not colour alone: the mark is a drawn parcel, hidden from screen readers (the label speaks instead).
