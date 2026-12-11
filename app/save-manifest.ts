@@ -42,7 +42,7 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "paper-fu-quarterly-review-v1", "paper-fu-fundamentals-v1", "paper-fu-story-mode-v1", "paper-fu-personnel-v1",
     "paper-fu-living-dojo-v1", "finished-bouts-v1", "paper-fu-banter-v1", "paper-fu-orientation-v1",
     "paper-fu-cosmetics-v1", "paper-fu-card-picks-v1", "dojo-binder-v1", "paper-fu-forge-v3", "paper-fu-forge-v1",
-    "paper-fu-forge-field-v1", "paper-fu-rules-certified-v1", "ddb-saved-teams",
+    "paper-fu-forge-field-v1", "paper-fu-forge-workshop-v1", "paper-fu-rules-certified-v1", "ddb-saved-teams",
   ]),
   ...local("progress", ["paper-fu-postcards-v1", "paper-fu-replays-v1"], { heavy: true }),
   ...local("setting", [
@@ -50,14 +50,20 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "paper-fu-card-layout-v1", "paper-fu-commentary-v1", "paper-fu-field-test-watch", "ddb-field-settings",
     "ddb-vfx-mode", "ddb-selected-game-mode",
   ]),
+  // Auto battle (docs/auto-battle-plan.md): the watch speed, and the style each career profile used last (`auto-style:<profile>`).
+  ...local("setting", ["auto-speed"]),
+  ...local("setting", ["auto-style"], { family: true }),
   ...local("device", ["paper-fu-mat-layout", "paper-fu-recent-searches-v1", "save-rescue-v1", "cloud-sync-v1"]),
-  ...local("device", ["ddb-engine-duel", "ddb-field-match"], { heavy: true }),
+  ...local("device", ["ddb-engine-duel", "ddb-field-match", "paper-fu-forge-draft-v2"], { heavy: true }),
+  // A bout Auto finished while its player was away (its card waits), and the ledger that files each result once.
+  ...local("device", ["auto-finished-v1", "filed-matches-v1"], { heavy: true }),
   ...local("internal", ["paper-fu-career-v1-backup", "paper-fu-career-v1-probe", "paper-fu-design-lab-v2", "save-format", "save-stamps", "save-prints", "paper-fu-cotd-v1"]),
   ...local("private", ["cloud-session-v1", "cloud-pkce-v1"]),
   ...visit([
     "paper-fu-launch-v1", "ddb-stale-build-retry-at", "ddb-ticket-toast", "fundamentals-file-seen",
     "paper-fu-quickstart-setup", "paper-fu-quickstart-step", "paper-fu-library-tab", "paper-fu-settings-tab",
     "paper-fu-collection-printing", "paper-fu-collection-tab", "paper-fu-forge-tab", "paper-fu-forge-draft",
+    "paper-fu-forge-desk-v2",
     "dojo-backstory-chapter", "ddb-dev-service-worker-cleared", "save-rescue-toast",
   ]),
   ...visit(["ddb-reloaded-"], { family: true }),

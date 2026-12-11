@@ -4,9 +4,10 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { trapTab } from "./focus-trap";
 
-type Props = { lines: string[]; transcript?: ReactNode; onClose: () => void };
+/** `entries` are the log's list items (plain lines, or lines with Auto's plays marked). */
+type Props = { entries: ReactNode; transcript?: ReactNode; onClose: () => void };
 
-export function FightLogDialog({ lines, transcript, onClose }: Props) {
+export function FightLogDialog({ entries, transcript, onClose }: Props) {
   const sheet = useRef<HTMLElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -20,7 +21,7 @@ export function FightLogDialog({ lines, transcript, onClose }: Props) {
       <button ref={close} type="button" className="modal-close" onClick={onClose} aria-label="Close fight log">×</button>
       <span className="eyebrow">Department receipt</span>
       <h2 id="fight-log-title">Fight log</h2>
-      <ol>{lines.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</ol>
+      <ol>{entries}</ol>
       {transcript}
     </section>
   </div>;

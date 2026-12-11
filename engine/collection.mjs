@@ -403,6 +403,21 @@ export function createEconomy(packs, cards, stamps = null) {
    * { matchId, mode, table, result: "win" | "loss", rounds, difficulty, promotions, opponents, bossStage, day, at }.
    * Ineligible matches (Open Dojo, too short, already paid) return the state unchanged with a reason.
    */
+  /**
+   * The Merit rate of a match its player partly handed to Auto (packs.json earnRules.autoPlay): allAutoMeritShare for
+   * every turn on Auto, 100% for none, a straight line between; tickets only with at least ticketsNeedSelfShare of the
+   * turns played yourself. The payroll's "auto-share" line carries the split. A receipt without `control` pays in full.
+   */
+  function autoPlayShare(control) {
+    const turns = Math.max(0, Math.floor(Number(control?.turns) || 0));
+    const autoTurns = Math.min(turns, Math.max(0, Math.floor(Number(control?.autoTurns) || 0)));
+    if (!earn.autoPlay || !turns || !autoTurns) return { rate: 1, ticketsPaid: true, line: null };
+    const self = (turns - autoTurns) / turns;
+    const floor = Math.min(1, Math.max(0, earn.autoPlay.allAutoMeritShare));
+    const rate = floor + (1 - floor) * self;
+    return { rate, ticketsPaid: self >= (earn.autoPlay.ticketsNeedSelfShare ?? 0), line: { id: "auto-share", merit: 0, tickets: 0, stubs: 0, turns, autoTurns, rate } };
+  }
+
   function applyMatchResult(state, receipt) {
     const tableRewards = tableRule(receipt.table);
     const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, tickets: 0, stubs: 0, levelBefore: levelFor(state.merit), levelAfter: levelFor(state.merit), levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
@@ -437,10 +452,12 @@ export function createEconomy(packs, cards, stamps = null) {
     for (const { bonus, times } of extras ? qualifyingBonuses(state, receipt, streakCurrent) : []) {
       lines.push({ id: bonus.id, merit: (bonus.grants.merit ?? 0) * times, tickets: (bonus.grants[TICKET] ?? 0) * times, stubs: (bonus.grants[STUB] ?? 0) * times, times });
     }
-    const meritOnly = tableRewards === "merit-only";
+    const autoShare = autoPlayShare(receipt.control);
+    const meritOnly = tableRewards === "merit-only" || !autoShare.ticketsPaid;
     if (meritOnly) for (const line of lines) { line.tickets = 0; line.stubs = 0; }
-    const share = tableShare(receipt.table);
+    const share = tableShare(receipt.table) * autoShare.rate;
     if (share < 1) for (const line of lines) line.merit = wholeMerit(line.merit * share);
+    if (autoShare.line) lines.push(autoShare.line);
     // A daily Merit cap (auto-battles): lines are paid in order until today's allowance runs out.
     const day = receipt.day ?? null;
     let allowance = allowanceToday(state, receipt.table, day);
@@ -461,7 +478,7 @@ export function createEconomy(packs, cards, stamps = null) {
       wallet: addWallet(addWallet(state.wallet, TICKET, tickets), STUB, stubs),
       streak: { current: streakCurrent, best: Math.max(state.streak.best, streakCurrent), lastWinDay: won ? receipt.day ?? state.streak.lastWinDay : state.streak.lastWinDay },
       stats: { wins: state.stats.wins + (won ? 1 : 0), losses: state.stats.losses + (won ? 0 : 1), byMode: { ...state.stats.byMode, [receipt.mode]: { wins: byMode.wins + (won ? 1 : 0), losses: byMode.losses + (won ? 0 : 1) } } },
-      receipts: [...state.receipts, { matchId: receipt.matchId, mode: receipt.mode, result: receipt.result, merit, tickets, stubs, at: receipt.at ?? null }].slice(-100),
+      receipts: [...state.receipts, { matchId: receipt.matchId, mode: receipt.mode, result: receipt.result, merit, tickets, stubs, at: receipt.at ?? null, ...(autoShare.line ? { control: { turns: autoShare.line.turns, autoTurns: autoShare.line.autoTurns } } : {}) }].slice(-100),
       ...withCapped(state, receipt.table, day, merit),
     };
     // Card stamps (content/card-stamps.json): the cards played in a match that pays climb their ladders; a Gold

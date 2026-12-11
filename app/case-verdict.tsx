@@ -2,16 +2,18 @@
 import { useEffect, useState } from "react";
 import { CASE_FILES, caseOpen, fileCaseResult } from "./case-files.ts";
 import type { EngineGame } from "./engine-session.ts";
+import type { CaseFiling } from "./match-kind-filers.ts";
 import { navigate } from "./routing";
 import "./cases.css";
 
 const filed = new WeakSet<EngineGame>();
 
-export function CaseVerdict({ game, caseId, won }: { game: EngineGame; caseId: string; won: boolean }) {
+/** `filed`: what the mat filed when the match ended (app/match-kind-filers.ts); without it, the verdict files once. */
+export function CaseVerdict({ game, caseId, won, filed: prefiled }: { game: EngineGame; caseId: string; won: boolean; filed?: CaseFiling }) {
   const file = CASE_FILES.find((entry) => entry.id === caseId);
   const stages = won ? 3 : Math.max(0, Number((game as unknown as { stageIndex?: number }).stageIndex ?? 0));
-  const [progress, setProgress] = useState<ReturnType<typeof fileCaseResult> | null>(null);
-  useEffect(() => { if (!filed.has(game)) { filed.add(game); setProgress(fileCaseResult(caseId, won, stages)); } }, [game]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [progress, setProgress] = useState<CaseFiling | null>(prefiled ?? null);
+  useEffect(() => { if (!prefiled && !filed.has(game)) { filed.add(game); setProgress(fileCaseResult(caseId, won, stages)); } }, [game]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!file) return null;
   const index = CASE_FILES.indexOf(file);
   const next = progress ? CASE_FILES.find((entry, at) => at > index && caseOpen(at, progress) && !progress[entry.id]?.closed) : null;

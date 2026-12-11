@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "runs": 568,
-    "blocked": 29,
-    "unprogrammed": 8,
+    "runs": 602,
+    "blocked": 3,
+    "unprogrammed": 0,
     "locked": 41
   },
   "byType": {
@@ -58,9 +58,9 @@
     },
     "Learned Combo": {
       "total": 59,
-      "runs": 44,
-      "blocked": 7,
-      "unprogrammed": 8,
+      "runs": 58,
+      "blocked": 1,
+      "unprogrammed": 0,
       "locked": 0
     },
     "Consumable": {
@@ -100,8 +100,8 @@
     },
     "Location": {
       "total": 56,
-      "runs": 34,
-      "blocked": 22,
+      "runs": 54,
+      "blocked": 2,
       "unprogrammed": 0,
       "locked": 0
     },
@@ -129,67 +129,7 @@
   },
   "nextMostWanted": [
     {
-      "piece": "resolver location.v3.payCosts",
-      "cardsBlocked": 5
-    },
-    {
-      "piece": "choice operation select from equipped",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "condition firstStrikeBlocked",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "inspect from ownDeckTop",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "condition eventTargetStillConscious",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "condition firstActualHitOfThisAttack",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "loseHP option koCredit",
-      "cardsBlocked": 2
-    },
-    {
-      "piece": "choice operation select from playArea",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "playPhysicalAttack shape",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "playPhysicalAttack target undefined",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "playPhysicalAttack without a chosen target",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "moveCards shape",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "playPhysicalAttack rider activate choice",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "choice operation select from hand",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "playPhysicalAttack rider onAttackDeclared grantFlow",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "playPhysicalAttack filter printedStrikeCount, printedRepeat, nestedAttackPermission",
+      "piece": "playPhysicalAttack filter printedStrikeCountAtLeast",
       "cardsBlocked": 1
     },
     {
@@ -197,134 +137,46 @@
       "cardsBlocked": 1
     },
     {
-      "piece": "playPhysicalAttack rider onAttackDeclared repeatStrike",
+      "piece": "condition comboDeckHasAvailableTopCard",
       "cardsBlocked": 1
     },
     {
-      "piece": "choice operation discardChosenArmorOnFirstHit",
+      "piece": "condition normalComboAttemptUsedThisTurn",
       "cardsBlocked": 1
     },
     {
-      "piece": "playPhysicalAttack rider onAttackDeclared choice",
+      "piece": "inspect from ownDeckTop",
       "cardsBlocked": 1
     },
     {
-      "piece": "choice operation procurementSwap",
+      "piece": "inspect from sharedComboDeckTop",
       "cardsBlocked": 1
     },
     {
-      "piece": "resolver ultimate.v3.revealHandsPowerReplacementKick",
+      "piece": "inspect option optional, returnAll",
       "cardsBlocked": 1
     },
     {
-      "piece": "piercing option component, scope, firstOpportunity, window, requireCurrentLocation",
+      "piece": "inspect option privateToActor, returnAll",
       "cardsBlocked": 1
     },
     {
-      "piece": "condition attackHadFlowAtPlay",
+      "piece": "resolver location.v3.payCosts",
       "cardsBlocked": 1
     },
     {
-      "piece": "condition attackHasFlowAtPlay",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "modifyAttackPower option firstOpportunity, requireCurrentLocation",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition attackZoneEqualsBinding",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "piercing option component, scope, firstOpportunity, requireCurrentLocation",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.collectSceneValues",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.simultaneousZoneChoices",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition consumableLegallyPreflighted",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition locationEvent consumableUseCommit",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "heal option chooseFrom",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.afterBoundAction",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.countIfSourceEntryCurrent",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.replaceDefenseDiscard",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition legalLearnedComboFinishingAttackAnnounced",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.optionalEffects",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "resolver location.v3.costedPurchaseDiscount",
-      "cardsBlocked": 1
-    },
-    {
-      "piece": "condition boundCoverageCount",
+      "piece": "no Attack of this edition prints Push",
       "cardsBlocked": 1
     }
   ],
   "unlockOrder": [
     {
-      "piece": "choice operation procurementSwap",
+      "piece": "no Attack of this edition prints Push",
       "finishes": 1,
       "runnableAfter": 1
-    },
-    {
-      "piece": "resolver ultimate.v3.revealHandsPowerReplacementKick",
-      "finishes": 1,
-      "runnableAfter": 2
-    },
-    {
-      "piece": "piercing option component, scope, firstOpportunity, window, requireCurrentLocation",
-      "finishes": 1,
-      "runnableAfter": 3
-    },
-    {
-      "piece": "resolver location.v3.replaceDefenseDiscard",
-      "finishes": 1,
-      "runnableAfter": 4
-    },
-    {
-      "piece": "resolver location.v3.costedPurchaseDiscount",
-      "finishes": 1,
-      "runnableAfter": 5
     }
   ],
-  "contractExtensions": [
-    {
-      "kind": "target",
-      "name": "recordedOriginalTarget",
-      "cards": [
-        "DDB-CMB-CORE-021"
-      ]
-    }
-  ],
+  "contractExtensions": [],
   "resolverShapes": {
     "other": [
       {
@@ -4632,12 +4484,22 @@
       "catalogId": "DDB-CMB-CORE-001",
       "name": "Per My Last Elbow",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
+        "triggers": [
+          "activate",
+          "onAttackDeclared"
+        ],
+        "actions": [
+          "choice",
+          "modifyAttackPower"
+        ],
+        "targets": [
+          "recordedOriginalTarget",
+          "self",
+          "source"
+        ],
         "statuses": [],
         "conditions": [],
         "resolvers": []
@@ -4647,14 +4509,31 @@
       "catalogId": "DDB-CMB-CORE-002",
       "name": "Appeal Denied",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
-        "statuses": [],
-        "conditions": [],
+        "triggers": [
+          "activate",
+          "onBlock",
+          "onDefenseDeclared"
+        ],
+        "actions": [
+          "applyStatus",
+          "choice",
+          "conditional",
+          "modifyGuard"
+        ],
+        "targets": [
+          "opponent",
+          "self",
+          "source"
+        ],
+        "statuses": [
+          "Denied"
+        ],
+        "conditions": [
+          "attackBlocked"
+        ],
         "resolvers": []
       }
     },
@@ -4694,12 +4573,24 @@
       "catalogId": "DDB-CMB-CORE-004",
       "name": "Blitzed Expectations",
       "type": "Learned Combo",
-      "status": "unprogrammed",
-      "blockers": [],
+      "status": "blocked",
+      "blockers": [
+        "playPhysicalAttack filter printedStrikeCountAtLeast",
+        "playPhysicalAttack rider onAttackDeclared modifyAttackPower"
+      ],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
+        "triggers": [
+          "activate",
+          "onAttackDeclared"
+        ],
+        "actions": [
+          "choice",
+          "modifyAttackPower"
+        ],
+        "targets": [
+          "self",
+          "source"
+        ],
         "statuses": [],
         "conditions": [],
         "resolvers": []
@@ -4733,14 +4624,25 @@
       "catalogId": "DDB-CMB-CORE-006",
       "name": "Blunt Force Seminar",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
+        "triggers": [
+          "activate",
+          "onAttackDeclared"
+        ],
+        "actions": [
+          "choice",
+          "modifyAttackPower"
+        ],
+        "targets": [
+          "self",
+          "source"
+        ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "hasEquipment"
+        ],
         "resolvers": []
       }
     },
@@ -4825,14 +4727,28 @@
       "catalogId": "DDB-CMB-CORE-010",
       "name": "Catch and Release Program",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
+        "triggers": [
+          "activate",
+          "onBlock",
+          "onDefenseDeclared"
+        ],
+        "actions": [
+          "choice",
+          "conditional",
+          "modifyGuard"
+        ],
+        "targets": [
+          "self",
+          "source"
+        ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "attackBlocked",
+          "attackTag"
+        ],
         "resolvers": []
       }
     },
@@ -4840,14 +4756,25 @@
       "catalogId": "DDB-CMB-CORE-011",
       "name": "Catch These Hands",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
+        "triggers": [
+          "activate",
+          "onAttackDeclared"
+        ],
+        "actions": [
+          "choice",
+          "modifyAttackPower"
+        ],
+        "targets": [
+          "self",
+          "source"
+        ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "noEquipment"
+        ],
         "resolvers": []
       }
     },
@@ -4855,14 +4782,30 @@
       "catalogId": "DDB-CMB-CORE-012",
       "name": "Clock In, Block Out",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
-        "statuses": [],
-        "conditions": [],
+        "triggers": [
+          "activate",
+          "afterResolve",
+          "onDefenseDeclared"
+        ],
+        "actions": [
+          "applyStatus",
+          "choice",
+          "conditional",
+          "modifyGuard"
+        ],
+        "targets": [
+          "self",
+          "source"
+        ],
+        "statuses": [
+          "Rush Order"
+        ],
+        "conditions": [
+          "selectedActionFinished"
+        ],
         "resolvers": []
       }
     },
@@ -5028,14 +4971,30 @@
       "catalogId": "DDB-CMB-CORE-019",
       "name": "Head, Shoulders, Knees & Regret",
       "type": "Learned Combo",
-      "status": "unprogrammed",
+      "status": "runs",
       "blockers": [],
       "needs": {
-        "triggers": [],
-        "actions": [],
-        "targets": [],
+        "triggers": [
+          "activate",
+          "onAttackDeclared",
+          "onHit"
+        ],
+        "actions": [
+          "choice",
+          "chooseZone",
+          "conditional",
+          "modifyAttackPower"
+        ],
+        "targets": [
+          "opponent",
+          "self",
+          "source"
+        ],
         "statuses": [],
-        "conditions": [],
+        "conditions": [
+          "attackHit",
+          "strikeOrdinal"
+        ],
         "resolvers": []
       }
     },
@@ -5071,13 +5030,8 @@
       "catalogId": "DDB-CMB-CORE-021",
       "name": "I Meant To Do That",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "choice operation select from playArea",
-        "playPhysicalAttack shape",
-        "playPhysicalAttack target undefined",
-        "playPhysicalAttack without a chosen target"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -5261,12 +5215,8 @@
       "catalogId": "DDB-CMB-CORE-028",
       "name": "No, YOU Come Here",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "choice operation select from equipped",
-        "moveCards shape",
-        "playPhysicalAttack rider activate choice"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5286,11 +5236,8 @@
       "catalogId": "DDB-CMB-CORE-029",
       "name": "Not Today, Gravity",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "choice operation select from hand",
-        "playPhysicalAttack rider onAttackDeclared grantFlow"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -5315,12 +5262,8 @@
       "catalogId": "DDB-CMB-CORE-030",
       "name": "One-Two-Oh-No",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "playPhysicalAttack filter printedStrikeCount, printedRepeat, nestedAttackPermission",
-        "playPhysicalAttack rider onAttackDeclared modifyAttackPower",
-        "playPhysicalAttack rider onAttackDeclared repeatStrike"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -5450,12 +5393,8 @@
       "catalogId": "DDB-CMB-CORE-035",
       "name": "Pointy End Forward",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "choice operation discardChosenArmorOnFirstHit",
-        "choice operation select from equipped",
-        "playPhysicalAttack rider onAttackDeclared choice"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate",
@@ -5484,10 +5423,8 @@
       "catalogId": "DDB-CMB-CORE-036",
       "name": "Purchase Order of Pain",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "choice operation procurementSwap"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -5842,10 +5779,8 @@
       "catalogId": "DDB-CMB-CORE-050",
       "name": "Three-Piece, No Biscuit",
       "type": "Learned Combo",
-      "status": "blocked",
-      "blockers": [
-        "resolver ultimate.v3.revealHandsPowerReplacementKick"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "activate"
@@ -11484,10 +11419,8 @@
       "catalogId": "DDB-LOC-CORE-003",
       "name": "Service Alley Behind Payroll",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "piercing option component, scope, firstOpportunity, window, requireCurrentLocation"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -11555,12 +11488,8 @@
       "catalogId": "DDB-LOC-CORE-005",
       "name": "Indoor Sandbox Wellness Room",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition attackHadFlowAtPlay",
-        "condition attackHasFlowAtPlay",
-        "modifyAttackPower option firstOpportunity, requireCurrentLocation"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -11756,13 +11685,8 @@
       "catalogId": "DDB-LOC-CORE-011",
       "name": "Corporate Conference Room",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition attackZoneEqualsBinding",
-        "piercing option component, scope, firstOpportunity, requireCurrentLocation",
-        "resolver location.v3.collectSceneValues",
-        "resolver location.v3.simultaneousZoneChoices"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -11947,15 +11871,8 @@
       "catalogId": "DDB-LOC-CORE-017",
       "name": "Wellness Produce Counter",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition consumableLegallyPreflighted",
-        "condition locationEvent consumableUseCommit",
-        "heal option chooseFrom",
-        "resolver location.v3.afterBoundAction",
-        "resolver location.v3.countIfSourceEntryCurrent",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12181,10 +12098,8 @@
       "catalogId": "DDB-LOC-CORE-024",
       "name": "Uniform Laundry Room",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "resolver location.v3.replaceDefenseDiscard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12215,12 +12130,8 @@
       "catalogId": "DDB-LOC-CORE-025",
       "name": "Compliance Recording Studio",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition firstStrikeBlocked",
-        "condition legalLearnedComboFinishingAttackAnnounced",
-        "resolver location.v3.optionalEffects"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12389,10 +12300,8 @@
       "catalogId": "DDB-LOC-CORE-030",
       "name": "Municipal Budget Hearing Mat",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "resolver location.v3.costedPurchaseDiscount"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12524,11 +12433,8 @@
       "catalogId": "DDB-LOC-CORE-034",
       "name": "Office Cubicle Maze",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition boundCoverageCount",
-        "resolver location.v3.limitMatchingArmorContributors"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12591,12 +12497,8 @@
       "catalogId": "DDB-LOC-CORE-036",
       "name": "Spiral Records Ramp",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition declaredZoneDiffersFromPreviousAgainstSameFighter",
-        "condition priorAttackExistsAgainstSameFighterThisYell",
-        "resolver location.v3.chooseAttackZone"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12630,14 +12532,8 @@
       "catalogId": "DDB-LOC-CORE-037",
       "name": "Visitor Parking Validation Booth",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition actualCardsDrawn",
-        "condition cardType",
-        "condition locationEvent coreFlowDraw",
-        "condition locationEvent focusGeneration",
-        "resolver location.v3.replacePrintedFocusForFlow"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12748,14 +12644,8 @@
       "catalogId": "DDB-LOC-CORE-040",
       "name": "Rain-Slick Service Corridor",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition defenderHasStatusAtResult",
-        "condition eventTargetStillConscious",
-        "condition firstActualHitOfThisAttack",
-        "resolver location.v3.payCosts",
-        "resolver location.v3.setSceneState"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12799,10 +12689,7 @@
       "type": "Location",
       "status": "blocked",
       "blockers": [
-        "condition eventDefenderIsPlayerControlled",
-        "condition eventTargetStillConscious",
-        "condition firstActualHitOfThisAttack",
-        "resolver location.v3.offerDefenderPayment"
+        "no Attack of this edition prints Push"
       ],
       "needs": {
         "triggers": [
@@ -12842,14 +12729,8 @@
       "catalogId": "DDB-LOC-CORE-042",
       "name": "Skylight Pitch Terrace",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent tempoSpent",
-        "condition tempoSpendWasLegal",
-        "loseHP option koCredit",
-        "resolver location.v3.replaceTempoAttackBonus",
-        "resolver location.v3.resolveEffects"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12885,11 +12766,8 @@
       "catalogId": "DDB-LOC-CORE-043",
       "name": "First-Aid Certification Classroom",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition firstActualBlockByPlayedDefenseCard",
-        "resolver location.v3.revealDistinctHighAndLowDefenses"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12922,11 +12800,8 @@
       "catalogId": "DDB-LOC-CORE-044",
       "name": "Certification Franchise Office",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent beforeKataEffect",
-        "resolver location.v3.offerSkipKataForBonusFocus"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -12988,12 +12863,8 @@
       "catalogId": "DDB-LOC-CORE-046",
       "name": "Live-Demo Boardroom",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition eventCardIsOwnMarkedBet",
-        "resolver location.v3.markRevealedHandAttackBet",
-        "resolver location.v3.settleExactCardBet"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13025,13 +12896,8 @@
       "catalogId": "DDB-LOC-CORE-047",
       "name": "Armor Inspection Turntable",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition ignoredArmorAtLeast",
-        "condition paidArmorInspection",
-        "resolver location.v3.ignoreMatchingArmorForStrike",
-        "resolver location.v3.payCosts"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13064,11 +12930,8 @@
       "catalogId": "DDB-LOC-CORE-048",
       "name": "Heritage Training Office",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition locationEvent kataResolved",
-        "resolver location.v3.prepareNextPlayedDefenseGuard"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13133,13 +12996,8 @@
       "catalogId": "DDB-LOC-CORE-050",
       "name": "After-Hours Disciplinary Pit",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition firstStrikeBlocked",
-        "condition targetIsPlayerControlled",
-        "loseHP option koCredit",
-        "resolver location.v3.taxOverequippedBlockedTarget"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13203,11 +13061,8 @@
       "catalogId": "DDB-LOC-CORE-052",
       "name": "Bulk Records Pallet Bay",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "resolver location.v3.payCosts",
-        "resolver location.v3.returnReservedAfterHide"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"
@@ -13347,13 +13202,8 @@
       "catalogId": "DDB-LOC-PPR-003",
       "name": "Archive Basement",
       "type": "Location",
-      "status": "blocked",
-      "blockers": [
-        "condition actualJunkDestroyed",
-        "inspect chooseTop shape",
-        "inspect from ownDeckTop",
-        "resolver location.v3.optionalCycle"
-      ],
+      "status": "runs",
+      "blockers": [],
       "needs": {
         "triggers": [
           "passive"

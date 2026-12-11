@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { programReasons } from "../engine/second-printing-game.mjs";
+import { editionAttackTags, programReasons } from "../engine/second-printing-game.mjs";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const dir = "content/editions/second-printing";
@@ -33,6 +33,7 @@ test("coverage adds up, and a card only counts as running when nothing blocks it
   // program, and what the card itself prints about it: keyword limits, a Learned Combo's window and completeness), and
   // for a Boss piece, when the Boss host reaches every operation.
   const byId = new Map(cards.map((card) => [card.catalogId, card]));
+  const attackTags = editionAttackTags(cards);
   // A retained starter with no Technique effect runs as the core rule that names it (Bad Habit: the canonical economy's
   // once-a-Yell discard for 1 Focus), dealt in the canonical starter deck.
   const definition = JSON.parse(readFileSync(new URL("../content/dojo-game.json", import.meta.url), "utf8")).definition;
@@ -42,7 +43,8 @@ test("coverage adds up, and a card only counts as running when nothing blocks it
     assert.ok(definition.starterDeck.some((entry) => entry.catalogId === card.catalogId), card.catalogId);
   }
   for (const card of coverage.cards.filter((entry) => !entry.coreRule)) {
-    const missing = effects[card.catalogId] ? programReasons(byId.get(card.catalogId), effects[card.catalogId]) : ["no program"];
+    // (A program waiting for an Attack tag no Attack of the edition prints never acts: that blocks it too.)
+    const missing = effects[card.catalogId] ? programReasons(byId.get(card.catalogId), effects[card.catalogId], attackTags) : ["no program"];
     if (card.status === "runs") assert.deepEqual(missing, [], card.catalogId);
     if (card.status === "blocked") { assert.ok(missing.length > 0, card.catalogId); assert.deepEqual(card.blockers, missing, card.catalogId); }
   }

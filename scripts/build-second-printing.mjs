@@ -12,7 +12,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { loadGameData } from "../engine/rules-loader.mjs";
-import { createSecondPrintingData, programReasons } from "../engine/second-printing-game.mjs";
+import { createSecondPrintingData, editionAttackTags, programReasons } from "../engine/second-printing-game.mjs";
 import { secondPrintingReadiness } from "../engine/game-factory.mjs";
 import { readPlannedBossFights } from "./planned-boss-fights.mjs";
 
@@ -91,6 +91,9 @@ function stats(model) {
 
 const seenIds = new Set(), seenCatalog = new Set();
 const cards = [], effects = {}, perCard = [];
+// The Attack tags a Second Printing table can play: its Attacks and the retained starter deck (as the engine deals them).
+const baseData = await loadGameData();
+const attackTags = editionAttackTags([...baseData.cards.filter((card) => starterDeck.has(card.catalogId)), ...models.map((model) => ({ designType: model.type, tags: model.tags ?? [] }))]);
 for (const model of models) {
   const catalogId = model.sourceCatalogId;
   if (seenIds.has(model.id)) fail(model.id, "duplicate model id"); seenIds.add(model.id);
@@ -121,7 +124,7 @@ for (const model of models) {
   const need = requirements(model);
   // The interpreter's own inspection decides: one unsupported clause blocks the card (engine/effect-program.mjs), and a
   // Boss piece also needs the Boss host to reach every operation (engine/boss-procedures.mjs).
-  const blockers = program ? programReasons(card, program) : [];
+  const blockers = program ? programReasons(card, program, attackTags) : [];
   const coreRule = program ? null : coreRuleOf(model);
   const status = model.type === "Fighter" ? "locked" : !program ? (coreRule ? "runs" : "unprogrammed") : blockers.length ? "blocked" : "runs";
   perCard.push({ catalogId, name: model.name, type: model.type, status, blockers, ...(coreRule ? { coreRule } : {}), needs: Object.fromEntries(Object.entries(need).map(([kind, set]) => [kind, [...set].sort()])) });

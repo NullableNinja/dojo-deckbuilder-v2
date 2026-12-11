@@ -1,13 +1,14 @@
 // Your saves: "Keep my progress everywhere". Only rendered when the build has cloud settings (app/cloud-config.ts).
-// Signed out: Google, Discord or an e-mail link. Signed in: last sync, Sync now, Download my data, Sign out, and
+// Signed out: an e-mail link, plus Google or Discord when the build lists them (VITE_AUTH_PROVIDERS). Signed in: last sync, Sync now, Download my data, Sign out, and
 // Delete my account and cloud save. Nothing is uploaded before the player signs in.
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { cloudEnabled, framedPage } from "./cloud-config";
+import { cloudConfig, cloudEnabled, framedPage } from "./cloud-config";
 import { deleteCloudAccount, downloadCloudData, emailSignInLink, signedInHere, signInWith, signOut, syncNow, useCloudStatus } from "./cloud-runtime";
 import type { ToastInput } from "./paper-toast-context";
 
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 const PROVIDER_NAMES: Record<string, string> = { google: "Google", discord: "Discord", email: "an e-mail link" };
+const socialProviders = cloudConfig?.providers ?? [];
 
 function saveJson(value: unknown, name: string) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], { type: "application/json" }));
@@ -51,14 +52,13 @@ function CloudAccountCard({ onToast }: { onToast: (toast: ToastInput) => void })
     <h3 id="cloud-account-title">Keep my progress everywhere</h3>
     <p>Sign in to keep your save in your account and on every device you sign in on. The sign-in service keeps your e-mail address; the save table keeps only your sign-in id and your save (which includes the agent name you picked). Nothing leaves this device until you sign in.</p>
     {status.message && <p className="cloud-account-note" role="status">{status.message}</p>}
-    <div className="save-actions">
-      <button type="button" className="button primary" disabled={busy} onClick={() => act(() => signInWith("google"))}>Continue with Google</button>
-      <button type="button" className="button ghost" disabled={busy} onClick={() => act(() => signInWith("discord"))}>Continue with Discord</button>
-    </div>
+    {socialProviders.length > 0 && <div className="save-actions">
+      {socialProviders.map((provider, index) => <button key={provider} type="button" className={index === 0 ? "button primary" : "button ghost"} disabled={busy} onClick={() => act(() => signInWith(provider))}>Continue with {PROVIDER_NAMES[provider]}</button>)}
+    </div>}
     {sent
       ? <p className="cloud-account-note" role="status">Check your e-mail and open the link <b>on this device, in this browser</b>. It works once and expires soon.</p>
       : <form className="cloud-email" onSubmit={sendLink}>
-        <label htmlFor="cloud-email-input">Or e-mail me a sign-in link</label>
+        <label htmlFor="cloud-email-input">{socialProviders.length > 0 ? "Or e-mail me a sign-in link" : "E-mail me a sign-in link"}</label>
         <div className="cloud-email-row"><input id="cloud-email-input" type="email" autoComplete="email" inputMode="email" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" /><button type="submit" className="button ghost" disabled={busy || !email.trim()}>Send link</button></div>
       </form>}
   </article>;

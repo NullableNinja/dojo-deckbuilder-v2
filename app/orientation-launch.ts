@@ -1,6 +1,6 @@
 // Orientation Day's launch hand-off and its "done" flag, kept light so Home and Quick Start can import it.
 import { ORIENTATION } from "./orientation.ts";
-import { queueLaunch } from "./launch-queue.ts";
+import { NEEDS_THE_PLAYER, queueLaunch } from "./launch-queue.ts";
 import { matchTable } from "./match-edition";
 import { navigate } from "./routing";
 import { saveStorage } from "./save-store.ts";
@@ -23,7 +23,7 @@ export function completeOrientation(won: boolean) {
 }
 
 export function launchOrientation() {
-  queueLaunch({ mode: "quick-duel", fighterId: ORIENTATION.fighterId, opponentId: ORIENTATION.opponentId, seed: ORIENTATION.seed, table: matchTable("orientation", { ...ORIENTATION.table, houseRules: [] }), difficulty: ORIENTATION.difficulty, event: { kind: "orientation" } });
+  queueLaunch({ mode: "quick-duel", fighterId: ORIENTATION.fighterId, opponentId: ORIENTATION.opponentId, seed: ORIENTATION.seed, table: matchTable("orientation", { ...ORIENTATION.table, houseRules: [] }), difficulty: ORIENTATION.difficulty, event: { kind: "orientation" }, auto: NEEDS_THE_PLAYER });
   navigate({ page: "playtest" });
 }
 

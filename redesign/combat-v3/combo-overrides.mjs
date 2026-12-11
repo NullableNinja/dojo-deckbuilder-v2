@@ -83,6 +83,21 @@ const AFTER = (...then) => ({ trigger: 'afterResolve', action: 'conditional', ta
 // Conditions the Combos print: "If you have at least 2 unbroken permanent Equipment" and "with no Weapon equipped".
 const TWO_EQUIPMENT = { kind: 'equipmentCount', target: 'self', operator: '>=', value: 2 };
 const NO_WEAPON = { kind: 'noEquipment', target: 'self', value: 'Weapon' };
+const HAS_WEAPON = { kind: 'hasEquipment', target: 'self', value: 'Weapon' };
+// Card unlocks wave 4 (engine/combo-programs.mjs). A replay: the selected card from your play area, at the fighter its
+// recorded Attack targeted when declared ("recordedOriginalTarget"), in its recorded zone.
+const PLAYED_ATTACK = (bind) => Q('select', { bind, owner: 'self', from: 'playArea', filter: { actualType: 'Attack', playedThisYell: true, movable: true }, min: 1, max: 1, distinctInstances: true });
+const REPLAY = (sourceBind, program) => Q('playPhysicalAttack', { sourceBind, mode: 'replay', target: 'recordedOriginalTarget', zone: 'recordedOriginalZone', provenance: 'comboRoot', mandatoryCostPreflight: true, program });
+// "Commit a legal Defense with +N Guard for this strike": one Defense from hand for the incoming strike, its riders on it.
+const DEFEND = (program, extra = {}) => Q('commitDefense', { from: 'hand', owner: 'self', filter: {}, min: 1, max: 1, bind: 'defense', mandatoryCostPreflight: true, provenance: 'comboRoot', program, ...extra });
+const GUARD = amount => ({ trigger: 'onDefenseDeclared', action: 'modifyGuard', target: 'source', amount, nativeEffect: 'combat.modifyGuard', options: { duration: 'thisStrike' } });
+const ON_BLOCK = (...then) => ({ trigger: 'onBlock', action: 'conditional', target: 'source', conditions: [{ kind: 'attackBlocked', value: true }], limit: { per: 'action', max: 1 }, then });
+// One card a named fighter has equipped, and its return to its owner's hand.
+const THEIR_ITEM = (bind, owner, filter) => Q('select', { bind, owner, from: 'equipped', filter, min: 1, max: 1, distinctInstances: true });
+const RETURN_TO_OWNER = (bind, owner) => A('choice', 'self', undefined, { nativeEffect: 'core.moveCard', options: { operation: 'moveCards', bind, from: `${owner}Equipment`, to: 'ownerHand', mandatoryPayment: true, preserveCondition: true } });
+const IGNORE_ARMOR = armorBind => ({ trigger: 'onAttackDeclared', action: 'choice', target: 'self', nativeEffect: 'equipment.modifyDefenseContribution', options: { operation: 'ignoreChosenArmor', armorBind, strikeOrdinal: 1 } });
+// A normal Reversal made with the Combo, and "+N per free Hand" counted as the Combo is used.
+const REVERSAL = (filter, program, extra = {}) => Q('playPhysicalAttack', { from: 'hand', owner: 'self', filter, min: 1, max: 1, mode: 'normalReversal', targetBind: 'recordedAttacker', bind: 'attack', mandatoryCostPreflight: true, provenance: 'comboRoot', program, commitNormalAllowance: true, ...extra });
 const entries = [];
 
 function author(code, spec) {
@@ -142,6 +157,8 @@ author('CORE-001', {
   example: 'Priority Stamp remains in play after attacking Mid. Pay 100 to replay that instance at the same fighter in Mid with +2 on its first strike. Its own bounded repeat works; no participant earns Momentum or Focus from the replay.',
   identity: ['Office Resubmission', 'Attack Recursion', 'Precision'], tags: ['Attack Replay', 'Office'],
   operations: ['Select a completed own-play-area Attack by instance and action history.', 'Legally replay an actual card at a recorded target/zone with first-strike modifier and inherited Combo provenance.'],
+  programCoverage: 'complete-proposed',
+  program: [PLAYED_ATTACK('resubmitted'), REPLAY('resubmitted', [FIRST_POWER(2)])],
   notes: ['Preserves the v2 pilot cost, 100-Momentum timing, actual replay and +2 first-strike standard. The v3 rider also suppresses bonus attack-generated Focus, as requested; actual Flow/Attack-play hooks may still count subject to normal limits.'],
   artFits: true, assessment: 'Retained the approved replay pilot as the reference standard; removed its obsolete three-step reminder/ruling and arithmetic fixture.',
 });
@@ -156,6 +173,8 @@ author('CORE-002', {
   example: 'A total-6 incoming strike faces DEF 2 and Defense Guard 1. Add 3 Guard to Block; apply Denied once. If it instead deals 1 HP, no Denied is applied.',
   identity: ['Bureaucratic Defense', 'Economy Disruption'], tags: ['Guard', 'Denied'],
   operations: ['Atomic legal-Defense commitment with current-strike Guard modifier.', 'One post-strike nondodge Block continuation bound to the original attacker.'],
+  programCoverage: 'complete-proposed',
+  program: [DEFEND([GUARD(3), ON_BLOCK(S('Denied', 1, 'opponent'))])],
   assessment: 'Replaced Block-then-Reversal sequencing with a paid defensive ruling; no Attack or free counter is manufactured.',
 });
 
@@ -184,6 +203,9 @@ author('CORE-004', {
   example: 'A two-strike card legally resolves twice: each gets +2. A conditional repeat that fails its printed condition receives only the first +2 and creates no second strike.',
   identity: ['Appointment Blitz', 'Bounded Multi-Strike'], tags: ['Multi-Strike', 'Attack Power'],
   operations: ['Classify printed bounded repeat programs without parsing art/tags into extra strikes.', 'Bind two ordinal-specific Power modifiers inside one actual Attack action.'],
+  programCoverage: 'complete-proposed',
+  program: [TARGET(), ATTACK({ printedStrikeCountAtLeast: 2 }, [{ trigger: 'onAttackDeclared', action: 'modifyAttackPower', target: 'source', amount: 2, nativeEffect: 'combat.modifyAttackPower', options: { strikeOrdinals: [1, 2] } }])],
+  notes: ['Card unlocks wave 4: no Second Printing Attack prints more than one strike, so no Attack can be chosen for this Combo; the engine keeps it blocked (a bounded multi-strike filter and second-strike Power) until the owner rules: rewrite it, or let it count a strike another effect repeats.'],
   assessment: 'Turned an old multi-strike setup into a finite two-strike investment; explicitly excluded nested Attack factories.',
 });
 
@@ -214,6 +236,8 @@ author('CORE-006', {
   example: 'Choose a Mid Chest piece supplying 2 Armor. Ignore those 2 only on the first strike; a separate matching Armor source, DEF and a legal Defense remain.',
   identity: ['Equipment Seminar', 'Surgical Armor Bypass'], tags: ['Weapon', 'Mid', 'Armor Bypass'],
   operations: ['Snapshot applicable Armor by instance before the reaction window.', 'Play hand Attack with first-strike Power and one-instance Armor bypass, including contribution/wear accounting.'],
+  programCoverage: 'complete-proposed',
+  program: [{ ...TARGET(), conditions: [HAS_WEAPON] }, THEIR_ITEM('hinge', 'target', { actualType: 'Armor', protectsZone: 'Mid', selectable: true }), ATTACK({ legalDeclaredZone: 'Mid' }, [FIRST_POWER(2), IGNORE_ARMOR('hinge')], { declaredZone: 'Mid' })],
   assessment: 'Preserved blunt-force instruction as a precise Mid armor lesson, distinct from all-Armor Piercing and on-Hit disassembly.',
 });
 
@@ -272,6 +296,8 @@ author('CORE-010', {
   example: 'Block a Kick and return its attacker\'s Accessory Gear. Their helmet stays equipped. The returned Gear keeps its accumulated hidden wear.',
   identity: ['Accessory Catch', 'Defensive Equipment Tempo'], tags: ['Kick Answer', 'Guard', 'Gear Return'],
   operations: ['Atomic Kick-specific Defense enhancement.', 'Recorded-instance on-Block Gear return with passive cleanup and retained instance state.'],
+  programCoverage: 'complete-proposed',
+  program: [{ ...THEIR_ITEM('accessory', 'target', { actualType: 'Gear', returnable: true }), conditions: [{ kind: 'attackTag', value: 'Kick' }] }, DEFEND([GUARD(3), ON_BLOCK(RETURN_TO_OWNER('accessory', 'target'))])],
   assessment: 'Kept catch/release identity while removing any dependence on a free or successful counterattack.',
 });
 
@@ -285,6 +311,8 @@ author('CORE-011', {
   example: 'An enabling Defense Blocks with both Hands empty: the normal Punch Reversal gets +4 once. With a one-Hand shield and no Weapon it gets +2.',
   identity: ['Unarmed Counter', 'Hand-Slot Commitment'], tags: ['Punch', 'Normal Reversal', 'Unarmed'],
   operations: ['Normal-Reversal entitlement/hand-slot preflight and atomic allowance commitment.', 'Snapshot free Hands and apply capped first-strike Power to one actual Punch.'],
+  programCoverage: 'complete-proposed',
+  program: [{ ...Q('snapshot', { bind: 'freeHands', formula: 'freeHands(self)', min: 1, max: 2 }), conditions: [NO_WEAPON] }, REVERSAL({ actualTag: 'Punch' }, [{ trigger: 'onAttackDeclared', action: 'modifyAttackPower', target: 'source', nativeEffect: 'combat.modifyAttackPower', options: { strikeOrdinals: [1], amountFrom: 'freeHands', per: 2, max: 4 } }])],
   assessment: 'Retained the empty-hands hook while charging the meter and the existing normal counter allowance exactly once.',
 });
 
@@ -298,6 +326,8 @@ author('CORE-012', {
   example: 'Spend the round\'s legal Tempo on a Defense, add 2 Guard and resolve the strike. Gain Rush Order afterward; the already-spent Tempo remains spent.',
   identity: ['Timecard Defense', 'Tempo Commitment'], tags: ['Tempo', 'Guard', 'Rush Order'],
   operations: ['Atomic existing Tempo payment with legal Defense commitment.', 'Post-strike Rush Order application without initiative/Tempo refresh.'],
+  programCoverage: 'complete-proposed',
+  program: [DEFEND([GUARD(2), AFTER(S('Rush Order', 1, 'self'))], { spendTempo: true })],
   assessment: 'Made clocking in a real Tempo cost rather than an old retrospective sequence reward.',
 });
 
@@ -404,6 +434,8 @@ author('CORE-019', {
   example: 'Declare Low and Hit on strike 1. With two Low-covering Armor, the defender picks one to discard; their High-only helmet is ineligible.',
   identity: ['Tailoring Inspection', 'Defender-Choice Disassembly'], tags: ['Any Zone', 'Armor Discard', 'On Hit'],
   operations: ['Any-zone actual hand play and first-strike Hit capture.', 'Defender-selected currently equipped matching Armor discard, with passive cleanup and preserved hidden condition.'],
+  programCoverage: 'complete-proposed',
+  program: [TARGET(), ATTACK({}, [ANY_ZONE(), FIRST_POWER(2), ON_HIT(FIRST_HIT, A('choice', 'opponent', undefined, { nativeEffect: 'core.choice', options: { operation: 'defenderDiscardsEquipped', filter: { actualType: 'Armor', coversStrikeZone: true }, amount: 1, chooser: 'defender' } }))])],
   assessment: 'Replaced three descending Hits with one contestable fitting; defender choice limits the disassembly.',
 });
 

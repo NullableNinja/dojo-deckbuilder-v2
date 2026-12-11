@@ -185,11 +185,11 @@ test("Staff Birthday Party Room: +2 only after a Kata and a Consumable this turn
   assert.ok(sceneIs(game, NEXT), "the third Consumable use here");
 });
 
-test("Indoor Sandbox Wellness Room waits: no card that runs gives an Attack Flow before it is played, so its effects could never happen", () => {
-  // Flow in the Second Printing comes only from a Location's own grant (to the Attack it hears) or a Learned Combo that
-  // does not run yet; a scene that can never act stays out of the Location deck until such a card runs.
-  assert.deepEqual(inspectProgram(pack.programs[SANDBOX]).filter((reason) => reason.includes("Flow")).sort(), ["condition attackHadFlowAtPlay", "condition attackHasFlowAtPlay"]);
-  assert.ok(!data.cards.some((card) => card.catalogId === SANDBOX));
+test("Indoor Sandbox Wellness Room runs now that Learned Combos give the next Attack Flow before it is played", () => {
+  // It waited (decision 237) while nothing that runs gave an Attack Flow at play; Learned Combos that run do ("your next
+  // Attack this Yell gains Flow"), so it is dealt (tests/second-printing-locations-wave5.test.mjs plays it).
+  assert.deepEqual(inspectProgram(pack.programs[SANDBOX]), []);
+  assert.ok(data.cards.some((card) => card.catalogId === SANDBOX));
 });
 
 test("Concrete Stairwell: the third Attack card against one fighter this Yell gets +2 after High, Mid, Low; its Hit ends the scene", () => {

@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "edition": "second-printing",
   "source": "redesign/combat-v3/published-models.json",
-  "sha256": "69abaffbdbddf8871664b046f88a91ee55c6dda9d2e40f5793dd8f7a7231398d",
+  "sha256": "2c6ef086bd666f8c4b270345d350c7fbcbdd5f05542adf6013210249f6a6fafd",
   "counts": {
     "cards": 646,
-    "programs": 596,
+    "programs": 604,
     "customResolvers": 61
   },
   "vocabulary": {
@@ -52,7 +52,8 @@
       "opponent",
       "source",
       "chosenEquipment",
-      "allOpponents"
+      "allOpponents",
+      "recordedOriginalTarget"
     ],
     "statuses": [
       "Ink Blot",

@@ -5,6 +5,14 @@ import type { SavedSession, SessionMode, SessionSetup, TableOptions } from "./en
 import type { FriendMeta } from "./friend-duel.ts";
 import { visitStorage } from "./save-store.ts";
 
+/**
+ * A launch's say over Auto battle (docs/auto-battle-plan.md §3.9). `offer: false` hides Auto for this bout (a mode that
+ * needs its player); `offer: true` states that the mode offers it (the default for a match against the computer);
+ * `start` begins the bout with the player's seat on Auto, in `style` or the player's last style (Story Mode's "Watch").
+ * A launch can only narrow who may have Auto (the seats and the event kind decide first), never widen it.
+ */
+export type AutoLaunch = { offer?: boolean; start?: { style?: string } };
+
 /** What kind of special match this is. The mat and the payroll read it; the engine never does. */
 export type MatchEvent = { kind: "daily"; day: number } | { kind: string; id?: string; day?: number; carbon?: boolean };
 
@@ -33,7 +41,14 @@ export type LaunchRequest = {
   position?: SessionSetup["position"];
   /** Fighters not in the catalog (The Fundamentals' examiners), carried in the setup so saves rebuild them. */
   characterCards?: SessionSetup["characterCards"];
+  /** Auto battle for this bout: offered (the default against the computer), hidden, or started on Auto. */
+  auto?: AutoLaunch;
 };
+
+/** The launch option every mode that offers Auto battle sends (docs/auto-battle-plan.md §3.9). */
+export const OFFERS_AUTO: AutoLaunch = { offer: true };
+/** The launch option of a mode that needs its player at the table (a puzzle, an exam, a lesson). */
+export const NEEDS_THE_PLAYER: AutoLaunch = { offer: false };
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-launch-v1";
 /** Fired after a launch is queued, so a #play page that is already open can take it at once. */

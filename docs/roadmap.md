@@ -102,3 +102,20 @@ Notes for the design pass (Claude):
 - Monetization: if it is ever sold, sell time or cosmetics (the look of a refined card), not power that reaches other
   players; power stays earned in play. Decide before any store exists.
 - Fits after the Second Printing cut-over (Phase 3), alongside or after Story Mode v2, which can award the material.
+
+### Job Board rethink (Dec 11)
+Owner: "level 8 for job board (which will need some work... and some rethinking, please add this to our brainstorming
+list)". The Job Board unlocks at Clearance Level 8 in the new mode-unlock table, so it needs a rethink before then:
+what a contract is for once Story Mode v2, the Corporate Ladder and the Daily Bout cover short sessions; whether the
+"send a crew instead" timer belongs at all (no energy-timer patterns); contract terms restated at the moment you
+commit (outside UX review); and how its Merit fits the steeper level curve.
+
+### The Fundamentals retune (Dec 11)
+Owner: "I think it's too long and I didn't feel like I learned a lot from it. I'm fine if it's free from the start but I
+wouldn't want to fold it into anything right now until it gets tuned too." Shorter exams that each teach one clear
+lesson; open from the start and marked optional until then.
+
+### Printing 2.5 (Dec 11)
+Owner: "I am already brainstorming a third printing, but mostly for game rules as I'm not 100% sold on some of these
+yet... maybe printing 2.5?" A rules-and-errata pass that leaves card faces and art alone. First errata candidates:
+docs/for-chatgpt/printing-2.5-card-fixes.md (Blitzed Expectations, Policy Reference Library, Mail-Canal Sorting Dock).

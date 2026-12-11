@@ -1,0 +1,336 @@
+[
+  {
+    "id": "perk-thick-skin",
+    "name": "Thick Skin",
+    "text": "+4 max HP.",
+    "rarity": "common",
+    "tags": [
+      "guard"
+    ],
+    "stacks": true,
+    "effects": [
+      {
+        "kind": "maxHp",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "id": "perk-second-helping",
+    "name": "Second Helping",
+    "text": "Heal 8 now.",
+    "rarity": "common",
+    "tags": [
+      "guard"
+    ],
+    "stacks": true,
+    "effects": [
+      {
+        "kind": "hp",
+        "amount": 8
+      }
+    ]
+  },
+  {
+    "id": "perk-pep-talk",
+    "name": "Pep Talk",
+    "text": "+1 Focus at the start of every bout this chapter.",
+    "rarity": "common",
+    "tags": [
+      "focus"
+    ],
+    "effects": [
+      {
+        "kind": "modifier",
+        "stat": "boutFocus",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "perk-market-pick",
+    "name": "Market Pick",
+    "text": "Add 1 of 3 Market cards to your deck.",
+    "rarity": "common",
+    "tags": [
+      "deck"
+    ],
+    "stacks": true,
+    "effects": [
+      {
+        "kind": "card.add",
+        "pool": "market",
+        "offer": 3
+      }
+    ]
+  },
+  {
+    "id": "perk-shredder",
+    "name": "Shredder Access",
+    "text": "Remove a card from your deck.",
+    "rarity": "common",
+    "tags": [
+      "deck"
+    ],
+    "stacks": true,
+    "effects": [
+      {
+        "kind": "card.remove"
+      }
+    ]
+  },
+  {
+    "id": "perk-gear-up",
+    "name": "Gear Up",
+    "text": "Start the next bout with 1 of 2 Equipment cards.",
+    "rarity": "common",
+    "tags": [
+      "gear"
+    ],
+    "stacks": true,
+    "effects": [
+      {
+        "kind": "card.add",
+        "pool": "equipment",
+        "offer": 2,
+        "to": "equipment"
+      }
+    ]
+  },
+  {
+    "id": "perk-copy-machine",
+    "name": "Copy Machine",
+    "text": "Add another copy of a card in your deck.",
+    "rarity": "uncommon",
+    "tags": [
+      "deck"
+    ],
+    "stacks": true,
+    "effects": [
+      {
+        "kind": "card.copy"
+      }
+    ]
+  },
+  {
+    "id": "perk-field-medic",
+    "name": "Field Medic",
+    "text": "Winning a bout heals a quarter more of the HP it cost.",
+    "rarity": "uncommon",
+    "tags": [
+      "guard"
+    ],
+    "effects": [
+      {
+        "kind": "modifier",
+        "stat": "healOnWin",
+        "amount": 0.25
+      }
+    ]
+  },
+  {
+    "id": "perk-scouting-report",
+    "name": "Scouting Report",
+    "text": "Opponents start every bout this chapter with 2 less HP.",
+    "rarity": "uncommon",
+    "tags": [
+      "focus"
+    ],
+    "effects": [
+      {
+        "kind": "modifier",
+        "stat": "opponentHp",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "perk-opening-move",
+    "name": "Opening Move",
+    "text": "Choose a card from your deck to start the next bout in hand.",
+    "rarity": "uncommon",
+    "tags": [
+      "deck"
+    ],
+    "stacks": true,
+    "effects": [
+      {
+        "kind": "card.fromDeck",
+        "to": "hand"
+      }
+    ]
+  },
+  {
+    "id": "perk-unbreakable",
+    "name": "Unbreakable",
+    "text": "+6 max HP and heal 6.",
+    "rarity": "rare",
+    "tags": [
+      "guard"
+    ],
+    "effects": [
+      {
+        "kind": "maxHp",
+        "amount": 6
+      },
+      {
+        "kind": "hp",
+        "amount": 6
+      }
+    ]
+  },
+  {
+    "id": "perk-signature-move",
+    "name": "Signature Move",
+    "text": "Add 1 of 3 Market cards, and +1 Focus at the start of every bout.",
+    "rarity": "rare",
+    "tags": [
+      "deck"
+    ],
+    "effects": [
+      {
+        "kind": "card.add",
+        "pool": "market",
+        "offer": 3
+      },
+      {
+        "kind": "modifier",
+        "stat": "boutFocus",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "perk-nudge-tokens",
+    "name": "Light Touch",
+    "text": "+2 nudge tokens (move a kept die 1 up or down).",
+    "rarity": "common",
+    "tags": [
+      "dice"
+    ],
+    "board": true,
+    "stacks": true,
+    "effects": [
+      {
+        "kind": "token.add",
+        "token": "nudge",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "perk-deep-pockets",
+    "name": "Deep Pockets",
+    "text": "+1 pocket slot for a die you did not keep.",
+    "rarity": "uncommon",
+    "tags": [
+      "dice"
+    ],
+    "board": true,
+    "effects": [
+      {
+        "kind": "token.add",
+        "token": "pocket"
+      }
+    ]
+  },
+  {
+    "id": "perk-second-throw",
+    "name": "Second Throw",
+    "text": "+1 reroll.",
+    "rarity": "common",
+    "tags": [
+      "dice"
+    ],
+    "board": true,
+    "stacks": true,
+    "effects": [
+      {
+        "kind": "token.add",
+        "token": "reroll"
+      }
+    ]
+  },
+  {
+    "id": "perk-slow-die",
+    "name": "The Slow Die",
+    "text": "Add a Slow die (1, 1, 2, 2, 3, 3) to your tray: more spaces landed.",
+    "rarity": "common",
+    "tags": [
+      "dice"
+    ],
+    "board": true,
+    "effects": [
+      {
+        "kind": "dice.add",
+        "die": "slow"
+      }
+    ]
+  },
+  {
+    "id": "perk-sprint-die",
+    "name": "The Sprint Die",
+    "text": "Add a Sprint die (3, 4, 4, 5, 5, 6) to your tray: reach the wings.",
+    "rarity": "common",
+    "tags": [
+      "dice"
+    ],
+    "board": true,
+    "effects": [
+      {
+        "kind": "dice.add",
+        "die": "sprint"
+      }
+    ]
+  },
+  {
+    "id": "perk-prize-wheel",
+    "name": "The Prize Wheel",
+    "text": "Add the wheel to your tray: 1-3, 4-6, the nearest event, or any 1-6.",
+    "rarity": "uncommon",
+    "tags": [
+      "dice"
+    ],
+    "board": true,
+    "effects": [
+      {
+        "kind": "dice.add",
+        "die": "wheel"
+      }
+    ]
+  },
+  {
+    "id": "perk-expense-account",
+    "name": "Expense Account",
+    "text": "+1 Receipt on every Receipts gain.",
+    "rarity": "uncommon",
+    "tags": [
+      "shop"
+    ],
+    "board": true,
+    "effects": [
+      {
+        "kind": "modifier",
+        "stat": "receiptBonus",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "perk-quick-study",
+    "name": "Quick Study",
+    "text": "+1 XP on every XP gain.",
+    "rarity": "uncommon",
+    "tags": [
+      "study"
+    ],
+    "board": true,
+    "effects": [
+      {
+        "kind": "modifier",
+        "stat": "xpBonus",
+        "amount": 1
+      }
+    ]
+  }
+]

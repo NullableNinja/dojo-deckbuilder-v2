@@ -43,14 +43,15 @@ export type CareerState = {
   bonusRewards: number;
   streak: { current: number; best: number; lastWinDay: string | null };
   stats: { wins: number; losses: number; byMode: Record<string, { wins: number; losses: number }> };
-  receipts: { matchId: string; mode: string; result: string; merit: number; tickets: number; stubs: number; at: string | null }[];
+  receipts: { matchId: string; mode: string; result: string; merit: number; tickets: number; stubs: number; at: string | null; control?: { turns: number; autoTurns: number } }[];
   /** The player's Open Dojo switch: play with the full catalog, earn nothing. */
   openDojo: boolean;
   /** Merit paid today by tables with a daily cap (packs.json earnRules.tables dailyMeritCap), by table id. */
   capped?: Record<string, { day: string | null; merit: number }>;
 };
 export type Reward = { kind: string; count?: number; pack?: string; catalogId?: string; name?: string; id?: string; choiceGroup?: string; edition?: string; slot?: number };
-export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null };
+/** `turns`, `autoTurns` and `rate`: the "auto-share" line, how much of the match Auto played and the Merit rate it set. */
+export type PayrollLine = { id: string; merit: number; tickets: number; stubs: number; times?: number; cap?: number; tier?: string; dispatched?: boolean; multiplier?: { kind: "difficulty" | "stage" | "effort"; key: string; value: number } | null; turns?: number; autoTurns?: number; rate?: number };
 export type StampEarned = { key: string; stamp: string; unlocks: string };
 export type StampRung = { id: string; name: string; plays: number; wins: number; unlocks: string };
 export type Payroll = {
@@ -65,7 +66,8 @@ export type Payroll = {
   stubsExchanged: number; ticketsConverted: number; meritFromTickets: number;
   unlocked: { characters: string[]; bosses: string[] };
 };
-export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number>; event?: string; assist?: string };
+/** `control`: the player handed their seat to Auto for some turns (docs/auto-battle-plan.md §3.8); pay is split by it. */
+export type MatchReceipt = { matchId: string; mode: string; table: string; result: "win" | "loss"; rounds: number; difficulty?: string; promotions: number; opponents: number; bossStage?: string; day: string; at: string; played?: Record<string, number>; event?: string; assist?: string; control?: { turns: number; autoTurns: number } };
 export type SeriesStatus = { id: string; name: string; unlockLevel: number | null; unlocked: boolean; owned: number; total: number; complete: boolean; completionReward: Reward | null; foils: number; gilded: boolean };
 export type UnlockSourceInfo =
   | { kind: "starting" } | { kind: "standard" }

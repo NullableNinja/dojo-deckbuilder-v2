@@ -59,7 +59,10 @@ combat), `modifyAttackPower ±n` (this strike / next Attack), `modifyGuard ±n` 
 `applyStatus name n` / `removeStatus name n`, `searchDeck type` (top n cards, take 1, rest to bottom), `returnFromDiscard
 type`, `exhaust` / `ready` Equipment, `destroy` Equipment, `changeZone`, `gainSpeed n`, `chooseOne [effect, effect]`.
 
-**Targets:** `self`, `opponent`, `attacker`, `defender`, `allOpponents` (Free-for-All), `chosenOpponent`.
+**Targets:** `self`, `opponent`, `attacker`, `defender`, `allOpponents` (Free-for-All), `chosenOpponent`,
+`recordedOriginalTarget` (a replayed Attack's "same fighter": the fighter that Attack targeted when it was declared; if
+that fighter was knocked out or tagged out there is none, and the replay cannot be made; its zone is
+`recordedOriginalZone`, the zone it was declared in).
 
 **Durations:** `thisStrike`, `thisTurn`, `untilYourNextTurn`, `thisRound`, `whileEquipped`.
 
@@ -159,6 +162,8 @@ them; the batch builders cannot produce a card that breaks them.
 - **R9 Targets.** `self` and `opponent`, plus `allOpponents` for direct damage: the engine's one shared enumeration of
   opposing active fighters (never teammates, benches or knocked-out fighters). A card whose identity needs another
   wider target prints a working self/opponent effect now and is listed as an engine gap. No multiplayer premium.
+  `recordedOriginalTarget` is the one exception, for replays only: the fighter the replayed Attack targeted when it
+  was declared this turn (never a replacement fighter).
 - **R10 Rarity.** A Rare has a real hook (two abilities, a rare condition, or showpiece numbers); keep showpieces near
   10%. Keep a card's earlier rarity unless the design clearly changes its tier.
 - **R11 Counter damage.** Counter damage on a Defense's `onBlock` skips the trigger's 0.8 factor: its price of 1 per

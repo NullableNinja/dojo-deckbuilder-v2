@@ -22,7 +22,7 @@ import { boutStory, type BoutStory, type StoryEvent } from "./field-test-story";
 import { reelBeats, type HpSnapshot, type ReelBeat, type ReelEvent } from "./bout-reel";
 import { BoutReelDialog } from "./bout-reel-dialog";
 import type { ArtCard } from "./card-art";
-import { queueLaunch } from "./launch-queue";
+import { OFFERS_AUTO, queueLaunch } from "./launch-queue";
 import { recordPersonnel } from "./personnel";
 import { navigate } from "./routing";
 import { LadderMap, STOP_LABEL } from "./ladder-map";
@@ -268,7 +268,7 @@ export function FieldTestPage() {
   const fightYourself = () => {
     if (!run) return;
     const setup = boutSetup(run);
-    queueLaunch({ mode: "quick-duel", fighterId: setup.fighterId, opponentId: setup.opponentId, seed: setup.seed, table: TABLE(run), difficulty: setup.difficulty, event: setup.event, position: setup.position });
+    queueLaunch({ mode: "quick-duel", fighterId: setup.fighterId, opponentId: setup.opponentId, seed: setup.seed, table: TABLE(run), difficulty: setup.difficulty, event: setup.event, position: setup.position, auto: OFFERS_AUTO });
     navigate({ page: "playtest" });
   };
   const auto = () => {

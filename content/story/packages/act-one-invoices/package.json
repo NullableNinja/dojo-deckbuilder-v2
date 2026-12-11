@@ -1,0 +1,71 @@
+{
+  "id": "act-one-invoices",
+  "title": "Act One: The Invoices",
+  "version": "0.1.0",
+  "schemaVersion": 1,
+  "saga": {
+    "acts": [
+      "I"
+    ],
+    "arcs": [
+      "arc-parry",
+      "arc-bento"
+    ]
+  },
+  "credits": "Cut from the Act I campaign scripts (content/story/campaigns). Events, perks and Desk Items: first drafts for the owner.",
+  "aliases": {
+    "PARRY": "DDB-CHR-CORE-001",
+    "GRAMMA": "DDB-CHR-CORE-014",
+    "BENTO": "DDB-CHR-CORE-023",
+    "STEVE": "DDB-CHR-CORE-033"
+  },
+  "renamed": {},
+  "curses": {
+    "inky": {
+      "label": "Inky",
+      "text": "Ink on the hands: 1 less Focus in your bouts until a rest.",
+      "bout": {
+        "seat": "you",
+        "focus": -1
+      }
+    },
+    "itchy": {
+      "label": "Itchy",
+      "text": "The wrong gi: 1 less Focus in your bouts until a rest.",
+      "bout": {
+        "seat": "you",
+        "focus": -1
+      }
+    },
+    "rude": {
+      "label": "Rude",
+      "text": "Word gets around: opponents start with 1 more HP until a rest.",
+      "bout": {
+        "seat": "opponent",
+        "hp": 1
+      }
+    },
+    "caught": {
+      "label": "Caught",
+      "text": "The Sensei saw: opponents start with 2 more HP until a rest.",
+      "bout": {
+        "seat": "opponent",
+        "hp": 2
+      }
+    }
+  },
+  "rules": {
+    "levels": [
+      6,
+      14,
+      24,
+      36,
+      50,
+      66,
+      84
+    ],
+    "xp": {
+      "lapBonus": 5
+    }
+  }
+}

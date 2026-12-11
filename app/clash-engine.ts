@@ -10,6 +10,7 @@ import experimentalCards from "../content/experimental/experimental-cards.json" 
 import experimentRetunes from "../content/experimental/retunes.json" with { type: "json" };
 import statusEffects from "../content/experimental/status-effects.json" with { type: "json" };
 import cardForgeMenu from "../content/card-forge.json" with { type: "json" };
+import fighterUpgrades from "../content/fighter-upgrades.json" with { type: "json" };
 import { Game } from "../engine/core.mjs";
 
 export type EngineCard = { id: string; catalogId: string; name: string; cardType: string; subtype?: string; zone?: string; rulesText?: string | null; stats: Record<string, string>; fpCost?: number | string; focusValue?: number | string; image?: string; instanceId?: string; tags?: string[] };
@@ -31,6 +32,8 @@ export function clashData() {
     experiments: { registry: experimentRegistry, cards: experimentalCards, retunes: experimentRetunes, statusEffects },
     // The Card Forge menu (engine/custom-cards.mjs) builds a table's forged cards when it brings some.
     forge: cardForgeMenu,
+    // What Gold Stars buy (engine/seat-upgrades.mjs) checks a table's seatUpgrades when it brings some.
+    upgrades: fighterUpgrades,
   };
   return cached;
 }

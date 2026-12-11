@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ns-grit",
+    "name": "Grit",
+    "text": "+2 max HP.",
+    "effects": [
+      {
+        "kind": "maxHp",
+        "amount": 2
+      }
+    ],
+    "stacks": true
+  },
+  {
+    "id": "ns-focus",
+    "name": "Night Eyes",
+    "text": "+1 Focus in every bout.",
+    "effects": [
+      {
+        "kind": "modifier",
+        "stat": "boutFocus",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "ns-trim",
+    "name": "Travel Light",
+    "text": "Remove a card.",
+    "effects": [
+      {
+        "kind": "card.remove"
+      }
+    ],
+    "stacks": true
+  },
+  {
+    "id": "ns-nudge",
+    "name": "Sure Feet",
+    "text": "A nudge token.",
+    "board": true,
+    "effects": [
+      {
+        "kind": "token.add",
+        "token": "nudge"
+      }
+    ],
+    "stacks": true
+  }
+]

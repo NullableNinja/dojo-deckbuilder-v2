@@ -109,31 +109,59 @@ function stageExhaustedItem(game, staged, reads) {
  */
 function stageComboNeeds(game, staged, program, combo) {
   const seat = game.players[0];
-  stageBlockingDefense(game, staged, combo?.comboWindow?.defenseTag);
+  const reversal = programOperations(program).find((op) => op.options?.operation === "playPhysicalAttack" && op.options.mode === "normalReversal")?.options;
+  stageBlockingDefense(game, staged, combo?.comboWindow?.defenseTag ?? reversal?.requiresEnablingDefenseTag, reversal?.filter?.actualTag);
+  stageAscendPurchase(game, staged, program);
   const key = `needs:${game.round}:${game.turns}`;
   if (game.phase !== "Yell" || game.activePlayer !== 0 || game.pendingChoice || staged.has(key)) return;
   staged.add(key);
-  const dealt = (test) => game.data.cards.find((card) => card.edition === "second-printing" && test(card));
+  const opponent = game.opponentOf(seat);
+  const playedTag = programOperations(program).find((op) => op.options?.operation === "playPhysicalAttack")?.options.filter?.actualTag ?? null;
   for (const op of programOperations(program)) {
     const options = op.options ?? {};
-    const opponent = game.opponentOf(seat);
     if (options.operation === "select" && options.owner === "opponent" && opponent) for (const status of options.filter?.withStatuses ?? []) if (!game.statusStacks(opponent, status)) game.giveStatus(opponent, status, 1);
     const type = options.operation === "select" && options.from === "ownEquipped" ? options.filter?.actualType : null;
-    if (type && !seat.equipment.some((card) => card.subtype === type || card.designType === type)) {
-      const item = dealt((card) => (card.subtype === type || card.designType === type) && game.handsOccupiedBy(card) <= game.freeHands(seat));
-      if (item) { const instance = game.cardInstance(item); seat.equipment.push(instance); seat.played.push(instance); }
-    }
+    if (type && !seat.equipment.some((card) => isOfType(card, type))) equipDealt(game, seat, (card) => isOfType(card, type));
+    // One of the other fighter's equipped cards the Combo names (an Armor protecting Mid, a Gear, a Weapon).
+    const theirs = options.operation === "select" && options.from === "equipped" ? options.filter : null;
+    const fits = (card) => isOfType(card, theirs.actualType) && (!theirs.protectsZone || game.armorZones?.(card).includes(theirs.protectsZone));
+    if (theirs && opponent && !opponent.equipment.some(fits)) equipDealt(game, opponent, fits);
     const tag = options.operation === "playPhysicalAttack" ? options.filter?.actualTag : null;
-    if (tag && !seat.hand.some((card) => card.tags?.includes(tag))) {
-      const attack = dealt((card) => card.subtype === "Attack" && card.tags?.includes(tag));
-      if (attack) seat.hand.push(game.cardInstance(attack));
+    if (tag && !seat.hand.some((card) => card.tags?.includes(tag))) addDealt(game, seat, (card) => card.subtype === "Attack" && card.tags?.includes(tag));
+    // Hand cards the Combo chooses by tag ("2 other Hand Attacks"): enough of them, none of which is the kind of Attack
+    // the Combo then plays (that one is dealt above).
+    if (options.operation === "select" && options.from === "hand" && options.filter?.actualTag) {
+      const wanted = (card) => card.subtype === "Attack" && card.tags?.includes(options.filter.actualTag) && !(playedTag && card.tags?.includes(playedTag));
+      while (seat.hand.filter(wanted).length < options.min && addDealt(game, seat, wanted));
     }
   }
+}
+const isOfType = (card, type) => card.subtype === type || card.designType === type;
+const dealtCard = (game, test) => game.data.cards.find((card) => card.edition === "second-printing" && test(card));
+function addDealt(game, seat, test) { const card = dealtCard(game, test); if (card) seat.hand.push(game.cardInstance(card)); return Boolean(card); }
+function equipDealt(game, seat, test) {
+  const item = dealtCard(game, (card) => test(card) && game.handsOccupiedBy(card) <= game.freeHands(seat));
+  if (item) { const instance = game.cardInstance(item); seat.equipment.push(instance); seat.played.push(instance); }
+}
+
+/** A Combo that chooses a card bought this Ascend ("a Weapon you bought from the ordinary Market this Ascend") needs
+ * one: in seat 0's Ascend, a dealt card of that type is in its discard pile, as if bought there this Ascend. */
+function stageAscendPurchase(game, staged, program) {
+  const select = programOperations(program).find((op) => op.options?.operation === "select" && op.options.filter?.paidOrdinaryMarketPurchaseThisAscend);
+  const key = `bought:${game.round}:${game.turns}`;
+  if (!select || game.phase !== "Ascend" || game.activePlayer !== 0 || game.pendingChoice || staged.has(key)) return;
+  staged.add(key);
+  const card = dealtCard(game, (entry) => isOfType(entry, select.options.filter.actualType));
+  if (!card) return;
+  const seat = game.players[0];
+  const instance = game.cardInstance(card);
+  seat.discard.push(instance);
+  game.recordAscendPurchase(seat, instance);
 }
 
 /** A Combo answering a Block by a Defense of one tag (a Dodge) needs that Defense in hand on the opponent's turn: one
  * dealt Defense with the tag for each zone, once in each of the opponent's turns. */
-function stageBlockingDefense(game, staged, tag) {
+function stageBlockingDefense(game, staged, tag, attackTag = null) {
   const key = `defense:${game.round}:${game.turns}`;
   if (!tag || game.activePlayer === 0 || staged.has(key)) return;
   staged.add(key);
@@ -141,19 +169,39 @@ function stageBlockingDefense(game, staged, tag) {
   const defenses = game.data.cards.filter((card) => card.edition === "second-printing" && card.subtype === "Defense" && card.tags?.includes(tag));
   const zones = new Set();
   for (const card of defenses) if (!zones.has(card.zone)) { zones.add(card.zone); seat.hand.push(game.cardInstance(card)); }
+  // The Reversal it makes needs an Attack with the tag it prints (a Kick, a Punch) in hand then too.
+  if (attackTag && !seat.hand.some((card) => card.tags?.includes(attackTag))) addDealt(game, seat, (card) => card.subtype === "Attack" && card.tags?.includes(attackTag));
 }
 
 /**
  * A Location that answers an event only a few cards cause stages that cause, the same way: a completed Learned Combo
- * (comboComplete) or an Equipment exhaust cost (equipmentExhaust) needs a Learned Combo in seat 0's slot, with its
- * Momentum kept topped up; for an exhaust cost, the first Combo that runs and pays one. Null for any other Location.
+ * (comboComplete), an Equipment exhaust cost (equipmentExhaust) or a Learned Combo's own Attack needs a Learned Combo in
+ * seat 0's slot, with its Momentum kept topped up; for an exhaust cost, the first Combo that runs and pays one; for a
+ * Combo's Attack, the first that plays one (with what that Attack needs staged, as for a Combo's own trial). Null for
+ * any other Location.
  */
 const answersEvent = (program, event) => programOperations(program).some((op) => (op.conditions ?? []).some((condition) => condition.kind === "locationEvent" && condition.value === event));
+const readsComboAttack = (program) => programOperations(program).some((op) => (op.conditions ?? []).some((condition) => condition.kind === "legalLearnedComboFinishingAttackAnnounced"));
+const playsAttack = (program) => programOperations(program).some((op) => op.options?.operation === "playPhysicalAttack" && op.options.mode === "play");
 function sceneCombo(game, program) {
   const exhausts = answersEvent(program, "equipmentExhaust");
-  if (!exhausts && !answersEvent(program, "comboComplete")) return null;
+  const attacks = readsComboAttack(program);
+  if (!exhausts && !attacks && !answersEvent(program, "comboComplete")) return null;
   const combos = game.data.cards.filter((card) => card.subtype === "Learned Combo" && game.program?.(card));
-  return combos.find((card) => !exhausts || programOperations(game.program(card)).some((op) => op.options?.operation === "exhaustChosenEquipmentAsCost")) ?? null;
+  return combos.find((card) => (!exhausts || programOperations(game.program(card)).some((op) => op.options?.operation === "exhaustChosenEquipmentAsCost")) && (!attacks || playsAttack(game.program(card)))) ?? null;
+}
+
+/**
+ * A Location that reads "a Flow Attack" (Flow at play) needs one, which only a few cards give (a Combo's "your next
+ * Attack this Yell gains Flow"). Its trial stages that the same way: once in each of seat 0's Yells, its next Attack
+ * gains Flow, as if such a card had been played earlier this Yell.
+ */
+const readsFlowAtPlay = (program) => programOperations(program).some((op) => (op.conditions ?? []).some((condition) => condition.kind === "attackHasFlowAtPlay"));
+function stageFlowAttack(game, staged) {
+  const key = `flow:${game.round}:${game.turns}`;
+  if (game.phase !== "Yell" || game.activePlayer !== 0 || game.pendingChoice || staged.has(key)) return;
+  staged.add(key);
+  game.players[0].nextAttackFlow = true;
 }
 
 /** The staged Location acted on an event during the last decision (engine event "scene-effect"). */
@@ -168,6 +216,7 @@ export function trialMatch(createGame, card, seed) {
   const result = { seed, plays: 0, steps: 0, finished: false, error: null, invariant: null, stuck: null };
   const combo = card.subtype === "Learned Combo" ? card : card.cardType === "Location" ? sceneCombo(game, game.program?.(card)) : null;
   const reads = card.subtype === "Learned Combo" || card.cardType === "Location" ? exhaustedItemReads(game.program?.(card)) : [];
+  const flow = card.cardType === "Location" && readsFlowAtPlay(game.program?.(card));
   const staged = new Set();
   try {
     for (; result.steps < STEP_BUDGET && game.winner === null; result.steps += 1) {
@@ -179,7 +228,9 @@ export function trialMatch(createGame, card, seed) {
       const eventsBefore = game.events.length;
       if (combo) refillMomentum(game, combo);
       if (reads.length) stageExhaustedItem(game, staged, reads);
+      if (flow) stageFlowAttack(game, staged);
       if (card.subtype === "Learned Combo") stageComboNeeds(game, staged, game.program(card), card);
+      else if (combo && readsComboAttack(game.program?.(card))) stageComboNeeds(game, staged, game.program(combo), combo);
       const decision = decide(game, policies[seat] ?? policies[1]);
       if (!decision) { result.stuck = game.pendingChoice ? `choice ${game.pendingChoice.kind}` : `no accepted action in ${game.phase}`; break; }
       if (seat === 0 && (mine(decision.action?.cardId) || mine(decision.optionId) || (asked && card.cardType === "Location"))) result.plays += 1;

@@ -13,6 +13,7 @@ export function rewardLabel(reward: Reward) {
   if (reward.kind === "unlock-boss") return `New Boss: ${reward.name}`;
   if (reward.kind === "unlock-edition") return `${reward.name} cleared for play`;
   if (reward.kind === "forge-slot") return reward.slot === 1 ? "Forge Five slot 1: a card you forge joins your matches' Market" : `Forge Five slot ${reward.slot} opens: one more forged card in your Market`;
+  if (reward.kind === "gold-star") return `${plural(reward.count ?? 1, "Gold Star")} for the Forge's Workshop: a fighter upgrade or a refined card`;
   if (reward.kind === "starter-kit-choice") return "Another Starter Kit to choose in the Card Library";
   return cosmeticLabel(reward.id ?? "");
 }

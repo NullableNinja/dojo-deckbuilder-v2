@@ -351,7 +351,7 @@ touched; the gate wraps routes from the outside.
 Status (Dec 11): steps 1-4 and 6 are built: the pre-Dec-3 rescue and the protection request, the storage adapter and
 mirror, cloud sync, the installable app (modules `app/save-*.ts`, `app/cloud-*.ts`, `app/install-app.ts`,
 `scripts/app-shell.mjs`), and the UX review fixes: "Leave the mat" asks first and keeps the match, which Home offers to
-resume (`app/leave-mat-sheet.tsx`, `app/saved-match.ts`); the desktop mat fits the window without the footer; the Ladder's
+resume (the Leave sheet in `app/auto-battle-ui.tsx`, `app/saved-match.ts`); the desktop mat fits the window without the footer; the Ladder's
 "Clock in as ..."; Card of the Day cached with a skeleton; one printing explainer, printing badges and "Playable in
 matches"; one theme record with a "Match this device" default (`app/theme-choice.ts`); "Take the hit · N damage"; the
 fight log as a focus-managed dialog; the level track at three levels with "Show all"; HP tiers in words; Story Mode and

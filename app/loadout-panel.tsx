@@ -7,6 +7,7 @@ import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import type { EngineCard } from "./clash-engine.ts";
 import type { EngineGame, EngineSeat } from "./engine-session.ts";
 import { loadoutLedger, type LedgerLine } from "./mat-view.ts";
+import { commendationLoadout } from "./workshop-table.ts";
 import "./loadout-panel.css";
 
 const signed = (value: number) => (value > 0 ? `+${value}` : `${value}`);
@@ -24,6 +25,8 @@ export function LoadoutPanel({ game, seat, title, onInspect, onClose }: { game: 
   const sheetRef = useRef<HTMLElement>(null);
   const ledger = loadoutLedger(game, seat, { equipmentEffects: true });
   const fighter = seat.character as EngineCard;
+  // What the player's Gold Stars bought for this fighter, as the table recorded it (app/workshop-table.ts).
+  const commendation = commendationLoadout((game as { tableOptions?: Parameters<typeof commendationLoadout>[0] }).tableOptions, seat.id, fighter.catalogId, seat.maxHp);
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
@@ -47,6 +50,7 @@ export function LoadoutPanel({ game, seat, title, onInspect, onClose }: { game: 
       <div className="loadout__stats">
         <Ledger title="Attack (ATK)" line={ledger.atk} hint="Added to the Attack card's own Power on each Attack." />
         <Ledger title="Speed (SPD)" line={ledger.speed} hint="Higher Speed acts first and can spend Tempo." />
+        {commendation?.hp && <Ledger title="Max HP" line={commendation.hp} hint="A Field Commendation, bought with a Gold Star. It counts only in your own matches against the computer." />}
         <section className="loadout-ledger loadout-ledger--def" aria-label="Defense by zone">
           <header><b>Defense (DEF) by zone</b></header>
           <div className="loadout-def">{(["High", "Mid", "Low"] as const).map((zone) => <div key={zone}><span>{zone}</span><b>{ledger.def[zone].total}</b><small>{ledger.def[zone].parts.filter((part, index) => index > 0 && part.value).map((part) => `${part.label} ${signed(part.value)}`).join(" · ") || "Base"}</small></div>)}</div>
@@ -68,7 +72,7 @@ export function LoadoutPanel({ game, seat, title, onInspect, onClose }: { game: 
       </section>
       <section className="loadout__effects" aria-label="Active effects">
         <h3>Active effects</h3>
-        {ledger.effects.length ? <ul>{ledger.effects.map((effect) => <li key={effect}>{effect}</li>)}</ul> : <p className="loadout__empty">No active effects.</p>}
+        {ledger.effects.length || commendation ? <ul>{commendation && <li>Field Commendation · {commendation.option.label}: {commendation.option.line}</li>}{ledger.effects.map((effect) => <li key={effect}>{effect}</li>)}</ul> : <p className="loadout__empty">No active effects.</p>}
       </section>
     </section>
   </div>, document.body);

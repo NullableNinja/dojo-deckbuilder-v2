@@ -1,0 +1,184 @@
+// The chapter board (framework §3): a directed graph of spaces, the one mover `move()` and the board-changing
+// effects. Every movement (a kept die, the pocket, the wheel, an event that moves the peg) walks edge by edge through
+// `continueMove`: passing effects apply, a crossroads asks for a branch, an open unseen story stop halts the peg (its
+// scene plays, then the move resumes with the pips left) and an open boss gate ends the move. Nothing jumps the gate.
+import { conditionMet } from "./conditions.mjs";
+import { nextRng, intBetween } from "./streams.mjs";
+import { enqueue, runFacts } from "./run-state.mjs";
+import { landOn, passOver, enterStart } from "./spaces.mjs";
+
+/** Space kinds a board may use (§3.2). */
+export const SPACE_KINDS = Object.freeze(["start", "bout", "elite", "boss-gate", "event", "shop", "rest", "training", "story", "treasure", "hazard", "crossroads", "shortcut", "witness", "door", "key"]);
+/** Kinds an event may never plant over or swap: the board's skeleton. */
+export const FIXED_KINDS = Object.freeze(["start", "boss-gate", "story", "door", "key", "crossroads", "shortcut"]);
+
+export const boardOf = (env, state) => env.pkg.chapters.get(state.chapterId).board;
+export const tileOf = (env, state, id) => boardOf(env, state).tiles.get(id);
+/** A space's kind now: an event or lap mutation may have changed it. */
+export const kindOf = (env, state, id) => state.tiles[id]?.kind ?? tileOf(env, state, id).kind;
+
+/** Whether a door is open: opened by an effect, or its `opensWhen` condition holds. */
+export function doorOpen(env, state, id) {
+  const tile = tileOf(env, state, id);
+  if (state.tiles[id]?.open !== undefined) return state.tiles[id].open;
+  return tile.opensWhen ? conditionMet(tile.opensWhen, runFacts(env, state)) : false;
+}
+
+/** The exits a peg may take from a space: a closed door is a wall. */
+export function openExits(env, state, id) {
+  return (boardOf(env, state).exits.get(id) ?? []).filter((next) => kindOf(env, state, next) !== "door" || doorOpen(env, state, next));
+}
+
+/** Whether the boss gate is open: the chapter's `gateOpens` condition holds, or the last lap has started. */
+export function gateOpen(env, state) {
+  const laps = { ...env.pkg.rules.laps, ...env.pkg.chapters.get(state.chapterId).laps };
+  return state.lapsDone + 1 >= laps.max || conditionMet(laps.gateOpens, runFacts(env, state));
+}
+
+/** The story stop on a space, when it is one: its scene and the lap it opens on. */
+export function storyStopAt(env, state, id) {
+  const tile = tileOf(env, state, id);
+  if (kindOf(env, state, id) !== "story" || !tile.scene) return null;
+  const stop = env.pkg.chapters.get(state.chapterId).storyStops?.find((entry) => entry.scene === tile.scene);
+  return { scene: tile.scene, opensOnLap: stop?.opensOnLap ?? 1 };
+}
+
+/** Whether a story stop's scene is open and not yet seen (the peg halts there). */
+export function storyStopWaiting(env, state, id) {
+  const stop = storyStopAt(env, state, id);
+  return Boolean(stop && state.lapsDone + 1 >= stop.opensOnLap && !state.seenScenes.includes(stop.scene));
+}
+
+/** The spaces ahead of the peg along its default route (the first open exit at each junction). */
+export function aheadOf(env, state, count, from = state.peg) {
+  const tiles = [];
+  let at = from;
+  for (let step = 0; step < count; step += 1) {
+    const next = openExits(env, state, at)[0];
+    if (!next) break;
+    tiles.push(next);
+    at = next;
+  }
+  return tiles;
+}
+
+/** The forward route from the peg to the nearest space of a kind, or null (breadth first over open exits). */
+export function routeToNearest(env, state, kind) {
+  const previous = new Map([[state.peg, null]]);
+  const queue = [state.peg];
+  while (queue.length) {
+    const at = queue.shift();
+    for (const next of openExits(env, state, at)) {
+      if (previous.has(next)) continue;
+      previous.set(next, at);
+      if (kindOf(env, state, next) === kind) {
+        const route = [next];
+        for (let back = at; back !== state.peg; back = previous.get(back)) route.unshift(back);
+        return route;
+      }
+      queue.push(next);
+    }
+  }
+  return null;
+}
+
+/** Starts a move of `steps`, or along the route to the nearest space of a kind (`to: { nearest }`). */
+export function startMove(env, state, { steps, to }, log) {
+  if (to?.nearest) {
+    const route = routeToNearest(env, state, to.nearest);
+    if (!route) { log.push({ kind: "noRoute", to: to.nearest }); return; }
+    state.move = { remaining: route.length, planned: route };
+  } else {
+    state.move = { remaining: Math.max(0, steps), planned: [] };
+  }
+  log.push({ kind: "moveStart", steps: state.move.remaining, from: state.peg });
+}
+
+/** Moves the peg straight to a space (a shortcut tube): no passing, then it lands. */
+export function jumpTo(env, state, id, log) {
+  state.peg = id;
+  log.push({ kind: "jump", to: id });
+  landOn(env, state, id, log, { exact: true });
+}
+
+/**
+ * Walks the move in flight until it ends or pauses: a branch to choose, a story stop's scene, or a decision that a
+ * passing effect queued. It is called again once the queue is empty, and carries on with the pips left.
+ */
+export function continueMove(env, state, log) {
+  while (state.move && state.move.remaining > 0) {
+    const exits = openExits(env, state, state.peg);
+    if (!exits.length) { log.push({ kind: "stuck", at: state.peg }); state.move = null; return; }
+    let next = state.move.planned.length ? state.move.planned.shift() : state.move.branch;
+    if (!next || !exits.includes(next)) {
+      if (exits.length > 1) { enqueue(state, { kind: "branch", at: state.peg, options: exits }); return; }
+      next = exits[0];
+    }
+    state.move.branch = undefined;
+    state.peg = next;
+    state.move.remaining -= 1;
+    state.passed[next] = (state.passed[next] ?? 0) + 1;
+    log.push({ kind: "hop", to: next, left: state.move.remaining });
+    if (kindOf(env, state, next) === "start") enterStart(env, state, log, { exact: state.move.remaining === 0 });
+    if (kindOf(env, state, next) === "boss-gate" && gateOpen(env, state)) { state.move.remaining = 0; log.push({ kind: "forcedStop", at: next }); break; }
+    if (state.move.remaining > 0 && storyStopWaiting(env, state, next)) {
+      log.push({ kind: "halt", at: next, left: state.move.remaining });
+      enqueue(state, { kind: "scene", scene: storyStopAt(env, state, next).scene, tile: next, halt: true });
+      return;
+    }
+    if (state.move.remaining > 0) passOver(env, state, next, log);
+    if (state.queue.length && state.move.remaining > 0) return;
+  }
+  if (!state.move) return;
+  const forced = state.move.remaining === 0 && kindOf(env, state, state.peg) === "boss-gate";
+  state.move = null;
+  log.push({ kind: "moveEnd", at: state.peg });
+  landOn(env, state, state.peg, log, { exact: !forced });
+}
+
+// ---------- Board-changing effects (§4.1) ----------
+
+const changeable = (env, state, id) => !FIXED_KINDS.includes(kindOf(env, state, id)) && !["bout", "elite"].includes(kindOf(env, state, id));
+
+/** Plants a kind on a changeable space ahead (`ahead: [min, max]` spaces, drawn on the board stream). */
+export function plantTile(env, state, { tileKind, ahead = [2, 6], label }, log) {
+  const tiles = aheadOf(env, state, ahead[1]).slice(ahead[0] - 1).filter((id) => changeable(env, state, id));
+  if (!tiles.length) { log.push({ kind: "plant", tileKind, at: null }); return; }
+  const id = tiles[intBetween(nextRng(state, "board"), 0, tiles.length - 1)];
+  state.tiles[id] = { ...state.tiles[id], kind: tileKind, label: label ?? null, planted: true };
+  log.push({ kind: "plant", tileKind, at: id, label });
+}
+
+/** Swaps the kinds of two changeable spaces within `within` spaces ahead. */
+export function swapAhead(env, state, { within = 6 }, log) {
+  const tiles = aheadOf(env, state, within).filter((id) => changeable(env, state, id));
+  if (tiles.length < 2) return;
+  const rng = nextRng(state, "board");
+  const first = tiles.splice(intBetween(rng, 0, tiles.length - 1), 1)[0];
+  const second = tiles[intBetween(rng, 0, tiles.length - 1)];
+  const [kindA, kindB] = [kindOf(env, state, first), kindOf(env, state, second)];
+  state.tiles[first] = { ...state.tiles[first], kind: kindB };
+  state.tiles[second] = { ...state.tiles[second], kind: kindA };
+  log.push({ kind: "swap", tiles: [first, second] });
+}
+
+/** Opens or closes the board's doors (the nearest one, or all with `all`). */
+export function setDoor(env, state, { state: doorState = "open", all = false }, log) {
+  const doors = [...boardOf(env, state).tiles.values()].filter((tile) => tile.kind === "door").map((tile) => tile.id);
+  for (const id of all ? doors : doors.slice(0, 1)) { state.tiles[id] = { ...state.tiles[id], open: doorState === "open" }; log.push({ kind: "door", at: id, open: doorState === "open" }); }
+}
+
+/** Sets a state on the nearest space of a kind ahead: `closed` until the next lap, or `restock` (a fresh stock). */
+export function setTileState(env, state, { nearest, state: tileState }, log) {
+  const route = routeToNearest(env, state, nearest);
+  if (!route) return;
+  const id = route.at(-1);
+  const current = state.tiles[id] ?? {};
+  state.tiles[id] = tileState === "restock" ? { ...current, stock: null, closedLap: undefined } : { ...current, closedLap: state.lapsDone };
+  log.push({ kind: "tileState", at: id, state: tileState });
+}
+
+/** Shows what the next spaces hold (the app draws it; the run notes it). */
+export function revealAhead(env, state, { ahead = 6 }, log) {
+  log.push({ kind: "reveal", tiles: aheadOf(env, state, ahead).map((id) => ({ id, kind: kindOf(env, state, id) })) });
+}

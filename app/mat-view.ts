@@ -185,18 +185,31 @@ export function latestExchange(game: EngineGame): Exchange | null {
 }
 
 export function fightLog(game: EngineGame, human: number, limit = 32): string[] {
+  return fightLogEntries(game, human, limit).map((entry) => entry.line);
+}
+
+/**
+ * One fight-log line with where it sits in the engine's event log (`at`) and whose choices it records (`seats`: the
+ * striker of an attack and a defender who played a Defense; the player of anything else; none for the table's own
+ * events), so the mat can mark the plays Auto made for you (app/auto-battle-controls.ts).
+ */
+export type FightLogEntry = { at: number; line: string; seats: number[] };
+
+/** The fight log, newest first, as entries. */
+export function fightLogEntries(game: EngineGame, human: number, limit = 32): FightLogEntry[] {
   const name = (id: unknown) => typeof id === "number" && game.players[id] ? (id === human ? "You" : game.players[id].character.name) : "Someone";
   const possessive = (id: unknown) => id === human ? "your" : `${name(id)}'s`;
   const verb = (id: unknown, you: string, other: string) => id === human ? you : other;
   const cardName = (catalogId: unknown) => cardNameIn(game, catalogId);
   // A Second Printing Location shares its catalog ID with a First Printing one, so its events carry its own name.
   const placeName = (event: EngineEvent) => typeof event.name === "string" ? event.name : cardName(event.location);
-  const lines: string[] = [];
-  for (const event of game.events.slice(-160)) {
+  const entries: FightLogEntry[] = [];
+  const from = Math.max(0, game.events.length - 160);
+  game.events.slice(from).forEach((event, index) => {
     const line = describe(event);
-    if (line) lines.push(line);
-  }
-  return lines.slice(-limit).reverse();
+    if (line) entries.push({ at: from + index, line, seats: choosersOf(event) });
+  });
+  return entries.slice(-limit).reverse();
 
   function describe(event: EngineEvent): string | null {
     switch (event.type) {
@@ -209,8 +222,14 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
       case "scene-change": return `Scene Change: ${placeName(event)}.`;
       case "location-used": return `${name(event.player)} ${verb(event.player, "use", "uses")} the scene: ${placeName(event)}.`;
       case "scene-exit-requested": return "The scene is wrapping up: it changes once this action is done.";
-      case "scene-state": return sceneStateLine(placeName(event), event.value);
+      case "scene-state": return sceneStateLine(placeName(event), event.value, event.key);
+      // A choice each player made for the scene, revealed together ("each player secretly chooses a zone").
+      case "scene-choices": return sceneChoicesLine(placeName(event), event.values, name);
+      case "scene-collected": return Array.isArray(event.values) ? `${placeName(event)}: Hits so far in ${event.values.join(", ")}.` : null;
       case "purchase": return `${name(event.player)} ${verb(event.player, "buy", "buys")} ${cardName(event.card)} for ${event.cost} Focus.`;
+      // What Gold Stars bought (engine/seat-upgrades.mjs): a commendation ability firing, a refined copy bought.
+      case "commendation": return event.action === "heal" ? `Field Commendation: ${name(event.player)} ${verb(event.player, "heal", "heals")} ${event.amount}.` : null;
+      case "refined": return `${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.card)} is refined: +${event.amount} ${event.stat}.`;
       case "combo-learned": return `${name(event.player)} ${verb(event.player, "learn", "learns")} ${cardName(event.combo)}.`;
       case "combo-completed": return `Combo! ${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.combo)} fires.`;
       case "defense-practice": return `${name(event.player)} ${verb(event.player, "practice", "practices")} ${cardName(event.card)} for ${event.focus} Focus.`;
@@ -227,12 +246,29 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
       case "cards-revealed": return `${cardName(event.source)}: ${name(event.player)} ${verb(event.player, "reveal", "reveals")} ${revealedList((Array.isArray(event.cards) ? event.cards : []).map(cardName))}.`;
       case "scene-discount": return `${placeName(event)}: ${possessive(event.player)} ${cardName(event.card)} costs ${event.amount} less Focus.`;
       case "equipment-returned": return `${name(event.player)} ${verb(event.player, "take", "takes")} ${cardName(event.card)} back to hand.`;
+      // A Learned Combo that replays an Attack or commits a Defense, and Armor a Combo's Hit knocks off a fighter.
+      case "combo-replay": return `${cardName(event.combo)}: ${name(event.player)} ${verb(event.player, "replay", "replays")} ${cardName(event.card)} against ${name(event.target)}.`;
+      // A bounded repeat's next strike, a bet marked and a Kata skipped at a Location (card unlocks wave 6).
+      case "repeat-strike": return `${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.card)} strikes again (strike ${event.strike}).`;
+      case "scene-bet": return `${placeName(event)}: ${name(event.player)} ${verb(event.player, "bet", "bets")} on ${cardName(event.card)}.`;
+      case "scene-kata-skipped": return `${placeName(event)}: ${name(event.player)} ${verb(event.player, "skip", "skips")} the effect of ${cardName(event.card)} for bonus Focus.`;
+      // A scene mark on a fighter, and an Attack's printed Focus traded for Flow: the mat says so (nothing else shows them).
+      case "scene-defense-mark": return `${placeName(event)}: ${possessive(event.player)} fighter is marked; the next Defense they play gains +${event.guard} Guard.`;
+      case "scene-focus-replaced": return `${placeName(event)}: ${possessive(event.player)} ${cardName(event.card)} makes no printed Focus; it gains Flow instead.`;
+      case "combo-defense": return `${cardName(event.combo)}: ${name(event.player)} ${verb(event.player, "defend", "defends")} with ${cardName(event.card)}.`;
+      case "equipment-discarded": return `${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.card)} is knocked off and discarded.`;
       case "reveal-replaced": return event.kind === "market" ? `${name(event.player)} ${verb(event.player, "discard", "discards")} ${cardName(event.card)} from the Market; its slot refills.` : null;
       case "purchase-surcharge": return `${cardName(event.card)}: ${possessive(event.player)} next paid Market purchase this round costs ${event.amount} more Focus.`;
       case "fighter-restricted": return restrictionLine(cardName(event.source), name(event.player), event.actions);
       default: return null;
     }
   }
+}
+
+/** The seats whose choices a logged event records: an attack's striker, and its defender when they played a Defense. */
+function choosersOf(event: EngineEvent): number[] {
+  const seats = event.type === "attack" ? [event.attacker, event.defense ? event.defender : null] : [event.player];
+  return seats.filter((seat): seat is number => typeof seat === "number");
 }
 
 /** What a restriction on one fighter stops, as the log says it (engine restrictFighter actions). */
@@ -242,12 +278,21 @@ function restrictionLine(source: string, who: string, actions: unknown): string 
   return stopped.length ? `${source}: ${who} cannot ${stopped.join(" or ")}.` : null;
 }
 
+/** Each player's revealed scene choice, in seat order ("you chose Low; Kenji chose High"). */
+function sceneChoicesLine(place: string, values: unknown, name: (seat: unknown) => string): string | null {
+  if (!values || typeof values !== "object") return null;
+  const picks = Object.entries(values as Record<string, unknown>).map(([seat, value]) => `${name(Number(seat))} chose ${String(value)}`);
+  return picks.length ? `${place}: ${picks.join("; ")}.` : null;
+}
+
 /** Revealed cards by name ("Center Guard, Basic Jab"), or an empty hand. */
 function revealedList(names: string[]): string { return names.length ? names.join(", ") : "an empty hand"; }
 
-/** A Location's scene value as the log reads it: a marked zone ("Mark Mid") or the zone markers still here. */
-function sceneStateLine(place: string, value: unknown): string | null {
+/** A Location's scene value as the log reads it: a marked zone ("Mark Mid"), the zone markers still here, or how many of
+ * its counters are left ("the puddle"). */
+function sceneStateLine(place: string, value: unknown, key?: unknown): string | null {
   if (typeof value === "string") return `${place}: the mark is on ${value}.`;
+  if (typeof value === "number") return `${place}: ${value ? `${value} ${String(key ?? "counter")} here` : `the ${String(key ?? "counter")} is used up`}.`;
   if (!Array.isArray(value)) return null;
   return value.length ? `${place}: markers still here: ${value.join(", ")}.` : `${place}: the last marker is taken.`;
 }
@@ -265,7 +310,7 @@ const CHOICE_TITLE: Record<string, string> = {
   "card-movement": "Choose a card", "cycle-discard-draw": "Discard to draw?", "deck-look": "Choose from the revealed cards",
   "discard-or-destroy": "Discard or destroy", "equipment-toggle": "Choose Equipment", "hit-choice": "Choose the hit effect",
   "incoming-attack-choice": "Answer the incoming Attack", "zone-choice": "Choose a zone", structured: "Resolve the printed effect",
-  "sp-declare-use": "Use an item as you attack?", "combo-window": "Use a Combo?",
+  "sp-declare-use": "Use an item as you attack?", "combo-window": "Use a Combo?", "sp-costed-purchase": "Pay for the purchase",
 };
 
 /** The option prefixes of a window's answers that are not a hand card, with the kicker each is shown under. */

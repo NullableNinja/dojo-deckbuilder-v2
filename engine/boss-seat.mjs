@@ -361,9 +361,12 @@ export function withBossSeat(Base, printing) {
       return played;
     }
 
-    buy(player, card) {
-      const paid = this.purchaseCost(player, card); // the Focus this purchase costs, after discounts
-      const bought = super.buy(player, card);
+    // A ruleset whose purchase may ask how it is paid first (completePurchase) reports the purchase once it completes.
+    buy(player, card) { return typeof super.completePurchase === "function" ? super.buy(player, card) : this.reportPurchase(player, card, () => super.buy(player, card)); }
+    completePurchase(player, card) { return this.reportPurchase(player, card, () => super.completePurchase(player, card)); }
+    reportPurchase(player, card, purchase) {
+      const paid = this.purchasePlan(player, card).price; // the Focus this purchase costs, after discounts
+      const bought = purchase();
       if (bought && !player.isBoss) printing.profileEvent(this, BOSS_EVENTS.marketPurchase, { player, card, paid });
       return bought;
     }

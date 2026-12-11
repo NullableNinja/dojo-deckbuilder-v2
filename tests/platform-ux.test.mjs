@@ -81,7 +81,7 @@ test("the shell writes the theme only when the player chooses one", () => {
 
 test("the mat asks before leaving, keeps by default, and the fight log is never opened by the mat itself", () => {
   const table = readFileSync(new URL("../app/quick-duel-table.tsx", import.meta.url), "utf8");
-  assert.match(table, /<LeaveMatSheet open=\{leaving\}/);
+  assert.match(table, /<LeaveMatSheet open=\{leaveOpen\}/);
   assert.doesNotMatch(table, /onClick=\{onExit\}>Leave the mat/, "Leave the mat goes through the sheet");
   const opens = [...table.matchAll(/setLogOpen\(true\)/g)].length;
   assert.equal(opens, 2, "only the menu's Fight log buttons open the log");

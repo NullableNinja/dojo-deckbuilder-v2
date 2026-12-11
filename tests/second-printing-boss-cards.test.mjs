@@ -40,7 +40,8 @@ function gameWith(ids, config = {}) {
   const profile = real ?? data.cards.find((card) => card.name === "Fixture Courier");
   const stagePlan = config.stagePlan ?? [LADDER.stages.find((entry) => stageFits(profile, entry)).id];
   const game = new SecondPrintingBossGame(data, { seed: 5, mode: "dojo-drama", ...config, stagePlan, bossProfiles: stagePlan.map(() => profile.catalogId) });
-  game.locationDeck = []; game.locationDiscard = []; game.currentLocation = null;
+  // No scene: the opening Location's On Reveal questions (each player in turn) are dropped with it.
+  game.locationDeck = []; game.locationDiscard = []; game.currentLocation = null; game.clearChoices();
   const [player] = game.humans();
   player.def = 0; game.boss.def = 0;
   return { game, data, boss: game.boss, player };
@@ -705,7 +706,8 @@ test("a Boss Rule aimed at the recorded attacker reaches the player who struck t
   const data = createSecondPrintingData(base, { ...fixture.pack, programs: { ...fixture.pack.programs, [courier]: rule } });
   assert.ok(data.byId.get(courier), "the rule is dealt");
   const game = new SecondPrintingBossGame(data, { seed: 5, mode: "dojo-drama", stagePlan: ["rival"], bossProfiles: [courier] });
-  game.locationDeck = []; game.locationDiscard = []; game.currentLocation = null;
+  // No scene: the opening Location's On Reveal questions (each player in turn) are dropped with it.
+  game.locationDeck = []; game.locationDiscard = []; game.currentLocation = null; game.clearChoices();
   const [player] = game.humans();
   player.def = 0; game.boss.def = 0;
   bossStrikes(game, plainBossAttack(game));

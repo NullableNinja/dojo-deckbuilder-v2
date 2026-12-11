@@ -120,8 +120,12 @@
       "opponent",
       "source",
       "chosenEquipment",
-      "allOpponents"
+      "allOpponents",
+      "recordedOriginalTarget"
     ],
+    "targetDefinitions": {
+      "recordedOriginalTarget": "The fighter a recorded Attack targeted when it was declared (an Attack card replayed from the play area: 'against the same fighter'). Only that same fighter: if it has been knocked out or replaced by a tag, there is no recorded original target and the effect cannot be used. Its zone is recordedOriginalZone, the zone that Attack was declared in."
+    },
     "conditions": "Use explicit simple {kind,status?,target?,amount?,operator?,value?}; recommended kinds hasStatus,previousHadStatus,attackZone,attackTag,attackHit,attackBlocked,hasEquipment,hasJunk,hasTempo,firstAttack,firstDefense,ownTurn,cardType,missingHP. Unsupported predicates must be named in runtimeNotes, never silently ignored.",
     "limits": "turn/round limits are player+catalog shared across copies unless explicitly specified; {sharedBy:\"player+keyword\",keyword} shares one limit across every card of that player carrying the keyword. A program is only a proposed implementation plan until real engine tests verify it matches all rules and costs."
   }

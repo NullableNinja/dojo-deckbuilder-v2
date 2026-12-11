@@ -15,13 +15,15 @@ type EventSpec = {
   shared?: true;
   /** Where the result screen leads instead of Rematch and Back to setup: the mode's own home (a hash route). */
   returnTo?: EventReturn;
+  /** The match needs its player (a puzzle, an exam, a lesson): no Auto battle (docs/auto-battle-plan.md §3.9). */
+  auto?: false;
 };
 /** `toRunAct`: the home is Story Mode's, whose board lives on the active run's act page, so lead there while a run is on. */
 export type EventReturn = { label: string; hash: string; toRunAct?: true };
 
 export const MATCH_EVENTS: Record<string, EventSpec> = {
   daily: { label: "Daily Bout", pays: true, shared: true },
-  orientation: { label: "Orientation Day", pays: true },
+  orientation: { label: "Orientation Day", pays: true, auto: false },
   incident: { label: "Weekly Incident", pays: true, shared: true },
   case: { label: "Case Files", pays: true, shared: true },
   /** A fighter's chapter, dealt by the Story Mode board (the stand-alone Campaigns are retired). */
@@ -31,14 +33,16 @@ export const MATCH_EVENTS: Record<string, EventSpec> = {
   "story-mode": { label: "Story Mode", pays: true, banter: "campaign", returnTo: { label: "Back to the board", hash: "#campaigns/story", toRunAct: true } },
   weekly: { label: "Quarterly Review", pays: true, shared: true },
   contract: { label: "Job Board", pays: true },
-  exam: { label: "The Fundamentals", pays: true },
+  exam: { label: "The Fundamentals", pays: true, auto: false },
   personnel: { label: "Personnel Files", pays: false },
-  kata: { label: "Kata Problems", pays: false, shared: true },
+  kata: { label: "Kata Problems", pays: false, shared: true, auto: false },
 };
 
 export const eventPays = (kind: string | undefined) => Boolean(kind && MATCH_EVENTS[kind]?.pays);
 /** Whether everyone plays this kind of match alike, so no assist house rule may join it. */
 export const eventIsShared = (kind: string | undefined) => Boolean(kind && MATCH_EVENTS[kind]?.shared);
+/** Whether a match of this kind may be handed to Auto. Every kind allows it unless it needs the player; so does an ordinary match. */
+export const eventAllowsAuto = (kind: string | undefined) => !kind || MATCH_EVENTS[kind]?.auto !== false;
 export const eventLabel = (kind: string | undefined) => (kind && MATCH_EVENTS[kind]?.label) || null;
 /** Where a finished match of this kind leads back to, if its mode has a home of its own (Story Mode's board). */
 export const eventReturn = (kind: string | undefined) => (kind && MATCH_EVENTS[kind]?.returnTo) || null;

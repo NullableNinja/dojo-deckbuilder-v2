@@ -1,0 +1,81 @@
+// The layered event deck (framework §4.2): the chapter's own pool, its act's and the global pool, mixed by the
+// chapter's weights; rarity weights that step up each lap, with a pity rule for one uncommon-or-better a lap; no
+// repeats within a chapter, and no act or global event repeated within an arc; chains (`next`) scheduled for later.
+import { conditionMet } from "./conditions.mjs";
+import { nextRng, pickWeighted } from "./streams.mjs";
+import { runFacts } from "./run-state.mjs";
+
+export const RARITIES = Object.freeze(["common", "uncommon", "rare", "legendary"]);
+export const DELIVERIES = Object.freeze(["night_book", "memo", "sticky_note", "overheard", "cast", "minutes", "bulletin", "narrator_caption"]);
+export const EVENT_KINDS = Object.freeze(["choice", "gamble", "trade", "rest", "shop", "cameo", "challenge", "curse", "cleanse", "board", "bout", "multi"]);
+
+/** The event a quiet space deals when every pool is spent (never a soft-lock). */
+export const QUIET_EVENT = Object.freeze({ id: "quiet-corridor", title: "A Quiet Corridor", delivery: "night_book", text: [{ delivery: "night_book", text: "Nothing happened here. Noted." }], options: [{ label: "Walk on", effects: [{ kind: "xp", amount: 2 }] }] });
+
+const chapterOf = (env, state) => env.pkg.chapters.get(state.chapterId);
+
+/** The pools a chapter draws from, with their mix weights. */
+function poolsFor(env, state) {
+  const chapter = chapterOf(env, state);
+  const mix = { ...env.pkg.rules.mix, ...chapter.events?.mix };
+  const act = chapter.events?.act ?? env.pkg.arcs.get(state.arcId)?.act;
+  return [{ pool: `chapter:${chapter.id}`, weight: mix.chapter }, { pool: `act:${act}`, weight: mix.act }, { pool: "global", weight: mix.global }];
+}
+
+/** Whether an event may be dealt now. */
+function drawable(env, state, event, facts) {
+  if (event.chainOnly || state.eventsSeen.includes(event.id)) return false;
+  if (!event.pool.startsWith("chapter:") && state.arcDrawn.includes(event.id)) return false;
+  if (event.replayOnly && !state.replay) return false;
+  return conditionMet(event.requires, facts);
+}
+
+/** A scheduled chain event that is due now and whose condition holds, removed from the schedule. */
+function dueChain(env, state, facts) {
+  for (const [index, entry] of state.scheduled.entries()) {
+    if (entry.dueRoll > state.rolls || entry.dueLap > state.lapsDone) continue;
+    state.scheduled.splice(index, 1);
+    if (!state.eventsSeen.includes(entry.event) && conditionMet(entry.if, facts)) return env.pkg.events.get(entry.event);
+    return dueChain(env, state, facts);
+  }
+  return null;
+}
+
+function rarityWeight(env, state, event) {
+  const table = env.pkg.rules.rarityWeights;
+  return table[Math.min(state.lapsDone, table.length - 1)][event.rarity ?? "common"] ?? 1;
+}
+
+/** Draws the next event: a due chain first, then a pool by the mix, then an event by rarity (pity applied). */
+export function pickEvent(env, state) {
+  const facts = runFacts(env, state);
+  const chained = dueChain(env, state, facts);
+  if (chained) return chained;
+  const rng = nextRng(state, "events");
+  const pools = poolsFor(env, state).map((entry) => ({ ...entry, events: (env.pkg.pools.get(entry.pool) ?? []).map((id) => env.pkg.events.get(id)).filter((event) => drawable(env, state, event, facts)) })).filter((entry) => entry.events.length && entry.weight > 0);
+  if (!pools.length) return QUIET_EVENT;
+  const { events } = pickWeighted(rng, pools, (entry) => entry.weight);
+  const pityDue = state.lapEvents.drawn >= env.pkg.rules.pityAfter && !state.lapEvents.rareSeen;
+  const rarer = events.filter((event) => (event.rarity ?? "common") !== "common");
+  return pickWeighted(rng, pityDue && rarer.length ? rarer : events, (event) => rarityWeight(env, state, event));
+}
+
+/** The decision an event deals: its visible options (an option whose `requires` fails is not shown). */
+export function eventChoice(env, state, event) {
+  const facts = runFacts(env, state);
+  const options = event.options.map((option, index) => ({ ...option, index })).filter((option) => conditionMet(option.requires, facts));
+  return { kind: "choice", source: "event", event: event.id, title: event.title, delivery: event.delivery, text: event.text, rarity: event.rarity ?? "common", options };
+}
+
+/** Deals an event onto the queue's next decision and records it as drawn (chapter and arc). */
+export function drawEvent(env, state, log) {
+  const event = pickEvent(env, state);
+  if (event.id !== QUIET_EVENT.id) {
+    state.eventsSeen.push(event.id);
+    if (!event.pool.startsWith("chapter:")) state.arcDrawn.push(event.id);
+    state.lapEvents.drawn += 1;
+    if ((event.rarity ?? "common") !== "common") state.lapEvents.rareSeen = true;
+  }
+  log.push({ kind: "event", event: event.id, rarity: event.rarity ?? "common" });
+  return eventChoice(env, state, event);
+}

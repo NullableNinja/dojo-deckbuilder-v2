@@ -1,0 +1,337 @@
+[
+  {
+    "id": "act-i-inc-help-itemized",
+    "title": "Help, Itemized",
+    "rarity": "uncommon",
+    "kind": "choice",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "canonEvent": "EVT-17",
+    "delivery": "night_book",
+    "text": [
+      {
+        "delivery": "night_book",
+        "text": "Entry. The Recruit helped a student up off the mat."
+      },
+      {
+        "delivery": "night_book",
+        "text": "An invoice reached my desk before the student was standing: 'Assistance, instructional, per WX-19 section 4.'"
+      }
+    ],
+    "options": [
+      {
+        "label": "File a Demonstration Notice",
+        "effects": [
+          {
+            "kind": "bout.now",
+            "bout": "carbon"
+          }
+        ]
+      },
+      {
+        "label": "Help the next one up anyway",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": -2
+          },
+          {
+            "kind": "xp",
+            "amount": 2
+          },
+          {
+            "kind": "flag.set",
+            "flag": "arc.witness-gratitude"
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ],
+    "requires": {
+      "chapterWon": "parry-2"
+    }
+  },
+  {
+    "id": "act-i-inc-second-witness",
+    "title": "The Second Witness",
+    "rarity": "uncommon",
+    "kind": "choice",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "canonEvent": "EVT-05",
+    "delivery": "night_book",
+    "text": [
+      {
+        "delivery": "night_book",
+        "text": "Entry. A student filed a Demonstration Notice at my desk to contest a fee. The bout needs two witnesses."
+      },
+      {
+        "delivery": "night_book",
+        "text": "She has one, and she is looking at the Recruit."
+      }
+    ],
+    "options": [
+      {
+        "label": "Stand as her second witness",
+        "effects": [
+          {
+            "kind": "maxHp",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "You are due on the mat",
+        "effects": [
+          {
+            "kind": "move",
+            "steps": 1
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ],
+    "requires": {
+      "chapterWon": "parry-2"
+    }
+  },
+  {
+    "id": "act-i-inc-benefit-in-kind",
+    "title": "A Benefit in Kind",
+    "rarity": "uncommon",
+    "kind": "choice",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "canonEvent": "EVT-13",
+    "delivery": "night_book",
+    "text": [
+      {
+        "delivery": "night_book",
+        "text": "Entry. Mrs. Parry left a tub of leftovers on the front desk for whoever trains late. The terminal has listed it as a benefit in kind. Mrs."
+      },
+      {
+        "delivery": "night_book",
+        "text": "Parry has covered the terminal with a tea towel."
+      }
+    ],
+    "options": [
+      {
+        "label": "Eat it now",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": 5
+          }
+        ]
+      },
+      {
+        "label": "Keep the tub for later",
+        "effects": [
+          {
+            "kind": "deskItem.add",
+            "id": "desk-leftovers-tub"
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ],
+    "requires": {
+      "chapterWon": "parry-2"
+    }
+  },
+  {
+    "id": "act-i-enc-rescue-invoice",
+    "title": "Rescue Invoice",
+    "rarity": "common",
+    "kind": "bout",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "canonEvent": "EVT-17",
+    "delivery": "night_book",
+    "text": [
+      {
+        "delivery": "night_book",
+        "text": "A Carbon arrives to bill you for being helped up last chapter."
+      }
+    ],
+    "options": [
+      {
+        "label": "Contest the invoice",
+        "effects": [
+          {
+            "kind": "bout.now",
+            "bout": "carbon"
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ],
+    "requires": {
+      "chapterWon": "parry-1"
+    }
+  },
+  {
+    "id": "act-i-enc-twelve-minute-renewal",
+    "title": "Twelve-Minute Renewal",
+    "rarity": "common",
+    "kind": "bout",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "canonEvent": "EVT-13",
+    "delivery": "night_book",
+    "text": [
+      {
+        "delivery": "night_book",
+        "text": "A coupon renews in your pocket; a Carbon of Carl collects."
+      }
+    ],
+    "options": [
+      {
+        "label": "Contest the invoice",
+        "effects": [
+          {
+            "kind": "bout.now",
+            "bout": "carbon"
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "act-i-enc-free-lunch",
+    "title": "Free Lunch",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "canonEvent": "EVT-17",
+    "delivery": "night_book",
+    "text": [
+      {
+        "delivery": "night_book",
+        "text": "Bento's queue. Bento says a meal is not a purchase."
+      }
+    ],
+    "options": [
+      {
+        "label": "Take the meal",
+        "effects": [
+          {
+            "kind": "hp",
+            "amount": 6
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "act-i-enc-bell-rings-early",
+    "title": "The Bell Rings Early",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "canonEvent": "EVT-09",
+    "delivery": "night_book",
+    "text": [
+      {
+        "delivery": "night_book",
+        "text": "Lee's bell rings before you land."
+      },
+      {
+        "delivery": "night_book",
+        "text": "Somebody check the time on that."
+      }
+    ],
+    "options": [
+      {
+        "label": "Go now",
+        "effects": [
+          {
+            "kind": "move",
+            "steps": 1
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  },
+  {
+    "id": "act-i-enc-not-store-bought",
+    "title": "Not Store-Bought",
+    "rarity": "common",
+    "kind": "choice",
+    "tags": [
+      "act",
+      "invoices"
+    ],
+    "canonEvent": "EVT-08",
+    "delivery": "narrator_caption",
+    "text": [
+      {
+        "delivery": "narrator_caption",
+        "text": "A circuit judge's old scorecard blows past."
+      },
+      {
+        "delivery": "night_book",
+        "text": "\"Tastes store-bought.\""
+      }
+    ],
+    "options": [
+      {
+        "label": "Take a note",
+        "effects": [
+          {
+            "kind": "xp",
+            "amount": 2
+          },
+          {
+            "kind": "board.reveal",
+            "ahead": 6
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "walkAway": true
+      }
+    ]
+  }
+]
