@@ -58,9 +58,10 @@ import { saveStorage, visitStorage } from "./save-store.ts";
 import { restoredOnStart } from "./save-startup.ts";
 import { findLegacySave } from "./save-rescue.ts";
 import { readSavedMatch } from "./saved-match.ts";
+import { AUTO_FINISHED_EVENT, LIVE_BOUT_EVENT } from "./auto-finished.ts";
 import { startCloud } from "./cloud-runtime.ts";
 import { promptInstall, useInstallOffer } from "./install-app.ts";
-import { AutoFinishedLane } from "./auto-finished-card";
+import { LiveBoutMount } from "./live-bout-mount";
 
 // The game client is the largest chunk; load it only when someone opens the mat.
 const PlaytestView = lazyWithRetry(() => import("./playtest"));
@@ -422,13 +423,30 @@ function heroCopy(hero: HomeHero, goTo: (view: ViewId) => void): HeroCopy {
   };
 }
 
+/**
+ * Bumps when a bout moves into the live pop-up or a bout handed to Auto is filed. The mat saves its duel as it leaves and
+ * the pop-up marks it as its own a moment later, so Home re-reads the saved match then rather than offer to resume a
+ * bout that is playing in the pop-up (docs/auto-battle-reel-plan.md §3.6).
+ */
+function useLiveBoutChanges() {
+  const [changes, setChanges] = useState(0);
+  useEffect(() => {
+    const bump = () => setChanges((count) => count + 1);
+    window.addEventListener(LIVE_BOUT_EVENT, bump);
+    window.addEventListener(AUTO_FINISHED_EVENT, bump);
+    return () => { window.removeEventListener(LIVE_BOUT_EVENT, bump); window.removeEventListener(AUTO_FINISHED_EVENT, bump); };
+  }, []);
+  return changes;
+}
+
 function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void; displayName: string; avatar: AvatarKey }) {
   const careerSummary = useCareerSummary();
   const access = useModeAccess();
   const personnel = usePersonnel();
   const compact = useMediaQuery("(max-width: 860px)");
   const [oriented, setOriented] = useState(() => orientationStatus().completed);
-  const hero = useMemo(() => HOME_ROSTER.length ? homeHero(storyModeStatus(), personnel.fighters, HOME_ROSTER, readSavedMatch()) : null, [personnel]);
+  const liveBoutChanges = useLiveBoutChanges();
+  const hero = useMemo(() => HOME_ROSTER.length ? homeHero(storyModeStatus(), personnel.fighters, HOME_ROSTER, readSavedMatch()) : null, [personnel, liveBoutChanges]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!hero) return null;
   const copy = heroCopy(hero, goTo);
   const fighter = HOME_FIGHTER_BY_ID.get(hero.faceOff.fighterId)!;
@@ -1043,8 +1061,9 @@ export default function CompanionApp() {
         <button type="button" className={`index-button${menuOpen ? " is-open" : ""}`} onClick={toggleMenu} aria-controls="mobile-menu" aria-expanded={menuOpen} aria-haspopup="dialog"><span className="index-button-drawer" aria-hidden="true"><i /><i /><i /></span><b>{menuOpen ? "Close" : "Index"}</b></button>
       </div>
     </div><div className="reading-progress" role="progressbar" aria-label={`${VIEW_LABELS[view]} reading progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(scrollProgress * 100)}><span style={{ width: `${scrollProgress * 100}%` }} /><b>{VIEW_LABELS[view]}</b></div>{(route.page === "playtest") && <button type="button" className="gameplay-menu-tab" onClick={toggleMenu} aria-controls="mobile-menu" aria-expanded={menuOpen} aria-haspopup="dialog"><span aria-hidden="true">☰</span> Menu <span aria-hidden="true">▾</span></button>}</header>
-    {/* A bout Auto finished while you were away waits here, on whatever page you are on (docs/auto-battle-plan.md §3.7). */}
-    <AutoFinishedLane finishHere={route.page !== "playtest"} />
+    {/* A bout handed to Auto plays on here, above whatever page you are on, and its result waits here
+        (docs/auto-battle-reel-plan.md §3.1). Right after the header, so it comes early in the tab order. */}
+    <LiveBoutMount onPlay={route.page === "playtest"} />
     {menuOpen && <><button className="menu-scrim" onClick={() => closeMenu()} aria-label="Close the Dojo Index" tabIndex={-1} /><aside className="dojo-index" id="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="dojo-index-title">
       <div className="dojo-index-inner shell">
         <div className="dojo-index-heading"><div><span className="eyebrow">Dojo Index · drawer 01</span><h2 id="dojo-index-title">Where to, Agent?</h2></div><button className="mobile-menu-close" onClick={() => closeMenu()} aria-label="Close the Dojo Index">×</button></div>
