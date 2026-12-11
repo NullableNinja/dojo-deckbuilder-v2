@@ -44,6 +44,9 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "paper-fu-cosmetics-v1", "paper-fu-card-picks-v1", "dojo-binder-v1", "paper-fu-forge-v3", "paper-fu-forge-v1",
     "paper-fu-forge-field-v1", "paper-fu-forge-workshop-v1", "paper-fu-rules-certified-v1", "ddb-saved-teams",
   ]),
+  // Guided tours (docs/spotlight-tutorial-plan.md §3.4): where each spotlight tour stands (in progress at a step,
+  // declined, skipped or completed).
+  ...local("progress", ["paper-fu-tours-v1"]),
   ...local("progress", ["paper-fu-postcards-v1", "paper-fu-replays-v1"], { heavy: true }),
   ...local("setting", [
     "paper-fu-theme", "paper-fu-user-profile-v1", "paper-fu-sound-v1", "paper-fu-edition-v1", "ddb-experiments",

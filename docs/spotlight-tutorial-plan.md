@@ -1,6 +1,7 @@
 # Spotlight tours and the first-match tutorial
 
-Status: plan, not built. Branch `spotlight-tutorial`. Owner request (Dec 11):
+Status: built on branch `spotlight-tutorial` (Dec 11). Part 9 lists where the build differs from the first draft of this
+plan and why. Owner request (Dec 11):
 
 > "can we have a first match tutorial thingie? Like where it blurs out everything and focuses the screen on what you
 > need to tap or click and you advance step by step through an action explaining the gameplay?"
@@ -40,14 +41,14 @@ still standing).
 | # | Lights up | What Coach Karen says (draft) | Moves on when |
 |---|---|---|---|
 | 1 | Both fighter bars | "That's you on the left: 25 HP. The Dummy has 8. Knock it to 0 and you win." | Next |
-| 2 | The main dock button | "Every turn starts here. Press **Start your turn**." | They press it (Initiate → Yell) |
+| 2 | The main dock button | "Every turn starts with Initiate. Nothing to set up yet: press **Proceed to Yell**." | They press it (Initiate → Yell) |
 | 3 | Basic Shin Kick in the hand | "This is your hand. Tap **Basic Shin Kick** once. It stands up so you can read it." | The card stands up |
 | 4 | The standing card | "Tap it again to throw it. The tag shows the damage before you commit." | The Attack lands |
 | 5 | The clash result | "Card 2 + your ATK 2 − the Dummy's DEF 1 = **3 damage**. 8 → 5." (real numbers from the match) | Next |
 | 6 | Wild Swing | "Attacks strike High, Mid or Low. Wild Swing can go anywhere: throw it and pick a zone." | The Attack lands |
 | 7 | Low Guard | "Spare Defense? **Practice** it: it turns into Focus, the money you spend in the Market." | Practice is done |
 | 8 | The dock button | "Done fighting this turn. Press **Ascend** to go shopping." | Ascend opens |
-| 9 | Double Punch in the Market | "You have 5 Focus. Buy **Double Punch**. Bought cards join your deck and come back later." | The purchase is made |
+| 9 | Certified Palm Stamp in the Market | "You have 4 Focus. Buy **Certified Palm Stamp**. Bought cards join your discard pile and come back when your deck reshuffles." | The purchase is made |
 | 10 | Belt and XP meter | "Every Attack and Defense earns XP. Fill the meter and you earn your next Belt here in Ascend." | Next |
 | 11 | Finish turn | "Press **Finish turn**. You draw a fresh hand of seven for the next fight." | The turn ends |
 | 12 | The incoming Attack and the answers | "The Dummy swings **High**. Block with **High Guard** (0 damage) or **Take the hit** (−2 HP). Either is fine." | They block or take the hit |
@@ -91,7 +92,7 @@ Step 9, buying in the Market. The Ascend sheet is open; the note sits inside the
 ││░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░││
 ││ ┌────────────────────────────────┐ ││
 ││ │ [Karen] Buy a card              │ ││
-││ │ You have 5 Focus. Buy Double    │ ││
+││ │ You have 4 Focus. Buy Certified │ ││
 ││ │ Punch. Bought cards join your   │ ││
 ││ │ deck and come back later.       │ ││
 ││ │ ● ● ● ● ● ● ● ● ◉ ○ ○ ○ ○  9/13  │ ││
@@ -153,7 +154,8 @@ costs. This is the step that answers the UX review's "Take the hit is unclear".
    showed that a starter Attack does **0 damage**: Basic Shin Kick is 2 + ATK 2 = 4 against DEF 4. A first match where
    your first hit is "Blocked" teaches the wrong lesson. The tutorial uses an Orientation-model Dummy built the same way
    as The Fundamentals' exam fighters (an exam-only fighter card from data, no powers): **8 HP, ATK 4, DEF 1, Speed 1**.
-   With these numbers the dry run gave: Shin Kick 3 damage, Wild Swing 2, 5 Focus in the first Ascend (enough for Double
+   With these numbers the dry run gave: Shin Kick 3 damage, Wild Swing 2, 4 Focus in the first Ascend (see Part 9 for the
+   Market pick; the first draft said 5 Focus and Double
    Punch), and a Dummy Jab that costs 2 HP if you take the hit and 0 if you block with High Guard. The numbers live in
    the tour's data file and a test locks them.
 3. **Escape pauses, Skip ends.** Escape (and a "Pause" link) gives the mat back and leaves a "Resume tour" chip. Skip
@@ -355,7 +357,7 @@ outcome. The "script" is the stacked deck plus a deterministic bot, and a test p
 `tests/first-match-tour.test.mjs` plays the tour through `EngineSession` with no browser:
 
 - **Golden line:** follow every do step's target in order; assert each step's `waitFor`/`advance` condition becomes
-  true, the damage numbers the copy promises (3, 2, 5 Focus, −2 or 0), and a win by step 13 or 14.
+  true, the damage numbers the copy promises (3, 2, 4 Focus, −2 or 0), and a win by step 13 or 14.
 - **Off-script lines:** take the hit instead of blocking; decline the Reversal; pick each zone for Wild Swing; Skip at
   every step and let a baseline policy finish. Each must end the match and never leave a step waiting on a state that
   cannot come.
@@ -419,3 +421,72 @@ fact provider knows nothing about the overlay.
   memory; the solid scrim still works.
 - **Second Printing.** Card targets are catalog IDs in one printing. A Second Printing first match is a second tour
   file, not a code change.
+
+---
+
+## Part 9. As built (Dec 11)
+
+What shipped on the branch, and where it differs from the draft above.
+
+### Files
+
+| Part | Files |
+|---|---|
+| Tour data | `content/tours/first-match.json` (14 steps and the `match` block), `content/tours/tour.schema.json` |
+| Engine (pure) | `app/tour/tour-script.ts` (check a tour file, conditions, `{fact}` copy, which step applies, catching up, progress), `app/tour/tour-runner.ts` (one run: Next, Pause, Resume, Skip, Finish, saves), `app/tour/tour-progress.ts` (the `paper-fu-tours-v1` record), `app/tour/tours.ts` (the registry), `app/tour/spotlight-geometry.ts` (cut-outs, note placement) |
+| Mat | `app/tour/mat-tour-facts.ts` (the mat's facts), `app/tour/first-match.ts` (the match block, the Orientation Dummy), `data-tour` hooks in `app/phone-mat.tsx`, `app/quick-duel-table.tsx` and `app/mat-parts.tsx` |
+| Overlay | `app/tour/spotlight-overlay.tsx`, `app/tour/page-inert.ts` (inert around the lit controls, `aria-describedby`, the open modal), `app/tour/use-tour.ts`, `app/tour/spotlight.css`, `--pf-tour-*` tokens in `app/globals.css` (both themes) |
+| Offers | `app/tour/guided-tours.tsx` (Settings → Play → Guided tours, and the Play page's one-time "First match?" sheet), `app/tour/tour-starters.ts` |
+| Orientation Day | `app/orientation.ts` reads the match block; `app/orientation-launch.ts` starts the tour with every launch; the floating Officer notes are gone and `app/orientation-diploma.tsx` keeps the Certificate; `app/plain-fighter.ts` builds the Orientation Dummy and The Fundamentals' examiners alike |
+| Tests | `tests/tour-script.test.mjs`, `tests/first-match-tour.test.mjs`, `tests/orientation.test.mjs` (rewritten) |
+
+### Differences from the draft
+
+1. **The first purchase is Certified Palm Stamp (4 Focus), not Double Punch (5).** The real line earns 1 Focus for the
+   Shin Kick, 2 for Wild Swing and 1 for Practice: 4 Focus. Reaching 5 would need a fourth lesson (cashing in Junk) or a
+   gift of Focus in the position; a plain 4-cost Attack keeps the round honest and short. Locked by
+   `match.expect.firstAscendFocus`.
+2. **The Dummy cannot block at all.** Instead of stacking the Dummy's draws, the position removes its four Defense cards
+   (`remove`). With ATK 4, DEF 1 and no Defenses every Attack lands for its full preview, so "finish it" can never stall,
+   whatever the player throws. The player's second hand is stacked as planned (High Guard and Basic Shin Kick on top).
+3. **Hooks.** The dock's buttons carry `data-tour="dock-<button id>"` (`dock-to-yell`, `dock-to-ascend`, `dock-use`,
+   `dock-decline`, `dock-finish`, ...), the Ascend steps `desk-tab-<step>`, and a dialog choice `choice-<kind>` (the
+   zone choice is `choice-attack-zone`). Cards carry `data-tour-card` (catalog id) and `data-tour-kind` (attack, defense,
+   ...), so a step can light "any Attack in hand". The desktop hand's selected card is both `hand-card` and
+   `standing-card`. A test reads the mat's source and fails when a hook the tour uses is gone.
+4. **Conditions gained `has`** (a list fact holds a value: "Wild Swing is still in hand") and `atMost`. Targets gained
+   `look: true`: lit to read, not to press (the fighter bars, the clash result, the incoming strike, the Belt tab).
+5. **Overlapping cut-outs merge**, because with an even-odd fill two holes over the same spot fill each other in. While a
+   modal dialog is open (the phone's Ascend desk) only targets inside it are lit, and the overlay lives inside it.
+6. **Placement** looks for the roomiest free band above, between or below the lit controls, so step 12 (the incoming
+   strike at the top, the answers at the bottom) puts the note over the arena between them, as in the wireframe.
+7. **Progress** reads "Step n of 12" until an optional branch (13, 14) is reached, then counts it: a player who blocks
+   sees 13 of 13, one who takes the hit sees 13 of 13 with "Finish it" as the last.
+8. **Every Orientation Day launch is guided.** Home's band, Quick Start and "Show me again" all start the tour from step 1;
+   a rematch from the result screen plays without it. Skipping files Orientation Day like "I know the drill".
+9. **Look-only targets are found as the player sees them.** `inert` also takes an element out of hit testing, so a
+   control lit only to read (the fighter bars, the incoming strike, the clash result) vanished from the spotlight once
+   the page around it went inert. `withoutTourInert` (app/tour/page-inert.ts) lifts only what the tour made inert, for
+   the length of one synchronous hit test, and only for a target inside that part of the page.
+10. **The rings follow moving controls.** Besides the resize, scroll, mutation and transition events, a 250 ms heartbeat
+   re-measures, because a fanned card can settle (its `:has()` lift) without any event the page reports. An unchanged
+   measurement renders nothing.
+
+### Browser checks (Dec 11)
+
+Built with `npx vite build`, served with `vite preview`, driven by Playwright through every step to the Certificate:
+390 × 844 (light; dark with reduced motion and keyboard only), 360 × 780 light, 430 × 932 dark, 820 × 1180 tablet (light;
+dark with reduced motion) and 1440 × 900 desktop (light; dark keyboard only). On every step: the lit controls carry a
+ring, the note never covers a lit control and stays inside the viewport, the tour's buttons are at least 44px, focus is
+on the lit control (do steps) or the note's heading (explain steps), the rest of the page is inert, and the save ends
+`completed`. Also checked in both themes: Escape pauses (the page is live, nothing inert, focus back on the dock),
+playing on and resuming catches up, a reload mid-tour resumes at the saved step, Skip files `skipped` and Orientation Day
+and leaves no Auto button, Settings → Play → Guided tours shows the status and "Show me again" restarts at step 1, and
+the Play page's one-time offer appears once and is remembered after "Play normally".
+
+**For the platform team (not changed here):** the production service worker reloads the page on its first
+`controllerchange` (src/main.tsx). A brand-new player who presses Start Orientation Day within the first second or so
+loses the launch: the reload lands on the Play setup because the launch was already taken and the duel not yet saved.
+The browser checks above ran with service workers blocked for that reason. Any first-visit launch is affected, not only
+the tutorial.
+

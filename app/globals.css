@@ -74,6 +74,9 @@
     /* Auto battle (docs/auto-battle-plan.md §3.10): the ink-blue paper tape that says Auto has your seat, a shade lighter
        than the ink panel it lies on so it reads as tape; the hand Auto holds, dimmed; the card Auto is about to play. */
     --pf-auto-tape: #2f5b86; --pf-auto-tape-ink: #fffaf0; --pf-auto-tape-edge: var(--pf-brass-on-ink);
+    /* Spotlight tours (docs/spotlight-tutorial-plan.md §4.1): the dimmed page around the lit control, the brass ring
+       around it and the paper shadow under the ring. The scrim is ink-blue by day and near-black after hours. */
+    --pf-tour-scrim: rgba(9, 27, 46, .56); --pf-tour-ring: var(--pf-brass); --pf-tour-ring-shadow: var(--pf-stage-edge); --pf-tour-blur: 3px;
     --pf-auto-hand-filter: saturate(.35) brightness(.88);
     --pf-auto-hand-opacity: .74;
     --pf-auto-pick: var(--pf-brass);
@@ -137,6 +140,7 @@
     --pf-brass-on-ink: #ecd59c; --pf-brass-text: #e8bd62; --pf-focus: var(--pf-brass); --pf-on-blue: #16181b; --pf-scrim: rgba(8, 9, 11, .8);
     --pf-ink-panel: #2d3239;
     --pf-auto-tape: #3b5674; --pf-auto-tape-ink: #f3f1ec; --pf-auto-tape-edge: var(--pf-brass-on-ink);
+    --pf-tour-scrim: rgba(6, 7, 9, .68); --pf-tour-ring: var(--pf-brass); --pf-tour-ring-shadow: rgba(0, 0, 0, .7);
     --pf-auto-hand-filter: saturate(.4) brightness(.66);
     --pf-auto-hand-opacity: .8;
     --pf-auto-pick: var(--pf-brass);

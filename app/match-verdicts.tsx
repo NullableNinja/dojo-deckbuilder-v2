@@ -12,7 +12,7 @@ import type { FiledMatch } from "./match-filing";
 import type { CaseFiling, ContractFiling, LadderFiling } from "./match-kind-filers";
 import { FieldTestVerdict } from "./field-test-verdict";
 import { JobVerdict } from "./job-verdict";
-import { OrientationDiploma } from "./orientation-coach";
+import { OrientationDiploma } from "./orientation-diploma";
 import { QuarterlyVerdict } from "./quarterly-review-panel";
 import { StoryVerdict } from "./story-runner";
 

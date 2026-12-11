@@ -211,6 +211,8 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-slot.is-unplayable { filter: saturate(.35) brightness(.84); }
 :root[data-theme="dark"] .phone-mat .pm-slot.is-unplayable { filter: saturate(.35) brightness(.62); }
 .phone-mat.has-stand .pm-slot { opacity: .62; transform: translateX(calc(-50% + var(--x) * 1.08)) translateY(calc(var(--drop) + 18px)) rotate(var(--r)); }
+/* A spotlight tour lights a card in the fan (app/tour): it comes in front of its neighbours so all of it is in reach. */
+.phone-mat .pm-slot:has([data-tour-lit]) { z-index: 60 !important; }
 .phone-mat.has-stand .pm-slot.is-selected { opacity: 0; }
 .phone-mat .pm-card { position: relative; display: block; width: 100%; padding: 0; background: var(--pf-surface-raised); border: 2px solid var(--pf-surface-raised); border-radius: 7px; box-shadow: 0 0 0 1px var(--pf-line-strong), 3px 4px 0 rgba(20, 25, 28, .24); cursor: pointer; }
 .phone-mat .pm-card img, .phone-mat .pm-card .native-card-art { display: block; width: 100%; aspect-ratio: 5 / 7; object-fit: cover; border-radius: 5px; pointer-events: none; }
