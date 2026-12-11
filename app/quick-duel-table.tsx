@@ -4,7 +4,7 @@
 import { PagerSteps, usePager } from "./page-tabs";
 import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
-import { eventReturn, eventReturnHash, type EventReturn } from "./match-events";
+import { eventQuickReturn, eventReturn, eventReturnHash, type EventReturn } from "./match-events";
 import { storyModeStatus } from "./story-mode-status";
 import { artistUrl, facingProps, fighterIllustrationUrl, hasLocationBackdrop, locationBackdropUrl, locationTheme, presentationSlug } from "./card-art";
 import { cardMotionDisabled } from "./card-motion";
@@ -42,6 +42,8 @@ import { SenseiReviewPanel } from "./sensei-review-ui";
 import { commentaryEnabled } from "./local-toggle";
 import { OrientationCoach, useOrientation } from "./orientation-coach";
 import { EventVerdict } from "./match-verdicts";
+import { ENGINE_DUEL_STORAGE_KEY } from "./launch-queue";
+import { EventContextStrip } from "./event-context-strip";
 import { finishedBoutOf, noteFinishedBout } from "./finished-bouts";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
 import { BossTelegraphStrip } from "./boss-telegraph";
@@ -92,7 +94,7 @@ type TableProps = {
   autoChoice?: (game: EngineGame, pending: EnginePending) => string | null;
 };
 
-export const ENGINE_DUEL_STORAGE_KEY = "dojo-deckbuilder-v2:ddb-engine-duel";
+export { ENGINE_DUEL_STORAGE_KEY };
 /** A launch can fix the seed, table and difficulty (the Daily Bout, puzzles, Case Files); otherwise the player's settings apply. */
 export type QuickDuelStart = { mode?: SessionMode; fighterId: string; opponentId: string; team?: string[]; opponentTeam?: string[]; seed?: number; table?: TableOptions; difficulty?: string; event?: SessionSetup["event"]; restore?: SavedSession; viewSeat?: number; friends?: FriendMeta; bossProfiles?: string[]; bossStages?: SessionSetup["bossStages"]; encounters?: SessionSetup["encounters"]; position?: SessionSetup["position"]; opponents?: string[]; characterCards?: SessionSetup["characterCards"] } | "resume";
 export type QuickDuelMatProps = Omit<TableProps, "session" | "sessionKey" | "onSave"> & { start: QuickDuelStart; startKey: number; rulesVersion: string; table: TableOptions; difficulty: string };
@@ -116,16 +118,19 @@ export default function QuickDuelMat({ start, startKey, rulesVersion, table, dif
     const rosters = mode === "tag-team" ? [start.team!, start.opponentTeam!] : mode === "dojo-drama" ? [start.team!] : undefined;
     return new EngineSession({ mode, seed: start.seed ?? newSeed(), fighters: rosters ? rosters.map((roster) => roster[0]) : mode === "standard-clash" && start.opponents?.length ? [start.fighterId, ...start.opponents] : [start.fighterId, start.opponentId], ...(rosters ? { rosters } : {}), humanSeats: [0], rulesVersion, table: start.table ?? table, difficulty: start.difficulty ?? difficulty, ...(start.event ? { event: start.event } : {}), ...(start.bossProfiles ? { bossProfiles: start.bossProfiles } : {}), ...(start.bossStages ? { bossStages: start.bossStages } : {}), ...(start.encounters ? { encounters: start.encounters } : {}), ...(start.position ? { position: start.position } : {}), ...(start.characterCards ? { characterCards: start.characterCards } : {}) });
   });
-  useEffect(() => {
-    if (!session) { clearSaved(); onExit(); }
-  }, [session]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!session) return null;
   const save = (current: EngineSession) => {
     try {
       if (current.over) window.localStorage.removeItem(ENGINE_DUEL_STORAGE_KEY);
       else window.localStorage.setItem(ENGINE_DUEL_STORAGE_KEY, JSON.stringify(current.save()));
     } catch { /* storage full or blocked: the duel continues unsaved */ }
   };
+  useEffect(() => {
+    if (!session) { clearSaved(); onExit(); return; }
+    // A new duel is saved before its first move, so a reload during the face-off resumes it (a launched special
+    // match, such as a Story Mode bout, would otherwise be lost: its launch request is taken on arrival).
+    if (start !== "resume") save(session);
+  }, [session]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!session) return null;
   return <QuickDuelTable {...props} session={session} sessionKey={startKey} onSave={save} onExit={() => { clearSaved(); onExit(); }} />;
 }
 
@@ -139,7 +144,10 @@ const IMPACT_WORDS = [
 ];
 
 /** The engine-driven game mat. Exported for the experimental status-effects feature, which hosts it with the arena rule variant. */
-export function QuickDuelTable({ session, sessionKey, agentName, guided, motion, onSave, onExit, onRematch, seatOverlay, seatDecor: hostDecor, nudge, sprites, viewSeat = 0, opponentTitle, friendly, autoChoice, resultless, briefing }: TableProps) {
+export function QuickDuelTable({ session, sessionKey, agentName, guided, motion, onSave, onExit, onRematch, seatOverlay, seatDecor: hostDecor, nudge, sprites, viewSeat = 0, opponentTitle, friendly, autoChoice, resultless, briefing: hostBriefing }: TableProps) {
+  // A mode's run context (a Story Mode run strip) rides on the match's event, so it survives a reload mid-bout.
+  const eventContext = session.setup.event?.context;
+  const briefing = hostBriefing ?? (eventContext ? <EventContextStrip context={eventContext} /> : undefined);
   const game = session.game;
   const HUMAN = viewSeat;
   // A Free-for-All has several opponents: the big panel shows whoever is attacking you, else the fighter you target.
@@ -162,7 +170,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const [deskView, setDeskView] = useState<DeskView | null>(null);
   const [inspected, setInspected] = useState<MatCard | null>(null);
   const [logOpen, setLogOpen] = useState(false);
-  const [payrollOpen, setPayrollOpen] = useState(true);
+  // A quick-return match (a Story Mode v2 bout) leads straight back: the payroll and the K.O. comic wait behind buttons.
+  const quickReturn = eventQuickReturn(session.setup.event?.kind);
+  const [payrollOpen, setPayrollOpen] = useState(!quickReturn);
   const [loadoutSeat, setLoadoutSeat] = useState<number | null>(null);
   const [equipChoices, setEquipChoices] = useState<EngineAction[] | null>(null);
   const [vfx, setVfx] = useState<Vfx | null>(null);
@@ -186,7 +196,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   // The Face-off plays once, before the first bell of a new two-fighter match (not on a resumed save).
   // The K.O. Comic Strip plays once when a match ends on a knockout, before the result and payroll.
   const story = useMemo(() => game.winner !== null ? koStory(game) : null, [game.winner !== null]); // eslint-disable-line react-hooks/exhaustive-deps
-  const [comicDone, setComicDone] = useState(false);
+  const [comicDone, setComicDone] = useState(quickReturn);
   // The match's last moment (the K.O. hit) plays out on the mat before the comic, result and payroll take over.
   const [lastBeatDone, setLastBeatDone] = useState(false);
   const settled = game.winner !== null && lastBeatDone;
@@ -451,7 +461,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     </>}
 
     {comicOpen && story && <KoComic game={game} story={story} still={reducedMotion} onDone={() => setComicDone(true)} />}
-    {settled && !resultless && !comicOpen && <ResultCertificate still={reducedMotion} returnTo={eventReturn(session.setup.event?.kind)} game={game} friendly={friendly} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""} pages={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? [{ id: "report", label: "Incident Report", node: <IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} /> }, ...(!friendly && !session.setup.position ? [{ id: "sensei", label: "Sensei's Review", node: <SenseiReviewPanel saved={finished} /> }] : [])] : []} addendum={<EventVerdict game={game} setup={session.setup} human={HUMAN} decisions={finished?.decisions.length ?? 0} held={!friendly && payrollOpen} />} payroll={<button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>} onRematch={onRematch} onExit={onExit} />}
+    {settled && !resultless && !comicOpen && <ResultCertificate still={reducedMotion} returnTo={eventReturn(session.setup.event?.kind)} game={game} friendly={friendly} matchId={matchIdFor(session.setup)} mode={banterMode(session.setup.event)} personnelId={finished ? `${matchIdFor(session.setup)}:${finished.decisions.length}` : ""} pages={finished && game.players.length === 2 && session.setup.mode === "quick-duel" ? [{ id: "report", label: "Incident Report", node: <IncidentReportPanel saved={finished} labels={game.players.map((seat) => seat.character.name)} /> }, ...(!friendly && !session.setup.position ? [{ id: "sensei", label: "Sensei's Review", node: <SenseiReviewPanel saved={finished} /> }] : [])] : []} addendum={<EventVerdict game={game} setup={session.setup} human={HUMAN} decisions={finished?.decisions.length ?? 0} held={!friendly && payrollOpen} />} payroll={<><button type="button" className="button ghost result-payroll-reopen" onClick={() => setPayrollOpen(true)}>View this match's payroll</button>{quickReturn && story && <button type="button" className="button ghost result-payroll-reopen" onClick={() => setComicDone(false)}>Read the K.O. comic</button>}</>} onRematch={onRematch} onExit={onExit} />}
     {loadoutSeat !== null && <LoadoutPanel game={game} seat={game.players[loadoutSeat]} title={loadoutSeat === HUMAN ? "You" : "Opponent"} onInspect={(card) => { setLoadoutSeat(null); setInspected(card as MatCard); }} onClose={() => setLoadoutSeat(null)} />}
     {settled && !friendly && !resultless && !comicOpen && <PayrollDialog open={payrollOpen} onClose={() => setPayrollOpen(false)} delay={reducedMotion ? 300 : game.winner === HUMAN ? 3400 : 1900}><PayrollSlip session={session} motion={motion} startDelay={500} /></PayrollDialog>}
 

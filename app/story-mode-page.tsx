@@ -236,7 +236,7 @@ function RunReport({ run, story, onReplay }: { run: StoryRun; story: StoryProgre
       {next && !run.replay && <button type="button" className="button primary" onClick={() => navigate({ page: "campaigns", story: { act: next.id } })}>On to Act {next.id} <span aria-hidden="true">→</span></button>}
       {hearing && <button type="button" className="button primary" onClick={() => navigate({ page: "campaigns", story: { view: "hearing" } })}>To the Renewal Hearing <span aria-hidden="true">→</span></button>}
       <button type="button" className={`button ${(next || hearing) && !run.replay ? "ghost" : "primary"}`} onClick={onReplay}>Replay Act {run.act}</button>
-      <button type="button" className="button ghost" onClick={() => navigate({ page: "campaigns", story: {} })}>Story Mode home</button>
+      <button type="button" className="button ghost" onClick={() => navigate({ page: "campaigns", story: { view: "classic" } })}>Classic boards home</button>
     </div>
   </section>;
 }
@@ -413,8 +413,10 @@ function refocusStage() {
   });
 }
 
-const VIEW_TITLE: Record<StoryView, string> = { hearing: "The Renewal Hearing", "night-book": "The Night Book" };
-const VIEW_INTRO: Record<StoryView, string> = {
+/** The Classic boards' own pages (the Saga owns the rest of Story Mode). */
+type ClassicView = Extract<StoryView, "hearing" | "night-book">;
+const VIEW_TITLE: Record<ClassicView, string> = { hearing: "The Renewal Hearing", "night-book": "The Night Book" };
+const VIEW_INTRO: Record<ClassicView, string> = {
   hearing: "The Department's public mat. The Licensing Board sits; Director Clipwell answers in person. Present an exhibit to each of his claims, then fight for your record.",
   "night-book": "Every scene you have read in Story Mode, copied out by hand: read any of them again. The Outtakes and what the narrator has noted are kept here too.",
 };
@@ -425,11 +427,11 @@ const VIEW_INTRO: Record<StoryView, string> = {
  */
 function useFighterLink(fighter: string | undefined, save: StorySave): ActId | undefined {
   const act = fighter ? (storyActForFighter(fighter, save.story.actsFiled) as ActId | null) ?? undefined : undefined;
-  useEffect(() => { if (fighter) replaceRoute({ page: "campaigns", story: act ? { act } : {} }); }, [fighter, act]);
+  useEffect(() => { if (fighter) replaceRoute({ page: "campaigns", story: act ? { act } : { view: "classic" } }); }, [fighter, act]);
   return act;
 }
 
-export default function StoryModePage({ act: actShown, view, fighter }: { act?: ActId; view?: StoryView; fighter?: string }) {
+export default function StoryModePage({ act: actShown, view, fighter }: { act?: ActId; view?: ClassicView; fighter?: string }) {
   const save = useStorySave();
   const { facts } = useStoryFacts();
   const commit = useCommit();
@@ -453,8 +455,8 @@ export default function StoryModePage({ act: actShown, view, fighter }: { act?: 
   return <main className="page-shell shell sm-page-shell" aria-labelledby="sm-title">
     <header className="page-hero sm-hero">
       <div>
-        <span className="eyebrow">{view || act ? <button type="button" className="text-link" onClick={() => navigate({ page: "campaigns", story: {} })}>Story Mode</button> : "Story Mode"}</span>
-        <h1 id="sm-title">{view ? VIEW_TITLE[view] : act ? `Act ${act}: ${actById(act)?.title}` : "Story Mode"}</h1>
+        <span className="eyebrow"><button type="button" className="text-link" onClick={() => navigate({ page: "campaigns", story: {} })}>Story Mode</button> · {view || act ? <button type="button" className="text-link" onClick={() => navigate({ page: "campaigns", story: { view: "classic" } })}>Classic boards</button> : "Classic boards"}</span>
+        <h1 id="sm-title">{view ? VIEW_TITLE[view] : act ? `Act ${act}: ${actById(act)?.title}` : "Classic boards"}</h1>
         <HeroIntro>{view ? VIEW_INTRO[view] : act ? `${actById(act)?.question} Spin, choose a route at each fork, fight, and pick cards as you go. The run lasts the act; the story is never lost.` : "Every testimony in order, one board per act. Spin, take the risky or the safe route, fight Carbons and elites, pick cards and Desk Items. A run lasts one act; every chapter, Corkboard pin and record line you earn is kept for good."}</HeroIntro>
       </div>
       <dl className="page-hero-tally"><div><dt>Acts filed</dt><dd>{save.story.actsFiled.length}/{ACTS.length}</dd></div><div><dt>On your record</dt><dd>{record}</dd></div></dl>

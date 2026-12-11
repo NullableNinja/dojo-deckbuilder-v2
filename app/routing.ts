@@ -32,17 +32,30 @@ export type RulingsTab = "official" | "house";
 export type StoryActId = "I" | "II" | "III" | "IV" | "V" | "VI";
 const STORY_ACTS: StoryActId[] = ["I", "II", "III", "IV", "V", "VI"];
 
-/** Story Mode's other pages: the Renewal Hearing (the finale) and the Night Book (every scene seen, replayable). */
-export type StoryView = "hearing" | "night-book";
-const STORY_VIEWS: StoryView[] = ["hearing", "night-book"];
+/**
+ * Story Mode's other pages. The Saga (v2) is Story Mode's home: `board` is the chapter board of the run in progress.
+ * The v1 boards live on as Classic boards (`classic`, with its acts, the Renewal Hearing and the Night Book).
+ */
+export type StoryView = "board" | "classic" | "hearing" | "night-book";
+const STORY_VIEWS: StoryView[] = ["board", "classic", "hearing", "night-book"];
+/** The views that belong to the Classic boards (v1), whose home is `classic`. */
+export const CLASSIC_STORY_VIEWS: ReadonlySet<StoryView> = new Set(["classic", "hearing", "night-book"]);
 
 /**
- * Where in Story Mode a #campaigns address points. `act` opens an act's map (#campaigns/story/ii); `view` the Renewal
- * Hearing (#campaigns/story/hearing) or the Night Book (#campaigns/story/night-book). `fighter` is only ever read from
- * an old #campaigns/<fighterId> link (the retired Campaigns home's fighter sheets): Story Mode opens the act that
- * holds that fighter's page when it is open, and it is never written back to the address.
+ * Where in Story Mode a #campaigns address points. With nothing, the Saga's chapter picker (#campaigns/story); `view`
+ * the run's board (#campaigns/story/board), the Classic boards (#campaigns/story/classic), the Renewal Hearing
+ * (#campaigns/story/hearing) or the Night Book (#campaigns/story/night-book); `act` a Classic act's map
+ * (#campaigns/story/ii). `fighter` is only ever read from an old #campaigns/<fighterId> link (the retired Campaigns
+ * home's fighter sheets): the Classic boards open the act that holds that fighter's page when it is open, and it is
+ * never written back to the address.
  */
 export type StoryRoute = { act?: StoryActId; view?: StoryView; fighter?: string };
+
+/** The Classic boards' own page a view names (the hearing or the Night Book); their home and the Saga's views name none. */
+export const classicPage = (view: StoryView | undefined) => (view === "hearing" || view === "night-book" ? view : undefined);
+
+/** Whether a Story Mode address belongs to the Classic boards (v1): its home, an act, its pages, or an old fighter link. */
+export const isClassicStory = (story: StoryRoute) => Boolean(story.act || story.fighter || (story.view && CLASSIC_STORY_VIEWS.has(story.view)));
 
 function storyRoute(parts: string[]): StoryRoute {
   const part = nonEmpty(parts[1])?.toLocaleLowerCase();

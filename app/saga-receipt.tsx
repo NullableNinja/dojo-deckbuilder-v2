@@ -5,8 +5,13 @@ import { useEffect, useRef } from "react";
 import { sagaNames } from "./saga-assets";
 import { receiptView, type RunEnv, type RunState } from "./saga-view.ts";
 
-export function SagaReceipt({ env, state, onNext, nextLabel, onBoard }: { env: RunEnv; state: RunState; onNext: () => void; nextLabel: string; onBoard?: () => void }) {
+/**
+ * `granted`: the Gold Stars the Saga paid when it filed this run (a replay of a cleared chapter pays none); null shows
+ * what a first clear pays.
+ */
+export function SagaReceipt({ env, state, granted = null, onNext, nextLabel, onBoard }: { env: RunEnv; state: RunState; granted?: number | null; onNext: () => void; nextLabel: string; onBoard?: () => void }) {
   const receipt = receiptView(env, state, sagaNames);
+  const stars = granted ?? receipt.goldStars;
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => { headingRef.current?.focus({ preventScroll: true }); }, []);
   const rows: [string, string][] = [
@@ -27,8 +32,9 @@ export function SagaReceipt({ env, state, onNext, nextLabel, onBoard }: { env: R
       <b className={`saga-receipt-stamp is-${receipt.won ? "won" : "lost"}`} aria-hidden="true">{receipt.won ? "Won" : "Lost"}</b>
       <dl>{rows.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
       <p className="saga-receipt-route" aria-label={`Route: ${receipt.route.length} spaces`}>{receipt.route.map((id: string) => <i key={id} />)}</p>
-      {receipt.goldStars > 0 ? <p className="saga-receipt-stars"><b>+ {receipt.goldStars} Gold Star{receipt.goldStars === 1 ? "" : "s"}</b> for {receipt.protagonist}, the first time</p>
-        : !receipt.won && <p className="saga-receipt-stars is-none">No Gold Stars this time. {receipt.consolation ? "The loss still left something for your next try." : ""}</p>}
+      {receipt.won && stars > 0 && <p className="saga-receipt-stars"><b>+ {stars} Gold Star{stars === 1 ? "" : "s"}</b> for {receipt.protagonist}, for the Forge</p>}
+      {receipt.won && stars === 0 && <p className="saga-receipt-stars is-none">Gold Stars for this chapter were paid on its first clear.</p>}
+      {!receipt.won && <p className="saga-receipt-stars is-none">No Gold Stars this time.{receipt.consolation ? ` Your next try starts with ${receipt.consolation.xp} XP${receipt.consolation.spareUniforms ? " and a spare uniform" : ""}${receipt.consolation.shard ? ", and a Gold Star shard is filed toward the next one" : ""}.` : ""}</p>}
       <p className="saga-receipt-case">Case {receipt.caseNumber}</p>
     </div>
     <div className="saga-sheet-actions">

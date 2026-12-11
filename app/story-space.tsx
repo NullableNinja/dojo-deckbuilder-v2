@@ -217,7 +217,7 @@ function ChapterScreen({ run, save, facts, dossier, commit }: SpaceProps) {
   const won = facts.won(nodeId);
   if (!node || !dossier) return <div className="sm-chapter"><Heading kicker="Chapter">{dossier === undefined ? "Pulling the file…" : "This chapter could not be found"}</Heading></div>;
   return <div className="sm-chapter">
-    <button type="button" className="button ghost sm-chapter-back" onClick={() => navigate({ page: "campaigns", story: {} })}><span aria-hidden="true">←</span> Story Mode</button>
+    <button type="button" className="button ghost sm-chapter-back" onClick={() => navigate({ page: "campaigns", story: { view: "classic" } })}><span aria-hidden="true">←</span> Classic boards</button>
     <header className="sm-chapter-heading">
       <Heading kicker={`Act ${run.act} · Chapter ${node.order}`}>{dossier.campaign?.title ?? dossier.name}</Heading>
       <p>{node.title}</p>

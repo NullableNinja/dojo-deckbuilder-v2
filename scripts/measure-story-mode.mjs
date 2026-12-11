@@ -12,11 +12,12 @@
 // it before every scripted tap, so the run's seed, its board and every bot choice repeat run to run. Service workers
 // are blocked (a first visit would otherwise reload once when the worker takes control).
 //
-// The journey follows one scripted path (the quickest a player can take): skip every scene, the risky route at each
-// fork, the primary action on every space, the first choice of an incident, the first card of a pick, the quickest
-// answer to a pop-up. Bouts on the mat are rigged for the harness only: the launch request (sessionStorage) is
-// rewritten so the opponent starts at 1 HP and the player has a Baseball Bat equipped, so one scripted attack wins the
-// bout and the way back to the board can be timed. The rules, the board and the story are not touched.
+// The journey follows one scripted path (the quickest a player can take): skip every scene, the first option of every
+// sheet (a level-up's Take), Roll and keep the first die, and "Fight it myself" for every bout. Bouts on the mat are
+// rigged for the harness only: the launch request (sessionStorage) is rewritten so the opponent starts at 1 HP and the
+// player has a Baseball Bat equipped, so one scripted attack wins the bout and the way back to the board can be timed.
+// The rules, the board and the story are not touched. Since Story Mode v2 (M1.5) the journey walks the Saga: the
+// chapter picker, the chapter board and its sheets; the v1 numbers stay in docs/story-mode-v2-performance.md.
 //
 // Everything that knows Story Mode's markup lives in UI below. When v2 changes the screens, update UI (and only UI)
 // so the same journey and the same numbers are taken from the new interface.
@@ -71,30 +72,35 @@ const STEP_TIMEOUT = 20_000;
 // ---------- Story Mode's markup (v1). v2: change this block only. ----------
 
 const UI = {
-  /** The Story Mode home and the first act's board. */
-  homeHash: "#campaigns",
-  boardHash: "#campaigns/story/i",
-  homeReady: ".sm-continue",
-  /** The tap on the home that starts (or continues) the story. */
-  begin: /^(Begin Story Mode|Continue Act)/,
-  /** The run's fighter pick before the board. */
-  startRun: /^Begin Act /,
-  /** The board, and the panel of the space the run is waiting on. */
-  board: ".sm-path",
-  stage: ".sm-act-main .sm-stage",
-  spaceButtons: ".sm-path .sm-seg:not([hidden]) .sm-space-button",
-  currentSpace: ".sm-space.is-here .sm-space-button",
-  spaceNote: ".sm-space-info",
-  forkRisky: ".sm-act-main .sm-stage input[value=risky]",
-  /** A stage action that leaves for the mat: the walk stops in front of it. */
-  bout: /^(Fight|Play chapter|Replay chapter|Enter the Boss room|Contest it)/,
-  /** The run panel (folded on phones) and its Deck drawer. */
-  runPanelToggle: /^(The run|Hide the run)$/,
-  deckDrawer: /^Deck$/,
+  /** Story Mode's home (the Saga's arc and chapter picker) and the chapter board of the run in progress. */
+  homeHash: "#campaigns/story",
+  boardHash: "#campaigns/story/board",
+  homeReady: ".saga-arcs",
+  /** The tap on the picker that starts (or continues) a chapter; it opens the board directly. */
+  begin: /^(Play|Continue|Replay) chapter/,
+  startRun: null,
+  /** The board, and the screen around it (run strip, board, dice dock): its buttons are the board's next actions. */
+  board: ".saga-board",
+  stage: ".saga-screen",
+  /** The board's next action, when no sheet or scene is in the way. */
+  boardAction: ".saga-roll:enabled, .saga-keep-main:enabled",
+  spaceButtons: ".saga-space button",
+  /** Sheets over the board (events, level-ups, crossroads, the bout card) and the scene player. */
+  sheet: "dialog.saga-sheet[open]",
+  sheetOption: ".saga-option:enabled",
+  levelUpTake: /^Take/,
+  scene: ".saga-stage",
+  sceneSkip: /^Skip/,
+  /** The bout card's way onto the mat. */
+  bout: /^Fight it myself/,
+  /** The run strip's chapter menu (the v2 run panel) and its way back. v2 has no Deck drawer yet. */
+  runPanelOpen: "Chapter menu",
+  runPanelClose: /^Back to the board/,
+  deckDrawer: null,
   drawerClose: "Close details",
-  /** Story scenes and other pop-ups: the quickest way through each. */
-  dialog: "[role=dialog], [role=alertdialog]",
-  dialogFastest: [/^Skip$/, /^Got it/, /^See the result/, /^Continue/, /^Next/],
+  /** Other pop-ups (the bout reel, the mat's dialogs): the quickest way through each. */
+  dialog: "[role=dialog], [role=alertdialog], dialog[open]",
+  dialogFastest: [/^Skip/, /^Got it/, /^See the result/, /^Continue/, /^Next/],
   /** The mat: the hand and the first moment the player can act. */
   matHand: ".pm-fan .pm-card",
   matDecision: ".pm-dock-buttons button",
@@ -105,10 +111,10 @@ const UI = {
   matDeclare: /^Declare Attack/,
   /** After the win, the way back to the board. */
   backToBoard: /^Back to the (Story Mode )?board/,
-  /** The save: every localStorage key that is Story Mode's. */
-  saveKey: /story-mode/,
-  /** Spaces the run has resolved, read from the save (the seconds-per-space denominator). */
-  resolvedSpaces: (save) => (save?.run?.resolved?.length ?? 0),
+  /** The save: the Saga's localStorage key. */
+  saveKey: /story-saga/,
+  /** Spaces the run has moved to, read from the save (the seconds-per-space denominator): one per die kept. */
+  resolvedSpaces: (save) => (save?.run?.actions ?? []).filter((action) => action.type === "keep").length,
 };
 
 // ---------- In-page instrumentation (an init script; runs before the app) ----------
@@ -330,21 +336,44 @@ async function dialogButton(page) {
   return (await any.count()) ? any : null;
 }
 
-/** One step of the board's scripted path. Returns "bout" when the next action leaves for the mat, else "stepped". */
+/** Waits for the board to ask for something (the peg may still be travelling): an action, a sheet, a scene or a pop-up. */
+const onBoardAsking = (page) => page.waitForFunction(({ action, sheet, scene, dialog }) => Boolean(document.querySelector(action) || document.querySelector(sheet)
+  || document.querySelector(scene) || [...document.querySelectorAll(dialog)].some((element) => element.getBoundingClientRect().width > 0)),
+{ action: UI.boardAction, sheet: UI.sheet, scene: UI.scene, dialog: UI.dialog }, { polling: "raf", timeout: STEP_TIMEOUT });
+
+/**
+ * One step of the board's scripted path: a sheet's first option (a level-up's Take), a scene's Skip, then Roll and the
+ * first die. Returns "bout" when the next action leaves for the mat, else "stepped".
+ */
 async function boardStep(page, track, { enterBout = false } = {}) {
+  await onBoardAsking(page);
+  const sheet = page.locator(UI.sheet).last();
+  if (await sheet.count()) {
+    const enter = byText(sheet, UI.bout).first();
+    if (await enter.count()) { if (!enterBout) return "bout"; await track.tap(enter, "board: fight it myself", "board"); return "stepped"; }
+    const take = byText(sheet, UI.levelUpTake).first();
+    const option = (await take.count()) ? take : sheet.locator(UI.sheetOption).first();
+    await track.tap(option, `sheet: ${(await option.textContent()).trim()}`, "board");
+    return "stepped";
+  }
+  const scene = page.locator(UI.scene).first();
+  if (await scene.count()) {
+    const choice = scene.locator(UI.sheetOption).first();
+    const skip = (await choice.count()) ? choice : byText(scene, UI.sceneSkip).first();
+    await track.tap(skip, `scene: ${(await skip.textContent()).trim()}`, "scene");
+    return "stepped";
+  }
   const dialog = await dialogButton(page);
-  if (dialog) { await track.tap(dialog, `scene: ${(await dialog.textContent()).trim()}`, "scene"); return "stepped"; }
-  const stage = page.locator(UI.stage).first();
-  await stage.waitFor({ state: "visible", timeout: STEP_TIMEOUT });
-  const risky = page.locator(UI.forkRisky);
-  if (await risky.count() && !(await risky.isChecked())) { await track.tap(risky, "fork: risky", "fork"); return "stepped"; }
-  let action = stage.locator(".button.primary:visible:enabled").first();
-  if (!(await action.count())) action = stage.locator("button:visible:enabled").first();
-  const label = (await action.textContent()).trim();
-  if (UI.bout.test(label) && !enterBout) return "bout";
-  await track.tap(action, `board: ${label}`, /^Spin/.test(label) ? "spin" : "board");
+  if (dialog) { await track.tap(dialog, `pop-up: ${(await dialog.textContent()).trim()}`, "scene"); return "stepped"; }
+  const action = page.locator(UI.boardAction).first();
+  const label = ((await action.getAttribute("aria-label")) ?? (await action.textContent())).trim();
+  await track.tap(action, `board: ${label}`, "spin");
   return "stepped";
 }
+
+/** The board is showing and waiting on the player (an action, a sheet or a scene). */
+const onBoard = (page) => page.evaluate(({ stage, action, sheet, scene }) => !location.hash.includes("play") && Boolean(document.querySelector(stage))
+  && Boolean(document.querySelector(action) || document.querySelector(sheet) || document.querySelector(scene)), { stage: UI.stage, action: UI.boardAction, sheet: UI.sheet, scene: UI.scene });
 
 const readSave = (page) => page.evaluate((source) => {
   const pattern = new RegExp(source);
@@ -374,8 +403,7 @@ const isMatReady = (page) => matReady(page).then(() => true, () => false);
  * attack, then the quickest way back to the board's next action. Times and taps for both halves.
  */
 async function fightBout(page, track, opts) {
-  const stage = page.locator(UI.stage).first();
-  const enter = stage.locator("button:visible:enabled").filter({ hasText: UI.bout }).first();
+  const enter = byText(page.locator(UI.sheet).last(), UI.bout).first();
   const startIn = await now(page);
   const tapsIn = track.state.taps;
   await track.tap(enter, `board: ${(await enter.textContent()).trim()}`, "board");
@@ -408,15 +436,15 @@ async function fightBout(page, track, opts) {
   const tapsOut = track.state.taps;
   const logFrom = track.state.log.length;
   for (let guard = 0; guard < 30; guard += 1) {
-    if (!page.url().includes("#play") && !(await page.locator(UI.dialog).filter({ visible: true }).count())
-      && await page.locator(`${UI.stage} button:visible:enabled`).count()) break;
+    if (await onBoard(page)) break;
     const dialog = await dialogButton(page);
     if (dialog) { await track.tap(dialog, `after the win: ${(await dialog.textContent()).trim()}`, page.url().includes("#play") ? "mat" : "scene"); continue; }
     const back = byText(page, UI.backToBoard).first();
     if (await back.count()) { await track.tap(back, "after the win: back to the board", "mat"); continue; }
     await page.waitForTimeout(100);
   }
-  await page.waitForFunction((selector) => document.querySelector(`${selector} button:not([disabled])`), UI.stage, { polling: "raf", timeout: STEP_TIMEOUT });
+  await page.waitForFunction(({ stage, action, sheet, scene }) => !location.hash.includes("play") && Boolean(document.querySelector(stage))
+    && Boolean(document.querySelector(action) || document.querySelector(sheet) || document.querySelector(scene)), { stage: UI.stage, action: UI.boardAction, sheet: UI.sheet, scene: UI.scene }, { polling: "raf", timeout: STEP_TIMEOUT });
   const outMs = (await now(page)) - startOut;
   log(opts, `    bout: ${Math.round(inMs)} ms / ${inTaps} taps to the first turn, ${Math.round(outMs)} ms / ${track.state.taps - tapsOut} taps back`);
   return { turnAt, offscreenAtTurn, inMs, inTaps, outMs, outTaps: track.state.taps - tapsOut, outPath: track.state.log.slice(logFrom), totalMs: (await now(page)) - startIn, totalTaps: track.state.taps - tapsIn };
@@ -438,8 +466,11 @@ async function journey(browser, devices, base, opts) {
   track.state.log.push("open Story Mode");
   await page.waitForSelector(UI.homeReady, { timeout: 60_000 });
   await track.tap(byText(page, UI.begin).first(), "home: begin");
-  await page.waitForFunction((pattern) => [...document.querySelectorAll("button")].some((button) => new RegExp(pattern).test(button.textContent.trim())), UI.startRun.source, { timeout: 60_000 });
-  await track.tap(byText(page, UI.startRun).first(), "start the run", "scene");
+  if (UI.startRun) {
+    await page.waitForFunction((pattern) => [...document.querySelectorAll("button")].some((button) => new RegExp(pattern).test(button.textContent.trim())), UI.startRun.source, { timeout: 60_000 });
+    await track.tap(byText(page, UI.startRun).first(), "start the run", "scene");
+  }
+  await page.waitForSelector(UI.board, { timeout: 60_000 });
   const boardAt = await now(page);
   for (let guard = 0; guard < 80; guard += 1) if (await boardStep(page, track) === "bout") break;
   const firstBout = await fightBout(page, track, opts);
@@ -516,11 +547,11 @@ async function loadBoard(page, base, { reload }) {
   const startWall = Date.now();
   if (reload) await page.reload({ waitUntil: "commit" });
   else await page.goto(base + UI.boardHash, { waitUntil: "commit" });
-  await page.waitForFunction(({ board, stage }) => {
-    if (!document.querySelector(board) || !document.querySelector(`${stage} button:not([disabled])`)) return false;
+  await page.waitForFunction(({ board, action, sheet, scene }) => {
+    if (!document.querySelector(board) || !(document.querySelector(action) || document.querySelector(sheet) || document.querySelector(scene))) return false;
     window.__readyAt = performance.now();
     return true;
-  }, { board: UI.board, stage: UI.stage }, { polling: "raf", timeout: 120_000 });
+  }, { board: UI.board, action: UI.boardAction, sheet: UI.sheet, scene: UI.scene }, { polling: "raf", timeout: 120_000 });
   readyAtWall = Date.now();
   const timing = await page.evaluate(() => ({
     ready: window.__readyAt,
@@ -580,28 +611,30 @@ async function boardLoad(browser, devices, base, snapshot, opts) {
   log(opts, `  warm board: ${Math.round(result.warm.readyMs)} ms`);
   await page.waitForFunction(() => !window.__sm.busy(), null, { timeout: STEP_TIMEOUT }).catch(() => {});
 
+  // Interactions on the board need it free of sheets and scenes (they are modal): answer them the scripted way first.
+  const clear = tracker(page, opts);
+  const modal = `${UI.sheet}, ${UI.scene}`;
+  for (let guard = 0; guard < 12; guard += 1) {
+    await onBoardAsking(page);
+    if (!(await page.locator(modal).count()) || await boardStep(page, clear) === "bout") break;
+  }
   // Interactions on the board: three spaces that are not the current one, the run panel, the Deck drawer.
   const spaceTaps = [];
   const spaces = page.locator(`${UI.spaceButtons}`);
   const count = await spaces.count();
   for (const index of [0, Math.floor(count / 2), count - 1]) {
     const space = spaces.nth(index);
-    if (!(await space.isVisible())) continue;
+    if (!(await space.isVisible()) || await page.locator(modal).count()) continue;
     spaceTaps.push(await timedTap(page, space));
   }
   result.tapSpace = { samples: spaceTaps.length, responseMs: median(spaceTaps.map((tap) => tap.responseMs)), eventMs: median(spaceTaps.map((tap) => tap.eventMs)) };
-  // The space's own panel: v1 has none (the note under the board changes; nothing opens or closes).
-  result.spacePanel = { open: null, close: null, note: "v1: a tapped space only rewrites the note under the board; there is no panel to open or close" };
-  const toggle = byText(page, UI.runPanelToggle).first();
-  if (await toggle.count()) {
-    result.runPanel = { open: await timedTap(page, toggle) };
-    const deck = byText(page, UI.deckDrawer).first();
-    if (await deck.count()) {
-      const open = await timedTap(page, deck);
-      const close = await timedTap(page, page.getByRole("button", { name: UI.drawerClose }).first());
-      result.deckDrawer = { open, close };
-    }
-    result.runPanel.close = await timedTap(page, byText(page, UI.runPanelToggle).first());
+  // The space's own panel: v2 names the space in the ticker under the board; nothing opens or closes.
+  result.spacePanel = { open: null, close: null, note: "a tapped space is named in the ticker under the board; there is no panel to open or close" };
+  // The run strip is always on screen; its chapter menu is the v2 run panel. A sheet in the way is left alone.
+  const menu = page.getByRole("button", { name: UI.runPanelOpen }).first();
+  if (await menu.count() && !(await page.locator(modal).count())) {
+    result.runPanel = { open: await timedTap(page, menu) };
+    result.runPanel.close = await timedTap(page, byText(page.locator(UI.sheet).last(), UI.runPanelClose).first());
   }
 
   // Board scroll: a touch scroll down the page and back (CDP synthetic gesture), frames counted in the page.
@@ -645,17 +678,17 @@ const ROWS = [
   ["Interaction latency", null],
   ["Tap a board space: tap to response (ms)", (run) => run.load.tapSpace.responseMs, 0],
   ["Tap a board space: Event Timing (ms)", (run) => run.load.tapSpace.eventMs, 0],
-  ["Run panel open (ms)", (run) => run.load.runPanel?.open.responseMs, 0],
-  ["Run panel close (ms)", (run) => run.load.runPanel?.close.responseMs, 0],
+  ["Run panel (chapter menu) open (ms)", (run) => run.load.runPanel?.open.responseMs, 0],
+  ["Run panel (chapter menu) close (ms)", (run) => run.load.runPanel?.close.responseMs, 0],
   ["Deck drawer open (ms)", (run) => run.load.deckDrawer?.open.responseMs, 0],
   ["Deck drawer close (ms)", (run) => run.load.deckDrawer?.close.responseMs, 0],
   ["Frames", null],
   ["Board scroll: fps", (run) => run.load.scroll.fps, 1],
   ["Board scroll: dropped frames", (run) => run.load.scroll.dropped, 0],
   ["Board scroll: longest frame (ms)", (run) => run.load.scroll.longest, 0],
-  ["Spin and hop: fps", (run) => run.journey.frames.spin?.fps, 1],
-  ["Spin and hop: dropped frames", (run) => run.journey.frames.spin?.dropped, 0],
-  ["Spin and hop: longest frame (ms)", (run) => run.journey.frames.spin?.longest, 0],
+  ["Roll and hop: fps", (run) => run.journey.frames.spin?.fps, 1],
+  ["Roll and hop: dropped frames", (run) => run.journey.frames.spin?.dropped, 0],
+  ["Roll and hop: longest frame (ms)", (run) => run.journey.frames.spin?.longest, 0],
   ["Scenes and pop-ups: fps", (run) => run.journey.frames.scene?.fps, 1],
   ["Scenes and pop-ups: dropped frames", (run) => run.journey.frames.scene?.dropped, 0],
   ["Board panels: fps", (run) => run.journey.frames.board?.fps, 1],
@@ -665,6 +698,7 @@ const ROWS = [
   ["Page height on the phone (px)", (run) => run.load.scroll.pageHeight, 0],
   ["JS heap after GC (MB)", (run) => run.load.heap.usedSize / 1024 / 1024, 1],
   ["Story Mode save in localStorage (KB)", (run) => run.load.save.bytes / 1024, 2],
+  ["Match runtime fetched before the board (KB)", (run) => sum(run.load.cold.files.filter((file) => file.beforeBoard && /^(playtest|playground)-/.test(file.file)).map((file) => file.raw)) / 1024, 1],
   ["All localStorage (KB)", (run) => run.load.save.allBytes / 1024, 2],
   ["Pacing (scripted quickest path)", null],
   ["Open Story Mode to first playable turn (s)", (run) => run.journey.firstTurn.ms / 1000, 1],

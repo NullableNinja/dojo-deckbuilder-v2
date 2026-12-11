@@ -170,37 +170,37 @@
     {
       "id": "a1",
       "kind": "event",
-      "x": 29,
-      "y": 38.9,
+      "x": 25.2,
+      "y": 44,
       "wing": "dojo"
     },
     {
       "id": "a2",
       "kind": "elite",
-      "x": 31.6,
-      "y": 36.1,
+      "x": 40.3,
+      "y": 49.2,
       "wing": "dojo"
     },
     {
       "id": "a3",
       "kind": "witness",
-      "x": 34.1,
-      "y": 33.2,
+      "x": 49.1,
+      "y": 41.5,
       "wing": "dojo",
       "objective": true
     },
     {
       "id": "a4",
       "kind": "training",
-      "x": 36.7,
-      "y": 30.3,
+      "x": 46.6,
+      "y": 30.2,
       "wing": "dojo"
     },
     {
       "id": "a5",
       "kind": "treasure",
-      "x": 39.3,
-      "y": 27.5,
+      "x": 42.1,
+      "y": 19.5,
       "wing": "dojo"
     }
   ],

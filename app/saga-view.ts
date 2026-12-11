@@ -241,6 +241,8 @@ export function logNotes(log: LogEntry[]): string[] {
     else if (entry.kind === "gateClosed") notes.push("The gate is still closed");
     else if (entry.kind === "spareUniform") notes.push("Spare Uniform: back up at half HP");
     else if (entry.kind === "autoKeep") notes.push("Same number on both dice: kept");
+    else if (entry.kind === "noRoute") notes.push("No way there from here: the peg stays put");
+    else if (entry.kind === "stuck") notes.push("No way on: the move ends here");
   }
   return notes;
 }

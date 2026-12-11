@@ -16,8 +16,10 @@ function DieFace({ value, label, tumbling }: { value: number | null; label: stri
 
 const stopWords = (stop: string) => (stop === "halt" ? "story stop first" : stop === "gate" ? "stops at the gate" : stop === "branch" ? "then choose a way" : "");
 
-export function SagaDice({ decision, dieName, trayName, space, tumbling, busy, onAct, onFocusKeep }: {
+export function SagaDice({ decision, pocket: pocketed = [], dieName, trayName, space, tumbling, busy, onAct, onFocusKeep }: {
   decision: Extract<Decision, { kind: "roll" } | { kind: "keep" }>;
+  /** The pocketed dice's values (describe().strip.pocket), by pocket index. */
+  pocket?: (number | null)[];
   /** A die's printed name by id, and the die at a tray position. */
   dieName: (id: string) => string;
   trayName: (index: number) => string;
@@ -32,7 +34,9 @@ export function SagaDice({ decision, dieName, trayName, space, tumbling, busy, o
   const [pocket, setPocket] = useState(false);
   if (decision.kind === "roll") {
     return <section className="saga-dice" aria-label="Dice">
-      {decision.pockets.length > 0 && <div className="saga-dice-row">{decision.pockets.map((index) => <button key={index} type="button" className="saga-ghost" disabled={busy} onClick={() => onAct({ type: "usePocket", index })}>Use the pocketed die</button>)}</div>}
+      {decision.pockets.length > 0 && <div className="saga-dice-row">{decision.pockets.map((index) => <button key={index} type="button" className="saga-ghost saga-pocketed" disabled={busy} onClick={() => onAct({ type: "usePocket", index })}>
+        <span className="saga-die is-small" aria-hidden="true"><i>{pocketed[index] ?? "?"}</i></span>Use the pocketed {pocketed[index] ?? "die"}
+      </button>)}</div>}
       <PairPicker pairs={decision.pairs} busy={busy} dieName={trayName} onRoll={(pair) => onAct({ type: "roll", pair })} />
     </section>;
   }

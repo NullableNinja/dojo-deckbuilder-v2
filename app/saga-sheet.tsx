@@ -11,13 +11,14 @@ import { SpaceGlyph } from "./saga-board";
 const DELIVERY: Record<string, string> = { night_book: "Night Book", memo: "Memo", sticky_note: "Sticky note", overheard: "Overheard", cast: "", minutes: "Minutes", bulletin: "Bulletin", narrator_caption: "Narrator", receipt: "Receipt" };
 const SOURCE: Record<string, string> = { event: "Event", space: "Space", offer: "Pick one", levelUp: "Level up" };
 
-/** The sheet itself: a native modal dialog at the bottom of the screen, its first control focused. */
-function Sheet({ label, tone = "paper", children }: { label: string; tone?: "paper" | "certify" | "bout"; children: ReactNode }) {
+/** The sheet itself: a native modal dialog at the bottom of the screen, its first control focused. Escape dismisses only
+ * a sheet that is not a decision (`onDismiss`). */
+function Sheet({ label, tone = "paper", onDismiss, children }: { label: string; tone?: "paper" | "certify" | "bout"; onDismiss?: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   useModalDialog(ref, true);
   useEffect(() => { ref.current?.querySelector<HTMLElement>("[data-autofocus], button:not([disabled])")?.focus(); }, []);
-  return <dialog ref={ref} className={`saga-sheet tone-${tone}`} aria-labelledby={titleId} onCancel={(event) => event.preventDefault()}>
+  return <dialog ref={ref} className={`saga-sheet tone-${tone}`} aria-labelledby={titleId} onCancel={(event) => { event.preventDefault(); onDismiss?.(); }}>
     <div className="saga-sheet-paper"><span id={titleId} className="sr-only">{label}</span>{children}</div>
   </dialog>;
 }
@@ -125,7 +126,15 @@ const BOUT_WORDS: Record<string, string> = { fight: "Fight", elite: "Elite fight
  * The bout card (framework S9): both fighters, their HP, what kind of bout it is. "Fight it myself" and "Watch" hand
  * the engine's boutSetup to the host, which launches it as the protagonist (app/saga-launch.ts, the m1.5 step).
  */
-export function BoutSheet({ decision, onFight, onWatch }: { decision: Extract<Decision, { kind: "bout" }>; onFight: () => void; onWatch?: () => void }) {
+export function BoutSheet({ decision, scene, onFight, onWatch, onResume }: {
+  decision: Extract<Decision, { kind: "bout" }>;
+  /** The scene card: the place the bout opens in (its backdrop, or the paper placeholder with its name). */
+  scene?: { art: string | undefined; place: string };
+  onFight: () => void;
+  onWatch?: () => void;
+  /** The bout is already on the mat, mid-fight: go back to it. */
+  onResume?: () => void;
+}) {
   const bout = decision.bout;
   const you = sagaSprite(bout.protagonistId, "ready-stance");
   const them = sagaSprite(bout.opponentId, bout.kind === "boss" ? "taunt" : "ready-stance");
@@ -137,10 +146,16 @@ export function BoutSheet({ decision, onFight, onWatch }: { decision: Extract<De
       <b className="saga-vs-mark" aria-hidden="true">VS</b>
       <Fighter sprite={them.url} portrait={sagaPortrait(bout.opponentId)} name={them.name} hp={String(bout.opponentHp ?? "?")} side="them" />
     </div>
+    {scene && <figure className="saga-vs-scene">
+      {scene.art ? <img src={scene.art} alt="" decoding="async" loading="lazy" /> : <span className="saga-vs-scene-placeholder" aria-hidden="true" />}
+      <figcaption>{scene.place}</figcaption>
+    </figure>}
     {bout.storyLoan && <p className="saga-note"><span className="saga-loan">Story loan</span> You fight as {you.name}, with the run's deck.</p>}
     <div className="saga-sheet-actions">
-      <button type="button" className="saga-primary" data-autofocus="" onClick={onFight}>Fight it myself</button>
-      {onWatch && <button type="button" className="saga-ghost" onClick={onWatch}>Watch</button>}
+      {onResume ? <button type="button" className="saga-primary" data-autofocus="" onClick={onResume}>Back to the bout</button>
+        : <button type="button" className="saga-primary" data-autofocus="" onClick={onFight}>Fight it myself</button>}
+      {onResume && <button type="button" className="saga-ghost" onClick={onFight}>Start the bout again</button>}
+      {onWatch && !onResume && <button type="button" className="saga-ghost" onClick={onWatch}>Watch</button>}
     </div>
   </Sheet>;
 }
@@ -151,4 +166,19 @@ function Fighter({ sprite, portrait, name, hp, side }: { sprite: string | undefi
     {art ? <img src={art} alt="" decoding="async" /> : <span className="saga-silhouette" aria-hidden="true" />}
     <figcaption><b>{name}</b><span>♥ {hp}</span></figcaption>
   </figure>;
+}
+
+/**
+ * The chapter menu (the strip's menu button): back to the board, or back to the chapters with the run kept. A short
+ * reminder of how the board works sits under the buttons.
+ */
+export function MenuSheet({ chapterTitle, onResume, onExit }: { chapterTitle: string; onResume: () => void; onExit: () => void }) {
+  return <Sheet label={`Chapter menu: ${chapterTitle}`} onDismiss={onResume}>
+    <header className="saga-sheet-head"><span className="saga-eyebrow">Chapter menu</span><h2>{chapterTitle}</h2></header>
+    <div className="saga-sheet-actions">
+      <button type="button" className="saga-primary" data-autofocus="" onClick={onResume}>Back to the board</button>
+      <button type="button" className="saga-ghost" onClick={onExit}>Back to the chapters</button>
+    </div>
+    <p className="saga-note">Your run is saved after every move, so you can leave and pick it up again. Roll two dice, keep one: both landing spaces light up first. Story stops halt the peg; the boss gate opens after the laps and the story are done.</p>
+  </Sheet>;
 }

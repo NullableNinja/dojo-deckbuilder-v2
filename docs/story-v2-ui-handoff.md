@@ -47,3 +47,39 @@ touched. File names follow framework §8.2.
    - **Card options:** they show the card's name only; full card faces come in M2b.
    - **Tests and audits:** add `tests/saga-view.test.mjs` to the `npm test` list in `package.json`. The M1.5 audits (`npm run audit:story`, `measure:story`) do not exist yet.
 8. **Browser checks for acceptance:** the slice path at 390 × 844 light, dark and reduced motion, plus 360 × 780 and 430 × 932, saved under the workflow's `scratchpad/sm2-shots/m1-5/`. Also a reload mid-chapter once saves are real, and a save that owns zero fighters (the screens never read the collection; the bout launch must not either).
+
+## Status after the build:m1.5 step (Dec 11)
+
+Done, item by item against the list above:
+
+1. **Route and tab.** `#campaigns/story` is now the Saga (`app/saga-home.tsx`, its own lazy chunk): the arc and
+   chapter picker, then `#campaigns/story/board` for the run in progress. The v1 boards stay reachable as **Classic
+   boards** (`#campaigns/story/classic`, with its acts, hearing and Night Book at their old addresses); the picker links
+   to them and the v1 page links back. `app/routing.ts` gained the `board` and `classic` views (`isClassicStory`).
+2. **Saves** (`app/saga-store.ts`). The Saga key holds the run as seed + actions + the carry it began with + a small
+   snapshot; every write bumps the revision (`commitSaga`), a `storage` event reloads another tab's save, and a
+   finished run is filed once with `recordChapterResult` (receipt, consolation, grants). Granted rewards are kept in
+   the Saga's new `credits` list; `forgeMaterialTotals()` (engine/story/saga.mjs) sums them per fighter and material,
+   so the Forge team can read the `gold-star` balance. Tested in `tests/saga-store.test.mjs` (reload replays the same
+   state, a bout result is filed once, Gold Stars pay once, the save stays under 8 KB, no collection is read).
+3. **Real bouts** (`app/saga-launch.ts`). "Fight it myself" queues the engine's `boutSetup` on the real mat as the
+   protagonist (event kind `saga`, the run's modifiers as the seats' position) with the run strip carried on the
+   event (`EventContext`, shown by `app/event-context-strip.tsx` in the mat's briefing slot). The mat notes the result
+   (`app/finished-bouts.ts`); the `saga` event is a quick return (`app/match-events.ts` `quickReturn`: no K.O. comic or
+   payroll pop-up in the way, both behind buttons on the result) and leads "Back to the board", which files the
+   result. A new duel is saved before its first move, so a reload during the face-off resumes it; the bout card offers
+   "Back to the bout" while the mat holds it. **Watch** plays the bout on the engine (computer on both seats) and shows
+   the Corporate Ladder's bout reel (`app/saga-watch.tsx`, loaded on demand). The bout card shows the scene card.
+4. **Boss odds.** Not done: `engine/story/odds.mjs` and its worker do not exist yet (M2a).
+5. **Board density.** `scripts/story-import.mjs` now bows each wing into the board on a curve, choosing the bow that
+   leaves the most room, so the wings' spaces no longer overlap at 390 px (all five boards regenerated; positions are
+   presentation only, the sims are unchanged).
+6. **Scene length.** Left as written: the scenes right before the boss are 2 + 2 beats; the opening is 13, with Skip.
+7. **Polish.** The pocketed die shows its value; `noRoute` and `stuck` are named in the ticker; the strip's menu opens
+   a chapter menu sheet (back to the board, back to the chapters; Escape closes it); the receipt shows the Gold Stars
+   actually granted (none on a replay) and what a loss left for the next try. Still open: board art under the ink
+   layer (none exists), full card faces in options (M2b), `npm run audit:story`.
+8. **Browser checks.** `scratchpad/sm2-shots/m1-5/`: 390 x 844 light with reduced motion played start to receipt (one
+   bout by hand on the real mat, the rest watched, a reload mid-board and on the mat), 390 x 844 dark with motion,
+   360 x 780 light and 430 x 932 dark. `npm run measure:story` now walks the Saga (see
+   `docs/story-mode-v2-performance.md`).

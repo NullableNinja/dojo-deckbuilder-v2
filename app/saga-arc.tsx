@@ -57,7 +57,8 @@ export function SagaArcPicker({ env, progress, onPlay, initialArc }: { env: RunE
     </ol>
     {stars > 0 && <p className="saga-note">Finishing the arc pays {stars} Gold Stars for {lead?.name}, once.</p>}
     <div className="saga-sheet-actions is-docked">
-      <button type="button" className="saga-primary" disabled={!chosen} onClick={() => chosen && onPlay(arc.id, chosen.id)}>{chosen ? `${chosen.won ? "Replay" : chosen.current ? "Continue" : "Play"} chapter ${chosen.number}` : "No chapter is playable yet"}</button>
+      <button type="button" className="saga-primary" disabled={!chosen} onClick={() => chosen && onPlay(arc.id, chosen.id)}>{chosen ? `${chosen.current ? "Continue" : chosen.won ? "Replay" : "Play"} chapter ${chosen.number}` : "No chapter is playable yet"}</button>
+      {chosen && progress.current && !chosen.current && <p className="saga-note is-on-ink">This starts a new run and closes the one in progress.</p>}
     </div>
   </section>;
 }

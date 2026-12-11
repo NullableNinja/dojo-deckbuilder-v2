@@ -5,7 +5,7 @@
 // stage is paper and ink: a placeholder backdrop with the place's name, silhouettes with names.
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useModalDialog } from "./modal-dialog";
-import { sagaBackdrop, sagaNames, sagaSprite } from "./saga-assets";
+import { sagaBackdrop, sagaNames, sagaPlaceName, sagaSprite } from "./saga-assets";
 import { stageScene, type RunEnv, type RunState, type StageBeat } from "./saga-view.ts";
 import type { PoseId } from "./fighter-sprites";
 
@@ -61,7 +61,7 @@ export function SagaStage({ env, state, sceneId, still, title, onDone }: { env: 
   const voice = beat && !beat.speaker && beat.beat.kind === "caption" ? VOICE[beat.beat.delivery] ?? "Narrator" : null;
   return <dialog ref={ref} className={`saga-stage${still ? " is-still" : ""}`} aria-labelledby={titleId} onCancel={(event) => { event.preventDefault(); skip(); }} onKeyDown={onKey}>
     <div className={`saga-stage-set${backdrop ? " has-backdrop" : ""}`} onClick={(event) => { if (event.target === event.currentTarget) advance(); }}>
-      {backdrop ? <img className="saga-stage-backdrop" src={backdrop} alt="" decoding="async" /> : <span className="saga-stage-placeholder" aria-hidden="true">{scene?.backdrop ? scene.backdrop.replace(/-/g, " ") : "Somewhere in the Dojo"}</span>}
+      {backdrop ? <img className="saga-stage-backdrop" src={backdrop} alt="" decoding="async" /> : <span className="saga-stage-placeholder" aria-hidden="true">{scene?.backdrop ? sagaPlaceName(scene.backdrop) : "Somewhere in the Dojo"}</span>}
       <header className="saga-stage-head">
         <span id={titleId} className="saga-eyebrow">{title ?? "Scene"}</span>
         <button type="button" className="saga-skip" onClick={skip} disabled={Boolean(beat?.choice)}>Skip scene</button>

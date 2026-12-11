@@ -40,3 +40,6 @@ export const sagaBackdrop = (id: string | null | undefined) => (id ? BACKDROPS[`
 
 /** A chapter's title art ("campaigns/001/001-chapter-1"), or undefined for the placeholder. */
 export const sagaChapterArt = (id: string | null | undefined) => (id ? CHAPTER_ART[`./assets/story/${id}.webp`] : undefined);
+
+/** A location id as words, for a placeholder or a caption ("first-aid-classroom" → "First aid classroom"). */
+export const sagaPlaceName = (id: string) => id.replace(/-/g, " ").replace(/^./, (letter) => letter.toUpperCase());

@@ -21,12 +21,15 @@ export const emptyArchive = () => ({
 export const emptySaga = (pkg = null) => ({
   version: SAGA_VERSION, revision: 0, packageId: pkg?.id ?? null, packageVersion: pkg?.version ?? null,
   arcs: {}, world: { revealed: [], applied: [] }, run: null, arcRun: {}, grants: {}, seen: { events: {}, scenes: [] },
-  receipts: [], archiveShelf: [], keepsakeOffer: [], migratedFromV1: false, shards: {}, tornPages: [],
+  receipts: [], archiveShelf: [], keepsakeOffer: [], migratedFromV1: false, shards: {}, tornPages: [], credits: [],
 });
 
 const list = (value) => (Array.isArray(value) ? value.filter((entry) => typeof entry === "string" || typeof entry === "number") : []);
 const union = (a, b) => [...new Set([...list(a), ...list(b)])];
 const record = (value) => (value && typeof value === "object" && !Array.isArray(value) ? value : {});
+
+/** A grant the Saga has made: its canon key and its career rewards (credited here until the career pipeline takes them). */
+const isCredit = (entry) => Boolean(entry) && typeof entry.key === "string" && Array.isArray(entry.rewards);
 
 /** Reads a Saga save, field by field; anything unreadable becomes empty. A different version gives an empty save. */
 export function parseSaga(raw) {
@@ -40,7 +43,7 @@ export function parseSaga(raw) {
     arcRun: record(parsed.arcRun), grants: record(parsed.grants), seen: { events: record(parsed.seen?.events), scenes: list(parsed.seen?.scenes) },
     receipts: Array.isArray(parsed.receipts) ? parsed.receipts.slice(-RECEIPTS_KEPT) : [], archiveShelf: Array.isArray(parsed.archiveShelf) ? parsed.archiveShelf : [],
     keepsakeOffer: list(parsed.keepsakeOffer), migratedFromV1: Boolean(parsed.migratedFromV1),
-    shards: record(parsed.shards), tornPages: list(parsed.tornPages),
+    shards: record(parsed.shards), tornPages: list(parsed.tornPages), credits: Array.isArray(parsed.credits) ? parsed.credits.filter(isCredit) : [],
   };
 }
 
@@ -179,6 +182,7 @@ export function recordChapterResult(pkg, saga, { arcId, chapterId, won, receipt 
   if (arcSave.complete) grant(arcGrantKey(pkg, arcId), arc.rewards?.onComplete);
   next.arcs[arcId] = arcSave;
   if (receipt) next.receipts = [...next.receipts, receipt].slice(-RECEIPTS_KEPT);
+  next.credits = [...(next.credits ?? []), ...grants];
   next.run = null;
   next.revision += 1;
   return { saga: next, grants };
@@ -196,4 +200,20 @@ export function carryFor(pkg, saga, arcId, worldFlags = [], chapterId = null) {
     worldFlags, chaptersWon: Object.entries(saga.arcs).flatMap(([, entry]) => Object.entries(entry.chapters).filter(([, chapter]) => chapter.won).map(([id]) => id)),
     arcsComplete: Object.entries(saga.arcs).filter(([, entry]) => entry.complete).map(([id]) => id),
   };
+}
+
+/**
+ * The Forge's material the Saga has credited, per fighter and material id ({ [fighterId]: { [material]: amount } }):
+ * every forgeMaterial reward of every grant made. The Forge reads it; Story Mode never spends it (framework §6.1).
+ */
+export function forgeMaterialTotals(saga) {
+  const totals = {};
+  for (const credit of saga.credits ?? []) {
+    for (const reward of credit.rewards) {
+      if (reward.kind !== "forgeMaterial" || !reward.for || !reward.id) continue;
+      totals[reward.for] ??= {};
+      totals[reward.for][reward.id] = (totals[reward.for][reward.id] ?? 0) + (Number(reward.amount) || 0);
+    }
+  }
+  return totals;
 }

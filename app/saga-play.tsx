@@ -7,11 +7,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createChapterRun, describe, replay, step } from "../engine/story/chapter-run.mjs";
 import { SagaBoard, type BoardLight } from "./saga-board";
 import { SagaDice } from "./saga-dice";
-import { BoutSheet, BranchSheet, ChoiceSheet, LevelUpSheet } from "./saga-sheet";
+import { BoutSheet, BranchSheet, ChoiceSheet, LevelUpSheet, MenuSheet } from "./saga-sheet";
 import { SagaStage, type ScenePick } from "./saga-stage";
 import { SagaStrip } from "./saga-strip";
 import { SagaReceipt } from "./saga-receipt";
-import { sagaNames } from "./saga-assets";
+import { sagaBackdrop, sagaNames, sagaPlaceName } from "./saga-assets";
 import { ROLL_MS, decisionOf, logNotes, spaceName, travelOf, travelTimes, type LogEntry, type RunAction, type RunEnv, type RunState } from "./saga-view.ts";
 import "./saga.css";
 
@@ -34,11 +34,16 @@ export type SagaPlayProps = {
   /** Where the receipt's main button goes (the next chapter, or the chapter list). */
   onNext?: () => void;
   nextLabel?: string;
+  /** The Gold Stars the Saga granted when it filed the finished run (null until it is filed). */
+  granted?: number | null;
+  /** The bout waiting now is still on the mat, mid-fight: the bout card offers to go back to it. */
+  boutOnMat?: boolean;
+  onResumeBout?: () => void;
 };
 
 type Anim = { from: string; path: string[]; at: number; tumbling: boolean } | null;
 
-export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedActions = [], carry, still, onChange, onBout, onExit, onNext, nextLabel }: SagaPlayProps) {
+export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedActions = [], carry, still, onChange, onBout, onExit, onNext, nextLabel, granted = null, boutOnMat = false, onResumeBout }: SagaPlayProps) {
   const start = useMemo(() => createChapterRun(env, { arcId, chapterId, seed, carry }), [env, arcId, chapterId, seed]); // eslint-disable-line react-hooks/exhaustive-deps
   const [run, setRun] = useState<{ state: RunState; actions: RunAction[] }>(() => {
     try { return { state: replay(env, start, savedActions), actions: [...savedActions] }; } catch { return { state: start, actions: [] }; }
@@ -47,6 +52,7 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
   const [notes, setNotes] = useState<string[]>([]);
   const [focusKeep, setFocusKeep] = useState<number | null>(null);
   const [info, setInfo] = useState<string | null>(null);
+  const [menu, setMenu] = useState(false);
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((timer) => window.clearTimeout(timer)), []);
 
@@ -98,29 +104,39 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
 
   if (decision.kind === "over" && !busy) {
     return <main className={`saga-screen is-receipt${still ? " is-still" : ""}`}>
-      <SagaReceipt env={env} state={run.state} nextLabel={nextLabel ?? "Back to the chapters"} onNext={onNext ?? onExit} onBoard={onNext ? onExit : undefined} />
+      <SagaReceipt env={env} state={run.state} granted={granted} nextLabel={nextLabel ?? "Back to the chapters"} onNext={onNext ?? onExit} onBoard={onNext ? onExit : undefined} />
     </main>;
   }
 
   const sceneTitle = decision.kind === "scene" ? (decision.vs ? "Before the bell" : decision.halt ? "Story stop" : "Scene") : "";
   return <main className={`saga-screen${still ? " is-still" : ""}`}>
-    <SagaStrip chapterLabel={`Ch ${chapterNumber} · ${chapter?.title ?? chapterId}`} strip={{ ...described.strip, curses: curseLabels }} objective={described.objective} gate={described.gate} loan={sagaNames.fighter(run.state.protagonistId)} onMenu={onExit} />
+    <SagaStrip chapterLabel={`Ch ${chapterNumber} · ${chapter?.title ?? chapterId}`} strip={{ ...described.strip, curses: curseLabels }} objective={described.objective} gate={described.gate} loan={sagaNames.fighter(run.state.protagonistId)} onMenu={() => setMenu(true)} />
     <div className="saga-board-wrap">
       <SagaBoard env={env} described={described} pegAt={pegAt} hopMs={still ? 0 : ROLL_MS.hop} lights={lights} protagonistId={run.state.protagonistId}
         onSpace={(id) => { const space = spaceOf(id); if (space) setInfo(`${space.label ?? spaceName(space.kind)}${space.story ? " · story stop" : ""} · ${space.visited ? "landed" : space.passed ? "passed" : "ahead"}`); }} />
       {(info || notes.length > 0) && <p className="saga-ticker" aria-live="polite">{info ?? notes.join(" · ")}</p>}
     </div>
     <footer className="saga-dock">
-      {(decision.kind === "roll" || decision.kind === "keep") ? <SagaDice decision={decision} dieName={dieName} trayName={trayName} space={spaceOf} tumbling={Boolean(anim?.tumbling)} busy={busy && !anim?.tumbling} onAct={act} onFocusKeep={setFocusKeep} />
+      {(decision.kind === "roll" || decision.kind === "keep") ? <SagaDice decision={decision} pocket={described.strip.pocket} dieName={dieName} trayName={trayName} space={spaceOf} tumbling={Boolean(anim?.tumbling)} busy={busy && !anim?.tumbling} onAct={act} onFocusKeep={setFocusKeep} />
         : <p className="saga-dock-wait">{busy ? "Moving…" : decision.kind === "bout" ? "A bout is waiting." : "Your decision is open."}</p>}
     </footer>
-    {!busy && decision.kind === "choice" && <ChoiceSheet key={run.actions.length} decision={decision} onChoose={(option) => act({ type: "choose", option })} />}
-    {!busy && decision.kind === "levelUp" && <LevelUpSheet key={run.actions.length} decision={decision} onChoose={(option) => act({ type: "choose", option })} />}
-    {!busy && decision.kind === "branch" && <BranchSheet key={run.actions.length} decision={decision} space={spaceOf} onPick={(to) => act({ type: "branch", to })} />}
-    {!busy && decision.kind === "bout" && <BoutSheet key={run.actions.length} decision={decision}
+    {!busy && !menu && decision.kind === "choice" && <ChoiceSheet key={run.actions.length} decision={decision} onChoose={(option) => act({ type: "choose", option })} />}
+    {!busy && !menu && decision.kind === "levelUp" && <LevelUpSheet key={run.actions.length} decision={decision} onChoose={(option) => act({ type: "choose", option })} />}
+    {!busy && !menu && decision.kind === "branch" && <BranchSheet key={run.actions.length} decision={decision} space={spaceOf} onPick={(to) => act({ type: "branch", to })} />}
+    {!busy && !menu && decision.kind === "bout" && <BoutSheet key={run.actions.length} decision={decision} scene={boutScene(env, chapterId, decision.bout?.scene)}
+      onResume={boutOnMat ? onResumeBout : undefined}
       onFight={() => onBout(decision.bout, "hand", (result) => act({ type: "boutResult", how: "hand", ...result }))}
       onWatch={() => onBout(decision.bout, "watched", (result) => act({ type: "boutResult", how: "watched", ...result }))} />}
-    {!busy && decision.kind === "scene" && <SagaStage key={run.actions.length} env={env} state={run.state} sceneId={decision.scene} still={still} title={sceneTitle}
+    {!busy && !menu && decision.kind === "scene" && <SagaStage key={run.actions.length} env={env} state={run.state} sceneId={decision.scene} still={still} title={sceneTitle}
       onDone={(picks: ScenePick[]) => act({ type: "sceneDone", picks })} />}
+    {menu && <MenuSheet chapterTitle={chapter?.title ?? chapterId} onResume={() => setMenu(false)} onExit={onExit} />}
   </main>;
+}
+
+/** The scene a bout opens with, for the bout card's scene card: its backdrop (or the placeholder) and its place. */
+function boutScene(env: RunEnv, chapterId: string, sceneId: string | null | undefined) {
+  const chapter = env.pkg.chapters.get(chapterId);
+  const scene = sceneId ? chapter?.script?.scenes?.[sceneId] : null;
+  const place = scene?.backdrop ?? chapter?.location ?? null;
+  return { art: sagaBackdrop(place), place: place ? sagaPlaceName(place) : chapter?.title ?? "" };
 }
