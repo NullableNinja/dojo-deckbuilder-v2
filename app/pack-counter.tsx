@@ -21,9 +21,9 @@ const SERIES_KEY = "dojo-deckbuilder-v2:paper-fu-pack-counter-series";
 const PACK_ITEM = shop.items.find((item) => item.kind === TICKET);
 const SEGMENTS = 12;
 
-type Opened = PackReveal & { seriesId: string; keys: string[]; foils: string[]; serial: number; reprint: boolean };
+type Opened = PackReveal & { seriesId: string; keys: string[]; foils: string[]; serial: number };
 type CounterAction =
-  | { kind: "open" | "foil"; label: string; note: string }
+  | { kind: "open"; label: string; note: string }
   | { kind: "buy"; label: string; note: string }
   | { kind: "earn"; label: string; note: string }
   | { kind: "none"; label: string; note: string };
@@ -37,10 +37,8 @@ function counterAction(state: CareerState, series: SeriesStatus, readOnly: boole
   if (readOnly) return { kind: "none", label: "Open pack", note: "This record is read-only on this device" };
   if (state.openDojo) return { kind: "none", label: "Open pack", note: "Open Dojo is on: switch it off in Personal Settings" };
   if (!series.unlocked) return { kind: "none", label: `Opens at Level ${series.unlockLevel}`, note: "Keep playing to open this series" };
-  if (series.complete) {
-    const size = economy.foilPackSize(state, series.id);
-    return size ? { kind: "foil", label: "Open a foil pack", note: `${size} new ${size === 1 ? "foil" : "foils"} · ${plural(size, "Booster Ticket")}` } : { kind: "none", label: "Filed", note: series.gilded ? "Every card filed, every foil too" : "Every card filed" };
-  }
+  // A finished series sells no more packs: foils come from Foil Sheets (app/foil-draw.tsx), never from tickets.
+  if (series.complete) return { kind: "none", label: "Filed", note: series.gilded ? "Every card filed, every foil too" : "Every card filed" };
   if (tickets > 0) return { kind: "open", label: "Open pack", note: plural(tickets, "Booster Ticket") };
   if (PACK_ITEM && !shop.buyBlocker(state, PACK_ITEM.id)) return { kind: "buy", label: `Buy a pack · ${cashLabel(PACK_ITEM.price)}`, note: "Opened straight away" };
   return { kind: "earn", label: "Earn a ticket", note: "Win a match for a Booster Ticket" };
@@ -90,16 +88,14 @@ export function PackCounter({ edition, series, state, readOnly }: { edition: Edi
   const unlock = nextUnlock(chosen);
 
   function open(seriesId: string) {
-    const live = careerStore.get().state;
-    const reprint = Boolean(live && economy.seriesStatus(live).find((entry) => entry.id === seriesId)?.complete);
-    const result = reprint ? careerStore.openFoilReprint(seriesId) : careerStore.openBooster(seriesId);
+    const result = careerStore.openBooster(seriesId);
     const after = careerStore.get().state;
     if (result.error || !after) {
       toast({ kind: "warning", eyebrow: "Pack Counter", title: "The pack stays sealed", message: result.error === "no-ticket" ? "You need a Booster Ticket." : "Try again in a moment.", duration: 3600 });
       return;
     }
     if (after.packSerial === 1) { try { void navigator.storage?.persist?.().catch(() => undefined); } catch { /* the pack is already saved */ } }
-    setOpened({ ...packReveal(after, reprint ? null : seriesId, result.cards, result.foils), seriesId, keys: result.cards, foils: result.foils, serial: after.packSerial, reprint });
+    setOpened({ ...packReveal(after, seriesId, result.cards, result.foils), seriesId, keys: result.cards, foils: result.foils, serial: after.packSerial });
   }
 
   function buyAndOpen(seriesId: string) {
@@ -110,7 +106,7 @@ export function PackCounter({ edition, series, state, readOnly }: { edition: Edi
   }
 
   const act = () => {
-    if (action.kind === "open" || action.kind === "foil") open(chosen.id);
+    if (action.kind === "open") open(chosen.id);
     else if (action.kind === "buy") buyAndOpen(chosen.id);
     else if (action.kind === "earn") navigate({ page: "playtest" });
   };
@@ -135,8 +131,8 @@ export function PackCounter({ edition, series, state, readOnly }: { edition: Edi
     <SeriesPicker series={series} chosen={chosen.id} onChoose={choose} />
     {opened && source && live && <PackCeremony key={opened.serial}
       source={{ id: source.id, kind: "booster", name: collectionSeriesName(source.name), tagline: source.tagline, catalogIds: source.cards.map((card) => card.catalogId) }}
-      cards={opened.keys.map(entryFor)} packNumber={opened.serial} mode="career" reprint={opened.reprint}
-      remaining={live.total - (opened.reprint ? live.foils : live.owned)} progress={{ owned: live.owned, total: live.total }}
+      cards={opened.keys.map(entryFor)} packNumber={opened.serial} mode="career"
+      remaining={live.total - live.owned} progress={{ owned: live.owned, total: live.total }}
       tickets={careerStore.get().state?.wallet[TICKET] ?? 0} foils={opened.foils} plan={opened.plan} completion={opened.completion}
       imageUrlFor={(card) => imageFor(card.catalogId)}
       faceFor={(card) => faces ? <CollectionCardArt cardKey={card.catalogId} faces={faces} size="md" /> : null}

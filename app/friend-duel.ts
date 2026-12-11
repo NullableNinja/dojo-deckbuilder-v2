@@ -6,6 +6,7 @@ import { TABLE_REVISION, type EngineGame, type EnginePending, type SessionSetup 
 import { LEGACY_EDITION, withEdition, type Edition } from "./editions.ts";
 import { decodeBlob, decodeMatch, encodeBlob, encodeMatch } from "./replay-code.ts";
 import type { SavedSession } from "./engine-session.ts";
+import { stripInvisible } from "./screen-name.ts";
 
 export const INVITE_PREFIX = "PFI1";
 export const POSTCARD_PREFIX = "PFP1";
@@ -22,7 +23,8 @@ export type Postcard = { saved: SavedSession; meta: FriendMeta; to: number };
 const WINDOW_KINDS = new Set(["defense", "reaction", "reversal"]);
 
 export const newDuelId = () => Math.random().toString(36).slice(2, 10);
-export const cleanName = (name: string, fallback: string) => name.replace(/\s+/g, " ").trim().slice(0, 24) || fallback;
+/** A name as a match shows it: plain text, no invisible or direction-flipping characters, at most 24 characters. */
+export const cleanName = (name: unknown, fallback: string) => [...stripInvisible(typeof name === "string" ? name : "")].slice(0, 24).join("") || fallback;
 
 /**
  * A friend match is built the same way on both devices, so its edition travels with the invite (First Printing for older
@@ -49,10 +51,16 @@ export function standingAnswer(pending: EnginePending, absentSeat: number, order
 }
 
 export const encodeInvite = (invite: Invite) => encodeBlob(INVITE_PREFIX, invite);
-export const decodeInvite = (code: string) => decodeBlob<Invite>(INVITE_PREFIX, code);
+/** A friend's invite. Their name arrives from a link anyone can edit, so it is cleaned like a typed one. */
+export async function decodeInvite(code: string): Promise<Invite | null> {
+  const invite = await decodeBlob<Invite>(INVITE_PREFIX, code);
+  return invite && { ...invite, hostName: cleanName(invite.hostName, "A field agent") };
+}
 export const encodePostcard = (card: Postcard) => encodeMatch(POSTCARD_PREFIX, card.saved, { m: card.meta, t: card.to });
 export async function decodePostcard(code: string): Promise<Postcard | null> {
   const decoded = await decodeMatch<{ m: FriendMeta; t: number }>(POSTCARD_PREFIX, code);
   if (!decoded?.extra?.m) return null;
-  return { saved: decoded.saved, meta: decoded.extra.m, to: decoded.extra.t };
+  const names = Array.isArray(decoded.extra.m.names) ? decoded.extra.m.names : [];
+  const meta: FriendMeta = { ...decoded.extra.m, names: [cleanName(names[0], "Player 1"), cleanName(names[1], "Player 2")] };
+  return { saved: decoded.saved, meta, to: decoded.extra.t };
 }

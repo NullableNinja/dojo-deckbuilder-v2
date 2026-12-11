@@ -22,7 +22,7 @@ import { SectionHeader } from "./section-header";
 import { useCareer } from "./use-career";
 import { useMediaQuery } from "./use-media-query";
 import "./foil.css";
-import { FoilOrder } from "./foil-order";
+import { FoilStatus } from "./foil-draw";
 import "./card-library.css";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
@@ -120,7 +120,7 @@ function DossierProvenance({ card, sealed, ownership }: { card: CardEntry; seale
   return <div className={`dossier-provenance${sealed ? " is-sealed" : ""}`}>
     <OriginTag card={card} />
     <p><b>{where}</b> {source.tagline} <span className="dossier-provenance-status">{ownership}</span></p>
-    {source.kind === "booster" && <FoilOrder cardKey={card.catalogId} name={card.name} />}
+    {source.kind === "booster" && <FoilStatus cardKey={card.catalogId} />}
   </div>;
 }
 

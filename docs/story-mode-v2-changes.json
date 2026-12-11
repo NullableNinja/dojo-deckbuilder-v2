@@ -1969,7 +1969,7 @@
     {
       "id": "SM2-127",
       "area": "Pop-up cards",
-      "change": "Bout cards show prizes in concrete terms: the card pool to pick from, the named Desk Item and the stamp.",
+      "change": "Bout cards show prizes in concrete terms: the card pool to pick from, the named Desk Item and the Gold Stars.",
       "metric": "Bout cards with concrete prizes",
       "baseline": "0 (words only: \"drops a Desk Item\")",
       "baselineKind": "measured",
@@ -2313,8 +2313,8 @@
     {
       "id": "SM2-149",
       "area": "Rewards and meta",
-      "change": "Completing a chapter grants Commendation Stamps, the Forge's upgrade material.",
-      "metric": "forgeMaterial commendation-stamp grants per chapter first clear",
+      "change": "Completing a chapter grants Gold Stars, the Forge's upgrade material.",
+      "metric": "forgeMaterial gold-star grants per chapter first clear",
       "baseline": "0",
       "baselineKind": "absent",
       "baselineSource": "app/career.ts",
@@ -2328,8 +2328,8 @@
     {
       "id": "SM2-150",
       "area": "Rewards and meta",
-      "change": "Completing a character's arc grants a bigger stamp bundle.",
-      "metric": "Stamps per arc complete",
+      "change": "Completing a character's arc grants a bigger Gold Star bundle.",
+      "metric": "Gold Stars per arc complete",
       "baseline": "0",
       "baselineKind": "absent",
       "baselineSource": "app/career.ts",
@@ -2356,7 +2356,7 @@
     {
       "id": "SM2-152",
       "area": "Rewards and meta",
-      "change": "The stamp amount is shown before you start.",
+      "change": "The Gold Star amount is shown before you start.",
       "metric": "Arc and chapter screens that show the reward",
       "baseline": "n/a",
       "baselineKind": "absent",
@@ -2377,7 +2377,7 @@
       "baseline": "0 (a verdict line)",
       "baselineKind": "counted from code",
       "baselineSource": "app/story-mode-verdict.tsx",
-      "target": "≥ 10 (rolls, laps, route, fights, how played, levels, perks, events, IOUs, stamps)",
+      "target": "≥ 10 (rolls, laps, route, fights, how played, levels, perks, events, IOUs, Gold Stars)",
       "milestone": "M1.5",
       "verify": "npm run audit:story",
       "scorecard": [
@@ -2449,8 +2449,8 @@
     {
       "id": "SM2-158",
       "area": "Rewards and meta",
-      "change": "The Arc Ledger collects every arc's chapters with their stamps and best receipts.",
-      "metric": "Place where your stamps collect across runs",
+      "change": "The Arc Ledger collects every arc's chapters with their Gold Stars and best receipts.",
+      "metric": "Place where your Gold Stars collect across runs",
       "baseline": "absent (progress is counters)",
       "baselineKind": "absent",
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 1",
@@ -2500,7 +2500,7 @@
       "baseline": "1 line (act, page, HP)",
       "baselineKind": "measured",
       "baselineSource": "docs/story-mode-v2-scorecard.md, measure 1",
-      "target": "line + map thumbnail + stamps",
+      "target": "line + map thumbnail + Gold Stars",
       "milestone": "M2b",
       "verify": "tests/home-hero.test.mjs (Continue card fields)",
       "scorecard": [
@@ -3080,7 +3080,7 @@
       "id": "SM2-199",
       "area": "Save carry-over",
       "change": "Your v1 history shows up on first v2 load (chapters won marked on the arc screen), idempotently.",
-      "metric": "v1 progress shown as stamps",
+      "metric": "v1 progress shown as chapter marks",
       "baseline": "0",
       "baselineKind": "absent",
       "baselineSource": "absent in v1: no such feature in app/story-*.ts(x)",

@@ -114,11 +114,18 @@
     "firstClear": [
       {
         "kind": "forgeMaterial",
-        "id": "commendation-stamp",
+        "id": "gold-star",
         "amount": 2,
         "for": "protagonist"
       }
     ]
+  },
+  "consolation": {
+    "tornPage": {
+      "id": "torn-parry-1-dish",
+      "title": "The Dish, Itemized",
+      "text": "A page torn from a ledger: 'One casserole dish, orange, with lid. Lid: on loan.' The loan has no end date."
+    }
   },
   "worldChanges": [],
   "retells": []

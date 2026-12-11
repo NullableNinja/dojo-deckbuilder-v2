@@ -211,20 +211,24 @@ test("seeded simulations: each shipped upgrade stays within the limit when the g
 const careerAt = (merit) => ({ ...economy.newCareer({ profileId: "test", createdAt: "2026-12-11T00:00:00.000Z", rngSeed: 1 }), merit });
 const meritFor = (level) => economy.levels.find((entry) => entry.level === level).meritTotal;
 
-test("Stamps come from the Clearance Level track at Levels 8, 12, 16, 22, 26 and 30, derived from Merit", () => {
-  assert.deepEqual(stampLevels(), [8, 12, 16, 22, 26, 30]);
+test("Stamps come from the Clearance Level track (level-ups and quarter milestones), derived from Merit", () => {
+  const track = economy.levels;
+  const atLevels = track.filter((entry) => entry.rewards.some((reward) => reward.kind === "gold-star")).map((entry) => entry.level);
+  assert.deepEqual(stampLevels(), atLevels);
+  assert.deepEqual(atLevels, [7, 12, 17, 22, 27, 30], "with the Forge at Level 7 and its slots (owner, Dec 11)");
   assert.equal(levelStamps(careerAt(0)).length, 0);
-  assert.equal(levelStamps(careerAt(meritFor(12))).length, 2, "a player already past a level has its Stamp");
-  assert.equal(stampWallet(emptyWorkshop(), careerAt(meritFor(30))).balance, 6);
+  const upTo = (level) => track.flatMap((entry) => [...entry.rewards.filter(() => entry.level <= level), ...Object.values(entry.quarters ?? {}).flat().filter(() => entry.level < level)]).filter((reward) => reward.kind === "gold-star").reduce((sum, reward) => sum + (reward.count ?? 1), 0);
+  assert.equal(levelStamps(careerAt(meritFor(12))).reduce((sum, entry) => sum + entry.count, 0), upTo(12), "a player already past a level or a quarter has its Stamp");
+  assert.equal(stampWallet(emptyWorkshop(), careerAt(meritFor(30))).balance, upTo(30));
 });
 
 test("a grant from a source pays once, and Story Mode's grants add to the level track's", () => {
   let workshop = grantStamps(emptyWorkshop(), "story:chapter-dan-3", 1, "2026-12-11T10:00:00.000Z").workshop;
   assert.equal(grantStamps(workshop, "story:chapter-dan-3", 1, null).error, "Already filed.");
   workshop = grantStamps(workshop, "story:arc-1", 2, null).workshop;
-  const wallet = stampWallet(workshop, careerAt(meritFor(8)));
+  const wallet = stampWallet(workshop, careerAt(meritFor(7)));
   assert.deepEqual([wallet.earned, wallet.balance], [4, 4]);
-  assert.ok(wallet.receipts.some((receipt) => receipt.label === "Clearance Level 8" && receipt.change === 1));
+  assert.ok(wallet.receipts.some((receipt) => receipt.label === "Clearance Level 7" && receipt.change === 1));
 });
 
 test("each fighter can take Conditioning and exactly one of Fast-tracked or Second Wind, from its printed data", () => {
@@ -266,15 +270,16 @@ test("refinement: owned Market Attacks and Defenses only, once per card; starter
   assert.ok(offered.has(ATTACK.catalogId) && offered.has(DEFENSE.catalogId));
   const state = careerAt(meritFor(12));
   let workshop = emptyWorkshop();
+  const earned = stampWallet(workshop, state).balance;
   assert.match(refineCard(workshop, stampWallet(workshop, state), ATTACK.catalogId, () => false, "x", "v").error, /Collect this card/);
   workshop = refineCard(workshop, stampWallet(workshop, state), ATTACK.catalogId, () => true, "x", "v").workshop;
   assert.equal(refineCard(workshop, stampWallet(workshop, state), ATTACK.catalogId, () => true, "x", "v").error, "This card is already refined.");
-  assert.equal(stampWallet(workshop, state).balance, 1);
+  assert.equal(stampWallet(workshop, state).balance, earned - 1);
   workshop = refineCard(workshop, stampWallet(workshop, state), DEFENSE.catalogId, () => true, "y", "v").workshop;
   assert.deepEqual(workshop.refinements.map((entry) => entry.catalogId), [ATTACK.catalogId, DEFENSE.catalogId]);
   const picked = carryFirst(workshop, DEFENSE.catalogId).workshop;
   assert.deepEqual(picked.refinements.map((entry) => entry.catalogId), [DEFENSE.catalogId, ATTACK.catalogId], "the player picks which refined card a match carries");
-  assert.equal(stampWallet(picked, state).balance, 0, "picking is free");
+  assert.equal(stampWallet(picked, state).balance, earned - 2, "picking is free");
   assert.deepEqual(playerSeatUpgrades({ commendations: {}, refinements: picked.refinements, upgradesOn: true }, {})[0].refinements.map((entry) => entry.catalogId), [DEFENSE.catalogId]);
 });
 
@@ -291,11 +296,11 @@ test("spends past the Stamps a career earned pay for nothing: those upgrades sit
     spends: [spend(FIGHTERS[0], "2026-12-01T00:00:00.000Z"), spend(FIGHTERS[1], "2026-12-02T00:00:00.000Z"), spend(FIGHTERS[2], "2026-12-03T00:00:00.000Z")],
     commendations: Object.fromEntries(FIGHTERS.slice(0, 3).map((fighter) => [fighter.catalogId, "conditioning"])),
   });
-  const atEight = careerAt(meritFor(8));
+  const atEight = careerAt(meritFor(7));
   assert.deepEqual(Object.keys(paidUpgrades(record, atEight).commendations), [FIGHTERS[0].catalogId], "one Stamp earned pays for the oldest spend only");
   assert.deepEqual([stampWallet(record, atEight).unpaid, stampWallet(record, atEight).balance], [2, 0]);
-  assert.equal(Object.keys(paidUpgrades(record, careerAt(meritFor(16))).commendations).length, 3, "every spend plays once the Stamps cover it");
-  assert.equal(stampWallet(record, careerAt(meritFor(16))).unpaid, 0);
+  assert.equal(Object.keys(paidUpgrades(record, careerAt(meritFor(12))).commendations).length, 3, "every spend plays once the Stamps cover it");
+  assert.equal(stampWallet(record, careerAt(meritFor(12))).unpaid, 0);
 });
 
 test("a spend on an upgrade the rules retired is refunded on read", () => {

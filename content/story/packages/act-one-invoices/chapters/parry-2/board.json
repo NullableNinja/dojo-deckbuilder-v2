@@ -21,7 +21,13 @@
       "id": "t02",
       "kind": "event",
       "x": 23.7,
-      "y": 91
+      "y": 91,
+      "label": "Canteen noticeboard",
+      "passing": [
+        {
+          "kind": "event.draw"
+        }
+      ]
     },
     {
       "id": "t03",
@@ -138,7 +144,13 @@
       "id": "t20",
       "kind": "event",
       "x": 88,
-      "y": 76.3
+      "y": 76.3,
+      "label": "Canteen noticeboard",
+      "passing": [
+        {
+          "kind": "event.draw"
+        }
+      ]
     },
     {
       "id": "t21",
@@ -162,36 +174,36 @@
     {
       "id": "a1",
       "kind": "shop",
-      "x": 27.9,
-      "y": 44.9,
+      "x": 32.4,
+      "y": 53.6,
       "wing": "canteen"
     },
     {
       "id": "a2",
       "kind": "treasure",
-      "x": 29.3,
-      "y": 39.8,
+      "x": 47,
+      "y": 46.7,
       "wing": "canteen"
     },
     {
       "id": "a3",
       "kind": "event",
-      "x": 30.8,
-      "y": 34.7,
+      "x": 42.5,
+      "y": 33.1,
       "wing": "canteen"
     },
     {
       "id": "a4",
       "kind": "rest",
-      "x": 32.2,
-      "y": 29.7,
+      "x": 33.7,
+      "y": 20.7,
       "wing": "canteen"
     },
     {
       "id": "b1",
       "kind": "door",
-      "x": 73.6,
-      "y": 31,
+      "x": 76.6,
+      "y": 20,
       "wing": "archive",
       "opensWhen": {
         "flag": "run.archive-key"
@@ -200,30 +212,30 @@
     {
       "id": "b2",
       "kind": "witness",
-      "x": 73.6,
-      "y": 36.4,
+      "x": 66.8,
+      "y": 29.7,
       "wing": "archive",
       "objective": true
     },
     {
       "id": "b3",
       "kind": "event",
-      "x": 73.6,
-      "y": 41.8,
+      "x": 59.4,
+      "y": 40.4,
       "wing": "archive"
     },
     {
       "id": "b4",
       "kind": "elite",
-      "x": 73.6,
-      "y": 47.3,
+      "x": 58.7,
+      "y": 52,
       "wing": "archive"
     },
     {
       "id": "b5",
       "kind": "witness",
-      "x": 73.6,
-      "y": 52.7,
+      "x": 70.8,
+      "y": 60.2,
       "wing": "archive",
       "objective": true
     }

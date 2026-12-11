@@ -11,6 +11,7 @@ import { backIn, dispatchesOf } from "./job-dispatch";
 import { attemptsLeft, readReview, REVIEW } from "./quarterly-review";
 import { navigate, type StoryActId, type StoryRoute } from "./routing";
 import { storyModeStatus } from "./story-mode-status";
+import { LockSeal, useModeAccess } from "./mode-gate";
 import "./today-checklist.css";
 
 /** `extra`: on offer, never counted as open (Story Mode, the Daily Bout, a Corporate Ladder run you have not started). */
@@ -58,12 +59,17 @@ function rows(now = Date.now()): Row[] {
 }
 
 export function TodayChecklist() {
-  const list = rows();
+  const access = useModeAccess();
+  // A mode that is still locked stays on the list as a teaser (never counted as open); its row opens the mode's gate.
+  const list = rows().map((row) => {
+    const lock = access.forPlayCard(row.id);
+    return lock && !lock.open ? { ...row, lock, done: false, extra: true, detail: `Unlocks at Clearance Level ${lock.level}` } : { ...row, lock: null };
+  });
   const remaining = list.filter((row) => !row.done && !row.extra).length;
   return <section className="shell home-block today-list" aria-labelledby="today-title">
     <header className="home-block-head"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="today-title">Today.</h2><p>{remaining ? `${remaining} thing${remaining === 1 ? "" : "s"} still open today.` : "All caught up for today."}</p></div></header>
-    <ul>{list.map((row) => <li key={row.id} className={row.done ? "is-done" : row.extra ? "is-extra" : ""}>
-      <button type="button" onClick={row.go}><span className="today-check" aria-hidden="true">{row.done ? "✓" : row.extra ? "+" : ""}</span><span><b>{row.label}</b><small>{row.detail}</small></span><i aria-hidden="true">→</i></button>
+    <ul>{list.map((row) => <li key={row.id} className={`${row.done ? "is-done" : row.extra ? "is-extra" : ""}${row.lock ? " is-mode-locked" : ""}`}>
+      <button type="button" onClick={row.go}><span className="today-check" aria-hidden="true">{row.done ? "✓" : row.extra ? "+" : ""}</span><span><b>{row.label}<LockSeal access={row.lock} /></b><small>{row.detail}</small></span><i aria-hidden="true">→</i></button>
     </li>)}</ul>
   </section>;
 }

@@ -108,19 +108,56 @@ function ringPoint(index, count) {
   return [50, bottom];
 }
 
-/** A token in a board plan: `kind`, `kind*` (an objective space), `story:open`, `key:<flag>`, `shortcut><tile>`. */
+/**
+ * A token in a board plan: `kind`, `kind*` (an objective space), `kind^` (it also deals an event when the peg passes it),
+ * `story:open`, `key:<flag>`, `door:<flag>`, `shortcut><tile>`.
+ */
 function tileFrom(token, id, spec, extra = {}) {
-  const objective = token.endsWith("*");
-  const bare = objective ? token.slice(0, -1) : token;
+  const objective = token.includes("*");
+  const dealsOnPass = token.includes("^");
+  const bare = token.replace(/[*^]/g, "");
   const [kind, arg] = bare.split(/[:>]/);
   const tile = { id, kind, ...extra };
   if (objective) tile.objective = true;
+  if (dealsOnPass) { tile.label = spec.noticeboard ?? "Noticeboard"; tile.passing = [{ kind: "event.draw" }]; }
   if (kind === "story") tile.scene = `${spec.id}.${arg}`;
   if (kind === "key") tile.sets = arg;
   if (kind === "shortcut") { tile.exit = arg; tile.cost = 3; tile.label = "Pneumatic tube"; }
   if (kind === "door") tile.opensWhen = { flag: arg };
   if (kind === "hazard") tile.label = spec.hazardLabel ?? "Wet floor";
   return tile;
+}
+
+// A wing bows into the board on a curve from the ring space it leaves to the one it rejoins, its spaces evenly spaced
+// along it. Of a few depths of bow, the one whose spaces keep the most room from every other space wins, so 44 px
+// buttons do not overlap on a phone. On a 390 x 844 phone the board is about 330 x 500 px: one percent across is
+// 3.3 px, one percent down is 5 px.
+const PHONE_PX = { x: 3.3, y: 5 };
+const BOWS = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+const SAMPLES = 200;
+const round1 = (value) => Math.round(value * 10) / 10;
+const phoneGap = (a, b) => Math.hypot((a.x - b.x) * PHONE_PX.x, (a.y - b.y) * PHONE_PX.y);
+
+/** `count` points evenly spaced (by length on the phone) along a quadratic curve, excluding its ends. */
+function alongCurve(from, control, to, count) {
+  const at = (t) => ({ x: (1 - t) ** 2 * from.x + 2 * (1 - t) * t * control.x + t ** 2 * to.x, y: (1 - t) ** 2 * from.y + 2 * (1 - t) * t * control.y + t ** 2 * to.y });
+  const samples = Array.from({ length: SAMPLES + 1 }, (_, index) => at(index / SAMPLES));
+  const lengths = [0];
+  for (let index = 1; index <= SAMPLES; index += 1) lengths.push(lengths[index - 1] + phoneGap(samples[index], samples[index - 1]));
+  const total = lengths[SAMPLES];
+  return Array.from({ length: count }, (_, index) => {
+    const goal = (total * (index + 1)) / (count + 1);
+    const sample = samples[lengths.findIndex((length) => length >= goal)];
+    return { x: round1(sample.x), y: round1(sample.y) };
+  });
+}
+
+/** Where a wing's spaces go: the bow that leaves the most room between them and every space already placed. */
+function wingPoints(from, to, count, placed) {
+  const middle = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
+  const room = (points) => Math.min(...points.flatMap((point, index) => [...placed, from, to, ...points.slice(0, index)].map((other) => phoneGap(point, other))));
+  const options = BOWS.map((bow) => alongCurve(from, { x: middle.x + (50 - middle.x) * bow * 2, y: middle.y + (50 - middle.y) * bow * 2 }, to, count));
+  return options.reduce((best, points) => (room(points) > room(best) ? points : best));
 }
 
 function boardFor(spec) {
@@ -132,13 +169,7 @@ function boardFor(spec) {
     const from = tiles[wing.at];
     const to = tiles[wing.rejoin];
     const letter = String.fromCharCode(97 + wingIndex);
-    const wingTiles = wing.tiles.map((token, index) => {
-      const share = (index + 1) / (wing.tiles.length + 1);
-      const x = from.x + (to.x - from.x) * share;
-      const y = from.y + (to.y - from.y) * share;
-      const pull = 0.38;
-      return tileFrom(token, `${letter}${index + 1}`, spec, { x: Math.round((x + (50 - x) * pull) * 10) / 10, y: Math.round((y + (50 - y) * pull) * 10) / 10, wing: wing.theme });
-    });
+    const wingTiles = wingPoints(from, to, wing.tiles.length, tiles).map(({ x, y }, index) => tileFrom(wing.tiles[index], `${letter}${index + 1}`, spec, { x, y, wing: wing.theme }));
     tiles.push(...wingTiles);
     edges.push([from.id, wingTiles[0].id], ...wingTiles.slice(1).map((tile, index) => [wingTiles[index].id, tile.id]), [wingTiles.at(-1).id, to.id]);
     wingsOut[wing.theme] = { theme: wing.theme, label: wing.label };
@@ -164,7 +195,8 @@ function chapterFile(spec, arc) {
       carbons: spec.fights,
     },
     events: { file: "events.json", act: arc.act, mix: { chapter: 0.5, act: 0.2, global: 0.3 } },
-    rewards: { firstClear: [{ kind: "forgeMaterial", id: "commendation-stamp", amount: spec.retells?.length ? 3 : 2, for: "protagonist" }] },
+    rewards: { firstClear: [{ kind: "forgeMaterial", id: "gold-star", amount: spec.retells?.length ? 3 : 2, for: "protagonist" }] },
+    consolation: spec.tornPage ? { tornPage: spec.tornPage } : {},
     worldChanges: [], retells: spec.retells ?? [],
   };
 }
@@ -176,6 +208,12 @@ const V1_EFFECT = {
 };
 const v1Effects = (effects = {}) => Object.entries(effects).flatMap(([key, value]) => V1_EFFECT[key]?.(value) ?? []);
 const V1_DELIVERY = { night_book: "night_book", minutes: "minutes", transcript: "memo", stage_direction: "narrator_caption", spoken: "cast" };
+/**
+ * v1 filed every encounter under the Night Book; v2 gives each encounter the voice of what it is (an invoice is read off
+ * the receipt itself, a meal or a bell is heard), so the Night Receptionist keeps her voice for her own entries.
+ */
+const ENCOUNTER_VOICE = { "carbon-bout": "receipt", heal: "overheard", move: "overheard" };
+const voiceOf = (entry, box) => (box.delivery === "night_book" && ENCOUNTER_VOICE[entry.kind]) || V1_DELIVERY[box.delivery] || "night_book";
 const walkAway = { label: "Walk away", walkAway: true };
 
 /** v1's incidents and encounters of an act as its event pool (gates become `chapterWon` where the package has the node). */
@@ -192,8 +230,8 @@ function actPool(act, chapters) {
     const options = entry.choices ? entry.choices.map((choice) => ({ label: choice.label, effects: v1Effects(choice.effects) })) : ENCOUNTER_OPTIONS[entry.kind](entry);
     const event = {
       id: `act-${act.toLowerCase()}-${entry.id}`, title: entry.title, rarity: entry.choices ? "uncommon" : "common", kind: entry.choices ? "choice" : entry.kind === "carbon-bout" ? "bout" : "choice",
-      tags: ["act", "invoices"], canonEvent: entry.eventId, delivery: V1_DELIVERY[entry.text[0].delivery] ?? "night_book",
-      text: entry.text.flatMap((box) => splitLine(box.text).map((text) => ({ delivery: V1_DELIVERY[box.delivery] ?? "night_book", text }))), options: [...options, walkAway],
+      tags: ["act", "invoices"], canonEvent: entry.eventId, delivery: voiceOf(entry, entry.text[0]),
+      text: entry.text.flatMap((box) => splitLine(box.text).map((text) => ({ delivery: voiceOf(entry, box), text }))), options: [...options, walkAway],
     };
     const gate = chapterOfNode.get(entry.availableAfter);
     if (gate) event.requires = { chapterWon: gate };
