@@ -4,7 +4,6 @@
 import type { EventContext, SavedSession, SessionMode, SessionSetup, TableOptions } from "./engine-session.ts";
 import type { FriendMeta } from "./friend-duel.ts";
 import { saveStorage, visitStorage } from "./save-store.ts";
-import { DUEL_SAVE_KEY } from "./auto-finished.ts";
 
 /**
  * A launch's say over Auto battle (docs/auto-battle-plan.md §3.9). `offer: false` hides Auto for this bout (a mode that
@@ -53,7 +52,7 @@ export const NEEDS_THE_PLAYER: AutoLaunch = { offer: false };
 
 const KEY = "dojo-deckbuilder-v2:paper-fu-launch-v1";
 /** Where the #play mat keeps the engine duel in progress (app/quick-duel-table.tsx), so a page can tell one is waiting. */
-export const ENGINE_DUEL_STORAGE_KEY = DUEL_SAVE_KEY;
+export const ENGINE_DUEL_STORAGE_KEY = "dojo-deckbuilder-v2:ddb-engine-duel";
 
 /** The event of the engine duel the mat has saved mid-bout, if any (a mode offers "Back to the bout" for its own). */
 export function savedDuelEvent(): { kind?: string; id?: string } | null {

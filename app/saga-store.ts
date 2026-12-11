@@ -1,15 +1,15 @@
-// The Saga save in the browser (framework §8.3): one localStorage key holding the Saga (engine/story/saga.mjs) and the
+// The Saga save in the browser (framework §8.3): one record, through the storage adapter, holding the Saga (engine/story/saga.mjs) and the
 // chapter run in progress as seed + action log, with the carry it started from and a small snapshot for the Continue
 // line. Every write is based on the stored revision and bumps it, so a stale tab cannot overwrite a newer save. A bout
 // sent to the mat is remembered by its key until its result is filed, so a reload mid-bout loses nothing.
 // Framework-free (Storage is passed in), so Node tests run it. No rules here: replay, results and grants are the engine's.
-import { saveStorage } from "./save-store.ts";
 import {
   ARCHIVE_KEY, SAGA_KEY, V1_KEY, applyRenames, carryFor, chooseKeepsake, emptyArchive, emptySaga, mergeArchive, migrateV1, parseSaga, pendingHandoff,
   reassignRun, recordChapterResult, takeHandoff,
 } from "../engine/story/saga.mjs";
 import { createChapterRun, replay, runReceipt } from "../engine/story/chapter-run.mjs";
 import type { RunAction, RunEnv, RunState } from "./saga-view.ts";
+import { saveStorage } from "./save-store.ts";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type BoutHow = "hand" | "watched";
@@ -27,16 +27,14 @@ export type SagaRun = {
 export type Saga = ReturnType<typeof emptySaga> & { run: SagaRun | null };
 export type Grant = { key: string; rewards: { kind: string; id?: string; amount?: number; for?: string }[] };
 
-/** The store the Saga lives in: get and set by full key (the site's save adapter in the browser, a Map in tests). */
-export type SagaStore = Pick<Storage, "getItem" | "setItem">;
-/** The browser's store, through the site's save adapter (app/save-store.ts), so the Saga travels in saves and syncs. */
-const browserStorage = (): SagaStore | null => (saveStorage.available ? saveStorage : null);
+/** The calls the Saga save needs: the storage adapter (app/save-store.ts) in the browser, a test hands in its own. */
+type SagaStore = Pick<Storage, "getItem" | "setItem">;
 
 const isRun = (run: any): run is SagaRun => Boolean(run) && typeof run.arcId === "string" && typeof run.chapterId === "string"
   && Number.isInteger(run.seed) && Array.isArray(run.actions);
 
 /** The stored Saga (an empty one when there is none or it cannot be read); a run that cannot be read is dropped. */
-export function readSaga(store: SagaStore | null = browserStorage()): Saga {
+export function readSaga(store: SagaStore | null = saveStorage): Saga {
   let raw: string | null = null;
   try { raw = store?.getItem(SAGA_KEY) ?? null; } catch { /* storage blocked: a fresh Saga */ }
   const saga = parseSaga(raw) as Saga;
@@ -49,7 +47,7 @@ export function readSaga(store: SagaStore | null = browserStorage()): Saga {
  * Applies `change` to the newest stored Saga and writes it with the next revision. Returns the Saga now stored, or null
  * when storage refused the write (the screen keeps playing; the next write tries again).
  */
-export function commitSaga(change: (saga: Saga) => Saga, store: SagaStore | null = browserStorage()): Saga | null {
+export function commitSaga(change: (saga: Saga) => Saga, store: SagaStore | null = saveStorage): Saga | null {
   const stored = readSaga(store);
   const next = { ...change(stored), revision: stored.revision + 1 };
   try { store?.setItem(SAGA_KEY, JSON.stringify(next)); return next; } catch { return null; }
@@ -184,7 +182,7 @@ function readJson(store: SagaStore | null, key: string): any {
  * story archive (an old tab writing the v1 key never loses a v2 find), and the first time, a Saga that has never been
  * written takes v1's chapters won (by Living Dojo node), the Night Book's read scenes and a closed run's Desk Items.
  */
-export function absorbV1(env: RunEnv, saga: Saga, store: SagaStore | null = browserStorage()): Saga {
+export function absorbV1(env: RunEnv, saga: Saga, store: SagaStore | null = saveStorage): Saga {
   const v1 = readJson(store, V1_KEY);
   if (!v1) return saga;
   const archive = mergeArchive(readJson(store, ARCHIVE_KEY) ?? emptyArchive(), v1);

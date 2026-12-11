@@ -15,10 +15,10 @@ type EventSpec = {
   shared?: true;
   /** Where the result screen leads instead of Rematch and Back to setup: the mode's own home (a hash route). */
   returnTo?: EventReturn;
-  /** The result screen leads straight back (one tap): the K.O. comic and the payroll wait behind buttons on it. */
-  quickReturn?: true;
   /** The match needs its player (a puzzle, an exam, a lesson): no Auto battle (docs/auto-battle-plan.md §3.9). */
   auto?: false;
+  /** The result screen leads straight back (one tap): the K.O. comic and the payroll wait behind buttons on it. */
+  quickReturn?: true;
 };
 /**
  * `toRunAct`: the home is the Classic boards' (Story Mode v1), whose board lives on the active run's act page under this

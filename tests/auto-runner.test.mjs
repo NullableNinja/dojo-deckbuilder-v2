@@ -102,7 +102,7 @@ test("a Story Mode bout finished away is noted for its board, and its card leads
   storage.setItem(DUEL_SAVE_KEY, JSON.stringify(markUnattended(session.save())));
   const { deps } = countingDeps(storage);
   const away = finishSavedDuel(storage, (finished) => fileFinishedMatch(finished, deps));
-  // The v1 board moved under Classic boards when the Saga took #campaigns/story (Story Mode v2 M1.5).
+  // Story Mode v1 boards are the Classic boards since Story Mode v2 (decision 256): the card leads home there.
   assert.equal(away.returnTo?.hash, "#campaigns/story/classic");
   const noted = readFinishedBouts(storage);
   assert.equal(noted.length, 1);

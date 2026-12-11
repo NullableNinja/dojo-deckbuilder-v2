@@ -7,9 +7,13 @@ import { kataTally, type KataTally } from "./kata-progress.ts";
 import { jobTally, type JobTally } from "./job-progress.ts";
 import { examsPassed } from "./fundamentals-progress.ts";
 import { saveStorage } from "./save-store.ts";
+import { seriesName, seriesTally, type SeriesTally } from "./series-progress.ts";
 
-/** An item is paid by one of: a Clearance Level, Kata Problems solved, clean solves, or different Job Board contracts completed. */
-export type Cosmetic = { id: string; name: string; level?: number; kata?: number; clean?: number; contracts?: number; exams?: number; blurb?: string };
+/**
+ * An item is paid by one of: a Clearance Level, Kata Problems solved, clean solves, different Job Board contracts
+ * completed, a completed booster series (`series`), or every series of a printing (`printing`).
+ */
+export type Cosmetic = { id: string; name: string; level?: number; kata?: number; clean?: number; contracts?: number; exams?: number; series?: string; printing?: string; blurb?: string };
 export type Slot = "cardBack" | "matFrame" | "boardToken" | "title";
 export type Equipped = Record<Slot, string>;
 /** Every cosmetic by slot, in the Wardrobe's order. A board token is the piece that hops along the roguelike boards. */
@@ -19,8 +23,10 @@ export const SLOT_TITLE: Record<Slot, string> = { cardBack: "Card backs", matFra
 export const SLOT_NAME: Record<Slot, string> = { cardBack: "Card back", matFrame: "Mat frame", boardToken: "Board token", title: "Title" };
 export const DIPLOMAS = catalog.diplomas as { belt: string; level: number; color: string }[];
 
-/** Whether the player has earned an item: their level, and the Kata tally on this device. */
-export function isUnlocked(item: Cosmetic, level: number, tally: KataTally = kataTally(), jobs: Pick<JobTally, "ledger"> = jobTally()) {
+/** Whether the player has earned an item: their level, the Kata tally on this device, and their completed series. */
+export function isUnlocked(item: Cosmetic, level: number, tally: KataTally = kataTally(), jobs: Pick<JobTally, "ledger"> = jobTally(), series: SeriesTally = seriesTally()) {
+  if (item.series !== undefined) return series.complete.has(item.series);
+  if (item.printing !== undefined) return series.printings.has(item.printing);
   if (item.contracts !== undefined) return jobs.ledger >= item.contracts;
   if (item.exams !== undefined) return examsPassed() >= item.exams;
   if (item.kata !== undefined) return tally.solved >= item.kata;
@@ -34,6 +40,8 @@ export function requirementLabel(item: Cosmetic) {
   if (item.exams !== undefined) return `Pass all ${item.exams} exams of The Fundamentals`;
   if (item.kata !== undefined) return `Solve ${item.kata} Kata Problems`;
   if (item.clean !== undefined) return `${item.clean} clean Kata solves`;
+  if (item.series !== undefined) return `Complete the ${seriesName(item.series)} series`;
+  if (item.printing !== undefined) return `Complete every ${item.printing === "second-printing" ? "Second" : "First"} Printing series`;
   return `Level ${item.level}`;
 }
 

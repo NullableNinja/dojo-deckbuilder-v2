@@ -167,12 +167,6 @@ export default function QuickDuelMat({ start, startKey, rulesVersion, table, dif
   live.current = session;
   // Leaving by "Keep it for later" or "Abandon" decides the match's fate; any other way out with Auto on hands it over.
   const decided = useRef(false);
-  useEffect(() => {
-    if (!session) { clearSaved(); onExit(); return; }
-    // A new duel is saved before its first move, so a reload during the face-off resumes it (a launched special
-    // match, such as a Story Mode bout, would otherwise be lost: its launch request is taken on arrival).
-    if (start !== "resume") save(session);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Leaving the mat with Auto holding the seat (another page, the Index): Auto finishes the bout and files it, and the
   // card waits on the page you went to (§3.7). Checked a moment after unmount, so a development remount is not a leave.
   const mounted = useRef(false);
@@ -183,13 +177,19 @@ export default function QuickDuelMat({ start, startKey, rulesVersion, table, dif
       window.setTimeout(() => { if (!mounted.current && !decided.current) handOffIfOnAuto(live.current); }, 0);
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!session) return null;
   const save = (current: EngineSession) => {
     try {
       if (current.over) saveStorage.removeItem(ENGINE_DUEL_STORAGE_KEY);
       else saveStorage.setItem(ENGINE_DUEL_STORAGE_KEY, JSON.stringify(unattended.current ? markUnattended(current.save()) : current.save()));
     } catch { /* storage full or blocked: the duel continues unsaved */ }
   };
+  useEffect(() => {
+    if (!session) { clearSaved(); onExit(); return; }
+    // A new duel is saved before its first move, so a reload during the face-off resumes it (a launched special
+    // match, such as a Story Mode bout, would otherwise be lost: its launch request is taken on arrival).
+    if (start !== "resume") save(session);
+  }, [session]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!session) return null;
   /** Auto holds every seat its person owns: mark the save unattended, then finish and file it now. */
   function handOffIfOnAuto(current: EngineSession | null) {
     if (!current || current.over || !current.allOnAuto()) return;
