@@ -2,7 +2,7 @@
 // Signed out: Google, Discord or an e-mail link. Signed in: last sync, Sync now, Download my data, Sign out, and
 // Delete my account and cloud save. Nothing is uploaded before the player signs in.
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { cloudEnabled } from "./cloud-config";
+import { cloudEnabled, framedPage } from "./cloud-config";
 import { deleteCloudAccount, downloadCloudData, emailSignInLink, signedInHere, signInWith, signOut, syncNow, useCloudStatus } from "./cloud-runtime";
 import type { ToastInput } from "./paper-toast-context";
 
@@ -17,6 +17,11 @@ function saveJson(value: unknown, name: string) {
 
 export function CloudAccount({ onToast }: { onToast: (toast: ToastInput) => void }) {
   if (!cloudEnabled) return null;
+  // GitHub Pages cannot forbid framing, so another site could show this page and trick a tap on Delete or Sign out.
+  if (framedPage()) return <article className="save-card cloud-account" aria-labelledby="cloud-account-title">
+    <h3 id="cloud-account-title">Keep my progress everywhere</h3>
+    <p>Open Paper-Fu in its own tab to sign in or manage your account.</p>
+  </article>;
   return <CloudAccountCard onToast={onToast} />;
 }
 
@@ -44,7 +49,7 @@ function CloudAccountCard({ onToast }: { onToast: (toast: ToastInput) => void })
 
   if (!signedIn) return <article className="save-card cloud-account" aria-labelledby="cloud-account-title">
     <h3 id="cloud-account-title">Keep my progress everywhere</h3>
-    <p>Sign in to keep your save in your account and on every device you sign in on. The cloud keeps only your sign-in id and your save, never your name or e-mail, and nothing leaves this device until you sign in.</p>
+    <p>Sign in to keep your save in your account and on every device you sign in on. The sign-in service keeps your e-mail address; the save table keeps only your sign-in id and your save (which includes the agent name you picked). Nothing leaves this device until you sign in.</p>
     {status.message && <p className="cloud-account-note" role="status">{status.message}</p>}
     <div className="save-actions">
       <button type="button" className="button primary" disabled={busy} onClick={() => act(() => signInWith("google"))}>Continue with Google</button>

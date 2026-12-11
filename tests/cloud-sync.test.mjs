@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { crc32, economy, parseStoredRecord } from "../app/career.ts";
 import { CLOUD_SAVE_LIMIT, cloudSaveOf, isCloudSave, mergeSaves, syncOnce } from "../app/cloud-sync.ts";
-import { readCloudConfig } from "../app/cloud-config.ts";
+import { readCloudConfig, withoutTokenFragment } from "../app/cloud-config.ts";
 import { createSupabaseCloud } from "../app/cloud-supabase.ts";
 import { exportableRecords, saveKey } from "../app/save-store.ts";
 
@@ -154,7 +154,24 @@ test("sign-in stays off without settings, and refuses anything unsafe", () => {
   assert.equal(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co", VITE_SUPABASE_ANON_KEY: "sb_secret_abcdefghijklmnopqrstuvwxyz" }), null, "a secret key");
   const serviceRole = `x.${btoa(JSON.stringify({ role: "service_role" })).replace(/=+$/, "")}.signature-part`;
   assert.equal(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co", VITE_SUPABASE_ANON_KEY: serviceRole }), null, "a service_role JWT");
+  const jwt = (payload) => `x.${btoa(JSON.stringify(payload)).replace(/=+$/, "")}.signature-part`;
+  assert.equal(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co", VITE_SUPABASE_ANON_KEY: jwt({ role: "supabase_admin" }) }), null, "a JWT for any role but anon");
+  assert.equal(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co", VITE_SUPABASE_ANON_KEY: "x.not-base64-json!.signature-part" }), null, "a JWT that cannot be read");
+  assert.notEqual(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co", VITE_SUPABASE_ANON_KEY: jwt({ role: "anon", iss: "supabase" }) }), null, "a legacy anon key");
   assert.deepEqual(readCloudConfig({ VITE_SUPABASE_URL: "https://abc.supabase.co/", VITE_SUPABASE_ANON_KEY: anon }), { url: "https://abc.supabase.co", anonKey: anon, host: "abc.supabase.co", redirectUrl: null });
+});
+
+test("the offline package never signs in (file pages have no return address and no browser policy)", () => {
+  const settings = { VITE_SUPABASE_URL: "https://abc.supabase.co", VITE_SUPABASE_ANON_KEY: "sb_publishable_abcdefghijklmnopqrstuvwxyz" };
+  assert.equal(readCloudConfig({ ...settings, MODE: "offline" }), null);
+  assert.notEqual(readCloudConfig({ ...settings, MODE: "production" }), null);
+});
+
+test("sign-in tokens after the # are dropped from the address, never kept or used", () => {
+  assert.equal(withoutTokenFragment("https://example.test/game/#access_token=abc&refresh_token=def&type=magiclink"), "https://example.test/game/");
+  assert.equal(withoutTokenFragment("https://example.test/game/#type=x&refresh_token=def"), "https://example.test/game/");
+  assert.equal(withoutTokenFragment("https://example.test/game/#home"), null);
+  assert.equal(withoutTokenFragment("https://example.test/game/#save/PFP1.z.abc.123"), null);
 });
 
 // ---------- The Supabase client, with a fake network ----------
@@ -216,6 +233,16 @@ test("a returned code is exchanged only with this device's fresh verifier; the a
   assert.equal(storage.has(saveKey("cloud-pkce-v1")), false, "the verifier is used once");
   const kept = JSON.parse(storage.get(saveKey("cloud-session-v1")));
   assert.deepEqual(Object.keys(kept).sort(), ["accessToken", "email", "expiresAt", "provider", "refreshToken", "userId"]);
+});
+
+test("a failed sign-in shows the site's own words, never text from the address", async () => {
+  const { cloud } = client();
+  await cloud.signInWith("google", "#save");
+  const lure = "Your account is locked. Call 555-0100 or visit evil.example to unlock it";
+  const result = await cloud.completeSignIn(`https://example.test/game/?error=access_denied&error_description=${encodeURIComponent(lure)}`);
+  assert.equal(result.session, null);
+  assert.ok(!result.error.includes("evil.example"));
+  assert.equal(result.next, "https://example.test/game/#save", "the error leaves the address");
 });
 
 test("signing out revokes the session and removes every token from the device", async () => {

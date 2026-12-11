@@ -32,6 +32,7 @@ const PKCE = saveKey("cloud-pkce-v1");
 const PKCE_MAX_AGE_MS = 15 * 60_000;
 const REFRESH_MARGIN_MS = 60_000;
 const ID_PATTERN = /^[0-9a-f-]{36}$/i;
+const SIGN_IN_FAILED = "The sign-in was cancelled or did not go through. Try again.";
 
 const base64Url = (bytes: Uint8Array) => { let text = ""; for (const byte of bytes) text += String.fromCharCode(byte); return btoa(text).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
 
@@ -178,7 +179,8 @@ export function createSupabaseCloud(config: CloudConfig, deps: Deps = browserDep
       url.hash = pkce?.returnHash ?? url.hash;
       const next = url.toString();
       storage.removeItem(PKCE);
-      if (failure) return { next, session: null, error: failure.slice(0, 200) };
+      // The provider's own words are never shown: anyone can put text in this address and send the link around.
+      if (failure) return { next, session: null, error: SIGN_IN_FAILED };
       if (!pkce || deps.now() - pkce.createdAt > PKCE_MAX_AGE_MS) return { next, session: null, error: "That sign-in link was started on another device or has expired. Ask for a new one here." };
       const response = await call("/auth/v1/token?grant_type=pkce", { method: "POST", body: { auth_code: code, code_verifier: pkce.verifier } });
       if (!response.ok) return { next, session: null, error: "The sign-in could not be completed. Try again." };

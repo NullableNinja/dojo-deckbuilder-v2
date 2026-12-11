@@ -3,7 +3,7 @@
 // (or is returning from the sign-in page). Nothing is ever uploaded for a player who has not signed in.
 import { useSyncExternalStore } from "react";
 import { CAREER_KEY, careerStore } from "./career.ts";
-import { cloudConfig } from "./cloud-config.ts";
+import { cloudConfig, withoutTokenFragment } from "./cloud-config.ts";
 import { syncOnce, travelsToCloud, type SyncDevice, type SyncResult } from "./cloud-sync.ts";
 import type { Provider, SupabaseCloud } from "./cloud-supabase.ts";
 import { recordName } from "./save-manifest.ts";
@@ -114,7 +114,7 @@ function announce(result: SyncResult | null) {
 }
 
 const hasSession = () => saveStorage.getItem(saveKey("cloud-session-v1")) !== null;
-const returningFromSignIn = () => { const query = new URLSearchParams(window.location.search); return query.has("code") || query.has("error_description"); };
+const returningFromSignIn = () => { const query = new URLSearchParams(window.location.search); return query.has("code") || query.has("error") || query.has("error_description"); };
 
 let started = false;
 /** Called once when the site starts. Does nothing without cloud settings, or for a player who never signed in. */
@@ -122,6 +122,8 @@ export function startCloud(onToast: (input: ToastInput) => void) {
   if (started || !cloudConfig || typeof window === "undefined") return;
   started = true;
   toast = onToast;
+  const cleaned = withoutTokenFragment(window.location.href);
+  if (cleaned) window.history.replaceState(null, "", cleaned);
   onSaveChange(({ name }) => { if (hasSession() && travelsToCloud(name)) schedule(AFTER_CHANGE_MS); });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && hasSession() && Date.now() - lastRun > ON_RETURN_MS) void syncNow().then(announce);

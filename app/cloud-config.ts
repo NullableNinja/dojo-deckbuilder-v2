@@ -14,9 +14,12 @@ const SECRET_PATTERN = /^sb_secret_|service_role/;
 
 /** The cloud settings, or null when they are missing or not safe to use. */
 export function readCloudConfig(env: Env): CloudConfig | null {
+  // The offline package opens from file://: no sign-in return address, no Content-Security-Policy, and file pages can
+  // share storage with every other local file. Sign-in stays on the website (and, later, the Android app).
+  if (env.MODE === "offline") return null;
   const rawUrl = typeof env.VITE_SUPABASE_URL === "string" ? env.VITE_SUPABASE_URL.trim() : "";
   const anonKey = typeof env.VITE_SUPABASE_ANON_KEY === "string" ? env.VITE_SUPABASE_ANON_KEY.trim() : "";
-  if (!rawUrl || !KEY_PATTERN.test(anonKey) || SECRET_PATTERN.test(anonKey) || keyClaimsServiceRole(anonKey)) return null;
+  if (!rawUrl || !KEY_PATTERN.test(anonKey) || SECRET_PATTERN.test(anonKey) || !legacyKeyIsAnon(anonKey)) return null;
   let url: URL;
   try { url = new URL(rawUrl); } catch { return null; }
   if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash) return null;
@@ -24,17 +27,36 @@ export function readCloudConfig(env: Env): CloudConfig | null {
   return { url: url.origin, anonKey, host: url.host, redirectUrl: redirect || null };
 }
 
-/** A legacy JWT key names its role in the payload; the service role bypasses row-level security. */
-function keyClaimsServiceRole(key: string) {
-  const [, payload] = key.split(".");
-  if (!payload) return false;
+/**
+ * A legacy key is a JWT that names its role. Only the anon role is safe in a browser (the service role bypasses
+ * row-level security), so a JWT-shaped key that names another role, or cannot be read, is refused. Keys that are not
+ * JWTs (`sb_publishable_...`) pass.
+ */
+function legacyKeyIsAnon(key: string) {
+  const parts = key.split(".");
+  if (parts.length !== 3) return true;
   try {
-    const json = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/"))) as { role?: unknown };
-    return json.role === "service_role";
+    const json = JSON.parse(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/"))) as { role?: unknown };
+    return json.role === "anon";
   } catch {
     return false;
   }
 }
+
+/**
+ * The address without sign-in tokens, or null when it carries none. This site signs in with codes (PKCE), but if the
+ * service ever answers the older way, with tokens after the #, they must not stay in the address bar, the history or a
+ * shared link. They are dropped, never used.
+ */
+export function withoutTokenFragment(href: string): string | null {
+  const url = new URL(href);
+  if (!/(?:^#|&)(?:access_token|refresh_token|provider_token|provider_refresh_token)=/.test(url.hash)) return null;
+  url.hash = "";
+  return url.toString();
+}
+
+/** True when this page is shown inside another site's frame (account actions are then not offered). */
+export const framedPage = () => { try { return window.top !== window.self; } catch { return true; } };
 
 // Vite writes the values in at build time; under Node (the tests) `import.meta.env` is undefined.
 const viteEnv = (import.meta.env ?? {}) as Env;
