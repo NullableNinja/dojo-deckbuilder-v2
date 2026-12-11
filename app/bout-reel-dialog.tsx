@@ -7,6 +7,8 @@
 // Optional talk (Instant Replay): what each fighter says before the first beat and after the finish, as speech
 // balloons over their standees, and announcer calls on chosen beats, as press-box bubbles over the stage.
 // With reduced motion the poses and numbers still change beat by beat, but nothing lunges, shakes or floats.
+// A host can start it at 2×, close it on its own after the finish, and carry a ticker (auto-continue's Watch view on
+// the Corporate Ladder; the floating reel of task #98 can host the same ticker).
 import { closeModal, openModal } from "./modal-dialog";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cardMotionDisabled } from "./card-motion";
@@ -77,7 +79,7 @@ function captionFor(beat: ReelBeat | null, fighters: [Fighter, Fighter], cardNam
   return `${loser} hits the carpet. ${winner} wins.`;
 }
 
-export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report" }: {
+export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report", fastStart = false, closeAfterMs, ticker }: {
   beats: ReelBeat[]; fighters: [Fighter, Fighter]; start: [number, number]; place: string; cardName: (id: string) => string; onClose: () => void;
   /** Shown while the reel waits on a break (a coached bout's call). */
   between?: ReactNode;
@@ -92,10 +94,16 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
   calls?: Record<number, CommentaryLine[]>;
   /** The closing button's words once the reel has finished (a reel watched back closes to what opened it). */
   finishLabel?: string;
+  /** Start at 2× (auto-continue's Watch view). */
+  fastStart?: boolean;
+  /** Close on its own this long after the finish (auto-continue moves on); the button still closes it at once. */
+  closeAfterMs?: number;
+  /** What hosts the reel while it plays: auto-continue's ticker (its log, Stop, Fight the next bout myself). */
+  ticker?: ReactNode;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [still] = useState(() => cardMotionDisabled());
-  const [fast, setFast] = useState(false);
+  const [fast, setFast] = useState(fastStart);
   // -1: the opening face-off, before the first beat.
   const [index, setIndex] = useState(-1);
   const [impact, setImpact] = useState(false);
@@ -136,6 +144,11 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
   const skip = () => { setImpact(false); setIndex(last); };
   const finishRef = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (finished && !onBreak) finishRef.current?.focus(); }, [finished, onBreak]);
+  useEffect(() => {
+    if (!finished || onBreak || closeAfterMs === undefined) return;
+    const timer = window.setTimeout(onClose, closeAfterMs);
+    return () => window.clearTimeout(timer);
+  }, [finished, onBreak, closeAfterMs]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Talk on show: the opening lines before the first beat, the closing lines once the bout is over.
   const talk = index < 0 ? opening : finished && beat?.kind === "finish" ? closing : undefined;
@@ -181,6 +194,7 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
       {talk && <span className="sr-only">{talk.map((line, side) => line ? ` ${fighters[side].name}: “${line}”` : "").join("")}</span>}
       {called && <span className="sr-only">{called.map((line) => ` ${ANNOUNCERS[line.voice].name}: ${line.text}`).join("")}</span>}</p>
     <div className="bout-reel__progress" aria-hidden="true"><i style={{ width: `${((index + 1) / beats.length) * 100}%` }} /></div>
+    {ticker && <div className="bout-reel__ticker">{ticker}</div>}
     <footer className="bout-reel__controls">
       {!finished && <button type="button" className="button ghost" aria-pressed={fast} onClick={() => setFast((value) => !value)}>{fast ? "Normal speed" : "2× speed"}</button>}
       {!finished && <button type="button" className="button ghost" onClick={skip}>Skip to the end</button>}
