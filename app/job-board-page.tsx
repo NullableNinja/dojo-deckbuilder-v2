@@ -11,7 +11,7 @@ import { matchTable } from "./match-edition";
 import { BOARD, boardDay, boardFor, completedOn, contractSetup, readJobs, tierOf, twistLines, type Contract } from "./job-board";
 import { PUNCHES_PER_CARD, tallyJobs, TRUST_JOBS } from "./job-progress";
 import { COSMETICS, requirementLabel } from "./cosmetics";
-import { queueLaunch } from "./launch-queue";
+import { OFFERS_AUTO, queueLaunch } from "./launch-queue";
 import { awayFighters } from "./job-dispatch";
 import { DispatchPanel } from "./job-dispatch-panel";
 import { navigate } from "./routing";
@@ -45,7 +45,7 @@ function ContractCard({ contract, day, fighterId, done, roster, away, onChange }
   const againstSelf = fighterId === contract.opponent;
   const take = () => {
     const setup = contractSetup(day, contract, fighterId);
-    queueLaunch({ mode: "quick-duel", fighterId: setup.fighterId, opponentId: setup.opponentId, seed: setup.seed, table: TABLE(), difficulty: setup.difficulty, event: setup.event, position: setup.position });
+    queueLaunch({ mode: "quick-duel", fighterId: setup.fighterId, opponentId: setup.opponentId, seed: setup.seed, table: TABLE(), difficulty: setup.difficulty, event: setup.event, position: setup.position, auto: OFFERS_AUTO });
     navigate({ page: "playtest" });
   };
   const titleId = `${contract.id}-title`;

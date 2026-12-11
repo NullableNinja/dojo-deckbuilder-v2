@@ -12,7 +12,9 @@ import { recordForgeMatch, type ForgeMatchRecord } from "./forge-ledger-record";
 import "./forge-stamps.css";
 import { eventLabel } from "./match-events";
 import type { EngineSession } from "./engine-session";
+import type { FiledMatch } from "./match-filing";
 import { navigate } from "./routing";
+import { payrollSplitWords } from "./merit-split";
 import { plural, rewardLabel, ticketActionLabel, titleCase } from "./career-labels";
 import { cardMotionDisabled } from "./card-motion";
 import { revealBeats, revealState, type RevealInput } from "./payroll-reveal";
@@ -42,6 +44,7 @@ function lineLabel(line: PayrollLine) {
   if (line.id === "punch-card") return `Job Board punch card #${line.times ?? 1} filled`;
   if (line.id === "weekly-milestone") return `Quarterly Review: ${line.times ?? 0} damage`;
   if (line.id === "daily-cap") return `Daily auto-battle limit reached (${line.cap ?? 0} Merit)`;
+  if (line.id === "auto-share") return payrollSplitWords([line]) ?? "Auto played none of your turns";
   if (line.id === "field-floors") return `Floors cleared ×${line.times ?? 1}`;
   if (line.id === "field-pass") return "Corporate Ladder climbed";
   if (line.id === "field-first-pass") return "First pass with this fighter";
@@ -102,12 +105,16 @@ function stampCardName(key: string) {
   return card?.name ?? id;
 }
 
-export function PayrollSlip({ session, motion, startDelay = 450 }: { session: EngineSession; motion?: string; startDelay?: number }) {
-  const [payroll] = useState<Payroll | null>(() => recordSessionResult(session));
+/**
+ * The payroll of a finished engine match. `filed`: what the mat filed when the match ended (app/match-filing.ts), shown
+ * as filed; a host that does not file at match end (the Clash table) leaves it out and the slip records the match once.
+ */
+export function PayrollSlip({ session, filed, motion, startDelay = 450 }: { session: EngineSession; filed?: Pick<FiledMatch, "payroll" | "forge"> | null; motion?: string; startDelay?: number }) {
+  const [payroll] = useState<Payroll | null>(() => filed ? filed.payroll : recordSessionResult(session));
   // The Card Forge's test bench (forged cards dealt into a deck): say so, rather than the Open Dojo note.
   const testBench = isTestBench(session.setup.table);
   // The Forge Five in the Market: what each one did and who bought it, paid or not (recorded in the Forge's ledger once).
-  const [forge] = useState(() => recordForgeMatch(session));
+  const [forge] = useState<ForgeMatchRecord>(() => filed ? (filed.forge as ForgeMatchRecord | undefined) ?? { lines: [], awarded: [] } : recordForgeMatch(session));
   return <>
     <PayrollReceipt payroll={payroll && testBench && !payroll.eligible ? { ...payroll, reason: "forge" } : payroll} motion={motion} startDelay={startDelay} />
     <ForgeFiveReceipt record={forge} />

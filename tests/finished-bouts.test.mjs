@@ -45,8 +45,11 @@ test("the mat notes a special match's result as it ends, not under the result pa
   const { readFileSync } = await import("node:fs");
   const read = (file) => readFileSync(new URL(`../app/${file}`, import.meta.url), "utf8");
   const mat = read("quick-duel-table.tsx");
-  assert.match(mat, /const bout = finished \? finishedBoutOf\(session\.setup\.event, game, HUMAN\) : null;\s*if \(bout\) noteFinishedBout\(bout\);\s*\}, \[finished\]\)/,
-    "noted in the effect that runs when the match has a winner (the same moment the duel's save is cleared)");
+  // The mat files the whole match (app/match-filing.ts, which notes the bout) in the effect that runs when the match has
+  // a winner, the same moment the duel's save is cleared (docs/auto-battle-plan.md §3.7).
+  assert.match(mat, /if \(!finished \|\| friendly\) return;\s*setFiled\(fileFinishedMatch\(session, matFilingDeps\(\), \{ pays: !resultless \}\)\);\s*\}, \[finished\]\)/,
+    "filed in the effect that runs when the match has a winner (the same moment the duel's save is cleared)");
+  assert.match(read("match-filing.ts"), /const bout = finishedBoutOf\(session\.setup\.event, session\.game, seat\);\s*if \(bout\) noteFinishedBout\(bout, deps\.storage\);/, "the filing notes the bout");
   assert.doesNotMatch(read("match-verdicts.tsx"), /noteFinishedBout/, "the verdict no longer writes a second, later note");
 });
 

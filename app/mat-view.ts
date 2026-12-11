@@ -185,18 +185,31 @@ export function latestExchange(game: EngineGame): Exchange | null {
 }
 
 export function fightLog(game: EngineGame, human: number, limit = 32): string[] {
+  return fightLogEntries(game, human, limit).map((entry) => entry.line);
+}
+
+/**
+ * One fight-log line with where it sits in the engine's event log (`at`) and whose choices it records (`seats`: the
+ * striker of an attack and a defender who played a Defense; the player of anything else; none for the table's own
+ * events), so the mat can mark the plays Auto made for you (app/auto-battle-controls.ts).
+ */
+export type FightLogEntry = { at: number; line: string; seats: number[] };
+
+/** The fight log, newest first, as entries. */
+export function fightLogEntries(game: EngineGame, human: number, limit = 32): FightLogEntry[] {
   const name = (id: unknown) => typeof id === "number" && game.players[id] ? (id === human ? "You" : game.players[id].character.name) : "Someone";
   const possessive = (id: unknown) => id === human ? "your" : `${name(id)}'s`;
   const verb = (id: unknown, you: string, other: string) => id === human ? you : other;
   const cardName = (catalogId: unknown) => cardNameIn(game, catalogId);
   // A Second Printing Location shares its catalog ID with a First Printing one, so its events carry its own name.
   const placeName = (event: EngineEvent) => typeof event.name === "string" ? event.name : cardName(event.location);
-  const lines: string[] = [];
-  for (const event of game.events.slice(-160)) {
+  const entries: FightLogEntry[] = [];
+  const from = Math.max(0, game.events.length - 160);
+  game.events.slice(from).forEach((event, index) => {
     const line = describe(event);
-    if (line) lines.push(line);
-  }
-  return lines.slice(-limit).reverse();
+    if (line) entries.push({ at: from + index, line, seats: choosersOf(event) });
+  });
+  return entries.slice(-limit).reverse();
 
   function describe(event: EngineEvent): string | null {
     switch (event.type) {
@@ -250,6 +263,12 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
       default: return null;
     }
   }
+}
+
+/** The seats whose choices a logged event records: an attack's striker, and its defender when they played a Defense. */
+function choosersOf(event: EngineEvent): number[] {
+  const seats = event.type === "attack" ? [event.attacker, event.defense ? event.defender : null] : [event.player];
+  return seats.filter((seat): seat is number => typeof seat === "number");
 }
 
 /** What a restriction on one fighter stops, as the log says it (engine restrictFighter actions). */

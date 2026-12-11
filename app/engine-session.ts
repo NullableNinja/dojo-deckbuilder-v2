@@ -14,6 +14,9 @@ import { editionOf, playsSecondPrintingPack, type Edition } from "./editions.ts"
 import { DURABILITY } from "./durability.ts";
 import { openingPackSeats, withAllowedAssists } from "./care-package.ts";
 import { assistHouseRules } from "../engine/table-options.mjs";
+import { PERSON, autoController, controllerAt, controllerPolicies, isAuto, isPerson, sameController, turnSplit, validEntry } from "../engine/seat-control.mjs";
+import { AUTO_STYLES, autoStyleById } from "./auto-styles.ts";
+import { eventAllowsAuto } from "./match-events.ts";
 
 export type EngineOption = { id: string; label: string };
 export type EnginePending = { kind: string; playerId: number; attackerId?: number; targetPlayerId?: number; cardId?: string; zone?: string; options: EngineOption[]; [key: string]: unknown };
@@ -81,6 +84,11 @@ export type SessionSetup = {
   edition?: Edition;
   /** Which meaning of the table options this setup was made under (TABLE_REVISION). Stamped on every new session. */
   tableRevision?: number;
+  /**
+   * Whether the player may hand their seat to Auto (docs/auto-battle-plan.md §3.9), decided when the match is set up
+   * so a resumed save knows it. Left out, the seats and the event kind decide (autoAllowedFor). The engine never reads it.
+   */
+  auto?: { allowed: boolean };
 };
 /** `cardPool`: the Catalog IDs this table plays with (the seated players' collections); null is the full catalog. */
 /** `experiments`: optional v1.7 test packages (engine/experiments.mjs); left out when none are on. */
@@ -92,7 +100,21 @@ export type SessionSetup = {
 /** `learnedCombos`: "off" keeps an older Second Printing table without Combo learning or Momentum (set only by currentSetup). */
 export type TableOptions = { tempo?: boolean; locations?: boolean; balancedMarket?: boolean; balancedMarketCaps?: "fixed"; learnedCombos?: "off"; houseRules?: string[]; cardPool?: string[] | null; experiments?: { modules: string[]; exclude?: string[] }; customCards?: unknown[]; customCardPlacement?: "deck" | "market"; seatUpgrades?: unknown[]; printing?: "combat-v3" };
 export type Decision = { kind: "action"; action: EngineAction } | { kind: "choice"; optionId: string };
-export type SavedSession = { format: 1; setup: SessionSetup; decisions: Decision[] };
+/** Who is making a seat's decisions (engine/seat-control.mjs): a person, an Auto style, or the computer opponent. */
+export type Controller = { kind: "person" } | { kind: "auto"; style: string } | { kind: "computer" };
+/** A change of hands: from decision number `at` on, `seat` is played by `controller`. */
+export type ControlEntry = { at: number; seat: number; controller: Controller };
+/** Who made one decision, kept beside it: the seat, whether it was the seat's own turn (`turn`: the engine's turn
+ * counter), the window it answered, and whether Auto made it. Rebuilt on restore from the decisions and the control log. */
+export type DecisionMark = { seat: number; own: boolean; turn: number; window: string | null; auto: boolean };
+/**
+ * A saved match: setup + decisions is the whole game. `control` (left out when a person played every decision, as in
+ * every save made before Auto) says who played each owned seat when. `unattended`: Auto had the seat when the player
+ * left, so the match is finished without them (app/auto-runner.ts).
+ */
+export type SavedSession = { format: 1; setup: SessionSetup; decisions: Decision[]; control?: ControlEntry[]; unattended?: true };
+/** `pace: "decision"` stops after every decision an Auto seat makes, so the mat can show each Auto choice. */
+export type StepOptions = { maxSteps?: number; pace?: "beat" | "decision" };
 export type BotPolicy = { chooseAction(game: EngineGame, legal: EngineAction[]): EngineAction; chooseChoice(game: EngineGame, pending: EnginePending): { optionId: string } };
 
 const VISIBLE_BEATS = new Set(["attack", "knockout", "elimination", "promotion", "victory", "scene-change", "combo-completed", "purchase"]);
@@ -196,6 +218,15 @@ function secondPrintingGame(setup: SessionSetup) {
   return createSecondPrintingModeGame(EngineSession.secondPrintingData(), { ...seatsConfig(setup), table, ...bossConfig(setup) });
 }
 
+/**
+ * Whether a match's player may hand their seat to Auto (docs/auto-battle-plan.md §3.9): exactly one seat belongs to a
+ * person (never a match between friends) and the event kind does not need the player (a puzzle, an exam, a lesson).
+ * `offer: false` (a launch request) can only narrow this, never widen it.
+ */
+export function autoAllowedFor(setup: Pick<SessionSetup, "humanSeats" | "event">, { offer = true }: { offer?: boolean } = {}) {
+  return offer && setup.humanSeats.length === 1 && eventAllowsAuto(setup.event?.kind);
+}
+
 export function newSeed() {
   return Math.floor(Math.random() * 2 ** 31) || 1;
 }
@@ -204,7 +235,13 @@ export class EngineSession {
   readonly game: EngineGame;
   readonly setup: SessionSetup;
   readonly decisions: Decision[] = [];
-  private policy: BotPolicy;
+  /** Changes of hands, in order (engine/seat-control.mjs). Empty while every owned seat is a person's. */
+  readonly control: ControlEntry[] = [];
+  /** Who made each decision, one per decision. */
+  readonly marks: DecisionMark[] = [];
+  /** The policy the caller handed in for computer seats (a Ladder or coaching wrapper), kept for a restart. */
+  private readonly customPolicy: BotPolicy | undefined;
+  private readonly policyFor: (controller: Controller) => BotPolicy;
 
   /**
    * Where a new table's card pool comes from when its setup does not name one: the player's
@@ -224,7 +261,9 @@ export class EngineSession {
     const { definition } = clashData();
     const assisted = withAllowedAssists(withCardPool(revised, EngineSession.cardPoolSource), assistHouseRules(definition), openingPackSeats(definition));
     this.setup = { ...assisted, edition: editionOf(setup), tableRevision, career: setup.career ?? (setup.table && "cardPool" in setup.table ? Boolean(setup.table.cardPool) : EngineSession.careerSource()) };
-    this.policy = policy ?? (setup.difficulty ? difficultyPolicy(setup.difficulty) as BotPolicy : defaultPolicy);
+    this.customPolicy = policy;
+    const computer = policy ?? (setup.difficulty ? difficultyPolicy(setup.difficulty) as BotPolicy : defaultPolicy);
+    this.policyFor = controllerPolicies({ computer, styles: AUTO_STYLES }) as (controller: Controller) => BotPolicy;
     this.game = (playsSecondPrinting(this.setup) ? secondPrintingGame(this.setup) : firstPrintingGame(this.setup)) as unknown as EngineGame;
     if (setup.position) applyPosition(this.game, setup.position);
     this.game.advanceAutomaticEvents();
@@ -237,6 +276,8 @@ export class EngineSession {
       // A save records its pool; an older save without one was played with the full catalog.
       const setup = currentSetup(saved.setup);
       const session = new EngineSession({ ...setup, table: { cardPool: null, ...setup.table } }, policy);
+      // The log is keyed by decision number, so replaying under it gives every decision its maker back.
+      session.control.push(...session.savedControl(saved));
       for (const decision of saved.decisions) if (!session.apply(decision)) return null;
       return session;
     } catch {
@@ -245,12 +286,65 @@ export class EngineSession {
   }
 
   save(): SavedSession {
-    return { format: 1, setup: this.setup, decisions: [...this.decisions] };
+    return { format: 1, setup: this.setup, decisions: [...this.decisions], ...(this.control.length ? { control: this.control.map((entry) => ({ ...entry })) } : {}) };
+  }
+
+  /**
+   * The same match from the first bell (Take over: "Start this bout over"): the same setup (seed, fighters, table,
+   * position, encounters), no decisions, every owned seat back with its person.
+   */
+  restart(): EngineSession {
+    return new EngineSession(this.setup, this.customPolicy);
   }
 
   get over() { return this.game.winner !== null; }
 
   isHuman(seat: number) { return this.setup.humanSeats.includes(seat); }
+
+  // ---- Seat controllers (docs/auto-battle-plan.md §3.1) ----
+
+  /** Who is making `seat`'s decisions now. */
+  controllerOf(seat: number): Controller {
+    return controllerAt(this.control, seat, this.decisions.length, this.isHuman(seat)) as Controller;
+  }
+
+  /** Whether `seat` may be handed to Auto: its person's seat, in a match that allows Auto, still being played. */
+  canAuto(seat: number) {
+    if (this.over || !this.isHuman(seat)) return false;
+    const allowed = this.setup.auto ? this.setup.auto.allowed : true;
+    return allowed && autoAllowedFor(this.setup);
+  }
+
+  /**
+   * Hand `seat` to a controller: a person, or Auto in a style (an unknown style plays the default). Only the seat's
+   * owner changes hands, never a computer seat. Nothing in the game changes, the RNG included: the next decision is
+   * simply made by the new controller. Returns whether the seat is now played by it.
+   */
+  setController(seat: number, controller: Controller): boolean {
+    if (this.over || !this.isHuman(seat) || controller.kind === "computer") return false;
+    const next: Controller = isAuto(controller) ? autoController(autoStyleById((controller as { style: string }).style).id) as Controller : PERSON as Controller;
+    if (isAuto(next) && !this.canAuto(seat)) return false;
+    if (sameController(this.controllerOf(seat), next)) return true;
+    const at = this.decisions.length;
+    const last = this.control.at(-1);
+    // Two changes with no decision between them: only the last one ever decided anything.
+    if (last && last.at === at && last.seat === seat) this.control.pop();
+    if (!sameController(this.controllerOf(seat), next)) this.control.push({ at, seat, controller: next });
+    return true;
+  }
+
+  /** Every owned seat still in the match is on Auto (the match can finish without its person). */
+  allOnAuto() {
+    return this.setup.humanSeats.length > 0 && this.setup.humanSeats.every((seat) => this.game.players[seat]?.eliminated || isAuto(this.controllerOf(seat)));
+  }
+
+  /** How many of an owned seat's turns it played, and in how many Auto made a decision (the Merit split, §3.8). */
+  turnSplit(seat = this.setup.humanSeats[0] ?? 0): { turns: number; autoTurns: number } {
+    return turnSplit(this.marks, seat);
+  }
+
+  /** Whether decision number `index` was made by a person (or the computer), not by Auto. */
+  decidedByAuto(index: number) { return Boolean(this.marks[index]?.auto); }
 
   /** The seat whose input the game is waiting on, or null when it can advance by itself. */
   waitingOn(): number | null {
@@ -261,10 +355,14 @@ export class EngineSession {
     return game.activePlayer;
   }
 
-  humanToAct() {
+  /** The game waits on a seat a person is playing now (not one handed to Auto). */
+  personToAct() {
     const seat = this.waitingOn();
-    return seat !== null && this.isHuman(seat) && !this.game.players[seat].eliminated;
+    return seat !== null && isPerson(this.controllerOf(seat)) && !this.game.players[seat].eliminated;
   }
+
+  /** Kept for the mat: the same as personToAct. */
+  humanToAct() { return this.personToAct(); }
 
   legalFor(seat: number): EngineAction[] {
     const { game } = this;
@@ -277,36 +375,54 @@ export class EngineSession {
   choose(optionId: string) { return this.apply({ kind: "choice", optionId }); }
 
   /**
-   * Let computer seats (and automatic Honor) move until a human must act, the game ends,
-   * or something worth watching happens. Returns the events produced.
+   * Let every seat a person is not playing (computer seats, seats on Auto, and automatic Honor) move until a person
+   * must act, the game ends, or something worth watching happens. Each seat plays with its own controller's policy.
+   * With `pace: "decision"` it also stops after each Auto decision. Returns the events produced.
    */
-  stepBots(maxSteps = 40): EngineEvent[] {
+  stepBots(options: number | StepOptions = {}): EngineEvent[] {
+    const { maxSteps = 40, pace = "beat" } = typeof options === "number" ? { maxSteps: options } : options;
     const { game } = this;
     const before = game.events.length;
     for (let step = 0; step < maxSteps && game.winner === null; step += 1) {
       game.advanceAutomaticEvents();
       const seat = this.waitingOn();
       if (seat === null) break;
-      if (this.isHuman(seat) && !game.players[seat].eliminated) break;
-      if (!this.botMove(seat)) break;
+      const controller = this.controllerOf(seat);
+      if (isPerson(controller) && !game.players[seat].eliminated) break;
+      if (!this.botMove(seat, this.policyFor(controller))) break;
+      if (pace === "decision" && isAuto(controller)) break;
       if (game.events.slice(before).some((event) => VISIBLE_BEATS.has(event.type))) break;
     }
     return game.events.slice(before);
   }
 
-  /** One computer decision. If the policy picks something the engine refuses, try the other options. */
-  private botMove(seat: number) {
+  /**
+   * Play on at once until the match ends or a person must act (Skip to result, and a match finished while its player
+   * is away). Bounded like the Corporate Ladder's auto-battle. Returns whether the match is over.
+   */
+  runToEnd(limit = 3000): boolean {
+    for (let guard = 0; guard < limit && !this.over && !this.personToAct(); guard += 1) {
+      const decisions = this.decisions.length;
+      const events = this.game.events.length;
+      this.stepBots(200);
+      if (this.stuck || (this.decisions.length === decisions && this.game.events.length === events)) break;
+    }
+    return this.over;
+  }
+
+  /** One decision by a seat's policy. If the policy picks something the engine refuses, try the other options. */
+  private botMove(seat: number, policy: BotPolicy) {
     const { game } = this;
     const pending = game.pendingChoice;
     if (pending) {
-      const preferred = this.policy.chooseChoice(game, pending).optionId;
+      const preferred = policy.chooseChoice(game, pending).optionId;
       const ordered = [preferred, ...pending.options.map((option) => option.id).filter((id) => id !== preferred)];
       if (ordered.some((optionId) => this.apply({ kind: "choice", optionId }))) return true;
       this.stuck = { kind: pending.kind, playerId: pending.playerId, options: pending.options.map((option) => option.id) };
       return false;
     }
     const legal = game.getLegalActions(seat);
-    const preferred = this.policy.chooseAction(game, legal);
+    const preferred = policy.chooseAction(game, legal);
     return [preferred, ...legal.filter((action) => action !== preferred)].some((action) => this.apply({ kind: "action", action }));
   }
 
@@ -316,10 +432,36 @@ export class EngineSession {
   private apply(decision: Decision) {
     const { game } = this;
     game.advanceAutomaticEvents();
+    const mark = this.markFor(decision);
     const applied = decision.kind === "choice" ? game.resolveChoice({ optionId: decision.optionId }) : game.applyAction(decision.action);
     if (!applied) return false;
     this.decisions.push(decision);
+    this.marks.push(mark);
     game.advanceAutomaticEvents();
     return true;
   }
+
+  /**
+   * A save's control log, keeping only the hand-offs setController could have made (a save is data from storage): in
+   * decision order, no later than the save's last decision, on a seat its person owns, to that person or to Auto where
+   * this match allows Auto. A style no longer on file plays the default, as setController does. Anything else would
+   * let a save seat a person in the computer's chair, or pay a person's rate for the computer's play.
+   */
+  private savedControl(saved: SavedSession): ControlEntry[] {
+    const entries = Array.isArray(saved.control) ? saved.control.filter(validEntry) as ControlEntry[] : [];
+    const ordered = entries.every((entry, index) => index === 0 || entries[index - 1].at <= entry.at);
+    const fits = (entry: ControlEntry) => entry.at <= saved.decisions.length && this.isHuman(entry.seat)
+      && (isPerson(entry.controller) || (isAuto(entry.controller) && this.canAuto(entry.seat)));
+    if (!ordered || !entries.every(fits)) return [];
+    return entries.map(({ at, seat, controller }) => ({ at, seat, controller: (isAuto(controller) ? autoController(autoStyleById((controller as { style: string }).style).id) : PERSON) as Controller }));
+  }
+
+  /** Who is about to make `decision`, read before it is applied. */
+  private markFor(decision: Decision): DecisionMark {
+    const { game } = this;
+    const pending = game.pendingChoice;
+    const seat = decision.kind === "choice" ? pending?.playerId ?? game.activePlayer : decision.action.playerId;
+    return { seat, own: !pending && game.activePlayer === seat, turn: (game as unknown as { turns?: number }).turns ?? 0, window: pending?.kind ?? null, auto: isAuto(this.controllerOf(seat)) };
+  }
 }
+

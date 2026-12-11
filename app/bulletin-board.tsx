@@ -8,7 +8,7 @@ import { KATA_POOL } from "./kata-catalog.ts";
 import { EDITIONS } from "./editions.ts";
 import { allRivalries } from "./fighter-voices.ts";
 import { launchKata } from "./kata-launch.ts";
-import { queueLaunch } from "./launch-queue.ts";
+import { OFFERS_AUTO, queueLaunch } from "./launch-queue.ts";
 import { matchTable } from "./match-edition";
 import { navigate } from "./routing";
 
@@ -28,7 +28,7 @@ export function BulletinBoard() {
   const problem = KATA_POOL[board.problemIndex];
   const rivalry = rivalries[board.rivalryIndex];
   const answer = () => {
-    queueLaunch({ mode: "quick-duel", fighterId: you.catalogId, opponentId: them.catalogId, seed: board.seed, table: matchTable("incident", board.incident.table), difficulty: "certified", event: { kind: "incident", id: `${board.incident.id}-${board.week}` } });
+    queueLaunch({ mode: "quick-duel", fighterId: you.catalogId, opponentId: them.catalogId, seed: board.seed, table: matchTable("incident", board.incident.table), difficulty: "certified", event: { kind: "incident", id: `${board.incident.id}-${board.week}` }, auto: OFFERS_AUTO });
     navigate({ page: "playtest" });
   };
   return <section className="shell bulletin" aria-labelledby="bulletin-title">

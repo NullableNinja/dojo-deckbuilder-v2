@@ -1,6 +1,9 @@
 {
   "//": "Every record name kept on the device that has shipped. tests/save-manifest.test.mjs fails if one disappears from app/save-manifest.ts without a renamedFrom entry (the Dec 3 rename lost saves). Add names; never remove them.",
   "local": [
+    "auto-finished-v1",
+    "auto-speed",
+    "auto-style",
     "cloud-pkce-v1",
     "cloud-session-v1",
     "cloud-sync-v1",
@@ -12,6 +15,7 @@
     "ddb-selected-game-mode",
     "ddb-vfx-mode",
     "dojo-binder-v1",
+    "filed-matches-v1",
     "finished-bouts-v1",
     "paper-fu-banter-v1",
     "paper-fu-card-layout-v1",

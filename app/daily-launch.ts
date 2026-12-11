@@ -2,7 +2,7 @@
 import cardsJson from "./data/cards.json";
 import { fighterIllustrationUrl } from "./card-art";
 import { DAILY_DIFFICULTY, DAILY_TABLE, dailyBout, utcDay, type DailyBout } from "./daily-bout.ts";
-import { queueLaunch } from "./launch-queue.ts";
+import { OFFERS_AUTO, queueLaunch } from "./launch-queue.ts";
 import { matchTable } from "./match-edition";
 import { navigate } from "./routing";
 
@@ -17,7 +17,7 @@ export const fighterName = (catalogId: string) => fighterById.get(catalogId)?.na
 
 /** Queue today's bout for #play and go there. */
 export function launchDailyBout(bout: DailyBout = todaysBout()) {
-  queueLaunch({ mode: "quick-duel", fighterId: bout.fighterId, opponentId: bout.opponentId, seed: bout.seed, table: matchTable("daily", DAILY_TABLE), difficulty: DAILY_DIFFICULTY, event: { kind: "daily", day: bout.day } });
+  queueLaunch({ mode: "quick-duel", fighterId: bout.fighterId, opponentId: bout.opponentId, seed: bout.seed, table: matchTable("daily", DAILY_TABLE), difficulty: DAILY_DIFFICULTY, event: { kind: "daily", day: bout.day }, auto: OFFERS_AUTO });
   navigate({ page: "playtest" });
 }
 

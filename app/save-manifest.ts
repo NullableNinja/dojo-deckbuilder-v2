@@ -50,8 +50,13 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "paper-fu-card-layout-v1", "paper-fu-commentary-v1", "paper-fu-field-test-watch", "ddb-field-settings",
     "ddb-vfx-mode", "ddb-selected-game-mode",
   ]),
+  // Auto battle (docs/auto-battle-plan.md): the watch speed, and the style each career profile used last (`auto-style:<profile>`).
+  ...local("setting", ["auto-speed"]),
+  ...local("setting", ["auto-style"], { family: true }),
   ...local("device", ["paper-fu-mat-layout", "paper-fu-recent-searches-v1", "save-rescue-v1", "cloud-sync-v1"]),
   ...local("device", ["ddb-engine-duel", "ddb-field-match", "paper-fu-forge-draft-v2"], { heavy: true }),
+  // A bout Auto finished while its player was away (its card waits), and the ledger that files each result once.
+  ...local("device", ["auto-finished-v1", "filed-matches-v1"], { heavy: true }),
   ...local("internal", ["paper-fu-career-v1-backup", "paper-fu-career-v1-probe", "paper-fu-design-lab-v2", "save-format", "save-stamps", "save-prints"]),
   ...local("private", ["cloud-session-v1", "cloud-pkce-v1"]),
   ...visit([

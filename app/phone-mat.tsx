@@ -6,6 +6,9 @@
 //   hand     · a fan along the bottom; a tap stands a card up to read, a swipe up (or the dock button) plays it,
 //              and sliding a finger along the fan flips through it
 //   dock     · the next action in the thumb zone, with the alternatives beside it
+// While Auto plays the seat (app/auto-battle-ui.tsx), the AUTO button in the top bar lights up, the hand stays on
+// screen dimmed (a tap reads a card; the card Auto picks stands up out of the fan before it is played) and the dock
+// becomes the Take over bar.
 // The table (app/quick-duel-table.tsx) owns the session and every decision; this file is only a layout.
 // Designed from how phone card games handle a hand (docs/phone-mat.md): cards big enough to hit, the legal ones
 // raised and lit, a read step before a play so a card is never played by accident, and the clash in the middle.
@@ -26,6 +29,7 @@ import { DurabilityStamp, useWearTable, WearGlyph } from "./durability-parts";
 import { carePackageCardWords, carePackageOn } from "./care-package";
 import { CarePackageMark, CarePackageStamp } from "./care-package-parts";
 import { RefinedMark, refinedCardWords } from "./refined-mark";
+import { AutoButton, AutoTakeOverBar, type AutoSeat } from "./auto-battle-ui";
 import "./phone-mat.css";
 import { saveStorage } from "./save-store.ts";
 
@@ -96,25 +100,29 @@ export type PhoneMatProps = {
   sound: { on: boolean; toggle: () => void };
   over: boolean;
   still: boolean;
+  /** Auto battle for this seat (app/auto-battle-ui.tsx useAutoSeat); absent where Auto is never offered. */
+  auto?: AutoSeat;
 };
 
 // ---------- The mat ----------
 
 export function PhoneMat(props: PhoneMatProps) {
-  const { game, me, them, phase, hand, over, still } = props;
+  const { game, me, them, phase, hand, over, still, auto } = props;
   const [menuOpen, setMenuOpen] = useState(false);
   const wearOn = useWearTable() === "on";
-  const selected = hand.selectedId ? hand.cards.find((card) => card.instanceId === hand.selectedId) ?? null : null;
-  return <div className={`phone-mat phase-${phase}${selected ? " has-stand" : ""}${hand.answering ? ` is-answering is-answering--${hand.answering}` : ""}${over ? " is-over" : ""}${still ? " is-still" : ""}`}>
-    <PhoneTopBar round={game.round} phase={phase} over={over} wear={wearOn} assist={carePackageOn(game.definition)} onMenu={() => setMenuOpen(true)} onLog={props.open.log} />
+  const autoOn = Boolean(auto?.style);
+  const selected = !autoOn && hand.selectedId ? hand.cards.find((card) => card.instanceId === hand.selectedId) ?? null : null;
+  return <div className={`phone-mat phase-${phase}${selected ? " has-stand" : ""}${hand.answering && !autoOn ? ` is-answering is-answering--${hand.answering}` : ""}${over ? " is-over" : ""}${still ? " is-still" : ""}${autoOn ? " is-auto" : ""}`}>
+    <PhoneTopBar round={game.round} phase={phase} over={over} wear={wearOn} assist={carePackageOn(game.definition)} onMenu={() => setMenuOpen(true)} onLog={props.open.log} auto={auto && !over ? <AutoButton auto={auto} variant="phone" /> : null} />
     {props.briefing && <div className="pm-briefing">{props.briefing}</div>}
     {props.crowd.on && <div className="pm-ring"><OpponentRing game={game} me={me.id} target={them.id} attacker={props.crowd.attacker} onTarget={props.crowd.target} /></div>}
     {props.telegraph}
     <PhoneHud game={game} seat={them} side="ai" name={props.names.them} kicker={props.names.themKicker} onLoadout={() => props.open.loadout(them.id)} />
     <PhoneArena {...props.arena} game={game} me={me} them={them} selected={selected} selectedPreview={selected ? hand.preview(selected) : null} still={still} onInspect={props.open.inspect} />
     <PhoneHud game={game} seat={me} side="player" name={props.names.me} kicker={props.names.meKicker} onLoadout={() => props.open.loadout(me.id)} onCombos={() => props.open.desk("combo")} />
-    {!over && <PhoneHandFan hand={hand} still={still} deck={me.deck.length} discard={me.discard.length} onInspect={props.open.inspect} />}
-    {!over && <PhoneDock {...props.dock} phase={phase} coach={selected || phase === "ai-ready" ? null : props.arena.coach} />}
+    {!over && <PhoneHandFan hand={hand} still={still} deck={me.deck.length} discard={me.discard.length} onInspect={props.open.inspect} auto={autoOn ? { pickId: auto!.pickId } : null} />}
+    {!over && (autoOn ? <footer className="pm-dock pm-dock--auto" aria-label="Auto is playing your seat"><AutoTakeOverBar auto={auto!} variant="phone" /></footer>
+      : <PhoneDock {...props.dock} phase={phase} coach={selected || phase === "ai-ready" ? null : props.arena.coach} />)}
     <PhoneMenu open={menuOpen} onClose={() => setMenuOpen(false)} {...props.open} sound={props.sound} wear={wearOn} assist={carePackageOn(game.definition)} meId={me.id} themId={them.id} canDesk={phase === "player-ascend"} />
   </div>;
 }
@@ -123,10 +131,10 @@ export function PhoneMat(props: PhoneMatProps) {
 
 const STEPS: { phase: MatPhase; label: string }[] = [{ phase: "player-initiate", label: "Initiate" }, { phase: "player-yell", label: "Yell" }, { phase: "player-ascend", label: "Ascend" }];
 
-function PhoneTopBar({ round, phase, over, wear, assist, onMenu, onLog }: { round: number; phase: MatPhase; over: boolean; wear: boolean; assist: boolean; onMenu: () => void; onLog: () => void }) {
+function PhoneTopBar({ round, phase, over, wear, assist, onMenu, onLog, auto }: { round: number; phase: MatPhase; over: boolean; wear: boolean; assist: boolean; onMenu: () => void; onLog: () => void; auto?: ReactNode }) {
   const yourTurn = STEPS.some((step) => step.phase === phase);
   const reacting = phase === "defense-window" || phase === "reversal-window";
-  return <header className="pm-top">
+  return <header className={`pm-top${auto ? " has-auto" : ""}`}>
     <div className="pm-brand"><img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="30" height="30" /><b>Dojo <span>Deckbuilder</span></b></div>
     <button type="button" className="pm-icon pm-menu-button" onClick={onMenu} aria-haspopup="dialog" aria-label="Mat menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
     <div className="pm-turn" aria-live="polite">
@@ -137,6 +145,7 @@ function PhoneTopBar({ round, phase, over, wear, assist, onMenu, onLog }: { roun
         : yourTurn ? <ol className="pm-steps" aria-label="Your turn">{STEPS.map((step) => <li key={step.phase} aria-current={step.phase === phase ? "step" : undefined}>{step.label}</li>)}</ol>
         : <span className={`pm-turn-word${reacting ? " is-window" : ""}`}>{reacting ? `Your ${PHASE_WORD[phase].toLowerCase()}` : "Opponent's turn"}</span>}
     </div>
+    {auto && <div className="pm-auto">{auto}</div>}
     <button type="button" className="pm-icon pm-log-button" onClick={onLog} aria-label="Fight log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z M9 8h6M9 12h6M9 16h3" /></svg></button>
   </header>;
 }
@@ -312,14 +321,19 @@ const SWIPE_PLAY = 72;
 const LONG_PRESS_MS = 480;
 const SWIPE_BROWSE = 44;
 
-function PhoneHandFan({ hand, still, deck, discard, onInspect }: { hand: PhoneHand; still: boolean; deck: number; discard: number; onInspect: (card: MatCard) => void }) {
-  const { cards, selectedId, select, enabled, hint, preview, play } = hand;
+function PhoneHandFan({ hand, still, deck, discard, onInspect, auto }: { hand: PhoneHand; still: boolean; deck: number; discard: number; onInspect: (card: MatCard) => void; auto: { pickId: string | null } | null }) {
+  const { cards, hint, preview, play } = hand;
+  // While Auto plays, the hand is only to look at: nothing is playable, a tap reads the card, and the card Auto is
+  // about to play stands up out of the fan instead of a card you picked.
+  const selectedId = auto ? null : hand.selectedId;
+  const select = auto ? () => undefined : hand.select;
+  const enabled = auto ? () => false : hand.enabled;
   const [fanRef, width] = useWidth<HTMLOListElement>();
   const cardWidth = Math.round(Math.min(116, Math.max(78, width * .28)));
   const slots = fanSlots(cards.length, width, cardWidth);
   const selectedIndex = cards.findIndex((card) => card.instanceId === selectedId);
   const selected = selectedIndex >= 0 ? cards[selectedIndex] : null;
-  const pickAt = (index: number) => { const card = cards[Math.max(0, Math.min(cards.length - 1, index))]; if (card && card.instanceId !== selectedId) { select(card.instanceId!); buzz(still, 4); } };
+  const pickAt = (index: number) => { if (auto) return; const card = cards[Math.max(0, Math.min(cards.length - 1, index))]; if (card && card.instanceId !== selectedId) { select(card.instanceId!); buzz(still, 4); } };
 
   // Sliding a finger sideways along the fan flips through the hand; the card under the finger stands up.
   const scrub = useRef<{ id: number; x: number; y: number; active: boolean } | null>(null);
@@ -352,7 +366,7 @@ function PhoneHandFan({ hand, still, deck, discard, onInspect }: { hand: PhoneHa
 
   return <section className="pm-hand" aria-label="Your hand" style={{ "--pm-card-w": `${cardWidth}px` } as CSSProperties}>
     <p className="pm-piles" aria-label={`Deck ${deck} cards, discard ${discard} cards`}><span><i aria-hidden="true">▤</i>{deck}</span><span><i aria-hidden="true">⌫</i>{discard}</span></p>
-    <ol ref={fanRef} className="pm-fan" data-pager-ignore="" aria-label={`Your hand, ${cards.length} card${cards.length === 1 ? "" : "s"}. ${hand.heading}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onKeyDown={onKey}>
+    <ol ref={fanRef} className="pm-fan" data-pager-ignore="" aria-label={`Your hand, ${cards.length} card${cards.length === 1 ? "" : "s"}. ${auto ? "Auto is playing it; tap a card to read it." : hand.heading}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onKeyDown={onKey}>
       {cards.map((card, index) => {
         const playable = enabled(card);
         const action = playable ? hint(card) : undefined;
@@ -360,11 +374,12 @@ function PhoneHandFan({ hand, still, deck, discard, onInspect }: { hand: PhoneHa
         const zone = zoneMark(card);
         const isSelected = card.instanceId === selectedId;
         const line = playable ? preview(card) : null;
-        const label = `${card.name}, ${card.subtype ?? card.cardType}${zone ? `, ${zone}` : ""}${mark.value !== null ? `, ${mark.label} ${mark.value}` : ""}${refinedCardWords(card)}${carePackageCardWords(card)}. ${isSelected ? (action ? `Standing up. Press again to ${action}.` : "Standing up. Not playable right now.") : action ? `Playable: ${action}.` : "Not playable right now."}${line ? ` ${previewSentence(line)}` : ""}`;
+        const autoPick = Boolean(auto && auto.pickId === card.instanceId);
+        const label = `${card.name}, ${card.subtype ?? card.cardType}${zone ? `, ${zone}` : ""}${mark.value !== null ? `, ${mark.label} ${mark.value}` : ""}${refinedCardWords(card)}${carePackageCardWords(card)}. ${auto ? (autoPick ? "Auto is playing this card. Press to read it." : "Press to read it.") : isSelected ? (action ? `Standing up. Press again to ${action}.` : "Standing up. Not playable right now.") : action ? `Playable: ${action}.` : "Not playable right now."}${line ? ` ${previewSentence(line)}` : ""}`;
         const slot = slots[index];
-        return <li key={card.instanceId} className={`pm-slot${playable ? " is-playable" : " is-unplayable"}${hand.answering && playable ? " is-answer" : ""}${isSelected ? " is-selected" : ""}`} style={{ "--x": `${slot.x}px`, "--r": `${slot.rotate}deg`, "--drop": `${slot.drop}px`, zIndex: index + 1 } as CSSProperties}>
-          <button type="button" className={`pm-card pm-card--${cardKind(card)}`} data-card-id={card.id} aria-pressed={isSelected} aria-label={label}
-            onClick={() => { if (isSelected && playable) play(card); else select(isSelected ? null : card.instanceId!); }}>
+        return <li key={card.instanceId} className={`pm-slot${playable ? " is-playable" : " is-unplayable"}${hand.answering && playable ? " is-answer" : ""}${isSelected ? " is-selected" : ""}${autoPick ? " is-auto-pick" : ""}`} style={{ "--x": `${slot.x}px`, "--r": `${slot.rotate}deg`, "--drop": `${slot.drop}px`, zIndex: autoPick ? cards.length + 1 : index + 1 } as CSSProperties}>
+          <button type="button" className={`pm-card pm-card--${cardKind(card)}`} data-card-id={card.id} aria-pressed={auto ? undefined : isSelected} aria-label={label}
+            onClick={() => { if (auto) onInspect(card as MatCard); else if (isSelected && playable) play(card); else select(isSelected ? null : card.instanceId!); }}>
             {/* The hand is always on screen: lazy pictures inside its rotated, fixed fan were never painted on tablet widths. */}<CardPicture card={card} lazy={false} />
             <span className="pm-card-index" aria-hidden="true"><i>{mark.glyph}</i>{mark.value !== null && <b>{mark.value}</b>}{zone && <small>{zone === "Any" ? "ANY" : zone.slice(0, 1)}</small>}</span>
             <CarePackageMark card={card} />

@@ -369,3 +369,44 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-menu-button span { font: 800 11px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
 .phone-mat .pm-menu-button svg { flex: none; width: 22px; height: 22px; }
 .pm-menu[data-fallback], .pm-desk[data-fallback] { display: flex; flex-direction: column; justify-content: flex-end; }
+
+/* ---------- Auto battle (app/auto-battle-ui.tsx): the AUTO button, the dimmed hand, the Take over bar ---------- */
+/* The AUTO button sits in the top bar between the turn and the fight log; a text label, never an icon alone. */
+.phone-mat .pm-top.has-auto { grid-template-columns: minmax(0, 1fr) auto 44px auto; grid-template-areas: "brand auto log menu" "turn turn turn turn"; }
+.phone-mat .pm-auto { grid-area: auto; display: flex; align-items: center; }
+.phone-mat .pm-auto .auto-button { color: var(--pm-dock-ink); }
+@media (max-height: 700px) {
+  .phone-mat .pm-top.has-auto { grid-template-columns: auto minmax(0, 1fr) auto 44px; grid-template-areas: "menu turn auto log"; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .phone-mat .pm-top.has-auto { grid-template-columns: auto minmax(0, 1fr) auto 44px; grid-template-areas: "menu turn auto log"; }
+}
+/* The hand Auto holds stays on screen to read, dimmed and at rest; nothing in it is lit as playable. */
+.phone-mat.is-auto .pm-slot { filter: var(--pf-auto-hand-filter); opacity: var(--pf-auto-hand-opacity); }
+.phone-mat.is-auto .pm-slot .pm-card { box-shadow: 0 1px 0 var(--pf-line-strong); }
+/* The card Auto picked stands up out of the fan for a moment before it is played (the Design Lab's upright card). It
+   rises only within the hand's own band, so it never covers your strip (HP and Focus) above the fan. */
+.phone-mat.is-auto .pm-slot.is-auto-pick { filter: none; opacity: 1; transform: translateX(calc(-50% + var(--x))) translateY(-12px) rotate(0deg) scale(1.06); }
+.phone-mat.is-auto .pm-slot.is-auto-pick .pm-card { border-color: var(--pf-auto-pick); box-shadow: 0 0 0 3px var(--pf-auto-pick), 3px 5px 0 var(--pf-brass-text); }
+.phone-mat.is-auto .pm-slot.is-auto-pick::after {
+  content: "Auto"; position: absolute; left: 50%; top: -4px; translate: -50% 0; z-index: 1; padding: 2px 7px;
+  color: var(--pf-auto-tape-ink); background: var(--pf-auto-tape); border-radius: 2px; font: 800 10px/1.2 var(--pf-mono); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+}
+/* Reduced motion: the picked card is highlighted where it lies instead of lifted. */
+.phone-mat.is-still.is-auto .pm-slot.is-auto-pick { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 6px)) rotate(var(--r)); }
+@media (prefers-reduced-motion: reduce) {
+  .phone-mat.is-auto .pm-slot.is-auto-pick { transform: translateX(calc(-50% + var(--x))) translateY(calc(var(--drop) + 6px)) rotate(var(--r)); }
+}
+/* The dock becomes the Take over bar: tape, Take over in the thumb zone, speed and Skip under it. */
+.phone-mat .pm-dock--auto { gap: 0; padding-top: 10px; }
+.phone-mat .pm-dock--auto .auto-bar { color: var(--pm-dock-ink); }
+.phone-mat .pm-dock--auto .auto-tape { margin-inline: -4px; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .phone-mat .pm-dock--auto .auto-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tape tape" "take tools"; }
+  .phone-mat .pm-dock--auto .auto-skip { flex: 0 0 auto; }
+}
+/* The mat's buttons inherit its font; Auto's controls keep their own type. */
+.phone-mat .auto-button { font: 800 13px/1 var(--pf-label); }
+.phone-mat .auto-takeover { font: 400 20px/1 var(--pf-display); }
+.phone-mat .auto-speed button { font: 800 13px/1 var(--pf-mono); }
+.phone-mat .auto-skip { font: 800 13px/1.1 var(--pf-label); }
