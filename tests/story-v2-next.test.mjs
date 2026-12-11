@@ -177,12 +177,15 @@ test("winning an arc's chapters files the Living Dojo campaign and pays the lead
   const arc = ENV.pkg.arcs.get("arc-parry");
   const filed = new Map();
   const foils = new Set();
-  const deps = {
-    done: (id) => (filed.get(id)?.size ?? 0) >= nodesOf().length,
-    recordWin: (id, node) => { filed.set(id, new Set([...(filed.get(id) ?? []), node])); return deps.done(id); },
-    awardFoil: (id) => (foils.has(id) ? false : (foils.add(id), true)),
-  };
   const nodesOf = () => arc.chapters.map((id) => ENV.pkg.chapters.get(id)?.livingDojoNode).filter(Boolean);
+  const done = (id) => (filed.get(id)?.size ?? 0) >= nodesOf().length;
+  // The campaign filing as app/campaign-rewards.ts does it: the chapter, then the foil on the first completion.
+  const deps = (id, node) => {
+    const wasDone = done(id);
+    filed.set(id, new Set([...(filed.get(id) ?? []), node]));
+    const first = !wasDone && done(id);
+    return { foil: first && (foils.has(id) ? false : (foils.add(id), true)) };
+  };
   const results = arc.chapters.map((chapterId) => fileChapterWin(ENV, { arcId: arc.id, chapterId }, deps));
   const withNode = arc.chapters.filter((id) => ENV.pkg.chapters.get(id)?.livingDojoNode);
   assert.ok(withNode.length > 0);

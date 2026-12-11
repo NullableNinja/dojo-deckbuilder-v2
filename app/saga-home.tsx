@@ -14,8 +14,7 @@ import { sagaEnv } from "./saga-package";
 import { SagaArcPicker, type SagaShelf, type SpineArc } from "./saga-arc";
 import { SagaArcComplete, type ArcCompleteView } from "./saga-arc-complete";
 import { KeepsakePicker } from "./saga-keepsake";
-import { campaignDone, readLivingSave, recordChapterWin } from "./living-dojo";
-import { careerStore } from "./career";
+import { fileCampaignWin } from "./campaign-rewards";
 import { sagaNames } from "./saga-assets";
 import { SAGA_KEY, arcGrantKey, arcHandoff, chapterStamp, sagaSpine } from "../engine/story/saga.mjs";
 import { usePaperToast } from "./paper-toast-context";
@@ -68,7 +67,7 @@ const shardsOf = (saga: Saga, run: SagaRun) => Number((saga.arcs as Record<strin
  * the arc's chapters with a Living Dojo node, in order, each needing the one before. Filing twice changes nothing.
  */
 function fileLivingDojo(env: RunEnv, run: SagaRun): string | null {
-  const foil = fileChapterWin(env, run, { done: (id) => campaignDone(readLivingSave(), id), recordWin: (id, node, chapters) => campaignDone(recordChapterWin(id, node, chapters), id), awardFoil: (id) => careerStore.awardFoil(id) });
+  const foil = fileChapterWin(env, run, fileCampaignWin);
   return foil ? sagaNames.fighter(foil) : null;
 }
 

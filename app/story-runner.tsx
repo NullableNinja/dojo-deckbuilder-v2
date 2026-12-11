@@ -11,12 +11,12 @@ import { trapTab } from "./focus-trap";
 import cardsJson from "./data/cards.json";
 import { fighterIllustrationUrl } from "./card-art";
 import { resolveSprite, type PoseId } from "./fighter-sprites";
-import { campaignDone, markPostCreditsSeen, readLivingSave, recordChapterWin, type Beat, type Campaign, type CampaignNode, type Dossier } from "./living-dojo";
+import { campaignDone, markPostCreditsSeen, readLivingSave, type Beat, type Campaign, type CampaignNode, type Dossier } from "./living-dojo";
 import { useDossier } from "./living-dojo-load";
 import { queueLaunch } from "./launch-queue";
 import { matchTable } from "./match-edition";
 import { navigate, type StoryActId } from "./routing";
-import { careerStore } from "./career";
+import { fileCampaignWin } from "./campaign-rewards";
 import { chapterLaunchTerms, storyModeStatus } from "./story-mode-status";
 import { CarePackageAsk } from "./care-package-parts";
 import "./story-runner.css";
@@ -204,12 +204,10 @@ export function StoryVerdict({ game, eventId, won, held = false }: { game: objec
   useEffect(() => {
     if (!won || !dossier?.campaign || !node || filed.has(game)) return;
     filed.add(game);
-    const wasDone = campaignDone(readLivingSave(), fighterId);
-    const next = recordChapterWin(fighterId, node.id, dossier.campaign.nodes);
+    // First completion: a foil of this fighter's character card, cosmetic only, granted once (app/campaign-rewards.ts).
+    const { save: next, firstCompletion: finished, foil: paid } = fileCampaignWin(fighterId, node.id, dossier.campaign.nodes);
     setSave(next);
-    const finished = !wasDone && campaignDone(next, fighterId);
-    // First completion: a foil of this fighter's character card, cosmetic only, granted once (Command Center CHAR-02).
-    if (finished) setFoil(careerStore.awardFoil(fighterId));
+    if (finished) setFoil(paid);
     setQueued(finished ? "outro" : "result");
   }, [dossier, node]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!dossier?.campaign || !node) return null;
