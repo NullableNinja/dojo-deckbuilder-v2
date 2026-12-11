@@ -78,3 +78,9 @@ test("the worker never touches saves, never keeps an old build, and leaves build
   assert.match(worker, /request\.mode === "navigate"\) \{ event\.respondWith\(navigation/);
   assert.match(read("src/main.tsx"), /updateViaCache: "none"/);
 });
+
+test("a first visit's worker taking control never reloads the page; only a replaced worker does", () => {
+  const main = read("src/main.tsx");
+  assert.match(main, /const updatingWorker = Boolean\(navigator\.serviceWorker\.controller\);/);
+  assert.match(main, /addEventListener\("controllerchange", \(\) => \{\s*if \(!updatingWorker \|\| refreshingForWorker\) return;/);
+});

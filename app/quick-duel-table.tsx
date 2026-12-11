@@ -171,6 +171,14 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const [inspected, setInspected] = useState<MatCard | null>(null);
   const [logOpen, setLogOpen] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const moreMenu = useRef<HTMLDetailsElement>(null);
+  /** Picking from "More" folds the menu away (left open, it covers Market and Leave the mat) and leaves focus on "More",
+   * so a dialog opened from it hands focus back there. */
+  const fromMoreMenu = (run: () => void) => () => {
+    const menu = moreMenu.current;
+    if (menu) { menu.open = false; menu.querySelector("summary")?.focus({ preventScroll: true }); }
+    run();
+  };
   const [payrollOpen, setPayrollOpen] = useState(true);
   const [loadoutSeat, setLoadoutSeat] = useState<number | null>(null);
   const [equipChoices, setEquipChoices] = useState<EngineAction[] | null>(null);
@@ -496,7 +504,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     <footer className="qd-mat-utilities" aria-label="Quick Duel utilities">
       <button type="button" onClick={() => setDeskView("market")}>Market</button><button type="button" onClick={leave} aria-haspopup={onKeep ? "dialog" : undefined}>Leave the mat</button>
       {/* The rest of the mat's tools fold into one menu, so the hand has room to breathe. */}
-      <details className="qd-mat-more"><summary>More</summary><div className="qd-mat-more__menu"><button type="button" onClick={() => setLogOpen(true)}>Fight log</button><button type="button" onClick={() => setDeskView("belt")}>Belt ledger</button>{layout.fits && <button type="button" onClick={() => layout.setLayout("auto")}>Phone layout</button>}</div></details><button type="button" className="qd-sound-toggle" aria-pressed={sound.enabled} title={sound.enabled ? "Sound on (Paper Foley)" : "Sound off"} onClick={() => setFoleySettings({ enabled: !sound.enabled })}><span className="qd-sound-icon" aria-hidden="true">{sound.enabled ? "♪" : "×"}</span><span className="qd-sound-label">{sound.enabled ? "Sound on" : "Sound off"}</span></button>
+      <details className="qd-mat-more" ref={moreMenu}><summary>More</summary><div className="qd-mat-more__menu"><button type="button" onClick={fromMoreMenu(() => setLogOpen(true))}>Fight log</button><button type="button" onClick={fromMoreMenu(() => setDeskView("belt"))}>Belt ledger</button>{layout.fits && <button type="button" onClick={fromMoreMenu(() => layout.setLayout("auto"))}>Phone layout</button>}</div></details><button type="button" className="qd-sound-toggle" aria-pressed={sound.enabled} title={sound.enabled ? "Sound on (Paper Foley)" : "Sound off"} onClick={() => setFoleySettings({ enabled: !sound.enabled })}><span className="qd-sound-icon" aria-hidden="true">{sound.enabled ? "♪" : "×"}</span><span className="qd-sound-label">{sound.enabled ? "Sound on" : "Sound off"}</span></button>
       <span className="qd-mat-rules">Rules {game.definition.rulesVersion} · engine</span>
     </footer>
     </>}

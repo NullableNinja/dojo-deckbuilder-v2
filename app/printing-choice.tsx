@@ -83,7 +83,7 @@ export function PrintingBanner() {
   const second = playable
     ? `The main game: ${modes || "Quick Duel"} deal it.`
     : EDITION_POLICY.secondPrintingPreview
-      ? `The redesign. Collect it now; to play it, pick it in Play (step 3)${modes ? ` and ${modes} deal it` : ""}. Cards marked Not in play yet are still being wired in.`
+      ? `The redesign. Collect it now. To play it, pick it in Play (step 3)${modes ? `; ${modes} then deal it` : ""}. Cards marked Not in play yet are still being wired in.`
       : "The redesign. Collect it now; it becomes playable later.";
   const first = playable ? "The original cards. Some formats still deal it; every card in it plays." : "The original cards. Every match deals it unless you pick the Second Printing, and every card in it plays.";
   return <aside className="printing-banner" aria-labelledby={titleId}>

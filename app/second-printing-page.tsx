@@ -144,6 +144,13 @@ function SecondPrintingPacks({ onOpen }: { onOpen: (seriesId: string) => void })
 }
 
 /** `tab` (inside the Card Library's tabs): "browse" shows the search and the cards, "packs" the pack shelf; without it, both. */
+/** Where these cards play today, from the edition policy (it must agree with the printing explainer above the page). */
+function whereItPlays(): string {
+  if (EDITION_POLICY.secondPrintingPlayable) return "Quick Duel deals every card that runs; collecting them earns stamps, styles and foils.";
+  if (EDITION_POLICY.secondPrintingPreview) return "Matches deal the First Printing unless you pick this printing in Play (step 3); collecting these cards already earns their series.";
+  return "Matches deal the First Printing until the rewritten cards are cleared for play; collecting them already earns their series.";
+}
+
 export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { embedded?: boolean; cardId?: string; tab?: "browse" | "packs"; binder?: Binder }) {
   const cards = useProofs();
   const running = useRunning();
@@ -186,7 +193,7 @@ export function SecondPrintingPage({ embedded = false, cardId, tab, binder }: { 
     <header className="sp-head">
       <span className="eyebrow">Second Printing</span>
       <Title id="sp-title">The redesigned cards</Title>
-      <p>Every redesigned card as a digital card. {cards ? `${cards.length} cards${collected !== null ? `, ${collected} collected` : ""}${running ? `; ${cards.filter((card) => running.has(card.catalogId)).length} run on the engine, the rest are marked Not in play yet` : ""}; ${finished} with finished illustrations, the rest wait under a cast sketch.` : "Loading the cards…"} {EDITION_POLICY.secondPrintingPlayable ? "Quick Duel deals every card that runs; collecting them earns stamps, styles and foils." : "Matches deal the First Printing until the rewritten cards are cleared for play; collecting them already earns their series."}</p>
+      <p>Every redesigned card as a digital card. {cards ? `${cards.length} cards${collected !== null ? `, ${collected} collected` : ""}${running ? `; ${cards.filter((card) => running.has(card.catalogId)).length} run on the engine, the rest are marked Not in play yet` : ""}; ${finished} with finished illustrations, the rest wait under a cast sketch.` : "Loading the cards…"} {whereItPlays()}</p>
       <p className="sp-two-prices"><WearGlyph />Weapons and Armor print two prices: the coin is the normal price, for an item that lasts the whole match; the small <b>Wear</b> tag is the cheaper price it costs with the Durability house rule, when it can break. Open a card to see both explained.</p>
     </header>
     {tab !== "browse" && <SecondPrintingPacks onOpen={openPack} />}

@@ -383,11 +383,14 @@ function FighterStandee({ fighter, side }: { fighter: HomeFighter; side: "left" 
 /** The hero's words and its one action, for what it leads with (app/home-hero.ts). */
 type HeroCopy = { status: string; title: string; subtitle: string; action: string; note: string; go: () => void };
 
+/** How far a kept match got, for Home's note under Resume. */
+const movesFiled = (moves: number) => moves === 0 ? "not started yet" : `${moves} ${moves === 1 ? "move" : "moves"} filed`;
+
 function heroCopy(hero: HomeHero, goTo: (view: ViewId) => void): HeroCopy {
   const onFile = `${HOME_FIGHTERS.length} fighters on file · two printings · 4 formats · one very tired clipboard`;
   if (hero.kind === "match") return {
     status: "Match on hold", title: "Your match is waiting.", subtitle: `${hero.match.label} · ${homeFighterName(hero.match.fighterId)}${hero.match.opponentId ? ` vs ${homeFighterName(hero.match.opponentId)}` : ""}`,
-    action: "Resume the match", note: `Kept on this device · ${hero.match.moves} ${hero.match.moves === 1 ? "move" : "moves"} filed`,
+    action: "Resume the match", note: `Kept on this device · ${movesFiled(hero.match.moves)}`,
     go: () => goTo("playtest"),
   };
   if (hero.kind === "story") return {
