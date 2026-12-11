@@ -27,6 +27,9 @@ import "./settings-record.css";
 import { playFoley, setFoleySettings, useFoleySettings } from "./paper-foley";
 import { commentaryEnabled } from "./local-toggle";
 import { ACCENT_OPTIONS, AVATAR_OPTIONS, DEFAULT_USER_PREFERENCES, type AccentKey, type AvatarKey, type PresentationPreferences, type ThemeChoice } from "./user-preferences";
+import { AgentHandle, AgentNameForm } from "./agent-name-form";
+import type { AgentIdentity } from "./agent-identity.ts";
+import type { ScreenNameCheck } from "./screen-name.ts";
 
 type Theme = "light" | "dark";
 
@@ -36,11 +39,12 @@ type SettingsPageProps = { /** A transfer code from a #save/<code> link, ready t
   themeChoice: ThemeChoice;
   onThemeChoice: (choice: ThemeChoice) => void;
   accent: AccentKey;
-  displayName: string;
+  agent: AgentIdentity;
   avatar: AvatarKey;
   presentationPreferences: PresentationPreferences;
   onAccentChange: (accent: AccentKey) => void;
-  onNameChange: (name: string) => void;
+  onRename: (typed: string) => ScreenNameCheck;
+  onRollName: () => AgentIdentity;
   onAvatarChange: (avatar: AvatarKey) => void;
   onPresentationPreferencesChange: (preferences: Partial<PresentationPreferences>) => void;
   onToast: (toast: { kind?: "note" | "success" | "warning" | "stamp" | "critical"; eyebrow?: string; title: string; message?: string; duration?: number }) => void;
@@ -59,7 +63,7 @@ function SettingChoice({ label, detail, selected, onClick }: { label: string; de
   return <button type="button" className={`settings-choice${selected ? " is-selected" : ""}`} aria-pressed={selected} onClick={onClick}><strong>{label}</strong><span>{detail}</span>{selected && <b aria-hidden="true">✓</b>}</button>;
 }
 
-export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent, displayName, avatar, presentationPreferences, onAccentChange, onNameChange, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode, openSaves }: SettingsPageProps) {
+export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent, agent, avatar, presentationPreferences, onAccentChange, onRename, onRollName, onAvatarChange, onPresentationPreferencesChange, onToast, saveCode, openSaves }: SettingsPageProps) {
   const [savedNotice, setSavedNotice] = useState("Profile loaded from this browser.");
   // One tab at a time instead of eight sections in a row; #save (and a #save/<code> link) opens on "Your saves".
   // Remembered for the visit.
@@ -98,8 +102,8 @@ export default function SettingsPage({ theme, themeChoice, onThemeChoice, accent
     <PageTabs id="settings" label="Settings" tabs={SETTINGS_TABS} value={tab} onChange={chooseTab} className="settings-sections">
     {tab === "you" && <>
       <section className="settings-section paper-stack" aria-labelledby="profile-settings-title">
-        <div className="settings-section-heading"><div><span className="eyebrow">Agent identity</span><h2 id="profile-settings-title">File your field agent</h2><p>Give the dojo a name to use sparingly in welcomes, receipts, and the occasional official side-eye. Pick a face and a board token while you are here.</p></div><div className="settings-profile-badge"><img src={AVATAR_IMAGES[avatar]} alt="" /><span><small>Current agent</small><strong>{displayName || "Paper-Fu Agent"}</strong></span></div></div>
-        <label className="settings-name-field"><span>Display name</span><input value={displayName} maxLength={36} onChange={(event) => onNameChange(event.target.value)} placeholder="Paper-Fu Agent" /><small>Stored locally. The Department cannot send you a newsletter because it does not know how.</small></label>
+        <div className="settings-section-heading"><div><span className="eyebrow">Agent identity</span><h2 id="profile-settings-title">File your field agent</h2><p>The Department dealt you a Paper-Fu name. Keep it, roll another, or file your own; the number after it tells you apart from any namesake. Pick a face and a board token while you are here.</p></div><div className="settings-profile-badge"><img src={AVATAR_IMAGES[avatar]} alt="" /><span><small>Current agent</small><strong><AgentHandle agent={agent} /></strong></span></div></div>
+        <AgentNameForm agent={agent} onRename={onRename} onRoll={onRollName} />
         <details className="reference-disclosure settings-avatar-picker"><summary>Choose an avatar</summary>
           <div className="settings-avatar-grid" role="radiogroup" aria-label="Choose your Paper-Fu avatar">{AVATAR_OPTIONS.map((option) => <button key={option.id} type="button" className={`settings-avatar-choice${avatar === option.id ? " is-selected" : ""}`} role="radio" aria-checked={avatar === option.id} onClick={() => onAvatarChange(option.id)}><img src={AVATAR_IMAGES[option.id]} alt="" loading="lazy" /><span><strong>{option.label}</strong><small>{option.quip}</small></span>{avatar === option.id && <b aria-hidden="true">✓</b>}</button>)}</div>
         </details>

@@ -100,7 +100,7 @@ export function AgentBadge() {
   const token = useWornToken();
   return <div className="run-agent">
     <img className="run-agent-face" src={AVATAR_IMAGES[avatar]} alt="" />
-    <span className="run-agent-name"><small>Played by</small><b>{displayName || "Paper-Fu Agent"}</b></span>
+    <span className="run-agent-name"><small>Played by</small><b>{displayName}</b></span>
     <span className="run-agent-token" title={`Board token: ${token.name}`}><BoardTokenArt id={token.id} /><span className="sr-only">Board token: {token.name}</span></span>
   </div>;
 }
