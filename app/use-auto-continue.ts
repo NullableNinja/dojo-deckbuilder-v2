@@ -10,7 +10,7 @@ import { recordForgeMatch } from "./forge-ledger-record";
 import { handFloorOf, type FieldBest, type FieldRun } from "./field-test";
 import { autoBattle, type Reel, type SessionTable } from "./ladder-bout";
 import { chainStep, fileChainBout, nextIsFight, startChain, stopChain } from "./auto-continue";
-import { readOrdersPreference, writeOrdersPreference, ORDERS_KEY, type OrdersView, type StandingOrders, type StopReason } from "./ladder-orders";
+import { afterHandBack, readOrdersPreference, writeOrdersPreference, ORDERS_KEY, type OrdersView, type StandingOrders, type StopReason } from "./ladder-orders";
 import { recordPersonnel } from "./personnel";
 import { saveStorage } from "./save-store.ts";
 
@@ -32,6 +32,10 @@ export function useAutoContinue({ run, best, save, table, names }: {
   const [failed, setFailed] = useState(false);
   const [visible, setVisible] = useState(() => typeof document === "undefined" || document.visibilityState !== "hidden");
   const stopHeading = useRef<HTMLHeadingElement>(null);
+  /** The page's ticker: focus lands here when a Watch reel closes on its own, so it is never dropped on the page body. */
+  const ticker = useRef<HTMLDivElement>(null);
+  /** The run and stop the chain was last handed back at (the stop card speaks of that stop). */
+  const handedBackAt = useRef<{ id: string; stop: number } | null>(null);
   /** The stop the player told the chain to carry on through (pressing Auto-continue there). */
   const ack = useRef<number | null>(null);
   const running = Boolean(run?.status === "active" && run.autoContinue?.on);
@@ -51,7 +55,7 @@ export function useAutoContinue({ run, best, save, table, names }: {
     return () => window.clearTimeout(timer);
   }, [stop]);
 
-  const halt = (current: FieldRun, reason: StopReason) => { save(stopChain(current)); setStop(reason); setHandBack(false); setReel(null); };
+  const halt = (current: FieldRun, reason: StopReason) => { handedBackAt.current = { id: current.id, stop: current.stop }; save(stopChain(current)); setStop(reason); setHandBack(false); setReel(null); };
 
   function step(current: FieldRun) {
     if (handBack && nextIsFight(current)) { halt(current, "you"); return; }
@@ -83,12 +87,25 @@ export function useAutoContinue({ run, best, save, table, names }: {
 
   const begin = (current: FieldRun, orders: StandingOrders, unpaid = false) => {
     ack.current = current.stop;
+    handedBackAt.current = null;
     setStop(null); setFailed(false); setHandBack(false);
     save(startChain(current, orders, unpaid));
   };
 
+  // Once the player moves the run on by hand, a stop card that asked one choice picks the chain up again, and any other
+  // card (it spoke of a stop that has gone) clears.
+  useEffect(() => {
+    const at = handedBackAt.current;
+    if (!stop || !at) return;
+    const next = afterHandBack(stop, at, run);
+    if (next === "keep") return;
+    handedBackAt.current = null;
+    if (next === "resume" && run) begin(run, run.orders ?? preference.orders);
+    else setStop(null);
+  }, [run?.id, run?.stop, run?.status]); // eslint-disable-line react-hooks/exhaustive-deps
+
   return {
-    running, view, handFloor, stop, reel, handBack, failed, stopHeading, sheetOpen, orders: preference.orders,
+    running, view, handFloor, stop, reel, handBack, failed, stopHeading, ticker, sheetOpen, orders: preference.orders,
     /** The Auto-continue button: the orders sheet the first time, then straight on with the saved orders. */
     press() { if (!run) return; if (hasOrders) begin(run, preference.orders); else setSheetOpen(true); },
     editOrders() { setSheetOpen(true); },
@@ -107,6 +124,10 @@ export function useAutoContinue({ run, best, save, table, names }: {
     resume() { if (run) begin(run, run.orders ?? preference.orders, Boolean(run.autoContinue?.unpaid)); },
     keepGoingUnpaid() { if (run) begin(run, run.orders ?? preference.orders, true); },
     dismiss() { setStop(null); setFailed(false); },
-    reelDone() { setReel(null); },
+    /** A Watch reel closed: if focus fell to the page body with it, put it on the ticker. */
+    reelDone() {
+      setReel(null);
+      window.requestAnimationFrame(() => { if (!document.activeElement || document.activeElement === document.body) ticker.current?.focus({ preventScroll: true }); });
+    },
   };
 }

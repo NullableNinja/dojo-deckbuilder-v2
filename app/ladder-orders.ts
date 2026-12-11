@@ -215,16 +215,30 @@ export function applyStep(run: FieldRun, step: OrderStep, bout?: BoutResult): Fi
 /** The stop card's heading and line, for each reason auto-continue handed the run back. */
 export const STOP_WORDS: Record<StopReason, { title: string; text: string }> = {
   "run-over": { title: "The run is over", text: "Auto-continue has nothing left to climb." },
-  "new-ground": { title: "New ground", text: "This fighter has not reached this floor in a run fought mostly by hand. Fight it yourself to open it for auto-continue." },
+  "new-ground": { title: "New ground", text: "This fighter has not reached this floor in a run fought at least half by hand. Fight on yourself: a floor opens for auto-continue once a run reaches it with at least half its bouts fought by you." },
   "timesheet-full": { title: "Timesheet full", text: "Today's allowance and the bank are used up. Keep going unpaid to watch the run, or keep it for later." },
   ask: { title: "Your call", text: "The orders say to ask you here. Make this choice yourself, then auto-continue picks up again." },
   "hp-line": { title: "HP below your line", text: "Patch up or fight this one yourself, or press Auto-continue to carry on." },
   "spare-used": { title: "Spare Uniform used", text: "The last bout was lost and the Spare Uniform is on. Press Auto-continue to go back in, or fight it yourself." },
   "before-boss": { title: "Floor boss ahead", text: "Your orders stop before a floor boss. Fight it yourself, or press Auto-continue to send your agent in." },
   "before-elite": { title: "Elite ahead", text: "Your orders stop before an elite. Fight it yourself, or press Auto-continue to send your agent in." },
-  "rare-find": { title: "A rare find", text: "Your orders stop when a rare find is on offer. Pick it yourself." },
+  "rare-find": { title: "A rare find", text: "Your orders stop when a rare find is on offer. Pick it yourself, then auto-continue picks up again." },
   you: { title: "Stopped", text: "You stopped auto-continue. Pick up where it left off whenever you like." },
 };
+
+/** Stops that hand the player one choice: once they make it by hand, auto-continue picks up again on its own. */
+export const RESUMES_AFTER_ANSWER: ReadonlySet<StopReason> = new Set(["ask", "rare-find"]);
+
+/**
+ * What becomes of a stop card once the run has changed: "keep" while the run still stands on the stop it was handed back
+ * at; once the player has moved it on by hand, "resume" for a stop that only asked them one choice, else "clear" (the
+ * card spoke of a stop that has gone).
+ */
+export function afterHandBack(reason: StopReason, at: { id: string; stop: number }, run: Pick<FieldRun, "id" | "stop" | "status"> | null): "keep" | "resume" | "clear" {
+  if (!run || run.id !== at.id || run.status !== "active") return "clear";
+  if (run.stop === at.stop) return "keep";
+  return RESUMES_AFTER_ANSWER.has(reason) ? "resume" : "clear";
+}
 
 const floorName = (run: FieldRun) => FLOORS[STOPS[run.stop]?.floor ?? 0]?.name ?? "";
 

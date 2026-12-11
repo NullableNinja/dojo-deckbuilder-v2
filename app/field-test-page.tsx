@@ -32,6 +32,7 @@ import { useMediaQuery } from "./use-media-query";
 import { saveStorage } from "./save-store.ts";
 import { TimesheetMeter } from "./timesheet-meter";
 import { useAutoContinue, type AutoContinue } from "./use-auto-continue";
+import { logBeforeReel } from "./auto-continue";
 import { ChainTicker, handFloorNote, liveLine, OrdersLog, OrdersSheet, OrdersTally, StopCard } from "./ladder-orders-ui";
 
 type Card = { catalogId: string; name: string; cardType: string; stats?: Record<string, string> };
@@ -292,13 +293,14 @@ export function FieldTestPage() {
       <LadderMap run={run} portrait={portrait} />
       <Kit run={run} />
       <section className="field-stage paper-stack" aria-live={chain.running ? "off" : "polite"}>
-        {chain.running && <ChainTicker entries={run.orderLog ?? []} view={chain.view} handBack={chain.handBack} onStop={chain.stopNow} onHandBack={chain.toggleHandBack} />}
-        <p className="sr-only" aria-live="polite">{chain.running ? liveLine(run.orderLog?.at(-1)) : ""}</p>
+        {chain.running && <ChainTicker entries={run.orderLog ?? []} view={chain.view} handBack={chain.handBack} onStop={chain.stopNow} onHandBack={chain.toggleHandBack} focusRef={chain.ticker} />}
+        {/* While a Watch reel plays its bout, the bout's line waits for the reel to finish (no spoiler). */}
+        <p className="sr-only" aria-live="polite">{chain.running && !chain.reel ? liveLine(run.orderLog?.at(-1)) : ""}</p>
         {chain.stop && chain.stop !== "run-over" && run.status === "active" && !report && <StopCard reason={chain.stop} headingRef={chain.stopHeading} onResume={chain.resume} onUnpaid={chain.keepGoingUnpaid} onDismiss={chain.dismiss} />}
         {chain.stop && chain.stop !== "run-over" && run.status === "active" && !report && <OrdersLog entries={run.orderLog ?? []} limit={5} label="Last steps on orders" />}
         {chain.failed && <p className="field-auto-error" role="alert">Auto-continue could not finish that step. Nothing more was filed: try again, or take it from here.</p>}
         {chain.reel && <BoutReelDialog beats={chain.reel.beats} start={chain.reel.start} place={chain.reel.place} cardName={cardName} fighters={[reelFighter(chain.reel, 0), reelFighter(chain.reel, 1)]} eyebrow={`Auto-continue · ${chain.reel.place}`} finishLabel="Carry on" fastStart closeAfterMs={1400} onClose={chain.reelDone}
-          ticker={<ChainTicker compact entries={run.orderLog ?? []} view={chain.view} handBack={chain.handBack} onStop={chain.stopNow} onHandBack={chain.toggleHandBack} />} />}
+          ticker={<ChainTicker compact entries={logBeforeReel(run.orderLog ?? [])} view={chain.view} handBack={chain.handBack} onStop={chain.stopNow} onHandBack={chain.toggleHandBack} />} />}
         {reel && <><p className="field-flavor">The bout is under way…</p><BoutReelDialog beats={reel.beats} start={reel.start} place={reel.place} cardName={cardName} fighters={[reelFighter(reel, 0), reelFighter(reel, 1)]} onClose={() => setReel(null)} /></>}
         {report && !reel && <BoutReport report={report} fighterId={run.fighterId} onContinue={() => setReport(null)} />}
         {!report && run.status !== "active" && <RunReport run={run} best={saved.best} commendation={commendation} onNew={() => { setCommendation(null); save(null); }} onRunItBack={runItBack} />}

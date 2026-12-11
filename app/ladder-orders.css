@@ -47,6 +47,7 @@
 .chain-ticker__tape { display: inline-block; padding: 3px 8px; color: var(--pf-auto-tape-ink); background: var(--pf-auto-tape); border: 1px solid var(--pf-auto-tape-edge); font: 800 12px/1.2 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
 .chain-ticker__controls { display: flex; flex-wrap: wrap; gap: 8px; }
 .chain-ticker__controls .button { min-height: 44px; flex: 1 1 140px; }
+.chain-ticker:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 .chain-ticker--compact { margin: 0; padding: 10px; }
 .chain-ticker--compact .orders-log { font-size: 13px; }
 
@@ -55,7 +56,8 @@
 .chain-stop h2 { margin: 0; font: 400 24px/1.1 var(--pf-display); color: inherit; }
 .chain-stop h2:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
 .chain-stop p { margin: 0; line-height: 1.45; }
-.chain-stop__stamp { justify-self: start; padding: 2px 8px; color: var(--pf-action-text); border: 2px solid currentColor; border-radius: 2px; font: 800 11px/1.3 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-2deg); }
+/* Manila ink, not ember: ember text on manila falls to about 1.3:1 in dark. */
+.chain-stop__stamp { justify-self: start; padding: 2px 8px; color: var(--pf-manila-ink); border: 2px solid currentColor; border-radius: 2px; font: 800 11px/1.3 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-2deg); }
 .chain-stop__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .chain-stop__actions .button { min-height: 44px; }
 .chain-stop :is(.button.ghost) { color: var(--pf-ink); }

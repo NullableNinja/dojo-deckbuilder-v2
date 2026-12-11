@@ -101,10 +101,12 @@ export const liveLine = (entry: OrderLogEntry | undefined) => entry ? `Stop ${en
  * The ticker: the chain's latest lines and its two controls. The page shows it while the chain runs; the bout reel
  * carries it in Watch view (and, later, the floating reel of task #98).
  */
-export function ChainTicker({ entries, view, handBack, onStop, onHandBack, compact = false }: {
+export function ChainTicker({ entries, view, handBack, onStop, onHandBack, compact = false, focusRef }: {
   entries: readonly OrderLogEntry[]; view: OrdersView; handBack: boolean; onStop: () => void; onHandBack: () => void; compact?: boolean;
+  /** Where the host puts focus when a reel over it closes (the page's ticker). */
+  focusRef?: RefObject<HTMLDivElement | null>;
 }) {
-  return <div className={`chain-ticker${compact ? " chain-ticker--compact" : ""}`}>
+  return <div className={`chain-ticker${compact ? " chain-ticker--compact" : ""}`} ref={focusRef} tabIndex={focusRef ? -1 : undefined} role={focusRef ? "group" : undefined} aria-label={focusRef ? "Auto-continue" : undefined}>
     <p className="chain-ticker__head"><span className="chain-ticker__tape">Auto-continue · {view === "watch" ? "Watch" : "Brief"}</span>{handBack && <small> · stopping before the next bout</small>}</p>
     <OrdersLog entries={entries} limit={compact ? 3 : 8} />
     <div className="chain-ticker__controls">

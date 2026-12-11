@@ -54,6 +54,12 @@ export const stopChain = (run: FieldRun): FieldRun => (run.autoContinue?.on ? { 
 /** Whether the next stop is a bout (Watch shows it in the reel). */
 export const nextIsFight = (run: FieldRun) => run.status === "active" && isFight(currentStop(run)?.kind);
 
+/**
+ * The log as the Watch reel's ticker shows it while a bout plays: without that bout's own line (it is the newest), so
+ * the ticker never tells the result before the reel does.
+ */
+export const logBeforeReel = (log: readonly OrderLogEntry[]) => (log.at(-1)?.kind === "fight" ? log.slice(0, -1) : log);
+
 /** What auto-continue filed on this run: bouts, their Merit, and how many went unpaid. */
 export function chainTally(run: FieldRun) {
   const bouts = (run.orderLog ?? []).filter((entry) => entry.kind === "fight");

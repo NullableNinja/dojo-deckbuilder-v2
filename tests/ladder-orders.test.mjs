@@ -5,8 +5,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { BOONS, boutSetup, canAfford, readFieldTest, chooseIncident, currentStop, FLOORS, handFloorOf, handShare, incidentFor, isFight, newRun, nextBest, offersFor, passStop, recordBout, rerollOffers, STOPS, takeOffer } from "../app/field-test.ts";
-import { AUTO_CONTINUE, decide, defaultOrders, readOrders, readOrdersPreference, validateAutoContinue, writeOrdersPreference, ORDERS_KEY } from "../app/ladder-orders.ts";
-import { chainStep, chainTally, fileChainBout, startChain, stopChain } from "../app/auto-continue.ts";
+import { afterHandBack, AUTO_CONTINUE, decide, defaultOrders, RESUMES_AFTER_ANSWER, STOP_WORDS, readOrders, readOrdersPreference, validateAutoContinue, writeOrdersPreference, ORDERS_KEY } from "../app/ladder-orders.ts";
+import { chainStep, chainTally, fileChainBout, logBeforeReel, startChain, stopChain } from "../app/auto-continue.ts";
 import { autoBattle } from "../app/ladder-bout.ts";
 import { withEdition } from "../app/editions.ts";
 import { createEconomy } from "../engine/collection.mjs";
@@ -261,4 +261,34 @@ test("a bout played unpaid pays 0 Merit and earns 0 Seniority (no Personnel fili
       assert.deepEqual(state.wallet, economy.newCareer({ profileId: "unpaid", createdAt: `${DAY}T09:00:00Z`, rngSeed: 4 }).wallet, "never tickets or stubs");
     }
   }
+});
+
+test("a stop card after the player moves the run on: a one-choice stop (ask, rare find) picks the chain up again, any other clears", () => {
+  const at = { id: "run-1", stop: 4 };
+  const run = (stop, extra = {}) => ({ id: "run-1", stop, status: "active", ...extra });
+  assert.equal(afterHandBack("ask", at, run(4)), "keep", "still on the stop it asked about");
+  assert.equal(afterHandBack("ask", at, run(5)), "resume", "answered by hand: auto-continue picks up again, as its card says");
+  assert.equal(afterHandBack("rare-find", at, run(5)), "resume");
+  for (const reason of ["hp-line", "spare-used", "before-boss", "before-elite", "new-ground", "timesheet-full", "you"]) {
+    assert.equal(afterHandBack(reason, at, run(4)), "keep");
+    assert.equal(afterHandBack(reason, at, run(5)), "clear", `${reason}: the card spoke of a stop that has gone`);
+  }
+  assert.equal(afterHandBack("ask", at, run(5, { status: "lost" })), "clear", "a run that ended never resumes");
+  assert.equal(afterHandBack("ask", at, { ...run(5), id: "run-2" }), "clear", "a new run never resumes");
+  assert.equal(afterHandBack("ask", at, null), "clear");
+  assert.deepEqual([...RESUMES_AFTER_ANSWER].sort(), ["ask", "rare-find"]);
+  for (const reason of RESUMES_AFTER_ANSWER) assert.match(STOP_WORDS[reason].text, /picks up again/);
+});
+
+test("the Watch reel's ticker never tells the bout's result before the reel does", () => {
+  const choice = { stop: 1, kind: "take", text: "Took Vitamins." };
+  const bout = { stop: 2, kind: "fight", text: "Beat X in 4 rounds.", won: true, merit: 45 };
+  assert.deepEqual(logBeforeReel([choice, bout]), [choice]);
+  assert.deepEqual(logBeforeReel([bout, choice]), [bout, choice], "a choice after a bout is not hidden");
+  assert.deepEqual(logBeforeReel([]), []);
+});
+
+test("the orders' words match their numbers: the vending line names vendingAbove", () => {
+  const vending = AUTO_CONTINUE.orders.find((row) => row.id === "vending");
+  assert.ok(vending.options.some((option) => option.label.includes(`${Math.round(AUTO_CONTINUE.vendingAbove * 100)}%`)));
 });
