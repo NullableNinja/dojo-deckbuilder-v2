@@ -1,10 +1,14 @@
 // One offline sparring report, played (docs/proposals/progression-plan.md §3.2): a seeded Quick Duel with the drilled
-// fighter on Auto in the player's style against a sparring partner at the away difficulty. The same report always
+// fighter in the player's Auto style against a sparring partner, both judging at the away difficulty (Certified): the
+// style's habits (what it buys, when it blocks) on an even footing. Not the mat's Master-judged Auto, which looks ahead
+// and costs several times more to play: 24 reports must be ready in seconds on a phone, not a minute. The same report always
 // plays the same bout: its seed, fighters, style and printing are fixed on the sheet (engine/away.mjs), and nothing
 // here reads the clock, the career or browser storage. The worker (app/away.worker.ts) plays a sheet off the main
 // thread; "Watch it back" plays one report again to get its decisions for the bout reel; Node tests call it directly.
-import { EngineSession, type SavedSession, type SessionSetup } from "./engine-session.ts";
+import { EngineSession, type BotPolicy, type SavedSession, type SessionSetup } from "./engine-session.ts";
 import { withEdition, type Edition } from "./editions.ts";
+import { autoStyleById } from "./auto-styles.ts";
+import { coachedPolicy, difficultyPolicy } from "../engine/difficulty.mjs";
 
 /** One report to play: the sheet's fighter, style and printing, and this report's number, seed and partner. */
 export type ReportSpec = { n: number; seed: number; fighterId: string; opponentId: string; style: string; edition: string; difficulty: string };
@@ -23,13 +27,23 @@ type GameView = { winner: number | null; round: number; players: { hp: number; m
 /** The bout a report plays: a career-free Quick Duel on the full catalog (no collection, Forge Five or upgrades). */
 export function sparringSetup(spec: ReportSpec): SessionSetup {
   const table = { ...withEdition({ tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[] }, (spec.edition || "first-printing") as Edition), cardPool: null };
-  return { mode: "quick-duel", seed: spec.seed, fighters: [spec.fighterId, spec.opponentId], humanSeats: [0], rulesVersion: "sparring", difficulty: spec.difficulty, table, career: false, auto: { allowed: true } };
+  return { mode: "quick-duel", seed: spec.seed, fighters: [spec.fighterId, spec.opponentId], humanSeats: [], rulesVersion: "sparring", difficulty: spec.difficulty, table, career: false };
+}
+
+/** Seat 0 plays the drilled fighter's style at the away difficulty; seat 1 is the sparring partner at that difficulty. */
+export function sparringPolicy(spec: Pick<ReportSpec, "style" | "difficulty">): BotPolicy {
+  const mine = coachedPolicy(spec.difficulty, autoStyleById(spec.style).habits, { peeksAtHand: false }) as BotPolicy;
+  const theirs = difficultyPolicy(spec.difficulty) as BotPolicy;
+  const seatOf = (game: { pendingChoice?: { playerId: number } | null; activePlayer: number }) => (game.pendingChoice ? game.pendingChoice.playerId : game.activePlayer);
+  return {
+    chooseAction: (game, legal) => (seatOf(game as never) === 0 ? mine : theirs).chooseAction(game, legal),
+    chooseChoice: (game, pending) => ((pending as { playerId: number }).playerId === 0 ? mine : theirs).chooseChoice(game, pending),
+  };
 }
 
 /** Play a report to its end on Auto. Throws only on an engine fault (the caller skips that report). */
 export function playReport(spec: ReportSpec): PlayedReport {
-  const session = new EngineSession(sparringSetup(spec));
-  session.setController(0, { kind: "auto", style: spec.style });
+  const session = new EngineSession(sparringSetup(spec), sparringPolicy(spec));
   session.runToEnd();
   return { facts: reportFacts(spec, session.game as unknown as GameView), saved: session.save() };
 }
