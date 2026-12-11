@@ -42,6 +42,7 @@ function lineLabel(line: PayrollLine) {
   if (line.id === "punch-card") return `Job Board punch card #${line.times ?? 1} filled`;
   if (line.id === "weekly-milestone") return `Quarterly Review: ${line.times ?? 0} damage`;
   if (line.id === "daily-cap") return `Daily auto-battle limit reached (${line.cap ?? 0} Merit)`;
+  if (line.id === "auto-share") return `Auto played ${line.autoTurns ?? 0} of ${plural(line.turns ?? 0, "turn")}: ${Math.round((line.rate ?? 1) * 1000) / 10}% of Merit`;
   if (line.id === "field-floors") return `Floors cleared ×${line.times ?? 1}`;
   if (line.id === "field-pass") return "Corporate Ladder climbed";
   if (line.id === "field-first-pass") return "First pass with this fighter";

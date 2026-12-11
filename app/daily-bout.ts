@@ -52,6 +52,8 @@ export type DailyResult = {
   biggestHit: number;
   fighterId: string;
   opponentId: string;
+  /** Auto played at least one of the player's turns (docs/auto-battle-plan.md §3.8): the board marks it Assisted. */
+  assisted?: true;
 };
 export type DailyMark = "hit" | "hurt" | "even" | "ko" | "down";
 export type DailyRecord = { version: 1; results: Record<string, DailyResult> };
@@ -73,6 +75,25 @@ export function roundStrip(events: AttackEvent[], human: number, rounds: number,
 
 export function biggestHit(events: AttackEvent[], human: number) {
   return events.reduce((best, event) => event.type === "attack" && event.attacker === human ? Math.max(best, Number(event.damage) || 0) : best, 0);
+}
+
+type FinishedTable = { winner: number | null; round: number; events: AttackEvent[]; players: { id: number; hp: number; character: { catalogId: string } }[] };
+type DailySetup = { event?: { kind: string; day?: number }; fighters: string[] };
+
+/**
+ * The Daily Bout result of a finished game, or null for any other match. `assisted`: Auto played at least one of the
+ * player's turns, so the score is marked Assisted on the board and its share card.
+ */
+export function dailyResultOf(game: FinishedTable, setup: DailySetup, human = 0, { assisted = false }: { assisted?: boolean } = {}): DailyResult | null {
+  if (setup.event?.kind !== "daily" || game.winner === null || typeof setup.event.day !== "number") return null;
+  const won = game.winner === human;
+  const opponent = game.players.find((seat) => seat.id !== human)!;
+  return {
+    day: setup.event.day, won, rounds: game.round, hpLeft: Math.max(0, game.players[human].hp), opponentHpLeft: Math.max(0, opponent.hp),
+    strip: roundStrip(game.events, human, game.round, won), biggestHit: biggestHit(game.events, human),
+    fighterId: setup.fighters[human], opponentId: setup.fighters[opponent.id] ?? opponent.character.catalogId,
+    ...(assisted ? { assisted: true as const } : {}),
+  };
 }
 
 export const emptyRecord = (): DailyRecord => ({ version: 1, results: {} });
@@ -101,7 +122,8 @@ const MARK_EMOJI: Record<DailyMark, string> = { hit: "🟥", hurt: "🟦", even:
 
 /** The shareable receipt: no names of real people, just the bout and the strip. */
 export function shareText(result: DailyResult, names: { fighter: string; opponent: string }, url: string) {
-  const headline = result.won ? `WON in ${result.rounds} rounds · ${result.hpLeft} HP to spare` : `FILED UNDER DEFEATED in round ${result.rounds} · opponent at ${result.opponentHpLeft} HP`;
+  const outcome = result.won ? `WON in ${result.rounds} rounds · ${result.hpLeft} HP to spare` : `FILED UNDER DEFEATED in round ${result.rounds} · opponent at ${result.opponentHpLeft} HP`;
+  const headline = result.assisted ? `${outcome} · Assisted` : outcome;
   return [
     `Paper-Fu Daily #${dailyNumber(result.day)} · ${names.fighter} vs ${names.opponent}`,
     headline,

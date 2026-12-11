@@ -21,14 +21,16 @@ type SessionSetupTable = EngineSession["setup"]["table"];
  * The cards a seat played in this match (Attacks and support cards; not the starter deck), by card-stamp key. Care
  * Package cards are on loan for the bout, and forged cards are not printed, so neither earns card stamps.
  */
-export function cardsPlayed(session: EngineSession, seat: number): Record<string, number> {
+export function cardsPlayed(session: Pick<EngineSession, "setup" | "decisions" | "game"> & { decidedByAuto?: (index: number) => boolean }, seat: number): Record<string, number> {
   // A class name would not survive minification; the setup says which cards were on the table.
   const edition = playsSecondPrinting(session.setup) ? "second-printing" : "first-printing";
   const loaned = loanedInstanceIds(session.game?.players[seat]);
   const played: Record<string, number> = {};
   const forged = forgedCardIds(session.setup.table);
-  for (const decision of session.decisions ?? []) {
+  for (const [index, decision] of (session.decisions ?? []).entries()) {
     if (decision.kind !== "action" || decision.action.playerId !== seat || !decision.action.cardId) continue;
+    // Card stamps count the cards you played yourself, not those Auto played for you.
+    if (session.decidedByAuto?.(index)) continue;
     if (decision.action.type !== "play-attack" && decision.action.type !== "play-card") continue;
     if (loaned.has(decision.action.cardId)) continue;
     const catalogId = decision.action.cardId.split("#")[0];
@@ -39,9 +41,16 @@ export function cardsPlayed(session: EngineSession, seat: number): Record<string
   return played;
 }
 
+/** How much of the match Auto played for the player's seat, or null when they played every turn themself. */
+export function autoControl(session: EngineSession): { turns: number; autoTurns: number } | null {
+  const split = session.turnSplit?.();
+  return split && split.autoTurns > 0 ? split : null;
+}
+
 /**
  * `auto`: the computer played your seat (a Field Test auto-battle). It files on the auto-battle table, which pays part
- * of the Merit and no tickets, and stamps no cards, since you did not play them.
+ * of the Merit and no tickets, and stamps no cards, since you did not play them. A match on the mat where the player
+ * handed their seat to Auto for some turns files as usual with its `control` split (docs/auto-battle-plan.md §3.8).
  */
 export function matchReceipt(session: EngineSession, { auto = false }: { auto?: boolean } = {}): Omit<MatchReceipt, "day" | "at"> | null {
   const { game, setup } = session;
@@ -52,6 +61,7 @@ export function matchReceipt(session: EngineSession, { auto = false }: { auto?: 
   const humanTeam = seats[humans[0] ?? 0]?.team;
   const won = humans.includes(game.winner) || Boolean(winner && !winner.isBoss && humanTeam !== undefined && winner.team === humanTeam);
   const boss = game as unknown as BossFacts;
+  const control = auto ? null : autoControl(session);
   return {
     matchId: matchIdFor(setup),
     mode: setup.mode,
@@ -64,6 +74,7 @@ export function matchReceipt(session: EngineSession, { auto = false }: { auto?: 
     ...(setup.event?.kind ? { event: setup.event.kind } : {}),
     // A Care Package match pays like any other; the receipt only notes it, so it never counts as a clean win.
     ...(carePackageUsed(setup) ? { assist: CARE_PACKAGE } : {}),
+    ...(control ? { control } : {}),
     result: won ? "win" : "loss",
     rounds: game.round,
     difficulty: setup.difficulty,

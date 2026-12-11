@@ -237,6 +237,17 @@
             "firstPassWithFighter": { "$ref": "#/$defs/fieldTestGrant" }
           }
         },
+        "autoPlay": {
+          "type": "object",
+          "description": "Pay for a match its player partly handed to Auto (engine/collection.mjs autoPlayShare, docs/auto-battle-plan.md §3.8).",
+          "required": ["summary", "allAutoMeritShare", "ticketsNeedSelfShare"],
+          "additionalProperties": false,
+          "properties": {
+            "summary": { "type": "string" },
+            "allAutoMeritShare": { "type": "number", "minimum": 0, "maximum": 1 },
+            "ticketsNeedSelfShare": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
         "jobBoard": {
           "type": "object",
           "description": "The Job Board's contract fees by tier, paid once per contract per day (engine/collection.mjs applyJobBoard).",

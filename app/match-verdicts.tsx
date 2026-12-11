@@ -19,9 +19,9 @@ import { StoryVerdict } from "./story-runner";
 const StoryModeVerdict = lazyWithRetry(() => import("./story-mode-verdict"));
 
 /** What a verdict knows: the finished game, its setup, the human seat and a stable id for this result. */
-type Finished = { game: EngineGame; setup: SessionSetup; human: number; resultId: string; id: string; held: boolean };
+type Finished = { game: EngineGame; setup: SessionSetup; human: number; resultId: string; id: string; held: boolean; assisted: boolean };
 const VERDICTS: Record<string, (match: Finished) => ReactNode> = {
-  daily: ({ game, setup }) => <DailyReceipt game={game} setup={setup} />,
+  daily: ({ game, setup, assisted }) => <DailyReceipt game={game} setup={setup} assisted={assisted} />,
   orientation: ({ game, human }) => <OrientationDiploma won={game.winner === human} />,
   case: ({ game, human, id }) => <CaseVerdict game={game} caseId={id} won={game.winner === human} />,
   story: ({ game, human, id, held }) => <StoryVerdict game={game} eventId={id} won={game.winner === human} held={held} />,
@@ -38,11 +38,12 @@ const NEEDS_NO_ID = new Set(["daily", "orientation"]);
  * The verdict for a finished special match, or null for an ordinary one. `decisions` makes the result id unique.
  * `held` is true while something else is still on top of the result (the payroll pop-up): scenes wait for it.
  */
-export function EventVerdict({ game, setup, human, decisions, held = false }: { game: EngineGame; setup: SessionSetup; human: number; decisions: number; held?: boolean }) {
+/** `assisted`: Auto played some of the player's turns (the Daily Bout marks its score Assisted). */
+export function EventVerdict({ game, setup, human, decisions, held = false, assisted = false }: { game: EngineGame; setup: SessionSetup; human: number; decisions: number; held?: boolean; assisted?: boolean }) {
   const kind = setup.event?.kind;
   // The mat has already noted this result (app/finished-bouts.ts), so it survives a verdict that fails to load.
   const verdict = kind ? VERDICTS[kind] : undefined;
   const id = setup.event?.id ?? "";
   if (!verdict || (!id && !NEEDS_NO_ID.has(kind!))) return null;
-  return <>{verdict({ game, setup, human, resultId: `${matchIdFor(setup)}:${decisions}`, id, held })}</>;
+  return <>{verdict({ game, setup, human, resultId: `${matchIdFor(setup)}:${decisions}`, id, held, assisted })}</>;
 }

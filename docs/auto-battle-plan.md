@@ -1,6 +1,10 @@
 # Auto battle and Take over on the real mat: plan
 
-Status: **engineering plan** (Dec 11). Nothing in it is built yet. Built on the owner's request of Dec 11 ("I want the
+Status: **engine and session half built** (Dec 11, branch `auto-battle`): seat controllers, the five styles and their
+habits, Take over from here and the restart, background finishing and filing, the saved control log, the Merit split
+and the Daily Bout's Assisted mark (§4 steps 1, 2 and the engine side of 4 and 5; see "Built so far" in §4). The mat's
+controls (step 3), the mat's visibility wiring and the finished card (the UI side of step 4) and the Ladder fold-in
+(step 6) are next. Built on the owner's request of Dec 11 ("I want the
 user to be able to step into the battle at any time and take over… switch to auto battle and it'll pop-up the screen and
 take over… let them choose a 'style of play'"), the lead engineer's defaults of the same day, and decisions 133, 145, 147,
 148, 182, 185, 187, 209, 225 and 232 in `docs/owner-decisions.md`.
@@ -310,10 +314,17 @@ subtypes and structured effects only; the Quarterly Review's coaching plans can 
 | `market: "weighted"` + `marketWeights` | weights −5..5 for `attack`, `guard`, `focus`, `speed`, `cost`, `kata`, `equipment` | One generic Market score from printed Attack Power, Guard, Focus value, Speed effects, price, subtype. Replaces the hard-coded `aggression` / `fortress` weight triples for these uses. |
 | `defendFrom` | integer 0–6 | The smallest expected damage (the bot's own `attackEstimate − blockEstimate` with no card) worth spending a Defense card on. 0 = block everything. A judgement, unlike `skipDefenseChance`'s coin flip (decision 185 found blind skipping only loses HP). |
 | `reactionFrom` | integer 0–6 | The same threshold for Reactions and Equipment activations in the Reaction Window. |
-| `practice` | `"eager"` \| `"spare"` \| `"never"` | Turning Defenses into Focus in Yell: any Defense, only spares beyond the best one, or never. (`"spare"` is today's behaviour.) |
-| `spendFocus` | `"all"` \| `"planned"` \| `"save-for-combo"` | At Ascend: buy until Focus runs out; today's purchase plan; or keep what the cheapest known or offered Combo needs. |
-| `learnCombo` | `"always"` \| `"leftover"` \| `"never"` | Learning an offered Combo: at once, only with Focus no purchase wants (today's Certified and Master), or never. |
-| `evaluation` | multipliers 0–3 for `ownHp`, `foeHp`, `xp`, `focus`, `speed`, `momentum` | The weights of the look-ahead's table value (`fighterValue` / `evaluate`). Defaults reproduce today's numbers exactly. |
+| `practice` | `"eager"` \| `"spare"` \| `"never"` | Turning Defenses into Focus in Yell: any Defense (the richest in Focus), only a Defense beyond the best one in hand, or never. (`"eager"` is today's behaviour.) |
+| `spendFocus` | `"all"` \| `"planned"` \| `"save-for-combo"` | At Ascend: the set that buys the most cards (best such set first); today's purchase plan; or keep back what the offered Combo costs to learn. |
+| `learnCombo` | `"always"` \| `"leftover"` \| `"never"` | Learning an offered Combo: at once, only with Focus no purchase wants (today's Certified and Master), or never. With `"always"`, a Second Printing draft or Breakthrough learns the Combo cheapest in Momentum, keeps what it knows when every offer costs more, and forgets the dearest. |
+| `useCombos` | `"always"` \| `"judged"` | `"always"` takes every Combo the engine offers in a Defense window, even where Master's look-ahead would weigh it (`"judged"`, today's). |
+| `evaluation` | multipliers 0–3 for `ownHp`, `foeHp`, `xp`, `focus`, `speed`, `momentum` | The weights of the look-ahead's table value (`fighterValue` / `evaluate`). Defaults reproduce today's numbers exactly (Speed and Momentum count 0). Momentum is counted in Hits' worth (one Hit or Block fills `perHit`), so a weight of 1 values a Hit like 1 HP. |
+
+**Not peeking reaches the look-ahead.** Master's look-ahead plays each option forward on a copy of the table, and a
+plain copy holds the opponent's real hand, so `peeksAtHand: false` alone changed nothing. A policy that does not peek
+now looks ahead on a copy where each opponent's hidden hand is dealt again from the cards it could be (its hand and
+deck together), in an order seeded from the table that never advances the game's RNG, and every option is weighed on
+the same deal. Master (which peeks, decision 48) is unchanged to the decision.
 
 Every habit's default reproduces today's behaviour, so `balanced` with `{}` is today's Master minus peeking, and the
 existing Certified, Master and Quarterly Review games do not move.
@@ -324,13 +335,15 @@ A seeded report, **`scripts/auto-styles-report.mjs`** (`npm run auto:styles`), p
 same opponents (Student, Certified and Master, each fighter pair from a fixed list, 60 seeds per cell, both printings,
 the default Quick Duel table with Tempo, Locations and the balanced Market) and prints one row per style and printing:
 
-- **attacks per own turn**, **Defense use** (share of defense windows answered with a card), **Reactions used per game**;
-- **Focus spent per turn** and **Focus left unspent at the end of Ascend**; purchases per turn, by family;
-- **Combo attempts per game** (learned, set up, cashed in: `learn-combo`, `activate-combo`, `combo:` Defense options);
-- **HP lost per round**, average rounds, **win rate** per opponent level.
+- **attacks per own turn**, **Defense use** (share of Defense windows in which it held a Defense that it answered with
+  one), **Reactions used per game**;
+- **purchases per turn**, the **share of purchases that guard** (Defenses, Armor, guarding Gear) and **Focus left
+  unspent at the end of Ascend**;
+- **Combos per game** (learned with Focus, or used: `learn-combo`, `activate-combo`, a Combo after a Block, a
+  `combo:` Reversal or Defense option);
+- **damage per incoming Attack**, **HP lost per round**, average rounds, **win rate** per opponent level.
 
-**Acceptance** (each checked by the report and summarised in its last lines; a smaller 12-seed version runs in `npm test`
-so a later bot change cannot quietly flatten the styles):
+**Acceptance as proposed** (kept for the record; the tuned rows are below):
 
 | Style | Its signature against Balanced, same seeds |
 |---|---|
@@ -339,6 +352,60 @@ so a later bot change cannot quietly flatten the styles):
 | Tempo | Focus left at end of Ascend at most half of Balanced's; purchases per turn at least +15% |
 | Combo-hunter | Combo attempts per game at least 2× Balanced (Second Printing); at least 1 per game |
 | Every style | win rate within [Balanced − 15, Balanced + 5] points against each opponent level, and at least 25% against Certified |
+
+**What the measurements showed** (Dec 11, step 2). Three of the proposed rows measure something Balanced already does:
+
+- Balanced (Master judgement, blind) already answers about **9 Defense windows in 10** in which it holds a Defense, so
+  Defensive cannot be 10 points higher; what Defensive does differently is **buy guard** (Defenses, Armor, guarding
+  Gear) and never pass a block worth a card. HP lost per round barely moves with any style (the opponent's attacks set
+  it), and damage per incoming Attack moved by under 5% either way.
+- Balanced already ends its Ascend with **0.2 to 0.5 Focus** unspent, so "half of Balanced's" is noise. Tempo's
+  difference is the number of cards it buys.
+- In the Second Printing every policy already uses **every Combo the engine offers** (in Yell, after a Block, as a
+  Reversal); Momentum (filled only by Hits and Blocks) is the limit, so 2× is out of reach for any bot. Combo-hunter
+  blocks more and keeps cheap Combos, for a modest gain. In the First Printing Balanced learns a Combo in under 0.05
+  games in 1; Combo-hunter learns two in every game.
+
+**Acceptance as tuned** (checked by the report and summarised in its last lines; `tests/auto-styles.test.mjs` runs a
+12-seed version that asks for each direction, so a later bot change cannot quietly flatten the styles):
+
+| Style | Its signature against Balanced, same seeds, each printing |
+|---|---|
+| Offensive | attacks per turn at least +10%; Defense use at least 10 points lower |
+| Defensive | Defense use at least Balanced's; guard bought at least 8 points more often (share of purchases) |
+| Tempo | purchases per turn at least +5% |
+| Combo-hunter | First Printing: at least 1 Combo learned per game (Balanced: about 0); Second Printing: Combos used at least 5% more often |
+| Every style | win rate within [Balanced − 15, Balanced + 5] points against each opponent level, and at least 25% against Certified |
+
+**Final table** (60 seeds per cell, `content/auto-styles.json` as committed; win rate against Student / Certified /
+Master; the other columns averaged over the three opponents):
+
+| Printing | Style | Win S / C / M | Attacks / turn | Defended | Guard bought | Buys / turn | Combos / game |
+|---|---|---|---|---|---|---|---|
+| First | Balanced | 80 / 52 / 37% | 1.57 | 92% | 42% | 1.20 | 0.00 |
+| First | Offensive | 75 / 55 / 45% | 1.91 | 62% | 26% | 1.19 | 0.00 |
+| First | Defensive | 63 / 38 / 33% | 1.44 | 94% | 53% | 1.16 | 0.01 |
+| First | Tempo | 77 / 37 / 33% | 1.56 | 92% | 40% | 1.28 | 0.02 |
+| First | Combo-hunter | 57 / 23 / 33% | 1.65 | 97% | 39% | 0.80 | 1.99 |
+| Second | Balanced | 63 / 62 / 48% | 1.80 | 90% | 32% | 1.40 | 1.85 |
+| Second | Offensive | 65 / 48 / 42% | 2.02 | 61% | 23% | 1.47 | 1.52 |
+| Second | Defensive | 57 / 53 / 43% | 1.69 | 98% | 43% | 1.33 | 1.82 |
+| Second | Tempo | 57 / 45 / 52% | 1.77 | 89% | 24% | 1.60 | 1.75 |
+| Second | Combo-hunter | 67 / 53 / 55% | 1.95 | 98% | 27% | 1.45 | 2.02 |
+
+Every signature row passes. **37 of 44 checks pass**; the seven misses are win-rate cells. A cell's 60-seed win rate
+is good to about ±6 points, so the two above the band are within noise; the others are real:
+
+- **Combo-hunter on the First Printing** loses 23 to 29 points against Student and Certified and wins **23%** against
+  Certified (under the 25% floor): learning two Combos with Focus costs it about a third of its purchases. (Against
+  Master it is within the band.)
+- **Defensive against Student** on the First Printing (−17) and **Tempo against Certified** on the Second (−17) sit
+  just outside the band.
+- Above the band: **Offensive against Master** on the First Printing (+8) and **Combo-hunter against Master** on the
+  Second (+7).
+
+Peeking, for the record: Balanced with peeking (Master) wins 50% against Master on the First Printing and 53% on the
+Second; blind, 37% and 48%.
 
 **Today's knobs are not enough**, which is why the new habits exist. A probe on Dec 11 (60 seeds per row, the existing
 habits on a Certified base against Certified):
@@ -534,6 +601,32 @@ Each step ends with `npm test` and `npm run build` green, a commit, and (for ste
 5. **Pay.** The receipt's control split, `earnRules.autoPlay`, the payroll line, card stamps, the Daily Bout's Assisted
    mark.
 6. **Fold in the Ladder and the Quarterly Review wrappers** (event streams pinned), and the owner-decision paragraph.
+
+### Built so far (Dec 11)
+
+- **Step 1, seat controllers.** `engine/seat-control.mjs` (controllers, the control log, the per-controller policy
+  cache, the turn ledger); `EngineSession` `controllerOf`, `canAuto`, `setController`, `personToAct` (`humanToAct`
+  kept as an alias), `stepBots({ pace: "decision" })` with each seat on its own controller's policy, `runToEnd`,
+  `restart()` (Take over "from the start"), `allOnAuto`, `turnSplit`, the `marks` beside the decisions, and the
+  `control` log in saves (an older save is a person-played match; a malformed log is ignored). `autoAllowedFor(setup,
+  { offer })` and `MATCH_EVENTS[kind].auto: false` (Kata Problems, The Fundamentals, Orientation Day) decide who may
+  hand a seat to Auto; `setup.auto.allowed` can only narrow it. The mat already lets a seat on Auto play at the
+  computer's pace, because the session no longer waits on a seat a person is not playing.
+- **Step 2, styles.** The habits above in `engine/difficulty.mjs`, `content/auto-styles.json` (loaded and checked by
+  `app/auto-styles.ts`), `scripts/auto-styles-report.mjs` (`npm run auto:styles`), the tuned table above.
+- **Step 4, engine side.** `app/match-filing.ts` `fileFinishedMatch` (career receipt with its split, Forge ledger, the
+  noted bout, Personnel, the Daily Bout score with `assisted`), idempotent by result id in memory and in storage;
+  `app/auto-runner.ts` (`finishUnattended`, `finishSavedDuel` for boot and return, `markUnattended`, the finished-away
+  record, `AwayClock` with the 3-second grace). Not yet wired into the mat or the app shell, and the verdicts and the
+  payroll still file on mount (all idempotent); the per-kind filers for the Ladder, Case Files and Job Board, and the
+  verdicts reading instead of filing, come with the UI side of step 4.
+- **Step 5, pay.** `MatchReceipt.control`, `earnRules.autoPlay` (`allAutoMeritShare` 0.75, `ticketsNeedSelfShare` 0.5,
+  in `content/packs.json` and its schema), `autoPlayShare` in `engine/collection.mjs` (every line, bonuses included,
+  scaled; the `auto-share` payroll line; the split kept on the stored receipt), card stamps only for a person's plays,
+  the payroll's line label, and `DailyResult.assisted` (set from the mat's verdict and the filing; the share text says
+  "Assisted"). The Assisted stamp on the Daily Bout board is UI and comes with step 3.
+- **Tests:** `tests/seat-control.test.mjs`, `tests/auto-styles.test.mjs`, `tests/auto-pay.test.mjs`,
+  `tests/auto-runner.test.mjs`.
 
 ---
 

@@ -2,7 +2,7 @@
 // from app/daily-bout.ts and the engine's event log; nothing here decides a rule.
 import { useEffect, useMemo, useState } from "react";
 import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
-import { biggestHit, dailyNumber, dayLabel, roundStrip, shareText, streaks, utcDay, DAY_MS, type DailyMark, type DailyResult } from "./daily-bout.ts";
+import { dailyNumber, dailyResultOf, dayLabel, shareText, streaks, utcDay, DAY_MS, type DailyMark, type DailyResult } from "./daily-bout.ts";
 import { fileDailyResult, useDailyRecord } from "./daily-store.ts";
 import { fighterById as byId, fighterName, launchDailyBout, todaysBout } from "./daily-launch.ts";
 import { useMatchEdition } from "./match-edition";
@@ -13,17 +13,7 @@ import { playFoley } from "./paper-foley";
 import type { EngineGame, SessionSetup } from "./engine-session.ts";
 import "./daily-bout.css";
 
-/** The Daily Bout result of a finished game, or null for any other match. */
-export function dailyResultOf(game: EngineGame, setup: SessionSetup, human = 0): DailyResult | null {
-  if (setup.event?.kind !== "daily" || game.winner === null || typeof setup.event.day !== "number") return null;
-  const won = game.winner === human;
-  const opponent = game.players.find((seat) => seat.id !== human)!;
-  return {
-    day: setup.event.day, won, rounds: game.round, hpLeft: Math.max(0, game.players[human].hp), opponentHpLeft: Math.max(0, opponent.hp),
-    strip: roundStrip(game.events, human, game.round, won), biggestHit: biggestHit(game.events, human),
-    fighterId: setup.fighters[human], opponentId: setup.fighters[opponent.id] ?? opponent.character.catalogId,
-  };
-}
+export { dailyResultOf };
 
 const MARK_LABEL: Record<DailyMark, string> = { hit: "You out-hit them", hurt: "They out-hit you", even: "Even round", ko: "Knockout", down: "You went down" };
 
@@ -62,8 +52,8 @@ function ShareButton({ result }: { result: DailyResult }) {
 const officialFilings = new WeakMap<EngineGame, boolean>();
 
 /** On the mat's result: files the day's result once and shows the strip, the streak and the share button. */
-export function DailyReceipt({ game, setup }: { game: EngineGame; setup: SessionSetup }) {
-  const result = useMemo(() => dailyResultOf(game, setup), [game, setup]);
+export function DailyReceipt({ game, setup, assisted = false }: { game: EngineGame; setup: SessionSetup; assisted?: boolean }) {
+  const result = useMemo(() => dailyResultOf(game, setup, 0, { assisted }), [game, setup, assisted]);
   const [official, setOfficial] = useState(() => officialFilings.get(game) ?? false);
   useEffect(() => {
     if (!result || officialFilings.has(game)) return;

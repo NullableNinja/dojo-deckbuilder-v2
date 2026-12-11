@@ -210,14 +210,38 @@ function plannedMarketScore(game, player, card) {
   return score;
 }
 
+/** Printed Speed a card grants its owner (structured effects only). */
+const printedSpeed = (game, card) => printedAmount(game, card, { triggers: ["passive", "onPlay", "onEquip"], actions: ["modifySpeed"] });
+
+/** What a weighted Market (an Auto style, content/auto-styles.json) reads off a card: printed data only. */
+export const MARKET_FEATURES = Object.freeze({
+  attack: (game, card) => attackPower(card) + printedAttackBonus(game, card),
+  guard: (game, card) => guard(card) + printedGuardBonus(game, card) + permanentDefensePoints(game, card),
+  focus: (game, card) => focus(card),
+  speed: (game, card) => printedSpeed(game, card),
+  cost: (game, card) => cost(card),
+  kata: (game, card) => (card.subtype === "Kata" ? 1 : 0),
+  equipment: (game, card) => (isEquipment(card) ? 1 : 0),
+});
+
+/** Master's planned score tilted by a style's weights: one generic score instead of a weight triple per style. */
+function weightedMarketScore(game, player, card, weights = {}) {
+  return plannedMarketScore(game, player, card) + sum(Object.entries(weights).map(([feature, weight]) => weight * MARKET_FEATURES[feature](game, card)));
+}
+
 const MARKET_SCORES = {
   "sticker-price": (game, player, card) => cost(card) + focus(card) * 0.5,
   balanced: balancedMarketScore,
   planned: plannedMarketScore,
+  weighted: (game, player, card, profile) => weightedMarketScore(game, player, card, profile.marketWeights),
   // Game plans (coachedPolicy): buy for the plan's job, from printed stats only.
   power: (game, player, card) => cardScore(card, "aggression"),
   guard: (game, player, card) => cardScore(card, "fortress"),
 };
+/** Added to every card's score when spending all Focus: one more card always beats a better single card. */
+const EVERY_CARD_COUNTS = 100;
+/** Markets that buy the best set of cards the Focus allows, rather than the single best card. */
+const PLANNED_MARKETS = new Set(["planned", "weighted"]);
 
 function purchaseCandidates(game, player, legal) {
   return legal.filter((action) => action.type === "purchase")
@@ -243,11 +267,21 @@ function bestPurchasePlan(candidates, focusAvailable, score) {
   return best.picks;
 }
 
+/** The cheapest Combo the player could learn now (`spendFocus: "save-for-combo"` keeps its price back), else 0. */
+function comboReserve(game, player, profile) {
+  if (profile.spendFocus !== "save-for-combo" || !player.comboOffered || player.comboAttemptedThisTurn) return 0;
+  return typeof game.comboLearnCost === "function" ? game.comboLearnCost(player, player.comboOffered) : cost(player.comboOffered);
+}
+
 function choosePurchase(game, player, legal, profile) {
-  const candidates = purchaseCandidates(game, player, legal);
+  const reserve = comboReserve(game, player, profile);
+  const budget = player.focus - reserve;
+  const candidates = purchaseCandidates(game, player, legal).filter((entry) => !reserve || entry.price <= budget);
   if (!candidates.length) return null;
-  const score = (entry) => MARKET_SCORES[profile.market](game, player, entry.card);
-  if (profile.market === "planned") return maxBy(bestPurchasePlan(candidates, player.focus, score), score)?.action ?? null;
+  const score = (entry) => MARKET_SCORES[profile.market](game, player, entry.card, profile);
+  // "Spend it all": the set that buys the most cards (the best such set first), whatever each adds.
+  if (profile.spendFocus === "all") return maxBy(bestPurchasePlan(candidates, budget, (entry) => score(entry) + EVERY_CARD_COUNTS), score)?.action ?? null;
+  if (PLANNED_MARKETS.has(profile.market)) return maxBy(bestPurchasePlan(candidates, budget, score), score)?.action ?? null;
   if (profile.market === "sticker-price") return maxBy(candidates, (entry) => score(entry) + chance(game, `buy:${entry.card.instanceId}`) * 3).action;
   return maxBy(candidates, score).action;
 }
@@ -271,30 +305,64 @@ function playOut(sim, done, maxSteps = 80) {
 
 const sameSide = (game, player, other) => Boolean(other) && (other.id === player.id || other.team === player.team);
 
-function fighterValue(player) {
+/**
+ * How the look-ahead weighs a table (a style's `evaluation` habit multiplies each term). The defaults are the level's
+ * own numbers: HP, 0.45 per XP and 0.25 per Focus, with Speed and Momentum not counted.
+ */
+const DEFAULT_EVALUATION = Object.freeze({ ownHp: 1, foeHp: 1, xp: 1, focus: 1, speed: 0, momentum: 0 });
+const evaluationOf = (profile) => (profile.evaluation ? { ...DEFAULT_EVALUATION, ...profile.evaluation } : DEFAULT_EVALUATION);
+
+function fighterValue(sim, player, weights, hpWeight) {
   if (player.eliminated) return -20;
-  return player.hp + (player.hp <= 0 ? -20 : 0) + player.xp * 0.45 + player.focus * 0.25;
+  const speed = weights.speed ? weights.speed * (num(player.speed) + num(player.tempSpeed)) : 0;
+  // Momentum is counted in Hits' worth (a Hit or a Block fills perHit), so a weight of 1 values a Hit like 1 HP.
+  const momentum = weights.momentum && typeof sim.momentum === "function" ? weights.momentum * sim.momentum(player) / (sim.comboRules?.momentum?.perHit || 25) : 0;
+  return player.hp * hpWeight + (player.hp <= 0 ? -20 : 0) + player.xp * 0.45 * weights.xp + player.focus * 0.25 * weights.focus + speed + momentum;
 }
 
 /** Table value from one seat's point of view: its fighter against the average opponent. */
-function evaluate(sim, seat) {
+function evaluate(sim, seat, weights = DEFAULT_EVALUATION) {
   const me = sim.players[seat];
   if (sim.winner !== null) return sameSide(sim, me, sim.players[sim.winner]) ? WIN_SCORE : -WIN_SCORE;
   const foes = sim.players.filter((player) => player.id !== me.id && !sameSide(sim, me, player));
-  return fighterValue(me) - sum(foes.map(fighterValue)) / Math.max(1, foes.length);
+  return fighterValue(sim, me, weights, weights.ownHp) - sum(foes.map((foe) => fighterValue(sim, foe, weights, weights.foeHp))) / Math.max(1, foes.length);
+}
+
+/**
+ * A copy of the table as a player who does not peek can know it: each opponent's hidden hand is dealt again from the
+ * cards it could be (its hand and deck together), in an order seeded from the table that never advances the game's
+ * RNG. Every option is weighed on the same deal, so the look-ahead plays the odds instead of reading the hand.
+ */
+function blindCopy(game, seat) {
+  const sim = cloneGame(game);
+  const me = sim.players[seat];
+  for (const foe of sim.players) {
+    if (!me || foe.id === seat || sameSide(sim, me, foe) || !foe.hand?.length || !foe.deck?.length) continue;
+    const unseen = [...foe.hand, ...foe.deck];
+    let state = Math.floor(chance(game, `blind:${foe.id}`) * 2 ** 32) >>> 0;
+    for (let index = unseen.length - 1; index > 0; index -= 1) {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      const other = state % (index + 1);
+      [unseen[index], unseen[other]] = [unseen[other], unseen[index]];
+    }
+    foe.hand.splice(0, foe.hand.length, ...unseen.slice(0, foe.hand.length));
+    foe.deck.splice(0, foe.deck.length, ...unseen.slice(foe.hand.length));
+  }
+  return sim;
 }
 
 /** Try each option on its own copy, finish the current Yell, and score the result for `seat`. */
-function bestBySimulation(game, seat, candidates, apply) {
+function bestBySimulation(game, seat, candidates, apply, profile) {
   const turnOwner = game.activePlayer;
   let best = null;
   for (const candidate of candidates) {
     let value;
     try {
-      const sim = cloneGame(game);
+      // Only a policy that peeks (Master, decision 48) looks ahead with the opponent's real hand.
+      const sim = peekAtHand ? cloneGame(game) : blindCopy(game, seat);
       if (!apply(sim, candidate)) continue;
       playOut(sim, (state) => state.activePlayer !== turnOwner || state.phase !== "Yell");
-      value = evaluate(sim, seat);
+      value = evaluate(sim, seat, evaluationOf(profile));
     } catch {
       continue;
     }
@@ -332,8 +400,17 @@ function supportCardAction(game, player, legal, { afterAttacks }) {
   return maxBy(options, ({ card }) => (drawsCards(game, card) ? 10 : 0) + (card.subtype === "Kata" ? 2 : 0) + focus(card)).action;
 }
 
-function practiceAction(game, player, legal) {
-  const options = legal.filter((action) => action.type === "practice").map((action) => ({ action, card: cardFor(player, action) })).filter((entry) => entry.card);
+/**
+ * Turning a Defense into Focus in Yell. `practice`: "eager" (the default) any Defense, the one richest in Focus;
+ * "spare" only a Defense beyond the best one in hand; "never" keeps them all.
+ */
+function practiceAction(game, player, legal, profile) {
+  if (profile.practice === "never") return null;
+  let options = legal.filter((action) => action.type === "practice").map((action) => ({ action, card: cardFor(player, action) })).filter((entry) => entry.card);
+  if (profile.practice === "spare") {
+    const best = maxBy(player.hand.filter(isDefenseCard), (card) => guard(card));
+    options = options.filter(({ card }) => card !== best);
+  }
   return maxBy(options, ({ card }) => focus(card) * 10 - guard(card))?.action ?? null;
 }
 
@@ -343,7 +420,7 @@ function attackAction(game, player, legal, profile) {
   if (profile.shuffledAttacks) return pickAtRandom(game, attacks, "attack");
   if (profile.lookahead) {
     const candidates = attackCandidates(game, player, attacks, profile);
-    const planned = bestBySimulation(game, player.id, candidates, (sim, action) => sim.applyAction(action));
+    const planned = bestBySimulation(game, player.id, candidates, (sim, action) => sim.applyAction(action), profile);
     if (planned) return planned;
   }
   const defender = defenderFor(game, player);
@@ -377,7 +454,7 @@ function yellAction(game, player, legal, profile) {
     ?? sceneAction(player, legal)
     ?? comboAction(legal)
     ?? supportCardAction(game, player, legal, { afterAttacks: false })
-    ?? practiceAction(game, player, legal)
+    ?? practiceAction(game, player, legal, profile)
     ?? attackAction(game, player, legal, profile)
     ?? supportCardAction(game, player, legal, { afterAttacks: true })
     ?? passOrHide(legal);
@@ -391,8 +468,10 @@ function ascendAction(game, player, legal, profile) {
   if (ascendCard) return ascendCard;
   const recover = legal.find((action) => action.type === "recover-training-stripe");
   if (recover) return recover;
-  // A Combo is a long-term investment; Master only learns one with Focus no purchase needs.
-  const learn = legal.find((action) => action.type === "learn-combo");
+  // A Combo is a long-term investment; Master only learns one with Focus no purchase needs. `learnCombo`: "always"
+  // learns at once, "never" declines, "leftover" (the default) keeps the level's own rule.
+  const learn = profile.learnCombo === "never" ? null : legal.find((action) => action.type === "learn-combo");
+  if (learn && profile.learnCombo === "always") return learn;
   const learnsCombo = learn && chance(game, "combo") < profile.learnComboChance;
   if (learnsCombo && !profile.combosWithLeftoverFocus) return learn;
   return choosePurchase(game, player, legal, profile) ?? (learnsCombo ? learn : null) ?? passOrHide(legal);
@@ -421,14 +500,25 @@ function defenseChoice(game, pending, profile) {
   if (!defenses.length || !attacker || !attackCard) return "pass";
   // A Learned Combo that commits this Defense (Second Printing): used whenever offered, like every Combo.
   const combo = pending.options.find((option) => String(option.id).startsWith("combo:"));
-  if (combo && !profile.lookahead) return combo.id;
+  if (combo && (!profile.lookahead || profile.useCombos === "always")) return combo.id;
   if (chance(game, `skip-defense:${pending.cardId}`) < profile.skipDefenseChance) return "pass";
+  // `defendFrom`: below this expected damage the card is kept; at or above it a Defense is always played.
+  const mustDefend = profile.defendFrom !== undefined;
+  if (mustDefend && expectedDamage(game, pending, defender, attacker, attackCard) < profile.defendFrom) return "pass";
   if (profile.defenseStyle === "biggest") return maxBy(defenses, (card) => guard(card)).instanceId;
   if (profile.lookahead) {
-    const planned = bestBySimulation(game, defender.id, optionIds(pending), (sim, optionId) => sim.resolveChoice({ optionId }));
+    const options = mustDefend ? optionIds(pending).filter((id) => id !== "pass") : optionIds(pending);
+    const planned = bestBySimulation(game, defender.id, options, (sim, optionId) => sim.resolveChoice({ optionId }), profile);
     if (planned) return planned;
   }
   return efficientDefense(game, pending, defender, attacker, attackCard, defenses);
+}
+
+/** The damage an Attack would deal if the defender played no card: the bot's own estimate, from the table only. */
+function expectedDamage(game, pending, defender, attacker, attackCard) {
+  const attack = attackEstimate(game, attacker, attackCard, pending.reactionAttackModifier ?? 0);
+  const prevention = game.statusValue(defender, "preventDamage") + (pending.reactionPrevention ?? 0);
+  return attack - blockEstimate(game, defender, null, attacker, attackCard, pending.zone, pending.reactionDefense ?? 0) - prevention;
 }
 
 /** The mat's rule: the smallest Defense that fully blocks, otherwise the biggest one. */
@@ -454,6 +544,23 @@ function reactionValue(game, defender, card) {
   return value;
 }
 
+/** What an Attack would still deal after the defender's best Block, before any Reaction. */
+function reactionThreat(game, pending, defender, attacker, attackCard) {
+  const bestBlock = Math.max(blockEstimate(game, defender, null, attacker, attackCard, pending.zone), ...cardsAmong(defender.hand, { options: pending.defenseOptions ?? [] }).map((card) => blockEstimate(game, defender, card, attacker, attackCard, pending.zone)));
+  return attackEstimate(game, attacker, attackCard, pending.reactionAttackModifier ?? 0) - bestBlock - game.statusValue(defender, "preventDamage") - (pending.reactionPrevention ?? 0) - (pending.reactionDefense ?? 0);
+}
+
+/** A style's Reaction rule: keep it under the threshold, otherwise use the best one (by look-ahead when planning). */
+function thresholdReaction(game, pending, profile, { defender, attacker, attackCard, reactions, activations }) {
+  if (reactionThreat(game, pending, defender, attacker, attackCard) < profile.reactionFrom) return "pass";
+  if (profile.lookahead) {
+    const planned = bestBySimulation(game, defender.id, optionIds(pending).filter((id) => id !== "pass"), (sim, optionId) => sim.resolveChoice({ optionId }), profile);
+    if (planned) return planned;
+  }
+  const best = maxBy(reactions.filter((card) => reactionValue(game, defender, card) > 0), (card) => reactionValue(game, defender, card));
+  return best?.instanceId ?? activations[0] ?? "pass";
+}
+
 function reactionChoice(game, pending, profile) {
   const defender = game.players[pending.playerId];
   const reactions = cardsAmong(defender.hand, pending);
@@ -464,12 +571,13 @@ function reactionChoice(game, pending, profile) {
   const attacker = game.players[pending.attackerId];
   const attackCard = game.cardByInstance(pending.attackerId, pending.cardId);
   if (!attacker || !attackCard) return "pass";
+  // `reactionFrom`: below this threat the Reaction is kept; at or above it one is always used.
+  if (profile.reactionFrom !== undefined) return thresholdReaction(game, pending, profile, { defender, attacker, attackCard, reactions, activations });
   if (profile.lookahead) {
-    const planned = bestBySimulation(game, defender.id, optionIds(pending), (sim, optionId) => sim.resolveChoice({ optionId }));
+    const planned = bestBySimulation(game, defender.id, optionIds(pending), (sim, optionId) => sim.resolveChoice({ optionId }), profile);
     if (planned) return planned;
   }
-  const bestBlock = Math.max(blockEstimate(game, defender, null, attacker, attackCard, pending.zone), ...cardsAmong(defender.hand, { options: pending.defenseOptions ?? [] }).map((card) => blockEstimate(game, defender, card, attacker, attackCard, pending.zone)));
-  const threat = attackEstimate(game, attacker, attackCard, pending.reactionAttackModifier ?? 0) - bestBlock - game.statusValue(defender, "preventDamage") - (pending.reactionPrevention ?? 0) - (pending.reactionDefense ?? 0);
+  const threat = reactionThreat(game, pending, defender, attacker, attackCard);
   const lastChance = !attacker.hand.some((card) => card.instanceId !== pending.cardId && isAttackCard(card));
   if (threat <= 0 && !lastChance) return "pass";
   const best = maxBy(reactions.filter((card) => reactionValue(game, defender, card) > 0), (card) => reactionValue(game, defender, card));
@@ -480,7 +588,7 @@ function attackZoneChoice(game, pending, profile) {
   const zones = optionIds(pending);
   if (!profile.readsOpponent) return pickAtRandom(game, zones, `zone:${pending.cardId}`);
   if (profile.lookahead) {
-    const planned = bestBySimulation(game, pending.playerId, zones, (sim, optionId) => sim.resolveChoice({ optionId }));
+    const planned = bestBySimulation(game, pending.playerId, zones, (sim, optionId) => sim.resolveChoice({ optionId }), profile);
     if (planned) return planned;
   }
   const attacker = game.players[pending.playerId];
@@ -577,8 +685,28 @@ const CHOICE_HANDLERS = {
 // Student plays the combat windows (with its own slips) but leaves card upkeep to chance.
 const STUDENT_RANDOM_KINDS = new Set(["card-movement", "zone-choice", "hit-choice", "incoming-attack-choice", "equipment-toggle", "discard-or-destroy", "deck-look", "cycle-discard-draw", "structured"]);
 
+/** The printed Momentum a Learned Combo costs to use (Second Printing). */
+const momentumCost = (game, instanceId) => num(game.comboCard?.(instanceId)?.stats?.Momentum);
+
+/**
+ * A plan that hunts Combos (`learnCombo: "always"`) keeps the Combos it can use most often: from a draft or a
+ * Breakthrough it learns the one cheapest in Momentum (and keeps what it knows when every offer costs more than its
+ * dearest known Combo); asked which to forget, it forgets the dearest.
+ */
+function comboDraftChoice(game, pending) {
+  const ids = optionIds(pending);
+  const offers = ids.filter((id) => id !== "keep");
+  if (pending.kind === "combo-forget") return maxBy(offers, (id) => momentumCost(game, id)) ?? ids[0];
+  const cheapest = minBy(offers, (id) => momentumCost(game, id));
+  const known = typeof game.knownCombos === "function" ? game.knownCombos(game.players[pending.playerId]) : [];
+  const full = ids.includes("keep") && known.length >= (game.comboRules?.known?.max ?? Infinity);
+  if (cheapest && full && momentumCost(game, cheapest) >= Math.max(...known.map((card) => num(card.stats?.Momentum)))) return "keep";
+  return cheapest ?? ids[0];
+}
+
 function chooseChoiceFor(game, pending, profile) {
   if (profile.randomUpkeep && STUDENT_RANDOM_KINDS.has(pending.kind)) return { optionId: pickAtRandom(game, optionIds(pending), `choice:${pending.kind}`) };
+  if ((pending.kind === "combo-draft" || pending.kind === "combo-forget") && profile.learnCombo === "always") return { optionId: comboDraftChoice(game, pending) };
   const handler = CHOICE_HANDLERS[pending.kind];
   return { optionId: handler ? handler(game, pending, profile) : null };
 }
@@ -661,11 +789,30 @@ export function difficultyPolicy(level) {
  *   skipDefenseChance 0–1 (keep cards for attacking), reactionChance 0–1, defenseStyle "efficient" | "biggest",
  *   market "balanced" | "planned" | "sticker-price" | "power" | "guard".
  */
+const isNumberIn = (value, low, high) => typeof value === "number" && Number.isFinite(value) && value >= low && value <= high;
+const isIntegerIn = (value, low, high) => Number.isInteger(value) && value >= low && value <= high;
+const isWeights = (value, keys, low, high) => Boolean(value) && typeof value === "object" && !Array.isArray(value)
+  && Object.entries(value).every(([key, weight]) => keys.includes(key) && isNumberIn(weight, low, high));
+
 export const GAME_PLAN_HABITS = Object.freeze({
-  skipDefenseChance: (value) => typeof value === "number" && value >= 0 && value <= 1,
-  reactionChance: (value) => typeof value === "number" && value >= 0 && value <= 1,
+  skipDefenseChance: (value) => isNumberIn(value, 0, 1),
+  reactionChance: (value) => isNumberIn(value, 0, 1),
   defenseStyle: (value) => value === "efficient" || value === "biggest",
   market: (value) => Object.hasOwn(MARKET_SCORES, value),
+  // Auto styles (content/auto-styles.json, docs/auto-battle-plan.md §3.3). Every default is the level's own judgement.
+  /** Weights −5..5 on printed features (MARKET_FEATURES), for `market: "weighted"`. */
+  marketWeights: (value) => isWeights(value, Object.keys(MARKET_FEATURES), -5, 5),
+  /** The smallest expected damage worth a Defense card (0 blocks everything). */
+  defendFrom: (value) => isIntegerIn(value, 0, 6),
+  /** The smallest threat worth a Reaction or an Equipment activation. */
+  reactionFrom: (value) => isIntegerIn(value, 0, 6),
+  practice: (value) => ["eager", "spare", "never"].includes(value),
+  spendFocus: (value) => ["all", "planned", "save-for-combo"].includes(value),
+  learnCombo: (value) => ["always", "leftover", "never"].includes(value),
+  /** "always" uses every Combo the engine offers, even where the look-ahead would weigh it. */
+  useCombos: (value) => ["always", "judged"].includes(value),
+  /** Multipliers 0–3 on the look-ahead's table value (DEFAULT_EVALUATION). */
+  evaluation: (value) => isWeights(value, Object.keys(DEFAULT_EVALUATION), 0, 3),
 });
 
 /** Every reason a game plan's habits cannot be used (empty when they can). */
@@ -674,13 +821,16 @@ export function validateGamePlan(habits) {
   return Object.entries(habits).flatMap(([key, value]) => !Object.hasOwn(GAME_PLAN_HABITS, key) ? [`game plan: unknown habit "${key}"`] : GAME_PLAN_HABITS[key](value) ? [] : [`game plan: ${key} cannot be ${JSON.stringify(value)}`]);
 }
 
-/** A difficulty policy following a game plan's habits. */
-export function coachedPolicy(level, habits = {}) {
+/**
+ * A difficulty policy following a game plan's habits. `peeksAtHand: false` plays the level blind to the opponent's
+ * hidden hand (an Auto style sees only what its player sees).
+ */
+export function coachedPolicy(level, habits = {}, { peeksAtHand } = {}) {
   const profile = PROFILES[level];
   if (!profile) throw new Error(`Unknown difficulty ${level}. Choose one of: ${DIFFICULTIES.join(", ")}`);
   const errors = validateGamePlan(habits);
   if (errors.length) throw new Error(errors.join("; "));
-  return buildPolicy({ ...profile, ...habits }, { verifyChoices: true });
+  return buildPolicy({ ...profile, ...habits, ...(peeksAtHand === undefined ? {} : { peeksAtHand: Boolean(peeksAtHand) }) }, { verifyChoices: true });
 }
 
 // Look-ahead copies are played forward with Certified judgement (never recursive look-ahead,
