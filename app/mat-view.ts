@@ -236,6 +236,9 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
       case "repeat-strike": return `${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.card)} strikes again (strike ${event.strike}).`;
       case "scene-bet": return `${placeName(event)}: ${name(event.player)} ${verb(event.player, "bet", "bets")} on ${cardName(event.card)}.`;
       case "scene-kata-skipped": return `${placeName(event)}: ${name(event.player)} ${verb(event.player, "skip", "skips")} the effect of ${cardName(event.card)} for bonus Focus.`;
+      // A scene mark on a fighter, and an Attack's printed Focus traded for Flow: the mat says so (nothing else shows them).
+      case "scene-defense-mark": return `${placeName(event)}: ${possessive(event.player)} fighter is marked; the next Defense they play gains +${event.guard} Guard.`;
+      case "scene-focus-replaced": return `${placeName(event)}: ${possessive(event.player)} ${cardName(event.card)} makes no printed Focus; it gains Flow instead.`;
       case "combo-defense": return `${cardName(event.combo)}: ${name(event.player)} ${verb(event.player, "defend", "defends")} with ${cardName(event.card)}.`;
       case "equipment-discarded": return `${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.card)} is knocked off and discarded.`;
       case "reveal-replaced": return event.kind === "market" ? `${name(event.player)} ${verb(event.player, "discard", "discards")} ${cardName(event.card)} from the Market; its slot refills.` : null;

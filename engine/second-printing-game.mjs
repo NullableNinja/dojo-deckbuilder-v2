@@ -801,7 +801,7 @@ export class SecondPrintingGame extends Game {
   // ---------- A bounded repeat: more than one strike of one Attack ----------
   // "Repeat its strike exactly once against the same fighter in the same zone" (a Learned Combo's rider): one Attack-card
   // play, two strikes. Each strike is defended normally and runs the Attack's On Hit text when it Hits; its "after this
-  // Attack resolves" text and any Reversal window a Block opened wait for the last strike (owner ruling, decision 244).
+  // Attack resolves" text and any Reversal window a Block opened wait for the last strike (the lead's delegated ruling, card round 5).
   // The repeat is no card play (no Paper Cut, printed Focus, attacker XP or play text) and stops once its fighter is
   // K.O.'d or replaced.
 
@@ -863,7 +863,10 @@ export class SecondPrintingGame extends Game {
       this.applyEquipmentTrigger(attacker, "afterResolve", { ...context, resolvedCard: card }, { side: "own" });
     }
     this.releaseHeldBlock(cardId);
-    if (card && attacker && defender) this.sceneAttackOver(attacker, defender, card, { attackCard: card, zone: null, damage, blocked: damage === 0, isReversal: false, defenseCard: null }, false);
+    // "Wholly Blocked" and "its first strike" read the whole Attack as it stopped (decision 226).
+    if (card && attacker && damage === 0) ((this.sp().whollyBlocked ??= {})[attacker.id] ??= []).push(cardId);
+    const firstStrikeDamage = this.sceneAttack(cardId)?.firstStrikeDamage ?? damage;
+    if (card && attacker && defender) this.sceneAttackOver(attacker, defender, card, { attackCard: card, zone: null, damage, blocked: damage === 0, isReversal: false, defenseCard: null, firstStrikeDamage }, false);
     delete this.sp().comboAttacks?.[cardId];
     delete this.sp().sceneAttacks?.[cardId];
     return true;
@@ -1029,11 +1032,6 @@ export class SecondPrintingGame extends Game {
     return returned;
   }
 
-  /**
-   * A Consumable use in its player's own Yell is heard before it is committed (consumableUseCommit, with whether the use
-   * is legal and payable); a question that raises (a Location's "you may discard 1 Attack") is answered first, and the use
-   * resolves once nothing is waiting (resumeDeferredUse).
-   */
   /** "After the third core Flow draw actually occurs here": an Attack's Flow draw, with the cards it actually drew. */
   flowDrawn(player, drawn) { if (this.currentLocation) this.locationEvent("coreFlowDraw", player, { cardsDrawn: drawn }); }
 
@@ -1044,6 +1042,11 @@ export class SecondPrintingGame extends Game {
     return ctx?.tempoPowerChange ?? 0;
   }
 
+  /**
+   * A Consumable use (and a Kata, where the Location offers to skip its effect) in its player's own Yell is heard before it is committed (consumableUseCommit, with whether the use
+   * is legal and payable); a question that raises (a Location's "you may discard 1 Attack") is answered first, and the use
+   * resolves once nothing is waiting (resumeDeferredUse).
+   */
   playCard(player, card, options = {}) {
     // "When you play your first Kata here during your Yell, you may skip its effect": asked before the effect; the play
     // waits for the answer, then resolves (its effect skipped, or not).
@@ -2100,7 +2103,8 @@ export class SecondPrintingGame extends Game {
       if (brace) { this.sp().defenseRiders = this.sp().defenseRiders.filter((entry) => entry !== brace); result.guardModifier = (result.guardModifier ?? 0) + brace.guard; }
       // A Location's mark on this fighter ("its next played Defense gains +1 Guard, then clears the mark"): that fighter only.
       const mark = this._sp?.scene?.defenseMarks?.[player.id];
-      if (mark) { delete this.scene().defenseMarks[player.id]; if (mark.fighter === (player.activeIndex ?? 0)) result.guardModifier = (result.guardModifier ?? 0) + mark.guard; }
+      // Another fighter's Defense leaves the mark in place (it still ends at the next Initiate or with the scene).
+      if (mark && mark.fighter === (player.activeIndex ?? 0)) { delete this.scene().defenseMarks[player.id]; result.guardModifier = (result.guardModifier ?? 0) + mark.guard; }
       if (this.sp().attack?.defenseCard === card) this.sceneDefense(player, card, context, result);
     }
     this.applyComboRiders(player, card, trigger, context, result);
@@ -2517,9 +2521,11 @@ export class SecondPrintingGame extends Game {
         if (op.options.handler !== "paperfu.armorContribution" || !defending || !(op.options.zones.includes(ctx.zone) || op.options.zones.includes("Any"))) return;
         // "Ignore all matching Armor DEF" counts how much DEF it ignored (read by the exit check).
         const mods = game.sp().strikeMods[ctx.attackCard.instanceId];
+        // The matching Armor a Location counts for this strike is counted whatever else ignores it.
+        const kept = mods?.keepHighestArmor ? game.keptArmor(player, ctx.zone, mods) : undefined;
         if (mods?.ignoreAllArmor) { mods.ignoredArmorDef = (mods.ignoredArmorDef ?? 0) + op.options.amount; return; }
         if (mods?.ignoreArmor?.includes(card.instanceId)) return;
-        if (mods?.keepHighestArmor && game.keptArmor(player, ctx.zone, mods) !== card.instanceId) return;
+        if (mods?.keepHighestArmor && kept !== card.instanceId) return;
         ctx.defenseModifier = (ctx.defenseModifier ?? 0) + op.options.amount; game.markUse(player, card);
       },
       applyStatus: (run, id, status, amount, options) => game.giveStatus(seat(id), status, amount, { zone: ZONES.includes(options.zone) ? options.zone : null }),

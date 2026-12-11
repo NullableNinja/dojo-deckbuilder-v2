@@ -1,5 +1,5 @@
 // Second Printing cards, card unlocks wave 6: One-Two-Oh-No (a bounded repeat: two strikes of one Attack-card play),
-// and the last Locations (decision 244). Every test plays the real cards through the engine, seeded.
+// and the last Locations (One-Two-Oh-No: the lead's delegated ruling for card round 5). Every test plays the real cards through the engine, seeded.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -479,4 +479,97 @@ test("Compliance Recording Studio: a Learned Combo's Attack whose first strike i
   // A plain Attack Blocked is not a Combo's.
   strike(game, me.id, JAB);
   assert.ok(!game.pendingChoice);
+});
+
+// ---------- Review of wave 6 ----------
+
+test("review: a scene mark belongs to its fighter; another fighter's Defense neither takes nor clears it", () => {
+  const game = sceneGame();
+  const me = toPhase(game, "Yell"); const them = game.opponentOf(me);
+  stageScene(game, HERITAGE);
+  answer(game);
+  // The mark is on a fighter that is not the one now active (a tag partner, say).
+  (game.scene().defenseMarks ??= {})[me.id] = { guard: 1, fighter: (me.activeIndex ?? 0) + 1 };
+  game.activePlayer = them.id; game.phase = "Yell";
+  them.atk = 0;
+  const guard = give(game, me.id, LOW_DEFENSE);
+  strike(game, them.id, SPIN_LOW, { defense: guard.instanceId });
+  assert.deepEqual(game.scene().defenseMarks[me.id], { guard: 1, fighter: (me.activeIndex ?? 0) + 1 }, "the mark waits for its own fighter");
+});
+
+test("review: Office Cubicle Maze counts the matching Armor even when the strike ignores all Armor", () => {
+  const game = sceneGame();
+  const me = toPhase(game, "Yell"); const them = game.opponentOf(me);
+  stageScene(game, MAZE);
+  answer(game);
+  wear(game, them.id, APRON_MID_1); wear(game, them.id, FORTRESS_MID_3);
+  me.atk = 6;
+  give(game, them.id, ANY_DEFENSE);
+  const knee = give(game, me.id, MID_KNEE);
+  assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: knee.instanceId }));
+  // Something else makes this strike ignore all matching Armor (as a Combo's rider can).
+  const mods = game.sp().strikeMods[knee.instanceId];
+  assert.ok(mods?.keepHighestArmor, "the Maze marked the first Attack");
+  mods.ignoreAllArmor = true;
+  answer(game);
+  assert.ok(attacks(game).at(-1).damage > 0, "it Hit");
+  assert.ok(!sceneIs(game, MAZE), "a Hit on a fighter wearing 2 matching Armor changes the scene");
+});
+
+test("review: the mat names a Location's Defense mark and an Attack's printed Focus traded for Flow", () => {
+  const game = sceneGame();
+  const me = toPhase(game, "Yell");
+  stageScene(game, HERITAGE);
+  answer(game);
+  const kata = give(game, me.id, CAPEX_KATA);
+  assert.ok(game.applyAction({ type: "play-card", playerId: me.id, cardId: kata.instanceId }));
+  answer(game);
+  assert.ok(fightLog(game, me.id).some((line) => /your fighter is marked; the next Defense they play gains \+1 Guard/.test(line)));
+  const booth = sceneGame(9);
+  const you = toPhase(booth, "Yell");
+  stageScene(booth, BOOTH);
+  answer(booth);
+  you.deck.push(instance(booth, JAB));
+  strike(booth, you.id, JAB, { pick: "No printed Focus from this Attack: it gains Flow" });
+  assert.ok(fightLog(booth, you.id).some((line) => /makes no printed Focus; it gains Flow instead/.test(line)));
+});
+
+test("review: an Attack whose repeat stops before strike 2 is still wholly Blocked when strike 1 was", () => {
+  const game = newGame();
+  const me = toYell(game); const them = game.opponentOf(me);
+  game.slotLearnedCombo(me.id, data.byId.get(ONE_TWO));
+  const [uppercut] = handOf(game, me, [TOASTER_UPPERCUT]);
+  them.hand = [];
+  them.def = 30;
+  // The recorded fighter stands at strike 1, and is gone (replaced, say) by the time strike 2 would begin.
+  let asked = 0;
+  game.repeatTargetStands = () => asked++ === 0;
+  use(game, me);
+  settle(game);
+  assert.equal(attacks(game).filter((event) => event.card === TOASTER_UPPERCUT).length, 1);
+  assert.ok(game.events.some((event) => event.type === "repeat-strike-stopped"));
+  assert.ok(game.sp().whollyBlocked[me.id].includes(uppercut.instanceId), "no HP loss from the whole Attack");
+});
+
+test("review: a Dodge that Blocks counts as a Block for Appeal Denied and Catch and Release Program (printed text)", () => {
+  const APPEAL = "DDB-CMB-CORE-002", CATCH = "DDB-CMB-CORE-010", HIGH_DODGE = "DDB-DEF-CORE-004", HIGH_PUNCH = "DDB-ATK-CORE-006", HIGH_KICK = "DDB-ATK-CORE-059", RETURNABLE_GEAR = "DDB-GEA-CORE-004";
+  for (const [combo, attackId] of [[APPEAL, HIGH_PUNCH], [CATCH, HIGH_KICK]]) {
+    const game = newGame();
+    const me = toYell(game); const them = game.opponentOf(me);
+    game.slotLearnedCombo(them.id, data.byId.get(combo));
+    const gear = instance(game, RETURNABLE_GEAR); me.equipment.push(gear); me.played.push(gear);
+    const [attack] = handOf(game, me, [attackId]);
+    me.atk = 0;
+    them.hand = [instance(game, HIGH_DODGE)];
+    assert.ok(game.applyAction({ type: "play-attack", playerId: me.id, cardId: attack.instanceId }));
+    if (game.pendingChoice?.kind === "reaction") settle(game);
+    const option = game.pendingChoice?.options.find((entry) => String(entry.id).startsWith("combo:"));
+    assert.ok(option, `${combo} is offered beside the Dodge`);
+    settle(game, { pick: option.id });
+    const event = attacks(game).at(-1);
+    assert.equal(event.defense, HIGH_DODGE);
+    assert.equal(event.damage, 0, "the Dodge Blocks");
+    if (combo === APPEAL) assert.equal(game.statusStacks(me, "Denied"), 1, "Appeal Denied: Denied on its attacker");
+    else assert.ok(me.hand.includes(gear) && !me.equipment.includes(gear), "Catch and Release Program: the Gear returns");
+  }
 });

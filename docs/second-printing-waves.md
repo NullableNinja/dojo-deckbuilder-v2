@@ -289,7 +289,7 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Printing unchanged: Quick Duel fingerprint faa460963bf8e556baf2bbbc.
 
   Card unlocks wave 6 (2026-12-07): **591 -> 602 run; Learned Combos 58 of 59, Locations 54 of 56.** **One-Two-Oh-No**
-  (decision 244): a bounded repeat, one Attack-card play with two strikes at the same fighter in the same zone
+  (the lead's delegated ruling, card round 5; not yet a numbered decision): a bounded repeat, one Attack-card play with two strikes at the same fighter in the same zone
   (`repeatStrike` rider, `printedStrikeFacts`: every Second Printing Attack prints one strike). Each strike is defended
   normally; the Punch's On Hit text happens on each strike that Hits; its after-resolve text, and any Reversal window a
   Block opened, wait for the last strike (the core asks `anotherStrikeFollows`, and a held Block opens its window after
@@ -314,6 +314,14 @@ Goal (Tommy, 2026-12-04): every Second Printing card playable, each one proven i
   Blitzed Expectations (no Attack prints more than one strike: the one-card copy pass), Policy Reference Library (the
   retired Combo Deck), Mail-Canal Sorting Dock (no Push Attack). Tests: tests/second-printing-wave6.test.mjs. First
   Printing unchanged: Quick Duel fingerprint faa460963bf8e556baf2bbbc.
+
+  Review of wave 6: a Location's Defense mark belongs to its fighter (another fighter's Defense neither takes nor clears
+  it); Office Cubicle Maze counts the matching Armor even when the strike ignores all Armor (its exit reads that count);
+  a bounded repeat that stops before its next strike still records a wholly Blocked Attack and its first strike's HP
+  loss; the mat log names a Location's Defense mark and an Attack's printed Focus traded for Flow. Checked against the printed text:
+  a Dodge that Blocks counts for Appeal Denied and Catch and Release Program (test added). The wave had cited One-Two-Oh-No's
+  ruling as "decision 244", a number main has since given the tablet mat layout; it is the lead's delegated ruling for card
+  round 5, to be recorded with the round's decision.
 
 Honest scale: 778 distinct engine pieces block the rest, and 612 of them are used by a single card, so the unlock
 order finishes about 1.5 cards per piece. Most of the remaining work is card-specific behaviour the published models
@@ -365,5 +373,5 @@ wave 4). Switching to the redesigned starters is a separate decision.
   on an owner ruling (it prints the retired Combo Deck); Mail-Canal Sorting Dock runs in the engine but is not dealt until
   an Attack of the edition prints Push.
 - **Learned Combos**: 58 of 59 run, learned in real matches at Belt promotions and by Breakthrough and paid for with
-  Momentum. Blocked: Blitzed Expectations (no Attack prints a bounded multi-strike; the one-card copy pass, decision 244).
+  Momentum. Blocked: Blitzed Expectations (no Attack prints a bounded multi-strike; the one-card copy pass).
 - **Boss cards** and **Fighters** (fighters keep their existing abilities by design).
