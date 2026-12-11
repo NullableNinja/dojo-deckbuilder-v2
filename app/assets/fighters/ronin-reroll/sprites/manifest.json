@@ -1,0 +1,2447 @@
+{
+  "fighter": "ronin-reroll",
+  "poseSetVersion": 32,
+  "canvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "groundAnchorY": 1360,
+  "planned": 32,
+  "completed": 32,
+  "status": "complete",
+  "remaining": [],
+  "poses": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "01-ready-stance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/01-ready-stance-v1.png",
+      "masterSha256": "6f95237da4b8d5be73a553a541944f2d1c3b46c860eb38db827775640df33a5e",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-01-ready-stance-v1--6f95237da4b8-pair.png",
+      "pngSha256": "c1c736da084472b91e1ad587fbb5f06d9605c61c25253afd6bec4a7e0aa0dd49",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/01-ready-stance.webp",
+      "webpSha256": "7fcb438a29ae1de566e1e5a858c0eef3c268aa2cc07502b737ed7169967dbfa5",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          144,
+          8,
+          905,
+          1431
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          221,
+          44,
+          925,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 88,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            88,
+            16,
+            1090,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 20,
+          "discardedOneAlphaPixels": 4,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/01-ready-stance.png"
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "02-strike-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/02-strike-high-v1.png",
+      "masterSha256": "d430de0c86388f99007ad4cf612eb451e47a8babcc72042963365d41fa09d1ce",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-02-strike-high-v1--d430de0c8638-pair.png",
+      "pngSha256": "f192b430112e3018730bf6251517e523efae12eac81bf2bc4e65552be33f9ec3",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/02-strike-high.webp",
+      "webpSha256": "6e85a20964f88e1664a0b61719924ee461454fc7b5c4b9b00d2e85a28598ee3c",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          93,
+          12,
+          983,
+          1432
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          162,
+          45,
+          986,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 76,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            76,
+            16,
+            1078,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 18,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/02-strike-high.png"
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "03-strike-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/03-strike-mid-v1.png",
+      "masterSha256": "e6914d38a5fc048f39571b1ac7d8d9df68d3fd828b6520a7e41b762cbd0bdbf3",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-03-strike-mid-v1--e6914d38a5fc-pair.png",
+      "pngSha256": "ea35ff2ce0861892b710a32dd42fefa78a62cf05ac7dd923185a9cc782728bb5",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/03-strike-mid.webp",
+      "webpSha256": "48254ade6c429f86bd3e4666b58840d44fd8d5aed10fee0548ce2668336a04d3",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          64,
+          13,
+          1045,
+          1428
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          120,
+          50,
+          1027,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 60,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            60,
+            16,
+            1062,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 22,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/03-strike-mid.png"
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "04-strike-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/04-strike-low-v1.png",
+      "masterSha256": "5a0063dbfed968d3c8aa5159cf042700c0b141d2b710475183f251409cf6d324",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-04-strike-low-v1--5a0063dbfed9-pair.png",
+      "pngSha256": "309fd136b89ea1260fa761e0776cbd3bc1e78eb15ed0732ba8bf085e283ef87c",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/04-strike-low.webp",
+      "webpSha256": "b7ca399546c3d97259678581008e3d93984d359927b50dc6188283ff7bb7ea03",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          88,
+          175,
+          1023,
+          1423
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          141,
+          205,
+          1007,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 60,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            60,
+            16,
+            1062,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 27,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/04-strike-low.png"
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "05-guard-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/05-guard-high-v1.png",
+      "masterSha256": "e392aec34f685decfbc695df2d7d5e31a0cdcad768fa8236ee3954c3f6a80517",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-05-guard-high-v1--e392aec34f68-pair.png",
+      "pngSha256": "c0530f1bf9920a953ea66e93b2ed071590182820e8d5e190d1b5609b8b92706b",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/05-guard-high.webp",
+      "webpSha256": "90cb6174b8f623c53e795cc94d0c38b40f9258f24359ea69767437198908d0d0",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          117,
+          9,
+          957,
+          1422
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          185,
+          52,
+          962,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 77,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            77,
+            16,
+            1079,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 28,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/05-guard-high.png"
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "06-guard-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/06-guard-mid-v1.png",
+      "masterSha256": "362755affe487bae0d485f4e8557a128e108ec9f66700488b4e2081afc6f8e05",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-06-guard-mid-v1--362755affe48-pair.png",
+      "pngSha256": "5c378f69349c279805fece069b2f093dfa2b55520250fceee6f28c66631a3f39",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/06-guard-mid.webp",
+      "webpSha256": "58e8aa654c422b381cfa40fc0d44f447d19b2e3fd701b1fdb235eca59bf2cff9",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          134,
+          5,
+          952,
+          1429
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          195,
+          42,
+          952,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 71,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            71,
+            16,
+            1073,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 22,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/06-guard-mid.png"
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "07-guard-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/07-guard-low-v1.png",
+      "masterSha256": "7556b31acfa8f6c28d33595fbed4c0515eee9bc74fbee1d50c23dcfd3020f8fa",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-07-guard-low-v1--7556b31acfa8-pair.png",
+      "pngSha256": "e3e12b7395c235a973a36529664815fcabdf24dbd9d09441c1465ec4f1127879",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/07-guard-low.webp",
+      "webpSha256": "3e1cc2f9a947f2d744ba6999968dabd3797b0cbcff7b3b9399e26e276f1a64c6",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          19,
+          59,
+          1038,
+          1429
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          101,
+          91,
+          1045,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 84,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            84,
+            16,
+            1086,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 21,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/07-guard-low.png"
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "08-block-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/08-block-impact-v1.png",
+      "masterSha256": "e5f3afbfae7d783f1b0ecb480f31f7d14082176f6b371956666204f640127df9",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-08-block-impact-v1--e5f3afbfae7d-pair.png",
+      "pngSha256": "4d83e397db9e59e249c0098bf91db6c6e350291f6e89d086b58bfdc2207b4f97",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/08-block-impact.webp",
+      "webpSha256": "5f22e4fcdcbcfbffd152704747516a31c51f374d84dc6fd00193eede9332c7d8",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          62,
+          18,
+          1003,
+          1422
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          138,
+          61,
+          1009,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 81,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            81,
+            16,
+            1083,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 28,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/08-block-impact.png"
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "09-hit-reel.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/09-hit-reel-v1.png",
+      "masterSha256": "f6824ad0f05aee6871c9b7f84694d8a8a8af1e932a7390e3f1d4f0190f1b87fb",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-09-hit-reel-v1--f6824ad0f05a-pair.png",
+      "pngSha256": "0841177cc80cb9b13d6282c5a814ebdfe042b78d44d0b5b8fa4d4cbe0bb243bd",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/09-hit-reel.webp",
+      "webpSha256": "fbd19c1eb89583eda73eb96e8e7fb39e8a9912d885c01a187eb2d8106bcdc211",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          79,
+          69,
+          999,
+          1405
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          147,
+          123,
+          999,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 74,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            74,
+            16,
+            1076,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 43,
+          "discardedOneAlphaPixels": 24,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/09-hit-reel.png"
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "10-dodge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/10-dodge-v2.png",
+      "masterSha256": "c35e51a4b56d393f770fdfb69bd22defcac86cad3d05976aba010ef4a65bf297",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-10-dodge-v2--c35e51a4b56d-pair.png",
+      "pngSha256": "2124702f8ff2f8d2997dc214ca296788b24d273bdeb0f6f0e47d7a00a9e35595",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/10-dodge.webp",
+      "webpSha256": "ef7e4ef110a2fab5e5cb326a815c076aa1b980cea5fc312b4957f125d2d4f5ad",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          7,
+          545,
+          1058,
+          1432
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          87,
+          538,
+          1059,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 80,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            80,
+            16,
+            1082,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 18,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/10-dodge.png"
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "11-attack-windup.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/11-attack-windup-v1.png",
+      "masterSha256": "90a00a9cbdb27367314cdf06d51d74ed6b665bdce39350feae6e45e284391db5",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-11-attack-windup-v1--90a00a9cbdb2-pair.png",
+      "pngSha256": "10eb065be0bd5fe642ea7efa38039e28995772e98e09830b2b3d9a188e73cab7",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/11-attack-windup.webp",
+      "webpSha256": "f54b5df042c4274c496abdd6f09bf2b42096d7569bda5772cd5a081b8cd06583",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          43,
+          17,
+          1018,
+          1436
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          122,
+          46,
+          1024,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 82,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            82,
+            16,
+            1084,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 15,
+          "discardedOneAlphaPixels": 12,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/11-attack-windup.png"
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "12-attack-recovery.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/12-attack-recovery-v1.png",
+      "masterSha256": "c7357bc8ca11ed31a1985cb4c0d5c575e409bf8b9394bc746082f9dc7658428f",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-12-attack-recovery-v1--c7357bc8ca11-pair.png",
+      "pngSha256": "1af71b6fcdc036304c56964cad41bb662399a7a255b0730e45abb6ad28cbbf41",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/12-attack-recovery.webp",
+      "webpSha256": "890ee0fb3092096cd6bf270dd5705dd7b53584455d80d9c374364be6d9bb2549",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          185,
+          6,
+          854,
+          1414
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          264,
+          56,
+          883,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 93,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            93,
+            16,
+            1095,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 35,
+          "discardedOneAlphaPixels": 3,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/12-attack-recovery.png"
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "13-advance-lunge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/13-advance-lunge-v1.png",
+      "masterSha256": "f3b16d1e7d06411e231bf3d83a9c48f848f5e52384b94ca1d4e98d3e9bbc359a",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-13-advance-lunge-v1--f3b16d1e7d06-pair.png",
+      "pngSha256": "8180f5294361585f26a22498f4ffeaa4076d9a323239eb22e90f5766fac94c36",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/13-advance-lunge.webp",
+      "webpSha256": "8615f561d2d503eb1d00b7ddfdc0b86e979bae418a4fe7447cf5f306d93cbfec",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          46,
+          84,
+          1033,
+          1403
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          116,
+          138,
+          1030,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 74,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            74,
+            16,
+            1076,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 45,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/13-advance-lunge.png"
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "14-retreat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/14-retreat-v1.png",
+      "masterSha256": "dc2da51abcb0eb839322c1b45c972fbc3648983650d0f887e1d34ed6393f30eb",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-14-retreat-v1--dc2da51abcb0-pair.png",
+      "pngSha256": "aab46cd8f1f01c28c2464ed7c3f6bf9d17b3ce185dcafd20dbd3f41eca2f0dcf",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/14-retreat.webp",
+      "webpSha256": "0cba5c1d536d6ddfeacd4f0007537015930c8de8e18dd4162aa5a8e7dcd9695a",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          127,
+          9,
+          822,
+          1417
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          252,
+          56,
+          895,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 129,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            129,
+            16,
+            1131,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 5,
+          "registeredShiftY": 32,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/14-retreat.png"
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "15-counterattack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/15-counterattack-v1.png",
+      "masterSha256": "9b07302fa5b66aa17da05037d23ff634f3114893228a335b7adea40e90df9d94",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-15-counterattack-v1--9b07302fa5b6-pair.png",
+      "pngSha256": "8f98f85a8e4bb339d44a817672e1c92ed847699b5ea3c573e7abbb4b585c6b93",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/15-counterattack.webp",
+      "webpSha256": "c54c4770cf174ea6d8791e965cd7c04ea3e66d010374420848ef4d9058ac045e",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          71,
+          17,
+          979,
+          1429
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          153,
+          53,
+          994,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 88,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            88,
+            16,
+            1090,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 21,
+          "discardedOneAlphaPixels": 1,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/15-counterattack.png"
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "16-knockdown.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/16-knockdown-v1.png",
+      "masterSha256": "672ae587ddba26910ffc1ff94144cc231ea2e2464c9980945c4f0a946e9c2346",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-16-knockdown-v1--672ae587ddba-pair.png",
+      "pngSha256": "33a047ea569dd68ef8880107694349b8ac59438187c8a9ad833801b198caa509",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/16-knockdown.webp",
+      "webpSha256": "c219ee03a188ca1bfa7fb298799eece8134d48eedd5bf771212d10e85125f1f4",
+      "placement": {
+        "sourceSize": [
+          1225,
+          1284
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          31,
+          92,
+          1177,
+          1270
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          52,
+          288,
+          1095,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 192,
+          "width": 1115,
+          "height": 1168,
+          "sourceRectangle": [
+            0,
+            0,
+            1225,
+            1284
+          ],
+          "destinationRectangle": [
+            16,
+            192,
+            1131,
+            1360
+          ],
+          "scale": 0.9102040816326531,
+          "scaleX": 0.9102040816326531,
+          "scaleY": 0.9096573208722741,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 8,
+          "registeredShiftY": 13,
+          "discardedOneAlphaPixels": 18,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/16-knockdown.png"
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "17-get-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/17-get-up-v1.png",
+      "masterSha256": "a1495125ef04a6e8bdeb131d133ee68016dd7a785baf8e9f9ae1de6a55c70f70",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-17-get-up-v1--a1495125ef04-pair.png",
+      "pngSha256": "64b1f13be343c503c3f35c301e28c87bf251e72c4db1cb7c124c5cc6e8678716",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/17-get-up.webp",
+      "webpSha256": "9bc9d253a97d0932fb7dff8274461a39959195571a07c91a44f04b8bf169e2b1",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          46,
+          92,
+          1043,
+          1361
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          112,
+          185,
+          1035,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 70,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            70,
+            16,
+            1072,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 84,
+          "discardedOneAlphaPixels": 66,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/17-get-up.png"
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "18-critical-strike.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/18-critical-strike-v1.png",
+      "masterSha256": "3ba70ab5d227f0bd1cebad96ea9a386142544505f3a310300d288118383780ca",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-18-critical-strike-v1--3ba70ab5d227-pair.png",
+      "pngSha256": "d68f4aae09a504fc21b173516eab07ed9dcedc46a9964d21ca4b36dbc69ccd09",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/18-critical-strike.webp",
+      "webpSha256": "d35b3b2c6e002f00a5d99e6b2232d9d58963245d219dfab1b331766dd8f86e5b",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          50,
+          50,
+          1014,
+          1424
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          128,
+          88,
+          1020,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 82,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            82,
+            16,
+            1084,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 26,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/18-critical-strike.png"
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "19-critical-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/19-critical-impact-v1.png",
+      "masterSha256": "adb58bcf9709a23c554f170efa7d2db84ef147d260a020a1113c918779e52f79",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-19-critical-impact-v1--adb58bcf9709-pair.png",
+      "pngSha256": "6d375547e306436eb526d46552ad59e330febc174967732649fa9fc9b047860e",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/19-critical-impact.webp",
+      "webpSha256": "e84c6a23b160accc6fe3369096c51127a2124c583340fcae142d0499c561bd2a",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          73,
+          47,
+          1035,
+          1420
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          128,
+          89,
+          1018,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 60,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            60,
+            16,
+            1062,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 30,
+          "discardedOneAlphaPixels": 1,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/19-critical-impact.png"
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "20-focus.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/20-focus-v1.png",
+      "masterSha256": "e96cd52a03eef8358eae827a171d0c81fbec9d83490fc7a8efb9283e9cb71298",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-20-focus-v1--e96cd52a03ee-pair.png",
+      "pngSha256": "313e2bc7b2be77aba1ab0e2cf0d2a21dbc685a4d9d070ba96dae94523776c766",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/20-focus.webp",
+      "webpSha256": "7fdad611ef7031204a725d9a9de02c3c444854aa1dc10c2f6da30b55c46e4ab5",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          215,
+          9,
+          826,
+          1428
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          291,
+          47,
+          856,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 92,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            92,
+            16,
+            1094,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 23,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/20-focus.png"
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "21-kata.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/21-kata-v1.png",
+      "masterSha256": "7c1ad85a48873c43a263460ed7c0e2b4aae52c646a2a0755ba586c4c6ae3c4bb",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-21-kata-v1--7c1ad85a4887-pair.png",
+      "pngSha256": "996b3af2ac446e3bd2782401e5c77091ff9410752a97d30443be7620e890dc7d",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/21-kata.webp",
+      "webpSha256": "04906ceea46bdebd1ab820ecebeb9814a8bc9306b4a6be61821a5fd5459efbb3",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          219,
+          15,
+          883,
+          1417
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          266,
+          62,
+          881,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 64,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            64,
+            16,
+            1066,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 33,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/21-kata.png"
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "22-use-item.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/22-use-item-v1.png",
+      "masterSha256": "4ec10265ff2b9f605ae8c41537a8d4713c447fc0d0ad7f870f6785727fb1a832",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-22-use-item-v1--4ec10265ff2b-pair.png",
+      "pngSha256": "d3798e5ceeb024cd013185276b92fe3cd9607c07a264780be760211953fdbc51",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/22-use-item.webp",
+      "webpSha256": "2d4cc04c274b51e2d31a8023b4cf7277b24b95fa9eaa99db63bad774d50c998b",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          156,
+          7,
+          892,
+          1434
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          233,
+          38,
+          914,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 89,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            89,
+            16,
+            1091,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 16,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/22-use-item.png"
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "23-signature-attack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/23-signature-attack-v1.png",
+      "masterSha256": "440baf0c23422209dabdbdd447afaa72ab31fbb59b1a52879de40c75137a7c84",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-23-signature-attack-v1--440baf0c2342-pair.png",
+      "pngSha256": "42b365749dfd3517837bda7f97dbb4ac3cbd2589d963c3649a44c1afc09c3c44",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/23-signature-attack.webp",
+      "webpSha256": "abd5936d285751fe201c15cb86a2e0733b353b7b830c509535180319d9ec3158",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          50,
+          86,
+          1019,
+          1402
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          125,
+          142,
+          1022,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 79,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            79,
+            16,
+            1081,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 46,
+          "discardedOneAlphaPixels": 11,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/23-signature-attack.png"
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "24-power-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/24-power-up-v1.png",
+      "masterSha256": "7768b9595e1696e0d792e5fccdb4e636fbdb44d8a0ad3fa5f2bb004496442ee9",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-24-power-up-v1--7768b9595e16-pair.png",
+      "pngSha256": "6b3d1cd4aec49e068c56ba52b43741e5afb888039aa978a28914af755931ff0f",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/24-power-up.webp",
+      "webpSha256": "b54f3f872c34663b5dd7c7586d616103b7bc816d4b0cf392d0657f56d38377f6",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          33,
+          21,
+          1051,
+          1441
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          102,
+          45,
+          1045,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 72,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            72,
+            16,
+            1074,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 10,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/24-power-up.png"
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "25-recover-heal.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/25-recover-heal-v1.png",
+      "masterSha256": "131bd4a8299771b95b10713ecb28c344ff99a9414abaebb35c50131e5c99b962",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-25-recover-heal-v1--131bd4a82997-pair.png",
+      "pngSha256": "3eee416bf7710fa2c57afe37f408d120b5c9c7ad5219e8a73dc16c91ed8a2a0c",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/25-recover-heal.webp",
+      "webpSha256": "f8b87beafeb59e6cee7d9374e456b40effe40ef67d1d79d10c5ddead861bf108",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          65,
+          52,
+          1007,
+          1381
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          138,
+          131,
+          1010,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 78,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            78,
+            16,
+            1080,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 66,
+          "discardedOneAlphaPixels": 5,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/25-recover-heal.png"
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "26-thinking.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/26-thinking-v1.png",
+      "masterSha256": "62994d2f18bbe1f326b6614d8f90440f9c23ffbfffa3301dc8debbdf1f76074b",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-26-thinking-v1--62994d2f18bb-pair.png",
+      "pngSha256": "58db73cfccc0f1d1c35ad9979eb74688e3d316ca2c5c8840361b1882e6ab9b78",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/26-thinking.webp",
+      "webpSha256": "cb6af0be2ebc714ad3f22f9afa6fc9e420033a8ea647f33ce0874d64a28cdd8c",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          163,
+          5,
+          880,
+          1430
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          242,
+          41,
+          905,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 91,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            91,
+            16,
+            1093,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 20,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/26-thinking.png"
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "27-status-affliction.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/27-status-affliction-v1.png",
+      "masterSha256": "b1ffeb1012bbae9d934dd0cadf963c661494face46c6a7f4174f8ae50c78d060",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-27-status-affliction-v1--b1ffeb1012bb-pair.png",
+      "pngSha256": "2f52165dcfde7fdfa8b5d56cefc8440366d8360a90d649fe2aecf23c180f7aef",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/27-status-affliction.webp",
+      "webpSha256": "e8d2a2368d780f99174c667e9ecbc8cdfec6b9be37b61de0b3088d5da88f731a",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          126,
+          31,
+          895,
+          1431
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          218,
+          64,
+          930,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 102,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            102,
+            16,
+            1104,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 20,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/27-status-affliction.png"
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "28-weakened.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/28-weakened-v1.png",
+      "masterSha256": "8b9e33e22adacd344828e0b33d1ec444434239abc5d3c9f8a2ce291b0e10d988",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-28-weakened-v1--8b9e33e22ada-pair.png",
+      "pngSha256": "763337752bc2370d3d63bdc6de64c97cc2bfd95e1691d62651cbb2e494e896e8",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/28-weakened.webp",
+      "webpSha256": "a942d568dcb00be76e8865647059812c78b353ef3564f4b3723b9adab6cd8ef2",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          70,
+          32,
+          1011,
+          1433
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          139,
+          63,
+          1009,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 74,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            74,
+            16,
+            1076,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 18,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/28-weakened.png"
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "29-entrance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/29-entrance-v1.png",
+      "masterSha256": "063f81a1097549cb2f633ae5031e36fd0acee6e5cdc2ecdb319e82dec6af126b",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-29-entrance-v1--063f81a10975-pair.png",
+      "pngSha256": "8ba07a70742937b842b014464aac6374a320adc268912db20a760aadda3123cd",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/29-entrance.webp",
+      "webpSha256": "cf69c6af1e8dae8a3b9d2b5b23ce1c2f36bd58147bcff54a9430836c8d5713d6",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          91,
+          12,
+          923,
+          1407
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          188,
+          69,
+          958,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 104,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            104,
+            16,
+            1106,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 42,
+          "discardedOneAlphaPixels": 1,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/29-entrance.png"
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "30-taunt.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/30-taunt-v1.png",
+      "masterSha256": "833060201bb207fc9c5c19ac0e286e877417cae09e2f90ef4a16d86a7e25519e",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-30-taunt-v1--833060201bb2-pair.png",
+      "pngSha256": "4fe7b7de07faeb7346a29af22da8fc4bc20d56da0193c2abd218448d81a7830f",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/30-taunt.webp",
+      "webpSha256": "f9ec67b75e4cfb5fcaa3f40a8ccdfc2ea847925d5b56413043c0526ec0e49316",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          113,
+          7,
+          922,
+          1420
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          199,
+          51,
+          947,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 94,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            94,
+            16,
+            1096,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 29,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/30-taunt.png"
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "31-victory.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/31-victory-v1.png",
+      "masterSha256": "7298022c0ca7840e856171dd9ffff7a12d9e7cad6b81d762c1992101e28d4430",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-31-victory-v1--7298022c0ca7-pair.png",
+      "pngSha256": "6a603f7fdf9bc839d328eb9c7b62f11d0a34306185d1b0fd6b7eba9b8fe79211",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/31-victory.webp",
+      "webpSha256": "0735a2f4f3d228ad0afd4bc606f187f001e0e2b5f188aac812864b188d5459d6",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          99,
+          10,
+          908,
+          1432
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          200,
+          44,
+          948,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 108,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            108,
+            16,
+            1110,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 19,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/31-victory.png"
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "32-defeat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-8/masters/ronin-reroll/32-defeat-v1.png",
+      "masterSha256": "4a5cd09758e8d4f500c9a5e43ec2d466b147810c813bd39445a52bba9a222cbc",
+      "proof": "redesign/fighter-sprite-packs/wave-8/reviews/proofs/ronin-reroll-32-defeat-v1--4a5cd09758e8-pair.png",
+      "pngSha256": "1bda727469f9fcb490e302fa53b96c6b9de7ba900eabce8e86ccc7cfc351a321",
+      "archiveWebp": "app/assets/fighters/ronin-reroll/sprites/32-defeat.webp",
+      "webpSha256": "9947826d3b0c3e39932b66d4a0bc80500d0ea431b81eef9645fd066ae9b82d66",
+      "placement": {
+        "sourceSize": [
+          1226,
+          1283
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          44,
+          45,
+          1159,
+          1249
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          66,
+          266,
+          1080,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 194,
+          "width": 1115,
+          "height": 1166,
+          "sourceRectangle": [
+            0,
+            0,
+            1226,
+            1283
+          ],
+          "destinationRectangle": [
+            16,
+            194,
+            1131,
+            1360
+          ],
+          "scale": 0.9094616639477977,
+          "scaleX": 0.9094616639477977,
+          "scaleY": 0.9088074824629774,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 10,
+          "registeredShiftY": 31,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-8/png/ronin-reroll/32-defeat.png"
+    }
+  ]
+}

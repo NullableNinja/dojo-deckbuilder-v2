@@ -1,0 +1,37 @@
+{
+  "fighter": "custodian-kwon",
+  "name": "Kata",
+  "key": "kata",
+  "number": 21,
+  "version": 1,
+  "raw": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/21-kata-v1.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Image 1 is the authoritative already-approved ready sprite of Custodian Kwon and the reference for exact identity, facial geometry, dress, existing props and 2D cut-paper style. Make ONE separate standee for this same character in the Dojo Deckbuilder playable fighter pose library. Slot 21, Kata. Make a balanced deliberate martial-arts form in slight three-quarter profile facing SCREEN RIGHT, torso and head almost upright. Put full weight on his rear planted leg, lift the other knee to roughly his waist with the shin tucked diagonally in a compact angular triangle and the full raised slipper visible. Reaching toward the right, one open flattened hand is poised outward at shoulder height with the palm out, while his other hand stays open and clearly separate at his breastbone. Concentrated calm face, no exaggerated action. Make the elongated asymmetrical full silhouette readable with visible negative space between both arms and torso. Place no broom or loose item in this pose. Retain the exact original established adult human proportions and golden-yellow paper skin shade throughout, stern black eyebrows and very thin frown, squared black-rim glasses (both eyes remain visible wherever perspective permits), swept charcoal hair with two silver-gray temple bands, broad teal fold-cut gi, mustard golden tied sash, the same small charcoal pouch on his near hip with a brass ring, dark charcoal pants, and flat teal slippers with dark soles. Preserve relatively flat tactile layers of angular cut paper, thin edge seams and shallow local papercraft shadows, the tidy colors and exact existing right-facing family. Complete full figure on a portrait 5:6 canvas (target export 1147×1372), 6% clear alpha lateral margins or more, the bottommost ground contact near the foot baseline with safe transparent margin. A low or fallen body must stay naturally short at the same figure scale. True alpha transparency in all negative areas. No implied drawn floor, ground shadows, stage, blur, halo, unrelated characters, new emblems, motion indices, text, debris or overlay. Exactly two human arms and two human legs, hands naturally joined to the wrists with correct digit construction. No visible cleaning supplies except his one established wood-handled yellow-straw teal-collared broom where the pose calls for it. Exactly one version of this character.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-1e75c744-e733-4f00-98fd-a2cb08ea5dc1.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1086,
+    1448
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    43,
+    35,
+    1056,
+    1418
+  ],
+  "references": [
+    {
+      "path": "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png",
+      "sha256": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd"
+    }
+  ],
+  "sourceSha256": "be543d8f533858aa799bf3e79c66acef3636e6feaeec06426455251f7f35c390",
+  "rawSha256": "be543d8f533858aa799bf3e79c66acef3636e6feaeec06426455251f7f35c390",
+  "createdAt": "2026-12-08T01:55:31.237216+00:00",
+  "status": "Pending independent visual review"
+}

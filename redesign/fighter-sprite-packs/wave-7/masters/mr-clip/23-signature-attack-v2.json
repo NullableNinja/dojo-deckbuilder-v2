@@ -1,0 +1,56 @@
+{
+  "fighter": "mr-clip",
+  "catalogId": "DDB-CHR-CORE-026",
+  "poseNumber": 23,
+  "poseKey": "signature-attack",
+  "version": 2,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Precisely correct Mr. Clip's two hand anatomies in the first attached original Signature pose. Keep the same open oval silhouette of two joined silver C-shaped cupping hands facing each other, upper hand curving down and lower curving up, both reaching screen-right fully joined to forearms and ivory sleeves. Each genuinely face-on hand must show exactly FIVE anatomical digits. Preserve the wide separate innermost thumb lobe on each hand just as first. On EACH hand clearly articulate FOUR individual rounded fingertips next to one another along the exterior curve (index, middle, ring and a distinctly shorter outer pinky). The existing three broad fingers must be four narrower believable structures, each with a small dark separation around its round bend, so full count on upper and lower hands is clearly four fingers plus thumb. Let grooves continue subtly toward their knuckles and do not join fingertips. Keep the exact two-hand inward C clamp, open gap and no prop. Preserve body and head from first image, same feet, positioning, expression, matte cut-paper facets and warm cream gi. Second attachment establishes exact identity only. Ensure genuine transparent clip holes and all exterior alpha, wide enough right margin to show every tip. No graphics, added objects or shadows. Return just the corrected single transparent sprite.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/mr-clip/23-signature-attack-v1.png",
+      "sha256": "8a9594d386963ade57103e792e5ef9b1bb2280a0a1496b7a08cb430ae2c679e8",
+      "role": "exact prior artwork and primary localized edit target"
+    },
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/mr-clip/01-ready-stance-v1.png",
+      "sha256": "65f906430e1aeb9d14fd869e61d1a8c2829e5956a1614942eb43f2b1cf6b5235",
+      "role": "approved Ready anchor for identity and authentic cut-paper anatomy"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/mr-clip/23-signature-attack-v1.png",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/mr-clip/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/mr-clip/23-signature-attack-v1.png": "8a9594d386963ade57103e792e5ef9b1bb2280a0a1496b7a08cb430ae2c679e8",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/mr-clip/01-ready-stance-v1.png": "65f906430e1aeb9d14fd869e61d1a8c2829e5956a1614942eb43f2b1cf6b5235"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-8eb2c0aa-3ac2-4f23-a253-38c619e4c3be.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/mr-clip/23-signature-attack-v2.png",
+  "rawSha256": "8e8b13167baaefb614a434f435e79b9e5fc08844971aff9b3f54b105f81f8b89",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1083,
+    1452
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    10,
+    11,
+    1046,
+    1421
+  ],
+  "rawEdgeAlphaMaxima": [
+    0,
+    0,
+    1,
+    0
+  ],
+  "savedAt": "2026-12-08T13:14:03.753426+00:00"
+}

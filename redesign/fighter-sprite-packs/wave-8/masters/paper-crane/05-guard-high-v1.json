@@ -1,0 +1,37 @@
+{
+  "fighter": "paper-crane",
+  "name": "Guard High",
+  "key": "guard-high",
+  "number": 5,
+  "version": 1,
+  "raw": "redesign/fighter-sprite-packs/wave-8/masters/paper-crane/05-guard-high-v1.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Image 1 is the independently approved Paper Crane Ready standee. Use it to preserve the exact original warm-ivory origami crane shapes, eyes, headband, wing anatomy, feet, creased paper surfaces and charcoal waist belt. Reorient the articulated paper panels for the exact new stance and keep this one character. New individual pose 05 Guard High. High Guard. Turn the near shoulder up and fold its origami wing into a steep canopy over the forehead, one edge clearly over eye height while leaving top crest and beak legible. Its tip angles across and upper-right, attached plate geometry obvious. Rear wing folds in as a short rib shield below the neck. Both paper feet planted in medium stagger, head tucked a little. No hand, energy or effect. Paper Crane is exactly this original living anthropomorphic origami paper construction, with a warm-ivory sharply faceted pointed crown, one long gently downward-pointing triangular closed ivory beak, the visible black angular printed eye and strict brow, a tall slightly flexed zigzag folded neck, and the original bright red creased martial headband with exactly two short red free ends clearly attached behind the head. The ivory torso is made of overlapping firm origami folds resembling a wrap-front gi, crossed lapels and flared layered paper hips, with a single matte charcoal-black flat karate belt, central knot and two short hanging black ends. Exactly two broad strongly faceted triangular paper wings fixed to their own shoulder folds, each an integrated cardboard fan of three or four large angular panels. These are origami wings that serve as arms, with folded blade edges. Exactly two folded ivory leg shapes and two separate angular split-tip origami crane feet attached at the ankles. No human flesh, hands, fingers, arms under the wings, feather filaments, scales, individual feather texture, second head, separate decorative pieces or new color. Keep the one paper character’s authentic proportions, details, angular articulation and stationary material throughout. Both attached origami wings remain empty, with no held prop or weapon. Full single game sprite on actual transparent RGBA, portrait composition around 1147×1372. Maintain clean whole beak, both wing points, both attached headband tails, all belt ends, both origami feet, and comfortable clear margin on all sides. Crisp matte cardstock planes, real structured folds and tiny layer shadows only where facets overlap. Articulating creases behave like rigid folded paper panels held at a hinge, not rubber or fur. Predominantly faces right in original three-quarter profile. No horizon, ground shadows, scenery, outlines of effects, lettering, airborne paper pieces, horizontal scanline marks, watermarks or added color. No detached object unless the numbered pose explicitly names one held item.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-12bc9923-231d-4c89-ad0f-d86e8090bd61.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1083,
+    1452
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    0,
+    0,
+    1075,
+    1452
+  ],
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-8/masters/paper-crane/01-ready-stance-v1.png",
+      "sha256": "52115cd31e123dc1d7e5ffb556d4112a5fb3ce153c0b956dfab4b88c024d5e30"
+    }
+  ],
+  "sourceSha256": "484e729c22fd3e081f115cf4d106747c93a9b8a6e8d691b6349d2a0f3629a710",
+  "rawSha256": "484e729c22fd3e081f115cf4d106747c93a9b8a6e8d691b6349d2a0f3629a710",
+  "createdAt": "2026-12-08T17:09:01.388730+00:00",
+  "status": "Pending independent visual review"
+}

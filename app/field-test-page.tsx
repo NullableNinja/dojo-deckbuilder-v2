@@ -31,6 +31,7 @@ import { newRunSeed } from "./run-seeds";
 import { IncidentChoices, OfferCard } from "./run-offers";
 import "./field-test.css";
 import { HeroIntro } from "./hero-intro";
+import { useMediaQuery } from "./use-media-query";
 
 type Card = { catalogId: string; name: string; cardType: string; stats?: Record<string, string> };
 const CARDS = (cardsJson as unknown as { cards: Card[] }).cards;
@@ -130,8 +131,9 @@ function BoutTalk({ matchId, left, right }: { matchId: string; left: string; rig
 }
 
 /** A floor's opening page: shown at its first stop. */
-function FloorBriefing({ floorIndex }: { floorIndex: number }) {
+function FloorBriefing({ floorIndex, compact }: { floorIndex: number; compact: boolean }) {
   const floor = FLOORS[floorIndex];
+  if (compact) return <details className="field-briefing-compact"><summary>Floor briefing</summary><p>{floor.intro}</p></details>;
   return <header className="field-briefing">
     <span className="field-briefing-number">Floor {floorIndex + 1} of {FLOORS.length}</span>
     <h2>{floor.name}</h2>
@@ -139,8 +141,35 @@ function FloorBriefing({ floorIndex }: { floorIndex: number }) {
   </header>;
 }
 
+function RunStatusStrip({ run, floor }: { run: FieldRun; floor: number }) {
+  const art = portrait(run.fighterId);
+  return <section className="field-run-status" aria-label="Current run">
+    {art && <img src={art} alt="" {...facingProps(art)} />}
+    <div><h2>{shortName(run.fighterId)}</h2><div className="field-status-hp"><progress aria-label="Fighter HP" value={run.hp} max={run.maxHp} /><b>{run.hp}/{run.maxHp} HP</b></div></div>
+    <span>Floor {floor + 1} of {FLOORS.length}</span>
+  </section>;
+}
+
+function FieldOffers({ run, kind, compact, onSave }: { run: FieldRun; kind: "boon" | "supply" | "vending"; compact: boolean; onSave: (next: FieldRun) => void }) {
+  const [selection, setSelection] = useState<number | null>(null);
+  const offers = offersFor(run);
+  const selected = selection === null ? undefined : offers[selection];
+  const takeSelected = () => { if (selected && canAfford(run, selected)) onSave(takeOffer(run, selected)); };
+  const reroll = () => { setSelection(null); onSave(rerollOffers(run)); };
+  const rerolls = rerollsLeft(run);
+  return <>
+    <h2>{kind === "supply" ? "Take one card for your deck" : kind === "vending" ? "Buy one card with HP" : "Pick one reward"}</h2>
+    <ul className="field-offers">{offers.map((offer, index) => <OfferCard key={`${offer.boon}-${index}`} offer={offer} disabled={!canAfford(run, offer)} selected={compact ? selection === index : undefined} onTake={() => compact ? setSelection(index) : onSave(takeOffer(run, offer))} />)}</ul>
+    <div className="field-actions">
+      <button type="button" className="button ghost field-reroll" onClick={reroll} disabled={rerolls < 1}><span aria-hidden="true">↻</span> {rerolls ? `Reroll all three (${rerolls} left this run)` : "Reroll used this run"}</button>
+      <button type="button" className="button ghost field-skip" onClick={() => onSave(passStop(run))}>Leave it</button>
+    </div>
+    {compact && <button type="button" className="button primary field-reward-accept pf-pinned-cta" onClick={takeSelected} disabled={!selected || !canAfford(run, selected)}>{kind === "vending" ? "Buy card" : "Take reward"} <span aria-hidden="true">→</span></button>}
+  </>;
+}
+
 /** The story of an auto-battled bout and its payroll. */
-function BoutReport({ report, onContinue }: { report: Report; onContinue: () => void }) {
+function BoutReport({ report, fighterId, onContinue }: { report: Report; fighterId: string; onContinue: () => void }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   // The report replaces the bout: bring its heading into view and focus, so the story starts where you are looking.
   useEffect(() => {
@@ -149,15 +178,20 @@ function BoutReport({ report, onContinue }: { report: Report; onContinue: () => 
     headingRef.current?.focus({ preventScroll: true });
   }, []);
   const next = report.outcome === "spare" ? "Change into the Spare Uniform" : report.outcome === "over" || report.outcome === "lost" ? "See the run report" : "Continue";
+  const art = portrait(fighterId);
   return <div className={`field-report ${report.won ? "is-won" : "is-lost"}`}>
-    <span className="field-stamp">{report.won ? "Won" : "Lost"}</span>
-    <h2 ref={headingRef} tabIndex={-1} className="field-report-title">{report.won ? `${shortName(report.opponentId)} is down${report.boss ? ": the floor is cleared" : ""}.` : `${shortName(report.opponentId)} wins this one.`}</h2>
+    <header className="field-report-lead">
+      <div><span className="field-stamp">{report.won ? "Bout won" : "Bout lost"}</span>
+        <h2 ref={headingRef} tabIndex={-1} className="field-report-title">{report.won ? `${shortName(report.opponentId)} is down${report.boss ? ": the floor is cleared" : ""}.` : `${shortName(report.opponentId)} wins this one.`}</h2>
+      </div>
+      {art && <img src={art} alt="" {...facingProps(art)} />}
+    </header>
     <ol className="field-story">{report.story.beats.map((beat, index) => <li key={index} className={`is-${beat.kind}`}>{beat.round !== null && <span className="field-story-round">Round {beat.round}</span>}{beat.text}</li>)}</ol>
     {report.story.quotes.length > 0 && <ul className="field-talk field-talk--after" aria-label="After the bell">{report.story.quotes.map((quote) => <li key={quote.speakerId} className={quote.won ? "is-you" : "is-them"}><img src={portrait(quote.speakerId)} alt="" {...facingProps(portrait(quote.speakerId))} /><p><b>{shortName(quote.speakerId)}</b>{quote.text}</p></li>)}</ul>}
     <p className="field-report-summary">{report.won ? `Won in ${report.rounds} rounds with ${report.hpAfter} HP left.` : report.outcome === "spare" ? `Knocked out in round ${report.rounds}. You packed a Spare Uniform: back in at half HP for another go.` : `Knocked out in round ${report.rounds}.`} The bout is filed in your fighter's Personnel File.</p>
     <PayrollReceipt payroll={report.payroll} startDelay={250} />
     <ForgeFiveReceipt record={report.forge} />
-    <button type="button" className="button primary field-continue" onClick={onContinue}>{next} <span aria-hidden="true">→</span></button>
+    <button type="button" className="button primary field-continue pf-pinned-cta" onClick={onContinue}>{next} <span aria-hidden="true">→</span></button>
   </div>;
 }
 
@@ -186,6 +220,8 @@ function RunReport({ run, best, commendation, onNew }: { run: FieldRun; best: Fi
 }
 
 export function FieldTestPage() {
+  const compact = useMediaQuery("(max-width: 860px)");
+  const title = useRef<HTMLHeadingElement>(null);
   const [saved, setSaved] = useState(readFieldTest);
   const [report, setReport] = useState<Report | null>(null);
   const [reel, setReel] = useState<Reel | null>(null);
@@ -211,7 +247,14 @@ export function FieldTestPage() {
     save({ ...run, commended: true });
   }, [run?.id, run?.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const start = (fighterId: string) => { setCommendation(null); save(newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive())); };
+  const start = (fighterId: string) => {
+    setCommendation(null);
+    save(newRun(fighterId, newRunSeed(), undefined, references(saved.best).bonusHp, currentForgeFive()));
+    if (compact) requestAnimationFrame(() => {
+      title.current?.scrollIntoView({ block: "start", behavior: "instant" });
+      title.current?.focus({ preventScroll: true });
+    });
+  };
   const fightYourself = () => {
     if (!run) return;
     const setup = boutSetup(run);
@@ -242,11 +285,11 @@ export function FieldTestPage() {
     }, 60);
   };
 
-  return <main className="page-shell shell field-page" aria-labelledby="field-title">
+  return <main className={`page-shell shell field-page${run?.status === "active" ? " field-page--run" : ""}`} aria-labelledby="field-title">
     <header className="page-hero">
       <div>
         <span className="eyebrow">Department of Competitive Safety · probation exercise</span>
-        <h1 id="field-title">The Corporate Ladder</h1>
+        <h1 ref={title} id="field-title" tabIndex={-1}>The Corporate Ladder</h1>
         <HeroIntro>Climb seven floors of office trouble, one stop at a time: fight or auto-battle each bout, pick finds between them, and beat each floor's boss. Your HP and deck carry; one Spare Uniform buys a second chance. Every run pays a commendation.</HeroIntro>
       </div>
       <dl className="page-hero-tally"><div><dt>Furthest floor</dt><dd>{saved.best.floors}/{FLOORS.length}</dd></div><div><dt>Most bouts won</dt><dd>{saved.best.wins}</dd></div><div><dt>Runs passed</dt><dd>{saved.best.runsWon}</dd></div></dl>
@@ -256,14 +299,15 @@ export function FieldTestPage() {
     {!run && <FighterPick best={saved.best} onPick={start} />}
 
     {run && <div className="field-board">
+      {compact && stop && run.status === "active" && <RunStatusStrip run={run} floor={stop.floor} />}
       <LadderMap run={run} portrait={portrait} />
       <Kit run={run} />
       <section className="field-stage paper-stack" aria-live="polite">
         {reel && <><p className="field-flavor">The bout is under way…</p><BoutReelDialog beats={reel.beats} start={reel.start} place={reel.place} cardName={cardName} fighters={[reelFighter(reel, 0), reelFighter(reel, 1)]} onClose={() => setReel(null)} /></>}
-        {report && !reel && <BoutReport report={report} onContinue={() => setReport(null)} />}
+        {report && !reel && <BoutReport report={report} fighterId={run.fighterId} onContinue={() => setReport(null)} />}
         {!report && run.status !== "active" && <RunReport run={run} best={saved.best} commendation={commendation} onNew={() => { setCommendation(null); save(null); }} />}
         {!report && run.status === "active" && stop && <>
-          {stop.index === 0 ? <FloorBriefing floorIndex={stop.floor} /> : <span className="eyebrow">{FLOORS[stop.floor].name} · Floor {stop.floor + 1} of {FLOORS.length}</span>}
+          {stop.index === 0 ? <FloorBriefing floorIndex={stop.floor} compact={compact} /> : !compact && <span className="eyebrow">{FLOORS[stop.floor].name} · Floor {stop.floor + 1} of {FLOORS.length}</span>}
           <span className="field-stop-label">Stop {run.stop + 1} of {STOPS.length} · {STOP_LABEL[stop.kind]}</span>
           {run.notice?.at === run.stop && <p className="field-notice" role="status"><b>{run.notice.title}.</b> {run.notice.text}</p>}
           {stop.kind !== "event" && <p className="field-flavor">{flavorFor(run)}</p>}
@@ -276,9 +320,11 @@ export function FieldTestPage() {
               <h2>{opponent?.name}{stop.kind === "boss" ? ", floor boss" : stop.kind === "elite" ? ", elite" : ""}</h2>
               <p>{hp} HP · {setup.difficulty} difficulty{stop.kind === "elite" ? ` · drops a Locker Key: ${cardName(eliteReward(run))}` : ""}</p>
               <BoutTalk matchId={setup.event.id} left={run.fighterId} right={setup.opponentId} />
-              <div className="field-actions">
+              <div className="field-bout-controls pf-pinned-cta">
                 <button type="button" className="button primary" onClick={auto} disabled={battling}>{battling ? "Battling…" : "Auto-battle"}</button>
                 <button type="button" className="button ghost" onClick={fightYourself} disabled={battling}>Fight it yourself</button>
+              </div>
+              <div className="field-actions">
                 <label className="field-watch"><input type="checkbox" checked={watch} onChange={(event) => { setWatch(event.target.checked); writeWatch(event.target.checked); }} /> Watch auto-battles play out</label>
                 <small className="field-pay-note">Fighting it yourself pays full Merit and stamps the cards you play. An auto-battle pays {Math.round(AUTO_SHARE * 100)}% of the Merit, with no bonuses or tickets, up to {AUTO_CAP} Merit a day. Both count as a match for {shortName(run.fighterId)}.</small>
                 {autoError && <p className="field-auto-error" role="alert">That auto-battle could not finish. Nothing was filed: try again, or fight it yourself.</p>}
@@ -294,18 +340,11 @@ export function FieldTestPage() {
               <IncidentChoices choices={incident.choices} onChoose={(index) => save(chooseIncident(run, index))} />
             </div>;
           })()}
-          {(stop.kind === "boon" || stop.kind === "supply" || stop.kind === "vending") && <>
-            <h2>{stop.kind === "supply" ? "Take one card for your deck" : stop.kind === "vending" ? "Buy one card with HP" : "Pick one"}</h2>
-            <ul className="field-offers">{offersFor(run).map((offer, index) => <OfferCard key={`${offer.boon}-${index}`} offer={offer} disabled={!canAfford(run, offer)} onTake={() => save(takeOffer(run, offer))} />)}</ul>
-            <div className="field-actions">
-              <button type="button" className="button ghost field-reroll" onClick={() => save(rerollOffers(run))} disabled={rerollsLeft(run) < 1}><span aria-hidden="true">↻</span> {rerollsLeft(run) ? `Reroll all three (${rerollsLeft(run)} left this run)` : "Reroll used this run"}</button>
-              <button type="button" className="button ghost field-skip" onClick={() => save(passStop(run))}>Leave it</button>
-            </div>
-          </>}
+          {(stop.kind === "boon" || stop.kind === "supply" || stop.kind === "vending") && <FieldOffers key={`${run.id}:${run.stop}`} run={run} kind={stop.kind} compact={compact} onSave={save} />}
           {stop.kind === "infirmary" && <div className="field-rest">
             <h2>Rest for a moment</h2>
             <p>Recover up to {INFIRMARY_HEAL} HP before the next bout.</p>
-            <button type="button" className="button primary" onClick={() => save(passStop(run))}>Rest and move on</button>
+            <button type="button" className="button primary pf-pinned-cta" onClick={() => save(passStop(run))}>Rest and move on</button>
           </div>}
         </>}
       </section>

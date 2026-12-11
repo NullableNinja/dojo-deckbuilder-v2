@@ -10,11 +10,11 @@
 .field-pick small { color: var(--pf-muted); font-size: 11px; }
 
 .field-board { display: grid; grid-template-columns: 280px minmax(0, 1fr); grid-template-areas: "track track" "kit stage" "kit abandon"; gap: 18px 24px; }
-
+.field-bout-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 
 .field-stage { grid-area: stage; min-height: 360px; padding: 22px 24px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); }
 .field-stage h2 { margin: 6px 0 8px; font-family: var(--pf-display); font-size: 26px; line-height: 1.1; }
-.field-actions .button, .field-report .button, .field-rest .button, .field-end .button, .field-skip, .field-abandon { min-height: 44px; }
+.field-actions .button, .field-bout-controls .button, .field-report .button, .field-rest .button, .field-end .button, .field-skip, .field-abandon { min-height: 44px; }
 .field-report, .field-end { position: relative; margin-top: 14px; padding: 16px 18px; background: var(--pf-surface); border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); }
 .field-report ul { margin: 8px 0 14px; padding-left: 18px; line-height: 1.5; }
 .field-stamp { display: inline-block; padding: 4px 12px; border: 3px solid currentColor; border-radius: 4px; font-family: var(--pf-display); font-size: 22px; letter-spacing: .08em; text-transform: uppercase; transform: rotate(-4deg); animation: field-stamp .35s cubic-bezier(.2, 1.6, .4, 1) both; }
@@ -23,7 +23,7 @@
 @keyframes field-stamp { from { transform: scale(1.8) rotate(-12deg); opacity: 0; } to { transform: rotate(-4deg); opacity: 1; } }
 
 .field-abandon { grid-area: abandon; justify-self: start; }
-.field-page :is(button, .button):focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
+.field-page :is(button, summary):focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
 
 .field-verdict { margin-top: 12px; padding: 12px 14px; border-left: 4px solid var(--pf-action); background: var(--pf-surface); }
 .field-verdict p { margin: 4px 0 10px; }
@@ -45,6 +45,7 @@
 
 
 .field-report h2 { margin: 10px 0 8px; }
+.field-report-lead img { display: none; }
 .field-story { display: grid; gap: 6px; margin: 10px 0 12px; padding: 0; list-style: none; counter-reset: beat; }
 .field-story li { position: relative; padding: 6px 10px 6px 14px; border-left: 3px solid var(--pf-line-strong); line-height: 1.45; }
 .field-story li.is-hit { border-left-color: var(--pf-action); }
@@ -80,3 +81,67 @@
 
 
 .field-stop-label { display: block; margin-top: 6px; color: var(--pf-muted); font: 800 11px/1.3 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
+
+@media (max-width: 860px) {
+  .field-page { padding-bottom: 50px; }
+  .field-page--run > .page-hero { min-height: 0; padding: 10px 14px; margin-bottom: 12px; }
+  .field-page--run > .page-hero h1 { margin: 0; font-size: clamp(24px, 6vw, 34px); scroll-margin-top: calc(var(--pf-mobile-header-space, 63px) + 8px); }
+  .field-page--run > .page-hero :is(.eyebrow, .page-hero-intro, .page-hero-more, .page-hero-tally) { display: none; }
+  .field-page--run .field-board { grid-template-areas: "status" "track" "stage" "kit" "abandon"; gap: 12px; }
+  .field-pick ul { grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr)); gap: 8px; }
+  .field-pick img { height: 96px; object-position: bottom; }
+  .field-run-status {
+    grid-area: status;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 5px 8px 5px 4px;
+    border: 1px solid var(--pf-line-strong);
+    border-radius: var(--pf-radius);
+    background: var(--pf-surface-raised);
+  }
+  .field-run-status > img { width: 100%; height: 50px; object-fit: contain; object-position: bottom; filter: var(--pf-cutout); }
+  .field-run-status h2 { margin: 0 0 3px; overflow-wrap: anywhere; font: 400 clamp(15px, 4.4vw, 22px)/1.1 var(--pf-display); text-transform: uppercase; }
+  .field-status-hp { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .field-status-hp progress { width: 100%; min-width: 0; max-width: 130px; height: 10px; accent-color: var(--pf-health-high); }
+  .field-status-hp b { flex: none; color: var(--pf-ink-soft); font: 800 12px/1.2 var(--pf-label); }
+  .field-run-status > span { padding: 6px 7px; border-radius: var(--pf-radius-small); color: var(--pf-manila-ink); background: var(--pf-brass-on-ink); font: 800 13px/1.1 var(--pf-label); text-align: center; text-transform: uppercase; }
+  .field-stage { min-height: 0; padding: 12px; }
+  .field-briefing-compact { padding: 0 8px; background: var(--pf-surface); }
+  .field-briefing-compact summary { min-height: 44px; padding: 11px 0; font: 800 16px/1.4 var(--pf-label); cursor: pointer; }
+  .field-briefing-compact p { margin: 0; padding-bottom: 8px; }
+  .field-bout-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-self: start;
+    width: 100%;
+    gap: 7px;
+    padding: 7px;
+    border: 1px solid var(--pf-line-strong);
+    border-radius: var(--pf-radius);
+    background: var(--pf-surface-raised);
+    box-shadow: var(--pf-shadow-paper);
+  }
+  .field-bout-controls button { padding-inline: 5px; }
+  .field-page .pf-pinned-cta { position: sticky; bottom: calc(var(--pf-thumb-bar-space, 66px) + 12px); z-index: 5; }
+  .field-report { margin: 0; padding: 12px; }
+  .field-report-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(54px, 30%);
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 8px;
+    border: 1px solid var(--pf-line-strong);
+    border-radius: var(--pf-radius-small);
+    background: var(--pf-surface-raised);
+  }
+  .field-report-lead h2 { font-size: clamp(20px, 5vw, 28px); }
+  .field-report-lead img { display: block; width: 100%; height: 100px; object-fit: contain; filter: var(--pf-cutout); }
+  .field-page .field-offer[aria-pressed="true"] { border-color: var(--pf-action); outline: 2px solid var(--pf-action); background: var(--pf-surface-raised); }
+  .field-page .field-offer > span:not(.field-offer-mark) { display: block; overflow: visible; }
+  .field-reward-accept, .field-continue, .field-rest .button { width: 100%; min-height: 48px; margin-top: 10px; box-shadow: var(--pf-shadow-paper); }
+  .field-reward-accept:disabled { opacity: .55; cursor: not-allowed; }
+}

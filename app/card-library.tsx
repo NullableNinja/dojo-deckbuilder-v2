@@ -21,6 +21,7 @@ import { SectionHeader } from "./section-header";
 import { PageTabs, usePageTab } from "./page-tabs";
 import { LIBRARY_TAB_KEY, LIBRARY_TABS, onLibraryTabRequest } from "./library-tabs";
 import { useCareer } from "./use-career";
+import { useMediaQuery } from "./use-media-query";
 import "./foil.css";
 import { FoilOrder } from "./foil-order";
 import "./card-library.css";
@@ -315,6 +316,16 @@ function PrintingSwitch({ edition }: { edition: Edition }) {
   </nav>;
 }
 
+function LibraryHeading({ edition, artwork }: { edition: Edition; artwork: string }) {
+  const compact = useMediaQuery("(max-width: 860px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape)");
+  if (compact) return <header className="library-heading">
+    <h1>Card Library</h1>
+    <button type="button" className="button ghost" onClick={() => navigate({ page: "collection" })}>Collection <span aria-hidden="true">→</span></button>
+  </header>;
+  if (edition === "second-printing") return <SectionHeader eyebrow="Card Library · Second Printing" title="The Second Printing. Same dojo, new paperwork." intro={`Every redesigned card as a digital card, collected in its own booster series with the same Booster Tickets. ${EDITION_POLICY.secondPrintingPlayable ? "Quick Duel deals every card that runs on the engine." : "Matches deal the First Printing until the rewritten cards are cleared for play."}`} art={artwork} />;
+  return <SectionHeader eyebrow="Card Library · First Printing" title={`${cardData.total} cards. One awkward curriculum.`} intro="Search the complete Core catalog by ID, deck, type, rules text, or Focus Cost. The 500-card main pool excludes Starter, Character, and Boss-module cards." art={artwork} />;
+}
+
 export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, edition = EDITION_POLICY.libraryEdition }: { cardId?: string; headerArt: string; edition?: Edition } & CardArt) {
   const art = useMemo<CardArt>(() => ({ imageUrlFor, hasArt }), [imageUrlFor, hasArt]);
   const [query, setQuery] = useState(""); const [type, setType] = useState(ALL); const [deck, setDeck] = useState(ALL);
@@ -479,14 +490,14 @@ export function CardLibrary({ cardId = "", headerArt, imageUrlFor, hasArt, editi
 
   const [libraryTab, setLibraryTab] = usePageTab(LIBRARY_TABS, LIBRARY_TAB_KEY);
   useEffect(() => onLibraryTabRequest(setLibraryTab), []); // eslint-disable-line react-hooks/exhaustive-deps
-  if (edition === "second-printing") return <main className="page-shell shell card-library-page is-second-printing"><SectionHeader eyebrow="Card Library · Second Printing" title="The Second Printing. Same dojo, new paperwork." intro={`Every redesigned card as a digital card, collected in its own booster series with the same Booster Tickets. ${EDITION_POLICY.secondPrintingPlayable ? "Quick Duel deals every card that runs on the engine." : "Matches deal the First Printing until the rewritten cards are cleared for play."}`} art={headerArt} />
+  if (edition === "second-printing") return <main className="page-shell shell card-library-page is-second-printing"><LibraryHeading edition={edition} artwork={headerArt} />
     <PrintingSwitch edition={edition} />
     {pendingKits > 0 && <p className="library-printing-note" role="status">A Starter Kit is waiting for you on the First Printing tab. <button type="button" className="text-link" onClick={() => navigate({ page: "cards", edition: "first-printing" })}>Choose it →</button></p>}
     <PageTabs id="library" label="Card Library" tabs={LIBRARY_TABS} value={libraryTab} onChange={setLibraryTab}>
       <Suspense fallback={<p className="sp-loading" aria-live="polite">Loading the Second Printing…</p>}><SecondPrintingPage embedded cardId={cardId || undefined} tab={libraryTab} binder={{ savedIds, toggle }} /></Suspense>
     </PageTabs>
   </main>;
-  return <main className="page-shell shell card-library-page"><SectionHeader eyebrow="Card Library · First Printing" title={`${cardData.total} cards. One awkward curriculum.`} intro="Search the complete Core catalog by ID, deck, type, rules text, or Focus Cost. The 500-card main pool excludes Starter, Character, and Boss-module cards." art={headerArt} />
+  return <main className="page-shell shell card-library-page"><LibraryHeading edition={edition} artwork={headerArt} />
     <PrintingSwitch edition={edition} />
     <PageTabs id="library" label="Card Library" tabs={LIBRARY_TABS.map((entry) => entry.id === "packs" && pendingKits > 0 ? { ...entry, hint: "a Starter Kit is waiting" } : entry)} value={libraryTab} onChange={setLibraryTab}>
     {libraryTab === "packs" && <><div className="library-desk">

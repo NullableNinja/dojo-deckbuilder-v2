@@ -1,0 +1,462 @@
+{
+  "fighter": "custodian-kwon",
+  "catalogId": "DDB-CHR-CORE-008",
+  "poseSetVersion": 32,
+  "reviewer": "independent sprite reviewer",
+  "createdAt": "2026-12-08T01:50:25.016573+00:00",
+  "method": "Exact versioned PNGs are composited on ivory and navy and inspected at native and preview size. Review checks pose readability, identity and anatomy, true alpha, full physical margins and consistency with the original Ready Stance. Runtime registration is checked independently from the source pass.",
+  "retainedBaseline": {
+    "commit": "973d324fc63869e20d51e6266b00009c72de9f20",
+    "canvas": {
+      "width": 1148,
+      "height": 1371
+    },
+    "readyVisibleAlphaBottomAt24": 1341,
+    "poses": [
+      {
+        "number": 1,
+        "key": "ready-stance",
+        "file": "app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png",
+        "rawSha256": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd",
+        "visibleAlphaBoundsAt24": [
+          88,
+          56,
+          1062,
+          1341
+        ]
+      },
+      {
+        "number": 2,
+        "key": "strike-high",
+        "file": "app/assets/fighters/custodian-kwon/sprites/02-strike-high.png",
+        "rawSha256": "d50e26872402291f6130ed7002e98541dd3535a328cad876b4f1c74f376987f4",
+        "visibleAlphaBoundsAt24": [
+          6,
+          134,
+          1141,
+          1295
+        ]
+      },
+      {
+        "number": 3,
+        "key": "strike-mid",
+        "file": "app/assets/fighters/custodian-kwon/sprites/03-strike-mid.png",
+        "rawSha256": "eaadb1da76cf13d8faefec4c969c7799d018d8611d7cc8fb771f338c029c8e83",
+        "visibleAlphaBoundsAt24": [
+          12,
+          54,
+          1094,
+          1341
+        ]
+      },
+      {
+        "number": 4,
+        "key": "strike-low",
+        "file": "app/assets/fighters/custodian-kwon/sprites/04-strike-low.png",
+        "rawSha256": "996a332c8eaee0db8d6e55de87e39ca6851b168cef431c5d8598057e89e1c80f",
+        "visibleAlphaBoundsAt24": [
+          24,
+          208,
+          1133,
+          1222
+        ]
+      },
+      {
+        "number": 5,
+        "key": "guard-high",
+        "file": "app/assets/fighters/custodian-kwon/sprites/05-guard-high.png",
+        "rawSha256": "0ac0dd8ab26b094d651f6883d8cea9ab26ae53034fbfdaebc190a2d43a47c4a1",
+        "visibleAlphaBoundsAt24": [
+          65,
+          11,
+          1102,
+          1336
+        ]
+      },
+      {
+        "number": 6,
+        "key": "guard-mid",
+        "file": "app/assets/fighters/custodian-kwon/sprites/06-guard-mid.png",
+        "rawSha256": "15bcd8b2524a9007c11931e5c9a313d7e49a58fdeac779d0f69c49412860e708",
+        "visibleAlphaBoundsAt24": [
+          59,
+          55,
+          1135,
+          1339
+        ]
+      },
+      {
+        "number": 7,
+        "key": "guard-low",
+        "file": "app/assets/fighters/custodian-kwon/sprites/07-guard-low.png",
+        "rawSha256": "b1b9375901fe80d0b5d3ea96ebec1a3cf280b7af23a366b13deafb6ec74e7589",
+        "visibleAlphaBoundsAt24": [
+          29,
+          264,
+          1123,
+          1266
+        ]
+      },
+      {
+        "number": 8,
+        "key": "block-impact",
+        "file": "app/assets/fighters/custodian-kwon/sprites/08-block-impact.png",
+        "rawSha256": "362db0df8f8580813c597766b5505c25766c5a6c625c9ced16d462130fe64718",
+        "visibleAlphaBoundsAt24": [
+          55,
+          109,
+          1039,
+          1322
+        ]
+      },
+      {
+        "number": 9,
+        "key": "hit-reel",
+        "file": "app/assets/fighters/custodian-kwon/sprites/09-hit-reel.png",
+        "rawSha256": "5fdc95e1bf8246c43f3ed582697b816fc485bde986b60ba495b562a8c81396ef",
+        "visibleAlphaBoundsAt24": [
+          68,
+          76,
+          1049,
+          1334
+        ]
+      }
+    ]
+  },
+  "preexistingIssues": [
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "app/assets/fighters/custodian-kwon/sprites/08-block-impact.png",
+      "rawSha256": "362db0df8f8580813c597766b5505c25766c5a6c625c9ced16d462130fe64718",
+      "disposition": "retained existing art",
+      "finding": "The original block-impact sprite has two hands gripping the broom and a separate raised hand holding two gray slips. It remains byte-for-byte preserved and was not used as a pose or anatomy reference for this pass."
+    }
+  ],
+  "results": [
+    {
+      "number": 10,
+      "key": "dodge",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/10-dodge-v1.png",
+      "rawSha256": "a473c4464d3fabec134357397f7ed519662c077ac68dbdeb6e26e5f94022e891",
+      "status": "hold",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/10-dodge-v1--a473c4464d3f-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/10-dodge-v1--a473c4464d3f-preview.webp",
+      "findings": [
+        "Native open guard shows a thumb plus only three extended fingertips across an unobstructed back-of-hand silhouette. Add the small fourth finger along the outside edge or use a clearly readable closed guard.",
+        "The crouched right-facing dodge, continuous diagonal broom and complete paper cutout otherwise read on both themes."
+      ]
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/11-attack-windup-v1.png",
+      "rawSha256": "7c5bff672707eb8ceb26d1cadecf9b84444bb8888ea2f223f448d0d586c09748",
+      "status": "hold",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/11-attack-windup-v1--7c5bff672707-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/11-attack-windup-v1--7c5bff672707-preview.webp",
+      "findings": [
+        "A second incompatible shaft exits behind the raised elbow. The shaft through the two fingers runs from upper left to lower right, while the bristles attach to a separate segment angling lower left. Make one uninterrupted broom from one capped end through both grips to one continuous ferrule and straw head.",
+        "The coiled head and feet, hand placement, flat-paper style and transparency are otherwise readable."
+      ]
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "version": 2,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/11-attack-windup-v2.png",
+      "rawSha256": "c73900cb6704025e2f2ddfbcbba505fbcfe2dae2c39b57f60826cd2b6b909cff",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/11-attack-windup-v2--c73900cb6704-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/11-attack-windup-v2--c73900cb6704-preview.webp",
+      "findings": [
+        "One straight uninterrupted shaft now runs from the capped upper-left end through both hands to the teal ferrule and straw head. The former duplicate lower-left branch is absent. The coiled ready posture, two hands, glasses and full silhouette read on both themes."
+      ]
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/12-attack-recovery-v1.png",
+      "rawSha256": "68e30a1e680ea3fd56b4b697d87952238d2d16e15c65ce1d04773f644bd4ca79",
+      "status": "hold",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/12-attack-recovery-v1--68e30a1e680e-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/12-attack-recovery-v1--68e30a1e680e-preview.webp",
+      "findings": [
+        "The advancing open recovery hand shows a separated thumb and exactly three extended fingertips in a broad unobstructed palm view. Add a convincing fourth finger or close the guard hand while retaining the post-strike relaxation.",
+        "The lowered and trailing continuous broom, connected arms, right-facing identity and complete cutout otherwise read on both themes."
+      ]
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/13-advance-lunge-v1.png",
+      "rawSha256": "468a070e338d9a6bdc442c17de40406163fa6157d777e0027df63dc3c0e16ed1",
+      "status": "hold",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/13-advance-lunge-v1--468a070e338d-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/13-advance-lunge-v1--468a070e338d-preview.webp",
+      "findings": [
+        "The outstretched raised palm shows a thumb and only three upright fingertips. Its broad near-facing outside edge has no plausible occlusion for a fourth. Add one visibly smaller little finger while retaining one open forward palm.",
+        "The planted front boot, long rear-leg extension, continuous broom and silhouette are clean."
+      ]
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/14-retreat-v1.png",
+      "rawSha256": "79da5513857ae36bb6b07853c0b68ff903e8788c0b61fd0ffcef9360ebab45f6",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/14-retreat-v1--79da5513857a-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/14-retreat-v1--79da5513857a-preview.webp",
+      "findings": [
+        "Kwon gathers the front foot onto a raised retreat step while the rear foot bears the pose. The raised knuckled hand and the single continuous broom grip are anatomically readable.",
+        "The original glasses, charcoal-and-gray hair, two tethered belt ends, charcoal pouch and teal shoes read on ivory and navy, with clear transparent margins and no visible floor or haze."
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/15-counterattack-v1.png",
+      "rawSha256": "2a358dbbc0f578f260f94582d4b66da24fd56df84d2b940b3643319072b615fa",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/15-counterattack-v1--2a358dbbc0f5-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/15-counterattack-v1--2a358dbbc0f5-preview.webp",
+      "findings": [
+        "The forward counter-palm has four separate finger tips and a thumb. The other connected arm controls one uninterrupted horizontal broom while the planted forward stance opens rightward.",
+        "The layered-paper identity, glasses, body, boots and broom all remain complete with true alpha on ivory and navy."
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/16-knockdown-v1.png",
+      "rawSha256": "8dc81aba53edec3b8fca0c6b4cd2af82e0863184ab5320a7bf6aa2b1a2d6b71b",
+      "status": "hold",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/16-knockdown-v1--8dc81aba53ed-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/16-knockdown-v1--8dc81aba53ed-preview.webp",
+      "findings": [
+        "The bracing hand on the ground shows four fingers and thumb. The unobstructed hand spread against the chest has three long fingers and a separate lower thumb. Add a smaller fourth longer finger or use a visibly closed chest guard.",
+        "The low knockdown, both flexed legs and one continuous support arm otherwise read on both themes."
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "version": 2,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/16-knockdown-v2.png",
+      "rawSha256": "401c5a44528da48b1340f04839e601829aab733192691b2795202079658f1b5d",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/16-knockdown-v2--401c5a44528d-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/16-knockdown-v2--401c5a44528d-preview.webp",
+      "findings": [
+        "The chest hand now reads as a naturally curled closed guard with connected fingers and wrist. The separate ground-bracing palm retains four exposed fingers and an opposed thumb. Both legs and soles remain intact in the same low knockdown posture, with clean negative space on both themes."
+      ]
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/17-get-up-v1.png",
+      "rawSha256": "5aa67547b8b0576aa840a5436ad3f29e573a83a2aa1dad8ea748294312e63f3f",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/17-get-up-v1--5aa67547b8b0-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/17-get-up-v1--5aa67547b8b0-preview.webp",
+      "findings": [
+        "The grounded free hand shows an opposing thumb and four fingers. The opposite closed hand is naturally attached at the chest. One knee and one foot take weight and the right-facing head rises into the get-up.",
+        "The fighter’s identity, sole contours and clear alpha pass at native and preview size."
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/18-critical-strike-v1.png",
+      "rawSha256": "33f3ff37b035daafa40f6767e7634ef5fd0ca7903fe4a89ff53c39c38b6a5d33",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/18-critical-strike-v1--33f3ff37b035-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/18-critical-strike-v1--33f3ff37b035-preview.webp",
+      "findings": [
+        "The upward punching fist is attached to a cleanly extended right-facing arm, with the opposite fist and two legs well connected. The broad lunge, braced stance and empty hands distinguish the critical shape.",
+        "Both themes show intact margins, no exterior spill, and the original costume, glasses, hair and pouch."
+      ]
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/19-critical-impact-v1.png",
+      "rawSha256": "bfe467ee07ecdef03f46f6ae14545e50001de55c479d6f224dbd5f3365204d43",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/19-critical-impact-v1--bfe467ee07ec-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/19-critical-impact-v1--bfe467ee07ec-preview.webp",
+      "findings": [
+        "A strained face, raised knee and torso recoil make the critical impact clear. Both splayed hands have four individual fingers and thumbs, and both legs and soles are intact.",
+        "The isolated layered-paper silhouette and negative spaces around limbs read on ivory and navy."
+      ]
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/24-power-up-v1.png",
+      "rawSha256": "39437c6725ad55d4a86de85c093bda7b6b154fced2a9bdb46b24ad97e2c5e345",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/24-power-up-v1--39437c6725ad-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/24-power-up-v1--39437c6725ad-preview.webp",
+      "findings": [
+        "A braced expression, wide planted stance and closed fist near the chest distinguish this power-up. The other arm controls one upright broom. Hair, glasses, pouch and boots remain clear, with intact margins and native alpha on both themes."
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/25-recover-heal-v1.png",
+      "rawSha256": "8f5b0b5ce9980aab469563c3f507659563cb703278b6e32803817ac7945ca4f9",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/25-recover-heal-v1--8f5b0b5ce998-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/25-recover-heal-v1--8f5b0b5ce998-preview.webp",
+      "findings": [
+        "Eyes closed and one knee grounded, Kwon holds the broom upright and places his anatomically coherent open hand flat to his chest. One broom, both shoes and the paper character silhouette remain individually legible on ivory and navy."
+      ]
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "version": 2,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/26-thinking-v2.png",
+      "rawSha256": "70c173585f44f8db67d6bd520d0b7368807397472722c81bf4ef5341c3492f5e",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/26-thinking-v2--70c173585f44-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/26-thinking-v2--70c173585f44-preview.webp",
+      "findings": [
+        "Kwon holds a continuous vertical broom and brings one thoughtful index finger to the chin, with curled fingers and thumb reading naturally. Source version 2 has crisp negative space and clear hair and clothing contours on ivory and navy."
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/27-status-affliction-v1.png",
+      "rawSha256": "05fee5b1068627789d0e1501cddc583c9655cbc35bf7f0c30304ff1ab001ea86",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/27-status-affliction-v1--05fee5b10686-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/27-status-affliction-v1--05fee5b10686-preview.webp",
+      "findings": [
+        "The face and shoulders flinch away from the open splayed hand, which shows four distinct fingers plus thumb. The second arm holds one tilted broom with a continuous straight handle. Both themes retain full margins and readable paper edges."
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/28-weakened-v1.png",
+      "rawSha256": "53855a23dc17ba681f76ee0b6f2722a97735d75be5ebaf0a98fff01b8453b891",
+      "status": "hold",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/28-weakened-v1--53855a23dc17-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/28-weakened-v1--53855a23dc17-preview.webp",
+      "findings": [
+        "The near hand rests on the knee with three exposed long fingers and one separate thumb. Its entire open silhouette is visible. Add a smaller visibly separate fourth finger along the outside of that hand while preserving the exhausted posture, identity and intact supporting broom."
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "version": 2,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/28-weakened-v2.png",
+      "rawSha256": "da2b2df2ed3a9d08a137f9adb4973b7f29de076c902c4e11a7c94c76915a9497",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/28-weakened-v2--da2b2df2ed3a-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/28-weakened-v2--da2b2df2ed3a-preview.webp",
+      "findings": [
+        "The hand against the knee now has four independent fingertips and one opposed thumb. Kwon retains the exhausted expression, two continuous arms and legs, and one intact broom supporting the hunched pose."
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/29-entrance-v1.png",
+      "rawSha256": "23f03f09a4f849a4c7e359d9a9af758b2e738402c87002917c3660bce27ff5f8",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/29-entrance-v1--23f03f09a4f8-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/29-entrance-v1--23f03f09a4f8-preview.webp",
+      "findings": [
+        "The forward stride and side-on expression read as an entrance. The broom crosses the shoulder with one connected grip and a single shaft under the other sleeve. The free hand, both boots, and complete paper silhouette read in both themes."
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/30-taunt-v1.png",
+      "rawSha256": "bf84f93e05d0bb6935a3275eb9997d6de470c70f12389caa45a61b0f0fa75cca",
+      "status": "hold",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/30-taunt-v1--bf84f93e05d0-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/30-taunt-v1--bf84f93e05d0-preview.webp",
+      "findings": [
+        "The upturned free hand displays a thumb plus three clearly exposed curled fingertips. Add one smaller fourth curl to the little-finger side while keeping the teasing smile, intact upright broom and casual raised foot."
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "version": 2,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/30-taunt-v2.png",
+      "rawSha256": "e1555a6d32f98b637bba52c81e2323cb054737735c73a44fa79594412f1d3829",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/30-taunt-v2--e1555a6d32f9-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/30-taunt-v2--e1555a6d32f9-preview.webp",
+      "findings": [
+        "An outside finger curl is now distinct next to the three original curls, giving four fingertips and a proper opposed thumb on the upturned hand. The smirk, raised toe, intact right-facing character and straight upright broom read on both themes."
+      ]
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/31-victory-v1.png",
+      "rawSha256": "22dbbb31a0e0e24408f253c8a68875e0679e0c62820aaf2a055d85eead81236c",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/31-victory-v1--22dbbb31a0e0-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/31-victory-v1--22dbbb31a0e0-preview.webp",
+      "findings": [
+        "An attached clenched fist rises beside the smiling face. The other connected arm raises one continuous broom, and the wide ground stance, costume details and full transparent margins remain legible on ivory and navy."
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "version": 1,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/32-defeat-v1.png",
+      "rawSha256": "75679d9450e85d5807b4115f8be1ca01280be704b66a99cfb5cc4e18765cb265",
+      "status": "hold",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/32-defeat-v1--75679d9450e8-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/32-defeat-v1--75679d9450e8-preview.webp",
+      "findings": [
+        "The native ground-support hand visibly has only three fingers plus thumb. The relaxed hand draped from the knee also shows only three dangling fingertips. Add one smaller fourth finger to the bracing hand and one visible or convincingly curled fourth finger to the draped hand.",
+        "The seated pose, original expression and complete low horizontal broom pass framing review. The straw head has ten pixels of meaningful clearance."
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "version": 2,
+      "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/32-defeat-v2.png",
+      "rawSha256": "c05a25f6084e1ea2566f1cfebc820c79795b1668311f8243dc0895d5a12a20b8",
+      "status": "pass",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/32-defeat-v2--c05a25f6084e-native.webp",
+      "previewProof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/32-defeat-v2--c05a25f6084e-preview.webp",
+      "findings": [
+        "The ground-bracing hand and the hand draped over the knee each now have four distinct fingers plus an opposed thumb. The defeated slouch and both legs remain unchanged in composition. The entire horizontal broom and its straw head clear the raw frame and read on ivory and navy."
+      ]
+    }
+  ],
+  "reviewedAt": "2026-12-08T02:01:49.495286+00:00"
+}

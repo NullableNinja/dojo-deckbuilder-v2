@@ -371,6 +371,8 @@ export type PreviewLine = {
   tone: PreviewTone;
   /** Damage this would deal to that fighter. */
   amount: number;
+  /** Total ATK before the defender's block, when an incoming strike resolves in the preview. */
+  attackTotal?: number;
   /** Short badge text, e.g. "4 dmg" or "You take 0". */
   headline: string;
   /** The numbers behind it, e.g. "6 ATK vs 2 DEF". */
@@ -420,6 +422,7 @@ function defenseLine(option: any, isPass: boolean): PreviewLine {
   const headline = option.lethal ? `You take ${amount} · K.O.!` : option.avoided ? "Strike avoided" : amount > 0 ? `You take ${amount}` : isPass ? "You take 0" : "Blocked · take 0";
   return {
     whose: "you", tone, amount, headline,
+    attackTotal: option.resolved && Number.isFinite(option.attack) ? option.attack : undefined,
     detail: option.resolved ? `${option.attack} ATK vs ${option.block} DEF` : "The Attack does not land",
     breakdown: option.resolved ? breakdownText(option) : "",
     hpBefore: option.hp ?? null, hpAfter: option.hpAfter ?? null,

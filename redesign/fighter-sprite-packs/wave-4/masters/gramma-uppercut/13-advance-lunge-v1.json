@@ -1,0 +1,37 @@
+{
+  "fighter": "gramma-uppercut",
+  "name": "Advance Lunge",
+  "key": "advance-lunge",
+  "number": 13,
+  "version": 1,
+  "raw": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/13-advance-lunge-v1.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Image 1 is the approved clean Gramma Uppercut Ready standee. Match her age, stature, face, curls, clothing and one wrap, round glasses, pocketed yarn, proportions and colors from it. Create a different exact stance for this complete identical character. New individual pose 13 Advance Lunge. Advance far right with front knee visibly bent, trailing leg extended back and heel just up. Lead fist and its sleeve reach forward firmly, other fist stays close to waistband. Keep gaze forward, full sleeves and two shoes contained. Keep the established original Gramma Uppercut: a short, sturdy elderly woman with warm golden-yellow skin, the same rounded older face with small smile creases by the mouth, small nose, short upper eyelashes, dark full oval eyes, curved gray eyebrows, and two thick circular dark-brown spectacle rims and bridge. Preserve her pale gray-taupe layered curls, with two large cut-paper spiral rounds swept over her brow and softer quiet gray side hair. Her clothing remains a dusty rose cardigan with ribbed cuffs and ribbed straight opening, one original visible open pocket holding one small navy ball of knitting yarn, warm ivory crossover dojo gi and loose cropped trousers, one navy belt folded and tied in front, simple closed navy slip-on shoes with dark soles, exposed golden ankles, and an ivory bandage wrap on the same original one wrist only. Keep the character mature and recognizably elderly even as expression varies. Warm flat colored paper stock, no gradient sheen or lighting changes. The short navy yarn tail curls against or into the pocket, not floating out into open background. Preserve the original character exactly while changing her posture. No object in either hand. Keep the one costume yarn ball tucked into the cardigan pocket at its original size. No needles or knitting in the hands. Create one full isolated 2D cut-paper fighter standee for the original game, organically layered cardstock edges and shallow local overlap shadows. Slight right-facing three-quarter view, entire body and any held prop comfortably inside a portrait approximately 5:6 canvas for 1147×1372 with transparent left, right, top and bottom margins. Put the natural lowest planted point near the lower baseline without any drawn floor. Crouching, falling or kneeling poses should be naturally lower within the image, with unchanged head-body scale. Limbs form exactly two arms, two hands, two legs, two shoes, all connected, including the far side of foreshortened limbs; hands have five correctly attached digits (four fingers and thumb, naturally occluded wherever normal for closed hands). Use RGBA with fully transparent negative space. Keep all background and inter-limb holes clear, and discard the canonical image's bands, scanline-like horizontal streaks and disconnected debris. No floor line, cast shadow, white halo, scenery, image border, floating particle, streak, symbol, lettering, injury, second actor, or prop apart from the explicitly named knitting when requested.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-f38ba1b8-e56b-463a-9953-0d6364db40e7.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1144,
+    1375
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    33,
+    19,
+    1118,
+    1343
+  ],
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-4/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/01-ready-stance-v1.png",
+      "sha256": "8723781408d3e6405da5571ba7c9c899ed466ca2f6ff0cfa678a9ae59908b52e"
+    }
+  ],
+  "sourceSha256": "bf47fe84afa8aba0754c423add4a56ca1698656da07ab22f386d53efc72a6abd",
+  "rawSha256": "bf47fe84afa8aba0754c423add4a56ca1698656da07ab22f386d53efc72a6abd",
+  "createdAt": "2026-12-08T04:10:27.303065+00:00",
+  "status": "Pending independent visual review"
+}

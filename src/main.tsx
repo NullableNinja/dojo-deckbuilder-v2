@@ -6,6 +6,7 @@ import PlaytestCardRouteLifecycle from "../app/playtest-card-route-lifecycle";
 import "../app/card-inspector.css";
 import "../app/playtest.css";
 import "../app/a11y-contrast.css";
+import "../app/mobile-pages.css";
 import { reloadForNewVersion } from "../app/lazy-with-retry";
 import { applyThemeToDocument, readInitialTheme, readUserPreferences } from "../app/user-preferences";
 

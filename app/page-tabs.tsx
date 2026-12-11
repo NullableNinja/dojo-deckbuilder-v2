@@ -162,16 +162,18 @@ export type PageAdvance<T extends string> = { to: T; announce: string };
 export function PageTabs<T extends string>({ id, label, tabs, value, onChange, children, pager = true, className = "", advance = null }: { id: string; label: string; tabs: PageTab<T>[]; value: T; onChange: (tab: T) => void; children: ReactNode; pager?: boolean; className?: string; advance?: PageAdvance<T> | null }) {
   const at = Math.max(0, tabs.findIndex((entry) => entry.id === value));
   const labels = tabs.map((entry) => entry.label);
-  const { turnTo, panelProps, slideClass, announcement } = usePager({ labels, at, onTurn: (index) => { onChange(tabs[index].id); revealTab(index); }, enabled: pager });
+  const { turnTo, panelProps, slideClass, announcement } = usePager({ labels, at, onTurn: (index) => onChange(tabs[index].id), enabled: pager });
   // When the tab row scrolls sideways (phones), keep the chosen tab in it without moving the page.
-  const revealTab = (index: number) => window.requestAnimationFrame(() => {
-    const tab = document.getElementById(`${id}-tab-${tabs[index].id}`);
+  const activeTabId = `${id}-tab-${tabs[at]?.id ?? value}`;
+  useEffect(() => {
+    const tab = document.getElementById(activeTabId);
     const row = tab?.parentElement;
     if (!tab || !row || row.scrollWidth <= row.clientWidth) return;
-    const left = tab.offsetLeft - row.offsetLeft, right = left + tab.offsetWidth;
-    if (left < row.scrollLeft) row.scrollLeft = left - 8;
-    else if (right > row.scrollLeft + row.clientWidth) row.scrollLeft = right - row.clientWidth + 8;
-  });
+    const tabBounds = tab.getBoundingClientRect();
+    const rowBounds = row.getBoundingClientRect();
+    if (tabBounds.left < rowBounds.left) row.scrollLeft += tabBounds.left - rowBounds.left - 8;
+    else if (tabBounds.right > rowBounds.right) row.scrollLeft += tabBounds.right - rowBounds.right + 8;
+  }, [activeTabId]);
   // Turns once per request (a new `advance` object), whatever else re-renders.
   useEffect(() => { if (advance) turnTo(tabs.findIndex((entry) => entry.id === advance.to), true, advance.announce); }, [advance]);
   const move = (event: KeyboardEvent<HTMLButtonElement>) => {

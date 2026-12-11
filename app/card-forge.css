@@ -198,19 +198,19 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
 
 [data-fresh] :is(.pf-face-rules p, .forge-dock-copy > span) { color: var(--pf-action-text); transition: none; }
 
-@media (max-width: 860px) {
-  /* The first screen is the editor: Name, Type, Zone, the power and the first effects sit above the dock, which takes
-     the thumb bar's place (like the live mat, the Forge owns the bottom; the header still leads everywhere). The hero is
-     one row, a small title and "How it works"; the department line is left to desktop. */
-  main.forge-page { margin-top: 4px; padding-top: 6px; }
-  .forge-page .forge-hero { padding: 0 12px; }
+@media (max-width: 860px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+  main.forge-page { margin-top: 12px; padding: 0 0 96px; border: 0; background: transparent; }
+  .forge-page .forge-hero { margin-bottom: 10px; padding: 3px 10px; border: 1px solid var(--pf-line-strong); border-left: 4px solid var(--pf-action); border-radius: var(--pf-radius-small); background: var(--pf-surface-raised); }
   .forge-hero > div { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; }
   .forge-hero .eyebrow { display: none; }
   .forge-hero .page-hero-intro { flex-basis: 100%; }
   .forge-page .forge-hero h1 { margin: 0; font-size: 24px; }
   .forge-hero .page-hero-more { min-height: 44px; }
   .forge-hero .page-hero-intro:not(.is-open) { display: none; }
-  .forge-pages .page-tabs button { min-height: 44px; padding: 8px 10px; }
+  .forge-pages .page-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; padding: 0; overflow: visible; }
+  .forge-pages .page-tabs button { min-width: 0; min-height: 44px; justify-content: center; padding: 5px 3px; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: var(--pf-surface); }
+  .forge-pages .page-tabs button b { font: 700 16px/1 var(--pf-label); }
+  .forge-pages .page-tabs button[aria-selected="true"] { background: var(--pf-surface-raised); box-shadow: inset 0 3px 0 var(--pf-action); }
   /* "The card" is said to screen readers; on a phone the fields speak for themselves. Name sits beside its field, and
      Random is its die alone (still named "Random name"), so the field keeps most of the row. */
   .forge-form > fieldset:first-of-type > legend { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -224,6 +224,38 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
   /* The Rules page stays short enough that Random, Mid, 4 and Weaken share one screen: the legend already says
      "Effects", and a chosen effect keeps its help for screen readers while its stepper sits beside its name. */
   .forge-form { gap: 8px; }
+  .forge-compare { min-width: 0; display: grid; gap: 10px; padding: 10px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
+  .forge-compare-cards, .forge-changes { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); justify-content: center; gap: 10px; }
+  .forge-compare-cards > figure { min-width: 0; display: grid; gap: 7px; margin: 0; }
+  .forge-compare-cards figcaption { color: var(--pf-muted); font: 700 13px/1 var(--pf-label); letter-spacing: .09em; text-align: center; text-transform: uppercase; }
+  .forge-compare-cards > figure:last-child figcaption { color: var(--pf-brass-text); }
+  .forge-compare-face { position: relative; }
+  .forge-compare-face > button { position: absolute; z-index: 2; inset: 0; width: 100%; padding: 0; border: 0; border-radius: var(--pf-radius-small); background: transparent; cursor: zoom-in; }
+  /* The proofs read as printed cards under either lighting setting. */
+  :root[data-theme="dark"] .forge-compare-face .pf-face {
+    --face-paper: var(--pf-cutout-paper);
+    --face-sheet: color-mix(in srgb, var(--pf-cutout-paper) 88%, var(--face-accent));
+    --face-ink: var(--pf-cutout-ink);
+    --pf-ink: var(--pf-cutout-ink);
+    --pf-muted: color-mix(in srgb, var(--pf-cutout-ink) 74%, var(--pf-cutout-paper));
+    --pf-danger: var(--pf-object-ember);
+    --pf-surface-raised: var(--pf-cutout-paper);
+  }
+  :root[data-theme="dark"] .forge-compare-face .pf-face-rules h4 { color: var(--face-ink); }
+  .forge-changes { margin: 0; }
+  .forge-changes > div { padding: 6px 8px; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); background: var(--pf-surface); }
+  .forge-changes > div:only-child { grid-column: 1 / -1; }
+  .forge-changes dt { color: var(--pf-muted); font: 700 12px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
+  .forge-changes dd { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0; font: 400 clamp(16px, 6vw, 28px)/1.1 var(--pf-display); }
+  .forge-change-arrow { color: var(--pf-brass-text); }
+  .forge-changes dd b { color: var(--pf-action-text); font-weight: 400; }
+  .forge-quick-power { display: grid; gap: 8px; padding: 10px; color: var(--pf-ink); background: var(--pf-surface-raised); border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
+  .forge-quick-power > b { font: 700 15px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
+  .forge-quick-power > span:last-child { min-width: 0; padding-top: 7px; border-top: 1px solid var(--pf-line); font-weight: 700; overflow-wrap: anywhere; }
+  .forge-quick-power .forge-stepper { display: grid; grid-template-columns: repeat(3, minmax(44px, 1fr)); gap: 0; overflow: hidden; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
+  .forge-quick-power .forge-stepper button, .forge-quick-power .forge-stepper b { width: 100%; min-height: 48px; border: 0; border-radius: 0; }
+  .forge-quick-power .forge-stepper b { display: grid; place-items: center; color: var(--pf-on-action); background: var(--pf-action); }
+  .forge-page .forge-quick-power .forge-stepper button:focus-visible { outline-offset: -4px; }
   .forge-power .forge-field-label { margin-bottom: 2px; }
   .forge-effect-group.is-plain > .forge-group-title { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .forge-effects { grid-template-columns: minmax(0, 1fr); gap: 5px; }
@@ -249,11 +281,9 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
   .forge-five-slot.is-filled { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .forge-five-slot.is-filled b { grid-column: 1 / -1; }
   .forge-five-slot.is-filled .forge-five-tools { margin-top: 0; }
-  /* The dock replaces the thumb bar at the bottom; room under the pages for it and the safe area. */
-  .site-frame:has(.forge-page) .thumb-bar { display: none; }
-  .site-frame:has(.forge-page) { padding-bottom: env(safe-area-inset-bottom, 0px); }
-  .forge-page { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
-  .forge-dock { position: fixed; z-index: 55; inset: auto 0 0; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 10px; height: calc(66px + env(safe-area-inset-bottom, 0px)); padding: 5px max(10px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px)); background: var(--pf-surface-raised); border-top: 2px solid var(--pf-line-strong); box-shadow: var(--pf-shadow-lifted); }
+  .forge-dock { position: fixed; z-index: 55; inset: auto 0 var(--pf-thumb-bar-space); display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 10px; height: 66px; padding: 5px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px)); background: var(--pf-surface-raised); border-top: 2px solid var(--pf-line-strong); box-shadow: var(--pf-shadow-lifted); }
+  .forge-dock--action { grid-template-columns: minmax(0, 1fr); }
+  .forge-dock--action .forge-dock-act { justify-self: center; width: min(100%, 600px); font: 400 20px/1.1 var(--pf-display); text-transform: uppercase; }
   .forge-dock-thumb { width: 46px; min-height: 44px; padding: 0; background: none; border: 0; border-radius: 6px; cursor: zoom-in; }
   .forge-dock-thumb > .pf-face { width: 46px; }
   .forge-dock-copy { display: grid; gap: 2px; min-width: 0; }
@@ -264,11 +294,9 @@ body:has(.forge-page) .paper-toast-stack { left: auto; right: 22px; bottom: 82px
   /* Once the card is filed the dock names the Forge Five slots in place of the rules, and the next slot to earn. */
   .forge-dock-slots { color: var(--pf-brass-text); font-weight: 800; }
   .forge-dock-next { overflow: hidden; color: var(--pf-ink-soft); font-size: 11.5px; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
-  /* The dock owns the bottom: the Top button steps aside, and Forge toasts sit just above the dock. */
   body:has(.forge-page) .back-to-top { display: none; }
-  /* Focus and scrolled-to controls stop clear of the dock. */
-  html:has(.forge-page) { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
-  body:has(.forge-page) .paper-toast-stack { top: auto; right: auto; left: 14px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 28px); }
+  html:has(.forge-page) { scroll-padding-bottom: calc(96px + var(--pf-thumb-bar-space)); }
+  body:has(.forge-page) .paper-toast-stack { top: auto; right: auto; left: 14px; bottom: calc(88px + var(--pf-thumb-bar-space)); width: calc(100vw - 28px); }
 }
 @media (max-width: 379px) {
   .forge-starters .forge-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -374,12 +374,15 @@ export default function PersonnelPage({ fighterId }: { fighterId?: string }) {
   // Where the clicked folder sat, so the file can fly out of it. Null when switching files inside the pop-up.
   const [origin, setOrigin] = useState<Origin | null>(null);
   const [caseFocus, setCaseFocus] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
   // The folder that opened the pop-up gets focus back when it closes.
   const returnTo = useRef<HTMLElement | null>(null);
   const played = useMemo(() => FIGHTERS.filter((fighter) => personnel.fighters[fighter.catalogId]?.matches), [personnel]);
   const sealsEarned = FIGHTERS.reduce((sum, fighter) => sum + sealsFor(personnel.fighters[fighter.catalogId]).filter((seal) => seal.earned).length, 0);
   const campaigns = FIGHTERS.filter((fighter) => campaignDone(save, fighter.catalogId)).length;
   const chosen = open ? byId.get(open) : null;
+  const searchTerm = query.trim().toLowerCase();
+  const visibleFighters = FIGHTERS.filter((fighter) => `${fighter.name} ${fighter.catalogId}`.toLowerCase().includes(searchTerm));
   const neighbours = (id: string) => { const at = FIGHTERS.findIndex((fighter) => fighter.catalogId === id); return { prev: FIGHTERS[at - 1] ?? null, next: FIGHTERS[at + 1] ?? null, position: at + 1, total: FIGHTERS.length }; };
   const openFile = (id: string, from?: HTMLElement) => {
     if (from) { const rect = from.getBoundingClientRect(); setOrigin({ left: rect.left, top: rect.top, width: rect.width, height: rect.height }); returnTo.current = from; }
@@ -390,7 +393,12 @@ export default function PersonnelPage({ fighterId }: { fighterId?: string }) {
     {chosen && <FileModal key={origin ? `${origin.left}:${origin.top}` : "file"} fighter={chosen} origin={origin} onClose={() => { replaceRoute({ page: "personnel" }); setOrigin(null); window.requestAnimationFrame(() => returnTo.current?.focus({ preventScroll: true })); }}>{(close) =>
       <FileDetail key={chosen.catalogId} {...neighbours(chosen.catalogId)} fighter={chosen} record={personnel.fighters[chosen.catalogId]} save={save} facts={facts} onClose={close} onOpen={(id) => openFile(id)} onOpenCase={(id) => { close(); setCaseFocus(null); window.setTimeout(() => setCaseFocus(id), CLOSE_MS + 40); }} />}
     </FileModal>}
-    <ol className="personnel-cabinet">{FIGHTERS.map((fighter, index) => {
+    <div className="reference-tools personnel-finder">
+      <label className="search-box large"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a fighter" aria-label="Find a fighter by name or file number" />{query && <button type="button" onClick={() => setQuery("")} aria-label="Clear fighter search">×</button>}</label>
+      <span role="status">{visibleFighters.length} {visibleFighters.length === 1 ? "file" : "files"}</span>
+    </div>
+    {visibleFighters.length === 0 && <div className="empty-state"><strong>No matching files</strong><p>Try a fighter’s name or file number.</p></div>}
+    <ol className="personnel-cabinet">{visibleFighters.map((fighter, index) => {
       const record = personnel.fighters[fighter.catalogId];
       const won = save.campaigns[fighter.catalogId]?.nodes.length ?? 0;
       const done = campaignDone(save, fighter.catalogId);

@@ -8,10 +8,10 @@ import "./run-kit.css";
 type Card = { catalogId: string; name: string };
 const BY_ID = new Map((cardsJson as unknown as { cards: Card[] }).cards.map((card) => [card.catalogId, card]));
 
-export function OfferCard({ offer, disabled = false, disabledText, onTake }: { offer: Offer; disabled?: boolean; disabledText?: string; onTake: () => void }) {
+export function OfferCard({ offer, disabled = false, disabledText, selected, onTake }: { offer: Offer; disabled?: boolean; disabledText?: string; selected?: boolean; onTake: () => void }) {
   const art = offer.catalogId ? BY_ID.get(offer.catalogId) ?? null : null;
   const url = art ? artistUrl(art as never) : undefined;
-  return <li><button type="button" className={`field-offer is-${offer.boon}`} onClick={onTake} disabled={disabled}>
+  return <li><button type="button" className={`field-offer is-${offer.boon}`} onClick={onTake} disabled={disabled} aria-pressed={selected}>
     {offer.cost ? <span className="field-offer-cost">{disabled ? `Needs more than ${offer.cost} HP` : `Costs ${offer.cost} HP`}</span> : disabled && disabledText ? <span className="field-offer-cost">{disabledText}</span> : null}
     {url ? <img src={url} alt="" loading="lazy" /> : <span className="field-offer-mark" aria-hidden="true">✦</span>}
     <b>{offer.label}</b><span>{offer.text}</span>

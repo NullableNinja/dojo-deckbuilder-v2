@@ -1,0 +1,56 @@
+{
+  "fighter": "late-bell-lee",
+  "catalogId": "DDB-CHR-CORE-020",
+  "poseNumber": 24,
+  "poseKey": "power-up",
+  "version": 2,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Create an obviously distinct revised full-body Power Up 24 for the established Late Bell Lee paper fighter in the first attachment. Keep skin, haircut, one small facial blue sweat mark, bright cobalt-blue gi, raspberry sash, one tucked ivory paper, cream wraps and dark single-strap slippers exactly on model. The second attachment only establishes his original Ready identity and proportions. Redraw just the posture: he is very firmly grounded with a notably wide, symmetrical lowered stance, both knees bent gently outward and the entire soles pressing on the same implied baseline. His shoulders are almost square and wide open, chest pushed slightly forward, with BOTH elbows visibly far outside the sides of torso so neither touches the lapel or stomach. The one hand on SCREEN-LEFT holds his original small gold classroom bell outward with the gold rim roughly level with the shoulder or slightly below it, at arm's distance from his head, held by coherent wrapped palm and short brown handle. The right-side hand has one naturally clenched fist held well outside his lower ribs and slightly angled outward with wrist and bend visible. Both elbows should be visibly separated from the torso by open negative space. Do not put the free hand near his face. Do not raise either hand overhead. Keep clear left bell and right fist at visibly different but compact chest heights, a full open chest and a determined small grin. The original single note stays visible tucked behind sash between the two hands. Preserve natural arm, wrist, five-digit fold and leg anatomy, exactly two hands and two shoes, and a complete single bell. Do not duplicate the pose/arm positioning of original Ready. Isolated real alpha cutout with fully empty surroundings and generous margins, no motion graphics, effects, floor or scenery. Return only the correct one finished sprite at the source scale.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/24-power-up-v1.png",
+      "sha256": "4a5741ca20d02cbe197a76d2bf8e4eaf9a2b4a629cd8c1006de8241a66ec02b8",
+      "role": "exact prior 24 version for targeted distinction from Ready silhouette"
+    },
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/01-ready-stance-v1.png",
+      "sha256": "155e42a87070d271547c3b99fff6f0add38296b3439131bce98f21bab14ef9ac",
+      "role": "independently approved exact original Lee form/scale, bell and wraps"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/24-power-up-v1.png",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/24-power-up-v1.png": "4a5741ca20d02cbe197a76d2bf8e4eaf9a2b4a629cd8c1006de8241a66ec02b8",
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/01-ready-stance-v1.png": "155e42a87070d271547c3b99fff6f0add38296b3439131bce98f21bab14ef9ac"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-79342e04-50e3-4dfd-a64f-a93a891941ff.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/24-power-up-v2.png",
+  "rawSha256": "c3336bcd3ae21433c5e3beb69774b466f005e682ea5e169e7e16f005833af322",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1147,
+    1371
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    51,
+    68,
+    1078,
+    1320
+  ],
+  "rawEdgeAlphaMaxima": [
+    0,
+    0,
+    1,
+    0
+  ],
+  "savedAt": "2026-12-08T05:20:00.028255+00:00"
+}

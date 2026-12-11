@@ -1,0 +1,890 @@
+{
+  "fighter": "janitor-joe",
+  "reviewer": "Independent production review",
+  "results": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/01-ready-stance-v1.png",
+      "rawSha256": "5f1c2edfa429f808ec825dc251eb8e7ab486db37ce72c02a37a8363692e75459",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-01-ready-stance-v1--5f1c2edfa429-pair.png",
+      "sourceAlphaBounds": [
+        24,
+        15,
+        1026,
+        1444
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Two linked grips hold one continuous mop shaft, with two complete planted boots and a clean full-body outline. The portrait's stocky build, moustache, slate workwear, badge, rag, and key ring read cleanly in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/02-strike-high-v1.png",
+      "rawSha256": "0e32b850885fa57c505f62a3818b5332ad1495a26f1d32cadf1dbcdb7afd3753",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-02-strike-high-v1--0e32b850885f-pair.png",
+      "sourceAlphaBounds": [
+        16,
+        8,
+        1074,
+        1442
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Raised mop has two linked grips, one complete shaft, and a full ivory head. Weight stays plausible between two visible boots, with the portrait's badge, hair and slate blues intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/03-strike-mid-v1.png",
+      "rawSha256": "7fc3d874335becf2d101d5b15c9c17d9993687c073d6810597259b5493343d72",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-03-strike-mid-v1--7fc3d874335b-pair.png",
+      "sourceAlphaBounds": [
+        15,
+        105,
+        1133,
+        1309
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "A horizontal mid-height mop sweep is immediately distinct from the high strike. Both arms terminate in firm grips on a single shaft, and the grounded boots and uniform match the anchor.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/04-strike-low-v1.png",
+      "rawSha256": "880296ea436d0052d3544c19694dbf8dbb7cfb59d48b13bf061d0a6583fe8553",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-04-strike-low-v1--880296ea436d-pair.png",
+      "sourceAlphaBounds": [
+        22,
+        117,
+        1025,
+        1419
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The low sweep has a clean second boot, a bent braced leg, and two attached arms pulling one shaft down to the intact mop head. The clothing and handheld silhouette stay readable in either theme.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/05-guard-high-v1.png",
+      "rawSha256": "3d4b80428100e94cf9e0b450b2d41292d60008c79ca4bcee8b79f257ceee79ee",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-05-guard-high-v1--3d4b80428100-pair.png",
+      "sourceAlphaBounds": [
+        11,
+        18,
+        1046,
+        1441
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Both forearms connect clearly to the two separated overhead grips. A continuous mop shaft forms a high defensive bar, with intact boots and faithful hair, shirt and prop colors.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/06-guard-mid-v1.png",
+      "rawSha256": "0e5fa87f7bc9fa60fa46e6abf0bd8b37ed7fc4877f74760a93e144ba83f76f65",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-06-guard-mid-v1--0e5fa87f7bc9-pair.png",
+      "sourceAlphaBounds": [
+        10,
+        99,
+        1001,
+        1438
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The shorter chest-level diagonal is supported by two attached arms on the same shaft. Slate sleeves, two grounded work boots, the white badge and the small belt accessories remain consistent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/07-guard-low-v1.png",
+      "rawSha256": "70d33423f8a52353a141fd53631248c6638ab4123b0c52790da3a24ec3ff9c48",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-07-guard-low-v1--70d33423f8a5-pair.png",
+      "sourceAlphaBounds": [
+        16,
+        27,
+        1302,
+        1171
+      ],
+      "nativeSize": [
+        1327,
+        1185
+      ],
+      "status": "pass",
+      "findings": "Wide crouch shows two distinct knee-to-boot connections and a low shaft held across the thighs. The full ivory mop head and strong slate silhouette stay legible on both background colors.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/08-block-impact-v1.png",
+      "rawSha256": "e8a9964c1acfad02d993b21e7fc97bf2963ce4aa83a8d8bb3d4f63de86c81721",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-08-block-impact-v1--e8a9964c1acf-pair.png",
+      "sourceAlphaBounds": [
+        22,
+        31,
+        1024,
+        1436
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Lean and tightened two-handed diagonal grip read as bracing for contact. The mop shaft remains continuous, both boots are complete and the gray-blue costume holds in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/09-hit-reel-v1.png",
+      "rawSha256": "b922b36e2264fe69421be77d0c851025735ab1478717a29cb2a2331a97f35e80",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-09-hit-reel-v1--b922b36e2264-pair.png",
+      "sourceAlphaBounds": [
+        9,
+        31,
+        1059,
+        1429
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A lifted treaded boot and open balancing hand make the recoil easy to read. Other hand holds one complete upright mop, with no extra limbs or detached foreground elements.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/10-dodge-v1.png",
+      "rawSha256": "6f6ad07da742e91818023b649cc4040a7b220fbd464af7d2503683ce261609c8",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-10-dodge-v1--6f6ad07da742-pair.png",
+      "sourceAlphaBounds": [
+        45,
+        18,
+        1306,
+        1174
+      ],
+      "nativeSize": [
+        1327,
+        1185
+      ],
+      "status": "pass",
+      "findings": "Deep side lunge is distinct from the recoil, with two complete connecting legs and a natural open counterweight hand. The second hand holds a single attached shaft and intact mop head.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/11-attack-windup-v1.png",
+      "rawSha256": "f9e3ead70fa607c75c1cbed4cf06fa3924b8781290736b571ff0c00dcd69c06e",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-11-attack-windup-v1--f9e3ead70fa6-pair.png",
+      "sourceAlphaBounds": [
+        16,
+        99,
+        1034,
+        1434
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The mop is drawn up behind the shoulder and the bent forearms preload a swing, visibly separate from the forward brace. Both planted boots, shirt badge and controlled shaft remain coherent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/12-attack-recovery-v1.png",
+      "rawSha256": "af5a7265f2865d313844bacdbff55210477a41222c1289fc83e0c3f599f95b2d",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-12-attack-recovery-v1--af5a7265f286-pair.png",
+      "sourceAlphaBounds": [
+        27,
+        32,
+        1004,
+        1428
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Squarer torso and relaxed open hand read as the follow-through into recovery. Fingers are consistent with an edge-on palm, the other hand stays connected to the continuous mop and both boots are intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/13-advance-lunge-v1.png",
+      "rawSha256": "0f557a8eef474809d7dcd0793b0ad3df8cd29ccd942d411bd8eb259ccf29e8fb",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-13-advance-lunge-v1--0f557a8eef47-pair.png",
+      "sourceAlphaBounds": [
+        7,
+        7,
+        1243,
+        1179
+      ],
+      "nativeSize": [
+        1327,
+        1185
+      ],
+      "status": "pass",
+      "findings": "The low forward body line and two clearly connected legs sell the advancing lunge. Both grips close around the one continuous shaft; all boot, hair and mop edges are present and the costume stays consistent when turned.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/14-retreat-v1.png",
+      "rawSha256": "c0c4086a35dc421d846d9f3c495b09585b46abfacf698667d29af20f0c3428a9",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-14-retreat-v1--c0c4086a35dc-pair.png",
+      "sourceAlphaBounds": [
+        17,
+        36,
+        1074,
+        1426
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Open lead palm and backward-leaning support stance sell a disengagement. One complete second arm holds one intact vertical mop, and the uniform and props match the anchor.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/15-counterattack-v1.png",
+      "rawSha256": "438d6f9095a86c302a1a43c5e24bd6f440e5b749ac198b9ccc868e749f55e28c",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-15-counterattack-v1--438d6f9095a8-pair.png",
+      "sourceAlphaBounds": [
+        22,
+        82,
+        1074,
+        1396
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "An upward cross-body riposte uses two connected grips and closed sleeves, distinct from the ordinary vertical high attack. Both feet and the complete mop stay within the frame.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/16-knockdown-v1.png",
+      "rawSha256": "87f05cfdbcca036f54a6a33756ab798d19bef7bbca22a17e729b6d43c760c186",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-16-knockdown-v1--87f05cfdbcca-pair.png",
+      "sourceAlphaBounds": [
+        11,
+        423,
+        1075,
+        1309
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The seated knockdown is balanced on a folded leg and braced side, with the far boot plausibly occluded behind the raised shin. Native inspection confirms two connected arms and one continuous mop with a natural hand grip.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/17-get-up-v1.png",
+      "rawSha256": "d2f6fd822ae00c22cbbb1d6db3ddd85dd6be8ac49d021cd4066eeebd5f211be0",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-17-get-up-v1--d2f6fd822ae0-pair.png",
+      "sourceAlphaBounds": [
+        13,
+        32,
+        1055,
+        1408
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One full foot plants as the opposite knee folds under the hips and both limbs remain clearly attached. The palm supports the rise independently from the grip on the upright mop.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/18-critical-strike-v1.png",
+      "rawSha256": "56ce29ec04b0d7773b58023f05127addfaa8fe7e73df1549eb59b6a2f47436ef",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-18-critical-strike-v1--56ce29ec04b0-pair.png",
+      "sourceAlphaBounds": [
+        15,
+        75,
+        1132,
+        1336
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "hold",
+      "findings": "A separate third lace-up boot and cuff appear under the shaft near the mop collar. Regenerate with two clear trouser-leg to boot connections and keep the broad diagonal strike distinct from the low attack.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/19-critical-impact-v1.png",
+      "rawSha256": "6bb9992d3858ac10f1429a4dd7ee9ac5ea73599933da211ab62738492eb4c61f",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-19-critical-impact-v1--6bb9992d3858-pair.png",
+      "sourceAlphaBounds": [
+        9,
+        8,
+        1073,
+        1445
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Extended splayed hand, higher exposed boot sole and wider backward displacement intensify the lighter Hit Reel. One unbroken upright mop, complete arms and recognizable costume read on both backgrounds.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/18-critical-strike-v2.png",
+      "rawSha256": "081012e26aa75665ce14683f18648ca330fb37cbe446ce7dec5385352b196031",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-18-critical-strike-v2--081012e26aa7-pair.png",
+      "sourceAlphaBounds": [
+        19,
+        75,
+        1148,
+        1279
+      ],
+      "nativeSize": [
+        1175,
+        1338
+      ],
+      "status": "pass",
+      "findings": "The revision restores exactly two attached boots, with a clean diagonal sweep carried out to his side. The small blue end band reads as part of the same complete wooden mop and does not change its silhouette.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/20-focus-v1.png",
+      "rawSha256": "10aa31e7b6929d41f8a4431c25710afc92383e4187aebab45ac19b9618fab9cb",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-20-focus-v1--10aa31e7b692-pair.png",
+      "sourceAlphaBounds": [
+        113,
+        9,
+        956,
+        1436
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Two natural clasped hands remain attached as he lowers his gaze into a grounded focus stance. Both boots, the JOE badge, and the slate blues stay readable in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/21-kata-v1.png",
+      "rawSha256": "db6ce47a2eadfec670e3db2707ebb2087d98d93b6d0a6a60248b3f58b758099f",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-21-kata-v1--db6ce47a2ead-pair.png",
+      "sourceAlphaBounds": [
+        69,
+        14,
+        1057,
+        1443
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One complete planted leg supports a raised knee and separate boot. The open palm and linked guarding hand produce a distinct formal balance form with the anchor costume intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/22-use-item-v1.png",
+      "rawSha256": "ad0088ff38d5bb0840331cbffd5cd12cff0f0a87a9476acd38f58f025f8873d3",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-22-use-item-v1--ad0088ff38d5-pair.png",
+      "sourceAlphaBounds": [
+        103,
+        24,
+        973,
+        1430
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One natural grip presents a single held folded slip, and the glance makes the use item read intentionally. The other hand, both boots and original uniform remain clear.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/23-signature-attack-v1.png",
+      "rawSha256": "4d6ce49f1246a4c9ddc83948d4c9c6b56d266debd2cc571535e58e1345696c7d",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-23-signature-attack-v1--4d6ce49f1246-pair.png",
+      "sourceAlphaBounds": [
+        15,
+        80,
+        1313,
+        1147
+      ],
+      "nativeSize": [
+        1327,
+        1185
+      ],
+      "status": "pass",
+      "findings": "A very broad lunge and long rising shaft make a distinct mop-driven signature. Two attached hands grip a continuous shaft and both legs finish in original full boots within the wide crop.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/24-power-up-v1.png",
+      "rawSha256": "e59998091d1f38e0b0add3deb0aec4f99876f0c1ca6fa3926f7dd485bc85a15f",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-24-power-up-v1--e59998091d1f-pair.png",
+      "sourceAlphaBounds": [
+        13,
+        27,
+        1032,
+        1434
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Squaring the shoulders and clenching the free hand gives the character a deliberate power stance. Upright mop, planted boots, two natural arm connections and the shirt badge remain consistent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/25-recover-heal-v1.png",
+      "rawSha256": "b169f7b0c127b35ead5551711d45e0b5e139217a46b888b39899d63bf311bdb1",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-25-recover-heal-v1--b169f7b0c127-pair.png",
+      "sourceAlphaBounds": [
+        9,
+        13,
+        1050,
+        1429
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The one-knee rest and eyes-closed hand to chest read as recovery. Both boots remain present with plausible bend, and the other hand cleanly braces against one upright mop.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/26-thinking-v1.png",
+      "rawSha256": "267812be86f7fdab4b0ef40fa110e0a60a856d07a79337ad54ed7814e9aa29a7",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-26-thinking-v1--267812be86f7-pair.png",
+      "sourceAlphaBounds": [
+        19,
+        68,
+        993,
+        1425
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Hand naturally meets the chin while the other arm supports the upright mop. The thoughtful asymmetric stance maintains his brows, moustache, badge and costume in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/27-status-affliction-v1.png",
+      "rawSha256": "52ffdbdb18ef6cf071be82fc7f1ce3b10f6f7ea11c060ebd3ddf009dbdf59414",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-27-status-affliction-v1--52ffdbdb18ef-pair.png",
+      "sourceAlphaBounds": [
+        16,
+        88,
+        1044,
+        1426
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Open hand, bent knees and alarmed face give a distinct afflicted reaction, with clear arm and foot connections. Mop and workwear remain recognizable against both backgrounds.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/28-weakened-v1.png",
+      "rawSha256": "3168dbd8469bc57047d897bdf4a0579127168377596fe094a288b79d0626e4e8",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-28-weakened-v1--3168dbd8469b-pair.png",
+      "sourceAlphaBounds": [
+        20,
+        59,
+        1012,
+        1419
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "The native crop shows a face-on resting palm with a thumb and only three downward fingers. Add a visible fourth finger or anatomically clear partial overlap at the outer edge while keeping his bent, weary silhouette.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/29-entrance-v1.png",
+      "rawSha256": "4998bfe64d691624b995d4730a23165558142450ee1f1cac9baa5e56cd7c7fee",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-29-entrance-v1--4998bfe64d69-pair.png",
+      "sourceAlphaBounds": [
+        26,
+        63,
+        1029,
+        1436
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Walking stride, counter-swinging free hand and continuous shoulder-carried mop give a distinct entrance. Both boots are complete and connected, and moustache, badge and accessories stay on-model.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/30-taunt-v1.png",
+      "rawSha256": "4628e431d7b3c1c2fecda61b3f95536ded3cd770bcfb46458a12bdb6eb77d0d0",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-30-taunt-v1--4628e431d7b3-pair.png",
+      "sourceAlphaBounds": [
+        8,
+        23,
+        1066,
+        1432
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A single upturned palm taunts while the other hand keeps a firm linked grip on the continuous mop. Two grounded boots and the familiar costume are clean in light and dark.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/28-weakened-v2.png",
+      "rawSha256": "596a6af6a01f3f309add51762143e7ed159b3f50f11613f034f02696c5caf768",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-28-weakened-v2--596a6af6a01f-pair.png",
+      "sourceAlphaBounds": [
+        18,
+        57,
+        1014,
+        1421
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Native inspection confirms a distinct thumb and all four staggered fingers on the thigh. The bent, weary silhouette and continuous mop remain intact, with full boots and original workwear in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/31-victory-v1.png",
+      "rawSha256": "abc993e9015b5d11f3323a2b4c204ac6f3be8578261109b04e9e330242961efd",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-31-victory-v1--abc993e9015b-pair.png",
+      "sourceAlphaBounds": [
+        15,
+        9,
+        1046,
+        1443
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "An understated smile and raised closed fist read as victory while the independent supporting hand holds the clean shaft. Both legs end in full grounded boots, with strong readable dark and light edges.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/janitor-joe/32-defeat-v1.png",
+      "rawSha256": "5bb82e8773f7cdafbdbd0fc6329974713fe7f55c5275b4de7c51524554961e7d",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/janitor-joe-32-defeat-v1--5bb82e8773f7-pair.png",
+      "sourceAlphaBounds": [
+        68,
+        30,
+        1252,
+        1168
+      ],
+      "nativeSize": [
+        1327,
+        1185
+      ],
+      "status": "pass",
+      "findings": "He settles into a lowered-head seated defeat with two connected legs, two boot shapes, and plausible side-on supporting hand. Omitting the mop emphasizes the change from Knockdown while preserving the anchor costume.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    }
+  ]
+}

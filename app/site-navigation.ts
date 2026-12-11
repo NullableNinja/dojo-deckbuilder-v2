@@ -1,24 +1,28 @@
 import type { SitePage, SiteRoute } from "./routing";
 import { fieldTestSummary } from "./field-test-pitch.ts";
 
+export type MobileNavigationIcon = "home" | "run" | "cards" | "forge";
+
 export type SiteNavigationItem = {
   page: Exclude<SitePage, "search">;
   label: string;
   shortLabel: string;
   description: string;
-  mobileBottom: boolean;
-  mobileBottomIcon?: string;
   order: number;
-};
+} & (
+  { mobileBottom: false } |
+  { mobileBottom: true; mobileBottomIcon: MobileNavigationIcon; mobileRelatedPages?: ReadonlyArray<SitePage> }
+);
 
 const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
   {
     page: "home",
     label: "Home",
-    shortLabel: "Home",
+    shortLabel: "Dojo",
     description: "Return to the Dojo Desk.",
     mobileBottom: true,
-    mobileBottomIcon: "⌂",
+    mobileBottomIcon: "home",
+    mobileRelatedPages: ["daily", "jobs", "review"],
     order: 0,
   },
   {
@@ -26,8 +30,7 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Play the Game",
     shortLabel: "Play",
     description: "Fight the computer using the live card catalog.",
-    mobileBottom: true,
-    mobileBottomIcon: "✦",
+    mobileBottom: false,
     order: 10,
   },
   {
@@ -59,8 +62,7 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Full Rules",
     shortLabel: "Rules",
     description: "Every official procedure.",
-    mobileBottom: true,
-    mobileBottomIcon: "§",
+    mobileBottom: false,
     order: 40,
   },
   {
@@ -69,7 +71,8 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     shortLabel: "Cards",
     description: "Search the registered curriculum.",
     mobileBottom: true,
-    mobileBottomIcon: "▤",
+    mobileBottomIcon: "cards",
+    mobileRelatedPages: ["collection"],
     order: 50,
   },
   {
@@ -133,7 +136,9 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "The Corporate Ladder",
     shortLabel: "Run",
     description: fieldTestSummary,
-    mobileBottom: false,
+    mobileBottom: true,
+    mobileBottomIcon: "run",
+    mobileRelatedPages: ["playtest", "campaigns", "cases", "duel", "fundamentals", "kata", "replay"],
     order: 55.8,
   },
   {
@@ -141,7 +146,8 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Card Forge",
     shortLabel: "Forge",
     description: "Design your own card in the Paper-Fu frame and share it.",
-    mobileBottom: false,
+    mobileBottom: true,
+    mobileBottomIcon: "forge",
     order: 56.7,
   },
   {
@@ -181,15 +187,16 @@ const SITE_NAVIGATION_ITEMS: SiteNavigationItem[] = [
     label: "Glossary",
     shortLabel: "Terms",
     description: "Find every defined term.",
-    mobileBottom: true,
-    mobileBottomIcon: "Aa",
+    mobileBottom: false,
     order: 70,
   },
 ];
 
 export const SITE_NAVIGATION: SiteNavigationItem[] = SITE_NAVIGATION_ITEMS.sort((a, b) => a.order - b.order);
 
-export const MOBILE_BOTTOM_NAVIGATION = SITE_NAVIGATION.filter((item) => item.mobileBottom);
+const MOBILE_NAVIGATION_ORDER: MobileNavigationIcon[] = ["home", "run", "cards", "forge"];
+export const MOBILE_BOTTOM_NAVIGATION = SITE_NAVIGATION.filter((item) => item.mobileBottom)
+  .sort((a, b) => MOBILE_NAVIGATION_ORDER.indexOf(a.mobileBottomIcon) - MOBILE_NAVIGATION_ORDER.indexOf(b.mobileBottomIcon));
 
 /**
  * The Index groups every page into a few hubs (owner, Dec 5: consolidate like things to limit menu options). Each hub is
@@ -208,3 +215,8 @@ const BY_PAGE = new Map(SITE_NAVIGATION_ITEMS.map((item) => [item.page, item]));
 export const hubItems = (hub: NavigationHub) => hub.pages.map((page) => BY_PAGE.get(page)).filter((item): item is SiteNavigationItem => Boolean(item));
 
 export const navigationItemIsActive = (item: SiteNavigationItem, route: SiteRoute) => route.page === item.page;
+
+export function mobileNavigationCurrent(item: (typeof MOBILE_BOTTOM_NAVIGATION)[number], route: SiteRoute) {
+  if (navigationItemIsActive(item, route)) return "page";
+  return item.mobileRelatedPages?.includes(route.page) ? "location" : undefined;
+}

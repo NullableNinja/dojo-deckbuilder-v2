@@ -1,0 +1,2447 @@
+{
+  "fighter": "miss-direction",
+  "poseSetVersion": 32,
+  "canvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "groundAnchorY": 1360,
+  "planned": 32,
+  "completed": 32,
+  "status": "complete",
+  "remaining": [],
+  "poses": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "01-ready-stance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/01-ready-stance-v1.png",
+      "masterSha256": "3ecca715d81132c11bafc18260cd242f72e3d9f4b0b3b3d2681e96b2d11fc614",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-01-ready-stance-v1--3ecca715d811-pair.png",
+      "pngSha256": "c55ec6e633fe02f0f9fe785ead98e4f756290726377d1efa60d44a887bd8959d",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/01-ready-stance.webp",
+      "webpSha256": "afc9a9cf2c64a8b5dfb77a88b160d5b1d6113d767f4fc730034b807815252a27",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          69,
+          37,
+          935,
+          1413
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          173,
+          87,
+          974,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 109,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            109,
+            16,
+            1111,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 36,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/01-ready-stance.png"
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "02-strike-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/02-strike-high-v1.png",
+      "masterSha256": "8776e3e1a9aa1b98ede4f07c056993ce27145bcb3779a9516f6c82ac64cb64e5",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-02-strike-high-v1--8776e3e1a9aa-pair.png",
+      "pngSha256": "f06f10f02fbe1b904888d1d23a785fd2b76ec30fefd73b49e54e666da38a9d87",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/02-strike-high.webp",
+      "webpSha256": "bd00303c9510ebd47974fa73abec0b083d54c7a41cc81c390c60c0ece75ff1a0",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          53,
+          33,
+          1040,
+          1408
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          117,
+          87,
+          1030,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 68,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            68,
+            16,
+            1070,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 40,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/02-strike-high.png"
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "03-strike-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/03-strike-mid-v1.png",
+      "masterSha256": "b0f044673368c9287194d3e035f0b42d1f4f86dbfcb8ac63b5b352ac36169727",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-03-strike-mid-v1--b0f044673368-pair.png",
+      "pngSha256": "e77e7e69caac6f711e53c30cd25eb0852ca094c6ff16dead1fcabe89bfb72d42",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/03-strike-mid.webp",
+      "webpSha256": "fef9c37045732ad869db3375600ed90ed90c5abe14ebd57bf62d47fc82467517",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          71,
+          34,
+          1045,
+          1416
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          123,
+          80,
+          1024,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 57,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            57,
+            16,
+            1059,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 33,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/03-strike-mid.png"
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "04-strike-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/04-strike-low-v1.png",
+      "masterSha256": "c0034596f58272b700716cafff3d2af41c46f3375deb8f741bc94dd2e0581926",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-04-strike-low-v1--c0034596f582-pair.png",
+      "pngSha256": "453a8bebba5de981212ce8806d7e2a038e4e675b51738843f974d15e76783435",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/04-strike-low.webp",
+      "webpSha256": "065b1b031ef8c71352c51ae0b537e1052319fde360fb69f5ca809b22877d27c6",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          60,
+          199,
+          1001,
+          1393
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          138,
+          255,
+          1008,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 82,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            82,
+            16,
+            1084,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 55,
+          "discardedOneAlphaPixels": 9,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/04-strike-low.png"
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "05-guard-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/05-guard-high-v1.png",
+      "masterSha256": "c74bf1d965dcbb6adf8c54c333c46c69bd64799e9f68cac0d57a3dd5b2c5d2ab",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-05-guard-high-v1--c74bf1d965dc-pair.png",
+      "pngSha256": "ffd6705260ffd030ecb8252f5ca11ddc8868da7e3cf27b62bffd2fa138d310ee",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/05-guard-high.webp",
+      "webpSha256": "53e0f0b529bc2bcaf8dd6922ac8da7a01d3c7f9fd54e001e8c604ee452ad829e",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          64,
+          27,
+          935,
+          1415
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          171,
+          75,
+          976,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 111,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            111,
+            16,
+            1113,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 34,
+          "discardedOneAlphaPixels": 3,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/05-guard-high.png"
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "06-guard-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/06-guard-mid-v1.png",
+      "masterSha256": "0ad86f1d27ef28b82402cc28e6c207c89bed6f59046e9e2311c717318787a721",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-06-guard-mid-v1--0ad86f1d27ef-pair.png",
+      "pngSha256": "5beda6fb34d56f8ce7dddd3999d0df2383d3fd43c83d1b2f4edd3adce48183b3",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/06-guard-mid.webp",
+      "webpSha256": "2b7c718bedc000d08e14e2ad6c8bb7eb3f73e5fbf578b68e80f4987d83c2fb74",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          60,
+          33,
+          936,
+          1415
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          168,
+          80,
+          978,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 112,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            112,
+            16,
+            1114,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 34,
+          "discardedOneAlphaPixels": 4,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/06-guard-mid.png"
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "07-guard-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/07-guard-low-v1.png",
+      "masterSha256": "8b77735703fc762232f0cffc4757ea76b6cb3e89582a405bb6c40bf882c42623",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-07-guard-low-v1--8b77735703fc-pair.png",
+      "pngSha256": "2ba6a6dd4907d7d223d8419367b42792b566b971488f86a5bff4105c4be5f340",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/07-guard-low.webp",
+      "webpSha256": "13ab32d87897cd14944034496ba967b149b1c6b998b9006ccada715f9996235d",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          56,
+          129,
+          1018,
+          1422
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          128,
+          164,
+          1018,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 76,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            76,
+            16,
+            1078,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 28,
+          "discardedOneAlphaPixels": 2,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/07-guard-low.png"
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "08-block-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/08-block-impact-v1.png",
+      "masterSha256": "94feabc86849baab224c46b73adf494b761eee1aab51f07341a336196ef72644",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-08-block-impact-v1--94feabc86849-pair.png",
+      "pngSha256": "bbc33074112c1400e7a27597d0ad7b5831a8646546cec177c69ae490f63a2b81",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/08-block-impact.webp",
+      "webpSha256": "3d25c8dec9c8e1b9ab79169c38a4cab1c3198481c2fde3730621e669e3ce5350",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          59,
+          32,
+          941,
+          1412
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          165,
+          83,
+          981,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 110,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            110,
+            16,
+            1112,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 37,
+          "discardedOneAlphaPixels": 2,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/08-block-impact.png"
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "09-hit-reel.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/09-hit-reel-v1.png",
+      "masterSha256": "aff7abf3c56eb0110a24681fbe0ebe5c3885a83471d74dfece2e702e80a48b0f",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-09-hit-reel-v1--aff7abf3c56e-pair.png",
+      "pngSha256": "4d5478d97ea892aab222089665b722de6b2b6473ff06a660bf14edb6e259e223",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/09-hit-reel.webp",
+      "webpSha256": "73b328833c81a2e644db9b714af655d5b4ef78dd182a7e51f5386a871e182d4c",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          31,
+          72,
+          1028,
+          1416
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          112,
+          116,
+          1035,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 84,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            84,
+            16,
+            1086,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 33,
+          "discardedOneAlphaPixels": 12,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/09-hit-reel.png"
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "10-dodge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/10-dodge-v1.png",
+      "masterSha256": "0016212e26c058117550330663da5c46f74df60df489d202948ecc19ece740ee",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-10-dodge-v1--0016212e26c0-pair.png",
+      "pngSha256": "a8685487225fed97049c8ad98095f73ef8e02c394803578dc1f095dd05017243",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/10-dodge.webp",
+      "webpSha256": "1f5af6cee3905b6d6fd5932ed8ae556ba7bf9131cf32332f05cf9290f9075194",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          37,
+          101,
+          994,
+          1407
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          130,
+          151,
+          1016,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 96,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            96,
+            16,
+            1098,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 41,
+          "discardedOneAlphaPixels": 8,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/10-dodge.png"
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "11-attack-windup.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/11-attack-windup-v1.png",
+      "masterSha256": "af988b71cac28d9f747170fe18c00402ae1c52aecfe7e197d296e8595a15a678",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-11-attack-windup-v1--af988b71cac2-pair.png",
+      "pngSha256": "f211589957ee4e9e41319373731b4341f9c18258b5a2a138bc29a4cd3ec7b462",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/11-attack-windup.webp",
+      "webpSha256": "f6a23f96e7b03c7282a368210d295fd7ba07ef104ac94947f111a3ec61eb0d4f",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          70,
+          32,
+          947,
+          1415
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          168,
+          81,
+          979,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 103,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            103,
+            16,
+            1105,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 35,
+          "discardedOneAlphaPixels": 12,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/11-attack-windup.png"
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "12-attack-recovery.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/12-attack-recovery-v1.png",
+      "masterSha256": "f0648c44b03aa544f6e18c29ea1bdde62f5e606acc0cf0e9554859ce7e112618",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-12-attack-recovery-v1--f0648c44b03a-pair.png",
+      "pngSha256": "aef89ea49479171b97870217490d84bdcbed2ca28dae155baaa6deb171c1d44b",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/12-attack-recovery.webp",
+      "webpSha256": "5a5924832def1343b401c28dd3e2f7b702f7b60d9e39102d61c9419d429b2631",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          72,
+          33,
+          906,
+          1420
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          188,
+          75,
+          960,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 122,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            122,
+            16,
+            1124,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 29,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/12-attack-recovery.png"
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "13-advance-lunge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/13-advance-lunge-v1.png",
+      "masterSha256": "5dce014836c1d916571fa4233ca7f92cd4f29b6ee9594c515eeaf32d16fb0d45",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-13-advance-lunge-v1--5dce014836c1-pair.png",
+      "pngSha256": "74fddf3dc23500ff5da674223a3bb6181853f5abc6888ae8be4964eae84d3082",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/13-advance-lunge.webp",
+      "webpSha256": "48c73d2627f49a93d962d1209c9ae38f995bdfd7a8b4d08617a4e1a7ed998187",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          45,
+          99,
+          1046,
+          1394
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          110,
+          162,
+          1037,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 69,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            69,
+            16,
+            1071,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 54,
+          "discardedOneAlphaPixels": 18,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/13-advance-lunge.png"
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "14-retreat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/14-retreat-v1.png",
+      "masterSha256": "f8be917996ee1724720d58e22373ab58ea5ed390a8f9374c477bdd64e8af3fac",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-14-retreat-v1--f8be917996ee-pair.png",
+      "pngSha256": "84149ce3c6ff3ddcb1fbffc8b65a2bb800baccdcf674098f0fc4342c67c3c4b7",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/14-retreat.webp",
+      "webpSha256": "de2c611a873fee6134d376113765596b5d7f2c96ddfad5f0bb6b9364374d1963",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          37,
+          42,
+          874,
+          1414
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          186,
+          89,
+          961,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 129,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            129,
+            16,
+            1131,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 23,
+          "registeredShiftY": 35,
+          "discardedOneAlphaPixels": 96,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/14-retreat.png"
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "15-counterattack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/15-counterattack-v1.png",
+      "masterSha256": "3f12e6eff2c8a595638c8b25c552cfd97be1e8f417430e8089e8a443edfd2ab2",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-15-counterattack-v1--3f12e6eff2c8-pair.png",
+      "pngSha256": "beadef4022449419c16f6aa03fcff99a3ac800ef26b7e51d4a8a8c233276aad3",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/15-counterattack.webp",
+      "webpSha256": "22624965dcf619d78ae5bdabb1b4be45b3ce3fc138f7b1ab0a89daae59a7273f",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          64,
+          32,
+          951,
+          1397
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          163,
+          97,
+          984,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 104,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            104,
+            16,
+            1106,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 51,
+          "discardedOneAlphaPixels": 28,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/15-counterattack.png"
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "16-knockdown.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/16-knockdown-v1.png",
+      "masterSha256": "0786abdd7a80fc0aa0815fc6115290ad01f07d15bcd07304c4afe3414b76e4f8",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-16-knockdown-v1--0786abdd7a80-pair.png",
+      "pngSha256": "dd3194f61bbb353fb9f7738d7dbab2588d43cfd85103ca6e2979f8c1e4403e8b",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/16-knockdown.webp",
+      "webpSha256": "5536d5c80ac8012b987019b8761b9e4a0a64bd5bdac07391073c0cbd2677d828",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          29,
+          341,
+          1018,
+          1393
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          117,
+          385,
+          1031,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 90,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            90,
+            16,
+            1092,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 54,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/16-knockdown.png"
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "17-get-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/17-get-up-v1.png",
+      "masterSha256": "4b0657ae1050f219126351ccf9984e292e3bbb89830ef87b048708f0ecb54972",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-17-get-up-v1--4b0657ae1050-pair.png",
+      "pngSha256": "d79543d0bb7ed30643fbe06230905d00393999af2e6bf8283ae8403015003297",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/17-get-up.webp",
+      "webpSha256": "cb02831c070fbb3eec9cb412200880a95fd158cf51344fddf99c81e2a1e920a1",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          86,
+          146,
+          987,
+          1339
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          157,
+          256,
+          991,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 78,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            78,
+            16,
+            1080,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 105,
+          "discardedOneAlphaPixels": 13,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/17-get-up.png"
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "18-critical-strike.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/18-critical-strike-v1.png",
+      "masterSha256": "af7c98f11608ecfddaeb650c7c91ca9388884b4f9914cefe5e3b288e53ed4066",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-18-critical-strike-v1--af7c98f11608-pair.png",
+      "pngSha256": "bcf19e6429c03f927c452dce06cd30d2c41b674a2e7957eee58fb7199ceb74ac",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/18-critical-strike.webp",
+      "webpSha256": "6b0e8ae36fc53cd3aff5fac382ab16ba3a5488ab36e80b7648cdd0a7e1b313d2",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          51,
+          46,
+          979,
+          1425
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          144,
+          84,
+          1003,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 97,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            97,
+            16,
+            1099,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 25,
+          "discardedOneAlphaPixels": 1,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/18-critical-strike.png"
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "19-critical-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/19-critical-impact-v1.png",
+      "masterSha256": "f22dfb0d74fdca4efd825d1048e2933333ab7305bf3ad87f4ff5395aaf306e84",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-19-critical-impact-v1--f22dfb0d74fd-pair.png",
+      "pngSha256": "975d86b97a4db84de77b42b208235762b25d8db77ff8c89f5623f242dd308579",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/19-critical-impact.webp",
+      "webpSha256": "f1da9707cedf1ab31ed942d1e869196cd17369ec40dc07964f87bc92c20f864d",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          16,
+          53,
+          1049,
+          1429
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          95,
+          86,
+          1052,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 81,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            81,
+            16,
+            1083,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 21,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/19-critical-impact.png"
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "20-focus.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/20-focus-v1.png",
+      "masterSha256": "656903522ee3f5cfc27cd56e2ca0a07e3dba39c9ad503c76ad63a95890570609",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-20-focus-v1--656903522ee3-pair.png",
+      "pngSha256": "fb0144067b61765eb6384dcb8ccf5425c6a36a0fd9edeeb2dedda81077dd9b71",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/20-focus.webp",
+      "webpSha256": "c406b7c89c3e4e30c68edc1504b518e94f0d9acbcd9b5c2f9f64a414167ca81d",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          67,
+          34,
+          823,
+          1419
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          224,
+          77,
+          923,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 129,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            129,
+            16,
+            1131,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 33,
+          "registeredShiftY": 30,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/20-focus.png"
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "21-kata.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/21-kata-v1.png",
+      "masterSha256": "6ef5f96c8ed852a24079354e7c9f3b41d9c20f33d55b1c161975cb5562c8737c",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-21-kata-v1--6ef5f96c8ed8-pair.png",
+      "pngSha256": "3d498c7d7dcc5db1e846691bf9b4f8484ef1598bcddda60a715a0d7ef2c7df64",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/21-kata.webp",
+      "webpSha256": "048d93e76c69896d3e33d2aab203f6bbd1bd92bbbf9818f3b31c8ea415f02d32",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          151,
+          21,
+          881,
+          1406
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          236,
+          78,
+          911,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 96,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            96,
+            16,
+            1098,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 43,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/21-kata.png"
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "22-use-item.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/22-use-item-v1.png",
+      "masterSha256": "f9403e53481aa86dc40eeb0b93411f3fdc0ac0c8f7ec9938cbaf3a1a3d295be1",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-22-use-item-v1--f9403e53481a-pair.png",
+      "pngSha256": "df70be7d467a518b2e09a61bd25d5b555b67d2720a5be1f9aa2d18a6f93113cc",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/22-use-item.webp",
+      "webpSha256": "8b51f4ac2e2a2ae6bfdbccf883780ffd23fb2471fecf65ecb66b1e8b91a89d3e",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          68,
+          34,
+          939,
+          1415
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          171,
+          81,
+          977,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 108,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            108,
+            16,
+            1110,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 34,
+          "discardedOneAlphaPixels": 5,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/22-use-item.png"
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "23-signature-attack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/23-signature-attack-v1.png",
+      "masterSha256": "0b1081f72832c9b41bb90fd426673af5b85143439eb3bcca921643766f57b2c2",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-23-signature-attack-v1--0b1081f72832-pair.png",
+      "pngSha256": "a599cb5628e17d6ddefc06fec16889dc342ed40d8c17a1e155934eb68b9fd7f3",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/23-signature-attack.webp",
+      "webpSha256": "c2c8ba7566682421bca7fe738c35014f2b8f19b846580130cce650027ba2a9d8",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          61,
+          34,
+          1050,
+          1415
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          116,
+          81,
+          1032,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 60,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            60,
+            16,
+            1062,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 34,
+          "discardedOneAlphaPixels": 1,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/23-signature-attack.png"
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "24-power-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/24-power-up-v2.png",
+      "masterSha256": "fe504544363c66368d28ee7971889d78ce2fb6a5bb7153d4f7e274a167855d7e",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-24-power-up-v2--fe504544363c-pair.png",
+      "pngSha256": "f330cba2bfa190954d14ab595978e57a84c591d2518b26b1d348cca63755e312",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/24-power-up.webp",
+      "webpSha256": "6fc7e9d0476de9fb1f34d435ce1ad336cdbcf26844edc6aaa3ee54e233c78937",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          57,
+          53,
+          1024,
+          1406
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          126,
+          107,
+          1021,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 73,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            73,
+            16,
+            1075,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 42,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/24-power-up.png"
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "25-recover-heal.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/25-recover-heal-v1.png",
+      "masterSha256": "0febaecff6cb49025ef3a3528a039ab5faa857b212e1712b0199e35ae9fbb4a9",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-25-recover-heal-v1--0febaecff6cb-pair.png",
+      "pngSha256": "f4c3f1275bcaa29eb70ee4cfa96e81d4ccdc63d263bb286ce21b5ad81532c944",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/25-recover-heal.webp",
+      "webpSha256": "e1e7f4fc9c2fa80f160d6ca38d37f15b26b972b01a025ae103e5fa2d9fdbbf8b",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          69,
+          72,
+          1040,
+          1424
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          124,
+          109,
+          1022,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 60,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            60,
+            16,
+            1062,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 26,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/25-recover-heal.png"
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "26-thinking.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/26-thinking-v1.png",
+      "masterSha256": "42a3ab3e9a0827a05805227f1df543cdac241f9146cb5413dc16e71f364f9212",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-26-thinking-v1--42a3ab3e9a08-pair.png",
+      "pngSha256": "254b910f9f2e4a95f5cc12e76fc346070941bfb2bf803e94b1bf539f8dce6af4",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/26-thinking.webp",
+      "webpSha256": "7f54615f291199af4e5692df3d127dfc3c570818eba0762faead79cc99c06d50",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          68,
+          33,
+          919,
+          1417
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          179,
+          79,
+          967,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 116,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            116,
+            16,
+            1118,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 32,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/26-thinking.png"
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "27-status-affliction.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/27-status-affliction-v1.png",
+      "masterSha256": "5c75e18f1ab0900c543d41cd2619bd533b950455098fc6555df48d6f47231c59",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-27-status-affliction-v1--5c75e18f1ab0-pair.png",
+      "pngSha256": "a72161828a2f9b85f5e1b78183031744cba7ca342ae2472483ab139e4e2063ab",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/27-status-affliction.webp",
+      "webpSha256": "92b6c0d6aa831fa94815a4df1d0ba0812a2906d529a8f50553e31799bfb3805a",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          98,
+          28,
+          942,
+          1415
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          183,
+          76,
+          964,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 92,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            92,
+            16,
+            1094,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 34,
+          "discardedOneAlphaPixels": 12,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/27-status-affliction.png"
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "28-weakened.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/28-weakened-v1.png",
+      "masterSha256": "1f80706f95f6ef6e01ce6e223fa87ce722c1fa210ae6937aedf25279d416067d",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-28-weakened-v1--1f80706f95f6-pair.png",
+      "pngSha256": "a145d72d66b46daab427a467183cbf0f690aea41d05e89ee9e2110de0f3c0f91",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/28-weakened.webp",
+      "webpSha256": "6d486c7bc87a9f381d7920dd46733c452a0f8df846d3557c20332335e44d9486",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          93,
+          50,
+          892,
+          1419
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          204,
+          93,
+          944,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 118,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            118,
+            16,
+            1120,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 30,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/28-weakened.png"
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "29-entrance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/29-entrance-v1.png",
+      "masterSha256": "7c2898183451d139906db8d0e911318ad8ebae8bfa05df14ec0e3809883fb752",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-29-entrance-v1--7c2898183451-pair.png",
+      "pngSha256": "92b707b676757b7281cf975e7dcb011fd7d26e67077cebeed8b34e5d1082e6cc",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/29-entrance.webp",
+      "webpSha256": "00685d3e59c50f68e8f3fad29d87bde23e25d10671b2ae3cb219b7a077aaac3f",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          55,
+          35,
+          913,
+          1418
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          177,
+          79,
+          970,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 126,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            126,
+            16,
+            1128,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 31,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/29-entrance.png"
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "30-taunt.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/30-taunt-v2.png",
+      "masterSha256": "c208f49353fb83ce0e4b56f8c4130e2fab7146919a284106833bde7fb29e8c13",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-30-taunt-v2--c208f49353fb-pair.png",
+      "pngSha256": "fe62f4a57d2b86e53187b3e6ae552af69457756a67863ef727a3eedf915f0e18",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/30-taunt.webp",
+      "webpSha256": "fcf8ea9e98c005c59d08853b87cd8c1456c324ff83ddaf2c8c04e3c24ede0d09",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          65,
+          29,
+          937,
+          1417
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          170,
+          75,
+          977,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 110,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            110,
+            16,
+            1112,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 32,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/30-taunt.png"
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "31-victory.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/31-victory-v1.png",
+      "masterSha256": "e74a32f470f219c36b5b6a5f8db7c48672057e5ba4edc5b0447eb090b97b63f7",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-31-victory-v1--e74a32f470f2-pair.png",
+      "pngSha256": "4eb0458fc13354ec0e6646b35ac7f926970d51d740b55585ad74057d28ca2931",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/31-victory.webp",
+      "webpSha256": "de71f1ab421a9e4062b6329483e8728e8dabbf1cb41f87f8e7d19b7f02bf1d78",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          63,
+          32,
+          973,
+          1418
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          152,
+          78,
+          994,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 94,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            94,
+            16,
+            1096,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 32,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/31-victory.png"
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "32-defeat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-7/masters/miss-direction/32-defeat-v1.png",
+      "masterSha256": "e8034702cbe84eb7961b02c8a8fea7a3834e98608feca77b3b876aae95b6e063",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/miss-direction-32-defeat-v1--e8034702cbe8-pair.png",
+      "pngSha256": "ff8211dc4856bac8f6a12812e877fc72b2a83af92281843a4ea265805c4cf682",
+      "archiveWebp": "app/assets/fighters/miss-direction/sprites/32-defeat.webp",
+      "webpSha256": "beb36ecfd150de26fc56978427a59a74f69596dd475c5229fad72e74187bd049",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          88,
+          132,
+          996,
+          1388
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          153,
+          197,
+          994,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 72,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            72,
+            16,
+            1074,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 59,
+          "discardedOneAlphaPixels": 5,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-7/png/miss-direction/32-defeat.png"
+    }
+  ]
+}

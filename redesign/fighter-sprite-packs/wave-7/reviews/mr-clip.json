@@ -1,0 +1,994 @@
+{
+  "fighter": "mr-clip",
+  "reviewer": "Independent production review",
+  "results": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/01-ready-stance-v1.png",
+      "rawSha256": "65f906430e1aeb9d14fd869e61d1a8c2829e5956a1614942eb43f2b1cf6b5235",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-01-ready-stance-v1--65f906430e1a-pair.png",
+      "sourceAlphaBounds": [
+        83,
+        15,
+        952,
+        1415
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The silver rails and genuine open center read on both backgrounds with the original eyes and frown. Two attached gray fists and both silver feet support the stance. No stray fringe is visible at gameplay scale.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/02-strike-high-v1.png",
+      "rawSha256": "20930a52d1137354fe9c31239bb3813d9e24aa002fb8225db8ab9fcfebcba501",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-02-strike-high-v1--20930a52d113-pair.png",
+      "sourceAlphaBounds": [
+        75,
+        16,
+        1029,
+        1422
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One attached fist rises near eye level, with both feet grounded. The open clip center remains fully transparent and the ivory gi and silver frame hold.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/03-strike-mid-v1.png",
+      "rawSha256": "b23c06cb6f79def236989a9f1e5bf51f854721f6d66c1c17f5f993f5ce98c6dd",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-03-strike-mid-v1--b23c06cb6f79-pair.png",
+      "sourceAlphaBounds": [
+        27,
+        16,
+        1046,
+        1420
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The fully extended chest-level fist separates from the diagonal high punch. Two separate rails, floating face elements and both planted silver feet match the portrait.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/04-strike-low-v1.png",
+      "rawSha256": "82612e17fd0c1ae25d0c5697f0961758de4b5029ba30cbdff0bbf651b96382ee",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-04-strike-low-v1--82612e17fd0c-pair.png",
+      "sourceAlphaBounds": [
+        16,
+        28,
+        1046,
+        1392
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One low fist and bent lead knee distinguish the low attack. The rear foot and clip arch are complete and the head opening remains transparent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/05-guard-high-v1.png",
+      "rawSha256": "db9edaf393e7f547018e36cde6d6684638d77f3817ba3eea12dbbe33963f96af",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-05-guard-high-v1--db9edaf393e7-pair.png",
+      "sourceAlphaBounds": [
+        122,
+        14,
+        911,
+        1419
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Two linked fists rise beside the open head as a readable guard. Both sleeves and legs connect normally with the same expressive eyes and frown.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/06-guard-mid-v1.png",
+      "rawSha256": "c8dc602e30ce63b560b97b03b20473e28b44342fafc29c87b8b828a3c0aa9c47",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-06-guard-mid-v1--c8dc602e30ce-pair.png",
+      "sourceAlphaBounds": [
+        79,
+        16,
+        1000,
+        1426
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The mid guard crosses two distinct gray hands at the chest. Feet, faceted gi and the open head are complete on both backgrounds, with no visible edge fragments.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/07-guard-low-v1.png",
+      "rawSha256": "83c29f303b3d458821dd2d3f8cf93a9f841d49704107f3f7bedfd2dcbaaf2a2e",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-07-guard-low-v1--83c29f303b3d-pair.png",
+      "sourceAlphaBounds": [
+        41,
+        14,
+        1025,
+        1431
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One hand drops to thigh height and the knees lower into a wide guard. The whole silver silhouette and true head aperture are clean in both composites.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/08-block-impact-v1.png",
+      "rawSha256": "bc1df040d6d60470b9a69c44c29ef1b5bab0317b3704a317f88236093e5e2470",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-08-block-impact-v1--bc1df040d6d6-pair.png",
+      "sourceAlphaBounds": [
+        68,
+        24,
+        907,
+        1436
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One attached hand braces the other forearm, distinct from crossed fists. The clip frame tilts coherently, the open center stays clear and both feet remain in view.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/09-hit-reel-v1.png",
+      "rawSha256": "6bacb59adcb35a80cc469992ebf5059f84d6b8d37d09b4e725de37883d9f694c",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-09-hit-reel-v1--6bacb59adcb3-pair.png",
+      "sourceAlphaBounds": [
+        84,
+        19,
+        935,
+        1437
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The rails, eyes and brows lean together while one whole silver foot lifts in recoil. The open center and both complete hands remain legible with no visible particulate in either theme.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/10-dodge-v1.png",
+      "rawSha256": "65b2979fa48f7a776e1c6b35716e3a758d364516403831bdfa8f3d3d94b82279",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-10-dodge-v1--65b2979fa48f-pair.png",
+      "sourceAlphaBounds": [
+        17,
+        126,
+        1053,
+        1362
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The torso drops away from the front foot, giving the dodge a readable profile. Both silver feet remain complete and the leaning head aperture stays open.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/11-attack-windup-v1.png",
+      "rawSha256": "f8bf37d6cba7e99450c4e6ac716a9540de65cf00b321c5281b5dc312d9c52a22",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-11-attack-windup-v1--f8bf37d6cba7-pair.png",
+      "sourceAlphaBounds": [
+        49,
+        16,
+        1013,
+        1439
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The rear elbow pulls behind the torso while the other guard extends forward. The arch, angled brows and two full feet preserve the character.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/12-attack-recovery-v1.png",
+      "rawSha256": "6da52eb4d9cd19f207e6238cf82ba7f1063019649c3e5cfd1e701cc6332c16c6",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-12-attack-recovery-v1--6da52eb4d9cd-pair.png",
+      "sourceAlphaBounds": [
+        139,
+        14,
+        861,
+        1425
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The lowered hand is naturally cupped in the inset view and both arms attach clearly. The settling stance, complete feet and open frame mark recovery.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/13-advance-lunge-v1.png",
+      "rawSha256": "33664fe72066e0737e1e06bbc7cab0f61cb0836e07f8183cffbbcb3ea359c675",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-13-advance-lunge-v1--33664fe72066-pair.png",
+      "sourceAlphaBounds": [
+        12,
+        53,
+        1070,
+        1396
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A long rear leg and raised attached lead fist show a strong forward lunge. All silver contour edges and both feet fit inside the tight frame.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/14-retreat-v1.png",
+      "rawSha256": "5c832887693279e1c55581afba3ac142cad8834a3fd962dc5aa62703aa9b1ab0",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-14-retreat-v1--5c8328876932-pair.png",
+      "sourceAlphaBounds": [
+        21,
+        14,
+        925,
+        1430
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One raised silver sole clearly disengages as the other foot supports the body. Both short arms remain connected and the opening between the rails is maintained.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/15-counterattack-v1.png",
+      "rawSha256": "5db9198376379cd02614da82e0b3349657f8562fc195b774c509b83aabcbf0dc",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-15-counterattack-v1--5db919837637-pair.png",
+      "sourceAlphaBounds": [
+        58,
+        12,
+        991,
+        1415
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "The raised fist remains beside the head and the other stays down, reading as a static partial high guard. Send a compact bent-arm counter clearly across the front line, with a body turn and two intact head rails.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/16-knockdown-v1.png",
+      "rawSha256": "1db6d60aa1b52a84bb8511dff79c47306885c741058b515c784a15b76905ab56",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-16-knockdown-v1--1db6d60aa1b5-pair.png",
+      "sourceAlphaBounds": [
+        29,
+        96,
+        1031,
+        1369
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One attached open hand braces the seated weight and the other forms a separate guard. Both feet, the slanted silver opening and the original expressive face remain intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/17-get-up-v1.png",
+      "rawSha256": "6cd163921e4e53cedcdd3a01f10cf98e5e0fefd2d27ca3394b1c73641e529349",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-17-get-up-v1--6cd163921e4e-pair.png",
+      "sourceAlphaBounds": [
+        50,
+        36,
+        977,
+        1421
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One planted foot and one folded shin support the rising figure. The connected knee hand, other attached fist and gently tilted clip head stay coherent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/18-critical-strike-v1.png",
+      "rawSha256": "8d2f15bfc05666e0ae142eba0f60848437c46ac01d547f454b654ccf2410535b",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-18-critical-strike-v1--8d2f15bfc056-pair.png",
+      "sourceAlphaBounds": [
+        10,
+        55,
+        1072,
+        1391
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Wide lead bend and a more elevated driving arm distinguish the critical strike. The full rear foot and front fist remain framed, with both rails and the aperture intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/19-critical-impact-v1.png",
+      "rawSha256": "75eaf45e06f704adeb56a342074e5ae0ddbbb339f3f7791f771d3245ff9039f8",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-19-critical-impact-v1--75eaf45e06f7-pair.png",
+      "sourceAlphaBounds": [
+        2,
+        2,
+        1076,
+        1447
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "The rim, raised shoe and supporting foot run to within a few pixels of the image edge, with antialias touching the border. Preserve the heavy lean and lifted leg while giving the entire figure clear transparent margin.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/20-focus-v1.png",
+      "rawSha256": "5c8c652bd0bfee501f83fb5c7b12c1a8f5c9d68f8366ef4eac0b235d178b6d67",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-20-focus-v1--5c8c652bd0bf-pair.png",
+      "sourceAlphaBounds": [
+        202,
+        16,
+        844,
+        1424
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Joined hands and lowered pupils form a centered focus pose. Both sleeves and shoes connect, and the opening and lower silver ends match the portrait.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/21-kata-v1.png",
+      "rawSha256": "2019ff8d4a0be57eefd0f9f684b2e976bca80d37de89b076777e89393463e717",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-21-kata-v1--2019ff8d4a0b-pair.png",
+      "sourceAlphaBounds": [
+        59,
+        18,
+        1026,
+        1412
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The raised open palm and lowered opposite hand give the kata a formal silhouette. Full digits, connected feet and the clear clip aperture remain visible in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/15-counterattack-v2.png",
+      "rawSha256": "04fa5d023124d76d528c42a3879f7dfc845b72653365df97e9b9dae7754f71ff",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-15-counterattack-v2--04fa5d023124-pair.png",
+      "sourceAlphaBounds": [
+        41,
+        12,
+        1023,
+        1429
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The revision delivers a bent cross-body thrust in front of the torso while the second hand chambers separately. The rail opening and both complete feet remain recognizable.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/22-use-item-v1.png",
+      "rawSha256": "f954f4818910d508ece5873a0c821572f3bfc360bc199758ba5f9450d732a60b",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-22-use-item-v1--f954f4818910-pair.png",
+      "sourceAlphaBounds": [
+        80,
+        15,
+        964,
+        1424
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One small document is visibly gripped at chest height with a separate guarded fist. The original silver face and ivory folds remain consistent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/23-signature-attack-v1.png",
+      "rawSha256": "8a9594d386963ade57103e792e5ef9b1bb2280a0a1496b7a08cb430ae2c679e8",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-23-signature-attack-v1--8a9594d38696-pair.png",
+      "sourceAlphaBounds": [
+        11,
+        13,
+        1049,
+        1419
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "The native view shows two exposed curved palms with three clearly articulated fingertips and one thumb each. Add a distinct shorter outer digit to each while keeping the matched clamp gesture, connected wrists, and open head.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/24-power-up-v1.png",
+      "rawSha256": "6b49f0f6c487c7ef2137168077370d38a276ee226f16380f7202f6003a3e2b5f",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-24-power-up-v1--6b49f0f6c487-pair.png",
+      "sourceAlphaBounds": [
+        8,
+        12,
+        1074,
+        1429
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The two unarmed fists and wide squat read as power-up. Both foot contours fit inside the narrow source margin and the silver opening stays true.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/19-critical-impact-v2.png",
+      "rawSha256": "90cdf6dc8e6b575b7ba17c31a8aef9cd1118a29321758d2d9eaaf206f2bc3046",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-19-critical-impact-v2--90cdf6dc8e6b-pair.png",
+      "sourceAlphaBounds": [
+        132,
+        142,
+        1008,
+        1323
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The wider revision keeps the heavy backward recoil, raised whole shoe and full arched rim with substantial transparency on every side. Both hand connections and facial rails remain intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/25-recover-heal-v1.png",
+      "rawSha256": "a59891d88269344ee94528088222899e90e13a750df64a4cafba0ca6ca3e184b",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-25-recover-heal-v1--a59891d88269-pair.png",
+      "sourceAlphaBounds": [
+        210,
+        13,
+        881,
+        1420
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Closed eyes and an attached hand at the chest give the upright recovery a quiet posture. The lower hand is naturally pressed into the hip with partial side occlusion and both feet are complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/26-thinking-v1.png",
+      "rawSha256": "9492c9001f22a7a50b1e1aff36439b01b274b93d478c2741fb6ff8569475846b",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-26-thinking-v1--9492c9001f22-pair.png",
+      "sourceAlphaBounds": [
+        194,
+        23,
+        795,
+        1416
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One connected hand settles beside the mouth as the other forearm supports it. The two unbroken rails and clean open space preserve the original thinking silhouette.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/27-status-affliction-v1.png",
+      "rawSha256": "d8c315f070f7b525984089e7cf3ca471513682f4db02c48aee300b017b6834df",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-27-status-affliction-v1--d8c315f070f7-pair.png",
+      "sourceAlphaBounds": [
+        128,
+        32,
+        889,
+        1429
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A dropped head, buckled knees and one curled hand at the brow distinguish affliction from thought. Both silver feet and the head gap remain clear.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/23-signature-attack-v2.png",
+      "rawSha256": "8e8b13167baaefb614a434f435e79b9e5fc08844971aff9b3f54b105f81f8b89",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-23-signature-attack-v2--8e8b13167baa-pair.png",
+      "sourceAlphaBounds": [
+        10,
+        11,
+        1047,
+        1422
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "Native inspection still shows a thumb and three fingertips on each fully visible curved form. Keep the two-hand clasp idea, but give each a true fourth finger or visibly curl the hands so the overlap reads naturally.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/28-weakened-v1.png",
+      "rawSha256": "4ad7d5e46f3b5e63044b2cb58b11271ae60384fc4819db15354493b6e026a5de",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-28-weakened-v1--4ad7d5e46f3b-pair.png",
+      "sourceAlphaBounds": [
+        91,
+        50,
+        950,
+        1420
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A tilted wire head, lowered pupils and two relaxed hands visibly slump. Both wrists and both feet remain anatomically connected and the open head topology stays legible.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/29-entrance-v1.png",
+      "rawSha256": "52fa847107d48fc2851e8080f99c04b84dbbe5bb1f774b1fff03fcd3d88d6398",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-29-entrance-v1--52fa847107d4-pair.png",
+      "sourceAlphaBounds": [
+        22,
+        14,
+        1035,
+        1412
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "Native detail shows three separate long fingertips and a thumb on the open trailing hand, with no credible line for the fourth. Close that hand into a relaxed moving fist or restore the small fourth fingertip while retaining the stepping sole and open head.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/30-taunt-v1.png",
+      "rawSha256": "60fe63ddb017bb04df9340df88d6c1de7cc086bc63d8d1954c0e1ba97454845c",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-30-taunt-v1--60fe63ddb017-pair.png",
+      "sourceAlphaBounds": [
+        120,
+        11,
+        947,
+        1418
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The extended pointing finger, linked wrist and other hand at the waist form a recognizable taunt. The full silver feet and original face remain consistent on both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/23-signature-attack-v3.png",
+      "rawSha256": "0ad5cbdfee405940e528ff1b6e579e2071667706a4ccc89415a6ff9ebe66a612",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-23-signature-attack-v3--0ad5cbdfee40-pair.png",
+      "sourceAlphaBounds": [
+        24,
+        17,
+        1034,
+        1425
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The revised upper hand has four separate fingertips and a thumb. The lower tilted cup shows a smaller overlapping digit in native view. Two connected wrists and the open clip frame preserve the distinctive signature.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/31-victory-v1.png",
+      "rawSha256": "1ad1b1faddd2e66bd297566a1823f69bae329f8f56f347d7763fdf0c0c67f2ab",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-31-victory-v1--1ad1b1faddd2-pair.png",
+      "sourceAlphaBounds": [
+        80,
+        13,
+        953,
+        1421
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A lifted silver fist and smiling mouth create a clear victory. The complete silver rail, remaining wrist and both planted feet keep the original character.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/32-defeat-v1.png",
+      "rawSha256": "67fb2b17fb9d2a6ac65002a961bc3f2e6eadb012b6df0bc9d811819760652af9",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-32-defeat-v1--67fb2b17fb9d-pair.png",
+      "sourceAlphaBounds": [
+        59,
+        152,
+        933,
+        1427
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "The exposed knee hand shows a defined thumb and only three articulated ends in the native crop. Change it to a more clearly curled relaxed hand or add the short outer digit while preserving the seated defeat, tilted arch and two complete feet.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/29-entrance-v2.png",
+      "rawSha256": "8ef15371a2bd3993cd81cc880c39b7847ad91f419db8ebccfb4c7c6a68bd2094",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-29-entrance-v2--8ef15371a2bd-pair.png",
+      "sourceAlphaBounds": [
+        46,
+        12,
+        1037,
+        1416
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The revised swinging hand closes naturally with distinct knuckles. The attached arms, full lifted sole and transparent opening keep the entrance pose clear on both backgrounds.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "redesign/fighter-sprite-packs/wave-7/masters/mr-clip/32-defeat-v2.png",
+      "rawSha256": "a077ec43e9d3c436460d1d2903baadbb256508a4da37331f56c7c5b8d5be38a1",
+      "proof": "redesign/fighter-sprite-packs/wave-7/reviews/proofs/mr-clip-32-defeat-v2--a077ec43e9d3-pair.png",
+      "sourceAlphaBounds": [
+        57,
+        147,
+        906,
+        1428
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The knee hand is now a recognizable curled fist with rounded knuckles. The bowed open rail, two connected arms, seated knees and full silver feet stay intact in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    }
+  ]
+}

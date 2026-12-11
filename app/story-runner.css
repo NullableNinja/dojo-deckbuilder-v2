@@ -1,7 +1,7 @@
 /* The character campaign story runner (app/story-runner.tsx) and the chapter verdict under a result certificate.
    One runner, a few looks keyed by the campaign's presentation template (data-template); any other template uses
    the standard look. Tokens only, so light and dark both follow (the terminal look is a fixed printed object, as
-   before). Text and portraits first: no scene art needed. */
+   before). */
 @layer components {
   /* The scene: a printed narrative page laid over the dimmed house. The page is clipped at the top-right corner with a
      folded flap, taped at the top, outlined and dropped onto an offset shadow (filters on the card, so the clip keeps
@@ -24,6 +24,21 @@
   .story-page > * { min-width: 0; }
   .story-page-head span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .story-page-head span:last-child { flex: 0 0 auto; }
+
+  /* Keep the encounter painting in view while the page below it turns. */
+  .story-card.has-scene-art { width: min(920px, 100%, max(570px, 92svh)); background: var(--story-paper); }
+  .story-scene-art { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: var(--pf-stage-deep); border-bottom: 2px solid var(--story-edge); }
+  .has-scene-art .story-page { min-height: 0; padding-block: 16px clamp(18px, 3vw, 28px); clip-path: none; }
+  .has-scene-art .story-page::before, .has-scene-art .story-scene-tape { display: none; }
+  .has-scene-art .story-page-head { margin-bottom: 12px; padding-right: 0; }
+  .has-scene-art .story-intertitle { padding-block: 8px 12px; }
+  .has-scene-art .story-beat { grid-template-columns: minmax(0, 1fr); }
+  .has-scene-art .story-beat.is-narration .story-beat-copy { padding-block: 2px; }
+  @media (max-height: 520px) and (min-width: 600px) {
+    .story-card.has-scene-art { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); width: min(920px, 100%); background: var(--pf-stage-deep); }
+    .story-scene-art { align-self: center; border-bottom: 0; }
+    .has-scene-art .story-page { padding-inline: 18px; }
+  }
 
   .story-intertitle { display: grid; gap: 12px; justify-items: center; padding: clamp(18px, 6vw, 48px) 0 clamp(10px, 3vw, 24px); text-align: center; }
   .story-intertitle .eyebrow { color: var(--story-accent); }
@@ -74,7 +89,10 @@
   @media (prefers-reduced-motion: reduce) { .story-scene .story-intertitle h2 { transform: none !important; } .story-scene-tape { transform: translateX(-50%); } }
   :root:is([data-motion="reduced"], [data-motion="off"]) .story-scene .story-intertitle h2 { transform: none; }
   @media (max-width: 560px) {
-    .story-scene { --story-corner: 22px; }
+    .story-scene { --story-corner: 22px; gap: 10px; padding-inline: 12px; }
+    .story-card { filter: drop-shadow(1px 0 0 var(--story-edge)) drop-shadow(-1px 0 0 var(--story-edge)) drop-shadow(0 1px 0 var(--story-edge)) drop-shadow(0 -1px 0 var(--story-edge)) drop-shadow(4px 5px 0 var(--story-shadow)); }
+    .story-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+    .story-controls .primary { grid-column: 1 / -1; min-height: 50px; }
     .story-beat { grid-template-columns: minmax(0, 1fr); justify-items: start; }
     .story-speaker-art { width: 104px; }
     .story-line { font-size: 19px; }

@@ -1,0 +1,42 @@
+{
+  "fighter": "knuckleton-the-brawler",
+  "catalogId": "DDB-CHR-CORE-019",
+  "number": 9,
+  "key": "hit-reel",
+  "version": 2,
+  "file": "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/09-hit-reel-v2.png",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252fa-bd6a-7aa0-8c26-f8e8a33f68f6/exec-acd334dd-e348-4574-a19f-6fac98826e63.png",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "prompt": "Use case: stylized-concept. One individual full-body transparent PNG standee for the Paper-Fu game. Image 2 is the independently approved Ready Stance. Reproduce this exact character identity, original scale, bare ochre digits under the layered wraps, angular face, and matte folded-paper construction while changing the named pose only. Preserve Knuckleton the Brawler exactly: a compact massively stocky square body with strong golden ochre/mustard paper skin, thick blunt rectangular clean-shaven jaw and cheeks, small straight thin mouth, two black dot eyes without visible white sclera, thick flat black rectangular brows, one short narrow charcoal mohawk strip and a bald head with plain sides, square ochre nose. He wears the original sleeveless warm brick-red wrap gi over a charcoal V-shaped undershirt, short matching red cropped trousers with torn hems and tiny original scarlet stitch details, plain charcoal knotted belt with two thick short ends, chunky off-white wraps physically layered around both fists leaving mustard fingers and opposed thumb, separate broad off-white bands around both ankles, two charcoal flat-soled open-toed sandals with sturdy dark straps and visible mustard toes. Preserve the exact huge but anatomically attached square wrapped fists, each with four plausible knuckles and one opposing thumb, not padded boxing gloves. Exactly two arms and two legs, no weapon. Preserve his strong simple expression and compact original proportions regardless of emotion. Use a crisp matte tactile paper texture, angular folded cut-paper surfaces with shallow local inter-layer contact shadows. Show the exact character full-body in a right-facing three-quarter view, 5:6 portrait image for 1147×1372 output, with generous transparent clearance around hair, both fists and both original sandal soles. Maintain consistent head size and physical scale, leaving extra space above low seated poses. Native real RGBA transparency with clean negative spaces. Ignore portrait-extraction stripes, bright magenta fringe and near-zero background clutter. No floor, ground shadow, backdrop, panel, streak, glow, realistic skin, unrelated person, text, brand, badge, new clothing, gore, liquids, weapon or accessory except the single held paper consumable in the Use Item slot.\n\nPose 09 hit-reel. Image 1 is the exact edit target. Edit only the two hands: close both open palms into two natural solid wrapped fists on their existing wrists. Both fists must show four tightly curled ochre digit/knuckle folds and one opposing thumb tucked across the wrap. Remove the old spread fingers entirely. Keep their existing two different heights, the same lean back, the original expression, ochre face, red suit, charcoal wraps and belt, precisely two grounded intact sandals, original paper texture and the clear transparent silhouette. This needs to stay a mild planted hit reel rather than a raised-leg impact. Keep all correct design and visual parts in Image 1. Image 2 is the approved Ready reference.\nRender precisely two connected wrapped hands and two complete open-toe sandals. Keep actual hair tips, wrap corners and both soles clear inside true alpha. Render only Knuckleton and the concretely named prop in the Use Item slot.",
+  "references": [
+    "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/09-hit-reel-v1.png",
+    "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/09-hit-reel-v1.png": "a0285f92005abbecd393ff45ee6c9a0ffde6fd9bf47c85ec2e7ffe9377d886c3",
+    "redesign/fighter-sprite-packs/wave-5/masters/knuckleton-the-brawler/01-ready-stance-v1.png": "94497c962084571af248bd3edb13eafe7bfbe387f1fc36edb1aaedc666060395"
+  },
+  "rawSha256": "0b13a6273e6e496a25d69be01981a8deb6a3f9cdd715355634fb8c885121fe2f",
+  "rawMode": "RGBA",
+  "nativeSize": [
+    1083,
+    1452
+  ],
+  "nativeVisibleAlphaBounds": [
+    47,
+    77,
+    993,
+    1404
+  ],
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "targetCanvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "savedAt": "2026-12-08T04:58:04.152911+00:00",
+  "status": "pending-independent-review"
+}

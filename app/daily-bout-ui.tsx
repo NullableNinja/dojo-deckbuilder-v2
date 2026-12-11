@@ -5,6 +5,8 @@ import { artistUrl, facingProps, fighterIllustrationUrl } from "./card-art";
 import { biggestHit, dailyNumber, dayLabel, roundStrip, shareText, streaks, utcDay, DAY_MS, type DailyMark, type DailyResult } from "./daily-bout.ts";
 import { fileDailyResult, useDailyRecord } from "./daily-store.ts";
 import { fighterById as byId, fighterName, launchDailyBout, todaysBout } from "./daily-launch.ts";
+import { useMatchEdition } from "./match-edition";
+import { attemptsLeft, readReview, REVIEW, reviewFor } from "./quarterly-review";
 import { navigate, serializeRoute } from "./routing";
 import { faceOff } from "./fighter-voices.ts";
 import { playFoley } from "./paper-foley";
@@ -89,14 +91,32 @@ function untilNextBout(now: number) {
   return hours > 0 ? `${hours} h ${minutes} min` : `${minutes} min`;
 }
 
-function Standee({ catalogId, side, line }: { catalogId: string; side: "left" | "right"; line?: string | null }) {
+function Standee({ catalogId, side }: { catalogId: string; side: "left" | "right" }) {
   const card = byId.get(catalogId);
   if (!card) return null;
+  const art = fighterIllustrationUrl(card);
   return <figure className={`daily-standee daily-standee--${side}`}>
-    {line && <blockquote className="daily-taunt">“{line}”</blockquote>}
-    <img src={fighterIllustrationUrl(card) ?? artistUrl(card)} alt="" decoding="async" {...facingProps(fighterIllustrationUrl(card))} />
+    <img src={art ?? artistUrl(card)} alt="" decoding="async" {...facingProps(art)} />
     <figcaption><b>{card.name}</b><span>ATK {card.stats?.ATK ?? "—"} · DEF {card.stats?.DEF ?? "—"} · SPD {card.stats?.Speed ?? "—"}</span></figcaption>
   </figure>;
+}
+
+function WeeklyReviewLink() {
+  const edition = useMatchEdition("weekly");
+  const record = readReview();
+  const { bossId } = reviewFor(record.week, edition);
+  const boss = byId.get(bossId);
+  const art = boss && (fighterIllustrationUrl(boss) ?? artistUrl(boss));
+  const left = attemptsLeft(record);
+  return <a className="daily-review-link" href={serializeRoute({ page: "review" })}>
+    <span className="daily-review-copy">
+      <span className="eyebrow">{REVIEW.title}</span>
+      <strong>{fighterName(bossId)}</strong>
+      <span>{REVIEW.bossHp} HP · {left ? `${left} ${left === 1 ? "attempt" : "attempts"} left` : "Back tomorrow"}</span>
+    </span>
+    {art && <span className="daily-review-art" aria-hidden="true"><img src={art} alt="" loading="lazy" decoding="async" /></span>}
+    <span className="daily-review-arrow" aria-hidden="true">→</span>
+  </a>;
 }
 
 export default function DailyBoutPage() {
@@ -112,24 +132,33 @@ export default function DailyBoutPage() {
   let savedGame = false;
   try { savedGame = Boolean(window.localStorage.getItem("dojo-deckbuilder-v2:ddb-engine-duel")); } catch { /* storage blocked */ }
   return <main className="page-shell shell daily-page" aria-labelledby="daily-title">
-    <section className="daily-hero">
-      <div className="daily-hero-copy">
-        <span className="eyebrow">Paper-Fu Daily #{bout.number} · {dayLabel(today)} · same for everyone</span>
+    <section className="daily-hero" aria-labelledby="daily-title">
+      <header className="daily-hero-heading">
+        <span className="daily-issue">Paper-Fu Daily #{bout.number}</span>
         <h1 id="daily-title">The Daily Bout</h1>
-        <p>One fight a day. Everyone gets the same two fighters, the same shuffle, the same Market and the same opening scene, against a Certified computer with the full catalog. Only your decisions differ.</p>
-        <div className="daily-hero-actions">
-          <button type="button" className="bout-fight" onClick={() => launchDailyBout(bout)}>{result ? "Practice today's bout" : "Fight today's bout"} <span aria-hidden="true">→</span></button>
-          <span className="daily-countdown">Next bout in {untilNextBout(now)}</span>
-        </div>
-        {savedGame && <p className="daily-warning">Starting the Daily Bout replaces the match you have in progress.</p>}
-      </div>
-      <div className="daily-ring" aria-label={`${fighterName(bout.fighterId)} versus ${fighterName(bout.opponentId)}`}>
-        <Standee catalogId={bout.fighterId} side="left" line={talk.left} />
+        <p className="daily-deckline">Seeded match <span aria-hidden="true">·</span> {dayLabel(today)}</p>
+      </header>
+      <div className="daily-ring" role="group" aria-label={`${fighterName(bout.fighterId)} versus ${fighterName(bout.opponentId)}`}>
+        <Standee catalogId={bout.fighterId} side="left" />
         <b className="daily-vs" aria-hidden="true">VS</b>
-        <Standee catalogId={bout.opponentId} side="right" line={talk.right} />
+        <Standee catalogId={bout.opponentId} side="right" />
         {talk.rivalry && <p className="daily-rivalry">Rivalry on file: <b>{talk.rivalry.name}</b></p>}
       </div>
+      <div className="daily-hero-actions">
+        {result && <p className="daily-bout-status">{result.won ? "Won" : "Lost"} today's official bout in {result.rounds} {result.rounds === 1 ? "round" : "rounds"}</p>}
+        {savedGame && <p id="daily-resume-warning" className="daily-warning">Starting the Daily Bout replaces the match you have in progress.</p>}
+        <button type="button" className="bout-fight" aria-describedby={savedGame ? "daily-resume-warning" : undefined} onClick={() => launchDailyBout(bout)}>{result ? "Practice today's bout" : "Fight today's bout"} <span aria-hidden="true">→</span></button>
+        <span className="daily-countdown">Next bout in {untilNextBout(now)}</span>
+        <details className="daily-hero-details">
+          <summary>Bout briefing</summary>
+          <p>Everyone gets the same fighters, shuffle, Market and opening scene against a Certified computer with the full catalog.</p>
+          {talk.left && <p><strong>{fighterName(bout.fighterId)}</strong> “{talk.left}”</p>}
+          {talk.right && <p><strong>{fighterName(bout.opponentId)}</strong> “{talk.right}”</p>}
+        </details>
+      </div>
     </section>
+
+    <WeeklyReviewLink />
 
     <div className="daily-columns">
       <section className="daily-panel" aria-labelledby="daily-today-title">

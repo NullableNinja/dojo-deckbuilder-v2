@@ -351,9 +351,11 @@ export function RulesReader({ initialChapterId = "", initialSectionId = "", head
 
   return <HovercardContext.Provider value={hovercards}><main className="rules-page shell page-shell">
     <SectionHeader eyebrow="Official game guide" title="Full rules." intro="Find a chapter, search a term, and get back to the table." art={headerArt} />
-    <div className="rules-toolbar"><label className="search-box large"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search all rules—Flow, Tempo, KO, Combo…" aria-label="Search all rules" />{query && <button type="button" onClick={() => setQuery("")} aria-label="Clear rules search">×</button>}</label><span className="source-badge">{RULE_CHAPTERS.length} focused chapters · filed for table use</span></div>
+    <div className="reference-tools rules-tools">
+      <div className="rules-toolbar"><label className="search-box large"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search all rules" aria-label="Search all rules" />{query && <button type="button" onClick={() => setQuery("")} aria-label="Clear rules search">×</button>}</label><span className="source-badge">{RULE_CHAPTERS.length} chapters</span></div>
+      {!query && <label className="mobile-chapter-picker"><span>Jump to a chapter · {certifiedCount} of {RULE_CHAPTERS.length} certified</span><select value={selected.id} onChange={(event) => chooseChapter(event.target.value)}>{RULE_CHAPTERS.map((chapter) => <option value={chapter.id} key={chapter.id}>{chapterNumber(chapter)} · {chapter.title}{certified.has(chapter.id) ? " ✓" : ""}</option>)}</select></label>}
+    </div>
     {!query && <PocketReference onOpen={openPocket} />}
-    <label className="mobile-chapter-picker"><span>Jump to a chapter · {certifiedCount} of {RULE_CHAPTERS.length} certified</span><select value={selected.id} onChange={(event) => chooseChapter(event.target.value)}>{RULE_CHAPTERS.map((chapter) => <option value={chapter.id} key={chapter.id}>{chapterNumber(chapter)} · {chapter.title}{certified.has(chapter.id) ? " ✓" : ""}</option>)}</select></label>
     {query ? <section className="rule-search-results" aria-live="polite">
       <h2>{query.trim().length < 2 ? "Keep typing…" : `${hits.length}${hits.length === MAX_SEARCH_RESULTS ? "+" : ""} matching passage${hits.length === 1 ? "" : "s"}`}</h2>
       {hits.length ? hits.map((hit) => <button type="button" key={`${hit.chapter.id}-${hit.section?.id ?? INTRO_KEY}-${hit.blockIndex}`} onClick={() => chooseHit(hit)}>

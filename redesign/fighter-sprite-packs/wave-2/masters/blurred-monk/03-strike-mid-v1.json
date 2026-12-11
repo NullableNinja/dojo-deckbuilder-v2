@@ -1,0 +1,40 @@
+{
+  "fighter": "blurred-monk",
+  "catalogId": "DDB-CHR-CORE-003",
+  "number": 3,
+  "key": "strike-mid",
+  "version": 1,
+  "file": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/03-strike-mid-v1.png",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252fa-bd6a-7aa0-8c26-f8e8a33f68f6/exec-31d45470-7ada-4ff9-b636-b8ea63ab7603.png",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "prompt": "Use case: stylized-concept. ONE individual transparent PNG fighter standee for the game Paper-Fu, not a sheet, card, or scene. Image 1 is the approved Ready Stance. Preserve that exact character model, head-to-body proportions, folded-paper material and color, bare feet, and face direction. Match its apparent size for standing poses. Keep the exact bald tan-yellow folded-paper monk with thick dark-brown eyebrows, two big round white eyes with dark pupils, broad compact bald head, simple round ear and nose construction, medium sky-blue matte layered gi and trousers, one cream knotted belt with two ends, and bare feet. Preserve the compact stylized head-to-body proportions and simple cardstock depth. Strong silhouette using crisp smooth handmade cut-paper edges, shallow shadows limited to adjacent pieces, no physical 3D toy. Whole figure faces screen right in a readable three-quarter view; head, hands and bare soles fully inside generous transparent margins on an approximately 5:6 portrait canvas for 1147 × 1372 export. Keep body scale consistent across standing and seated poses and let seated poses occupy less height instead of zooming. Exactly two anatomically coherent arms and two legs; if an unobstructed hand shows, use one thumb and four credible fingers; closed fists and anatomical overlaps are welcome. Preserve the portrait’s identity independently of its extraction artifacts. No horizontal stripes or tails, matte fringe, rim or halo, diffuse haze, ground shadows, scenery, character duplicates, opponent, words, branding, border, or panel. Transparent background with real alpha and crisp negative spaces. Only the named dodge and signature slots may include a tiny bounded pale-blue paper effect.\n\nPose 03 strike-mid. A simple mid-height extended closed fist pointing to screen right. Keep the opposite arm compact at the ribs and the shoulder, elbow, fist, and two bare legs separately readable.\nFor this pose keep exactly one complete, clean silhouette with no pale-blue motion accent. Render only Blurred Monk on true transparency.",
+  "references": [
+    "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/01-ready-stance-v1.png"
+  ],
+  "referenceSha256": {
+    "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/01-ready-stance-v1.png": "6551b1761ab37165b8a472b4c3602c698a23bf017f5bbca672c93890f73d254a"
+  },
+  "rawSha256": "d1e1706028d15aa70246e1fe96d2c31eaee562a57f57056fe20cc1bba09286f6",
+  "rawMode": "RGBA",
+  "nativeSize": [
+    1083,
+    1452
+  ],
+  "nativeVisibleAlphaBounds": [
+    48,
+    68,
+    1054,
+    1395
+  ],
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "targetCanvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "savedAt": "2026-12-08T02:22:43.748161+00:00",
+  "status": "pending-independent-review"
+}

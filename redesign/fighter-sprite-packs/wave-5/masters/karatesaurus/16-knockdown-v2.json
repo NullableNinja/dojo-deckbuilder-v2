@@ -1,0 +1,37 @@
+{
+  "fighter": "karatesaurus",
+  "name": "Knockdown",
+  "key": "knockdown",
+  "number": 16,
+  "version": 2,
+  "raw": "redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/16-knockdown-v2.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Surgical background-only cleanup on this already-drawn isolated Karatesaurus game standee. Remove every one of the THREE detached yellow triangular reaction wedges above and in front of the hood snout at upper right. Completely replace those detached graphics with genuine transparent alpha. The boy, his one connected costume tail, both hands, two completely shown bare feet, flattened off-balance seated posture, original surprised eyes and mouth, green felt dinosaur hood and its original three teeth, colors and shadowed construction must stay the exact same. No other artwork or props should be added around or behind him. One exact stance, complete figure, identical wide clear composition, RGBA transparency. The cloth and main silhouette must be visually clean, retaining the same cropped paper texture and complete fins.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-00bc82ea-70ab-41f7-a7f5-b9e7ae60c4a9.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1145,
+    1374
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    24,
+    74,
+    1125,
+    1349
+  ],
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-5/masters/karatesaurus/16-knockdown-v1.png",
+      "sha256": "2cf64c1d4057ab3f28445fce0bf3f1ac4c81a747a8ceb0f7b8acf61bc468d613"
+    }
+  ],
+  "sourceSha256": "72ae73c3dfb6bc4f889c5c4eb510d37f69ffd15bc6ee505fdaa1d59242a9bd01",
+  "rawSha256": "72ae73c3dfb6bc4f889c5c4eb510d37f69ffd15bc6ee505fdaa1d59242a9bd01",
+  "createdAt": "2026-12-08T05:04:07.950974+00:00",
+  "status": "Pending independent visual review"
+}

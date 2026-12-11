@@ -14,7 +14,7 @@ import {
   type NightBookEntry, type NightBookGroup, type TestimonyScenes,
 } from "./story-night-book-list";
 import { type Facts, type StorySave } from "./story-mode";
-import { campaignOutro, chapterIntro, type StoryScript } from "./story-runner";
+import { campaignOutro, ChapterArtwork, chapterIntro, chapterResultScript, type StoryScript } from "./story-runner";
 import { boxesToScript } from "./story-scenes";
 import { Heading, type SceneRequest } from "./story-space";
 
@@ -32,7 +32,7 @@ async function wordsFor(entry: NightBookEntry): Promise<Box[]> {
   return override ? [{ ...entry.boxes[0], text: override }, ...entry.boxes.slice(1)] : entry.boxes;
 }
 
-type Replay = { id: string; kicker: string; title: string; scripts: StoryScript[] };
+type Replay = { id: string; kicker: string; title: string; scripts: StoryScript[]; chapterId?: string };
 
 /** A testimony's scenes as replays, from its dossier: the opening, each chapter won with its victory, the ending. */
 function replaysOf(dossier: Dossier, entry: TestimonyScenes): Replay[] {
@@ -41,8 +41,8 @@ function replaysOf(dossier: Dossier, entry: TestimonyScenes): Replay[] {
     ? [{ id: "opening", kicker: "Opening", title: campaign.intertitles.opening ?? campaign.title, scripts: [{ intertitle: campaign.intertitles.opening ?? campaign.title, kicker: `${dossier.name} · ${campaign.title}`, beats: campaign.opening.beats }] }]
     : [];
   const chapters = [...campaign.nodes].sort((a, b) => a.order - b.order).filter((node) => entry.chapters.includes(node.id)).map((node): Replay => ({
-    id: node.id, kicker: `Chapter ${node.order} · vs. ${node.opponentName}`, title: campaign.intertitles.nodes?.[node.id] ?? node.title,
-    scripts: [...chapterIntro(dossier, node, false), { beats: node.victory, pose: "victory" }],
+    id: node.id, chapterId: node.id, kicker: `Chapter ${node.order} · vs. ${node.opponentName}`, title: campaign.intertitles.nodes?.[node.id] ?? node.title,
+    scripts: [...chapterIntro(dossier, node, false), chapterResultScript(node, true)],
   }));
   const outro = entry.ending ? campaignOutro(dossier) : [];
   const ending: Replay[] = outro.length ? [{ id: "ending", kicker: "Ending", title: "Ending & post-credits", scripts: outro }] : [];
@@ -54,7 +54,8 @@ function TestimonySceneList({ id, entry, play }: { id: string; entry: TestimonyS
   if (dossier === undefined) return <p id={id} className="sm-note" role="status">Pulling the file…</p>;
   if (!dossier?.campaign) return <p id={id} className="sm-note">This testimony's scenes are not on file yet.</p>;
   const { template, title } = dossier.campaign;
-  return <ol id={id} className="sm-nb-list is-nested">{replaysOf(dossier, entry).map((replay) => <li key={replay.id}>
+  return <ol id={id} className="sm-nb-list is-nested">{replaysOf(dossier, entry).map((replay) => <li className="sm-nb-replay" key={replay.id}>
+    {replay.chapterId && <ChapterArtwork chapterId={replay.chapterId} className="sm-nb-thumbnail" lazy />}
     <span><small>{replay.kicker}</small><b>{replay.title}</b></span>
     <button type="button" className="button ghost" onClick={() => play({ label: `${title}: ${replay.title}`, template, scripts: replay.scripts })} aria-label={`Replay ${replay.title}`}>Replay</button>
   </li>)}</ol>;

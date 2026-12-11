@@ -1,0 +1,37 @@
+{
+  "fighter": "custodian-kwon",
+  "name": "Use Item",
+  "key": "use-item",
+  "number": 22,
+  "version": 2,
+  "raw": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/22-use-item-v2.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Edit the attached original isolated Custodian Kwon cut-paper sprite. Make a single small precise anatomy correction to his one raised hand pinching the gray paper ticket. Preserve the existing long index finger and opposable thumb visibly pinching the single ticket in the same position, and preserve its folded unprinted gray shape. His other three fingers are bent and compactly tucked into that same palm. The current lower curl stack shows only two curled fingertip pads; add a small distinctly shorter third curled fingertip pad for the little finger, just below the current two curls, smoothly joined to the palm at the outer lower edge. It should be visible as a short small rounded tip with one subtle papercraft contour on the lower right of the raised hand. Ensure exactly five total digits in that hand, natural consistent scale and shadow, and retain the same relaxed forward grip. Keep the other hand resting by the open pouch exactly as supplied. Match everything else as closely as possible: exact face and glasses, eye direction, teal outfit, belt and pouch, body pose, complete shoes, scale, canvas framing, and light/shadow within the flat tactile paper layers. Keep true alpha transparency; no floor, symbols, text, other items, scenery or color changes. This is one complete full-body sprite with two arms and two legs.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-2e5e45dc-7e3f-4f4f-9109-6957a63a34c4.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1148,
+    1371
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    0,
+    30,
+    1077,
+    1354
+  ],
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-playable-fighter-poses/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/22-use-item-v1.png",
+      "sha256": "b194bd0c3869c432195bc58b0c965d6c13e9d68853e1d569708bb4a99899e954"
+    }
+  ],
+  "sourceSha256": "c67b17a223b213b785c7a8b470f186fecff2af774eb475e7e0522e36916affdb",
+  "rawSha256": "c67b17a223b213b785c7a8b470f186fecff2af774eb475e7e0522e36916affdb",
+  "createdAt": "2026-12-08T02:02:14.350550+00:00",
+  "status": "Pending independent visual review"
+}

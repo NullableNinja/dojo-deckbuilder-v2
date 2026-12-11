@@ -83,27 +83,40 @@ export function QuarterlyReview() {
   const call = (planId: string) => { if (!attempt) return; attempt.bout.coach(planId); setAttempt(play(attempt)); };
   const close = () => { if (attempt?.report) { setReport(attempt.report); setRecord(readReview(week)); } setAttempt(null); };
   const boss = setup?.opponentId ?? review.bossId;
+  const bossArt = portrait(boss);
   return <section className="qr-panel" aria-labelledby="qr-title">
-    <div className="qr-boss" aria-hidden="true"><img src={portrait(boss)} alt="" {...facingProps(portrait(boss))} /></div>
+    <header className="qr-header">
+      <span className="eyebrow">Weekly boss · New Manager every Monday</span>
+      <h1 id="review-title">{REVIEW.title}</h1>
+    </header>
+    <div className="qr-manager">
+      <span className="eyebrow">{REVIEW.bossTitle} · {week.replace("-W", ", week ")}</span>
+      <h2 id="qr-title">{shortName(boss)}</h2>
+      <p className="qr-facts">{REVIEW.bossHp} HP · {REVIEW.difficulty} difficulty</p>
+      <p className="qr-attempts">{left ? `${left} ${left === 1 ? "attempt" : "attempts"} left today` : "No attempts left today"}</p>
+    </div>
+    {bossArt && <div className="qr-boss" aria-hidden="true"><img src={bossArt} alt="" decoding="async" {...facingProps(bossArt)} /></div>}
     <div className="qr-body">
-      <span className="eyebrow">Weekly boss · {week.replace("-W", ", week ")}</span>
-      <h2 id="qr-title">{REVIEW.bossTitle}: {shortName(boss)}</h2>
-      <p className="qr-briefing">{review.briefing}</p>
-      <p className="qr-facts">{REVIEW.bossHp} HP · {REVIEW.difficulty} difficulty · carries {reviewCardName(review.equipment, review.edition) ?? "something heavy"} · score: the damage you deal before you go down</p>
-      <Milestones week={week} best={record.best} />
-      <dl className="qr-stats">
-        <div><dt>Your best this week</dt><dd>{record.best}{record.bestFighter ? <small> with {shortName(record.bestFighter)}</small> : null}</dd></div>
-        <div><dt>Attempts today</dt><dd>{left} of {REVIEW.attemptsPerDay}</dd></div>
-        {record.lastWeek && <div><dt>Last week</dt><dd>{record.lastWeek.best}</dd></div>}
-      </dl>
       <div className="qr-actions">
         <label className="qr-fighter"><span>Your fighter</span>
           <select value={fighterId} onChange={(event) => setFighterId(event.target.value)}>{roster.map((card) => <option key={card.catalogId} value={card.catalogId}>{card.name}</option>)}</select>
         </label>
         <button type="button" className="button primary" onClick={start} disabled={!left || !setup}>{left ? "Start the review" : "Back tomorrow"} <span aria-hidden="true">→</span></button>
       </div>
-      <small className="qr-note">Your agent fights on its own; every {COACHING.every} rounds you make the call from the corner. Everyone faces the same Manager and shuffle this week, so the same calls give the same bout. Milestones pay once a week.</small>
       {report && <ReviewReport report={report} />}
+      <div className="qr-scorecard">
+        <h3>This week's damage</h3>
+        <dl className="qr-stats">
+          <div><dt>Your best</dt><dd>{record.best}{record.bestFighter ? <small> with {shortName(record.bestFighter)}</small> : null}</dd></div>
+          {record.lastWeek && <div><dt>Last week</dt><dd>{record.lastWeek.best}</dd></div>}
+        </dl>
+        <Milestones week={week} best={record.best} />
+      </div>
+      <details className="qr-details">
+        <summary>Review briefing</summary>
+        <p className="qr-briefing">{review.briefing}</p>
+        <p>The Manager carries {reviewCardName(review.equipment, review.edition) ?? "something heavy"}. Your agent fights on its own, and you call the plan every {COACHING.every} rounds. Your score is the damage you deal before you go down. Milestones pay once a week.</p>
+      </details>
     </div>
     {attempt && <BoutReelDialog beats={attempt.beats} start={attempt.start} place={REVIEW.title} cardName={cardName} onClose={close}
       fighters={[{ card: BY_ID.get(attempt.fighterId) as unknown as ArtCard, name: shortName(attempt.fighterId), maxHp: attempt.maxHp[0] }, { card: BY_ID.get(attempt.bossId) as unknown as ArtCard, name: shortName(attempt.bossId), maxHp: attempt.maxHp[1] }]}

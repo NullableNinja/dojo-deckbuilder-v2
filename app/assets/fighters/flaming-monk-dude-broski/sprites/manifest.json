@@ -1,0 +1,2447 @@
+{
+  "fighter": "flaming-monk-dude-broski",
+  "poseSetVersion": 32,
+  "canvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "groundAnchorY": 1360,
+  "planned": 32,
+  "completed": 32,
+  "status": "complete",
+  "remaining": [],
+  "poses": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "01-ready-stance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/01-ready-stance-v1.png",
+      "masterSha256": "6533602115d220093be76bc69a2afad2bc3782fd3742869426f33b001749733e",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-01-ready-stance-v1--6533602115d2-pair.png",
+      "pngSha256": "b368ac46e5dc2f89498b258a7e2e317a331602850b6187759fbc9c73ccf6bed7",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/01-ready-stance.webp",
+      "webpSha256": "44b1b4c43e962c2b7256f9b9f8abd77621fb8a350402ef77c1c5259bebbb660c",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          29,
+          16,
+          1113,
+          1364
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          45,
+          45,
+          1102,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 1,
+          "registeredShiftY": 10,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/01-ready-stance.png"
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "02-strike-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/02-strike-high-v1.png",
+      "masterSha256": "badbbdd1c95d7e55164388d145a2bf0f6d0a681e68cf3cefc04e930fce92888a",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-02-strike-high-v1--badbbdd1c95d-pair.png",
+      "pngSha256": "e91f84f97258d5dcaa9492f6f8a449fe152028e66f220a002e1f22404473e6a9",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/02-strike-high.webp",
+      "webpSha256": "2db662a7ae5f7e53110aa1334cc4ea595ae5d0ffe7b4de9a6547ee97a4def207",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          28,
+          35,
+          1115,
+          1364
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          44,
+          65,
+          1103,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 1,
+          "registeredShiftY": 11,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/02-strike-high.png"
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "03-strike-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/03-strike-mid-v1.png",
+      "masterSha256": "7c3940a8b9cf3a71be5431afdccad4f869a178bb4769934e0b5f1bbe204f132c",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-03-strike-mid-v1--7c3940a8b9cf-pair.png",
+      "pngSha256": "d7fe44fae0c60d8a9133be01437b7681ed27fb863c122c57a92b5bcdf5dbca90",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/03-strike-mid.webp",
+      "webpSha256": "cbbc5aec689224e7b5c2351568893b4c7ca622fc82d2b97aae74a97009c4dbfe",
+      "placement": {
+        "sourceSize": [
+          1149,
+          1369
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          32,
+          15,
+          1127,
+          1358
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          42,
+          57,
+          1105,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 32,
+          "width": 1115,
+          "height": 1328,
+          "sourceRectangle": [
+            0,
+            0,
+            1149,
+            1369
+          ],
+          "destinationRectangle": [
+            16,
+            32,
+            1131,
+            1360
+          ],
+          "scale": 0.9704090513489991,
+          "scaleX": 0.9704090513489991,
+          "scaleY": 0.9700511322132944,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -5,
+          "registeredShiftY": 10,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/03-strike-mid.png"
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "04-strike-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/04-strike-low-v1.png",
+      "masterSha256": "1305682a19ddbc0df3958861d9c06816ad04dc18a15041b3f15ec5301bec89c3",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-04-strike-low-v1--1305682a19dd-pair.png",
+      "pngSha256": "72522b31e93403b9743dc9d6ceea0a415d489383b438f54536adf720f58a6e0a",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/04-strike-low.webp",
+      "webpSha256": "e8c908e40cc00aab3948373c40fb93bbd6d98253382b2aa8f55e49ce517099c3",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          34,
+          53,
+          1106,
+          1347
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          51,
+          98,
+          1096,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 2,
+          "registeredShiftY": 27,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/04-strike-low.png"
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "05-guard-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/05-guard-high-v1.png",
+      "masterSha256": "92958b4ead751a8770065da0dc109e0476a95cbb63f31f0465b1c7e5c414a95b",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-05-guard-high-v1--92958b4ead75-pair.png",
+      "pngSha256": "418ebbf00f3bc9ee9da68776b6604e20655139e1f0da7bd4e5fe4bc73ff61cb1",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/05-guard-high.webp",
+      "webpSha256": "ed8a24ba3b81928da53eb831e48460c1a2b2830926c94af9ab6d3a2389794a76",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1373
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          28,
+          15,
+          1112,
+          1363
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          45,
+          48,
+          1101,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 23,
+          "width": 1115,
+          "height": 1337,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1373
+          ],
+          "destinationRectangle": [
+            16,
+            23,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737800436999272,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 2,
+          "registeredShiftY": 10,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/05-guard-high.png"
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "06-guard-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/06-guard-mid-v1.png",
+      "masterSha256": "f22066ca38036337c7c0f5eaee8c44ac49c0255b93e8a977b827229eafe82088",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-06-guard-mid-v1--f22066ca3803-pair.png",
+      "pngSha256": "4cb21b884f2435989d501fd0cc3c0786808cb3be068a0f4c9431d1e0d75e48c4",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/06-guard-mid.webp",
+      "webpSha256": "9f1784b96d9bf882011a5ccde8addc678a7133b47dac5f93548a43e2c66b2122",
+      "placement": {
+        "sourceSize": [
+          1146,
+          1373
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          30,
+          12,
+          1114,
+          1362
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          46,
+          48,
+          1101,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 25,
+          "width": 1115,
+          "height": 1335,
+          "sourceRectangle": [
+            0,
+            0,
+            1146,
+            1373
+          ],
+          "destinationRectangle": [
+            16,
+            25,
+            1131,
+            1360
+          ],
+          "scale": 0.9729493891797557,
+          "scaleX": 0.9729493891797557,
+          "scaleY": 0.9723233794610342,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 1,
+          "registeredShiftY": 11,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/06-guard-mid.png"
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "07-guard-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/07-guard-low-v1.png",
+      "masterSha256": "aace7cc3fab8633d3b89beab4f763a680424cf4f71ced3c375a024cec5bd94bf",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-07-guard-low-v1--aace7cc3fab8-pair.png",
+      "pngSha256": "594c0f5d1d4940c718f97c7894495b89f857801a9f891329452400ba941c32a9",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/07-guard-low.webp",
+      "webpSha256": "d2404881ab2d810a3524dba77f6383ffe724b5883ebad54551f5975ffdbb3461",
+      "placement": {
+        "sourceSize": [
+          1143,
+          1376
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          35,
+          78,
+          1093,
+          1354
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          57,
+          115,
+          1090,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 18,
+          "width": 1115,
+          "height": 1342,
+          "sourceRectangle": [
+            0,
+            0,
+            1143,
+            1376
+          ],
+          "destinationRectangle": [
+            16,
+            18,
+            1131,
+            1360
+          ],
+          "scale": 0.9755030621172354,
+          "scaleX": 0.9755030621172354,
+          "scaleY": 0.9752906976744186,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 7,
+          "registeredShiftY": 21,
+          "discardedOneAlphaPixels": 2,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/07-guard-low.png"
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "08-block-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/08-block-impact-v1.png",
+      "masterSha256": "e93bd0be5073e584271412bae094dcf7450b35b14be7359758ea1d68f1144d13",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-08-block-impact-v1--e93bd0be5073-pair.png",
+      "pngSha256": "eaeb2970530fe94f882342e2c6c4cf0ed35e2f384cf2a096e08f4e39444fe1ef",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/08-block-impact.webp",
+      "webpSha256": "f67481b3f2c6239f0d1804b9cae9f443af6fad0251f0224005d8c84d93d14cfb",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          63,
+          13,
+          1103,
+          1358
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          68,
+          50,
+          1080,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -10,
+          "registeredShiftY": 15,
+          "discardedOneAlphaPixels": 13,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/08-block-impact.png"
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "09-hit-reel.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/09-hit-reel-v1.png",
+      "masterSha256": "b1b4bd5e74a71dda56ecfe1e60f41216c56cfe664bbe7c165b6e9ebf70d9914f",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-09-hit-reel-v1--b1b4bd5e74a7-pair.png",
+      "pngSha256": "69befc609d8c240172016593e105eb63f830541f02f2b4840e7cc29a49e05784",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/09-hit-reel.webp",
+      "webpSha256": "ca9a0b85fec0f086861dd8a3d7b91f7bfea4a3ce8832d3e5ed07879392139d90",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          16,
+          19,
+          1113,
+          1362
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          39,
+          51,
+          1108,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 7,
+          "registeredShiftY": 13,
+          "discardedOneAlphaPixels": 59,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/09-hit-reel.png"
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "10-dodge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/10-dodge-v1.png",
+      "masterSha256": "c230ba5a4356959803860ecb4faafe6ac241fc800c4a5aee80444c32630168da",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-10-dodge-v1--c230ba5a4356-pair.png",
+      "pngSha256": "60f9aff4604bbb5aedea54c5694023de216f2b8b96cf49a92599ce2067631d84",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/10-dodge.webp",
+      "webpSha256": "87b4d1000c1638e6327930e752c27e225cedf1e1992793f53d2d0b33aeff0ce5",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          50,
+          135,
+          1087,
+          1337
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          69,
+          189,
+          1078,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 4,
+          "registeredShiftY": 36,
+          "discardedOneAlphaPixels": 47,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/10-dodge.png"
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "11-attack-windup.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/11-attack-windup-v1.png",
+      "masterSha256": "f374ba6464f1be78d2c26629efbc1d6f62bd06d831b34cbfaf56c15de4310e3b",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-11-attack-windup-v1--f374ba6464f1-pair.png",
+      "pngSha256": "972144cc707bca3b73e3206dcdf796139a35424c607ace8f15a06a628d2b2158",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/11-attack-windup.webp",
+      "webpSha256": "0df10111220c2b4efda2ca24f3eed8b65ef0a8c2dec55a4b97c29838f1d3eb0e",
+      "placement": {
+        "sourceSize": [
+          1146,
+          1372
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          31,
+          27,
+          1112,
+          1355
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          48,
+          69,
+          1100,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 26,
+          "width": 1115,
+          "height": 1334,
+          "sourceRectangle": [
+            0,
+            0,
+            1146,
+            1372
+          ],
+          "destinationRectangle": [
+            16,
+            26,
+            1131,
+            1360
+          ],
+          "scale": 0.9729493891797557,
+          "scaleX": 0.9729493891797557,
+          "scaleY": 0.9723032069970845,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 2,
+          "registeredShiftY": 17,
+          "discardedOneAlphaPixels": 5,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/11-attack-windup.png"
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "12-attack-recovery.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/12-attack-recovery-v1.png",
+      "masterSha256": "2afadcbabf2a98c182f5ebd528482c72c307cdeeb7a54a9917f55e9483861043",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-12-attack-recovery-v1--2afadcbabf2a-pair.png",
+      "pngSha256": "3f1c513b0018ce945421a2c9e2b375891193d7db18f1fcca44e3d8b87ddd3b21",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/12-attack-recovery.webp",
+      "webpSha256": "9d03eba75e8711723db6870c92f26c7fb9075954ef991d759cbbee39f709d0f2",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          25,
+          22,
+          1114,
+          1364
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          42,
+          53,
+          1104,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 2,
+          "registeredShiftY": 11,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/12-attack-recovery.png"
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "13-advance-lunge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/13-advance-lunge-v1.png",
+      "masterSha256": "1a1195c0096e7dfd6c2d10978546abae6d99792a7e064d2ca77f6d570aadcb33",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-13-advance-lunge-v1--1a1195c0096e-pair.png",
+      "pngSha256": "bbf726f328576f8ea4591eb99da20cace732415d67696e1dcc7825687db0f7e1",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/13-advance-lunge.webp",
+      "webpSha256": "fc595d4c0c45d2a8b81b1edf22eb18d8b0457495aff25b0affb5e4eb72807436",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          23,
+          80,
+          1119,
+          1299
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          40,
+          173,
+          1108,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 2,
+          "registeredShiftY": 73,
+          "discardedOneAlphaPixels": 7,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/13-advance-lunge.png"
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "14-retreat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/14-retreat-v1.png",
+      "masterSha256": "021cbf50777dea86335bd917b2265c8ceba36f543279fbb1d51a1b4f0aca71dc",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-14-retreat-v1--021cbf50777d-pair.png",
+      "pngSha256": "e7eddc72d48ca4c71e87a7737bf3d63f0c62919778d8b095b6d9f466cd438a33",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/14-retreat.webp",
+      "webpSha256": "24bc4752698e8bb644a2d6a124a08610715eb2aa69df0d3ca5eb3dae2cb7942d",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          112,
+          15,
+          1025,
+          1365
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          129,
+          45,
+          1019,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 4,
+          "registeredShiftY": 10,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/14-retreat.png"
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "15-counterattack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/15-counterattack-v1.png",
+      "masterSha256": "82af2cdb0a89997de2b2fbe1f5a78f913b72fd94f00d564dea9be81c75864305",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-15-counterattack-v1--82af2cdb0a89-pair.png",
+      "pngSha256": "f1a00fe6b2ef58af79e944f1e0559f68d7859aa921d210b62c0fd7f1d4e3775a",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/15-counterattack.webp",
+      "webpSha256": "01a2dac649a23b41f98fe80135d838dcdaa0e77a3600ce60906b2b9c407ba25c",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          29,
+          18,
+          1118,
+          1362
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          43,
+          50,
+          1104,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -1,
+          "registeredShiftY": 11,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/15-counterattack.png"
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "16-knockdown.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/16-knockdown-v1.png",
+      "masterSha256": "608cf790e2e3dc0d54c642aef70b3cf923e7025add4f79accb5c7bdcb1d9d2c5",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-16-knockdown-v1--608cf790e2e3-pair.png",
+      "pngSha256": "e3df1d543b4b39b9db8ef9d4f1bbe2ba68276a90dc782a1647dc594b0d1b53eb",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/16-knockdown.webp",
+      "webpSha256": "90c9f41dcb6012e7bafa48841b3bfcc53e7c5a735558778025b0a6bf86e27e8b",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          21,
+          86,
+          1126,
+          1340
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          35,
+          137,
+          1111,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -2,
+          "registeredShiftY": 34,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/16-knockdown.png"
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "17-get-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/17-get-up-v1.png",
+      "masterSha256": "4b661d49b275273e6b71a369ab30e09a0f52d3d94528be4ba85e73f677312d10",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-17-get-up-v1--4b661d49b275-pair.png",
+      "pngSha256": "543c7c26d89b77d0e1ec3bfde20f5c473b5c06330ef1771fad03a931d94a7f8c",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/17-get-up.webp",
+      "webpSha256": "e5c3518dc02d27834046a21f126680d254b12bce119e5a7bcc730d9f2182dfcb",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          39,
+          65,
+          1102,
+          1337
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          56,
+          120,
+          1092,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 2,
+          "registeredShiftY": 37,
+          "discardedOneAlphaPixels": 14,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/17-get-up.png"
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "18-critical-strike.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/18-critical-strike-v1.png",
+      "masterSha256": "c03fcff31d6720352a4ec7bacabb47cd6d16ccdc6841e7856900e2ae1dd87fcc",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-18-critical-strike-v1--c03fcff31d67-pair.png",
+      "pngSha256": "e3cef95a5be6de8622eb586b510eb0d3f54aef7f182b5aa15e19e19a76ccac3e",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/18-critical-strike.webp",
+      "webpSha256": "286ad1648ef86f37895e030b91232bc12ed2a51e311c8c9ab42e066a448b430e",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          25,
+          15,
+          1135,
+          1359
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          33,
+          52,
+          1113,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -8,
+          "registeredShiftY": 15,
+          "discardedOneAlphaPixels": 12,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/18-critical-strike.png"
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "19-critical-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/19-critical-impact-v1.png",
+      "masterSha256": "4164283df9613ace5d5ba87ca892e55227a738d1bb4c498fd0ccb9a2085cabef",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-19-critical-impact-v1--4164283df961-pair.png",
+      "pngSha256": "abd585b188636ed4e62babb79e69edfca4ca1595f4a60e4f936f4c5d34543b9a",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/19-critical-impact.webp",
+      "webpSha256": "64d6dd8c82f139a93203ea19a8477009b305698b16d45741076075dda7cbde27",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          19,
+          40,
+          1126,
+          1362
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          34,
+          71,
+          1114,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 12,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/19-critical-impact.png"
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "20-focus.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/20-focus-v1.png",
+      "masterSha256": "7a00917b5f52cad6c6a4c4d0d8f07ec41de8e3a20f31968d811f8e6d6a6fa0f2",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-20-focus-v1--7a00917b5f52-pair.png",
+      "pngSha256": "6dd5402df681b0a2fdad60c8d52c8c359b1a1f8e3b4a413a519ea790a6783584",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/20-focus.webp",
+      "webpSha256": "c07469ae91fdc9302257565ce70ac705047b0554787d377ed120404e9aff8c28",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          133,
+          15,
+          983,
+          1367
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          159,
+          42,
+          988,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 14,
+          "registeredShiftY": 6,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/20-focus.png"
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "21-kata.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/21-kata-v1.png",
+      "masterSha256": "34decb2f535b691e194b2d95d23a7ed1dc6943f2ae6f1b189ffbb4c32ecb1e02",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-21-kata-v1--34decb2f535b-pair.png",
+      "pngSha256": "18550f0566b52df04828028e913c3c9684335bbfd1fc9fc51837d0169a601590",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/21-kata.webp",
+      "webpSha256": "5e985184e7ce0ab707686bef6270cd060f095c4a61c57b2e72366ea14b179098",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1373
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          30,
+          13,
+          1112,
+          1361
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          47,
+          48,
+          1101,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 23,
+          "width": 1115,
+          "height": 1337,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1373
+          ],
+          "destinationRectangle": [
+            16,
+            23,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737800436999272,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 2,
+          "registeredShiftY": 12,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/21-kata.png"
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "22-use-item.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/22-use-item-v1.png",
+      "masterSha256": "ce8058095d301a58dd05105fb1a4a0b1f8c703a4c06609036283137be9d7c442",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-22-use-item-v1--ce8058095d30-pair.png",
+      "pngSha256": "4a7776b857239bc9738edb6049bbb332695d567c0926dfee4323673b7d8e0e92",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/22-use-item.webp",
+      "webpSha256": "b7f1c71f0fa541d1a2ab59ba86fa9ac81f4403402093135f5a41e47ae97d7076",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          27,
+          14,
+          1115,
+          1364
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          43,
+          45,
+          1104,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 1,
+          "registeredShiftY": 11,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/22-use-item.png"
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "23-signature-attack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/23-signature-attack-v1.png",
+      "masterSha256": "e2842644c9e4c9109975ede7affe4b889039c884ccec1cf5dfd670a40ee199b1",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-23-signature-attack-v1--e2842644c9e4-pair.png",
+      "pngSha256": "8b64c0a3d0b7ccc3cf1abbabd4d4e6841ae284b538c7006ca71024ef559eacad",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/23-signature-attack.webp",
+      "webpSha256": "eabe23ed1835d750ad0c16dd16a1d4a25f065a9cce111abf0f8d36854947a81b",
+      "placement": {
+        "sourceSize": [
+          1147,
+          1371
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          27,
+          48,
+          1117,
+          1341
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          44,
+          104,
+          1104,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 28,
+          "width": 1115,
+          "height": 1332,
+          "sourceRectangle": [
+            0,
+            0,
+            1147,
+            1371
+          ],
+          "destinationRectangle": [
+            16,
+            28,
+            1131,
+            1360
+          ],
+          "scale": 0.972101133391456,
+          "scaleX": 0.972101133391456,
+          "scaleY": 0.9715536105032823,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 2,
+          "registeredShiftY": 29,
+          "discardedOneAlphaPixels": 34,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/23-signature-attack.png"
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "24-power-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/24-power-up-v1.png",
+      "masterSha256": "e2339ff2d0379f1dda181b96fd6fa17b51e047880180a5c3d58da928a22f1770",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-24-power-up-v1--e2339ff2d037-pair.png",
+      "pngSha256": "34d390d64ef8c36f9792dbb0ed3b1da14f9ec68ae9e2ee58c9a25250d33718b1",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/24-power-up.webp",
+      "webpSha256": "b2bb3f4c7d779740d518d28a08519891f8b15913203539c5e1f41ec33affe61d",
+      "placement": {
+        "sourceSize": [
+          1146,
+          1372
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          29,
+          11,
+          1116,
+          1361
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          44,
+          47,
+          1102,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 26,
+          "width": 1115,
+          "height": 1334,
+          "sourceRectangle": [
+            0,
+            0,
+            1146,
+            1372
+          ],
+          "destinationRectangle": [
+            16,
+            26,
+            1131,
+            1360
+          ],
+          "scale": 0.9729493891797557,
+          "scaleX": 0.9729493891797557,
+          "scaleY": 0.9723032069970845,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 11,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/24-power-up.png"
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "25-recover-heal.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/25-recover-heal-v1.png",
+      "masterSha256": "01e1c66c375b9fd27c0c85848ef6784ba546aefe8471736bff95d49799ee8d01",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-25-recover-heal-v1--01e1c66c375b-pair.png",
+      "pngSha256": "8f18dc32616eee6aa78a369e9a9e211c6b84e62d4da54373539a2b54e0930667",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/25-recover-heal.webp",
+      "webpSha256": "f6ec63fbfa1d709c90eec2509946ca342ceb83f6e608dd22d17836f2bbf6aa2a",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          86,
+          16,
+          1027,
+          1367
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          115,
+          42,
+          1033,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 16,
+          "registeredShiftY": 7,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/25-recover-heal.png"
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "26-thinking.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/26-thinking-v1.png",
+      "masterSha256": "35cd2b97857c3c03ac83f2ffbcba5d2ef3b318a93844e62a7f50f53a99cad36f",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-26-thinking-v1--35cd2b97857c-pair.png",
+      "pngSha256": "15cfee9248c510d12de253f3c4bae9fc39874a73fe3143c9037cc9e4e28ed983",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/26-thinking.webp",
+      "webpSha256": "8609639262c15dc44b3b2874bd56200de730e3df6e737beadbf0ff9f2470d5ac",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          39,
+          14,
+          1050,
+          1436
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          106,
+          43,
+          1042,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 70,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            70,
+            16,
+            1072,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 14,
+          "discardedOneAlphaPixels": 11,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/26-thinking.png"
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "27-status-affliction.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/27-status-affliction-v2.png",
+      "masterSha256": "a98d527109ab7a971da772affa4c09bf8e534ad92accfa705cddec36a6d045a6",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-27-status-affliction-v2--a98d527109ab-pair.png",
+      "pngSha256": "8c5dfcff63c256f1de4041aa71463b623172f0ffdd016fa2803f9d8575cef442",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/27-status-affliction.webp",
+      "webpSha256": "f4a43a6db9d4f8ae1f17562848d651b91f725a9c1df2323ed90c1b47798cd39d",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          29,
+          13,
+          1114,
+          1364
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          45,
+          44,
+          1102,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 11,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/27-status-affliction.png"
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "28-weakened.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/28-weakened-v1.png",
+      "masterSha256": "0a7012ecbfef86ae107fe2d5bbd0d440f1082b02a75c8bc9a72a2ba86951c4aa",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-28-weakened-v1--0a7012ecbfef-pair.png",
+      "pngSha256": "6bca7c5acfdffec6b4a9fcee46c360c4e6de0f808b690d9e222b1cfdd46e4622",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/28-weakened.webp",
+      "webpSha256": "561b0d9f3b3a42b5f0ccb092e1b650e85e4d9342f61fb1fa191d6c18498ac0b0",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          34,
+          81,
+          965,
+          1345
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          86,
+          128,
+          993,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 37,
+          "registeredShiftY": 29,
+          "discardedOneAlphaPixels": 3,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/28-weakened.png"
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "29-entrance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/29-entrance-v1.png",
+      "masterSha256": "100710577f4b3e92ce17a830a74fad78fe7a1ef9c8ac3d3d54caf251b43a2940",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-29-entrance-v1--100710577f4b-pair.png",
+      "pngSha256": "2e835384e672549fc364e095cd6579de412c9ad33fea914d8789c38b06500f13",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/29-entrance.webp",
+      "webpSha256": "807e7f0ab9c16257468e35729f2952bd0a6b2564d30320930bbbe32a3e9f1801",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          54,
+          14,
+          1048,
+          1351
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          89,
+          57,
+          1058,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 21,
+          "registeredShiftY": 22,
+          "discardedOneAlphaPixels": 4,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/29-entrance.png"
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "30-taunt.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/30-taunt-v1.png",
+      "masterSha256": "34921a186522c64043dbb3c75a4a2996626e1f6f73468fb5f11939d7700ab6c9",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-30-taunt-v1--34921a186522-pair.png",
+      "pngSha256": "897962b831a1c13e84c395172c6b075ecf1ed9a599faa049552f09e0b8a5444d",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/30-taunt.webp",
+      "webpSha256": "e2e3c721d295d048c2e9d1ee1aa211090c55afc9c865883871f2d3fef63d9ec0",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          78,
+          11,
+          1103,
+          1371
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          76,
+          35,
+          1074,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -16,
+          "registeredShiftY": 3,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/30-taunt.png"
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "31-victory.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/31-victory-v1.png",
+      "masterSha256": "87daa5bc3d2500e6aa01c600705119413d984d4a611b28713fc27d08499f9f54",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-31-victory-v1--87daa5bc3d25-pair.png",
+      "pngSha256": "ae94dd613f21b588e7a55a737db84f23106519f37120b3bd3f1ff2058953a62a",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/31-victory.webp",
+      "webpSha256": "8bca5eb9ea7e14a6d1d74b81cab00dea31e544d0cd945e66683bddce8a00ab88",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          35,
+          21,
+          1114,
+          1363
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          48,
+          51,
+          1100,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -2,
+          "registeredShiftY": 11,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/31-victory.png"
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "32-defeat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/flaming-monk-dude-broski/32-defeat-v1.png",
+      "masterSha256": "517eb0b43052ddc440167ea3a582685d255d70f3a7e6b9b69d2a739b611f94cf",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/flaming-monk-dude-broski-32-defeat-v1--517eb0b43052-pair.png",
+      "pngSha256": "431c1d49db9d3e965c985ab8e6dac2aa5508211790c17e115ef9e026b9532d9a",
+      "archiveWebp": "app/assets/fighters/flaming-monk-dude-broski/sprites/32-defeat.webp",
+      "webpSha256": "097592cb21247a1a8752cd4c659245982427d0e49150439b9e3ee99136a3d755",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          21,
+          146,
+          1107,
+          1304
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          44,
+          231,
+          1103,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 8,
+          "registeredShiftY": 69,
+          "discardedOneAlphaPixels": 63,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/flaming-monk-dude-broski/32-defeat.png"
+    }
+  ]
+}

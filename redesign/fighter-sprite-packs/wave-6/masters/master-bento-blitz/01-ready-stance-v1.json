@@ -1,0 +1,40 @@
+{
+  "fighter": "master-bento-blitz",
+  "catalogId": "DDB-CHR-CORE-023",
+  "number": 1,
+  "key": "ready-stance",
+  "version": 1,
+  "file": "redesign/fighter-sprite-packs/wave-6/masters/master-bento-blitz/01-ready-stance-v1.png",
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252fa-bd6a-7aa0-8c26-f8e8a33f68f6/exec-7f9f8ba8-219f-4dac-947f-0ff0b178097e.png",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "prompt": "Use case: stylized-concept. One individual full-body transparent PNG for the Paper-Fu game. The canonical portrait sets exact Master Bento Blitz character identity and handmade paper material, not the background. Preserve the compact lean adult man with warm golden ochre matte paper skin, one swept charcoal pompadour with distinctive two flat light-gray streaks near the temples, black brows and small black animated eyes, rounded nose and a friendly white-tooth side smile matching the source. Original cream layered wrap martial robe and roomy cream trousers with coral-red crossover lapels, sleeve rings and ankle hems, shallow original wrist wraps in ivory, plain teal tied belt with two teal ends, exactly two dark teal split-toe tabi shoes with thin warm tan soles. One small rounded-rectangle dark-brown open bento lunchbox is physically secured at his waist beside the teal knot, with four snug compartments holding original white rice with red dot, green broccoli, thin round orange slices and yellow omelet with green garnish. Its actual connection stays natural, and the food never floats or duplicates the box. Keep exactly two connected arms and two whole legs; each unobstructed hand has four plausible curled fingers plus one opposed thumb. His authentic accessories are one blond wood broad oval unperforated rice paddle with one continuous tapered handle; when requested, exactly one pair of separate slender brown chopsticks securely held in the same other hand and one small pleated cream dumpling with a tiny red point pinched between their tips. Only show the accessories explicitly named for the specific pose, and keep their shape and attachment clear. Preserve the coherent original compact body and head size, cheerful folded-cardstock style, matte surface coloration and shallow adjacent-layer contact shading. Full-body figure faces screen right in a three-quarter view; approximately 5:6 portrait canvas for 1147×1372; generous physical alpha margin beyond hair, arms, utensils and both intact toes and heels. Keep source body scale in low and seated poses rather than enlarging to fill canvas. True transparent RGBA, clear negative spaces, no floor, scene, atmosphere, checkerboard, paper matte, magenta extraction stripes, halo, duplicate person, additional limbs/digits, labels, typography, utensils beyond those named, lids or boxes outside the single original bento, food court props, branding or cards.\n\nPose 01 Ready Stance. His original lively ready silhouette in a slight right-facing three-quarter turn, one knee modestly lifted and the other complete teal tabi shoe planted, friendly asymmetrical smile. He holds exactly one broad oval light-wood rice paddle upright in the forward hand, and his rear hand holds exactly two slender same-length brown chopsticks visibly pinching one small pleated pale dumpling with a tiny red top accent, as in the reference. Both physical grips and wrist wraps are easy to see, head, hips and both shoes clear of props. Leave ample transparent framing around every prop tip and the soles.\nThis asset establishes consistent modest head and body scale for every later pose. Keep the standing support shoe flat on the implied ground, legs continuously attached, and the other knee lifted without overlapping props or bento. The brown open bento box is physically attached to the hip, with an obvious connection just under the teal belt and only one box. Preserve only the single paddle in its own hand and the two chopsticks with their one dumpling in the other, with clearance to every tip. Exactly two hands with plausible thumb and four curled fingers, exactly two complete teal tabi shoes. The figure and all accessory contours are isolated on clean true alpha.",
+  "references": [
+    "app/assets/fighters/master-bento-blitz/portrait.webp"
+  ],
+  "referenceSha256": {
+    "app/assets/fighters/master-bento-blitz/portrait.webp": "0001a6d2686f2699ff109354867d386c8e45b5867f520ee2822e0df05b9e2506"
+  },
+  "rawSha256": "ba864aa05d2cfa4e97d1c24b1f30d1b4788510be510c27d21ab1bc65986227b4",
+  "rawMode": "RGBA",
+  "nativeSize": [
+    1145,
+    1374
+  ],
+  "nativeVisibleAlphaBounds": [
+    119,
+    47,
+    1035,
+    1326
+  ],
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "targetCanvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "savedAt": "2026-12-08T05:27:46.009566+00:00",
+  "status": "pending-independent-review"
+}

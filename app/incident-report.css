@@ -157,9 +157,14 @@
 
   @media (max-width: 760px) {
     .incident-facts { grid-template-columns: 1fr; }
-    .replay-stage { grid-template-columns: 1fr 1fr; }
+    .replay-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; box-shadow: 3px 4px 0 var(--pf-action); }
     .replay-center { grid-column: 1 / -1; grid-row: 1; }
     .replay-exchange img { width: 104px; }
+    .replay-seat b { font-size: 16px; overflow-wrap: anywhere; }
+    .replay-portrait { width: min(102px, 100%); }
+    .replay-transport { padding: 8px; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); background: var(--pf-surface); }
+    .replay-scrub { flex-basis: 150px; }
+    .replay-archive ol { grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) { .replay-hp i { transition: none; } .replay-stamp, .replay-result { transform: none; } }
 }

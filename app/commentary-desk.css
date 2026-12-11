@@ -32,7 +32,7 @@
 }
 @keyframes commentary-pop { from { opacity: 0; transform: translateY(-6px) scale(.86); } }
 @keyframes commentary-out { to { opacity: 0; transform: translateY(-4px); } }
-@media (max-width: 860px) {
+@media (max-width: 760px) {
   /* Narrow tables: the combat column scrolls, so the bubbles sit under the HUD and stack. */
   .commentary-chyron { position: fixed; top: 108px; left: 10px; right: 10px; grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .commentary-line--color { grid-column: 1; }

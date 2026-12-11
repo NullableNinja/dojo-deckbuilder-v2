@@ -1,0 +1,890 @@
+{
+  "fighter": "ink-fist",
+  "reviewer": "Independent production review",
+  "results": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/01-ready-stance-v1.png",
+      "rawSha256": "e1ba3d2045a86ce78e66e23809f4fdee659dd50fdfaffb3ede500fd8161914ec",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-01-ready-stance-v1--e1ba3d2045a8-pair.png",
+      "sourceAlphaBounds": [
+        36,
+        41,
+        1043,
+        1417
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Two anatomically connected wrapped fists and two planted feet read clearly in a compact guard. The portrait's angular hair, beard, torn indigo layers, charcoal belt, and attached ink shapes stay consistent on both backgrounds.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/02-strike-high-v1.png",
+      "rawSha256": "94ca30f2a76da6ddc51b52f5a024c678158f576333523c0378d538fca7a78a0c",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-02-strike-high-v1--94ca30f2a76d-pair.png",
+      "sourceAlphaBounds": [
+        35,
+        38,
+        1063,
+        1419
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Diagonal raised strike is distinct from the level extension, with attached shoulders and two grounded legs. Ink stays on the fists and forearms; the torn indigo outline holds in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/03-strike-mid-v1.png",
+      "rawSha256": "9c53f544b77177226dbed92d0040d61224f985a4b7f9afd5b2a6e7eab316a462",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-03-strike-mid-v1--9c53f544b771-pair.png",
+      "sourceAlphaBounds": [
+        34,
+        41,
+        1067,
+        1418
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The level extension reads at shoulder height, with a connected forward arm and distinct chambered fist. Beard, stance, dark wrap shoes and indigo shape match the approved anchor.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/04-strike-low-v1.png",
+      "rawSha256": "68e7b0019725fdb5acc97c057fa43a33bc7b4663f64b3b83cbe66c8c921e8bee",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-04-strike-low-v1--68e7b0019725-pair.png",
+      "sourceAlphaBounds": [
+        36,
+        145,
+        1047,
+        1354
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Low strike follows a clearly bent-knee base with two complete limbs on each side of the action. The dark fists remain distinct from the uniform, and the anchor's color and material remain consistent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/05-guard-high-v1.png",
+      "rawSha256": "a8e22a29a5549ca7e1a7aa1ca94da9294241a3e1f5328b6864bc92020fcaaf9f",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-05-guard-high-v1--a8e22a29a554-pair.png",
+      "sourceAlphaBounds": [
+        36,
+        39,
+        986,
+        1418
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Both attached forearms visibly rise to cover the head, with two connected wrists and no extra fist-like shapes. The anchor's hair, beard and torn dark-blue clothing hold.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/06-guard-mid-v1.png",
+      "rawSha256": "c270ee86de8d6f9ed844ea9d3df91ec6b459577b5655c5d7acedcc19ff27281b",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-06-guard-mid-v1--c270ee86de8d-pair.png",
+      "sourceAlphaBounds": [
+        35,
+        39,
+        987,
+        1418
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Two separate fists sit at chest height, articulating a mid guard below the high guard. Exposed upper arms support each bent elbow and the ink stays attached.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/07-guard-low-v1.png",
+      "rawSha256": "427447bc3d2a464e410c00f5df2b822ce38c4ea39896fdbd95f9d41bacb86ac4",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-07-guard-low-v1--427447bc3d2a-pair.png",
+      "sourceAlphaBounds": [
+        32,
+        162,
+        1049,
+        1386
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The deep crouch and lowered front fist distinguish the guard tier. One connected arm remains high, both shoes are complete and dark blues remain readable against either theme.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/08-block-impact-v1.png",
+      "rawSha256": "9c3f10b347434e5e13337c172c37d48aee1aa3754db63b34bb59ad001e07ba35",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-08-block-impact-v1--9c3f10b34743-pair.png",
+      "sourceAlphaBounds": [
+        50,
+        54,
+        1010,
+        1417
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Torso turns and compresses into two close, connected protective forearms. Both fists and the dark wrap details remain distinct without extraneous impact marks.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/09-hit-reel-v1.png",
+      "rawSha256": "96c1c8d2c3b3b9aba355e60c1f86a6d741afa3d2535f3418ff4dda95061abd86",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-09-hit-reel-v1--96c1c8d2c3b3-pair.png",
+      "sourceAlphaBounds": [
+        63,
+        54,
+        1037,
+        1417
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A backward lean opens the elbows and drops the rear fist, clearly communicating a hit reaction. Both limbs stay connected and the beard, torn clothing and pale soles match.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/10-dodge-v1.png",
+      "rawSha256": "6a23163bae09d23885e1c981e16359c2c557f9f2224b48f1de279f31583d64fb",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-10-dodge-v1--6a23163bae09-pair.png",
+      "sourceAlphaBounds": [
+        45,
+        213,
+        1040,
+        1401
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Lowered, offset head and extended leg read as an evasive slip. Two complete shoes and two attached inward fists stay coherent against both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/11-attack-windup-v1.png",
+      "rawSha256": "31a574277bb32a77d91050be113af5e95005da85045ed61a7ef76b24112fc151",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-11-attack-windup-v1--31a574277bb3-pair.png",
+      "sourceAlphaBounds": [
+        40,
+        41,
+        1032,
+        1421
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One fist is drawn past the rear shoulder with a connected flexed elbow. The other fist remains visibly chambered over a wide support stance, with both shoes and all costume details intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/12-attack-recovery-v1.png",
+      "rawSha256": "964b0816070499e98317e920fcd32f9ec4951c6e8459e9dc09c591dfe2cee212",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-12-attack-recovery-v1--964b08160704-pair.png",
+      "sourceAlphaBounds": [
+        87,
+        48,
+        974,
+        1418
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Both attached fists drop into a more open reset silhouette and legs retain plausible weight. No new ink shapes or costume variations detract from the anchor.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/13-advance-lunge-v1.png",
+      "rawSha256": "c7d8756d34a94c0470a3d823228013ac9deb4d7b719b892b855a28b3157ba5b2",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-13-advance-lunge-v1--c7d8756d34a9-pair.png",
+      "sourceAlphaBounds": [
+        25,
+        39,
+        1358,
+        1118
+      ],
+      "nativeSize": [
+        1374,
+        1145
+      ],
+      "status": "pass",
+      "findings": "Extended front fist, lowered leading knee and long trailing leg form a distinct drive forward. Both feet, the rear fist and the torn indigo hem remain inside the native crop.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/14-retreat-v1.png",
+      "rawSha256": "73cc01f9deb96b6a8cccffa8132ab2c9bb1221b45fface06040a7ee0b6885b67",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-14-retreat-v1--73cc01f9deb9-pair.png",
+      "sourceAlphaBounds": [
+        64,
+        37,
+        799,
+        1430
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Raised front shoe and backward loaded hips show a retreat step, with one complete planted foot and two anatomically connected fists. Indigo cloth and ink edges remain clear.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/15-counterattack-v1.png",
+      "rawSha256": "615b2d3da4d1b3fab163d337b6c5ace149ea834306929117e2b831252e164c34",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-15-counterattack-v1--615b2d3da4d1-pair.png",
+      "sourceAlphaBounds": [
+        48,
+        42,
+        1004,
+        1418
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Counter uses a compact across-body rising arm with visible elbow bend, separate from either straight strike. The second arm remains chambered, and the dark ink stays attached to both anatomical fists.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/16-knockdown-v1.png",
+      "rawSha256": "d84f8baa30e629211ca2af27e161facc945131e7627410389101c388088ad572",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-16-knockdown-v1--d84f8baa30e6-pair.png",
+      "sourceAlphaBounds": [
+        32,
+        236,
+        1051,
+        1383
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Seated fall shows two complete foreshortened boots, one braced arm to the floor, and a second distinct fist near the chest. Expression, silhouette and colors support the reaction in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/17-get-up-v1.png",
+      "rawSha256": "f890448af7ab2bfb913bdcbc4fe11dc596db9c3210ef911558dacacd2aeca907",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-17-get-up-v1--f890448af7ab-pair.png",
+      "sourceAlphaBounds": [
+        53,
+        160,
+        997,
+        1360
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Rising stance has one planted forward foot, a tucked rear knee and a support fist with a continuous arm. Other arm and attached ink remain distinct against both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/19-critical-impact-v1.png",
+      "rawSha256": "5ec9d9e92d836b0ebfd672b3b0c58e4065bc103170372c147fd1311ba3f6b663",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-19-critical-impact-v1--5ec9d9e92d83-pair.png",
+      "sourceAlphaBounds": [
+        36,
+        33,
+        1034,
+        1429
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The trunk opens into a pronounced backward lean and one foot lifts, distinguishing heavy impact from the two-footed hit reel. Both bent arms connect naturally and the facial expression remains on-model.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/18-critical-strike-v1.png",
+      "rawSha256": "fbd0a703d608cbea84397f93a0ea42c204be6ee2f73a0a8ede192148ffacf5d1",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-18-critical-strike-v1--fbd0a703d608-pair.png",
+      "sourceAlphaBounds": [
+        28,
+        150,
+        1050,
+        1386
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "The same upward straight arm, chambered fist and planted wide V silhouette read too close to the ordinary high strike. Give the critical strike a stronger whole-body rotation and different attacking arm line so the two slots are distinct on the mat.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/20-focus-v1.png",
+      "rawSha256": "8487dae974f9d30c112e7c4425857612d00a699552d175c206ccdb1598260b92",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-20-focus-v1--8487dae974f9-pair.png",
+      "sourceAlphaBounds": [
+        121,
+        40,
+        961,
+        1422
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Lowered chin and inward-held fists give a deliberate focus beat. The wrists, shoulders and stances stay anatomical, and no new props or ink droplets compete with the original costume.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/21-kata-v1.png",
+      "rawSha256": "fef7351e1ebeb7fd1ae51ae69198a006a31bde9d0b93356d52c45c58d7360db2",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-21-kata-v1--fef7351e1ebe-pair.png",
+      "sourceAlphaBounds": [
+        77,
+        39,
+        1007,
+        1420
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One upright formal hand and one chambered low elbow create a prescribed kata shape distinct from the symmetrical guard. Both hands are connected and readable in light and dark.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/22-use-item-v1.png",
+      "rawSha256": "fc83dd815af90711429f6680266671531299fd17655603667c243006a4374c78",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-22-use-item-v1--fc83dd815af9-pair.png",
+      "sourceAlphaBounds": [
+        35,
+        39,
+        987,
+        1419
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A single small cream slip emerges from one anatomically connected fist at eye level; the other is clearly retracted. The intentional prop, transparent background and original colors are well separated.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/23-signature-attack-v1.png",
+      "rawSha256": "d9458cf02e57d3d55db34ffed3fa8a2fa010682a578da8196dec27bd3d5eb6cb",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-23-signature-attack-v1--d9458cf02e57-pair.png",
+      "sourceAlphaBounds": [
+        32,
+        78,
+        1066,
+        1389
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One attached brush-shaped crescent marks the signature attack while preserving a single identifiable forward fist. The other arm, boots and torn gi remain coherent and the signature remains readable in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/24-power-up-v1.png",
+      "rawSha256": "7e4e97f3559fc6ae2ae5d9a602a16fa14b3779019c9d682b79f2a93dc92edce4",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-24-power-up-v1--7e4e97f3559f-pair.png",
+      "sourceAlphaBounds": [
+        61,
+        37,
+        1014,
+        1420
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Two wide raised fists and an open chest give a clear powering-up silhouette distinct from the inward high guard. Arms remain attached and dark ink wraps stay intact and readable.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/25-recover-heal-v1.png",
+      "rawSha256": "55460dab7dd6cf7625f35a10dfaeae52248ca889900eb68d47d4b2fab8c92dbf",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-25-recover-heal-v1--55460dab7dd6-pair.png",
+      "sourceAlphaBounds": [
+        65,
+        61,
+        1008,
+        1424
+      ],
+      "nativeSize": [
+        1084,
+        1451
+      ],
+      "status": "pass",
+      "findings": "Closed eyes and a connected hand to the chest distinguish healing from Get Up. The two foreshortened shoes and knee align naturally, with dark clothing and original skin tones intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/18-critical-strike-v2.png",
+      "rawSha256": "ff28626adb47e18588257b5fa43fbb772181c26c8797fa7ec9e5637c57c35633",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-18-critical-strike-v2--ff28626adb47-pair.png",
+      "sourceAlphaBounds": [
+        52,
+        173,
+        1041,
+        1378
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The revision turns sharply through a deep stance and pivots the rear heel as one overhand punch crosses at eye level. This reads differently from the tall diagonal high strike, and wrists, feet and ink stay on-model.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/26-thinking-v1.png",
+      "rawSha256": "87c0df232e94e21bd480e9687e61365b4ca397f9cdb00a9915a70e508835e931",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-26-thinking-v1--87c0df232e94-pair.png",
+      "sourceAlphaBounds": [
+        134,
+        38,
+        848,
+        1421
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One connected fist meets the chin and the second arm rests at the hip, making a contemplative stance. The angular hair, ink wraps and tear shapes retain the anchor style.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/27-status-affliction-v1.png",
+      "rawSha256": "6a24c8476ed3156c67b0de117fd195372d0ee5bac7fb5b31ebff4519b4fd280c",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-27-status-affliction-v1--6a24c8476ed3-pair.png",
+      "sourceAlphaBounds": [
+        98,
+        41,
+        967,
+        1418
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "Hand and head placement read nearly the same as Thinking, with only a worried expression and a lowered second fist. Show an involuntary affected pose with an uneven stance and the glove visibly at the temple or shielding the brow. Maintain the two original anatomical fists and attached ink.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/28-weakened-v1.png",
+      "rawSha256": "57858cb9eeb9474994a67a2bbad7d7f008ba4a24c2f7d1b392031a76793689d3",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-28-weakened-v1--57858cb9eeb9-pair.png",
+      "sourceAlphaBounds": [
+        50,
+        106,
+        1019,
+        1409
+      ],
+      "nativeSize": [
+        1088,
+        1445
+      ],
+      "status": "pass",
+      "findings": "Head dips and shoulders slump with one fist bracing the thigh and one hanging. Both hands and shoes remain attached and the torn gi stays true to the anchor.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/29-entrance-v1.png",
+      "rawSha256": "2a08db2c6df353adb498f051f8cf2e2ae9abf8b0277422a673678d1915df81ec",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-29-entrance-v1--2a08db2c6df3-pair.png",
+      "sourceAlphaBounds": [
+        71,
+        31,
+        960,
+        1398
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Natural entrance stride has one planted sole and a second raised foot visibly linked to the leg. Arms swing in opposite positions, with no prop or dark-theme clipping.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/30-taunt-v1.png",
+      "rawSha256": "08bad14a32a4565a302d1f2b79c0f4f4cfdf2ef4deb3e2c96b0bf284b5be69d9",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-30-taunt-v1--08bad14a32a4-pair.png",
+      "sourceAlphaBounds": [
+        35,
+        37,
+        1043,
+        1418
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Wide grin and turned-up beckoning fist create a readable taunt. The anatomically connected hands, charcoal belt and cream-sole footwear remain consistent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/27-status-affliction-v2.png",
+      "rawSha256": "59ce17f0f72bbac081e481a4d022a478490ad79bc62e5e2efde88b426b287094",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-27-status-affliction-v2--59ce17f0f72b-pair.png",
+      "sourceAlphaBounds": [
+        104,
+        62,
+        988,
+        1415
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A raised glove now meets the temple as he winces and shifts weight unevenly, clearly separating the afflicted pose from his chin-resting Thinking. Hands, shoulders and on-model ink all remain connected.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/31-victory-v1.png",
+      "rawSha256": "bd08137ab41e52d9e77635b17ae59c585d7fb6c4a9c960b1c36f3bb397614d30",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-31-victory-v1--bd08137ab41e-pair.png",
+      "sourceAlphaBounds": [
+        54,
+        32,
+        991,
+        1419
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A raised celebration fist, lowered other arm and broad happy expression distinguish the win from combat strikes. Both feet stay connected, with all costume and ink edges clean in either theme.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/ink-fist/32-defeat-v1.png",
+      "rawSha256": "a2bca00ad4b75fb274b9f932dc7cd6ea0388ac9788aabbcdf1ae68f68169d1d0",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/ink-fist-32-defeat-v1--a2bca00ad4b7-pair.png",
+      "sourceAlphaBounds": [
+        29,
+        185,
+        1044,
+        1287
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Head drops over the visible raised knee while the other leg folds comfortably. Separate boots and naturally braced and resting fists make a clear seated defeat without duplicating Knockdown.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    }
+  ]
+}

@@ -57,6 +57,11 @@
 .job-dispatch :is(summary, input, button):focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 @media (max-width: 760px) { .jobs-records { grid-template-columns: 1fr; } }
 @media (max-width: 600px) {
+  .jobs-fighter { max-width: none; margin: 12px 0; padding: 10px; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); background: var(--pf-surface); }
+  .jobs-fighter select { width: 100%; min-width: 0; font-size: 16px; }
   .jobs-board > li .job-card { transform: none; }
-  .job-card { padding: 20px 16px 16px; }
+  .job-card { padding: 17px 14px 14px; }
+  .jobs-board { gap: 18px; }
+  .job-tape { display: none; }
+  .job-crew { max-height: 140px; }
 }

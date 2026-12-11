@@ -1,0 +1,916 @@
+{
+  "fighter": "late-bell-lee",
+  "reviewer": "Independent production review",
+  "results": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/01-ready-stance-v1.png",
+      "rawSha256": "155e42a87070d271547c3b99fff6f0add38296b3439131bce98f21bab14ef9ac",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-01-ready-stance-v1--155e42a87070-pair.png",
+      "sourceAlphaBounds": [
+        177,
+        80,
+        967,
+        1329
+      ],
+      "nativeSize": [
+        1147,
+        1372
+      ],
+      "status": "pass",
+      "findings": "Rightward gaze, leading wrapped hand and offset full shoes read as a ready stance. One flared gold handbell, one tucked note and the attached blue temple mark match the royal-blue and raspberry portrait palette. Both hands and feet remain individually readable in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/02-strike-high-v1.png",
+      "rawSha256": "e3923d2186ad9c21703fcf8e998748a46bf9b161e556f2e18f206a882f5574be",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-02-strike-high-v1--e3923d2186ad-pair.png",
+      "sourceAlphaBounds": [
+        148,
+        74,
+        1004,
+        1332
+      ],
+      "nativeSize": [
+        1147,
+        1372
+      ],
+      "status": "pass",
+      "findings": "Raised wrapped fist extends above eye height and attaches clearly through the visible arm. The other arm carries one bell, with both shoes complete and blue gi, note and sash faithful.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/03-strike-mid-v1.png",
+      "rawSha256": "dde5f557d2dd45dcf1fca71ec7cea6582dae600e1ddba1b70893ad47df9095df",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-03-strike-mid-v1--dde5f557d2dd-pair.png",
+      "sourceAlphaBounds": [
+        89,
+        95,
+        1070,
+        1309
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "Forward horizontal fist aligns with the chest from a bent lunge. The shoulder line, opposite bell grip and complete strapped shoes read clearly on either background.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/04-strike-low-v1.png",
+      "rawSha256": "7958f433c1e89dc80713bb40c079a7a45ae15706661ef9c78503f96325028515",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-04-strike-low-v1--7958f433c1e8-pair.png",
+      "sourceAlphaBounds": [
+        93,
+        208,
+        1083,
+        1298
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "Low open-hand strike is uniquely readable above the front knee, with an attached wrist and separately raised bell hand. Both bent legs and the original robe details hold.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/05-guard-high-v1.png",
+      "rawSha256": "d5b449162c5abad5fcbd178cd50dd4d82d5e7dd87693319802dd8391a2e14c0f",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-05-guard-high-v1--d5b449162c5a-pair.png",
+      "sourceAlphaBounds": [
+        108,
+        96,
+        975,
+        1412
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Both arms rise to defend near the head, one with the same bell and one closed into a wrapped guard. Full shoes and stable sash/note edges stay visible on light and dark.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/06-guard-mid-v1.png",
+      "rawSha256": "d6131b5c14999bbf15ecc86d66e56134e329ff91bbd9a0ba8d79e5dcf509d3af",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-06-guard-mid-v1--d6131b5c1499-pair.png",
+      "sourceAlphaBounds": [
+        172,
+        82,
+        970,
+        1330
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "The lead fist rises close to the jaw and the bell withdraws to form a compact mid guard. Both wrapped forearms connect naturally and the sash and planted shoes remain clear.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/07-guard-low-v1.png",
+      "rawSha256": "ca8a545936f984f24af5d21139a0104a89483e354509b34b3283d95ecfcdcdc2",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-07-guard-low-v1--ca8a545936f9-pair.png",
+      "sourceAlphaBounds": [
+        144,
+        247,
+        996,
+        1330
+      ],
+      "nativeSize": [
+        1147,
+        1372
+      ],
+      "status": "pass",
+      "findings": "A pronounced squat takes both the bell and free fist down toward belt level. Both full shoes and hand connections remain anatomically clear, with stable royal-blue color.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/08-block-impact-v1.png",
+      "rawSha256": "63a25df075463666c0dae16770f8d7343a3de6ddfa89aeb02a2beccda9ba5a3f",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-08-block-impact-v1--63a25df07546-pair.png",
+      "sourceAlphaBounds": [
+        187,
+        82,
+        889,
+        1335
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "Chest turns into the open blocking forearm and the opposite hand independently holds the bell. The open hand is naturally oblique, with both shoes and the costume edges preserved.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/09-hit-reel-v1.png",
+      "rawSha256": "638c1094f6541412d6400b961e27dedb331c3a5c7d23f691d1ce59a6f914771c",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-09-hit-reel-v1--638c1094f654-pair.png",
+      "sourceAlphaBounds": [
+        104,
+        84,
+        1009,
+        1329
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "One lifted sole, backward shift and splayed balancing hand produce a clear hit recoil. Both arms and the near-hand bell are complete, with the unique temple mark and note intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/10-dodge-v1.png",
+      "rawSha256": "303a134dde3f76c1c92798ffa1a3a2b3efa9ce56b960b75a0dd3e235e3b175b6",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-10-dodge-v1--303a134dde3f-pair.png",
+      "sourceAlphaBounds": [
+        32,
+        279,
+        1096,
+        1319
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "Head and hip move off-center in a horizontal evasion, with a well-articulated open hand and connected bell grip. Both shoes and wraps remain complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/11-attack-windup-v1.png",
+      "rawSha256": "a73eb1f9f0afb75c6bd3a3fc548bdae326f273ea493e1f8ba3ab96e9cb0be3cf",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-11-attack-windup-v1--a73eb1f9f0af-pair.png",
+      "sourceAlphaBounds": [
+        56,
+        172,
+        1021,
+        1397
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One elbow winds up behind his torso and the other arm carries the bell forward for balance. He has two coherent leg connections and the original blue robe and sash.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/12-attack-recovery-v1.png",
+      "rawSha256": "9cf0f160b51272a8d12f5ed75fc674ab758e50ec0a5dd6f3845045ffbb2fd87e",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-12-attack-recovery-v1--9cf0f160b512-pair.png",
+      "sourceAlphaBounds": [
+        148,
+        72,
+        938,
+        1341
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "Upright rebound with a lowered diagonal bell and one high retracted fist is distinct after the windup. His full shoes, temple mark and tucked note are clear.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/13-advance-lunge-v1.png",
+      "rawSha256": "c370d31830e4f06f80ec2281087f9334beb61be6d1a80e256a4a2b10aae69560",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-13-advance-lunge-v1--c370d31830e4-pair.png",
+      "sourceAlphaBounds": [
+        62,
+        201,
+        1054,
+        1314
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "Deep lead knee and long rear leg establish a forward drive with one fist ready and the bell trailing. Both implement and feet stay complete with clean edges on both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/14-retreat-v1.png",
+      "rawSha256": "846be65e6a670e1cba4ab26c41684766d507772f8d31fb5eb04680ca6c8a4a4d",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-14-retreat-v1--846be65e6a67-pair.png",
+      "sourceAlphaBounds": [
+        113,
+        77,
+        937,
+        1406
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "One foot lifts as the hips load backward and the free palm pushes out defensively. The other hand and complete bell remain distinctly connected, with both shoes finished.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/15-counterattack-v1.png",
+      "rawSha256": "85f5aa405a9d93ca0a3a1513a1b6b455b45a6673f9bcc3d5c33be1fdb09e83ad",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-15-counterattack-v1--85f5aa405a9d-pair.png",
+      "sourceAlphaBounds": [
+        61,
+        78,
+        1005,
+        1409
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "hold",
+      "findings": "The raised straight punch reads between Strike High and Strike Mid without a distinct counter silhouette. Use a compact bent-arm cross-body hook with a visible turn while the opposite hand holds the bell close.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/16-knockdown-v1.png",
+      "rawSha256": "eba83c561ef158eb241b3db877ea69adfe4bf7e9f1b9f7b66f52d9648ff5246b",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-16-knockdown-v1--eba83c561ef1-pair.png",
+      "sourceAlphaBounds": [
+        45,
+        512,
+        1143,
+        1285
+      ],
+      "nativeSize": [
+        1185,
+        1327
+      ],
+      "status": "hold",
+      "findings": "The second native-scale inspection confirms a visible thumb and only three fingers on the resting hand. Preserve the coherent seated and bracing anatomy, and restore a fourth finger or turn the smaller hand into a naturally relaxed curl.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/17-get-up-v1.png",
+      "rawSha256": "a53c9d8ac36c23a9e9f52a20e422cdcab699ef2b17dc8d96e438935488fc2788",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-17-get-up-v1--a53c9d8ac36c-pair.png",
+      "sourceAlphaBounds": [
+        65,
+        108,
+        1017,
+        1382
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A flat supporting palm, folded rear ankle and raised front knee make a believable rise. One complete bell remains held in a separate anatomically connected arm.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/15-counterattack-v2.png",
+      "rawSha256": "3108cb7e727f2957baaafa625e2abd0556aa59f9038c6a84a3390290bba73929",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-15-counterattack-v2--3108cb7e727f-pair.png",
+      "sourceAlphaBounds": [
+        114,
+        76,
+        961,
+        1403
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The revision uses a bent cross-body hook with turned hips, clearly separating the path from the straight strikes. The lowered bell remains in one distinct attached grip and both shoes are complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/18-critical-strike-v1.png",
+      "rawSha256": "19483ad0205a104f90b55c328de5c2164447f8eeb89f91bb70658fcc45377a9a",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-18-critical-strike-v1--19483ad0205a-pair.png",
+      "sourceAlphaBounds": [
+        63,
+        105,
+        1055,
+        1334
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "Downward diagonal fist and longer lateral brace give the critical a forceful silhouette distinct from ordinary strikes. Both wrists, shoes and bell remain linked and on-model.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/19-critical-impact-v1.png",
+      "rawSha256": "8b6e22c44871a231e092a16fed705fb5d562b27cb7f069363eb7ae9b84b877cb",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-19-critical-impact-v1--8b6e22c44871-pair.png",
+      "sourceAlphaBounds": [
+        98,
+        85,
+        1021,
+        1413
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Bell swings high while a lower open palm and raised forward foot expose a stronger backward lean. Coherent hands and legs give a clear escalation from the ordinary Hit Reel.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/20-focus-v1.png",
+      "rawSha256": "f84a0f6efe10764a6a2e3b822a80852ea4698678dad3736c99b8ae328de183d4",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-20-focus-v1--f84a0f6efe10-pair.png",
+      "sourceAlphaBounds": [
+        171,
+        68,
+        906,
+        1419
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Joined wrapped hands and closed eyes convey focus. Both full shoes are planted and the clean unarmed silhouette maintains the hair, sash and card note.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/16-knockdown-v2.png",
+      "rawSha256": "faca591a7a15cba9a67cbfbc7ba49fd98c3a3c46126ec8538df81e1a94177b14",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-16-knockdown-v2--faca591a7a15-pair.png",
+      "sourceAlphaBounds": [
+        44,
+        509,
+        1148,
+        1288
+      ],
+      "nativeSize": [
+        1185,
+        1327
+      ],
+      "status": "pass",
+      "findings": "The new resting hand clearly has four fingers plus a thumb at native scale. Both complete shoes, the braced second palm and the characteristic seated reaction remain intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/21-kata-v1.png",
+      "rawSha256": "3c91b6016c5d3e52fa914baa3eedde1db58bb298e95b83a45d4b48427267f0a8",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-21-kata-v1--3c91b6016c5d-pair.png",
+      "sourceAlphaBounds": [
+        244,
+        64,
+        968,
+        1334
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "A single planted foot, raised knee and deliberate set of open hands make a distinct formal balance. Both wrists, the tucked note and original sash remain clearly connected.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/22-use-item-v1.png",
+      "rawSha256": "0fc513218a2826984f17a667c24ab285bb971f4cd0d13c59707fd87b69e6f77b",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-22-use-item-v1--0fc513218a28-pair.png",
+      "sourceAlphaBounds": [
+        176,
+        76,
+        968,
+        1329
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "He moves one clearly held folded note into his raised hand, without a duplicate in the belt. Both arms and full strapped shoes maintain the original style.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/23-signature-attack-v1.png",
+      "rawSha256": "c7310cb2fe2c5124494b56b7e8093409aa3f1502c6c44b6324ead9820b692f14",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-23-signature-attack-v1--c7310cb2fe2c-pair.png",
+      "sourceAlphaBounds": [
+        28,
+        125,
+        1124,
+        1280
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "One raised bell and the opposite splayed hand form a distinct forward signature, with two linked legs in a low drive. The full bell and natural hand anatomy read against both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/24-power-up-v1.png",
+      "rawSha256": "4a5741ca20d02cbe197a76d2bf8e4eaf9a2b4a629cd8c1006de8241a66ec02b8",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-24-power-up-v1--4a5741ca20d0-pair.png",
+      "sourceAlphaBounds": [
+        201,
+        66,
+        948,
+        1334
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "hold",
+      "findings": "Bell, free fist, and foot geometry are nearly identical to Ready at gameplay size. Give Power Up a wider grounded chest-and-elbow opening or another clear shape difference while retaining exactly one held bell and the original model.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/25-recover-heal-v1.png",
+      "rawSha256": "451120566e6531ced8b1784aefbeb8f5ce56160cae3223d312485b7a0cd47052",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-25-recover-heal-v1--451120566e65-pair.png",
+      "sourceAlphaBounds": [
+        133,
+        90,
+        885,
+        1420
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Closed eyes and hand on the chest give a clear recovery rhythm, with the bell dropped in the other hand. Both distinct wrists and full wrapped ankles remain on-model.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/26-thinking-v1.png",
+      "rawSha256": "f68ac3c2d61b46d8cb507c9d55c0d57480f577d76a246a0aab1ea289b92908e2",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-26-thinking-v1--f68ac3c2d61b-pair.png",
+      "sourceAlphaBounds": [
+        158,
+        71,
+        861,
+        1415
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A raised thoughtful gaze and chin-resting hand read naturally while the bell stays held lower. His pose is more vertical and relaxed than the rightward guard.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/27-status-affliction-v1.png",
+      "rawSha256": "529baff7d9d3b137bee4e38d750957ea8dfca1dcb1cc7a3b7094cb43948b973e",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-27-status-affliction-v1--529baff7d9d3-pair.png",
+      "sourceAlphaBounds": [
+        40,
+        77,
+        1061,
+        1304
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "One hand presses the temple and the bell arm extends out separately while weight shifts. Both hand, shoe and costume edges remain clear, making the affliction read differently from Thinking.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/24-power-up-v2.png",
+      "rawSha256": "c3336bcd3ae21433c5e3beb69774b466f005e682ea5e169e7e16f005833af322",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-24-power-up-v2--c3336bcd3ae2-pair.png",
+      "sourceAlphaBounds": [
+        51,
+        68,
+        1078,
+        1320
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "The revised outstretched elbows and much wider squat create a real power-up silhouette separate from Ready. One attached bell grip and one complete fist retain the anchor identity.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/28-weakened-v1.png",
+      "rawSha256": "ea68d14db6e338b016520dc935f2ce94598af274c80e92c0ccac41d71657ad1f",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-28-weakened-v1--ea68d14db6e3-pair.png",
+      "sourceAlphaBounds": [
+        149,
+        181,
+        938,
+        1407
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "A lowered bell and bent weary stance read clearly. Native inspection confirms a separate thumb and four fingers on the thigh; both complete shoes and his original costume remain intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/29-entrance-v1.png",
+      "rawSha256": "32e6f5fdce545bf469d5a4c2b0c2221446291567b4707fba3a8497931ccc627b",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-29-entrance-v1--32e6f5fdce54-pair.png",
+      "sourceAlphaBounds": [
+        65,
+        64,
+        1030,
+        1419
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "The high advancing knee and tilted sole show his characteristic rushing entrance. Both wrists are connected, and the bell, note and fluttering sash remain individual readable shapes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/30-taunt-v1.png",
+      "rawSha256": "25c501f683128d83c502f7f16a5e7b1e282ba41b809f818a88eaff88e8fe1755",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-30-taunt-v1--25c501f68312-pair.png",
+      "sourceAlphaBounds": [
+        173,
+        70,
+        918,
+        1326
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "Raised empty beckoning hand, knowing grin and low bell are clearly distinct from Victory. Native detail shows four fingers and a thumb and the original wrap geometry.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/31-victory-v1.png",
+      "rawSha256": "fb1b24be90840c53c574f841713deb1ec56355865662ca78660c0bdfa371cd8e",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-31-victory-v1--fb1b24be9084-pair.png",
+      "sourceAlphaBounds": [
+        172,
+        76,
+        974,
+        1332
+      ],
+      "nativeSize": [
+        1147,
+        1371
+      ],
+      "status": "pass",
+      "findings": "Bell and free fist lift overhead into a clear victory silhouette distinct from the lower broad power-up. Both arms, both shoes and the original bell remain complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "redesign/fighter-sprite-packs/wave-5/masters/late-bell-lee/32-defeat-v1.png",
+      "rawSha256": "32ee5913f88a2193ac4e596e52e1daa2aaa1c3b2d7995eed80d5c315ffe01708",
+      "proof": "redesign/fighter-sprite-packs/wave-5/reviews/proofs/late-bell-lee-32-defeat-v1--32ee5913f88a-pair.png",
+      "sourceAlphaBounds": [
+        147,
+        446,
+        985,
+        1408
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Eyes down and relaxed drape over the knee define a settled seated defeat. Both leg-to-shoe links are visible and the low bracing palm is naturally viewed edge-on, without an unrelated loose prop.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    }
+  ]
+}

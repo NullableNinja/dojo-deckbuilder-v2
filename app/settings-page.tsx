@@ -88,16 +88,18 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
   const level = useCareerSummary()?.level ?? 1;
   return <main className="page-shell shell settings-page" aria-labelledby="settings-title">
     <header className="settings-hero paper-stack">
-      <div className="settings-hero-copy"><span className="eyebrow">Paper-Fu / Personal filing</span><h1 id="settings-title">Your dojo.<br /><em>Your rules.</em></h1><p>Set the way Paper-Fu speaks, moves, and throws a paper airplane at your screen. These preferences stay in this browser and travel across the whole website.</p><span className="settings-saved"><i aria-hidden="true" />{savedNotice}</span></div>
+      <div className="settings-hero-copy"><span className="eyebrow">Personal filing</span><h1 id="settings-title">Settings</h1><p>Manage your Field Agent, appearance, play preferences, and save data.</p><span className="settings-saved" role="status"><i aria-hidden="true" />{savedNotice}</span></div>
       <div className="settings-hero-art" aria-hidden="true"><span className="settings-form-number">FORM 00·YOU</span><strong>STYLE<br />AUTHORITY</strong><b>APPROVED</b><i /></div>
     </header>
 
-    <PageTabs id="settings" label="Settings" tabs={SETTINGS_TABS} value={tab} onChange={chooseTab}>
+    <PageTabs id="settings" label="Settings" tabs={SETTINGS_TABS} value={tab} onChange={chooseTab} className="settings-sections">
     {tab === "you" && <>
       <section className="settings-section paper-stack" aria-labelledby="profile-settings-title">
         <div className="settings-section-heading"><div><span className="eyebrow">Agent identity</span><h2 id="profile-settings-title">File your field agent</h2><p>Give the dojo a name to use sparingly in welcomes, receipts, and the occasional official side-eye. Pick a face and a board token while you are here.</p></div><div className="settings-profile-badge"><img src={AVATAR_IMAGES[avatar]} alt="" /><span><small>Current agent</small><strong>{displayName || "Paper-Fu Agent"}</strong></span></div></div>
         <label className="settings-name-field"><span>Display name</span><input value={displayName} maxLength={36} onChange={(event) => onNameChange(event.target.value)} placeholder="Paper-Fu Agent" /><small>Stored locally. The Department cannot send you a newsletter because it does not know how.</small></label>
-        <div className="settings-avatar-grid" role="radiogroup" aria-label="Choose your Paper-Fu avatar">{AVATAR_OPTIONS.map((option) => <button key={option.id} type="button" className={`settings-avatar-choice${avatar === option.id ? " is-selected" : ""}`} role="radio" aria-checked={avatar === option.id} onClick={() => onAvatarChange(option.id)}><img src={AVATAR_IMAGES[option.id]} alt="" /><span><strong>{option.label}</strong><small>{option.quip}</small></span>{avatar === option.id && <b aria-hidden="true">✓</b>}</button>)}</div>
+        <details className="reference-disclosure settings-avatar-picker"><summary>Choose an avatar</summary>
+          <div className="settings-avatar-grid" role="radiogroup" aria-label="Choose your Paper-Fu avatar">{AVATAR_OPTIONS.map((option) => <button key={option.id} type="button" className={`settings-avatar-choice${avatar === option.id ? " is-selected" : ""}`} role="radio" aria-checked={avatar === option.id} onClick={() => onAvatarChange(option.id)}><img src={AVATAR_IMAGES[option.id]} alt="" loading="lazy" /><span><strong>{option.label}</strong><small>{option.quip}</small></span>{avatar === option.id && <b aria-hidden="true">✓</b>}</button>)}</div>
+        </details>
         <div className="settings-token-row"><WardrobeRow slot="boardToken" level={level} /><p>Your board token is the piece that hops along Story Mode's board and the Corporate Ladder. More are paid on the Clearance Level track.</p></div>
       </section>
       <section className="settings-profile paper-stack" aria-labelledby="profile-title"><div><span className="eyebrow">Personal record</span><h2 id="profile-title">Your Paper-Fu profile</h2><p>Your record stays in this browser. No account. No backend. No committee minutes.</p></div><div className="settings-profile-stats settings-record">

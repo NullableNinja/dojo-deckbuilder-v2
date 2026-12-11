@@ -1,0 +1,2447 @@
+{
+  "fighter": "el-pollo-rojo",
+  "poseSetVersion": 32,
+  "canvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "groundAnchorY": 1360,
+  "planned": 32,
+  "completed": 32,
+  "status": "complete",
+  "remaining": [],
+  "poses": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "01-ready-stance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/01-ready-stance-v1.png",
+      "masterSha256": "06d2690204b80b78d85cb0ef2221ae99183639296604a838b25fcc40aaa0baa2",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-01-ready-stance-v1--06d2690204b8-pair.png",
+      "pngSha256": "be62fc007f58ede5d4fdc80b5fd931aaa69b5a11cfa60a2ecc319e758b236e2b",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/01-ready-stance.webp",
+      "webpSha256": "032e86b0deeaaeb4115ff88b37c3cfd1c5f42b72523fa4b7f0f55dbee48ce15e",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          55,
+          28,
+          1006,
+          1430
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          134,
+          62,
+          1013,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 83,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            83,
+            16,
+            1085,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 20,
+          "discardedOneAlphaPixels": 2,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/01-ready-stance.png"
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "02-strike-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/02-strike-high-v1.png",
+      "masterSha256": "0690a749060b5eed525204528879c5768bc40a65000505a58d93ee55c82db9d6",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-02-strike-high-v1--0690a749060b-pair.png",
+      "pngSha256": "f4422c9b9d93e35d30c6f93d02fd35c43e0817fe46cf98bb99c378f55bd6f6d3",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/02-strike-high.webp",
+      "webpSha256": "7f72461dd67d1500568e1c29e246d3e6a55b7cafdeaf0ce33ffab15078dc8818",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          59,
+          68,
+          1049,
+          1419
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          115,
+          109,
+          1031,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 60,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            60,
+            16,
+            1062,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 30,
+          "discardedOneAlphaPixels": 2,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/02-strike-high.png"
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "03-strike-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/03-strike-mid-v1.png",
+      "masterSha256": "adf89a48cb111c3fb4394e843b5c341dd28ff81e29010a026a1435fa1dad7058",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-03-strike-mid-v1--adf89a48cb11-pair.png",
+      "pngSha256": "70312e8345a7fe816c21b629ff62a7e8791f4e1b1f5f197e978ea8ac21da4a89",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/03-strike-mid.webp",
+      "webpSha256": "2f2baa15eec836fc1e8331b735a75c160d7d57b5eec2e801f5f04340d67323a4",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          45,
+          96,
+          1073,
+          1406
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          98,
+          147,
+          1049,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 56,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            56,
+            16,
+            1058,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 43,
+          "discardedOneAlphaPixels": 33,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/03-strike-mid.png"
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "04-strike-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/04-strike-low-v1.png",
+      "masterSha256": "af0af3fae1ddcb121d35b905209a9ae3e83548758e0a46d4f9d7a55411cc5915",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-04-strike-low-v1--af0af3fae1dd-pair.png",
+      "pngSha256": "4748c9ce7a30a14ff19c22787780b768a0800d2de9844e3afe9a97c2eda61e1e",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/04-strike-low.webp",
+      "webpSha256": "dfed7c4e619466cc83f655af621f863ea8e7cb4b2cb09024234bb329ed3ef92b",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          33,
+          141,
+          1040,
+          1406
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          108,
+          189,
+          1040,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 78,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            78,
+            16,
+            1080,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 43,
+          "discardedOneAlphaPixels": 27,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/04-strike-low.png"
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "05-guard-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/05-guard-high-v1.png",
+      "masterSha256": "60fb6d23b8cfff760a02043f2f018708dd274710e3a94a74b496ba2338fd8964",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-05-guard-high-v1--60fb6d23b8cf-pair.png",
+      "pngSha256": "a92a9a4a3e2311a37a948435a773a3f4e5a120058565ecb53559ba69e52eb46d",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/05-guard-high.webp",
+      "webpSha256": "2ce9e36d832f4d2d166e9d91456557dd5aa5f8efc1ad7ecc50d8756657e6929a",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          56,
+          64,
+          1007,
+          1418
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          134,
+          106,
+          1014,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 82,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            82,
+            16,
+            1084,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 31,
+          "discardedOneAlphaPixels": 20,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/05-guard-high.png"
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "06-guard-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/06-guard-mid-v1.png",
+      "masterSha256": "8b921ee9d1e54528abe130f8711e0b5a8f34a274977168471ad7311e2965d0ad",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-06-guard-mid-v1--8b921ee9d1e5-pair.png",
+      "pngSha256": "e05fc6c8fa292b84a178d1869a47e18833904508ee666931233d932a5fb6eda8",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/06-guard-mid.webp",
+      "webpSha256": "0c97ee4acce0dd079e61b3962a10061dad87e492fd48e71bf95edb0d69fd5d9a",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          57,
+          26,
+          1005,
+          1428
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          135,
+          62,
+          1012,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 82,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            82,
+            16,
+            1084,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 22,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/06-guard-mid.png"
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "07-guard-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/07-guard-low-v1.png",
+      "masterSha256": "16e874cab3859f92deee7689975540ef153491b651c9f0d78d96c83d19807741",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-07-guard-low-v1--16e874cab385-pair.png",
+      "pngSha256": "e27645ca8bde606dbd7dd538f22e9f6a9f3cbbf0b577f1b9c2e418e87f231dc7",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/07-guard-low.webp",
+      "webpSha256": "bc654f52008071ab345980dabd222f495ba5c869edf9e2924c85d684e2083d70",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          42,
+          91,
+          1037,
+          1421
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          113,
+          128,
+          1034,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 74,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            74,
+            16,
+            1076,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 28,
+          "discardedOneAlphaPixels": 11,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/07-guard-low.png"
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "08-block-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/08-block-impact-v1.png",
+      "masterSha256": "bc54710e4d599d7e1f990bd6ab87669e756d16a458c1ddbad6ba83ee727fbcd9",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-08-block-impact-v1--bc54710e4d59-pair.png",
+      "pngSha256": "80a94dbb75092f553163ac5f117ed5d6c46266d46db016b36583ec555753f286",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/08-block-impact.webp",
+      "webpSha256": "e7b075102e776875c5c04eee7afef863bc9fcd5f577c46cccb2b2cdc4a5bb4f2",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          54,
+          78,
+          1031,
+          1419
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          122,
+          119,
+          1026,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 72,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            72,
+            16,
+            1074,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 31,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/08-block-impact.png"
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "09-hit-reel.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/09-hit-reel-v1.png",
+      "masterSha256": "14438d8c20874a9246156d691586671bc11f89f87af2273ddcd10df083bac2e0",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-09-hit-reel-v1--14438d8c2087-pair.png",
+      "pngSha256": "9a481577da5a5d18b742403e81f4c28a3cf1f86c8ab74150dc3d7c9d186eff8c",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/09-hit-reel.webp",
+      "webpSha256": "f5ab3f94ed474d50cc80360eba9642fd1ad59342cb02379284eb9da3b3d694a3",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          18,
+          49,
+          1047,
+          1424
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          97,
+          88,
+          1049,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 80,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            80,
+            16,
+            1082,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 26,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/09-hit-reel.png"
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "10-dodge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/10-dodge-v1.png",
+      "masterSha256": "81f22a4436899625bccea732ab6b307cf6bb820e6133db54f0540d1d855db343",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-10-dodge-v1--81f22a443689-pair.png",
+      "pngSha256": "9d04a329cf3f0789dfaca45c57dd821de7cc04e30d96ff4c1ed78e4d8f5ab866",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/10-dodge.webp",
+      "webpSha256": "55a9911a5f3ffd5c83a3eddcfa00debc2d64ec6be0f780bf159630879e3d6648",
+      "placement": {
+        "sourceSize": [
+          1327,
+          1185
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          35,
+          29,
+          1296,
+          1170
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          43,
+          402,
+          1103,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 365,
+          "width": 1115,
+          "height": 995,
+          "sourceRectangle": [
+            0,
+            0,
+            1327,
+            1185
+          ],
+          "destinationRectangle": [
+            16,
+            365,
+            1131,
+            1360
+          ],
+          "scale": 0.840241145440844,
+          "scaleX": 0.840241145440844,
+          "scaleY": 0.8396624472573839,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -2,
+          "registeredShiftY": 13,
+          "discardedOneAlphaPixels": 13,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/10-dodge.png"
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "11-attack-windup.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/11-attack-windup-v1.png",
+      "masterSha256": "891b786d52eaf95823928f9881dc5f0622214069d5538f0eeca373dc2eccf77a",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-11-attack-windup-v1--891b786d52ea-pair.png",
+      "pngSha256": "3d53fe376ee2d86fc28843b863720457d686cc3f8b61f0c94b1f48452a04e3de",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/11-attack-windup.webp",
+      "webpSha256": "050bd6084a7ddacec49a0ff3b4f989afd0ac404abe71108fa13ead733ece0eff",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          29,
+          34,
+          1029,
+          1422
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          111,
+          75,
+          1036,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 84,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            84,
+            16,
+            1086,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 28,
+          "discardedOneAlphaPixels": 1,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/11-attack-windup.png"
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "12-attack-recovery.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/12-attack-recovery-v1.png",
+      "masterSha256": "dca2354b164174a7c7e7b3e310dc0857430cdc2d6764c69bd203ab1c7649de8b",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-12-attack-recovery-v1--dca2354b1641-pair.png",
+      "pngSha256": "798dcb1fde784bab0a9f9c994e189a9d1c5650e704a7767a0dd563ccb6f7d8c9",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/12-attack-recovery.webp",
+      "webpSha256": "929073c3ff966eb02fa654c0f4b670b7b5b7c4c41f4ea680fac9da1dc289d2d4",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          82,
+          23,
+          967,
+          1428
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          164,
+          59,
+          983,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 88,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            88,
+            16,
+            1090,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 22,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/12-attack-recovery.png"
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "13-advance-lunge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/13-advance-lunge-v1.png",
+      "masterSha256": "be5ee1d9b7f5222a76dba3fcabae2b47362899adeefb4e285dea97c0328c077d",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-13-advance-lunge-v1--be5ee1d9b7f5-pair.png",
+      "pngSha256": "75b4458df4d5d25fb63995eed9ee31d6788e5afd4f434bf8b5764da97215769e",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/13-advance-lunge.webp",
+      "webpSha256": "64c96a9b9d7e9c61f3888be370a8f7f946684d0f88021de267d07ddadfc6d243",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          48,
+          97,
+          1044,
+          1408
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          112,
+          146,
+          1034,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 68,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            68,
+            16,
+            1070,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 40,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/13-advance-lunge.png"
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "14-retreat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/14-retreat-v1.png",
+      "masterSha256": "36dc19b085ff1f07cf72f034b50ba11fdf9869d0c04c91689f2cf46b5bee6b76",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-14-retreat-v1--36dc19b085ff-pair.png",
+      "pngSha256": "ce861325dc4f2f66fcbdb4de886a61cc12b2833c39c3ae9a0e20ad3d34c0397b",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/14-retreat.webp",
+      "webpSha256": "02a9e8dc37579f747ae1dd601b6f6959b50d316c148e6d01573d427f0a80760d",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          30,
+          44,
+          1053,
+          1422
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          100,
+          84,
+          1047,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 73,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            73,
+            16,
+            1075,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 28,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/14-retreat.png"
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "15-counterattack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/15-counterattack-v1.png",
+      "masterSha256": "402197e537b348f502605eb5f743200bde44eea8e8a19d650004fc76868c6827",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-15-counterattack-v1--402197e537b3-pair.png",
+      "pngSha256": "3c0e78863051598ff9e807a54102735c65eaec266ab0978bbad4b9f27a1b5c71",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/15-counterattack.webp",
+      "webpSha256": "bfb81dc5929c6dbfa3ddcf7e5bd5b7b14798baf46baf082f487983706e471ca7",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          48,
+          38,
+          1039,
+          1416
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          115,
+          86,
+          1032,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 71,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            71,
+            16,
+            1073,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 34,
+          "discardedOneAlphaPixels": 15,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/15-counterattack.png"
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "16-knockdown.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/16-knockdown-v1.png",
+      "masterSha256": "e5d709d98b6ce351a869cc9a9688793ed0ed7001dc111e357bceea848923cdbf",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-16-knockdown-v1--e5d709d98b6c-pair.png",
+      "pngSha256": "1fa4ae4d27dd18af712b88ebbdd70123b48611f9b3ca7b9e4ba1b3c628d363be",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/16-knockdown.webp",
+      "webpSha256": "cc55aca95d3c71aadf27005fe2fd9068551f8b89d515df13a32afb853d29923f",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          24,
+          596,
+          1051,
+          1364
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          98,
+          649,
+          1048,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 76,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            76,
+            16,
+            1078,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 82,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/16-knockdown.png"
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "17-get-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/17-get-up-v1.png",
+      "masterSha256": "bf2a1e450cc70d3ab91b6ba3c5bad83d681f9fdf71f3e35a99d9066ecdc4ba1f",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-17-get-up-v1--bf2a1e450cc7-pair.png",
+      "pngSha256": "22b11357e8601b9ce9cd940e4d32ad7aabe3501d2003f563cfcfaf28bc39c429",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/17-get-up.webp",
+      "webpSha256": "cca1f20330913b350c07bcae10cfc4cc4e8b65a730a84de6a92447a9d4d89034",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          78,
+          141,
+          1020,
+          1408
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          138,
+          187,
+          1009,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 65,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            65,
+            16,
+            1067,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 41,
+          "discardedOneAlphaPixels": 15,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/17-get-up.png"
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "18-critical-strike.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/18-critical-strike-v1.png",
+      "masterSha256": "e697ac3b1845bf3c68ce4ef505452c9757940a4fcd05511f2844a623d4524f7d",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-18-critical-strike-v1--e697ac3b1845-pair.png",
+      "pngSha256": "ea73087dc33fbb269079ff2258893b50f9c135c9bf523681e450d885d6a18151",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/18-critical-strike.webp",
+      "webpSha256": "b77929dd8c4a75d1c28be48dcf639c013d44fd4cce20acc37ad9161543cebe63",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          23,
+          108,
+          1066,
+          1383
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          91,
+          180,
+          1056,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 69,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            69,
+            16,
+            1071,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 64,
+          "discardedOneAlphaPixels": 2,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/18-critical-strike.png"
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "19-critical-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/19-critical-impact-v1.png",
+      "masterSha256": "c499f3f3a63f6aad15f2f77f7e7045d085b476c0f726c075b350e2ef6c7c7695",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-19-critical-impact-v1--c499f3f3a63f-pair.png",
+      "pngSha256": "49b7974372000dc8cb1a3a0521c996e4c9dafa422f70019fb9aa6d6bdf05d529",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/19-critical-impact.webp",
+      "webpSha256": "1e86adcf765f9732f59028cf7c498be65db3e3922611456e95b26c0413dcad89",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          31,
+          95,
+          1053,
+          1424
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          100,
+          130,
+          1046,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 72,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            72,
+            16,
+            1074,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 26,
+          "discardedOneAlphaPixels": 149,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/19-critical-impact.png"
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "20-focus.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/20-focus-v1.png",
+      "masterSha256": "8d21f3307ac850f6aa0eb4de548714f5fb926682db5956a1db8b6a0559b1ffd8",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-20-focus-v1--8d21f3307ac8-pair.png",
+      "pngSha256": "485f468bb5e03d979ec8e9abf6261dcbd758f0e567c85855931bf53f903e9f0b",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/20-focus.webp",
+      "webpSha256": "2ed270aa3590efe631726acae51e6a8e0a3e0efa73d68a5407b71f467c532bb3",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          91,
+          26,
+          975,
+          1430
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          164,
+          60,
+          982,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 80,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            80,
+            16,
+            1082,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 20,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/20-focus.png"
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "21-kata.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/21-kata-v1.png",
+      "masterSha256": "337e6e70557da7de9e3452f4af53faa15511c879843e7500e1227ad03dd38f80",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-21-kata-v1--337e6e70557d-pair.png",
+      "pngSha256": "44c884c738ddc9615fddf99d58462e59f10082adbabbed1131725a7d3614f58d",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/21-kata.webp",
+      "webpSha256": "ea3b39e3bb2513a259cca5b711071f9f4c3a70c95d5cd3107873d3c4316a29fe",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          52,
+          25,
+          1065,
+          1431
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          104,
+          59,
+          1042,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 56,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            56,
+            16,
+            1058,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 20,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/21-kata.png"
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "22-use-item.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/22-use-item-v1.png",
+      "masterSha256": "6a5a6b50a25cff1403dff8232aca9a0d2dbcc875a19027164c487779bdae8841",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-22-use-item-v1--6a5a6b50a25c-pair.png",
+      "pngSha256": "1e74dd7a8b3333ece237a04e53d4269a8c4f894b53ce54bea4e2f3a1c41a4745",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/22-use-item.webp",
+      "webpSha256": "aa68e8893f63c3f72fbbe3c29e131435a213dc4cf8194291d439aad9dde378be",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          79,
+          25,
+          998,
+          1432
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          148,
+          59,
+          999,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 75,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            75,
+            16,
+            1077,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 19,
+          "discardedOneAlphaPixels": 10,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/22-use-item.png"
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "23-signature-attack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/23-signature-attack-v1.png",
+      "masterSha256": "37d174fa717cb7dcbe14f3ea0ff8f6ec409eb7fe67041e934b21042c879f9d54",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-23-signature-attack-v1--37d174fa717c-pair.png",
+      "pngSha256": "f4b19916083f56860c143a59694e76190344cced63a66d230f49c64f1c8f1836",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/23-signature-attack.webp",
+      "webpSha256": "96595a63b0a652f0b16b571a182c66262a541f8ec7ca09dfa3809bada8eb8f80",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          26,
+          107,
+          1063,
+          1383
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          94,
+          179,
+          1054,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 70,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            70,
+            16,
+            1072,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 64,
+          "discardedOneAlphaPixels": 1,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/23-signature-attack.png"
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "24-power-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/24-power-up-v1.png",
+      "masterSha256": "4c6c876d466718d1d6af1c521371f3f1f36218d9a7b2c730980e6fa0cbf36eca",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-24-power-up-v1--4c6c876d4667-pair.png",
+      "pngSha256": "7d0b20fe11463053703cc4c8b494eb3c7c804a861dbfffc40a267daaf5b75a9e",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/24-power-up.webp",
+      "webpSha256": "7785864ed8c8dfda1fe701df1a2dbccc872e1ac0a3564a6a941bb236b1e9db1b",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          66,
+          24,
+          1010,
+          1431
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          137,
+          57,
+          1011,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 76,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            76,
+            16,
+            1078,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 19,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/24-power-up.png"
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "25-recover-heal.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/25-recover-heal-v1.png",
+      "masterSha256": "cdb2d0f40a09b0296beae10165596ace5f9e42ee27865cba21cf7db244ea1191",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-25-recover-heal-v1--cdb2d0f40a09-pair.png",
+      "pngSha256": "9dcd168198154799108f0dd2a117cfdb547ace9351aad4a3fbcf161dc3fbe18a",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/25-recover-heal.webp",
+      "webpSha256": "966611aa5257ff05250fba2ac280732038f9e73a06aaea32073be47576c496ba",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          181,
+          24,
+          853,
+          1438
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          262,
+          52,
+          885,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 95,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            95,
+            16,
+            1097,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 13,
+          "discardedOneAlphaPixels": 9,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/25-recover-heal.png"
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "26-thinking.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/26-thinking-v1.png",
+      "masterSha256": "9878953e9809555faaf11d4abd5d8dcd2036772c173f65b4971230779ee64c14",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-26-thinking-v1--9878953e9809-pair.png",
+      "pngSha256": "a7b3a53ab97aa993b1cf495f3a894cdf718d03543f6b9e5b7c362a07b337f01e",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/26-thinking.webp",
+      "webpSha256": "79b7467546bc13b25325951a355ada978545264bae40ced73778e2ca1204990e",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          220,
+          25,
+          896,
+          1429
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          261,
+          60,
+          886,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 57,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            57,
+            16,
+            1059,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 21,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/26-thinking.png"
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "27-status-affliction.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/27-status-affliction-v1.png",
+      "masterSha256": "9a60306d2c754715dfa5be1bbfa38d35c5d4d764d814a0a766c4ab9e15b5acce",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-27-status-affliction-v1--9a60306d2c75-pair.png",
+      "pngSha256": "1fe632ebe3fb18c8e18f2327bd752dabe0a8d9203a40c56850ef43fa7cb8b954",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/27-status-affliction.webp",
+      "webpSha256": "ed99a91073ebd65ff3463dacdc2692171f235e102b96a709259818755cf69e42",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          91,
+          39,
+          1008,
+          1423
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          150,
+          79,
+          998,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 66,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            66,
+            16,
+            1068,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 27,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/27-status-affliction.png"
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "28-weakened.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/28-weakened-v1.png",
+      "masterSha256": "3bb09e3e28e1996a86fddf2a98d314bc5d57f4c9e770849f24bd73874b1a4dfa",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-28-weakened-v1--3bb09e3e28e1-pair.png",
+      "pngSha256": "20f1867de0ad9e0fd638443c6de8657419af5b810acd267d167e727a04aa09cb",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/28-weakened.webp",
+      "webpSha256": "5c0b865c745a4618b8d8b7281091cf38024f530f99c3814bd697270569819be0",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          90,
+          88,
+          966,
+          1429
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          168,
+          119,
+          979,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 85,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            85,
+            16,
+            1087,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 21,
+          "discardedOneAlphaPixels": 2,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/28-weakened.png"
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "29-entrance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/29-entrance-v1.png",
+      "masterSha256": "4e4316c3ea91d1fb061f7e315f70a971b93f6d75fd3abb8e79b118ddd7f88511",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-29-entrance-v1--4e4316c3ea91-pair.png",
+      "pngSha256": "52711248459f73bf63b69f532a2fba6df479acc6b2d50fcf337645a18305d87a",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/29-entrance.webp",
+      "webpSha256": "a380c46422b6c0c2b9602c0967a14ef4521ee5455baccec6baf800bb4a285aac",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          28,
+          36,
+          1058,
+          1427
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          97,
+          72,
+          1050,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 71,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            71,
+            16,
+            1073,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 23,
+          "discardedOneAlphaPixels": 31,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/29-entrance.png"
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "30-taunt.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/30-taunt-v1.png",
+      "masterSha256": "6a8af7cff823c7123d78e32ca915cfd8dea16a1ae2766fb11f01d40642b76b8f",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-30-taunt-v1--6a8af7cff823-pair.png",
+      "pngSha256": "f855ae696638db342452d07a89cb55fff5989c00b581a133be6e1d072d3b1547",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/30-taunt.webp",
+      "webpSha256": "dd85d9288eb8e40fe8294f57fedc420c315989e52662c5499216d4fa167c204f",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          62,
+          30,
+          1017,
+          1425
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          131,
+          69,
+          1015,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 74,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            74,
+            16,
+            1076,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 25,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/30-taunt.png"
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "31-victory.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/31-victory-v1.png",
+      "masterSha256": "031779acb6eb37192931a71d172dd608fe842664b8693ec5effcb3abedd0967b",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-31-victory-v1--031779acb6eb-pair.png",
+      "pngSha256": "700821e7e4e446ceb698d5fa6c003e2945ce5da99516233355409b9e90413db6",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/31-victory.webp",
+      "webpSha256": "af0e171eac33e5fecdfe8776da55d0715b239e9f44e95e52fe2dfe09c843ad34",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          59,
+          24,
+          1004,
+          1430
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          136,
+          58,
+          1011,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 82,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            82,
+            16,
+            1084,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 20,
+          "discardedOneAlphaPixels": 31,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/31-victory.png"
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "32-defeat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-3/masters/el-pollo-rojo/32-defeat-v1.png",
+      "masterSha256": "ce6e5c1708922f9d6c8fe9ccf2e83947ed47c3613ee9df6f536dd879d06cf8a8",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/el-pollo-rojo-32-defeat-v1--ce6e5c170892-pair.png",
+      "pngSha256": "0c3244dedf80c6415a537102c257020e5492120142b11e8df9b50f34b30d0487",
+      "archiveWebp": "app/assets/fighters/el-pollo-rojo/sprites/32-defeat.webp",
+      "webpSha256": "ab07ef659c74cb1297a08801cf1e6bb532f9d9227d8aa2f03ab38ee4c35cb4a7",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          75,
+          643,
+          1009,
+          1440
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          141,
+          622,
+          1006,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 72,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            72,
+            16,
+            1074,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 11,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-3/png/el-pollo-rojo/32-defeat.png"
+    }
+  ]
+}

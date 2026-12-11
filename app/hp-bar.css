@@ -79,7 +79,7 @@
 
   /* The phone HUD portrait token (quick-duel-table HudFighter). Hidden on wide screens, where the fighter columns stay in view. */
   .playtest-shell.mat-v3 .battle-hud-fighter > .hud-portrait { display: none; }
-  @media (max-width: 860px) {
+  @media (max-width: 760px) {
     .playtest-shell.mat-v3 .battle-hud-fighter { position: relative !important; }
     .playtest-shell.mat-v3 .battle-hud-fighter--player { padding-left: 48px !important; }
     .playtest-shell.mat-v3 .battle-hud-fighter--ai { padding-right: 48px !important; }

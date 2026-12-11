@@ -1,0 +1,43 @@
+{
+  "fighter": "custodian-kwon",
+  "poseNumber": 30,
+  "poseKey": "taunt",
+  "version": 1,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Create a single original Paper-Fu game fighter standee sprite of Custodian Kwon, one pose only. Reference image 1, the full ready-stance sprite, controls identity, colors, proportions, character equipment, facing and layered cut-cardstock treatment. Reference image 2 confirms original appearance only; disregard every background and artifact in it. Reproduce his angular, stern saffron paper face, thick clean eyebrows, simple rectangular black eyeglasses, charcoal swept hair with the original twin gray temple stripe, teal folded gi, golden yellow belt, charcoal trousers, teal flat shoes and one charcoal hip pouch. His one original broom has a smooth simple brown shaft, teal block and yellow folded bristles; it is never duplicated. Three-quarter view facing screen-right, directly usable as a flat game standee on a tall portrait frame. Same adult head/body proportion as the ready pose. Clean layered edges, soft internal fold shadows, finely textured matte paper; gentle front lighting. Show both connected arms and hands, full legs, both shoes, all hair and the complete broom within generous clear canvas margins. Center the whole silhouette above the lower baseline. Make alpha genuinely transparent with zero scenery, floor, horizon, projected shadow, particles, aura, text or checkerboard. No extra characters, hidden panels, duplicates or missing anatomy. The cutout must have perfectly crisp cardstock contours and an immediately clear, 100% empty transparent alpha just beyond the edges. Use no external outline aura, glow, vignette, illumination, colored spill or feathering. Follow the crisp finished standee alpha and exact aspect ratio of reference image 1, with the outer corners and all background space empty.\nPose 30 (taunt). A dry, self-assured taunt: hips shifted onto one leg and other knee bent, one eyebrow high and a very slight wry smirk, head turned slightly toward the imagined opponent on screen-right. With the free hand he makes an easy one-handed open-palm beckon at shoulder height, fingers naturally bent, exactly one thumb and four naturally grouped fingers, one wrist with a clear connection to the gi sleeve. Other hand grips one planted original broom alongside him. It should read playful and composed.",
+  "references": [
+    {
+      "path": "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png",
+      "sha256": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd",
+      "role": "primary sprite identity, style and proportions"
+    },
+    {
+      "path": "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/portrait.webp",
+      "sha256": "0267ec91d35fe90760ca6f251752d1d3af61c84987e9f4154e828faa42388bfb",
+      "role": "canonical identity support"
+    }
+  ],
+  "referencedImagePaths": [
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png",
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/portrait.webp"
+  ],
+  "referenceSha256": {
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd",
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/portrait.webp": "0267ec91d35fe90760ca6f251752d1d3af61c84987e9f4154e828faa42388bfb"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-bbf9a5d6-8eb6-4409-a5c1-85e8a2042b1e.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-playable-fighter-poses/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/30-taunt-v1.png",
+  "rawSha256": "bf84f93e05d0bb6935a3275eb9997d6de470c70f12389caa45a61b0f0fa75cca",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1148,
+    1371
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "savedAt": "2026-12-08T01:54:02.582614+00:00"
+}

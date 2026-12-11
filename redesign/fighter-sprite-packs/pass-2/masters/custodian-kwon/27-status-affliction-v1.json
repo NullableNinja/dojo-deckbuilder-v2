@@ -1,0 +1,43 @@
+{
+  "fighter": "custodian-kwon",
+  "poseNumber": 27,
+  "poseKey": "status-affliction",
+  "version": 1,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Create a single original Paper-Fu game fighter standee sprite of Custodian Kwon, one pose only. Reference image 1, the full ready-stance sprite, controls identity, colors, proportions, character equipment, facing and layered cut-cardstock treatment. Reference image 2 confirms original appearance only; disregard every background and artifact in it. Reproduce his angular, stern saffron paper face, thick clean eyebrows, simple rectangular black eyeglasses, charcoal swept hair with the original twin gray temple stripe, teal folded gi, golden yellow belt, charcoal trousers, teal flat shoes and one charcoal hip pouch. His one original broom has a smooth simple brown shaft, teal block and yellow folded bristles; it is never duplicated. Three-quarter view facing screen-right, directly usable as a flat game standee on a tall portrait frame. Same adult head/body proportion as the ready pose. Clean layered edges, soft internal fold shadows, finely textured matte paper; gentle front lighting. Show both connected arms and hands, full legs, both shoes, all hair and the complete broom within generous clear canvas margins. Center the whole silhouette above the lower baseline. Make alpha genuinely transparent with zero scenery, floor, horizon, projected shadow, particles, aura, text or checkerboard. No extra characters, hidden panels, duplicates or missing anatomy.\nPose 27 (status-affliction). A startling brief reaction to a status affliction, readable just through his silhouette. His torso recoils diagonally back a little, shoulder raised, one eye squeezed with eyebrows knitted and mouth tense. One free hand splays beside his cheek, its wrist continuous; the other still grips the full original broom low and slightly diagonally. Keep both knees bent and all feet grounded, with no decorative effects.",
+  "references": [
+    {
+      "path": "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png",
+      "sha256": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd",
+      "role": "primary sprite identity, style and proportions"
+    },
+    {
+      "path": "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/portrait.webp",
+      "sha256": "0267ec91d35fe90760ca6f251752d1d3af61c84987e9f4154e828faa42388bfb",
+      "role": "canonical identity support"
+    }
+  ],
+  "referencedImagePaths": [
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png",
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/portrait.webp"
+  ],
+  "referenceSha256": {
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd",
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/portrait.webp": "0267ec91d35fe90760ca6f251752d1d3af61c84987e9f4154e828faa42388bfb"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-366413b8-f6b9-4baa-bd34-b2ba426d39d8.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-playable-fighter-poses/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/27-status-affliction-v1.png",
+  "rawSha256": "05fee5b1068627789d0e1501cddc583c9655cbc35bf7f0c30304ff1ab001ea86",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1148,
+    1371
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "savedAt": "2026-12-08T01:51:37.631496+00:00"
+}

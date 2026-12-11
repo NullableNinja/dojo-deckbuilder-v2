@@ -1,0 +1,1803 @@
+{
+  "fighter": "custodian-kwon",
+  "poseSetVersion": 32,
+  "canvas": {
+    "width": 1148,
+    "height": 1371
+  },
+  "groundAnchorY": 1341,
+  "planned": 32,
+  "completed": 32,
+  "status": "complete",
+  "remaining": [],
+  "poses": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "01-ready-stance.png",
+      "source": "reused",
+      "pngSha256": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd"
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "02-strike-high.png",
+      "source": "reused",
+      "pngSha256": "d50e26872402291f6130ed7002e98541dd3535a328cad876b4f1c74f376987f4"
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "03-strike-mid.png",
+      "source": "reused",
+      "pngSha256": "eaadb1da76cf13d8faefec4c969c7799d018d8611d7cc8fb771f338c029c8e83"
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "04-strike-low.png",
+      "source": "reused",
+      "pngSha256": "996a332c8eaee0db8d6e55de87e39ca6851b168cef431c5d8598057e89e1c80f"
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "05-guard-high.png",
+      "source": "reused",
+      "pngSha256": "0ac0dd8ab26b094d651f6883d8cea9ab26ae53034fbfdaebc190a2d43a47c4a1"
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "06-guard-mid.png",
+      "source": "reused",
+      "pngSha256": "15bcd8b2524a9007c11931e5c9a313d7e49a58fdeac779d0f69c49412860e708"
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "07-guard-low.png",
+      "source": "reused",
+      "pngSha256": "b1b9375901fe80d0b5d3ea96ebec1a3cf280b7af23a366b13deafb6ec74e7589"
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "08-block-impact.png",
+      "source": "reused",
+      "pngSha256": "362db0df8f8580813c597766b5505c25766c5a6c625c9ced16d462130fe64718"
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "09-hit-reel.png",
+      "source": "reused",
+      "pngSha256": "5fdc95e1bf8246c43f3ed582697b816fc485bde986b60ba495b562a8c81396ef"
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "10-dodge.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/10-dodge-v2.png",
+      "masterSha256": "7152ae41caf8f7e44a6695b758f8f6f3254c2259d4555612c3c360ddcb5c0e6b",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/10-dodge-v2--7152ae41caf8-native.webp",
+      "pngSha256": "88497eb3603f1fd149f4a68da52c07eb487248e55c450be39d096cef1f23d49f",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/10-dodge.webp",
+      "webpSha256": "72fa489a5faaee5551492d5f1c64b01a538f4e5a896ee1efb4cd02d02a7767d2",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          137,
+          208,
+          1025,
+          1322
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          142,
+          256,
+          1007,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1116,
+          "height": 1339,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1132,
+            1359
+          ],
+          "scale": 0.9746724890829694,
+          "scaleX": 0.9746724890829694,
+          "scaleY": 0.9745269286754003,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -8,
+          "registeredShiftY": 33,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "11-attack-windup.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/11-attack-windup-v2.png",
+      "masterSha256": "c73900cb6704025e2f2ddfbcbba505fbcfe2dae2c39b57f60826cd2b6b909cff",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/11-attack-windup-v2--c73900cb6704-native.webp",
+      "pngSha256": "82663ba4c627bfa177c72a432990cab8bd886095cbef881d8bb5137e47fc4869",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/11-attack-windup.webp",
+      "webpSha256": "35ae792bfc516ff4b332ef750e2f44ac79dc1c342140f4e733d8a2de89937083",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          74,
+          139,
+          1066,
+          1281
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          90,
+          227,
+          1057,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1116,
+          "height": 1339,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1132,
+            1359
+          ],
+          "scale": 0.9746724890829694,
+          "scaleX": 0.9746724890829694,
+          "scaleY": 0.9745269286754003,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 2,
+          "registeredShiftY": 72,
+          "discardedOneAlphaPixels": 14,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "12-attack-recovery.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/12-attack-recovery-v2.png",
+      "masterSha256": "9718045d7fe959474e0eda69aadf0acb0b025e5f30af4a878c84fcba327d9baf",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/12-attack-recovery-v2--9718045d7fe9-native.webp",
+      "pngSha256": "f0634b94c5265aea3766675b13e8d984e23c240df73eaec81860f74fe2ca8aba",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/12-attack-recovery.webp",
+      "webpSha256": "e49333ddabecc573b8de2a0dad64bebdd1ec5c1fb1782865ed3562eca544eb15",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          47,
+          161,
+          939,
+          1258
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          93,
+          272,
+          963,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1116,
+          "height": 1339,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1132,
+            1359
+          ],
+          "scale": 0.9746724890829694,
+          "scaleX": 0.9746724890829694,
+          "scaleY": 0.9745269286754003,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 32,
+          "registeredShiftY": 95,
+          "discardedOneAlphaPixels": 358,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "13-advance-lunge.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/13-advance-lunge-v2.png",
+      "masterSha256": "e70cf9c149fb125d7cf4eff0619effa71ffd4a9fd926286b64d044309bbe898b",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/13-advance-lunge-v2--e70cf9c149fb-native.webp",
+      "pngSha256": "b102c1ab3e960a68a0507171eba58d1258247eeed9466e3818b9d905ab48fed9",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/13-advance-lunge.webp",
+      "webpSha256": "4faad5d1508d05edc4d0b9f9fb905dda8caaa12c5520ec74fdcac81b2552bea9",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          74,
+          127,
+          1061,
+          1284
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          93,
+          213,
+          1055,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1116,
+          "height": 1339,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1132,
+            1359
+          ],
+          "scale": 0.9746724890829694,
+          "scaleX": 0.9746724890829694,
+          "scaleY": 0.9745269286754003,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 5,
+          "registeredShiftY": 69,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "14-retreat.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/14-retreat-v1.png",
+      "masterSha256": "79da5513857ae36bb6b07853c0b68ff903e8788c0b61fd0ffcef9360ebab45f6",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/14-retreat-v1--79da5513857a-native.webp",
+      "pngSha256": "4ad01ba5b1e62eeef23c300bf8e991b501717203ad2b48151e59d0cc092e2e1e",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/14-retreat.webp",
+      "webpSha256": "82a82a277f0d438d82c703522ddf96f00d23d1c29b3886ca60a3864201771816",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          51,
+          92,
+          894,
+          1298
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          105,
+          165,
+          927,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1116,
+          "height": 1339,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1132,
+            1359
+          ],
+          "scale": 0.9746724890829694,
+          "scaleX": 0.9746724890829694,
+          "scaleY": 0.9745269286754003,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 39,
+          "registeredShiftY": 56,
+          "discardedOneAlphaPixels": 162,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "15-counterattack.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/15-counterattack-v1.png",
+      "masterSha256": "2a358dbbc0f578f260f94582d4b66da24fd56df84d2b940b3643319072b615fa",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/15-counterattack-v1--2a358dbbc0f5-native.webp",
+      "pngSha256": "6e81c178098cb476ce84a9d0ea3e955fac776892970e9ecd4ea8d159aa306e43",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/15-counterattack.webp",
+      "webpSha256": "992b8bb15a0308f1b89faf0c261613d0762837ee381f45a67eaf33f7dbe52cf2",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          37,
+          168,
+          1086,
+          1293
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          62,
+          245,
+          1085,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1116,
+          "height": 1339,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1132,
+            1359
+          ],
+          "scale": 0.9746724890829694,
+          "scaleX": 0.9746724890829694,
+          "scaleY": 0.9745269286754003,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 10,
+          "registeredShiftY": 61,
+          "discardedOneAlphaPixels": 114,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "16-knockdown.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/16-knockdown-v2.png",
+      "masterSha256": "401c5a44528da48b1340f04839e601829aab733192691b2795202079658f1b5d",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/16-knockdown-v2--401c5a44528d-native.webp",
+      "pngSha256": "f360dec5c8d5147f46ba09b05c33ec15ebef06271ad81d4cc21d743e3f04a72e",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/16-knockdown.webp",
+      "webpSha256": "bf47a343b66a2f28dbbfdf807925d769ec71242127b1000cdbf8343fcae6df78",
+      "placement": {
+        "sourceSize": [
+          1148,
+          1371
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          48,
+          496,
+          1099,
+          1335
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          62,
+          526,
+          1085,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 27,
+          "width": 1116,
+          "height": 1332,
+          "sourceRectangle": [
+            0,
+            0,
+            1148,
+            1371
+          ],
+          "destinationRectangle": [
+            16,
+            27,
+            1132,
+            1359
+          ],
+          "scale": 0.9721254355400697,
+          "scaleX": 0.9721254355400697,
+          "scaleY": 0.9715536105032823,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 17,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "17-get-up.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/17-get-up-v1.png",
+      "masterSha256": "5aa67547b8b0576aa840a5436ad3f29e573a83a2aa1dad8ea748294312e63f3f",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/17-get-up-v1--5aa67547b8b0-native.webp",
+      "pngSha256": "b4634da42412b375f1201811a3d6a6b8ee4d5ee8512f34592dcf93290ced03c2",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/17-get-up.webp",
+      "webpSha256": "e428802eac1e967e37fb7bace698d47593fc48e3db73535262ba95568e565db9",
+      "placement": {
+        "sourceSize": [
+          1148,
+          1371
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          89,
+          240,
+          1060,
+          1292
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          102,
+          319,
+          1046,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 27,
+          "width": 1116,
+          "height": 1332,
+          "sourceRectangle": [
+            0,
+            0,
+            1148,
+            1371
+          ],
+          "destinationRectangle": [
+            16,
+            27,
+            1132,
+            1359
+          ],
+          "scale": 0.9721254355400697,
+          "scaleX": 0.9721254355400697,
+          "scaleY": 0.9715536105032823,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 59,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "18-critical-strike.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/18-critical-strike-v1.png",
+      "masterSha256": "33f3ff37b035daafa40f6767e7634ef5fd0ca7903fe4a89ff53c39c38b6a5d33",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/18-critical-strike-v1--33f3ff37b035-native.webp",
+      "pngSha256": "50f4184561aa7564420d989114f09010057d4e84ef3773ec914c5927453e8c22",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/18-critical-strike.webp",
+      "webpSha256": "46a16812834c15a90e79a6fbf697cfcefe487debc28beaf4a0986c32c5e8fb3c",
+      "placement": {
+        "sourceSize": [
+          1214,
+          1295
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          81,
+          75,
+          1182,
+          1242
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          68,
+          269,
+          1080,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 169,
+          "width": 1116,
+          "height": 1190,
+          "sourceRectangle": [
+            0,
+            0,
+            1214,
+            1295
+          ],
+          "destinationRectangle": [
+            16,
+            169,
+            1132,
+            1359
+          ],
+          "scale": 0.9192751235584844,
+          "scaleX": 0.9192751235584844,
+          "scaleY": 0.918918918918919,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -22,
+          "registeredShiftY": 31,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "19-critical-impact.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/19-critical-impact-v1.png",
+      "masterSha256": "bfe467ee07ecdef03f46f6ae14545e50001de55c479d6f224dbd5f3365204d43",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/19-critical-impact-v1--bfe467ee07ec-native.webp",
+      "pngSha256": "ca7589d1772cad10b15ac10c2c3f51dc4f496e82bb0a8ad96ffd096cc12886fd",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/19-critical-impact.webp",
+      "webpSha256": "252c4e1568882a60d061e83c67ee03fa1d25aaa698070c331594fe1a53c74581",
+      "placement": {
+        "sourceSize": [
+          1148,
+          1371
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          42,
+          58,
+          1076,
+          1341
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          71,
+          95,
+          1076,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 27,
+          "width": 1116,
+          "height": 1332,
+          "sourceRectangle": [
+            0,
+            0,
+            1148,
+            1371
+          ],
+          "destinationRectangle": [
+            16,
+            27,
+            1132,
+            1359
+          ],
+          "scale": 0.9721254355400697,
+          "scaleX": 0.9721254355400697,
+          "scaleY": 0.9715536105032823,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 14,
+          "registeredShiftY": 12,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "20-focus.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/20-focus-v1.png",
+      "masterSha256": "06c0786cb789d8233c3d5adf75a84dfd3778c738bfc21fc557459cbf3989bc54",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/20-focus-v1--06c0786cb789-native.webp",
+      "pngSha256": "df8694b0a1147e83b86596d4092c43129a22f7ee5ac87d3d01b99b68aa961110",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/20-focus.webp",
+      "webpSha256": "d2009cda90f026031bb512afb06ac3ba960c5d069786ee04d1b1a3449c05100b",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          192,
+          115,
+          867,
+          1374
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          262,
+          177,
+          886,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 84,
+          "y": 16,
+          "width": 1001,
+          "height": 1343,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            84,
+            16,
+            1085,
+            1359
+          ],
+          "scale": 0.9249311294765841,
+          "scaleX": 0.9242843951985226,
+          "scaleY": 0.9249311294765841,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 54,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "21-kata.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/21-kata-v1.png",
+      "masterSha256": "be543d8f533858aa799bf3e79c66acef3636e6feaeec06426455251f7f35c390",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/21-kata-v1--be543d8f5338-native.webp",
+      "pngSha256": "47dfd1eaccb3c6b51163be10322d0688504dfa500a375c5539d78e000848ad48",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/21-kata.webp",
+      "webpSha256": "896a94b07182bb4238b3c3927a0a2d3d4d74cc5b202f21fa98ceb55c1b26af61",
+      "placement": {
+        "sourceSize": [
+          1086,
+          1448
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          172,
+          38,
+          1004,
+          1416
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          188,
+          62,
+          960,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 29,
+          "y": 16,
+          "width": 1007,
+          "height": 1343,
+          "sourceRectangle": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "destinationRectangle": [
+            29,
+            16,
+            1036,
+            1359
+          ],
+          "scale": 0.9274861878453039,
+          "scaleX": 0.927255985267035,
+          "scaleY": 0.9274861878453039,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 11,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "22-use-item.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/22-use-item-v2.png",
+      "masterSha256": "c67b17a223b213b785c7a8b470f186fecff2af774eb475e7e0522e36916affdb",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/22-use-item-v2--c67b17a223b2-native.webp",
+      "pngSha256": "4605aa33f970934495e188f812ce97c6654cf42c3a4b1e35cf35a8efd9d9217c",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/22-use-item.webp",
+      "webpSha256": "06df6872e14474429b14aa455dd270b4c10c6a33b5991d325c4e2408e3ead614",
+      "placement": {
+        "sourceSize": [
+          1148,
+          1371
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          156,
+          32,
+          907,
+          1352
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          209,
+          59,
+          940,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 27,
+          "width": 1116,
+          "height": 1332,
+          "sourceRectangle": [
+            0,
+            0,
+            1148,
+            1371
+          ],
+          "destinationRectangle": [
+            16,
+            27,
+            1132,
+            1359
+          ],
+          "scale": 0.9721254355400697,
+          "scaleX": 0.9721254355400697,
+          "scaleY": 0.9715536105032823,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 42,
+          "registeredShiftY": 1,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "23-signature-attack.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/23-signature-attack-v1.png",
+      "masterSha256": "30e8f1cd01324c6cfbcd3c4c04a77e83719dcb6eb8a3b2217f3e21432029d7ed",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/23-signature-attack-v1--30e8f1cd0132-native.webp",
+      "pngSha256": "b90036d6da43b0c5e0d6f76daa2d2c90a81a1d60d654bfd5c3ac59b36316f511",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/23-signature-attack.webp",
+      "webpSha256": "3cc065b232c47e08a5e408cc358faa2417fb1e2841d161099d11b2eb8facce02",
+      "placement": {
+        "sourceSize": [
+          1148,
+          1371
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          16,
+          178,
+          1132,
+          1261
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          32,
+          289,
+          1117,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 27,
+          "width": 1116,
+          "height": 1332,
+          "sourceRectangle": [
+            0,
+            0,
+            1148,
+            1371
+          ],
+          "destinationRectangle": [
+            16,
+            27,
+            1132,
+            1359
+          ],
+          "scale": 0.9721254355400697,
+          "scaleX": 0.9721254355400697,
+          "scaleY": 0.9715536105032823,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 89,
+          "discardedOneAlphaPixels": 136,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "24-power-up.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/24-power-up-v1.png",
+      "masterSha256": "39437c6725ad55d4a86de85c093bda7b6b154fced2a9bdb46b24ad97e2c5e345",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/24-power-up-v1--39437c6725ad-native.webp",
+      "pngSha256": "f218648c680ec41926c13656874d732281fd1a4cad594ce4316efd3b204a71fb",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/24-power-up.webp",
+      "webpSha256": "db4588d5ee5e0d10439dd986957a56ca72307314828a25f6ab7b4e28c31c4662",
+      "placement": {
+        "sourceSize": [
+          1148,
+          1371
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          52,
+          17,
+          1096,
+          1347
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          67,
+          48,
+          1082,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 27,
+          "width": 1116,
+          "height": 1332,
+          "sourceRectangle": [
+            0,
+            0,
+            1148,
+            1371
+          ],
+          "destinationRectangle": [
+            16,
+            27,
+            1132,
+            1359
+          ],
+          "scale": 0.9721254355400697,
+          "scaleX": 0.9721254355400697,
+          "scaleY": 0.9715536105032823,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 5,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "25-recover-heal.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/25-recover-heal-v1.png",
+      "masterSha256": "8f5b0b5ce9980aab469563c3f507659563cb703278b6e32803817ac7945ca4f9",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/25-recover-heal-v1--8f5b0b5ce998-native.webp",
+      "pngSha256": "ac706c91b4a7ec1cb32162aeac7b53f2d5bb286180248d715ea46ccd20548b6c",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/25-recover-heal.webp",
+      "webpSha256": "3a0b0111481f9fd3ad975536826c3575336f2df52f120377114fcc3a49b3cb0e",
+      "placement": {
+        "sourceSize": [
+          1148,
+          1371
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          81,
+          61,
+          1076,
+          1311
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          90,
+          126,
+          1058,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 27,
+          "width": 1116,
+          "height": 1332,
+          "sourceRectangle": [
+            0,
+            0,
+            1148,
+            1371
+          ],
+          "destinationRectangle": [
+            16,
+            27,
+            1132,
+            1359
+          ],
+          "scale": 0.9721254355400697,
+          "scaleX": 0.9721254355400697,
+          "scaleY": 0.9715536105032823,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -5,
+          "registeredShiftY": 40,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "26-thinking.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/26-thinking-v2.png",
+      "masterSha256": "70c173585f44f8db67d6bd520d0b7368807397472722c81bf4ef5341c3492f5e",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/26-thinking-v2--70c173585f44-native.webp",
+      "pngSha256": "ab6881e3ad974eeeeb1be08a37fe65c1b047988c646656b5cacd8ac2c70fc8a2",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/26-thinking.webp",
+      "webpSha256": "67cabfa8c5396c88273a4c11eb96d97365045407d1aa46bba588bbe58a6417a7",
+      "placement": {
+        "sourceSize": [
+          1148,
+          1371
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          191,
+          12,
+          985,
+          1339
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          188,
+          52,
+          960,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 27,
+          "width": 1116,
+          "height": 1332,
+          "sourceRectangle": [
+            0,
+            0,
+            1148,
+            1371
+          ],
+          "destinationRectangle": [
+            16,
+            27,
+            1132,
+            1359
+          ],
+          "scale": 0.9721254355400697,
+          "scaleX": 0.9721254355400697,
+          "scaleY": 0.9715536105032823,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -13,
+          "registeredShiftY": 13,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "27-status-affliction.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/27-status-affliction-v1.png",
+      "masterSha256": "05fee5b1068627789d0e1501cddc583c9655cbc35bf7f0c30304ff1ab001ea86",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/27-status-affliction-v1--05fee5b10686-native.webp",
+      "pngSha256": "d182df14486d2351fa66c04be6a0ea0d8f908613fc6a5a0e93c38a84aa06c210",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/27-status-affliction.webp",
+      "webpSha256": "4da771ecdb4ae3d0b07774a81d801d33c4ee4afd5c523eeb7b9d4ab72ed556a2",
+      "placement": {
+        "sourceSize": [
+          1148,
+          1371
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          81,
+          53,
+          1099,
+          1341
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          79,
+          90,
+          1069,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 27,
+          "width": 1116,
+          "height": 1332,
+          "sourceRectangle": [
+            0,
+            0,
+            1148,
+            1371
+          ],
+          "destinationRectangle": [
+            16,
+            27,
+            1132,
+            1359
+          ],
+          "scale": 0.9721254355400697,
+          "scaleX": 0.9721254355400697,
+          "scaleY": 0.9715536105032823,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -16,
+          "registeredShiftY": 11,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "28-weakened.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/28-weakened-v2.png",
+      "masterSha256": "da2b2df2ed3a9d08a137f9adb4973b7f29de076c902c4e11a7c94c76915a9497",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/28-weakened-v2--da2b2df2ed3a-native.webp",
+      "pngSha256": "9a68c9ac3ae53c522eb3c40c87b693a8a166e8f9f49ece17eccbd62b6f263884",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/28-weakened.webp",
+      "webpSha256": "0aac1ead41880c251323332610d2d64a8242aa7cdf2984bbced626325f9c6b3f",
+      "placement": {
+        "sourceSize": [
+          1148,
+          1371
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          94,
+          84,
+          1052,
+          1321
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          109,
+          139,
+          1039,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 27,
+          "width": 1116,
+          "height": 1332,
+          "sourceRectangle": [
+            0,
+            0,
+            1148,
+            1371
+          ],
+          "destinationRectangle": [
+            16,
+            27,
+            1132,
+            1359
+          ],
+          "scale": 0.9721254355400697,
+          "scaleX": 0.9721254355400697,
+          "scaleY": 0.9715536105032823,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 1,
+          "registeredShiftY": 31,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "29-entrance.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/29-entrance-v1.png",
+      "masterSha256": "23f03f09a4f849a4c7e359d9a9af758b2e738402c87002917c3660bce27ff5f8",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/29-entrance-v1--23f03f09a4f8-native.webp",
+      "pngSha256": "c8db99c7e0e2f4219541630bba855faac17fde4d7a0c73ea7b482fd2912932a1",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/29-entrance.webp",
+      "webpSha256": "6aa1bf3c7175f9dead6c61b877f983a27dad5c5a2423e8991d3a5ddfac2857ff",
+      "placement": {
+        "sourceSize": [
+          1148,
+          1371
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          42,
+          22,
+          1051,
+          1339
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          83,
+          61,
+          1064,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 27,
+          "width": 1116,
+          "height": 1332,
+          "sourceRectangle": [
+            0,
+            0,
+            1148,
+            1371
+          ],
+          "destinationRectangle": [
+            16,
+            27,
+            1132,
+            1359
+          ],
+          "scale": 0.9721254355400697,
+          "scaleX": 0.9721254355400697,
+          "scaleY": 0.9715536105032823,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 26,
+          "registeredShiftY": 13,
+          "discardedOneAlphaPixels": 1,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "30-taunt.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/30-taunt-v2.png",
+      "masterSha256": "e1555a6d32f98b637bba52c81e2323cb054737735c73a44fa79594412f1d3829",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/30-taunt-v2--e1555a6d32f9-native.webp",
+      "pngSha256": "2889f1fe9ff51c915666865f0cc450ceaffd8226a9ad62f4af718f8aedc2ed8f",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/30-taunt.webp",
+      "webpSha256": "1bd0f5eec316995e2241bb6a1b71760f1bec52715813645cdc652076c5220332",
+      "placement": {
+        "sourceSize": [
+          1148,
+          1371
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          105,
+          11,
+          1029,
+          1328
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          125,
+          62,
+          1023,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 27,
+          "width": 1116,
+          "height": 1332,
+          "sourceRectangle": [
+            0,
+            0,
+            1148,
+            1371
+          ],
+          "destinationRectangle": [
+            16,
+            27,
+            1132,
+            1359
+          ],
+          "scale": 0.9721254355400697,
+          "scaleX": 0.9721254355400697,
+          "scaleY": 0.9715536105032823,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 7,
+          "registeredShiftY": 24,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "31-victory.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/31-victory-v1.png",
+      "masterSha256": "22dbbb31a0e0e24408f253c8a68875e0679e0c62820aaf2a055d85eead81236c",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/31-victory-v1--22dbbb31a0e0-native.webp",
+      "pngSha256": "c64b0e3604f26ee5f2287bc81a2a2cbc6341bb4f9e95bc0a7e84aca79c5eb970",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/31-victory.webp",
+      "webpSha256": "d6029abbe3347af5f8329df1cd19683e4fd57200ee0e5b541c78f83dde1f8a0d",
+      "placement": {
+        "sourceSize": [
+          1148,
+          1371
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          89,
+          39,
+          1115,
+          1337
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          75,
+          81,
+          1072,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 27,
+          "width": 1116,
+          "height": 1332,
+          "sourceRectangle": [
+            0,
+            0,
+            1148,
+            1371
+          ],
+          "destinationRectangle": [
+            16,
+            27,
+            1132,
+            1359
+          ],
+          "scale": 0.9721254355400697,
+          "scaleX": 0.9721254355400697,
+          "scaleY": 0.9715536105032823,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -28,
+          "registeredShiftY": 16,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "32-defeat.png",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/32-defeat-v2.png",
+      "masterSha256": "c05a25f6084e1ea2566f1cfebc820c79795b1668311f8243dc0895d5a12a20b8",
+      "proof": "redesign/fighter-sprite-packs/pass-2/reviews/proofs/32-defeat-v2--c05a25f6084e-native.webp",
+      "pngSha256": "043d5c5db78ef2bcfca33eb2d7b3bf90cd03ae663be5dfb7b0913c3c3ff9faad",
+      "archiveWebp": "redesign/fighter-sprite-packs/pass-2/webp/custodian-kwon/32-defeat.webp",
+      "webpSha256": "af5c45f2e249a6777bd15679fed56eab79bef3dc4da2b08f263ee682c3054912",
+      "placement": {
+        "sourceSize": [
+          1148,
+          1371
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          84,
+          476,
+          1064,
+          1360
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          98,
+          483,
+          1050,
+          1341
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1116,
+          "height": 1332,
+          "sourceRectangle": [
+            0,
+            0,
+            1148,
+            1371
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1132,
+            1352
+          ],
+          "scale": 0.9721254355400697,
+          "scaleX": 0.9721254355400697,
+          "scaleY": 0.9715536105032823,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1341,
+          "actualVisibleBottomY": 1341,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 0,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      }
+    }
+  ]
+}

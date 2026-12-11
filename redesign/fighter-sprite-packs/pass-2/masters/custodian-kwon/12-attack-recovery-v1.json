@@ -1,0 +1,32 @@
+{
+  "fighter": "custodian-kwon",
+  "catalogId": "DDB-CHR-CORE-008",
+  "number": 12,
+  "key": "attack-recovery",
+  "version": 1,
+  "file": "redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/12-attack-recovery-v1.png",
+  "source": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252f8-d7df-7f20-a552-5b8bd6b46087\\exec-c086fcc4-50fd-4a48-aa49-d94c63d63596.png",
+  "generator": "Included built-in image_gen.imagegen",
+  "transparent_background": true,
+  "prompt": "Pose 12 â€” attack-recovery. Kwon has completed a broom swing and is collecting his stance, torso slightly folded forward, hips turning back toward center, weighted on bent forward leg, rear shoe catching up. The one broom is low and drawn back toward him, bristles slightly off the ground, one hand grips the shaft and the other is open near his waist for balance. Calm recovering breath, not another strike or lunge.\nGenerate a single individual full-length portrait-layout fighter sprite of Custodian Kwon for Dojo Deckbuilder. Image 1 is the exact approved Kwon ready sprite, the authority for identity, art style, full-body proportions, color and facing screen-right. Image 2 is another existing exact Kwon sprite, for material and pose scale only. Same angular mature paper face, black rectangular glasses, swept charcoal hair with two gray side stripes, mustard paper skin, teal cross-wrap gi, mustard tied belt and ends, charcoal trousers, teal shoes with black soles, charcoal pouch hung from the brass belt ring. Reproduce the same flat layered cardstock illustration, fine matte grain, narrow adjacent-layer shadows, big readable shapes. Keep one exact original broom where specified with one continuous brown shaft, teal ferrule and blond folded straw. Anatomically two coherent arms/two legs, fully complete believable hands, natural thumb on grip. Preserve 3/4 side view facing screen right and original head/body proportions; grounded lower in the scene, whole person, props and extremities inside generous transparent margins on portrait about 5:6, proportionally match his existing sprite rather than enlarging head or centering a floating cutout. True transparent alpha around all shapes and between limbs. No stage, no floor shadow, no opponent, no text, no effects, no multiple panels, no artificial rim or outer glow. Produce exactly one static sprite.",
+  "references": [
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png",
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/03-strike-mid.png"
+  ],
+  "referenceSha256": {
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd",
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/03-strike-mid.png": "eaadb1da76cf13d8faefec4c969c7799d018d8611d7cc8fb771f338c029c8e83"
+  },
+  "rawSha256": "68e30a1e680ea3fd56b4b697d87952238d2d16e15c65ce1d04773f644bd4ca79",
+  "nativeSize": [
+    1145,
+    1374
+  ],
+  "nativeVisibleAlphaBounds": [
+    47,
+    162,
+    939,
+    1258
+  ],
+  "createdAt": "2026-12-08T01:52:24+00:00"
+}

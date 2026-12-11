@@ -1,7 +1,7 @@
 // The Card Forge's Rules page: the name (and a random one), the type, zone and power as segmented radiogroups, the
 // effects with what each does and what it adds to the cost, and the requisition slip. At the effect limit the other
 // effects stay focusable and say why they cannot be added. An empty binder shows the templates and "Surprise me" first.
-import { useState, type Ref } from "react";
+import { useState, type ReactNode, type Ref } from "react";
 import { effectsFor, FORGE_KINDS, FORGE_MENU, isStatusEffect, randomName, type ForgeDesign, type ForgeKind, type MenuEffect } from "./card-forge";
 import { effectCost, effectHelp, formatFocus } from "./forge-pricing";
 import { RadioSegment } from "./forge-segment";
@@ -22,6 +22,7 @@ type RulesPanelProps = {
   startersLast: boolean;
   onStart: (design: ForgeDesign, label: string) => void;
   say: (message: string) => void;
+  comparison?: ReactNode;
 };
 
 function Stepper({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (value: number) => void }) {
@@ -43,7 +44,7 @@ export function ForgeStarters({ onStart, title = "Start from" }: { onStart: Rule
   </div>;
 }
 
-export function ForgeRulesPanel({ design, nameRef, onChange, onToggleEffect, onAmount, starters, startersLast, onStart, say }: RulesPanelProps) {
+export function ForgeRulesPanel({ design, nameRef, onChange, onToggleEffect, onAmount, starters, startersLast, onStart, say, comparison }: RulesPanelProps) {
   const [blocked, setBlocked] = useState<string | null>(null);
   // The Name field shows what is being typed, spaces and an empty field included; the card gets the cleaned name
   // (trimmed, "Untitled" when empty), so "Paper Cut Combo" can be typed key by key.
@@ -71,6 +72,14 @@ export function ForgeRulesPanel({ design, nameRef, onChange, onToggleEffect, onA
     </li>;
   };
   return <form className="forge-form" onSubmit={(event) => event.preventDefault()}>
+    {comparison && <>
+      {comparison}
+      {range.stat && <div className="forge-quick-power">
+        <b>{range.stat}</b>
+        <Stepper label={range.stat} value={design.power} min={range.min} max={range.max} onChange={(power) => onChange({ power })} />
+        <span>{design.name}</span>
+      </div>}
+    </>}
     {starters && !startersLast && <ForgeStarters onStart={onStart} />}
     <fieldset>
       <legend>The card</legend>
@@ -81,7 +90,7 @@ export function ForgeRulesPanel({ design, nameRef, onChange, onToggleEffect, onA
       <RadioSegment<ForgeKind> label="Type" options={FORGE_KINDS} value={design.kind} onChange={(kind) => onChange({ kind })} />
       {range.zone && <RadioSegment label="Zone" options={FORGE_MENU.zones} value={design.zone} onChange={(zone) => onChange({ zone })} />}
       {range.zone && design.zone === "Any" && <p className="forge-wide forge-hint">{design.kind === "Attack" ? "Any zone: you choose High, Mid or Low each time you play it." : "Any zone: it can block an Attack to any zone."} Costs a little more Focus.</p>}
-      {range.stat && <div className="forge-wide forge-power"><span className="forge-field-label">{range.stat} <small>({range.min} to {range.max})</small></span>
+      {range.stat && !comparison && <div className="forge-wide forge-power"><span className="forge-field-label">{range.stat} <small>({range.min} to {range.max})</small></span>
         <RadioSegment label={range.stat} options={powers} value={design.power} onChange={(power) => onChange({ power })} /></div>}
       {!range.zone && <p className="forge-wide forge-hint">A Kata is played on your turn for its effect: no zone or power, and at least one effect.</p>}
     </fieldset>

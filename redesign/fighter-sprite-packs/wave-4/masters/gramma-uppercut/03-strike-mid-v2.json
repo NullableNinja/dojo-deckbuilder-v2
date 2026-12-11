@@ -1,0 +1,37 @@
+{
+  "fighter": "gramma-uppercut",
+  "name": "Strike Mid",
+  "key": "strike-mid",
+  "number": 3,
+  "version": 2,
+  "raw": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/03-strike-mid-v2.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Edit this exact Gramma Uppercut full-body cut-paper standee into her distinctive middle-height straight punch to SCREEN RIGHT. Move the single existing wrapped wrist and its fist that is currently at her cheek into a visibly separated punch far toward the right, around the height of her own lower ribs, a little above her blue belt knot. The punching fist must be completely outside the outer contour of her sweater with visible clear space below it; extend the same connected arm diagonally down from its same shoulder, with one natural bend under the sleeve. Turn her shoulder and hips slightly into the extension. Raise the other unwrapped fist modestly at the upper rib/chest, distinct and connected to its original sleeve. Her glasses, face, gray spiral hair, pink cardigan and ribbing, cream gi, navy belt, original pocketed blue yarn, short wrap on only the striking wrist, and two entire shoes remain exact. She stays compact, facing right with both feet firmly planted, full head and limbs intact. One distinct mid-height fist extension, the other a folded guard. Transparent RGBA around the whole standee, open margins, no needles in her hands, floor, traces, effects, or other figure.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-ea91ddfb-9829-43aa-bf61-08b033666541.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1145,
+    1374
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    47,
+    3,
+    1125,
+    1374
+  ],
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-4/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/03-strike-mid-v1.png",
+      "sha256": "cd1427e5e9e61d8c142e450fc7458a1eff0dd0dbcb7700608e30027637f037c6"
+    }
+  ],
+  "sourceSha256": "f4329a3f3f7ec13bc20e30042daa99f8c8d89932173c8af884d61b59a9e02b67",
+  "rawSha256": "f4329a3f3f7ec13bc20e30042daa99f8c8d89932173c8af884d61b59a9e02b67",
+  "createdAt": "2026-12-08T04:05:24.541210+00:00",
+  "status": "Pending independent visual review"
+}

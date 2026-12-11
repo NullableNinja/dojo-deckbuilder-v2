@@ -1,0 +1,2447 @@
+{
+  "fighter": "gramma-uppercut",
+  "poseSetVersion": 32,
+  "canvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "groundAnchorY": 1360,
+  "planned": 32,
+  "completed": 32,
+  "status": "complete",
+  "remaining": [],
+  "poses": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "01-ready-stance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/01-ready-stance-v1.png",
+      "masterSha256": "8723781408d3e6405da5571ba7c9c899ed466ca2f6ff0cfa678a9ae59908b52e",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-01-ready-stance-v1--8723781408d3-pair.png",
+      "pngSha256": "547ba2aa3e54f8bee1fbd6b545ac14845d79cfeaf32efe1c8231c0f5d5935fa3",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/01-ready-stance.webp",
+      "webpSha256": "6abfc67fd9260376cc594ef13162ac2e709a9b764380708a1e37e0363de6022e",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          170,
+          16,
+          984,
+          1355
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          177,
+          54,
+          970,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -5,
+          "registeredShiftY": 19,
+          "discardedOneAlphaPixels": 9,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/01-ready-stance.png"
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "02-strike-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/02-strike-high-v1.png",
+      "masterSha256": "0403e7de199ba5fff7a404a8245855262f2c9e973b8fd919caaf2529c8e52eda",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-02-strike-high-v1--0403e7de199b-pair.png",
+      "pngSha256": "7a946860df1f4e674f5af0b18e824b352dc84d4edd2a87bcd237dc8172ff4d3e",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/02-strike-high.webp",
+      "webpSha256": "d63538ae4e303f99a0c8ed41c2e4beebcaaa600d623524bdd4f931f8409deb49",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          134,
+          16,
+          1107,
+          1352
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          130,
+          58,
+          1079,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -16,
+          "registeredShiftY": 22,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/02-strike-high.png"
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "03-strike-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/03-strike-mid-v2.png",
+      "masterSha256": "f4329a3f3f7ec13bc20e30042daa99f8c8d89932173c8af884d61b59a9e02b67",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-03-strike-mid-v2--f4329a3f3f7e-pair.png",
+      "pngSha256": "d77b8a2c0d151df420173e4f14bc446795eebf21c4aa58df4ecbcf683d76b2c3",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/03-strike-mid.webp",
+      "webpSha256": "567cc6e36a6f649e9ec2074be6b135d4e3d53092c8e4c31d94b5bf3a7e0beab2",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          97,
+          11,
+          1114,
+          1359
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          78,
+          47,
+          1069,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -32,
+          "registeredShiftY": 15,
+          "discardedOneAlphaPixels": 15,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/03-strike-mid.png"
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "04-strike-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/04-strike-low-v1.png",
+      "masterSha256": "0ad1f7953cfecbf1b13af2e1a26f30d22a25c1c88694485e935c19417f025990",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-04-strike-low-v1--0ad1f7953cfe-pair.png",
+      "pngSha256": "8a605139987f0d6103223eba73792cd403f1249e05e099917d1b162698367462",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/04-strike-low.webp",
+      "webpSha256": "689747adda3470d05c25f0da18b3393bf140ece4c6db61742c4a357ebad1100e",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          20,
+          71,
+          1115,
+          1297
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          39,
+          165,
+          1107,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 4,
+          "registeredShiftY": 76,
+          "discardedOneAlphaPixels": 22,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/04-strike-low.png"
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "05-guard-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/05-guard-high-v1.png",
+      "masterSha256": "a6e3374212ec5a62c1928d0e889e29cbb7f4cc00ad26ac5f16a516011812f602",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-05-guard-high-v1--a6e3374212ec-pair.png",
+      "pngSha256": "d2fe1ced1f34ab0c7b7b0e8ac9bb22752e03710a2ff6531d526a9d06a57daa94",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/05-guard-high.webp",
+      "webpSha256": "84c9d0e64544560f04dcf1161851d9f292068ca5c344b6b1cdfdab31126b8b6f",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          166,
+          17,
+          988,
+          1360
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          173,
+          52,
+          974,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -5,
+          "registeredShiftY": 15,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/05-guard-high.png"
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "06-guard-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/06-guard-mid-v1.png",
+      "masterSha256": "7d1c8fabad60c907a81ddc4cd6548b0c0026497c1c34d30b5c610cc5f4dc64bf",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-06-guard-mid-v1--7d1c8fabad60-pair.png",
+      "pngSha256": "186db3afffda7bda3d9ea01264074bb56522972cd44df313aa0a78af2271d53f",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/06-guard-mid.webp",
+      "webpSha256": "8f92d2eb48e4c7eb7e99cc8bab755f18d2a504a5cdbd771e1b85366c8f9ee75d",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          171,
+          12,
+          974,
+          1358
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          182,
+          48,
+          965,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 16,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/06-guard-mid.png"
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "07-guard-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/07-guard-low-v1.png",
+      "masterSha256": "f81fb63757bd6f15889802c1fcee1e3737a1e59797c53d08e48e032fef0d79d5",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-07-guard-low-v1--f81fb63757bd-pair.png",
+      "pngSha256": "19aac1e8b3668880373f4d7731bf97759f69677a27da3ef4d530d5dfd8448c96",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/07-guard-low.webp",
+      "webpSha256": "65adc9caad9f26f7d25345ef01f03f65969cfd29231e3aae540776a54d4265e3",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          177,
+          13,
+          955,
+          1362
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          195,
+          46,
+          953,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 6,
+          "registeredShiftY": 13,
+          "discardedOneAlphaPixels": 31,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/07-guard-low.png"
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "08-block-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/08-block-impact-v1.png",
+      "masterSha256": "2c855946214be6cef0016cedb22646ae9b92013cd47940fb6653a555c9c72d5b",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-08-block-impact-v1--2c855946214b-pair.png",
+      "pngSha256": "27732e845a31d84f3b078334eef6231e21dff1b109050bddd7821a40a8820308",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/08-block-impact.webp",
+      "webpSha256": "5c7c5746772c855e132ab06a3e34ff7b8f30ae161ef3e78febe0fc817f715473",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          161,
+          15,
+          992,
+          1362
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          169,
+          46,
+          979,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -4,
+          "registeredShiftY": 12,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/08-block-impact.png"
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "09-hit-reel.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/09-hit-reel-v1.png",
+      "masterSha256": "705f337067dc4a7674b9ffc578e33826fb5b149138d3123964574c27a7bb0c7f",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-09-hit-reel-v1--705f337067dc-pair.png",
+      "pngSha256": "4338f4a7cc6c397ba815c57b9bb91a1fed96913f7135424683629fa4dc6e1073",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/09-hit-reel.webp",
+      "webpSha256": "a0d07acb576abf9d8a53fe3b8a20a82bb360318bf2ade7f5d90a04d800144a54",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          81,
+          47,
+          953,
+          1421
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          170,
+          88,
+          977,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 95,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            95,
+            16,
+            1097,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 28,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/09-hit-reel.png"
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "10-dodge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/10-dodge-v1.png",
+      "masterSha256": "9d4ea9b5187086809af5e044d4e035db4babc6266863daf345dc9a4b7f081a9e",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-10-dodge-v1--9d4ea9b51870-pair.png",
+      "pngSha256": "f27cd1d3c366b6e25530d2d028f0783375b8636e20cdd86e9e3093625da25de1",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/10-dodge.webp",
+      "webpSha256": "9251674104b49e91dc20d472b21683bd967c22329fddd22d7295e7b11d560c9d",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          50,
+          110,
+          1053,
+          1328
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          85,
+          174,
+          1062,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 20,
+          "registeredShiftY": 45,
+          "discardedOneAlphaPixels": 18,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/10-dodge.png"
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "11-attack-windup.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/11-attack-windup-v1.png",
+      "masterSha256": "29b03ab03d5d9be337fa7651d8381315229f6952222f3651d4ab4afaf4a605e3",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-11-attack-windup-v1--29b03ab03d5d-pair.png",
+      "pngSha256": "b6dbd3454b32bf5e26cbf65aa305a3964d3e85ee6b2b44e9a6247e1a21357026",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/11-attack-windup.webp",
+      "webpSha256": "2a9a42dcf296d9769678a73c1c8a231106e918daa97ed7b7ca6ac64613208e27",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          88,
+          18,
+          1018,
+          1360
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          120,
+          52,
+          1026,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 18,
+          "registeredShiftY": 13,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/11-attack-windup.png"
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "12-attack-recovery.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/12-attack-recovery-v1.png",
+      "masterSha256": "c31af952d1cb342dc70bc9cab75bf1db774afb291bd35f48199af4ac75f6dd22",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-12-attack-recovery-v1--c31af952d1cb-pair.png",
+      "pngSha256": "0a5b4991ff19e6b33cc3311b5d0503b9abd94dc8baf064dab51213d7c0f36f08",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/12-attack-recovery.webp",
+      "webpSha256": "96bcf1831b66a8b7caa3957278742f973cab1d15cf9fd1ac6c87d226dcb6608f",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          182,
+          13,
+          1013,
+          1359
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          177,
+          48,
+          986,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -16,
+          "registeredShiftY": 14,
+          "discardedOneAlphaPixels": 54,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/12-attack-recovery.png"
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "13-advance-lunge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/13-advance-lunge-v1.png",
+      "masterSha256": "bf47fe84afa8aba0754c423add4a56ca1698656da07ab22f386d53efc72a6abd",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-13-advance-lunge-v1--bf47fe84afa8-pair.png",
+      "pngSha256": "a5482e04d76245f7e11d08e6600edfa40fb09aadd716fa50aa23dd9a7ae764f1",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/13-advance-lunge.webp",
+      "webpSha256": "8bf25f2e7ec85fbc9feb90f7eb11ac2ff74d5c568d54b73ea5ec41c670712b46",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          36,
+          34,
+          1114,
+          1333
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          48,
+          94,
+          1099,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -3,
+          "registeredShiftY": 41,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/13-advance-lunge.png"
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "14-retreat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/14-retreat-v1.png",
+      "masterSha256": "9b0d43d3026ff7db637e4c850a082850a1872e2abd195cc22572e9aba082de35",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-14-retreat-v1--9b0d43d3026f-pair.png",
+      "pngSha256": "14482d7dc92356cd1d993ba5a84eafc858560a973948cc4d2c0a6714518b8bc1",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/14-retreat.webp",
+      "webpSha256": "79a13f6a6e6dccd25c9bfc247af848d4b86d5c50c68470553315f3a72bdb88b9",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          157,
+          23,
+          1001,
+          1331
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          162,
+          85,
+          985,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -7,
+          "registeredShiftY": 43,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/14-retreat.png"
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "15-counterattack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/15-counterattack-v2.png",
+      "masterSha256": "33a13628014f3c56e197082347341d0074c9412464cfbb83de4f475d0438ed02",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-15-counterattack-v2--33a13628014f-pair.png",
+      "pngSha256": "d78594714f0eb49dabf1e02306c0e1136cb145ef2f401351bdccb93fe740b246",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/15-counterattack.webp",
+      "webpSha256": "de5528c3f8ce09989f16e3839d7368c1c3341cdbee6ca372e31f7e3dee1d9749",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          130,
+          12,
+          992,
+          1365
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          153,
+          41,
+          994,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 11,
+          "registeredShiftY": 10,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/15-counterattack.png"
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "16-knockdown.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/16-knockdown-v1.png",
+      "masterSha256": "38a1aca078f44913c43f2ae9c00b854a9a0795ede58bf5325836a911e5e77d19",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-16-knockdown-v1--38a1aca078f4-pair.png",
+      "pngSha256": "1822680eda2ffa291d0361df445f3f39805699f9f4311fcbe27d105bbc05a7f1",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/16-knockdown.webp",
+      "webpSha256": "b697210251b818e237e58f3dcc8b0146787d2b087b97f09fb0706264c8097f02",
+      "placement": {
+        "sourceSize": [
+          1146,
+          1372
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          64,
+          109,
+          1062,
+          1297
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          88,
+          205,
+          1059,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 26,
+          "width": 1115,
+          "height": 1334,
+          "sourceRectangle": [
+            0,
+            0,
+            1146,
+            1372
+          ],
+          "destinationRectangle": [
+            16,
+            26,
+            1131,
+            1360
+          ],
+          "scale": 0.9729493891797557,
+          "scaleX": 0.9729493891797557,
+          "scaleY": 0.9723032069970845,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 10,
+          "registeredShiftY": 73,
+          "discardedOneAlphaPixels": 21,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/16-knockdown.png"
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "17-get-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/17-get-up-v1.png",
+      "masterSha256": "2608f941f05f65c82ad8f070189779326c75992a488347d83d88e0b8bdf0cc9d",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-17-get-up-v1--2608f941f05f-pair.png",
+      "pngSha256": "494c07e089b3504b99a35db5f3a45f2d5a2d151e9428144065e8aacbb2637dbc",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/17-get-up.webp",
+      "webpSha256": "50c1ab2366f610c9165a2217e429f2a1cad68eafed7f6d31eb57a2b52000f42e",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          79,
+          40,
+          1051,
+          1321
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          100,
+          113,
+          1047,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 7,
+          "registeredShiftY": 52,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/17-get-up.png"
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "18-critical-strike.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/18-critical-strike-v1.png",
+      "masterSha256": "90ffba63c53e9cdf0a825be99616947fc0b93ac1d983d5ab08f0cc865c4bdcc7",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-18-critical-strike-v1--90ffba63c53e-pair.png",
+      "pngSha256": "36b9dabcb3fde3deb40af05ac68f4e89d7811701d4b8a7740e16487e976986b4",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/18-critical-strike.webp",
+      "webpSha256": "e4c79447c635a2c9d1c08c66367b7ca32b9dfad60e72d693550237260b8e2d52",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          49,
+          124,
+          1120,
+          1326
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          51,
+          188,
+          1095,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -12,
+          "registeredShiftY": 46,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/18-critical-strike.png"
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "19-critical-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/19-critical-impact-v1.png",
+      "masterSha256": "ca802348ca4e0e6a1092e1157c6bbc0e4a8c6c42e2713804e9a3fdf19c1a661c",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-19-critical-impact-v1--ca802348ca4e-pair.png",
+      "pngSha256": "929065a6dc080f1e9a25f465a80e63a081fa1a7c48b414a2df164b98821e640a",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/19-critical-impact.webp",
+      "webpSha256": "af9bb52b64448bf2f65525454d17eee3d1027952abeb095899331787da8e46aa",
+      "placement": {
+        "sourceSize": [
+          1143,
+          1376
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          18,
+          47,
+          1116,
+          1338
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          37,
+          100,
+          1109,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 18,
+          "width": 1115,
+          "height": 1342,
+          "sourceRectangle": [
+            0,
+            0,
+            1143,
+            1376
+          ],
+          "destinationRectangle": [
+            16,
+            18,
+            1131,
+            1360
+          ],
+          "scale": 0.9755030621172354,
+          "scaleX": 0.9755030621172354,
+          "scaleY": 0.9752906976744186,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 4,
+          "registeredShiftY": 37,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/19-critical-impact.png"
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "20-focus.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/20-focus-v1.png",
+      "masterSha256": "78c6276dcbb2fb7bc1beae093a7f74b83647e01797927bd1604b1fd753c1943e",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-20-focus-v1--78c6276dcbb2-pair.png",
+      "pngSha256": "483098290f8d2d8545e4693153ffbf7913676512aecaa9f41271704678276e91",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/20-focus.webp",
+      "webpSha256": "236dee194747bcbe1e49db60d93af69ef117e023fb8eda7c3020f5e10f30864f",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          234,
+          15,
+          891,
+          1355
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          253,
+          54,
+          894,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 9,
+          "registeredShiftY": 19,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/20-focus.png"
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "21-kata.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/21-kata-v1.png",
+      "masterSha256": "9667611b852015e67d26eec0114dcaa25514d21eb09a6d046d67716fced43409",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-21-kata-v1--9667611b8520-pair.png",
+      "pngSha256": "0c08162cd995cb0e69261e118c4ec233350d7ccebf9ceefc9867bfbe47cdc330",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/21-kata.webp",
+      "webpSha256": "1112f2ac31fc6be6efe3cefdc920ef78dbcbef359b8f1ca15eaf0b74808dbad3",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          239,
+          14,
+          1020,
+          1361
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          233,
+          47,
+          994,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -16,
+          "registeredShiftY": 12,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/21-kata.png"
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "22-use-item.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/22-use-item-v1.png",
+      "masterSha256": "580fa4663821c1848a375a6a33e3e1584af4488cfafa771f86da7642c02725a4",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-22-use-item-v1--580fa4663821-pair.png",
+      "pngSha256": "ec185be44a227932f2feb54db8dbd6f27e745a6d121464b0c1efc5c1d934dbea",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/22-use-item.webp",
+      "webpSha256": "da1d57b461fb21796b251e1985d7cf7a83025f785393b46db84d6c49ed457a42",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          180,
+          12,
+          986,
+          1364
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          181,
+          43,
+          966,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -11,
+          "registeredShiftY": 10,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/22-use-item.png"
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "23-signature-attack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/23-signature-attack-v1.png",
+      "masterSha256": "980950ba48e7a5d04b867284144da27d15502c93f8e6752bc4dc69f1051bf237",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-23-signature-attack-v1--980950ba48e7-pair.png",
+      "pngSha256": "59027d2e01890bafff2db3eb659f66be632945902f1f34f3c98a30ba1f2e6580",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/23-signature-attack.webp",
+      "webpSha256": "20961780babef65aa9b5b7e9372a6b539b2f810ed39a45cbfc46dc76b80b49c4",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          251,
+          9,
+          903,
+          1349
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          256,
+          54,
+          891,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -5,
+          "registeredShiftY": 25,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/23-signature-attack.png"
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "24-power-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/24-power-up-v1.png",
+      "masterSha256": "134a6cd5ce3a51ce6b756d26e6612b805fe440683f070e323dd03616e6780174",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-24-power-up-v1--134a6cd5ce3a-pair.png",
+      "pngSha256": "5c04e5d602e22805c0f4a7a111279d6a4b61b3b10e3c19a05c2067a5c7e91376",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/24-power-up.webp",
+      "webpSha256": "8bcc2cc5145c2ecd781faa7e417097a4b5ebc68586354fb6f1f3b2de7f20e9fc",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          95,
+          14,
+          1033,
+          1359
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          116,
+          49,
+          1030,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 8,
+          "registeredShiftY": 14,
+          "discardedOneAlphaPixels": 49,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/24-power-up.png"
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "25-recover-heal.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/25-recover-heal-v1.png",
+      "masterSha256": "6d1b1b5ecc1ec22c7fd8ed037e22b299fc1ef2c0e15d628e04182c51a53f015f",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-25-recover-heal-v1--6d1b1b5ecc1e-pair.png",
+      "pngSha256": "eabe8cf5cf0c53e63e7efca0d6b02d48e9e9121f0c369501b8c1390c25ba9606",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/25-recover-heal.webp",
+      "webpSha256": "cb0baea927f011c2bcbd6aeaf566ac4061e4e67074b3bff9699ab154827b924a",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          266,
+          14,
+          893,
+          1354
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          269,
+          55,
+          879,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -6,
+          "registeredShiftY": 20,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/25-recover-heal.png"
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "26-thinking.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/26-thinking-v1.png",
+      "masterSha256": "1a93b8b50d762c7d1ab09ff38208c23f400801045dc23b111e9adea83a05b16c",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-26-thinking-v1--1a93b8b50d76-pair.png",
+      "pngSha256": "a943f3809c841c6c517515c3cf91f82f2b012e449934e9955dde79a6ac440d71",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/26-thinking.webp",
+      "webpSha256": "9416b5b8d0d704e9943e45ef69ce4a70e6325c2d80de4f7d2ff267d49cb98b36",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          212,
+          16,
+          921,
+          1363
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          228,
+          47,
+          919,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 5,
+          "registeredShiftY": 11,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/26-thinking.png"
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "27-status-affliction.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/27-status-affliction-v1.png",
+      "masterSha256": "2a98f9d4679a265ca2d20758a9fa5572ee2d0e2a5caf073b7cf08761bf4499c1",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-27-status-affliction-v1--2a98f9d4679a-pair.png",
+      "pngSha256": "f076a7b958aee8720fdc574f18ac39e9f6c0e5ce4cb4f63f460b7856c380bfdc",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/27-status-affliction.webp",
+      "webpSha256": "20577cf6ef1793cd3adfa7127dd71e41159153003c4c814d69cd4cadf7ce4380",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          79,
+          35,
+          1081,
+          1358
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          85,
+          70,
+          1061,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -8,
+          "registeredShiftY": 16,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/27-status-affliction.png"
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "28-weakened.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/28-weakened-v2.png",
+      "masterSha256": "8405a422f55bf36b8ff8aff6332a0ec64399c5a23d813d7eb7ceeed5841ab813",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-28-weakened-v2--8405a422f55b-pair.png",
+      "pngSha256": "9700c5a288c5a64bcda021ab18f7fa27a24983ee51f216be3c6ebeb839f8e0ad",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/28-weakened.webp",
+      "webpSha256": "10dabc4811daf8307d0d845d3a87f1a5096724c0f6003938dbddf508c7a9c81f",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          162,
+          48,
+          916,
+          1344
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          206,
+          97,
+          941,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 32,
+          "registeredShiftY": 30,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/28-weakened.png"
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "29-entrance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/29-entrance-v1.png",
+      "masterSha256": "ce3d2e58bfd866b8417fe8f96beb7b77e5a15e68333d6c7a4f3226dfb31ead76",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-29-entrance-v1--ce3d2e58bfd8-pair.png",
+      "pngSha256": "cde69d826493a593f4aeedf3cb26a9ad05c81a218ba983610442f1261ed0fae3",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/29-entrance.webp",
+      "webpSha256": "6bdf4d566b572f69bea6c2845b877d249f24bbbbcbacced68c35d2a2edcb089f",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          168,
+          13,
+          915,
+          1356
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          210,
+          51,
+          937,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 30,
+          "registeredShiftY": 17,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/29-entrance.png"
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "30-taunt.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/30-taunt-v1.png",
+      "masterSha256": "5fe76bb73dfd31f947be822173c1562227b2fad5fbaced401613542e7b7b443b",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-30-taunt-v1--5fe76bb73dfd-pair.png",
+      "pngSha256": "4c5e65b70fc3fcc4af5324d1978b09d006b04a29536d45f5a2bf840d2c0517e7",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/30-taunt.webp",
+      "webpSha256": "b32d16e7708d73b7893f656948463289157ea1319ecd7afc67c757213d29745c",
+      "placement": {
+        "sourceSize": [
+          1144,
+          1375
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          131,
+          18,
+          939,
+          1360
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          178,
+          53,
+          967,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 20,
+          "width": 1115,
+          "height": 1340,
+          "sourceRectangle": [
+            0,
+            0,
+            1144,
+            1375
+          ],
+          "destinationRectangle": [
+            16,
+            20,
+            1131,
+            1360
+          ],
+          "scale": 0.9746503496503497,
+          "scaleX": 0.9746503496503497,
+          "scaleY": 0.9745454545454545,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 35,
+          "registeredShiftY": 15,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/30-taunt.png"
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "31-victory.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/31-victory-v1.png",
+      "masterSha256": "b7400f5c3ab8c52ffb8ca34b07a262906bc3b6b0b6bf6c872064d1670e1cbe81",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-31-victory-v1--b7400f5c3ab8-pair.png",
+      "pngSha256": "2d39a6e67d8087b3e59cbbfc623d16724c147af02d22b9bb654dfcb5d8c8c9df",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/31-victory.webp",
+      "webpSha256": "51d2beb6fa6864fb076954c759c5c1082a205625767cfd62570fe71f2ccfe22d",
+      "placement": {
+        "sourceSize": [
+          1145,
+          1374
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          170,
+          40,
+          946,
+          1349
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          195,
+          85,
+          951,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 22,
+          "width": 1115,
+          "height": 1338,
+          "sourceRectangle": [
+            0,
+            0,
+            1145,
+            1374
+          ],
+          "destinationRectangle": [
+            16,
+            22,
+            1131,
+            1360
+          ],
+          "scale": 0.9737991266375546,
+          "scaleX": 0.9737991266375546,
+          "scaleY": 0.9737991266375546,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 14,
+          "registeredShiftY": 24,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/31-victory.png"
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "32-defeat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/32-defeat-v1.png",
+      "masterSha256": "7cfd33b2a5dfc1cc07cd3e3a24ffa9d589fbd0f3e2be00c9782e79042d9352e3",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-32-defeat-v1--7cfd33b2a5df-pair.png",
+      "pngSha256": "e23eaf597e631f096dd7a9c4783fc6d3dcbade9d720d4fcd69f5415745418c1e",
+      "archiveWebp": "app/assets/fighters/gramma-uppercut/sprites/32-defeat.webp",
+      "webpSha256": "8b647c50030b144a844c229b15da54c281d59cabf38b7000977128eda7db484f",
+      "placement": {
+        "sourceSize": [
+          1146,
+          1372
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          117,
+          44,
+          1037,
+          1341
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          125,
+          99,
+          1021,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 16,
+          "y": 26,
+          "width": 1115,
+          "height": 1334,
+          "sourceRectangle": [
+            0,
+            0,
+            1146,
+            1372
+          ],
+          "destinationRectangle": [
+            16,
+            26,
+            1131,
+            1360
+          ],
+          "scale": 0.9729493891797557,
+          "scaleX": 0.9729493891797557,
+          "scaleY": 0.9723032069970845,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": -4,
+          "registeredShiftY": 30,
+          "discardedOneAlphaPixels": 1,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-4/png/gramma-uppercut/32-defeat.png"
+    }
+  ]
+}

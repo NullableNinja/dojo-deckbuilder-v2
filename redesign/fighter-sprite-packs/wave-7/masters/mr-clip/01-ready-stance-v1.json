@@ -1,0 +1,49 @@
+{
+  "fighter": "mr-clip",
+  "catalogId": "DDB-CHR-CORE-026",
+  "poseNumber": 1,
+  "poseKey": "ready-stance",
+  "version": 1,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Make one full-body Paper-Fu game sprite of the exact Mr. Clip from the attached canonical art. He is a literal living jumbo silver paperclip in an ivory karate gi, formed as clean matte gray layered cardstock with shallow folded facets. Preserve the recognizable original oversized tall rounded inverted-U of the silver paperclip with two vertical side rails and authentic open inner winding: gray inner curved strip visible at lower opening above the crossover gi, plus a subtle short gray bent clip-return tip visible behind one shoulder as in reference. This is a true paperclip shape with real transparent empty negative space inside the top arch and in the gaps around the face and lower rails. Never fill it with a head disk or human face. Retain two separate round ivory paper eyes physically overlapping the silver rails with small dark charcoal oval pupils, two thick angular charcoal brows crossing upper rims, and the small very distinct charcoal cut-paper frown arc sitting centered in the open space between the rails as on the original. Original stern face can change only with brief. Frown is a single diegetic facial piece in his open clip structure, not a scene element. No nose, ears, hair, jaw or head flesh. Exact compact stocky cut-paper torso in warm soft ivory wrap gi with thick matching crossover lapel, slightly flared ivory sleeves and trousers, original simple charcoal black tied karate belt with square-ish knot and two short flat tails. Exactly two attached short silver-grey arms under the sleeves, real articulated five-digit humanoid silver paper mitten hands when visible (one thumb and four believable folded fingers where visible, allow natural overlap), exactly two attached legs under trousers and two original broad rounded silver feet with subtle curved toe seam, no shoes added or human colors. Maintain broad compact proportions from reference, head arch approximately half of visible figure. Flat tactile matte nested shapes, crisp paper edges plus restrained internal folded shade. Avoid glossy metallic surface or bolts. Outfit passes ivory on light by paper-fold separation. No background of any kind, no noise bands, light sweeps, scenery or floor, no cast shadow and no floating effect particles. Transparent outer frame and transparent clip holes on both light/dark. Whole character and all limbs and prescribed props fully visible with room to all edges, tall portrait framing aiming at 1147 by 1372. Primary orientation is three quarters toward screen-right without sacrificing the authentic paperclip silhouette. Render a single transparent positioned game cutout.\nPose 01 Ready Stance. Attached portrait is the sole character authority. Make the original illustrated armored paperclip into a slightly stronger three-quarter toward screen-right Ready pose while keeping exact anatomy and silhouette. Both original broad silver feet are planted and fully separate, knees gently bent and compact body well below the tall open clip crown. His rightward eye line and leading shoulder subtly pivot. His near hand is a slightly high compact fist level with lower ribs, while opposite silver mitten fist is lightly cupped closer to hip. Both short bent sleeves clearly attach to shoulders and wrists with natural five-digit fist overlap. Both hands are empty. Clear two ivory eye disks and dark brows seated against rails. Keep the downward black frown shape separated in transparent opening and tiny original offset return tip behind shoulder. Real empty alpha inside crown and above belt between rails, omit every horizontal streak and band from portrait, no opaque pale face filler. Add good transparent clearance, with no mark, floor, line or shadow under feet. Same paper character with an alert front-right neutral guard and fully complete feet.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/app/assets/fighters/mr-clip/portrait.webp",
+      "sha256": "f9d51f23d655f133759e0da2f873320d77b512bf09bc13a6548615fa7c0c68ec",
+      "role": "canonical original roster portrait; exact silver open paperclip topology and face, ivory gis, black belt and silver limbs"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/app/assets/fighters/mr-clip/portrait.webp"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/app/assets/fighters/mr-clip/portrait.webp": "f9d51f23d655f133759e0da2f873320d77b512bf09bc13a6548615fa7c0c68ec"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-094e3e8b-a54c-4bc6-8083-3deab2a10dbb.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-5/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-7/masters/mr-clip/01-ready-stance-v1.png",
+  "rawSha256": "65f906430e1aeb9d14fd869e61d1a8c2829e5956a1614942eb43f2b1cf6b5235",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1083,
+    1452
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "rawMeaningfulAlphaBoundsAt24": [
+    83,
+    15,
+    952,
+    1415
+  ],
+  "rawEdgeAlphaMaxima": [
+    1,
+    1,
+    1,
+    0
+  ],
+  "savedAt": "2026-12-08T12:50:17.121646+00:00"
+}

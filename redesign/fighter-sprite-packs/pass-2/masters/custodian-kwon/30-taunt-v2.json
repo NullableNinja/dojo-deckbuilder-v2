@@ -1,0 +1,43 @@
+{
+  "fighter": "custodian-kwon",
+  "poseNumber": 30,
+  "poseKey": "taunt",
+  "version": 2,
+  "status": "pending-independent-review",
+  "generator": "built-in image_gen",
+  "prompt": "Make a very localized hand anatomy correction to reference 1, the existing entire Paper-Fu Custodian Kwon 30 taunt fighter sprite. Reference 1 establishes this exact pose and composition. Reference 2 confirms the identity and crisp cardstock design. Retain the original face, hair and proportions, one charcoal pouch, two connected wrists and legs, flat shoes, gold belt, teal gi and precisely one original broom. Correct only the presenting hand on the screen-right side of Kwon\u2019s body. Its visible upturned face currently shows a thumb and three curled finger ends. Place an additional clearly visible smaller little-finger curl at the outside edge behind the ring finger, with a narrow seam separating the curls. Render exactly four separate fingertip curls and one thumb, to the same scale, emerging from one palm and wrist attached to the sleeve. The free upper hand\u2019s silhouette must read as a real open beckon. Keep the dark glasses, wry raised brow, smile, cocked hip and original grounded broom. Leave the other hand and anatomy alone. On the complete image, retain true fully transparent alpha immediately outside the crisp overlapping cardstock. Preserve all pose and room in the portrait frame with no hue spill, detached bits, outlines, shadows, floor, text or effects around him. Return one full unchanged-aside-from-the-fix sprite.",
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-playable-fighter-poses/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/30-taunt-v1.png",
+      "sha256": "bf84f93e05d0bb6935a3275eb9997d6de470c70f12389caa45a61b0f0fa75cca",
+      "role": "prior pose raw master, composition and target hand anatomy"
+    },
+    {
+      "path": "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png",
+      "sha256": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd",
+      "role": "canonical identity support"
+    }
+  ],
+  "referencedImagePaths": [
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-playable-fighter-poses/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/30-taunt-v1.png",
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png"
+  ],
+  "referenceSha256": {
+    "C:/Users/Thoma/.codex/worktrees/paper-fu-playable-fighter-poses/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/30-taunt-v1.png": "bf84f93e05d0bb6935a3275eb9997d6de470c70f12389caa45a61b0f0fa75cca",
+    "D:/Web Development/Dojo Deckbuilder V2/.claude/worktrees/paper-fu-card-rebuild-v1.7/app/assets/fighters/custodian-kwon/sprites/01-ready-stance.png": "fb9f7b60519a1449fedac506904dc822ba79c92513d46254f282041b93b845dd"
+  },
+  "source": "C:/Users/Thoma/.codex/generated_images/01a252f9-d441-7f30-b919-1533d50e10b5/exec-aa0714b0-69b7-485c-81bc-a72abfa6aec7.png",
+  "rawFile": "C:/Users/Thoma/.codex/worktrees/paper-fu-playable-fighter-poses/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/pass-2/masters/custodian-kwon/30-taunt-v2.png",
+  "rawSha256": "e1555a6d32f98b637bba52c81e2323cb054737735c73a44fa79594412f1d3829",
+  "transparentBackgroundRequested": true,
+  "rawDimensions": [
+    1148,
+    1371
+  ],
+  "rawMode": "RGBA",
+  "rawAlphaExtrema": [
+    0,
+    255
+  ],
+  "savedAt": "2026-12-08T02:00:14.547421+00:00"
+}

@@ -1,0 +1,916 @@
+{
+  "fighter": "gramma-uppercut",
+  "reviewer": "Independent production review",
+  "results": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/01-ready-stance-v1.png",
+      "rawSha256": "8723781408d3e6405da5571ba7c9c899ed466ca2f6ff0cfa678a9ae59908b52e",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-01-ready-stance-v1--8723781408d3-pair.png",
+      "sourceAlphaBounds": [
+        170,
+        16,
+        984,
+        1355
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Two planted feet, one connected wrapped fist and one natural knitting grip form a clear compact ready stance. Gray double curls, glasses, rose cardigan, cream gi and navy footgear faithfully match the portrait with a clean silhouette in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/02-strike-high-v1.png",
+      "rawSha256": "0403e7de199ba5fff7a404a8245855262f2c9e973b8fd919caaf2529c8e52eda",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-02-strike-high-v1--0403e7de199b-pair.png",
+      "sourceAlphaBounds": [
+        134,
+        16,
+        1107,
+        1352
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Fist drives to face height from a straight, connected sleeve while the other hand chambers. Full shoes, double curls, glasses and dusty rose knit all remain on-model.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/03-strike-mid-v1.png",
+      "rawSha256": "cd1427e5e9e61d8c142e450fc7458a1eff0dd0dbcb7700608e30027637f037c6",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-03-strike-mid-v1--cd1427e5e9e6-pair.png",
+      "sourceAlphaBounds": [
+        116,
+        14,
+        1029,
+        1358
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "hold",
+      "findings": "Both hands remain close to the torso in a guard, so it does not read as a mid strike. Extend one arm at lower-chest height into open space and keep the contrasting high strike intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/04-strike-low-v1.png",
+      "rawSha256": "0ad1f7953cfecbf1b13af2e1a26f30d22a25c1c88694485e935c19417f025990",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-04-strike-low-v1--0ad1f7953cfe-pair.png",
+      "sourceAlphaBounds": [
+        20,
+        71,
+        1115,
+        1297
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "The low sweeping blue shoe is visibly linked to a fully extended cream trouser leg and a separate bent support knee. Both fists and the cardigan signature remain clean in light and dark.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/05-guard-high-v1.png",
+      "rawSha256": "a6e3374212ec5a62c1928d0e889e29cbb7f4cc00ad26ac5f16a516011812f602",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-05-guard-high-v1--a6e3374212ec-pair.png",
+      "sourceAlphaBounds": [
+        166,
+        17,
+        988,
+        1360
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Wrapped forearm makes a coherent high bar above the glasses and attaches to the raised elbow. Second fist is separate at chest height, and both feet and the cream-and-rose clothing are complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/06-guard-mid-v1.png",
+      "rawSha256": "7d1c8fabad60c907a81ddc4cd6548b0c0026497c1c34d30b5c610cc5f4dc64bf",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-06-guard-mid-v1--7d1c8fabad60-pair.png",
+      "sourceAlphaBounds": [
+        171,
+        12,
+        974,
+        1358
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Two sleeves visibly cross with separate fists at sternum height. The knee bend, glasses, pocketed yarn and navy belt preserve the clean anchor silhouette in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/07-guard-low-v1.png",
+      "rawSha256": "f81fb63757bd6f15889802c1fcee1e3737a1e59797c53d08e48e032fef0d79d5",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-07-guard-low-v1--f81fb63757bd-pair.png",
+      "sourceAlphaBounds": [
+        177,
+        13,
+        955,
+        1362
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Hands lower to cover the thighs as one knee lifts over a fully grounded second foot. Shoes, forearms and the dense gray curl shapes are anatomically coherent and on-model.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/03-strike-mid-v2.png",
+      "rawSha256": "f4329a3f3f7ec13bc20e30042daa99f8c8d89932173c8af884d61b59a9e02b67",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-03-strike-mid-v2--f4329a3f3f7e-pair.png",
+      "sourceAlphaBounds": [
+        97,
+        11,
+        1114,
+        1359
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Revised fist extends horizontally at lower chest level, clearly beneath her eye-level high strike. The shoulder, wrap and arm have one continuous silhouette, with independent chambered fist and planted feet.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/08-block-impact-v1.png",
+      "rawSha256": "2c855946214be6cef0016cedb22646ae9b92013cd47940fb6653a555c9c72d5b",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-08-block-impact-v1--2c855946214b-pair.png",
+      "sourceAlphaBounds": [
+        161,
+        15,
+        992,
+        1362
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Both fists brace inward at chest height with distinct hands, linked arms and wide supporting feet. The uncrossed impact pose contrasts with her crossed mid guard and preserves the anchor glasses and knit texture.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/09-hit-reel-v1.png",
+      "rawSha256": "705f337067dc4a7674b9ffc578e33826fb5b149138d3123964574c27a7bb0c7f",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-09-hit-reel-v1--705f337067dc-pair.png",
+      "sourceAlphaBounds": [
+        81,
+        47,
+        953,
+        1421
+      ],
+      "nativeSize": [
+        1083,
+        1452
+      ],
+      "status": "pass",
+      "findings": "Closed eyes, open hands and a bent-back upper body communicate recoil. Both wrists remain connected and all of the glasses, curl silhouette, pocket yarn and footwear remain clean on light and dark.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/10-dodge-v1.png",
+      "rawSha256": "9d4ea9b5187086809af5e044d4e035db4babc6266863daf345dc9a4b7f081a9e",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-10-dodge-v1--9d4ea9b51870-pair.png",
+      "sourceAlphaBounds": [
+        50,
+        110,
+        1053,
+        1328
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Deep lateral hip shift and bent legs take her head off the attack line. One fist protects the face while the other arm trails with a clear shoulder connection; the anchor remains recognizable.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/11-attack-windup-v1.png",
+      "rawSha256": "29b03ab03d5d9be337fa7651d8381315229f6952222f3651d4ab4afaf4a605e3",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-11-attack-windup-v1--29b03ab03d5d-pair.png",
+      "sourceAlphaBounds": [
+        88,
+        18,
+        1018,
+        1360
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Raised rear elbow and close forward fist load the upcoming strike. Both sleeves and feet attach naturally at the joints, and the cardigan and yarn pocket match the anchor.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/12-attack-recovery-v1.png",
+      "rawSha256": "c31af952d1cb342dc70bc9cab75bf1db774afb291bd35f48199af4ac75f6dd22",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-12-attack-recovery-v1--c31af952d1cb-pair.png",
+      "sourceAlphaBounds": [
+        182,
+        13,
+        1013,
+        1359
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "She returns upright with one relaxed hand near the waist and one fist retracted toward the face. Full feet and complete wrists read clearly, with a distinct narrower stance after the windup.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/13-advance-lunge-v1.png",
+      "rawSha256": "bf47fe84afa8aba0754c423add4a56ca1698656da07ab22f386d53efc72a6abd",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-13-advance-lunge-v1--bf47fe84afa8-pair.png",
+      "sourceAlphaBounds": [
+        36,
+        34,
+        1114,
+        1333
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Long trailing leg, bent lead knee and visible extended arm produce a clear forward-driving silhouette. All four limbs are complete and her on-model face and cardigan hold in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/14-retreat-v1.png",
+      "rawSha256": "9b0d43d3026ff7db637e4c850a082850a1872e2abd195cc22572e9aba082de35",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-14-retreat-v1--9b0d43d3026f-pair.png",
+      "sourceAlphaBounds": [
+        157,
+        23,
+        1001,
+        1331
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Weight remains over the rear leg while the extended front shoe lifts and both fists guard. The foreshortened foot, side-on wrists and cream trouser connections are clean.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/15-counterattack-v1.png",
+      "rawSha256": "ef9532d3d8bf7c1a95846bce62a75d3d801e6529144eec23fe314872c4dd330e",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-15-counterattack-v1--ef9532d3d8bf-pair.png",
+      "sourceAlphaBounds": [
+        156,
+        16,
+        965,
+        1362
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "hold",
+      "findings": "Both fists are still chambered or at the cheek, so the silhouette reads as a holding guard despite the rear-foot pivot. Show a compact hook in progress with a bent leading arm visibly crossing forward and the other hand in a separate guard.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/16-knockdown-v1.png",
+      "rawSha256": "38a1aca078f44913c43f2ae9c00b854a9a0795ede58bf5325836a911e5e77d19",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-16-knockdown-v1--38a1aca078f4-pair.png",
+      "sourceAlphaBounds": [
+        64,
+        109,
+        1062,
+        1297
+      ],
+      "nativeSize": [
+        1146,
+        1372
+      ],
+      "status": "pass",
+      "findings": "Two complete foreshortened shoes, one braced hand and one open protective hand make the seated fall anatomically clear. The glasses, knit and yarn remain on-model in either theme.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/17-get-up-v1.png",
+      "rawSha256": "2608f941f05f65c82ad8f070189779326c75992a488347d83d88e0b8bdf0cc9d",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-17-get-up-v1--2608f941f05f-pair.png",
+      "sourceAlphaBounds": [
+        79,
+        40,
+        1051,
+        1321
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Native inspection confirms a single wrist wrap and a complete supporting hand. The grounded lead foot and folded rear knee make the rise distinct from the seated fall, and the character silhouette holds.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/18-critical-strike-v1.png",
+      "rawSha256": "90ffba63c53e9cdf0a825be99616947fc0b93ac1d983d5ab08f0cc865c4bdcc7",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-18-critical-strike-v1--90ffba63c53e-pair.png",
+      "sourceAlphaBounds": [
+        49,
+        124,
+        1120,
+        1326
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "A much stronger diagonal reaches above forehead level from a wide forward lunge. Both fists and the extended trailing shoe stay complete, with the glasses and costume faithful to the anchor.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/15-counterattack-v2.png",
+      "rawSha256": "33a13628014f3c56e197082347341d0074c9412464cfbb83de4f475d0438ed02",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-15-counterattack-v2--33a13628014f-pair.png",
+      "sourceAlphaBounds": [
+        130,
+        12,
+        992,
+        1365
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Revision makes the compact bent-arm hook clearly cross the torso and project into space. The opposite wrapped hand stays in a separate guard, and the planted lead foot and lifted rear heel support the pivot.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/19-critical-impact-v1.png",
+      "rawSha256": "ca802348ca4e0e6a1092e1157c6bbc0e4a8c6c42e2713804e9a3fdf19c1a661c",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-19-critical-impact-v1--ca802348ca4e-pair.png",
+      "sourceAlphaBounds": [
+        18,
+        47,
+        1116,
+        1338
+      ],
+      "nativeSize": [
+        1143,
+        1376
+      ],
+      "status": "pass",
+      "findings": "Wide-eyed backward reaction and exposed boot sole distinguish heavy impact. Both arms, both shoes and the gray curl shape stay connected and readable against both backgrounds.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/20-focus-v1.png",
+      "rawSha256": "78c6276dcbb2fb7bc1beae093a7f74b83647e01797927bd1604b1fd753c1943e",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-20-focus-v1--78c6276dcbb2-pair.png",
+      "sourceAlphaBounds": [
+        234,
+        15,
+        891,
+        1355
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Kneeling position and gently joined hands form a clear quiet focus pose. Both knees and tucked shoes support the pose, with her glasses, single wrist wrap and cardigan intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/21-kata-v1.png",
+      "rawSha256": "9667611b852015e67d26eec0114dcaa25514d21eb09a6d046d67716fced43409",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-21-kata-v1--9667611b8520-pair.png",
+      "sourceAlphaBounds": [
+        239,
+        14,
+        1020,
+        1361
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "One knee lifts into a formal balance stance with a distinct planted shoe. Both fists and the rising leg connect naturally, and the on-model glasses and cream trousers remain easy to see.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/22-use-item-v1.png",
+      "rawSha256": "580fa4663821c1848a375a6a33e3e1584af4488cfafa771f86da7642c02725a4",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-22-use-item-v1--580fa4663821-pair.png",
+      "sourceAlphaBounds": [
+        180,
+        12,
+        986,
+        1364
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "She looks at the single piece of navy knitting as the two hands work together. The hand-to-object connection, badge-free original cardigan and planted stance read cleanly in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/23-signature-attack-v1.png",
+      "rawSha256": "980950ba48e7a5d04b867284144da27d15502c93f8e6752bc4dc69f1051bf237",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-23-signature-attack-v1--980950ba48e7-pair.png",
+      "sourceAlphaBounds": [
+        251,
+        9,
+        903,
+        1349
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "The trademark wrapped fist rises in a compact bent-arm uppercut, clearly distinct from the fully extended critical strike. The trailing heel lifts, and glasses, knit texture and anatomy remain consistent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/24-power-up-v1.png",
+      "rawSha256": "134a6cd5ce3a51ce6b756d26e6612b805fe440683f070e323dd03616e6780174",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-24-power-up-v1--134a6cd5ce3a-pair.png",
+      "sourceAlphaBounds": [
+        95,
+        14,
+        1033,
+        1359
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "The deep wide squat, raised chin and fists at the waist give a strongly grounded power pose. Both connected arms and full feet are visible, with her original wrap and cardigan colors unchanged across themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/25-recover-heal-v1.png",
+      "rawSha256": "6d1b1b5ecc1ec22c7fd8ed037e22b299fc1ef2c0e15d628e04182c51a53f015f",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-25-recover-heal-v1--6d1b1b5ecc1e-pair.png",
+      "sourceAlphaBounds": [
+        266,
+        14,
+        893,
+        1354
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "She closes her eyes and places one connected open hand over the chest. Both feet are upright and separate, and the solo hand-to-heart gesture reads distinctly from kneeling Focus.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/26-thinking-v1.png",
+      "rawSha256": "1a93b8b50d762c7d1ab09ff38208c23f400801045dc23b111e9adea83a05b16c",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-26-thinking-v1--1a93b8b50d76-pair.png",
+      "sourceAlphaBounds": [
+        212,
+        16,
+        921,
+        1363
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Fist supports the chin while the other forearm supports the pose from below, with natural elbows and wrist placement. Original glasses, pocket yarn and cream clothing are readable in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/27-status-affliction-v1.png",
+      "rawSha256": "2a98f9d4679a265ca2d20758a9fa5572ee2d0e2a5caf073b7cf08761bf4499c1",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-27-status-affliction-v1--2a98f9d4679a-pair.png",
+      "sourceAlphaBounds": [
+        79,
+        35,
+        1081,
+        1358
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Uneven legs, wincing eyes and an open reaching hand separate the afflicted reaction from the composed chin-rest of Thinking. Both arms are fully connected and the single wrap and original colors hold.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/28-weakened-v1.png",
+      "rawSha256": "2d13c9efd81a77ebaabaa2bb1e531f7c6b7077d57934cfd4e2d118b62bc0fed3",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-28-weakened-v1--2d13c9efd81a-pair.png",
+      "sourceAlphaBounds": [
+        162,
+        50,
+        914,
+        1343
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "hold",
+      "findings": "At native scale the exposed thigh-bracing hand has a thumb and only three distinct fingers. Keep the lowered head and exhausted stance, but restore the fourth finger with a credible short pinky or use a clearly curled hand.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/29-entrance-v1.png",
+      "rawSha256": "ce3d2e58bfd866b8417fe8f96beb7b77e5a15e68333d6c7a4f3226dfb31ead76",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-29-entrance-v1--ce3d2e58bfd8-pair.png",
+      "sourceAlphaBounds": [
+        168,
+        13,
+        915,
+        1356
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "The forward toe and trailing heel make a clean entrance stride with natural oppositional arms. The yarn shifts to the forward visible cardigan pocket but remains a single coherent accessory, and the character style holds in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/30-taunt-v1.png",
+      "rawSha256": "5fe76bb73dfd31f947be822173c1562227b2fad5fbaced401613542e7b7b443b",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-30-taunt-v1--5fe76bb73dfd-pair.png",
+      "sourceAlphaBounds": [
+        131,
+        18,
+        939,
+        1360
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Wink, raised wrapped fist and hooked hip-rest give a playful taunt. Native inspection shows four defined fingers and plausible thumb occlusion at the turned resting hand, with both feet and original clothing complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/31-victory-v1.png",
+      "rawSha256": "b7400f5c3ab8c52ffb8ca34b07a262906bc3b6b0b6bf6c872064d1670e1cbe81",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-31-victory-v1--b7400f5c3ab8-pair.png",
+      "sourceAlphaBounds": [
+        170,
+        40,
+        946,
+        1349
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Raised wrapped fist and upright two-footed base make a distinct celebration. Her glasses, rounded curls, rose knit and pocket yarn stay consistent and readable in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/32-defeat-v1.png",
+      "rawSha256": "7cfd33b2a5dfc1cc07cd3e3a24ffa9d589fbd0f3e2be00c9782e79042d9352e3",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-32-defeat-v1--7cfd33b2a5df-pair.png",
+      "sourceAlphaBounds": [
+        117,
+        44,
+        1037,
+        1341
+      ],
+      "nativeSize": [
+        1146,
+        1372
+      ],
+      "status": "pass",
+      "findings": "Seated posture, softened knee-resting hands and a lowered expression distinguish defeat from the braced Knockdown. Native hand shapes fit the relaxed occluded grips, and both feet and costume stay complete.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "redesign/fighter-sprite-packs/wave-4/masters/gramma-uppercut/28-weakened-v2.png",
+      "rawSha256": "8405a422f55bf36b8ff8aff6332a0ec64399c5a23d813d7eb7ceeed5841ab813",
+      "proof": "redesign/fighter-sprite-packs/wave-4/reviews/proofs/gramma-uppercut-28-weakened-v2--8405a422f55b-pair.png",
+      "sourceAlphaBounds": [
+        162,
+        48,
+        916,
+        1344
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "The repaired resting hand has four articulated knuckles plus a separate curled thumb in the native crop. The lowered head, braced knee, full shoes and anchor costume remain coherent in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    }
+  ]
+}

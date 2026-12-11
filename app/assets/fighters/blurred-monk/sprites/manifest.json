@@ -1,0 +1,2447 @@
+{
+  "fighter": "blurred-monk",
+  "poseSetVersion": 32,
+  "canvas": {
+    "width": 1147,
+    "height": 1372
+  },
+  "groundAnchorY": 1360,
+  "planned": 32,
+  "completed": 32,
+  "status": "complete",
+  "remaining": [],
+  "poses": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "01-ready-stance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/01-ready-stance-v1.png",
+      "masterSha256": "6551b1761ab37165b8a472b4c3602c698a23bf017f5bbca672c93890f73d254a",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-01-ready-stance-v1--6551b1761ab3-pair.png",
+      "pngSha256": "4358b9bf888ea4101914de7ff6701710530fcd087cc766df7e0dcc9055ce7638",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/01-ready-stance.webp",
+      "webpSha256": "13f03a33055062033acc35c1750f23d70abdc5c1b86822c1f5a1fe1f9bca2080",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          60,
+          67,
+          1015,
+          1395
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          132,
+          131,
+          1015,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 76,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            76,
+            16,
+            1078,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 53,
+          "discardedOneAlphaPixels": 127,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/01-ready-stance.png"
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "02-strike-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/02-strike-high-v1.png",
+      "masterSha256": "1ff2380e656dca64bb176e41e999933f88ef29a1224c03febc3981c54e4062cf",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-02-strike-high-v1--1ff2380e656d-pair.png",
+      "pngSha256": "021e91b5a494a93a53428f9c74563332fe429648201043ab7c78d5289f691e9d",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/02-strike-high.webp",
+      "webpSha256": "e19af8ab780c1f14390927ff66c74bf69f2ab3750ab1de10ef19886ceb4e297b",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          54,
+          69,
+          1052,
+          1394
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          112,
+          133,
+          1035,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 62,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            62,
+            16,
+            1064,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 53,
+          "discardedOneAlphaPixels": 16,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/02-strike-high.png"
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "03-strike-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/03-strike-mid-v1.png",
+      "masterSha256": "d1e1706028d15aa70246e1fe96d2c31eaee562a57f57056fe20cc1bba09286f6",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-03-strike-mid-v1--d1e1706028d1-pair.png",
+      "pngSha256": "8d5c2df9a7d723b9f883f33bf38a8f5215abeedbc887b9dd27ef958f2df70d94",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/03-strike-mid.webp",
+      "webpSha256": "72d0c2cfccf6e77a7f1d7a8529561bb770492a50cb9f05364ee3ad5dfcb782b0",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          48,
+          68,
+          1054,
+          1395
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          108,
+          132,
+          1039,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 64,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            64,
+            16,
+            1066,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 53,
+          "discardedOneAlphaPixels": 35,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/03-strike-mid.png"
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "04-strike-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/04-strike-low-v1.png",
+      "masterSha256": "f3f2e16d9d94f1dd34a13c4465b07d8d4275cf36c72b0bf93d8f4e85ff3435fc",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-04-strike-low-v1--f3f2e16d9d94-pair.png",
+      "pngSha256": "3c02ffec06f6fb54e6b2419894097279538f4d6db6f9ce334ecc7cbcfea99a98",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/04-strike-low.webp",
+      "webpSha256": "f15bef258b87654a07ee0183e760fcc8f6ef00ec72a00dfa12ec7625fc15e456",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          35,
+          240,
+          1055,
+          1251
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          102,
+          424,
+          1046,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 70,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            70,
+            16,
+            1072,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 186,
+          "discardedOneAlphaPixels": 114,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/04-strike-low.png"
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "05-guard-high.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/05-guard-high-v1.png",
+      "masterSha256": "5ef8022d0ffb1a6f29dad515bb3023bf0bf12e9e7927747c443267b145ccdc5a",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-05-guard-high-v1--5ef8022d0ffb-pair.png",
+      "pngSha256": "0a358fcfae1089edf37ecd651e51fab78f64f560318384eb5adaed8169641601",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/05-guard-high.webp",
+      "webpSha256": "cdbe7ea6e973b2720226ba5a680208bc7cc74a17c44837220af1b2aeb959fa09",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          57,
+          65,
+          1001,
+          1395
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          137,
+          128,
+          1010,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 84,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            84,
+            16,
+            1086,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 52,
+          "discardedOneAlphaPixels": 23,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/05-guard-high.png"
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "06-guard-mid.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/06-guard-mid-v1.png",
+      "masterSha256": "adeb93a3166e0b31b8571f4601b47f457b9e1aef1fd3f7ed7f40a75370793141",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-06-guard-mid-v1--adeb93a3166e-pair.png",
+      "pngSha256": "c689fd21eaa0b2a0cabd7282cbd5e1c215ccd0e840a29f6ab7c54bc1676d267e",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/06-guard-mid.webp",
+      "webpSha256": "d63124a663827a7588ba3af516d704215d5412eac285b91d8c17bbccacf02dc8",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          57,
+          64,
+          1000,
+          1395
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          137,
+          128,
+          1010,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 84,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            84,
+            16,
+            1086,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 53,
+          "discardedOneAlphaPixels": 5,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/06-guard-mid.png"
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "07-guard-low.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/07-guard-low-v1.png",
+      "masterSha256": "df2fc80192adf03be7b216f1397e1e7fdaf0b6e7bfe193edda2abcee6a4f4f72",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-07-guard-low-v1--df2fc80192ad-pair.png",
+      "pngSha256": "1a9c7ba0d16381a4cadfb8e3254536ae3c0a52114737a0313cc485f7d36f31ea",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/07-guard-low.webp",
+      "webpSha256": "4a0c46c517e8fd37649408da13611706182f60e9c84cc4e5301419651f1cb115",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          62,
+          115,
+          998,
+          1343
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          141,
+          223,
+          1006,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 83,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            83,
+            16,
+            1085,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 100,
+          "discardedOneAlphaPixels": 127,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/07-guard-low.png"
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "08-block-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/08-block-impact-v1.png",
+      "masterSha256": "00d7491c56fdc49326c5a9feac71851f5d8c3c8b2d259c79aab2099288955ab3",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-08-block-impact-v1--00d7491c56fd-pair.png",
+      "pngSha256": "93bf4a0c280ad92c073a678a5006409c552e35854b3363616d7693f79af2c617",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/08-block-impact.webp",
+      "webpSha256": "cb5de2d1186dc150e13a460f7a8f6efda9d498b03229c93e59a3a7066fcd44b2",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          56,
+          65,
+          998,
+          1396
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          138,
+          128,
+          1010,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 86,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            86,
+            16,
+            1088,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 52,
+          "discardedOneAlphaPixels": 217,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/08-block-impact.png"
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "09-hit-reel.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/09-hit-reel-v1.png",
+      "masterSha256": "9cf9669c3e3560f7afa5e799ae94d483a439561a8ff6a2922b40db20d009e3ee",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-09-hit-reel-v1--9cf9669c3e35-pair.png",
+      "pngSha256": "8f3f22d7da96ccaadc1fdd175c4184289325865eca0dfa655415ecff5a67d48a",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/09-hit-reel.webp",
+      "webpSha256": "e11a0c8ebb00d4358a4c25f5737d91f08cfb9224a7459ddce7512d3eaad203c3",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          86,
+          65,
+          989,
+          1392
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          155,
+          131,
+          991,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 76,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            76,
+            16,
+            1078,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 55,
+          "discardedOneAlphaPixels": 72,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/09-hit-reel.png"
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "10-dodge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/10-dodge-v1.png",
+      "masterSha256": "351caa6b9c8ca1ed9dbf72187cc4e843181d4afb9c4c9509dfccdf9dc997b292",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-10-dodge-v1--351caa6b9c8c-pair.png",
+      "pngSha256": "c735f34ed7d5452f7f49ca1433b3af1e6dd22b43736e9b9e80c0b1ba13b0a365",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/10-dodge.webp",
+      "webpSha256": "a4279944fb63f5bc4acd98d06c955c7390f50e0c740973ae9a9484283b8cdb43",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          40,
+          175,
+          1009,
+          1345
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          125,
+          277,
+          1022,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 88,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            88,
+            16,
+            1090,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 99,
+          "discardedOneAlphaPixels": 148,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/10-dodge.png"
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "11-attack-windup.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/11-attack-windup-v1.png",
+      "masterSha256": "55deb2e6f98c02bd20e2702fef4cf500952e9b3e44f109e4c9635e0e5605ba8c",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-11-attack-windup-v1--55deb2e6f98c-pair.png",
+      "pngSha256": "9ba08f2839497a6bd5fe97792b536951c60fe84c3038b6f6ca7fe02b8e875632",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/11-attack-windup.webp",
+      "webpSha256": "b84dde74a4923520a79f6d03ff873e2cabd9eb7e8ca3e4696cd2f810e2559667",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          63,
+          73,
+          999,
+          1392
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          141,
+          139,
+          1006,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 82,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            82,
+            16,
+            1084,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 55,
+          "discardedOneAlphaPixels": 4,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/11-attack-windup.png"
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "12-attack-recovery.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/12-attack-recovery-v1.png",
+      "masterSha256": "2bd5dfc7f2961501a5c31208ec959e299aafb40dcd3e8e115bb2a85d5e3a1c51",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-12-attack-recovery-v1--2bd5dfc7f296-pair.png",
+      "pngSha256": "ff2c1ac8eaf24c257cb0bb83f06529f9786309e6fd06bba883df37dedff74488",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/12-attack-recovery.webp",
+      "webpSha256": "2af68bd7712b0050857794897d812ef2410ca5edd512cd4716ee90dd73747701",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          58,
+          65,
+          1001,
+          1395
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          138,
+          130,
+          1010,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 84,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            84,
+            16,
+            1086,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 53,
+          "discardedOneAlphaPixels": 26,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/12-attack-recovery.png"
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "13-advance-lunge.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/13-advance-lunge-v1.png",
+      "masterSha256": "f42bb5527dd1ad67278f3db9326c8bca77df3cb78f815f6bdc80a6885be7bd9e",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-13-advance-lunge-v1--f42bb5527dd1-pair.png",
+      "pngSha256": "1437dd8eaeb4194925e5104b1ad262d2cd38743d5e4167ef515f582421ef8e49",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/13-advance-lunge.webp",
+      "webpSha256": "25f91058f92940be3701e0042afd702bab2944c4eb6073ec9baee6939d54e7df",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          17,
+          113,
+          1067,
+          1338
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          87,
+          225,
+          1059,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 72,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            72,
+            16,
+            1074,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 105,
+          "discardedOneAlphaPixels": 0,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/13-advance-lunge.png"
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "14-retreat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/14-retreat-v1.png",
+      "masterSha256": "1b24eb3b6f869e95c9fb7fcc95a68355dabf0a2eb0e9af24ab3acd7fc9f04c14",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-14-retreat-v1--1b24eb3b6f86-pair.png",
+      "pngSha256": "b4f257198b670da9937910a7fd86042c24991d3a657aed403527db488c211c01",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/14-retreat.webp",
+      "webpSha256": "8865b8676e1bcded5ed23ee04d34380d28092b626a103f4dfa4dd9ec8f0c080f",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          156,
+          64,
+          852,
+          1394
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          252,
+          129,
+          895,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 107,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            107,
+            16,
+            1109,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 54,
+          "discardedOneAlphaPixels": 10,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/14-retreat.png"
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "15-counterattack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/15-counterattack-v1.png",
+      "masterSha256": "883ded199aade5a5dcbd77d115700cbab101f5cd0aed5031ed64fda51ddbd445",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-15-counterattack-v1--883ded199aad-pair.png",
+      "pngSha256": "a83fae035ade86be04ef0bc2712e5d11bb6119aef20a93bf8935c4cf378142df",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/15-counterattack.webp",
+      "webpSha256": "29d7174172379e87903fdfb8a0373edd7596404a034b335356ef8584a45a9eee",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          59,
+          64,
+          1001,
+          1396
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          138,
+          127,
+          1009,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 83,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            83,
+            16,
+            1085,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 52,
+          "discardedOneAlphaPixels": 58,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/15-counterattack.png"
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "16-knockdown.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/16-knockdown-v1.png",
+      "masterSha256": "a6b4dd8b4de53d96708ab38bca15861b9dfd58bfa1411f369678623377f1dfe4",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-16-knockdown-v1--a6b4dd8b4de5-pair.png",
+      "pngSha256": "0c5fd75707d2607780f78de60c274cde0911d2484dcbd726fc0c1a0492a5a108",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/16-knockdown.webp",
+      "webpSha256": "f80211700d30c891705e0562ba787186c524c90da78aba08f7ee5ff5e052b134",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          34,
+          289,
+          1052,
+          1321
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          102,
+          405,
+          1045,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 71,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            71,
+            16,
+            1073,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 121,
+          "discardedOneAlphaPixels": 27,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/16-knockdown.png"
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "17-get-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/17-get-up-v1.png",
+      "masterSha256": "3056620141aa33ed97a97426b5c425bec3a23f9038cdfc5c5acbd8f120ae5b0f",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-17-get-up-v1--3056620141aa-pair.png",
+      "pngSha256": "0bd36bec453b17ced8d58dccac29c7bc113ed35db271580fef3153169c82f811",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/17-get-up.webp",
+      "webpSha256": "e2a35fbc3c69f0d5f5bdc018674c8290e2c0e7cd55c4d279ec4be7b9c97475eb",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          34,
+          188,
+          1057,
+          1309
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          100,
+          322,
+          1047,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 69,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            69,
+            16,
+            1071,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 132,
+          "discardedOneAlphaPixels": 692,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/17-get-up.png"
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "18-critical-strike.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/18-critical-strike-v1.png",
+      "masterSha256": "272ec199d124f080959df12a3697b5aa92079e45fbef4cf9c843d4bc1eec8a96",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-18-critical-strike-v1--272ec199d124-pair.png",
+      "pngSha256": "ef384de352b785b85f89aafaa870e405fbf58eec4494f9bc605d7f163fbf42c1",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/18-critical-strike.webp",
+      "webpSha256": "8239cc1e09f96249912bc9aca2c4a9c0551bff2207a4d2eabe40dee4c90d54ad",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          25,
+          124,
+          1066,
+          1388
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          91,
+          190,
+          1055,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 68,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            68,
+            16,
+            1070,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 59,
+          "discardedOneAlphaPixels": 25,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/18-critical-strike.png"
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "19-critical-impact.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/19-critical-impact-v1.png",
+      "masterSha256": "c1ad81597be93fa7595e344e0a6629161a8dbf097f2d867c18613247fbcf3561",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-19-critical-impact-v1--c1ad81597be9-pair.png",
+      "pngSha256": "29efe1b6460587b9a21a647398ffe09386c48d7392f9d85741767241d6f8da2f",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/19-critical-impact.webp",
+      "webpSha256": "ad1081dfd557d77661dd77fa69ed172e862e1b7ce3212789a442cc28299145a9",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          52,
+          116,
+          1043,
+          1393
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          115,
+          178,
+          1032,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 67,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            67,
+            16,
+            1069,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 55,
+          "discardedOneAlphaPixels": 3,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/19-critical-impact.png"
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "20-focus.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/20-focus-v1.png",
+      "masterSha256": "72f052d592ff887fc2969a61a29b694c12290131aab41cd5423bfbfb52ba0756",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-20-focus-v1--72f052d592ff-pair.png",
+      "pngSha256": "44b56544eef8ae3fb944ac4490b00f605b6e4df1b590e3c2f8766eac98337dbf",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/20-focus.webp",
+      "webpSha256": "7a8dd324f4eb977ab98c4e8b44379d5eb768969e9b21c73a37d418303301523a",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          202,
+          65,
+          821,
+          1409
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          287,
+          116,
+          859,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 100,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            100,
+            16,
+            1102,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 40,
+          "discardedOneAlphaPixels": 26,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/20-focus.png"
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "21-kata.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/21-kata-v1.png",
+      "masterSha256": "ed9cdd92cffee6748eb752f1a7b5fbc49c0058b642e08535fdcee8bce03956bf",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-21-kata-v1--ed9cdd92cffe-pair.png",
+      "pngSha256": "bf521b4d0159f2216fe452ae34edc916d157e955fd979458c138a668846f06bb",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/21-kata.webp",
+      "webpSha256": "70a7204035ef1f81f617cc6b787bf81b77492ea899ffd274fca4851eb0f79c32",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          57,
+          65,
+          1002,
+          1397
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          137,
+          127,
+          1011,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 84,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            84,
+            16,
+            1086,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 51,
+          "discardedOneAlphaPixels": 13,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/21-kata.png"
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "22-use-item.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/22-use-item-v1.png",
+      "masterSha256": "66fdf3ac41ad15b53e0d3474a30dc5f8b99fd1a2e90a5a37d2fdb4d8e0db5ab6",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-22-use-item-v1--66fdf3ac41ad-pair.png",
+      "pngSha256": "02082dcf5ab29bafac71a4231bd7030bd9bbe3bcdc858faf6e0afaf83baa0736",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/22-use-item.webp",
+      "webpSha256": "b2a46a4e41858fbc3a86dd843aec4036c494a3ee103d69a78b2e81d14dd97e1d",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          59,
+          64,
+          1001,
+          1397
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          138,
+          126,
+          1010,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 84,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            84,
+            16,
+            1086,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 51,
+          "discardedOneAlphaPixels": 259,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/22-use-item.png"
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "23-signature-attack.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/23-signature-attack-v1.png",
+      "masterSha256": "54a89a2265b5034606a6fb931ef4e4293fd8ed44e9a409b9ea8b781919a61722",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-23-signature-attack-v1--54a89a2265b5-pair.png",
+      "pngSha256": "ded7c17ce5f7195e1f2d4b4f94eb9cd00d68f93a8356ac5f9a4eb99e5f6f5b33",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/23-signature-attack.webp",
+      "webpSha256": "db5c356142be5f417a23301b4a7c81ad3863b0572ca9a964112de81701c5564a",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          59,
+          64,
+          1041,
+          1394
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          119,
+          129,
+          1027,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 64,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            64,
+            16,
+            1066,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 54,
+          "discardedOneAlphaPixels": 460,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/23-signature-attack.png"
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "24-power-up.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/24-power-up-v1.png",
+      "masterSha256": "4db29a27319d45bc5c9815105d29a95ea945a51ddae9350735ba7572f66355e4",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-24-power-up-v1--4db29a27319d-pair.png",
+      "pngSha256": "b5b583dd16213f6aff7607b627d6e97510d5579614a8dec26d11221885b7f1f7",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/24-power-up.webp",
+      "webpSha256": "7e650dca2b57e65bdba166cc51558a2be4d90b742f392030b40fbb3256a50e99",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          58,
+          64,
+          1003,
+          1395
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          136,
+          127,
+          1011,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 83,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            83,
+            16,
+            1085,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 52,
+          "discardedOneAlphaPixels": 46,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/24-power-up.png"
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "25-recover-heal.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/25-recover-heal-v1.png",
+      "masterSha256": "8d3463525dadc1a73f47ebe29a3b0ed3b6b78621e1987b6c7c1ebb077a922421",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-25-recover-heal-v1--8d3463525dad-pair.png",
+      "pngSha256": "8c24010e4d637cb8e32efc4978174d80527baaca42bfc79c27bc23892e746049",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/25-recover-heal.webp",
+      "webpSha256": "658f8b5f033097d11f8db81cc3dd7c8b856e90d5bdc84e9186eea64b369f4d0f",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          70,
+          73,
+          990,
+          1404
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          148,
+          128,
+          999,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 83,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            83,
+            16,
+            1085,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 44,
+          "discardedOneAlphaPixels": 11,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/25-recover-heal.png"
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "26-thinking.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/26-thinking-v1.png",
+      "masterSha256": "0a37925cbc26d4384e1cb7a4f2fda05f36b0473e483a8b7209640e027e11dbf8",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-26-thinking-v1--0a37925cbc26-pair.png",
+      "pngSha256": "110d840b9f9dc89d743531424c4ee3cd73120a87e7cd722444bcb3537e7b184a",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/26-thinking.webp",
+      "webpSha256": "41c11d25088cd27b9c1cdac8a04216c3573a4e26864a5602c682df929e58f225",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          76,
+          62,
+          1000,
+          1403
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          146,
+          120,
+          1001,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 76,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            76,
+            16,
+            1078,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 46,
+          "discardedOneAlphaPixels": 15,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/26-thinking.png"
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "27-status-affliction.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/27-status-affliction-v1.png",
+      "masterSha256": "c5569e1da0c0af3619677412074ab23896ea280d7c1952f5413b15a017d842c9",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-27-status-affliction-v1--c5569e1da0c0-pair.png",
+      "pngSha256": "050b6c8c1ead3df846485f99868850fd41bb89eaf4967abcbcc90df773e072cd",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/27-status-affliction.webp",
+      "webpSha256": "fd80b06ea1d3636bbcff52b1f4ef06c27a1ea221f5c5ff42737cebb4f655e642",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          64,
+          64,
+          1014,
+          1407
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          134,
+          116,
+          1013,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 75,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            75,
+            16,
+            1077,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 41,
+          "discardedOneAlphaPixels": 8,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/27-status-affliction.png"
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "28-weakened.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/28-weakened-v1.png",
+      "masterSha256": "948cdb05bfb9241176b604de18ecb29228dfc4ee2b76822fbd2197150c9a1723",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-28-weakened-v1--948cdb05bfb9-pair.png",
+      "pngSha256": "65b2ba1c53982da97702bf1b736e1b5ec5596c03b7bd964115341e3a03389b04",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/28-weakened.webp",
+      "webpSha256": "9998067b9e3ba90fe3e776a728fb33caa62f008d9414d58a4a43bfd65cdb662a",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          69,
+          97,
+          920,
+          1388
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          180,
+          164,
+          967,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 116,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            116,
+            16,
+            1118,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 59,
+          "discardedOneAlphaPixels": 5,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/28-weakened.png"
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "29-entrance.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/29-entrance-v1.png",
+      "masterSha256": "7d99baba6d945c1eae83e431c15342e6ab05443f5efb1a85d023170b192e7220",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-29-entrance-v1--7d99baba6d94-pair.png",
+      "pngSha256": "800811a23d82d255704b29ff283402a7144adb4fe8daa8409668d3306a39e51d",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/29-entrance.webp",
+      "webpSha256": "933aec5d8ca274ba9d48761bfc46712bcffccd5033991dbbcefa7d62bd00d61a",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          107,
+          72,
+          868,
+          1388
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          221,
+          142,
+          925,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 122,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            122,
+            16,
+            1124,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 59,
+          "discardedOneAlphaPixels": 27,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/29-entrance.png"
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "30-taunt.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/30-taunt-v1.png",
+      "masterSha256": "d25a8ec4a3f518a2d0d02475e793355b9eee5d798ed2948d5482792daf77d690",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-30-taunt-v1--d25a8ec4a3f5-pair.png",
+      "pngSha256": "5fa7ac1478a2d84d29cccb6603549107583ce86504d770412d0afe3e02dad1bb",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/30-taunt.webp",
+      "webpSha256": "c1fac1f46788d30ea9af2868cde01a9d6a841d0e31d94bb981e294e1e567f986",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          60,
+          65,
+          1035,
+          1395
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          122,
+          129,
+          1024,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 66,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            66,
+            16,
+            1068,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 53,
+          "discardedOneAlphaPixels": 51,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/30-taunt.png"
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "31-victory.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/31-victory-v1.png",
+      "masterSha256": "d8ee0c8eec8b4f1f2c6bf895db5b4edcc158bc39c8998685dccb9654e9920625",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-31-victory-v1--d8ee0c8eec8b-pair.png",
+      "pngSha256": "f08d33d21d79da29227f6a3f646f7f5a46c7b869ee9b90eda8a42d2d1bd60bb2",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/31-victory.webp",
+      "webpSha256": "185f085ab0af9864cd72735ed9f2acdfa9f669acd19e52bed4ef36252d907654",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          58,
+          64,
+          1000,
+          1397
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          137,
+          127,
+          1010,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 84,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            84,
+            16,
+            1086,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 51,
+          "discardedOneAlphaPixels": 31,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/31-victory.png"
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "32-defeat.webp",
+      "source": "generated",
+      "master": "redesign/fighter-sprite-packs/wave-2/masters/blurred-monk/32-defeat-v1.png",
+      "masterSha256": "d2aa45ab7de88ebd57a808afe6611349fee9875441a9fd8825a7457cf85cbcec",
+      "proof": "redesign/fighter-sprite-packs/wave-2/reviews/proofs/blurred-monk-32-defeat-v1--d2aa45ab7de8-pair.png",
+      "pngSha256": "a30809cd586c4e93002f1c8bf9cac4f7cec13cafbd020453a0914ad17ed9d808",
+      "archiveWebp": "app/assets/fighters/blurred-monk/sprites/32-defeat.webp",
+      "webpSha256": "134436223a8c4d27d0fe4593310ef6f6848a74f85fad5b2e422a7039efa4d3ca",
+      "placement": {
+        "sourceSize": [
+          1083,
+          1452
+        ],
+        "sourceMode": "RGBA",
+        "sourceAlphaRange": [
+          0,
+          255
+        ],
+        "sourceVisibleAlphaBounds": [
+          27,
+          164,
+          1046,
+          1340
+        ],
+        "visibleAlphaThreshold": 16,
+        "visibleAlphaBounds": [
+          102,
+          271,
+          1045,
+          1360
+        ],
+        "sourceAlphaTouchesEdge": false,
+        "placement": {
+          "x": 77,
+          "y": 16,
+          "width": 1002,
+          "height": 1344,
+          "sourceRectangle": [
+            0,
+            0,
+            1083,
+            1452
+          ],
+          "destinationRectangle": [
+            77,
+            16,
+            1079,
+            1360
+          ],
+          "scale": 0.9256198347107438,
+          "scaleX": 0.925207756232687,
+          "scaleY": 0.9256198347107438,
+          "resampler": "LANCZOS",
+          "logicalGroundAnchorY": 1360,
+          "actualVisibleBottomY": 1360,
+          "anchorOffsetY": 0,
+          "margin": {
+            "left": 16,
+            "right": 16,
+            "top": 16,
+            "bottom": 12
+          },
+          "registeredShiftX": 0,
+          "registeredShiftY": 103,
+          "discardedOneAlphaPixels": 6,
+          "trimmedVisiblePixels": false
+        },
+        "fullSourcePreserved": true,
+        "cropped": false,
+        "upscaled": false
+      },
+      "archivePng": "redesign/fighter-sprite-packs/wave-2/png/blurred-monk/32-defeat.png"
+    }
+  ]
+}

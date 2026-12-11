@@ -43,13 +43,26 @@
 .ladder-stop.is-low .ladder-token { top: -22px; }
 
 @media (max-width: 860px) {
-  .ladder-map { grid-template-columns: 1fr; }
-  /* On phones the ladder is a strip of floor numbers. */
-  .ladder-rungs { flex-direction: row; justify-content: space-between; padding: 8px 10px; }
-  .ladder-rungs::before { inset: auto 10px 50% 10px; width: auto; height: 3px; }
+  .ladder-map { min-width: 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "floor" "rungs" "stops"; gap: 8px; }
+  .ladder-floor { display: contents; }
+  .ladder-floor header { grid-area: floor; display: grid; gap: 3px; padding: 4px 0; text-align: center; }
+  .ladder-floor header .eyebrow { margin: 0; }
+  .ladder-floor header b { font-size: clamp(25px, 7vw, 35px); text-transform: uppercase; text-wrap: balance; }
+  .ladder-rungs { grid-area: rungs; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding: 6px; }
+  .ladder-rungs::before { display: none; }
   .ladder-rungs::after { display: none; }
   .ladder-rung { min-height: 0; }
-  .ladder-rung-number { width: 30px; height: 26px; margin: 0; font-size: 12px; }
+  .ladder-rung-number { width: 100%; height: 28px; margin: 0; border-width: 1px; font-size: 12px; }
   .ladder-rung-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .ladder-stop { flex: 0 0 64px; }
+  .ladder-path {
+    grid-area: stops;
+    padding: 52px 7px 10px;
+    border: 1px solid var(--pf-line-strong);
+    border-radius: var(--pf-radius);
+    background: radial-gradient(circle at center, var(--pf-line-strong) 1px, transparent 1px) 0 0 / 16px 16px var(--pf-surface-dim);
+  }
+  .ladder-stop { flex: 0 0 74px; align-items: start; }
+  .ladder-stop.is-here .ladder-label { padding: 3px 6px; border-radius: var(--pf-radius-small); color: var(--pf-on-action); background: var(--pf-action); }
+  .ladder-stop:not(.is-here) .ladder-label { padding: 3px 5px; border-radius: var(--pf-radius-small); background: var(--pf-surface-raised); }
 }
+.ladder-path:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }

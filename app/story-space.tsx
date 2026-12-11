@@ -19,9 +19,10 @@ import {
 import { actById, corkItem, specialEvent, STORY, type Box } from "./story-mode-data";
 import { ForkChoice, SPACE_HINT, SPACE_LABEL, Spinner } from "./story-board";
 import { launchElite, launchEncounter } from "./story-launch";
+import { navigate } from "./routing";
 import { CarePackageAsk } from "./care-package-parts";
 import { boxToBeat, boxesToScript, hasWords } from "./story-scenes";
-import { ChapterLauncher, type StoryScript } from "./story-runner";
+import { ChapterArtwork, ChapterLauncher, launchChapter, type StoryScript } from "./story-runner";
 
 const portraitOf = fighterPortrait;
 const shortName = fighterShortName;
@@ -209,19 +210,34 @@ function EliteBout({ run, facts, commit }: SpaceProps) {
 
 function ChapterScreen({ run, save, facts, dossier, commit }: SpaceProps) {
   const [launching, setLaunching] = useState(false);
+  const [showScene, setShowScene] = useState(true);
   if (run.pending?.kind !== "chapter") return null;
   const nodeId = run.pending.nodeId;
   const node = dossier?.campaign?.nodes.find((entry) => entry.id === nodeId) ?? null;
   const won = facts.won(nodeId);
   if (!node || !dossier) return <div className="sm-chapter"><Heading kicker="Chapter">{dossier === undefined ? "Pulling the file…" : "This chapter could not be found"}</Heading></div>;
   return <div className="sm-chapter">
-    <Heading kicker={`Chapter ${node.order} · a checkpoint`}>{dossier.campaign?.intertitles.nodes?.[node.id] ?? node.title}</Heading>
-    <div className="field-versus"><img src={portraitOf(dossier.id)} alt="" {...facingProps(portraitOf(dossier.id))} /><span aria-hidden="true">vs</span><img src={portraitOf(node.opponentId)} alt="" {...facingProps(portraitOf(node.opponentId))} /></div>
-    <p>{shortName(dossier.id)} against {node.opponentName}, as written: the campaign's own chapter, at full HP. Your run's HP, deck and Desk Items wait on the board, and a lost chapter costs the run nothing.</p>
-    <div className="field-actions">
-      <button type="button" className="button primary" onClick={() => setLaunching(true)}>{won ? `Replay chapter ${node.order}` : `Play chapter ${node.order}`} <span aria-hidden="true">→</span></button>
+    <button type="button" className="button ghost sm-chapter-back" onClick={() => navigate({ page: "campaigns", story: {} })}><span aria-hidden="true">←</span> Story Mode</button>
+    <header className="sm-chapter-heading">
+      <Heading kicker={`Act ${run.act} · Chapter ${node.order}`}>{dossier.campaign?.title ?? dossier.name}</Heading>
+      <p>{node.title}</p>
+    </header>
+    <ChapterArtwork chapterId={node.id} className="sm-chapter-art" caption={`${dossier.name} vs. ${node.opponentName}`} />
+    {node.scene && <aside className="sm-chapter-note" aria-label="Chapter notes"><span>Chapter notes</span><p>{node.scene}</p></aside>}
+    <form className="sm-chapter-actions" onSubmit={(event) => {
+      event.preventDefault();
+      if (showScene) setLaunching(true);
+      else launchChapter(dossier.id, node);
+    }}>
+      <fieldset className="sm-chapter-options">
+        <legend className="sr-only">How to start the chapter</legend>
+        <label><input type="radio" name="story-chapter-start" checked={showScene} onChange={() => setShowScene(true)} /><span><b>Read the scene</b><small>Illustration and dialogue before the match</small></span></label>
+        <label><input type="radio" name="story-chapter-start" checked={!showScene} onChange={() => setShowScene(false)} /><span><b>Go straight to the match</b><small>Start against {node.opponentName}</small></span></label>
+      </fieldset>
+      <p className="sm-chapter-terms">The chapter starts at full HP. Your run’s HP, deck and Desk Items stay on the board.</p>
+      <button type="submit" className="button primary">{won ? "Replay chapter" : "Continue"} <span aria-hidden="true">→</span></button>
       {won && <button type="button" className="button ghost" onClick={() => { const next = passSpace(run, save.story, facts); commit(next.run, next.story); }}>Move on</button>}
-    </div>
+    </form>
     {launching && <ChapterLauncher dossier={dossier} node={node} withOpening={false} onClose={() => setLaunching(false)} />}
   </div>;
 }

@@ -1,9 +1,43 @@
-/* The Collection page: level ring hero, the level track, card series, locked fighters and Bosses.
-   Paper-Fu tokens only; light and dark are the same markup with different token values. */
+/* Collection shelf, recently filed cards, and Clearance Level details. */
 @layer components {
-  .collection-page { display: grid; gap: 28px; padding-block: 28px 56px; color: var(--pf-ink); }
+  .collection-page { display: grid; gap: clamp(16px, 3vw, 28px); padding-block: clamp(16px, 3vw, 28px) 56px; color: var(--pf-ink); }
+  .collection-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+  .collection-heading h1 { margin: 0; font: 400 clamp(30px, 6vw, 54px)/1 var(--pf-display); text-transform: uppercase; }
+  .collection-heading > span { color: var(--pf-brass-text); font: 800 13px/1.3 var(--pf-label); letter-spacing: .07em; text-transform: uppercase; }
+  .collection-printings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 4px; border: 1px solid var(--pf-line-strong); border-radius: 6px; background: var(--pf-surface-dim); }
+  .collection-printings button { min-height: 44px; padding: 8px 6px; border: 1px solid transparent; border-radius: 4px; color: var(--pf-ink); background: transparent; font: 800 clamp(13px, 4vw, 19px)/1.15 var(--pf-label); text-transform: uppercase; cursor: pointer; }
+  .collection-printings button[aria-pressed="true"] { border-color: var(--pf-action-deep); color: var(--pf-on-action); background: var(--pf-action); box-shadow: 0 3px 0 var(--pf-action-deep); }
+  .collection-printings button[aria-pressed="false"]:hover { background: var(--pf-surface-raised); }
+  .collection-feature { position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: clamp(4px, 2vw, 20px); padding: clamp(12px, 3.5vw, 32px); border: 2px solid var(--pf-stage-edge); border-top-color: var(--pf-brass); border-radius: 6px; color: var(--pf-cutout-paper); background: radial-gradient(ellipse at 75% 35%, var(--pf-stage-glow), var(--pf-stage) 70%); box-shadow: 4px 5px 0 var(--pf-stage-edge); }
+  .collection-feature::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(circle, var(--pf-cutout-paper) 1px, transparent 1px) center / 14px 14px; opacity: .12; }
+  .collection-feature-copy { z-index: 1; display: grid; min-width: 0; justify-items: start; gap: 8px; }
+  .collection-feature h2 { margin: 0; color: inherit; font: 400 clamp(24px, 6vw, 54px)/.98 var(--pf-display); overflow-wrap: anywhere; text-transform: uppercase; }
+  .collection-feature p { margin: 0; font: 700 clamp(13px, 3.8vw, 20px)/1.3 var(--pf-label); }
+  .collection-feature-note { color: var(--pf-brass-on-ink); }
+  .collection-feature progress { appearance: none; display: block; width: min(290px, 100%); height: 12px; overflow: hidden; border: 1px solid var(--pf-brass-on-ink); border-radius: 3px; color: var(--pf-brass); background: var(--pf-stage-deep); accent-color: var(--pf-brass); }
+  .collection-feature progress::-webkit-progress-bar { background: var(--pf-stage-deep); }
+  .collection-feature progress::-webkit-progress-value { background: var(--pf-brass); }
+  .collection-feature progress::-moz-progress-bar { background: var(--pf-brass); }
+  .collection-feature-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+  .collection-feature-actions > button { min-height: 44px; }
+  .collection-feature-actions .button { padding-inline: 12px; }
+  .collection-feature-actions .text-link { color: var(--pf-cutout-paper); }
+  .collection-feature-actions > button:focus-visible { outline-color: var(--pf-focus-on-stage); }
+  .collection-feature-art { display: grid; place-items: center; min-width: 0; }
+  .collection-feature-art img { display: block; width: min(450px, 130%); max-width: none; transform: translate(-3%, -5%) rotate(-8deg); filter: drop-shadow(5px 7px 0 var(--pf-stage-edge)); }
+  .collection-recent { display: grid; gap: 12px; padding: clamp(12px, 3vw, 22px); border: 1px solid var(--pf-line-strong); border-radius: 6px; background: var(--pf-surface-raised); }
+  .collection-recent h2 { margin: 0; color: var(--pf-action-text); font: 400 clamp(20px, 4vw, 28px)/1.1 var(--pf-display); text-transform: uppercase; }
+  .collection-recent p { margin: 0; color: var(--pf-ink-soft); }
+  .collection-recent ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(7px, 2vw, 18px); max-width: 620px; margin: 0; padding: 0; list-style: none; }
+  .collection-recent li { min-width: 0; }
+  .collection-recent a { display: grid; align-content: start; gap: 6px; min-height: 44px; padding: 3px; border-radius: 4px; color: var(--pf-ink); text-decoration: none; }
+  .collection-recent a:hover { background: var(--pf-surface); }
+  .collection-recent a b { font-size: clamp(12px, 2.3vw, 16px); line-height: 1.2; overflow-wrap: anywhere; }
+  .collection-recent-card { aspect-ratio: 5 / 7; overflow: hidden; border: 1px solid var(--pf-line-strong); border-radius: 4px; background: var(--pf-surface-dim); }
+  .collection-recent-card > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .collection-browse { width: 100%; min-height: 48px; }
   .collection-hero { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px 28px; padding: 24px 28px; border: 2px solid var(--pf-stage-edge, var(--pf-ink)); border-radius: 4px; background: var(--pf-surface-raised); box-shadow: 6px 7px 0 var(--pf-brass); }
-  .collection-hero h1 { margin: 2px 0 10px; font: 400 clamp(30px, 4vw, 46px)/1 var(--pf-display); text-transform: uppercase; }
+  .collection-hero h2 { margin: 2px 0 10px; font: 400 clamp(23px, 4vw, 40px)/1 var(--pf-display); text-transform: uppercase; }
   .collection-hero p { margin: 0; color: var(--pf-ink-soft); }
   .collection-hero .eyebrow, .collection-block .eyebrow { color: var(--pf-brass-text); }
   .collection-ring b { font: 400 44px/1 var(--pf-display); }
@@ -98,5 +132,6 @@
     .collection-ticket { justify-self: center; }
     .level-track { grid-auto-columns: minmax(170px, 78vw); }
     .unlock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .series-grid, .collection-earn dl { grid-template-columns: minmax(0, 1fr); }
   }
 }

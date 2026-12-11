@@ -1,0 +1,37 @@
+{
+  "fighter": "glitterpunch",
+  "name": "Critical Strike",
+  "key": "critical-strike",
+  "number": 18,
+  "version": 1,
+  "raw": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/18-critical-strike-v1.png",
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Image 1 is the approved Glitterpunch Ready standee and fixes the exact curly ponytail and bow structure, cheek stars, clothing, chunky gloves and glam gold cut-paper texture bounded within the illustrated pieces. Use it for the exact established character design, then draw a distinct standalone complete stance. New individual pose 18 Critical Strike. Powerful fully committed diagonal upward punch to upper screen right, prominent reach and hip rotation, rear heel lifted. Lead gold mitt centered far above shoulder and distinct from the top right ponytail edge, rear mitt tucked to ribs. Readable whole-body diagonal from shoe through active shoulder. Retain the established original Glitterpunch from reference. She has a friendly lively rounded face of the same apparent age and body proportion, warm peach skin, small raised nose, dark oval eyes, mustard-blond brows, one pink star on the near cheek and one small gold-yellow star on the far cheek. Her blond hair is a softly layered side-swept curl fringe and a single huge high gathered gold sculpted curly ponytail anchored firmly behind the large fuchsia pink bow; one bright yellow five-point star centered on the bow. Preserve exactly two chunky rounded gold-glitter boxing mitts, one attached at each bare forearm wrist; gold cardstock mitten with smooth inner thumb seam, the large pink star and a smaller matching star on the established near mitt when its outer surface is visible, fuchsia wrist cuffs trimmed gold with star accent. Sleeveless shiny paper gold crossover martial-arts top, gold cropped trousers with the original contrasting pink five-point star motifs and gold trim, one hot-pink waist wrap, with its original centered knot and two short pink tips, and the same two yellow-star-tipped pink ribbon panels trailing visibly from the rear of that same waist wrap wherever perspective allows, pink-trimmed ivory ankle socks and chunky rounded gold-and-pink trainers with pale layered soles and yellow stars on their pink straps. The material looks metallic and glittery inside gold paper shapes like the portrait; no rays or separate glitter flakes. Retain her identity, age, body measurements, original color, proportions, mitts, high bow, and recognisable hair in every pose. No handheld prop; her two distinct original padded boxing mitts are always worn. One full isolated sprite only, 2D layered tactile paper craft standee for the original Dojo Deckbuilder. Portrait about 5:6 with target export 1147×1372, in slight three-quarter view facing SCREEN RIGHT. Compose with 7% safe clear space around all curls, bow, both gloves, waist ties, and both entire sneakers. Place actual ground contact near a shared lower baseline with clear padding. Low poses stay naturally low at the original head and torso scale, with ample alpha above. The whole character, all body parts, original outfit and two attached gloves are completely visible, without crop. True RGBA background, all open regions should be fully transparent. Clean flat cut-paper edge, restrained shallow overlaps and rich color; no frame, stripe remnants, tone bands, stage, cast floor shadow, noise outside the figure, disconnected particles, fantasy effects, motion lines, injury, other figure, lettering, sketches or clutter. A solid simple human silhouette with exactly two arms, two padded attached mitts, two legs, and two feet, and one continuous distinct mass of ponytail connected to the head. Clear separation between limbs, hair, streamers and background.",
+  "imagegenSource": "C:\\Users\\Thoma\\.codex\\generated_images\\01a252fa-af60-75b2-91a4-404d7bf100f7\\exec-1f3213e8-c7f3-47c3-ab84-7bd05a7bd62b.png",
+  "targetCanvas": [
+    1147,
+    1372
+  ],
+  "nativeSize": [
+    1143,
+    1376
+  ],
+  "mode": "RGBA",
+  "alphaBounds": [
+    69,
+    59,
+    1143,
+    1328
+  ],
+  "references": [
+    {
+      "path": "C:/Users/Thoma/.codex/worktrees/paper-fu-fighter-pose-wave-3/dojo-deckbuilder-v2/redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/01-ready-stance-v1.png",
+      "sha256": "70a9190fb698b208b037d89a6646d86b327b8acb90c004030c3ca6ac66b37c6c"
+    }
+  ],
+  "sourceSha256": "e9960e2b861d3a392d25da6f9d894553fdb5a188d5f9795b2d8730e3f53e227a",
+  "rawSha256": "e9960e2b861d3a392d25da6f9d894553fdb5a188d5f9795b2d8730e3f53e227a",
+  "createdAt": "2026-12-08T03:19:50.398241+00:00",
+  "status": "Pending independent visual review"
+}

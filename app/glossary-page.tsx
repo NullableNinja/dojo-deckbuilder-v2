@@ -80,12 +80,14 @@ export function GlossaryPage({ initialQuery, headerArt }: { initialQuery: string
 
   return <main className="page-shell shell glossary-page">
     <SectionHeader eyebrow="Glossary" title="Speak fluent Paper-Fu" intro="Every defined rules term, separated from the rulebook for fast table lookup. Tap any card for the definition and the rules that use it." art={headerArt} />
-    <TermOfTheDay entry={daily} />
-    <div className="glossary-toolbar"><label className="search-box large"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search Flow, Focus, Tempo, Reaction…" aria-label="Search glossary" />{query && <button type="button" onClick={() => setQuery("")} aria-label="Clear glossary search">×</button>}</label><span>{filtered.length} of {ALL_GLOSSARY_ENTRIES.length} terms</span></div>
+    <div className="reference-tools glossary-tools">
+    <div className="glossary-toolbar"><label className="search-box large"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search glossary" aria-label="Search glossary" />{query && <button type="button" onClick={() => setQuery("")} aria-label="Clear glossary search">×</button>}</label><span role="status">{filtered.length} of {ALL_GLOSSARY_ENTRIES.length} terms</span></div>
     <nav className="glossary-rail" aria-label="Jump to letter">{LETTERS.map((letter) => {
       const present = groups.some((group) => group.letter === letter);
       return <button type="button" key={letter} disabled={!present} onClick={() => jumpTo(letter)} aria-label={present ? `Jump to ${letter}` : `No terms under ${letter}`}>{letter}</button>;
     })}</nav>
+    </div>
+    {!query.trim() && <TermOfTheDay entry={daily} />}
     {groups.length ? groups.map((group) => <section className="glossary-letter-group" id={`glossary-letter-${group.letter}`} key={group.letter} aria-labelledby={`glossary-letter-${group.letter}-title`}>
       <h2 className="glossary-letter-tab" id={`glossary-letter-${group.letter}-title`}>{group.letter}</h2>
       <div className="glossary-index">{group.entries.map((entry) => <button type="button" className="glossary-index-card interactive-paper" onClick={() => navigate({ page: "glossary", term: entry.term })} key={entry.term}>

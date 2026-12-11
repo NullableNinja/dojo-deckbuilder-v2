@@ -1,0 +1,864 @@
+{
+  "fighter": "glitterpunch",
+  "reviewer": "Independent production review",
+  "results": [
+    {
+      "number": 1,
+      "key": "ready-stance",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/01-ready-stance-v1.png",
+      "rawSha256": "70a9190fb698b208b037d89a6646d86b327b8acb90c004030c3ca6ac66b37c6c",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-01-ready-stance-v1--70a9190fb698-pair.png",
+      "sourceAlphaBounds": [
+        80,
+        25,
+        976,
+        1342
+      ],
+      "nativeSize": [
+        1149,
+        1369
+      ],
+      "status": "pass",
+      "findings": "One scalloped gold ponytail, pink star bow, cheek motifs, broad glitter-gold mitts, pink running tie and original shoes reproduce the portrait. Both coherent arms and legs are visible, and the gold paper sparkle stays within a crisp dual-theme cutout.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "strike-high",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/02-strike-high-v1.png",
+      "rawSha256": "8f678c01bae1902051389805f00e8860c3054d67d44dd4aca1d44ec2adf14e34",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-02-strike-high-v1--8f678c01bae1-pair.png",
+      "sourceAlphaBounds": [
+        64,
+        37,
+        1084,
+        1339
+      ],
+      "nativeSize": [
+        1140,
+        1380
+      ],
+      "status": "pass",
+      "findings": "Raised lead glove reads as the high strike above a braced stance. Both arms, two gloves and the hair bow remain attached and well contained.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "strike-mid",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/03-strike-mid-v1.png",
+      "rawSha256": "76d3ad9098f4abcb543f5c8417ce0ec4d65c054603b38d490a52272474945ddf",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-03-strike-mid-v1--76d3ad9098f4-pair.png",
+      "sourceAlphaBounds": [
+        95,
+        36,
+        1020,
+        1341
+      ],
+      "nativeSize": [
+        1141,
+        1378
+      ],
+      "status": "pass",
+      "findings": "Lower chest-level punching line with opposite glove protecting the cheek. Canonical stars, gold paper texture and complete feet hold against both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 4,
+      "key": "strike-low",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/04-strike-low-v1.png",
+      "rawSha256": "2570535a9fa5f96be5fdcb591da684025b8c5bd0fb5a3bd993352fdb12bd5a72",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-04-strike-low-v1--2570535a9fa5-pair.png",
+      "sourceAlphaBounds": [
+        15,
+        143,
+        1126,
+        1252
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Wide, low sweep runs through both connected legs and fully drawn sneakers; two boxing gloves support the posture. No erased or drifting limbs.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 5,
+      "key": "guard-high",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/05-guard-high-v1.png",
+      "rawSha256": "2d8f92fe421886b92dd88c3eec1515b005c2ed985663657619c65958ed6b545b",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-05-guard-high-v1--2d8f92fe4218-pair.png",
+      "sourceAlphaBounds": [
+        94,
+        21,
+        968,
+        1342
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Upper glove and forearm protect near the brow, with the other glove chambered at the waist. Clear ponytail/bow and complete cutout.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 6,
+      "key": "guard-mid",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/06-guard-mid-v1.png",
+      "rawSha256": "a283b2bce77821a3c20b65e575cd8d7195b22896181cca2b78dd1ba25cec32dd",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-06-guard-mid-v1--a283b2bce778-pair.png",
+      "sourceAlphaBounds": [
+        111,
+        31,
+        953,
+        1346
+      ],
+      "nativeSize": [
+        1141,
+        1379
+      ],
+      "status": "pass",
+      "findings": "Both gold gloves cross the chest with readable overlapping wrists. Distinct middle guard with the original gold-and-pink outfit and clear feet.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 7,
+      "key": "guard-low",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/07-guard-low-v1.png",
+      "rawSha256": "fcd00d4b8becb759e5584f2628e1d93de30368c123dc41024f0fdeb909828c35",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-07-guard-low-v1--fcd00d4b8bec-pair.png",
+      "sourceAlphaBounds": [
+        142,
+        62,
+        944,
+        1346
+      ],
+      "nativeSize": [
+        1140,
+        1380
+      ],
+      "status": "pass",
+      "findings": "Crouched hips and downturned gloves make the low guard distinct. Unchanged paper features and complete silhouette with clean margins.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "dodge",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/10-dodge-v1.png",
+      "rawSha256": "e90a2a4339ad78c1237333e7894529d9320069932c8a96c6c917f8cf1bb63b5a",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-10-dodge-v1--e90a2a4339ad-pair.png",
+      "sourceAlphaBounds": [
+        61,
+        136,
+        1078,
+        1314
+      ],
+      "nativeSize": [
+        1143,
+        1376
+      ],
+      "status": "pass",
+      "findings": "Low dodge has a clean forward guard, connected retreating arm, complete grounded shoes and distinct folded ponytail. Crisp edges on both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 12,
+      "key": "attack-recovery",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/12-attack-recovery-v1.png",
+      "rawSha256": "c8fc23ec56777a7fa11241e3175cea7bc735a3cbba53bf44b4350e19a45db0ec",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-12-attack-recovery-v1--c8fc23ec5677-pair.png",
+      "sourceAlphaBounds": [
+        95,
+        29,
+        953,
+        1339
+      ],
+      "nativeSize": [
+        1147,
+        1372
+      ],
+      "status": "pass",
+      "findings": "Retracted lead and settled reverse gloves read as recovery. Both feet and connected curled ponytail remain in frame with the original costume.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 8,
+      "key": "block-impact",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/08-block-impact-v1.png",
+      "rawSha256": "b7d4c794d2c43255fae0dbbbd086c44a7fdb0fa4e1398446c5f4710bd93a7022",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-08-block-impact-v1--b7d4c794d2c4-pair.png",
+      "sourceAlphaBounds": [
+        71,
+        26,
+        995,
+        1346
+      ],
+      "nativeSize": [
+        1143,
+        1376
+      ],
+      "status": "pass",
+      "findings": "Tightly braced two-mitt guard with complete forward knee and trailing foot. The paper gold, pink details and single ponytail remain distinct.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "hit-reel",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/09-hit-reel-v1.png",
+      "rawSha256": "6ca16c48d3752722f63fc5b16c776383835bb3507867f8c73c9c1e784ff6eba6",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-09-hit-reel-v1--6ca16c48d375-pair.png",
+      "sourceAlphaBounds": [
+        54,
+        38,
+        1024,
+        1337
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Recoil face and leaned shoulders are distinct from the prior guard. Both arms reach coherent gloves and both sneakers remain intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 11,
+      "key": "attack-windup",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/11-attack-windup-v1.png",
+      "rawSha256": "b8729fba20e2cca0b8c6cbc2f7507fa53608ea28fdb037d62b563812f36ba0ff",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-11-attack-windup-v1--b8729fba20e2-pair.png",
+      "sourceAlphaBounds": [
+        75,
+        36,
+        955,
+        1321
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Back-loaded mitt forms the windup behind the lead guard. Whole arms and ankles remain connected and cleanly bounded.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "advance-lunge",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/13-advance-lunge-v1.png",
+      "rawSha256": "78da8bdd761df6ff6205780e4528d23e3cc65b76c20ce4debbcabcccccfadc11",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-13-advance-lunge-v1--78da8bdd761d-pair.png",
+      "sourceAlphaBounds": [
+        59,
+        123,
+        1093,
+        1279
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Distinct extended forward stride with fully drawn lead and trailing sneakers and a whole chambered glove. No detached glitter or silhouette gaps.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "retreat",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/14-retreat-v1.png",
+      "rawSha256": "be2c7b7a296b7b98606396ed57326b8048f3eba5ba452df2b9b62d45e7ded5ee",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-14-retreat-v1--be2c7b7a296b-pair.png",
+      "sourceAlphaBounds": [
+        53,
+        44,
+        959,
+        1327
+      ],
+      "nativeSize": [
+        1142,
+        1377
+      ],
+      "status": "pass",
+      "findings": "Lifted forward shoe and two guarding mitts read as a backward step. Both legs attach and the bow, glitter paper and trailing tie remain canonical.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/15-counterattack-v1.png",
+      "rawSha256": "d3c82062b3ef0378238d09305ac68bca4fa555994441995226e65fe769062ae3",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-15-counterattack-v1--d3c82062b3ef-pair.png",
+      "sourceAlphaBounds": [
+        63,
+        41,
+        1066,
+        1321
+      ],
+      "nativeSize": [
+        1143,
+        1376
+      ],
+      "status": "hold",
+      "findings": "Both limbs are coherent, but the straight locked-out lead glove reproduces the high jab too closely. Make the intentional compact counter with a bent cross-body elbow and a visible rear-foot pivot.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "knockdown",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/16-knockdown-v1.png",
+      "rawSha256": "97500f46beca9955d3953d438ff5573c216efa70cc049f790c0e1abd4dbb15c4",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-16-knockdown-v1--97500f46beca-pair.png",
+      "sourceAlphaBounds": [
+        38,
+        152,
+        1114,
+        1210
+      ],
+      "nativeSize": [
+        1140,
+        1380
+      ],
+      "status": "pass",
+      "findings": "Seated impact posture with a naturally connected bracing glove and two visible complete shoes. Posterior silhouette and hair stay in frame.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 17,
+      "key": "get-up",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/17-get-up-v1.png",
+      "rawSha256": "ad2a9634c0f1cf760e15b57770207b4edd580071938ba13ada6efdecb7b85e9d",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-17-get-up-v1--ad2a9634c0f1-pair.png",
+      "sourceAlphaBounds": [
+        56,
+        71,
+        1075,
+        1310
+      ],
+      "nativeSize": [
+        1149,
+        1369
+      ],
+      "status": "pass",
+      "findings": "One folded knee, planted glove and forward sneaker give a distinct rising pose. Glove roots, costume and face all stay coherent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "critical-strike",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/18-critical-strike-v1.png",
+      "rawSha256": "e9960e2b861d3a392d25da6f9d894553fdb5a188d5f9795b2d8730e3f53e227a",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-18-critical-strike-v1--e9960e2b861d-pair.png",
+      "sourceAlphaBounds": [
+        73,
+        62,
+        1074,
+        1323
+      ],
+      "nativeSize": [
+        1143,
+        1376
+      ],
+      "status": "pass",
+      "findings": "Committed diagonal upper strike, chambered opposite mitt and full grounded boot shapes. Whole gold-and-pink cutout stays inside the frame.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "critical-impact",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/19-critical-impact-v1.png",
+      "rawSha256": "54c3ca29a962f0deb299a03c596e2c9f59fcf12ff887c860bab6a5ca4121c146",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-19-critical-impact-v1--54c3ca29a962-pair.png",
+      "sourceAlphaBounds": [
+        28,
+        93,
+        1114,
+        1332
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Clear one-legged recoil, readable raised sole, separated glove and face reaction. Full hair and all limb connections remain intact in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "focus",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/20-focus-v1.png",
+      "rawSha256": "e31b6af0e3b2b88c1ba2210812a711fa799fafb184a2335735429eaf8c3c71b6",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-20-focus-v1--e31b6af0e3b2-pair.png",
+      "sourceAlphaBounds": [
+        125,
+        36,
+        941,
+        1334
+      ],
+      "nativeSize": [
+        1142,
+        1378
+      ],
+      "status": "pass",
+      "findings": "Seated focus pose with closed eyes and two lightly touching mitts. Both tucked shoes, the tied sash and ponytail remain connected and fully framed.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "kata",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/21-kata-v1.png",
+      "rawSha256": "d8812d79e81beff50445eb0ddef3f92eef7833e30728eca204a29178213268ac",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-21-kata-v1--d8812d79e81b-pair.png",
+      "sourceAlphaBounds": [
+        52,
+        18,
+        1050,
+        1356
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Controlled single-leg kata with one held knee, a whole supporting shoe and extending mitt connected to its wrist. Palette and gold paper texture match.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "use-item",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/22-use-item-v1.png",
+      "rawSha256": "9f16f17e5dad3946dccc0be115e39e796bacfce197d3e6dae2bcbeb98e73096d",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-22-use-item-v1--9f16f17e5dad-pair.png",
+      "sourceAlphaBounds": [
+        90,
+        28,
+        915,
+        1345
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "The single little star item is supported by the two near mitts rather than floating. Original outfit and full boots stay consistent in both themes.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "signature-attack",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/23-signature-attack-v1.png",
+      "rawSha256": "444ce8357e1ee23d0c1df96087522e8bf2104672e3507959a0c05ea94816cd16",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-23-signature-attack-v1--444ce8357e1e-pair.png",
+      "sourceAlphaBounds": [
+        62,
+        84,
+        1074,
+        1329
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Distinct two-height signature lunge with one tucked high glove and a committed lower glove. One clean ponytail, two whole shoes and good negative space.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "power-up",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/24-power-up-v1.png",
+      "rawSha256": "497026932cca4679a64e5e75570af7b05b77c5fed08c626a5ceabfd5b35c9c45",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-24-power-up-v1--497026932cca-pair.png",
+      "sourceAlphaBounds": [
+        97,
+        28,
+        1060,
+        1344
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Widened grounded stance and two closed gloves at her waist give the power-up pose. Identifying stars and gold surface texture remain true to the portrait.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "recover-heal",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/25-recover-heal-v1.png",
+      "rawSha256": "cf97f12851d69741869ce7faf6bd19ef7989835a9ea9f76d82b11f26b486624e",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-25-recover-heal-v1--cf97f12851d6-pair.png",
+      "sourceAlphaBounds": [
+        102,
+        21,
+        872,
+        1355
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Soft expression and a coherent chest-side mitt convey recovery. The lowered second mitt remains attached, and both sneakers and full hair are visible.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "counterattack",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/15-counterattack-v2.png",
+      "rawSha256": "b25a2590c81bc1501cd063691d178d48f552de210657e14595f470622013eca7",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-15-counterattack-v2--b25a2590c81b-pair.png",
+      "sourceAlphaBounds": [
+        51,
+        33,
+        957,
+        1315
+      ],
+      "nativeSize": [
+        1143,
+        1376
+      ],
+      "status": "pass",
+      "findings": "Compact bent-elbow counter hook and pivoted rear sneaker are distinct from the high jab. Native cutout retains both fingers-free mitts, knees, bow and ponytail.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "thinking",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/26-thinking-v1.png",
+      "rawSha256": "56adad58db21952611d4d6ed408b985f606574ebaedc81edb3a9fb58dce2f70b",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-26-thinking-v1--56adad58db21-pair.png",
+      "sourceAlphaBounds": [
+        110,
+        26,
+        914,
+        1345
+      ],
+      "nativeSize": [
+        1142,
+        1378
+      ],
+      "status": "pass",
+      "findings": "Chin-side mitt and crossed supporting arm give a readable thinking gesture. Both legs and exact costume elements remain consistent.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "status-affliction",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/27-status-affliction-v1.png",
+      "rawSha256": "b7c4aff01820580668983eb9c6bc66dc9f14de3ed6ef4d7e27bbc0a5bb5dd708",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-27-status-affliction-v1--b7c4aff01820-pair.png",
+      "sourceAlphaBounds": [
+        115,
+        28,
+        979,
+        1348
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Tilted guard, expression, and lifted shoe give a readable status reaction. All attached limbs and original gold paper materials remain intact.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "weakened",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/28-weakened-v1.png",
+      "rawSha256": "84e29ef8972bb9ee144361d104a68ca06d1a08a4238206e2796914c9d138e9b6",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-28-weakened-v1--84e29ef8972b-pair.png",
+      "sourceAlphaBounds": [
+        118,
+        19,
+        1010,
+        1346
+      ],
+      "nativeSize": [
+        1142,
+        1378
+      ],
+      "status": "pass",
+      "findings": "Slumped torso and lowered whole gloves read as weakness. Connected sleeves and both planted shoes remain framed, without sprayed glitter.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "entrance",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/29-entrance-v1.png",
+      "rawSha256": "6368bf1965ec264be7f650cb4d5755697fe3b229e4f32e4be78107db8de5b8f7",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-29-entrance-v1--6368bf1965ec-pair.png",
+      "sourceAlphaBounds": [
+        81,
+        27,
+        975,
+        1326
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Deliberate entrance stride carries the hips and connected mitts forward. Original large ponytail and shoe sole contours remain crisp.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "taunt",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/30-taunt-v1.png",
+      "rawSha256": "4c41edc47ac8415f832322fc3d25041963058e3c9bf9b6a33c98a25a869b7edd",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-30-taunt-v1--4c41edc47ac8-pair.png",
+      "sourceAlphaBounds": [
+        111,
+        28,
+        918,
+        1349
+      ],
+      "nativeSize": [
+        1145,
+        1374
+      ],
+      "status": "pass",
+      "findings": "Chin-side mitt, tucked counterpart and expressive wink read as a taunt. Original pink bow and gold material remain clearly distinguishable, no floating limbs.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 31,
+      "key": "victory",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/31-victory-v1.png",
+      "rawSha256": "09a06e59d5bdd33592c388c595330b6d3352b2e1252b70dc26f33ea0caf66f38",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-31-victory-v1--09a06e59d5bd-pair.png",
+      "sourceAlphaBounds": [
+        95,
+        44,
+        947,
+        1345
+      ],
+      "nativeSize": [
+        1143,
+        1376
+      ],
+      "status": "pass",
+      "findings": "Expressive victory smile and high whole glove, grounded sneakers and the other glove linked at her hip. Original pink bow, gold layers and clean silhouette remain.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "defeat",
+      "file": "redesign/fighter-sprite-packs/wave-3/masters/glitterpunch/32-defeat-v1.png",
+      "rawSha256": "11c6cf0079b08df1c553371e21958f64ddcdc3872080e452ad4310400467b81f",
+      "proof": "redesign/fighter-sprite-packs/wave-3/reviews/proofs/glitterpunch-32-defeat-v1--11c6cf0079b0-pair.png",
+      "sourceAlphaBounds": [
+        77,
+        203,
+        1009,
+        1343
+      ],
+      "nativeSize": [
+        1144,
+        1375
+      ],
+      "status": "pass",
+      "findings": "Distinct seated crouch with two attached lowered mitts, two connected legs and complete sneakers. Sad expression and original continuous ponytail remain readable on both backgrounds.",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "scales": [
+        "native and gameplay"
+      ]
+    }
+  ]
+}
