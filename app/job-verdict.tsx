@@ -21,9 +21,10 @@ function fileResult(eventId: string, won: boolean, resultId: string, fighterId: 
   return filed;
 }
 
-export function JobVerdict({ eventId, won, resultId, fighterId }: { eventId: string; won: boolean; resultId: string; fighterId: string }) {
+/** `filed`: what the mat filed when the match ended (app/match-kind-filers.ts); without it, the verdict files once. */
+export function JobVerdict({ eventId, won, resultId, fighterId, filed }: { eventId: string; won: boolean; resultId: string; fighterId: string; filed?: Settled }) {
   const parsed = parseContractEvent(eventId);
-  const { payroll, punch, punches, filledCard, trustedNow } = fileResult(eventId, won, resultId, fighterId);
+  const { payroll, punch, punches, filledCard, trustedNow } = filed ?? fileResult(eventId, won, resultId, fighterId);
   if (!parsed) return null;
   const { contract } = parsed;
   const client = NAMES.get(contract.client) ?? "The client";

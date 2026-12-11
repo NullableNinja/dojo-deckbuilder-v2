@@ -74,7 +74,8 @@
     /* Auto battle (docs/auto-battle-plan.md §3.10): the ink-blue paper tape that says Auto has your seat, a shade lighter
        than the ink panel it lies on so it reads as tape; the hand Auto holds, dimmed; the card Auto is about to play. */
     --pf-auto-tape: #2f5b86; --pf-auto-tape-ink: #fffaf0; --pf-auto-tape-edge: var(--pf-brass-on-ink);
-    --pf-auto-hand-filter: saturate(.55) brightness(.9);
+    --pf-auto-hand-filter: saturate(.35) brightness(.88);
+    --pf-auto-hand-opacity: .74;
     --pf-auto-pick: var(--pf-brass);
     /* Stacked back sheets drawn behind .paper-stack as offset hard shadows. */
     --pf-stack-sheets: 5px 6px 0 -1px var(--pf-surface-dim), 5px 6px 0 0 var(--pf-line-strong), 10px 12px 0 -1px var(--pf-surface), 10px 12px 0 0 var(--pf-line);
@@ -136,7 +137,8 @@
     --pf-brass-on-ink: #ecd59c; --pf-brass-text: #e8bd62; --pf-focus: var(--pf-brass); --pf-on-blue: #16181b; --pf-scrim: rgba(8, 9, 11, .8);
     --pf-ink-panel: #2d3239;
     --pf-auto-tape: #3b5674; --pf-auto-tape-ink: #f3f1ec; --pf-auto-tape-edge: var(--pf-brass-on-ink);
-    --pf-auto-hand-filter: saturate(.5) brightness(.68);
+    --pf-auto-hand-filter: saturate(.4) brightness(.66);
+    --pf-auto-hand-opacity: .8;
     --pf-auto-pick: var(--pf-brass);
     --pf-gloss: rgba(255, 240, 210, .22);
     --pf-manila: #a68d5a; --pf-manila-deep: #85703f; --pf-manila-ink: #1e180c;

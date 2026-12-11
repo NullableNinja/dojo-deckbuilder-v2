@@ -2,18 +2,18 @@
 // leaves (another app, a hidden tab, another page, a closed app), the bout is played to its end from its save and filed
 // at once, and a card waits for them: "Your fighter finished the bout." Because Auto plays from the seed and its style,
 // the bout ends exactly as it would have on screen. Framework-free: the mat and the app shell call it.
-import { eventReturn, type EventReturn } from "./match-events.ts";
+import { eventReturn } from "./match-events.ts";
 import { EngineSession, type SavedSession } from "./engine-session.ts";
 import { fileFinishedMatch, type FiledMatch } from "./match-filing.ts";
+import { DUEL_SAVE_KEY, finishedFacts, keepFinishedAway, type FinishedAway } from "./auto-finished.ts";
+import definition from "./data/game-definition.json" with { type: "json" };
 
-/** The mat's in-progress duel (app/quick-duel-table.tsx keeps its save here after every move). */
-export const DUEL_SAVE_KEY = "dojo-deckbuilder-v2:ddb-engine-duel";
-const AWAY_KEY = "dojo-deckbuilder-v2:auto-finished-v1";
+/** The rules the mat plays today: a save made under other rules is never finished here (the mat discards it). */
+export const CURRENT_RULES = (definition as unknown as { rulesRevision: string }).rulesRevision;
+
+export { clearFinishedAway, DUEL_SAVE_KEY, readFinishedAway, type FinishedAway } from "./auto-finished.ts";
 /** Hidden this long or longer with Auto on counts as away; a shorter glance (a notification) does not. */
 export const AWAY_GRACE_MS = 3000;
-
-/** A bout Auto finished while its player was away: the finished save, what was filed, and where its mode lives. */
-export type FinishedAway = { saved: SavedSession; filed: FiledMatch | null; returnTo: EventReturn | null; at: string };
 
 /** The save marked to be finished without its player. */
 export const markUnattended = (saved: SavedSession): SavedSession => ({ ...saved, unattended: true });
@@ -25,7 +25,9 @@ export const markUnattended = (saved: SavedSession): SavedSession => ({ ...saved
 export function finishUnattended(saved: SavedSession, file: (session: EngineSession) => FiledMatch | null = fileFinishedMatch): FinishedAway | null {
   const session = EngineSession.restore(saved);
   if (!session || !session.allOnAuto() || !playsToEnd(session)) return null;
-  return { saved: session.save(), filed: file(session), returnTo: eventReturn(session.setup.event?.kind), at: new Date().toISOString() };
+  const filed = file(session);
+  const seat = session.setup.humanSeats[0] ?? 0;
+  return { saved: session.save(), facts: finishedFacts(session.game, seat, filed?.payroll), filed, returnTo: eventReturn(session.setup.event?.kind), at: new Date().toISOString() };
 }
 
 /** Play on to the end; an engine fault is a match that cannot finish, never a crash at launch or on return. */
@@ -35,18 +37,6 @@ function playsToEnd(session: EngineSession) {
 
 function browserStorage(): Storage | null {
   try { return typeof window === "undefined" ? null : window.localStorage; } catch { return null; }
-}
-
-/** The bout that finished while its player was away, until they open or dismiss its card. */
-export function readFinishedAway(storage: Storage | null = browserStorage()): FinishedAway | null {
-  try {
-    const parsed = JSON.parse(storage?.getItem(AWAY_KEY) ?? "null");
-    return parsed?.saved?.format === 1 ? parsed as FinishedAway : null;
-  } catch { return null; }
-}
-
-export function clearFinishedAway(storage: Storage | null = browserStorage()) {
-  try { storage?.removeItem(AWAY_KEY); } catch { /* storage blocked: nothing kept */ }
 }
 
 /**
@@ -62,10 +52,8 @@ export function finishSavedDuel(storage: Storage | null = browserStorage(), file
   if (rulesVersion !== undefined && saved.setup?.rulesVersion !== rulesVersion) return null;
   const finished = finishUnattended(saved, file);
   if (!finished) return null;
-  try {
-    storage?.removeItem(DUEL_SAVE_KEY);
-    storage?.setItem(AWAY_KEY, JSON.stringify(finished));
-  } catch { /* storage blocked: the result was still filed */ }
+  try { storage?.removeItem(DUEL_SAVE_KEY); } catch { /* storage blocked: the result was still filed, and filing is idempotent */ }
+  keepFinishedAway(finished, storage);
   return finished;
 }
 

@@ -1,10 +1,10 @@
 # Auto battle and Take over on the real mat: plan
 
-Status: **engine and session half built** (Dec 11, branch `auto-battle`): seat controllers, the five styles and their
-habits, Take over from here and the restart, background finishing and filing, the saved control log, the Merit split
-and the Daily Bout's Assisted mark (§4 steps 1, 2 and the engine side of 4 and 5; see "Built so far" in §4). The mat's
-controls (step 3), the mat's visibility wiring and the finished card (the UI side of step 4) and the Ladder fold-in
-(step 6) are next. Built on the owner's request of Dec 11 ("I want the
+Status: **built** (Dec 11, branch `auto-battle`): seat controllers, the five styles and their habits, Take over from
+here and the restart, background finishing and filing, the saved control log, the Merit split and the Daily Bout's
+Assisted mark (§4 steps 1, 2, 4 and 5), and the mat (step 3): the AUTO button, the style sheet, the Take over bar with
+speed and Skip, the Leave sheet, filing at match end, the "finished" card on the mat and on every page, and the launch
+request's `auto` option for every mode in §1. The Ladder fold-in (step 6) is next. Built on the owner's request of Dec 11 ("I want the
 user to be able to step into the battle at any time and take over… switch to auto battle and it'll pop-up the screen and
 take over… let them choose a 'style of play'"), the lead engineer's defaults of the same day, and decisions 133, 145, 147,
 148, 182, 185, 187, 209, 225 and 232 in `docs/owner-decisions.md`.
@@ -632,6 +632,33 @@ Each step ends with `npm test` and `npm run build` green, a commit, and (for ste
   "Assisted"). The Assisted stamp on the Daily Bout board is UI and comes with step 3.
 - **Tests:** `tests/seat-control.test.mjs`, `tests/auto-styles.test.mjs`, `tests/auto-pay.test.mjs`,
   `tests/auto-runner.test.mjs`.
+- **Step 3, the mat, and the UI side of step 4.** `app/auto-battle-controls.ts` (the mat's one door to the seat
+  controllers, pace and speed, the fight log's Auto marks), `app/auto-battle-ui.tsx` (`useAutoSeat`, the AUTO button,
+  the style sheet with its "leave" purpose, the Take over bar and choice, `LeaveMatSheet`), placed by
+  `app/phone-mat.tsx` and `app/quick-duel-table.tsx` on the phone, tablet and desktop mats. `app/mat-session.ts` builds
+  a launch's session: `auto.offer: false` is stored as `setup.auto.allowed: false`; `auto.start` hands the seat to Auto
+  before the first bell in the given style or the player's last one. Every launcher sends its choice
+  (`OFFERS_AUTO` / `NEEDS_THE_PLAYER` in `app/launch-queue.ts`): the Daily Bout, the Corporate Ladder, the Job Board,
+  the Weekly Incident, Personnel sparring and Case Files offer Auto; Kata Problems, The Fundamentals and Orientation Day
+  do not. Story Mode v2 sends `auto: { start: {} }` for "Watch" from its own files.
+- **Filing at match end.** The mat calls `fileFinishedMatch` in the effect that runs when the match has a winner
+  (`{ pays: false }` for a puzzle mat with no result screen); the payroll slip, the Daily Bout receipt and the Ladder,
+  Case File and Job Board verdicts show what was filed (`app/match-kind-filers.ts` holds those three kinds' own
+  filing). The Forge Five's record is kept with the filing so the receipt still shows a forged card's stamps.
+- **Background play on screen.** "Leave the mat" asks: Hand it to Auto and go (the style sheet, then Auto finishes and
+  files the bout and the card waits on Play), Keep it for later (the save waits; Play resumes it), Abandon. Leaving the
+  mat any other way with Auto holding the seat hands it over the same way. A save left to Auto is finished at boot by
+  the app shell on any page but Play (`AutoFinishedLane`, which loads the runner only then), and on Play by the mat,
+  which opens on the card. The card (`app/auto-finished-card.tsx`, `app/auto-finished.ts`) shows the result, the round,
+  HP left, the Merit paid and the split, with See the result (the certificate from the finished save) and Watch it back
+  (the bout reel, `app/auto-reel.tsx`, one-on-one bouts).
+- **Merit split words** in `app/merit-split.ts` ("81%", "87.5%"): the payroll's line, the certificate's split line and
+  the card. The Daily Bout board stamps an assisted score **Assisted** (ink on paper) beside the score, on the receipt
+  and in the 14-day calendar.
+- **Polish:** no Inspect tab on Auto's pick (an Auto tab instead), a clearer dim on the hand (`--pf-auto-hand-opacity`),
+  Auto's pick on the phone rises only within the hand's band, focus moves to the mat's heading after a restart.
+  Checked in the browser at 390 x 844, 360 x 780, 430 x 932, tablet 820 x 1180 and 1360 x 900, light and dark, with
+  Quick Duel, Free-for-All and Tag Team (screenshots in the workflow's `auto-shots/mat-finish/`).
 
 ---
 

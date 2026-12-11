@@ -10,11 +10,12 @@ import { controllerPolicies } from "../engine/seat-control.mjs";
 import { cloneGame } from "../engine/game-clone.mjs";
 import type { EngineAction, EngineEvent, EngineGame, EnginePending } from "./engine-session.ts";
 import type { FightLogEntry } from "./mat-view.ts";
+import { payrollSplitWords, type TurnSplit } from "./merit-split.ts";
 
 // ---------- The session, as the mat uses it ----------
 
 export type AutoController = { kind: "person" } | { kind: "auto"; style: string } | { kind: "computer" };
-export type TurnSplit = { turns: number; autoTurns: number };
+export type { TurnSplit } from "./merit-split.ts";
 type PolicyLike = { chooseAction(game: EngineGame, legal: EngineAction[]): EngineAction; chooseChoice(game: EngineGame, pending: EnginePending): { optionId: string } };
 
 /** What the mat needs from EngineSession. The Auto members are optional so an older session offers no Auto. */
@@ -168,10 +169,22 @@ export const AUTO_WORDS = {
   youHaveSeat: "You have the seat.",
   restarted: "Bout restarted from the first bell.",
   skipping: "Skipping to the result.",
-  finishedTitle: "Your fighter finished the bout.",
-  seeResult: "See the result",
-  watchBack: "Watch it back",
+  leaveEyebrow: "Hand it to Auto and go",
+  leaveNote: "Auto finishes the bout from exactly where you are and files the result. It will be waiting for you.",
+  handOff: "Hand it over and go",
+  leaveTitle: "Leave the mat?",
+  leaveHandOff: "Hand it to Auto and go",
+  leaveKeep: "Keep it for later",
+  leaveKeepNote: "The match is saved just as it is. Open Play to pick it up again.",
+  leaveAbandon: "Abandon this match",
+  leaveAbandonNote: "The match is thrown away and nothing is filed.",
+  leaveStay: "Stay on the mat",
 } as const;
+
+/** The Leave sheet's note under "Hand it to Auto and go": Auto plays on, or picks up in a style chosen next. */
+export const handOffNote = (style: AutoStyle | null) => style
+  ? `Auto plays on in ${style.name} style, finishes the bout and files the result.`
+  : "Pick a style; Auto finishes the bout from here and files the result.";
 
 export const autoHasSeat = (style: AutoStyle) => `Auto has your seat: ${style.name} style.`;
 export const speedWords = (speed: AutoSpeed) => `Speed ${speed}×.`;
@@ -180,28 +193,9 @@ export const autoButtonName = (style: AutoStyle | null) => style ? `Auto is play
 /** The tape across the Take over bar. */
 export const autoTape = (style: AutoStyle) => `Auto · ${style.name}`;
 
-// ---------- The Merit split (§3.8) ----------
+// ---------- The Merit split (§3.8): app/merit-split.ts, so the payroll can word it without loading the mat ----------
 
-/** The plan's percentages: whole numbers, except an exact half (87.5%). */
-export function percentWords(rate: number) {
-  const percent = Math.max(0, Math.min(100, rate * 100));
-  const halves = Math.round(percent * 2);
-  return `${Math.abs(percent * 2 - halves) < 1e-6 && halves % 2 === 1 ? (halves / 2).toFixed(1) : Math.round(percent)}%`;
-}
-
-/** The Merit rate for a split: allAutoShare for every turn on Auto, 100% for none, a straight line between. */
-export function meritRate({ turns, autoTurns }: TurnSplit, allAutoShare = 0.75) {
-  if (turns <= 0 || autoTurns <= 0) return 1;
-  const self = (turns - Math.min(turns, autoTurns)) / turns;
-  return allAutoShare + (1 - allAutoShare) * self;
-}
-
-/** "Auto played 6 of 8 turns: 81% of Merit", or null when every turn was the player's. */
-export function meritSplitWords(split: TurnSplit & { rate?: number }, allAutoShare = 0.75): string | null {
-  if (split.turns <= 0 || split.autoTurns <= 0) return null;
-  const rate = split.rate ?? meritRate(split, allAutoShare);
-  return `Auto played ${split.autoTurns} of ${split.turns} turn${split.turns === 1 ? "" : "s"}: ${percentWords(rate)} of Merit`;
-}
+export { meritRate, meritSplitWords, percentWords } from "./merit-split.ts";
 
 // ---------- Who held the seat when (the fight log's Auto marks) ----------
 
@@ -276,7 +270,6 @@ type PayrollLike = { lines?: { id: string; turns?: number; autoTurns?: number; r
 /** What the card says about a finished bout: the result, the round, your HP left, what it paid and the Merit split. */
 export function finishedFacts(game: Pick<EngineGame, "winner" | "round" | "players">, seat: number, payroll?: PayrollLike): FinishedFacts {
   const me = game.players[seat];
-  const share = payroll?.lines?.find((line) => line.id === "auto-share");
   const merit = payroll && payroll.eligible !== false && typeof payroll.merit === "number" ? payroll.merit : null;
   return {
     won: game.winner === seat,
@@ -284,7 +277,7 @@ export function finishedFacts(game: Pick<EngineGame, "winner" | "round" | "playe
     hp: Math.max(0, me?.hp ?? 0),
     maxHp: me?.maxHp ?? 0,
     merit,
-    split: share ? meritSplitWords({ turns: share.turns ?? 0, autoTurns: share.autoTurns ?? 0, rate: share.rate }) : null,
+    split: payrollSplitWords(payroll?.lines),
   };
 }
 

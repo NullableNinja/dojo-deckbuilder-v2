@@ -1,15 +1,16 @@
 // Auto battle on the mat (docs/auto-battle-plan.md §1, §3.5–3.7, §3.10, §3.11): the AUTO button, the style sheet, the
-// "Auto is playing — Take over" bar with speed and Skip, the Take over choice, the fight log's Auto marks and the
-// "Your fighter finished the bout" card. One set of parts for the phone, tablet and desktop mats; each mat places them
+// "Auto is playing — Take over" bar with speed and Skip, the Take over choice, the Leave sheet (hand it to Auto and
+// go, keep it for later, abandon) and the fight log's Auto marks. The "Your fighter finished the bout" card lives in
+// app/auto-finished-card.tsx, so the app shell can show it without the mat. One set of parts for the phone, tablet and desktop mats; each mat places them
 // (app/phone-mat.tsx, app/quick-duel-table.tsx). `useAutoSeat` holds the mat's Auto state and paces Auto's play; the
 // session is reached only through app/auto-battle-controls.ts.
-import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type RefObject } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type RefObject } from "react";
 import { useModalDialog } from "./modal-dialog";
 import {
-  AUTO_SPEEDS, AUTO_STAND_MS, AUTO_WORDS, autoAllowed, autoButtonName, autoHasSeat, autoNextCard, autoStyleById, autoStyleOf, autoStyles, autoWait,
-  eventCounts, finishedFacts, finishedSummary, handToAuto, isAutoController, personToAct, readAutoSpeed, readAutoStyle, skipToResult, speedWords, stepPaced,
+  AUTO_SPEEDS, AUTO_STAND_MS, AUTO_WORDS, autoAllowed, autoButtonName, autoHasSeat, handOffNote, autoNextCard, autoStyleById, autoStyleOf, autoStyles, autoWait,
+  eventCounts, handToAuto, isAutoController, personToAct, readAutoSpeed, readAutoStyle, skipToResult, speedWords, stepPaced,
   switchNow, switchesFromControl, takeSeatBack, writeAutoSpeed, writeAutoStyle,
-  type AutoCapableSession, type AutoLogLine, type AutoSpeed, type AutoStyle, type FinishedFacts, type SeatSwitch,
+  type AutoCapableSession, type AutoLogLine, type AutoSpeed, type AutoStyle, type SeatSwitch,
 } from "./auto-battle-controls.ts";
 import { AWAY_GRACE_MS, AwayClock } from "./auto-runner";
 import "./auto-battle.css";
@@ -63,7 +64,14 @@ export type AutoSeatOptions = {
   replay?: () => (Parameters<typeof eventCounts>[1]) | null;
   /** The page is hidden with Auto on (mark the save unattended, §3.7), or shown again (`false`). */
   onUnattended?: (unattended: boolean) => void;
+  /** Leave the mat with the bout handed to Auto (the Leave sheet's first choice): the host finishes and files it. */
+  onHandOff?: () => void;
+  /** The match was finished while its player was away before this mat opened (a save left to Auto): show the card. */
+  finishedAway?: boolean;
 };
+
+/** Why the style sheet is open: to hand the seat to Auto and watch, or to hand it over and leave the mat. */
+export type SheetPurpose = "play" | "leave";
 
 export type AutoSeat = {
   allowed: boolean;
@@ -71,21 +79,22 @@ export type AutoSeat = {
   speed: AutoSpeed;
   /** The hand card Auto is about to play (it stands up out of the fan), or null. */
   pickId: string | null;
-  /** Hold the result (the K.O. comic and certificate) while the "finished" card waits on the mat. */
-  holdResult: boolean;
-  finished: FinishedFacts | null;
+  /** The bout was finished while its player was away: the "finished" card waits on the mat, holding the result. */
+  finished: boolean;
   switches: readonly SeatSwitch[];
   buttonRef: RefObject<HTMLButtonElement | null>;
   takeOverRef: RefObject<HTMLButtonElement | null>;
   /** The AUTO button's action: the style sheet while a person plays, the Take over choice while Auto plays. */
   press: () => void;
   start: (styleId: string) => void;
+  /** Hand the bout to Auto and leave the mat: straight away while Auto plays, else after picking a style. */
+  handOff: (() => void) | null;
   takeOverHere: () => void;
   restartBout: (() => void) | null;
   skip: () => void;
   setSpeed: (speed: AutoSpeed) => void;
   dismissFinished: () => void;
-  layer: { sheetOpen: boolean; takeOverOpen: boolean; initialStyle: string; announcement: { id: number; text: string }; closeSheet: () => void; closeTakeOver: () => void };
+  layer: { sheetOpen: boolean; sheetPurpose: SheetPurpose; takeOverOpen: boolean; initialStyle: string; announcement: { id: number; text: string }; closeSheet: () => void; closeTakeOver: () => void };
 };
 
 export function useAutoSeat(options: AutoSeatOptions): AutoSeat {
@@ -98,9 +107,10 @@ export function useAutoSeat(options: AutoSeatOptions): AutoSeat {
   const [speed, setSpeedState] = useState<AutoSpeed>(readAutoSpeed);
   const [pickId, setPickId] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [sheetPurpose, setSheetPurpose] = useState<SheetPurpose>("play");
   const [takeOverOpen, setTakeOverOpen] = useState(false);
   const [announcement, setAnnouncement] = useState({ id: 0, text: "" });
-  const [finished, setFinished] = useState<FinishedFacts | null>(null);
+  const [finished, setFinished] = useState(Boolean(options.finishedAway));
   const buttonRef = useRef<HTMLButtonElement>(null);
   const takeOverRef = useRef<HTMLButtonElement>(null);
   const say = (text: string) => setAnnouncement((current) => ({ id: current.id + 1, text }));
@@ -136,6 +146,7 @@ export function useAutoSeat(options: AutoSeatOptions): AutoSeat {
     writeAutoStyle(player, chosen.id);
     record({ kind: "auto", style: chosen.id });
     setSheetOpen(false);
+    if (sheetPurpose === "leave") { latest.current.onHandOff?.(); return; }
     say(autoHasSeat(chosen));
     buzz(still);
     latest.current.afterMove();
@@ -183,7 +194,7 @@ export function useAutoSeat(options: AutoSeatOptions): AutoSeat {
       if (session.over || !isAutoController(session.controllerOf?.(seat))) return;
       setPickId(null);
       skipToResult(session);
-      if (session.over) setFinished(finishedFacts(session.game, seat));
+      if (session.over) setFinished(true);
       latest.current.afterMove();
     };
     const onVisibility = () => {
@@ -204,12 +215,13 @@ export function useAutoSeat(options: AutoSeatOptions): AutoSeat {
   }, [on, session]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return {
-    allowed, style, speed, pickId, holdResult: Boolean(finished), finished, switches, buttonRef, takeOverRef,
-    press: () => (on ? setTakeOverOpen(true) : setSheetOpen(true)),
+    allowed, style, speed, pickId, finished, switches, buttonRef, takeOverRef,
+    press: () => { if (on) setTakeOverOpen(true); else { setSheetPurpose("play"); setSheetOpen(true); } },
     start, takeOverHere, restartBout, skip, setSpeed,
-    dismissFinished: () => setFinished(null),
+    handOff: options.onHandOff && (on || allowed) && !session.over ? () => { if (on) latest.current.onHandOff?.(); else { setSheetPurpose("leave"); setSheetOpen(true); } } : null,
+    dismissFinished: () => setFinished(false),
     layer: {
-      sheetOpen, takeOverOpen, initialStyle: style?.id ?? readAutoStyle(player).id, announcement,
+      sheetOpen, sheetPurpose, takeOverOpen, initialStyle: style?.id ?? readAutoStyle(player).id, announcement,
       closeSheet: () => { setSheetOpen(false); focusSoon(() => buttonRef.current?.focus()); },
       closeTakeOver: () => { setTakeOverOpen(false); focusSoon(() => (takeOverRef.current ?? buttonRef.current)?.focus()); },
     },
@@ -220,7 +232,7 @@ export function useAutoSeat(options: AutoSeatOptions): AutoSeat {
 export function AutoSeatLayer({ auto, variant }: { auto: AutoSeat; variant: AutoVariant }) {
   const { layer } = auto;
   return <>
-    <AutoStyleSheet open={layer.sheetOpen} initial={layer.initialStyle} variant={variant} onStart={auto.start} onClose={layer.closeSheet} />
+    <AutoStyleSheet open={layer.sheetOpen} purpose={layer.sheetPurpose} initial={layer.initialStyle} variant={variant} onStart={auto.start} onClose={layer.closeSheet} />
     <TakeOverDialog open={layer.takeOverOpen} variant={variant} style={auto.style} onHere={auto.takeOverHere} onRestart={auto.restartBout} onClose={layer.closeTakeOver} />
     <p className="sr-only" role="status" aria-live="polite" key={layer.announcement.id}>{layer.announcement.text}</p>
   </>;
@@ -260,7 +272,8 @@ function StyleGauges({ gauges }: { gauges: AutoStyle["gauges"] }) {
   </span>;
 }
 
-export function AutoStyleSheet({ open, initial, variant, onStart, onClose }: { open: boolean; initial: string; variant: AutoVariant; onStart: (styleId: string) => void; onClose: () => void }) {
+export function AutoStyleSheet({ open, purpose = "play", initial, variant, onStart, onClose }: { open: boolean; purpose?: SheetPurpose; initial: string; variant: AutoVariant; onStart: (styleId: string) => void; onClose: () => void }) {
+  const leaving = purpose === "leave";
   const ref = useRef<HTMLDialogElement>(null);
   const radios = useRef<(HTMLButtonElement | null)[]>([]);
   const titleId = useId();
@@ -287,9 +300,9 @@ export function AutoStyleSheet({ open, initial, variant, onStart, onClose }: { o
   return <dialog ref={ref} className={`auto-sheet auto-sheet--${variant}`} aria-labelledby={titleId} onClose={onBrowserClose} onCancel={(event) => { event.preventDefault(); onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <form className="auto-sheet-paper" onSubmit={(event) => { event.preventDefault(); onStart(picked); }}>
       <header className="auto-sheet-head">
-        <span className="eyebrow">{AUTO_WORDS.sheetEyebrow}</span>
+        <span className="eyebrow">{leaving ? AUTO_WORDS.leaveEyebrow : AUTO_WORDS.sheetEyebrow}</span>
         <h2 id={titleId}>{AUTO_WORDS.sheetTitle}</h2>
-        <p>Auto plays your seat from exactly where you are. Take over at any time.</p>
+        <p>{leaving ? AUTO_WORDS.leaveNote : "Auto plays your seat from exactly where you are. Take over at any time."}</p>
       </header>
       <div className="auto-styles" role="radiogroup" aria-labelledby={titleId} onKeyDown={onKey}>
         {styles.map((style, index) => <button type="button" role="radio" key={style.id} ref={(node) => { radios.current[index] = node; }} className="auto-style" aria-checked={picked === style.id} tabIndex={picked === style.id ? 0 : -1} onClick={() => setPicked(style.id)} onDoubleClick={() => onStart(style.id)}>
@@ -299,8 +312,8 @@ export function AutoStyleSheet({ open, initial, variant, onStart, onClose }: { o
         </button>)}
       </div>
       <footer className="auto-sheet-foot">
-        <button type="submit" className="auto-start">{AUTO_WORDS.start}</button>
-        <button type="button" className="auto-cancel" onClick={onClose}>Keep playing</button>
+        <button type="submit" className="auto-start">{leaving ? AUTO_WORDS.handOff : AUTO_WORDS.start}</button>
+        <button type="button" className="auto-cancel" onClick={onClose}>{leaving ? "Back" : "Keep playing"}</button>
       </footer>
     </form>
   </dialog>;
@@ -350,6 +363,35 @@ export function TakeOverDialog({ open, variant, style, onHere, onRestart, onClos
   </dialog>;
 }
 
+// ---------- Leave the mat: hand it to Auto and go, keep it for later, or abandon ----------
+
+/**
+ * "Leave the mat" with a match still running (docs/auto-battle-plan.md §1, §5): hand it to Auto and go (Auto finishes
+ * and files it, the card waits wherever you go), keep it for later (the save waits on Play), or abandon it (today's
+ * behaviour). Hand it to Auto is offered only where Auto is allowed.
+ */
+export function LeaveMatSheet({ open, variant, auto, onKeep, onAbandon, onClose }: { open: boolean; variant: AutoVariant; auto: AutoSeat; onKeep: () => void; onAbandon: () => void; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const onBrowserClose = useBrowserClose(open, onClose);
+  useModalDialog(ref, open);
+  const handOff = auto.handOff;
+  return <dialog ref={ref} className={`auto-sheet auto-sheet--${variant} auto-leave-sheet`} aria-labelledby={titleId} onClose={onBrowserClose} onCancel={(event) => { event.preventDefault(); onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <div className="auto-sheet-paper">
+      <header className="auto-sheet-head">
+        <span className="eyebrow">The match is still on</span>
+        <h2 id={titleId}>{AUTO_WORDS.leaveTitle}</h2>
+      </header>
+      <div className="auto-choices">
+        {handOff && <button type="button" className="auto-choice is-primary" autoFocus onClick={() => { onClose(); handOff(); }}><b>{AUTO_WORDS.leaveHandOff}</b><span>{handOffNote(auto.style)}</span></button>}
+        <button type="button" className="auto-choice" autoFocus={!handOff} onClick={onKeep}><b>{AUTO_WORDS.leaveKeep}</b><span>{AUTO_WORDS.leaveKeepNote}</span></button>
+        <button type="button" className="auto-choice is-quiet" onClick={onAbandon}><b>{AUTO_WORDS.leaveAbandon}</b><span>{AUTO_WORDS.leaveAbandonNote}</span></button>
+      </div>
+      <footer className="auto-sheet-foot auto-sheet-foot--single"><button type="button" className="auto-cancel" onClick={onClose}>{AUTO_WORDS.leaveStay}</button></footer>
+    </div>
+  </dialog>;
+}
+
 // ---------- The fight log with Auto's plays marked ----------
 
 export function AutoLogLines({ lines }: { lines: readonly AutoLogLine[] }) {
@@ -359,41 +401,6 @@ export function AutoLogLines({ lines }: { lines: readonly AutoLogLine[] }) {
   </li>)}</>;
 }
 
-// ---------- "Your fighter finished the bout." ----------
+// ---------- "Your fighter finished the bout." and the Merit split line: app/auto-finished-card.tsx ----------
 
-/**
- * The card that waits when Auto finished the bout while you were away: on the mat over the arena, or under the header
- * of whatever page you are on (`placement: "page"`). See the result opens the K.O. moment and the certificate; Watch it
- * back opens the bout reel.
- */
-export function AutoFinishedCard({ facts, placement, onSee, onWatch, onDismiss, children }: { facts: FinishedFacts; placement: "mat" | "page"; onSee: () => void; onWatch?: () => void; onDismiss?: () => void; children?: ReactNode }) {
-  const titleId = useId();
-  const seeRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => { if (placement === "mat") seeRef.current?.focus(); }, [placement]);
-  return <section className={`auto-finished auto-finished--${placement}`} role="region" aria-labelledby={titleId}>
-    <span className="auto-finished-tape" aria-hidden="true">Auto</span>
-    <span className="eyebrow">While you were away</span>
-    <h2 id={titleId}>{AUTO_WORDS.finishedTitle}</h2>
-    <p className="sr-only" role="status">{AUTO_WORDS.finishedTitle} {finishedSummary(facts)}</p>
-    <div className="auto-finished-body" aria-hidden="true">
-      <b className={`auto-finished-stamp is-${facts.won ? "won" : "lost"}`}>{facts.won ? "Won" : "Lost"}</b>
-      <dl>
-        <div><dt>Round</dt><dd>{facts.round}</dd></div>
-        <div><dt>HP left</dt><dd>{facts.hp}<small>/{facts.maxHp}</small></dd></div>
-        {facts.merit !== null && <div><dt>Paid</dt><dd>{facts.merit}<small> Merit</small></dd></div>}
-      </dl>
-    </div>
-    {facts.split && <p className="auto-finished-split">{facts.split}</p>}
-    {children}
-    <div className="auto-finished-actions">
-      <button ref={seeRef} type="button" className="auto-start" onClick={onSee}>{AUTO_WORDS.seeResult}</button>
-      {onWatch && <button type="button" className="auto-cancel" onClick={onWatch}>{AUTO_WORDS.watchBack}</button>}
-    </div>
-    {onDismiss && <button type="button" className="auto-finished-close" onClick={onDismiss} aria-label="Dismiss: your fighter finished the bout">×</button>}
-  </section>;
-}
-
-/** The Merit split as its own line on a receipt or certificate ("Auto played 6 of 8 turns: 81% of Merit"). */
-export function MeritSplitLine({ words }: { words: string | null }) {
-  return words ? <p className="auto-merit-split"><b aria-hidden="true">Auto</b>{words}</p> : null;
-}
+export { AutoFinishedCard, MeritSplitLine } from "./auto-finished-card";

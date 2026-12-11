@@ -382,13 +382,14 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
   .phone-mat .pm-top.has-auto { grid-template-columns: auto minmax(0, 1fr) auto 44px; grid-template-areas: "menu turn auto log"; }
 }
 /* The hand Auto holds stays on screen to read, dimmed and at rest; nothing in it is lit as playable. */
-.phone-mat.is-auto .pm-slot { filter: var(--pf-auto-hand-filter); }
+.phone-mat.is-auto .pm-slot { filter: var(--pf-auto-hand-filter); opacity: var(--pf-auto-hand-opacity); }
 .phone-mat.is-auto .pm-slot .pm-card { box-shadow: 0 1px 0 var(--pf-line-strong); }
-/* The card Auto picked stands up out of the fan for a moment before it is played (the Design Lab's upright card). */
-.phone-mat.is-auto .pm-slot.is-auto-pick { filter: none; transform: translateX(calc(-50% + var(--x))) translateY(-38px) rotate(0deg) scale(1.14); }
+/* The card Auto picked stands up out of the fan for a moment before it is played (the Design Lab's upright card). It
+   rises only within the hand's own band, so it never covers your strip (HP and Focus) above the fan. */
+.phone-mat.is-auto .pm-slot.is-auto-pick { filter: none; opacity: 1; transform: translateX(calc(-50% + var(--x))) translateY(-12px) rotate(0deg) scale(1.06); }
 .phone-mat.is-auto .pm-slot.is-auto-pick .pm-card { border-color: var(--pf-auto-pick); box-shadow: 0 0 0 3px var(--pf-auto-pick), 3px 5px 0 var(--pf-brass-text); }
 .phone-mat.is-auto .pm-slot.is-auto-pick::after {
-  content: "Auto"; position: absolute; left: 50%; bottom: calc(100% + 4px); translate: -50% 0; padding: 2px 7px;
+  content: "Auto"; position: absolute; left: 50%; top: -4px; translate: -50% 0; z-index: 1; padding: 2px 7px;
   color: var(--pf-auto-tape-ink); background: var(--pf-auto-tape); border-radius: 2px; font: 800 10px/1.2 var(--pf-mono); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
 }
 /* Reduced motion: the picked card is highlighted where it lies instead of lifted. */

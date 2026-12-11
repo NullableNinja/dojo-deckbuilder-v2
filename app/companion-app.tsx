@@ -48,6 +48,7 @@ import { SEARCH_GROUP_LABELS, groupSearchResults, normalizeSearchQuery, searchDo
 import { hubItems, MOBILE_BOTTOM_NAVIGATION, NAVIGATION_HUBS, mobileNavigationCurrent, navigationItemIsActive, type MobileNavigationIcon } from "./site-navigation";
 import { AVATAR_OPTIONS, applyThemeToDocument, readInitialTheme, readUserPreferences, THEME_STORAGE_KEY, updateUserPreferences, type AccentKey, type AvatarKey, type PresentationPreferences } from "./user-preferences";
 import { useMediaQuery } from "./use-media-query";
+import { AutoFinishedLane } from "./auto-finished-card";
 
 // The game client is the largest chunk; load it only when someone opens the mat.
 const PlaytestView = lazyWithRetry(() => import("./playtest"));
@@ -972,6 +973,8 @@ export default function CompanionApp() {
         <button type="button" className={`index-button${menuOpen ? " is-open" : ""}`} onClick={toggleMenu} aria-controls="mobile-menu" aria-expanded={menuOpen} aria-haspopup="dialog"><span className="index-button-drawer" aria-hidden="true"><i /><i /><i /></span><b>{menuOpen ? "Close" : "Index"}</b></button>
       </div>
     </div><div className="reading-progress" role="progressbar" aria-label={`${VIEW_LABELS[view]} reading progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(scrollProgress * 100)}><span style={{ width: `${scrollProgress * 100}%` }} /><b>{VIEW_LABELS[view]}</b></div>{(route.page === "playtest") && <button type="button" className="gameplay-menu-tab" onClick={toggleMenu} aria-controls="mobile-menu" aria-expanded={menuOpen} aria-haspopup="dialog"><span aria-hidden="true">☰</span> Menu <span aria-hidden="true">▾</span></button>}</header>
+    {/* A bout Auto finished while you were away waits here, on whatever page you are on (docs/auto-battle-plan.md §3.7). */}
+    <AutoFinishedLane finishHere={route.page !== "playtest"} />
     {menuOpen && <><button className="menu-scrim" onClick={() => closeMenu()} aria-label="Close the Dojo Index" tabIndex={-1} /><aside className="dojo-index" id="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="dojo-index-title">
       <div className="dojo-index-inner shell">
         <div className="dojo-index-heading"><div><span className="eyebrow">Dojo Index · drawer 01</span><h2 id="dojo-index-title">Where to, Agent?</h2></div><button className="mobile-menu-close" onClick={() => closeMenu()} aria-label="Close the Dojo Index">×</button></div>

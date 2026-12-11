@@ -8,18 +8,27 @@ import { dailyResultOf } from "./daily-bout.ts";
 import { fileDailyResult } from "./daily-store.ts";
 import type { EngineSession } from "./engine-session.ts";
 import { finishedBoutOf, noteFinishedBout } from "./finished-bouts.ts";
+import { KIND_FILERS, type FinishedEvent } from "./match-kind-filers.ts";
 import { recordPersonnel } from "./personnel.ts";
 
-/** What filing a match did: its payroll (null without a career) and, for the Daily Bout, whether it was official. */
-export type FiledMatch = { resultId: string; payroll: Payroll | null; daily?: { official: boolean; assisted: boolean } };
+/** What the Forge Five did in the match (app/forge-ledger-record.ts), kept for the receipt. */
+export type FiledForge = { lines: unknown[]; awarded: unknown[] };
+
+/**
+ * What filing a match did: its payroll (null without a career or for a match that does not pay), the Forge Five's
+ * record, for the Daily Bout whether it was official, and the special match's own filing (app/match-kind-filers.ts).
+ */
+export type FiledMatch = { resultId: string; payroll: Payroll | null; forge?: FiledForge; daily?: { official: boolean; assisted: boolean }; event?: unknown };
 
 /** The stores a filing writes to. The browser's are the defaults; Node tests hand in their own. */
 export type FilingDeps = {
   storage: Storage | null;
   recordResult: (session: EngineSession) => Payroll | null;
-  recordForge: (session: EngineSession) => void;
+  recordForge: (session: EngineSession) => FiledForge | void;
   recordPersonnel: (session: EngineSession, resultId: string) => void;
   fileDaily: (result: NonNullable<ReturnType<typeof dailyResultOf>>) => boolean;
+  /** A special match's own filing by kind; left out, none (Node tests that do not exercise it). */
+  fileEvent?: (kind: string, event: FinishedEvent) => unknown;
 };
 
 const LEDGER_KEY = "dojo-deckbuilder-v2:filed-matches-v1";
@@ -53,25 +62,48 @@ function ownSeat(session: EngineSession) {
   return { seat, assisted: session.turnSplit(seat).autoTurns > 0 };
 }
 
+/** What a kind's own filer reads of the finished match. */
+function finishedEvent(session: EngineSession, seat: number): FinishedEvent {
+  const { game, setup } = session;
+  return {
+    id: setup.event?.id ?? "",
+    won: game.winner === seat,
+    hpAfter: game.players[seat]?.hp ?? 0,
+    opponentId: setup.fighters[1] ?? "",
+    fighterId: setup.fighters[0] ?? "",
+    // A Case File's task force clears all three stages on a win; otherwise the stage it reached.
+    stagesCleared: game.winner === seat ? 3 : Math.max(0, Number((game as unknown as { stageIndex?: number }).stageIndex ?? 0)),
+  };
+}
+
 /**
  * File a finished match once: the career receipt (with its Auto split) and the Forge ledger, the noted bout that a
- * mode's home files on its next visit (Story Mode, decision 232), Personnel, and the Daily Bout score (marked assisted
- * when Auto played any turn). Returns what was filed, the earlier filing if this result was already filed, or null
- * while the match is still running or when it belongs to more than one person (a match between friends files nothing).
+ * mode's home files on its next visit (Story Mode, decision 232), Personnel, the Daily Bout score (marked assisted
+ * when Auto played any turn) and the special match's own filing (the Corporate Ladder run, a Case File, a Job Board
+ * contract). `pays: false` (a puzzle mat with no result screen) files the bout and Personnel but no payroll. Returns
+ * what was filed, the earlier filing if this result was already filed, or null while the match is still running or
+ * when it belongs to more than one person (a match between friends files nothing).
  */
-export function fileFinishedMatch(session: EngineSession, deps: FilingDeps = browserDeps()): FiledMatch | null {
+export function fileFinishedMatch(session: EngineSession, deps: FilingDeps = browserDeps(), { pays = true }: { pays?: boolean } = {}): FiledMatch | null {
   if (!session.over || session.setup.humanSeats.length !== 1) return null;
   const resultId = resultIdOf(session);
   const known = filedMatch(resultId, deps.storage);
   if (known) return known;
   const { seat, assisted } = ownSeat(session);
-  const payroll = deps.recordResult(session);
-  deps.recordForge(session);
+  const payroll = pays ? deps.recordResult(session) : null;
+  const forge = pays ? deps.recordForge(session) : undefined;
   const bout = finishedBoutOf(session.setup.event, session.game, seat);
   if (bout) noteFinishedBout(bout, deps.storage);
   if (!session.setup.position) deps.recordPersonnel(session, resultId);
   const daily = dailyResultOf(session.game, session.setup, seat, { assisted });
-  const filed: FiledMatch = { resultId, payroll, ...(daily ? { daily: { official: deps.fileDaily(daily), assisted } } : {}) };
+  const kind = session.setup.event?.kind;
+  const event = kind && session.setup.event?.id && deps.fileEvent ? deps.fileEvent(kind, finishedEvent(session, seat)) : undefined;
+  const filed: FiledMatch = {
+    resultId, payroll,
+    ...(forge && forge.lines.length ? { forge } : {}),
+    ...(daily ? { daily: { official: deps.fileDaily(daily), assisted } } : {}),
+    ...(event !== undefined ? { event } : {}),
+  };
   remember(deps.storage, filed);
   return filed;
 }
@@ -80,13 +112,19 @@ function browserStorage(): Storage | null {
   try { return typeof window === "undefined" ? null : window.localStorage; } catch { return null; }
 }
 
-/** The browser's stores. The Forge ledger is loaded on first use (it is idempotent by match id, like the payroll). */
-function browserDeps(): FilingDeps {
+/**
+ * The browser's stores. The Forge ledger is loaded on first use (it is idempotent by match id, like the payroll), so the
+ * app shell can finish a bout without loading the Forge; the mat, which has it loaded, hands in its own `recordForge`
+ * so the receipt can show the stamps a forged card earned.
+ */
+export function browserDeps(overrides: Partial<FilingDeps> = {}): FilingDeps {
   return {
     storage: browserStorage(),
     recordResult: (session) => recordSessionResult(session),
     recordForge: (session) => { void import("./forge-ledger-record").then(({ recordForgeMatch }) => recordForgeMatch(session)); },
     recordPersonnel: (session, resultId) => recordPersonnel({ id: resultId, saved: session.save(), events: session.game.events, winner: session.game.winner, rounds: session.game.round, seat: session.setup.humanSeats[0] ?? 0, at: new Date().toISOString() }),
     fileDaily: fileDailyResult,
+    fileEvent: (kind, event) => KIND_FILERS[kind]?.(event),
+    ...overrides,
   };
 }

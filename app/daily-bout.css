@@ -148,4 +148,18 @@
   @media (prefers-reduced-motion: reduce) {
     .daily-calendar .is-won, .daily-calendar .is-lost, .daily-vs, .daily-standee figcaption { transform: none; }
   }
+
+  /* Assisted (docs/auto-battle-plan.md §3.8): a score Auto played part of. An ink stamp on paper, never green and never
+     the ember of a win: it marks the filing, it does not grade it. */
+  .daily-assisted {
+    display: inline-block; margin-left: 6px; padding: 2px 7px; vertical-align: .15em;
+    color: var(--pf-ink-soft); border: 1.5px solid currentColor; border-radius: 2px; transform: rotate(-3deg);
+    font: 800 11px/1.2 var(--pf-label); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+  }
+  .daily-calendar li { position: relative; }
+  .daily-assisted-mark {
+    position: absolute; top: -6px; right: -4px; display: grid; place-items: center; width: 16px; height: 16px;
+    color: var(--pf-surface-raised); background: var(--pf-ink-soft); border-radius: 50%; font: 800 9px/1 var(--pf-mono); font-style: normal;
+  }
+  @media (prefers-reduced-motion: reduce) { .daily-assisted { transform: none; } }
 }

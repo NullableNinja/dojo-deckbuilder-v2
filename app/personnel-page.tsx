@@ -15,7 +15,7 @@ import { favouriteCards, sealsFor, sealTitle, usePersonnel, type FighterRecord, 
 import { voiceLine } from "./fighter-voices.ts";
 import { fighterPowers } from "./fighter-abilities";
 import { clashCardByCatalogId } from "./clash-engine.ts";
-import { queueLaunch } from "./launch-queue.ts";
+import { OFFERS_AUTO, queueLaunch } from "./launch-queue.ts";
 import { matchTable } from "./match-edition";
 import { navigate, replaceRoute } from "./routing";
 import { campaignDone, caseAccess, recordOpen, unlockHint, useLivingSave, type CaseFile, type Dossier, type Facts, type LivingSave } from "./living-dojo";
@@ -34,7 +34,7 @@ function fightAs(fighter: Fighter) {
   const others = FIGHTERS.filter((card) => card.catalogId !== fighter.catalogId);
   const opponent = others[Math.floor(Math.random() * others.length)];
   // No card pool named, so the table uses your collection and pays like any match.
-  queueLaunch({ mode: "quick-duel", fighterId: fighter.catalogId, opponentId: opponent.catalogId, seed: Math.floor(Math.random() * 2 ** 31) || 1, table: matchTable("personnel", { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[] }), difficulty: "certified", event: { kind: "personnel", id: fighter.catalogId } });
+  queueLaunch({ mode: "quick-duel", fighterId: fighter.catalogId, opponentId: opponent.catalogId, seed: Math.floor(Math.random() * 2 ** 31) || 1, table: matchTable("personnel", { tempo: true, locations: true, balancedMarket: true, houseRules: [] as string[] }), difficulty: "certified", event: { kind: "personnel", id: fighter.catalogId }, auto: OFFERS_AUTO });
   navigate({ page: "playtest" });
 }
 
