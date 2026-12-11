@@ -1,7 +1,9 @@
 // Learning and using Learned Combos in the Second Printing (owner decision 226; docs/combo-redesign-options.md A + B),
 // played through the real engine with seeded games: Momentum from the player's own Hits and Blocks, the free draft at
-// each Belt promotion (1 of 3, at most 2 known, replace one when full), Breakthrough when a player performs the pattern
-// of a Combo nobody knows, and computer opponents that draft and use Combos deterministically.
+// each Belt promotion (1 of 3 on one sheet, at most 2 known, pick the one to replace on the same sheet when full), a
+// quiet Breakthrough offer when a player performs the pattern of a Combo nobody knows (at most once a match, never a
+// Combo already offered), the first rules kept for older tables ("v1"), and computer opponents that draft and use
+// Combos deterministically.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -15,6 +17,8 @@ const rules = read("learned-combos.json");
 const pack = { cards: read("cards.json").cards, programs: read("effects.json").programs, statuses: read("statuses.json"), learnedCombos: rules };
 const base = await loadGameData();
 const data = createSecondPrintingData(base, pack);
+/** The same pack with every performed pattern rolling a Breakthrough (the real chance is data, measured in seeded games). */
+const sure = createSecondPrintingData(base, { ...pack, learnedCombos: { ...rules, breakthrough: { ...rules.breakthrough, chance: 1 } } });
 const fighters = base.cards.filter((card) => card.cardType === "Character");
 
 const LOW_HANGING_FRUIT = "DDB-CMB-CORE-025";
@@ -22,8 +26,8 @@ const PERMIT_AND_ROUNDHOUSE = "DDB-CMB-CORE-038";
 const JAB = "DDB-STA-CORE-003", BODY_KICK = "DDB-STA-CORE-002";
 const runningCombos = data.cards.filter((card) => card.subtype === "Learned Combo").map((card) => card.catalogId);
 
-function newGame(seed = 7, table = {}) {
-  const game = new SecondPrintingGame(data, { seed, characters: [fighters[0], fighters[1]], table: { locations: false, ...table } });
+function newGame(seed = 7, table = {}, gameData = data) {
+  const game = new SecondPrintingGame(gameData, { seed, characters: [fighters[0], fighters[1]], table: { locations: false, ...table } });
   for (const player of game.players) player.deck.push(...player.hand.splice(0));
   return game;
 }
@@ -51,7 +55,17 @@ test("Combo learning rules are data, checked when loaded", () => {
   const checked = comboLearningRules(rules);
   assert.deepEqual(checked.momentum, { cap: 100, perHit: 25, perBlock: 25 });
   assert.equal(checked.known.max, 2);
-  assert.equal(checked.draft.offers, 3);
+  assert.deepEqual(checked.draft, { offers: 3, forget: "same-sheet" });
+  assert.equal(checked.breakthrough.offer, "quiet", "a Breakthrough is a quiet offer, not a prompt");
+  assert.equal(checked.breakthrough.perMatch, 1, "at most one Breakthrough a match");
+  assert.equal(checked.breakthrough.offersPerTurn, null);
+  assert.ok(checked.breakthrough.chance > 0 && checked.breakthrough.chance < 1);
+  assert.equal(checked.repeatOffers, false, "a Combo offered to a player is not offered to them again");
+  const first = comboLearningRules(rules, "v1");
+  assert.deepEqual([first.draft.forget, first.breakthrough.offer, first.breakthrough.offersPerTurn, first.breakthrough.perMatch, first.breakthrough.chance, first.repeatOffers], ["second-prompt", "prompt", 1, null, 1, true], "older tables keep the first rules");
+  assert.throws(() => comboLearningRules(rules, "v0"), /no earlier table rules named v0/);
+  assert.throws(() => comboLearningRules({ ...rules, breakthrough: { ...rules.breakthrough, chance: 0 } }), /breakthrough.chance/);
+  assert.throws(() => comboLearningRules({ ...rules, draft: { offers: 3, forget: "later" } }), /draft.forget/);
   assert.equal(comboLearningRules(null), null);
   assert.throws(() => comboLearningRules({ ...rules, momentum: { cap: 0, perHit: 1, perBlock: 1 } }), /momentum.cap/);
   // A Hit fills its attacker's meter, a Block its defender's, and a Combo's own Attack neither.
@@ -122,41 +136,132 @@ test("Belt promotion: a free draft of 3 Combos nobody knows; learning one when y
   // A second Combo fills the two slots; the next draft offers to keep them or replace one.
   game.slotLearnedCombo(me.id, data.byId.get(PERMIT_AND_ROUNDHOUSE));
   assert.equal(game.knownCombos(me).length, 2);
-  game.offerComboDraft(me, game.comboSupply().slice(0, 3), "promotion");
+  game.offerComboDraft(me, game.comboSupplyFor(me).slice(0, 3), "promotion");
   const full = game.pendingChoice;
+  assert.equal(full.forget, true, "what to forget is picked on the same sheet");
   assert.deepEqual(full.options.at(-1), { id: "keep", label: "Keep my Combos" });
-  const pick = full.options[0];
+  assert.equal(full.options.length, 3 * 2 + 1, "each offer paired with each known Combo, and keep");
+  const pick = full.options.find((option) => option.label.endsWith("forget Permit and Roundhouse"));
   const learned = game.comboCard(pick.cardId);
   assert.ok(game.resolveChoice({ optionId: pick.id }));
-  assert.equal(game.pendingChoice.kind, "combo-forget");
-  const forget = game.pendingChoice.options.find((option) => option.label === "Forget Permit and Roundhouse");
-  assert.ok(game.resolveChoice({ optionId: forget.id }));
+  assert.equal(game.pendingChoice, null, "one sheet: no second prompt");
   assert.deepEqual(game.knownCombos(me).map((card) => card.catalogId), [offered[1], learned.catalogId]);
   assert.ok(game.comboSupply().some((card) => card.catalogId === PERMIT_AND_ROUNDHOUSE), "a forgotten Combo returns to the supply");
+  assert.ok(!game.comboSupplyFor(me).some((card) => offered.includes(card.catalogId)), "but nothing already offered to this player is offered to them again");
   assert.equal(game.getState().players[me.id].knownCombos.length, 2);
 });
 
-test("Breakthrough: performing the pattern of a Combo nobody knows offers it once the action is over", () => {
-  const game = newGame(5);
-  const me = toPhase(game, "Yell");
-  const lows = data.cards.filter((card) => card.edition === "second-printing" && card.subtype === "Attack" && card.zone === "Low" && !game.program(card)?.some((op) => op.action === "choice"));
-  const [first, second] = handOf(game, me.id, [lows[0].catalogId, lows[0].catalogId]);
+const LOW_ATTACK_IDS = (game) => data.cards.filter((card) => card.edition === "second-printing" && card.subtype === "Attack" && card.zone === "Low" && !game.program(card)?.some((op) => op.action === "choice"));
+/** Two Low Attacks in one Yell: Low-Hanging Fruit's pattern. */
+function performLowLow(game, me) {
+  const [low] = LOW_ATTACK_IDS(game);
+  const [first, second] = handOf(game, me.id, [low.catalogId, low.catalogId]);
   me.focus = 20;
   attackWith(game, first);
-  assert.equal(game.pendingChoice, null, "one Low Attack is not the pattern");
   attackWith(game, second);
+  return low;
+}
+
+test("Breakthrough: performing the pattern of a Combo nobody knows leaves a quiet offer the player opens when they like", () => {
+  const game = newGame(5, {}, sure);
+  const me = toPhase(game, "Yell");
+  performLowLow(game, me);
+  assert.equal(game.pendingChoice, null, "no prompt: the game goes on");
+  const answers = game.getLegalActions(me.id).filter((action) => action.type === "answer-combo-offer");
+  assert.equal(answers.length, 2, "learn it, or decline it");
+  const offer = game.comboCard(answers[0].cardId);
+  assert.equal(offer.catalogId, LOW_HANGING_FRUIT, "Low Attack → Low Attack is Low-Hanging Fruit's pattern");
+  assert.ok(game.events.some((event) => event.type === "combo-breakthrough" && event.standing && event.offers[0] === LOW_HANGING_FRUIT));
+  assert.ok(game.getLegalActions(me.id).some((action) => action.type === "pass"), "the player may carry on without answering");
+  assert.ok(game.applyAction(answers.find((action) => !action.decline)));
+  assert.deepEqual(game.knownCombos(me).map((card) => card.catalogId), [LOW_HANGING_FRUIT]);
+  assert.equal(game.getLegalActions(me.id).some((action) => action.type === "answer-combo-offer"), false);
+});
+
+test("Breakthrough: at most once a match per player, never for a Combo already offered, never in a promotion turn", () => {
+  const game = newGame(5, {}, sure);
+  const me = toPhase(game, "Yell");
+  performLowLow(game, me);
+  const decline = game.getLegalActions(me.id).find((action) => action.type === "answer-combo-offer" && action.decline);
+  assert.ok(game.applyAction(decline));
+  assert.ok(game.events.some((event) => event.type === "combo-declined" && event.combos[0] === LOW_HANGING_FRUIT));
+  assert.ok(!game.comboSupplyFor(me).some((card) => card.catalogId === LOW_HANGING_FRUIT), "a declined Combo is never offered to them again");
+  performLowLow(game, me);
+  assert.equal(game.getLegalActions(me.id).some((action) => action.type === "answer-combo-offer"), false, "one Breakthrough a match (perMatch 1)");
+  assert.equal(game.events.filter((event) => event.type === "combo-breakthrough").length, 1);
+  // The other rules, each on a fresh table: a promotion turn, and a draft open for the player.
+  const promoted = newGame(5, {}, sure);
+  const fighter = toPhase(promoted, "Yell");
+  promoted.sp().promoted = { [fighter.id]: promoted.turnKey() };
+  performLowLow(promoted, fighter);
+  assert.equal(promoted.standingOffer(fighter), null, "no Breakthrough in the turn of a Belt promotion");
+  const drafting = newGame(5, {}, sure);
+  const drafter = toPhase(drafting, "Yell");
+  drafting.offerComboDraft(drafter, drafting.comboSupplyFor(drafter).slice(0, 3), "promotion");
+  assert.equal(drafting.breakthroughOpen(drafter), false, "never while a draft is open");
+});
+
+test("An unanswered Breakthrough offer lapses after its turns and is never offered again; a promotion folds it into its one sheet", () => {
+  const game = newGame(5, {}, sure);
+  const me = toPhase(game, "Yell");
+  performLowLow(game, me);
+  assert.ok(game.standingOffer(me));
+  for (let turns = 0; game.standingOffer(me) && turns < 6; turns += 1) { toPhase(game, "Hide"); toPhase(game, "Initiate"); }
+  assert.equal(game.standingOffer(me), null);
+  assert.ok(game.events.some((event) => event.type === "combo-offer-lapsed" && event.combo === LOW_HANGING_FRUIT), "ignored: it lapses");
+  assert.ok(!game.comboSupplyFor(me).some((card) => card.catalogId === LOW_HANGING_FRUIT));
+  // A promotion while an offer stands: one draft sheet that includes the Breakthrough, and no chip left beside it.
+  const folding = newGame(5, {}, sure);
+  const fighter = toPhase(folding, "Yell");
+  performLowLow(folding, fighter);
+  toPhase(folding, "Ascend");
+  fighter.xp = 99; fighter.completedTasks.push(fighter.beltIndex + 1);
+  assert.ok(folding.applyAction({ type: "promote", playerId: fighter.id }));
+  const sheet = folding.pendingChoice;
+  assert.equal(sheet.kind, "combo-draft");
+  assert.equal(sheet.options.length, 4, "the standing Breakthrough and three drafted Combos");
+  assert.equal(folding.comboCard(sheet.options[0].cardId).catalogId, LOW_HANGING_FRUIT);
+  assert.equal(folding.standingOffer(fighter), null);
+  assert.deepEqual(folding.events.findLast((event) => event.type === "combo-draft").carried, [LOW_HANGING_FRUIT], "the event names the offer carried onto the sheet");
+  assert.equal(new Set(sheet.options.map((option) => folding.comboCard(option.cardId).catalogId)).size, 4, "no Combo twice on one sheet");
+});
+
+test("A table set up under the first rules (v1) keeps them: a Breakthrough prompt at once, at most one a turn", () => {
+  const game = newGame(5, { learnedCombos: "v1" });
+  const me = toPhase(game, "Yell");
+  performLowLow(game, me);
   const offer = game.pendingChoice;
   assert.equal(offer?.kind, "combo-draft");
   assert.equal(offer.source, "breakthrough");
-  assert.equal(game.comboCard(offer.options[0].cardId).catalogId, LOW_HANGING_FRUIT, "Low Attack → Low Attack is Low-Hanging Fruit's pattern");
+  assert.equal(game.comboCard(offer.options[0].cardId).catalogId, LOW_HANGING_FRUIT);
   assert.equal(offer.options.at(-1).label, "Not now", "a Breakthrough may be declined");
-  assert.ok(game.events.some((event) => event.type === "combo-breakthrough" && event.offers[0] === LOW_HANGING_FRUIT));
   assert.ok(game.resolveChoice({ optionId: offer.options[0].id }));
   assert.deepEqual(game.knownCombos(me).map((card) => card.catalogId), [LOW_HANGING_FRUIT]);
-  // At most one Breakthrough a turn, and a Combo is offered to a player once a game.
-  const [third] = handOf(game, me.id, [lows[0].catalogId]);
+  const [third] = handOf(game, me.id, [LOW_ATTACK_IDS(game)[0].catalogId]);
   attackWith(game, third);
   assert.notEqual(game.pendingChoice?.kind, "combo-draft");
+  assert.equal(game.setup.table.learnedCombos, "v1", "recorded, so the save rebuilds the same game");
+});
+
+test("Seeded matches: about one Breakthrough every two or three matches per player, one draft sheet per promotion, no Combo offered twice", () => {
+  let breakthroughs = 0, promotions = 0, drafts = 0, repeats = 0, matches = 0;
+  for (let seed = 1; seed <= 16; seed += 1) {
+    const game = new SecondPrintingGame(data, { seed, characters: [fighters[seed % fighters.length], fighters[(seed * 7 + 3) % fighters.length]] });
+    game.run({ policy: difficultyPolicy("certified"), maxSteps: 20000 });
+    matches += 1;
+    const offered = new Set();
+    for (const event of game.events) {
+      if (event.type === "combo-breakthrough") breakthroughs += 1;
+      if (event.type === "promotion") promotions += 1;
+      if (event.type === "combo-draft") drafts += 1;
+      if (event.type === "combo-draft" || event.type === "combo-breakthrough") for (const id of event.offers.filter((offer) => !(event.carried ?? []).includes(offer))) { if (offered.has(`${event.player}:${id}`)) repeats += 1; offered.add(`${event.player}:${id}`); }
+    }
+    for (const player of game.players) assert.ok(game.events.filter((event) => event.type === "combo-breakthrough" && event.player === player.id).length <= 1, `seed ${seed}: at most one Breakthrough a player`);
+  }
+  assert.equal(drafts, promotions, "one draft per promotion");
+  assert.equal(repeats, 0, "no Combo offered to a player twice in a match");
+  const perPlayerMatch = breakthroughs / (matches * 2);
+  assert.ok(perPlayerMatch > 0.1 && perPlayerMatch < 0.7, `about one Breakthrough every two or three matches per player (measured ${perPlayerMatch.toFixed(2)})`);
 });
 
 test("A table that keeps Combo learning off drafts nothing and fills no meter", () => {
@@ -203,6 +308,27 @@ test("The mat reads Combo learning from the engine: Momentum meter, known Combos
   game.offerComboDraft(me, game.comboSupply().slice(0, 3), "promotion");
   assert.equal(choiceTitle(game.pendingChoice), "Promotion: learn a Combo");
   assert.equal(findInstance(game, game.pendingChoice.options[0].cardId)?.subtype, "Learned Combo", "an offer shows as its card");
+  // One sheet: the offers, the known Combos to forget (full), and the option each pick answers.
+  const { draftSheet, standingOfferSheet, fightLog } = await import("../app/mat-view.ts");
+  game.resolveChoice({ optionId: game.pendingChoice.options[0].id });
+  game.slotLearnedCombo(me.id, data.byId.get(LOW_HANGING_FRUIT));
+  game.offerComboDraft(me, game.comboSupplyFor(me).slice(0, 3), "promotion");
+  const sheet = draftSheet(game, game.pendingChoice);
+  assert.equal(sheet.offers.length, 3);
+  assert.deepEqual(sheet.forget.map((card) => card.catalogId), game.knownCombos(me).map((card) => card.catalogId));
+  assert.equal(sheet.answer(sheet.offers[1].instanceId, null), null, "a full player must name the Combo it replaces");
+  assert.equal(sheet.answer(sheet.offers[1].instanceId, sheet.forget[0].instanceId), `${sheet.offers[1].instanceId}|forget:${sheet.forget[0].instanceId}`);
+  assert.deepEqual(sheet.decline, { label: "Keep my Combos", answer: "keep" });
+  const quiet = newGame(5, {}, sure);
+  const fighter = toPhase(quiet, "Yell");
+  assert.equal(standingOfferSheet(quiet, quiet.getLegalActions(fighter.id)), null, "no chip without an offer");
+  performLowLow(quiet, fighter);
+  const standing = standingOfferSheet(quiet, quiet.getLegalActions(fighter.id));
+  assert.equal(standing.offers[0].catalogId, LOW_HANGING_FRUIT);
+  assert.deepEqual(standing.forget, []);
+  assert.equal(standing.answer(standing.offers[0].instanceId, null).type, "answer-combo-offer");
+  assert.equal(standing.decline.answer.decline, true);
+  assert.match(fightLog(quiet, fighter.id).join("\n"), /Breakthrough! You find Low-Hanging Fruit: open the chip to learn it\./);
   const off = newGame(11, { learnedCombos: "off" });
   assert.equal(momentumMeter(off, off.players[0]), null, "no meter at a table without Combo learning");
 });

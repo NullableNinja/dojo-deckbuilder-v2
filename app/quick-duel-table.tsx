@@ -13,7 +13,7 @@ import { useCardMotion } from "./use-card-motion";
 import type { EngineCard } from "./clash-engine.ts";
 import { sessionCardName, tableCardName, type CardNameSource } from "./session-card-name.ts";
 import { EngineSession, newSeed, type SessionMode, type SessionSetup, type TableOptions, type EngineAction, type EngineGame, type EnginePending, type EngineSeat, type SavedSession } from "./engine-session.ts";
-import { choicePrompt, choiceTitle, comboLimit, fightLog, findInstance, knownCombos, incomingAttack, latestExchange, livePreviews, matPhase, reasonLabel, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
+import { choicePrompt, choiceTitle, comboLimit, draftSheet, standingOfferSheet, fightLog, findInstance, knownCombos, incomingAttack, latestExchange, livePreviews, matPhase, reasonLabel, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import { PayrollDialog, PayrollSlip } from "./career-payroll";
 import { LoadoutPanel } from "./loadout-panel";
@@ -45,7 +45,7 @@ import { EventVerdict } from "./match-verdicts";
 import { finishedBoutOf, noteFinishedBout } from "./finished-bouts";
 import { playFoleyCues, setFoleySettings, useFoleySettings } from "./paper-foley";
 import { BossTelegraphStrip } from "./boss-telegraph";
-import { CardPicture, isDigitalCard, DockButton, MomentumMeter, num, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard } from "./mat-parts";
+import { CardPicture, isDigitalCard, DockButton, MomentumMeter, num, useHpTrail, type DeskView, type Vfx, type VfxKind, NativeCardArt, TargetChips, dockButtons, dockExtras, PHASE_WORD, PREVIEW_ICON, SeatContext, StatGlyph, actionHint, answerHint, bossTitle, cardKind, coachLine, dockLabel, handHeading, healthTier, hpBand, hpMood, hpText, previewClass, previewSentence, primaryAction, useSeats, zoneText, type MatCard, OfferChip } from "./mat-parts";
 import { PhoneDesk, PhoneMat, usePhoneMat, type PhoneDeskProps, type PhoneMatProps } from "./phone-mat";
 import { brokenItems, buyLabel, durabilityOn, wearPrice, wearTableOf } from "./durability";
 import { DurabilityStamp, useWearTable, WearGlyph, WearTableContext } from "./durability-parts";
@@ -56,6 +56,8 @@ import "./quick-duel-hand.css";
 import "./hp-bar.css";
 import "./ffa-ring.css";
 import "./choice-dialog.css";
+import { ComboOfferSheet } from "./combo-offer-sheet";
+import { comboOffersOpenAtOnce } from "./local-toggle";
 import "./tablet-mat.css";
 
 const CardInspector = lazyWithRetry(() => import("./card-inspector").then((module) => ({ default: module.CardInspector })));
@@ -165,6 +167,8 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const [payrollOpen, setPayrollOpen] = useState(true);
   const [loadoutSeat, setLoadoutSeat] = useState<number | null>(null);
   const [equipChoices, setEquipChoices] = useState<EngineAction[] | null>(null);
+  // A quiet Breakthrough offer's sheet, opened from its chip (or at once, for a player who asked for that in Settings).
+  const [offerOpen, setOfferOpen] = useState(false);
   const [vfx, setVfx] = useState<Vfx | null>(null);
   const [sceneReveal, setSceneReveal] = useState<{ key: number; card: MatCard; previous: string | null; opening: boolean } | null>(null);
   const shellRef = useRef<HTMLElement>(null);
@@ -234,18 +238,23 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const act = (action: EngineAction) => { if (session.act(crowd && action.type === "play-attack" ? { ...action, targetId: COMPUTER } : action)) { setSelectedId(null); afterMove(); } };
   // A promotion is a moment: the desk steps aside so the mat's promotion (and the fighter's Belt Up pose) is seen,
   // then the desk returns to the step you promoted from, where a receipt shows what the new Belt gave you, so the
-  // rest of Ascend (and any Focus the Belt granted) is still spent without starting the review over.
+  // rest of Ascend (and any Focus the Belt granted) is still spent without starting the review over. A question the
+  // promotion asked (its Combo draft sheet) is answered first: the desk waits behind it, so only one sheet is ever open.
   const ceremony = useRef<number | undefined>(undefined);
+  const deskAfterChoice = useRef<DeskView | null>(null);
   useEffect(() => () => window.clearTimeout(ceremony.current), []);
+  const returnToDesk = (view: DeskView) => {
+    if (session.game.phase !== "Ascend" || session.game.activePlayer !== HUMAN || session.game.winner !== null) return;
+    if (session.game.pendingChoice?.playerId === HUMAN) { deskAfterChoice.current = view; return; }
+    setDeskView((current) => current ?? view);
+  };
   const deskAct = (action: EngineAction) => {
     const returnTo = deskView ?? "belt";
     act(action);
     if (action.type !== "promote") return;
     setDeskView(null);
     window.clearTimeout(ceremony.current);
-    ceremony.current = window.setTimeout(() => {
-      if (session.game.phase === "Ascend" && session.game.activePlayer === HUMAN && session.game.winner === null) setDeskView((current) => current ?? returnTo);
-    }, reducedMotion ? 400 : PROMOTION_CEREMONY_MS);
+    ceremony.current = window.setTimeout(() => returnToDesk(returnTo), reducedMotion ? 400 : PROMOTION_CEREMONY_MS);
   };
   const choose = (optionId: string) => { if (session.choose(optionId)) { setSelectedId(null); afterMove(); } };
 
@@ -254,6 +263,24 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     const hide = legal.find((action) => action.type === "hide");
     if (hide && !pending) act(hide);
   }, [tick]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The desk a promotion stepped away from comes back once its draft sheet is answered.
+  useEffect(() => {
+    const view = deskAfterChoice.current;
+    if (pending || !view) return;
+    deskAfterChoice.current = null;
+    returnToDesk(view);
+  }, [pending]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A new Breakthrough offer stays a quiet chip unless the player asked (Settings) to see Combo offers at once.
+  const offerOpenAtOnce = comboOffersOpenAtOnce.use();
+  const shownOffer = useRef<string | null>(null);
+  const standingOfferId = standingOfferSheet(game, legal)?.offers[0]?.instanceId ?? null;
+  useEffect(() => {
+    if (!standingOfferId || shownOffer.current === standingOfferId) return;
+    shownOffer.current = standingOfferId;
+    if (offerOpenAtOnce) setOfferOpen(true);
+  }, [standingOfferId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The Ascend desk opens on its own when the player's Ascend begins.
   useEffect(() => {
@@ -370,7 +397,9 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   };
   useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
   const toggleHand = () => { if (handRaised) setSelectedId(null); setHandOpen(!handRaised); };
-  const modalOpen = Boolean(deskView || dialogChoice || equipChoices || inspected || logOpen);
+  const offerSheet = standingOfferSheet(game, legal);
+  const offerSheetOpen = offerOpen && offerSheet !== null;
+  const modalOpen = Boolean(deskView || dialogChoice || equipChoices || inspected || logOpen || offerSheetOpen);
   useEffect(() => {
     if (modalOpen || (!selectedId && !handOpen)) return;
     const onKey = (event: KeyboardEvent) => {
@@ -388,7 +417,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
   const lesson = orientation.lesson;
 
   const selectedUse = selected && handCardEnabled(selected) ? selected : null;
-  const dockState = { game, phase, human, legal, selected, selectedUse, handChoice, takeTheHit: previews.takeTheHit, act, choose, deskAct, commit: commitHandCard, deselect: () => setSelectedId(null), openDesk: (view: "market" | "belt") => setDeskView((current) => current ?? view), stripeHeal: () => stripeStatus(game, human, true).healHp, findCard: (id: string) => findInstance(game, id) };
+  const dockState = { game, phase, human, legal, selected, selectedUse, handChoice, takeTheHit: previews.takeTheHit, act, choose, deskAct, commit: commitHandCard, deselect: () => setSelectedId(null), openDesk: (view: "market" | "belt") => setDeskView((current) => current ?? view), stripeHeal: () => stripeStatus(game, human, true).healHp, findCard: (id: string) => findInstance(game, id), openOffer: () => setOfferOpen(true) };
   const buttons = dockButtons(dockState);
   const extras = dockExtras(dockState);
   /** The Ascend desk as the phone shows it; the Combo and Belt steps are the table's own stations. */
@@ -429,6 +458,7 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
     {extras.answers.length > 0 && <div className="qd-action-pill-extras" aria-label="Equipment and Combos you can use now">{extras.answers.map((extra) => <button type="button" onClick={extra.run} key={extra.id} title={extra.title}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
     {extras.exhausts.length > 0 && <div className="qd-action-pill-extras" aria-label="Available Equipment actions">{extras.exhausts.map((extra) => <button type="button" onClick={extra.run} key={extra.id} title={extra.title}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
     {extras.combos.length > 0 && <div className="qd-action-pill-extras" aria-label="Learned Combos you can use now">{extras.combos.map((extra) => <button type="button" className="is-combo" onClick={extra.run} key={extra.id} title={extra.title} aria-label={`Use Combo: ${extra.label}. ${extra.kicker}. ${extra.title ?? ""}`}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
+    {extras.offers.length > 0 && <div className="qd-action-pill-extras" aria-label="Combo offer waiting">{extras.offers.map((extra) => <OfferChip key={extra.id} chip={extra} />)}</div>}
     {extras.scene.length > 0 && <div className="qd-action-pill-extras" aria-label="Location action">{extras.scene.map((extra) => <button type="button" className="is-scene" onClick={extra.run} key={extra.id} title={extra.title} aria-label={`Use the scene: ${extra.label}. ${extra.title ?? ""}`}><span>{extra.kicker}</span><b>{extra.label}</b></button>)}</div>}
   </nav>;
 
@@ -501,7 +531,10 @@ export function QuickDuelTable({ session, sessionKey, agentName, guided, motion,
       <footer className="qd-choice__secondary"><button type="button" onClick={() => setEquipChoices(null)}>Keep my Weapons</button></footer>
     </section></div>}
     {lesson && !modalOpen && <OrientationCoach key={lesson.id} lesson={lesson} progress={orientation.progress} onDismiss={() => orientation.dismiss(lesson.id)} onSkip={orientation.skip} />}
-    {dialogChoice && <ChoiceDialog game={game} pending={dialogChoice} zones={zonePreview.current} onChoose={choose} />}
+    {dialogChoice && (dialogChoice.kind === "combo-draft"
+      ? <ComboOfferSheet key={dialogChoice.options.map((option) => option.id).join()} sheet={draftSheet(game, dialogChoice)} eyebrow="Your decision · one free Combo" title={choiceTitle(dialogChoice)} prompt={choicePrompt(game, dialogChoice, HUMAN)} onAnswer={choose} />
+      : <ChoiceDialog game={game} pending={dialogChoice} zones={zonePreview.current} onChoose={choose} />)}
+    {offerSheetOpen && <ComboOfferSheet key={offerSheet.offers[0]?.instanceId} sheet={offerSheet} eyebrow="Breakthrough · offered once this match" title="Breakthrough!" prompt={`You performed the pattern of ${offerSheet.offers[0]?.name ?? "a Combo"}. Learn it free now, or close this and open the chip again before it lapses. Once it passes, it is not offered again this match.`} onAnswer={(action) => { setOfferOpen(false); act(action); }} onLater={() => setOfferOpen(false)} />}
     {logOpen && <div className="playtest-inspector-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setLogOpen(false)}><section className="fight-log-dialog paper-stack" role="dialog" aria-modal="true" aria-labelledby="fight-log-title"><button className="modal-close" onClick={() => setLogOpen(false)} aria-label="Close fight log">×</button><span className="eyebrow">Department receipt</span><h2 id="fight-log-title">Fight log</h2><ol>{log.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</ol><CommentaryTranscript lines={commentary} /></section></div>}
     {inspected && <Suspense fallback={null}><CardInspector card={inspected as never} imageUrl={artistUrl(inspected) ?? cardPlaceholderUrl} face={isDigitalCard(inspected) ? <CardPicture card={inspected} lazy={false} /> : undefined} edition={isDigitalCard(inspected) ? "second-printing" : undefined} saved={false} positionLabel="Quick Duel card" onToggleSaved={() => undefined} onClose={() => setInspected(null)} /></Suspense>}
   </main></WearTableContext.Provider></SeatContext.Provider>;

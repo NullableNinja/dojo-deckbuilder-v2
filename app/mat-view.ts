@@ -3,7 +3,7 @@
 import type { EngineCard } from "./clash-engine.ts";
 import { sessionCard, type CardNameSource } from "./session-card-name.ts";
 import arenaEffectsJson from "../content/experimental/status-effects.json" with { type: "json" };
-import type { EngineEvent, EngineGame, EnginePending, EngineSeat, EngineStatus } from "./engine-session.ts";
+import type { EngineAction, EngineEvent, EngineGame, EnginePending, EngineSeat, EngineStatus } from "./engine-session.ts";
 import { previewAttack, previewDefense } from "../engine/preview.mjs";
 import { cloneGame } from "../engine/game-clone.mjs";
 const ARENA_EFFECTS = arenaEffectsJson.effects as { id: string; name: string; durationUnit?: string }[];
@@ -215,6 +215,9 @@ export function fightLog(game: EngineGame, human: number, limit = 32): string[] 
       case "scene-collected": return Array.isArray(event.values) ? `${placeName(event)}: Hits so far in ${event.values.join(", ")}.` : null;
       case "purchase": return `${name(event.player)} ${verb(event.player, "buy", "buys")} ${cardName(event.card)} for ${event.cost} Focus.`;
       case "combo-learned": return `${name(event.player)} ${verb(event.player, "learn", "learns")} ${cardName(event.combo)}.`;
+      // A quiet Breakthrough: the offer waits as a chip beside the mat; an unanswered one lapses.
+      case "combo-breakthrough": return event.standing ? `Breakthrough! ${name(event.player)} ${verb(event.player, "find", "finds")} ${cardName((event.offers as string[])[0])}${event.player === human ? ": open the chip to learn it" : ""}.` : null;
+      case "combo-offer-lapsed": return `${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} Breakthrough offer for ${cardName(event.combo)} lapses.`;
       case "combo-completed": return `Combo! ${possessive(event.player).replace(/^./, (letter) => letter.toUpperCase())} ${cardName(event.combo)} fires.`;
       case "defense-practice": return `${name(event.player)} ${verb(event.player, "practice", "practices")} ${cardName(event.card)} for ${event.focus} Focus.`;
       case "bad-habit-focus": return `${name(event.player)} ${verb(event.player, "cash", "cashes")} in a Bad Habit for ${event.focus} Focus.`;
@@ -329,6 +332,41 @@ export function choicePrompt(game: EngineGame, pending: EnginePending, human: nu
   if (typeof pending.prompt === "string") return pending.prompt;
   const source = typeof pending.sourceCardId === "string" ? findInstance(game, pending.sourceCardId)?.name : null;
   return source ? `${source} asks you to choose.` : "Choose one option.";
+}
+
+/**
+ * A Combo offer as one sheet (Second Printing): the Combos on offer and, when the player already knows the most they
+ * may, the known Combos one of them replaces. `answer` turns a pick into what the engine takes: a draft's option id, or
+ * a standing Breakthrough's action. `decline` is the "no thanks" answer, if any.
+ */
+export type ComboOfferSheet<Answer> = { offers: EngineCard[]; forget: EngineCard[]; answer: (offerId: string, forgetId: string | null) => Answer | null; decline: { label: string; answer: Answer } | null };
+
+const uniqueCards = (game: EngineGame, ids: (string | undefined)[]) => [...new Set(ids.filter((id): id is string => Boolean(id)))].map((id) => findInstance(game, id)).filter((card): card is EngineCard => Boolean(card));
+
+/** A Belt promotion's draft (a pending "combo-draft"): one sheet, with what to forget on it when the player is full. */
+export function draftSheet(game: EngineGame, pending: EnginePending): ComboOfferSheet<string> {
+  const learn = pending.options.filter((option) => option.cardId);
+  const keep = pending.options.find((option) => !option.cardId);
+  return {
+    offers: uniqueCards(game, learn.map((option) => option.cardId)),
+    forget: uniqueCards(game, learn.map((option) => option.forgetId)),
+    answer: (offerId, forgetId) => learn.find((option) => option.cardId === offerId && (option.forgetId ?? null) === forgetId)?.id ?? null,
+    decline: keep ? { label: keep.label, answer: keep.id } : null,
+  };
+}
+
+/** A quiet Breakthrough standing beside the mat (legal "answer-combo-offer" actions), or null when none stands. */
+export function standingOfferSheet(game: EngineGame, legal: EngineAction[]): ComboOfferSheet<EngineAction> | null {
+  const answers = legal.filter((action) => action.type === "answer-combo-offer");
+  const learn = answers.filter((action) => !action.decline);
+  const decline = answers.find((action) => action.decline);
+  if (!learn.length) return null;
+  return {
+    offers: uniqueCards(game, learn.map((action) => action.cardId)),
+    forget: uniqueCards(game, learn.map((action) => action.forgetId)),
+    answer: (offerId, forgetId) => learn.find((action) => action.cardId === offerId && (action.forgetId ?? null) === forgetId) ?? null,
+    decline: decline ? { label: "Not this match", answer: decline } : null,
+  };
 }
 
 /** The Combos a fighter knows: a Second Printing player's known Learned Combos, else the First Printing's learned ones. */

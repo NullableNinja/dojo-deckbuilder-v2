@@ -12,8 +12,9 @@
 //
 // Only cards whose whole program runs are dealt (createSecondPrintingData). Fighters and the starter deck keep their
 // canonical cards and abilities. A Learned Combo whose program runs is an equipped ultimate a player knows (at most
-// the rules' known.max), learned in a free draft at each Belt promotion or by a Breakthrough (performing the pattern of
-// a Combo nobody knows), and used once per controller cycle in that player's Yell by paying its printed Momentum from a
+// the rules' known.max), learned in a free draft at each Belt promotion (one sheet) or by a Breakthrough (performing
+// the pattern of a Combo nobody knows may earn a quiet standing offer, at most the rules' perMatch), never offered the
+// same Combo twice in a match, and used once per controller cycle in that player's Yell by paying its printed Momentum from a
 // meter filled by the player's own Hits and Blocks (engine/learned-combos.mjs). Locations whose programs
 // run form the Location deck: the current Location hears the scene events its program answers (locationEvent), and
 // its Scene Change rules move the fight on (sceneCount, requestSceneChange; normal Honor and K.O. changes still apply).
@@ -28,7 +29,7 @@ import { attackFilterAccepts, boundedRepeat, cardSelectAccepts, comboWindow, gra
 import { activationUsable, actualCardType, comboActivationReady, costedUseOpen, eventActionUsable, offeredUseStillPayable, choiceOptions, conditionsPass, inspectCardProgram, PENDING, playAwaitsMoreAttacks, preflightPasses, resume, runOps, runTrigger, sceneAttackZones, scenePurchaseDiscounts } from "./effect-program.mjs";
 import { createDurabilityState, settleDurabilityUse } from "./paper-fu-durability.mjs";
 import { comboContext, evaluateRequirements } from "./combo-runtime.mjs";
-import { addMomentum, breakthroughPatterns, comboLearningRules, comboMomentumCost, draftOffers, strikeMomentum } from "./learned-combos.mjs";
+import { addMomentum, breakthroughPatterns, comboLearningRules, comboMomentumCost, draftOffers, seededRoll, strikeMomentum } from "./learned-combos.mjs";
 
 const PERMANENT = new Set(["Weapon", "Gear", "Defense Equipment"]);
 const MARKET_SUBTYPES = new Set(["Attack", "Defense", "Kata", "Consumable", "Weapon", "Gear", "Defense Equipment", "Reaction Item"]);
@@ -41,6 +42,10 @@ const COMBO_SLOT = "Learned Combo Slot";
 const REVERSAL_COMBO = "combo:";
 /** The Combo windows that are its player's own phase: a Combo is then a legal action between completely resolved ones. */
 const OWN_TURN_WINDOWS = Object.freeze({ Yell: "ownYell", Ascend: "ownAscend" });
+/** The questions that teach a player a Combo (a draft sheet, or an older table's "which do you forget"). */
+const LEARNING_CHOICES = new Set(["combo-draft", "combo-forget"]);
+/** The phases of their own turn in which a player may answer a standing Combo offer. */
+const OFFER_ANSWER_PHASES = new Set(["Initiate", "Yell", "Ascend"]);
 /** The moments a Learned Combo's riders on the Attack it plays answer, and on the Defense it commits. */
 const RIDER_TRIGGERS = new Set(["onAttackDeclared", "onHit", "afterResolve"]);
 /** The queued start of an Attack's next strike (a bounded repeat), behind the questions its last strike raised. */
@@ -174,11 +179,13 @@ export function createSecondPrintingData(base, pack) {
   };
 }
 
-/** The Combo learning rules and the Breakthrough pattern of each Learned Combo that runs. */
+/** The Combo learning rules (current, and those older tables keep), and the Breakthrough pattern of each Learned Combo
+ * that runs. */
 function comboLearning(raw, base, playable) {
   const rules = comboLearningRules(raw);
+  const earlierTables = Object.fromEntries(Object.keys(raw?.earlierTables ?? {}).map((name) => [name, comboLearningRules(raw, name)]));
   const comboIds = playable.filter((card) => card.subtype === LEARNED_COMBO).map((card) => card.catalogId);
-  return { rules, patterns: rules?.breakthrough ? breakthroughPatterns(base.comboRequirements, comboIds) : {} };
+  return { rules, earlierTables, patterns: rules?.breakthrough ? breakthroughPatterns(base.comboRequirements, comboIds) : {} };
 }
 
 const opponentSeat = (game, player) => game.opponentOf(player);
@@ -434,6 +441,7 @@ export class SecondPrintingGame extends Game {
     // The controller-cycle budget for a Learned Combo resets at that player's Initiate.
     (this.sp().comboCycleUsed ??= {})[player.id] = false;
     this.breakthroughState().turn[player.id] = 0;
+    this.ageStandingOffer(player);
     this.deliverAtInitiate(player);
     this.sp().cleansed = {};
     // A zone stamp lasts "before your next Initiate".
@@ -1558,16 +1566,27 @@ export class SecondPrintingGame extends Game {
   // Attack and mandatory payment is checked before anything is spent. An Attack a Combo plays is an actual card play
   // through the normal pipeline, its riders change that Attack only, and its attacker gains no Focus from it.
 
-  /** How Combos are learned and paid for; none at a table that keeps Combo learning off (set up before it existed). */
-  get comboRules() { return this.tableOptions?.learnedCombos === "off" ? null : this.data.secondPrinting.combos?.rules ?? null; }
+  /** How Combos are learned and paid for; none at a table that keeps Combo learning off (set up before it existed), and
+   * the earlier rules a table set up under them keeps (table option learnedCombos names them). */
+  get comboRules() {
+    const table = this.tableOptions?.learnedCombos;
+    if (table === "off") return null;
+    const combos = this.data.secondPrinting.combos;
+    return (table ? combos?.earlierTables?.[table] : combos?.rules) ?? null;
+  }
 
   /** The Combos a player knows, oldest first. */
   knownCombos(player) { return this.sp().known?.[player?.id] ?? []; }
 
   /** A known or offered Learned Combo by instance (the mat shows offers as cards). */
   comboCard(instanceId) {
-    return Object.values(this.sp().known ?? {}).flat().find((card) => card.instanceId === instanceId)
-      ?? Object.values(this.sp().offers ?? {}).flat().find((card) => card.instanceId === instanceId) ?? null;
+    return this.combosInPlay().find((card) => card.instanceId === instanceId) ?? null;
+  }
+
+  /** Every Learned Combo instance out of the supply: known, offered on a sheet, or standing as an offer. */
+  combosInPlay() {
+    const standing = Object.values(this.sp().standing ?? {}).map((offer) => offer.card);
+    return [...Object.values(this.sp().known ?? {}).flat(), ...Object.values(this.sp().offers ?? {}).flat(), ...standing];
   }
 
   /** Teach a player a Learned Combo; when they already know the most they may, the oldest is forgotten. */
@@ -1591,7 +1610,7 @@ export class SecondPrintingGame extends Game {
 
   /** The supply: Learned Combos that run and nobody knows or is being offered (one instance per catalog entry). */
   comboSupply() {
-    const taken = new Set([...Object.values(this.sp().known ?? {}), ...Object.values(this.sp().offers ?? {})].flat().map((card) => card.catalogId));
+    const taken = new Set(this.combosInPlay().map((card) => card.catalogId));
     return this.data.cards.filter((card) => card.subtype === LEARNED_COMBO && this.program(card) && !taken.has(card.catalogId));
   }
 
@@ -1731,36 +1750,69 @@ export class SecondPrintingGame extends Game {
 
   // ---------- Learning a Combo: the Belt draft and Breakthrough ----------
 
-  /** Each Belt promotion offers a free draft of Combos from the supply. */
+  /** Each Belt promotion shows one draft sheet: Combos from the supply, plus a Breakthrough offer still standing. */
   promote(player) {
     const promoted = super.promote(player);
-    if (promoted) (this.sp().promoted ??= {})[player.id] = `${this.round}:${this.turns}`;
-    if (promoted && this.comboRules?.draft && this.winner === null) this.offerComboDraft(player, draftOffers(this.comboSupply(), this.comboRules.draft.offers, this.rng), "promotion");
+    if (promoted) (this.sp().promoted ??= {})[player.id] = this.turnKey();
+    if (promoted && this.comboRules?.draft && this.winner === null) this.offerPromotionDraft(player);
     return promoted;
   }
 
-  /** "Learn one of these" (a draft) or "learn this one" (a Breakthrough). Declining is offered when the player already
-   * knows the most Combos they may, and always for a Breakthrough. */
-  offerComboDraft(player, offers, source) {
+  turnKey() { return `${this.round}:${this.turns}`; }
+  promotedThisTurn(player) { return this.sp().promoted?.[player.id] === this.turnKey(); }
+
+  offerPromotionDraft(player) {
+    const drafted = draftOffers(this.comboSupplyFor(player), this.comboRules.draft.offers, this.rng);
+    const standing = this.takeStandingOffer(player);
+    this.offerComboDraft(player, [...standing, ...drafted], "promotion", standing.map((card) => card.catalogId));
+  }
+
+  /** The Combos a player may still be offered: the supply, less those already offered to them this match unless the
+   * rules repeat offers. */
+  comboSupplyFor(player) {
+    if (this.comboRules?.repeatOffers !== false) return this.comboSupply();
+    const offered = new Set(this.sp().offered?.[player.id] ?? []);
+    return this.comboSupply().filter((card) => !offered.has(card.catalogId));
+  }
+
+  recordOffered(player, cards) {
+    const offered = (this.sp().offered ??= {});
+    offered[player.id] = [...new Set([...(offered[player.id] ?? []), ...cards.map((card) => card.catalogId)])];
+  }
+
+  /** "Learn one of these" (a draft) or "learn this one" (a prompted Breakthrough). Declining is offered when the
+   * player already knows the most Combos they may, and always for a Breakthrough. With the "same-sheet" rule a full
+   * player picks what to learn and what to forget on this one sheet (each option names both). `carried`: the Combos on
+   * the sheet that were already standing as an offer (named in the event, so they are not counted as offered twice). */
+  offerComboDraft(player, offers, source, carried = []) {
     if (!offers.length) return false;
     const instances = offers.map((card) => this.cardInstance(card));
     (this.sp().offers ??= {})[player.id] = instances;
+    this.recordOffered(player, instances);
     const full = this.knownCombos(player).length >= this.comboRules.known.max;
+    const forgetHere = full && this.comboRules.draft?.forget === "same-sheet";
     const decline = full || source === "breakthrough" ? [{ id: "keep", label: full ? "Keep my Combos" : "Not now" }] : [];
-    this.emit({ type: source === "breakthrough" ? "combo-breakthrough" : "combo-draft", player: player.id, offers: instances.map((card) => card.catalogId) });
+    this.emit({ type: source === "breakthrough" ? "combo-breakthrough" : "combo-draft", player: player.id, offers: instances.map((card) => card.catalogId), ...(carried.length ? { carried } : {}) });
     const prompt = source === "breakthrough"
       ? `Breakthrough! You performed the pattern of ${instances[0].name}. Learn it free?`
-      : `Promotion: learn one Combo free${full ? " (you know the most you may: learning one replaces one you know)" : ""}.`;
-    return this.offerChoice({ kind: "combo-draft", playerId: player.id, source, prompt, options: [...instances.map((card) => ({ id: card.instanceId, cardId: card.instanceId, label: `Learn ${card.name}` })), ...decline] });
+      : `Promotion: learn one Combo free${full ? ` (you know the most you may: ${forgetHere ? "choose the one it replaces" : "learning one replaces one you know"})` : ""}.`;
+    return this.offerChoice({ kind: "combo-draft", playerId: player.id, source, prompt, ...(forgetHere ? { forget: true } : {}), options: [...this.learnOptions(player, instances, forgetHere), ...decline] });
+  }
+
+  learnOptions(player, instances, forgetHere) {
+    if (!forgetHere) return instances.map((card) => ({ id: card.instanceId, cardId: card.instanceId, label: `Learn ${card.name}` }));
+    return instances.flatMap((card) => this.knownCombos(player).map((old) => ({ id: `${card.instanceId}|forget:${old.instanceId}`, cardId: card.instanceId, forgetId: old.instanceId, label: `Learn ${card.name}, forget ${old.name}` })));
   }
 
   resolveComboChoice(pending, selected) {
     const player = this.players[pending.playerId];
     const offers = this.sp().offers?.[player.id] ?? [];
     if (pending.kind === "combo-draft") {
-      const chosen = offers.find((card) => card.instanceId === selected);
+      const option = pending.options.find((entry) => entry.id === selected);
+      const chosen = offers.find((card) => card.instanceId === option?.cardId);
       if (!chosen) { delete this.sp().offers[player.id]; this.emit({ type: "combo-declined", player: player.id, combos: offers.map((card) => card.catalogId) }); return true; }
-      if (this.knownCombos(player).length < this.comboRules.known.max) { delete this.sp().offers[player.id]; this.teachCombo(player, chosen, { source: pending.source }); return true; }
+      const replace = option.forgetId ? this.knownCombos(player).find((card) => card.instanceId === option.forgetId) ?? null : null;
+      if (replace || this.knownCombos(player).length < this.comboRules.known.max) { delete this.sp().offers[player.id]; this.teachCombo(player, chosen, { replace, source: pending.source }); return true; }
       this.sp().offers[player.id] = [chosen];
       this.pendingChoice = { kind: "combo-forget", playerId: player.id, source: pending.source, prompt: `Learn ${chosen.name}: which Combo do you forget?`,
         options: [...this.knownCombos(player).map((card) => ({ id: card.instanceId, cardId: card.instanceId, label: `Forget ${card.name}` })), { id: "keep", label: "Keep my Combos" }] };
@@ -1780,7 +1832,11 @@ export class SecondPrintingGame extends Game {
     return pending.options.find((option) => option.id !== "keep")?.id ?? pending.options[0].id;
   }
 
-  breakthroughState() { return this.sp().breakthrough ??= { seen: {}, queue: [], turn: {} }; }
+  breakthroughState() {
+    const state = this.sp().breakthrough ??= { seen: {}, queue: [], turn: {} };
+    state.match ??= {};
+    return state;
+  }
 
   /** Combos are not triggered by patterns in the Second Printing (their requirements are empty), but performing the
    * pattern of a Combo nobody knows is a Breakthrough: it is noted now and offered once the action is over. */
@@ -1795,28 +1851,114 @@ export class SecondPrintingGame extends Game {
     if (!this.comboRules?.breakthrough || !player || player.eliminated || this.friendlyStrikeInvolves(player)) return;
     // An Attack a Combo played performs no pattern of its own (Combo policy: it counts for nothing beyond itself).
     if (currentCard && this.sp().comboAttacks?.[currentCard.instanceId]) return;
+    if (!this.breakthroughOpen(player)) return;
     const state = this.breakthroughState();
     const seen = new Set([...(state.seen[player.id] ?? []), ...state.queue.filter((entry) => entry.player === player.id).map((entry) => entry.combo)]);
-    const candidates = this.comboSupply().filter((card) => patterns[card.catalogId] && !seen.has(card.catalogId));
+    const candidates = this.comboSupplyFor(player).filter((card) => patterns[card.catalogId] && !seen.has(card.catalogId));
     if (!candidates.length) return;
     const context = comboContext(this.data, player, currentCard, zone, event);
-    for (const card of candidates) if (evaluateRequirements(patterns[card.catalogId].requirements, context).eligible) state.queue.push({ player: player.id, combo: card.catalogId });
+    for (const card of candidates) {
+      if (evaluateRequirements(patterns[card.catalogId].requirements, context).eligible && this.breakthroughRolls(player)) state.queue.push({ player: player.id, combo: card.catalogId });
+    }
   }
 
-  /** Once the action is over, the first noted Breakthrough still available is offered (at most offersPerTurn a turn). */
+  /** Whether a Breakthrough may still reach this player now: within the per-turn and per-match caps, and (quiet
+   * offers) never while one stands, a draft is open or queued for them, or in the turn they were promoted. */
+  breakthroughOpen(player) {
+    const rules = this.comboRules.breakthrough;
+    const state = this.breakthroughState();
+    if (rules.offersPerTurn !== null && (state.turn[player.id] ?? 0) >= rules.offersPerTurn) return false;
+    if (rules.perMatch !== null && (state.match[player.id] ?? 0) >= rules.perMatch) return false;
+    if (rules.offer !== "quiet") return true;
+    return !this.standingOffer(player) && !this.learningChoiceOpenFor(player) && !this.promotedThisTurn(player);
+  }
+
+  learningChoiceOpenFor(player) {
+    const isLearningChoice = (choice) => choice && typeof choice === "object" && LEARNING_CHOICES.has(choice.kind) && choice.playerId === player.id;
+    return isLearningChoice(this.pendingChoice) || this.choiceQueue.some(isLearningChoice);
+  }
+
+  /** The rules' chance, rolled once per player per turn from the match seed (no dice move): every pattern performed in
+   * that turn shares the roll, and the same match always discovers the same. */
+  breakthroughRolls(player) {
+    const { chance } = this.comboRules.breakthrough;
+    return chance >= 1 || seededRoll(this.seed, `breakthrough:${player.id}:${this.turnKey()}`) < chance;
+  }
+
+  /** Once the action is over, the first noted Breakthrough still open is offered: as a prompt, or as a quiet standing
+   * offer the player answers when they like. */
   settleBreakthroughs() {
     const state = this.breakthroughState();
     if (!state.queue.length || this.winner !== null || this.pendingChoice || this.choiceQueue.length || this.combat || this.declaredAttack || this.sp().attack) return;
     while (state.queue.length) {
       const { player: id, combo } = state.queue.shift();
       const player = this.players[id];
-      const card = this.comboSupply().find((entry) => entry.catalogId === combo);
-      if (!player || player.eliminated || !card || (state.turn[id] ?? 0) >= this.comboRules.breakthrough.offersPerTurn) continue;
+      if (!player || player.eliminated || !this.breakthroughOpen(player)) continue;
+      const card = this.comboSupplyFor(player).find((entry) => entry.catalogId === combo);
+      if (!card) continue;
       (state.seen[id] ??= []).push(combo);
       state.turn[id] = (state.turn[id] ?? 0) + 1;
-      this.offerComboDraft(player, [card], "breakthrough");
+      state.match[id] = (state.match[id] ?? 0) + 1;
+      if (this.comboRules.breakthrough.offer === "quiet") this.standComboOffer(player, card);
+      else this.offerComboDraft(player, [card], "breakthrough");
       return;
     }
+  }
+
+  // ---------- A standing (quiet) Combo offer ----------
+
+  standingOffer(player) { return this.sp().standing?.[player?.id] ?? null; }
+
+  /** The offer waits beside the mat (a chip the player opens) for the rules' standsForTurns of its player's turns. */
+  standComboOffer(player, card) {
+    const instance = this.cardInstance(card);
+    (this.sp().standing ??= {})[player.id] = { card: instance, turnsLeft: this.comboRules.breakthrough.standsForTurns };
+    this.recordOffered(player, [instance]);
+    this.emit({ type: "combo-breakthrough", player: player.id, offers: [instance.catalogId], standing: true });
+  }
+
+  takeStandingOffer(player) {
+    const standing = this.standingOffer(player);
+    if (!standing) return [];
+    delete this.sp().standing[player.id];
+    return [standing.card];
+  }
+
+  /** At its player's Initiate an unanswered offer loses a turn; when none is left it lapses (ignored: never again). */
+  ageStandingOffer(player) {
+    const standing = this.standingOffer(player);
+    if (!standing) return;
+    standing.turnsLeft -= 1;
+    if (standing.turnsLeft > 0) return;
+    this.takeStandingOffer(player);
+    this.emit({ type: "combo-offer-lapsed", player: player.id, combo: standing.card.catalogId });
+  }
+
+  /** Learn the standing offer (naming the Combo it replaces when the player knows the most they may) or decline it,
+   * in the player's own Initiate, Yell or Ascend between actions. */
+  comboOfferActions(player) {
+    const standing = this.standingOffer(player);
+    if (!standing || player.id !== this.activePlayer || this.pendingChoice || !OFFER_ANSWER_PHASES.has(this.phase)) return [];
+    const offer = { type: "answer-combo-offer", playerId: player.id, cardId: standing.card.instanceId };
+    const known = this.knownCombos(player);
+    const learn = known.length < this.comboRules.known.max ? [offer] : known.map((old) => ({ ...offer, forgetId: old.instanceId }));
+    return [...learn, { ...offer, decline: true }];
+  }
+
+  answerComboOffer(action) {
+    const player = this.players[action.playerId ?? this.activePlayer];
+    const same = (legal) => legal.cardId === action.cardId && (legal.forgetId ?? null) === (action.forgetId ?? null) && Boolean(legal.decline) === Boolean(action.decline);
+    if (!player || !this.comboOfferActions(player).some(same)) return false;
+    const [card] = this.takeStandingOffer(player);
+    if (action.decline) { this.emit({ type: "combo-declined", player: player.id, combos: [card.catalogId] }); return true; }
+    const replace = action.forgetId ? this.knownCombos(player).find((known) => known.instanceId === action.forgetId) : null;
+    this.teachCombo(player, card, { replace, source: "breakthrough" });
+    return true;
+  }
+
+  /** A computer learns a standing offer at once (forgetting the Combo known longest when full). */
+  defaultAction(legal) {
+    return legal.find((action) => action.type === "answer-combo-offer" && !action.decline) ?? super.defaultAction(legal);
   }
 
   /** Attacks in hand a Combo may play against this fighter: legal now, accepted by its filter (tags, declared zone). */
@@ -2185,7 +2327,7 @@ export class SecondPrintingGame extends Game {
   baseLegalActions(playerId) {
     // An Initiate activation is offered only when it would do something now.
     const legal = super.getLegalActions(playerId).filter((action) => action.type !== "activate-equipment" || this.activationUsable(this.players[playerId], this.players[playerId].equipment.find((card) => card.instanceId === action.cardId)));
-    const extra = [...this.yellActivations(this.players[playerId]), ...this.locationActions(this.players[playerId]), ...this.comboActions(this.players[playerId])];
+    const extra = [...this.yellActivations(this.players[playerId]), ...this.locationActions(this.players[playerId]), ...this.comboActions(this.players[playerId]), ...this.comboOfferActions(this.players[playerId])];
     return extra.length ? [...legal.filter((action) => action.type !== "pass"), ...extra, ...legal.filter((action) => action.type === "pass")] : legal;
   }
 
@@ -2391,6 +2533,7 @@ export class SecondPrintingGame extends Game {
   applyActionInner(action) {
     if (action?.type === "use-location" && !this.pendingChoice) return this.useLocation(action);
     if (action?.type === "activate-combo" && !this.pendingChoice) return this.activateLearnedCombo(action);
+    if (action?.type === "answer-combo-offer" && !this.pendingChoice) return this.answerComboOffer(action);
     return super.applyActionInner(action);
   }
   resolveChoice(choice) {

@@ -25,7 +25,7 @@ import { useCareerSummary } from "./career-ui";
 import { WardrobeRow } from "./wardrobe";
 import "./settings-record.css";
 import { playFoley, setFoleySettings, useFoleySettings } from "./paper-foley";
-import { commentaryEnabled } from "./local-toggle";
+import { comboOffersOpenAtOnce, commentaryEnabled } from "./local-toggle";
 import { ACCENT_OPTIONS, AVATAR_OPTIONS, DEFAULT_USER_PREFERENCES, type AccentKey, type AvatarKey, type PresentationPreferences } from "./user-preferences";
 
 type Theme = "light" | "dark";
@@ -133,6 +133,7 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
         <div className="settings-section-heading"><div><span className="eyebrow">Motion protocol</span><h2 id="motion-title">Control the theatrics</h2><p>Keep the meaning, turn down the spectacle. This setting affects the shared interaction language.</p></div></div>
         <div className="settings-choice-grid"><SettingChoice label="Full HIYAH!" detail="Shake, burst, and cannon" selected={!presentationPreferences.reducedMotion} onClick={() => onPresentationPreferencesChange({ reducedMotion: false })} /><SettingChoice label="Quiet technique" detail="No motion theatrics" selected={presentationPreferences.reducedMotion} onClick={() => onPresentationPreferencesChange({ reducedMotion: true })} /></div>
       </section>
+      <ComboOfferSettings />
       <SoundSettings />
       <section className="settings-section paper-stack" aria-labelledby="rhythm-title">
         <div className="settings-section-heading"><div><span className="eyebrow">Interface rhythm</span><h2 id="rhythm-title">Tune the tempo</h2><p>These preferences travel with your profile so the website keeps the same rhythm wherever you go.</p></div></div>
@@ -150,6 +151,15 @@ export default function SettingsPage({ theme, accent, displayName, avatar, prese
     </>}
     </PageTabs>
   </main>;
+}
+
+/** Second Printing Combo offers: a Breakthrough waits as a quiet chip on the mat, or opens its sheet at once. */
+function ComboOfferSettings() {
+  const atOnce = comboOffersOpenAtOnce.use();
+  return <section className="settings-section paper-stack" aria-labelledby="combo-offers-title">
+    <div className="settings-section-heading"><div><span className="eyebrow">Learned Combos</span><h2 id="combo-offers-title">Breakthrough offers</h2><p>In the Second Printing, performing a Combo's pattern can earn a Breakthrough: a free Combo, offered once a match at most. A Belt promotion's draft always opens as one sheet.</p></div></div>
+    <div className="settings-choice-grid"><SettingChoice label="Quiet chip" detail="Waits beside the mat until you open it" selected={!atOnce} onClick={() => comboOffersOpenAtOnce.set(false)} /><SettingChoice label="Open at once" detail="Shows the offer sheet as soon as it appears" selected={atOnce} onClick={() => comboOffersOpenAtOnce.set(true)} /></div>
+  </section>;
 }
 
 /** Paper Foley: on/off, volume and a few test sounds. Kept in its own store (app/paper-foley.ts) so the mat's mute chip and this page agree. */

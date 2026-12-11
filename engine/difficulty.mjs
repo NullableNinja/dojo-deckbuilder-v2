@@ -368,6 +368,9 @@ function defenderFor(game, player) {
 /** A slotted Learned Combo (Second Printing): used whenever the engine offers it (it is offered only when it can finish). */
 const comboAction = (legal) => legal.find((action) => action.type === "activate-combo") ?? null;
 
+/** A standing Combo offer (a Second Printing Breakthrough): learned at once, forgetting the Combo known longest. */
+const comboOfferAction = (legal) => legal.find((action) => action.type === "answer-combo-offer" && !action.decline) ?? null;
+
 /** The current Location's action (Second Printing): taken while the fighter is healthy, since some cost HP. */
 const sceneAction = (player, legal) => player.hp * 2 > player.maxHp ? legal.find((action) => action.type === "use-location") ?? null : null;
 
@@ -402,6 +405,8 @@ function chooseActionFor(game, legal, profile) {
   if (legal.length === 1 && legal[0].type !== "resolve-choice") return legal[0];
   if (legal[0]?.type === "resolve-choice") return { type: "resolve-choice", playerId: legal[0].playerId, choice: chooseChoiceFor(game, game.getPendingChoice(), profile) };
   const player = game.players[game.activePlayer];
+  const offer = comboOfferAction(legal);
+  if (offer) return offer;
   if (game.phase === "Initiate") return initiateAction(game, player, legal, profile);
   if (game.phase === "Yell") return withTarget(game, yellAction(game, player, legal, profile), profile);
   if (game.phase === "Ascend") return ascendAction(game, player, legal, profile);
