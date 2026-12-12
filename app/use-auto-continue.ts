@@ -120,6 +120,8 @@ export function useAutoContinue({ run, best, save, table, names }: {
     },
     /** A new run with the same fighter, straight onto orders (the Run Report's Run it back). */
     runItBack(fresh: FieldRun) { begin(fresh, preference.orders); },
+    /** Carry this run on into the chain now, on the saved orders (the Auto-continue switch after a bout). */
+    beginWith(current: FieldRun) { if (current.status === "active") begin(current, preference.orders); },
     stopNow() { if (run) halt(run, "you"); },
     toggleHandBack() { setHandBack((value) => !value); },
     resume() { if (run) begin(run, run.orders ?? preference.orders, Boolean(run.autoContinue?.unpaid)); },
