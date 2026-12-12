@@ -199,7 +199,9 @@ test("a saved single-stage game replays exactly", () => {
 // A digest of seeded Boss Blitz games, as `npm run engine:fingerprint` hashes Quick Duel: every result field but the
 // final state. Recorded before the boss host was split from the First Printing rules; any change to how a First
 // Printing boss fight plays (a rule, an RNG call, an event) moves it.
-const FIRST_PRINTING_BOSS_DIGEST = "74ea50f6f4a1f9fd1e55b017";
+// Re-recorded for the Tempo rule (Speed & Tempo Option C, engine/tempo.mjs): Tempo now belongs to whoever goes first
+// and grows to +2 at a Speed lead of 2, so a player at tied Speed with a Boss now holds it. Before: 74ea50f6f4a1f9fd1e55b017.
+const FIRST_PRINTING_BOSS_DIGEST = "734652f98ed1cabcd2c072f5";
 
 function bossBlitzDigest() {
   const rival = data.cards.filter((card) => card.subtype === "Boss Profile" && /Stage Fit:[^.]*\bRival\b/i.test(card.rulesText ?? ""));

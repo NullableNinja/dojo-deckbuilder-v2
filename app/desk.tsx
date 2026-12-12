@@ -7,13 +7,15 @@
 // clears the search, then closes; focus goes back to whatever opened it.
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { CareerSummary } from "./career-summary";
-import { fighterPortraitUrl } from "./card-art";
+import { fighterPortraitUrl } from "./fighter-art";
 import { drawerContent, drawerHint, sealedResult, visibleDrawers, type DrawerContent, type SealOf } from "./desk-drawers";
 import { useMediaQuery } from "./use-media-query";
 import { PageTabs } from "./page-tabs";
 import { routeClick, DESK_ID } from "./shell-bar";
 import { ShellIcon } from "./shell-icons";
-import { SEARCH_GROUP_LABELS, groupSearchResults, searchDojo, type SearchResult } from "./search";
+// The search index (cards, rules, places) loads the first time someone types; the shell keeps only the light half
+// (docs/performance-audit.md).
+import { SEARCH_GROUP_LABELS, groupSearchResults, type SearchResult } from "./search-text";
 import { COLOPHON, DESK_DRAWERS, SHELL_RAIL_QUERY, placeIsHere, placeRoute, type DeskDrawer, type Place } from "./site-navigation";
 import { serializeRoute, type SiteRoute } from "./routing";
 import { visitStorage } from "./save-store.ts";
@@ -85,7 +87,14 @@ export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, on
   }, [focusSearch]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // A sealed mode never appears in search either: its place drops out of the results until it opens.
-  const results = useMemo(() => (query.trim().length >= 2 ? searchDojo(query).filter((result) => !sealedResult(result, sealOf)).slice(0, 14) : []), [query, sealOf]);
+  const [searchIndex, setSearchIndex] = useState<typeof import("./search") | null>(null);
+  useEffect(() => {
+    if (searchIndex || !query.trim()) return;
+    let current = true;
+    import("./search").then((loaded) => { if (current) setSearchIndex(loaded); }).catch(() => undefined);
+    return () => { current = false; };
+  }, [query, searchIndex]);
+  const results = useMemo(() => (searchIndex && query.trim().length >= 2 ? searchIndex.searchDojo(query).filter((result) => !sealedResult(result, sealOf)).slice(0, 14) : []), [query, searchIndex, sealOf]);
   const groups = useMemo(() => groupSearchResults(results), [results]);
   const ordered = useMemo(() => groups.flatMap((group) => group.results), [groups]);
   useEffect(() => setSelection(-1), [query]);
@@ -167,7 +176,8 @@ export function Desk({ route, focusSearch, live, summary, sealOf, onNavigate, on
       <p className="sr-only" role="status">{query.trim().length >= 2 ? `${results.length} ${results.length === 1 ? "result" : "results"}` : ""}</p>
       <div id={resultsId} className="desk-results" role="listbox" aria-label="Search results" hidden={!searching}>
         {searching && query.trim().length < 2 && <p className="desk-empty">Keep typing: a mode, a card or a rules word.</p>}
-        {searching && query.trim().length >= 2 && !ordered.length && !(onSignIn && SIGN_IN_WORDS.test(query.trim())) && <p className="desk-empty">Nothing on file for “{query.trim()}”. Try a mode, a card or a rules word.</p>}
+        {searching && query.trim().length >= 2 && !searchIndex && <p className="desk-empty" role="status">Searching the cabinet…</p>}
+        {searching && query.trim().length >= 2 && searchIndex && !ordered.length && !(onSignIn && SIGN_IN_WORDS.test(query.trim())) && <p className="desk-empty">Nothing on file for “{query.trim()}”. Try a mode, a card or a rules word.</p>}
         {groups.map((group) => <div key={group.type} role="group" aria-labelledby={`${resultsId}-${group.type}`} className="desk-result-group">
           <h3 id={`${resultsId}-${group.type}`}>{SEARCH_GROUP_LABELS[group.type]}</h3>
           {group.results.map((result) => { const index = ordered.indexOf(result); return <button key={`${result.type}-${result.title}-${result.detail}`} id={`${resultsId}-option-${index}`} type="button" role="option" tabIndex={-1} aria-selected={index === selection} className={index === selection ? "is-selected" : ""} onMouseDown={(event) => event.preventDefault()} onMouseEnter={() => setSelection(index)} onClick={() => choose(result)}>

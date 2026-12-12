@@ -63,8 +63,9 @@ self.addEventListener("fetch", (event) => {
   if (/\/(build\.json|rules-manifest\.json|sw\.js)$/.test(url.pathname)) return;
   if (request.mode === "navigate") { event.respondWith(navigation(request)); return; }
   if (url.pathname.startsWith(`${scopeUrl.pathname}assets/`)) {
-    // Stylesheets carry ?build=<sha> from the deploy stamp; the file name alone identifies the content.
-    event.respondWith(caches.open(ASSET_CACHE).then((cache) => cache.match(request, { ignoreSearch: true })).then((kept) => kept ?? fromNetwork(request, ASSET_CACHE)));
+    // Stylesheets carry ?build=<sha> from the deploy stamp; the file name alone identifies the content. A host that
+    // answers with Vary: Origin (vite preview, some CDNs) would otherwise miss every kept module script offline.
+    event.respondWith(caches.open(ASSET_CACHE).then((cache) => cache.match(request, { ignoreSearch: true, ignoreVary: true })).then((kept) => kept ?? fromNetwork(request, ASSET_CACHE)));
     return;
   }
   // Other files (art, sounds, data): a kept copy at once, refreshed in the background.

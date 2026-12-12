@@ -1,0 +1,114 @@
+{
+  "mode": "real",
+  "style": "balanced",
+  "route": "see-everything",
+  "cooldownRuns": 2,
+  "tune": 1,
+  "winPicksPerRun": 6.7,
+  "runs": 60,
+  "seconds": 692,
+  "plan": {
+    "floors": 7,
+    "forks": 14,
+    "stopsOnMapPerFloor": [
+      23,
+      22,
+      24,
+      23,
+      26,
+      22,
+      26
+    ],
+    "stopsOnMap": 166,
+    "shortestWalkPerFloor": [
+      9,
+      8,
+      11,
+      9,
+      9,
+      8,
+      9
+    ],
+    "shortestWalk": 63,
+    "longestWalkPerFloor": [
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    "longestWalk": 105,
+    "incidentPool": 82,
+    "poolToday": 12,
+    "poolNewWritten": 46,
+    "poolPlaceholders": 24
+  },
+  "passRate": 95,
+  "floorReached": {
+    "mean": 6.8,
+    "p25": 7,
+    "median": 7,
+    "p75": 7
+  },
+  "lostOnFloor": {
+    "1": 1,
+    "3": 2
+  },
+  "lossesByKind": {
+    "boss (½)": 1,
+    "bout": 7
+  },
+  "routesTaken": {
+    "paper": "50%",
+    "supply": "50%"
+  },
+  "stopsSeen": {
+    "mean": 100.8,
+    "median": 105,
+    "passedRun": 105
+  },
+  "stopsPerFloorWalked": 14.9,
+  "boutsPerRun": 13.6,
+  "boutsPerPassedRun": 14,
+  "winRate": 97,
+  "roundsPerBout": 4.1,
+  "incidents": {
+    "shownPerRun": 40.3,
+    "distinctPerRun": 40.3,
+    "distinctPerPassedRun": 42,
+    "repeatsInsideOneRun": 0,
+    "chainFollowUpsPerRun": 1.2,
+    "storyStopsPerRun": 40.3,
+    "showingsPerIncidentPer10Runs": 4.9,
+    "shareAlsoSeenLastRun": 47.2,
+    "trophyCasesPerRun": 5.8
+  },
+  "eventRepeatsPer10Runs": {
+    "windows": 6,
+    "shownPer10": 403,
+    "distinctPer10": 80,
+    "repeatsPer10": 323,
+    "repeatShare": 80.1
+  },
+  "runsToSeeWholeIncidentPool": 46,
+  "boutFlavorRepeatShareInRun": 14,
+  "minutes": {
+    "hand": 158.3,
+    "handPassedRun": 164,
+    "autoWatch1x": 5.7,
+    "autoWatch1xPassedRun": 5.9,
+    "autoWatch2x": 3.5,
+    "autoBriefSeconds": 18.3
+  },
+  "merit": {
+    "handPerRun": 2539,
+    "handPassedRun": 2648,
+    "handPerHour": 963,
+    "autoPerRun": 1122,
+    "autoPassedRun": 1171,
+    "timesheetDaily": 750,
+    "timesheetDaysPerPassedAutoRun": 1.6
+  }
+}

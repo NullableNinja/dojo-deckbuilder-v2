@@ -2,7 +2,7 @@
 // fastest win, favourite cards) and the mastery seals it earns. The reducer is pure; the store is localStorage.
 import { useSyncExternalStore } from "react";
 import type { EngineEvent, SavedSession } from "./engine-session.ts";
-import { forgedCardIds } from "./forge-five.ts";
+import { forgedCardIds } from "./forge-table-ids.ts";
 import { saveStorage } from "./save-store.ts";
 import { editionOf } from "./editions.ts";
 import { usageKey } from "../engine/card-stamps.mjs";

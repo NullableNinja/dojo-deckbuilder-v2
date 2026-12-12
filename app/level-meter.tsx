@@ -6,7 +6,7 @@ import { economy, type CareerState, type Milestone } from "./career";
 import { rewardLabel, surpriseLabels } from "./career-labels";
 import { meritOnlyNote } from "./clearance-words";
 import "./level-meter.css";
-import { Term } from "./term";
+import { Term } from "./term-lazy";
 
 const QUARTER_WORDS: Record<number, string> = { 25: "A quarter of the way", 50: "Halfway", 75: "Three quarters of the way" };
 
