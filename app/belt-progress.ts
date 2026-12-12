@@ -3,7 +3,7 @@
 import type { EngineGame, EngineSeat } from "./engine-session.ts";
 import { fighterPowers, type FighterPower } from "./fighter-abilities.ts";
 
-export type BeltStep = { label: string; met: boolean };
+type BeltStep = { label: string; met: boolean };
 export type BeltRequirements = {
   /** The Belt being worked toward, or null at the top rank. */
   next: { name: string; xp: number; rewardSummary: string } | null;

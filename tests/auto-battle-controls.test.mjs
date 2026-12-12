@@ -8,10 +8,11 @@ import { EngineSession } from "../app/engine-session.ts";
 import { clashData } from "../app/clash-engine.ts";
 import { fightLogEntries } from "../app/mat-view.ts";
 import {
-  AUTO_BEAT_MS, autoAllowed, autoFightLog, autoNextCard, autoStyleOf, autoWait, eventCounts, finishedFacts, finishedSummary, handToAuto, holderAt,
+  AUTO_BEAT_MS, autoAllowed, autoFightLog, autoNextCard, autoStyleOf, autoWait, eventCounts, handToAuto, holderAt,
   meritRate, meritSplitWords, percentWords, personToAct, readAutoSpeed, readAutoStyle, skipToResult, stepPaced, switchNow, switchesFromControl,
   takeSeatBack, turnSplitOf, writeAutoSpeed, writeAutoStyle,
 } from "../app/auto-battle-controls.ts";
+import { finishedFacts, finishedSummary } from "../app/auto-finished.ts";
 
 EngineSession.cardPoolSource = () => null;
 EngineSession.careerSource = () => false;

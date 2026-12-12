@@ -5,11 +5,11 @@
 import { reloadForNewVersion } from "./lazy-with-retry";
 
 type MatchEdition = typeof import("./match-edition");
-export type MatchTable = MatchEdition["matchTable"];
+type MatchTable = MatchEdition["matchTable"];
 
 let loading: Promise<MatchEdition> | null = null;
 
-export function loadMatchTables(): Promise<MatchEdition> {
+function loadMatchTables(): Promise<MatchEdition> {
   loading ??= import("./match-edition").catch((error: unknown) => { loading = null; throw error; });
   return loading;
 }

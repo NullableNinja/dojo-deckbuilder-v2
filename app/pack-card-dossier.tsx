@@ -13,7 +13,7 @@ import { PROGRAM_REVISION, PROGRAM_SOURCE, programEntry } from "./program-entry"
 import "./foil.css";
 import "./pack-card-dossier.css";
 
-export type PackCardDossierProps = {
+type PackCardDossierProps = {
   target: ReadTarget;
   /** Where the card came from, in a few words: "Pulled from Iron Wall. Pack 3 · already filed." */
   from: string;

@@ -8,9 +8,9 @@ import { matchIdFor, type MatchReceipt } from "./career.ts";
 import type { AutoBout } from "./ladder-bout.ts";
 
 /** A bout auto-continue played and filed: its result, the log line, and what it paid (null without a career). */
-export type FiledBout = { won: boolean; hpAfter: number; opponentHpAfter?: number; opponentId: string; text: string; merit: number | null; unpaid: boolean };
+type FiledBout = { won: boolean; hpAfter: number; opponentHpAfter?: number; opponentId: string; text: string; merit: number | null; unpaid: boolean };
 
-export type ChainDeps = {
+type ChainDeps = {
   /** Play the run's current bout on the orders' style and file it (pay, Personnel); `unpaid`: Keep going unpaid. */
   fight(run: FieldRun, options: { style: string; unpaid: boolean }): FiledBout;
   /** Whether the Timesheet has no room left today (false without a career: nothing is paid). */
@@ -18,9 +18,9 @@ export type ChainDeps = {
 };
 
 /** The longest orders log a run keeps: the Brief view and the Run Report read the latest lines. */
-export const LOG_LIMIT = 120;
+const LOG_LIMIT = 120;
 
-export type ChainStep = { run: FieldRun; step: OrderStep; entry: OrderLogEntry | null; stop: StopReason | null; bout: FiledBout | null };
+type ChainStep = { run: FieldRun; step: OrderStep; entry: OrderLogEntry | null; stop: StopReason | null; bout: FiledBout | null };
 
 /**
  * One step of auto-continue. Returns the run after it (with the orders and the log line on it), the step taken, and
@@ -73,7 +73,7 @@ export function chainTally(run: FieldRun) {
 }
 
 /** Where a bout played on orders is filed: the career's payroll and the fighter's Personnel File. */
-export type BoutFilers = {
+type BoutFilers = {
   recordMatch(receipt: Omit<MatchReceipt, "day" | "at">): { merit: number; eligible?: boolean } | null;
   recordPersonnel(entry: { id: string; saved: ReturnType<AutoBout["session"]["save"]>; events: AutoBout["session"]["game"]["events"]; winner: number | null; rounds: number; seat: number; at: string }): void;
 };

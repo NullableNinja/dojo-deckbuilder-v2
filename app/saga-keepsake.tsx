@@ -6,8 +6,8 @@ import { useId } from "react";
 import { sagaNames } from "./saga-assets";
 import type { RunEnv } from "./saga-view.ts";
 
-export type KeepsakeOffer = { deskItems: string[]; cards: string[] };
-export type KeepsakePick = { keepsake: string | null; card: string | null };
+type KeepsakeOffer = { deskItems: string[]; cards: string[] };
+type KeepsakePick = { keepsake: string | null; card: string | null };
 
 function PickGroup({ legend, ids, name, picked, onPick }: { legend: string; ids: string[]; name: (id: string) => string; picked: string | null; onPick: (id: string | null) => void }) {
   const group = useId();

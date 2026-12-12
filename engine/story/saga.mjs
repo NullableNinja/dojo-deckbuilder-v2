@@ -275,7 +275,7 @@ export function forgeMaterialTotals(saga) {
 // ---------- The spine, the hand-off and the Keepsake (framework S1, S2, S14; SM2-096, SM2-097, SM2-154) ----------
 
 /** The facts a Saga-level condition reads (an arc's `opensAfter`, a hand-off's `when`): chapters won and arcs complete. */
-export function sagaFacts(saga, worldFlags = worldOf(saga).flags) {
+function sagaFacts(saga, worldFlags = worldOf(saga).flags) {
   const arcs = Object.entries(saga.arcs ?? {});
   return {
     flags: new Set(arcs.flatMap(([, entry]) => entry.flags ?? [])), worldFlags: new Set(worldFlags), protagonistTags: new Set(),

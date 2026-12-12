@@ -4,8 +4,8 @@
 
 /** What a verdict needs to read a finished seat: HP, and for a Boss Blitz bout the boss flag and the roster. */
 import { saveStorage } from "./save-store.ts";
-export type FinishedSeat = { hp: number; isBoss?: boolean; activeIndex?: number; roster?: { hp?: number; knockedOut: boolean }[] | null };
-export type FinishedBout = { kind: string; id: string; winner: number | null; human: number; seats: FinishedSeat[] };
+type FinishedSeat = { hp: number; isBoss?: boolean; activeIndex?: number; roster?: { hp?: number; knockedOut: boolean }[] | null };
+type FinishedBout = { kind: string; id: string; winner: number | null; human: number; seats: FinishedSeat[] };
 
 const KEY = "dojo-deckbuilder-v2:finished-bouts-v1";
 const KEEP = 20;

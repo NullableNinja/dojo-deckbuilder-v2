@@ -4,7 +4,7 @@
 // Without them the sign-in never appears, nothing is downloaded for it and no request leaves the device.
 // The secret (service_role) key is never read here and must never be put in the site or the repository.
 
-export type OAuthProvider = "google" | "discord";
+type OAuthProvider = "google" | "discord";
 export type CloudConfig = { url: string; anonKey: string; host: string; redirectUrl: string | null; providers: OAuthProvider[] };
 const OAUTH_PROVIDERS: readonly OAuthProvider[] = ["google", "discord"];
 
@@ -12,7 +12,7 @@ const OAUTH_PROVIDERS: readonly OAuthProvider[] = ["google", "discord"];
  * The social sign-ins this build offers, from VITE_AUTH_PROVIDERS (for example "google,discord"). E-mail links are
  * always offered; a social button only appears once the owner has switched that provider on in Supabase and listed it.
  */
-export function readAuthProviders(env: Env): OAuthProvider[] {
+function readAuthProviders(env: Env): OAuthProvider[] {
   const raw = typeof env.VITE_AUTH_PROVIDERS === "string" ? env.VITE_AUTH_PROVIDERS : "";
   const wanted = raw.split(",").map((name) => name.trim().toLowerCase());
   return OAUTH_PROVIDERS.filter((provider) => wanted.includes(provider));

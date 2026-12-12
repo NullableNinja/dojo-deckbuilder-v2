@@ -38,13 +38,13 @@ export function migrateThemeChoice(storage: ThemeStore): ThemeChoice {
   return themeChoiceOf(current);
 }
 
-export const systemTheme = (): Theme =>
+const systemTheme = (): Theme =>
   typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 
 export const resolveTheme = (choice: ThemeChoice): Theme => choice === "system" ? systemTheme() : choice;
 
 /** The choice this browser holds, after moving any pre-Dec-3 record over. */
-export const readThemeChoice = (): ThemeChoice => typeof window === "undefined" ? "system" : migrateThemeChoice(saveStorage);
+const readThemeChoice = (): ThemeChoice => typeof window === "undefined" ? "system" : migrateThemeChoice(saveStorage);
 
 /** The theme to paint now: the player's choice, or the device's when they left it to the device. */
 export const readInitialTheme = (): Theme => resolveTheme(readThemeChoice());

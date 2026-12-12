@@ -9,7 +9,7 @@
  */
 export const TONES = ["paper", "ink", "ember", "brass", "manila", "steel", "fold", "line", "stitch", "wire"] as const;
 export type Tone = (typeof TONES)[number];
-export type TokenPart = { d: string; tone: Tone };
+type TokenPart = { d: string; tone: Tone };
 /** `wire`: the outline is a stroke this wide (a paper clip), not a filled shape. */
 export type TokenArt = { outline: string; wire?: number; parts: TokenPart[] };
 

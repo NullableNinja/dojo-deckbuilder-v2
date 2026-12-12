@@ -116,8 +116,8 @@ function plannedProfileReason(data, profileId, stage) {
 /**
  * Why a Boss fight that content plans by catalog ID (a Story Mode elite, a Case File: `{ name, bossProfiles, stages?,
  * encounters? }`) cannot be dealt on this data, each reason prefixed with the fight's name (empty when it can). The
- * checks the Boss seat makes when it starts the fight, read from the data alone, so the edition policy can keep such a
- * fight on the First Printing instead of failing when a player opens it.
+ * checks the Boss seat makes when it starts the fight, read from the data alone, so a fight that cannot be dealt is
+ * caught before a player opens it.
  */
 export function plannedFightReasons(data, fight) {
   const ladder = bossLadder(data);
@@ -199,7 +199,7 @@ const PERFORMED = {
   },
 };
 
-export const SECOND_PRINTING_BOSS_RULES = Object.freeze({
+const SECOND_PRINTING_BOSS_RULES = Object.freeze({
   /** The stage's numbers from its Stage card; the game refuses to start on a missing or disagreeing card. */
   stageRules(game, stage) {
     const reasons = stageReasons(game.data, stage);

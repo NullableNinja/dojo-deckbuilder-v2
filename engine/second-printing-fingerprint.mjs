@@ -1,6 +1,6 @@
 // The Second Printing regression fingerprint (cut-over M12 step 0): seeded games on the Second Printing engine, every
-// result field but the final state hashed, one digest per mode. It replaces the First Printing fingerprints
-// (`npm run engine:fingerprint`, the Boss Blitz digest) as the guard against an engine change moving a recorded game:
+// result field but the final state hashed, one digest per mode. It is the guard against an engine change moving a
+// recorded game:
 // tests/second-printing-fingerprint.test.mjs pins the digests, scripts/engine-regression-fingerprint.mjs prints them.
 // Framework-free and deterministic: every game is seeded, fighters are chosen by seat arithmetic, never by ID or name.
 import { createHash } from "node:crypto";

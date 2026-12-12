@@ -2,7 +2,7 @@
 // exchange (content/fighter-voices.json). Pure: the same seed picks the same lines. Presentation only.
 import voices from "../content/fighter-voices.json" with { type: "json" };
 
-export type VoiceKind = "taunt" | "win" | "lose";
+type VoiceKind = "taunt" | "win" | "lose";
 type Voice = { name: string; taunt: string[]; win: string[]; lose: string[] };
 export type Rivalry = { id: string; name: string; fighters: [string, string]; lines: [string, string] };
 

@@ -8,7 +8,7 @@ const KEY = "dojo-deckbuilder-v2:paper-fu-tours-v1";
 export type TourStatus = "offered-declined" | "in-progress" | "skipped" | "completed";
 /** `runs`: how many times the tour has been started on this device (its guide takes turns by it, guideFor). */
 export type TourEntry = { status: TourStatus; version: number; step?: string; runs?: number };
-export type ToursRecord = Record<string, TourEntry>;
+type ToursRecord = Record<string, TourEntry>;
 
 const STATUSES: ReadonlySet<string> = new Set<TourStatus>(["offered-declined", "in-progress", "skipped", "completed"]);
 

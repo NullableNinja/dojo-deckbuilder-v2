@@ -7,7 +7,7 @@ import { sagaCard, sagaCardArt, sagaCardFacts, type SagaCardFacts } from "./saga
 import { CharacterCard } from "./character-card";
 
 /** The card as a picture: its printed art when the catalog has it, else a paper card with its name and type. */
-export function SagaCardPicture({ id, facts = sagaCardFacts(id) }: { id: string; facts?: SagaCardFacts }) {
+function SagaCardPicture({ id, facts = sagaCardFacts(id) }: { id: string; facts?: SagaCardFacts }) {
   const art = sagaCardArt(id);
   return <span className="saga-card-picture">
     {art ? <img src={art} alt="" loading="lazy" decoding="async" draggable={false} />
@@ -16,7 +16,7 @@ export function SagaCardPicture({ id, facts = sagaCardFacts(id) }: { id: string;
 }
 
 /** The card's facts as text: type, cost, Focus, zone and timing, then the rules text in full and the flavour. */
-export function SagaCardText({ facts }: { facts: SagaCardFacts }) {
+function SagaCardText({ facts }: { facts: SagaCardFacts }) {
   return <div className="saga-card-text">
     <span className="saga-eyebrow">{facts.typeLine}</span>
     <h3>{facts.name}</h3>
@@ -42,7 +42,7 @@ export function SagaCardInspect({ id, onClose, children }: { id: string; onClose
   </dialog>;
 }
 
-export type CardOffer = { key: string | number; cardId: string; take?: { label: string; terms?: string[]; disabled?: string | null; onTake: () => void } };
+type CardOffer = { key: string | number; cardId: string; take?: { label: string; terms?: string[]; disabled?: string | null; onTake: () => void } };
 
 /**
  * Cards offered one per page (a snap-scrolled row: swipe, or the page buttons), each with its whole face and text.

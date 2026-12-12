@@ -41,7 +41,7 @@ const canonical = (value) => Array.isArray(value) ? value.map(canonical) : value
 const same = (left, right) => JSON.stringify(canonical(left)) === JSON.stringify(canonical(right));
 
 /** The Combo policy's default window: its player's own Yell. */
-export const OWN_YELL_WINDOW = "Own Yell, between completely resolved actions";
+const OWN_YELL_WINDOW = "Own Yell, between completely resolved actions";
 /**
  * The activation windows the engine offers a Learned Combo in, by their printed text:
  *   ownYell     its player's own Yell, between completely resolved actions (a legal action)
@@ -453,13 +453,13 @@ const isChosenArmorDiscard = (options) => typeof options.armorBind === "string" 
 /** "The defender discards 1 of their equipped Armor covering that zone, of their choice": the struck fighter's
  * controller chooses among the Armor covering the strike's zone (none: nothing happens). */
 const DEFENDER_DISCARDS_ARMOR = { operation: "defenderDiscardsEquipped", filter: { actualType: "Armor", coversStrikeZone: true }, amount: 1, chooser: "defender" };
-export const isDefenderEquipmentDiscard = (options) => same(options, DEFENDER_DISCARDS_ARMOR);
+const isDefenderEquipmentDiscard = (options) => same(options, DEFENDER_DISCARDS_ARMOR);
 /** "Discard 1 Weapon equipped to your fighter, then Equip the bought Weapon from discard, obeying all costs and slots. It
  * enters ready and grants no printed Equip Focus." */
 const PROCUREMENT_SWAP = { operation: "procurementSwap", purchaseScope: "thisAscendOrdinaryMarket", obeyAllSlotsAndCosts: true, mandatoryPayment: true, suppressPrintedEquipFocus: true, preserveCondition: true };
-export const isProcurementSwap = (options) => typeof options?.oldBind === "string" && typeof options.boughtBind === "string" && same({ ...options, oldBind: undefined, boughtBind: undefined }, PROCUREMENT_SWAP);
+const isProcurementSwap = (options) => typeof options?.oldBind === "string" && typeof options.boughtBind === "string" && same({ ...options, oldBind: undefined, boughtBind: undefined }, PROCUREMENT_SWAP);
 /** "Reveal and reserve them": the cards a select bound stay in hand, revealed, and cannot be used until the action ends. */
-export const isRevealReserve = (options) => typeof options?.bind === "string" && same(options, { operation: "revealAndReserve", bind: options.bind, release: "afterAttack" });
+const isRevealReserve = (options) => typeof options?.bind === "string" && same(options, { operation: "revealAndReserve", bind: options.bind, release: "afterAttack" });
 
 /** Does this filter accept the Attack (its actual tags), and may it be declared in the zone the filter names? */
 export function attackFilterAccepts(card, filter = {}, legalZones = [], strikeFacts = printedStrikeFacts()) {

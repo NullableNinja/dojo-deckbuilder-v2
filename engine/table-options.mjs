@@ -8,7 +8,7 @@
 import { normaliseCustomCardPlacement, normaliseCustomCardsOption } from "./custom-cards.mjs";
 import { normaliseSeatUpgradesOption } from "./seat-upgrades.mjs";
 
-export const TABLE_OPTION_IDS = Object.freeze(["tempo", "locations", "balancedMarket", "balancedMarketCaps", "learnedCombos", "houseRules", "cardPool", "customCards", "customCardPlacement", "seatUpgrades"]);
+const TABLE_OPTION_IDS = Object.freeze(["tempo", "locations", "balancedMarket", "balancedMarketCaps", "learnedCombos", "houseRules", "cardPool", "customCards", "customCardPlacement", "seatUpgrades"]);
 
 function optionDefinitions(definition) {
   const declared = Array.isArray(definition?.tableOptions) ? definition.tableOptions : [];
@@ -19,7 +19,7 @@ function optionDefinitions(definition) {
 export function tableOption(definition, id) { return optionDefinitions(definition).get(id) ?? null; }
 
 /** House-rule variants the engine can execute, keyed by their content/rules.json id. */
-export function houseRuleVariants(definition) {
+function houseRuleVariants(definition) {
   return new Map((tableOption(definition, "houseRules")?.variants ?? []).map((variant) => [variant.id, variant]));
 }
 
@@ -50,7 +50,7 @@ function resolveChoice(declared, id, requested) {
 }
 
 /** Every data set without an edition stamp is the First Printing (createSecondPrintingData stamps its own). */
-export const DEFAULT_EDITION = "first-printing";
+const DEFAULT_EDITION = "first-printing";
 
 /** Whether a house-rule variant may be played in this edition: a variant without `editions` fits every edition. */
 const variantFitsEdition = (variant, edition) => !variant.editions || variant.editions.includes(edition);

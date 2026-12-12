@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Drives #play on a phone (app/play-phone.tsx) and screenshots each state, light and dark: the ticket, each sheet, a
 // Tag Team, the Recent row; and checks the sheets' keyboard contract and 44px targets. Report only.
-//   node scripts/play-phone-check.mjs --base http://localhost:4173/dojo-deckbuilder-v2/ --out DIR
+//   node scripts/probes/play-phone-check.mjs --base http://localhost:4173/dojo-deckbuilder-v2/ --out DIR
 import { mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
-import { veteranRecords } from "./phone-budget-veteran.mjs";
+import { veteranRecords } from "../phone-budget-veteran.mjs";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const args = process.argv.slice(2);

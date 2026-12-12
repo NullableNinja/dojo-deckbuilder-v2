@@ -4,7 +4,7 @@
 // never over the result. This file is the bookkeeping, framework-free so node tests read it.
 import type { Payroll, Reward } from "./career.ts";
 
-export type CeremonyUnlock = { catalogId: string; kind: "fighter" | "boss" };
+type CeremonyUnlock = { catalogId: string; kind: "fighter" | "boss" };
 export type PendingCeremony = { level: number; rewards: Reward[]; unlocks: CeremonyUnlock[] };
 
 /** The ceremony a payroll owes: its new level, that level's rewards and any fighters it unmasks. Null without a level-up. */

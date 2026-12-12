@@ -14,7 +14,7 @@ export type Examiner = (typeof config.examiners)[number];
 export const FUNDAMENTALS = config;
 export const EXAMINERS = config.examiners as Examiner[];
 
-export const examinerCardId = (examiner: Examiner) => `EXAM-${examiner.actor.toUpperCase()}`;
+const examinerCardId = (examiner: Examiner) => `EXAM-${examiner.actor.toUpperCase()}`;
 /** The exam-only fighter for an examiner: their name, the exam's stats, and no rules text, so no powers. */
 export function examinerCard(examiner: Examiner): EngineCard {
   return plainFighterCard({ catalogId: examinerCardId(examiner), name: examiner.name, flavor: examiner.bio, hp: examiner.hp, stats: examiner.stats, lineage: "The Fundamentals" });
@@ -53,7 +53,7 @@ export function examSetup(examiner: Examiner, fighterId: string, seed: number) {
 }
 
 // ---------- Progress (app/fundamentals-progress.ts) ----------
-export { emptyFundamentals, fileExam, parseFundamentals, readFundamentals, type FundamentalsProgress } from "./fundamentals-progress.ts";
+export { emptyFundamentals, fileExam, readFundamentals, type FundamentalsProgress } from "./fundamentals-progress.ts";
 import type { FundamentalsProgress } from "./fundamentals-progress.ts";
 
 /** An exam opens once the one before it is passed. */

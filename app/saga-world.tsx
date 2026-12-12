@@ -9,7 +9,7 @@ const count = (value: unknown) => (Array.isArray(value) ? value.length : value ?
 const plural = (amount: number, word: string) => `${amount} ${word}${amount === 1 ? "" : "s"}`;
 
 /** What one effect changed, in a line a player can check ("Job Board: 1 new contract"), or null for a silent flag. */
-export function changeLine(effect: Bulletin["effects"][number]): string | null {
+function changeLine(effect: Bulletin["effects"][number]): string | null {
   switch (effect.kind) {
     case "location.variant": return `Quick Duel and the mat: ${sagaPlaceName(String(effect.location))} looks different now`;
     case "jobBoard.add": return `Job Board: ${plural(count(effect.contracts), "new contract")}`;

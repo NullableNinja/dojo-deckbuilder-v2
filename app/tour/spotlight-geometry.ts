@@ -4,7 +4,7 @@
 
 export type Box = { left: number; top: number; width: number; height: number };
 export type Size = { width: number; height: number };
-export type NoteSide = "above" | "below" | "between" | "left" | "right" | "centre" | "strip-top" | "strip-bottom";
+type NoteSide = "above" | "below" | "between" | "left" | "right" | "centre" | "strip-top" | "strip-bottom";
 export type NotePlace = { side: NoteSide; left: number; top: number; width: number; /** Where the pointer meets the note, from its left edge. */ pointer: number | null };
 
 export const GUTTER = 16;
@@ -12,9 +12,9 @@ export const GAP = 14;
 /** The ring stands this far outside the control it lights. */
 export const RING_PAD = 6;
 /** From this width the note may sit beside its target (tablet landscape and desktop). */
-export const WIDE = 900;
+const WIDE = 900;
 /** Narrower than this, a note beside its target reads badly; below it the note folds to a strip instead. */
-export const NARROW_NOTE = 280;
+const NARROW_NOTE = 280;
 
 export const padBox = (box: Box, pad: number): Box => ({ left: box.left - pad, top: box.top - pad, width: box.width + 2 * pad, height: box.height + 2 * pad });
 
@@ -46,7 +46,7 @@ const touches = (a: Box, b: Box) => a.left <= b.left + b.width && b.left <= a.le
  * Overlapping boxes merged into one, so the scrim's holes never overlap: with an even-odd fill, two holes over the same
  * spot would fill it in again and cover the very control they are meant to show.
  */
-export function mergeBoxes(boxes: readonly Box[]): Box[] {
+function mergeBoxes(boxes: readonly Box[]): Box[] {
   const merged = [...boxes];
   for (let changed = true; changed;) {
     changed = false;

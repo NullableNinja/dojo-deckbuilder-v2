@@ -23,8 +23,8 @@ export const CLOUD_RECORD_NAME = /^[a-z0-9][a-z0-9._-]{0,79}$/;
 export const CLOUD_WRITE_GAP_SECONDS = 5;
 
 /** What a save breaks: `size` is reported as "too large", every other rule as "refused". */
-export type CloudSaveRule = "shape" | "fields" | "records" | "record-name" | "record-text" | "stamps" | "stamp-text" | "size";
-export type CloudSaveProblem = { rule: CloudSaveRule; words: string };
+type CloudSaveRule = "shape" | "fields" | "records" | "record-name" | "record-text" | "stamps" | "stamp-text" | "size";
+type CloudSaveProblem = { rule: CloudSaveRule; words: string };
 
 const encoder = new TextEncoder();
 const utf8 = (text: string) => encoder.encode(text).length;

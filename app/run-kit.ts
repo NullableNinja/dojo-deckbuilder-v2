@@ -12,7 +12,7 @@ import gameDefinition from "./data/game-definition.json" with { type: "json" };
 import secondPrintingPack from "../content/editions/second-printing/runtime.json" with { type: "json" };
 import { keyedRng, stepRng, type SeededRng } from "./run-seeds.ts";
 
-export { keyedRng, seedFromText, stepRng, type SeededRng } from "./run-seeds.ts";
+export { keyedRng, seedFromText, stepRng } from "./run-seeds.ts";
 
 /** What a run carries. `rerolled` counts rerolls spent per offer key (a Ladder stop, a Story Mode space). */
 export type RunKit = {
@@ -60,7 +60,7 @@ export function secondPrintingKit<K extends Pick<RunKit, "added" | "equipment">>
 }
 
 /** The starter deck by catalog ID, one entry per copy. */
-export const STARTER_DECK = (gameDefinition as unknown as { starterDeck: { catalogId: string; count?: number; copies?: number }[] }).starterDeck.flatMap((entry) => Array.from({ length: entry.count ?? entry.copies ?? 1 }, () => entry.catalogId));
+const STARTER_DECK = (gameDefinition as unknown as { starterDeck: { catalogId: string; count?: number; copies?: number }[] }).starterDeck.flatMap((entry) => Array.from({ length: entry.count ?? entry.copies ?? 1 }, () => entry.catalogId));
 
 /** Starter cards still in the deck that a Shredder may remove. */
 export function shreddable(kit: Pick<RunKit, "removed">) {
@@ -81,13 +81,13 @@ export function pickWeighted<T extends { weight: number }>(rng: SeededRng, items
 }
 
 /** The finds a kit may be offered: under their per-run cap, a Shredder only with something to shred, a nap only when hurt. */
-export function boonsAllowed(kit: Pick<RunKit, "picks" | "removed" | "hp" | "maxHp">, boons: Boon[]) {
+function boonsAllowed(kit: Pick<RunKit, "picks" | "removed" | "hp" | "maxHp">, boons: Boon[]) {
   const taken = (id: string) => kit.picks.filter((pick) => pick === id).length;
   return boons.filter((boon) => (boon.max === undefined || taken(boon.id) < boon.max) && (boon.id !== "shred" || shreddable(kit).length > 0) && (boon.id !== "nap" || kit.hp < kit.maxHp));
 }
 
 /** One offer for a find: a card to add, a Locker Key, a starter card to shred, or the find's own words. */
-export function offerFor(kit: Pick<RunKit, "removed">, boon: Boon, rng: SeededRng): Offer {
+function offerFor(kit: Pick<RunKit, "removed">, boon: Boon, rng: SeededRng): Offer {
   if (boon.id === "requisition") { const card = rng.pick(RUN_MARKET)!; return { boon: boon.id, catalogId: card.catalogId, label: `Requisition: ${card.name}`, text: card.rulesText || "Add this card to your deck." }; }
   if (boon.id === "gear-up") { const card = rng.pick(RUN_EQUIPMENT)!; return { boon: boon.id, catalogId: card.catalogId, label: `Locker Key: ${card.name}`, text: `Start every bout with ${card.name} equipped.` }; }
   if (boon.id === "shred") { const id = rng.pick(shreddable(kit))!; return { boon: boon.id, catalogId: id, label: `Shredder: ${cardName(id)}`, text: `Remove one ${cardName(id)} from your deck for good.` }; }
@@ -190,18 +190,6 @@ export function describeEffects(effects: Dealt): string {
   return parts.length ? parts.join(" · ") : "Nothing happens";
 }
 
-/** Deal the cards an effect names, from the kit's state and the generator. */
-export function dealEffects(kit: Pick<RunKit, "added" | "removed">, effects: Effects, rng: SeededRng): Dealt {
-  const { card, equipment, shred, copy, gamble, ...plain } = effects;
-  const dealt: Dealt = { ...plain };
-  if (card) dealt.card = rng.pick(RUN_MARKET)!.catalogId;
-  if (equipment) dealt.equipment = rng.pick(RUN_EQUIPMENT)!.catalogId;
-  if (shred && shreddable(kit).length) dealt.shred = rng.pick(shreddable(kit));
-  // A copy is of a card you added this run; with none added yet, the copier prints a fresh one.
-  if (copy) dealt.card = kit.added.length ? rng.pick(kit.added) : rng.pick(RUN_MARKET)!.catalogId;
-  if (gamble) dealt.gamble = { chance: gamble.chance, win: dealEffects(kit, gamble.win, rng), lose: dealEffects(kit, gamble.lose, rng) };
-  return dealt;
-}
 
 /** The kit after dealt effects (a gamble already rolled). An incident can hurt but never knocks you out. */
 export function applyEffects<K extends RunKit>(kit: K, effects: Dealt): K {
@@ -258,6 +246,6 @@ export function seatPosition(kit: Pick<RunKit, "hp" | "maxHp" | "focus" | "equip
   };
 }
 
-export const DIFFICULTY_STEPS = ["student", "certified", "master"];
+const DIFFICULTY_STEPS = ["student", "certified", "master"];
 /** One difficulty above `difficulty`, capped at the top. */
 export const stepUp = (difficulty: string, steps = 1) => DIFFICULTY_STEPS[Math.min(DIFFICULTY_STEPS.length - 1, DIFFICULTY_STEPS.indexOf(difficulty) + steps)];

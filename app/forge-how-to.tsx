@@ -24,7 +24,7 @@ function useSheetOpen() {
   return open;
 }
 
-export type ForgeHowTo = {
+type ForgeHowTo = {
   controls: TourControls;
   /** The builder's One page layout as shown: put aside while the how-to runs, which walks the steps one at a time. */
   onePage: boolean;

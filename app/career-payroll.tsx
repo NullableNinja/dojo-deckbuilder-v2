@@ -135,7 +135,7 @@ export function PayrollSlip({ session, filed, motion, startDelay = 450, ceremony
 }
 
 /** The receipt's Forge Five line, and any pride stamp a forged card earned in this match. */
-export function ForgeFiveReceipt({ record }: { record: ForgeMatchRecord }) {
+function ForgeFiveReceipt({ record }: { record: ForgeMatchRecord }) {
   if (!record.lines.length) return null;
   return <div className="payroll-forge-five">
     <p><b aria-hidden="true">★ </b>{forgeReceiptSentence(record.lines)}.</p>

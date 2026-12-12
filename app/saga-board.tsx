@@ -35,7 +35,7 @@ export function SpaceGlyph({ kind }: { kind: string }) {
   return <svg className="saga-glyph" viewBox="0 0 24 24" aria-hidden="true">{path ? <path d={path} /> : <circle cx="12" cy="12" r="3" />}</svg>;
 }
 
-export type SagaBoardProps = {
+type SagaBoardProps = {
   env: RunEnv;
   described: any; // eslint-disable-line @typescript-eslint/no-explicit-any
   /** Where the peg is drawn now (a space id): the engine's peg, or a space on the journey while it travels. */

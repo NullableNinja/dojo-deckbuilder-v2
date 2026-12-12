@@ -53,7 +53,7 @@ export function requirementLabel(item: Cosmetic) {
 }
 
 /** A track position in words: 7 is "Level 7", 7.75 is "Level 7, three quarters of the way to 8". */
-export function levelPositionLabel(position: number) {
+function levelPositionLabel(position: number) {
   const level = Math.floor(position);
   const quarter = Math.round((position - level) * 100);
   if (!quarter) return `Level ${level}`;

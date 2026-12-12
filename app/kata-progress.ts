@@ -3,7 +3,7 @@
 import { saveStorage } from "./save-store.ts";
 const KEY = "dojo-deckbuilder-v2:paper-fu-kata-v1";
 
-export type KataEntry = { solvedAt: string; attempts: number; clean?: boolean };
+type KataEntry = { solvedAt: string; attempts: number; clean?: boolean };
 export type KataProgress = Record<string, KataEntry>;
 export type KataTally = { solved: number; clean: number };
 

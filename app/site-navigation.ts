@@ -18,7 +18,7 @@ export const SHELL_RAIL_QUERY = "(min-width: 1100px)";
 /** The site footer's words. The footer holds no links; on a phone the same lines close the Desk. */
 export const COLOPHON = { motto: "Build your deck. Earn your belt. File the incident.", filing: "Filed with the Department. Probably correctly." } as const;
 
-export type ShellTab = "home" | "story" | "play" | "cards" | "desk";
+type ShellTab = "home" | "story" | "play" | "cards" | "desk";
 export type PlaceOwner = ShellTab | "agent";
 export type DeskDrawer = "play" | "today" | "collect" | "learn";
 export type PlacePage = Exclude<SitePage, "lab">;
@@ -126,7 +126,7 @@ export function tabCurrent(tab: ShellTab, route: SiteRoute): "page" | "true" | u
 }
 
 /** A bar tab as drawn for this player: its own, or the stand-in that holds its place while its mode is still closed. */
-export type BarTab = { id: ShellTab; label: string; page?: PlacePage; icon: ShellTab | "learn" };
+type BarTab = { id: ShellTab; label: string; page?: PlacePage; icon: ShellTab | "learn" };
 /** What holds a closed tab's place. At Level 1 the Card Library is closed, so the Cards slot reads Learn and opens
  *  The Fundamentals (open from the start); the bar keeps its five tabs and never looks broken. The tab's own mode
  *  then arrives with the unlock reveal (app/mode-reveal.tsx), which flies it into this slot. */
