@@ -7,6 +7,8 @@ import { useMemo, useRef } from "react";
 import { reelBeats, type HpSnapshot, type ReelStatus } from "./bout-reel";
 import { BoutReelDialog } from "./bout-reel-dialog";
 import type { SavedSession } from "./engine-session";
+import { encodeReplay } from "./replay-code.ts";
+import { archiveMatch } from "./replay-archive.ts";
 import type { ArtCard } from "./card-art";
 import { sagaCard, sagaNames } from "./saga-assets";
 import { SAGA_EVENT, sagaTable, type SagaBout } from "./saga-launch";
@@ -53,6 +55,15 @@ function statusOf(raw: unknown): ReelStatus {
 
 const reelFighter = (id: string, maxHp: number) => ({ card: sagaCard(id) as unknown as ArtCard, name: sagaNames.fighter(id), maxHp });
 
+/** A watched bout joins the device's archive as a replay code, so the Highlight Binder can keep it (SM2-159). */
+function archiveWatched(session: ReturnType<typeof sagaBoutSession>["session"], won: boolean) {
+  const saved = session.save();
+  void encodeReplay(saved).then((code) => {
+    if (!code) return;
+    archiveMatch({ id: `${saved.setup.mode}:${saved.setup.seed}:${saved.setup.fighters.join("+")}`, at: new Date().toISOString(), mode: saved.setup.mode, fighters: saved.setup.fighters, human: 0, winner: won ? 0 : 1, rounds: session.game.round, code, event: "saga" });
+  }).catch(() => undefined);
+}
+
 /** The watched bout as the bout reel; closing it files the result. */
 export default function SagaWatch({ bout, boutKey, place, onDone, onTakeOver }: {
   bout: SagaBout; boutKey: string; place: string; onDone: (result: { won: boolean; hpAfter: number; opponentHpAfter?: number; receipt?: AutoReceipt | null }) => void;
@@ -70,5 +81,5 @@ export default function SagaWatch({ bout, boutKey, place, onDone, onTakeOver }: 
     startStatus={watched.startStatus} speed={speed} onSpeed={(next) => { fastest.current = Math.max(fastest.current, next); writeSagaPrefs(withSpeed(readSagaPrefs(), bout.kind, next)); }}
     onSkip={(share) => { skipped.current = share; }}
     onTakeOver={onTakeOver ? (eventIndex) => { const save = takeOverSave(watched.session, eventIndex, { speed: fastest.current }); if (save) onTakeOver(save); } : undefined}
-    onClose={() => onDone({ ...watched.outcome, receipt: watched.receipt({ speed: fastest.current, skippedShare: skipped.current }) })} />;
+    onClose={() => { archiveWatched(watched.session, watched.outcome.won); onDone({ ...watched.outcome, receipt: watched.receipt({ speed: fastest.current, skippedShare: skipped.current }) }); }} />;
 }
