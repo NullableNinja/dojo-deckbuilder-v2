@@ -221,7 +221,10 @@
         "label": "Walk away",
         "walkAway": true
       }
-    ]
+    ],
+    "requires": {
+      "chapterWon": "ch-006-1"
+    }
   },
   {
     "id": "act-i-enc-free-lunch",
@@ -303,10 +306,10 @@
       "invoices"
     ],
     "canonEvent": "EVT-08",
-    "delivery": "narrator_caption",
+    "delivery": "overheard",
     "text": [
       {
-        "delivery": "narrator_caption",
+        "delivery": "overheard",
         "text": "A circuit judge's old scorecard blows past."
       },
       {

@@ -106,10 +106,16 @@ test("validator: rewards go through the career pipeline's kinds", () => {
   hasError(broken((raw) => { chapter(raw, "parry-1").chapter.rewards.firstClear[0].kind = "forge-material"; }), /"forge-material" is not a career reward kind\. Did you mean "forgeMaterial"\?/);
 });
 
-test("the demo deals lots of events in many voices: every chapter has 12 first-run events, 6 held back, and no voice over 40%", () => {
+test("the demo deals lots of events in many voices: every authored chapter has 12 first-run events, 6 held back, and no voice over 40%", () => {
   const raw = demoRaw();
   const deliveries = new Set();
-  for (const entry of raw.chapters.filter((item) => item.board)) {
+  // A chapter cut from the Classic boards draws from its act's pool and the global one until writers give it its own.
+  for (const entry of raw.chapters.filter((item) => item.board && item.chapter.source === "classic")) {
+    assert.equal(entry.chapter.events.mix.chapter, 0, entry.chapter.id);
+    assert.ok(entry.board.tiles.some((tile) => (tile.passing ?? []).some((effect) => effect.kind === "event.draw")), `${entry.chapter.id} has a noticeboard`);
+    assert.ok(entry.chapter.consolation?.tornPage?.text, `${entry.chapter.id} has a Torn Page for a lost run`);
+  }
+  for (const entry of raw.chapters.filter((item) => item.board && item.chapter.source !== "classic")) {
     const events = entry.events;
     assert.ok(events.filter((event) => !event.replayOnly && !event.chainOnly).length >= 12, entry.chapter.id);
     assert.ok(events.filter((event) => event.replayOnly).length >= 6, entry.chapter.id);

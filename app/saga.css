@@ -315,8 +315,10 @@
 .saga-receipt-case { margin: 0; color: var(--pf-muted); font-size: 11px; }
 
 /* ---------- Arcs and chapters ---------- */
-.saga-arcs { display: grid; gap: 14px; max-width: 560px; min-height: 100dvh; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 14px) var(--saga-gutter) calc(env(safe-area-inset-bottom) + 96px); color: var(--pf-ink); background: var(--pf-canvas); }
+.saga-arcs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 560px; min-height: 100dvh; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 14px) var(--saga-gutter) calc(env(safe-area-inset-bottom) + 96px); color: var(--pf-ink); background: var(--pf-canvas); }
 .saga-covers { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
+/* The act a run of covers belongs to: a stamp before its first arc, so 41 arcs read as six acts. */
+.saga-covers-act { display: grid; flex: 0 0 auto; place-items: center; width: 28px; color: var(--pf-ink-soft); font: 800 11px/1 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg); border-inline-start: 2px solid var(--pf-line-strong); }
 .saga-cover { display: grid; flex: 0 0 auto; justify-items: center; gap: 4px; width: 92px; min-height: 44px; padding: 6px; color: var(--pf-ink); background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-radius: var(--pf-radius-small); }
 .saga-cover img, .saga-cover .saga-silhouette { width: 64px; height: 64px; object-fit: cover; object-position: 50% 15%; border-radius: 4px; background: var(--pf-stage); }
 .saga-cover b { font: 800 11px/1.2 var(--pf-label); letter-spacing: .04em; text-align: center; text-transform: uppercase; }
