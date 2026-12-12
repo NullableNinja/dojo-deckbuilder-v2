@@ -96,10 +96,19 @@ try {
     if (desk.small.length) failures.push(`${where}: controls under 44px: ${desk.small.join(", ")}`);
     if (desk.sideways) failures.push(`${where}: scrolls sideways`);
     if (!desk.inert) failures.push(`${where}: the page behind is not inert`);
+    // Focus must be back on the Desk tab as soon as the Desk is gone, with no grace period.
     await page.keyboard.press("Escape");
-    await page.waitForTimeout(200);
+    await page.waitForSelector(".desk", { state: "detached" });
     const closed = await page.evaluate(() => ({ open: Boolean(document.querySelector(".desk")), focus: document.activeElement?.className ?? "" }));
     if (closed.open || !closed.focus.includes("shell-tab--desk")) failures.push(`${where}: Escape left ${JSON.stringify(closed)}`);
+    // Opened with "/" while nothing has focus (the opener is the page body): Escape still lands on the Desk tab.
+    await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
+    await page.keyboard.press("/");
+    await page.waitForSelector(".desk");
+    await page.keyboard.press("Escape");
+    await page.waitForSelector(".desk", { state: "detached" });
+    const fromKey = await page.evaluate(() => document.activeElement?.className ?? "");
+    if (!fromKey.includes("shell-tab--desk")) failures.push(`${where}: after "/" and Escape, focus on "${fromKey}"`);
     await page.locator(".agent-badge").click();
     await page.waitForSelector("dialog.agent-card[open]");
     await page.waitForTimeout(150);
