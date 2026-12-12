@@ -20,6 +20,9 @@ const parry = {
       id: "parry-1", noticeboard: "Sign-up sheet by the mats", tornPage: { id: "torn-parry-1-dish", title: "The Dish, Itemized", text: "A page torn from a ledger: 'One casserole dish, orange, with lid. Lid: on loan.' The loan has no end date." }, title: "The Dish", campaign: "DDB-CHR-CORE-001", node: "001-chapter-1", withOpening: true, backdrop: "break-room-sink",
       titleCard: "campaigns/001/001-chapter-1", cast: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-014"],
       fights: ["DDB-CHR-CORE-012", "DDB-CHR-CORE-029"], elite: "DDB-CHR-CORE-006", boss: "DDB-CHR-CORE-014",
+      // The first chapter is gentle (the owner, Dec 11: stuck on hard early fights): its elite and boss play at the
+      // lowest difficulty, so a weak player wins it about four times in five.
+      eliteDifficulty: "student", bossDifficulty: "student",
       objective: { kind: "collect", count: 3, label: "Take three witness statements", reward: [{ kind: "deskItem.add", offer: 2 }] },
       mutations: [
         { onLap: 2, label: "A spare table appears by the hatch", effects: [{ kind: "board.plant", tileKind: "treasure", ahead: [3, 9] }] },

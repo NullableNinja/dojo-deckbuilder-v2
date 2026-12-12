@@ -216,8 +216,8 @@ function chapterFile(spec, arc) {
     storyStops: stops,
     bouts: {
       fights: { count: 2, opponents: spec.fights, difficulty: arc.difficulty },
-      elite: { opponentId: spec.elite, difficultySteps: 1 },
-      boss: { opponentId: spec.boss, scene: `${spec.id}.vs`, onWin: `${spec.id}.won`, onLoss: `${spec.id}.lost` },
+      elite: { opponentId: spec.elite, ...(spec.eliteDifficulty ? { difficulty: spec.eliteDifficulty } : { difficultySteps: 1 }) },
+      boss: { opponentId: spec.boss, ...(spec.bossDifficulty ? { difficulty: spec.bossDifficulty } : {}), scene: `${spec.id}.vs`, onWin: `${spec.id}.won`, onLoss: `${spec.id}.lost` },
       carbons: spec.fights,
     },
     events: { file: "events.json", act: arc.act, mix: { chapter: 0.5, act: 0.2, global: 0.3 } },
