@@ -10,7 +10,7 @@ import { controllerPolicies } from "../engine/seat-control.mjs";
 import { cloneGame } from "../engine/game-clone.mjs";
 import type { EngineAction, EngineEvent, EngineGame, EnginePending } from "./engine-session.ts";
 import type { FightLogEntry } from "./mat-view.ts";
-import { payrollSplitWords, type TurnSplit } from "./merit-split.ts";
+import type { TurnSplit } from "./merit-split.ts";
 import { saveKey, saveStorage } from "./save-store.ts";
 import { autoStyleRecord, legacyAutoStyleRecord } from "./save-manifest.ts";
 
@@ -280,25 +280,3 @@ export function autoFightLog(entries: readonly FightLogEntry[], switches: readon
   for (const rest of pending) if (rest.event > oldest || !plays.length) merged.push(rest.note);
   return merged;
 }
-
-// ---------- The "Your fighter finished the bout" card (§3.7) ----------
-
-export type FinishedFacts = { won: boolean; round: number; hp: number; maxHp: number; merit: number | null; split: string | null };
-
-type PayrollLike = { lines?: { id: string; turns?: number; autoTurns?: number; rate?: number }[]; merit?: number; eligible?: boolean } | null | undefined;
-
-/** What the card says about a finished bout: the result, the round, your HP left, what it paid and the Merit split. */
-export function finishedFacts(game: Pick<EngineGame, "winner" | "round" | "players">, seat: number, payroll?: PayrollLike): FinishedFacts {
-  const me = game.players[seat];
-  const merit = payroll && payroll.eligible !== false && typeof payroll.merit === "number" ? payroll.merit : null;
-  return {
-    won: game.winner === seat,
-    round: game.round,
-    hp: Math.max(0, me?.hp ?? 0),
-    maxHp: me?.maxHp ?? 0,
-    merit,
-    split: payrollSplitWords(payroll?.lines),
-  };
-}
-
-export const finishedSummary = (facts: FinishedFacts) => `${facts.won ? "Won" : "Lost"} in round ${facts.round}, ${facts.hp} of ${facts.maxHp} HP left${facts.merit !== null ? `, ${facts.merit} Merit` : ""}.`;
