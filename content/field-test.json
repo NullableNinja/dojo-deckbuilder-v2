@@ -62,8 +62,8 @@
         "boss"
       ],
       "difficulty": "certified",
-      "opponentHp": 18,
-      "bossHpBonus": 6,
+      "opponentHp": 21,
+      "bossHpBonus": 8,
       "band": "mid",
       "eliteTwists": "mid",
       "boss": {
@@ -85,8 +85,8 @@
         "boss"
       ],
       "difficulty": "certified",
-      "opponentHp": 19,
-      "bossHpBonus": 6,
+      "opponentHp": 28,
+      "bossHpBonus": 10,
       "band": "mid",
       "eliteTwists": "mid",
       "boss": {
@@ -109,8 +109,8 @@
         "boss"
       ],
       "difficulty": "certified",
-      "opponentHp": 20,
-      "bossHpBonus": 6,
+      "opponentHp": 30,
+      "bossHpBonus": 11,
       "band": "mid",
       "eliteTwists": "mid",
       "boss": {
@@ -132,8 +132,8 @@
         "boss"
       ],
       "difficulty": "master",
-      "opponentHp": 22,
-      "bossHpBonus": 8,
+      "opponentHp": 31,
+      "bossHpBonus": 12,
       "band": "late",
       "eliteTwists": "late",
       "boss": {
@@ -156,8 +156,8 @@
         "boss"
       ],
       "difficulty": "master",
-      "opponentHp": 24,
-      "bossHpBonus": 10,
+      "opponentHp": 33,
+      "bossHpBonus": 14,
       "band": "late",
       "eliteTwists": "late",
       "boss": {
@@ -321,7 +321,7 @@
   "rerollSummary": "At a lucky find or the Supply Closet, a reroll swaps all three offers for three new ones. Each run starts with rerollsPerRun free rerolls and can never hold or spend more than maxRerollsPerRun in total. To fund the reroll with a rewarded ad later, set rerollsPerRun to 0 and call grantReroll (app/field-test.ts) once the ad has played.",
   "maxRerollsPerRun": 1,
   "plan": 3,
-  "eliteHpBonus": 5,
+  "eliteHpBonus": 6,
   "vendingHpCost": 4,
   "events": [
     {
@@ -1383,7 +1383,7 @@
               "from": "market"
             }
           ],
-          "price": 3,
+          "price": 5,
           "weight": 4
         },
         {
@@ -1394,7 +1394,7 @@
               "from": "random"
             }
           ],
-          "price": 5,
+          "price": 8,
           "weight": 2
         },
         {
@@ -1405,7 +1405,7 @@
               "from": "starter"
             }
           ],
-          "price": 4,
+          "price": 5,
           "weight": 2
         },
         {
@@ -1416,7 +1416,7 @@
               "amount": 8
             }
           ],
-          "price": 2,
+          "price": 3,
           "weight": 3
         },
         {
@@ -1431,7 +1431,7 @@
               "amount": 3
             }
           ],
-          "price": 4,
+          "price": 6,
           "weight": 2
         },
         {
@@ -1442,7 +1442,7 @@
               "amount": 1
             }
           ],
-          "price": 3,
+          "price": 4,
           "weight": 1
         },
         {
@@ -1453,7 +1453,7 @@
               "amount": 1
             }
           ],
-          "price": 9,
+          "price": 12,
           "weight": 1
         },
         {
@@ -1464,7 +1464,7 @@
               "amount": 1
             }
           ],
-          "price": 8,
+          "price": 10,
           "weight": 1
         }
       ]
@@ -1484,7 +1484,7 @@
               "from": "added"
             }
           ],
-          "price": 3,
+          "price": 5,
           "weight": 3
         },
         {
@@ -1499,7 +1499,7 @@
               "amount": -1
             }
           ],
-          "price": 4,
+          "price": 6,
           "weight": 2
         },
         {
@@ -1510,7 +1510,7 @@
               "amount": 12
             }
           ],
-          "price": 3,
+          "price": 4,
           "weight": 3
         },
         {
@@ -1521,7 +1521,7 @@
               "from": "starter"
             }
           ],
-          "price": 3,
+          "price": 4,
           "weight": 2
         },
         {
@@ -1532,7 +1532,7 @@
               "from": "market"
             }
           ],
-          "price": 2,
+          "price": 4,
           "weight": 2
         }
       ]
@@ -1629,9 +1629,9 @@
       {
         "id": "union-rep",
         "name": "The Union Rep",
-        "text": "Plays one step below the elite's difficulty, but +6 HP.",
+        "text": "Plays one step below the elite's difficulty, but +4 HP.",
         "them": {
-          "hp": 6
+          "hp": 4
         },
         "difficultyStep": 0
       },
@@ -1654,27 +1654,30 @@
       {
         "id": "forklift-certified",
         "name": "Forklift Certified",
-        "text": "They start with +1 Focus.",
+        "text": "+1 Focus and a piece of Equipment.",
         "them": {
-          "focus": 1
+          "focus": 1,
+          "equipment": 1
         }
       },
       {
         "id": "employee-of-the-month",
         "name": "Employee of the Month",
-        "text": "+4 HP. Beat them and the Trophy Case deals one more Equipment.",
+        "text": "+4 HP and a piece of Equipment. Beat them and the Trophy Case deals one more Equipment.",
         "them": {
-          "hp": 4
+          "hp": 4,
+          "equipment": 1
         },
         "rewardOffers": 1
       },
       {
         "id": "duplex",
         "name": "Printed Twice",
-        "text": "+3 HP and +1 Focus. A copy of their best card joins your deck if you win.",
+        "text": "+3 HP, +1 Focus and a piece of Equipment. A copy of their best card joins your deck if you win.",
         "them": {
           "hp": 3,
-          "focus": 1
+          "focus": 1,
+          "equipment": 1
         },
         "prize": [
           {
@@ -1686,17 +1689,18 @@
       {
         "id": "reply-all",
         "name": "Reply-All",
-        "text": "They start with a piece of Equipment dealt from the run's printing.",
+        "text": "They start with two pieces of Equipment dealt from the run's printing.",
         "them": {
-          "equipment": 1
+          "equipment": 2
         }
       },
       {
         "id": "quota-crusher",
         "name": "Quota Crusher",
-        "text": "+2 Focus. Winning also heals 4.",
+        "text": "+2 Focus and a piece of Equipment. Winning also heals 4.",
         "them": {
-          "focus": 2
+          "focus": 2,
+          "equipment": 1
         },
         "prize": [
           {
@@ -1708,9 +1712,10 @@
       {
         "id": "shift-supervisor",
         "name": "Shift Supervisor",
-        "text": "+5 HP. Win for a Spare Uniform.",
+        "text": "+5 HP and a piece of Equipment. Win for a Spare Uniform.",
         "them": {
-          "hp": 5
+          "hp": 5,
+          "equipment": 1
         },
         "prize": [
           {
@@ -1722,10 +1727,11 @@
       {
         "id": "corner-office",
         "name": "Corner Office",
-        "text": "+2 Focus and +2 HP. Win for a free reroll.",
+        "text": "+2 Focus, +2 HP and a piece of Equipment. Win for a free reroll.",
         "them": {
           "focus": 2,
-          "hp": 2
+          "hp": 2,
+          "equipment": 1
         },
         "prize": [
           {
@@ -1739,19 +1745,21 @@
       {
         "id": "employee-of-the-month",
         "name": "Employee of the Month",
-        "text": "+4 HP. Beat them and the Trophy Case deals one more Equipment.",
+        "text": "+4 HP and two pieces of Equipment. Beat them and the Trophy Case deals one more Equipment.",
         "them": {
-          "hp": 4
+          "hp": 4,
+          "equipment": 2
         },
         "rewardOffers": 1
       },
       {
         "id": "duplex",
         "name": "Printed Twice",
-        "text": "+3 HP and +1 Focus. A copy of their best card joins your deck if you win.",
+        "text": "+3 HP, +1 Focus and two pieces of Equipment. A copy of their best card joins your deck if you win.",
         "them": {
           "hp": 3,
-          "focus": 1
+          "focus": 1,
+          "equipment": 2
         },
         "prize": [
           {
@@ -1763,18 +1771,19 @@
       {
         "id": "reply-all",
         "name": "Reply-All",
-        "text": "They start with a piece of Equipment dealt from the run's printing.",
+        "text": "They start with three pieces of Equipment dealt from the run's printing.",
         "them": {
-          "equipment": 1
+          "equipment": 3
         }
       },
       {
         "id": "corner-office",
         "name": "Corner Office",
-        "text": "+2 Focus and +2 HP. Win for a free reroll.",
+        "text": "+2 Focus, +2 HP and two pieces of Equipment. Win for a free reroll.",
         "them": {
           "focus": 2,
-          "hp": 2
+          "hp": 2,
+          "equipment": 2
         },
         "prize": [
           {
@@ -1786,9 +1795,10 @@
       {
         "id": "shift-supervisor",
         "name": "Shift Supervisor",
-        "text": "+5 HP. Win for a Spare Uniform.",
+        "text": "+5 HP and two pieces of Equipment. Win for a Spare Uniform.",
         "them": {
-          "hp": 5
+          "hp": 5,
+          "equipment": 2
         },
         "prize": [
           {
@@ -1800,9 +1810,10 @@
       {
         "id": "forklift-certified",
         "name": "Forklift Certified",
-        "text": "They start with +1 Focus.",
+        "text": "+1 Focus and two pieces of Equipment.",
         "them": {
-          "focus": 1
+          "focus": 1,
+          "equipment": 2
         }
       }
     ]
@@ -1811,15 +1822,15 @@
     {
       "id": "middle-manager",
       "name": "Middle Manager",
-      "text": "Delegates everything except violence. Starts with +1 Focus and a random piece of Equipment.",
+      "text": "Delegates everything except violence. Starts with +1 Focus and three random pieces of Equipment.",
+      "them": {
+        "focus": 1,
+        "equipment": 3
+      },
       "bands": [
         "mid",
         "late"
       ],
-      "them": {
-        "focus": 1,
-        "equipment": 1
-      },
       "prize": [
         {
           "kind": "hp",
@@ -1830,13 +1841,16 @@
     {
       "id": "the-auditor",
       "name": "The Auditor",
-      "text": "Finds the discrepancy, which is you. You start 3 HP down; win for +2 Max HP.",
+      "text": "Finds the discrepancy, which is you. You start 3 HP down and they carry two pieces of Equipment; win for +2 Max HP.",
       "bands": [
         "mid",
         "late"
       ],
       "you": {
         "hp": -3
+      },
+      "them": {
+        "equipment": 2
       },
       "prize": [
         {
@@ -1848,7 +1862,7 @@
     {
       "id": "regional-rep",
       "name": "The Regional Rep",
-      "text": "Flew in for this. Has 5 more HP and a lanyard. You start with +1 Focus.",
+      "text": "Flew in for this. Has 5 more HP, a lanyard and two pieces of Equipment. You start with +1 Focus.",
       "bands": [
         "mid",
         "late"
@@ -1857,7 +1871,8 @@
         "focus": 1
       },
       "them": {
-        "hp": 5
+        "hp": 5,
+        "equipment": 2
       },
       "prize": [
         {
@@ -1869,9 +1884,10 @@
     {
       "id": "founders-portrait",
       "name": "The Founder's Portrait",
-      "text": "The eyes follow you. So does the opponent, who starts with +1 Focus.",
+      "text": "The eyes follow you. So does the opponent, who starts with +1 Focus and two pieces of Equipment.",
       "them": {
-        "focus": 1
+        "focus": 1,
+        "equipment": 2
       },
       "prize": [
         {
@@ -1883,14 +1899,15 @@
     {
       "id": "performance-bonus",
       "name": "Performance Bonus",
-      "text": "Ten minutes of overtime pay on the line. Opponent +3 HP; win for a Desk Item.",
+      "text": "Ten minutes of overtime pay on the line. Opponent +3 HP and two pieces of Equipment; win for a Desk Item.",
+      "them": {
+        "hp": 3,
+        "equipment": 2
+      },
       "bands": [
         "mid",
         "late"
       ],
-      "them": {
-        "hp": 3
-      },
       "prize": [
         {
           "kind": "maxHp",
