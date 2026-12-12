@@ -78,7 +78,7 @@ export type MatchResultProps = {
 };
 
 const TILE_WORDS: Record<ResultTile, { label: string; sub: string }> = {
-  comic: { label: "K.O. Comic", sub: "The last exchange" },
+  comic: { label: "K.O. Poster", sub: "The poster of this match" },
   sensei: { label: "Sensei's Review", sub: "Notes on your play" },
   replay: { label: "Watch it back", sub: "The whole bout" },
 };
@@ -253,7 +253,7 @@ function ResultSheetPage({ game, session, human, saved, filed, friendly = false,
     {sheet === "sensei" && saved && <ResultSheet kind="sensei" eyebrow="Sensei's Review" title="Notes on your play" onClose={close}>
       <SenseiReviewPanel saved={saved} />
     </ResultSheet>}
-    {sheet === "comic" && story && <TopLayer rank={LAYER.sheet}><KoComic game={game} story={story} still={still} onDone={close} /></TopLayer>}
+    {sheet === "comic" && story && <TopLayer rank={LAYER.sheet}><KoComic game={game} story={story} still={still} onDone={close} saved={saved} human={human} mode={eventLabel(kind) ?? "Quick Duel"} auto={split.autoTurns > 0} onWatch={onWatch ? () => { close(); onWatch(); } : undefined} /></TopLayer>}
   </TopLayer>;
 }
 
