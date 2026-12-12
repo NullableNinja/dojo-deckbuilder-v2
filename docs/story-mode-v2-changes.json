@@ -2901,10 +2901,12 @@
       "baselineSource": "code: app/story-mode.css media queries 1180/860/480 px",
       "target": "side sheet beside the map",
       "milestone": "M2b",
-      "verify": "npm run audit:story: 664 × 390, both themes",
+      "verify": "M2b browser audit at 844 x 390 (Roll inside the viewport on arrival, no sideways scroll); npm run audit:story phone-landscape runs",
       "scorecard": [
         10
-      ]
+      ],
+      "status": "delivered",
+      "statusNote": "Phone landscape: the board scrolls in its own left column at a portrait height; the run strip and the dice stay pinned on the right, so Roll is on screen on arrival."
     },
     {
       "id": "SM2-184",
