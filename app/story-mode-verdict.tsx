@@ -16,7 +16,7 @@ const COPY: Record<Exclude<Filed, "stale">, string> = {
   renewed: "Clipwell's contest fails. The last line on your record is struck and the license is renewed. The Minutes are waiting to be signed.",
   outtake: "Clipwell holds the floor this time. It goes in the Night Book as an Outtake; the claims you answered stay answered, and the hearing waits for you.",
   won: "Bout won. Your HP carries to the next space with a little patching up, and there is a card to pick for the run.",
-  spare: "Knocked out, but you packed a Spare Uniform: you are back in at half HP for another go at this bout.",
+  spare: "Knocked out, but you packed a Spare Uniform: you're back up at half HP, and they're still hurt. The next go picks up the same fight.",
   out: "The run ends here. Every chapter won, every Corkboard pin and every record line stays; the page starts again from its last checkpoint with a fresh run.",
 };
 
@@ -33,9 +33,9 @@ export default function StoryModeVerdict({ game, human, eventId }: { game: Engin
     }
     const run = save.run;
     if (!run || !eventId.startsWith(`${run.id}:`)) { setFiled({ outcome: "stale", act: null }); return; }
-    const { won, hpAfter } = storyBoutResult(game as never, human);
+    const { won, hpAfter, opponentHpAfter } = storyBoutResult(game as never, human);
     const facts = factsFrom(readLivingSave(), fundamentalsPassed());
-    const next = recordStoryBout(run, save.story, facts, { key: eventId, attempt: attemptOfKey(eventId), won, hpAfter });
+    const next = recordStoryBout(run, save.story, facts, { key: eventId, attempt: attemptOfKey(eventId), won, hpAfter, opponentHpAfter });
     if (next.run !== run) writeStorySave({ ...save, run: next.run, story: next.story });
     const bout = next.run.bouts.find((entry) => entry.key === eventId);
     const outcome: Filed = !bout ? "stale" : bout.won ? "won" : next.run.status === "out" ? "out" : "spare";

@@ -6,6 +6,7 @@
 // rule is in app/story-mode.ts.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { facingProps } from "./card-art";
+import { opponentHpWords } from "./spare-uniform";
 import { catalogCardName, fighterPortrait, fighterShortName, isCatalogCard, ownedFighters } from "./fighter-roster";
 import { markPostCreditsSeen, type Dossier } from "./living-dojo";
 import { prefersReducedMotion } from "./paper-toast-context";
@@ -146,12 +147,12 @@ function EncounterBout({ run, facts, save, commit }: SpaceProps) {
     <button type="button" className="button primary" onClick={() => { const next = passSpace(run, save.story, facts); commit(next.run, next.story); }}>Move on</button>
   </div>;
   const elite = here?.kind === "elite";
-  const opponentHp = setup.position.seats[1].hp;
+  const opponentHp = opponentHpWords(setup.position.seats[1]);
   return <div className={`sm-bout${setup.carbon ? " is-carbon" : ""}`}>
     <Heading kicker={elite ? "Senior Carbon · elite" : here?.kind === "auditor" ? "Contesting the fee" : "Encounter"}>{card?.title ?? `A Carbon of ${shortName(setup.opponentId)}`}</Heading>
     {card && <Lines boxes={card.text.filter((box) => !box.draft)} />}
     <div className="field-versus"><img src={portraitOf(run.fighterId)} alt="" {...facingProps(portraitOf(run.fighterId))} /><span aria-hidden="true">vs</span><img className="sm-carbon-plate" src={portraitOf(setup.opponentId)} alt="" {...facingProps(portraitOf(setup.opponentId))} /></div>
-    <p className="sm-bout-line"><b>{setup.carbon ? `Carbon of ${shortName(setup.opponentId)}` : shortName(setup.opponentId)}</b> · {opponentHp} HP · {setup.difficulty} difficulty{elite ? " · drops a Desk Item" : ""}</p>
+    <p className="sm-bout-line"><b>{setup.carbon ? `Carbon of ${shortName(setup.opponentId)}` : shortName(setup.opponentId)}</b> · {opponentHp} · {setup.difficulty} difficulty{elite ? " · drops a Desk Item" : ""}</p>
     {setup.carbon && <CarbonInvoice opponentId={setup.opponentId} />}
     <CarePackageOffer run={run} commit={commit} />
     <div className="field-actions">

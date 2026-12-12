@@ -8,7 +8,7 @@ import { matchIdFor, type MatchReceipt } from "./career.ts";
 import type { AutoBout } from "./ladder-bout.ts";
 
 /** A bout auto-continue played and filed: its result, the log line, and what it paid (null without a career). */
-export type FiledBout = { won: boolean; hpAfter: number; opponentId: string; text: string; merit: number | null; unpaid: boolean };
+export type FiledBout = { won: boolean; hpAfter: number; opponentHpAfter?: number; opponentId: string; text: string; merit: number | null; unpaid: boolean };
 
 export type ChainDeps = {
   /** Play the run's current bout on the orders' style and file it (pay, Personnel); `unpaid`: Keep going unpaid. */

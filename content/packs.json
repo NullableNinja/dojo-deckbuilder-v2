@@ -343,6 +343,11 @@
         "auto-continue": { "label": "Auto-continue" },
         "offline": { "label": "Sparring reports", "dayShare": 0.334 },
         "unwatched": { "label": "Auto turns you skipped" }
+      },
+      "exempt": {
+        "summary": "Owner (Dec 12): Story Mode is finite chapter content, not farmable, so its bouts always pay their Merit however they were played (by hand, handed to Auto on the mat or in the pop-up, watched, quick-filed) and are never charged to or capped by the Timesheet. Listed by match event kind (app/match-events.ts). Clearance still weighs them by how they were played (earnRules.clearance).",
+        "label": "Story Mode: not counted against your daily Timesheet",
+        "events": ["story", "story-mode", "saga"]
       }
     },
     "clearance": {
