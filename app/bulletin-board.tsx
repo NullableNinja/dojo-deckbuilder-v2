@@ -11,6 +11,8 @@ import { launchKata } from "./kata-launch.ts";
 import { OFFERS_AUTO, queueLaunch } from "./launch-queue.ts";
 import { matchTable } from "./match-edition";
 import { navigate } from "./routing";
+import { useState } from "react";
+import { markBulletinRead, pinnedBulletins } from "./world-state.ts";
 
 type Fighter = { catalogId: string; name: string; cardType: string; flavorText?: string | null };
 const FIGHTERS = (cardsJson as unknown as { cards: Fighter[] }).cards.filter((card) => card.cardType === "Character" && fighterIllustrationUrl(card));
@@ -27,6 +29,9 @@ export function BulletinBoard() {
   const featured = FIGHTERS[(board.fighterIndex + board.problemIndex + 7) % FIGHTERS.length];
   const problem = KATA_POOL[board.problemIndex];
   const rivalry = rivalries[board.rivalryIndex];
+  // A Story Mode World Change pins its Bulletin here until it is read (framework §1.3, home.pin).
+  const [pinned, setPinned] = useState(() => pinnedBulletins() as { id: string; headline: string; body: string }[]);
+  const read = (id: string) => { markBulletinRead(id); setPinned((now) => now.filter((entry) => entry.id !== id)); };
   const answer = () => {
     queueLaunch({ mode: "quick-duel", fighterId: you.catalogId, opponentId: them.catalogId, seed: board.seed, table: matchTable("incident", board.incident.table), difficulty: "certified", event: { kind: "incident", id: `${board.incident.id}-${board.week}` }, auto: OFFERS_AUTO });
     navigate({ page: "playtest" });
@@ -34,6 +39,16 @@ export function BulletinBoard() {
   return <section className="shell bulletin" aria-labelledby="bulletin-title">
     <header className="bulletin-head"><span className="home-block-tab" aria-hidden="true" /><div><h2 id="bulletin-title">Department Bulletin</h2><p>Week of {dayLabel(board.startDay)}. New notices every Monday, the same for every agent.</p></div></header>
     <div className="bulletin-cork">
+      {pinned.map((notice) => <article key={notice.id} className="bulletin-notice bulletin-notice--world">
+        <i className="bulletin-pin" aria-hidden="true" />
+        <span className="bulletin-kicker">Story Mode · the world changed</span>
+        <h3>{notice.headline}</h3>
+        {notice.body && <p>{notice.body}</p>}
+        <div className="bulletin-world-actions">
+          <button type="button" className="button ghost" onClick={() => navigate({ page: "campaigns", story: {} })}>What changed</button>
+          <button type="button" className="button ghost" onClick={() => read(notice.id)}>Got it</button>
+        </div>
+      </article>)}
       <article className="bulletin-notice bulletin-notice--incident">
         <i className="bulletin-pin" aria-hidden="true" />
         <span className="bulletin-kicker">Incident of the week</span>

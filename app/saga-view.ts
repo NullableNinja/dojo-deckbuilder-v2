@@ -269,6 +269,29 @@ export function stageScene(env: RunEnv, state: RunState, sceneId: string) {
   return { first: tree[0]?.id ?? null, scene: (id: string) => scenes.get(id) ?? null, beatsOf };
 }
 
+// ---------- Perspective links (framework §1.2) ----------
+
+export type CrossedPath = { event: string; lead: string; arcTitle: string; arcNumber: number; chapterNumber: number; chapterTitle: string };
+
+/**
+ * "Same event, other side": the other arcs' chapters that retell an event this chapter retells (`retells` on both), for
+ * the scene's margin note "You saw this from Parry's side in Arc 1, ch 2". Read from the package, never by name.
+ */
+export function crossedPaths(env: RunEnv, chapterId: string): CrossedPath[] {
+  const chapter = env.pkg.chapters.get(chapterId);
+  const arcs = sagaArcs(env);
+  const arcOf = (id: string) => arcs.find((arc: any) => arc.chapters.includes(id));
+  const mine = arcOf(chapterId);
+  return (chapter?.retells ?? []).flatMap((event: string) => [...env.pkg.chapters.values()]
+    .filter((other: any) => other.id !== chapterId && (other.retells ?? []).includes(event) && arcOf(other.id) && arcOf(other.id) !== mine)
+    .map((other: any) => { const arc = arcOf(other.id); return { event, lead: arc.protagonistId, arcTitle: arc.title, arcNumber: arcs.indexOf(arc) + 1, chapterNumber: arc.chapters.indexOf(other.id) + 1, chapterTitle: other.title }; }));
+}
+
+/** "Minor character becomes the lead": the fighters a later arc introduces in this scene (`arc.introducedIn`). */
+export function laterLeads(env: RunEnv, chapterId: string, sceneId: string): Set<string> {
+  return new Set(sagaArcs(env).filter((arc: any) => arc.introducedIn?.chapterId === chapterId && arc.introducedIn?.scene === sceneId).map((arc: any) => arc.protagonistId));
+}
+
 // ---------- Chapters and the receipt ----------
 
 /** The Gold Stars a chapter's first clear pays (its forgeMaterial reward, read from the data). */

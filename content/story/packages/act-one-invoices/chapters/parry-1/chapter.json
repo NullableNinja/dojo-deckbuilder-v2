@@ -88,10 +88,11 @@
     },
     "elite": {
       "opponentId": "DDB-CHR-CORE-006",
-      "difficultySteps": 1
+      "difficulty": "student"
     },
     "boss": {
       "opponentId": "DDB-CHR-CORE-014",
+      "difficulty": "student",
       "scene": "parry-1.vs",
       "onWin": "parry-1.won",
       "onLoss": "parry-1.lost"
