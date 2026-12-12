@@ -1,16 +1,22 @@
-// Where each card of the phone hand sits (app/phone-mat.tsx). The hand is a spotlight (owner, Dec 12: the fanned cards
-// were "damn near unusable until you expand them"; docs/design/phone-hand/): one card stands upright at full size in
-// the hand, so its art and rules read without opening it, and the rest fan small behind it on both sides. Swiping
-// along the hand or pressing ← → brings another card upright; a tap picks a card as before. The earlier layouts stay
-// on the address for comparison: `?hand=fan` (the overlapping fan), `?hand=wide`, `?hand=rail`.
-export type HandLayout = "spotlight" | "fan" | "wide" | "rail";
-export type HandSlot = { x: number; rotate: number; drop: number; scale?: number; z?: number };
+// Where each card of the phone hand sits (app/phone-mat.tsx). The hand is a spotlight by default (owner, Dec 12: the
+// fanned cards were "damn near unusable until you expand them"; docs/design/phone-hand/): one card stands upright at
+// full size in the hand, so its art and rules read without opening it, and the rest fan small behind it on both sides.
+// Swiping along the hand or pressing ← → brings another card upright; a tap picks a card as before. The other layouts
+// are the player's to choose in Settings › Play (owner: "maybe those are optional settings ... so that users can
+// choose what works for them"): the wide fan, the rail and the classic fan.
+export type HandLayout = "spotlight" | "wide" | "rail" | "fan";
+/** `behind`: which side of the upright card a spotlight card sits on (its name strip runs down that outer edge). */
+export type HandSlot = { x: number; rotate: number; drop: number; scale?: number; z?: number; behind?: -1 | 1 };
 
-/** The layout the address asks for (`?hand=`), else the spotlight. */
-export function handLayoutFrom(search: string): HandLayout {
-  const pick = new URLSearchParams(search).get("hand");
-  return pick === "fan" || pick === "wide" || pick === "rail" ? pick : "spotlight";
-}
+/** Every layout, the default first. */
+export const HAND_LAYOUTS: readonly HandLayout[] = ["spotlight", "wide", "rail", "fan"];
+/** What each layout is called in Settings, and what it does in a line. */
+export const HAND_LAYOUT_WORDS: Record<HandLayout, { label: string; detail: string }> = {
+  spotlight: { label: "Spotlight", detail: "One card upright and readable, the rest fanned behind it" },
+  wide: { label: "Wide fan", detail: "Bigger cards fanned wide, every card's top and art in view" },
+  rail: { label: "Rail", detail: "Whole cards side by side; scroll the row" },
+  fan: { label: "Classic fan", detail: "Small cards overlapping on a shallow arc" },
+};
 
 /** Card widths: today's fan keeps its 92–100 px; the others are bigger so the art reads. Wider than a phone, 150–160. */
 export function handCardWidth(layout: HandLayout, width: number, count: number): number {
@@ -65,7 +71,7 @@ export function spotlightSlots(count: number, at: number, width: number, cardWid
     const k = index - at;
     if (k === 0) return { x: lean, rotate: 0, drop: -10, scale: 1, z: count + 2 };
     const side = Math.sign(k) as -1 | 1, depth = Math.abs(k);
-    return { x: lean + side * (cardWidth * .5 + (depth - 1) * steps[side]), rotate: side * (4 + depth * 2), drop: 18 + depth * 4, scale: BEHIND_SCALE, z: count - depth };
+    return { x: lean + side * (cardWidth * .5 + (depth - 1) * steps[side]), rotate: side * (4 + depth * 2), drop: 18 + depth * 4, scale: BEHIND_SCALE, z: count - depth, behind: side };
   });
 }
 
