@@ -7,7 +7,13 @@
  * A spec: { catalogId: "FORGE-…", name, kind: "Attack" | "Defense" | "Kata", zone?, power?, effects: [{ id, amount }],
  * flavor?, art? }. A Kata has no zone or power. `flavor` and `art` (the designer's scene of cast and props) are
  * presentation only: they are bounded, carried on the card and never read by the rules.
+ *
+ * Second Printing tables (data built by createSecondPrintingData, which carries `secondPrinting`) play a forged card
+ * as an effect program instead (cut-over M7): the same spec compiles, through the menu's `secondPrinting` entries, to
+ * one ability on the kind's trigger whose operations are the chosen effects in order. The program is checked by the
+ * interpreter's own inspection, so a forged card runs on exactly the rules printed cards run on.
  */
+import { inspectCardProgram } from "./effect-program.mjs";
 
 const ID = /^FORGE-[A-Z0-9]{1,16}$/;
 const SLUG = /^[a-z0-9][a-z0-9_-]{0,47}$/;
@@ -71,6 +77,55 @@ export function customCardText(menu, spec) {
   });
   if (!parts.length) return "";
   return `${kind.verb}, ${parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0]}.`;
+}
+
+// ---------- The Second Printing: a spec as an effect program ----------
+
+const fill = (text, amount) => text.replaceAll("{n}", String(amount)).replaceAll("{cards}", amount === 1 ? "card" : "cards").replaceAll("{cuts}", amount === 1 ? "Cut" : "Cuts");
+
+/** Why a spec cannot be written as a Second Printing program: a menu entry with no `secondPrinting` form. [] when it can. */
+export function customCardProgramProblems(menu, spec) {
+  const problems = [];
+  if (!menu?.kinds?.[spec?.kind]?.secondPrinting) problems.push(`kind ${spec?.kind} has no Second Printing form`);
+  for (const entry of spec?.effects ?? []) if (!effectOf(menu, entry?.id)?.secondPrinting) problems.push(`effect ${entry?.id} has no Second Printing form`);
+  return problems;
+}
+
+/**
+ * The Second Printing effect program for a spec: one ability on the kind's trigger ("onHit", "onBlock", "onPlay")
+ * doing each chosen effect in order, amounts from the spec (negated for a penalty such as "weaken"). A spec outside
+ * the menu, or with an entry that has no Second Printing form, throws.
+ * [{ id: "forge-ability", trigger: "onHit", action: "conditional", target: "self", then: [{ action: "draw", target: "self", amount: 1 }] }]
+ */
+export function customCardProgram(menu, spec) {
+  const problems = [...customCardProblems(menu, spec), ...customCardProgramProblems(menu, spec)];
+  if (problems.length) throw new Error(`Custom card ${spec?.catalogId ?? "?"} has no Second Printing program: ${problems.join(", ")}`);
+  const then = spec.effects.map((entry) => {
+    const effect = effectOf(menu, entry.id);
+    return { ...effect.secondPrinting.op, amount: effect.negative ? -entry.amount : entry.amount };
+  });
+  return [{ id: "forge-ability", trigger: menu.kinds[spec.kind].secondPrinting.trigger, action: "conditional", target: "self", then }];
+}
+
+/** The Second Printing rules text for a spec, in that printing's voice: "On Hit: give the opponent 1 Paper Cut; then draw 1 card." */
+export function customCardProgramText(menu, spec) {
+  const parts = (spec.effects ?? []).map((entry) => fill(effectOf(menu, entry.id).secondPrinting.text, entry.amount));
+  return parts.length ? `${menu.kinds[spec.kind].secondPrinting.label}: ${parts.join("; then ")}.` : "";
+}
+
+/**
+ * A spec as a Second Printing card and its program. The card is the printed-card record buildCustomCard makes, in the
+ * Second Printing's shape (its family as designType, the kind's Second Printing timing, its rules text and trigger
+ * label). Throws when the spec is outside the menu or its program would not run.
+ */
+export function buildCustomProgramCard(menu, spec) {
+  const { card: printed } = buildCustomCard(menu, spec);
+  const form = menu.kinds[spec.kind].secondPrinting;
+  const card = { ...printed, designType: spec.kind, timing: form.timing, rulesText: customCardProgramText(menu, spec), triggerLabel: form.label.toUpperCase(), edition: "second-printing" };
+  const program = customCardProgram(menu, spec);
+  const reasons = inspectCardProgram(card, program);
+  if (reasons.length) throw new Error(`Custom card ${spec.catalogId}'s Second Printing program does not run: ${reasons.join(", ")}`);
+  return { card, program };
 }
 
 /** Whether any of these specs uses a status effect: the table then needs the status layer. */
@@ -144,16 +199,41 @@ export function applyCustomCards(data, specs) {
   const key = JSON.stringify(specs);
   const known = cache.get(data)?.get(key);
   if (known) return known;
-  const built = specs.map((spec) => buildCustomCard(data.forge, spec));
-  const ids = new Set(data.cards.map((card) => card.catalogId));
-  for (const { card } of built) { if (ids.has(card.catalogId)) throw new Error(`Custom card ${card.catalogId} is already on the table`); ids.add(card.catalogId); }
-  const cards = [...data.cards, ...built.map((entry) => entry.card)];
-  const cardEffectById = new Map(data.cardEffectById);
-  for (const { card, effects } of built) cardEffectById.set(card.catalogId, { name: card.name, effects });
-  const patched = { ...data, cards, byId: new Map(cards.map((card) => [card.catalogId, card])), cardEffectById, customCardsApplied: built.map((entry) => entry.card.catalogId) };
+  const patched = data.secondPrinting ? withProgramCards(data, specs) : withRecordCards(data, specs);
   if (!cache.has(data)) cache.set(data, new Map());
   cache.get(data).set(key, patched);
   return patched;
+}
+
+/** No forged card may take the catalog ID of a card already on the table. */
+function checkNewIds(data, cards) {
+  const ids = new Set(data.cards.map((card) => card.catalogId));
+  for (const card of cards) { if (ids.has(card.catalogId)) throw new Error(`Custom card ${card.catalogId} is already on the table`); ids.add(card.catalogId); }
+}
+
+/** First Printing data: each forged card with the effect records printed cards use. */
+function withRecordCards(data, specs) {
+  const built = specs.map((spec) => buildCustomCard(data.forge, spec));
+  checkNewIds(data, built.map((entry) => entry.card));
+  const cards = [...data.cards, ...built.map((entry) => entry.card)];
+  const cardEffectById = new Map(data.cardEffectById);
+  for (const { card, effects } of built) cardEffectById.set(card.catalogId, { name: card.name, effects });
+  return { ...data, cards, byId: new Map(cards.map((card) => [card.catalogId, card])), cardEffectById, customCardsApplied: built.map((entry) => entry.card.catalogId) };
+}
+
+/** Second Printing data: each forged card with its effect program (and no effect records, like every card there). */
+function withProgramCards(data, specs) {
+  const built = specs.map((spec) => buildCustomProgramCard(data.forge, spec));
+  checkNewIds(data, built.map((entry) => entry.card));
+  const cards = [...data.cards, ...built.map((entry) => entry.card)];
+  const cardEffectById = new Map(data.cardEffectById);
+  const programs = new Map(data.secondPrinting.programs);
+  for (const { card, program } of built) { cardEffectById.set(card.catalogId, { name: card.name, effects: [] }); programs.set(card.catalogId, program); }
+  return {
+    ...data, cards, byId: new Map(cards.map((card) => [card.catalogId, card])), cardEffectById,
+    cardEffects: { ...data.cardEffects, cards: Object.fromEntries(cardEffectById) },
+    secondPrinting: { ...data.secondPrinting, programs }, customCardsApplied: built.map((entry) => entry.card.catalogId),
+  };
 }
 
 /** Where a table's custom cards go: "deck" (a seat's deck, by position: the Forge's test bench) or "market". */

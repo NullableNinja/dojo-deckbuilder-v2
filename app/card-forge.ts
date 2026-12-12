@@ -4,9 +4,12 @@
 // card (engine/custom-cards.mjs), so the card on screen is the card the engine plays. The name, flavor and art are
 // yours: the art is a scene of cast and props you place (app/forge-scene.ts), or your own picture. Designs are saved on
 // this device and shared as a code in the link (without an uploaded picture, which stays on this device).
+// A design records the printing it is forged for (`printing`, cut-over M7): a First Printing card is built from effect
+// records, a Second Printing card from an effect program (engine/custom-cards.mjs); the menu and the spec are the same,
+// so a design moves to the Second Printing whenever every effect it uses has a Second Printing form.
 import menuJson from "../content/card-forge.json" with { type: "json" };
 import namesJson from "../content/forge-names.json" with { type: "json" };
-import { buildCustomCard, customCardCost, customCardsNeedStatuses, customCardText } from "../engine/custom-cards.mjs";
+import { buildCustomCard, buildCustomProgramCard, customCardCost, customCardProgramProblems, customCardsNeedStatuses, customCardText } from "../engine/custom-cards.mjs";
 import { cleanScene, sceneFromCast, type Scene } from "./forge-scene.ts";
 import type { ProgramStep } from "./card-summary.ts";
 
@@ -19,7 +22,10 @@ export type ForgeDesign = {
   /** An uploaded picture: a small data URL while on the desk, or `idb:<uid>` once the binder has stored it in
    * IndexedDB (app/forge-pictures.ts). This device only; never in a share code or a binder file. */
   picture?: string | null;
+  /** The printing it is forged for: "second-printing", or absent for the First Printing (every design before M7). */
+  printing?: ForgePrinting;
 };
+export type ForgePrinting = "first-printing" | "second-printing";
 export type MenuEffect = { id: string; kinds: string[]; label: string; min: number; max: number; weight: number; text: string; status?: string; help?: string };
 /** A composition from the menu: plain data, cleaned before use. */
 type MenuStage = { id: string; label: string; scene: Scene };
@@ -99,7 +105,32 @@ export function cleanDesign(raw: (Partial<ForgeDesign> & Legacy) | null | undefi
     scene: raw.scene ? cleanScene(raw.scene) : sceneFromCast(Array.isArray(raw.cast) ? raw.cast : []),
     foil: Boolean(raw.foil),
     picture: cleanPicture(raw.picture),
+    // Kept only while every effect still has a Second Printing form; otherwise it is a First Printing card again.
+    ...(raw.printing === SECOND && !programProblems(kind, effects).length ? { printing: SECOND } : {}),
   };
+}
+
+const SECOND: ForgePrinting = "second-printing";
+const programProblems = (kind: ForgeKind, effects: ForgeEffect[]) => customCardProgramProblems(FORGE_MENU, { kind, effects }) as string[];
+/** The printing a design is forged for. */
+export const printingOf = (design: ForgeDesign): ForgePrinting => design.printing === SECOND ? SECOND : "first-printing";
+/**
+ * What keeps a design from the Second Printing: the effects (or type) with no Second Printing form, by label. [] when
+ * it moves across one to one, which every entry on today's menu does.
+ */
+export function reforgeReasons(design: ForgeDesign): string[] {
+  const unmapped = new Set(programProblems(design.kind, design.effects).map((problem) => problem.split(" ")[1]));
+  return [...unmapped].map((id) => FORGE_MENU.effects.find((effect) => effect.id === id)?.label ?? id);
+}
+/**
+ * The design forged for a printing: stamped for the Second Printing when it moves across one to one, else left as it
+ * is (it then "needs reforging": reforgeReasons says what to swap). Moving back to the First Printing always works.
+ */
+export function forPrinting(design: ForgeDesign, printing: ForgePrinting): ForgeDesign {
+  if (printingOf(design) === printing) return design;
+  if (printing === SECOND) return reforgeReasons(design).length ? design : { ...design, printing: SECOND };
+  const { printing: _printing, ...first } = design;
+  return first;
 }
 
 /**
@@ -113,19 +144,22 @@ export const specOf = (design: ForgeDesign, uid: string | number = 1) => ({
 /** Whether these designs need the status layer on their table (a status effect among them). */
 export const needsStatuses = (designs: ForgeDesign[]) => customCardsNeedStatuses(FORGE_MENU, designs.map((design, index) => specOf(design, index + 1))) as boolean;
 export const costOf = (design: ForgeDesign) => customCardCost(FORGE_MENU, specOf(design)) as number;
-export const rulesOf = (design: ForgeDesign) => customCardText(FORGE_MENU, specOf(design)) as string;
+/** The card the engine builds for the design in its printing: the program card in the Second Printing. */
+const builtCard = (design: ForgeDesign) => (printingOf(design) === SECOND ? buildCustomProgramCard(FORGE_MENU, specOf(design)) : buildCustomCard(FORGE_MENU, specOf(design))) as { card: { fpCost: number; focusValue: number; rulesText: string; triggerLabel?: string }; effects?: ProgramStep[]; program?: ProgramStep[] };
+export const rulesOf = (design: ForgeDesign) => (printingOf(design) === SECOND ? builtCard(design).card.rulesText : customCardText(FORGE_MENU, specOf(design))) as string;
 
 /** The design as a CardFace card: the very card the engine builds, with your art (`pictureUrl`: a stored picture, loaded). */
 export function faceOf(design: ForgeDesign, pictureUrl?: string | null) {
-  const { card, effects } = buildCustomCard(FORGE_MENU, specOf(design)) as { card: { fpCost: number; focusValue: number; rulesText: string }; effects: ProgramStep[] };
+  const { card, effects, program } = builtCard(design);
   const kind = FORGE_MENU.kinds[design.kind];
   return {
     catalogId: "FORGE", name: design.name, designType: design.kind, fpCost: card.fpCost, focusValue: card.focusValue,
     rail: railOf(design.kind, String(design.power), design.zone),
-    triggerLabel: design.effects.length ? kind.triggerLabel : null, limitLabel: null, rulesText: card.rulesText, flavorText: design.flavor || null,
+    triggerLabel: design.effects.length ? card.triggerLabel ?? kind.triggerLabel : null, limitLabel: null, rulesText: card.rulesText, flavorText: design.flavor || null,
     art: { scene: design.scene }, artUrl: pictureUrl ?? (design.picture?.startsWith("data:") ? design.picture : null), series: "Card Forge",
-    // Its own effects, so the compact face's one-line effect is read from the card itself (app/card-summary.ts).
-    program: effects,
+    // Its own effects (its program in the Second Printing), so the compact face's one-line effect is read from the card
+    // itself (app/card-summary.ts).
+    program: program ?? effects,
   };
 }
 
@@ -139,13 +173,13 @@ function railOf(kind: ForgeKind, power: string, zone: string | null | undefined)
 }
 
 /** A forged card as the engine dealt it (engine/custom-cards.mjs), as a CardFace card for the mat. */
-export function faceOfDealt(card: { catalogId: string; name: string; subtype?: string; fpCost?: number | string; focusValue?: number | string; zone?: string | null; stats?: Record<string, string>; rulesText?: string | null; flavorText?: string | null; art?: { scene?: Scene } }) {
+export function faceOfDealt(card: { catalogId: string; name: string; subtype?: string; triggerLabel?: string | null; fpCost?: number | string; focusValue?: number | string; zone?: string | null; stats?: Record<string, string>; rulesText?: string | null; flavorText?: string | null; art?: { scene?: Scene } }) {
   const kindName = (card.subtype ?? "Attack") as ForgeKind;
   const kind = FORGE_MENU.kinds[kindName];
   return {
     catalogId: card.catalogId, name: card.name, designType: kindName, fpCost: Number(card.fpCost ?? 0), focusValue: Number(card.focusValue ?? 1),
     rail: railOf(kindName, kind?.stat ? card.stats?.[kind.stat] ?? "" : "", card.zone),
-    triggerLabel: card.rulesText ? kind?.triggerLabel ?? null : null, limitLabel: null, rulesText: card.rulesText ?? "", flavorText: card.flavorText || null,
+    triggerLabel: card.rulesText ? card.triggerLabel ?? kind?.triggerLabel ?? null : null, limitLabel: null, rulesText: card.rulesText ?? "", flavorText: card.flavorText || null,
     art: { scene: cleanScene(card.art?.scene) }, artUrl: null, series: "Card Forge",
   };
 }

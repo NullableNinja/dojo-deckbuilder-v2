@@ -3,7 +3,6 @@
 // docs/collection-packs-plan.md, section 4). Packs are opened at the Collection's Pack Counter. Collecting, not gating. Cards the Second Printing engine does not run yet are marked "Not in play yet"; the runtime pack
 // (content/editions/second-printing/runtime.json, written by the build) is the list of cards that run.
 import { Suspense, useEffect, useMemo, useState } from "react";
-import { PrintingBadge } from "./printing-choice";
 import { lazyWithRetry } from "./lazy-with-retry";
 import { CardFace, familyOf, hasFinishedArt } from "./card-face";
 import { economy } from "./career";
@@ -155,7 +154,6 @@ export function SecondPrintingPage({ embedded = false, cardId, binder }: { embed
         <button type="button" className={`sp-tile ${ownershipClass(look)}`} onClick={() => setOpen(card)} aria-label={`Open ${card.name}, Second Printing. ${ownershipLabel(look, series)}${runs(card) === false ? " Not in play yet." : ""}`}>
           <CardFace card={card} stampKey={stampKeyOf(card)} finish={look === "unfiled" ? "plain" : foils?.has(KEY(card.catalogId)) ? "foil" : undefined} price />
           <OwnershipMark look={look} seriesName={series} />
-          <PrintingBadge edition="second-printing" onCard />
           {runs(card) === false && <span className="sp-tile-pending">Not in play yet</span>}
         </button>
       </li>; })}
