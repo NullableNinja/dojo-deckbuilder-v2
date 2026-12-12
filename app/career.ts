@@ -136,7 +136,7 @@ export type LevelProgress = { level: number; maxed: boolean; floor: number; next
 export type CareerProgress = LevelProgress & { quarters: QuarterMark[] };
 type Manifest = { cards: string[]; bosses: string[] };
 type Diploma = { id: string; name: string; belt: string; fromLevel: number };
-type PackDefinition = { id: string; kind: string; name: string; tagline: string; grant?: string; themeBuildPaths: string[]; cards: { catalogId: string; name: string }[]; completionReward?: Reward; completionRewards?: Reward[]; edition?: string; mirrorOf?: string };
+type PackDefinition = { id: string; kind: string; name: string; tagline: string; grant?: string; themeBuildPaths: string[]; cards: { catalogId: string; name: string }[]; completionReward?: Reward; completionRewards?: Reward[]; edition?: string; counterpart?: string };
 
 /** The economy bound to content/packs.json and the card catalog (engine/collection.mjs). */
 export type Economy = {
@@ -223,7 +223,7 @@ export type Economy = {
 export type FieldRunFiling = { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; foughtShare?: number; timesheetSource?: TimesheetSource; unpaid?: boolean };
 
 type CatalogCard = { catalogId: string; deck: string; subtype?: string; zone?: string; name: string };
-// The Second Printing is collected too: its cards (keys "SP:" + catalog ID) fill the mirror booster series.
+// The Second Printing is collected too: its cards (keys "SP:" + catalog ID) fill its own booster series (packs.json secondPrinting.series).
 export const economy = createEconomy(packsJson, [...(cardsJson as unknown as { cards: CatalogCard[] }).cards, ...(secondPrintingCollectible as unknown as { cards: CatalogCard[] }).cards], cardStamps) as Economy;
 export const TICKET = "booster-ticket";
 export const STUB = "ticket-stub";

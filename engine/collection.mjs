@@ -67,17 +67,13 @@ export function validateClearanceRules(rules, timesheetRules = null) {
 export function createEconomy(packs, cards, stamps = null) {
   const ladder = stamps ? stampLadder(stamps) : null;
   const cardsById = new Map(cards.map((card) => [card.catalogId, card]));
-  // The Second Printing is collected in packs too: each First Printing booster gets a mirror series of the same cards'
-  // redesigned versions (collection keys "SP:" + catalog ID), opening a few Clearance Levels after the original. Only
-  // cards the catalog holds are dealt, so the mirrors follow content/editions/second-printing/collectible.json.
-  const mirrorRules = packs.secondPrinting ?? null;
-  const mirrors = !mirrorRules ? [] : packs.packs.filter((pack) => pack.kind === "booster").map((pack) => ({
-    id: `${pack.id}${mirrorRules.idSuffix}`, kind: "booster", edition: "second-printing", mirrorOf: pack.id,
-    name: `${pack.name}${mirrorRules.nameSuffix}`, tagline: pack.tagline, description: pack.description, themeBuildPaths: pack.themeBuildPaths,
-    completionRewards: mirrorRules.mirrorCompletionRewards ?? [],
-    cards: pack.cards.map((entry) => ({ catalogId: `${mirrorRules.keyPrefix}${entry.catalogId}`, name: entry.name })).filter((entry) => cardsById.has(entry.catalogId)),
-  })).filter((pack) => pack.cards.length);
-  const allPacks = [...packs.packs, ...mirrors];
+  // The Second Printing is collected in its own booster series (packs.json `secondPrinting.series`, cut-over plan M10):
+  // explicit lists of collection keys ("SP:" + catalog ID), edited on their own. Each names its counterpart, the First
+  // Printing series it replaces, and opens a few Clearance Levels after it. Only cards the catalog holds are dealt, so a
+  // card that stops running drops out of its series until it runs again (scripts/check-packs.mjs flags the list).
+  const secondRules = packs.secondPrinting ?? null;
+  const secondSeries = (secondRules?.series ?? []).map((pack) => ({ ...pack, edition: "second-printing", cards: pack.cards.filter((entry) => cardsById.has(entry.catalogId)) })).filter((pack) => pack.cards.length);
+  const allPacks = [...packs.packs, ...secondSeries];
   const packById = new Map(allPacks.map((pack) => [pack.id, pack]));
   const packIds = (pack) => pack.cards.map((entry) => entry.catalogId);
   const boosters = allPacks.filter((pack) => pack.kind === "booster");
@@ -123,7 +119,7 @@ export function createEconomy(packs, cards, stamps = null) {
   for (const pack of boosters) for (const reward of seriesRewards(pack)) if (reward.kind === "unlock-character" && reward.catalogId) rosterSource.set(reward.catalogId, { kind: "series", series: pack.id });
   const seriesLevel = new Map();
   for (const { level, rewards } of levels) for (const reward of rewards) if (reward.kind === "unlock-booster" && !seriesLevel.has(reward.pack)) seriesLevel.set(reward.pack, level);
-  for (const mirror of mirrors) if (seriesLevel.has(mirror.mirrorOf)) seriesLevel.set(mirror.id, Math.min(finalLevel.level, seriesLevel.get(mirror.mirrorOf) + mirrorRules.unlockLevelOffset));
+  for (const series of secondSeries) if (seriesLevel.has(series.counterpart)) seriesLevel.set(series.id, Math.min(finalLevel.level, seriesLevel.get(series.counterpart) + secondRules.unlockLevelOffset));
   const packOfCard = new Map(allPacks.flatMap((pack) => packIds(pack).map((catalogId) => [catalogId, pack])));
   // Printings cleared for play on the level track (an "unlock-edition" reward); a printing with no such reward needs none.
   const editionLevel = new Map();

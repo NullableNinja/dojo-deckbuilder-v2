@@ -18,16 +18,15 @@
     "unlockables": { "$ref": "#/$defs/unlockables" },
     "secondPrinting": {
       "type": "object",
-      "description": "Second Printing mirrors of every booster series (engine/collection.mjs): ids, names and keys of the mirror series and how many Clearance Levels after the original each opens.",
-      "required": ["keyPrefix", "idSuffix", "nameSuffix", "unlockLevelOffset"],
+      "description": "The Second Printing's own booster series (engine/collection.mjs, cut-over plan M10): explicit card lists keyed keyPrefix + catalog ID, each opening unlockLevelOffset Clearance Levels after its counterpart (the First Printing series it replaces).",
+      "required": ["keyPrefix", "nameSuffix", "unlockLevelOffset", "series"],
       "additionalProperties": false,
       "properties": {
         "summary": { "type": "string" },
         "keyPrefix": { "type": "string", "minLength": 1 },
-        "idSuffix": { "type": "string", "minLength": 1 },
-        "nameSuffix": { "type": "string", "minLength": 1 },
+        "nameSuffix": { "type": "string", "minLength": 1, "description": "Ends every series name; screens drop it where the printing is already shown." },
         "unlockLevelOffset": { "type": "integer", "minimum": 0 },
-        "mirrorCompletionRewards": { "type": "array", "items": { "$ref": "#/$defs/reward" }, "description": "What finishing any Second Printing mirror series pays (its fighter came with the First Printing series)." }
+        "series": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/secondPrintingSeries" } }
       }
     },
     "collectionScore": {
@@ -55,6 +54,31 @@
     "catalogId": { "type": "string", "pattern": "^DDB-[A-Z]{3}-CORE-\\d{3}$" },
     "nonNegativeInteger": { "type": "integer", "minimum": 0 },
     "positiveInteger": { "type": "integer", "minimum": 1 },
+    "secondPrintingCardRef": {
+      "type": "object",
+      "required": ["catalogId", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "catalogId": { "type": "string", "pattern": "^SP:DDB-[A-Z]{3}-[A-Z]{3,4}-\\d{3}$" },
+        "name": { "type": "string", "minLength": 1, "description": "Must match content/editions/second-printing/collectible.json; kept for readable diffs." }
+      }
+    },
+    "secondPrintingSeries": {
+      "type": "object",
+      "required": ["id", "kind", "counterpart", "name", "tagline", "description", "themeBuildPaths", "completionRewards", "cards"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "const": "booster" },
+        "counterpart": { "$ref": "#/$defs/id", "description": "The First Printing booster series this one replaces: it opens unlockLevelOffset levels after it, and the collection migration counts a claimed counterpart as claimed." },
+        "name": { "type": "string", "minLength": 1 },
+        "tagline": { "type": "string" },
+        "description": { "type": "string" },
+        "themeBuildPaths": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "completionRewards": { "type": "array", "items": { "$ref": "#/$defs/reward" } },
+        "cards": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/secondPrintingCardRef" } }
+      }
+    },
     "cardRef": {
       "type": "object",
       "required": ["catalogId", "name"],

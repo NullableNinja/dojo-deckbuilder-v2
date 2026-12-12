@@ -529,23 +529,36 @@ test("finishing a fighter's campaign awards that fighter's foil once, cosmetic o
   assert.equal(store.get().state.merit, before.merit, "no Merit, tickets or stats come with it");
 });
 
-test("each booster series has a Second Printing mirror: the same cards redesigned, opening a few levels later", async () => {
+test("each booster series has a Second Printing series of its own, opening a few levels after its counterpart", async () => {
   const collectible = JSON.parse(readFileSync(new URL("../content/editions/second-printing/collectible.json", import.meta.url), "utf8")).cards;
   const both = createEconomy(packs, [...cards, ...collectible]);
-  const mirror = both.boosters.find((pack) => pack.id === "iron-wall-second-printing");
-  const original = both.boosters.find((pack) => pack.id === "iron-wall");
-  assert.ok(mirror && mirror.edition === "second-printing");
-  assert.deepEqual(mirror.cards.map((entry) => entry.catalogId), original.cards.map((entry) => `SP:${entry.catalogId}`).filter((key) => collectible.some((card) => card.catalogId === key)));
+  const second = both.boosters.find((pack) => pack.id === "iron-wall-second-printing");
+  assert.ok(second && second.edition === "second-printing" && second.counterpart === "iron-wall");
+  const listed = packs.secondPrinting.series.find((series) => series.id === second.id);
+  assert.deepEqual(second.cards.map((entry) => entry.catalogId), listed.cards.map((entry) => entry.catalogId), "dealt from its own list");
   const fresh = both.newCareer({ profileId: "sp", createdAt: "2026-12-04T00:00:00Z", rngSeed: 9 });
-  const status = (state) => both.seriesStatus(state).find((series) => series.id === mirror.id);
+  const status = (state) => both.seriesStatus(state).find((series) => series.id === second.id);
   assert.equal(status(fresh).unlockLevel, both.seriesStatus(fresh).find((series) => series.id === "iron-wall").unlockLevel + packs.secondPrinting.unlockLevelOffset);
-  assert.equal(both.openBooster(withTickets(fresh, 1), mirror.id).error, "locked", "closed until its level");
+  assert.equal(both.openBooster(withTickets(fresh, 1), second.id).error, "locked", "closed until its level");
   const later = { ...withTickets(fresh, 1), merit: level(status(fresh).unlockLevel).meritTotal };
-  const opened = both.openBooster(later, mirror.id);
+  const opened = both.openBooster(later, second.id);
   assert.equal(opened.error, null);
   assert.ok(opened.cards.length > 0 && opened.cards.every((key) => key.startsWith("SP:")));
   assert.ok(opened.cards.every((key) => both.ownedCards(opened.state).has(key)), "collected under their own keys");
   assert.ok(!both.ownedCards(opened.state).has(opened.cards[0].slice(3)), "the First Printing card is a separate collectible");
+});
+
+test("a Second Printing list is edited on its own: moving a card changes that series and never the First Printing", async () => {
+  const collectible = JSON.parse(readFileSync(new URL("../content/editions/second-printing/collectible.json", import.meta.url), "utf8")).cards;
+  const edited = structuredClone(packs);
+  const [from, to] = edited.secondPrinting.series;
+  const moved = from.cards.pop();
+  to.cards.push(moved);
+  const economy = createEconomy(edited, [...cards, ...collectible]);
+  const dealt = (id) => economy.boosters.find((pack) => pack.id === id).cards.map((entry) => entry.catalogId);
+  assert.ok(dealt(to.id).includes(moved.catalogId) && !dealt(from.id).includes(moved.catalogId));
+  assert.deepEqual(dealt(from.counterpart), packs.packs.find((pack) => pack.id === from.counterpart).cards.map((entry) => entry.catalogId), "the First Printing series is untouched");
+  assert.equal(economy.unlockSource(moved.catalogId).series, to.id);
 });
 
 test("a finished Field Test run files one commendation: floors, the pass, and a first pass with a fighter", () => {

@@ -23,6 +23,7 @@ export function loadPackInputs(root = resolve(dirname(fileURLToPath(import.meta.
     game: readJson("content/dojo-game.json"),
     modes: readJson("content/modes.json").modes,
     cosmetics: readJson("content/cosmetics.json"),
+    secondPrintingCards: readJson("content/editions/second-printing/collectible.json").cards,
   };
 }
 
@@ -99,7 +100,7 @@ function context(inputs) {
 function checkUniqueIds(ctx, fail) {
   const { packs } = ctx;
   const groups = {
-    pack: packs.packs, currency: packs.earnRules.currencies,
+    pack: [...packs.packs, ...(packs.secondPrinting?.series ?? [])], currency: packs.earnRules.currencies,
     diploma: packs.levelTrack.diplomas, "match pool": packs.collection.matchPools, bonus: packs.earnRules.bonuses,
   };
   for (const [label, items] of Object.entries(groups)) for (const id of duplicates(items.map((item) => item.id))) fail(`duplicate ${label} id "${id}"`);
@@ -128,6 +129,36 @@ function checkBoosterSizes(ctx, fail) {
   for (const pack of ctx.packs.packs.filter((candidate) => candidate.kind === "booster")) {
     if (pack.cards.length < cardsPerPack) fail(`booster "${pack.id}" has ${pack.cards.length} cards, fewer than one pack of ${cardsPerPack}`);
   }
+}
+
+/**
+ * The Second Printing's own series (cut-over plan M10): every member is a collectible Second Printing card under its
+ * collection key with its own name, no card is in two series, each series fills a pack and names a First Printing
+ * booster as its counterpart (at most one series each). Without the Second Printing catalog there is nothing to check.
+ */
+function checkSecondPrintingSeries(ctx, fail) {
+  const rules = ctx.packs.secondPrinting;
+  const catalog = ctx.secondPrintingCards;
+  if (!rules?.series || !catalog) return;
+  const byKey = new Map(catalog.map((card) => [card.catalogId, card]));
+  const collectible = new Set(ctx.packs.collection.collectibleDecks);
+  const boosters = new Set(ctx.packs.packs.filter((pack) => pack.kind === "booster").map((pack) => pack.id));
+  const { cardsPerPack } = ctx.packs.boosterRules;
+  for (const series of rules.series) {
+    if (!series.name.endsWith(rules.nameSuffix)) fail(`${series.id}: its name must end with "${rules.nameSuffix}"`);
+    if (!boosters.has(series.counterpart)) fail(`${series.id}: counterpart "${series.counterpart}" is not a First Printing booster`);
+    if (series.cards.length < cardsPerPack) fail(`booster "${series.id}" has ${series.cards.length} cards, fewer than one pack of ${cardsPerPack}`);
+    for (const entry of series.cards) {
+      const card = byKey.get(entry.catalogId);
+      if (!entry.catalogId.startsWith(rules.keyPrefix)) fail(`${series.id}: ${entry.catalogId} is not a ${rules.keyPrefix} collection key`);
+      else if (!card) fail(`${series.id}: ${entry.catalogId} is not a Second Printing card that runs`);
+      else if (card.name !== entry.name) fail(`${series.id}: ${entry.catalogId} is named "${card.name}" in the Second Printing, not "${entry.name}"`);
+      else if (!collectible.has(card.deck)) fail(`${series.id}: ${entry.catalogId} is in ${card.deck}, which is not collectible`);
+    }
+  }
+  for (const counterpart of duplicates(rules.series.map((series) => series.counterpart))) fail(`more than one Second Printing series replaces "${counterpart}"`);
+  const entries = rules.series.flatMap((series) => series.cards.map((entry) => ({ ...entry, series })));
+  for (const id of duplicates(entries.map((entry) => entry.catalogId))) fail(`${id} is in more than one Second Printing series (${entries.filter((entry) => entry.catalogId === id).map((entry) => entry.series.id).join(", ")})`);
 }
 
 // Foil Sheets: the draw is paid in an earn-rule currency, and the old foil-order conversion names a card-stamp rung.
@@ -285,7 +316,7 @@ const trackRewards = (packs) => [
 const allRewards = (packs) => [
   ...trackRewards(packs),
   ...packs.packs.flatMap(completionRewardsOf),
-  ...(packs.secondPrinting?.mirrorCompletionRewards ?? []).map((reward) => ({ reward, where: "secondPrinting mirrorCompletionRewards" })),
+  ...(packs.secondPrinting?.series ?? []).flatMap(completionRewardsOf),
 ];
 
 /** A series' completion rewards: its list, or the single reward older files carry. */
@@ -422,7 +453,7 @@ export function checkPacks(inputs) {
   const ctx = context(inputs);
   const errors = [];
   const fail = (message) => errors.push(message);
-  for (const check of [checkUniqueIds, checkCollection, checkBoosterSizes, checkFoilOrders, checkMembership, checkPackFields, checkUnlockables, checkStarterPool, checkComboCoherence, checkEarnRules, checkLevelTrack]) check(ctx, fail);
+  for (const check of [checkUniqueIds, checkCollection, checkBoosterSizes, checkSecondPrintingSeries, checkFoilOrders, checkMembership, checkPackFields, checkUnlockables, checkStarterPool, checkComboCoherence, checkEarnRules, checkLevelTrack]) check(ctx, fail);
   return { errors, summary: summarize(ctx) };
 }
 
@@ -438,6 +469,8 @@ function main() {
   const { characters, bosses } = inputs.packs.unlockables;
   console.log(`content/packs.json (${inputs.packs.status}) is valid: ${summary.length} packs, ${collectible} collectible cards each assigned once; ${characters.starting.length} starting Characters, ${bosses.starting.length} starting Boss Profiles.`);
   for (const pack of summary) console.log(`  ${pack.kind.padEnd(8)} ${pack.id.padEnd(18)} ${String(pack.cards).padStart(3)} cards${pack.completionReward ? `  completion: ${pack.completionReward}` : ""}`);
+  const second = inputs.packs.secondPrinting?.series ?? [];
+  console.log(`Second Printing: ${second.length} series of their own, ${second.reduce((total, series) => total + series.cards.length, 0)} cards.`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
