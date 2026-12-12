@@ -2,7 +2,10 @@
 .sp-head { max-width: 760px; margin-bottom: 22px; }
 .sp-head :is(h1, h2) { margin: 6px 0 10px; font-family: var(--pf-display); font-size: clamp(28px, 4vw, 40px); line-height: 1.05; }
 .sp-head p { margin: 0 0 10px; color: var(--pf-muted); line-height: 1.55; }
-.sp-head p.sp-two-prices { color: var(--pf-ink-soft); }
+.sp-two-prices { margin-top: 6px; color: var(--pf-ink-soft); }
+.sp-two-prices summary { min-height: 44px; padding-block: 12px; box-sizing: border-box; color: var(--pf-ink); font: 700 14px/1.3 var(--pf-sans); cursor: pointer; }
+.sp-two-prices summary:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+.sp-two-prices > p { margin: 4px 0 0; }
 .sp-two-prices .wear-glyph { color: var(--pf-action-text); }
 .sp-head-links { margin-top: 14px; }
 .sp-filters { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; margin-bottom: 10px; }
