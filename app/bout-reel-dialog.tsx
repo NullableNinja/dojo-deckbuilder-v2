@@ -36,7 +36,7 @@ export const REEL_SPEEDS = [0, 1, 2, 4] as const;
 export type ReelSpeed = (typeof REEL_SPEEDS)[number];
 const SPEED_WORDS: Record<ReelSpeed, string> = { 0: "Step", 1: "1×", 2: "2×", 4: "4×" };
 
-export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report", fastStart = false, closeAfterMs, ticker, startStatus, speed: initialSpeed, onSpeed }: {
+export function BoutReelDialog({ beats, fighters, start, place, cardName, onClose, between, stamp, eyebrow, opening, closing, calls, finishLabel = "See the report", fastStart = false, closeAfterMs, ticker, startStatus, speed: initialSpeed, onSpeed, onSkip }: {
   beats: ReelBeat[]; fighters: [Fighter, Fighter]; start: [number, number]; place: string; cardName: (id: string) => string; onClose: () => void;
   /** Shown while the reel waits on a break (a coached bout's call). */
   between?: ReactNode;
@@ -63,6 +63,8 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
   speed?: ReelSpeed;
   /** The rate the player picked, for the host to remember. */
   onSpeed?: (speed: ReelSpeed) => void;
+  /** Skip to the end was pressed: the share of the beats not shown (a host files them as unwatched). */
+  onSkip?: (skippedShare: number) => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [still] = useState(() => cardMotionDisabled());
@@ -109,7 +111,7 @@ export function BoutReelDialog({ beats, fighters, start, place, cardName, onClos
     else if (beat.kind === "finish") playFoley(beat.reason === "knockout" ? "knockout" : "bell");
   }, [index, impact]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const skip = () => { setImpact(false); setIndex(last); };
+  const skip = () => { if (index < last) onSkip?.((last - Math.max(index, 0)) / Math.max(1, beats.length)); setImpact(false); setIndex(last); };
   const stepOn = () => { setImpact(false); setIndex((now) => Math.min(last, now + 1)); };
   // At 2× and 4× a screen reader hears one line a round, not every beat (SM2-193).
   const perRound = speeds && rate >= 2;

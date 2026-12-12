@@ -3,18 +3,18 @@
 // the bout reel the Corporate Ladder uses (app/saga-bout-play.ts plays it). The result is the engine's, so watching the
 // same bout again gives the same result. Loaded only when Watch is pressed,
 // so the board never carries the match runtime.
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { reelBeats, type HpSnapshot, type ReelStatus } from "./bout-reel";
 import { BoutReelDialog } from "./bout-reel-dialog";
 import type { ArtCard } from "./card-art";
 import { sagaCard, sagaNames } from "./saga-assets";
 import { SAGA_EVENT, sagaTable, type SagaBout } from "./saga-launch";
-import { autoReceipt, outcomeOf, playToEnd, sagaBoutSession, type AutoReceipt } from "./saga-bout-play";
+import { autoReceipt, boutChapter, outcomeOf, playToEnd, sagaBoutSession, type AutoReceipt, type WatchRecord } from "./saga-bout-play";
 import { readSagaPrefs, withSpeed, writeSagaPrefs } from "./saga-prefs";
 
 /** Plays the whole bout on the engine with the computer on both seats, in the run's printing; the reel and the result. */
 function watchBout(bout: SagaBout, key: string) {
-  const { session, game } = sagaBoutSession(bout, sagaTable(), { kind: SAGA_EVENT, id: key });
+  const { session, game } = sagaBoutSession(bout, sagaTable(), { kind: SAGA_EVENT, id: key, ...boutChapter(bout) });
   const hpNow = (): [number, number] => [game.players[0].hp, game.players[1].hp];
   const start = hpNow();
   const startStatus = statusOf(game);
@@ -23,7 +23,9 @@ function watchBout(bout: SagaBout, key: string) {
   return {
     beats: reelBeats({ events: game.events, snapshots, start, winner: game.winner, reason: game.reason }), start, startStatus,
     maxHp: [game.players[0].maxHp, game.players[1].maxHp] as [number, number],
-    result: { ...outcomeOf(game), receipt: autoReceipt(session, game, "watched") },
+    outcome: outcomeOf(game),
+    // The receipt is written when the reel closes, with how it was watched (its fastest speed, any part skipped).
+    receipt: (watch: WatchRecord) => autoReceipt(session, game, "watched", watch),
   };
 }
 
@@ -55,8 +57,12 @@ export default function SagaWatch({ bout, boutKey, place, onDone }: { bout: Saga
   const watched = useMemo(() => watchBout(bout, boutKey), [bout, boutKey]);
   // The rate this kind of bout was last watched at (fights 2×, elites and the boss 1× until changed).
   const speed = readSagaPrefs().speeds[bout.kind as keyof ReturnType<typeof readSagaPrefs>["speeds"]] ?? 1;
+  // How it was watched, for the receipt (decision 268's weights by speed): the fastest rate it ran at, the share skipped.
+  const fastest = useRef(Math.max(1, speed));
+  const skipped = useRef(0);
   return <BoutReelDialog beats={watched.beats} start={watched.start} place={place} cardName={sagaNames.card} eyebrow={`Story Mode · watching · ${place}`}
     fighters={[reelFighter(bout.protagonistId, watched.maxHp[0]), reelFighter(bout.opponentId, watched.maxHp[1])]}
-    startStatus={watched.startStatus} speed={speed} onSpeed={(next) => writeSagaPrefs(withSpeed(readSagaPrefs(), bout.kind, next))}
-    onClose={() => onDone(watched.result)} />;
+    startStatus={watched.startStatus} speed={speed} onSpeed={(next) => { fastest.current = Math.max(fastest.current, next); writeSagaPrefs(withSpeed(readSagaPrefs(), bout.kind, next)); }}
+    onSkip={(share) => { skipped.current = share; }}
+    onClose={() => onDone({ ...watched.outcome, receipt: watched.receipt({ speed: fastest.current, skippedShare: skipped.current }) })} />;
 }

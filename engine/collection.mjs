@@ -792,6 +792,25 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
   /** The Timesheet source of a match played wholly without its player: the receipt's own (auto-continue, a sparring report), else its table's (a Ladder auto-battle). */
   const unattendedSource = (receipt) => receipt.timesheet?.source ?? tableEntry(receipt.table).timesheet ?? null;
 
+  /**
+   * The Merit share of a story chapter's bout (earnRules.storyReplay): `meritShares[finishes so far]`, the last share
+   * beyond the list. `key` is the chapter (the receipt's `chapter`, under its event kind); null for any other match.
+   */
+  function replayShare(state, receipt) {
+    const rules = earn.storyReplay;
+    if (!rules?.events?.includes(receipt.event) || typeof receipt.chapter !== "string" || !receipt.chapter) return { key: null, finishes: 0, share: 1 };
+    const key = `${receipt.event}:${receipt.chapter}`;
+    // A chapter won before the career counted finishes is known to its mode: the receipt says so (`finishedBefore`).
+    const finishes = Math.max(0, Math.floor(Number(state.storyFinishes?.[key]) || 0), Math.floor(Number(receipt.finishedBefore) || 0));
+    const shares = rules.meritShares ?? [1];
+    return { key, finishes, share: shares[Math.min(finishes, shares.length - 1)] ?? 1 };
+  }
+
+  /** What a story chapter's bouts pay now, as a share of their Merit (1 for a chapter never finished). */
+  function chapterReplayShare(state, event, chapter, finishedBefore = 0) {
+    return replayShare(state, { event, chapter, finishedBefore }).share;
+  }
+
   function applyMatchResult(state, receipt) {
     const tableRewards = tableRule(receipt.table);
     const none = (reason) => ({ state, payroll: { eligible: false, reason, lines: [], merit: 0, counted: 0, meritOnly: 0, tickets: 0, stubs: 0, levelBefore: levelOf(state), levelAfter: levelOf(state), levels: [], stubsExchanged: 0, ticketsConverted: 0, meritFromTickets: 0, unlocked: { characters: [], bosses: [] } } });
@@ -833,6 +852,13 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     if (meritOnly) for (const line of lines) { line.tickets = 0; line.stubs = 0; }
     const share = tableShare(receipt.table) * autoShare.rate;
     if (share < 1) for (const line of lines) line.merit = wholeMerit(line.merit * share);
+    // A story chapter replayed (earnRules.storyReplay): Merit at the share its finishes so far allow, the first finish
+    // in full, the first replay at half, later replays at nothing. A line notes it, so the payroll can say why.
+    const replay = replayShare(state, receipt);
+    if (replay.share < 1) {
+      for (const line of lines) line.merit = wholeMerit(line.merit * replay.share);
+      lines.push({ id: "story-replay", merit: 0, tickets: 0, stubs: 0, finishes: replay.finishes, share: replay.share });
+    }
     // The Timesheet: a match played wholly without its player (a Ladder auto-battle, auto-continue, a sparring report)
     // charges all of its Merit to its source; a match on the mat charges the share earned by Auto turns finished
     // unwatched. Turns Auto played while you watched are never charged.
@@ -866,6 +892,7 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
       receipts: [...state.receipts, { matchId: receipt.matchId, mode: receipt.mode, result: receipt.result, merit, tickets, stubs, at: receipt.at ?? null, ...(autoShare.line ? { control: receiptControl(autoShare.line) } : {}), ...(charged.line ? { source: charged.line.source } : {}) }].slice(-100),
       ...charged.fields,
       ...(pto ? { pto: pto.pto } : {}),
+      ...(replay.key && won && receipt.finishes ? { storyFinishes: { ...(state.storyFinishes ?? {}), [replay.key]: replay.finishes + 1 } } : {}),
     };
     // Card stamps (content/card-stamps.json): the cards played in a match that pays climb their ladders; a Gold
     // Seal files that card's foil printing. A match played without its player stamps nothing.
@@ -1110,6 +1137,12 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     return [...byId.values()].sort((left, right) => String(left.at ?? "").localeCompare(String(right.at ?? "")) || String(left.id).localeCompare(String(right.id)));
   }
 
+  /** Two { key: count } records: the larger count of each key. */
+  function mergeCounts(left = {}, right = {}) {
+    const keys = new Set([...Object.keys(left ?? {}), ...Object.keys(right ?? {})]);
+    return Object.fromEntries([...keys].map((key) => [key, Math.max(Number(left?.[key]) || 0, Number(right?.[key]) || 0)]));
+  }
+
   function mergeCareers(localState, importedState) {
     // Both copies move to this track first, so Merit is compared on one curve.
     const local = migrateCurve(localState);
@@ -1151,6 +1184,8 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
       capped: undefined,
       // Paid Time Off: the smaller bank, so merging never mints it (engine/paid-time-off.mjs).
       pto: mergePaidTimeOff(local.pto, imported.pto),
+      // Story chapter finishes: the larger count per chapter (a replay on either device counts).
+      storyFinishes: mergeCounts(local.storyFinishes, imported.storyFinishes),
     };
     return settle(merged).state;
   }
@@ -1194,6 +1229,6 @@ export function createEconomy(packs, cards, stamps = null, { secondPrintingSerie
     stampLadder: ladder, levelFor, levelOf, levelProgress, progressOf, quarterThreshold, trackPosition, earnedTrackRewards, upcomingMilestones, modeUnlockLevel, curveRevision, diplomaFor, pendingKitChoices, ownedCards, seriesStatus, unlockedRoster, editionUnlockLevel, editionUnlocked, forgeSlotLevels, forgeSlotsOpen, unlockSource,
     seriesRewards, revealPlan, collectionScore, FOIL_SHEET,
     collectionComplete, foilRules, foilCurrency, ownedFoils, foilsComplete, nothingLeftToCollect, foilPool, foilDrawBlocker, drawFoil, ticketUse, foilTally, settle, migrateCurve, newCareer, chooseStarterKit, boosterBlocker, openBooster, claimCard, isCollectible: (catalogId) => collectibleSet.has(catalogId), applyMatchResult, applyFieldTestRun, applyWeeklyBoss, applyJobBoard, applyPunchCard, grantRewards, timesheet, timesheetRules, paidTimeOff, clearanceRules, clearanceWeight, lifetimeMerit, applyPaidTimeOffHours, applySparringSheet,
-    manifest, poolIsPlayable, resolveMatchPool, mergeCareers,
+    manifest, poolIsPlayable, resolveMatchPool, mergeCareers, chapterReplayShare,
   };
 }
