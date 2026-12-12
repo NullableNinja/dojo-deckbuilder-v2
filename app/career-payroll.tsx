@@ -20,7 +20,8 @@ import { payrollSplitWords } from "./merit-split";
 import { paidTimeOffLineWords, timesheetLineWords } from "./timesheet-words";
 import { plural, rewardLabel, ticketActionLabel, titleCase } from "./career-labels";
 import { cardMotionDisabled } from "./card-motion";
-import { revealBeats, revealState, type RevealInput } from "./payroll-reveal";
+import { levelMeritOf, revealBeats, revealState, type RevealInput } from "./payroll-reveal";
+import { clearanceSplitWords } from "./clearance-words";
 import { playFoley } from "./paper-foley";
 import "./career-payroll.css";
 import cardsJson from "./data/cards.json";
@@ -62,7 +63,8 @@ function lineLabel(line: PayrollLine) {
 }
 
 function lineValue(line: PayrollLine) {
-  return [line.merit ? `+${line.merit} Merit` : "", line.tickets ? `+${plural(line.tickets, "ticket")}` : "", line.stubs ? `+${plural(line.stubs, "stub")}` : ""].filter(Boolean).join(" · ");
+  const merit = !line.merit ? "" : line.counted !== undefined && line.counted < line.merit ? `+${line.merit} Merit (${line.counted} toward level)` : `+${line.merit} Merit`;
+  return [merit, line.tickets ? `+${plural(line.tickets, "ticket")}` : "", line.stubs ? `+${plural(line.stubs, "stub")}` : ""].filter(Boolean).join(" · ");
 }
 
 const REFUSALS: Record<string, { stamp: string; text: () => string }> = {
@@ -158,7 +160,7 @@ function FiledSlip({ payroll, motion, startDelay }: { payroll: Payroll; motion?:
   const meritAfter = state?.merit ?? 0;
   const [still] = useState(() => cardMotionDisabled(motion));
   const input = useMemo<RevealInput>(() => {
-    const meritBefore = meritAfter - payroll.merit - payroll.meritFromTickets;
+    const meritBefore = meritAfter - levelMeritOf(payroll);
     return { payroll, meritAfter, before: economy.levelProgress(meritBefore), after: economy.levelProgress(meritAfter) };
   }, [payroll, meritAfter]);
   const beats = useMemo(() => revealBeats(input), [input]);
@@ -190,7 +192,7 @@ function FiledSlip({ payroll, motion, startDelay }: { payroll: Payroll; motion?:
   const held = shown.exchangeShown || finished ? wallet.stubs : Math.min(rate, heldBefore + shown.totals.stubs);
   const pendingLineTickets = payroll.lines.slice(shown.linesShown).reduce((sum, line) => sum + (line.tickets ?? 0), 0);
   const tickets = finished ? wallet.tickets : Math.max(0, wallet.tickets - pendingLineTickets - (shown.exchangeShown ? 0 : payroll.stubsExchanged));
-  const meterNext = shown.meter.level === input.before.level ? economy.levelProgress(input.meritAfter - payroll.merit - payroll.meritFromTickets).next : economy.levelProgress(meritAfter).next;
+  const meterNext = shown.meter.level === input.before.level ? economy.levelProgress(input.meritAfter - levelMeritOf(payroll)).next : economy.levelProgress(meritAfter).next;
   const headline = `+${payroll.merit} Merit${payroll.tickets ? ` · +${plural(payroll.tickets, "Booster Ticket")}` : ""}${payroll.stubs ? ` · +${plural(payroll.stubs, "Ticket Stub")}` : ""}`;
   const skipNow = () => { skip(); headingRef.current?.focus(); };
   // New fighters and Bosses are unmasked on their own stage once the slip has filed.
@@ -202,6 +204,7 @@ function FiledSlip({ payroll, motion, startDelay }: { payroll: Payroll; motion?:
   const levelUps = payroll.levels.filter((entry) => !entry.quarter);
   const levelRewards = levelUps.flatMap((entry) => entry.rewards);
   const marks = state && shown.meter.level === payroll.levelAfter ? economy.progressOf(state).quarters : [];
+  const split = clearanceSplitWords(payroll);
 
   return <section className={`payroll-slip${still ? " is-still" : ""}${levelled ? " has-level-up" : ""}${finished ? " is-filed" : " is-filing"}${shown.levelUpShown && !finished ? " is-flash" : ""}`} aria-labelledby="payroll-title" onClick={finished ? undefined : skipNow}>
     <span className={`payroll-stamp${shown.stamped ? " is-stamped" : ""}`} aria-hidden="true">{levelled ? "Promoted" : "Paid"}</span>
@@ -212,6 +215,11 @@ function FiledSlip({ payroll, motion, startDelay }: { payroll: Payroll; motion?:
       {payroll.stubsExchanged > 0 && <div className={shown.exchangeShown ? (finished ? "is-filed" : "is-landing") : "is-pending"}><dt>Stubs exchanged</dt><dd>{plural(payroll.stubsExchanged * wallet.stubRate, "stub")} → {plural(payroll.stubsExchanged, "ticket")}</dd></div>}
       {payroll.ticketsConverted > 0 && <div className={shown.collectionShown ? (finished ? "is-filed" : "is-landing") : "is-pending"}><dt>Collection complete</dt><dd>{plural(payroll.ticketsConverted, "ticket")} → +{payroll.meritFromTickets} Merit</dd></div>}
     </dl>
+    {split && <div className={`payroll-clearance${split.meritOnly ? " has-merit-only" : ""}${finished ? " is-filed" : " is-pending"}`}>
+      <b>{split.title}</b>
+      <span className="payroll-clearance-bar" aria-hidden="true"><i style={{ width: `${Math.round((split.counted / Math.max(1, payroll.merit)) * 100)}%` }} /></span>
+      <small>{split.detail}</small>
+    </div>}
     {levelled && <div className={`payroll-level-up${shown.levelUpShown ? (finished ? " is-filed" : " is-burst") : " is-pending"}`} role="status">
       <b>Clearance Level {payroll.levelAfter}</b>
       <ul>{levelUps.flatMap((entry) => entry.rewards.map((reward, index) => <li key={`${entry.level}-${entry.bonus ?? 0}-${index}`} style={{ "--reward-index": index } as React.CSSProperties}>{rewardLabel(reward)}</li>))}</ul>
