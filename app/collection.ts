@@ -11,7 +11,7 @@
 //   - "open-dojo": the full catalog is on loan. Everything is owned and matches earn nothing.
 // Pages call readCollection() and never learn where ownership came from.
 import packsJson from "../content/packs.json";
-import cardsJson from "./data/cards.json";
+import { FIRST_PRINTING_CARDS } from "./card-index.ts";
 import { economy, type CareerSnapshot, type CareerState, type SeriesStatus, type SeriesLook } from "./career";
 
 export type UnlockSourceKind = "starter" | "booster" | "roster";
@@ -65,7 +65,7 @@ type RawPacks = {
 type RawCard = { catalogId: string; deck: string; catalogOrder: number };
 
 const raw = packsJson as unknown as RawPacks;
-const cards = (cardsJson as unknown as { cards: RawCard[] }).cards;
+const cards: RawCard[] = FIRST_PRINTING_CARDS;
 
 /** "proposal" until the owner approves pack membership; the ledger says "draft packs" while it is. */
 export const COLLECTION_STATUS = raw.status;

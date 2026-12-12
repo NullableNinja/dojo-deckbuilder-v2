@@ -4,6 +4,7 @@ import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode 
 import type { Edition } from "./editions";
 import cardEffectsJson from "./data/card-effects.json";
 import { FieldDataPanel } from "./field-data";
+import { fieldEntry } from "./field-data-files.ts";
 import { PageTabs, type PageTab } from "./page-tabs";
 import { useShellHold } from "./shell-busy-hooks";
 import { LAYER, TopLayer } from "./top-layer";
@@ -89,7 +90,7 @@ export type CardInspectorProps = {
   face?: ReactNode;
   /** Where the Technique Breakdown's programs come from (shown under it); the First Printing registry by default. */
   effectSource?: string;
-  /** Show the bots' field data for this card (First Printing simulations; off for a Second Printing card). */
+  /** Show the bots' field data for this card, in its printing (`edition`), when the simulations filed it. */
   fieldData?: boolean;
   /** The card's printing, written on the Dossier (data-edition) so a host can link it: catalog IDs repeat across printings. */
   edition?: Edition;
@@ -424,7 +425,7 @@ function CardInspectorContent({
 }: CardInspectorProps) {
   const dialogRef = useInspectorDialog(onClose, { onPrevious, onNext, previousDisabled, nextDisabled });
   const freshlyFiled = useFiledStamp(card.catalogId, saved);
-  const section = useInspectorSection(fieldData);
+  const section = useInspectorSection(fieldData && Boolean(fieldEntry(card.catalogId, edition ?? "first-printing")));
   const resolvedEffectEntry = effectEntry ?? effectRegistry.cards?.[card.catalogId];
   const resolvedEffectRevision = effectRevision ?? effectRegistry.rulesRevision ?? effectRegistry.rulesVersion;
   const statPairs = Object.entries(card.stats ?? {});
@@ -486,7 +487,7 @@ function CardInspectorContent({
               </section>}
             </>}
             {section.shown === "breakdown" && <StructuredEffectBreakdown entry={resolvedEffectEntry} revision={resolvedEffectRevision} source={effectSource} />}
-            {section.shown === "field-data" && <FieldDataPanel catalogId={card.catalogId} />}
+            {section.shown === "field-data" && <FieldDataPanel catalogId={card.catalogId} edition={edition ?? "first-printing"} />}
             {section.shown === "more" && <>
               {related}
               <DesignNotes card={card} entry={resolvedEffectEntry} />

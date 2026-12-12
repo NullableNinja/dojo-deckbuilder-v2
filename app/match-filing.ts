@@ -8,7 +8,7 @@ import { dailyResultOf } from "./daily-bout.ts";
 import { fileDailyResult } from "./daily-store.ts";
 import type { EngineSession } from "./engine-session.ts";
 import { finishedBoutOf, noteFinishedBout } from "./finished-bouts.ts";
-import { KIND_FILERS, type FinishedEvent } from "./match-kind-filers.ts";
+import { FILED_WITHOUT_ID, KIND_FILERS, type FinishedEvent } from "./match-kind-filers.ts";
 import { foughtYourself } from "./merit-split.ts";
 import { recordPersonnel } from "./personnel.ts";
 import { saveStorage } from "./save-store.ts";
@@ -105,7 +105,7 @@ export function fileFinishedMatch(session: EngineSession, deps: FilingDeps = bro
   if (!session.setup.position) deps.recordPersonnel(session, resultId);
   const daily = dailyResultOf(session.game, session.setup, seat, { assisted });
   const kind = session.setup.event?.kind;
-  const event = kind && session.setup.event?.id && deps.fileEvent ? deps.fileEvent(kind, finishedEvent(session, seat)) : undefined;
+  const event = kind && (session.setup.event?.id || FILED_WITHOUT_ID.has(kind)) && deps.fileEvent ? deps.fileEvent(kind, finishedEvent(session, seat)) : undefined;
   const filed: FiledMatch = {
     resultId, payroll,
     ...(forge && forge.lines.length ? { forge } : {}),

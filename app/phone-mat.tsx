@@ -21,7 +21,7 @@ import { FighterSprite, useFighterPose } from "./fighter-sprite";
 import { resolveSprite } from "./fighter-sprites";
 import { useSpriteBounds } from "./sprite-frame";
 import { HitFeedback } from "./hit-feedback";
-import { CardPicture, DockButton, MomentumMeter, OfferChip, OpponentRing, PHASE_WORD, PREVIEW_ICON, StatGlyph, bossTitle, cardKind, healthTier, healthTierWord, hpValueText, hpText, previewClass, previewSentence, tourCard, useHpTrail, type DeskView, type MatButton, type MatCard, type MatExtras, type Vfx } from "./mat-parts";
+import { CardPicture, DockButton, GoesFirstNote, MomentumMeter, OfferChip, OpponentRing, PHASE_WORD, PREVIEW_ICON, StatGlyph, bossTitle, cardKind, healthTier, healthTierWord, hpValueText, hpText, previewClass, previewSentence, tourCard, useHpTrail, type DeskView, type MatButton, type MatCard, type MatExtras, type Vfx } from "./mat-parts";
 import { comboLimit, knownCombos, offersCombosAtAscend, seatStats, statusLabels, type Exchange, type MatPhase, type PreviewLine } from "./mat-view.ts";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
 import { buyLabel, wearPrice } from "./durability";
@@ -31,7 +31,8 @@ import { CarePackageMark, CarePackageStamp } from "./care-package-parts";
 import { DeckRiffle } from "./deck-shuffle";
 import { RefinedMark, refinedCardWords } from "./refined-mark";
 import { AutoButton, AutoTakeOverBar, type AutoSeat } from "./auto-battle-ui";
-import { fanSlots, handCardWidth, handLayoutFrom, spotlightSlots, uprightIndex, wideSlots } from "./hand-layouts";
+import { fanSlots, handCardWidth, spotlightSlots, uprightIndex, wideSlots } from "./hand-layouts";
+import { useHandLayout } from "./hand-layout-setting";
 import { liftedWhy, PhoneHandCard, playStateOf, useBadgedFace, useHandCardSpeech } from "./phone-hand-card";
 import { handReasons, marketWhy, type HandWhy, type WhyReason } from "./why-chip.ts";
 import "./phone-mat.css";
@@ -164,7 +165,7 @@ function PhoneHud({ game, seat, side, name, kicker, still, onLoadout, onCombos }
   const fighter = seat.character as MatCard;
   const belt = game.definition.progression.belts[seat.beltIndex];
   const stats = seatStats(game, seat);
-  const statuses = statusLabels(seat);
+  const statuses = statusLabels(seat, game);
   const percent = Math.max(0, Math.min(100, seat.hp / Math.max(1, seat.maxHp) * 100));
   const { trail, healed, hurt } = useHpTrail(percent);
   const portrait = fighterIllustrationUrl(fighter) ?? artistUrl(fighter) ?? cardPlaceholderUrl;
@@ -221,6 +222,7 @@ function PhoneArena({ game, me, them, incoming, exchange, latest, takeTheHit, th
       {location && <button type="button" className="pm-location" onClick={() => onInspect(location)} aria-label={`Scene: ${location.name}. Read its rule`}><span>Scene</span><b>{location.name}</b></button>}
       {incoming && <IncomingStrike card={incoming} zone={game.pendingChoice?.zone ?? incoming.zone} attackTotal={takeTheHit?.attackTotal} onInspect={onInspect} />}
       {thinking && <span className="pm-thinking"><i /><i /><i /> {thinking}</span>}
+      {!incoming && <GoesFirstNote game={game} me={me.id} them={them.id} variant="phone" />}
     </div>
     <div className="pm-zones" aria-hidden="true">{ZONES.map((zone) => <span key={zone} className={hotZone?.includes(zone) || hotZone === "Any" ? "is-hot" : ""}><b>{zone}</b></span>)}</div>
     <PhoneFighter game={game} seat={me} side="player" vfx={vfx} still={still} onInspect={onInspect} />
@@ -318,7 +320,7 @@ function PhoneHandFan({ hand, why, still, deck, discard, riffle, onInspect, auto
   const select = auto ? () => undefined : hand.select;
   const enabled = auto ? () => false : hand.enabled;
   const [fanRef, width] = useWidth<HTMLOListElement>();
-  const [layout] = useState(() => { try { return handLayoutFrom(window.location.search); } catch { return "spotlight" as const; } });
+  const layout = useHandLayout();
   const cardWidth = handCardWidth(layout, width, cards.length);
   const selectedIndex = cards.findIndex((card) => card.instanceId === selectedId);
   const selected = selectedIndex >= 0 ? cards[selectedIndex] : null;

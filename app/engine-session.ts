@@ -50,6 +50,11 @@ export type EngineGame = {
    * known or offered Combo by instance, and the learning rules (null at a table without Combo learning). */
   knownCombos?(player: EngineSeat): EngineCard[]; momentum?(player: EngineSeat): number; comboCard?(instanceId: string): EngineCard | null;
   comboRules?: { momentum: { cap: number }; known: { max: number } } | null;
+  /** Tempo (engine/tempo.mjs): the Speeds Honor read to lock this round's order, whether a fighter holds Tempo this
+   * round, and what it would give a strike against a fighter. */
+  turnOrderSpeeds?: Record<number, number>;
+  holdsTempoThisRound?(player: EngineSeat): boolean;
+  tempoAmount?(fighter: EngineSeat, opposing: EngineSeat, use?: "attack" | "guard"): number;
 };
 
 export type SessionMode = "quick-duel" | "standard-clash" | "tag-team" | "dojo-drama";
@@ -220,7 +225,7 @@ type StarterRule = "second-printing" | typeof CANONICAL_STARTERS;
 const spData = new Map<StarterRule, unknown>();
 /** The Second Printing game data, built once per starter rule from the runtime pack (an older table's canonical starters). */
 function secondPrintingData(starters: StarterRule = "second-printing") {
-  if (!spData.has(starters)) spData.set(starters, createSecondPrintingData(clashData(), { cards: (secondPrintingPack as unknown as { cards: unknown[] }).cards, programs: (secondPrintingPack as unknown as { programs: Record<string, unknown> }).programs, statuses: secondPrintingStatuses, learnedCombos: (secondPrintingPack as unknown as { learnedCombos: unknown }).learnedCombos }, { starters }));
+  if (!spData.has(starters)) spData.set(starters, createSecondPrintingData(clashData(), { cards: (secondPrintingPack as unknown as { cards: unknown[] }).cards, programs: (secondPrintingPack as unknown as { programs: Record<string, unknown> }).programs, statuses: secondPrintingStatuses, learnedCombos: (secondPrintingPack as unknown as { learnedCombos: unknown }).learnedCombos, tempo: (secondPrintingPack as unknown as { tempo?: unknown }).tempo }, { starters }));
   return spData.get(starters);
 }
 

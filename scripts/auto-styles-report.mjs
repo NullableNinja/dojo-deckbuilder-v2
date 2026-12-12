@@ -139,7 +139,7 @@ export function signatureChecks(rows, { winBand = true, margins = true } = {}) {
     // Balanced already blocks about nine windows in ten where it holds a Defense, so Defensive shows in what it buys.
     add(`${printing}: Defensive Defense use at least Balanced's`, points("defensive", "defenseUse") >= 0, share("defensive", "defenseUse"));
     add(`${printing}: Defensive buys guard ≥ 8 points more often`, points("defensive", "guardShare") > m(0.08), share("defensive", "guardShare"));
-    add(`${printing}: Tempo purchases per turn ≥ +5%`, more("tempo", "purchasesPerTurn", 0.05), versus("tempo", "purchasesPerTurn"));
+    add(`${printing}: Initiative (style id tempo) purchases per turn ≥ +5%`, more("tempo", "purchasesPerTurn", 0.05), versus("tempo", "purchasesPerTurn"));
     if (printing === "first") add(`${printing}: Combo-hunter learns at least 1 Combo per game`, mean("combo-hunter", "combosPerGame") >= 1 && mean("balanced", "combosPerGame") < 0.5, versus("combo-hunter", "combosPerGame"));
     else add(`${printing}: Combo-hunter uses Combos ≥ 5% more often`, more("combo-hunter", "combosPerGame", 0.05), versus("combo-hunter", "combosPerGame"));
     if (!winBand) continue;
