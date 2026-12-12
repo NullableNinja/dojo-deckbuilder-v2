@@ -615,7 +615,12 @@ export default function CompanionApp() {
   const [themeChoice, setThemeChoice] = useState<ThemeChoice>(readThemeChoice);
   const systemDark = useMediaQuery("(prefers-color-scheme: dark)");
   const theme: Theme = themeChoice === "system" ? (systemDark ? "dark" : "light") : resolveTheme(themeChoice);
-  const [presentationPreferences, setPresentationPreferences] = useState<PresentationPreferences>(() => readUserPreferences());
+  // Only the presentation keys live in this state: the whole saved record here would be written back on every page
+  // change below and undo anything saved elsewhere since (the hand layout chosen in Settings > Play, decision 295).
+  const [presentationPreferences, setPresentationPreferences] = useState<PresentationPreferences>(() => {
+    const { density, reducedMotion, toastDuration, effectIntensity, displayFace } = readUserPreferences();
+    return { density, reducedMotion, toastDuration, effectIntensity, displayFace };
+  });
   const [accent, setAccent] = useState<AccentKey>(initialAccent);
   const [agent, setAgent] = useState(initialAgent);
   const [avatar, setAvatar] = useState<AvatarKey>(initialAvatar);
