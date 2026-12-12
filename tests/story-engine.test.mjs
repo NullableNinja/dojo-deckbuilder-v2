@@ -352,6 +352,19 @@ test("level-ups: thresholds queue a pick of three perks, at least two bout-relev
   assert.equal(picked.perks.length, 1);
 });
 
+test("two level-ups at once share the chapter's one offer reroll: once spent, the second offer's reroll is not legal", () => {
+  const state = structuredClone(fresh());
+  gainXp(TEST, state, TEST.pkg.rules.levels[1], []);
+  assert.deepEqual(state.queue.map((pending) => pending.source), ["levelUp", "levelUp"], "two thresholds crossed at once");
+  const rerollOf = (run) => run.queue[0].options.findIndex((option) => option.internal === "rerollOffer");
+  const rerolled = step(TEST, state, { type: "choose", option: rerollOf(state) }).state;
+  const picked = step(TEST, rerolled, { type: "choose", option: 0 }).state;
+  assert.equal(picked.tokens.offerRerolls, 0);
+  const second = rerollOf(picked);
+  assert.ok(second === -1 || !legalActions(TEST, picked).some((action) => action.option === second), "no reroll left to take");
+  assert.throws(() => step(TEST, picked, { type: "choose", option: second }));
+});
+
 test("quiet landings pay their old flat payout when the package's rules leave them out", () => {
   const raw = testRaw();
   raw.package.rules = { eventLandings: [] };

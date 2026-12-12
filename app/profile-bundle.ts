@@ -1,11 +1,11 @@
 // The profile bundle: everything this browser keeps for the player in one portable package (career, card stamps and
 // foils, Personnel, Kata, Field Test, Living Dojo, banter memory, settings, the Forge binder...). It travels two
 // ways: a save file and a transfer code (and QR). Loading a bundle merges the career (nothing is ever removed from it)
-// and replaces the rest. The Forge
+// and replaces the rest; a career written by a newer build is never overwritten. The Forge
 // binder travels as text (store v3; an older bundle's v1 binder is migrated as it loads). Pictures uploaded to forged
 // cards stay on the device they were made on (IndexedDB), so a loaded binder shows their scenes instead.
 // No account and no server: cloud sync can later upload exactly this package.
-import { CAREER_KEY, careerLevel, careerStore, crc32, parseStoredRecord } from "./career.ts";
+import { CAREER_BACKUP_KEY, CAREER_KEY, careerLevel, careerRecordText, careerStore, crc32, parseStoredRecord, type CareerState } from "./career.ts";
 import { exportableRecords, saveStorage } from "./save-store.ts";
 import { isExported, SAVE_PREFIX } from "./save-manifest.ts";
 
@@ -103,27 +103,48 @@ export async function decodeTransfer(code: string): Promise<ProfileBundle> {
 
 // ---------- Loading ----------
 
+/** A career a newer build wrote is never overwritten: this page must be updated before a save is loaded into it. */
+const NEWER_CAREER = "This browser holds a career from a newer version of Paper-Fu. Reload the page to update it, then load the save again. Nothing was changed.";
+type Writes = (readonly [string, string | null])[];
+
+/** Write each record (null removes it). */
+function writeAll(storage: Pick<Storage, "setItem" | "removeItem">, writes: Writes) {
+  for (const [key, value] of writes) { if (value === null) storage.removeItem(key); else storage.setItem(key, value); }
+}
+
+/**
+ * The career records a loaded save writes: merged into a working career (its last good copy kept as the backup), or as
+ * it is where this browser keeps no career at all.
+ */
+function careerWrites(incoming: CareerState, text: string, storage: Pick<Storage, "getItem">): Writes {
+  const previous = storage.getItem(CAREER_KEY);
+  const merged = careerStore.mergedWith(incoming);
+  if (!merged) return previous === null ? [[CAREER_KEY, text]] : [];
+  const backup: Writes = parseStoredRecord(previous) ? [[CAREER_BACKUP_KEY, previous]] : [];
+  return [...backup, [CAREER_KEY, careerRecordText(merged)]];
+}
+
 /**
  * Load a bundle into this browser: merge the career (cards, foils, stamps, Merit: the larger of each),
  * replace everything else. The page reloads afterwards so every screen reads the new records.
  */
 export async function loadBundle(bundle: ProfileBundle, storage: Pick<Storage, "getItem" | "setItem" | "removeItem"> = saveStorage) {
   if (!isBundle(bundle)) throw new Error("That is not a Paper-Fu save.");
+  const incoming = parseStoredRecord(bundle.keys[CAREER]);
+  if (incoming && careerStore.get().status === "read-only") throw new Error(NEWER_CAREER);
   // The Forge binder's reader (it carries the Forge's rules) loads only when a save is loaded, never with the shell
   // (docs/performance-audit.md).
   const { withBinderV3 } = await import("./forge-binder.ts");
   // Staged: remember what each record held, and if any write fails (storage full) put every record back as it was.
-  const writes = Object.entries(withBinderV3(bundle.keys)).filter(([key]) => key !== CAREER && isExported(key));
-  const previous = writes.map(([key]) => [key, storage.getItem(PREFIX + key)] as const);
+  const records: Writes = Object.entries(withBinderV3(bundle.keys)).filter(([key]) => key !== CAREER && isExported(key)).map(([key, value]) => [PREFIX + key, value]);
+  const previous: Writes = [...records.map(([key]) => key), CAREER_KEY, CAREER_BACKUP_KEY].map((key) => [key, storage.getItem(key)]);
   try {
-    for (const [key, value] of writes) storage.setItem(PREFIX + key, value);
+    writeAll(storage, records);
+    // After the other records: an older career reads which modes the loaded records show it played.
+    if (incoming) writeAll(storage, careerWrites(incoming, bundle.keys[CAREER], storage));
   } catch (error) {
-    for (const [key, value] of previous) { try { if (value === null) storage.removeItem(PREFIX + key); else storage.setItem(PREFIX + key, value); } catch { /* best effort */ } }
+    for (const write of previous) { try { writeAll(storage, [write]); } catch { /* best effort */ } }
     throw new Error("This browser ran out of room for that save. Nothing was changed.", { cause: error });
   }
-  const incoming = parseStoredRecord(bundle.keys[CAREER]);
-  if (incoming) {
-    if (careerStore.get().status === "career" && careerStore.get().state) careerStore.importState(incoming);
-    else storage.setItem(CAREER_KEY, bundle.keys[CAREER]);
-  }
+  if (incoming) careerStore.adoptImport();
 }

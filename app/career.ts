@@ -316,6 +316,9 @@ function asPurchases(value: unknown): Purchase[] {
   return [...new Map(valid.map((entry) => [entry.id, { id: entry.id, item: entry.item, kind: entry.kind, price: entry.price, count: entry.count, at: typeof entry.at === "string" ? entry.at : null }])).values()];
 }
 
+/** A career as stored on a device: { checksum, data }. */
+export const careerRecordText = (state: CareerState) => JSON.stringify({ checksum: crc32(JSON.stringify(state)), data: state });
+
 /** A career as stored on a device ({ checksum, data }); null when missing or damaged. */
 export function parseStoredRecord(text: string | null | undefined): CareerState | null {
   if (!text) return null;
@@ -442,7 +445,7 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       if (!target) return false;
       const previous = target.getItem(CAREER_KEY);
       if (previous && readRecord(CAREER_KEY).state) target.setItem(CAREER_BACKUP_KEY, previous);
-      target.setItem(CAREER_KEY, JSON.stringify({ checksum: crc32(JSON.stringify(state)), data: state }));
+      target.setItem(CAREER_KEY, careerRecordText(state));
       return true;
     } catch {
       return false;
@@ -715,6 +718,13 @@ export function createCareerStore({ storage, now = () => new Date(), random = Ma
       const merged = update((state) => economy.mergeCareers(state, withModeHistory(imported)), "import");
       return { before, after: merged };
     },
+    /** This career merged with another copy of it (a profile bundle), without storing it: nothing is ever removed. */
+    mergedWith(imported: CareerState): CareerState | null {
+      const current = get();
+      return current.status === "career" && current.state ? economy.mergeCareers(current.state, withModeHistory(imported)) : null;
+    },
+    /** Read the career a loaded save just stored, marked as an import (what was earned elsewhere is not celebrated). */
+    adoptImport() { snapshot = null; snapshot = { ...get(), changedBy: "import" }; notify(); },
     async importCode(code: string) {
       const imported = await parseCode(code);
       const before = get().state;
