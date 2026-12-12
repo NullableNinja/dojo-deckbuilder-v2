@@ -48,7 +48,7 @@
   .agent-card-quick button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--pf-line-strong); }
   .agent-card-quick b { font: 700 15px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
   .agent-card-quick small { color: var(--pf-muted); font-size: 12px; }
-  .agent-card-quick .is-sealed { border-style: dashed; background: var(--pf-surface); box-shadow: none; }
+  .agent-card-quick--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .agent-card-extras { display: grid; gap: 6px; }
   .agent-card-link { min-height: 48px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1.5px solid var(--pf-line-strong); color: var(--pf-ink); background: var(--pf-surface); font: 700 14px/1.1 var(--pf-label); letter-spacing: .05em; text-transform: uppercase; text-align: left; cursor: pointer; }
   .agent-card-link small { flex: 1; color: var(--pf-muted); font: 500 12px/1.2 var(--pf-sans); letter-spacing: 0; text-transform: none; }

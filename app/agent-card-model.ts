@@ -32,14 +32,15 @@ export function accountStrip(account: BadgeAccount, state: CloudState, lastSynce
   }
 }
 
-/** "Lv 15 opens Quarterly Review", or that every mode is open. */
-export const nextUnlockLine = (next: { level: number; names: string[] } | null) => (next ? `Lv ${next.level} opens ${next.names[0]}` : "Every mode is open");
+/** How far to the next Clearance Level. It never names what that level opens: a new mode is a surprise (the unlock reveal). */
+export function meritLine(toGo: number | null, nextLevel: number | null) {
+  return toGo === null || nextLevel === null ? "Top clearance" : `${Math.max(0, toGo).toLocaleString()} Merit to Level ${nextLevel}`;
+}
 
-/** The Packs quick button: open with tickets to spend, or sealed until the Collection opens. */
-export type PacksButton = { label: string; note: string; sealedAt: number | null };
-export function packsButton(tickets: number, packsSealedAt: number | null): PacksButton {
-  if (packsSealedAt !== null) return { label: "Packs", note: `Opens Lv ${packsSealedAt}`, sealedAt: packsSealedAt };
-  return { label: "Packs", note: tickets ? `${tickets} ready` : "None waiting", sealedAt: null };
+/** The Packs quick button, or none while the Collection is still closed: a closed mode is never shown. */
+export type PacksButton = { label: string; note: string };
+export function packsButton(tickets: number, packsOpen: boolean): PacksButton | null {
+  return packsOpen ? { label: "Packs", note: tickets ? `${tickets} ready` : "None waiting" } : null;
 }
 
 /** The lighting choices on the card: the device's own (the default), or a fixed one. */
