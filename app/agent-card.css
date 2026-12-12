@@ -27,6 +27,17 @@
   .agent-card-copy h2:focus { outline: none; }
   .agent-card-copy h2:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
   .agent-card-no { color: var(--pf-muted); font: 700 11px/1.2 var(--pf-mono); letter-spacing: .14em; text-transform: uppercase; }
+  /* The worn title (the Wardrobe), as a small filed plate under the agent number. */
+  .agent-card-title-plate { justify-self: start; display: inline-flex; align-items: center; gap: 5px; margin-top: 2px; padding: 2px 8px; border: 1.5px solid var(--pf-ink); color: var(--pf-ink); background: var(--pf-surface); font: 700 11px/1.3 var(--pf-label); letter-spacing: .1em; text-transform: uppercase; }
+  /* The Founder: brass certification on ink, one of a kind (an account entitlement, app/account-identity.ts). */
+  .agent-card-title-plate.is-founder { border: 3px double var(--pf-brass-text); color: var(--pf-brass-text); background: var(--pf-surface-raised); box-shadow: 2px 2px 0 var(--pf-ink); }
+  .agent-card-title-plate.is-founder i { font-style: normal; }
+  /* The Founder's Frame on the card itself: a brass rule inside the edge, ink corner brackets, a brass band foot. */
+  .agent-card.is-founder .agent-card-face { box-shadow: inset 0 0 0 3px var(--pf-surface-raised), inset 0 0 0 5px var(--pf-brass); background-image:
+      linear-gradient(var(--pf-ink), var(--pf-ink)), linear-gradient(var(--pf-ink), var(--pf-ink)), linear-gradient(var(--pf-ink), var(--pf-ink)), linear-gradient(var(--pf-ink), var(--pf-ink));
+    background-size: 18px 3px, 3px 18px, 18px 3px, 3px 18px; background-repeat: no-repeat;
+    background-position: 8px calc(100% - 8px), 8px calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) calc(100% - 8px); }
+  .agent-card.is-founder .agent-card-band { box-shadow: inset 0 -4px 0 var(--pf-brass); }
   .agent-card-copy p { margin: 0; color: var(--pf-ink-soft); font-size: 14px; }
   .agent-card-copy p b { color: var(--pf-ink); font: 400 17px/1 var(--pf-display); }
   .agent-card-small { font-size: 13px !important; }
