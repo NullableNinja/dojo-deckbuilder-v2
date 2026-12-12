@@ -10,7 +10,7 @@ export type FoleyCue = { sound: FoleySound; delay: number; intensity: number };
 
 type CueEvent = { type: string; [key: string]: unknown };
 
-/** Arena draft effects (engine/arena-rules.mjs) each have their own office prop. */
+/** Status effects (the `arena-effect` vocabulary, engine/second-printing-game.mjs) each have their own office prop. */
 const ARENA_SOUNDS: Record<string, FoleySound> = {
   burn: "crackle", freeze: "laminator", poison: "bloop", shock: "zap", staple: "stapler", stapled: "stapler",
   redtape: "rip", denied: "buzzer", papercut: "rip", wetfloor: "splash", crumple: "crumple", brittle: "crumple",

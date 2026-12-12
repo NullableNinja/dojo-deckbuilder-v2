@@ -1,92 +1,9 @@
-/* Card Library: Card of the Day, collection ledger, origin tags, sealed envelopes and the dealt grid.
-   Designed for light and dark together: every color is a token from app/globals.css. */
-
-@layer components {
-  /* ---- Front desk: Card of the Day beside the collection ledger ---- */
-
-
-  .collection-meter { position: relative; display: block; height: 6px; overflow: hidden; border: 1px solid var(--pf-line-strong); border-radius: 2px; background: var(--pf-surface-dim); }
-  .collection-meter i { position: absolute; inset: 0 auto 0 0; background: repeating-linear-gradient(135deg, var(--pf-brass) 0 6px, color-mix(in srgb, var(--pf-brass) 78%, var(--pf-surface-raised)) 6px 12px); transition: width .5s cubic-bezier(.2, .8, .2, 1); }
-  /* Preview: a whole-catalog moment and a per-series pack rip. */
-
-  /* ---- My Collection: the wallet (Booster Tickets, stubs, Clearance Level) ---- */
-
-  /* ---- Starter Kit requisition: one of three kits, signed on day one ---- */
-
-  /* ---- Origin tags: where a card comes from. There is no rarity: every card is equal, unlocks only set order. ---- */
-  .origin-tag { display: inline-flex; align-items: center; gap: 7px; min-width: 0; color: var(--pf-ink-soft); font: 700 13px/1 var(--pf-label); letter-spacing: .07em; text-transform: uppercase; }
-  .origin-tag b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .origin-tag i { flex: 0 0 auto; width: 14px; height: 11px; display: inline-block; border: 1.5px solid var(--pf-line-strong); border-radius: 2px; background: var(--pf-surface-raised); }
-  .origin-tag--compact { gap: 6px; font-size: 11px; }
-  .origin-tag--issue i { border-style: dashed; background: transparent; }
-  .origin-tag--starter i { width: 13px; height: 13px; border-color: var(--pf-blue); border-radius: 50%; box-shadow: inset 0 0 0 2px var(--pf-surface-raised), inset 0 0 0 5px var(--pf-blue); }
-  .origin-tag--booster i { border-color: var(--pf-manila-deep); background: linear-gradient(160deg, var(--pf-manila-deep) 0 38%, var(--pf-manila) 40%); }
-  .origin-tag--roster i { width: 13px; height: 13px; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ec7a63 0 18%, var(--pf-action) 20% 62%, var(--pf-action-deep) 64%); }
-
-  /* ---- Filters ---- */
-  .library-secondary-filters { display: contents; }
-  .library-more-filters { display: none; }
-  .result-line p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; }
-
-  /* ---- Tiles: dealt onto the desk; a laminate gloss passes over printed cards on hover ---- */
-  .card-library-page .card-grid > .library-card { animation: pf-card-deal .42s cubic-bezier(.2, .8, .25, 1) backwards; animation-delay: calc(var(--deal, 0) * 24ms); }
-  .library-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; margin-top: auto; border-top: 1px solid var(--pf-line); padding: 8px 14px; }
-  .library-card-foot .open-card { flex: 0 0 auto; border: 0; padding: 0; }
-  .library-card .binder-star { pointer-events: none; }
-  .library-card--printed .library-card-print::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: linear-gradient(112deg, transparent 36%, var(--pf-gloss) 48%, var(--pf-gloss) 52%, transparent 64%); mix-blend-mode: screen; transform: translateX(-110%); }
-  .library-card--printed:is(:hover, :focus-visible) .library-card-print::after { opacity: 1; transform: translateX(110%); transition: transform .85s cubic-bezier(.3, .7, .2, 1), opacity .2s ease; }
-
-  /* Personnel files: a straight-cut folder tab instead of an envelope flap. */
-
-  @keyframes pf-card-deal { from { opacity: 0; transform: translateY(16px) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
-}
-
-@layer responsive {
-  @media (max-width: 1100px) {
-  }
-  @media (max-width: 760px) {
-    .library-more-filters { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--pf-line-strong); border-radius: 3px; color: var(--pf-ink); background: var(--pf-surface-raised); font: 700 14px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
-    .library-controls .library-secondary-filters { display: none; }
-    .library-controls.is-expanded .library-secondary-filters { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .library-controls .library-search-control { grid-column: 1 / -1; }
-    /* Phones: search and a Filters button in one row that stays under the site header while the cards scroll;
-       the Deck select joins the other filters behind the button. */
-    .library-controls { grid-template-columns: minmax(0, 1fr) auto; }
-    .library-controls:not(.is-expanded) .library-search-control { grid-column: 1; }
-    .library-controls:not(.is-expanded) > label.library-control { display: none; }
-    .library-controls.is-expanded > label.library-control { grid-column: 1 / -1; }
-    .library-controls:not(.is-expanded) { position: sticky; top: var(--library-sticky-top, 70px); z-index: 20; margin-inline: -4px; padding: 8px 4px; background: var(--pf-canvas); box-shadow: 0 6px 10px -8px rgba(0, 0, 0, .35); }
-    .library-controls:not(.is-expanded) .library-search-control > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .library-controls .library-more-filters { align-self: end; }
-  }
-  @media (max-width: 600px) {
-    /* One series per row on phones, so names stay readable beside their Rip button. */
-    .library-card-foot { padding: 8px 10px; }
-    .library-card-foot .open-card { display: none; }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .library-card--printed .library-card-print::after { display: none; }
-}
-:root[data-motion="reduced"] .library-card--printed .library-card-print::after { display: none; }
-
-/* A link to the Second Printing proofs (app/second-printing-page.tsx). */
-
-/* Foil copies in the Library (the sheen is app/foil.css). */
-.library-card.is-foil .library-card-print { position: relative; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 2px var(--pf-brass); }
-.library-foil-badge { position: absolute; top: 8px; left: 8px; z-index: 4; }
-/* Card stamps on printed tiles (content/card-stamps.json). */
-.library-card-print { position: relative; }
-/* A fighter's tile holds its character card (app/character-card.tsx), which brings its own paper, edge and shadow. */
-.library-card--printed .library-card-print:has(> .pf-face) { aspect-ratio: auto; overflow: visible; background: none; box-shadow: none; }
-.library-stamp { position: absolute; left: 8px; bottom: 10px; z-index: 4; padding: 2px 8px; color: var(--stamp-ink, var(--pf-blue)); background: color-mix(in srgb, var(--pf-surface) 78%, transparent); border: 3px double currentColor; border-radius: 4px; font: 900 11px/1.2 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-8deg); }
-.library-stamp.is-filed { --stamp-ink: var(--pf-muted); }
-.library-stamp.is-certified { --stamp-ink: var(--pf-action-deep); }
-.library-stamp.is-distinguished { --stamp-ink: var(--pf-violet); }
-.library-stamp.is-gold { --stamp-ink: var(--pf-brass-text); border-style: solid; }
+/* Card Library: the page around the cards (app/card-library.tsx): its compact heading on phones and the way to the Pack
+   Counter. The cards are app/second-printing-page.css. Designed for light and dark together: every color is a token
+   from app/globals.css. */
 
 @media (max-width: 860px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+  /* The cards' sticky filters (app/second-printing-page.css) sit under the phone header. */
   main.card-library-page { --library-sticky-top: var(--pf-mobile-header-space, 70px); margin-top: 12px; padding: 0 0 28px; border: 0; background: transparent; }
   .library-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 12px; padding: 6px 10px; border: 1px solid var(--pf-line-strong); border-left: 4px solid var(--pf-action); border-radius: var(--pf-radius-small); background: var(--pf-surface-raised); }
   .library-heading h1 { margin: 0; color: var(--pf-ink); font: 400 clamp(23px, 6vw, 36px)/1 var(--pf-display); text-transform: uppercase; }
@@ -101,5 +18,3 @@
 .library-pack-counter-link { margin: -6px 0 16px; }
 .library-pack-counter-link .button { min-height: 44px; }
 .card-library-page .ownership-filters { margin: 0 0 12px; }
-/* 44px touch targets on every width (the desktop chips were 30px, the Dojo Binder button 42px). */
-.card-library-page :is(.type-filters button, .binder-toggle) { min-height: 44px; }

@@ -271,8 +271,9 @@
   .paper-toast-stack > .paper-toast { width: min(420px, 100%); }
   .site-frame--match .paper-toast-stack { top: auto; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
   /* Phones: a note is one compact slip (title, line and button side by side; no kicker, mark or tape), and only the
-     newest two show, so a note covers a strip of the page head, not its first screen (mobile audit; Ladder team). */
-  @media (max-width: 600px) {
+     newest two show, so a note covers a strip of the page head, not its first screen (mobile audit; Ladder team). Phones
+     held sideways too: there the screen is only ~390px tall. */
+  @media (max-width: 600px), (max-height: 500px) and (orientation: landscape) {
     .paper-toast-stack { gap: 6px; }
     .paper-toast-stack > .paper-toast:nth-last-child(n + 3) { display: none; }
     .paper-toast { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 4px; padding: 8px 8px 10px 12px; }

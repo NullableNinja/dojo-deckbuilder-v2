@@ -1,6 +1,7 @@
 // Editions: First Printing is the canonical game with no v1.7 modules; Second Printing is the combat-v3 pack on its own
-// engine (the v1.7 module preview is retired). Every session is stamped with its edition, older saves are inferred from
-// their table and replay unchanged, and with the switch off every shared event deals the First Printing
+// engine (the v1.7 module preview is retired). Every session is stamped with its edition and older saves are inferred
+// from their table; the First Printing itself is retired (cut-over M12), so a First Printing save no longer restores
+// (tests/retired-matches.test.mjs) and a new table naming no printing deals the Second Printing
 // (tests/edition-policy.test.mjs covers the policy itself).
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -13,6 +14,7 @@ import { INCIDENTS } from "../app/bulletin.ts";
 import { ORIENTATION } from "../app/orientation.ts";
 import { KATA_TABLE } from "../app/kata-problems.ts";
 import { friendSetup } from "../app/friend-duel.ts";
+import { isRetiredSave } from "../app/retired-match.ts";
 
 const base = { tempo: true, locations: true, balancedMarket: true, houseRules: [] };
 const setup = (table) => ({ mode: "quick-duel", seed: 41, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-006"], humanSeats: [0], rulesVersion: "test", table, difficulty: "certified" });
@@ -26,17 +28,13 @@ test("no edition switches on a v1.7 module: First Printing is canonical, Second 
   assert.equal(withEdition(base, "second-printing").tempo, true, "other table options are kept");
 });
 
-test("a Second Printing table the engine does not run (the Test Arena variant) plays the canonical First Printing, labelled so", () => {
-  const arena = (table) => ({ mode: "quick-duel", variant: "arena", seed: 9, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-006"], humanSeats: [], rulesVersion: "test", table, difficulty: "certified" });
-  const play = (table) => {
-    const session = new EngineSession(arena(table));
-    for (let step = 0; step < 60 && session.game.winner === null; step += 1) session.stepBots(50);
-    return { edition: session.setup.edition, log: JSON.stringify(session.game.events.map((event) => [event.type, event.damage ?? null])) };
-  };
-  const second = play(withEdition(base, "second-printing"));
-  const first = play(withEdition(base, "first-printing"));
-  assert.equal(second.edition, "first-printing");
-  assert.equal(second.log, first.log, "no modules ride along with the Second Printing label");
+test("a new setup that asks for the First Printing is refused: its stamp, the Test Arena variant, v1.7 modules (cut-over M12)", () => {
+  const refused = /The First Printing is retired/;
+  assert.throws(() => new EngineSession({ ...setup(withEdition(base, "second-printing")), variant: "arena" }), refused, "the Test Arena variant");
+  assert.throws(() => new EngineSession({ ...setup(withEdition(base, "first-printing")), variant: "arena" }), refused, "the Test Arena variant, no pack");
+  assert.throws(() => new EngineSession({ ...setup(withEdition(base, "first-printing")), edition: "first-printing" }), refused, "a First Printing stamp");
+  assert.throws(() => new EngineSession({ ...setup(withEdition(base, "second-printing")), edition: "first-printing" }), refused, "a First Printing stamp on the pack");
+  assert.throws(() => new EngineSession(setup({ ...base, experiments: { modules: ["status-effects"] } })), refused, "a v1.7 module");
 });
 
 test("a Second Printing table in Tag Team or Free-for-All plays the Second Printing engine, labelled so (cut-over M9)", () => {
@@ -50,25 +48,25 @@ test("a Second Printing table in Tag Team or Free-for-All plays the Second Print
   }
 });
 
-test("an older module-preview save (full v1.7 module set on its table) still replays exactly, and keeps its label", () => {
+test("an older module-preview save (full v1.7 module set on its table) keeps its label but is retired: it no longer restores", () => {
   const preview = { ...base, experiments: { modules: [...STANDARD_EXPERIMENTS.modules] } };
   const legacy = { mode: "tag-team", seed: 12, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-006"], rosters: [["DDB-CHR-CORE-001", "DDB-CHR-CORE-002", "DDB-CHR-CORE-003"], ["DDB-CHR-CORE-006", "DDB-CHR-CORE-007", "DDB-CHR-CORE-008"]], humanSeats: [], rulesVersion: "test", table: preview, difficulty: "certified", edition: "second-printing" };
-  const session = new EngineSession(legacy);
-  for (let step = 0; step < 60 && session.game.winner === null; step += 1) session.stepBots(50);
-  const saved = JSON.parse(JSON.stringify(session.save()));
-  assert.deepEqual(saved.setup.table.experiments.modules, STANDARD_EXPERIMENTS.modules, "the save carries its modules");
-  const restored = EngineSession.restore(saved);
-  assert.equal(restored.setup.edition, "second-printing");
-  assert.deepEqual(restored.game.events, session.game.events);
+  // No module-preview table can be dealt any more (a new one is refused), so the save is written as it was stored.
+  assert.throws(() => new EngineSession(legacy), /The First Printing is retired/);
+  const saved = { format: 1, setup: legacy, decisions: [] };
+  assert.equal(editionOf(saved.setup), "second-printing", "the save keeps its label");
+  // First Printing cards with v1.7 modules: the Second Printing engine never played it, so it is retired (cut-over M12).
+  assert.equal(isRetiredSave(saved), true);
+  assert.equal(EngineSession.restore(saved), null);
   const { edition: _label, ...unlabelled } = saved.setup;
   assert.equal(editionOf(unlabelled), "second-printing", "an unlabelled preview save is still read as one");
-  const canonical = new EngineSession({ ...legacy, table: base, edition: undefined });
-  for (let step = 0; step < 60 && canonical.game.winner === null; step += 1) canonical.stepBots(50);
-  assert.notDeepEqual(canonical.game.events, session.game.events, "the modules really were in play");
+  assert.equal(EngineSession.restore({ ...saved, setup: unlabelled }), null, "and refused all the same");
 });
 
 test("every session is stamped with its edition, and an unlabelled older save is inferred from its table", () => {
-  assert.equal(new EngineSession(setup(withEdition(base, "first-printing"))).setup.edition, "first-printing");
+  // A NEW table that names no printing deals the Second Printing (cut-over M12); only a saved setup is inferred.
+  assert.equal(new EngineSession(setup(withEdition(base, "first-printing"))).setup.edition, "second-printing");
+  assert.equal(new EngineSession(setup(withEdition(base, "first-printing"))).game.constructor.name, "SecondPrintingGame");
   assert.equal(new EngineSession(setup(withEdition(base, "second-printing"))).setup.edition, "second-printing");
   // One module (the Card Forge's status layer) is still a First Printing table; Second Printing names its card pack,
   // and older saves switched on the whole standard set.
@@ -81,25 +79,18 @@ test("every session is stamped with its edition, and an unlabelled older save is
   assert.equal(editionOf({ edition: "nonsense", table: {} }), "first-printing");
 });
 
-test("an older save without an edition label restores and plays exactly as before", () => {
-  for (const edition of ["first-printing", "second-printing"]) {
-    const session = new EngineSession(setup(withEdition(base, edition)));
-    session.stepBots(40);
-    const saved = session.save();
-    const { edition: _label, ...unlabelled } = saved.setup;
-    const restored = EngineSession.restore({ ...saved, setup: unlabelled });
-    assert.equal(restored.setup.edition, edition);
-    assert.deepEqual(restored.game.players.map((seat) => [seat.hp, seat.hand.length, seat.focus]), session.game.players.map((seat) => [seat.hp, seat.hand.length, seat.focus]));
-  }
-});
-
-test("the two printings really play differently", () => {
-  const play = (edition) => {
-    const session = new EngineSession({ ...setup(withEdition(base, edition)), humanSeats: [] });
-    for (let step = 0; step < 400 && session.game.winner === null; step += 1) if (!session.stepBots(50)) break;
-    return JSON.stringify(session.game.events.map((event) => [event.type, event.damage ?? null]));
-  };
-  assert.notEqual(play("first-printing"), play("second-printing"));
+test("an older Second Printing save without an edition label restores and plays exactly as before; an unlabelled First Printing one is retired", () => {
+  const session = new EngineSession(setup(withEdition(base, "second-printing")));
+  session.stepBots(40);
+  const saved = session.save();
+  const { edition: _label, ...unlabelled } = saved.setup;
+  const restored = EngineSession.restore({ ...saved, setup: unlabelled });
+  assert.equal(restored.setup.edition, "second-printing");
+  assert.deepEqual(restored.game.players.map((seat) => [seat.hp, seat.hand.length, seat.focus]), session.game.players.map((seat) => [seat.hp, seat.hand.length, seat.focus]));
+  // An unlabelled setup with no card pack predates the Second Printing: it is read as First Printing and refused.
+  const old = { ...setup(withEdition(base, "first-printing")), tableRevision: 1 };
+  assert.equal(editionOf(old), "first-printing");
+  assert.equal(EngineSession.restore({ format: 1, setup: old, decisions: [] }), null);
 });
 
 test("with the switch on, shared events deal the Second Printing; friend matches carry their edition", () => {
@@ -123,6 +114,6 @@ test("Second Printing Quick Duel plays the redesigned cards on their own engine,
   assert.notEqual(session.game.winner, null);
   const replay = EngineSession.restore(session.save());
   assert.equal(replay.game.winner, session.game.winner);
-  const firstPrinting = new EngineSession({ mode: "quick-duel", seed: 21, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-002"], humanSeats: [], rulesVersion: "test", table: withEdition({ tempo: true }, "first-printing") });
-  assert.notEqual(firstPrinting.game.constructor.name, "SecondPrintingGame");
+  const unnamed = new EngineSession({ mode: "quick-duel", seed: 21, fighters: ["DDB-CHR-CORE-001", "DDB-CHR-CORE-002"], humanSeats: [], rulesVersion: "test", table: withEdition({ tempo: true }, "first-printing") });
+  assert.equal(unnamed.game.constructor.name, "SecondPrintingGame", "a new table naming no printing deals the Second Printing");
 });

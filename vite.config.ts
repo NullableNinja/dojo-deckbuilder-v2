@@ -92,6 +92,13 @@ export default defineConfig(({ mode }) => {
                 test: /app[\\/]save-(store|manifest)\.ts$/,
                 priority: 30,
               },
+              // The edition helpers and the retired-match rule: tiny, and read by Home (its kept match is not offered when
+              // it is retired) as well as by every match page, so they stand alone in one small chunk.
+              {
+                name: "editions",
+                test: /(app[\\/](editions|retired-match)\.ts|engine[\\/]second-printing-modes\.mjs)$/,
+                priority: 30,
+              },
               // The engine's seeded RNG: shared by the match runtime and the story engine, so it stands alone too.
               {
                 name: "rng",

@@ -4,18 +4,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { loadGameData } from "../engine/rules-loader.mjs";
-import { Game } from "../engine/core.mjs";
+import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
+import { SecondPrintingGame } from "../engine/second-printing-game.mjs";
 import { tempoBonus, tempoRule, tempoRuleProblems } from "../engine/tempo.mjs";
 
-const data = await loadGameData();
+const data = await loadSecondPrintingGameData({ starters: "canonical" });
 const fighters = data.cards.filter((card) => card.cardType === "Character");
 const withSpeed = (speed) => fighters.find((card) => Number(card.stats?.Speed) === speed);
 const starterAttack = data.cards.find((card) => card.cardType === "Starter" && card.details?.Type === "Attack");
 const rule = tempoRule(data.definition);
 
+// Without Locations: a Second Printing scene reveal may change Speed or stop Honor on a choice before the order locks.
 function atHonor(characters, seed = 3) {
-  const game = new Game(data, { seed, mode: "standard-clash", players: 2, characters });
+  const game = new SecondPrintingGame(data, { seed, mode: "standard-clash", players: 2, characters, table: { locations: false } });
   game.advanceAutomaticEvents();
   return game;
 }
@@ -86,7 +87,7 @@ test("a raise from a card or Location stacks on top of Tempo's size", () => {
 });
 
 test("the Tempo Field setting off: nobody holds Tempo, Speed still decides who goes first", () => {
-  const game = new Game(data, { seed: 3, mode: "standard-clash", players: 2, characters: [withSpeed(3), withSpeed(4)], table: { tempo: false } });
+  const game = new SecondPrintingGame(data, { seed: 3, mode: "standard-clash", players: 2, characters: [withSpeed(3), withSpeed(4)], table: { tempo: false, locations: false } });
   game.advanceAutomaticEvents();
   assert.deepEqual(game.turnOrder, [1, 0]);
   assert.ok(game.players.every((player) => !player.tempo));

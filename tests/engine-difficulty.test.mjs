@@ -2,13 +2,13 @@
 // offers, never mutate the table, finish games cleanly in every mode and replay move for move.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadGameData } from "../engine/rules-loader.mjs";
-import { Game } from "../engine/core.mjs";
-import { createModeGame } from "../engine/game-factory.mjs";
+import { loadSecondPrintingGameData } from "../engine/rules-loader.mjs";
+import { SecondPrintingGame } from "../engine/second-printing-game.mjs";
+import { createSecondPrintingModeGame } from "../engine/game-factory.mjs";
 import { replayGame, replayMatches } from "../engine/replay.mjs";
 import { DIFFICULTIES, difficultyPolicy } from "../engine/difficulty.mjs";
 
-const data = await loadGameData();
+const data = await loadSecondPrintingGameData();
 
 const sameAction = (left, right) => left.type === right.type && left.cardId === right.cardId && left.fighterIndex === right.fighterIndex;
 
@@ -50,7 +50,7 @@ test("every level only chooses offered actions and options and never mutates the
   for (const level of DIFFICULTIES) {
     for (const seed of [3, 11]) {
       const violations = [];
-      const game = new Game(data, { seed });
+      const game = new SecondPrintingGame(data, { seed });
       const result = game.run({ policy: checkedTable(seatsOf(game, level), violations) });
       assert.deepEqual(violations, [], `${level} seed ${seed}`);
       assert.notEqual(result.winner, null);
@@ -61,7 +61,7 @@ test("every level only chooses offered actions and options and never mutates the
 test("mixed tables of different levels play legal Quick Duels with no invariant failures", () => {
   for (const [index, seats] of [["student", "certified"], ["certified", "master"], ["master", "student"]].entries()) {
     const violations = [];
-    const game = new Game(data, { seed: 40 + index });
+    const game = new SecondPrintingGame(data, { seed: 40 + index });
     const result = game.run({ policy: checkedTable(seats.map(difficultyPolicy), violations) });
     assert.deepEqual(violations, []);
     assert.deepEqual(result.invariantFailures, []);
@@ -73,7 +73,7 @@ test("each level finishes Quick Duels, multiplayer Clash, Tag Team and Boss Blit
   for (const level of DIFFICULTIES) {
     setups.forEach((setup, index) => {
       const violations = [];
-      const game = createModeGame(data, { seed: 70 + index, ...setup });
+      const game = createSecondPrintingModeGame(data, { seed: 70 + index, ...setup });
       const result = game.run({ policy: checkedTable(seatsOf(game, level), violations, { checkMutation: false }), maxSteps: 400000 });
       assert.notEqual(result.winner, null, `${level} ${setup.mode ?? "quick-duel"}`);
       assert.deepEqual(result.invariantFailures, [], `${level} ${setup.mode ?? "quick-duel"}`);
@@ -84,7 +84,7 @@ test("each level finishes Quick Duels, multiplayer Clash, Tag Team and Boss Blit
 
 test("a fixed seed gives the same game every time, and the recorded decisions replay exactly", () => {
   for (const level of DIFFICULTIES) {
-    const play = () => new Game(data, { seed: 21 }).run({ policy: difficultyPolicy(level) });
+    const play = () => new SecondPrintingGame(data, { seed: 21 }).run({ policy: difficultyPolicy(level) });
     const first = play();
     const second = play();
     assert.deepEqual(second.decisions, first.decisions, level);
@@ -100,7 +100,7 @@ test("Master beats Student and Certified beats Student on fixed seeds", () => {
     for (let index = 0; index < games; index += 1) {
       const seats = index % 2 === 0 ? [stronger, weaker] : [weaker, stronger];
       const policies = seats.map(difficultyPolicy);
-      const result = new Game(data, { seed: 500 + Math.floor(index / 2) }).run({ policy: { chooseAction: (game, legal) => policies[game.activePlayer].chooseAction(game, legal), chooseChoice: (game, pending) => policies[pending.playerId].chooseChoice(game, pending) } });
+      const result = new SecondPrintingGame(data, { seed: 500 + Math.floor(index / 2) }).run({ policy: { chooseAction: (game, legal) => policies[game.activePlayer].chooseAction(game, legal), chooseChoice: (game, pending) => policies[pending.playerId].chooseChoice(game, pending) } });
       if (seats[result.winner] === stronger) wins += 1;
     }
     return wins;
@@ -110,7 +110,7 @@ test("Master beats Student and Certified beats Student on fixed seeds", () => {
 });
 
 test("a Bad Habit cash-in is taken when the engine offers it", () => {
-  const game = new Game(data, { seed: 8 });
+  const game = new SecondPrintingGame(data, { seed: 8 });
   game.advanceAutomaticEvents();
   game.applyAction({ type: "pass", playerId: game.activePlayer });
   assert.equal(game.phase, "Yell");

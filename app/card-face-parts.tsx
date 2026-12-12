@@ -42,11 +42,12 @@ export function Art({ card }: { card: FaceCard }) {
   </div>;
 }
 
-/** The marks a card carries on its art: its card stamp, the foil sheen and the Card Forge's "unofficial" tag. */
+/** The marks a card carries on its art: its card stamp, the foil sheen, the Card Forge's "unofficial" tag and a Gold Star refinement. */
 export function ArtMarks({ card, look, foil }: { card: FaceCard; look: CardLook | null; foil: boolean }) {
   return <>
     {look?.stamp && <span className={`pf-face-stamp is-${look.stamp.id}`} title={`${look.stamp.name} stamp`}>{look.stamp.name}</span>}
     {foil && <span className="foil-sheen pf-face-art-sheen" aria-hidden="true" />}
     {card.series === "Card Forge" && <span className="pf-face-forged" title="Made in the Card Forge: unofficial, for fun">Forged · Unofficial</span>}
+    {card.refined && <span className="pf-face-refined" title={`Improved with a Gold Star: +${card.refined.amount} ${card.refined.stat}`}><span aria-hidden="true">★</span> +{card.refined.amount}</span>}
   </>;
 }

@@ -338,7 +338,6 @@ test("The mat reads Combo learning from the engine: Momentum meter, known Combos
 
 test("Ascend has no Combo step in the Second Printing: Combos come by Belt draft and Breakthrough, and the loadout lists them", async () => {
   const { ascendStations, offersCombosAtAscend } = await import("../app/mat-view.ts");
-  const { Game } = await import("../engine/core.mjs");
   for (const table of [{}, { learnedCombos: "v1" }, { learnedCombos: "off" }]) {
     const game = newGame(13, table);
     game.slotLearnedCombo(0, data.byId.get(PERMIT_AND_ROUNDHOUSE));
@@ -347,10 +346,6 @@ test("Ascend has no Combo step in the Second Printing: Combos come by Belt draft
     const seat = toPhase(game, "Ascend");
     assert.equal(game.getLegalActions(seat.id).some((action) => ["learn-combo", "decline-combo"].includes(action.type)), false, "nothing to learn or pass on at Ascend");
   }
-  // The First Printing keeps its Combo Deck: one face-up offer each Ascend, learned for Focus, on the desk's Combo step.
-  const first = new Game(base, { seed: 1203 });
-  assert.equal(offersCombosAtAscend(first), true);
-  assert.deepEqual(ascendStations(first), ["market", "combo", "belt"]);
 
   const source = (file) => readFileSync(new URL(`../app/${file}`, import.meta.url), "utf8");
   const table = source("quick-duel-table.tsx");

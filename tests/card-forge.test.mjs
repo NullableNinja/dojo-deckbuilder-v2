@@ -39,7 +39,7 @@ test("the card on screen is the card the engine builds: cost and rules text come
   assert.equal(face.fpCost, card.fpCost);
   assert.equal(face.fpCost, costOf(design));
   assert.equal(face.rulesText, rulesOf(design));
-  assert.equal(face.rulesText, "If this Hits, draw 2 cards.");
+  assert.equal(face.rulesText, "On Hit: draw 2 cards.");
 });
 
 test("a Kata design has no zone or power on its spec, always has an effect, and its scene rides on the card", () => {

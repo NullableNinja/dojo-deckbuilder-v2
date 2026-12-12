@@ -196,12 +196,8 @@ test("a Second Printing Boss session stamps SP: card keys for the cards the play
   for (const key of Object.keys(played)) assert.match(key, /^SP:/);
 }));
 
-test("the First Printing Boss session is unchanged by the Second Printing plumbing", () => {
-  const session = playOut(new EngineSession(bossSetup({ table: withEdition(SP_TABLE, "first-printing"), seed: 4 })));
-  assert.equal(session.setup.edition, "first-printing");
-  assert.equal(session.game instanceof SecondPrintingBossGame, false);
-  assert.ok(session.over);
-});
+// The First Printing Boss session is retired with its printing (cut-over M12): a saved one is refused
+// (tests/retired-matches.test.mjs), and a new Boss table naming no printing is dealt the Second Printing.
 
 // ---- 3c: Story Mode and the Case Files on the Second Printing --------------------------------
 
@@ -228,14 +224,6 @@ for (const fight of [...storyFights, ...caseFights]) {
   }));
 }
 
-test("every Case File ladder and Story elite still builds on the First Printing", () => {
-  for (const fight of [...storyFights, ...caseFights]) {
-    const fields = { ...fight.fields, ...(fight.fields.table ? { table: withEdition(fight.fields.table, "first-printing") } : { table: withEdition(SP_TABLE, "first-printing") }) };
-    const session = new EngineSession(bossSetup({ seed: 21, ...fields }));
-    assert.equal(session.setup.edition, "first-printing", fight.name);
-    assert.deepEqual(session.game.bossProfiles.map((card) => card.catalogId), fight.profiles, fight.name);
-  }
-});
 
 // ---- Review: the gate covers every fight content plans, and a different Boss is a data change ---------
 

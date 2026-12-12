@@ -102,8 +102,8 @@ function QuickStartView({ goTo }: { goTo: (view: ViewId) => void }) {
       <div className="quickstart-hero-copy">
         <div className="quickstart-kicker"><span className="quickstart-live-dot" /> Field briefing · 10-minute onboarding</div>
         <h1 id="quickstart-title">Learn the mat.<br /><em>Make it loud.</em></h1>
-        <p className="quickstart-hero-lede">The fastest way to learn is to play. Orientation Day is a guided first match: a real Quick Duel against the Crash Test Dummy, with a trainer from The Fundamentals (Alice, Bob, the Dummy or Formless) lighting up each step as it comes up. Prefer to read first? The briefing below walks one round.</p>
-        <div className="quickstart-hero-actions"><button className="button primary" onClick={launchOrientation}>Play Orientation Day →</button><button className="button ghost" onClick={readBriefing}>Read the briefing</button><button className="button ghost" onClick={() => goTo("rules")}>Keep the full rules nearby</button></div>
+        <p className="quickstart-hero-lede">The fastest way to learn is to play. <span className="quickstart-hero-more">Orientation Day is a guided first match: a real Quick Duel against the Crash Test Dummy, with a trainer from The Fundamentals (Alice, Bob, the Dummy or Formless) lighting up each step as it comes up. Prefer to read first? The briefing below walks one round.</span></p>
+        <div className="quickstart-hero-actions"><button className="button primary" onClick={launchOrientation}>Play Orientation Day →</button><button className="button ghost quickstart-briefing-link" onClick={readBriefing}>Read the briefing</button><button className="button ghost quickstart-rules-link" onClick={() => goTo("rules")}>Keep the full rules nearby</button></div>
       </div>
       <div className="quickstart-hero-visual"><div className="quickstart-hero-frame"><img src={headerQuickstartUrl} alt="A fighter chases a coupon-carrying ferret while an inspector tries to restore order" fetchPriority="high" decoding="async" /></div></div>
     </section>

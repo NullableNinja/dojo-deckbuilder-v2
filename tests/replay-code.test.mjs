@@ -38,9 +38,12 @@ test("a finished match round-trips through a replay code to the same result", as
 
 test("a career card pool is carried through the code", async () => {
   const pool = (await import("../app/data/cards.json", { with: { type: "json" } })).default.cards.filter((card) => ["Technique Deck", "Item Deck"].includes(card.deck)).slice(0, 160).map((card) => card.catalogId).sort();
-  const session = playOut(12, { cardPool: pool });
-  const back = await decodeReplay(await encodeReplay(session.save()));
+  // A Second Printing table deals every card that runs, so the pool rides on the save as data: the code still packs it.
+  const session = playOut(12);
+  const saved = session.save();
+  const back = await decodeReplay(await encodeReplay({ ...saved, setup: { ...saved.setup, table: { ...saved.setup.table, cardPool: pool } } }));
   assert.deepEqual(back.setup.table.cardPool, pool);
+  assert.equal(back.decisions.length, saved.decisions.length);
 });
 
 test("broken codes are refused, not crashed on", async () => {

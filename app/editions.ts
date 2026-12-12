@@ -1,32 +1,18 @@
-// Editions (docs/second-printing-plan.md): one engine, two printings of the game.
-// - First Printing: the canonical 597 cards and rules, with none of the v1.7 test modules (no status effects, no
-//   durability, no v1.7 cards or retunes).
-// - Second Printing: the redesigned combat-v3 cards on their own engine (engine/second-printing-game.mjs), which plays
-//   the modes in engine/second-printing-modes.mjs (Quick Duel, Tag Team, Free-for-All, and Boss fights once their whole
-//   ladder runs). A mode it
-//   cannot deal yet plays the First Printing; the edition policy decides that (app/edition-policy.ts). The v1.7 "module preview" (First Printing cards with every v1.7 module on) is retired
-//   (owner decision, Dec 6); older saves played on it still replay, because their table carries its modules.
-// An edition is a data and rules switch recorded in the session setup, so saves, replays, postcards and shared
-// events always rebuild the same game. Which printing a new match deals is decided by the edition policy
-// (app/edition-policy.ts, content/edition-policy.json), never here. The player's pick lives on this device.
-import { useSyncExternalStore } from "react";
+// Editions (docs/second-printing-plan.md): the printing a session was dealt in. New matches deal one printing, the
+// Second Printing (cut-over M12; app/edition-policy.ts decides, never here). The First Printing stays a value only so
+// older saves, invites and tables can still be classified (editionOf): app/retired-match.ts refuses them.
+// An edition is a data and rules switch recorded in the session setup, so saves, replays, postcards and shared events
+// always rebuild the same game. There is no printing pick any more; the old pick record (paper-fu-edition-v1) is
+// shipped in the save manifest but no longer read.
 import { STANDARD_EXPERIMENTS } from "./standard-features.ts";
 import { secondPrintingEngineRuns } from "../engine/second-printing-modes.mjs";
-import { saveStorage } from "./save-store.ts";
 
 export type Edition = "first-printing" | "second-printing";
-export const EDITION_IDS: Edition[] = ["first-printing", "second-printing"];
 /** The printing of a save, invite or table that carries no label: everything before editions was First Printing. */
 export const LEGACY_EDITION: Edition = "first-printing";
 /** The card pack a Second Printing table names (`table.printing`). */
 export const SECOND_PRINTING_PACK = "combat-v3";
 
-export const EDITIONS: Record<Edition, { name: string; short: string; blurb: string; preview: boolean }> = {
-  "first-printing": { name: "First Printing", short: "1st", blurb: "The original cards and rules. No status effects or item wear: the classic game.", preview: false },
-  "second-printing": { name: "Second Printing", short: "2nd", blurb: "The redesigned cards on their own engine, with status effects like Ink Blot and Scorch, and optional item wear (the Durability house rule). Every Play format: Quick Duel, Tag Team, Free-for-All (up to six fighters) and Boss fights (Boss Blitz, Story Mode's elites and finale, the Case Files). The Quarterly Review follows once the Second Printing leaves preview.", preview: true },
-};
-
-export const editionName = (edition: Edition) => `${EDITIONS[edition].name}${EDITIONS[edition].preview ? " (preview)" : ""}`;
 export const isEdition = (value: unknown): value is Edition => value === "first-printing" || value === "second-printing";
 
 type Table = { experiments?: { modules: string[]; exclude?: string[] }; printing?: string } & Record<string, unknown>;
@@ -60,27 +46,4 @@ export function editionOf(setup: SetupLike): Edition {
   if (playsSecondPrintingPack(setup)) return "second-printing";
   const modules = new Set(setup.table?.experiments?.modules ?? []);
   return modules.size && STANDARD_EXPERIMENTS.modules.every((id) => modules.has(id)) ? "second-printing" : LEGACY_EDITION;
-}
-
-// ---------- The player's pick on this device ----------
-// Only a pick: the edition policy decides whether it applies (app/match-edition.ts). null: no pick yet.
-
-const KEY = "dojo-deckbuilder-v2:paper-fu-edition-v1";
-const listeners = new Set<() => void>();
-let cached: Edition | null | undefined;
-
-export function readEditionPick(): Edition | null {
-  if (cached !== undefined) return cached;
-  try { const saved = saveStorage.getItem(KEY); cached = isEdition(saved) ? saved : null; } catch { cached = null; }
-  return cached;
-}
-
-export function saveEdition(edition: Edition) {
-  cached = edition;
-  try { saveStorage.setItem(KEY, edition); } catch { /* storage blocked: the pick lasts this visit */ }
-  for (const listener of listeners) listener();
-}
-
-export function useEditionPick(): Edition | null {
-  return useSyncExternalStore((listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; }, readEditionPick, () => null);
 }

@@ -87,8 +87,10 @@ test("every effect on the menu says what it does: its own help, or its status's 
   }
 });
 
-test("priced like: the nearest printed cards are of the same kind, nearest in cost, and always the same", () => {
-  const cards = { forge: menu, cards: data.cards, cardEffectById: data.cardEffectById };
+test("priced like: the nearest printed Second Printing cards are of the same kind, nearest in cost, and always the same", () => {
+  const runtime = JSON.parse(readFileSync(new URL("../content/editions/second-printing/runtime.json", import.meta.url), "utf8"));
+  const printed = { cards: runtime.cards, byId: new Map(runtime.cards.map((card) => [card.catalogId, card])) };
+  const cards = { forge: menu, cards: runtime.cards, programs: runtime.programs };
   for (const spec of [
     { catalogId: "FORGE-P1", name: "A", kind: "Attack", zone: "High", power: 4, effects: [{ id: "draw", amount: 1 }] },
     { catalogId: "FORGE-P2", name: "D", kind: "Defense", zone: "Mid", power: 3, effects: [{ id: "counter", amount: 2 }] },
@@ -98,11 +100,11 @@ test("priced like: the nearest printed cards are of the same kind, nearest in co
     assert.equal(first.length, 2);
     assert.deepEqual(nearestPrintedCards(cards, spec, 2), first, "deterministic");
     const cost = customCardCost(menu, spec);
-    const sameKind = data.cards.filter((card) => card.cardType === "Technique" && card.subtype === spec.kind);
+    const sameKind = printed.cards.filter((card) => card.cardType === "Technique" && card.subtype === spec.kind);
     const bestGap = Math.min(...sameKind.map((card) => Math.abs(card.fpCost - cost)));
     for (const entry of first) {
-      assert.equal(data.byId.get(entry.catalogId).subtype, spec.kind);
-      assert.equal(entry.fpCost, data.byId.get(entry.catalogId).fpCost);
+      assert.equal(printed.byId.get(entry.catalogId).subtype, spec.kind);
+      assert.equal(entry.fpCost, printed.byId.get(entry.catalogId).fpCost);
     }
     assert.equal(Math.abs(first[0].fpCost - cost), bestGap, "the first is as close in cost as any printed card of its kind");
   }

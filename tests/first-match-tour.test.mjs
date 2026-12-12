@@ -32,8 +32,9 @@ EngineSession.cardPoolSource = () => null;
 EngineSession.careerSource = () => false;
 
 // Every first-match tour file runs the same checks: one per printing (app/tour/tours.ts deals the one the edition policy
-// names for Orientation Day; both share the id, so progress carries across the switch).
-for (const FIRST_MATCH_TOUR of ALL_TOURS.filter((tour) => tour.id === "first-match")) {
+// names for Orientation Day; both share the id, so progress carries across the switch). The First Printing tour is not
+// checked: its printing is retired (cut-over M12) and a new match naming no printing is dealt the Second Printing.
+for (const FIRST_MATCH_TOUR of ALL_TOURS.filter((tour) => tour.id === "first-match" && matchOf(tour).edition !== "first-printing")) {
 const FIRST_MATCH = matchOf(FIRST_MATCH_TOUR);
 const ORIENTATION = { fighterId: FIRST_MATCH.fighterId, opponentId: FIRST_MATCH.opponent.catalogId, seed: FIRST_MATCH.seed, difficulty: FIRST_MATCH.difficulty, table: withEdition(FIRST_MATCH.table, FIRST_MATCH.edition) };
 const orientationSetup = () => setupFor(FIRST_MATCH);

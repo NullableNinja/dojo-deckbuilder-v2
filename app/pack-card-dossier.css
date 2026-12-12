@@ -1,6 +1,4 @@
 /* A pulled card in the shared Dossier (app/pack-card-dossier.tsx). Unlayered like the Dossier's own rules
    (app/card-inspector.css), which it sizes against; tokens only, so both themes are covered. */
 .universal-card-inspector .pack-dossier-face { width: 100%; max-width: 360px; margin: 0 auto; }
-.universal-card-inspector .pack-dossier-foil { border-radius: 10px; }
-.universal-card-inspector .pack-dossier-foil-badge { position: absolute; left: 14px; bottom: 14px; z-index: 4; box-shadow: 2px 2px 0 var(--pf-line-strong); }
 .pack-dossier-provenance .foil-badge { flex: none; }
