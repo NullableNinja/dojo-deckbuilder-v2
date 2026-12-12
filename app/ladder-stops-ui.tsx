@@ -69,13 +69,13 @@ const CloseButton = ({ onClose, label }: { onClose: () => void; label: string })
 
 /**
  * The day's Building Notice: a taped slip, one plain line. Full size at the run's start; `compact` is the strip on the
- * floor header, still taped and still the whole line, so it cannot be missed.
+ * floor header, still taped and still the whole line, so it cannot be missed. The line already names the notice
+ * ("Today: All-Hands Meeting …"), so the title is only the slip's accessible name, never printed above it.
  */
 export function NoticeSlip({ title, line, compact = false }: { title: string; line: string; compact?: boolean }) {
   return <aside className={`lstop-notice${compact ? " lstop-notice--compact" : ""}`} aria-label={`Building Notice: ${title}`}>
     <span className="lstop-notice__tape" aria-hidden="true" />
     <span className="lstop-notice__stamp">Building Notice</span>
-    {!compact && <b className="lstop-notice__title">{title}</b>}
     <p className="lstop-notice__line">{line}</p>
   </aside>;
 }

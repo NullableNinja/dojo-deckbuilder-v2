@@ -555,6 +555,9 @@ body:has(main.forge-page) { --pf-tour-chip-lift: calc(var(--pf-thumb-bar-space, 
   .forge-dock.is-fixed .forge-dock-why { padding-top: 6px; }
   /* The how-to's paused and waiting chip floats just above the fixed dock (app/tour/spotlight.css, .tour-chip.is-bottom). */
   body:has(main.forge-page .forge-dock.is-fixed) { --pf-tour-chip-lift: 128px; }
+  /* The fixed Back/Next dock is the bottom of the visible page: scrolling a control into view (the tour lighting the
+     Power +, focus moving) stops above it, not behind it (mobile audit collection-1). */
+  html:has(main.forge-page .forge-dock.is-fixed) { scroll-padding-bottom: 128px; }
   .forge-sheet-card { width: min(100%, 280px); }
   .forge-sheet-parts { grid-template-columns: minmax(0, 1fr); }
   /* The builder takes the bottom of the screen: the site's bottom bar steps aside (decision 235), the dock is in reach. */

@@ -89,7 +89,8 @@
 @media (max-width: 600px) {
   .exam-file .page-tabs { padding: 0; }
   .exam-file .page-tabs button { min-height: 52px; border-radius: 6px 12px 0 0; }
-  .exam-file .page-tabs button small { display: block; font-size: 9px; white-space: nowrap; }
+  /* The tab's own ink, not --pf-muted (1.4:1 on the brass tab in dark; mobile audit reference-6), and 12px. */
+  .exam-file .page-tabs button small { display: block; color: currentColor; opacity: .8; font-size: 12px; white-space: nowrap; }
   .exam-file .page-tabpanel { padding: 12px 10px 18px; border-radius: 0 0 8px 8px; }
   .exhibit { grid-template-columns: 1fr; gap: 14px; padding: 16px 14px 18px; border-left-width: 5px; }
   /* The card stays a snapshot, not a screenful: shelf size, so the name and the exam button stay near the top. */
