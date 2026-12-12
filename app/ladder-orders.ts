@@ -10,7 +10,7 @@
 // Framework-free; the page (app/field-test-page.tsx) and tests drive it.
 import config from "../content/field-test.json" with { type: "json" };
 import { cardScore } from "../engine/bots.mjs";
-import { autoStyleById, AUTO_STYLES } from "./auto-styles.ts";
+import { autoStyleById, AUTO_STYLES, ladderHabitsOf } from "./auto-styles.ts";
 import { cardIn, takeOfferInto, type Offer } from "./run-kit.ts";
 import type { Edition } from "./editions.ts";
 import { afterBuying, BOONS, buyOffer, canAfford, chooseIncident, chooseInfirmary, chooseLane, currentStop, FLOORS, forkFor, incidentFor, infirmaryFor, isFight, leaveShop, offersFor, outcomesOf, passStop, recordBout, rerollOffers, rerollsLeft, resolverOf, runEdition, shopFor, spendsCash, takeOffer, type FieldRun, type RouteCardData, type Twist } from "./field-test.ts";
@@ -94,12 +94,12 @@ const FEATURES: Record<string, (card: Card) => number> = {
   equipment: (card) => (EQUIPMENT.has(card.subtype ?? "") ? 1 : 0),
 };
 
-/** What a card is worth to a style: its printed balance score, tilted by the style's Market weights. */
+/** What a card is worth to a style: its printed balance score, tilted by the style's Market weights on the Ladder. */
 export function styleCardScore(catalogId: string, styleId: string, edition: Edition = "first-printing") {
   // Read as the run's printing prints it: the two printings share catalog IDs for different cards.
   const card = cardIn(catalogId, edition) as Card | undefined;
   if (!card) return 0;
-  const weights = (autoStyleById(styleId).habits.marketWeights ?? {}) as Record<string, number>;
+  const weights = (ladderHabitsOf(autoStyleById(styleId)).marketWeights ?? {}) as Record<string, number>;
   return cardScore(card, "balanced") + Object.entries(weights).reduce((sum, [feature, weight]) => sum + weight * (FEATURES[feature]?.(card) ?? 0), 0);
 }
 
