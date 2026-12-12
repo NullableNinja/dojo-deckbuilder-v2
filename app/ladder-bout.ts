@@ -50,9 +50,9 @@ export function autoBattle(run: FieldRun, { table, style = null, names }: { tabl
   const snapshots: HpSnapshot[] = [];
   for (let guard = 0; guard < 3000 && session.game.winner === null; guard += 1) { session.stepBots(200); snapshots.push({ events: game.events.length, hp: hpNow() }); }
   const ids: [string, string] = [setup.fighterId, setup.opponentId];
-  // A forged card in the Market is named from the run's Forge Five; every other card from the run's printing.
+  // A forged card in the Market is named from the run's Forge Five; every other card from the catalog.
   const forgedName = new Map((run.forge?.specs ?? []).map((spec) => [spec.catalogId, spec.name]));
-  const nameOf = (catalogId: string) => forgedName.get(catalogId) ?? runCardName(run, catalogId);
+  const nameOf = (catalogId: string) => forgedName.get(catalogId) ?? runCardName(run)(catalogId);
   const place = FLOORS[currentStop(run)!.floor].name;
   const story: BoutStory = boutStory({ events: game.events, ids, names: [names(ids[0]), names(ids[1])], cardName: nameOf, place, winner: game.winner, reason: game.reason, seed: setup.seed });
   const reel: Reel = { beats: reelBeats({ events: game.events, snapshots, start, winner: game.winner, reason: game.reason }), start, maxHp: [game.players[0].maxHp, game.players[1].maxHp], ids, place };

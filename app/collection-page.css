@@ -131,3 +131,35 @@
   .unlock-art.is-silhouette em { color: var(--pf-ink-soft); font-size: 34px; }
   .unlock-art.is-silhouette { filter: grayscale(1); }
 }
+
+/* The Collection as one folder (docs/design/pages/pages-plan.md, M10): the Pack Counter's tab first, and how Merit is
+   earned one tap from the page head (it turns to the Dojo Record and unfolds there). */
+@layer components {
+  .collection-earn-link { justify-self: start; min-height: 44px; padding: 0; font: 700 14px/1.2 var(--pf-sans); }
+  .collection-earn-link:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+  details.collection-earn { scroll-margin-top: 96px; }
+  details.collection-earn > summary { display: grid; gap: 2px; min-height: 44px; cursor: pointer; list-style: none; }
+  details.collection-earn > summary::-webkit-details-marker { display: none; }
+  details.collection-earn > summary:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
+  details.collection-earn > summary b { font: 400 clamp(20px, 3vw, 26px)/1.05 var(--pf-display); text-transform: uppercase; }
+  details.collection-earn > summary b::after { content: " ›"; color: var(--pf-action-text); }
+  details.collection-earn[open] > summary b::after { content: " ⌄"; }
+  details.collection-earn[open] > summary { margin-bottom: 10px; }
+}
+
+/* Phones: lists that would stack (the level track, the unlocks, the starter kits) are sideways strips that scroll on
+   their own (data-pager-ignore), so each tab stays short; the Dojo Record's ring and wallet sit compactly. */
+@layer responsive {
+  @media (max-width: 520px) {
+    .collection-heading .collection-earn-link { flex-basis: 100%; }
+    .collection-hero { gap: 10px 12px; padding: 14px 12px; box-shadow: 4px 5px 0 var(--pf-brass); }
+    .collection-ring { transform: scale(.6); margin: -26px -52px -26px -26px; }
+    .collection-wallet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px; }
+    .collection-wallet .button { flex: 1 1 100%; }
+    .level-track.is-preview { grid-auto-flow: column; grid-auto-columns: minmax(230px, 80vw); overflow-x: auto; }
+    .collection-block > header p { font-size: 14px; line-height: 1.45; }
+    .unlock-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 132px; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 8px; }
+    .kit-requisition-options { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(240px, 80vw); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding-bottom: 8px; }
+    .kit-requisition-options > li { scroll-snap-align: start; }
+  }
+}

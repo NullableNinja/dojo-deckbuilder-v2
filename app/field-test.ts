@@ -32,6 +32,8 @@ export type FieldRun = {
   bouts: BoutRecord[]; picks: string[]; status: "active" | "won" | "lost";
   /** The Story Mode World Changes set when the run began (engine/world-flags.mjs): gated event stops may be dealt. */
   worldFlags?: string[];
+  /** The printing the run is dealt in, recorded when it starts (absent on older runs: the First Printing). */
+  edition?: Edition;
   /** Spare Uniforms left: a knockout spends one and retries the bout at half HP (content/field-test.json). */
   spares?: number;
   /** Max HP added at the start by Department references (content/field-test.json references). */
@@ -59,19 +61,13 @@ export type FieldRun = {
   orderLog?: OrderLogEntry[];
   /** Auto-continue is running on this run (it resumes on the next open); `unpaid`: Keep going unpaid once the Timesheet is full. */
   autoContinue?: { on: boolean; unpaid?: boolean };
-  /**
-   * The printing the run deals, stamped once when it starts (content/edition-policy.json "field-test"): its finds, Locker
-   * Keys, elite rewards, shredder, incidents, bouts and names all follow it. Missing: a run begun before the Ladder moved
-   * to the Second Printing, which finishes on the First Printing.
-   */
-  edition?: Edition;
 };
 
-/** The printing a run deals (a run without a stamp began on the First Printing). */
+// A run is dealt in the printing recorded when it started (content/edition-policy.json "field-test", rule "main"); a run
+// saved before runs recorded one is a First Printing run and finishes on the First Printing.
 export const runEdition = (run: Pick<FieldRun, "edition">): Edition => run.edition ?? "first-printing";
-/** A card's name in the run's printing (the two printings share catalog IDs for different cards). */
-export const runCardName = (run: Pick<FieldRun, "edition">, catalogId: string) => cardNameIn(catalogId, runEdition(run));
-
+/** Card names from the run's own printing (stories, reels, notices). */
+export const runCardName = (run: Pick<FieldRun, "edition">) => (catalogId: string) => cardNameIn(catalogId, runEdition(run));
 export const BOONS = config.boons as Boon[];
 export const FLOORS = config.floors as { id: string; name: string; intro?: string; stops: StopKind[]; difficulty: string; opponentHp: number; bossHpBonus: number }[];
 export const STOPS = FLOORS.flatMap((floor, floorIndex) => floor.stops.map((kind, index) => ({ kind, floor: floorIndex, index })));
@@ -203,7 +199,7 @@ export function recordBout(run: FieldRun, { stop, won, hpAfter, opponentId, auto
   const healed = kit;
   if (currentStop(run)?.kind !== "elite") return advance(healed);
   const reward = eliteReward(run);
-  return advance({ ...healed, equipment: [...run.equipment, reward], notice: { at: run.stop + 1, title: "Elite reward", text: `Locker Key: ${runCardName(run, reward)}. You start every bout with it equipped.` } });
+  return advance({ ...healed, equipment: [...run.equipment, reward], notice: { at: run.stop + 1, title: "Elite reward", text: `Locker Key: ${cardNameIn(reward, runEdition(run))}. You start every bout with it equipped.` } });
 }
 
 // ---------- Office Incidents ----------

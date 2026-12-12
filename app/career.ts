@@ -20,6 +20,7 @@ import { readPaidTimeOff } from "../engine/paid-time-off.mjs";
 import { saveStorage } from "./save-store.ts";
 import { SAVE_PREFIX } from "./save-manifest.ts";
 import { modesEvidenced } from "./mode-unlocks.ts";
+import secondPrintingSeries from "../content/editions/second-printing/series.json" with { type: "json" };
 
 export const CAREER_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1";
 export const CAREER_BACKUP_KEY = "dojo-deckbuilder-v2:paper-fu-career-v1-backup";
@@ -41,6 +42,8 @@ export type CareerState = {
   foils?: string[];
   /** Card stamps (content/card-stamps.json): plays and wins per card, by usage key. */
   usage?: Record<string, { plays: number; wins: number }>;
+  /** Set once the one-collection migration ran (engine/collection.mjs COLLECTION_MIGRATION): it never runs twice. */
+  collectionMigration?: { version: number; added: number; foils: number; renamed: number };
   packHistory: PackRecord[];
   wallet: Wallet;
   /** Merit that counted toward the Clearance Level (packs.json earnRules.clearance): the level is read from this. */
@@ -62,8 +65,6 @@ export type CareerState = {
   keptRoster?: string[];
   /** Modes this career has played: they stay open whatever the table says (content/modes.json, app/mode-unlocks.ts). */
   modesUsed?: string[];
-  /** The one-printing collection migration this career has had (engine/collection.mjs migrateToSecondPrinting); absent: none. */
-  printingMigration?: number;
   bonusRewards: number;
   streak: { current: number; best: number; lastWinDay: string | null };
   stats: { wins: number; losses: number; byMode: Record<string, { wins: number; losses: number }> };
@@ -138,7 +139,7 @@ export type LevelProgress = { level: number; maxed: boolean; floor: number; next
 export type CareerProgress = LevelProgress & { quarters: QuarterMark[] };
 type Manifest = { cards: string[]; bosses: string[] };
 type Diploma = { id: string; name: string; belt: string; fromLevel: number };
-type PackDefinition = { id: string; kind: string; name: string; tagline: string; grant?: string; themeBuildPaths: string[]; cards: { catalogId: string; name: string }[]; completionReward?: Reward; completionRewards?: Reward[]; edition?: string; counterpart?: string };
+type PackDefinition = { id: string; kind: string; name: string; tagline: string; grant?: string; themeBuildPaths: string[]; cards: { catalogId: string; name: string }[]; completionReward?: Reward; completionRewards?: Reward[]; edition?: string; mirrorOf?: string };
 
 /** The economy bound to content/packs.json and the card catalog (engine/collection.mjs). */
 export type Economy = {
@@ -165,6 +166,8 @@ export type Economy = {
   diplomaFor(level: number): Diploma;
   pendingKitChoices(state: CareerState): number;
   ownedCards(state: CareerState): Set<string>;
+  /** The one-collection migration (cut-over M10): written and tested, run by the switch (M11). Idempotent. */
+  migrateToOneCollection(state: CareerState): { state: CareerState; summary: { already: boolean; added: string[]; foils: string[]; stamps: string[]; series: string[]; renamed: { catalogId: string; from: string; to: string }[] } };
   seriesStatus(state: CareerState): SeriesStatus[];
   unlockedRoster(state: CareerState): { characters: Set<string>; bosses: Set<string> };
   editionUnlockLevel(edition: string): number | null;
@@ -225,8 +228,8 @@ export type Economy = {
 export type FieldRunFiling = { runId: string; floorsCleared: number; passed: boolean; firstPassWithFighter?: boolean; foughtShare?: number; timesheetSource?: TimesheetSource; unpaid?: boolean };
 
 type CatalogCard = { catalogId: string; deck: string; subtype?: string; zone?: string; name: string };
-// The Second Printing is collected too: its cards (keys "SP:" + catalog ID) fill its own booster series (packs.json secondPrinting.series).
-export const economy = createEconomy(packsJson, [...(cardsJson as unknown as { cards: CatalogCard[] }).cards, ...(secondPrintingCollectible as unknown as { cards: CatalogCard[] }).cards], cardStamps) as Economy;
+// The Second Printing is collected too: its cards (keys "SP:" + catalog ID) fill the mirror booster series.
+export const economy = createEconomy(packsJson, [...(cardsJson as unknown as { cards: CatalogCard[] }).cards, ...(secondPrintingCollectible as unknown as { cards: CatalogCard[] }).cards], cardStamps, { secondPrintingSeries }) as Economy;
 export const TICKET = "booster-ticket";
 export const STUB = "ticket-stub";
 
@@ -291,7 +294,7 @@ export async function exportCode(state: CareerState) {
     ...(state.claimedSeries?.length ? { cs: state.claimedSeries } : {}), ...(state.purchases?.length ? { pu: state.purchases } : {}),
     ...(state.claimedQuarters?.length ? { q: state.claimedQuarters } : {}), ...(state.curveRevision ? { cv: state.curveRevision } : {}),
     ...(state.levelFloor ? { lf: state.levelFloor } : {}), ...(state.keptRoster?.length ? { kr: state.keptRoster } : {}), ...(state.modesUsed?.length ? { mu: state.modesUsed } : {}),
-    ...(state.printingMigration ? { pm: state.printingMigration } : {}),
+    ...(state.collectionMigration ? { cm: state.collectionMigration } : {}),
   });
   const bytes = new TextEncoder().encode(payload);
   const [mode, body] = canCompress() ? ["z", await pipeBytes(bytes, new CompressionStream("deflate-raw"))] : ["j", bytes];
@@ -338,8 +341,16 @@ export async function parseCode(code: string): Promise<CareerState> {
     starterKits: data.k, opened: decodeCardSet((data.o ?? {}) as { bits?: Record<string, string>; loose?: string[] }), wallet: data.w,
     merit: data.m, meritOnly: data.mo, claimedLevels: data.l, bonusRewards: data.b, streak: data.st, stats: data.x, foils: data.f, usage: data.u,
     claimedSeries: data.cs, purchases: data.pu,
-    claimedQuarters: data.q, curveRevision: data.cv, levelFloor: data.lf, keptRoster: data.kr, modesUsed: data.mu, printingMigration: data.pm,
+    claimedQuarters: data.q, curveRevision: data.cv, levelFloor: data.lf, keptRoster: data.kr, modesUsed: data.mu, collectionMigration: data.cm,
   });
+}
+
+/** A stored one-collection migration stamp, or null when there is none or it is unreadable. */
+function collectionMigrationOf(value: unknown): CareerState["collectionMigration"] | null {
+  const stamp = (value && typeof value === "object" ? value : null) as Record<string, unknown> | null;
+  const version = Math.floor(asNumber(stamp?.version));
+  if (!stamp || version < 1) return null;
+  return { version, added: Math.max(0, Math.floor(asNumber(stamp.added))), foils: Math.max(0, Math.floor(asNumber(stamp.foils))), renamed: Math.max(0, Math.floor(asNumber(stamp.renamed))) };
 }
 
 /** Fill in defaults so a stored or imported record always has the full shape. */
@@ -371,7 +382,6 @@ export function normalizeState(raw: Record<string, unknown>): CareerState {
     levelFloor: Math.max(1, Math.floor(asNumber(raw.levelFloor, 1))),
     keptRoster: [...new Set(asStrings(raw.keptRoster))],
     modesUsed: [...new Set(asStrings(raw.modesUsed))],
-    ...(asNumber(raw.printingMigration) > 0 ? { printingMigration: Math.floor(asNumber(raw.printingMigration)) } : {}),
     bonusRewards: Math.max(0, Math.floor(asNumber(raw.bonusRewards))),
     streak: { current: Math.max(0, asNumber(streak.current)), best: Math.max(0, asNumber(streak.best)), lastWinDay: typeof streak.lastWinDay === "string" ? streak.lastWinDay : null },
     stats: { wins: Math.max(0, asNumber(stats.wins)), losses: Math.max(0, asNumber(stats.losses)), byMode: Object.fromEntries(Object.entries(byMode).map(([mode, entry]) => [mode, { wins: asNumber(entry?.wins), losses: asNumber(entry?.losses) }])) },
@@ -383,6 +393,8 @@ export function normalizeState(raw: Record<string, unknown>): CareerState {
     timesheet: readTimesheet(raw.timesheet, raw.capped) as TimesheetLedger,
     // A career from before Paid Time Off has nothing banked.
     ...(raw.pto ? { pto: readPaidTimeOff(raw.pto) } : {}),
+    // The one-collection migration's stamp survives every reload, so it never runs twice (it would add stamps again).
+    ...(collectionMigrationOf(raw.collectionMigration) ? { collectionMigration: collectionMigrationOf(raw.collectionMigration)! } : {}),
   };
 }
 

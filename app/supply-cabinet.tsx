@@ -51,7 +51,7 @@ export function SupplyCabinet({ state }: { state: CareerState }) {
       <div>
         <span className="eyebrow">Supply Cabinet</span>
         <h2 id="supply-cabinet-title">{balance.owed ? `You owe ${cashLabel(balance.owed)}` : cashLabel(balance.left)}</h2>
-        <p>Every Merit a match pays adds {shop.currency.perMerit === 1 ? "one" : shop.currency.perMerit} {CURRENCY}. Spending it never lowers your Clearance Level: your level counts every Merit you have ever earned.</p>
+        <p>Every Merit you are paid adds {shop.currency.perMerit === 1 ? "one" : shop.currency.perMerit} {CURRENCY}. Spending it never lowers your level.</p>
       </div>
       <p className="supply-cabinet-sheets"><b>{foilSheets(state)}</b> {foilSheets(state) === 1 ? "Foil Sheet" : "Foil Sheets"} on file</p>
     </header>
@@ -61,6 +61,6 @@ export function SupplyCabinet({ state }: { state: CareerState }) {
       <summary>Last {receipts.length} {receipts.length === 1 ? "receipt" : "receipts"}</summary>
       <ul>{receipts.map((receipt) => <li key={receipt.id}><span>{label(receipt.item)}</span><b>−{cashLabel(receipt.price)}</b>{receipt.at && <time dateTime={receipt.at}>{new Date(receipt.at).toLocaleDateString()}</time>}</li>)}</ul>
     </details>}
-    <p className="supply-cabinet-fine">Prices are the same for everyone and never change on a timer. The cabinet sells collection items only: never Merit, levels, Gold Stars or anything that changes a match.</p>
+    <p className="supply-cabinet-fine">Fixed prices, the same for everyone. Collection items only: nothing that changes a match.</p>
   </section>;
 }

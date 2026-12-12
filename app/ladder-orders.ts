@@ -86,9 +86,9 @@ const FEATURES: Record<string, (card: Card) => number> = {
   equipment: (card) => (EQUIPMENT.has(card.subtype ?? "") ? 1 : 0),
 };
 
-/** What a card is worth to a style: its printed balance score, tilted by the style's Market weights. The card is read in
- * the run's printing (the two printings share catalog IDs for different cards). */
+/** What a card is worth to a style: its printed balance score, tilted by the style's Market weights. */
 export function styleCardScore(catalogId: string, styleId: string, edition: Edition = "first-printing") {
+  // Read as the run's printing prints it: the two printings share catalog IDs for different cards.
   const card = cardIn(catalogId, edition) as Card | undefined;
   if (!card) return 0;
   const weights = (autoStyleById(styleId).habits.marketWeights ?? {}) as Record<string, number>;

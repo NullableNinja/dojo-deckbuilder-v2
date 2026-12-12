@@ -1,6 +1,6 @@
-import cardsJson from "./data/cards.json" with { type: "json" };
-import rulesJson from "./data/rules.json" with { type: "json" };
-import gameDefinitionJson from "./data/game-definition.json" with { type: "json" };
+import cardsJson from "./data/cards.json";
+import rulesJson from "./data/rules.json";
+import gameDefinitionJson from "./data/game-definition.json";
 
 type RuleBlock =
   | { kind: "paragraph"; text: string }

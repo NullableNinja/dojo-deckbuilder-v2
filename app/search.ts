@@ -1,8 +1,8 @@
-import cardsJson from "./data/cards.json" with { type: "json" };
-import secondPrintingSearch from "../content/editions/second-printing/search.json" with { type: "json" };
-import { CANONICAL_RULES } from "./canonical-presentation.ts";
-import type { SiteRoute } from "./routing.ts";
-import { PLACES as SITE_PLACES, placeRoute } from "./site-navigation.ts";
+import cardsJson from "./data/cards.json";
+import { searchSecondPrinting } from "./search-second-printing.ts";
+import { CANONICAL_RULES } from "./canonical-presentation";
+import type { SiteRoute } from "./routing";
+import { PLACES as SITE_PLACES, placeRoute } from "./site-navigation";
 
 export type CardEntry = {
   id: string;
@@ -188,13 +188,6 @@ const placeResults = (term: string): SearchResult[] => PLACES
   .filter((place) => normalizeSearchQuery(`${place.title} ${place.keywords.join(" ")}`).includes(term))
   .map((place) => ({ type: "place", title: place.title, detail: place.detail, body: place.keywords.join(" "), identifier: place.title, route: place.route }));
 
-/** Second Printing cards for search (content/editions/second-printing/search.json, generated): the words a player looks
- * for, rules text and flavour included. */
-type SecondPrintingSearchCard = { catalogId: string; name: string; designType: string; zone: string | null; tags: string[]; rulesText: string; flavorText: string };
-const SECOND_PRINTING_CARDS = (secondPrintingSearch as unknown as { cards: SecondPrintingSearchCard[] }).cards;
-/** Everything a Second Printing card is found by, normalised once. */
-export const secondPrintingSearchText = (card: SecondPrintingSearchCard) => normalizeSearchQuery([card.catalogId, card.name, card.designType, card.zone, ...card.tags, card.rulesText, card.flavorText].filter(Boolean).join(" "));
-const SECOND_PRINTING_TEXT = SECOND_PRINTING_CARDS.map((card) => ({ card, text: secondPrintingSearchText(card) }));
 
 export function searchDojo(query: string): SearchResult[] {
   const term = normalizeSearchQuery(query);
@@ -202,15 +195,14 @@ export function searchDojo(query: string): SearchResult[] {
 
   // The Second Printing is the Card Library's main catalog; its cards share catalog IDs with the First Printing, so each
   // result names its printing and opens that printing's tab.
-  const secondPrinting: SearchResult[] = SECOND_PRINTING_TEXT
-    .filter(({ text }) => text.includes(term))
-    .map(({ card, text }) => ({
+  const secondPrinting: SearchResult[] = searchSecondPrinting(term)
+    .map((card) => ({
       type: "card",
       title: card.name,
-      detail: `Second Printing · ${card.catalogId} · ${card.designType}${card.zone ? ` · ${card.zone}` : ""}`,
-      body: card.rulesText || text,
-      identifier: `second-printing/${card.catalogId}`,
-      route: { page: "cards", edition: "second-printing", cardId: card.catalogId },
+      detail: `Second Printing · ${card.sourceCatalogId} · ${card.designType}`,
+      body: card.rulesText || `${card.name} ${card.designType}`,
+      identifier: `second-printing/${card.sourceCatalogId}`,
+      route: { page: "cards", edition: "second-printing", cardId: card.sourceCatalogId },
     }));
   const firstPrinting: SearchResult[] = cardData.cards
     .filter((card) => cardSearchText(card).includes(term))

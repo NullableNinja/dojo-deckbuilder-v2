@@ -88,6 +88,8 @@ export const SAVE_RECORDS: readonly SaveRecordSpec[] = [
     "signin-reminder-shown",
     // A sign-in link merged this device with the account: the ID card opens on "Welcome back" after the reload, once.
     "cloud-arrival",
+    // The phone pages' folder tabs (docs/design/pages/pages-plan.md): Home's lower folder, Personnel Files.
+    "paper-fu-home-folder", "paper-fu-personnel-tab",
   ]),
   ...visit(["ddb-reloaded-"], { family: true }),
 ];

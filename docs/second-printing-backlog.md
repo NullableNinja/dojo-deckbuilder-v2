@@ -42,7 +42,10 @@ Each item lists where it lives, what it depends on, and what "done" looks like.
 <a id="corporate-ladder"></a>
 ## 4. The Corporate Ladder (Field Test)
 
-**Status (Dec 12): built (cut-over M5).** A run stamps its printing when it starts (`FieldRun.edition`, `runEdition`), and its finds, Locker Keys, elite rewards, shredder, incidents, bouts and names follow it; a run begun on the First Printing finishes there. `field-test` deals the player's printing. The shared run kit (`app/run-kit.ts`) never offers the starter deck in either printing.
+**Done (Dec 12, cut-over M5):** a run records its printing when it starts (`FieldRun.edition`, absent on older runs:
+the First Printing); finds, Locker, elite rewards, shredder and incidents deal from it; the bout table, stories and
+reels use it; policy `field-test` is rule `"main"`. Tested in `tests/field-test.test.mjs` (a whole seeded run on each
+printing with real bouts; an older run finishes in the First Printing).
 
 - **Where:** `app/field-test.ts` (`MARKET`, `EQUIPMENT`, finds, Locker, shredder, `eliteReward`, incidents that deal cards: all First Printing catalog IDs), `content/field-test.json`, `app/field-test-page.tsx` (bout table), `app/field-test-story.ts` and `app/bout-reel.ts` (card names from the First Printing catalog).
 - **Depends on:** the rewritten cards. The Second Printing reuses First Printing catalog IDs for different cards, so a find named by ID would deal a different card, or none.
@@ -88,8 +91,7 @@ Each item lists where it lives, what it depends on, and what "done" looks like.
 <a id="collection"></a>
 ## 10. Collection, packs and the Card of the Day
 
-- **Status (Dec 12): built (cut-over M10).** The Second Printing series are lists of their own (`content/packs.json` `secondPrinting.series`), search reads the Second Printing rules text (`content/editions/second-printing/search.json`), and the one-collection migration is written and tested (`engine/collection.mjs` `migrateToSecondPrinting`), to run at the switch.
-- **Where:** `content/packs.json` (`secondPrinting.series`: each Second Printing series an explicit list with its First Printing counterpart), `content/editions/second-printing/collectible.json` (generated), `engine/collection.mjs`, `app/home-card-of-the-day.tsx` (Home's Card of the Day is drawn from the Second Printing and claimed as `SP:<id>`), `app/daily-claim.tsx`, the First Printing tab's own Card of the Day (`app/card-library.tsx`).
+- **Where:** `content/packs.json` (`secondPrinting` mirror series: each First Printing booster mirrored by catalog ID), `content/editions/second-printing/collectible.json` (generated), `engine/collection.mjs`, `app/home-card-of-the-day.tsx` (Home's Card of the Day is drawn from the Second Printing and claimed as `SP:<id>`), `app/daily-claim.tsx`, the First Printing tab's own Card of the Day (`app/card-library.tsx`).
 - **Depends on:** the rewritten card list. Mirror series follow First Printing booster membership by ID, so a rewrite that changes IDs or families changes which pack holds what.
 - **Done looks like:** Second Printing series are defined by the rewritten set (their own list, not mirrors by ID, if the IDs stop lining up). Cards already claimed as `SP:<id>` keep a home through `app/data/catalog-migrations.json` or an equivalent, so no collection loses cards. Search (`app/search.ts`) reads the rewritten card list, including rules text, not only names.
 

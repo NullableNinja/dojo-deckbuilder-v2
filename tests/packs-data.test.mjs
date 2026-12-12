@@ -147,39 +147,3 @@ test("the schema rejects unknown properties and the checker rejects unknown sche
   assertFlags(extra, /unexpected property "setSymbol"/);
   assert.match(validateSchema(1, { type: "integer", oneOf: [] }).join("\n"), /unsupported keyword "oneOf"/);
 });
-
-// ---- The Second Printing's own series (cut-over plan M10) ----------------------------------------------------------
-
-const secondSeries = (inputs) => inputs.packs.secondPrinting.series;
-
-test("the Second Printing series are lists of their own: Second Printing keys and names, one series per counterpart", () => {
-  const { packs, secondPrintingCards } = fresh();
-  const names = new Map(secondPrintingCards.map((card) => [card.catalogId, card.name]));
-  const boosters = packs.packs.filter((candidate) => candidate.kind === "booster").map((candidate) => candidate.id);
-  assert.deepEqual(packs.secondPrinting.series.map((series) => series.counterpart).sort(), [...boosters].sort());
-  for (const series of packs.secondPrinting.series) for (const entry of series.cards) {
-    assert.ok(entry.catalogId.startsWith("SP:"), entry.catalogId);
-    assert.equal(entry.name, names.get(entry.catalogId), `${series.id} names the Second Printing card, not the First Printing one`);
-  }
-  assert.ok(!("idSuffix" in packs.secondPrinting) && !("mirrorCompletionRewards" in packs.secondPrinting), "nothing is derived from the First Printing any more");
-});
-
-test("a Second Printing series member that is not a Second Printing card, is misnamed or is listed twice is reported", () => {
-  const missing = fresh(); secondSeries(missing)[0].cards.push({ catalogId: "SP:DDB-ATK-CORE-999", name: "Nobody" });
-  assertFlags(missing, /SP:DDB-ATK-CORE-999 is not a Second Printing card that runs/);
-  const misnamed = fresh(); secondSeries(misnamed)[0].cards[0].name = "Wrong Name";
-  assertFlags(misnamed, /is named ".*" in the Second Printing, not "Wrong Name"/);
-  const twice = fresh(); secondSeries(twice)[1].cards.push({ ...secondSeries(twice)[0].cards[0] });
-  assertFlags(twice, /is in more than one Second Printing series/);
-  const firstKey = fresh(); secondSeries(firstKey)[0].cards[0].catalogId = secondSeries(firstKey)[0].cards[0].catalogId.slice(3);
-  assertFlags(firstKey, /must match|collection key/);
-});
-
-test("a Second Printing series with a counterpart that is not a booster, or a shared counterpart, is reported", () => {
-  const unknown = fresh(); secondSeries(unknown)[0].counterpart = "orientation";
-  assertFlags(unknown, /counterpart "orientation" is not a First Printing booster/);
-  const shared = fresh(); secondSeries(shared)[1].counterpart = secondSeries(shared)[0].counterpart;
-  assertFlags(shared, /more than one Second Printing series replaces/);
-  const clash = fresh(); secondSeries(clash)[0].id = "iron-wall";
-  assertFlags(clash, /duplicate pack id "iron-wall"/);
-});

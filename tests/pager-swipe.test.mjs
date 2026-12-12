@@ -3,7 +3,7 @@
 // swipe turns one page, never a vertical scroll, never over something that scrolls sideways.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { keyedTab, NO_WHEEL_GESTURE, SWIPE, WHEEL, swipeDirection, turnPage, wheelPixels, wheelTurn } from "../app/pager-swipe.ts";
+import { keyedTab, NO_WHEEL_GESTURE, SWIPE, showsSteps, WHEEL, swipeDirection, turnPage, wheelPixels, wheelTurn } from "../app/pager-swipe.ts";
 
 const base = { dx: 0, dy: 0, ms: 300, startX: 200, viewportWidth: 390 };
 
@@ -101,4 +101,12 @@ test("wheel deltas in lines or pages become pixels", () => {
 test("a hard flick turns one page however big its events are, and a diagonal gesture is not a page turn", () => {
   assert.deepEqual(swipe([[400, 0], [300, 0], [250, 0], ...stream(30, 40)]).turns, [1], "one flick, one page");
   assert.deepEqual(swipe(stream(20, 15, 15)).turns, [], "45 degrees is not sideways enough");
+});
+
+test("the ‹ n of N › steps show when the tabs overflow, and from five tabs on a phone folder strip", () => {
+  assert.equal(showsSteps(4, false, true), false, "four tabs that fit need no counter");
+  assert.equal(showsSteps(5, false, true), true, "five tabs: the folder strip counts them");
+  assert.equal(showsSteps(6, false, false), false, "the quiet tabs off phones show steps only when they overflow");
+  assert.equal(showsSteps(3, true, false), true);
+  assert.equal(showsSteps(1, true, true), false, "one tab is not a pager");
 });

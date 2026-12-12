@@ -24,8 +24,8 @@ export const matchEdition = (activity: Activity, mode = "quick-duel"): Edition =
  * A table for a new match of this activity, in the printing the policy decides, with the Forge Five in its Market and
  * the player's upgrades on their seat when the activity takes them. `five` defaults to this device's Forge Five; a
  * Corporate Ladder run passes the copy it took when it started, so editing the binder mid-run changes nothing.
- * `upgrades` defaults to this device's Workshop record. `edition`: a printing the activity stamped earlier (a Corporate
- * Ladder run keeps the printing it started on); left out, the policy decides now.
+ * `upgrades` defaults to this device's Workshop record. `edition`: a printing the activity recorded earlier (a Corporate
+ * Ladder run keeps the printing it started in); left out, the policy decides now.
  */
 export const matchTable = <T extends Table>(activity: Activity, table: T, mode = "quick-duel", five: ForgeFiveHand = currentForgeFive(), upgrades: UpgradeProfile = currentUpgrades(), edition: Edition = matchEdition(activity, mode)): T =>
   withUpgrades(activity, withForgeFive(activity, withEdition(table, edition), five, mode), upgrades, mode);
