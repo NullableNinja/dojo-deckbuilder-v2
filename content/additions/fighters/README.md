@@ -14,6 +14,9 @@ content/additions/fighters/<slug>/sprites/NN-<pose>.webp (optional; same pose na
 
 1. `npm run content:check -- --assign` reserves the catalog ID in `content/additions/fighter-ids.json`. An examiner
    takes the ID its level-30 reward already reserved (`DDB-CHR-CORE-042` to `045`); anyone else takes the next number.
+   It also records `addedWeek`, the first week that starts after that day: week-keyed draws (the Quarterly Review's
+   Manager) deal the fighter from that week on, so no past or current week's draw ever changes. Base fighters are always
+   present. Random opponents in ordinary play deal it at once.
 2. `npm run game:generate` adds the Character card and its ability to the catalog and the effect registry, and writes
    the Personnel File, the voice (lines, rivals, pre-match banter) and the Personnel cabinet entry into
    `app/data/living-dojo/`. Fighter pickers, the roster, banter and the Personnel cabinet then list the fighter.

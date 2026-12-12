@@ -139,13 +139,14 @@ test("content:check passes good drop-ins and explains each broken one (file, fie
 
 test("content:check --assign reserves a catalog ID for a new card that runs", async () => {
   const { checkContent } = await import("../scripts/content-check.mjs");
-  const result = await checkContent({ additionsDir: ADDITIONS, story: false, art: false, assign: true });
+  const result = await checkContent({ additionsDir: ADDITIONS, story: false, art: false, assign: true, now: new Date(2026, 11, 10) });
   const ledger = JSON.parse(readFileSync(join(ADDITIONS, "card-ids.json"), "utf8"));
   assert.match(ledger["Overtime Stamp"], /^DDB-ATK-EXP-\d{3}$/);
   assert.equal(ledger["Fax Tornado"], undefined, "a card waiting for an engine rule still gets an ID only when it runs");
   assert.match(textOf(result, "content/additions/cards/overtime-stamp.json"), /will be DDB-ATK-EXP-\d{3}; it is not in the printing yet/);
   const fighterIds = JSON.parse(readFileSync(join(ADDITIONS, "fighter-ids.json"), "utf8"));
-  QUILL = fighterIds["Quill the Test Examiner"];
+  QUILL = fighterIds["Quill the Test Examiner"].catalogId;
+  assert.equal(fighterIds["Quill the Test Examiner"].addedWeek, "2026-W51", "the ledger records the first week that starts after the ID was given (Dec 10 is in 2026-W50)");
   assert.match(QUILL, /^DDB-CHR-CORE-\d{3}$/);
   assert.ok(!BASE_ROSTER.includes(QUILL), "a new fighter never takes a base fighter's ID");
   assert.match(textOf(result, "content/additions/fighters/quill-the-test-examiner/fighter.json"), new RegExp(`playable and will be ${QUILL}; it is not in the roster yet`));
@@ -168,6 +169,7 @@ test("a playable dropped-in fighter joins the catalog, the effect registry, a re
   const catalog = catalogWithFighters(read("content/cards.json"), drops);
   const row = catalog.cards.find((card) => card.catalogId === QUILL);
   assert.equal(row.name, "Quill the Test Examiner");
+  assert.equal(row.addedWeek, "2026-W51", "week-keyed draws (the Quarterly Review) deal it from its added week on");
   assert.deepEqual(row.stats, { "Starting HP": "26", ATK: "3", DEF: "4", Speed: "3" });
   assert.equal(catalog.total, catalog.cards.length);
   assert.equal(catalog.cards.find((card) => card.catalogId === "DDB-CHR-CORE-033").stats.Speed, "2", "fighter errata patch the base catalog");

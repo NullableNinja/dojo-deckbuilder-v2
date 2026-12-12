@@ -17,8 +17,26 @@ export function fighterPlayable(fighter, catalogId, resolvers) {
   return Boolean(catalogId) && Array.isArray(effects) && effects.length > 0 && effects.every((effect) => typeof effect?.resolver === "string" && resolvers.has(effect.resolver));
 }
 
+/** A fighter's ledger entry (content/additions/fighter-ids.json): { catalogId, addedWeek }, or a bare ID (older form). */
+const ledgerEntry = (fighter, ledger) => { const value = ledger?.[fighterName(fighter)]; return typeof value === "string" ? { catalogId: value } : value ?? null; };
+
 /** The ID a fighter takes: its own, the ledger's, or nothing yet. */
-export const fighterIdOf = (fighter, ledger) => fighter?.catalogId ?? ledger?.[fighterName(fighter)] ?? null;
+export const fighterIdOf = (fighter, ledger) => fighter?.catalogId ?? ledgerEntry(fighter, ledger)?.catalogId ?? null;
+
+/** The ISO week ("2026-W51") the ledger says a fighter joins week-keyed draws, or null (then it is always present). */
+export const fighterAddedWeek = (fighter, ledger) => ledgerEntry(fighter, ledger)?.addedWeek ?? null;
+
+/** The ISO week of a date ("2026-W50"), as app/quarterly-review.ts weekKey counts it. */
+export function isoWeek(date = new Date()) {
+  const day = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  day.setUTCDate(day.getUTCDate() + 4 - (day.getUTCDay() || 7));
+  const week = Math.ceil(((day.getTime() - Date.UTC(day.getUTCFullYear(), 0, 1)) / 86_400_000 + 1) / 7);
+  return `${day.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+}
+
+/** The first ISO week that starts after a date: a fighter added on that date joins week-keyed draws then, so the week
+ * already under way (and every earlier one) never changes. */
+export const firstWeekAfter = (date = new Date()) => isoWeek(new Date(date.getFullYear(), date.getMonth(), date.getDate() + 7));
 
 /**
  * The reserved "coming soon" ID that fits a fighter (content/packs.json level rewards: the four examiners), by a word of
@@ -39,7 +57,7 @@ export function proposeFighterId(fighter, reserved, taken) {
 }
 
 /** The Character card row, in content/cards.json's shape. */
-export function characterRow(fighter, catalogId, { rulesVersion, catalogOrder }) {
+export function characterRow(fighter, catalogId, { rulesVersion, catalogOrder, addedWeek = null }) {
   const card = fighter.card;
   const slug = fighterSlug(card.name);
   const stats = card.stats ?? {};
@@ -51,6 +69,7 @@ export function characterRow(fighter, catalogId, { rulesVersion, catalogOrder })
     ...(card.reminder ? { reminder: card.reminder } : {}), ...(card.weakness ? { weakness: card.weakness } : {}),
     tags: card.tags ?? [], stats: { "Starting HP": String(stats.HP), ATK: String(stats.ATK), DEF: String(stats.DEF), Speed: String(stats.Speed) },
     sourceSheet: "Characters", deck: "Character Deck", catalogOrder, catalogId, availability: "Approved", v2Status: "Approved", sourceRulesVersion: rulesVersion,
+    ...(addedWeek ? { addedWeek } : {}),
   };
 }
 
@@ -68,14 +87,14 @@ export function withFighterErrata(row, set) {
 /**
  * content/cards.json with every playable dropped-in fighter added and every fighter errata applied.
  * @param {object} cardsJson content/cards.json
- * @param {{ fighters: { fighter: object, catalogId: string }[], errata: { catalogId: string, set: object }[] }} drops
+ * @param {{ fighters: { fighter: object, catalogId: string, addedWeek?: string }[], errata: { catalogId: string, set: object }[] }} drops
  */
 export function catalogWithFighters(cardsJson, { fighters = [], errata = [] } = {}) {
   const characters = cardsJson.cards.filter((card) => card.cardType === "Character");
   const rulesVersion = characters[0]?.rulesVersion ?? cardsJson.version;
   let order = Math.max(0, ...cardsJson.cards.map((card) => Number(card.catalogOrder) || 0));
   const known = new Set(cardsJson.cards.map((card) => card.catalogId));
-  const added = fighters.filter(({ catalogId }) => !known.has(catalogId)).map(({ fighter, catalogId }) => characterRow(fighter, catalogId, { rulesVersion, catalogOrder: (order += 1) }));
+  const added = fighters.filter(({ catalogId }) => !known.has(catalogId)).map(({ fighter, catalogId, addedWeek }) => characterRow(fighter, catalogId, { rulesVersion, catalogOrder: (order += 1), addedWeek }));
   const patches = new Map(errata.filter((entry) => /^DDB-CHR-/.test(entry.catalogId)).map((entry) => [entry.catalogId, entry.set]));
   if (!added.length && !patches.size) return cardsJson;
   const cards = [...cardsJson.cards, ...added].map((card) => (patches.has(card.catalogId) ? withFighterErrata(card, patches.get(card.catalogId)) : card));

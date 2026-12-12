@@ -11,7 +11,12 @@ import type { Edition } from "./editions.ts";
 import { saveStorage } from "./save-store.ts";
 
 import { saveKey } from "./save-manifest.ts";
-const FIGHTERS = FIGHTER_CARDS.map((card) => card.catalogId);
+/**
+ * The Managers a week can draw: every fighter present that week. A fighter dropped in later (content/additions/fighters,
+ * its `addedWeek` from the ID ledger) joins from its added week on, so a past week's draw never changes; the base
+ * roster is always present.
+ */
+export const fightersIn = (week: string, roster: { catalogId: string; addedWeek?: string }[] = FIGHTER_CARDS) => roster.filter((card) => !card.addedWeek || card.addedWeek <= week).map((card) => card.catalogId);
 /** The Equipment the Regional Manager may carry: the Second Printing cards that run (the runtime pack), in its order. */
 const EQUIPMENT = SECOND_PRINTING_RUNTIME_CARDS.filter((card) => config.bossEquipment.subtypes.includes(card.subtype)).map((card) => card.catalogId);
 const NAMES = new Map(SECOND_PRINTING_RUNTIME_CARDS.map((card) => [card.catalogId, card.name]));
@@ -32,12 +37,13 @@ const dayKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMo
 /** FNV-1a (app/run-seeds.ts): a stable seed from the week. */
 const seedOf = seedFromText;
 
-/** This week's Regional Manager, its Equipment and the bout's seed (`edition`: the printing the review is dealt in). */
-export function reviewFor(week: string, edition: Edition = "second-printing") {
+/** This week's Regional Manager, its Equipment and the bout's seed (`edition`: the printing the review is dealt in;
+ * `roster`: the fighters, FIGHTER_CARDS unless a test passes another). */
+export function reviewFor(week: string, edition: Edition = "second-printing", roster = FIGHTER_CARDS) {
   const seed = seedOf(`quarterly-review:${week}`);
   const rng = new Rng(seed);
   for (let warm = 0; warm < 3; warm += 1) rng.next();
-  const bossId = rng.pick(FIGHTERS)!;
+  const bossId = rng.pick(fightersIn(week, roster))!;
   const equipment = rng.pick(EQUIPMENT)!;
   const briefing = rng.pick(config.briefings)!;
   return { week, edition, bossId, equipment, briefing, seed: (rng.next() * 2 ** 31) >>> 0 || 1 };
@@ -47,7 +53,8 @@ export function reviewFor(week: string, edition: Edition = "second-printing") {
 export function reviewSetup(week: string, fighterId: string, edition: Edition = "second-printing") {
   const review = reviewFor(week, edition);
   // Your own fighter can be this week's Manager: then you face a different one, the same for everyone who does.
-  const bossId = review.bossId === fighterId ? FIGHTERS[(FIGHTERS.indexOf(review.bossId) + 1) % FIGHTERS.length] : review.bossId;
+  const fighters = fightersIn(week);
+  const bossId = review.bossId === fighterId ? fighters[(fighters.indexOf(review.bossId) + 1) % fighters.length] : review.bossId;
   return {
     edition, fighterId, opponentId: bossId, seed: review.seed, difficulty: config.difficulty,
     position: { seats: [{}, { maxHp: config.bossHp, hp: config.bossHp, equipment: [review.equipment] }] },

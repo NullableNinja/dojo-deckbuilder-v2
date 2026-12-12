@@ -12,7 +12,7 @@ import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { schemaProblems } from "../engine/content/schema-check.mjs";
 import { DROP_IN_KINDS, dropInEntries, mergeById } from "../engine/content/drop-ins.mjs";
-import { fighterIdOf, fighterSlug, proposeFighterId } from "../engine/content/fighter-import.mjs";
+import { fighterIdOf, fighterSlug, firstWeekAfter, proposeFighterId } from "../engine/content/fighter-import.mjs";
 import { FIGHTER_RESOLVERS } from "./drop-ins/fighter-drops.mjs";
 import { validateEffects } from "../engine/run/effects.mjs";
 import { editionAttackTags, programReasons } from "../engine/second-printing-game.mjs";
@@ -118,10 +118,10 @@ function checkArt(root, report, refs) {
 
 /**
  * Checks every drop-in file, the Story packages and the art folders.
- * @param {{ root?: string, additionsDir?: string, storyPackagesDir?: string, artRoot?: string, assign?: boolean, art?: boolean, story?: boolean }} options
+ * @param {{ root?: string, additionsDir?: string, storyPackagesDir?: string, artRoot?: string, assign?: boolean, art?: boolean, story?: boolean, now?: Date }} options (`now`: the date --assign records as a new fighter's addedWeek)
  * @returns {{ files: Map<string, { level: string, text: string, fix?: string }[]>, counts: Record<string, number> }}
  */
-export async function checkContent({ root = REPO, additionsDir = defaultAdditionsDir(), storyPackagesDir = join(root, PACKAGES_DIR), artRoot = root, assign = false, art = true, story = true } = {}) {
+export async function checkContent({ root = REPO, additionsDir = defaultAdditionsDir(), storyPackagesDir = join(root, PACKAGES_DIR), artRoot = root, assign = false, art = true, story = true, now = new Date() } = {}) {
   const files = new Map();
   const report = (path, level, text, fix) => { if (!files.has(path)) files.set(path, []); files.get(path).push({ level, text, fix }); };
   const ok = (path, text) => report(path, "ok", text);
@@ -280,19 +280,19 @@ export async function checkContent({ root = REPO, additionsDir = defaultAddition
   const fighterIds = existsSync(fighterLedgerPath) ? readJson(fighterLedgerPath) : {};
   let fighterLedgerChanged = false;
   const reserved = readJson(join(root, "content/packs.json")).levelTrack?.levels?.flatMap((level) => level.rewards ?? []).filter((reward) => reward.kind === "unlock-character" && reward.comingSoon) ?? [];
-  const takenIds = new Set([...fighters.keys(), ...Object.values(fighterIds)]);
+  const takenIds = new Set([...fighters.keys(), ...Object.values(fighterIds).map((value) => (typeof value === "string" ? value : value?.catalogId))]);
   const dropped = kinds.fighters.valid.map(({ entry }) => entry);
   for (const entry of dropped) { fighterNames.set(String(entry.fighter).toLowerCase(), "new"); fighterNames.set(entry.card.name.toLowerCase(), "new"); }
   for (const { path, entry } of kinds.fighters.valid) {
     const name = entry.card.name;
-    const existing = fighters.has(fighterIds[name] ?? "") ? null : [...fighters].find(([, known]) => known.toLowerCase() === name.toLowerCase());
+    const existing = fighters.has(fighterIdOf(entry, fighterIds) ?? "") ? null : [...fighters].find(([, known]) => known.toLowerCase() === name.toLowerCase());
     if (existing) { report(path, "error", `"${name}" is already a fighter (${existing[0]}).`, "For an existing fighter, send voice lines (content/additions/voice-lines/) or errata (content/additions/errata/)."); continue; }
     const folder = path.split("/").at(-2);
     if (folder !== fighterSlug(name)) report(path, "error", `the folder is "${folder}" but the card is named "${name}".`, `Put the file in content/additions/fighters/${fighterSlug(name)}/ (its art goes there too).`);
     for (const relation of entry.personnel.relationships ?? []) if (!fighters.has(relation.with) && !fighterNames.has(String(relation.with).toLowerCase())) report(path, "error", `relationship "with" names "${relation.with}", which is no fighter.`, "Use a fighter's name or catalog ID.");
     for (const turn of (entry.personnel.relationships ?? []).flatMap((relation) => (relation.banter ?? []).flatMap((talk) => talk.turns ?? []))) if (!fighterNames.has(String(turn.speaker).toLowerCase()) && !fighters.has(turn.speaker)) report(path, "error", `a banter turn's speaker "${turn.speaker}" is no fighter.`, "Name the speaker as the fighter's name.");
     let catalogId = fighterIdOf(entry, fighterIds);
-    if (!catalogId && assign) { catalogId = proposeFighterId(entry, reserved, takenIds); takenIds.add(catalogId); fighterIds[name] = catalogId; fighterLedgerChanged = true; }
+    if (!catalogId && assign) { catalogId = proposeFighterId(entry, reserved, takenIds); takenIds.add(catalogId); fighterIds[name] = { catalogId, addedWeek: firstWeekAfter(now) }; fighterLedgerChanged = true; }
     const effects = entry.card.effects ?? [];
     const unknown = effects.map((effect) => effect.resolver).filter((resolver) => !FIGHTER_RESOLVERS.has(resolver));
     if (!effects.length) report(path, "waiting", `needs a new engine rule: the ability "${entry.card.rulesText.slice(0, 80)}…" has no engine effects yet. The fighter is staged until it does.`, `The engine team adds "card.effects" (each naming a resolver from engine/character-abilities.mjs), or builds the resolver it needs.`);
