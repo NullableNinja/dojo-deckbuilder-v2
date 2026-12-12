@@ -12,7 +12,7 @@ import { AgentAvatar } from "./agent-avatar";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { formatDiscriminator, discriminatorFor } from "./agent-name";
 import type { AgentIdentity } from "./agent-identity";
-import { accountStrip, LIGHTING_CHOICES, meritLine, packsButton, photoStamp, type CardVariant } from "./agent-card-model";
+import { accountStrip, LIGHTING_CHOICES, packsButton, photoStamp, type CardVariant } from "./agent-card-model";
 import type { BadgeAccount } from "./agent-badge";
 import type { CareerState } from "./career";
 import type { CareerSummary } from "./career-summary";
@@ -40,6 +40,8 @@ export type AgentCardProps = {
   /** The Founder's title and frame (an entitlement on the account, app/account-identity.ts) dress the card itself. */
   founderTitle?: boolean;
   founderFrame?: boolean;
+  /** Opens the Wardrobe (#collection/wardrobe); left out while the Collection is closed. */
+  onWardrobe?: () => void;
   /** Packs live in the Collection: while it is closed the card shows no Packs button at all. */
   packsOpen: boolean;
   account: BadgeAccount;
@@ -103,12 +105,15 @@ function FrontC(props: FrontProps) {
       <div className="agent-card-copy">
         <h2 id="agent-card-title" ref={props.titleRef} tabIndex={-1}>{agent.displayName}</h2>
         <span className="agent-card-no">Agent #{formatDiscriminator(discriminatorFor(agent.agentSeed))}</span>
-        {props.title && <span className={`agent-card-title-plate${props.founderTitle ? " is-founder" : ""}`}>{props.founderTitle && <i aria-hidden="true">★</i>}{props.title}</span>}
+        <span className="agent-card-look">
+          {props.title && <span className={`agent-card-title-plate${props.founderTitle ? " is-founder" : ""}`}>{props.founderTitle && <i aria-hidden="true">★</i>}{props.title}</span>}
+          {/* The Wardrobe, one tap from your title and photo (the owner, Dec 12: "it's buried"); only once the Collection is open. */}
+          {props.onWardrobe && <button type="button" className="agent-card-wardrobe" onClick={props.onWardrobe}>Wardrobe <span aria-hidden="true">›</span></button>}
+        </span>
         {summary && <>
           <p>Clearance Level <b>{summary.level}</b> · {summary.diploma}</p>
-          {/* The same meter as the Desk, Home and the Collection: Merit toward the level, with what counted as Merit only. */}
-          {props.career && <LevelMeter state={props.career} compact underHeading />}
-          <p className="agent-card-small">{meritLine(summary.nextLevel && summary.progress.next !== null ? summary.progress.next - summary.merit : null, summary.nextLevel?.level ?? null)}</p>
+          {/* The simple meter: "265 / 450 Merit to Level 3", the bar, the next reward. Merit only is in the Merit slip. */}
+          {props.career && <LevelMeter state={props.career} simple />}
         </>}
       </div>
     </div>
