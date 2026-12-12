@@ -24,7 +24,7 @@ test("every modal overlay opens in the top layer, through TopLayer", () => {
   const portals = appFiles().filter((file) => read(file).includes("createPortal("));
   const strays = portals.filter((file) => !(file in OWN_PORTALS));
   assert.deepEqual(strays, [], `render these through <TopLayer>: ${strays.join(", ")}`);
-  for (const file of ["app/card-inspector.tsx", "app/detail-modal.tsx", "app/pack-ceremony.tsx", "app/career-payroll.tsx", "app/loadout-panel.tsx", "app/level-up-ceremony.tsx", "app/unlock-reveal.tsx", "app/series-celebration-host.tsx", "app/story-runner.tsx", "app/scene-reveal.tsx", "app/personnel-page.tsx"]) {
+  for (const file of ["app/card-inspector.tsx", "app/detail-modal.tsx", "app/pack-ceremony.tsx", "app/match-result.tsx", "app/ko-beat.tsx", "app/loadout-panel.tsx", "app/level-up-ceremony.tsx", "app/unlock-reveal.tsx", "app/series-celebration-host.tsx", "app/story-runner.tsx", "app/scene-reveal.tsx", "app/personnel-page.tsx"]) {
     assert.match(read(file), /<TopLayer[ >]/, `${file} opens in the top layer`);
   }
 });
@@ -35,7 +35,9 @@ test("overlays keep their old order: an unlock over the level-up over the payrol
   assert.ok(ranks.page < ranks.sheet && ranks.sheet < ranks.celebration && ranks.celebration < ranks.payroll && ranks.payroll < ranks.levelUp && ranks.levelUp < ranks.unlock);
   assert.match(read("app/unlock-reveal.tsx"), /rank=\{LAYER\.unlock\}/);
   assert.match(read("app/level-up-ceremony.tsx"), /rank=\{LAYER\.levelUp\}/);
-  assert.match(read("app/career-payroll.tsx"), /<TopLayer open=\{open\} rank=\{LAYER\.payroll\}>/);
+  // The payroll is a sheet of the match result now (the pop-up that opened by itself is gone): above the result, under celebrations.
+  assert.match(read("app/match-result.tsx"), /<TopLayer rank=\{LAYER\.sheet\}>/);
+  assert.doesNotMatch(read("app/career-payroll.tsx"), /PayrollDialog/);
   assert.match(source, /onCancel=\{\(event\) => event\.preventDefault\(\)\}/, "the overlay, not the dialog, decides how Escape closes it");
   assert.match(read("app/globals.css"), /dialog\.top-layer::backdrop \{ background: none; \}/, "the layer adds no scrim of its own");
 });

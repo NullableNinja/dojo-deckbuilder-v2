@@ -1316,7 +1316,7 @@
   box-shadow: var(--pf-shadow-lifted);
 }
 .victory-stamp { position: absolute; top: 28px; right: 28px; width: 105px; height: 105px; display: grid; place-items: center; border: 5px double var(--mat-red); border-radius: 50%; color: var(--mat-red); text-align: center; transform: rotate(8deg); }
-.victory-stamp span { font-size: 9px; font-weight: 950; letter-spacing: .15em; }
+.victory-stamp span { font-size: 12px; font-weight: 950; letter-spacing: .15em; }
 .victory-stamp b { font-family: var(--display); font-size: 16px; }
 .victory-fighter { display: grid; grid-template-columns: minmax(190px, 270px) minmax(0, 1fr); gap: clamp(20px, 4vw, 52px); align-items: center; padding-right: 105px; }
 /* The winner's character card (app/character-card.tsx) sizes the frame; its stamp says Official winner or problem. */
@@ -1324,12 +1324,17 @@
 .victory-art-frame > .pf-face { width: min(100%, 260px); margin: 0 auto; }
 .victory-copy h2 { margin: 5px 0 11px; color: var(--mat-ink); font-family: var(--display); font-size: clamp(37px, 4.5vw, 65px); line-height: .96; }
 .victory-copy p { margin: 0 0 17px; color: var(--mat-ink-soft); font-size: 13px; line-height: 1.6; }
-.victory-copy > strong { display: inline-block; border-bottom: 3px solid var(--mat-red); padding-bottom: 4px; color: var(--mat-red); font-size: 9px; letter-spacing: .13em; }
+.victory-copy > strong { display: inline-block; border-bottom: 3px solid var(--mat-red); padding-bottom: 4px; color: var(--mat-red); font-size: 12px; letter-spacing: .13em; }
 .victory-certificate-footer { display: flex; align-items: end; justify-content: space-between; gap: 20px; border-top: 1px dashed var(--mat-line); padding-top: 15px; }
 .victory-signature { display: grid; gap: 2px; transform: rotate(-1deg); }
-.victory-signature span { color: var(--mat-ink-soft); font-size: 7px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+.victory-signature span { color: var(--mat-ink-soft); font-size: 12px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
 .victory-signature b { color: var(--mat-ink); font-family: cursive; font-size: 18px; }
-.victory-signature small { color: var(--mat-ink-soft); font-size: 7px; }
+.victory-signature small { color: var(--mat-ink-soft); font-size: 12px; }
+/* Phones: the certificate uses the width, and its actions stay under the thumb (mobile audit mat-9). */
+@media (max-width: 430px) {
+  .playtest-shell--live .match-result { padding: 8px; place-items: start center; }
+  .playtest-shell--live .victory-certificate-footer { position: sticky; bottom: 0; z-index: 2; margin: 0 -17px -22px; padding: 12px 17px; background: var(--mat-raised); }
+}
 /* Dark mode preserves the paper hierarchy without turning the mat neon. */
 :root[data-theme="dark"] .site-frame:has(.playtest-shell--live) {
   background:
@@ -4197,7 +4202,7 @@ body:has(.playtest-shell--live .match-result) { overflow: hidden; }
 .playtest-shell--live .match-report > div:nth-child(3) { --metric-accent: var(--pf-blue); }
 .playtest-shell--live .match-report > div:nth-child(4) { --metric-accent: var(--pf-violet); }
 .playtest-shell--live .match-report dt { margin: 0; color: var(--mat-ink); font: 900 clamp(22px, 3vw, 32px)/.85 var(--pf-display); }
-.playtest-shell--live .match-report dd { margin: 0; color: var(--mat-ink-soft); font: 900 8px/1.2 var(--pf-mono); letter-spacing: .07em; text-transform: uppercase; }
+.playtest-shell--live .match-report dd { margin: 0; color: var(--mat-ink-soft); font: 900 12px/1.2 var(--pf-mono); letter-spacing: .07em; text-transform: uppercase; }
 .playtest-shell--live .match-result-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
 .playtest-shell--live .match-result-actions .button { min-width: 175px; }
 
