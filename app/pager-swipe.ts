@@ -96,3 +96,9 @@ export function wheelTurn(gesture: WheelGesture, { deltaX, deltaY, at, ignored =
   const claimed = (phase === "gathering" || phase === "turned") && Math.abs(deltaX) > Math.abs(deltaY);
   return { gesture: { ...travel, lastAt: at, phase }, direction, claimed };
 }
+
+/**
+ * Whether a pager shows its ‹ n of N › steps: whenever the tab row does not fit on one line, and also from five tabs
+ * for the phone folder strip (`fromFive`, decision 233), where the counter is the only sign of how many pages there are.
+ */
+export const showsSteps = (tabCount: number, overflowing: boolean, fromFive: boolean) => tabCount >= 2 && (overflowing || (fromFive && tabCount >= 5));

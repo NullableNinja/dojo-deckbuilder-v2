@@ -7,6 +7,7 @@ import { CloudAccount } from "./cloud-account";
 import { cloudEnabled } from "./cloud-config";
 import { DeviceSaveStatus, LegacyRescue } from "./save-status";
 import "./profile-save.css";
+import { SettingRow, SettingsRows } from "./setting-rows";
 import { saveStorage } from "./save-store.ts";
 
 const QR_LIMIT = 2800;
@@ -93,19 +94,19 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
       <CloudAccount onToast={onToast} />
     </div>
 
-    <div className="save-grid">
-      <article className="save-card">
-        <h3>Save file</h3>
+    {/* Summary first (docs/design/pages/pages-plan.md, M2/M12): the one action anyone needs, "Back up now", then the
+        three ways to keep and move a save as rows; each opens its sheet. */}
+    <div className="save-actions save-actions--lead"><button type="button" className="button primary" onClick={backupNow}>Back up now</button><button type="button" className="button ghost" onClick={download}>Download my save</button></div>
+    <SettingsRows label="Keep and move your save">
+      <SettingRow label="Save file" value="Download, share or load one" eyebrow="Your saves">
         <p>Everything, including replays and matches in progress.</p>
         <div className="save-actions">
           <button type="button" className="button primary" onClick={download}>Download my save</button>
           {canShare && <button type="button" className="button ghost" onClick={share}>Share to another device</button>}
           <label className="button ghost save-file-pick">Load a save file<input type="file" accept="application/json,.json" onChange={(event) => { readFile(event.target.files?.[0]); event.target.value = ""; }} /></label>
         </div>
-      </article>
-
-      <article className="save-card">
-        <h3>Transfer code</h3>
+      </SettingRow>
+      <SettingRow label="Transfer code" value={code ? "Code ready to copy" : "Move your progress as one code"} eyebrow="Your saves">
         <p>Your progress without replays, as one code to paste on another device.</p>
         <div className="save-actions"><button type="button" className="button ghost" onClick={makeCode} disabled={busy}>Make and copy a code</button></div>
         {code && <>
@@ -114,15 +115,13 @@ export function ProfileSave({ onToast, initialCode }: { onToast: (toast: ToastIn
         </>}
         <label className="save-paste"><span>Paste a transfer code</span><textarea value={incoming} onChange={(event) => setIncoming(event.target.value)} rows={3} placeholder="PFP1.…" spellCheck={false} /></label>
         <div className="save-actions"><button type="button" className="button ghost" onClick={readCode} disabled={!incoming.trim()}>Check this code</button></div>
-      </article>
-
-      <article className="save-card">
-        <h3>Automatic backups</h3>
+      </SettingRow>
+      <SettingRow label="Automatic backups" value={backups.length ? `${backups.length} on this device · last ${when(backups[0].at)}` : "None yet"} eyebrow="Your saves">
         <p>Kept on this device: one a day when you visit, and one before every load.</p>
         {backups.length ? <ul className="save-backups">{backups.map((backup) => <li key={backup.id}><span><b>{when(backup.at)}</b><small>{BACKUP_REASONS[backup.reason] ?? "Backup"} · {describeBundle(backup.bundle).level !== null ? `Clearance Level ${describeBundle(backup.bundle).level}` : "no career"}</small></span><button type="button" className="button ghost" onClick={() => setPending({ bundle: backup.bundle, source: `backup from ${when(backup.at)}` })}>Restore</button></li>)}</ul> : <p className="save-empty">No backups yet.</p>}
         <div className="save-actions"><button type="button" className="button ghost" onClick={backupNow}>Back up now</button></div>
-      </article>
-    </div>
+      </SettingRow>
+    </SettingsRows>
 
     {pending && summary && <div className="save-confirm" role="alertdialog" aria-labelledby="save-confirm-title" aria-describedby="save-confirm-copy">
       <h3 id="save-confirm-title">Load this save?</h3>

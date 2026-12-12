@@ -37,3 +37,4 @@
 .cloud-email-row input:focus-visible, .save-confirm:focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 2px; }
 .button.cloud-danger { color: var(--pf-action-text); border-color: currentColor; }
 .button.primary.cloud-danger { color: var(--pf-on-action); background: var(--pf-action); }
+.save-actions--lead { margin-top: 14px; }

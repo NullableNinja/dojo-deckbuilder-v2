@@ -28,6 +28,8 @@
   }
   /* A live match owns the whole screen: no bar, no rail, and the top bar folds to its pull tab. */
   :root:has(.site-frame--match) { --pf-shell-bar: 0px; --pf-shell-rail: 0px; --pf-mobile-header-space: 0px; }
+  /* A sticky folder strip (PageTabs `sticky`, app/globals.css) sits under the top bar on phones: focus clears it too. */
+  @media (max-width: 860px) { :root:has(.page-tabs-shell.is-sticky) { scroll-padding-top: calc(var(--pf-mobile-header-space) + 52px + 8px); } }
 
   /* The page's foot clears the bar and the auto-battle pop-up (--pf-dock-space, set by app/live-bout-dock.tsx). */
   .site-frame { padding-bottom: calc(var(--pf-thumb-bar-space) + var(--pf-dock-space, 0px)); }
@@ -77,6 +79,8 @@
   .agent-badge-photo::after { content: ""; position: absolute; inset: -3px; border: 2px solid var(--pf-brass); border-radius: 5px; }
   .agent-badge[data-account="out"] .agent-badge-photo::after { border-style: dashed; }
   .agent-badge[data-account="attention"] .agent-badge-photo::after { border-color: var(--pf-action); }
+  /* Booster Tickets waiting: an ember dot on the photo's corner, ringed in the bar's paper so it reads on any avatar. */
+  .agent-badge-dot { position: absolute; top: -6px; right: -6px; z-index: 1; width: 13px; height: 13px; background: var(--pf-action); border: 2px solid var(--pf-surface); border-radius: 50%; }
   .agent-badge-text { display: grid; gap: 1px; line-height: 1; }
   .agent-badge-text b { font: 400 17px/1 var(--pf-display); }
   .agent-badge-text small { color: var(--pf-brass-text); font: 700 12px/1 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
