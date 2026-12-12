@@ -2,7 +2,7 @@
 
 import { takeCaseFileNotice } from "./card-style";
 import { PageTabs, usePageTab, type PageTab } from "./page-tabs";
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { lazyWithRetry } from "./lazy-with-retry";
 import { AVATAR_IMAGES } from "./avatar-catalog";
 import cardPlaceholderUrl from "./assets/art/card-placeholder-v2.webp";
@@ -24,6 +24,7 @@ import { editionFor, libraryEditionFor } from "./edition-policy";
 import { HomeCardOfTheDay } from "./home-card-of-the-day";
 import { HomeForgeFive } from "./forge-showcase";
 import { MobileDojoHome } from "./mobile-dojo-home";
+import { HomeLowerFolder, HomeRecordStamp } from "./home-folder";
 import { LockSeal, ModeGate, packsLockedAt, useModeAccess } from "./mode-gate";
 import { facingProps } from "./card-art";
 import { RulesReader } from "./rules-reader";
@@ -496,22 +497,28 @@ function HomeView({ goTo, displayName, avatar }: { goTo: (view: ViewId) => void;
       <div className="orientation-band-actions"><button type="button" className="button primary" onClick={launchOrientation}>Start Orientation Day</button><button type="button" className="button ghost" onClick={() => { setOriented(true); skipOrientation(); }}>I know the drill</button></div>
     </section>}
 
-    {!compact && <TodayChecklist />}
+    {/* Phones: the Dojo Record said once as one line, then one small folder (docs/design/pages/pages-plan.md, M9). */}
+    {compact ? <>
+      <HomeRecordStamp />
+      <HomeLowerFolder oriented={oriented} onBrowse={() => goTo("cards")} />
+    </> : <>
+      <TodayChecklist />
 
-    <BulletinBoard />
+      <BulletinBoard />
 
-    {careerSummary && <CareerBand summary={careerSummary} onGo={(page) => goTo(page)} />}
+      {careerSummary && <CareerBand summary={careerSummary} onGo={(page) => goTo(page)} />}
 
-    {/* Card of the day, from the Second Printing (the Card Library's main catalog). */}
-    <HomeCardOfTheDay onBrowse={() => goTo("cards")} />
+      {/* Card of the day, from the Second Printing (the Card Library's main catalog). */}
+      <HomeCardOfTheDay onBrowse={() => goTo("cards")} />
 
-    {/* Your Forge Five, beside the card of the day: once you have been through Orientation Day or a match. */}
-    <HomeForgeFive oriented={oriented} />
+      {/* Your Forge Five, beside the card of the day: once you have been through Orientation Day or a match. */}
+      <HomeForgeFive oriented={oriented} />
+    </>}
 
-    {/* Send them to the mat. */}
-    <section className="home-final" aria-labelledby="final-title">
+    {/* Send them to the mat (wide screens: on a phone the hero, Today and the Thumb Tabs already do). */}
+    {!compact && <section className="home-final" aria-labelledby="final-title">
       <div className="shell home-final-inner"><h2 id="final-title">The mat is waiting.<em>The clipboard is not.</em></h2><div><button type="button" className="bout-fight" onClick={() => goTo("playtest")}>Play Quick Duel <span aria-hidden="true">→</span></button><button type="button" className="button ghost" onClick={() => navigate({ page: "duel" })}>Fight a friend<LockSeal access={access.forPage("duel")} /></button><button type="button" className="button ghost" onClick={() => goTo("quickstart")}>Learn in 10 minutes</button><button type="button" className="button ghost" onClick={() => goTo("story")}>Read the backstory</button></div></div>
-    </section>
+    </section>}
   </main>;
 }
 
@@ -655,6 +662,17 @@ function InstallAppRow() {
   return null;
 }
 
+/**
+ * The control focus returns to when the Desk closes: the one that opened it, when that can hold focus (not the page body,
+ * as after "/" with nothing focused, and not something hidden); else the Desk tab that is on screen (the bar's or the
+ * rail's, or the pull tab in a match).
+ */
+function deskReturnTarget(opener: HTMLElement | null): HTMLElement | null {
+  const shown = (element: HTMLElement | null) => Boolean(element && element.isConnected && element !== document.body && element.getClientRects().length > 0);
+  if (shown(opener)) return opener;
+  return [...document.querySelectorAll<HTMLElement>(".shell-tab--desk, .shell-match-tab")].find(shown) ?? null;
+}
+
 export default function CompanionApp() {
   const [route, setRoute] = useState<SiteRoute>(() => publicRoute(readRoute()));
   // A quiet daily backup of everything this browser keeps (app/profile-bundle.ts), once the site is idle.
@@ -735,12 +753,21 @@ export default function CompanionApp() {
     setOfficeAction(action);
     setUserMenuOpen(true);
   }, []);
+  // Where focus goes when the Desk closes: set by closeDesk, taken by the effect below once the Desk has left the page
+  // (the same commit, never a later frame, so no check or slow phone sees focus stranded on the page body).
+  const deskFocusReturn = useRef<HTMLElement | null>(null);
   const closeDesk = useCallback((restoreFocus = true) => {
     setDesk(null);
     const opener = deskOpenerRef.current;
     deskOpenerRef.current = null;
-    if (restoreFocus) window.requestAnimationFrame(() => (opener?.isConnected ? opener : document.querySelector<HTMLElement>(".shell-tab--desk, .shell-match-tab"))?.focus({ preventScroll: true }));
+    deskFocusReturn.current = restoreFocus ? deskReturnTarget(opener) : null;
   }, []);
+  useLayoutEffect(() => {
+    if (desk || !deskFocusReturn.current) return;
+    const target = deskFocusReturn.current.isConnected ? deskFocusReturn.current : deskReturnTarget(null);
+    deskFocusReturn.current = null;
+    target?.focus({ preventScroll: true });
+  }, [desk]);
   const openDesk = useCallback((opener: HTMLElement | null, search: boolean) => {
     if (!deskOpenerRef.current) deskOpenerRef.current = opener;
     setUserMenuOpen(false);
