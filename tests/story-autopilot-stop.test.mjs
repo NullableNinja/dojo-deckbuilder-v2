@@ -32,14 +32,15 @@ test("a stop mid-chain keeps every step the chain took, and the run replays to t
 
 test("the Stop bar is pinned outside the dock and the sheets, shown whenever Autopilot is on, and Escape stops it", () => {
   const play = readFileSync("app/saga-play.tsx", "utf8");
-  const bar = play.indexOf('className="saga-stopbar"');
-  assert.ok(bar > 0 && bar < play.indexOf('<footer className="saga-dock">'), "outside the dock");
-  assert.match(play, /\{\(prefs\.autoRoll \|\| stopping\) && hostInto\(modalHost, <div className="saga-stopbar">/, "shown for as long as Autopilot is on, not per step");
-  assert.match(play, /createPortal\(node, host\)/, "moves into an open modal so it is never behind an inert page");
-  assert.match(play, />Stop autopilot<\/button>/);
-  assert.match(play, /Stopping after this roll…/);
-  assert.match(play, /aria-live="polite"/);
-  assert.match(play, /event\.key === "Escape"/);
+  const bar = readFileSync("app/saga-stopbar.tsx", "utf8");
+  const at = play.indexOf("<StopAutopilot on={prefs.autoRoll}");
+  assert.ok(at > 0 && at < play.indexOf('<footer className="saga-dock">'), "outside the dock, mounted for as long as Autopilot is on");
+  assert.match(bar, /if \(!on && !stopping\) return null;/, "shown for as long as Autopilot is on, not per step");
+  assert.match(bar, /createPortal\(node, host\)/, "moves into an open modal so it is never behind an inert page");
+  assert.match(bar, />Stop autopilot<\/button>/);
+  assert.match(bar, /Stopping after this roll…/);
+  assert.match(bar, /aria-live="polite"/);
+  assert.match(bar, /event\.key === "Escape"/);
   const css = readFileSync("app/saga.css", "utf8");
   assert.match(css, /\.saga-stopbar \{ position: fixed;/);
   assert.match(css, /\.saga-stopbar-button \{[^}]*min-height: 48px/);

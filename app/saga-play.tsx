@@ -4,11 +4,11 @@
 // reduced motion. The host owns the save (onChange gets the action log; framework §8.3 saves seed + actions) and the
 // bouts (onBout launches the engine's boutSetup as the protagonist and files the result back).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { createPortal } from "react-dom";
 import { createChapterRun, describe, replay, step } from "../engine/story/chapter-run.mjs";
 import { SagaBoard, type BoardLight } from "./saga-board";
 import { SagaDice } from "./saga-dice";
 import { Autopilot, autopilotMode, autopilotPrefs } from "./saga-autopilot";
+import { StopAutopilot } from "./saga-stopbar";
 import { BoutSheet, BranchSheet, ChoiceSheet, LevelUpSheet, MenuSheet, SpaceSheet } from "./saga-sheet";
 import { spaceInfo } from "../engine/story/spaces.mjs";
 import { SagaStage, type ScenePick } from "./saga-stage";
@@ -94,23 +94,6 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
   const chapterNumber = (env.pkg.arcs.get(arcId)?.chapters ?? []).indexOf(chapterId) + 1;
   const spaceOf = (id: string) => described.spaces.find((space: { id: string }) => space.id === id);
   const busy = anim !== null;
-  /**
-   * Stop (owner, Dec 12: no big red button to get out of auto-roll). Turning Autopilot off takes effect at the next safe
-   * point: a hop already moving finishes, then nothing more is rolled. The run is saved after every step, so nothing is
-   * lost; the player carries on by hand. `stopping` is the line the bar shows until then.
-   */
-  const [stopping, setStopping] = useState<"after-roll" | "stopped" | null>(null);
-  const stopAutopilot = () => { savePrefs({ ...prefs, autoRoll: false, autoSteer: false }); setStopping(busy ? "after-roll" : "stopped"); };
-  useEffect(() => { if (stopping === "after-roll" && !busy) setStopping("stopped"); }, [stopping, busy]);
-  const modalHost = useOpenDialog(prefs.autoRoll || stopping !== null);
-  useEffect(() => { if (stopping !== "stopped") return; const timer = window.setTimeout(() => setStopping(null), 4000); return () => window.clearTimeout(timer); }, [stopping]);
-  // Escape stops it too, unless a dialog of its own is open (a scene or a sheet closes first).
-  useEffect(() => {
-    if (!prefs.autoRoll) return;
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape" && !document.querySelector("dialog[open]")) { event.preventDefault(); stopAutopilot(); } };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** Plays one engine action and animates what its log says happened. */
   const act = (action: RunAction) => {
@@ -206,13 +189,7 @@ export function SagaChapterPlay({ env, arcId, chapterId, seed, actions: savedAct
         onSpace={(id) => { if (!busy) setPeek(id); }} />
       {notes.length > 0 && <p className="saga-ticker" aria-live="polite">{notes.join(" · ")}</p>}
     </div>
-    {/* Pinned while Autopilot is on: the same place on every step. A modal sheet or scene makes the page inert, so the bar moves into it (same fixed spot). */}
-    {(prefs.autoRoll || stopping) && hostInto(modalHost, <div className="saga-stopbar">
-      {prefs.autoRoll
-        ? <button type="button" className="saga-stopbar-button" onClick={stopAutopilot}><span className="saga-stopbar-mark" aria-hidden="true">■</span>Stop autopilot</button>
-        : <p className="saga-stopbar-note">{stopping === "after-roll" ? "Stopping after this roll…" : "Autopilot stopped. Your move."}</p>}
-      <span className="sr-only" aria-live="polite">{stopping === "after-roll" ? "Stopping after this roll" : stopping === "stopped" ? "Autopilot stopped" : ""}</span>
-    </div>)}
+    <StopAutopilot on={prefs.autoRoll} busy={busy} onStop={() => savePrefs({ ...prefs, autoRoll: false, autoSteer: false })} />
     <footer className="saga-dock">
       {/* Always mounted while the run is on the board: rolls, hops and sheets never take it away (owner, Dec 12). */}
       <Autopilot mode={autopilotMode({ roll: prefs.autoRoll, steer: prefs.autoSteer })} running={Boolean(autoNext) || (prefs.autoRoll && busy)} onHold={setAutoHeld}
@@ -259,22 +236,4 @@ function LevelUpWithOdds({ env, state, decision, onChoose }: { env: RunEnv; stat
     return oddsChange(before, after[at]) ?? "boss odds: measuring…";
   };
   return <LevelUpSheet decision={decision} odds={odds} onChoose={onChoose} />;
-}
-
-/** The top open <dialog>, watched while `watching`: a modal makes the rest of the page inert, so anything that must stay reachable renders inside it. */
-function useOpenDialog(watching: boolean): HTMLDialogElement | null {
-  const [host, setHost] = useState<HTMLDialogElement | null>(null);
-  useEffect(() => {
-    if (!watching) { setHost(null); return; }
-    const find = () => setHost([...document.querySelectorAll<HTMLDialogElement>("dialog[open]")].at(-1) ?? null);
-    find();
-    const observer = new MutationObserver(find);
-    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["open"] });
-    return () => observer.disconnect();
-  }, [watching]);
-  return host;
-}
-
-function hostInto(host: HTMLElement | null, node: ReactNode): ReactNode {
-  return host && host.isConnected ? createPortal(node, host) : node;
 }
