@@ -4,6 +4,7 @@ import { newAgentSeed } from "./agent-name.ts";
 import { recordName } from "./save-manifest.ts";
 import { applyRecords, saveStorage } from "./save-store.ts";
 import { BUILT_IN, parsePicture, type AvatarPicture } from "./avatar-picture.ts";
+import { readWatched, watchRecord, writeWatched } from "./watched-record.ts";
 
 export type AccentKey = "ember" | "crimson" | "hot-pink" | "cobalt" | "brass" | "plum" | "guard";
 import type { Theme } from "./theme-choice.ts";
@@ -36,6 +37,10 @@ export type UserPreferences = AgentIdentity & {
 
 export type PresentationPreferences = Pick<UserPreferences, "density" | "reducedMotion" | "toastDuration" | "effectIntensity" | "displayFace">;
 
+/** Only the presentation choices. A whole profile cast to this type would still carry the name, avatar and accent. */
+export const presentationOf = ({ density, reducedMotion, toastDuration, effectIntensity, displayFace }: UserPreferences): PresentationPreferences =>
+  ({ density, reducedMotion, toastDuration, effectIntensity, displayFace });
+
 export const USER_PREFERENCES_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-user-profile-v1";
 export const LEGACY_LAB_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-design-lab-v2";
 export { THEME_STORAGE_KEY } from "./theme-choice.ts";
@@ -47,7 +52,7 @@ export const THEME_COLORS: Record<Theme, string> = {
   dark: "#181a1e",
 };
 
-export { LEGACY_THEME_STORAGE_KEY, migrateThemeChoice, readInitialTheme, readThemeChoice, resolveTheme, saveThemeChoice, systemTheme, type ThemeChoice } from "./theme-choice.ts";
+export { LEGACY_THEME_STORAGE_KEY, migrateThemeChoice, readInitialTheme, readThemeChoice, resolveTheme, saveThemeChoice, storedThemeChoice, systemTheme, watchThemeChoice, type ThemeChoice } from "./theme-choice.ts";
 
 export const applyThemeToDocument = (theme: Theme) => {
   if (typeof document === "undefined") return;
@@ -95,7 +100,7 @@ const recordStrings = (value: unknown) => typeof value === "object" && value !==
 const readJson = (key: string): Record<string, unknown> => {
   if (typeof window === "undefined") return {};
   try {
-    const parsed: unknown = JSON.parse(saveStorage.getItem(key) ?? "{}");
+    const parsed: unknown = JSON.parse(readWatched(key) ?? "{}");
     return typeof parsed === "object" && parsed !== null ? parsed as Record<string, unknown> : {};
   } catch {
     return {};
@@ -130,13 +135,19 @@ export const readUserPreferences = (): UserPreferences => {
   };
 };
 
-/** Save the profile. An unchanged profile is not written again, so it keeps the change time of the player's last choice. */
+/** The stored profile's text, for a page that shows it live (it changes whenever the profile does). */
+export const readUserProfileText = () => readWatched(USER_PREFERENCES_STORAGE_KEY);
+/** Hear every change to the profile: this tab's choices, a cloud merge, another tab. Returns the unsubscribe function. */
+export const watchUserProfile = (listener: () => void) => watchRecord(USER_PREFERENCES_STORAGE_KEY, listener);
+
+/**
+ * Save the profile. An unchanged profile is not written again, so it keeps the change time of the player's last choice.
+ * Storage blocked or full: the profile is held for this visit.
+ */
 export const writeUserPreferences = (preferences: UserPreferences) => {
   if (typeof window === "undefined") return;
   const text = JSON.stringify(preferences);
-  try {
-    if (saveStorage.getItem(USER_PREFERENCES_STORAGE_KEY) !== text) saveStorage.setItem(USER_PREFERENCES_STORAGE_KEY, text);
-  } catch { /* storage blocked or full: preferences last this visit */ }
+  if (readWatched(USER_PREFERENCES_STORAGE_KEY) !== text) writeWatched(USER_PREFERENCES_STORAGE_KEY, text);
 };
 
 /**
@@ -151,6 +162,10 @@ export function settleUserProfile() {
   applyRecords({ [recordName(USER_PREFERENCES_STORAGE_KEY)!]: text });
 }
 
+/**
+ * File the player's choice: only the fields given change, over the profile as stored now. Pass only what the player
+ * just chose, never a copy of the profile read earlier: its other fields would undo whatever was filed since.
+ */
 export const updateUserPreferences = (update: Partial<Omit<UserPreferences, "lab">> & { lab?: Partial<LabProfile> }) => {
   const current = readUserPreferences();
   const next: UserPreferences = {

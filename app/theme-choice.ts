@@ -1,7 +1,11 @@
 // The lighting the player chose (outside UX review, point 7): one record, `dojo-deckbuilder-v2:paper-fu-theme`, holding
-// "light" or "dark"; no record means "follow the device" (the default). A choice still under the pre-Dec-3 bare name is
-// moved over once and the bare record removed, so two records can never disagree. Framework-free, for Node tests.
+// "light", "dark" or "system" ("follow the device"); no record also follows the device (the default). Choosing the device
+// is stored like any other choice, so it carries a change time and travels to the player's other devices (a sync never
+// removes a record, so a removed record lost to the cloud's old choice: decision 292). A choice still under the
+// pre-Dec-3 bare name is moved over once and the bare record removed, so two records can never disagree.
+// Framework-free, for Node tests.
 import { saveStorage } from "./save-store.ts";
+import { readWatched, watchRecord, writeWatched } from "./watched-record.ts";
 
 export type Theme = "light" | "dark";
 export type ThemeChoice = Theme | "system";
@@ -11,6 +15,9 @@ export const THEME_STORAGE_KEY = "dojo-deckbuilder-v2:paper-fu-theme";
 export const LEGACY_THEME_STORAGE_KEY = "paper-fu-theme";
 
 const isTheme = (value: unknown): value is Theme => value === "light" || value === "dark";
+const isThemeChoice = (value: unknown): value is ThemeChoice => isTheme(value) || value === "system";
+/** The choice a record's text holds; no record (or a broken one) follows the device. */
+export const themeChoiceOf = (text: string | null): ThemeChoice => isThemeChoice(text) ? text : "system";
 
 type ThemeStore = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
@@ -24,11 +31,11 @@ export function migrateThemeChoice(storage: ThemeStore): ThemeChoice {
     current = storage.getItem(THEME_STORAGE_KEY);
     const legacy = storage.getItem(LEGACY_THEME_STORAGE_KEY);
     if (legacy !== null) {
-      if (!isTheme(current) && isTheme(legacy)) { storage.setItem(THEME_STORAGE_KEY, legacy); current = legacy; }
+      if (!isThemeChoice(current) && isTheme(legacy)) { storage.setItem(THEME_STORAGE_KEY, legacy); current = legacy; }
       storage.removeItem(LEGACY_THEME_STORAGE_KEY);
     }
   } catch { /* storage blocked: follow the device */ }
-  return isTheme(current) ? current : "system";
+  return themeChoiceOf(current);
 }
 
 export const systemTheme = (): Theme =>
@@ -42,10 +49,13 @@ export const readThemeChoice = (): ThemeChoice => typeof window === "undefined" 
 /** The theme to paint now: the player's choice, or the device's when they left it to the device. */
 export const readInitialTheme = (): Theme => resolveTheme(readThemeChoice());
 
-/** Remember the player's choice; "system" removes the record, so the device decides again. */
+/** The choice stored now, without migrating (main.tsx migrates before the first paint). For a page that shows it live. */
+export const storedThemeChoice = (): ThemeChoice => themeChoiceOf(readWatched(THEME_STORAGE_KEY));
+/** Hear every change to the choice: this tab, a cloud merge, another tab. Returns the unsubscribe function. */
+export const watchThemeChoice = (listener: () => void) => watchRecord(THEME_STORAGE_KEY, listener);
+
+/** Remember the player's choice, "system" included. Storage blocked: the choice is held for this visit. */
 export function saveThemeChoice(choice: ThemeChoice, storage: ThemeStore = saveStorage) {
-  try {
-    if (choice === "system") storage.removeItem(THEME_STORAGE_KEY);
-    else storage.setItem(THEME_STORAGE_KEY, choice);
-  } catch { /* storage blocked: the theme lasts this visit */ }
+  if (storage === saveStorage) { writeWatched(THEME_STORAGE_KEY, choice); return; }
+  try { storage.setItem(THEME_STORAGE_KEY, choice); } catch { /* storage blocked: the theme lasts this visit */ }
 }

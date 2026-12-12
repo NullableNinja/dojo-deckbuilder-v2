@@ -6,7 +6,8 @@
 //     in the save file so the cloud copy stays small.
 //   - The career is merged with the career merge: the larger of each counter, the union of cards, foils and stamps.
 //     The cloud copy is the base, so every device ends up with the same career id.
-//   - Every other record: the copy changed most recently wins (each record has its own change time).
+//   - Every other record: the copy changed most recently wins (each record has its own change time); a tie goes to
+//     the cloud's copy.
 //   - Nothing is removed by a sync.
 //   - Writes say which revision they last saw; if another device wrote in between, download, merge and try again.
 import { CAREER_KEY, crc32, economy, parseStoredRecord } from "./career.ts";
@@ -70,7 +71,9 @@ export function mergeSaves(local: CloudSave, remote: CloudSave | null, now = new
     if (name === CAREER) keys[name] = mergeCareerRecords(mine, theirs)!;
     else if (mine === undefined) keys[name] = theirs;
     else if (theirs === undefined) keys[name] = mine;
-    else keys[name] = Date.parse(theirsAt) > Date.parse(mineAt) ? theirs : mine;
+    // A tie (two copies with no change time) goes to the cloud's copy, so every device settles on the same one
+    // instead of each keeping its own and the cloud flipping between them.
+    else keys[name] = Date.parse(theirsAt) >= Date.parse(mineAt) ? theirs : mine;
     stamps[name] = later(mineAt, theirsAt);
   }
   return { format: "paper-fu-profile", version: 1, savedAt: now.toISOString(), keys, stamps };
