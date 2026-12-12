@@ -144,7 +144,8 @@
   .site-frame--match .desk { top: 48px; }
   @media (prefers-reduced-motion: no-preference) { :root:not([data-motion="reduced"]) .desk { animation: pf-desk-in .2s ease-out both; } }
   @keyframes pf-desk-in { from { opacity: 0; transform: translateY(8px); } }
-  .desk-in { max-width: 1440px; margin: 0 auto; padding: 12px var(--pf-shell-gutter) 24px; display: grid; gap: 12px; }
+  /* Sideways on a notched phone the Desk's edges clear the notch (mobile audit shell-12). */
+  .desk-in { max-width: 1440px; margin: 0 auto; padding: 12px max(var(--pf-shell-gutter), env(safe-area-inset-right, 0px)) 24px max(var(--pf-shell-gutter), env(safe-area-inset-left, 0px)); display: grid; gap: 12px; }
   /* The heading names the dialog everywhere; it shows on desktop, where the Desk opens beside the rail. */
   .desk-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .desk-head h2 { margin: 0; font: 400 30px/1 var(--pf-display); text-transform: uppercase; }
@@ -264,7 +265,7 @@
      (beside the rail on desktop). While an overlay is open they wait (app/companion-app.tsx). In a live match the top
      is the HUD's, so notes keep to the bottom there, where each mat places them. */
   .paper-toast-stack {
-    z-index: var(--pf-z-toasts); top: calc(var(--pf-mobile-header-space) + 8px); right: 8px; bottom: auto; left: calc(var(--pf-shell-rail) + 8px);
+    z-index: var(--pf-z-toasts); top: calc(var(--pf-mobile-header-space) + 8px); right: max(8px, env(safe-area-inset-right, 0px)); bottom: auto; left: calc(var(--pf-shell-rail) + max(8px, env(safe-area-inset-left, 0px)));
     width: auto; justify-items: center;
   }
   .paper-toast-stack > .paper-toast { width: min(420px, 100%); }

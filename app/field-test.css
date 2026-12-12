@@ -38,7 +38,7 @@
 
 /* ---- Story: floor briefings, the face-off, the auto-battle story and the run report ---- */
 .field-briefing { position: relative; margin: 0 0 14px; padding: 16px 18px 18px; color: #fffaf0; background: var(--pf-ink-panel); border-radius: var(--pf-radius-small); box-shadow: var(--pf-shadow-paper); }
-.field-briefing-number { display: inline-block; padding: 3px 8px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border-radius: 3px; font: 800 11px/1.2 var(--pf-mono); letter-spacing: .1em; text-transform: uppercase; }
+.field-briefing-number { display: inline-block; padding: 3px 8px; color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); border-radius: 3px; font: 800 12px/1.2 var(--pf-mono); letter-spacing: .03em; text-transform: uppercase; }
 .field-stage .field-briefing h2 { margin: 8px 0 6px; color: inherit; font-size: clamp(26px, 3.4vw, 34px); }
 .field-briefing p { margin: 0; max-width: 62ch; font: italic 16px/1.55 Georgia, serif; opacity: .92; }
 
@@ -48,7 +48,7 @@
 .field-ending { margin: 6px 0 14px; font: italic 17px/1.55 Georgia, serif; color: var(--pf-ink-soft); }
 .field-end-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 0 0 6px; }
 .field-end-stats > div { padding: 8px 10px; background: var(--pf-surface-raised); border: 1px solid var(--pf-line); border-radius: var(--pf-radius-small); }
-.field-end-stats dt { color: var(--pf-muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.field-end-stats dt { color: var(--pf-muted); font-size: 12px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
 .field-end-stats dd { margin: 4px 0 0; font: 400 22px/1.1 var(--pf-display); }
 
 .field-references { margin: 12px 0; padding: 10px 12px; background: var(--pf-surface); border-left: 4px solid var(--pf-brass); border-radius: 0 var(--pf-radius-small) var(--pf-radius-small) 0; font-size: 14px; line-height: 1.5; }
@@ -59,7 +59,7 @@
 .field-clock-in { position: sticky; bottom: 16px; z-index: 5; display: flex; justify-content: center; margin-top: 16px; padding: 10px; border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); background: var(--pf-surface-raised); box-shadow: var(--pf-shadow-lifted); }
 .field-clock-in .button { min-height: 48px; width: min(100%, 420px); justify-content: center; }
 .field-clock-in .button:disabled { cursor: default; opacity: 1; color: var(--pf-muted); background: var(--pf-surface); border-color: var(--pf-line-strong); box-shadow: none; }
-.field-pick-record { margin-top: 2px; padding: 2px 8px; color: var(--pf-muted); border: 1px dashed var(--pf-line-strong); border-radius: 999px; font: 800 10px/1.4 var(--pf-label); letter-spacing: .06em; text-transform: uppercase; }
+.field-pick-record { margin-top: 2px; padding: 2px 8px; color: var(--pf-muted); border: 1px dashed var(--pf-line-strong); border-radius: 999px; font: 800 12px/1.4 var(--pf-label); letter-spacing: .03em; text-transform: uppercase; }
 .field-pick li > button.is-passed .field-pick-record { color: var(--pf-brass-text); border-style: solid; border-color: var(--pf-brass); }
 
 @media (max-width: 860px) {
@@ -70,7 +70,7 @@
 
 
 
-.field-stop-label { display: block; margin-top: 6px; color: var(--pf-muted); font: 800 11px/1.3 var(--pf-mono); letter-spacing: .08em; text-transform: uppercase; }
+.field-stop-label { display: block; margin-top: 6px; color: var(--pf-muted); font: 800 12px/1.3 var(--pf-mono); letter-spacing: .03em; text-transform: uppercase; }
 
 @media (max-width: 860px) {
   .field-page { padding-bottom: 50px; }
@@ -131,13 +131,13 @@
 .field-bout .lstop-twist { margin: 0 0 8px; }
 /* The day's Building Notice, repeated where it bites: every bout card names it (the owner had never noticed it). */
 .field-bout-notice { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0 0 10px; padding: 6px 10px; color: var(--pf-manila-ink); background: var(--pf-manila); border-left: 4px solid var(--pf-ink-panel); border-radius: var(--pf-radius-small); font-weight: 700; }
-.field-bout-notice__stamp { padding: 0 6px; border: 1.5px solid currentColor; border-radius: 2px; font: 800 11px/1.5 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
+.field-bout-notice__stamp { padding: 0 6px; border: 1.5px solid currentColor; border-radius: 2px; font: 800 12px/1.5 var(--pf-label); letter-spacing: .03em; text-transform: uppercase; }
 .field-bout--grudge .lstop-stakes { margin: 4px 0 10px; }
 .field-run-lines { margin: 16px 0; padding: 12px 14px; background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-left: 4px solid var(--pf-ink-panel); border-radius: var(--pf-radius-small); }
 .field-run-lines h3 { margin: 0 0 6px; font: 800 13px/1.2 var(--pf-label); letter-spacing: .08em; text-transform: uppercase; }
 .field-run-lines ul { display: grid; gap: 4px; margin: 0; padding-left: 18px; }
 .field-run-lines li { overflow-wrap: anywhere; }
-.field-kit-note { color: var(--pf-muted); }
+.field-kit-note { color: var(--pf-muted); font-size: 12px; }
 @media (max-width: 860px) {
   /* Room under the last offer, so it can scroll clear of the pinned Take reward button. */
   .field-page .field-offers { padding-bottom: 8px; }
@@ -149,3 +149,10 @@
 }
 /* A heading focused after a step clears the sticky top bar. */
 .field-stage h2 { scroll-margin-top: 84px; }
+
+/* Phone landscape: the shell's two bars already take about 100 of 390px, so the Ladder's pinned bout bar stays pinned but
+   as one row of three buttons, 60px instead of 111px (mobile audit ladder-3, modes-11). */
+@media (max-width: 1099px) and (max-height: 500px) and (orientation: landscape) {
+  .field-page .field-bout-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .field-page .field-bout-controls .field-chain-start { grid-column: auto; }
+}

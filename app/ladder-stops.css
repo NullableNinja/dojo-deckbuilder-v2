@@ -110,7 +110,7 @@
 
 /* ---------- twist and Case chips ---------- */
 .lstop-twist { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; max-width: 100%; margin: 8px 0 0; padding: 6px 10px; color: var(--pf-ink); background: var(--pf-surface); border: 1px solid var(--pf-line-strong); border-left: 4px solid var(--pf-ink-panel); border-radius: 0 var(--pf-radius-small) var(--pf-radius-small) 0; font-size: 14px; line-height: 1.4; }
-.lstop-twist__kind { align-self: center; padding: 1px 7px; color: var(--pf-brass-on-ink); background: var(--pf-ink-panel); border-radius: 2px; font: 800 11px/1.4 var(--pf-label); letter-spacing: .12em; text-transform: uppercase; }
+.lstop-twist__kind { align-self: center; padding: 1px 7px; color: var(--pf-brass-on-ink); background: var(--pf-ink-panel); border-radius: 2px; font: 800 12px/1.4 var(--pf-label); letter-spacing: .03em; text-transform: uppercase; }
 .lstop-twist__name { font-weight: 800; }
 .lstop-twist__text { color: var(--pf-ink-soft); }
 .lstop-twist.is-case { border-left-color: var(--pf-danger); }
@@ -147,7 +147,7 @@
 .lstop-path__fork { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 6px 0; }
 .lstop-path__lane { min-width: 0; padding: 8px 8px 4px; background: var(--pf-surface); border: 1.5px solid var(--pf-line-strong); border-top: 4px solid var(--lstop-edge); border-radius: var(--pf-radius-small); }
 .lstop-path__lane-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 26px; font: 800 13px/1.2 var(--pf-label); letter-spacing: .03em; text-transform: uppercase; }
-.lstop-path__lane-name .lstop-stamp { padding: 0 6px; font-size: 11px; }
+.lstop-path__lane-name .lstop-stamp { padding: 0 6px; font-size: 12px; }
 .lstop-path__lane .lstop-path__label { font-size: 13px; }
 .lstop-path__lane.is-chosen { border-color: var(--pf-action); box-shadow: 0 0 0 2px var(--pf-action); }
 .lstop-path__lane.is-passed { background: var(--pf-surface-dim); border-style: dashed; }

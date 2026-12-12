@@ -243,7 +243,8 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .phone-mat .pm-slot.is-answer .pm-card-hint { color: var(--pf-ink-panel); background: var(--pf-brass-on-ink); box-shadow: 1px 2px 0 var(--pf-brass-text); }
 
 /* The card you picked stands up over the fan. */
-.phone-mat .pm-stand { --pm-stand-w: min(60vw, 240px); position: absolute; z-index: 20; bottom: calc(100% - 64px); left: 50%; display: grid; justify-items: center; gap: 6px; width: max-content; max-width: calc(100vw - 2 * var(--pm-gutter)); transform: translate(calc(-50% + var(--dx, 0px)), var(--dy, 0px)) rotate(var(--tilt, 0deg)); transition: transform .2s cubic-bezier(.2, .9, .3, 1.2); animation: pm-stand-up .22s cubic-bezier(.2, .9, .3, 1.2) both; }
+/* Sized by the height too, so on a short phone the standing card leaves the incoming attack in view (mobile audit mat-5). */
+.phone-mat .pm-stand { --pm-stand-w: min(60vw, 240px, 28dvh); position: absolute; z-index: 20; bottom: calc(100% - 64px); left: 50%; display: grid; justify-items: center; gap: 6px; width: max-content; max-width: calc(100vw - 2 * var(--pm-gutter)); transform: translate(calc(-50% + var(--dx, 0px)), var(--dy, 0px)) rotate(var(--tilt, 0deg)); transition: transform .2s cubic-bezier(.2, .9, .3, 1.2); animation: pm-stand-up .22s cubic-bezier(.2, .9, .3, 1.2) both; }
 .phone-mat .pm-stand:active { transition: none; }
 .phone-mat .pm-stand-row { display: flex; align-items: flex-start; gap: 6px; }
 .phone-mat .pm-stand-card { position: relative; flex: none; width: var(--pm-stand-w); padding: 0; background: var(--pf-surface-raised); border: 3px solid var(--pf-surface-raised); border-radius: 10px; box-shadow: 0 0 0 1.5px var(--pf-ink), 6px 8px 0 rgba(0, 0, 0, .3), 0 18px 40px rgba(0, 0, 0, .35); touch-action: none; cursor: grab; }
@@ -390,6 +391,21 @@ html:has(.phone-shell), html:has(.phone-shell) body { overflow: hidden; overscro
 .pm-desk-finish.is-quiet { color: #fffaf0; background: transparent; border-color: color-mix(in srgb, #fffaf0 55%, transparent); box-shadow: none; }
 .pm-desk :is(button):focus-visible { outline: 3px solid var(--pf-action); outline-offset: 2px; }
 @media (max-width: 360px) { .pm-desk-market { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Phone landscape (mobile audit mat-7, mat-13): the Market fills the left of the screen four cards a row, with the title,
+   Focus, tabs and Finish stacked in a column on the right, so a row of cards and their Buy buttons are in view at once;
+   the mat menu is wider and its actions sit four abreast, so Back to the fight and Leave the mat are on screen. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .pm-desk[open] { grid-template-columns: minmax(0, 1fr) minmax(220px, 30%); grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: "body head" "body tabs" "body ." "body foot"; }
+  .pm-desk-head { grid-area: head; padding: 8px max(12px, env(safe-area-inset-right)) 8px 12px; }
+  .pm-desk-head h2 { font-size: 20px; }
+  .pm-desk-tabs { grid-area: tabs; grid-auto-flow: row; padding-right: max(12px, env(safe-area-inset-right)); }
+  .pm-desk-body { grid-area: body; padding: 8px 12px 12px max(12px, env(safe-area-inset-left)); }
+  .pm-desk-foot { grid-area: foot; padding-right: max(12px, env(safe-area-inset-right)); }
+  .pm-desk-market { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 8px; padding-top: 8px; }
+  .pm-menu { max-width: min(760px, calc(100vw - 24px)); }
+  .pm-menu-sheet { gap: 10px; padding-block: 12px calc(12px + env(safe-area-inset-bottom)); }
+  .pm-menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 /* The menu says so: an icon alone was easy to miss, and it is the only way off the mat. */
 .phone-mat .pm-menu-button { display: inline-flex; align-items: center; gap: 4px; width: auto; padding: 0 10px 0 8px; }
 .phone-mat .pm-menu-button span { font: 800 12px/1 var(--pf-label); letter-spacing: .02em; text-transform: uppercase; }
