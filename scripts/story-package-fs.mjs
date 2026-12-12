@@ -26,7 +26,7 @@ export function loadPackageDir(dir) {
     package: readJson(join(dir, "package.json")),
     arcs: jsonFiles(join(dir, "arcs")).map((name) => readJson(join(dir, "arcs", name))),
     chapters,
-    events: { acts, global: readOptional(join(dir, "events", "global.json"), []) },
+    events: { acts, global: readOptional(join(dir, "events", "global.json"), []), sets: Object.fromEntries(jsonFiles(join(dir, "events", "sets")).map((name) => [basename(name, ".json"), readJson(join(dir, "events", "sets", name))])) },
     perks: readOptional(join(dir, "perks.json"), []), deskItems: readOptional(join(dir, "deskItems.json"), []), dice: readOptional(join(dir, "dice.json"), []),
   };
 }
@@ -55,6 +55,17 @@ function artIds(root) {
   return ids;
 }
 
+/**
+ * The pose names the fighter sprite packs know (app/fighter-sprites.ts POSES and V2_POSES): a scene's beat or cast
+ * member may name only these. Read from the source so the list is never copied.
+ */
+export function poseIds(root = ".") {
+  const source = readFileSync(join(root, "app/fighter-sprites.ts"), "utf8");
+  const named = [...(source.match(/export const POSES = \[([\s\S]*?)\] as const/)?.[1] ?? "").matchAll(/id: "([a-z0-9-]+)"/g)].map((match) => match[1]);
+  const v2 = [...(source.match(/const V2_POSES = \[([\s\S]*?)\] as const/)?.[1] ?? "").matchAll(/"([a-z0-9-]+)"/g)].map((match) => match[1]);
+  return new Set([...named, ...v2]);
+}
+
 /** What package references are checked against: fighters, speakers, cards (both printings), canon events, art. */
 export function loadRefs(root = ".") {
   const cards = readJson(join(root, "app/data/cards.json")).cards;
@@ -68,6 +79,11 @@ export function loadRefs(root = ".") {
     canonEvents: new Map((canon.events ?? []).map((event) => [event.id, new Set([...(event.participants ?? []), ...(event.knownBy ?? [])])])),
     art: artIds(root),
     cardPools: new Set(Object.keys(loadCatalog(root).pools)),
+    poses: poseIds(root),
+    // What a World Change may point at outside Story Mode (id -> its requires), and the location backdrops.
+    jobContracts: new Map(readJson(join(root, "content/job-board.json")).contracts.map((entry) => [entry.id, entry.requires ?? null])),
+    ladderEvents: new Map(readJson(join(root, "content/field-test.json")).events.map((entry) => [entry.id, entry.requires ?? null])),
+    locations: new Set(readdirSync(join(root, "app/assets/locations/backdrops")).filter((name) => name.endsWith(".webp")).map((name) => basename(name, ".webp"))),
   };
 }
 

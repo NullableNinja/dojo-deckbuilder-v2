@@ -42,10 +42,18 @@ const BACKDROPS = new Map(Object.entries(backdropModules).map(([path, url]) => [
 const backdropKeys = (card: ArtCard) => card.edition === "second-printing" ? [presentationSlug(card.name)] : [card.catalogId.toLowerCase(), presentationSlug(card.name)];
 const backdropOf = (card: ArtCard) => backdropKeys(card).map((key) => BACKDROPS.get(key)).find(Boolean);
 
-export function locationBackdropUrl(card: ArtCard | null | undefined): string | undefined {
+/**
+ * A Location's backdrop. `variantOf` gives the look a Story Mode World Change put on a place (app/world-state.ts): its
+ * backdrop `<key>--<variant>.webp` is used when drawn, else the place's own.
+ */
+export function locationBackdropUrl(card: ArtCard | null | undefined, variantOf?: (key: string) => string | null): string | undefined {
   if (!card) return undefined;
-  return backdropOf(card) ?? artistUrl(card);
+  const varied = variantOf ? backdropKeys(card).map((key) => { const variant = variantOf(key); return variant ? BACKDROPS.get(`${key}--${variant}`) : undefined; }).find(Boolean) : undefined;
+  return varied ?? backdropOf(card) ?? artistUrl(card);
 }
+
+/** The World Change variant on a Location, if any (its first backdrop key that has one). */
+export const locationVariant = (card: ArtCard | null | undefined, variantOf: (key: string) => string | null) => (card ? backdropKeys(card).map(variantOf).find(Boolean) ?? null : null);
 export const hasLocationBackdrop = (card: ArtCard | null | undefined) => Boolean(card && backdropOf(card));
 
 /** Colour family for a Location's stage lighting. */

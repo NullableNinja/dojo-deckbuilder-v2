@@ -93,7 +93,12 @@ test("validator: scripts resolve every scene, speaker and goto, and keep lines t
   hasError(broken((raw) => { delete chapter(raw, "parry-1").script.scenes["parry-1.mid"]; }), /"parry-1\.mid" is used by the chapter but not written/);
   hasError(broken((raw) => { chapter(raw, "parry-1").script.scenes["parry-1.extra"] = { beats: [] }; }), /this scene is never played/);
   hasError(broken((raw) => { chapter(raw, "parry-1").script.scenes["parry-1.open"].beats[2].speaker = "NOBODY"; }), /is not a fighter, a speaker/);
-  hasError(broken((raw) => { chapter(raw, "parry-1").script.scenes["parry-1.open"].beats[0].text = "y".repeat(150); }), /150 characters; the limit is 140/);
+  // A long speech line is not an error: it plays as continuation beats (SM2-243), and the validator says so.
+  const longRaw = structuredClone(demoRaw());
+  chapter(longRaw, "parry-1").script.scenes["parry-1.open"].beats[0].text = "y".repeat(150);
+  const long = checkPackage(longRaw, REFS);
+  assert.ok(!long.errors.some((line) => /150 characters/.test(line)));
+  assert.ok(long.warnings.some((line) => /150 characters; it plays as 2 beats/.test(line)));
   hasError(broken((raw) => { chapter(raw, "parry-1").script.scenes["parry-1.open"].beats.at(-1).options[0].goto = "parry-1.nowhere"; }), /"parry-1\.nowhere" is not a scene/);
 });
 

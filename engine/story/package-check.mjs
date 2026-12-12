@@ -9,6 +9,9 @@ import { PERK_RARITIES } from "./growth.mjs";
 import { REWARD_KINDS } from "./saga.mjs";
 import { BOUT_KINDS } from "./bouts.mjs";
 import { QUIET_LANDINGS, packageEvents } from "./package.mjs";
+import { splitLine } from "./lines.mjs";
+import { OUTSIDE_KINDS, WORLD_EFFECT_KINDS } from "./world.mjs";
+import { setProblems } from "./event-sets.mjs";
 
 export const LIMITS = Object.freeze({ passingShare: 0.15, shortcuts: 1, topologies: 4, line: 140, arcChapters: [4, 6], boardTiles: [24, 40], chapterEvents: 12, replayOnly: 6, deliveryShare: 0.4, nonNumericShare: 0.5, gambleHp: -6, gambleReceipts: -5, junctionLook: 12, perks: 40 });
 export const BEAT_KINDS = Object.freeze(["caption", "line", "action", "choice", "cut", "illustration"]);
@@ -29,6 +32,47 @@ export function closest(word, options) {
 }
 
 const suggest = (word, options, noun) => `"${word}" is not ${noun}. Did you mean "${closest(word, options)}"? ${noun[0].toUpperCase()}${noun.slice(1).replace(/^an? /, "")}s: ${[...options].join(", ")}.`;
+
+/** A pose must be one the fighter sprite packs know (an error: the screen would fall back without saying so). */
+function checkPose(report, file, path, pose, context) {
+  const poses = context.refs.poses;
+  if (pose === undefined || !poses?.size || poses.has(pose)) return;
+  report.error(file, path, `"${pose}" is not a sprite pose. Did you mean "${closest(pose, poses)}"? (The poses are listed in app/fighter-sprites.ts.)`);
+}
+
+/** Where each outside-Story kind's content lives, and the list on the effect that names it (framework §1.3). */
+const OUTSIDE_CONTENT = { "jobBoard.add": ["jobContracts", "contracts", "content/job-board.json"], "ladder.eventAdd": ["ladderEvents", "events", "content/field-test.json"] };
+
+/**
+ * A chapter's World Changes: unique ids, `when` a win or a canon event reveal, known effect kinds, world. flags, and
+ * outside content that exists and is gated (`requires.worldFlag`) on a flag this same change sets.
+ */
+function checkWorldChanges(report, context, file, changes) {
+  for (const [index, change] of changes.entries()) {
+    const at = `worldChanges[${index}]`;
+    if (!change.id) report.error(file, `${at}.id`, "a World Change needs an id.");
+    else if (context.worldIds.has(change.id)) report.error(file, `${at}.id`, `the World Change id "${change.id}" is used twice.`);
+    else context.worldIds.add(change.id);
+    const when = change.when ?? "win";
+    if (when !== "win" && !(when?.revealed && context.refs.canonEvents.has(when.revealed))) report.error(file, `${at}.when`, "`when` is \"win\" or { \"revealed\": \"<canon event in docs/story/events.json>\" }.");
+    if (!change.bulletin?.headline) report.error(file, `${at}.bulletin.headline`, "every World Change prints a Bulletin: give it a headline.");
+    const sets = new Set((change.effects ?? []).map((effect) => effect.flag).filter(Boolean));
+    for (const [step, effect] of (change.effects ?? []).entries()) {
+      const path = `${at}.effects[${step}]`;
+      if (!WORLD_EFFECT_KINDS.includes(effect.kind)) { report.error(file, `${path}.kind`, suggest(effect.kind, WORLD_EFFECT_KINDS, "a World Change effect")); continue; }
+      if (effect.flag && !String(effect.flag).startsWith("world.")) report.error(file, `${path}.flag`, `"${effect.flag}": a World Change sets world. flags only.`);
+      if (OUTSIDE_KINDS.includes(effect.kind) && effect.kind !== "home.pin" && effect.kind !== "location.variant" && !effect.flag) report.error(file, `${path}.flag`, `${effect.kind} names the world. flag its content is gated on.`);
+      if (effect.kind === "location.variant" && context.refs.locations && !context.refs.locations.has(effect.location)) report.error(file, `${path}.location`, `"${effect.location}" is not a location backdrop (app/assets/locations/backdrops).`);
+      const outside = OUTSIDE_CONTENT[effect.kind];
+      if (!outside || !context.refs[outside[0]]) continue;
+      for (const id of effect[outside[1]] ?? []) {
+        const requires = context.refs[outside[0]].get(id);
+        if (requires === undefined) report.error(file, `${path}.${outside[1]}`, `"${id}" is not in ${outside[2]}.`);
+        else if (![].concat(requires?.worldFlag ?? []).some((flag) => sets.has(flag))) report.error(file, `${path}.${outside[1]}`, `"${id}" in ${outside[2]} must be gated on a flag this World Change sets: add "requires": { "worldFlag": "${[...sets][0] ?? "world.<name>"}" }.`);
+      }
+    }
+  }
+}
 
 /** A problem collector: `error(file, path, message)` and `warn(...)`, each printed as one sentence. */
 function collector(packageId) {
@@ -287,13 +331,15 @@ function checkScript(report, context, file, script, chapter) {
   for (const [id, scene] of Object.entries(scenes)) {
     for (const variant of scene.variants ?? []) { reached.add(variant.scene); if (!scenes[variant.scene]) report.error(file, `scenes.${id}.variants`, `"${variant.scene}" is not a scene in this script.`); checkCondition(report, file, `scenes.${id}.variants.when`, variant.when); }
     if (scene.backdrop && !context.refs.art.has(scene.backdrop)) report.warn(file, `scenes.${id}.backdrop`, `no art for "${scene.backdrop}" yet; the paper placeholder will show (asset request).`);
+    for (const [index, member] of (scene.cast ?? []).entries()) checkPose(report, file, `scenes.${id}.cast[${index}].pose`, member.pose, context);
     for (const [index, beat] of (scene.beats ?? []).entries()) {
       const at = `scenes.${id}.beats[${index}]`;
       if (!BEAT_KINDS.includes(beat.kind)) report.error(file, `${at}.kind`, suggest(beat.kind, BEAT_KINDS, "a beat kind"));
-      if (beat.text && beat.text.length > LIMITS.line) report.error(file, `${at}.text`, `the line is ${beat.text.length} characters; the limit is ${LIMITS.line}. Split it at a sentence break.`);
+      if (beat.text && beat.text.length > LIMITS.line) report.warn(file, `${at}.text`, `the line is ${beat.text.length} characters; it plays as ${splitLine(beat.text, LIMITS.line).length} beats of at most ${LIMITS.line} (split it yourself at a sentence break to choose where).`);
       if (beat.delivery && !BEAT_DELIVERIES.includes(beat.delivery)) report.error(file, `${at}.delivery`, suggest(beat.delivery, BEAT_DELIVERIES, "a caption delivery"));
       if (beat.speaker && !context.speakerIds.has(beat.speaker)) report.error(file, `${at}.speaker`, `"${beat.speaker}" is not a fighter, a speaker in content/story/speakers.json or a package alias. Did you mean "${closest(beat.speaker, context.speakerIds)}"?`);
       checkCondition(report, file, `${at}.when`, beat.when);
+      checkPose(report, file, `${at}.pose`, beat.pose, context);
       if (beat.reveals && !context.refs.canonEvents.has(beat.reveals)) report.error(file, `${at}.reveals`, `"${beat.reveals}" is not a canon event in docs/story/events.json.`);
       if (beat.kind === "choice") {
         const options = beat.options ?? [];
@@ -330,6 +376,7 @@ function checkChapter(report, context, entry) {
   const page = chapter.consolation?.tornPage;
   if (page && (!page.id || !page.text)) report.error(file, "consolation.tornPage", "a Torn Page needs an id and its text.");
   if (page?.text && page.text.length > LIMITS.line) report.error(file, "consolation.tornPage.text", `the page is ${page.text.length} characters; the limit is ${LIMITS.line}.`);
+  checkWorldChanges(report, context, file, chapter.worldChanges ?? []);
   for (const [index, id] of (chapter.retells ?? []).entries()) {
     const knownBy = context.refs.canonEvents.get(id);
     if (!knownBy) report.error(file, `retells[${index}]`, `"${id}" is not a canon event in docs/story/events.json.`);
@@ -404,13 +451,21 @@ export function checkPackage(raw, refs) {
     deskItems: new Set((raw.deskItems ?? []).map((item) => item.id)), dice: new Set((raw.dice ?? []).map((die) => die.id)), curses: new Set(Object.keys(meta.curses ?? {})),
     // A script may name a speaker by Catalog ID, by speakers.json id, or by one of the package's aliases (e.g. "LEAD").
     speakerIds: new Set([...refs.fighters, ...refs.speakers, ...Object.keys(meta.aliases ?? {})]),
-    handoffScenes: handoffScenes(arcs),
+    handoffScenes: handoffScenes(arcs), worldIds: new Set(),
   };
   for (const id of meta.saga?.arcs ?? []) if (!arcs.has(id)) report.error("package.json", "saga.arcs", `"${id}" has no arcs/${id}.json.`);
   for (const [alias, id] of Object.entries(meta.aliases ?? {})) if (!refs.fighters.has(id) && !refs.speakers.has(id)) report.error("package.json", `aliases.${alias}`, `"${id}" is not a fighter or a speaker.`);
   for (const arc of arcs.values()) checkArc(report, context, arc);
   for (const entry of chapters.values()) { checkChapter(report, context, entry); if (!arcOfChapter.has(entry.chapter.id)) report.warn(`chapters/${entry.chapter.id}/chapter.json`, "", "no arc lists this chapter."); }
-  const fileOf = (pool) => (pool.startsWith("chapter:") ? `chapters/${pool.slice(8)}/events.json` : pool === "global" ? "events/global.json" : `events/act-${pool.slice(4)}.json`);
+  const fileOf = (pool) => (pool.startsWith("chapter:") ? `chapters/${pool.slice(8)}/events.json` : pool === "global" ? "events/global.json" : pool.startsWith("set:") ? `events/sets/${pool.slice(4)}.json` : `events/act-${pool.slice(4)}.json`);
+  // Event sets (seasonal or switched in data): their own fields, their perks, and each set's mix of voices.
+  for (const [file, set] of Object.entries(raw.events?.sets ?? {})) {
+    const where = `events/sets/${file}.json`;
+    for (const [path, message] of setProblems(set)) report.error(where, path, message);
+    if (set.id && set.id !== file) report.error(where, "id", `the set's id "${set.id}" must match its file name "${file}".`);
+    for (const [index, perk] of (set.perks ?? []).entries()) { if (!perk.id || !perk.name) report.error(where, `perks[${index}]`, "a perk needs an id and a name."); checkEffects(report, context, where, `perks[${index}].effects`, perk.effects); }
+    checkPool(report, where, set.events ?? []);
+  }
   for (const { pool, event } of events) checkEvent(report, context, fileOf(pool), event.id, event);
   for (const cycle of chainCycles(events)) report.error("events", cycle[0], `the event chain loops: ${cycle.join(" -> ")}.`);
   for (const [pool, list] of Object.entries({ global: raw.events?.global ?? [], ...Object.fromEntries(Object.entries(raw.events?.acts ?? {}).map(([act, entries]) => [`act:${act}`, entries])) })) checkPool(report, fileOf(pool), list);

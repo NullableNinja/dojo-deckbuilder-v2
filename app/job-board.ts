@@ -4,14 +4,20 @@
 // position; its fee is paid once per contract per day (content/packs.json earnRules.jobBoard).
 import config from "../content/job-board.json" with { type: "json" };
 import { Rng } from "../engine/rng.mjs";
+import { worldAllows } from "../engine/world-flags.mjs";
 import { completedOnDay, completeContract, readJobProgress, writeJobProgress } from "./job-progress.ts";
 
 export type Tier = keyof typeof config.tiers;
 export type Twist = { opponentHp?: number; yourHp?: number; yourFocus?: number; opponentEquipment?: string[]; yourEquipment?: string[] };
-export type Contract = { id: string; title: string; tier: Tier; client: string; opponent: string; brief: string; twist?: Twist };
+/** `requires: { worldFlag }`: a contract a Story Mode World Change posts (framework §1.3), off the shared rotation. */
+export type Contract = { id: string; title: string; tier: Tier; client: string; opponent: string; brief: string; twist?: Twist; requires?: { worldFlag?: string | string[] } };
 export const BOARD = config;
-const CONTRACTS = config.contracts as Contract[];
-const BY_ID = new Map(CONTRACTS.map((contract) => [contract.id, contract]));
+const ALL_CONTRACTS = config.contracts as Contract[];
+// The shared rotation never includes a World Change's contract, so every player's daily board stays the same; a
+// contract the story has opened is posted every day on top of it, for this player only.
+const CONTRACTS = ALL_CONTRACTS.filter((contract) => !contract.requires);
+const WORLD_CONTRACTS = ALL_CONTRACTS.filter((contract) => contract.requires);
+const BY_ID = new Map(ALL_CONTRACTS.map((contract) => [contract.id, contract]));
 // Day 0 of the rotation. Changing it reshuffles every board, so it stays fixed.
 const EPOCH = Date.UTC(2026, 0, 1);
 const DAY_MS = 86_400_000;
@@ -52,8 +58,11 @@ function cycle(n: number): Contract[] {
   return order;
 }
 
-/** The contracts posted on `day`, routine first. Days before the epoch show the first day's board. */
-export function boardFor(day = boardDay()): Contract[] {
+/**
+ * The contracts posted on `day`, routine first. Days before the epoch show the first day's board. `worldFlags` are the
+ * World Changes the story has set (app/world-state.ts): a contract gated on them is posted too, every day they hold.
+ */
+export function boardFor(day = boardDay(), worldFlags: Set<string> = new Set()): Contract[] {
   const index = Math.max(0, dayIndex(day));
   let start = 0;
   for (let past = 0; past < index; past += 1) start += postedOn(past);
@@ -63,6 +72,7 @@ export function boardFor(day = boardDay()): Contract[] {
     const contract = cycle(Math.floor(slot / CONTRACTS.length))[slot % CONTRACTS.length];
     if (!posted.includes(contract)) posted.push(contract);
   }
+  posted.push(...WORLD_CONTRACTS.filter((contract) => worldAllows(contract.requires, worldFlags)));
   const rank = Object.keys(config.tiers);
   return posted.sort((a, b) => rank.indexOf(a.tier) - rank.indexOf(b.tier));
 }

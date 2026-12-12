@@ -22,6 +22,7 @@ import { catalogCardName, fighterPortrait, fighterShortName, ownedFighters } fro
 import { reportSeed } from "../engine/away.mjs";
 import { TimesheetGauge } from "./timesheet-meter";
 import { offlineShareWords, paidTimeOffWords } from "./timesheet-words";
+import { sourceShareWords } from "./clearance-words";
 import { saveStorage } from "./save-store.ts";
 import "./auto-finished.css";
 import "./away-lane.css";
@@ -172,7 +173,7 @@ function WhileYouWereOut({ slip, open, onClose, onCollect, onDrill }: { slip: Aw
       <div><dt>Lost</dt><dd>{summary.losses}</dd></div>
       <div><dt>Merit filed</dt><dd>{summary.merit}</dd></div>
     </dl>
-    <p className="away-note">{offlineShareWords({ share: OFFLINE_SHARE, short: slip.short })}</p>
+    <p className="away-note">{offlineShareWords({ share: OFFLINE_SHARE, short: slip.short })} {sourceShareWords("offline")}</p>
     {status && <TimesheetGauge status={status} />}
     {pto && <p className="away-note away-note--pto">{paidTimeOffWords(pto)}</p>}
     {summary.moments.length > 0 && <section className="away-moments" aria-labelledby={`${titleId}-best`}>

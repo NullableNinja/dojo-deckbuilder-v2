@@ -14,11 +14,14 @@ export type Beat =
 
 export type RevealInput = {
   payroll: Payroll;
-  /** Career Merit after payroll and the Clearance Level progress before and after it. */
+  /** Career Merit counted toward the level after payroll, and the Clearance Level progress before and after it. */
   meritAfter: number;
   before: { level: number; into: number; span: number };
   after: { level: number; into: number; span: number };
 };
+
+/** The Merit of a payroll that moved the level: what counted toward it, plus Merit from converted tickets. */
+export const levelMeritOf = (payroll: Pick<Payroll, "merit" | "counted" | "meritFromTickets">) => (payroll.counted ?? payroll.merit) + payroll.meritFromTickets;
 
 const pct = (into: number, span: number) => (span ? Math.max(0, Math.min(100, Math.round((into / span) * 100))) : 100);
 const BEAT_MS = { line: 760, exchange: 900, collection: 900, meter: 1100, levelUp: 1000, stamp: 600 };
@@ -28,7 +31,7 @@ export function revealBeats({ payroll, meritAfter, before, after }: RevealInput)
   const beats: Beat[] = payroll.lines.map((line, index) => ({ kind: "line", index, merit: line.merit ?? 0, tickets: line.tickets ?? 0, stubs: line.stubs ?? 0, ms: BEAT_MS.line }));
   if (payroll.stubsExchanged > 0) beats.push({ kind: "exchange", ms: BEAT_MS.exchange });
   if (payroll.ticketsConverted > 0) beats.push({ kind: "collection", ms: BEAT_MS.collection });
-  const meritBefore = meritAfter - payroll.merit - payroll.meritFromTickets;
+  const meritBefore = meritAfter - levelMeritOf(payroll);
   const levelled = after.level > before.level;
   if (levelled) {
     beats.push({ kind: "meter", frame: { pct: 100, level: before.level }, merit: meritBefore + (before.span - before.into), ms: BEAT_MS.meter });
@@ -46,7 +49,7 @@ export function revealState(input: RevealInput, beats: Beat[], done: number) {
   const totals = { merit: 0, tickets: 0, stubs: 0 };
   for (const beat of played) if (beat.kind === "line") { totals.merit += beat.merit; totals.tickets += beat.tickets; totals.stubs += beat.stubs; }
   const lastMeter = [...played].reverse().find((beat): beat is Extract<Beat, { kind: "meter" }> => beat.kind === "meter");
-  const meritBefore = input.meritAfter - input.payroll.merit - input.payroll.meritFromTickets;
+  const meritBefore = input.meritAfter - levelMeritOf(input.payroll);
   return {
     totals,
     linesShown: played.filter((beat) => beat.kind === "line").length,

@@ -8,7 +8,7 @@ import { boutSetup } from "./bouts.mjs";
 import { sceneChoices } from "./scenes.mjs";
 import { stream } from "./streams.mjs";
 import { receiptCost } from "./effects.mjs";
-import { voiceMix } from "./events.mjs";
+import { QUIET_EVENT, voiceMix } from "./events.mjs";
 
 /** Simulator bands a demo chapter should land in (framework §2.7; events raised to 8-12 by the M1 review). */
 export const SIM_BANDS = Object.freeze({ rolls: [14, 20], laps: [2, 3], bouts: [3, 4], levelUps: [5, 7], events: [8, 12] });
@@ -94,14 +94,24 @@ export function simulateChapter(env, options) {
   const actions = [];
   const offers = [];
   let softLock = false;
+  // Laps that dealt events but nothing uncommon or better and no chain's payoff (SM2-070): counted as each lap closes, and the last lap at the end.
+  const lapRarity = { events: 0, rare: false };
+  let plainLaps = 0;
+  const closeLap = () => { if (lapRarity.events && !lapRarity.rare) plainLaps += 1; lapRarity.events = 0; lapRarity.rare = false; };
   while (state.status === "active") {
     if (actions.length >= MAX_ACTIONS || !legalActions(env, state).length) { softLock = true; break; }
     const pending = state.queue[0];
     const action = pending?.kind === "bout" ? simBout(env, state) : autoAction(env, state);
     if (pending?.source === "levelUp" && action.type === "choose") offers.push(offerSeen(pending));
     actions.push(action);
-    state = step(env, state, action).state;
+    const result = step(env, state, action);
+    state = result.state;
+    for (const entry of result.log) {
+      if (entry.kind === "lap") closeLap();
+      if (entry.kind === "event" && entry.event !== QUIET_EVENT.id) { lapRarity.events += 1; if (entry.rarity !== "common" || entry.chained) lapRarity.rare = true; }
+    }
   }
+  closeLap();
   const repeats = state.eventsSeen.length - new Set(state.eventsSeen).size;
   // Docket bouts: the chapter's fights, its elite and the boss (a Carbon or an event's bout does not use the docket).
   const docket = new Set(state.bouts.filter((bout) => bout.kind !== "carbon" && !(bout.kind === "elite" && !bout.tile)).map((bout) => `${bout.kind}:${bout.tile}`)).size;
@@ -112,7 +122,7 @@ export function simulateChapter(env, options) {
   const perkRepeats = state.perksOffered.length - new Set(state.perksOffered).size;
   const thinOffers = offers.filter((offer) => offer.boutRelevant < 2).length;
   const wasted = state.status === "lost" && !state.consolation;
-  return { start, state, actions, stats: { rolls: state.rolls, laps: state.lapsDone, bouts: docket, levelUps: state.levelUps, xp: state.xp, events: state.eventsSeen.length, repeats, softLock, badOpponents, reachedGate, won: state.status === "won", voices, perkRepeats, objectiveDone: state.objective.done, offers: offers.length, thinOffers, unlockedOffered: offers.filter((offer) => offer.perks.length > offer.regular).length, wasted } };
+  return { start, state, actions, stats: { rolls: state.rolls, laps: state.lapsDone, bouts: docket, levelUps: state.levelUps, xp: state.xp, events: state.eventsSeen.length, repeats, softLock, badOpponents, reachedGate, won: state.status === "won", voices, perkRepeats, objectiveDone: state.objective.done, offers: offers.length, thinOffers, unlockedOffered: offers.filter((offer) => offer.perks.length > offer.regular).length, wasted, plainLaps, lapsPlayed: state.lapsDone + 1 } };
 }
 
 /**
@@ -133,6 +143,7 @@ export function simulateMany(env, options, count = 200) {
     voices: voiceMix(runs.flatMap((run) => run.voices).map((delivery) => ({ delivery }))),
     perkRepeats: sum("perkRepeats"), offers: sum("offers"), thinOffers: sum("thinOffers"), unlockedOffered: sum("unlockedOffered"),
     lost: runs.filter((run) => !run.won).length, wasted: sum("wasted"), objectiveRate: sum("objectiveDone") / count,
+    plainLaps: sum("plainLaps"), lapsPlayed: sum("lapsPlayed"),
   };
 }
 
@@ -147,6 +158,7 @@ export function bandFailures(summary, bands = SIM_BANDS, floors = SIM_FLOORS) {
   if (summary.perkRepeats) failures.push(`${summary.perkRepeats} perk(s) offered twice in a chapter`);
   if (summary.thinOffers) failures.push(`${summary.thinOffers} level-up offer(s) with fewer than two perks that help in the fight`);
   if (summary.wasted) failures.push(`${summary.wasted} lost run(s) paid no consolation`);
+  if (summary.plainLaps) failures.push(`${summary.plainLaps} of ${summary.lapsPlayed} laps dealt no uncommon or better event`);
   if (summary.softLocks) failures.push(`${summary.softLocks} soft-lock(s)`);
   if (summary.badOpponents) failures.push(`${summary.badOpponents} bout(s) with no opponent, or the protagonist against themselves`);
   return failures;

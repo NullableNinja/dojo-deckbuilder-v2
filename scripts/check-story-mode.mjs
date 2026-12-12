@@ -38,9 +38,16 @@ for (const id of packageIds(".")) {
     const failures = bandFailures(summary);
     const median = (key) => summary[key].median;
     const percent = (value) => `${Math.round(value * 100)}%`;
-    console.log(`sim ${id}/${chapterId}: ${summary.runs} seeds, ${summary.reachedGate} reached the gate (${percent(summary.reachRate)}); median rolls ${median("rolls")}, laps ${median("laps")}, bouts ${median("bouts")}, level-ups ${median("levelUps")}, events ${median("events")} (${summary.events.min}-${summary.events.max}); top voice ${summary.voices.top} ${percent(summary.voices.topShare)}; ${summary.offers} perk offers, ${summary.perkRepeats} repeats, ${summary.unlockedOffered} with a stronger version; ${summary.lost} lost, ${summary.lost - summary.wasted} paid a consolation; win rate ${percent(summary.winRate)}; goal done ${percent(summary.objectiveRate)}.`);
+    console.log(`sim ${id}/${chapterId}: ${summary.runs} seeds, ${summary.reachedGate} reached the gate (${percent(summary.reachRate)}); median rolls ${median("rolls")}, laps ${median("laps")}, bouts ${median("bouts")}, level-ups ${median("levelUps")}, events ${median("events")} (${summary.events.min}-${summary.events.max}); top voice ${summary.voices.top} ${percent(summary.voices.topShare)}; ${summary.offers} perk offers, ${summary.perkRepeats} repeats, ${summary.unlockedOffered} with a stronger version; ${summary.lost} lost, ${summary.lost - summary.wasted} paid a consolation; win rate ${percent(summary.winRate)}; goal done ${percent(summary.objectiveRate)}; laps with nothing uncommon ${summary.plainLaps} of ${summary.lapsPlayed}.`);
     for (const failure of failures) console.log(`error sim ${id}/${chapterId}: ${failure}.`);
     failed ||= failures.length > 0;
+    // With every event set on (a season's pack layered in), the chapter must stay in band too.
+    const sets = [...(env.pkg.eventSets?.keys() ?? [])];
+    if (sets.length) {
+      const seasonal = bandFailures(simulateMany(env, { arcId: arc.id, chapterId, carry: { eventSets: sets } }, simRuns));
+      for (const failure of seasonal) console.log(`error sim ${id}/${chapterId} with event sets ${sets.join(", ")}: ${failure}.`);
+      failed ||= seasonal.length > 0;
+    }
   }
 }
 process.exitCode = failed ? 1 : 0;

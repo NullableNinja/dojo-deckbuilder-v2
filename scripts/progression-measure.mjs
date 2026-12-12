@@ -6,8 +6,12 @@
 // anyone can change one and rerun:
 //
 //   node scripts/progression-measure.mjs          # Merit per hour per mode, and the hours to reach each level
-//   node scripts/progression-measure.mjs --fit    # the Merit totals that put each level on the owner's targets
-//   node scripts/progression-measure.mjs --away   # the hours to each level with Paid Time Off and sparring reports
+//   node scripts/progression-measure.mjs --fit    # the level totals that put each level on the owner's targets
+//   node scripts/progression-measure.mjs --away   # hours to each level: no time away, Paid Time Off, sparring, both,
+//                                                 # and a player who never leaves the app and hands every bout to Auto
+//
+// "Merit" below is what counts toward the Clearance Level (the career's `merit`); Merit paid but not counted (the
+// career's `meritOnly`, packs.json earnRules.clearance) is still the player's and fills Petty Cash.
 //
 // Pure and deterministic (a seeded RNG), so tests/progression.test.mjs runs the same simulation.
 import { Rng } from "../engine/rng.mjs";
@@ -45,7 +49,10 @@ export const SESSION = {
   mix: { "quick-duel": 0.35, story: 0.35, ladder: 0.3 },
 };
 
-/** The owner's targets (Dec 11): hours of typical play to reach each anchor level. */
+/**
+ * The owner's targets (Dec 11): hours of typical play to reach each anchor level. Since Dec 12 ("Stretch the curve we
+ * want online playing to be prioritized for level increases") they hold for the typical player WITH time away on.
+ */
 export const TARGET_HOURS = { 2: 1 / 3, 5: 2.5, 10: 9, 20: 40, 30: 100 };
 
 /** Hours to reach `level` on the owner's curve: straight lines between the anchors in log(hours) against log(level - 1). */
@@ -76,15 +83,15 @@ const dayName = (day) => new Date(Date.UTC(2027, 0, 1 + day)).toISOString().slic
  * `away` (off by default, as the curve was fitted): the rest of each day away from the app, banking Paid Time Off
  * (`pto`) and filing a sheet of sparring reports at the sparring difficulty (`offline`), both through the real economy.
  */
-export function simulate(economy, { hours = 120, seed = 7, session = SESSION, only = null, auto = null, away = null } = {}) {
+export function simulate(economy, { hours = 120, seed = 7, session = { ...SESSION }, only = null, auto = null, away = null } = {}) {
   const rng = new Rng(seed);
   const opensAt = modeLevels(economy.packs);
   const open = (state, mode) => economy.unlockEverything || economy.levelFor(state.merit) >= opensAt(mode);
   let state = economy.newCareer({ profileId: "sim", createdAt: "2027-01-01T00:00:00Z", rngSeed: seed });
   let minutes = 0;
   let serial = 0;
-  const trace = [{ minutes: 0, merit: 0, level: 1 }];
-  const note = () => trace.push({ minutes, merit: state.merit, level: economy.levelFor(state.merit) });
+  const trace = [{ minutes: 0, merit: 0, paid: 0, level: 1 }];
+  const note = () => trace.push({ minutes, merit: state.merit, paid: economy.lifetimeMerit(state), level: economy.levelFor(state.merit) });
   const turns = session.turnsPerMatch;
   const autoTurns = auto === "all" ? turns : auto === "none" ? 0 : Math.round(turns * session.autoTurnShare);
   const control = autoTurns ? { turns, autoTurns } : undefined;
@@ -108,7 +115,7 @@ export function simulate(economy, { hours = 120, seed = 7, session = SESSION, on
     if (ladderBouts % session.ladderBoutsPerRun === 0) {
       runs += 1;
       const passed = rng.next() < session.ladderPassRate;
-      state = economy.applyFieldTestRun(state, { runId: `run-${runs}`, floorsCleared: passed ? 7 : session.ladderFloorsCleared, passed, firstPassWithFighter: passed && runs < 8, foughtShare: 1 - autoTurns / turns, day, at: null }).state;
+      state = economy.applyFieldTestRun(state, { runId: `run-${runs}`, floorsCleared: passed ? 7 : session.ladderFloorsCleared, passed, firstPassWithFighter: passed && runs < 8, foughtShare: auto === "handoff" ? 1 / turns : 1 - autoTurns / turns, day, at: null }).state;
       note();
     }
   };
@@ -168,39 +175,46 @@ export function meritAt(trace, hours) {
   return merit;
 }
 
-/** Merit per hour of one mode alone (first day's bonus included, averaged over `hours`). */
-export function modeRate(economy, mode, { hours = 10, auto = null, seed = 11 } = {}) {
-  const { trace } = simulate(economy, { hours, seed, only: mode, auto });
-  return Math.round(trace.at(-1).merit / (trace.at(-1).minutes / 60));
+/** Merit per hour of one mode alone (first day's bonus included, averaged over `hours`): counted toward the level, and paid. */
+export function modeRates(economy, mode, { hours = 10, auto = null, seed = 11, session = SESSION } = {}) {
+  const { trace } = simulate(economy, { hours, seed, only: mode, auto, session: { ...session } });
+  const perHour = (value) => Math.round(value / (trace.at(-1).minutes / 60));
+  return { counted: perHour(trace.at(-1).merit), paid: perHour(trace.at(-1).paid) };
 }
+/** Merit per hour of one mode alone that counts toward the level. */
+export const modeRate = (economy, mode, options) => modeRates(economy, mode, options).counted;
 
 /** Typical players differ in luck: the simulation runs once per seed, and figures are averaged across them. */
 export const SEEDS = [3, 7, 11, 19, 23, 31, 41, 53];
 
 /** Average Merit after each of `hours` of typical play, across SEEDS. */
-export function typicalMerit(economy, hours, { seeds = SEEDS, horizon = Math.max(...hours) + 1 } = {}) {
-  const traces = seeds.map((seed) => simulate(economy, { hours: horizon, seed }).trace);
+export function typicalMerit(economy, hours, { seeds = SEEDS, horizon = Math.max(...hours) + 1, away = null } = {}) {
+  const traces = seeds.map((seed) => simulate(economy, { hours: horizon, seed, away }).trace);
   return hours.map((point) => Math.round(traces.reduce((sum, trace) => sum + meritAt(trace, point), 0) / traces.length));
 }
 
 /** Median hours of typical play to reach each level, across SEEDS. */
-export function typicalHoursToLevels(economy, { seeds = SEEDS, horizon = 120, away = null } = {}) {
-  const runs = seeds.map((seed) => hoursToLevels(economy, simulate(economy, { hours: horizon, seed, away }).trace));
+export function typicalHoursToLevels(economy, { seeds = SEEDS, horizon = 120, away = null, auto = null } = {}) {
+  const runs = seeds.map((seed) => hoursToLevels(economy, simulate(economy, { hours: horizon, seed, away, auto }).trace));
   return economy.levels.map((entry, index) => {
     const hours = runs.map((run) => run[index].hours).filter((value) => value !== null).sort((a, b) => a - b);
     return { level: entry.level, hours: hours.length === seeds.length ? hours[Math.floor(hours.length / 2)] : null };
   });
 }
 
+/** Time away as the curve is fitted (Dec 12): the rest of each day away, banking Paid Time Off and filing sparring reports. */
+export const FIT_AWAY = { pto: true, offline: true };
+
 /**
- * The Merit totals that put each level at the owner's target hours for the typical player, rounded down to a tidy
- * number so no level takes longer than its target. Mode unlocks depend on the curve, so it is refit a few times.
+ * The Merit totals that put each level at the owner's target hours for the typical player (with time away, FIT_AWAY),
+ * rounded down to a tidy number so no level takes longer than its target. Mode unlocks depend on the curve, so it is
+ * refit a few times.
  */
-export function fitCurve(packs, cards, stamps) {
+export function fitCurve(packs, cards, stamps, { away = FIT_AWAY } = {}) {
   let candidate = packs;
   for (let round = 0; round < 4; round += 1) {
     const economy = createEconomy(candidate, cards, stamps);
-    const merits = typicalMerit(economy, candidate.levelTrack.levels.map((entry) => targetHours(entry.level)));
+    const merits = typicalMerit(economy, candidate.levelTrack.levels.map((entry) => targetHours(entry.level)), { away });
     const levels = candidate.levelTrack.levels.map((entry, index) => {
       const step = merits[index] < 1000 ? 25 : merits[index] < 10000 ? 50 : 100;
       return { ...entry, meritTotal: entry.level === 1 ? 0 : Math.floor(merits[index] / step) * step };
@@ -242,23 +256,34 @@ async function main() {
   if (process.argv.includes("--fit")) { console.log(JSON.stringify(fitCurve(packs, catalog, stamps))); return; }
   const economy = createEconomy(packs, catalog, stamps);
   const rows = [
-    ["Quick Duel, played yourself", modeRate(economy, "quick-duel", { auto: "none" })],
-    ["Quick Duel, a quarter of turns on Auto", modeRate(economy, "quick-duel")],
-    ["Quick Duel, every turn on Auto, watched at 2x", modeRate(economy, "quick-duel", { auto: "all" })],
-    ["Quick Duel, handed to Auto at once (finishes in the background)", modeRate(economy, "quick-duel", { auto: "handoff" })],
-    ["Story Mode bouts", modeRate(economy, "story")],
-    ["Corporate Ladder (bouts and run commendations)", modeRate(economy, "ladder")],
+    ["Quick Duel, played yourself", modeRates(economy, "quick-duel", { auto: "none" })],
+    ["Quick Duel, a quarter of turns on Auto", modeRates(economy, "quick-duel")],
+    ["Quick Duel, every turn on Auto, watched at 2x", modeRates(economy, "quick-duel", { auto: "all" })],
+    ["Quick Duel, every turn on Auto, watched at 4x", modeRates(economy, "quick-duel", { auto: "all", session: { ...SESSION, autoSpeed: 4 } })],
+    ["Quick Duel, handed to Auto at once (finishes in the background)", modeRates(economy, "quick-duel", { auto: "handoff" })],
+    ["Story Mode bouts", modeRates(economy, "story")],
+    ["Corporate Ladder (bouts and run commendations)", modeRates(economy, "ladder")],
   ];
-  console.log("Merit per hour, one mode only (first win of each day included):");
-  for (const [label, rate] of rows) console.log(`  ${label}: ${rate}`);
+  console.log("Merit per hour, one mode only (first win of each day included): toward the level / paid:");
+  for (const [label, rate] of rows) console.log(`  ${label}: ${rate.counted} / ${rate.paid}`);
   const marks = [1, 5, 10, 40, 100];
-  const merits = typicalMerit(economy, marks);
-  console.log(`\nTypical player, average of ${SEEDS.length} (${SESSION.minutesPerDay} min a day; mix ${JSON.stringify(SESSION.mix)}; dailies once open):`);
-  marks.forEach((hours, index) => console.log(`  after ${hours} h: ${merits[index]} Merit (${Math.round(merits[index] / hours)} an hour)`));
-  // --away: the same player, plus Paid Time Off and a sheet of sparring reports for the rest of each day away.
-  const away = process.argv.includes("--away") ? { pto: true, offline: true } : null;
-  console.log(`\nLevel, Merit total, median hours to reach it (target)${away ? ", with Paid Time Off and sparring reports" : ""}:`);
-  for (const { level, hours } of typicalHoursToLevels(economy, { away })) {
+  const merits = typicalMerit(economy, marks, { away: FIT_AWAY });
+  console.log(`\nTypical player with time away, average of ${SEEDS.length} (${SESSION.minutesPerDay} min a day; mix ${JSON.stringify(SESSION.mix)}; dailies once open):`);
+  marks.forEach((hours, index) => console.log(`  after ${hours} h: ${merits[index]} Merit toward the level (${Math.round(merits[index] / hours)} an hour)`));
+  if (process.argv.includes("--away")) {
+    // The same 45-minute player with no time away, Paid Time Off only, sparring only, both (as fitted); and a player who
+    // never leaves the app and hands every bout to Auto at once.
+    const columns = [
+      ["No time away", null, null], ["Paid Time Off", { pto: true }, null], ["Sparring", { offline: true }, null],
+      ["Both (fitted)", FIT_AWAY, null], ["All on Auto, never away", null, "handoff"],
+    ];
+    const tables = columns.map(([, away, auto]) => typicalHoursToLevels(economy, { away, auto, horizon: auto ? 400 : 140 }));
+    console.log(`\nMedian hours of play to reach each level: ${columns.map(([label]) => label).join(" | ")}`);
+    for (const level of [2, 5, 10, 15, 20, 25, 30]) console.log(`  ${String(level).padStart(2)}  ${tables.map((table) => (table[level - 1].hours === null ? "-" : `${table[level - 1].hours.toFixed(1)} h`).padStart(8)).join("  ")}`);
+    return;
+  }
+  console.log("\nLevel, Merit total, median hours to reach it with time away (target):");
+  for (const { level, hours } of typicalHoursToLevels(economy, { away: FIT_AWAY })) {
     const target = targetHours(level);
     console.log(`  ${String(level).padStart(2)} ${String(economy.levels[level - 1].meritTotal).padStart(6)}  ${hours === null ? "  -  " : hours.toFixed(1).padStart(5)} h  (${target.toFixed(1)} h)`);
   }
