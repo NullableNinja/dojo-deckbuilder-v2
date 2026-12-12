@@ -10,7 +10,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 test("the base is the repository's name from GITHUB_REPOSITORY, and the game's own name locally", () => {
   assert.equal(pagesBase("NullableNinja/dojo-deckbuilder"), "/dojo-deckbuilder/");
   assert.equal(pagesBase("someone/my-fork"), "/my-fork/");
-  assert.equal(pagesBase(undefined), "/dojo-deckbuilder/");
+  assert.equal(pagesBase(null), "/dojo-deckbuilder/"); // null, not undefined: undefined would read CI's GITHUB_REPOSITORY
   assert.equal(pagesBase(""), "/dojo-deckbuilder/");
 });
 
