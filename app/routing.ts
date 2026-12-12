@@ -33,49 +33,31 @@ export type SitePage =
 export type ManualTabId = "terms" | "house" | "rulings" | "rewards" | "mat" | "modes";
 const MANUAL_TAB_IDS: readonly string[] = ["terms", "house", "rulings", "rewards", "mat", "modes"];
 
-/** Story Mode's acts, by their Roman numeral (app/story-mode-data.ts ActId; written lowercase in the address). */
-export type StoryActId = "I" | "II" | "III" | "IV" | "V" | "VI";
-const STORY_ACTS: StoryActId[] = ["I", "II", "III", "IV", "V", "VI"];
+/**
+ * Story Mode's pages: with no view the chapter picker (#campaigns/story), `board` the chapter board of the run in
+ * progress (#campaigns/story/board) and `ledger` the Arc Ledger (#campaigns/story/ledger).
+ */
+export type StoryView = "board" | "ledger";
+const STORY_VIEWS: StoryView[] = ["board", "ledger"];
 
 /**
- * Story Mode's other pages. The Saga (v2) is Story Mode's home: `board` is the chapter board of the run in progress and
- * `ledger` the Arc Ledger (every arc's chapters, Gold Stars and best runs).
- * The v1 boards live on as Classic boards (`classic`, with its acts, the Renewal Hearing and the Night Book).
+ * Where in Story Mode a #campaigns address points. The retired Classic boards' addresses (#campaigns/story/classic, an
+ * act such as #campaigns/story/ii, the hearing, the Night Book) and the retired Campaigns' #campaigns/<fighterId> land
+ * on the board, which shows the picker when no run is on.
  */
-export type StoryView = "board" | "ledger" | "classic" | "hearing" | "night-book";
-const STORY_VIEWS: StoryView[] = ["board", "ledger", "classic", "hearing", "night-book"];
-/** The views that belong to the Classic boards (v1), whose home is `classic`. */
-export const CLASSIC_STORY_VIEWS: ReadonlySet<StoryView> = new Set(["classic", "hearing", "night-book"]);
-
-/**
- * Where in Story Mode a #campaigns address points. With nothing, the Saga's chapter picker (#campaigns/story); `view`
- * the run's board (#campaigns/story/board), the Arc Ledger (#campaigns/story/ledger), the Classic boards (#campaigns/story/classic), the Renewal Hearing
- * (#campaigns/story/hearing) or the Night Book (#campaigns/story/night-book); `act` a Classic act's map
- * (#campaigns/story/ii). `fighter` is only ever read from an old #campaigns/<fighterId> link (the retired Campaigns
- * home's fighter sheets): the Classic boards open the act that holds that fighter's page when it is open, and it is
- * never written back to the address.
- */
-export type StoryRoute = { act?: StoryActId; view?: StoryView; fighter?: string };
-
-/** The Classic boards' own page a view names (the hearing or the Night Book); their home and the Saga's views name none. */
-export const classicPage = (view: StoryView | undefined) => (view === "hearing" || view === "night-book" ? view : undefined);
-
-/** Whether a Story Mode address belongs to the Classic boards (v1): its home, an act, its pages, or an old fighter link. */
-export const isClassicStory = (story: StoryRoute) => Boolean(story.act || story.fighter || (story.view && CLASSIC_STORY_VIEWS.has(story.view)));
+export type StoryRoute = { view?: StoryView };
 
 function storyRoute(parts: string[]): StoryRoute {
   const part = nonEmpty(parts[1])?.toLocaleLowerCase();
   if (STORY_VIEWS.includes(part as StoryView)) return { view: part as StoryView };
-  const act = part?.toLocaleUpperCase();
-  return STORY_ACTS.includes(act as StoryActId) ? { act: act as StoryActId } : {};
+  return part ? { view: "board" } : {};
 }
 
 /** Every #campaigns address is Story Mode: #campaigns/story..., and the retired #campaigns and #campaigns/<fighterId>. */
 function campaignsRoute(parts: string[]): StoryRoute {
   // "story" is checked before the fighter id (no fighter is called "story").
   if (parts[0]?.toLocaleLowerCase() === "story") return storyRoute(parts);
-  const fighter = nonEmpty(parts[0]);
-  return fighter ? { fighter } : {};
+  return nonEmpty(parts[0]) ? { view: "board" } : {};
 }
 
 /** A Field Manual address: a tab and, when the old or new link named one, an entry (by its id or its name). */
@@ -84,7 +66,7 @@ function manualRoute(tab: ManualTabId, entry: string | undefined): SiteRoute {
   return id ? { page: "manual", tab, entry: id } : { page: "manual", tab };
 }
 
-const storyPath = (story: StoryRoute) => story.view ? `/${story.view}` : story.act ? `/${story.act.toLocaleLowerCase()}` : "";
+const storyPath = (story: StoryRoute) => (story.view ? `/${story.view}` : "");
 
 export type SiteRoute =
   | { page: "home" }
@@ -336,6 +318,8 @@ export function serializeRoute(route: SiteRoute): string {
 const LEGACY_MANUAL_HASH = /^#\/*(glossary|rulings|house-rules)(?:[/?].*)?$/i;
 /** Short addresses that land on a page's folder tab; readRoute() writes the full address in the bar (#collection/wardrobe). */
 const SHORT_HASH = /^#\/*wardrobe\/*$/i;
+/** The retired Classic boards' addresses and the retired Campaigns' fighter links: readRoute() writes Story Mode's board. */
+const RETIRED_STORY_HASH = /^#\/*campaigns\/+(?!story\/*(?:board|ledger)?\/*$)[^?]+$/i;
 
 export function readRoute(): SiteRoute {
   if (typeof window === "undefined") return fallbackRoute();
@@ -343,7 +327,7 @@ export function readRoute(): SiteRoute {
     window.history.replaceState(window.history.state, "", serializeRoute({ page: "playtest" }));
   }
   const route = parseRoute(window.location.hash);
-  if (LEGACY_MANUAL_HASH.test(window.location.hash) || SHORT_HASH.test(window.location.hash)) window.history.replaceState(window.history.state, "", serializeRoute(route));
+  if (LEGACY_MANUAL_HASH.test(window.location.hash) || SHORT_HASH.test(window.location.hash) || RETIRED_STORY_HASH.test(window.location.hash)) window.history.replaceState(window.history.state, "", serializeRoute(route));
   return route;
 }
 
@@ -367,7 +351,7 @@ export function subscribeToRoute(listener: (route: SiteRoute) => void) {
   };
 }
 
-/** The history-state key an open sheet marks its own entry with (app/use-back-closes.ts); a new page never inherits it. */
+/** The history-state key an open sheet marks its own entry with (app/overlay-history.ts); a new page never inherits it. */
 export const OVERLAY_STATE_KEY = "paperFuOverlay";
 
 const routeState = (transient = false) => {
@@ -402,7 +386,8 @@ const writeRoute = (route: SiteRoute, replace: boolean) => {
     notify();
     return;
   }
-  if (replace) window.history.replaceState(routeState(), "", hash);
+  // A page opened from a sheet takes over the sheet's entry, so no dead entry is left behind it for Back or Forward.
+  if (replace || window.history.state?.[OVERLAY_STATE_KEY]) window.history.replaceState(routeState(), "", hash);
   else window.history.pushState(routeState(), "", hash);
   notify();
 };

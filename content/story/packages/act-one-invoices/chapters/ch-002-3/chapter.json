@@ -78,7 +78,40 @@
       "difficulty": "certified"
     },
     "elite": {
-      "opponentId": "DDB-CHR-CORE-013",
+      "opponentId": "DDB-BPR-CORE-002",
+      "bossProfileId": "DDB-BPR-CORE-002",
+      "stage": "rival",
+      "encounter": {
+        "id": "story-iii-captain-cone",
+        "title": "Captain Cone",
+        "phases": [
+          {
+            "id": "double-parked",
+            "name": "Double-Parked",
+            "intents": [
+              {
+                "id": "press",
+                "name": "Pressing",
+                "telegraph": "Winds up."
+              }
+            ]
+          },
+          {
+            "id": "route-out",
+            "name": "The Only Route Out",
+            "at": {
+              "hpFractionAtMost": 0.5
+            },
+            "intents": [
+              {
+                "id": "press",
+                "name": "Pressing",
+                "telegraph": "Winds up."
+              }
+            ]
+          }
+        ]
+      },
       "difficultySteps": 1
     },
     "boss": {

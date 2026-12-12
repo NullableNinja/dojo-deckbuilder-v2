@@ -100,3 +100,32 @@ test("a hand-back keeps the turns played by hand as the player's on the receipt"
   assert.equal(receipt.control.turns - receipt.control.autoTurns, back.handTurns);
   assert.equal(handBackSession({ ...save, decisions: [...save.decisions, { kind: "action", action: { type: "nonsense" } }] }), null, "a save that no longer replays hands nothing back");
 });
+
+test("taken over again after a hand-back, the turns played by hand the first time stay the player's", async () => {
+  const { handBackSession } = await import("../app/saga-bout-play.ts");
+  const { session, mid } = watched(0.25);
+  const onMat = EngineSession.restore(takeOverSave(session, mid));
+  for (let guard = 0; guard < 400 && onMat.game.winner === null && onMat.turnSplit(0).turns - onMat.turnSplit(0).autoTurns < 2; guard += 1) {
+    if (onMat.humanToAct()) {
+      const pending = onMat.game.pendingChoice;
+      if (pending && pending.playerId === 0) onMat.choose(onMat.game.defaultChoice().optionId);
+      else onMat.act(onMat.game.defaultAction(onMat.legalFor(0)));
+    } else onMat.stepBots(1);
+  }
+  const byHand = onMat.turnSplit(0).turns - onMat.turnSplit(0).autoTurns;
+  const back = handBackSession(onMat.save());
+  playToEnd(back.session, back.game);
+  // Ringside plays on; the player takes over again a little later.
+  const later = back.game.events.findIndex((event, index) => index > back.fromEvent + 2 && event.type === "attack");
+  assert.ok(later > 0, "a later strike to take over at");
+  const again = takeOverSave(back.session, later, { before: back.before });
+  const second = EngineSession.restore(again);
+  const split = second.turnSplit(0);
+  // The turns finished by hand before the hand-back stay the player's; a turn Auto finished after it counts as Auto's,
+  // as any turn Auto made a decision in does (engine-session turnSplit).
+  const finishedByHand = byHand - (onMat.game.activePlayer === 0 && !onMat.game.pendingChoice ? 1 : 0);
+  assert.ok(split.turns - split.autoTurns >= Math.max(1, finishedByHand), `kept ${split.turns - split.autoTurns} of ${byHand} turns played by hand`);
+  // Without the hand-back's record, every earlier turn would be filed as Auto (the bug this guards against).
+  const lost = EngineSession.restore(takeOverSave(back.session, later)).turnSplit(0);
+  assert.equal(lost.turns - lost.autoTurns, 0);
+});

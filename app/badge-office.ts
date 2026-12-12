@@ -29,6 +29,13 @@ export function officeStep({ configured, framed, state, signedIn, action }: Offi
   return "pitch";
 }
 
+/**
+ * What the back shows when the card opens again: what the opener asked for (a cloud arrival), else a link still waiting
+ * in the inbox. "Check your inbox" says the card can close, so closing it never drops the step or its resend wait; every
+ * other outcome starts fresh.
+ */
+export const reopenedAction = (last: OfficeAction, asked: OfficeAction | undefined): OfficeAction => (asked !== undefined ? asked : last === "sent" ? "sent" : null);
+
 /** Every cloud state the shell can be in maps to a step a player can act on. */
 export const STEP_FOR_STATE: Record<CloudState, OfficeStep> = {
   off: "local", "signed-out": "pitch", working: "account", synced: "account", offline: "account", attention: "account",

@@ -1,16 +1,16 @@
 // "Today" on Home (owner, Dec 5): what is still open today, so a returning player knows where to go. Story Mode
-// (always on offer: the run to continue, the Renewal Hearing, the next act, or the Night Book once renewed), the Job
+// (always on offer: the run to continue, else the chapter picker), the Job
 // Board's contracts and crews, the Quarterly Review's attempts, the Daily Bout (owner, Dec 7: one quiet row, its number
 // and streak, never a to-do) and the Corporate Ladder. Reads the local stores only (Story Mode's small status record,
-// never its data); every row links to its page.
+// small status reader, never its data); every row links to its page.
 import { dailyNumber, streaks, utcDay } from "./daily-bout";
 import { readDailyRecord } from "./daily-store";
 import { fieldTestStatus } from "./field-test-status";
 import { boardFor, completedOn } from "./job-board";
 import { backIn, dispatchesOf } from "./job-dispatch";
 import { attemptsLeft, readReview, REVIEW } from "./quarterly-review";
-import { navigate, type StoryActId, type StoryRoute } from "./routing";
-import { storyModeStatus } from "./story-mode-status";
+import { navigate } from "./routing";
+import { sagaRunLine, sagaStatus } from "./saga-status";
 import { useModeAccess } from "./mode-gate";
 import "./today-checklist.css";
 import { currentWorldFlags } from "./world-state.ts";
@@ -18,15 +18,13 @@ import { currentWorldFlags } from "./world-state.ts";
 /** `extra`: on offer, never counted as open (Story Mode, the Daily Bout, a Corporate Ladder run you have not started). */
 type Row = { id: string; label: string; detail: string; done: boolean; extra?: boolean; go: () => void };
 
-/** Story Mode's row, always on offer as what's next: the run, the hearing, the Night Book once renewed, else the story. */
+/** Story Mode's row, always on offer as what's next: the run on the board, else the chapter picker. */
 function storyModeRow(): Row {
-  const status = storyModeStatus();
-  const row = (label: string, detail: string, story: StoryRoute): Row => ({ id: "story-mode", label, detail, done: false, extra: true, go: () => navigate({ page: "campaigns", story }) });
-  if (status.active) return row("Continue Story Mode", `Act ${status.active.act} · ${status.active.hp}/${status.active.maxHp} HP`, { act: status.active.act as StoryActId });
-  if (status.finale === "hearing") return row("Story Mode: the Renewal Hearing", "Every act is filed. The Board is sitting.", { view: "hearing" });
-  if (status.finale === "renewed") return row("Story Mode: the Night Book", "Renewed. Read any scene again.", { view: "night-book" });
-  // Act I is open from the start: The Fundamentals is optional practice (decision 224), so this row never sends you there.
-  return row("Story Mode", status.actsFiled.length ? `${status.actsFiled.length} of 6 acts filed` : "Act I is open · the whole story, one board", {});
+  const { active } = sagaStatus();
+  const go = () => navigate({ page: "campaigns", story: active ? { view: "board" } : {} });
+  return active
+    ? { id: "story-mode", label: "Continue Story Mode", detail: sagaRunLine(active), done: false, extra: true, go }
+    : { id: "story-mode", label: "Story Mode", detail: "Pick a chapter · one board a chapter", done: false, extra: true, go };
 }
 
 /** The Daily Bout, quietly: today's number, filed or not, and a streak once there is one worth naming. */
