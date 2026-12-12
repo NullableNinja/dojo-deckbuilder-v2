@@ -1,115 +1,180 @@
-// The K.O. Comic: when a match ends on a knockout, the final exchange is told as a printed comic page before the
-// result. Four panels in reading order, laid out like a page (a wide establishing shot, a close-up, the impact, the
-// aftermath), on the fight's own Location when there is one. The fighters strike and fall in their drawn poses (a
-// portrait gets the comic treatment instead) and speak in balloons from their own voice lines (app/fighter-voices.ts).
-// Presentation only: read from the engine's log (app/ko-story.ts). Escape or the button moves on; it also moves on
-// by itself once the page has been read. Reduced motion shows the whole page at once and waits a little longer.
-import { useEffect, useRef, type CSSProperties } from "react";
-import { facingProps, hasLocationBackdrop, locationBackdropUrl, type ArtCard } from "./card-art";
-import { resolveSprite, type PoseId } from "./fighter-sprites";
-import { sessionCard, type CardNameSource } from "./session-card-name.ts";
-import { voiceLine } from "./fighter-voices";
-import { playFoley } from "./paper-foley";
-import type { EngineGame } from "./engine-session.ts";
+// The K.O. comic, now a poster (decision 289; docs/design/ko-comic-v2/gallery.html): a sheet the player opens from the
+// result, never on a timer. On it: the K.O. poster (app/ko-poster.tsx), Share (the poster as one picture,
+// app/ko-poster-image.ts), Watch the replay, "How it happened" (three moments that mattered, as stills with both HP)
+// and the box score. The story is read from Instant Replay's reel of the saved match (app/match-highlights.ts); with no
+// saved match it falls back to the K.O. alone (app/ko-story.ts). Presentation only: nothing here changes the match.
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { hasLocationBackdrop, locationBackdropUrl, type ArtCard } from "./card-art";
+import { posesFor, type ReelBeat } from "./bout-reel.ts";
+import { buildReel } from "./replay-reel.ts";
+import type { EngineGame, SavedSession } from "./engine-session.ts";
 import type { KoStory } from "./ko-story.ts";
+import { matchHighlights, type HighlightSource, type Highlights, type Moment } from "./match-highlights.ts";
+import { posterModel, type PosterFighter, type PosterModel } from "./ko-poster-model.ts";
+import { KoPoster, KoStandee, posterSprite } from "./ko-poster";
+import { renderPosterPng } from "./ko-poster-image.ts";
+import { sessionCardName, type CardNameSource } from "./session-card-name.ts";
+import { voiceLine } from "./fighter-voices";
+import { trapTab } from "./focus-trap";
+import { useShellHold } from "./shell-busy-hooks";
 export { koStory } from "./ko-story.ts";
 import "./ko-comic.css";
-import { useShellHold } from "./shell-busy-hooks";
 
-/** Sound words by damage: bigger hits get bigger words. */
-const WORDS = [{ min: 7, words: ["KA-BLAM!", "OVERTIME!", "HIYAH!!"] }, { min: 4, words: ["WHAM!", "KRAK!", "STAMPED!"] }, { min: 0, words: ["POW!", "BONK!", "FILED!"] }];
-/** How long the page stays before moving on by itself (the panels land over the first ~4 s). */
-const READ_MS = 8500;
-const STILL_READ_MS = 11000;
+type Seat = 0 | 1;
 
-type Side = "left" | "right";
-const shortName = (name: string) => name.split(",")[0];
+export type KoComicProps = {
+  game: EngineGame;
+  story: KoStory;
+  /** Reduced motion: the poster prints whole, nothing moves. */
+  still: boolean;
+  /** Close the sheet (the close button and Escape). */
+  onDone: () => void;
+  /** The finished match as setup + decisions: the highlights, the stats and "How it happened" are read from its replay. */
+  saved?: SavedSession | null;
+  /** The person's seat (the mat's left). */
+  human?: number;
+  /** Opens Instant Replay; the button shows only when given. */
+  onWatch?: () => void;
+  /** The match's kind as the player knows it ("Quick Duel", "Story Mode", "Corporate Ladder"). */
+  mode?: string;
+  /** The person's seat was played by Auto. */
+  auto?: boolean;
+};
 
-function Figure({ game, seat, pose, side, className }: { game: EngineGame; seat: number; pose: PoseId; side: Side; className: string }) {
-  const sprite = resolveSprite(game.players[seat].character, pose);
-  return <span className={`ko-figure ko-figure--${side} ${className}${sprite.source === "portrait" ? " is-portrait" : ""}`} aria-hidden="true">
-    {sprite.url && <img src={sprite.url} alt="" draggable={false} {...facingProps(sprite.url)} />}
-  </span>;
+/** The K.O. alone as a reel: the finishing strike and the finish, at the HP the match ended on. */
+function koOnly(game: EngineGame, story: KoStory, fighters: readonly [PosterFighter, PosterFighter], cardName: (id: string) => string): HighlightSource {
+  const hp = game.players.slice(0, 2).map((seat) => Math.max(0, seat.hp)) as [number, number];
+  const strike: ReelBeat = { kind: "attack", round: story.round, attacker: story.attacker === 1 ? 1 : 0, damage: story.damage, zone: story.zone, card: story.card, reversal: false, blocked: false, hp, at: 0 };
+  const finish: ReelBeat = { kind: "finish", round: story.round, winner: game.winner === 1 ? 1 : game.winner === 0 ? 0 : null, reason: game.reason || "knockout", hp };
+  return { beats: [strike, finish], start: [fighters[0].maxHp, fighters[1].maxHp], fighters, cardName };
 }
 
-/** A speech balloon whose tail points down toward the speaker's side. `shout` gives it the jagged edge. */
-function Balloon({ text, side, shout = false, className = "" }: { text: string; side: Side; shout?: boolean; className?: string }) {
-  return <span className={`ko-balloon ko-balloon--${side}${shout ? " is-shout" : ""} ${className}`}><span>{text}</span></span>;
+/** Up to three moments for "How it happened": the finish and the two that mattered most before it, in match order. */
+function howItHappened(hl: Highlights): Moment[] {
+  const rank: Moment["kind"][] = ["turn", "biggest", "low", "reversal", "opener", "belt"];
+  const before = hl.moments.filter((moment) => moment.kind !== "finisher").sort((a, b) => rank.indexOf(a.kind) - rank.indexOf(b.kind)).slice(0, 2);
+  const finish = hl.moments.find((moment) => moment.kind === "finisher");
+  return [...before, ...(finish ? [finish] : [])].sort((a, b) => a.index - b.index);
 }
 
-export function KoComic({ game, story, still, onDone }: { game: EngineGame; story: KoStory; still: boolean; onDone: () => void }) {
+function MomentStill({ moment, cards, fighters, backdrop }: { moment: Moment; cards: readonly [ArtCard, ArtCard]; fighters: readonly [PosterFighter, PosterFighter]; backdrop: string | null }) {
+  const named = [{ name: fighters[0].short, maxHp: fighters[0].maxHp }, { name: fighters[1].short, maxHp: fighters[1].maxHp }] as const;
+  const poses = posesFor(moment.beat, true, moment.beat.hp, named);
+  const strike = moment.beat.kind === "attack" ? moment.beat : null;
+  const style = backdrop ? ({ "--ko-backdrop": `url("${backdrop}")` } as CSSProperties) : undefined;
+  return <li className="ko-moment">
+    <div className={`ko-moment-stage${backdrop ? " has-backdrop" : ""}`} style={style} aria-hidden="true">
+      <KoStandee card={cards[0]} pose={poses[0]} facing="right" className="ko-moment-fighter ko-moment-fighter--left" />
+      <KoStandee card={cards[1]} pose={poses[1]} facing="left" className="ko-moment-fighter ko-moment-fighter--right" />
+      {strike && strike.damage > 0 && <b className={`ko-moment-pop ko-moment-pop--${strike.attacker === 0 ? "right" : "left"}`}>−{strike.damage}</b>}
+    </div>
+    <p className="ko-moment-label"><b>{moment.label}</b> <span>Round {moment.round}</span></p>
+    <p className="ko-moment-text">{moment.text}</p>
+    <p className="ko-moment-hp">{fighters[0].short} {Math.max(0, moment.beat.hp[0])} HP · {fighters[1].short} {Math.max(0, moment.beat.hp[1])} HP</p>
+  </li>;
+}
+
+function BoxScore({ hl, fighters, you }: { hl: Highlights; fighters: readonly [PosterFighter, PosterFighter]; you: Seat | null }) {
+  const s = hl.stats;
+  const rows: [string, [number, number]][] = [["Damage dealt", s.damage], ["Hits landed", s.hits], ["Blocks", s.blocks], ["Reversals", s.reversals], ["Biggest hit", s.biggest], ["HP left", [Math.max(0, hl.finish.hp[0]), Math.max(0, hl.finish.hp[1])]]];
+  return <table className="ko-box">
+    <caption>Box score</caption>
+    <thead><tr><th scope="col"><span className="sr-only">Stat</span></th>{fighters.map((fighter, seat) => <th key={seat} scope="col">{fighter.short}{you === seat ? " (you)" : ""}</th>)}</tr></thead>
+    <tbody>
+      {rows.map(([label, pair]) => <tr key={label}><th scope="row">{label}</th>{pair.map((value, seat) => <td key={seat} className={value > pair[1 - seat] ? "is-more" : undefined}>{value}{value > pair[1 - seat] && <span className="sr-only"> (more)</span>}</td>)}</tr>)}
+      {(s.belts[0] || s.belts[1]) && <tr><th scope="row">Belt</th>{s.belts.map((belt, seat) => <td key={seat}>{belt ?? "None"}</td>)}</tr>}
+    </tbody>
+  </table>;
+}
+
+type ShareState = "idle" | "working" | "shared" | "saved" | "copied" | "failed";
+const SHARE_WORDS: Record<ShareState, string> = { idle: "", working: "Printing the poster…", shared: "Shared.", saved: "Poster saved as a picture.", copied: "Copied the headline to your clipboard.", failed: "Could not share the poster." };
+
+export function KoComic({ game, story, still, onDone, saved = null, human = 0, onWatch, mode = "Paper-Fu", auto = false }: KoComicProps) {
   useShellHold("reveal");
-  const attacker = game.players[story.attacker].character;
-  const defender = game.players[story.defender].character;
-  // The page keeps the mat's sides: seat 0 (you) on the left, the opponent on the right.
-  const sideOf = (seat: number): Side => (seat === 0 ? "left" : "right");
-  const hitter = sideOf(story.attacker);
-  const fallen = sideOf(story.defender);
-  // The finishing card as the match's own printing dealt it.
-  const card = sessionCard(game as unknown as CardNameSource, story.card);
-  const move = card?.name ?? "the finishing move";
-  const word = (WORDS.find((tier) => story.damage >= tier.min) ?? WORDS[2]).words[story.round % 3];
-  const zone = story.zone ?? "Mid";
-  const strikePose = `strike-${zone.toLowerCase()}` as PoseId;
-  const seed = story.round * 31 + story.damage * 7 + story.attacker;
-  const taunt = voiceLine(attacker.catalogId, "taunt", seed) ?? "This ends now.";
-  const lastWord = voiceLine(attacker.catalogId, "win", seed >>> 1) ?? "Filed and finished.";
+  const you = (human === 1 ? 1 : 0) as Seat;
+  const cards = [game.players[0].character, game.players[1].character] as unknown as readonly [ArtCard, ArtCard];
+  const fighters = useMemo(() => game.players.slice(0, 2).map((seat) => ({ name: seat.character.name, short: seat.character.name.split(",")[0], maxHp: seat.maxHp })) as unknown as readonly [PosterFighter, PosterFighter], [game]);
+  const reel = useMemo(() => (saved ? buildReel(saved) : null), [saved]);
+  const cardName = useMemo(() => reel?.cardName ?? ((id: string) => sessionCardName(game as unknown as CardNameSource, id)), [reel, game]);
+  const hl = useMemo(() => (reel ? matchHighlights(reel, you) : null) ?? matchHighlights(koOnly(game, story, fighters, cardName), you), [reel, game, story, fighters, cardName, you]);
+  const partial = !reel;
   const location = game.currentLocation as ArtCard | null;
-  // Only a dedicated backdrop: a Location card's art carries its card frame and would print as a card, not a place.
-  const backdrop = hasLocationBackdrop(location) ? locationBackdropUrl(location) : undefined;
-  const place = location?.name ?? "the dojo";
-  const pageStyle = backdrop ? ({ "--ko-backdrop": `url("${backdrop}")` } as CSSProperties) : undefined;
+  const backdrop = hasLocationBackdrop(location) ? locationBackdropUrl(location) ?? null : null;
+  const winner = (hl?.winner ?? story.attacker) as Seat;
+  const quote = reel?.closing[winner] ?? voiceLine(String(cards[winner].catalogId), "win", game.seed ^ story.round);
+  const model: PosterModel | null = useMemo(() => hl && posterModel({ hl, fighters, you, mode, place: location?.name ?? null, auto, cardName, quote, partial }), [hl, fighters, you, mode, location, auto, cardName, quote, partial]);
 
+  const dialog = useRef<HTMLDialogElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const poster = useRef<HTMLElement>(null);
   const done = useRef(onDone);
   done.current = onDone;
-  const buttonRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    buttonRef.current?.focus({ preventScroll: true });
-    if (!still) { playFoley("whoosh", 1, 900); playFoley("tear-heavy", 1.3, 2000); playFoley("knockout", 1, 3200); }
-    const timer = window.setTimeout(() => done.current(), still ? STILL_READ_MS : READ_MS);
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") done.current(); };
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    // A modal <dialog> sits in the browser's top layer, above the shell and the mat, with the page beneath inert.
+    const node = dialog.current;
+    if (node && !node.open) { try { node.showModal(); } catch { node.setAttribute("open", ""); } }
+    heading.current?.focus({ preventScroll: true });
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { event.preventDefault(); done.current(); } else trapTab(event, dialog.current); };
     window.addEventListener("keydown", onKey);
-    return () => { window.clearTimeout(timer); window.removeEventListener("keydown", onKey); };
-  }, [still]);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if (node?.open) node.close();
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, []);
 
-  const summary = `Round ${story.round} at ${place}: ${attacker.name} lands ${move} for ${story.damage}. ${defender.name} is knocked out.`;
-  return <div className={`ko-comic${still ? " is-still" : ""}`} role="dialog" aria-modal="true" aria-label="Knockout comic" aria-describedby="ko-comic-summary">
-    <p id="ko-comic-summary" className="sr-only">{summary}</p>
-    <div className={`ko-page${backdrop ? " has-backdrop" : ""}`} style={pageStyle} aria-hidden="true">
-      <header className="ko-masthead"><b>Paper-Fu</b><span>Knockout edition · round {story.round}</span></header>
+  const [share, setShare] = useState<ShareState>("idle");
+  const sharePoster = async () => {
+    if (!model || !poster.current) return;
+    setShare("working");
+    const loserSide = model.winnerSide === "left" ? "right" : "left";
+    const faces = (side: "left" | "right") => (side === "left" ? "right" : "left");
+    const text = `${model.headline}. ${model.deck} #PaperFu`;
+    try {
+      const blob = await renderPosterPng(model, { backdrop, winner: posterSprite(cards[model.winner], "victory", faces(model.winnerSide)), loser: posterSprite(cards[model.loser], "defeat", faces(loserSide)) }, poster.current);
+      const file = blob ? new File([blob], "paper-fu-ko.png", { type: "image/png" }) : null;
+      if (file && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: model.headline, text }); setShare("shared"); return; }
+      if (blob) {
+        const url = URL.createObjectURL(blob);
+        const link = Object.assign(document.createElement("a"), { href: url, download: "paper-fu-ko.png" });
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+        setShare("saved");
+        return;
+      }
+      await navigator.clipboard?.writeText(text);
+      setShare("copied");
+    } catch (error) {
+      setShare((error as DOMException)?.name === "AbortError" ? "idle" : "failed");
+    }
+  };
 
-      <section className="ko-panel ko-panel--setup">
-        <span className="ko-scene" />
-        <span className="ko-caption">Round {story.round}. {place}.</span>
-        <Figure game={game} seat={0} pose="ready-stance" side="left" className="ko-figure--stand" />
-        <Figure game={game} seat={1} pose="ready-stance" side="right" className="ko-figure--stand" />
-        <Balloon text={taunt} side={hitter} className="ko-balloon--setup" />
-      </section>
-
-      <section className={`ko-panel ko-panel--windup is-${hitter}`}>
-        <span className="ko-speed" />
-        <Figure game={game} seat={story.attacker} pose="attack-windup" side={hitter} className="ko-figure--close" />
-        <Balloon text={`${move}!`} side={hitter} shout className="ko-balloon--move" />
-        <span className="ko-tag">{zone} · {story.damage} damage</span>
-      </section>
-
-      <section className={`ko-panel ko-panel--impact is-${fallen}`}>
-        <span className="ko-burst" />
-        <Figure game={game} seat={story.attacker} pose={strikePose} side={hitter} className="ko-figure--striker" />
-        <Figure game={game} seat={story.defender} pose={story.damage >= 7 ? "heavy-hit" : "hit-reel"} side={fallen} className="ko-figure--reel" />
-        <b className="ko-word">{word}</b>
-        <span className="ko-damage">−{story.damage}</span>
-      </section>
-
-      <section className={`ko-panel ko-panel--after is-${fallen}`}>
-        <span className="ko-scene ko-scene--dim" />
-        <Figure game={game} seat={story.attacker} pose="victory" side={hitter} className="ko-figure--winner" />
-        <Figure game={game} seat={story.defender} pose="ko-flat" side={fallen} className="ko-figure--down" />
-        <Balloon text={lastWord} side={hitter} className="ko-balloon--after" />
-        <span className="ko-stamp">Case<br />closed</span>
-        <span className="ko-caption ko-caption--bottom">{shortName(defender.name)} is filed under defeated.</span>
-      </section>
+  if (!model || !hl) return null;
+  const moments = partial ? [] : howItHappened(hl);
+  return <dialog ref={dialog} className="ko-sheet-scrim" aria-labelledby="ko-title" aria-describedby="ko-summary" onCancel={(event) => { event.preventDefault(); onDone(); }}>
+    <div className={`ko-sheet${still ? " is-still" : ""}`}>
+      <header className="ko-sheet-head">
+        <h1 id="ko-title" ref={heading} tabIndex={-1}>The K.O.</h1>
+        <button type="button" className="ko-close" onClick={onDone} aria-label="Close the K.O. poster"><span aria-hidden="true">×</span></button>
+      </header>
+      <p id="ko-summary" className="sr-only">{model.summary}</p>
+      <div className="ko-sheet-body">
+        <KoPoster ref={poster} model={model} fighters={cards} backdrop={backdrop} still={still} />
+        <div className="ko-side">
+          <div className="ko-actions">
+            <button type="button" className="ko-action ko-action--primary" onClick={sharePoster} disabled={share === "working"}><span aria-hidden="true">↗</span> Share the poster</button>
+            {onWatch && <button type="button" className="ko-action" onClick={onWatch}><span aria-hidden="true">▶</span> Watch the replay</button>}
+            <p className="ko-share-note" role="status" aria-live="polite">{SHARE_WORDS[share]}</p>
+          </div>
+          {moments.length > 1 && <section className="ko-how" aria-labelledby="ko-how-title">
+            <h2 id="ko-how-title">How it happened</h2>
+            <ol className="ko-moments">{moments.map((moment) => <MomentStill key={moment.index} moment={moment} cards={cards} fighters={fighters} backdrop={backdrop} />)}</ol>
+          </section>}
+          {!partial && <BoxScore hl={hl} fighters={fighters} you={you} />}
+        </div>
+      </div>
     </div>
-    <button type="button" ref={buttonRef} className="bout-fight ko-continue" onClick={onDone}>See the result <span aria-hidden="true">→</span></button>
-  </div>;
+  </dialog>;
 }

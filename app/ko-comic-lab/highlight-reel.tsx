@@ -7,7 +7,7 @@ import { posesFor } from "../bout-reel.ts";
 import type { PoseId } from "../fighter-sprites";
 import { Standee, SheetActions, summaryOf, youWord } from "./parts";
 import type { LabMatch } from "./lab-matches.ts";
-import type { Moment } from "./highlights.ts";
+import type { Moment } from "../match-highlights.ts";
 import "./highlight-reel.css";
 
 const BEAT_MS = 2600;

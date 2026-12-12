@@ -1,7 +1,7 @@
-// The match's highlights, for the K.O. comic replacements (docs/design/ko-comic-v2/README.md). Read from the Instant
+// The match's highlights, for the K.O. poster (app/ko-comic.tsx; docs/design/ko-comic-v2/gallery.html). Read from the Instant
 // Replay reel (app/replay-reel.ts: the engine's own events with both fighters' HP after each one), so every number is
 // what happened. Pure and deterministic; presentation only. No card ID or name is ever branched on.
-import type { ReelBeat } from "../bout-reel.ts";
+import type { ReelBeat } from "./bout-reel.ts";
 
 type Attack = Extract<ReelBeat, { kind: "attack" }>;
 type Promotion = Extract<ReelBeat, { kind: "promotion" }>;
@@ -128,35 +128,36 @@ export function matchHighlights(reel: HighlightSource, you: Seat | null = null):
   const W = winner === null ? "" : names[winner];
   const L = loser === null ? "" : names[loser];
   let headline: string;
-  let deck: string;
+  let deck = "";
   if (winner === null) {
     headline = "Double knockout";
     deck = `${names[0]} and ${names[1]} go down together in round ${rounds}.`;
   } else if (you !== null && you === loser) {
-    // A loss is told from the person's side: how close they came, or their best moment.
-    const yours = landed.filter((beat) => beat.attacker === you).reduce<Attack | null>((best, beat) => (!best || beat.damage > best.damage ? beat : best), null);
+    // A loss is told from the person's side: how close they came.
     if (low && low.hp <= Math.floor(max[winner] * 0.25)) {
       headline = `You had ${W} at ${low.hp} HP`;
-      deck = `${W} held on and dropped ${L} in round ${rounds}${finisher ? ` with ${move(finisher)}` : ""}.`;
     } else {
       headline = `${W} beats ${L} in ${rounds} rounds`;
-      deck = yours ? `Your best: ${move(yours)} for ${yours.damage} in round ${yours.round}. ${W} finished on ${left} HP.` : `${W} finished on ${left} HP.`;
     }
   } else if (low?.comeback) {
     headline = `${W} comes back from ${low.hp} HP`;
-    deck = `Down to ${low.hp} in round ${low.round}, ${W} drops ${L} in round ${rounds}${finisher ? ` with ${move(finisher)}` : ""}.`;
   } else if (left <= 3) {
     headline = `${W} survives on ${left} HP`;
-    deck = `${L} had ${W} on the ropes. ${finisher ? `${move(finisher)} ends it` : "It ends"} in round ${rounds}.`;
   } else if (share(left, max[winner]) >= 0.7) {
     headline = `${W} files ${L} in ${rounds} rounds`;
-    deck = `${W} ends it with ${left} of ${max[winner]} HP left${finisher ? `, ${move(finisher)} the last word` : ""}.`;
   } else if (turn) {
     headline = `${W} takes it back from ${L}`;
-    deck = `Behind until round ${turn.round}, ${W} finishes it in round ${rounds}${finisher ? ` with ${move(finisher)}` : ""}.`;
   } else {
     headline = finisher ? `${W} drops ${L} with ${move(finisher)}` : `${W} beats ${L}`;
-    deck = `Round ${rounds}. ${W} ends on ${left} HP${biggest ? `; the biggest hit was ${biggest.damage}, from ${names[biggest.attacker]}` : ""}.`;
+  }
+  // The deck says what the headline and the callouts do not: who hit harder over the whole match, and when it ended.
+  if (winner !== null && loser !== null) {
+    const [dW, dL] = [stats.damage[winner], stats.damage[loser]];
+    const ending = `${finisher ? `${move(finisher)} ends it` : "It ends"} in round ${rounds}`;
+    if (you === loser) deck = dL > dW ? `You out-hit ${W} ${dL} to ${dW}. ${ending}.` : dL === dW ? `${dW} damage each. ${ending}.` : `${W} out-hit you ${dW} to ${dL}. ${ending}.`;
+    else if (dW > dL) deck = `${W} out-hits ${L} ${dW} to ${dL}. ${ending}.`;
+    else if (dW === dL) deck = `${dW} damage each, and ${W} lands the last one. ${ending}.`;
+    else deck = `${L} hits harder, ${dL} to ${dW}, but ${W} is the one standing. ${ending}.`;
   }
   return { winner, loser, reason: finish.reason, rounds, finish, finisher, biggest, turn, low, stats, moments, headline, deck };
 }

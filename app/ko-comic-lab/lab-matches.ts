@@ -7,7 +7,7 @@ import { buildReel, type Reel } from "../replay-reel.ts";
 import { sessionCard, type CardNameSource } from "../session-card-name.ts";
 import { artistUrl, hasLocationBackdrop, locationBackdropUrl, type ArtCard } from "../card-art";
 import { voiceLine } from "../fighter-voices";
-import { matchHighlights, type Highlights } from "./highlights.ts";
+import { matchHighlights, type Highlights } from "../match-highlights.ts";
 
 export type ScenarioId = "win" | "loss" | "auto" | "story" | "ladder";
 type Scenario = { id: ScenarioId; mode: string; edition: "first-printing" | "second-printing"; fighters: [string, string]; want: 0 | 1; prefer?: (h: Highlights) => number; auto?: boolean };
